@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "kind": "Correction to scope of independent direct-suite routing peer",
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "preservedPriorPeer": {
+    "gitBlob": "8edb6812ed2f90b1d91a458c401a2d4964790c9e",
+    "bytes": 14296,
+    "sha256": "278f5c76552998047c6799763b8e1618d8dfb72f37b5861d3bae3ca83f7a05a1"
+  },
+  "verdict": "NARROW_RUNTIME_LIST_SOURCE_VERDICT_RETAINED_AGGREGATE_FROZEN_SCOPE_CORRECTED",
+  "correction": "The prior peer's aggregate frozenExtra26.directSuiteIncluded=false field and final shorthand were too broad. They describe select_original_runtime_tests(extra26=True) only. The separate paired_extra26 continuation already selects the NativeScriptShortcutConcurrencyTests suite wildcard, whose original inventory contains five exact methods. The complete historical80 plan therefore includes those five direct-concurrency methods. It is false to describe the entire frozen80 plan as excluding that suite.",
+  "preciseBoundary": {
+    "originalPairedRuntimeCount": 25,
+    "originalPairedAppCount": 29,
+    "originalContinuationInvocations": 26,
+    "originalTotal": 80,
+    "runtimeHelperIncludesDirectSuite": false,
+    "continuationIncludesDirectSuiteWildcard": true,
+    "continuationOriginalDirectExactMethods": 5,
+    "currentSuiteDeclarations": 6,
+    "currentPreCancelledMethod": "testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
+    "currentFrozen80Readiness": false
+  },
+  "unchangedFindings": "The reviewed ordinary runtime append still adds the exact six current method selectors in order, once each, and changes runtime counts18→24/26→32. Its extra26 runtime helper result remains exact original25. The five whole inverse groups, strict two-hunk patch, packet membership and unchanged original result gates remain valid. This correction changes no product source, count literal, frozen inventory or prior artifact.",
+  "originalContinuation": {
+    "source": {
+      "gitBlob": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6",
+      "bytes": 33979,
+      "sha256": "b3ec17758b36e12fe329ce47cb08e483d906134c4185f7a64ae4a910a393835a"
+    },
+    "inventory": {
+      "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+      "bytes": 60562,
+      "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+    },
+    "selectors": [
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests",
+      "HanlinMiniAppsTests/MiniAppsShortcutIntentTests",
+      "HanlinMiniAppsTests/MiniAppsDeveloperWorkspaceTests",
+      "HanlinMiniAppsTests/MiniAppsStudioLibraryResolutionTests",
+      "HanlinMiniAppsTests/MiniAppsStudioProjectTests",
+      "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests/testClosingWindowReleasesLifecycleCaptureBeforeRuntimeStops"
+    ],
+    "originalDirectMethods": [
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession()",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler()",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay()",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain()",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration()"
+    ],
+    "sourceFact": "Original continuation main constructs -only-testing arguments from scope['selectors'], including the direct suite wildcard. Original inventory validates six selectors/22 definitions/26 invocations. Original source_snapshot records selected current hashes but does not enforce the inventory's currentPendingSourceBindings values."
+  },
+  "actualCurrentSource": {
+    "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+    "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+    "bytes": 43161,
+    "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1",
+    "methods": [
+      "testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+      "testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+      "testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+      "testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+      "testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
+      "testPreCancelledDirectShortcutDoesNotQueueAndCanRetry"
+    ],
+    "recordedFrozenSourceSHA256": "235493a3b33d2a796da655f71c84a6cace6852e9046def2d7562bb162dc4a0f2",
+    "matchesRecordedFrozenSource": false
+  },
+  "separateAppDrift": {
+    "audit": "ca03e35b4f77206bc482f7928ca32426d1939e5f",
+    "authoringOriginal": 27,
+    "authoringCurrentSource": 28,
+    "completeOriginal": 29,
+    "completeCurrentSource": 30,
+    "note": "This is an additional current-source drift, independent of the direct suite's fifth-to-sixth-method continuation change. No historical80 acceptance is transferred to current source."
+  },
+  "successorBoundary": "Share owns the separately assigned original source-hash binding and ordinary count successor. Its later source objects have not been reviewed by this correction; no acceptance or execution grant is inferred.",
+  "operations": {
+    "pureGitAndJSDataReview": true,
+    "hostCalls": false,
+    "nativeTests": false,
+    "PythonASTOrImport": false,
+    "sourceMutations": false,
+    "refChanges": false
+  }
+}

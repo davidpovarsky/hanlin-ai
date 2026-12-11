@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "kind": "Original paired MiniApps direct-adapter selector addition",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+  "sourceOwner": "/root/miniapps_share",
+  "dispatchAndIntegrationOwner": "/root",
+  "evidencePrefixProposal": "docs/miniapp-sdk/evidence/direct-shortcut-paired-routing-source01",
+  "ownership": {
+    "rootAssigned": true,
+    "sourceAndPresentationNoWriterOverlapConfirmed": true,
+    "excludedSourceLane": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "noBranchOrTreeMutation": true
+  },
+  "problem": {
+    "suitePath": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+    "suiteGitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+    "sourceFinding": "The current app-hosted six-method NativeScriptShortcutConcurrencyTests suite is compiled by the original HanlinMiniApps scheme but none of its methods is selected by the existing paired authoring/complete runtime lists.",
+    "currentPublicAdapterRegression": "testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
+    "runtimeFailureReproduced": false
+  },
+  "products": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "preimage": {
+        "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+        "bytes": 123586,
+        "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb"
+      },
+      "candidate": {
+        "gitBlob": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+        "bytes": 124521,
+        "sha256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a"
+      },
+      "createdAndFullReadback": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "mode": "100644",
+      "preimage": {
+        "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+        "bytes": 21142,
+        "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72"
+      },
+      "candidate": {
+        "gitBlob": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+        "bytes": 22505,
+        "sha256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4"
+      },
+      "createdAndFullReadback": true
+    }
+  ],
+  "patch": {
+    "path": "SOURCE.patch",
+    "gitBlob": "ecca620913c37364fed434861ec610c74bc2397a",
+    "bytes": 4869,
+    "sha256": "8ada8f12942df51c2136b16e33771bb6b050bd406618baff0390236ae04db54d"
+  },
+  "exactSelectors": [
+    "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+    "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+    "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+    "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+    "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
+    "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testPreCancelledDirectShortcutDoesNotQueueAndCanRetry"
+  ],
+  "changes": {
+    "production": "935-byte addition inside the existing if not run_extra26 branch: six static method selectors and +6 expected runtime methods. Existing callback, ordered17/25, SDK04 tuple, command/fixture/host/result/deadline paths remain byte-exact.",
+    "regression": "Extend only the existing PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26 method. It joins all six actual XCTest declarations, the frozen source inventory, exact ordinary order, unique occurrences, absence in frozen extra26 and exact method counts.",
+    "noNewRunnerWorkflowProfileOrArbitrarySelectorInput": true,
+    "originalTestMethodCount": 10,
+    "selectedPortableMethodCount": 2,
+    "originalMethodNames": [
+      "test_failed_minibuild_records_execution_without_starting_ai_or_ui",
+      "test_success_keeps_streamed_output_environment_and_completed_contract",
+      "test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup",
+      "test_launch_failure_is_not_reported_as_an_executed_build",
+      "test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout",
+      "test_timeout_retains_partial_output_kills_child_and_preserves_minus_one",
+      "test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt",
+      "test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup",
+      "test_method_filters_match_the_original_swift_testing_signatures",
+      "test_current_runtime_selection_preserves_order_and_frozen_extra26"
+    ],
+    "existingPrivateProcessAndNativeAdmissionCodeUnchanged": true
+  },
+  "sourceOnlyChecks": {
+    "fullWholeFileInverseFiles": 2,
+    "exactInverseGroups": 5,
+    "unifiedPatchHunks": 2,
+    "strictPatchForwardEqualsFullCandidates": true,
+    "old17AndSDK04Result25MatchFrozenInventory": true,
+    "originalTopLevelFunctionBlocks": 23,
+    "otherUnchangedTopLevelFunctionBlocks": 22,
+    "modifiedFunction": "select_original_runtime_tests",
+    "protectedFunctionBlocks": [
+      {
+        "name": "command",
+        "unchanged": true,
+        "oldBytes": 5091,
+        "newBytes": 5091,
+        "oldSHA256": "508567be378582a9a04b129575e46dc992d80f2f6e561a4fe46ad1a3f2a2ae15",
+        "newSHA256": "508567be378582a9a04b129575e46dc992d80f2f6e561a4fe46ad1a3f2a2ae15"
+      },
+      {
+        "name": "verify_native_result",
+        "unchanged": true,
+        "oldBytes": 820,
+        "newBytes": 820,
+        "oldSHA256": "04904096de2f171489f25a3a296973ef5969c5cd05a13f83f1a1e1847283f51b",
+        "newSHA256": "04904096de2f171489f25a3a296973ef5969c5cd05a13f83f1a1e1847283f51b"
+      },
+      {
+        "name": "main",
+        "unchanged": true,
+        "oldBytes": 46324,
+        "newBytes": 46324,
+        "oldSHA256": "c6b6f1bc1f6b5d2b3bbf2766d506a9782aebf9d1d135e1e29c264c0ba3afe559",
+        "newSHA256": "c6b6f1bc1f6b5d2b3bbf2766d506a9782aebf9d1d135e1e29c264c0ba3afe559"
+      }
+    ],
+    "allSixDeclaredXCTestMethodsMatchExactSelectors": true,
+    "actualProductImportASTCompilerOrTests": false
+  },
+  "counts": {
+    "scopeRows": [
+      {
+        "scope": "miniapp_authoring",
+        "extra26": false,
+        "oldRuntime": 17,
+        "oldCurrentRuntime": 18,
+        "newRuntime": 24,
+        "appExpected": 27,
+        "orderedSelectorSHA256": "93c1a0c9fce6bfead3fbca5d80da4dd607d24ef1f6e62646111bdfaadff7fe4c",
+        "totalDeclaredPlan": 51
+      },
+      {
+        "scope": "miniapp_complete",
+        "extra26": false,
+        "oldRuntime": 25,
+        "oldCurrentRuntime": 26,
+        "newRuntime": 32,
+        "appExpected": 29,
+        "orderedSelectorSHA256": "9004af15558010142437dba418d5cba785dec171e0e979c5c273d2495ec2555a",
+        "totalDeclaredPlan": 61
+      },
+      {
+        "scope": "miniapp_complete",
+        "extra26": true,
+        "oldRuntime": 25,
+        "oldCurrentRuntime": 25,
+        "newRuntime": 25,
+        "appExpected": 29,
+        "continuation": 26,
+        "orderedSelectorSHA256": "f256230f3b77e9eced6db0ca44eff64189a9d0204cc87264bba1fa41a70f51c7",
+        "totalDeclaredPlan": 80
+      }
+    ],
+    "countUnit": "Six XCTest method definitions; no extra parameterized invocation or system Shortcuts UI acceptance is inferred.",
+    "nativeActualCounts": null,
+    "separateUnchangedObservation": {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "TEST_PLANS_miniapp_authoring_expected": 27,
+      "TEST_PLANS_miniapp_complete_expected": 29,
+      "wildcard": "AI_HLYTests/HanlinNativePresentationTests",
+      "currentWildcardSuiteMethodCount": 6,
+      "priorSuiteMethodCount": 5,
+      "scope": "The newly published reload method makes this an independently investigated count-drift observation. This packet does not update TEST_PLANS, claim total native execution, or alter the frozen original54+extra26 source inventory."
+    }
+  },
+  "inverses": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "preimage": {
+        "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+        "bytes": 123586,
+        "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb"
+      },
+      "candidate": {
+        "gitBlob": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+        "bytes": 124521,
+        "sha256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a"
+      },
+      "applyInReverseGroupOrder": true,
+      "wholeEqualityVerified": true,
+      "groups": [
+        {
+          "label": "append exact direct-adapter methods only in ordinary branch",
+          "offsetUTF16": 13985,
+          "offsetBytes": 13985,
+          "before": "        runtime_expected += 1\n    return runtime_selectors, runtime_expected\n",
+          "after": "        runtime_expected += 1\n        runtime_selectors += [\n            \"HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration\",\n            \"HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay\",\n            \"HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler\",\n            \"HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession\",\n            \"HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain\",\n            \"HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testPreCancelledDirectShortcutDoesNotQueueAndCanRetry\",\n        ]\n        runtime_expected += 6\n    return runtime_selectors, runtime_expected\n",
+          "beforeBytes": 77,
+          "afterBytes": 1012,
+          "beforeWholeSHA256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+          "afterWholeSHA256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "preimage": {
+        "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+        "bytes": 21142,
+        "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72"
+      },
+      "candidate": {
+        "gitBlob": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+        "bytes": 22505,
+        "sha256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4"
+      },
+      "applyInReverseGroupOrder": true,
+      "wholeEqualityVerified": true,
+      "groups": [
+        {
+          "label": "bind all six direct XCTest declarations",
+          "offsetUTF16": 20188,
+          "offsetBytes": 20188,
+          "before": "        self.assertRegex(test_source, r\"func\\s+\" + re.escape(method) + r\"\\(\\)\\s+async\\s+throws\")\n",
+          "after": "        self.assertRegex(test_source, r\"func\\s+\" + re.escape(method) + r\"\\(\\)\\s+async\\s+throws\")\n        direct_methods = [\n            \"testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration\",\n            \"testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay\",\n            \"testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler\",\n            \"testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession\",\n            \"testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain\",\n            \"testPreCancelledDirectShortcutDoesNotQueueAndCanRetry\",\n        ]\n        direct_selectors = [\"HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/\" + method\n                            for method in direct_methods]\n        direct_source = (runner.ROOT / \"HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift\").read_text()\n        self.assertRegex(direct_source,\n                         r\"final\\s+class\\s+NativeScriptShortcutConcurrencyTests:\\s*XCTestCase\")\n        self.assertEqual(re.findall(r\"^    func (test\\w+)\\(\\) async throws \\{\", direct_source, re.MULTILINE),\n                         direct_methods)\n        self.assertTrue(all(selector not in old_runtime for selector in direct_selectors))\n",
+          "beforeBytes": 97,
+          "afterBytes": 1306,
+          "beforeWholeSHA256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+          "afterWholeSHA256": "fc200d883cf9b5a50c47279c44068689465ea816fea4c0327ccf5da4aa3b1a56"
+        },
+        {
+          "label": "ordinary expected runtime counts only",
+          "offsetUTF16": 21558,
+          "offsetBytes": 21558,
+          "before": "            (\"miniapp_authoring\", False, 17, 18),\n            (\"miniapp_complete\", False, 25, 26),",
+          "after": "            (\"miniapp_authoring\", False, 17, 24),\n            (\"miniapp_complete\", False, 25, 32),",
+          "beforeBytes": 98,
+          "afterBytes": 98,
+          "beforeWholeSHA256": "fc200d883cf9b5a50c47279c44068689465ea816fea4c0327ccf5da4aa3b1a56",
+          "afterWholeSHA256": "4c0fab8451a713e30562daeb34ee7d92260369385e01505d518be7aebb846a44"
+        },
+        {
+          "label": "preserve exact original order then callback then direct methods",
+          "offsetUTF16": 21937,
+          "offsetBytes": 21937,
+          "before": "                self.assertEqual(selectors, unchanged if extra26 else unchanged + [added])",
+          "after": "                self.assertEqual(selectors, unchanged if extra26 else unchanged + [added] + direct_selectors)",
+          "beforeBytes": 90,
+          "afterBytes": 109,
+          "beforeWholeSHA256": "4c0fab8451a713e30562daeb34ee7d92260369385e01505d518be7aebb846a44",
+          "afterWholeSHA256": "569b0e29d3a6b33aaa718d6ece0d91377c0770bca5776b2b75fe6123ab3db8ea"
+        },
+        {
+          "label": "verify direct selectors absent frozen and unique ordinary",
+          "offsetUTF16": 22171,
+          "offsetBytes": 22171,
+          "before": "                self.assertEqual(selectors.count(added), 0 if extra26 else 1)\n",
+          "after": "                self.assertEqual(selectors.count(added), 0 if extra26 else 1)\n                for selector in direct_selectors:\n                    self.assertEqual(selectors.count(selector), 0 if extra26 else 1)\n",
+          "beforeBytes": 78,
+          "afterBytes": 213,
+          "beforeWholeSHA256": "569b0e29d3a6b33aaa718d6ece0d91377c0770bca5776b2b75fe6123ab3db8ea",
+          "afterWholeSHA256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4"
+        }
+      ]
+    }
+  ],
+  "portableRegression": {
+    "originalEntryPoint": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+    "argv": [
+      "<qualified-existing-python3>",
+      "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "PairedSwiftTestingSelectorTests",
+      "-v"
+    ],
+    "workingDirectory": "<fresh-owned-exact-repository-layout>",
+    "selectedMethods": [
+      "test_method_filters_match_the_original_swift_testing_signatures",
+      "test_current_runtime_selection_preserves_order_and_frozen_extra26"
+    ],
+    "existingRouteParent": "b45e1f74413ff393a6b0c28b24a1fb1b59186083",
+    "baseline": {
+      "runner": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "test": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+      "actual": "NOT_RUN",
+      "expectedSourceInference": "The helper exists. The expanded exact-selector assertion fails in both ordinary scope subtests because six selectors are absent. The frozen subtest remains unchanged. This is not the earlier missing-helper AttributeError baseline."
+    },
+    "candidate": {
+      "runner": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+      "test": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+      "actual": "NOT_RUN",
+      "expectedSourceInference": "Both original selected methods pass; the six original Swift Testing signature subcases and three runtime-scope subcases remain subcases, not additional unittest methods."
+    },
+    "sameTestAndOtherInputsForBoth": true,
+    "exactFixture": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "baseline": {
+          "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+          "bytes": 123586,
+          "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb"
+        },
+        "candidate": {
+          "gitBlob": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+          "bytes": 124521,
+          "sha256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a"
+        }
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "baseline": {
+          "gitBlob": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+          "bytes": 22505,
+          "sha256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4"
+        },
+        "candidate": {
+          "gitBlob": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+          "bytes": 22505,
+          "sha256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4"
+        }
+      },
+      {
+        "path": "Scripts/ProductSplit/simulator_entitlements.py",
+        "baseline": {
+          "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+          "bytes": 3658,
+          "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+        },
+        "candidate": {
+          "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+          "bytes": 3658,
+          "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+        }
+      },
+      {
+        "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+        "baseline": {
+          "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792",
+          "bytes": 156923,
+          "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0"
+        },
+        "candidate": {
+          "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792",
+          "bytes": 156923,
+          "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0"
+        }
+      },
+      {
+        "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+        "baseline": {
+          "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+          "bytes": 23420,
+          "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+        },
+        "candidate": {
+          "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+          "bytes": 23420,
+          "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+        }
+      },
+      {
+        "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+        "baseline": {
+          "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+          "bytes": 13330,
+          "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9"
+        },
+        "candidate": {
+          "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+          "bytes": 13330,
+          "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9"
+        }
+      },
+      {
+        "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+        "baseline": {
+          "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+          "bytes": 60562,
+          "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+        },
+        "candidate": {
+          "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+          "bytes": 60562,
+          "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+        }
+      },
+      {
+        "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "baseline": {
+          "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+          "bytes": 40566,
+          "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af"
+        },
+        "candidate": {
+          "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+          "bytes": 40566,
+          "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af"
+        }
+      },
+      {
+        "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+        "baseline": {
+          "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+          "bytes": 43161,
+          "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+        },
+        "candidate": {
+          "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+          "bytes": 43161,
+          "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+        }
+      }
+    ],
+    "fixtureFiles": 9,
+    "baselineLogicalBytes": 487711,
+    "candidateLogicalBytes": 488646,
+    "importEffects": "The existing test module imports pathlib/stdlib and the original runner under the existing SPLIT_EVIDENCE temporary environment. The runner's only non-stdlib top-level import is simulator_entitlements, a definitions-only module. Its native main is guarded by __name__; the selected class does not call command/main, start a server, compile, access a simulator, or launch children.",
+    "thirdPartyPythonPackages": [],
+    "stdlib": [
+      "pathlib",
+      "hashlib",
+      "importlib.util",
+      "json",
+      "os",
+      "re",
+      "signal",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time",
+      "unittest",
+      "unittest.mock",
+      "datetime",
+      "html",
+      "plistlib",
+      "stat",
+      "shutil",
+      "threading",
+      "uuid",
+      "zipfile",
+      "http.client",
+      "http.server",
+      "urllib.parse",
+      "struct"
+    ],
+    "requirements": [
+      "Existing qualified Python interpreter and stdlib; Python 3.10+ is a safe source requirement, not an observed installed tool fact.",
+      "Fresh owned layout, writable owned TMPDIR and disabled bytecode writes.",
+      "Root's original finite Python controller/admission if execution is later requested; no new controller is part of this packet.",
+      "Preserve genuine baseline output and closure before candidate admission; no tests were run by this author."
+    ],
+    "unselectedCommandEvidenceMethods": 8,
+    "runtimeAuthority": null
+  },
+  "nativeRoute": {
+    "workflowPath": ".github/workflows/validate-app-split.yml",
+    "workflowGitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+    "existingRegistrationRetained": 419196373,
+    "selectedOriginalJob": "miniapps",
+    "runnerLabel": "xcode-27",
+    "workflowJobMinutes": 210,
+    "ordinaryShortestScope": "miniapp_authoring",
+    "supportedAlternative": "miniapp_complete",
+    "fixedInputs": {
+      "sdk_native_locked_inputs": false,
+      "prepare_miniapps_registration": false,
+      "signed_release_archives": false,
+      "signing_preflight_only": false,
+      "audit_release_resources": false,
+      "host_proof_run_id": "",
+      "foreground_proof_run_id": "",
+      "runtime_bundle_artifact_run_id": "",
+      "paired_product_acceptance": true,
+      "native_test_scope": "baseline",
+      "paired_test_scope": "miniapp_authoring"
+    },
+    "exactWorkflowCommand": [
+      "python3",
+      "Scripts/ProductSplit/run_paired_acceptance.py"
+    ],
+    "environment": {
+      "PAIRED_TEST_SCOPE": "miniapp_authoring",
+      "SPLIT_EVIDENCE": "${{ github.workspace }}/build/app-split-evidence",
+      "SPLIT_DERIVED_DATA": "${{ github.workspace }}/build/AppSplitDerivedData"
+    },
+    "originalBuild": "xcodebuild -project AI_HLY.xcodeproj -scheme HanlinMiniApps build-for-testing (original destination, signing and package arguments preserved); the original AI_HLY build also remains required.",
+    "originalExecution": "The existing authoring/complete runtime block invokes HanlinMiniApps test-without-building and passes every selected method through -only-testing. This proposal does not select the direct suite under AI_HLYTests or alter compiled target membership.",
+    "originalLimitsSeconds": {
+      "miniBuild": 3600,
+      "aiBuild": 1800,
+      "authoringRuntime": 1200,
+      "completeRuntime": 2400,
+      "authoringPaired": 2100,
+      "completePaired": 2100,
+      "bootStatus": 300,
+      "pairedMaximumTestExecutionAllowance": 600
+    },
+    "admission": "Original stable iOS 27 SDK/runtime selection, owned supported iPad, signed product identity/App Groups/resources, original real fixture generation and result verification remain required. No existing grant or cache is adopted.",
+    "resultGate": "Original verify_native_result retains nonzero exit rejection, exact passed count, zero failed/skipped, and verify_selected_tests execution-presence verification. Future acceptance must show all six exact direct method nodes Passed in the actual MiniApps result.",
+    "sourceCustody": "The existing workflow may apply upstream source preparation. Its upstream-resolution.json, upstream-inputs.patch/adapted-source archive and xcode-build-inputs.json must be joined to actual compiled sources; committed HEAD alone is insufficient. No resolver/planner/workflow is edited here.",
+    "scopeLimits": [
+      "Current source proposal only; no native or portable execution and no workflow dispatch.",
+      "Original Host/foreground prerequisites, dependency preparation, both products and dedicated simulator remain in this route.",
+      "Actual Shortcuts OS, physical device and shipping/release acceptance remain separate.",
+      "Root must resolve the separately noted current paired app-count drift and current upstream preparation status before dispatching the full route."
+    ],
+    "runtimeAuthority": null
+  },
+  "readset": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "bytes": 123586,
+      "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb"
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "bytes": 21142,
+      "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72"
+    },
+    {
+      "path": "Scripts/ProductSplit/simulator_entitlements.py",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+      "bytes": 3658,
+      "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792",
+      "bytes": 156923,
+      "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0"
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+      "bytes": 23420,
+      "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+    },
+    {
+      "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+      "bytes": 13330,
+      "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9"
+    },
+    {
+      "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+      "bytes": 60562,
+      "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af"
+    },
+    {
+      "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+      "bytes": 43161,
+      "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+      "bytes": 341932,
+      "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+      "bytes": 39855,
+      "sha256": "e8126142f626106b9b7dc444d20cf5d36382a24df0f92e4c6614ee2f4a4e74e5"
+    },
+    {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+    },
+    {
+      "path": "Scripts/ProductSplit/run_native_acceptance.py",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "17237f4eaaefacc353eebc9325bbb8e6c0554ccd",
+      "bytes": 84161,
+      "sha256": "f5c977a16d9025c713ddf353d389343c857570b8b42d31bc4eac3ad71699c951"
+    }
+  ],
+  "historicalContext": {
+    "earlierSelectorManifest": "ea90a11fbc38d423b37fcc749fab019214419df8",
+    "directAdapterManifest": "de1f71e413864eba94117ec8ac6ac13604978b8c",
+    "directAdapterPeer": "8670c25453be1662f0db46b24b094185f21a6844",
+    "priorPortableResultsNotReassigned": true
+  },
+  "outcomes": {
+    "portable": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hostCalls": false,
+    "refTreeCommitWrites": false
+  },
+  "authorMetadataDiagnostic": {
+    "supersededReceipt": {
+      "gitBlob": "f44f73bfd0237bcaa958d68375c2a1ae21c64d4f",
+      "bytes": 30547,
+      "sha256": "d5008aeccbf2cc45e135dea9bf19d7fa19a1acc868c594d147f1e3655e42d70d"
+    },
+    "reason": "Author's first descriptive receipt used 1200 for the paired AI_HLY authoring command. Full original lines 1704-1707 show 2100 for both authoring and complete; only the separate MiniApps authoring runtime has 1200. Corrected before final handoff; product/test/patch bytes were unchanged. No command ran."
+  }
+}

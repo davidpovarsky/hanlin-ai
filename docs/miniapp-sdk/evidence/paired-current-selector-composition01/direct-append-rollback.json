@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "Author exact immutable source readback",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "payloads": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "gitBlob": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+      "bytes": 124521,
+      "sha256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a",
+      "createdAndFullReadback": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "gitBlob": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+      "bytes": 22505,
+      "sha256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4",
+      "createdAndFullReadback": true
+    },
+    {
+      "path": "SOURCE.patch",
+      "gitBlob": "ecca620913c37364fed434861ec610c74bc2397a",
+      "bytes": 4869,
+      "sha256": "8ada8f12942df51c2136b16e33771bb6b050bd406618baff0390236ae04db54d",
+      "createdAndFullReadback": true
+    },
+    {
+      "path": "SOURCE-RECEIPT.json",
+      "gitBlob": "da7ab08fc82ed7c1d189b657c4de2bec6408621c",
+      "bytes": 31153,
+      "sha256": "b34de3fb85e4aaa836a236133b87a7b9a3f7addcb06612348ea378ebf8923603",
+      "createdAndFullReadback": true
+    }
+  ],
+  "payloadCount": 4,
+  "payloadBytes": 183048,
+  "uniquePayloadBlobs": 4,
+  "checks": {
+    "allCreatedThroughGitBlobAPI": true,
+    "allFullFetchedRawEquality": true,
+    "allUTF8ByteSHA256AndGitBlobJoined": true,
+    "fullWholeInverses": 2,
+    "inverseGroups": 5,
+    "strictPatchHunks": 2,
+    "portableTests": "NOT_RUN",
+    "nativeTests": "NOT_RUN",
+    "hostCalls": false,
+    "ASTOrProductImport": false,
+    "refsTreesOrCommitsWritten": false
+  },
+  "separateUnchangedBoundary": "Authoring27/complete29 current app-count drift is separately investigated; no dispatch is granted. Frozen extra26 source contract and prior actual acceptance are not reassigned."
+}

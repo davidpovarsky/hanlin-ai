@@ -1,0 +1,71 @@
+diff --git a/Scripts/ProductSplit/run_paired_acceptance.py b/Scripts/ProductSplit/run_paired_acceptance.py
+--- a/Scripts/ProductSplit/run_paired_acceptance.py
++++ b/Scripts/ProductSplit/run_paired_acceptance.py
+@@ -208,6 +208,15 @@
+         runtime_selectors.append(
+             "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry")
+         runtime_expected += 1
++        runtime_selectors += [
++            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
++            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
++            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
++            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
++            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
++            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
++        ]
++        runtime_expected += 6
+     return runtime_selectors, runtime_expected
+ 
+ 
+diff --git a/Scripts/ProductSplit/test_run_paired_acceptance.py b/Scripts/ProductSplit/test_run_paired_acceptance.py
+--- a/Scripts/ProductSplit/test_run_paired_acceptance.py
++++ b/Scripts/ProductSplit/test_run_paired_acceptance.py
+@@ -352,18 +352,36 @@
+         test_source = (runner.ROOT / "HanlinMiniAppsTests/CrossAppInvocationTests.swift").read_text()
+         method = added.rsplit("/", 1)[1]
+         self.assertRegex(test_source, r"func\s+" + re.escape(method) + r"\(\)\s+async\s+throws")
+-        for scope, extra26, previous_count, expected_count in (
+-            ("miniapp_authoring", False, 17, 18),
+-            ("miniapp_complete", False, 25, 26),
+-            ("miniapp_complete", True, 25, 25),
+-        ):
+-            with self.subTest(scope=scope, extra26=extra26):
+-                selectors, expected = runner.select_original_runtime_tests(scope, run_extra26=extra26)
+-                unchanged = old_runtime[:previous_count]
+-                self.assertEqual(selectors, unchanged if extra26 else unchanged + [added])
+-                self.assertEqual(expected, expected_count)
+-                self.assertEqual(len(selectors), expected_count)
+-                self.assertEqual(selectors.count(added), 0 if extra26 else 1)
++        direct_methods = [
++            "testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
++            "testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
++            "testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
++            "testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
++            "testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
++            "testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
++        ]
++        direct_selectors = ["HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/" + method
++                            for method in direct_methods]
++        direct_source = (runner.ROOT / "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift").read_text()
++        self.assertRegex(direct_source,
++                         r"final\s+class\s+NativeScriptShortcutConcurrencyTests:\s*XCTestCase")
++        self.assertEqual(re.findall(r"^    func (test\w+)\(\) async throws \{", direct_source, re.MULTILINE),
++                         direct_methods)
++        self.assertTrue(all(selector not in old_runtime for selector in direct_selectors))
++        for scope, extra26, previous_count, expected_count in (
++            ("miniapp_authoring", False, 17, 24),
++            ("miniapp_complete", False, 25, 32),
++            ("miniapp_complete", True, 25, 25),
++        ):
++            with self.subTest(scope=scope, extra26=extra26):
++                selectors, expected = runner.select_original_runtime_tests(scope, run_extra26=extra26)
++                unchanged = old_runtime[:previous_count]
++                self.assertEqual(selectors, unchanged if extra26 else unchanged + [added] + direct_selectors)
++                self.assertEqual(expected, expected_count)
++                self.assertEqual(len(selectors), expected_count)
++                self.assertEqual(selectors.count(added), 0 if extra26 else 1)
++                for selector in direct_selectors:
++                    self.assertEqual(selectors.count(selector), 0 if extra26 else 1)
+         self.assertEqual(runner.TEST_PLANS["miniapp_authoring"][1], 27)
+ 
+ 

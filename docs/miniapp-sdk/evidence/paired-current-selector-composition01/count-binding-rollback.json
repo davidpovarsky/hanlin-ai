@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "kind": "authorWholeBodyReadback",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "sourceReceipt": "78c137e5cb3b808af7e0070b60dd44b554a69184",
+  "baseCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+  "rows": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "gitBlob": "4a1c2764f4830de04c259c111da460415d178551",
+      "bytes": 124567,
+      "sha256": "770302d4c6f7e0214e6d5a94260ff01322e63a9e831534bbe37c73795ae5812a",
+      "fullReadback": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "gitBlob": "bc68c34143f6a6ebd1f30683360e91d146b90111",
+      "bytes": 26615,
+      "sha256": "cb6bfa31b4ec9958702bafe5120f509f82f351b3bbb18d7e6db444ca232fc0c7",
+      "fullReadback": true
+    },
+    {
+      "path": "Scripts/ProductSplit/paired_extra26.py",
+      "gitBlob": "659d74f1c321e881d2dfc40fad2e1053c9be11de",
+      "bytes": 34334,
+      "sha256": "f07ee29eecdfc79ed24c538c872ccff263ba087ec5c06691abc857ea599251ce",
+      "fullReadback": true
+    },
+    {
+      "path": "SOURCE.patch",
+      "gitBlob": "3e85aef16e7293d2dae702e17c4f882fc6f64e97",
+      "bytes": 19840,
+      "sha256": "7c336ebefd1ea3c992b77789c9b70d83fe7eaa67b6fc2f98e4a5458a4b2dbf2d",
+      "fullReadback": true
+    },
+    {
+      "path": "SOURCE-RECEIPT.json",
+      "gitBlob": "78c137e5cb3b808af7e0070b60dd44b554a69184",
+      "bytes": 36691,
+      "sha256": "dce53abbfda1434a42ef3dcc3ab47d7327e50f288de9d2c37c644b0eec362238",
+      "fullReadback": true
+    }
+  ],
+  "counts": {
+    "payloads": 5,
+    "uniquePayloadObjects": 5,
+    "payloadBytes": 242047
+  },
+  "verification": {
+    "allActualGitObjectsCreatedAndFetched": true,
+    "utf8BytesSHA256GitBlobAndWholeBodyEqual": true,
+    "wholeInverses": 3,
+    "inverseGroups": 10,
+    "strictPatchHunks": 4
+  },
+  "portableFixture": {
+    "filesPerArm": 10,
+    "baselineBytes": 526735,
+    "candidateBytes": 527136,
+    "changedFilesBetweenArms": [
+      "Scripts/ProductSplit/run_paired_acceptance.py",
+      "Scripts/ProductSplit/paired_extra26.py"
+    ],
+    "sameFinalTestBlob": "bc68c34143f6a6ebd1f30683360e91d146b90111",
+    "originalEntry": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+    "selectedClass": "PairedSwiftTestingSelectorTests",
+    "selectedMethods": 3,
+    "requires": "Existing qualified Python 3.11+; real original files; PYTHONDONTWRITEBYTECODE=1; owned TMPDIR."
+  },
+  "preservation": {
+    "directParentPacketUnmodified": true,
+    "historicalNative80NotAccepted": true,
+    "currentFrozenSourcesMustMatchOriginal20SwiftBindings": true,
+    "noHostImportASTCompilerTestOrRefAction": true
+  },
+  "outcomes": {
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "native": "NOT_RUN",
+    "rootExecutionAuthority": null
+  },
+  "metadataCorrection": {
+    "priorSourceReceipt": "7b38736e506eae43a52783f0609cd250e5ab74c7",
+    "priorAuthorReadback": "6f53e15f492bbd252156579b13556b6a0e2ceed8",
+    "before": "\"sameFinalTestAndOtherEightFilesForBoth\": true",
+    "after": "\"sameFinalTestAndOtherSevenFilesForBoth\": true",
+    "wholeInverseVerified": true,
+    "meaning": "Ten input files: two change between arms; the final test and seven other files remain identical. Exact fixture rows and all source/patch bodies unchanged."
+  }
+}
