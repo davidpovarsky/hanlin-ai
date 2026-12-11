@@ -31,7 +31,9 @@ let package = Package(
                  revision: "bba848db50462894e7fc0891d018dfecad4ef11e"),
         .package(url: "https://github.com/e-suiss/uim-swift",
                  revision: "c43082ca764fae39e3b4ebae644d93aa23a5070b"),
-        .package(url: "https://github.com/phosphor-icons/swift", exact: "2.1.0")
+        .package(url: "https://github.com/phosphor-icons/swift", exact: "2.1.0"),
+        .package(url: "https://github.com/spacenation/swiftui-sliders",
+                 revision: "0e7b1b664f4ec2de0e2cb530d3601f19dd6dd688")
     ],
     targets: [
         .target(name: "HanlinLocalization", resources: [.process("Resources")]),
@@ -57,7 +59,10 @@ let package = Package(
             .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
         ]),
-        .target(name: "HanlinRichUI", dependencies: ["HanlinPresentationKit", "HanlinLocalization"],
+        .target(name: "HanlinRichUI", dependencies: [
+            "HanlinPresentationKit", "HanlinLocalization",
+            .product(name: "Sliders", package: "swiftui-sliders")
+        ],
                 resources: [.copy("Resources/OpenUI")]),
         .target(name: "HanlinComponentKit", dependencies: [
             "HanlinPresentationKit", "HanlinRichUI",

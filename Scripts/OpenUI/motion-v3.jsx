@@ -31,6 +31,20 @@ export const motionLoopGalleryProps = z.object({
   height: z.number().min(140).max(360).optional(),
 });
 
+// The original two handles share one ordered numeric pair in the existing
+// field owner. Native validation also checks ordering and live bounds.
+export const motionRangeProps = z.object({
+  name: z.string().min(1).max(80),
+  label: z.string().min(1).max(160),
+  lowerLabel: z.string().min(1).max(80),
+  upperLabel: z.string().min(1).max(80),
+  minimum: z.number(),
+  maximum: z.number(),
+  defaultValue: z.array(z.number()).length(2),
+  step: z.number().positive().optional(),
+  value: reactive(z.array(z.number()).length(2).optional()),
+});
+
 // Native-only registration over the original parser and reactive store.
 // LiquidToggleStyle remains the provenance-pinned SwiftUI implementation.
 export const motionV3Definitions = [
@@ -84,6 +98,12 @@ export const motionV3Definitions = [
     name: 'MotionLoopGallery',
     description: 'Original MotionLibrary Looping Carousel for 1..10 real photos. Supply stable unique image IDs, real HTTPS sources or trusted host-owned preview sources, and localized alt text. Drag to browse cyclically and activate a loaded photo to use the existing full-size image inspector. Autoplay is disabled. Paging is local to the original component: it exposes no selected-index binding or implicit host action. The same ordered IDs retain local paging through hydration or caption/source updates; changing ordered membership recreates only the carousel. Original Set/Reset may update the image data through the existing shared owner. Local preview never acquires a model-supplied remote image.',
     props: motionLoopGalleryProps,
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionRange',
+    description: 'Original MIT SpaceNation Sliders two-handle range control. Supply finite minimum < maximum, an ordered two-number defaultValue inside those bounds, localized visible/lower/upper labels, and an optional positive step (original default 0.001). Bind one [lower, upper] value through the existing reactive/form owner; stored zero and collapsed ranges are valid. Original drag and localized adjustable thumb actions share that same binding; crossing pushes the other endpoint as in the original default style. Original Set, Reset and hydration retain the shared value. Invalid order or out-of-bounds live data is not silently written back or clamped in the owner. Uses host RTL geometry, disabled hit testing and streaming guards. This is a local numeric range, with no implicit host effect or editing-completion action.',
+    props: motionRangeProps,
     component: () => null,
   }),
 ];

@@ -1,5 +1,7 @@
 #if canImport(SwiftUI)
 import SwiftUI
+import Foundation
+import Sliders
 import HanlinPresentationKit
 import HanlinLocalization
 
@@ -12,10 +14,12 @@ import HanlinLocalization
     let actions: OpenUINativeActions
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.locale) private var locale
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -119,6 +123,21 @@ import HanlinLocalization
                     }
                     .toggleStyle(LiquidToggleStyle(color: .accentColor))
                     .disabled(!element.isEnabled)
+                } else { unavailable }
+            case "MotionRange":
+                if let range = rangeConfiguration {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: range.label).font(HanlinTypography.body)
+                        originalRangeSlider(range)
+                        HStack {
+                            Text(verbatim: range.lowerLabel + ": " + range.value.lowerBound.formatted(.number.locale(locale)))
+                            Spacer()
+                            Text(verbatim: range.upperLabel + ": " + range.value.upperBound.formatted(.number.locale(locale)))
+                        }
+                        .font(HanlinTypography.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                    }
                 } else { unavailable }
             case "MotionPullCord":
                 if let cord = pullCordConfiguration {
@@ -283,6 +302,110 @@ import HanlinLocalization
             default: unavailable
             }
         }
+    }
+
+    private struct RangeConfiguration {
+        let label: String
+        let lowerLabel: String
+        let upperLabel: String
+        let bounds: ClosedRange<Double>
+        let step: Double
+        let value: ClosedRange<Double>
+    }
+
+    private func rangeValue(_ value: PresentationValue?, in bounds: ClosedRange<Double>) -> ClosedRange<Double>? {
+        guard let pair = value?.array, pair.count == 2,
+              let lower = pair[0].number, let upper = pair[1].number,
+              lower.isFinite, upper.isFinite, lower <= upper,
+              bounds.contains(lower), bounds.contains(upper) else { return nil }
+        return lower...upper
+    }
+
+    private var rangeConfiguration: RangeConfiguration? {
+        guard let name = text("name", maxLength: 80), !name.isEmpty,
+              let label = text("label"), !label.isEmpty,
+              let lowerLabel = text("lowerLabel", maxLength: 80), !lowerLabel.isEmpty,
+              let upperLabel = text("upperLabel", maxLength: 80), !upperLabel.isEmpty,
+              let minimum = p["minimum"]?.number, let maximum = p["maximum"]?.number,
+              minimum.isFinite, maximum.isFinite, minimum < maximum,
+              (maximum - minimum).isFinite,
+              p["step"] == nil || p["step"] == .null || p["step"]?.number != nil else { return nil }
+        let step = p["step"]?.number ?? 0.001 // Original floating-point initializer default.
+        guard step.isFinite, step > 0 else { return nil }
+        let bounds = minimum...maximum
+        guard let fallback = rangeValue(p["defaultValue"], in: bounds),
+              p["currentValue"] == nil || p["currentValue"] == .null
+                  || rangeValue(p["currentValue"], in: bounds) != nil else { return nil }
+        let pending = actions.value(fallback: p["currentValue"])
+        let value: ClosedRange<Double>
+        if pending == nil || pending == .null {
+            value = fallback
+        } else {
+            guard let current = rangeValue(pending, in: bounds) else { return nil }
+            value = current
+        }
+        return RangeConfiguration(label: label, lowerLabel: lowerLabel, upperLabel: upperLabel,
+                                  bounds: bounds, step: step, value: value)
+    }
+
+    private func rangeBinding(_ configuration: RangeConfiguration) -> Binding<ClosedRange<Double>> {
+        Binding(get: {
+            // Both original handles read the same pending field owner. There is
+            // no separate lower/upper store and no delayed snapshot overwrite.
+            rangeValue(actions.value(fallback: p["currentValue"]), in: configuration.bounds)
+                ?? configuration.value
+        }, set: { value in
+            guard element.isEnabled, value.lowerBound.isFinite, value.upperBound.isFinite,
+                  configuration.bounds.contains(value.lowerBound),
+                  configuration.bounds.contains(value.upperBound) else { return }
+            actions.setValue(.array([.number(value.lowerBound), .number(value.upperBound)]))
+        })
+    }
+
+    private func originalRangeSlider(_ configuration: RangeConfiguration) -> some View {
+        Sliders.RangeSlider(range: rangeBinding(configuration), in: configuration.bounds, step: configuration.step)
+            .rangeSliderStyle(Sliders.HorizontalRangeSliderStyle(
+                lowerThumb: rangeThumb(configuration, lower: true),
+                upperThumb: rangeThumb(configuration, lower: false)
+            ))
+            .frame(height: 44) // Original default thumb interaction height.
+            // The original track and gesture operate in local x coordinates.
+            // Only the visual control is mirrored; labels and values retain
+            // the host's normal text direction.
+            .scaleEffect(x: layoutDirection == .rightToLeft ? -1 : 1, y: 1)
+            .allowsHitTesting(element.isEnabled)
+            .disabled(!element.isEnabled)
+    }
+
+    private func rangeThumb(_ configuration: RangeConfiguration, lower: Bool) -> some View {
+        Sliders.DefaultThumb()
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: lower ? configuration.lowerLabel : configuration.upperLabel))
+            .accessibilityValue(Text(verbatim: (lower ? configuration.value.lowerBound : configuration.value.upperBound)
+                .formatted(.number.locale(locale))))
+            .accessibilityAdjustableAction { direction in
+                adjustRangeThumb(lower: lower, direction: direction)
+            }
+    }
+
+    private func adjustRangeThumb(lower: Bool, direction: AccessibilityAdjustmentDirection) {
+        guard element.isEnabled, let configuration = rangeConfiguration else { return }
+        let value = configuration.value
+        let old = lower ? value.lowerBound : value.upperBound
+        let proposed: Double
+        switch direction {
+        case .increment: proposed = min(configuration.bounds.upperBound, old + configuration.step)
+        case .decrement: proposed = max(configuration.bounds.lowerBound, old - configuration.step)
+        @unknown default: return
+        }
+        guard proposed.isFinite else { return }
+        // The original default style uses forceAdjacentValue and distance
+        // 0...infinity. Crossing pushes the other endpoint, rather than swapping
+        // handle identities. The public thumb action uses that same Binding.
+        let next = lower
+            ? proposed...max(proposed, value.upperBound)
+            : min(value.lowerBound, proposed)...proposed
+        rangeBinding(configuration).wrappedValue = next
     }
 
     private struct PullCordConfiguration {
