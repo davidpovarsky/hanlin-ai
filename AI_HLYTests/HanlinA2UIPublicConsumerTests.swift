@@ -1,6 +1,7 @@
 #if HANLIN_A2UI_POC
 import AI_Hanlin
 import A2UICore
+import A2UIJSON
 import A2UISwiftUI
 import AISDKProvider
 import BasicCatalogSwiftUI
@@ -46,7 +47,7 @@ enum A2UICatalogConfigurationFixture {
           "required":["component","label","value"],
           "additionalProperties":false
         }
-        """))
+        """, remoteSchemas: A2UICommonSchema.allSchemas))
         return ComponentImplementation(api: api) { node in
             onBuild(node)
             return A2UITextField(node: node)
