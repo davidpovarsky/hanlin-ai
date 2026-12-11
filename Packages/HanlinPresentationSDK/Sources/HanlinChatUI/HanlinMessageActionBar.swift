@@ -89,6 +89,7 @@ public struct HanlinMessageActionBar: View {
                     .clipShape(Circle())
             }
             .buttonStyle(PlainButtonStyle())
+            .accessibilityLabel(String(localized: "选择文本", bundle: HanlinLocalization.bundle))
             .accessibilityIdentifier("hanlin-action-select")
 
             }
@@ -207,6 +208,7 @@ public struct HanlinMessageActionBar: View {
                     .clipShape(Circle())
             }
             .buttonStyle(PlainButtonStyle())
+            .accessibilityLabel(String(localized: "存为知识", bundle: HanlinLocalization.bundle))
             .accessibilityIdentifier("hanlin-action-knowledge")
 
             }
