@@ -35,6 +35,7 @@ struct HanlinThinkingLevelPickerTests {
     private final class Recorder {
         // Keep the actual native objects alive; an allocator address cannot fake identity.
         var markers: [UIView] = []
+        var observedScenePhase: ScenePhase?
     }
 
     @MainActor
@@ -52,9 +53,59 @@ struct HanlinThinkingLevelPickerTests {
         func makeUIView(context: Context) -> UIView {
             let view = UIView()
             recorder.markers.append(view)
+            recorder.observedScenePhase = context.environment.scenePhase
             return view
         }
-        func updateUIView(_ view: UIView, context: Context) {}
+        func updateUIView(_ view: UIView, context: Context) {
+            recorder.observedScenePhase = context.environment.scenePhase
+        }
+    }
+
+    /// A UIKit-hosted fixture takes its phase from the same real scene as its window.
+    /// Scene-scoped notifications keep the bridge current; no app-wide active override is used.
+    @MainActor
+    private struct SceneBoundRoot<Content: View>: View {
+        let content: Content
+        let scene: UIWindowScene
+        @State private var phase: ScenePhase
+
+        init(content: Content, scene: UIWindowScene) {
+            self.content = content
+            self.scene = scene
+            _phase = State(initialValue: Self.phase(for: scene.activationState))
+        }
+
+        var body: some View {
+            content
+                .environment(\.scenePhase, phase)
+                .onAppear { phase = Self.phase(for: scene.activationState) }
+                .onReceive(NotificationCenter.default.publisher(for: UIScene.didActivateNotification, object: scene)) { _ in
+                    phase = Self.phase(for: scene.activationState)
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIScene.willDeactivateNotification, object: scene)) { _ in
+                    // The real scene is about to stop accepting input.
+                    phase = .inactive
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIScene.willEnterForegroundNotification, object: scene)) { _ in
+                    // Entering the foreground is not yet activation.
+                    phase = .inactive
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIScene.didEnterBackgroundNotification, object: scene)) { _ in
+                    phase = .background
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIScene.didDisconnectNotification, object: scene)) { _ in
+                    phase = .background
+                }
+        }
+
+        private static func phase(for state: UIScene.ActivationState) -> ScenePhase {
+            switch state {
+            case .foregroundActive: return .active
+            case .foregroundInactive: return .inactive
+            case .background, .unattached: return .background
+            @unknown default: return .inactive
+            }
+        }
     }
 
     @MainActor
@@ -315,6 +366,7 @@ struct HanlinThinkingLevelPickerTests {
             "language=\(diagnostics.language.rawValue) selection=\(diagnostics.control.selection) writes=\(diagnostics.control.writes) enabled=\(diagnostics.control.enabled) mounted=\(diagnostics.control.mounted)",
             "hostWindowMatches=\(diagnostics.view.window === diagnostics.window) hostHidden=\(diagnostics.view.isHidden) hostFrame=\(diagnostics.view.frame) windowKey=\(diagnostics.window.isKeyWindow) windowHidden=\(diagnostics.window.isHidden) sceneActivation=\(String(describing: diagnostics.window.windowScene?.activationState.rawValue))",
             "markers=\(diagnostics.recorder.markers.count) firstMarkerWindowMatches=\(diagnostics.recorder.markers.first?.window === diagnostics.window) exactIDCandidateIndexes=\(candidateIndexes) subtreeNodes=\(nodes.count)",
+            "observedSwiftUIScenePhase=\(String(reflecting: diagnostics.recorder.observedScenePhase)) incrementBlockPresent=\(selected?.accessibilityIncrementBlock != nil) decrementBlockPresent=\(selected?.accessibilityDecrementBlock != nil)",
             "firstResolverType=\(String(reflecting: selected.map { type(of: $0) })) isAccessibilityElement=\(String(describing: selected?.isAccessibilityElement)) traits=\(String(describing: selected?.accessibilityTraits.rawValue)) value=\(String(reflecting: selected?.accessibilityValue)) expectedInitialBrief=\(String(reflecting: label("Brief", language: diagnostics.language)))"
         ]
         for (index, marker) in diagnostics.recorder.markers.enumerated() {
@@ -330,11 +382,12 @@ struct HanlinThinkingLevelPickerTests {
     }
 
     private func withHost<Content: View>(_ content: Content,
-        operation: @MainActor (UIHostingController<Content>, UIWindow) async throws -> Void) async throws {
+        operation: @MainActor (UIHostingController<SceneBoundRoot<Content>>, UIWindow) async throws -> Void) async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             .first { $0.activationState == .foregroundActive })
         let previous = scene.windows.first { $0.isKeyWindow }
-        let window = UIWindow(windowScene: scene), host = UIHostingController(rootView: content)
+        let window = UIWindow(windowScene: scene)
+        let host = UIHostingController(rootView: SceneBoundRoot(content: content, scene: scene))
         window.frame = scene.coordinateSpace.bounds
         window.rootViewController = host
         host.loadViewIfNeeded()
