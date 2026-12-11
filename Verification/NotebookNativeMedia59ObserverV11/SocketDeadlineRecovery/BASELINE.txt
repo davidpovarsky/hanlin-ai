@@ -1,0 +1,32 @@
+test_distinct_socket_timeout_is_deadline_and_exact_child_is_closed (test_socket_deadline_classification.SocketDeadlineClassificationTests.test_distinct_socket_timeout_is_deadline_and_exact_child_is_closed) ... ERROR
+test_nontimeout_os_errors_remain_fatal_with_closed_custody (test_socket_deadline_classification.SocketDeadlineClassificationTests.test_nontimeout_os_errors_remain_fatal_with_closed_custody) ... ok
+
+======================================================================
+ERROR: test_distinct_socket_timeout_is_deadline_and_exact_child_is_closed (test_socket_deadline_classification.SocketDeadlineClassificationTests.test_distinct_socket_timeout_is_deadline_and_exact_child_is_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-deadline-recovery-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/warm_snapshot_worker.py", line 256, in request
+    send_frame(self.connection,
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+test_socket_deadline_classification.DistinctSocketTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-deadline-recovery-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_socket_deadline_classification.py", line 20, in test_distinct_socket_timeout_is_deadline_and_exact_child_is_closed
+    worker.request(self.request())
+  File "/mnt/development/projects/hanlin-native59-deadline-recovery-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/warm_snapshot_worker.py", line 320, in request
+    raise failure from error
+warm_snapshot_worker.WorkerError: timed out
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.017s
+
+FAILED (errors=1)

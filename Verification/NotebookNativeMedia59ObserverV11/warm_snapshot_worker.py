@@ -283,7 +283,7 @@ class WarmSnapshotWorker:
         except BaseException as error:
             failed = time.monotonic()
             failure_stage = stage_name
-            timed_out = isinstance(error, TimeoutError)
+            timed_out = isinstance(error, (TimeoutError, socket.timeout))
             stage("cleanup")
             custody_closed = False
             try:

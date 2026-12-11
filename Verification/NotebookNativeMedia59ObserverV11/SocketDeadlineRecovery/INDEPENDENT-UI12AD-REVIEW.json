@@ -1,0 +1,46 @@
+{
+  "schema": "IndependentSocketDeadlineReview.v1",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "state": "SOURCE_CLEAR_PRODUCTION",
+  "sourceBase": "5dd207cf2b838f2d2a1f9215f827f9fdf61884b9",
+  "sourcePath": "/mnt/development/projects/hanlin-native59-deadline-recovery-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/warm_snapshot_worker.py",
+  "parentWarmSHA256": "9ff0058e053bb9c2da2555033857a09faa7fe5e07614d64a30ac4ee9bf9eff99",
+  "reviewedWarmSHA256": "9b7af2a6133151f5ab77802bdf272c06b87648546d79e5eb26464e7063ff44e2",
+  "exactProductionDelta": "isinstance(error, TimeoutError) -> isinstance(error, (TimeoutError, socket.timeout))",
+  "findings": [
+    "The tuple classifies legacy socket.timeout as the already-defined request deadline while preserving built-in TimeoutError handling.",
+    "The exact owned child is closed and reaped before WorkerDeadline is emitted; a failed custody closure remains WorkerError.",
+    "No timeout constant, remaining(deadline) site/order, request start, send/receive logic, freshness check, parent retry count, collector, process authority, or native assertion changed.",
+    "PermissionError, BrokenPipeError and other OSError remain fatal WorkerError; no broad OSError catch was introduced."
+  ],
+  "actualQualification": {
+    "receiptSHA256": "1b902c8cac15002836e1537f9ff77f08b8fb6c964d99f213c8fd12910b23f809",
+    "rawLogSHA256": "4da3d32e4c861e5429b41f780c130fda4394924e1beca5f609cf99d9f74b6532",
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "reportedSeconds": 7.106,
+    "scope": "two exact new methods + original four warm methods + original delayed-drain method",
+    "explicitInvocationAvoidedImportedClassRediscovery": true,
+    "testSHA256AtExecution": "4b1c0aff0651445760eef50487e6b74d37cd87b4378aba5e240ec0ccbba831e9"
+  },
+  "baseline": {
+    "receiptSHA256": "b30ec436f83880e98d0450f027afd81f17958c87c97ea95d2d14f687b9af624b",
+    "rawSHA256": "0637892433fcb433180736472fb58518292070cf1f20bf4b0d3590d2f6a81b98",
+    "distinctTimeoutRegressedToWorkerError": true
+  },
+  "discoveryNote": {
+    "atReviewTestSHA256": "4b1c0aff0651445760eef50487e6b74d37cd87b4378aba5e240ec0ccbba831e9",
+    "finding": "An imported WarmSnapshotTests TestCase is visible to unittest.loadTestsFromModule and would repeat its four methods during generic discovery.",
+    "rootAcknowledgedCorrection": "Import the original test module and reference its WarmSnapshotTests four fixture helpers, preserving all new test method bodies.",
+    "correctionStatus": "Planned by sole writer; not claimed as applied by this receipt",
+    "rerunRequiredForImportOnlySeam": false
+  },
+  "testsRunByReviewer": 0,
+  "macActionsForThisReview": 0,
+  "native09Acceptance": false,
+  "whole09CauseResolved": false,
+  "native10Authorized": false,
+  "at": "2026-12-11T21:35:17.997496+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-11T21:31:52.466780+00:00",
+  "base": "5dd207cf2b838f2d2a1f9215f827f9fdf61884b9",
+  "command": [
+    "runuser",
+    "-u",
+    "sentinelx",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_socket_deadline_classification.SocketDeadlineClassificationTests.test_distinct_socket_timeout_is_deadline_and_exact_child_is_closed",
+    "test_socket_deadline_classification.SocketDeadlineClassificationTests.test_nontimeout_os_errors_remain_fatal_with_closed_custody"
+  ],
+  "cwd": "/mnt/development/projects/hanlin-native59-deadline-recovery-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+  "exitCode": 1,
+  "logSHA256": "0637892433fcb433180736472fb58518292070cf1f20bf4b0d3590d2f6a81b98",
+  "testSourceSHA256": "1351b39917637b0ed1fce0dd23cf54c773fb748d46e1cfc274bd5055bb9048be",
+  "purpose": "Actual portable regression of distinct Python3.9 socket.timeout inheritance. This uses a type-compatible fault at original send seam, not a macOS native or performance result."
+}

@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-11T21:32:30.517945+00:00",
+  "sourceBase": "5dd207cf2b838f2d2a1f9215f827f9fdf61884b9",
+  "command": [
+    "runuser",
+    "-u",
+    "sentinelx",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_socket_deadline_classification.SocketDeadlineClassificationTests.test_distinct_socket_timeout_is_deadline_and_exact_child_is_closed",
+    "test_socket_deadline_classification.SocketDeadlineClassificationTests.test_nontimeout_os_errors_remain_fatal_with_closed_custody",
+    "test_warm_snapshot_worker.WarmSnapshotTests",
+    "test_request_deadline_drain"
+  ],
+  "cwd": "/mnt/development/projects/hanlin-native59-deadline-recovery-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+  "exitCode": 0,
+  "seconds": 7.34097836795263,
+  "logSHA256": "4da3d32e4c861e5429b41f780c130fda4394924e1beca5f609cf99d9f74b6532",
+  "workerSHA256": "9b7af2a6133151f5ab77802bdf272c06b87648546d79e5eb26464e7063ff44e2",
+  "testSHA256": "4b1c0aff0651445760eef50487e6b74d37cd87b4378aba5e240ec0ccbba831e9",
+  "baselineTestBodiesUnchanged": true,
+  "notes": "New type-classification regression plus directly affected real worker/timeout/drain cases only. Original3s deadline, exact-child reap, retry limits and failure classification boundaries remain. No macOS native59/performance acceptance."
+}
