@@ -213,3 +213,20 @@ Actual04/03 and all earlier failures and closure receipts remain unchanged.
 The reviewed original05 entered once and completed eleven full owned samples during simulator boot. It stopped before native test execution because the original three-second warm request19 expired and the original eight-second freshness window had no complete retry budget. Actual result b551867d remains RESOURCE_ABORT / NOT_RUN with zero test cases. No native59 acceptance or automatic retry is claimed. The new diagnostics identify actual earlier command/group transitions; they do not prove that any last captured API caused the final timeout.
 
 Evidence/B318-Mac1-05/RESULT-SUMMARY.json binds the preserved raw archive and verified fresh restore. Independent closure08f8 at15:40:33 proves126 recorded PIDs/112 private groups absent twice, all five normal locks free,761 sources/267 signed app members/20pins/original294e unchanged, and the exact owned simulator Shutdown. All3.5GiB physical/3GiB NEW were returned. Historical source binding and staging receipts are unchanged.
+
+
+### Mac1 original59 attempt06: optional diagnostic transport correction
+
+The original b318 source, BFT65728 and unrelocated294e descriptor remain exact.
+Operational source 1c9586d0eba475c5dd7a72bb6b5957519dfdd16f preserves the complete
+collector and all original resource/ownership/test requirements. Only optional
+diagnostic wire work is bounded across the request and a complete authenticated
+frame takes priority over optional stderr. Recorded focused IPC evidence is
+two distinct methods in three invocations; it is not Darwin or native acceptance.
+
+B318_MAC1_ATTEMPT06.json and Evidence/B318-Mac1-06 bind runner73c719,
+helper38c521 and warm09ef. All145 numeric constants and original36 methods/59
+arguments are unchanged. Tiny source staging completed16:09:55UTC; native06
+has not been dispatched by this publication. Genuine S07/Gauge resource handoff
+and the unchanged original admission remain necessary. All actual05 failure
+and physical-return receipts remain immutable.
