@@ -3,9 +3,15 @@ import Foundation
 extension HanlinAppleCapabilityCatalog {
     static var musicOperations: [HanlinAppleCapabilityDescriptor] {
         let kind: [String: Any] = ["type": "string", "enum": HanlinMusicKind.allCases.map(\.rawValue)]
-        let reference = object(["source": ["type": "string", "enum": ["catalog", "library"]],
-                                "kind": kind, "identifier": ["type": "string", "minLength": 1]],
-                               required: ["source", "kind", "identifier"])
+        func referenceSchema(_ kinds: [HanlinMusicKind]) -> [String: Any] {
+            object(["source": ["type": "string", "enum": ["catalog", "library"]],
+                    "kind": ["type": "string", "enum": kinds.map(\.rawValue)],
+                    "identifier": ["type": "string", "minLength": 1]],
+                   required: ["source", "kind", "identifier"])
+        }
+        let reference = referenceSchema(HanlinMusicKind.allCases)
+        let playlistReference = referenceSchema([.song])
+        let playableReference = referenceSchema(HanlinMusicKind.allCases.filter { $0 != .artist })
         let item = object([
             "reference": reference, "title": string, "subtitle": string, "albumTitle": string,
             "durationSeconds": number, "url": ["type": "string", "format": "uri"],
@@ -82,13 +88,21 @@ extension HanlinAppleCapabilityCatalog {
             case .catalogSearch, .librarySearch: required += ["term"]
             case .libraryItems: required += ["kind"]
             case .catalogItem, .libraryItem: required += ["kind", "identifier"]
-            case .createPlaylist: required += ["name"]
-            case .editPlaylist: required += ["identifier"]
-            case .addToLibrary: required += ["item"]
-            case .addToPlaylist: required += ["identifier", "item"]
+            case .createPlaylist:
+                required += ["name"]
+                fields["items"] = ["type": "array", "items": playlistReference]
+            case .editPlaylist:
+                required += ["identifier"]
+                fields["items"] = ["type": "array", "items": playlistReference]
+            case .addToLibrary:
+                required += ["item"]
+                fields["item"] = playableReference
+            case .addToPlaylist:
+                required += ["identifier", "item"]
+                fields["item"] = playlistReference
             case .setQueue, .insertQueue:
                 required += ["items"]
-                fields["items"] = ["type": "array", "minItems": 1, "items": reference]
+                fields["items"] = ["type": "array", "minItems": 1, "items": playableReference]
             case .seek: required += ["seconds"]
             case .setRepeat: required += ["repeatMode"]
             case .setShuffle: required += ["shuffleMode"]
