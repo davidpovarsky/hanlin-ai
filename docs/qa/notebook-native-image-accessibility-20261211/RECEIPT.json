@@ -1,0 +1,29 @@
+{
+  "atUTC": "2026-12-11T03:00:36.974999+00:00",
+  "parentSHA": "07d916b81226a0d102ddaf840d8485167d3a4535",
+  "frozenNativeCandidateUnchanged": "6b32cc043d3742effa757b25cbf348e525796258",
+  "sourcePath": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift",
+  "sourceSHA256": "bf6519872a4411ccc2c9125f193bbb5b9579066bcb8fd2ef8e6c26c6d74f2e09",
+  "originalSourceBlob": "fc31bc0e901d61450873e7a484e81e078a9a309a",
+  "originalTestBlobUnchanged": "097cac54d8b4aa8053d76c4c9a7dcb155743966a",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "review": "ACCEPTED_SOURCE_ONLY",
+  "change": "Image and ImageBlock keep their existing inner accessibility identity rather than receiving the outer generic node identifier. Other node identifiers unchanged. Original trusted-photo branch alone supplies photo identifier and image traits; fallback alt text remains untagged.",
+  "unchanged": [
+    "media policy",
+    "URL acquisition",
+    "original trusted bundled-image map",
+    "gallery lifecycle and generation",
+    "original tests and assertions",
+    "20dependency pins",
+    "frozenMacsourceandProducts",
+    "Notebookproductpin"
+  ],
+  "observedBaseline": "Original4c native59 has an actual failed bundledNativeImageUsesOnlyExplicitTrustedValue positive assertion. Unchanged6b node source places generic outer identifier over inner photo identifier. This candidate awaits nativeconfirmation.",
+  "limitations": [
+    "Live Image/ImageBlock also cease exposing the generic outer group identifier; original labels/traits remain.",
+    "No direct consumers of that image group identifier found in tracked Swift/Python/docs review.",
+    "No gallery layout/runtime fix claimed.",
+    "No compiler/native acceptance claimed; original6b59 remains NOT_RUN at this source-only delivery."
+  ]
+}
