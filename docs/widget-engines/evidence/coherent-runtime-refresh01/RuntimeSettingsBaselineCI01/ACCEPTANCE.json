@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "run": 48732101416,
+  "headSHA": "a455e480e53446e5b042d3ffb3f5261801e70e14",
+  "apiConclusion": "failure",
+  "actualNative": {
+    "status": "MEANINGFUL_NEGATIVE_BASELINE_ONE_METHOD_FIVE_EXPECTATION_ISSUES",
+    "sourceCommit": "a455e480e53446e5b042d3ffb3f5261801e70e14",
+    "onlySourceOverride": "Runtime23f1 -> old9310; same457f parent graph and8d98fixture",
+    "issues": [
+      "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:130:13: Expectation failed: HanlinOriginalScriptWidgetSession.globalAPIs.contains(\"$settings\")",
+      "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:131:13: Expectation failed: HanlinOriginalScriptWidgetSession.globalAPIs.contains(\"$bluetooth\")",
+      "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:132:13: Expectation failed: context.evaluateScript(\"typeof $bluetooth !== 'undefined'\")?.toBool() == true",
+      "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:133:13: Expectation failed: context.evaluateScript(\"\"\"",
+      "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:153:17: Expectation failed: settings.isObject"
+    ],
+    "buildSeconds": 348.26,
+    "suiteSeconds": 0.375,
+    "oneMethodReachedAfterSuccessfulCompilation": true,
+    "candidateComparison": {
+      "sourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+      "run": 48730436179,
+      "sameMethodPassed": true,
+      "acceptance": "2ea743396b5f5fdcc0cf1a9f8ff478d48038f776"
+    },
+    "productAcceptance": false
+  },
+  "actualNode": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "existingRepeatedPrerequisite": true
+  },
+  "toolchain": "Xcode 27.2\nBuild version 27B52\nApple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "publications": [
+    {
+      "path": "ARTIFACTS.json",
+      "gitBlob": "f564c693d50ee6415d00f91c3c0a81a4f5fca6a9",
+      "bytes": 789,
+      "sha256": "c6a76cec2d37c6b272e48677a5d95fe6d0757c6931ccd43875cea871fec6f92c",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "EVIDENCE.zip",
+      "gitBlob": "132df2eb33c62b3d07afece7be5dbaea94d7cac6",
+      "bytes": 9890,
+      "sha256": "dd42a360a5a76b3c74132f822efad7c4657d774669c1b4ac1a61bf55b961066a",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "JOBS.json",
+      "gitBlob": "ef9acf6bfc4b125014d938d95df1edbe273aca34",
+      "bytes": 5029,
+      "sha256": "78a8f2b83fa9f69ae202ef289e4998504f9da0d1c7153609167b2ba3df10f3f9",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "OBSERVATION.json",
+      "gitBlob": "2794df160d6f7d3b3382e78b26306f6295c3888e",
+      "bytes": 4233,
+      "sha256": "7430f366a836a88d34103454a0d868cf73c6fe16c7865faf0cd890ef35fe1e1c",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "PACKAGE-JOB.log",
+      "gitBlob": "52cd61b5561dcefd83619e6678bf008d7be14adf",
+      "bytes": 109492,
+      "sha256": "02a47cd50c056b30e57c053d5b7f98837fa42706f26875db056380d19c71f66e",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "RUN.json",
+      "gitBlob": "1a27d87a2c17b8bf5c682e63bc754396373b7744",
+      "bytes": 12748,
+      "sha256": "dca59fc4d3bb9b08453730d830e02fefdbafdda8d16de4f2d301627987c659bb",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "artifact/javascript-tests.log",
+      "gitBlob": "ffbe424429e87c8593348fd883c9a46d66eb3849",
+      "bytes": 921,
+      "sha256": "e14759f2c6a4af90d411fd170cf518d2b71271ba16e4fe2d974c122cd0e5f7f1",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "artifact/package-tests.log",
+      "gitBlob": "e49ff9bd1fa56b6ae3d61af64658053084a4cd71",
+      "bytes": 54557,
+      "sha256": "d14ca575b0400ad7b405f1626be32442a2f9c4849beced0e95fd5adc99e22b40",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "artifact/toolchain.log",
+      "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+      "fullReadbackExact": true
+    }
+  ],
+  "boundary": "No iOS application/system/physical-device/release claim"
+}
