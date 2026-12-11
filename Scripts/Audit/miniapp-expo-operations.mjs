@@ -6,13 +6,31 @@ function caseOperations(text) {
 
 export function auditExpoOperationRoutes({adapter, externalSession, shortcutSession, platform, nativeNames, facadeOperations}) {
   const marker = adapter.text.indexOf('// MARK: - HanlinExpoHostServicesProvider');
-  const start = externalSession.text.indexOf('    func perform(');
-  const end = externalSession.text.indexOf('\n    func done(', start);
-  if (marker < 0 || start < 0 || end <= start) throw new Error('Expo operation dispatch boundaries changed; audit the actual handlers.');
+  const externalClass = externalSession.text.match(
+    /^final\s+class\s+HanlinExternalMiniAppSession\s*\{([\s\S]*?)^\}/m)?.[1] ?? '';
+  const load = externalClass.match(
+    /^    func\s+load\(\)\s+async\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
+  const callbacks = externalClass.match(
+    /^    func\s+makeLoadCallbacks\(for\s+generation:\s*UUID\)\s*->\s*\(\s*operation:\s*HanlinMiniAppExternalOperation,\s*complete:\s*@MainActor\s+@Sendable\s*\(HanlinValue\)\s*async\s*throws\s*->\s*Void\s*\)\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
+  const currentLoad = externalClass.match(
+    /^    private\s+func\s+requireCurrentLoad\(_\s+origin:\s*LoadOrigin\?\)\s*throws\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
+  const dispatch = externalClass.match(
+    /^    private\s+func\s+perform\(_\s+operation:\s*String,\s*payload:\s*String,\s*origin:\s*LoadOrigin\?\)\s*async\s*throws\s*->\s*String\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
+  if (marker < 0 || !load || !callbacks || !currentLoad || !dispatch) throw new Error('Expo operation dispatch boundaries changed; audit the actual handlers.');
   const direct = caseOperations(adapter.text.slice(0, marker));
-  const delegated = caseOperations(externalSession.text.slice(start, end)).filter(name => name.startsWith('miniapps.'));
+  const delegated = caseOperations(dispatch).filter(name => name.startsWith('miniapps.'));
   const delegates = /if\s+operation\.hasPrefix\("miniapps\."\),\s*let\s+externalMiniAppOperation\s*\{\s*return\s+try\s+await\s+externalMiniAppOperation\(operation,\s*payloadJSON\)/.test(adapter.text);
-  const callbackInstalled = /platform\.externalMiniAppOperation\s*=\s*\{\s*\[weak self\]\s+operation,\s*payload\s+in\s*guard\s+let\s+self\s+else\s*\{\s*throw\s+CancellationError\(\)\s*\}\s*return\s+try\s+await\s+self\.perform\(operation,\s*payload:\s*payload\)/.test(externalSession.text);
+  // Follow the actual load's returned callback tuple into the private handler.
+  // A closure or matching guard in an unused helper cannot qualify this route.
+  const callbackInstalled = /private\s+typealias\s+LoadOrigin\s*=\s*\(generation:\s*UUID,\s*requestID:\s*UUID\)/.test(externalClass)
+    && /^\s*let\s+origin:\s*LoadOrigin\s*=\s*\(generation,\s*requestID\)\s*return\s*\(\s*operation:\s*\{\s*\[weak self\]\s+operation,\s*payload\s+in\s*guard\s+let\s+self\s+else\s*\{\s*throw\s+CancellationError\(\)\s*\}\s*return\s+try\s+await\s+self\.perform\(operation,\s*payload:\s*payload,\s*origin:\s*origin\)\s*\},\s*complete:\s*\{\s*\[weak self\]\s+value\s+in\s*guard\s+let\s+self\s+else\s*\{\s*throw\s+CancellationError\(\)\s*\}\s*try\s+await\s+self\.complete\(value,\s*origin:\s*origin\)\s*\}\s*\)\s*$/.test(callbacks)
+    && /^\s*guard\s+let\s+generation\s*=\s*beginLoad\(\)\s+else\s*\{\s*return\s*\}/.test(load)
+    && /let\s+platform\s*=\s*HanlinScriptingPlatform\.shared\.makeMiniAppSession\(\)/.test(load)
+    && /platform\.externalMiniAppCanLaunch\s*=\s*\{\s*\[weak self\]\s+in\s*guard\s+let\s+self\s+else\s*\{\s*return\s+false\s*\}\s*return\s+self\.loadGeneration\s*==\s*generation\s*&&\s*self\.result\s*==\s*nil\s*&&\s*self\.request\?\.id\s*==\s*self\.requestID\s*\}/.test(load)
+    && /let\s+callbacks\s*=\s*makeLoadCallbacks\(for:\s*generation\)\s*platform\.externalMiniAppOperation\s*=\s*callbacks\.operation/.test(load)
+    && /provider\.launch\(item,\s*includesDismissControl:\s*false,\s*sharedInput:\s*input,\s*completeSharedRequest:\s*callbacks\.complete\)/.test(load)
+    && /^\s*guard\s+let\s+origin\s+else\s*\{\s*return\s*\}\s*guard\s+loadGeneration\s*==\s*origin\.generation,\s*requestID\s*==\s*origin\.requestID,\s*request\?\.id\s*==\s*origin\.requestID\s+else\s*\{\s*throw\s+CancellationError\(\)\s*\}\s*try\s+Task\.checkCancellation\(\)\s*$/.test(currentLoad)
+    && /^\s*try\s+requireCurrentLoad\(origin\)\s*guard\s+let\s+request\s+else\s*\{\s*throw\s+failure\("The shared request is not ready\."\)\s*\}\s*switch\s+operation\s*\{/.test(dispatch);
   // Keep every appended constructor capability explicit: the assistant factory
   // belongs to this platform, and the prepared publisher retains its owning
   // platform/session/installed generation. Arbitrary initializer tails do not

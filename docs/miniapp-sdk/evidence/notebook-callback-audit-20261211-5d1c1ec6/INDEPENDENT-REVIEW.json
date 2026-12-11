@@ -1,0 +1,44 @@
+{
+  "schema": "NotebookOriginal473ExpoCallbackAuditIndependentReview.v1",
+  "reviewer": "agent-b9056924491c4923bd4bce8bb5423d1d",
+  "conversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+  "decision": "ACCEPTED_SOURCE_ONLY_FOR_ORIGINAL_PREPARATION",
+  "base": "473cefe69f2561db3cbec8585e8bb23cda7dc61d",
+  "diffSHA256": "07c93dafb1ecdb7c386364e48aa88de7b7237cd281bb1ab8f946ca182486d7fb",
+  "auditorSHA256": "bcdc813685089be7dbb0a64641134f6a148a26a67405ecbda4a5570449720370",
+  "testsSHA256": "33f2680eb86fb5cff6bbd2629b2660b734b89a8f1cc17c673833cbadef04b8af",
+  "actualSwiftSHA256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1",
+  "preparationScriptSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+  "independentMechanicalFindings": {
+    "entireOriginalFiveTestFileIsExactPrefix": true,
+    "constructorShortcutsLiveActivityFacadeAndResultSuffixByteIdentical": true,
+    "actualExternalSwiftByteIdenticalTo473": true,
+    "originalPrepareScriptByteIdenticalTo473": true
+  },
+  "sourceFindings": [
+    "The exact real class and load/callback/current-load/private-dispatch declarations are required; missing or renamed declarations fail.",
+    "The callback tuple captures the original generation and requestID and forwards the same origin to both original weak operation and completion callbacks.",
+    "The actual load must use the original per-session factory, launch predicate, same callback tuple installation, and same completion callback passed to launch.",
+    "The actual private dispatch begins with original current-load/request/cancellation guards; explicit delegated operation names come only from that dispatch body.",
+    "Original platform constructor arguments, assistant and prepared-publisher ownership, Live Activity, Shortcuts claim/lease/progress/cancellation checks, and complete facade coverage remain unchanged.",
+    "New negative controls cover seventeen lifecycle/disconnection mutations plus renamed/dead helper cases; legitimate whitespace is accepted."
+  ],
+  "observedOwnerExecution": {
+    "baselineResultSHA256": "e5e047eef17ca4479fa7600bd408999c645ecaa0c621ebbccb70054e57fd9a7e",
+    "candidateResultSHA256": "b14243fe966b8f16b51b0e90948a3ed63d37a55fc567ba5974025b5421dd6fc6",
+    "candidateLogSHA256": "20cad2c10c7abf3bb1e80c26b7021f90ce69e20a56d9fc586e0a72d365deef3d",
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "reviewerReranTests": false
+  },
+  "boundaries": [
+    "This is bounded static source-audit compatibility, not full Swift semantic or native runtime acceptance.",
+    "No Swift product, runtime preparation, source proof, publisher, or native catalog mechanism changed.",
+    "Original complete preparation and current-source runtime proof remain required; no producer04 or publication was executed by the reviewer."
+  ],
+  "reviewerMacActions": 0,
+  "reviewerSourceEdits": 0,
+  "reviewedAtUTC": "2026-12-11T17:22:09.127471+00:00"
+}

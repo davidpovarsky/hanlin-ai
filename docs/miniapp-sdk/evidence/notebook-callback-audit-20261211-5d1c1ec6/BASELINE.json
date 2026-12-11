@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-11T17:13:00.532886+00:00",
+  "source": "473cefe69f2561db3cbec8585e8bb23cda7dc61d",
+  "command": [
+    "runuser",
+    "-u",
+    "sentinelx",
+    "--",
+    "node",
+    "--test",
+    "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+  ],
+  "exitCode": 1,
+  "seconds": 0.3161042029969394,
+  "logSha256": "28d9d5a474a84191cb155bd791f6b9faa71bb85a2a23e4ce46798a24295087fb",
+  "nativeAcceptance": false
+}
