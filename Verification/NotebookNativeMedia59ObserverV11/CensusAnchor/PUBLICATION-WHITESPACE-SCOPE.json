@@ -1,0 +1,8 @@
+{
+  "immutableEvidenceExclusions": [
+    "*.diff",
+    "CensusAnchor/DIAGNOSTIC-ONLY-BASE.py"
+  ],
+  "reason": "The raw unified diff retains required context spaces and the exact whole historical593b helper retains its existing EOF blank line. Both are evidence, preserved byte-for-byte. No production/test/log source was exempted.",
+  "check": "git diff --cached --check -- . :(exclude)**/*.diff :(exclude)Verification/NotebookNativeMedia59ObserverV11/CensusAnchor/DIAGNOSTIC-ONLY-BASE.py"
+}
