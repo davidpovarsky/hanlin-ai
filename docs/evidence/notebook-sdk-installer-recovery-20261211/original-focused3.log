@@ -1,0 +1,18 @@
+test_sparse_bootstrap_keeps_nativescript_manifest_without_payload (test_install.SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload) ... ok
+test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes (unittest.loader._FailedTest.test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes) ... ERROR
+test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted (unittest.loader._FailedTest.test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted) ... ERROR
+
+======================================================================
+ERROR: test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes (unittest.loader._FailedTest.test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes)
+----------------------------------------------------------------------
+AttributeError: type object 'NativeArtifactsTests' has no attribute 'test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes'
+
+======================================================================
+ERROR: test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted (unittest.loader._FailedTest.test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted)
+----------------------------------------------------------------------
+AttributeError: type object 'NativeArtifactsTests' has no attribute 'test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.220s
+
+FAILED (errors=2)

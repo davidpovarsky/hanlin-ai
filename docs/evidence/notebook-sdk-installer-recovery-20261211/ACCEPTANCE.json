@@ -1,0 +1,50 @@
+{
+  "finalProductMergeOrTestFlight": false,
+  "focusedQualification": {
+    "actualLibffi2ReceiptSHA256": "1b40e8987bbc182da79b083b9455537275af6d745fdf267a56a2d62a277ee1a3",
+    "bootstrapAndLoaderReceiptSHA256": "4bb002c4301d823c4e49589e70454b57a7ec6211aa60fc14ef301cec3590c008",
+    "distinctOriginalMethodsPassed": 3,
+    "earlierInvocation": "One real original bootstrap pass and two loader errors caused by wrong class qualification; preserved in original-focused3.log. Only the two unentered methods were then run using their actual original NativeLibffiInstallTests owner.",
+    "failedProductAssertions": 0,
+    "nativeAppleAcceptance": false,
+    "skipped": 0
+  },
+  "fullMacConsumerInstallAndCheck": "PENDING; not inferred from these three tooling tests or earlier RuntimeHost acceptance",
+  "independentReviews": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-application473-5d1c1ec6/independent-installer-recovery-ui12ad-01/REVIEW.json",
+      "sha256": "02570dba2eb5df5391fafb26f728b32dd378c6ef4dd868a3026f3cdeef2f7dbd"
+    }
+  ],
+  "originalCommits": [
+    "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+    "6315f47e8c49c544e35c591d1b8a98a9257cd377"
+  ],
+  "publishedCatalogSHA256": "15ff8c858f54139eae467910cb2b55380048716cdc87849f34f79d2ae1a66f14",
+  "qualifiedSource": "9a50fd6ccb2f676e07d56e51a50d6d7b18a241e7",
+  "schemaVersion": 1,
+  "scope": "Restore two original SDK installer fixes absent from the current published runtime source; no runtime or storage replacement.",
+  "sourceAcceptance": {
+    "acceptedSource": "62c072b605fa9a5c6ebf41f5a9a6a72818633dc9",
+    "acceptedSourceVerificationSHA256": "737dccbf89cdc5e67dc9329325c961d5977168123738a6169b71b156a6d987ff",
+    "allInputGitModesTypesObjectIDsAndPathsByteIdentical": true,
+    "existingNativeHelperFunctionsChanged": [
+      "install"
+    ],
+    "focusedOriginalTestsPassed": 3,
+    "fullConsumerInstallationAccepted": false,
+    "gitInventorySHA256": "41196e505072ce853820b9b685a2ef5c64107c9e7cb4b95e87e9247e46ee7596",
+    "miniAppSDKInputs": 445,
+    "nativePayloadHostSHA256": "6308204a9f217959de5dadc238351f4003fe857afcb6d14acb7c3c32e4303205",
+    "newGuard": "verify_pristine_tracked_libffi",
+    "newSource": "9a50fd6ccb2f676e07d56e51a50d6d7b18a241e7",
+    "preparationInputs": 16,
+    "reason": "No verification implementation or16/445 inputs changed; preserve genuine737 acceptance without replaying same complete validation. Full Mac consumer install/check remains required and will invoke its original checks.",
+    "separateFullSourceVerification10Executed": false,
+    "state": "VALID_SOURCE_ACCEPTANCE_REUSED_BY_EXACT_INPUT_AND_IMPLEMENTATION_IDENTITY",
+    "unchangedVerifierFunctionCount": 31,
+    "uniqueInputPaths": 454
+  },
+  "sourceBase": "7462dd8d7452f34ad07dc7b7bb7abf73236414f0",
+  "sourceCarrySHA256": "1e39f9f1f680face2e6d56d2923a40a0d0dfbcf5071271e1685eba4ce93affbf"
+}
