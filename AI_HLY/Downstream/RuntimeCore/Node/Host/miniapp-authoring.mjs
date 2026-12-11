@@ -325,7 +325,7 @@ async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, usePr
         : undefined;
     });
   const rootNames = [...new Set([...parsed.fileNames, input.entryFile, ...input.assistantTools.map(tool => tool.sourceFile),
-    ...(base.fileNames ?? []).filter(file => file.endsWith('.d.ts'))])];
+    ...(base.fileNames ?? []).filter(file => ts.isDeclarationFileName(file))])];
   const program = ts.createProgram({rootNames, options, host: compilerHost, projectReferences: parsed.projectReferences});
   const diagnostics = [...base.errors, ...(sourceConfig.error ? [sourceConfig.error] : []),
     ...parsed.errors, ...(collectDiagnostics ? ts.getPreEmitDiagnostics(program) : [])];
