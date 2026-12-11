@@ -835,6 +835,25 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
   if (planning.diagnostics.some(item => item.category === ts.DiagnosticCategory.Error))
     return planning.diagnostics.map(item => normalizedDiagnostic(ts, item, input.sourceRoot));
 
+  const outputOwners = new Map();
+  for (const [file, output] of moduleOutputs) {
+    const destination = path.resolve(output);
+    const original = path.resolve(file);
+    const owner = outputOwners.get(destination);
+    if (owner && owner !== original) {
+      const sources = [...sourceOutputs]
+        .filter(([, target]) => path.resolve(target) === destination)
+        .map(([name]) => slash(path.relative(input.sourceRoot, name))).sort();
+      const identities = sources.length ? sources
+        : [owner, original].map(name => slash(path.relative(modules, name)));
+      return [finding('MINIAPP_EMITTED_OUTPUT_COLLISION',
+        'Modules ' + identities.map(name => JSON.stringify(name)).join(' and ')
+          + ' emit to the same runtime path: ' + slash(path.relative(app, destination)) + '.',
+        sources[0], 'Use distinct module names so each authored module has its own emitted runtime path.')];
+    }
+    outputOwners.set(destination, original);
+  }
+
   const pending = [];
   const emittedSources = [];
   const emitted = program.emit(undefined, (file, text) => {
