@@ -1,0 +1,19 @@
+diff --git a/Scripts/CI/affected-validation-map.json b/Scripts/CI/affected-validation-map.json
+--- a/Scripts/CI/affected-validation-map.json
++++ b/Scripts/CI/affected-validation-map.json
+@@ -3238,6 +3238,7 @@
+       "description": "Original Expo and ScriptWidget native renderers, ActivityKit actions, shared widget fixture and typed authoring contract",
+       "patterns": [
+         "AI_HLYTests/HanlinNativeWidgetRendererTests.swift",
++        "AI_HLYTests/HanlinNativePresentationTests.swift",
+         "AI_HLYTests/HanlinOriginalExpoWidgetTests.swift",
+         "AI_HLYTests/HanlinOriginalScriptWidgetLiveActivityTests.swift",
+         "Fixtures/Widgets/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+@@ -3250,6 +3251,7 @@
+       ],
+       "unit_suites": [
+         "AI_HLYTests/HanlinNativeWidgetRendererTests",
++        "AI_HLYTests/HanlinNativePresentationTests",
+         "AI_HLYTests/HanlinOriginalExpoWidgetTests",
+         "AI_HLYTests/HanlinOriginalScriptWidgetLiveActivityTests"
+       ],

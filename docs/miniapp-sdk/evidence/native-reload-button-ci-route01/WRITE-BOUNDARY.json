@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "kind": "existing_resolver_write_boundary_source_addendum",
+  "sourceReceipt": "d18e60e934364ddddf63323deb7cfb195dcbf896",
+  "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "reviewedProducts": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "gitBlob": "3406983a80355d60211b79cf6085ef3449e9e333",
+      "bytes": 21806,
+      "sha256": "946681bb9c8c7a1e9eea3949310a0b874bd17804185464488b8247647d7917c5"
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "bytes": 21606,
+      "sha256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6"
+    }
+  ],
+  "resolver": {
+    "script": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+    "refresh": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+    "manifest": "b2f713eff066d75d4ac906d4025d6451190b4265",
+    "manifestRows": 259,
+    "productMatches": [],
+    "conclusion": "Neither product is an original refresh manifest destination. Other synthesized resolver destinations are lock/package/declaration/version/catalog data, ScriptWidget native sources and original Expo widget source targets; no rule declares either reload product as an output.",
+    "changedDependencyExamples": [
+      {
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/ViewRenderer.swift",
+        "upstream": "packages/expo-widgets/ios/Widgets/ViewRenderer.swift",
+        "repository": "expo/expo"
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/ViewRenderer.swift",
+        "upstream": "packages/expo-widgets/ios/Widgets/ViewRenderer.swift",
+        "repository": "expo/expo"
+      }
+    ],
+    "preservedHostAdapters": [
+      "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js",
+      "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/HanlinExpoWidgetNative.swift"
+    ],
+    "preservedAdapterRule": "refresh-original-sources lines256–260 retains the local bytes, records their hash, then continues; these are explicit host-adapter contracts, not replaced source copies."
+  },
+  "otherOriginalProducers": {
+    "generateManifest": "Normal invocation writes the root Package.swift and docs/agent-sdk/unified-package-manifest.json. It reads package manifests through real Swift dump-package; it does not write implementation source or either reload product.",
+    "samplePackages": "Writes archive files under Fixtures/Widgets, AI_HLYUITests/Fixtures and AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle, plus Fixtures/Widgets/SHA256.json.",
+    "expoProbe": "Builds and stages original .hanlinExpo probe/malformed/widgets fixture archives; it does not declare either reload product as an output.",
+    "expoTypes": "Patches original installed declaration files under its selected dependency base and records build/acceptance/expo-type-declarations/corrections.json; it does not declare either reload product as an output."
+  },
+  "custody": {
+    "existingUploaded": [
+      "miniapp-upstream resolution.json with identities and before/after change SHA256 values",
+      "simulator-logs/miniapp-upstream-inputs.patch: original git diff --binary after resolver/sample generation",
+      "build/acceptance/miniapp-upstreams/adapted-native-source-inputs.tar.gz",
+      "simulator-logs/Resolved-Package.resolved and 06-diagnostics-build-provenance.json",
+      "06-current-unit-xctestrun.json plus 08-current-unit-xctestrun-admission.json: actual Git source/diff/Xcode/products/owned device",
+      "DownstreamTestsResult.xcresult and exact raw downstream test log/results"
+    ],
+    "existingPhysicalAndCache": "build/SimulatorDerivedData/CacheMetadata/xcode-build-inputs.json captures per-file SHA256, size and metadata for actual AI_HLY/AI_HLYTests/Packages/project/config/runtime inputs before build. It is included in the original DerivedData cache/save paths, not explicitly in the smoke artifact path; do not claim its full bytes were uploaded in smoke logs.",
+    "acceptanceLimit": "Pristine Git HEAD alone is insufficient for the transformed dependency graph. Actual source resolution, captured diff and current-product identity remain mandatory. This static writer-destination review is not an observed post-build equality assertion, a guarantee about arbitrary third-party install hooks, or a native PASS."
+  },
+  "originalReadset": [
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+      "bytes": 31443,
+      "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+    },
+    {
+      "path": "Scripts/Widgets/build-sample-packages.mjs",
+      "gitBlob": "1c099bf45fa1e9df78feef41149af232e66fffd5",
+      "bytes": 1360,
+      "sha256": "ab9684c50845292b29f259264425caf70706e0c63eb3ea24a253c2dfe2575c3c"
+    },
+    {
+      "path": "Scripts/Expo/build-probe.mjs",
+      "gitBlob": "beed016ccc35094bc6f2b8a4415b0ac1879d9907",
+      "bytes": 7556,
+      "sha256": "cdead47d9914543725e0e3160a14a13d91b31b2d584b737f0eb95c1b5539618c"
+    },
+    {
+      "path": "Scripts/Expo/prepare-types.mjs",
+      "gitBlob": "7cf9925613981be9f30b8794de61c5bbfc24b470",
+      "bytes": 7336,
+      "sha256": "e32603c7fd4a24f2c5223155185e35bc59ad87455859cf3bf321a23a5e6f878e"
+    },
+    {
+      "path": "Scripts/CI/xcode_cache_inputs.py",
+      "gitBlob": "ede9452251e82eab7cbd3b98951b4f1dd6472c55",
+      "bytes": 10059,
+      "sha256": "defda7c6b7ca28011f71405cea40ba02d30b3ed6e1c1aa483a8556ea04f793f4"
+    }
+  ],
+  "operations": {
+    "hosts": false,
+    "tests": false,
+    "dispatch": false,
+    "refWrites": false
+  }
+}

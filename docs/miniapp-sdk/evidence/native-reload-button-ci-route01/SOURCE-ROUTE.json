@@ -1,0 +1,998 @@
+{
+  "schemaVersion": 1,
+  "kind": "original_native_reload_routing_source_and_dispatch_contract",
+  "status": "SOURCE_ONLY_NATIVE_AND_PORTABLE_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+  "sourceOwner": "/root/miniapps_share",
+  "integrationAndExecutionOwner": "/root",
+  "authorization": "Root authorized exactly two additive entries in the original affected-validation-map.json; no planner, workflow, verifier or native control change.",
+  "product": {
+    "path": "Scripts/CI/affected-validation-map.json",
+    "original": {
+      "gitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba"
+    },
+    "candidate": {
+      "gitBlob": "7e9a6105864369ab411ca0ed7a5b23a5bb61cd59",
+      "bytes": 192196,
+      "sha256": "4aa37c99d9cb7d98f3534c45701b54a158265f9d57d3d3493252ad1c9f80da65"
+    },
+    "deltaBytes": 112,
+    "changedJSONLeaves": [
+      "components.original_widget_contracts.patterns[1]",
+      "components.original_widget_contracts.unit_suites[1]"
+    ],
+    "inverse": {
+      "method": "Remove the second insertion before the first at the supplied exact byte offsets; each intermediate SHA and complete original body were verified.",
+      "operationsInForwardOrder": [
+        {
+          "byteOffset": 180966,
+          "inserted": "        \"AI_HLYTests/HanlinNativePresentationTests.swift\",\n",
+          "insertedBytes": 59,
+          "beforeSHA256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+          "afterSHA256": "d2654be1e1c4e598ecddf2489ccbda52cef09ca82af665101a7abab93634b2d7"
+        },
+        {
+          "byteOffset": 181516,
+          "inserted": "        \"AI_HLYTests/HanlinNativePresentationTests\",\n",
+          "insertedBytes": 53,
+          "beforeSHA256": "d2654be1e1c4e598ecddf2489ccbda52cef09ca82af665101a7abab93634b2d7",
+          "afterSHA256": "4aa37c99d9cb7d98f3534c45701b54a158265f9d57d3d3493252ad1c9f80da65"
+        }
+      ],
+      "wholeReverseExact": true,
+      "parsedJSONReverseExact": true
+    },
+    "preserved": {
+      "allOldBytes": true,
+      "allOldRuleOrder": true,
+      "components": 118,
+      "noImpactRules": 1246,
+      "unmappedRejection": true,
+      "selectorGrammar": true,
+      "workerCommands": true
+    }
+  },
+  "patch": {
+    "gitBlob": "078f309fbc68b542b3e82520ef21000441190bfb",
+    "bytes": 1007,
+    "sha256": "15bc3df1fd7a8ac576bc219fc18e9c31926402a858212b7ac0483cf2f2849852",
+    "hunks": 2
+  },
+  "observedOriginalBlocker": {
+    "scope": "Source inference, not an executed failure",
+    "changedPath": "AI_HLYTests/HanlinNativePresentationTests.swift",
+    "missingFromOriginalMap": true,
+    "unmappedGuardPrecedesExactSelector": true,
+    "plannerLines": [
+      676,
+      679,
+      694
+    ],
+    "expectedOriginalCLIExit": 1,
+    "originalSixFileDelta": [
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "status": "modified",
+        "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "status": "modified",
+        "gitBlob": "3406983a80355d60211b79cf6085ef3449e9e333"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/native-reload-button-source01/CHANGE.patch",
+        "status": "added",
+        "gitBlob": "ef1eb2f5dae5bf81f80da4ade030e57fe9d2d4d1"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/native-reload-button-source01/INDEPENDENT-REVIEW.json",
+        "status": "added",
+        "gitBlob": "ff9e204dd17755bbbb7329d4fdc7546aee54ccf2"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/native-reload-button-source01/README.md",
+        "status": "added",
+        "gitBlob": "26133a19a7fd42a93c3e7e10e819ba491672e06d"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/native-reload-button-source01/SOURCE-RECEIPT.json",
+        "status": "added",
+        "gitBlob": "e5625714f7760d7e55663b1cc7e7dba50ad613aa"
+      }
+    ],
+    "comparison": {
+      "baseCommit": "9360325d31e9c815359d8adc097538835acc4246",
+      "headCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "totalCommits": 1
+    },
+    "mappingWitnesses": {
+      "test": "New exact original_widget_contracts path entry",
+      "production": "Existing canonical_extension_sdk Packages/HanlinAppExtensionsSDK/**",
+      "proof": "Existing no-impact docs/**",
+      "newMapFile": "Existing ci_router Scripts/CI/**"
+    },
+    "noFabricatedComparisonBase": true
+  },
+  "originalWorkflow": {
+    "registration": {
+      "workflowId": 310046367,
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "state": "active"
+    },
+    "source": {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    "event": "workflow_dispatch",
+    "dispatchPerformed": false,
+    "ref": null,
+    "refPrerequisite": "Root must publish/review the map successor and use its actual owned branch/tag. Head must contain the exact two reload products and this mapping; rejoin actual compare after publication.",
+    "proposedCompareBase": "9360325d31e9c815359d8adc097538835acc4246",
+    "inputs": {
+      "composer_validation_only": false,
+      "composer_expected_sha": "",
+      "nativescript_metadata_validation_only": false,
+      "runtime_job_foundation_only": false,
+      "markdown_renderer_validation_only": false,
+      "code_fence_webkit_validation_only": false,
+      "diagnostics_capture_validation_only": false,
+      "scripting_package_test_filter": "",
+      "testflight_upload": false,
+      "testflight_existing_build_number": "",
+      "testflight_audience_source_build": "",
+      "runtime_bundle_only": false,
+      "runtime_bundle_artifact_run_id": "",
+      "runtime_publish_release": false,
+      "runtime_reuse_artifacts_run_id": "",
+      "phase1_validation_only": false,
+      "fast_validation_only": false,
+      "nativescript_poc_only": false,
+      "force_clean_build": false,
+      "measure_warm_rebuild": false,
+      "simulator_e2e_only": false,
+      "full_validation": false,
+      "compare_base_sha": "9360325d31e9c815359d8adc097538835acc4246",
+      "target_validation_group": "exact_test_selector",
+      "exact_test_selector": "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence"
+    },
+    "allDeclaredInputs": [
+      {
+        "name": "composer_validation_only",
+        "required": "false",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "composer_expected_sha",
+        "required": "false",
+        "default": "''",
+        "type": "string"
+      },
+      {
+        "name": "nativescript_metadata_validation_only",
+        "required": "false",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "runtime_job_foundation_only",
+        "required": "false",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "markdown_renderer_validation_only",
+        "required": "false",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "code_fence_webkit_validation_only",
+        "required": "false",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "diagnostics_capture_validation_only",
+        "required": "false",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "scripting_package_test_filter",
+        "required": "false",
+        "default": "''",
+        "type": "string"
+      },
+      {
+        "name": "testflight_upload",
+        "required": "true",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "testflight_existing_build_number",
+        "required": "false",
+        "default": "''",
+        "type": "string"
+      },
+      {
+        "name": "testflight_audience_source_build",
+        "required": "false",
+        "default": "''",
+        "type": "string"
+      },
+      {
+        "name": "runtime_bundle_only",
+        "required": "true",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "runtime_bundle_artifact_run_id",
+        "required": "false",
+        "default": "''",
+        "type": "string"
+      },
+      {
+        "name": "runtime_publish_release",
+        "required": "true",
+        "default": "true",
+        "type": "boolean"
+      },
+      {
+        "name": "runtime_reuse_artifacts_run_id",
+        "required": "false",
+        "default": "''",
+        "type": "string"
+      },
+      {
+        "name": "phase1_validation_only",
+        "required": "true",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "fast_validation_only",
+        "required": "true",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "nativescript_poc_only",
+        "required": "true",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "force_clean_build",
+        "required": "true",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "measure_warm_rebuild",
+        "required": "true",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "simulator_e2e_only",
+        "required": "true",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "full_validation",
+        "required": "false",
+        "default": "false",
+        "type": "boolean"
+      },
+      {
+        "name": "compare_base_sha",
+        "required": "false",
+        "default": "''",
+        "type": "string"
+      },
+      {
+        "name": "target_validation_group",
+        "required": "false",
+        "default": "''",
+        "type": "string"
+      },
+      {
+        "name": "exact_test_selector",
+        "required": "false",
+        "default": "''",
+        "type": "string"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "verify-scaleway-release",
+        "line": 145,
+        "originalConditionsAndLimits": [
+          "if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'scaleway_release_ingest' && inputs.testflight_upload }}",
+          "runs-on: ubuntu-latest",
+          "timeout-minutes: 150"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "chat-regression-native",
+        "line": 226,
+        "originalConditionsAndLimits": [
+          "if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'chat_regression_native' && !inputs.testflight_upload }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 35"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "simulator-environment-probe",
+        "line": 248,
+        "originalConditionsAndLimits": [
+          "if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'simulator_environment_probe' && !inputs.testflight_upload }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 5"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "chat-motion-product",
+        "line": 267,
+        "originalConditionsAndLimits": [
+          "if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'chat_motion_product' && !inputs.testflight_upload }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 35"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "a2ui-media-replay-ui",
+        "line": 286,
+        "originalConditionsAndLimits": [
+          "if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'a2ui_media_replay_ui' && !inputs.testflight_upload }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 35"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "inspect-existing-native-result",
+        "line": 304,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group == 'native_result_inspection' }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 10"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "skill-format-app-resolution",
+        "line": 326,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group == 'skill_format_app_resolve' && !inputs.testflight_upload }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 50"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "composer-native-host-diagnostic",
+        "line": 381,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'composer_native_host_diagnostic' && !inputs.testflight_upload ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 40"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "composer-sdk-eligibility-diagnostic",
+        "line": 403,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' && !inputs.testflight_upload) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 40"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "composer-metadata-only",
+        "line": 424,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group == 'composer_metadata_only' && !inputs.testflight_upload)) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 15"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "original-platform-native",
+        "line": 444,
+        "originalConditionsAndLimits": [
+          "if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinPlatformOriginal79Generic5' }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: ${{ matrix.outer_minutes }}"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "agent-sdk-proof",
+        "line": 500,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.exact_test_selector != 'HanlinPlatformOriginal79Generic5' && inputs.exact_test_selector != 'HanlinPresentationSDK' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_session_only_proof') && !inputs.testflight_upload))) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 60"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "presentation-sdk-proof",
+        "line": 531,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group == 'agent_sdk_session_only_proof' && inputs.exact_test_selector != 'HanlinAgentCoreTests,HanlinChatCoreTests' && !inputs.testflight_upload }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 15"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "agent-sdk-lock-resolution",
+        "line": 551,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (inputs.target_validation_group == 'agent_sdk_resolve_locks' && !inputs.testflight_upload))) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 20"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "simulator-parity-ui",
+        "line": 569,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload))) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 45"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "focused-integration-tests",
+        "line": 590,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.exact_test_selector != 'HanlinPlatformOriginal79Generic5' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((((inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof') && !inputs.composer_validation_only) || (inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.composer_validation_only)) && !inputs.testflight_upload && !inputs.runtime_bundle_only && !inputs.nativescript_metadata_validation_only && !inputs.runtime_job_foundation_only && !inputs.markdown_renderer_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.diagnostics_capture_validation_only && inputs.scripting_package_test_filter == ''))) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: ${{ inputs.target_validation_group == 'product_split_integration' && 60 || 30 }}"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "focused-composer-tests",
+        "line": 627,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.exact_test_selector != 'HanlinPlatformOriginal79Generic5' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'agent_sdk_exact_source_proof' || !(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') ) && inputs.composer_validation_only && !inputs.testflight_upload && !inputs.nativescript_metadata_validation_only && !inputs.runtime_job_foundation_only && !inputs.markdown_renderer_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.diagnostics_capture_validation_only && inputs.scripting_package_test_filter == ''))) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 35"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "focused-nativescript-metadata-tests",
+        "line": 647,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && inputs.nativescript_metadata_validation_only && !inputs.testflight_upload))) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 12"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "plan-affected-validation",
+        "line": 685,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'chat_regression_native' && inputs.target_validation_group != 'simulator_environment_probe' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'a2ui_media_replay_ui' && inputs.target_validation_group != 'native_result_inspection' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.composer_validation_only && !inputs.nativescript_metadata_validation_only && !inputs.diagnostics_capture_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.markdown_renderer_validation_only && !inputs.runtime_job_foundation_only && !inputs.testflight_upload && (inputs.scripting_package_test_filter == '' || inputs.exact_test_selector != '')))) ) }}",
+          "runs-on: ubuntu-latest",
+          "timeout-minutes: 15"
+        ],
+        "expectedAfterSuccessfulExactPlan": "selected subject to original success/cancellation/needs rules"
+      },
+      {
+        "job": "validate-hanlin-platform-phase1",
+        "line": 829,
+        "originalConditionsAndLimits": [
+          "needs: plan-affected-validation",
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_phase1 == 'true'))) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 60"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "validate-runtime-bundle",
+        "line": 1295,
+        "originalConditionsAndLimits": [
+          "needs: plan-affected-validation",
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_runtimecore_bundle == 'true'))) ) }}",
+          "uses: ./.github/workflows/build-runtime-bundle.yml"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "build-ios26-unsigned-ipa",
+        "line": 1308,
+        "originalConditionsAndLimits": [
+          "needs: plan-affected-validation",
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_device_build == 'true'))) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 120"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "full-app-simulator-smoke",
+        "line": 2212,
+        "originalConditionsAndLimits": [
+          "needs: plan-affected-validation",
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_simulator_job == 'true'))) ) }}",
+          "runs-on: xcode-27",
+          "timeout-minutes: 240"
+        ],
+        "expectedAfterSuccessfulExactPlan": "selected subject to original success/cancellation/needs rules"
+      },
+      {
+        "job": "verify-provider-conformance",
+        "line": 3808,
+        "originalConditionsAndLimits": [
+          "needs:",
+          "- plan-affected-validation",
+          "- validate-hanlin-platform-phase1",
+          "- full-app-simulator-smoke",
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (always() && !cancelled() && !inputs.testflight_upload && (needs.plan-affected-validation.outputs.run_phase1 == 'true' || needs.plan-affected-validation.outputs.run_simulator_job == 'true')))) ) }}",
+          "runs-on: ubuntu-latest",
+          "timeout-minutes: 15"
+        ],
+        "expectedAfterSuccessfulExactPlan": "selected subject to original success/cancellation/needs rules"
+      },
+      {
+        "job": "focused-markdown-renderer-tests",
+        "line": 3919,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.markdown_renderer_validation_only))) ) }}",
+          "uses: ./.github/workflows/validate-chat-markdown.yml"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "focused-code-fence-webkit-tests",
+        "line": 3923,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.code_fence_webkit_validation_only))) ) }}",
+          "uses: ./.github/workflows/validate-chat-code-fences.yml"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "focused-diagnostics-capture-tests",
+        "line": 3927,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.diagnostics_capture_validation_only))) ) }}",
+          "uses: ./.github/workflows/validate-chat-diagnostics.yml"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "focused-scripting-package-tests",
+        "line": 3933,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && (inputs.runtime_job_foundation_only || inputs.scripting_package_test_filter != '')))) ) }}",
+          "uses: ./.github/workflows/validate-scripting-runtime.yml"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      },
+      {
+        "job": "upload-chavrusachat-to-testflight",
+        "line": 3942,
+        "originalConditionsAndLimits": [
+          "if: ${{ inputs.target_validation_group != 'scaleway_release_ingest' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && inputs.testflight_upload))) ) }}",
+          "uses: ./.github/workflows/testflight.yml"
+        ],
+        "expectedAfterSuccessfulExactPlan": "not selected"
+      }
+    ],
+    "concurrency": {
+      "groupExpression": "group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.target_validation_group == 'scaleway_release_ingest' && 'scaleway-release' || inputs.target_validation_group == 'sdk_native_locked_inputs' && 'device_build' || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinPlatformOriginal79Generic5') && format('original-platform-run-{0}', github.run_id) || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'exact_test_selector') && format('exact-test-run-{0}', github.run_id) || (inputs.target_validation_group == 'phase2_app_with_motion') && 'phase2-combined-native' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'AgentSkillsEmbeddedResultsUITests')) && 'embedded-result-acceptance' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'HanlinMorphComposerUITests/testCompact')) && 'explicit-compact-composer' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'testLiveGeminiPythonConsentAndColdReopen')) && 'live-provider-original-app' || (inputs.target_validation_group == 'chat_regression_native' || inputs.target_validation_group == 'simulator_environment_probe' || inputs.target_validation_group == 'device_build' || inputs.target_validation_group == 'project_packaging' || inputs.target_validation_group == 'chat_motion_product' || inputs.target_validation_group == 'a2ui_media_replay_ui' || inputs.target_validation_group == 'native_result_inspection' || inputs.target_validation_group == 'skill_format_app_resolve' || inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he' || inputs.target_validation_group == 'composer_metadata_only' || inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' || inputs.target_validation_group == 'composer_native_host_diagnostic') && inputs.target_validation_group || inputs.composer_validation_only && 'composer-isolated' || inputs.nativescript_metadata_validation_only && 'nativescript-metadata' || inputs.diagnostics_capture_validation_only && 'diagnostics-capture' || (inputs.code_fence_webkit_validation_only && 'code-fence-webkit' || (inputs.markdown_renderer_validation_only && 'markdown-renderer' || inputs.runtime_bundle_only && 'runtime-bundle' || (inputs.testflight_upload && 'testflight' || 'validation'))) }}",
+      "cancelInProgressExpression": "cancel-in-progress: ${{ inputs.target_validation_group != 'scaleway_release_ingest' && inputs.target_validation_group != 'sdk_native_locked_inputs' }}",
+      "effect": "Explicit exact-test dispatch uses exact-test-run-{github.run_id}; distinct dispatches therefore do not share a group. This does not establish runner independence or capacity."
+    }
+  },
+  "selectors": {
+    "suiteAccepted": "AI_HLYTests/HanlinNativePresentationTests",
+    "recommendedExactMethods": [
+      "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+      "AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+      "AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+      "AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+      "AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension",
+      "AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence"
+    ],
+    "commaValue": "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+    "commaValueBytes": 671,
+    "expectedNativeMethods": 6,
+    "expectedNativeCases": 6,
+    "newRegressionMethods": 1,
+    "oldMethodsPreserved": 5,
+    "allStatus": "NOT_RUN",
+    "buildAndTestPropagation": "Original planner emits one -only-testing argument per selector; original workflow uses it in build-for-testing and test-without-building.",
+    "originalPresenceGate": "b19ac accepts a suite when any executed descendant exists. Six individual method selectors require each selected method. Passed/Failed/Expected Failure nodes count as executed; a failed case remains failure via original xcodebuild status. Skipped/empty/omitted cases do not satisfy the gate.",
+    "requiredObservedAcceptance": "Successful current build/admission; exact six requested Test Case identities with Passed outcomes, no skipped or missing requested method; xcodebuild exit 0 and retained xcresult/log. Provider summary --allow-unexecuted does not substitute for these native results."
+  },
+  "originalLimits": {
+    "plannerMinutes": 15,
+    "nativeJobMinutes": 240,
+    "summaryMinutes": 15,
+    "perSelectedMethodSeconds": 300,
+    "parallelTesting": false,
+    "configuration": "Debug",
+    "buildDestination": "generic/platform=iOS Simulator",
+    "testDestination": "platform=iOS Simulator,id=<original current owned UUID>",
+    "target": "AI_HLYTests",
+    "scheme": "AI_HLY",
+    "host": "AI_Hanlin.app",
+    "hostBundleIdentifier": "com.itorah.chavrusachat",
+    "deploymentTarget": "27.0",
+    "actualRunner": null,
+    "actualXcode": null,
+    "actualSimulator": null,
+    "actualResourceAdmission": null,
+    "qualification": "xcode-27 is only a label. Original selector chooses an installed non-beta stable Xcode >=27; workflow checks simulator SDK major>=27 and requires an available installed iPad runtime exactly matching selected SDK. No new disk/RAM allowance or current runner mapping is claimed."
+  },
+  "sourceAndProductAdmission": {
+    "prepareSealAdmit": "21af original prepare/seal/admit remains exact; source HEAD must equal GITHUB_SHA, actual tracked-diff hash and diagnostics provenance are captured, current Xcode bundle identity is bound, successful current build-for-testing and exact manifest/test/host products are sealed and rechecked before execution.",
+    "receiptFiles": [
+      "simulator-logs/06-current-unit-xctestrun.json",
+      "simulator-logs/08-current-unit-xctestrun-admission.json",
+      "simulator-logs/06-generated-unit.xctestrun",
+      "simulator-logs/06-generated-unit-manifests.json"
+    ],
+    "admitIsNotExecution": true,
+    "actualAppliedDependencyGraphPending": true
+  },
+  "sideEffects": {
+    "shipping": {
+      "deviceIPAJob": false,
+      "testflightJob": false,
+      "runtimeBuildAndPublishJob": false,
+      "runtimePublishReleaseExplicitlyFalse": true,
+      "externalNotificationActions": "Live-refresh steps are explicitly skipped for exact_test_selector.",
+      "signing": "The simulator job ad-hoc re-signs its own copied/pruned SimulatorRuntimeApp; this is not distribution signing."
+    },
+    "checkoutAndDependencies": [
+      "Checkout candidate; Node24.5.0 setup; original sudo xcode-select changes selected Xcode on the actual runner.",
+      "Unconditional resolve-upstreams.mjs --apply resolves current original npm publications and ScriptWidget HEAD, authenticates archives, adapts source/dependency locks and regenerates original declarations/manifests; changes are not all fixed by candidate Git HEAD alone.",
+      "Unconditional sample-package build, declaration-only NativeScript metadata tool (cache or build), NativeScript/Expo tooling/native preparation, Expo types/probe. Heavy NativeScript E2E fixtures remain skipped under this exact plan.",
+      "Prepare verified RuntimeCore using original lock; without explicit artifact-run input the original script downloads the named existing release and verifies its SHA. It does not publish a release.",
+      "Package current RuntimeCore Host resources; export/verify/upload prepared SDK native artifacts; resolve Swift packages; record actual diagnostics and resolved lock.",
+      "Restore/save compatible SourcePackages and DerivedData, stage original modular headers/A2UI schemas, capture source metadata; force_clean_build and warm-rebuild remain false."
+    ],
+    "runtimeCoreLock": {
+      "formatVersion": 1,
+      "releaseRepository": "davidpovarsky/hanlin-ai",
+      "releaseTagPrefix": "runtime-core-v1-",
+      "sha256": "74140310a4d93cddadff96cc4798b5539479a1830c3efd6d85ac7b7ad720ac8c",
+      "verificationStatus": "verified",
+      "artifactDependencyHash": "c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95",
+      "nativeInputSHA256": "495347df9c4c53f47032f24e0d85b54854b06b3e4ae2f384dd79b247e6e02799",
+      "sourceCommit": "d4d1b5e14e9f418e33878539b4e64642896dd3b2"
+    },
+    "currentSourceMutationBoundary": "Original upstream manifest has 259 rows and includes the native ViewRenderer dependency, but neither reviewed reload product path. The actual resolution report, binary input diff, source archive, resolved lock and current-unit tracked-diff identity must be retained; dependency changes cannot be called byte-identical to the static candidate.",
+    "simulator": [
+      "Original select_installed_simulator creates a run/attempt-owned Hanlin-Phase2 device; original bounded boot/owned-boot receipt precedes admission.",
+      "Xcode installs/launches the admitted original app-hosted test product. The separate full-app smoke/acceptance step exits targeted-tests-only with these flags.",
+      "Original compact-device cleanup is guarded by simulator-logs/ui-compact. This exact unit route creates the primary owned iPad; no primary-device delete step was found in this workflow. Do not infer cleanup from job completion."
+    ],
+    "artifacts": [
+      "ci-validation-plan (14d)",
+      "hanlin-foundation-models-interface (14d)",
+      "miniapp-upstream-inputs-${github.job}-${github.run_id} (30d; resolution, adapted native archive, binary diff)",
+      "hanlin-sdk-native-prepared (30d)",
+      "AI_Hanlin-iOS26-simulator-smoke-logs (14d; xcresult, build/test logs, manifests, diagnostics, build/acceptance)",
+      "provider-conformance-summary and ci-performance-report (30d)"
+    ],
+    "failurePropagation": "Original xcodebuild PIPESTATUS is retained. Missing requested methods sets downstream_test_status=65. Original failed-suites aggregation exits nonzero. always diagnostic/artifact steps remain, and provider summary may still run after a simulator failure."
+  },
+  "portablePlan": {
+    "status": "NOT_RUN",
+    "onlyOriginalCode": true,
+    "originalPlanner": {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "gitBlob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    "originalTests": [
+      {
+        "path": "Scripts/CI/Tests/test_affected_validation.py",
+        "gitBlob": "d41a465759da26b7b07c0fd4da12caadc43d21d7",
+        "bytes": 113337,
+        "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+        "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+      },
+      {
+        "path": "Scripts/CI/Tests/test_verify_selected_tests.py",
+        "gitBlob": "778f608900f07de2266e779c0f567d30c4f95c1a",
+        "bytes": 2463,
+        "sha256": "3ac4fd4d4ac7179d06d6c8b493250828361f71811ddb031d6f69343fb5b7df8b",
+        "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+      }
+    ],
+    "realComparisonCommands": {
+      "commonArgv": [
+        "python3",
+        "Scripts/CI/plan_affected_validation.py",
+        "--repository",
+        "<actual Root-owned real checkout containing both commits>",
+        "--event-name",
+        "workflow_dispatch",
+        "--base-sha",
+        "9360325d31e9c815359d8adc097538835acc4246",
+        "--head-sha",
+        "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+        "--target-group",
+        "exact_test_selector",
+        "--exact-test-selector",
+        "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence"
+      ],
+      "baselineAdd": [
+        "--map",
+        "<exact original8d58 map file>",
+        "--json-output",
+        "<owned baseline output>"
+      ],
+      "candidateAdd": [
+        "--map",
+        "<exact candidate7e9a map file>",
+        "--json-output",
+        "<owned candidate output>"
+      ],
+      "expectedBaseline": "Exit1 with exactly the test path unmapped, preserving raw stderr; not a native failure.",
+      "expectedCandidate": "Exit0, original six changed paths, six exact unit selectors and build flags, run_simulator_job/unit true, Debug, no device/IPA/RuntimeCore build/UI/full-validation."
+    },
+    "focusedRegression": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_exact_test_selector_routes_only_selected_unit_method",
+        "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_deduplicate_and_keep_method_boundaries",
+        "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_reject_invalid_members",
+        "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_reject_modes_that_skip_requested_cases",
+        "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_exact_test_selector_rejects_contradictory_full_validation",
+        "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides",
+        "Scripts.CI.Tests.test_verify_selected_tests.SelectedTestsExecutionGateTests"
+      ],
+      "methods": 12,
+      "accounting": "Six existing planner methods plus all six existing selected-test-gate methods; subtest counts are separate.",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "cwd": "Actual owned checkout/source tree preserving original paths and map",
+      "imports": "Only stdlib at import; original planner is loaded through importlib and its guarded main is not invoked by selected unit methods. The selected planner methods read the existing map and call pure planning logic; selected verifier methods use original fixture dictionaries. No Swift/Xcode/native process is invoked by these selected methods.",
+      "testsAuthored": 0
+    },
+    "requirements": "Root must qualify its actual Python3.12/Git, real source commits/map bodies, owned output paths, resources and existing execution route. This packet supplies argv/data only and grants no host or runtime authority."
+  },
+  "separateDirectAdapter": {
+    "candidateCommit": "9360325d31e9c815359d8adc097538835acc4246",
+    "product": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+    "test": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+    "status": "NOT_RUN",
+    "reason": "HanlinMiniAppsTests is rejected by the original exact selector's bundle check, and the original 21af descriptor admits only AI_HLYTests. Existing paired/native fixed MiniApps lists and product_split_integration provider selectors do not select NativeScriptShortcutConcurrencyTests. No substitute route or workflow extension is included.",
+    "queueCI": "Root-reported CI03 run48709577017 on PR53 eeeeca is a separate queue-suite obligation and supplies no direct/reload app-host acceptance."
+  },
+  "sourceReadset": [
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "gitBlob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "gitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/CI/current_unit_xctestrun.py",
+      "gitBlob": "21af208a965ea8081019289a640eff488ec104c0",
+      "bytes": 21135,
+      "sha256": "271a7dedf2a7026f49efdbf7d5e7f0492d88d6ee90aee36d859a33f2221147a6",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/CI/simulator_test_allowance.py",
+      "gitBlob": "44f2b71c0befe0e954af6461a1c7ad1a647cebc3",
+      "bytes": 670,
+      "sha256": "f2ce6df6635099b9b71f64ded12617a67b62f267f1e5502eecd0de8d49afc857",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+      "bytes": 341932,
+      "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "bytes": 5513,
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "bytes": 21606,
+      "sha256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "gitBlob": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+      "bytes": 30118,
+      "sha256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "gitBlob": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+      "bytes": 31046,
+      "sha256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "gitBlob": "b2f713eff066d75d4ac906d4025d6451190b4265",
+      "bytes": 259141,
+      "sha256": "b3ee81caddf4afcdf772f193625a19a9cfd9c65b0f3c1f0350410231868ac244",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/CI/select_stable_xcode.py",
+      "gitBlob": "dae108410eb539603159e45e29e45d4f6cf80a91",
+      "bytes": 1605,
+      "sha256": "cd75030ec922df607480cc3490e41b2630df683adf4032cff2e93046a97e5258",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/CI/select_installed_simulator.py",
+      "gitBlob": "5136693ca97a7c2daf9425f56194b78111788b0c",
+      "bytes": 5501,
+      "sha256": "96c84db083361488c3feb79dfbc45a898fa48b6aed4cec9a76f90bf0ed8267d1",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "gitBlob": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+      "bytes": 4990,
+      "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/Expo/dependency-lock.json",
+      "gitBlob": "dc939d165152f098e06f9950e90f227dda9c6ea2",
+      "bytes": 5375,
+      "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "gitBlob": "cbc40071262fe0eaf9c7bffde6afff8594e08d0d",
+      "bytes": 1274,
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "gitBlob": "44f4c40d63b8bb1cbd58153294bf5ce18f49b47d",
+      "bytes": 1645,
+      "sha256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "gitBlob": "d41a465759da26b7b07c0fd4da12caadc43d21d7",
+      "bytes": 113337,
+      "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_verify_selected_tests.py",
+      "gitBlob": "778f608900f07de2266e779c0f567d30c4f95c1a",
+      "bytes": 2463,
+      "sha256": "3ac4fd4d4ac7179d06d6c8b493250828361f71811ddb031d6f69343fb5b7df8b",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    },
+    {
+      "path": ".github/actions/prepare-nativescript-metadata-tool/action.yml",
+      "gitBlob": "7eeb4fb956149f558036b2cd54dc6ff825df1505",
+      "bytes": 1366,
+      "sha256": "c02a5ef45e1ee1de883aedbd1d8a8bbfb5b508b3f41530868600d6158bab99af",
+      "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    }
+  ],
+  "diagnostics": [
+    "Unscoped repeated-anchor check refused before publication or mutation; successor restricts both additive offsets to original_widget_contracts.",
+    "An unscoped display of no-impact rules exceeded the tool output budget; no source or tool result body changed, and only the relevant rules were subsequently printed.",
+    "Guessed non-operative discovery paths Scripts/MiniApps/upstreams.json and Scripts/CI/simulator_preflight.py returned404; actual resolver/selector paths were then read from the original workflow. Neither guessed path is an input or source claim.",
+    "GitHub workflow collection endpoint was unsupported; actual individual workflow310046367 registration was read."
+  ],
+  "performed": {
+    "gitSourceReads": true,
+    "immutableBlobWrites": true,
+    "host": false,
+    "compiler": false,
+    "AST": false,
+    "tests": false,
+    "workflowDispatch": false,
+    "refCommitTreeWrites": false
+  }
+}
