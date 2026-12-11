@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_SOURCE_PEER",
+  "author": "/root/shortcuts_source",
+  "sourceAuthor": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "CLEAR_SOURCE_ONLY",
+  "correctionsRequested": [],
+  "fixedBase": {
+    "commit": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+    "tree": "3da57d8158445f855c97a46c7e1e9c8f5f50fad9",
+    "currentRootEvidenceOnlySuccessorReported": "b3367c5d8f447a5bc0648be983656dfb95118aa7",
+    "boundary": "Candidate authoring and exact source checks use the fixed 65b preimages. Root reports b336 changes evidence only; no source identity is rewritten to that future integration."
+  },
+  "reviewedObjects": {
+    "importer": {
+      "gitBlob": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+      "bytes": 41997,
+      "sha256": "e3b0579e0c1873c9fca830bccff621ada440e6568809ad9692158d706736fb15",
+      "fullReadbackExact": true
+    },
+    "tests": {
+      "gitBlob": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+      "bytes": 59539,
+      "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815",
+      "fullReadbackExact": true
+    },
+    "patch": {
+      "gitBlob": "e52dc2e1e730b7d9262a0aab7d78a19f5f7a5d47",
+      "bytes": 10503,
+      "sha256": "79979a0a7970f599845097eb9332895e888a78cdbd675f59ac4c0adb2bb3a3fb",
+      "fullReadbackExact": true
+    },
+    "receipt": {
+      "gitBlob": "1e21e13884ae846ab075707f99e1c14ac8944bfe",
+      "bytes": 29952,
+      "sha256": "b43d3ccd9e71b39d22eaa108845f1da5a762e66cac2e893843a24c500060115e",
+      "fullReadbackExact": true
+    },
+    "manifest": {
+      "gitBlob": "5cd2dd909d2875e5bd3fd482b4f979ad91ec182a",
+      "bytes": 79449,
+      "sha256": "028faf6b7d9b3180267a6c7c7c6b25d8c9df62356e1087c5c19b83c5843f0241",
+      "fullReadbackExact": true
+    },
+    "bundle": {
+      "gitBlob": "8e0367bff2d39b8e958e8599047620c9d9b05e9e",
+      "bytes": 731692,
+      "sha256": "b8a72173a61829c4e393b7ffb47ea9052d1cb5f7520c8ea47447a6f83485471f",
+      "fullReadbackExact": true
+    },
+    "readback": {
+      "gitBlob": "687c85550405cd8d26c304fb48346f78bda1ab2f",
+      "bytes": 2216,
+      "sha256": "8c033c241c5511910c65c6cf98c156481fd8d0d714b15d45d5524f581ddbbc6f",
+      "fullReadbackExact": true
+    }
+  },
+  "totalPacketObjects": 7,
+  "totalPacketBytes": 955348,
+  "originalPathJoins": [
+    {
+      "path": "Scripts/ProductSplit/restore_host_proof.py",
+      "original": {
+        "ref": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+        "path": "Scripts/ProductSplit/restore_host_proof.py",
+        "gitBlob": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+        "bytes": 40823,
+        "sha256": "e7144430978c253849e6f62d16d6caf562b971e302493a6f55143529f21be3c6"
+      },
+      "candidate": {
+        "path": "Scripts/ProductSplit/restore_host_proof.py",
+        "gitBlob": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+        "bytes": 41997,
+        "sha256": "e3b0579e0c1873c9fca830bccff621ada440e6568809ad9692158d706736fb15",
+        "fullReadbackExact": true
+      },
+      "actualFetchAtFixedBaseExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+      "original": {
+        "ref": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+        "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+        "gitBlob": "1f2b63275cf8cabb705e95e826f6428ed0be9daf",
+        "bytes": 53143,
+        "sha256": "ee7b381cfc63122a6dcb9d6cf90a5a0ee0fc8de5f8d43660aa1cbe18728ab486"
+      },
+      "candidate": {
+        "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+        "gitBlob": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+        "bytes": 59539,
+        "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815",
+        "fullReadbackExact": true
+      },
+      "actualFetchAtFixedBaseExact": true
+    }
+  ],
+  "fullSequentialInverses": [
+    {
+      "path": "Scripts/ProductSplit/restore_host_proof.py",
+      "groups": 2,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true,
+      "allIntermediateIdentitiesExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+      "groups": 4,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true,
+      "allIntermediateIdentitiesExact": true
+    }
+  ],
+  "strictPatch": [
+    {
+      "path": "Scripts/ProductSplit/restore_host_proof.py",
+      "hunks": 2,
+      "wholeApplyExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+      "hunks": 4,
+      "wholeApplyExact": true
+    }
+  ],
+  "preservation": {
+    "oldFunctions": 18,
+    "currentFunctions": 19,
+    "changedFunctions": [
+      "restore"
+    ],
+    "newFunctions": [
+      "host350_test_input_hash"
+    ],
+    "unchangedFunctionRows": [
+      {
+        "name": "output",
+        "bytes": 91,
+        "sha256": "99724d69d3b84e4acf7023f0c64c407089af86f4f907c2af26b22fbea0f26be1"
+      },
+      {
+        "name": "summary",
+        "bytes": 139,
+        "sha256": "d9b964cbac957012f9235bb4c0b70b938d291ddbb8401cbea80dcfd0fdfb1315"
+      },
+      {
+        "name": "sha256",
+        "bytes": 62,
+        "sha256": "b3ac172e1364c7465417ee5f6cdfcba291f623d649e0c7abeeabd64cffe8b744"
+      },
+      {
+        "name": "proof_json",
+        "bytes": 297,
+        "sha256": "18038c9a9642709a6963edaee9dd49ad2e08e598631c16e9d2d119c0e035e9f1"
+      },
+      {
+        "name": "proof_member",
+        "bytes": 404,
+        "sha256": "08e6dabd9a10506e50b360a4074eb73cd427c5d7c78a76cc12fe0265d5a4f084"
+      },
+      {
+        "name": "source_file",
+        "bytes": 666,
+        "sha256": "7bdb324aa74423c2e15b173a4ef4b8f2ec2ff7bbaf05c5e08842c4cf745a7589"
+      },
+      {
+        "name": "source_hash",
+        "bytes": 73,
+        "sha256": "9ff752ca992546459052418c575327f99baff30b0e486045228dea9dd3640e05"
+      },
+      {
+        "name": "input_rows",
+        "bytes": 518,
+        "sha256": "a5ed296e921c26d2e5bfe4f469da81c2d62c9a12f3df44919af0685f0acb444b"
+      },
+      {
+        "name": "prepared_postimage",
+        "bytes": 3119,
+        "sha256": "71dabd5e60348fea9435634c91769139e6252a9b819be43974b35781497cc6ca"
+      },
+      {
+        "name": "prepared_input_plan",
+        "bytes": 9765,
+        "sha256": "329081a2b2062b7e202ccf751bf7fe4b4b78624156b3994c09793c870b191eb2"
+      },
+      {
+        "name": "prepared_input_transaction",
+        "bytes": 3031,
+        "sha256": "9f59f4eeb89b0173eb8f270d94a5a435c05213bdcb7a9f174f9140a676d531f1"
+      },
+      {
+        "name": "verified_host_inputs",
+        "bytes": 892,
+        "sha256": "527b4eeaec24a0503fe0d655df8f418d87c34b171bbe909b22a77140433a5bd7"
+      },
+      {
+        "name": "foreground_inputs",
+        "bytes": 651,
+        "sha256": "20604f77671b8a7d4d75ce0f5f3abde497b871f2ec140fec898d076bcb63d0fe"
+      },
+      {
+        "name": "file_record",
+        "bytes": 158,
+        "sha256": "4c1ffa211f36fbc3ee5648d5146e5986d5f309158e49f788d6dd951e179f4fbe"
+      },
+      {
+        "name": "validate_foreground",
+        "bytes": 8088,
+        "sha256": "76c2803a8400400aaea507cdf9e3487196bf4c4f9637f1d2bc851279beb144e4"
+      },
+      {
+        "name": "restore_foreground",
+        "bytes": 3989,
+        "sha256": "ddd1854d33748cf889808e049a7e7f8bd61e1bd5a0df10c58fb38870bed65477"
+      },
+      {
+        "name": "main",
+        "bytes": 2111,
+        "sha256": "21306bdb807f8188481ccc2b748d354ed5492a6106ebfa0f8eba42ef0761a973"
+      }
+    ],
+    "oldMethods": 63,
+    "currentMethods": 69,
+    "allOldMethodsExact": true,
+    "newTests": [
+      "test_current_complete350_requires_original_test_source_fingerprint",
+      "test_current350_wrong_totals_failures_skips_and_focused_count_are_rejected",
+      "test_current350_changed_missing_added_test_inputs_and_recipe_are_rejected",
+      "test_current350_requires_all_original_successful_prerequisite_steps",
+      "test_current350_source_verifier_refusal_cannot_publish_proof",
+      "test_current350_preserves_platform_and_outer_digest_guards"
+    ],
+    "importsExact": true
+  },
+  "cohort": {
+    "exactAdmittedSummary": {
+      "tests": 350,
+      "pass": 349,
+      "fail": 0,
+      "skipped": 1
+    },
+    "old153And220SignaturesUnchanged": true,
+    "newCohortHelperOnlyOnExact350": true,
+    "independentCanonicalization": {
+      "bundleUniqueBodies": 112,
+      "bundleUniqueBytes": 711870,
+      "greenRows": 113,
+      "greenBytes": 671160,
+      "fingerprintRows": 111,
+      "testFiles": 110,
+      "topLevelTests": 43,
+      "canonicalBytes": 18988,
+      "canonicalSHA": "5bccc357bad4ab425cd6db76b75896a2ded263a3b2e1376a101285bb0eab8dcf",
+      "originalRecipe": "node --test Tests/*.test.mjs",
+      "allBodiesGitExact": true,
+      "allRowsHashExact": true
+    },
+    "completeActualTreeJoin": {
+      "tree": "d5db4825f2e6e65fdb2d125ebf8b6f13c299a3d8",
+      "treeEntries": 143,
+      "files": 110,
+      "truncated": false,
+      "allFileTuplesExact": true,
+      "anchors": [
+        {
+          "source": "currentHostDir",
+          "Tests": "d5db4825f2e6e65fdb2d125ebf8b6f13c299a3d8",
+          "package": "37a539d83cc91716ea585fd1eb443a987c2b92b4"
+        },
+        {
+          "source": "observedHostDir",
+          "Tests": "d5db4825f2e6e65fdb2d125ebf8b6f13c299a3d8",
+          "package": "37a539d83cc91716ea585fd1eb443a987c2b92b4"
+        }
+      ]
+    },
+    "actualPackageRecipe": "node --test Tests/*.test.mjs",
+    "comparisonBasis": "Both E862 and fixed65b Host directory API responses bind Tests tree d5db4825f2e6e65fdb2d125ebf8b6f13c299a3d8 and package37a539d83cc91716ea585fd1eb443a987c2b92b4. The complete untruncated143-entry Tests tree has exactly110 blob rows matching every path/mode/size/Git ID. Every112 unique raw bundle body was independently hashed;111 cohort rows produce the exact canonical18,988-byte5bccc fingerprint.",
+    "pathSafety": "New helper rejects a missing/symlink Tests root, hashes all non-directory entries plus package.json, and calls the unchanged source_hash/source_file regular-file and confined-component checks. Changed, absent or added files alter or invalidate the pin.",
+    "limits": "This is an additional definition-cohort check. It does not replace original full Host production sources, external fixture/SDK/Node/platform/archive custody or required successful steps."
+  },
+  "guardReview": {
+    "originalSourceVerifierAndTransactions": "All17 original functions except restore remain whole-byte exact; restore changes only the exact350 branch. Existing prepared source reconstruction, rollback, original verifier context and publication order stay unchanged.",
+    "prerequisites": "All three original named steps must be success before archive download/counts/cohort verification. Missing, failure, cancelled and skipped remain rejection.",
+    "archive": "Original same-repository completed-run, unique miniapps job/artifact, outer provider digest, fixed member reads/limits and unchanged full runtime_host_archive.py verifier remain required.",
+    "platformAndCounts": "Original Mac OS/architecture/Xcode prefix and7/7/0/0 lifecycle summary remain required. Old153/152/0/1 and220/219/0/1 do not call the new helper.",
+    "publication": "Host destination copies and retained reused-origin proof remain inside verified_host_inputs after the unchanged verifier admits. Source refusal prevents publication.",
+    "noNewHostProducer": true,
+    "noCredentialOrWorkflowChanges": true,
+    "noSourcePinRelaxation": true
+  },
+  "regressionReview": {
+    "all63OriginalMethodsExact": true,
+    "currentModuleMethods": 69,
+    "selectedClassMethods": 16,
+    "positive": "Copies actual111 source bodies into the original constructed transport fixture and requires exactly one unchanged verifier call, copied fixed output bytes and the three retained logs.",
+    "redMeaning": "Using the same final positive test with oldd72b importer reaches its actual unsupported-cohort ValueError. assertIsNone(error) fails before the test references the new helper. No missing-helper/import error is the intended red.",
+    "negatives": [
+      "wrong total/pass/failure/skip and original focused count",
+      "changed, missing or added test source and changed package recipe",
+      "each original prerequisite missing/failed/cancelled/skipped",
+      "original verifier refusal",
+      "platform mismatch and outer digest mismatch"
+    ],
+    "noSynthesizedPassingSourceFingerprint": true,
+    "fixtureBoundary": "The original mocked provider/archive transport remains explicitly constructed. A unittest pass is importer behavior only, not Host350/native acceptance or successful actual artifact reuse."
+  },
+  "executionHandoff": {
+    "exactInputManifest": {
+      "gitBlob": "5cd2dd909d2875e5bd3fd482b4f979ad91ec182a",
+      "bytes": 79449,
+      "sha256": "028faf6b7d9b3180267a6c7c7c6b25d8c9df62356e1087c5c19b83c5843f0241",
+      "fullReadbackExact": true
+    },
+    "exactRawBundle": {
+      "gitBlob": "8e0367bff2d39b8e958e8599047620c9d9b05e9e",
+      "bytes": 731692,
+      "sha256": "b8a72173a61829c4e393b7ffb47ea9052d1cb5f7520c8ea47447a6f83485471f",
+      "fullReadbackExact": true
+    },
+    "greenCommand": [
+      "python3",
+      "-B",
+      "Scripts/ProductSplit/test_restore_host_proof.py",
+      "HostProofRestorationTests",
+      "-v"
+    ],
+    "redCommand": [
+      "python3",
+      "-B",
+      "Scripts/ProductSplit/test_restore_host_proof.py",
+      "HostProofRestorationTests.test_current_complete350_requires_original_test_source_fingerprint",
+      "-v"
+    ],
+    "greenFiles": 113,
+    "greenBytes": 671160,
+    "redFiles": 113,
+    "redBytes": 669986,
+    "sameFinalTest": true,
+    "onlyRedGreenSourceDifference": "Scripts/ProductSplit/restore_host_proof.py d72b92a7053236b291efe93cabb9c763c29aaa3f versus9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+    "dependencies": "Python standard library only for the selected original HostProofRestorationTests; all111 body inputs remain genuine. Other unittest classes are not included in this selected execution contract.",
+    "actualExecutionByThisPeer": "NOT_RUN",
+    "expectedRed": "One selected positive method fails at unsupported-cohort assertion",
+    "expectedGreen": "Sixteen selected methods pass; expectation only"
+  },
+  "actualPriorBoundary": {
+    "runId": 48769908581,
+    "jobId": 149931075872,
+    "head": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+    "provider": {
+      "gitBlob": "9aa2ab38861fd05d63e1a0725b76798a7ea546eb",
+      "bytes": 29679,
+      "sha256": "d0c9ab7aacb16e14ef6770628c36121a26366e37bfe112f9d5560e413ccf38d8",
+      "fullReadbackExact": true
+    },
+    "previousIndependentActualReview": {
+      "gitBlob": "3d1d669eabdfa78c986105d46a604f39432a585b",
+      "bytes": 15820,
+      "sha256": "d80e20eb2a95b01445e8b99fec306469660444aabe0c137adc3cbb6c4eea80a4",
+      "fullReadbackExact": true
+    },
+    "hostResult": {
+      "tests": 350,
+      "passed": 349,
+      "failed": 0,
+      "skipped": 1
+    },
+    "requiredStep15": "Prepare existing native dependencies and Runtime host",
+    "requiredStep15Conclusion": "failure",
+    "actualReuseEligibility": "INELIGIBLE",
+    "proofBasis": "Directly read original published provider step metadata; prior actual peer retains exact raw Host summary and shipping-doc failure. This source review did not re-download the5,193,200-byte raw log or execute the importer.",
+    "notA350PassClaim": true,
+    "native": "NOT_RUN"
+  },
+  "actions": {
+    "GitReads": true,
+    "pureJSTextHashAndTreeChecks": true,
+    "immutablePeerBlobOnly": true,
+    "sourceImport": false,
+    "AST": false,
+    "host": false,
+    "tests": false,
+    "workflowDispatch": false,
+    "refs": false,
+    "nativeGrant": false
+  }
+}

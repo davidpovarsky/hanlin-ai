@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "kind": "AUTHOR_FULL_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBase": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+  "sourceReceipt": "f5254986d6ee4ada94eab98aa5c2172255547bf9",
+  "objects": [
+    {
+      "role": "workflowVerified",
+      "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+      "bytes": 51230,
+      "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "testVerified",
+      "gitBlob": "847ee1b21d7a42207f338abcce929fecde7464fa",
+      "bytes": 16846,
+      "sha256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "gitBlob": "a3e44e96ac778a4086aba1c21f037dd7a779aeac",
+      "bytes": 11136,
+      "sha256": "5a43266e7b88a63d8d6626849fec5b800f5dcb0d14af1a0349e2691808ea3d3c",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "inputBundleVerified",
+      "gitBlob": "8eda2dffb8e12d07dc217c392ca5de686c5a2197",
+      "bytes": 151077,
+      "sha256": "ffde23e63270d4526f06ce98cc6fbe684ad4e8878b86db2ff0c0295c8dc3f727",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "sourceReceiptVerified",
+      "gitBlob": "f5254986d6ee4ada94eab98aa5c2172255547bf9",
+      "bytes": 27940,
+      "sha256": "293f4568107117a57200f1b0ef39d4dbd0493138b4bbbb840a1c475f8d2c2c4a",
+      "fullReadbackExact": true
+    }
+  ],
+  "totalPayloadBytes": 258229,
+  "sourceChanges": 2,
+  "allFiveSequentialInversesPass": true,
+  "allFourStrictPatchHunksPass": true,
+  "oldSixJobsPreservedExceptTwoModeGuards": true,
+  "old15TestsPreserved": true,
+  "focusedTests": 2,
+  "allExecutionStatuses": "NOT_RUN",
+  "refOrHostActions": false,
+  "independentPeer": {
+    "agent": "/root/miniapps_share",
+    "operativeVerdict": "CLEAR reported; final packet membership pending",
+    "messageBoundary": "Peer independently joined exact parents at b336 and65b; no author correction."
+  }
+}

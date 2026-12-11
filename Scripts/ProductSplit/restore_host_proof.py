@@ -359,6 +359,25 @@ def verified_host_inputs(archive, host, origin_sha, run_id, fingerprint):
         yield None
 
 
+# The observed E862 Host350 cohort has 110 original test/fixture files plus its
+# package recipe. This pin does not replace the full Host/SDK/Node/archive proof.
+HOST350_TEST_INPUT_SHA256 = '5bccc357bad4ab425cd6db76b75896a2ded263a3b2e1376a101285bb0eab8dcf'
+
+
+def host350_test_input_hash():
+    prefix = Path('AI_HLY/Downstream/RuntimeCore/Node/Host')
+    tests = ROOT/prefix/'Tests'
+    if tests.is_symlink() or not tests.is_dir():
+        raise ValueError('Original350 Host test source directory is unavailable')
+    names = [(prefix/'package.json').as_posix()]
+    for path in sorted(tests.rglob('*')):
+        if stat.S_ISDIR(path.lstat().st_mode):
+            continue
+        names.append(path.relative_to(ROOT).as_posix())
+    rows = [{'path': name, 'sha256': source_hash(name)} for name in sorted(names)]
+    return sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode())
+
+
 def restore(run_id):
     repository = os.environ['GITHUB_REPOSITORY']
     if not re.fullmatch(r'[1-9][0-9]*', run_id):
@@ -414,6 +433,10 @@ def restore(run_id):
             {'tests':153,'pass':152,'fail':0,'skipped':1},
             {'tests':220,'pass':219,'fail':0,'skipped':1},
         )
+        if complete == {'tests':350, 'pass':349, 'fail':0, 'skipped':1}:
+            if host350_test_input_hash() != HOST350_TEST_INPUT_SHA256:
+                raise ValueError('Original350 Host test-source fingerprint changed')
+            complete_signatures += (complete,)
         if focused != {'tests':7,'pass':7,'fail':0,'skipped':0} or complete not in complete_signatures:
             raise ValueError('Original exact Host case counts changed or were incomplete')
         fingerprint = output('node','-p','JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch})').strip()

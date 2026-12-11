@@ -1,0 +1,64 @@
+{
+  "scope": "Author full immutable Git readbacks of the existing Host350 cohort source proposal and exact unittest input custody",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceBase": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+  "objects": [
+    {
+      "role": "importer",
+      "path": "Scripts/ProductSplit/restore_host_proof.py",
+      "gitBlob": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+      "bytes": 41997,
+      "sha256": "e3b0579e0c1873c9fca830bccff621ada440e6568809ad9692158d706736fb15",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "tests",
+      "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+      "gitBlob": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+      "bytes": 59539,
+      "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "gitBlob": "e52dc2e1e730b7d9262a0aab7d78a19f5f7a5d47",
+      "bytes": 10503,
+      "sha256": "79979a0a7970f599845097eb9332895e888a78cdbd675f59ac4c0adb2bb3a3fb",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "inputManifest",
+      "gitBlob": "5cd2dd909d2875e5bd3fd482b4f979ad91ec182a",
+      "bytes": 79449,
+      "sha256": "028faf6b7d9b3180267a6c7c7c6b25d8c9df62356e1087c5c19b83c5843f0241",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "inputBundle",
+      "gitBlob": "8e0367bff2d39b8e958e8599047620c9d9b05e9e",
+      "bytes": 731692,
+      "sha256": "b8a72173a61829c4e393b7ffb47ea9052d1cb5f7520c8ea47447a6f83485471f",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "sourceReceipt",
+      "gitBlob": "1e21e13884ae846ab075707f99e1c14ac8944bfe",
+      "bytes": 29952,
+      "sha256": "b43d3ccd9e71b39d22eaa108845f1da5a762e66cac2e893843a24c500060115e",
+      "fullReadbackExact": true
+    }
+  ],
+  "payloadObjects": 6,
+  "payloadBytes": 953132,
+  "allReadbacksExact": true,
+  "sourceInverseGroups": 6,
+  "strictPatchHunks": 6,
+  "originalWholeTestMethodsPreserved": 63,
+  "currentModuleMethods": 69,
+  "selectedClassMethods": 16,
+  "authorTestExecution": "NOT_RUN",
+  "actualHostAcceptance": "NOT_GRANTED",
+  "priorActualFailedStep15": "INELIGIBLE",
+  "native": "NOT_RUN",
+  "refChanges": false
+}

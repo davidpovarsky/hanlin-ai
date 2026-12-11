@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_RUNTIME_BUNDLE_MANUAL_HOST_VALIDATION_SOURCE_RECEIPT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBase": {
+    "commit": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+    "tree": "3da57d8158445f855c97a46c7e1e9c8f5f50fad9",
+    "parent": "c6c72ef61a434078dc9b91b3620ea273405e7b61"
+  },
+  "subsequentEvidenceOnlyHead": {
+    "commit": "b3367c5d8f447a5bc0648be983656dfb95118aa7",
+    "tree": "d1df75ff0760bdcb0359e083a8a36c990c654609",
+    "parent": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+    "basis": "Root independently reported exactly16 evidence additions and no source/lock/workflow changes; candidate parents are the directly read fixed65b bodies."
+  },
+  "problem": "The registered original runtime-bundle workflow has no manual Host-only validation path. Its existing default graph allocates Apple Node/Python/native assembly before release. Shipping documentation must be checked against a current archive produced by the unchanged full Host producer.",
+  "authorization": {
+    "author": "/root/shortcuts_source",
+    "rootApprovedImmutableCandidate": true,
+    "scope": "Only the original workflow plus one existing structural test method",
+    "ownerClaim": "Root relayed workflow claim to Main in msg-9957222e4f734c5a8ce8f81b0414b551; ownership response is a Root integration prerequisite.",
+    "refMutationAuthorizedToLane": false
+  },
+  "candidates": [
+    {
+      "path": ".github/workflows/build-runtime-bundle.yml",
+      "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+      "bytes": 51230,
+      "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb",
+      "parent": {
+        "path": ".github/workflows/build-runtime-bundle.yml",
+        "gitBlob": "649d0512656591f09fa37feb62385729984ce44d",
+        "bytes": 46917,
+        "sha256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61"
+      },
+      "fullReadbackExact": true
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+      "gitBlob": "847ee1b21d7a42207f338abcce929fecde7464fa",
+      "bytes": 16846,
+      "sha256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2",
+      "parent": {
+        "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+        "gitBlob": "31ddaedcfa95f4ec5c3573f67844a2d493725bf5",
+        "bytes": 11378,
+        "sha256": "e2e96542cca07f7b1ba2fa0563bc9b3cf1a474a202de95eeece4149ae615ee83"
+      },
+      "fullReadbackExact": true
+    }
+  ],
+  "patch": {
+    "gitBlob": "a3e44e96ac778a4086aba1c21f037dd7a779aeac",
+    "bytes": 11136,
+    "sha256": "5a43266e7b88a63d8d6626849fec5b800f5dcb0d14af1a0349e2691808ea3d3c",
+    "fullReadbackExact": true,
+    "strictApplication": [
+      {
+        "path": ".github/workflows/build-runtime-bundle.yml",
+        "strictApplicationExact": true,
+        "hunks": [
+          {
+            "oldStart": 3,
+            "newStart": 3,
+            "oldCount": 6,
+            "newCount": 11
+          },
+          {
+            "oldStart": 40,
+            "newStart": 45,
+            "oldCount": 8,
+            "newCount": 101
+          },
+          {
+            "oldStart": 969,
+            "newStart": 1067,
+            "oldCount": 7,
+            "newCount": 7
+          }
+        ]
+      },
+      {
+        "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+        "strictApplicationExact": true,
+        "hunks": [
+          {
+            "oldStart": 198,
+            "newStart": 198,
+            "oldCount": 6,
+            "newCount": 92
+          }
+        ]
+      }
+    ]
+  },
+  "fullSequentialSourceInverses": [
+    {
+      "path": ".github/workflows/build-runtime-bundle.yml",
+      "groups": [
+        {
+          "label": "manual-only optional Boolean",
+          "old": "  workflow_dispatch:\n    inputs:\n",
+          "new": "  workflow_dispatch:\n    inputs:\n      host_only_validation:\n        description: Prepare current Host and validate shipping SDK docs only; never build or publish native bundles\n        type: boolean\n        required: false\n        default: false\n",
+          "offsetUTF16": 36,
+          "offsetBytes": 36,
+          "beforeSHA256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61",
+          "afterSHA256": "3cc9a3eadc02d482beb090ec101a966c98a205e3d1c81de859d1272901908af7"
+        },
+        {
+          "label": "manual-only independent original Host validation job",
+          "old": "jobs:\n  plan-runtime:\n",
+          "new": "jobs:\n  validate-runtime-host:\n    name: Validate current Host and shipping SDK documentation\n    if: ${{ github.event_name == 'workflow_dispatch' && inputs.host_only_validation == true }}\n    runs-on: ubuntu-latest\n    timeout-minutes: 20\n    permissions:\n      contents: read\n    steps:\n      - name: Checkout exact validation source\n        id: checkout\n        uses: actions/checkout@v7.0.1\n        with:\n          ref: ${{ github.sha }}\n          persist-credentials: false\n\n      - name: Read pinned host Node version\n        id: lock\n        run: echo \"node_version=$(node -p 'require(\"./RuntimeDependencies.lock.json\").node.version')\" >> \"$GITHUB_OUTPUT\"\n\n      - name: Set up pinned host Node\n        uses: actions/setup-node@v7.1.0\n        with:\n          node-version: ${{ steps.lock.outputs.node_version }}\n\n      - name: Prepare and test current runtime host\n        id: prepare\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build/runtime-host-validation\n          # This job restores no prepared archive. Require a fresh producer output.\n          test ! -e build/runtime-host\n          bash Scripts/Runtime/prepare-runtime-host.sh 2>&1 | tee build/runtime-host-validation/prepare-host.log\n\n      - name: Validate exact shipping SDK documentation\n        id: documentation\n        shell: bash\n        run: |\n          set -euo pipefail\n          node Scripts/MiniApps/check-authoring-examples.mjs \\\n            --sdk-archive build/runtime-host/RuntimeHostResources.zip \\\n            --require-sdk-docs \\\n            --report build/runtime-host-validation/miniapp-documentation-snippets.json \\\n            2>&1 | tee build/runtime-host-validation/documentation-check.log\n\n      - name: Preserve Host validation evidence\n        if: always()\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build/runtime-host-validation\n          printf '%s\\n' \\\n            \"run_id=$GITHUB_RUN_ID\" \\\n            \"run_attempt=$GITHUB_RUN_ATTEMPT\" \\\n            \"source_sha=$GITHUB_SHA\" \\\n            \"prepare=${{ steps.prepare.outcome }}\" \\\n            \"documentation=${{ steps.documentation.outcome }}\" \\\n            > build/runtime-host-validation/run-identity.txt\n          node --version > build/runtime-host-validation/node-version.txt\n          npm --version > build/runtime-host-validation/npm-version.txt\n          df -h > build/runtime-host-validation/disk-usage.txt\n          git rev-parse HEAD > build/runtime-host-validation/actual-source-commit.txt\n          git status --porcelain=v1 > build/runtime-host-validation/source-status.txt\n          git diff --binary HEAD > build/runtime-host-validation/source-changes.patch\n          shasum -a 256 \\\n            RuntimeDependencies.lock.json \\\n            .github/workflows/build-runtime-bundle.yml \\\n            Scripts/Runtime/prepare-runtime-host.sh \\\n            Scripts/Runtime/runtime_host_archive.py \\\n            Scripts/MiniApps/install-tooling.mjs \\\n            Scripts/MiniApps/stage-sdk.mjs \\\n            Scripts/MiniApps/check-authoring-examples.mjs \\\n            Scripts/MiniApps/authoring-examples.json \\\n            docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md \\\n            > build/runtime-host-validation/input-hashes.txt\n\n      - name: Upload Host validation evidence\n        if: always()\n        uses: actions/upload-artifact@v7.0.2\n        with:\n          name: runtime-host-validation-${{ github.run_id }}-${{ github.run_attempt }}\n          path: |\n            build/runtime-host/\n            build/runtime-host-validation/\n            Scripts/Expo/node_modules/.hanlin-miniapp-install.json\n            build/acceptance/expo-type-declarations/corrections.json\n            Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json\n          include-hidden-files: true\n          if-no-files-found: error\n          retention-days: 14\n          compression-level: 0\n\n  plan-runtime:\n",
+          "offsetUTF16": 1216,
+          "offsetBytes": 1216,
+          "beforeSHA256": "3cc9a3eadc02d482beb090ec101a966c98a205e3d1c81de859d1272901908af7",
+          "afterSHA256": "3e7a5b8a33ebd084415f46aaee15ac265f7ebc391775553ed5e88a2a597f711b"
+        },
+        {
+          "label": "skip original planner only in explicit manual Host mode",
+          "old": "  plan-runtime:\n    name: Plan immutable runtime bundle\n",
+          "new": "  plan-runtime:\n    name: Plan immutable runtime bundle\n    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.host_only_validation == true) }}\n",
+          "offsetUTF16": 5130,
+          "offsetBytes": 5130,
+          "beforeSHA256": "3e7a5b8a33ebd084415f46aaee15ac265f7ebc391775553ed5e88a2a597f711b",
+          "afterSHA256": "8dc577222004ab19838bcfabcc3d58328fba65355179976106d483fac30d6c5e"
+        },
+        {
+          "label": "fence original always publisher in explicit manual Host mode",
+          "old": "  publish-runtime-release:\n    name: publish-runtime-release\n    needs:\n      - plan-runtime\n      - assemble-runtime-bundle\n    if: always()\n",
+          "new": "  publish-runtime-release:\n    name: publish-runtime-release\n    needs:\n      - plan-runtime\n      - assemble-runtime-bundle\n    if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.host_only_validation == true) }}\n",
+          "offsetUTF16": 45302,
+          "offsetBytes": 45349,
+          "beforeSHA256": "8dc577222004ab19838bcfabcc3d58328fba65355179976106d483fac30d6c5e",
+          "afterSHA256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+      "groups": [
+        {
+          "label": "existing workflow class structural regression",
+          "old": "",
+          "new": "\n    def test_manual_host_validation_keeps_original_producer_and_cannot_publish(self):\n        import yaml\n        root = Path(__file__).parents[3]\n        workflow = yaml.safe_load((root / \".github/workflows/build-runtime-bundle.yml\").read_text(encoding=\"utf-8\"))\n        events = workflow.get(\"on\", workflow.get(True))\n        manual = events[\"workflow_dispatch\"][\"inputs\"][\"host_only_validation\"]\n        self.assertEqual(manual[\"type\"], \"boolean\")\n        self.assertIs(manual[\"default\"], False)\n        self.assertIs(manual[\"required\"], False)\n        self.assertNotIn(\"host_only_validation\", events[\"workflow_call\"][\"inputs\"])\n        self.assertIs(events[\"workflow_dispatch\"][\"inputs\"][\"publish_release\"][\"default\"], True)\n        self.assertEqual(workflow[\"concurrency\"], {\n            \"group\": \"runtime-core-bundle-${{ github.ref }}\", \"cancel-in-progress\": False,\n        })\n\n        jobs = workflow[\"jobs\"]\n        self.assertEqual(set(jobs), {\n            \"plan-runtime\", \"build-node\", \"prepare-python-runtime\", \"prepare-runtime-host\",\n            \"assemble-runtime-bundle\", \"publish-runtime-release\", \"validate-runtime-host\",\n        })\n        mode = \"github.event_name == 'workflow_dispatch' && inputs.host_only_validation == true\"\n        self.assertEqual(jobs[\"plan-runtime\"][\"if\"].strip(), \"${{ !(\" + mode + \") }}\")\n        self.assertEqual(jobs[\"publish-runtime-release\"][\"if\"].strip(),\n                         \"${{ always() && !(\" + mode + \") }}\")\n        for name in (\"build-node\", \"prepare-python-runtime\", \"prepare-runtime-host\"):\n            self.assertEqual(jobs[name][\"needs\"], \"plan-runtime\")\n            self.assertNotIn(\"always(\", jobs[name][\"if\"])\n        self.assertIn(\"needs.plan-runtime.result == 'success'\", jobs[\"assemble-runtime-bundle\"][\"if\"])\n\n        host = jobs[\"validate-runtime-host\"]\n        self.assertEqual(host[\"if\"].strip(), \"${{ \" + mode + \" }}\")\n        self.assertNotIn(\"needs\", host)\n        self.assertEqual(host[\"runs-on\"], \"ubuntu-latest\")\n        self.assertEqual(host[\"timeout-minutes\"], 20)\n        self.assertEqual(host[\"permissions\"], {\"contents\": \"read\"})\n        steps = host[\"steps\"]\n        checkout = next(step for step in steps if step.get(\"id\") == \"checkout\")\n        self.assertEqual(checkout[\"with\"][\"ref\"], \"${{ github.sha }}\")\n        self.assertIs(checkout[\"with\"][\"persist-credentials\"], False)\n        lock = next(step for step in steps if step.get(\"id\") == \"lock\")\n        self.assertIn('require(\"./RuntimeDependencies.lock.json\").node.version', lock[\"run\"])\n        setup = next(step for step in steps if step.get(\"uses\", \"\").startswith(\"actions/setup-node@\"))\n        self.assertEqual(setup[\"with\"][\"node-version\"], \"${{ steps.lock.outputs.node_version }}\")\n\n        prepare = next(step for step in steps if step.get(\"id\") == \"prepare\")\n        documentation = next(step for step in steps if step.get(\"id\") == \"documentation\")\n        self.assertLess(steps.index(prepare), steps.index(documentation))\n        for step in (prepare, documentation):\n            self.assertNotIn(\"continue-on-error\", step)\n            self.assertNotIn(\"if\", step)\n            self.assertIn(\"set -euo pipefail\", step[\"run\"])\n        self.assertIn(\"test ! -e build/runtime-host\", prepare[\"run\"].splitlines())\n        self.assertIn(\"bash Scripts/Runtime/prepare-runtime-host.sh 2>&1 | tee\", prepare[\"run\"])\n        self.assertIn(\"node Scripts/MiniApps/check-authoring-examples.mjs\", documentation[\"run\"])\n        self.assertIn(\"--sdk-archive build/runtime-host/RuntimeHostResources.zip\", documentation[\"run\"])\n        self.assertIn(\"--require-sdk-docs\", documentation[\"run\"])\n        self.assertIn(\"--report build/runtime-host-validation/miniapp-documentation-snippets.json\",\n                      documentation[\"run\"])\n        self.assertIn(\"| tee build/runtime-host-validation/documentation-check.log\", documentation[\"run\"])\n\n        preserve = next(step for step in steps if step.get(\"name\") == \"Preserve Host validation evidence\")\n        upload = next(step for step in steps if step.get(\"uses\", \"\").startswith(\"actions/upload-artifact@\"))\n        self.assertEqual(preserve[\"if\"], \"always()\")\n        self.assertEqual(upload[\"if\"], \"always()\")\n        for identity in (\"$GITHUB_RUN_ID\", \"$GITHUB_RUN_ATTEMPT\", \"$GITHUB_SHA\",\n                         \"steps.prepare.outcome\", \"steps.documentation.outcome\"):\n            self.assertIn(identity, preserve[\"run\"])\n        self.assertIn(\"git diff --binary HEAD\", preserve[\"run\"])\n        self.assertEqual(upload[\"with\"][\"name\"],\n                         \"runtime-host-validation-${{ github.run_id }}-${{ github.run_attempt }}\")\n        self.assertEqual(upload[\"with\"][\"if-no-files-found\"], \"error\")\n        self.assertIs(upload[\"with\"][\"include-hidden-files\"], True)\n        for output in (\n            \"build/runtime-host/\", \"build/runtime-host-validation/\",\n            \"Scripts/Expo/node_modules/.hanlin-miniapp-install.json\",\n            \"Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json\",\n            \"build/acceptance/expo-type-declarations/corrections.json\",\n        ):\n            self.assertIn(output, upload[\"with\"][\"path\"].splitlines())\n        for forbidden in (\n            \"gh release\", \"git push\", \"actions/download-artifact\", \"actions/cache\",\n            \"prepare-runtime-core.sh\", \"assemble-runtime-bundle.sh\", \"reuse_artifacts_run_id\",\n            \"secrets.\", \"GH_TOKEN\",\n        ):\n            self.assertNotIn(forbidden, str(host))\n",
+          "offsetUTF16": 11329,
+          "offsetBytes": 11329,
+          "beforeSHA256": "e2e96542cca07f7b1ba2fa0563bc9b3cf1a474a202de95eeece4149ae615ee83",
+          "afterSHA256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "fullForwardReverseExact": true,
+    "workflowGroups": 4,
+    "testGroups": 1,
+    "oldSixJobs": [
+      {
+        "name": "plan-runtime",
+        "bytes": 6830,
+        "sha256": "ea4329b59c6d65b757f5fa9c61fa5c434d1a07969ca6be2d86b2035155fdc624",
+        "unchangedAfterOnlyApprovedModeGuard": true
+      },
+      {
+        "name": "build-node",
+        "bytes": 13766,
+        "sha256": "523930d05474503a1bb2b8dda70dde2ac7a520b2f3af9056137d833cf19fd122",
+        "unchangedAfterOnlyApprovedModeGuard": true
+      },
+      {
+        "name": "prepare-python-runtime",
+        "bytes": 4712,
+        "sha256": "af0e4d10cb1b5902682b22e7eaa6a55aeb9550bbe2ed0cd085c57989bf254d2d",
+        "unchangedAfterOnlyApprovedModeGuard": true
+      },
+      {
+        "name": "prepare-runtime-host",
+        "bytes": 3765,
+        "sha256": "cb09842e1a7afd677f3ffe505c1238a843bb95e09307a0bb69489e22f9209521",
+        "unchangedAfterOnlyApprovedModeGuard": true
+      },
+      {
+        "name": "assemble-runtime-bundle",
+        "bytes": 11048,
+        "sha256": "769dcc0ed410a37a0e2e324aa390cb2121b8969ab4b8094242cd44852bdad45a",
+        "unchangedAfterOnlyApprovedModeGuard": true
+      },
+      {
+        "name": "publish-runtime-release",
+        "bytes": 5788,
+        "sha256": "f4e5858244ee6e17df0932b7c658a93eba87555fb12d0069d9686768fd3d2078",
+        "unchangedAfterOnlyApprovedModeGuard": true
+      }
+    ],
+    "wholeWorkflowReverseExact": true,
+    "workflowCallExact": {
+      "bytes": 258,
+      "sha256": "b8b0dd93d5c03c572a51afb57769987179175d4e8711fba470d1ce32a6e359b1"
+    },
+    "globalPermissionsConcurrencyExact": {
+      "bytes": 138,
+      "sha256": "76916b8dbd6f215950565935facab1832c4f9985eaa6e2c7695b0ae3d219d500"
+    },
+    "newJobOnly": "validate-runtime-host",
+    "noHostOrTests": true,
+    "preservedOldMethods": [
+      "test_native_components_can_pass_when_unrelated_parent_or_host_failed",
+      "test_in_progress_foreign_or_unexpected_workflow_cannot_supply_components",
+      "test_native_identity_change_cannot_be_hidden_by_matching_artifact_names",
+      "test_different_host_dependency_hash_keeps_exact_original_native_artifact_identity",
+      "test_missing_duplicate_expired_empty_or_unsigned_artifact_is_rejected",
+      "test_zero_step_success_is_not_actual_production",
+      "test_failed_job_is_rejected_even_if_build_wrapper_exited_success",
+      "test_later_actual_failed_attempt_cannot_reuse_an_old_success",
+      "test_cloned_rerun_steps_keep_original_executed_attempt_and_job",
+      "test_zero_step_later_allocation_cancel_does_not_invent_a_failed_execution",
+      "test_later_setup_failure_with_a_never_started_build_is_not_an_execution",
+      "test_wrong_job_run_sha_or_nonexecuted_step_cannot_pass",
+      "test_real_archive_bytes_must_match_authenticated_digest_before_extraction",
+      "test_even_correctly_hashed_archive_cannot_escape_its_input_directory",
+      "test_reuse_requires_current_host_and_carries_exact_receipt_into_bundle"
+    ],
+    "newMethod": "test_manual_host_validation_keeps_original_producer_and_cannot_publish",
+    "totalModuleMethods": 16,
+    "focusedClassMethods": 2
+  },
+  "behavior": {
+    "enabledOnlyWhen": "github.event_name == 'workflow_dispatch' && inputs.host_only_validation == true",
+    "selector": {
+      "event": "workflow_dispatch",
+      "name": "host_only_validation",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "workflowCallInputAdded": false
+    },
+    "decisionTable": [
+      {
+        "event": "workflow_dispatch",
+        "input": true,
+        "hostValidation": "run",
+        "oldPlanner": "skip",
+        "oldDependents": "skip through unchanged needs/plan-success predicates",
+        "oldPublisher": "skip through explicit mode guard"
+      },
+      {
+        "event": "workflow_dispatch",
+        "input": false,
+        "hostValidation": "skip",
+        "oldGraph": "unchanged"
+      },
+      {
+        "event": "push",
+        "input": "undefined",
+        "hostValidation": "skip",
+        "oldGraph": "unchanged"
+      },
+      {
+        "event": "workflow_call",
+        "input": "not declared",
+        "hostValidation": "skip (host_only_validation is not a declared reusable-workflow input)",
+        "oldGraph": "unchanged for existing reusable callers"
+      }
+    ],
+    "decisionTableBasis": "Source predicates and documented GitHub boolean-input/job-needs semantics; not a simulated workflow execution.",
+    "originalGuardsChangedOnly": [
+      "plan-runtime gains NOT(manual-and-true)",
+      "publish-runtime-release keeps always() and adds the same NOT predicate"
+    ],
+    "unchangedWorkflowCall": true,
+    "unchangedOldJobBodiesExceptTwoGuards": true,
+    "concurrency": {
+      "group": "runtime-core-bundle-${{ github.ref }}",
+      "cancelInProgress": false,
+      "note": "Shares existing queue; does not cancel other bundle runs."
+    },
+    "newJob": {
+      "name": "validate-runtime-host",
+      "runner": "ubuntu-latest",
+      "timeoutMinutes": 20,
+      "permissions": {
+        "contents": "read"
+      },
+      "checkout": "github.sha",
+      "persistCredentials": false,
+      "secretEnvironment": false,
+      "nodeVersion": "24.5.0 from the original RuntimeDependencies.lock.json",
+      "commands": [
+        "bash Scripts/Runtime/prepare-runtime-host.sh",
+        "node Scripts/MiniApps/check-authoring-examples.mjs --sdk-archive build/runtime-host/RuntimeHostResources.zip --require-sdk-docs --report build/runtime-host-validation/miniapp-documentation-snippets.json"
+      ],
+      "preexistingOutputRejected": "build/runtime-host",
+      "producerUnchanged": true,
+      "fullHostTestsRequired": true,
+      "allThreeEnginesRequired": true,
+      "continueOnError": false,
+      "noArchiveRestore": true,
+      "noNativeJobs": true,
+      "noReleaseOrPush": true
+    },
+    "evidence": {
+      "alwaysSteps": true,
+      "artifactName": "runtime-host-validation-${{ github.run_id }}-${{ github.run_attempt }}",
+      "paths": [
+        "build/runtime-host/",
+        "build/runtime-host-validation/",
+        "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+        "build/acceptance/expo-type-declarations/corrections.json",
+        "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json"
+      ],
+      "retentionDays": 14,
+      "includeHiddenFiles": true,
+      "ifNoFilesFound": "error",
+      "actualStepOutcomes": true,
+      "actualGitHeadStatusAndBinaryDiff": true,
+      "noFabricatedAcceptance": true,
+      "limitation": "always() schedules collection/upload after ordinary step failures; runner loss, job cancellation or timeout may prevent artifacts. Native/runtime product acceptance is not inferred."
+    }
+  },
+  "originalSourceReadset": [
+    {
+      "path": ".github/workflows/build-runtime-bundle.yml",
+      "gitBlob": "649d0512656591f09fa37feb62385729984ce44d",
+      "bytes": 46917,
+      "sha256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+      "gitBlob": "31ddaedcfa95f4ec5c3573f67844a2d493725bf5",
+      "bytes": 11378,
+      "sha256": "e2e96542cca07f7b1ba2fa0563bc9b3cf1a474a202de95eeece4149ae615ee83"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "bytes": 5553,
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+    },
+    {
+      "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+      "gitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+      "bytes": 18028,
+      "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6"
+    },
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+    },
+    {
+      "path": "Scripts/Runtime/verify_runtime_reuse.py",
+      "gitBlob": "be966b3086b8a4f51e36cf30d967c394b3437d06",
+      "bytes": 10507,
+      "sha256": "6dad51537864129eefa3441db8ad03504563fcbf10f9402f806ae3f1bd36cf74"
+    },
+    {
+      "path": "Scripts/Runtime/runtime_native_identity.py",
+      "gitBlob": "63a340ddfaff66f517e118ab9fabf90847d62632",
+      "bytes": 3239,
+      "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2"
+    },
+    {
+      "path": "Scripts/Runtime/assemble-runtime-bundle.sh",
+      "gitBlob": "1abdbd66ab9b599269ffa53adbf56969f85a24ce",
+      "bytes": 10990,
+      "sha256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264"
+    },
+    {
+      "path": "Scripts/Expo/prepare-types.mjs",
+      "gitBlob": "1375ddf6c60c384585a5cfa7af77646831852154",
+      "bytes": 7527,
+      "sha256": "29ee92b2d9fef04f1d6b364c59ee03d787abc05b629f931809733c23b054e778"
+    }
+  ],
+  "testExecution": {
+    "status": "NOT_RUN",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests",
+      "-v"
+    ],
+    "inputBundle": {
+      "gitBlob": "8eda2dffb8e12d07dc217c392ca5de686c5a2197",
+      "bytes": 151077,
+      "sha256": "ffde23e63270d4526f06ce98cc6fbe684ad4e8878b86db2ff0c0295c8dc3f727",
+      "fullReadbackExact": true
+    },
+    "fivePaths": [
+      ".github/workflows/build-runtime-bundle.yml",
+      "Scripts/Runtime/Tests/test_runtime_reuse.py",
+      "Scripts/Runtime/verify_runtime_reuse.py",
+      "Scripts/Runtime/runtime_native_identity.py",
+      "Scripts/Runtime/assemble-runtime-bundle.sh"
+    ],
+    "candidateBytes": 92812,
+    "baselineBytes": 88499,
+    "uniqueRawBodies": 6,
+    "uniqueRawBodyBytes": 139729,
+    "prerequisites": [
+      "Existing Python3",
+      "Existing PyYAML"
+    ],
+    "noNpmNativeOrLargeCheckout": true,
+    "expectedBaseline": {
+      "tests": 2,
+      "passes": 1,
+      "errors": 1,
+      "failures": 0,
+      "error": "KeyError('host_only_validation')",
+      "meaning": "Existing method passes; new method reaches the absent selector. This is an expected missing-capability result, not an import failure or executed result."
+    },
+    "expectedCandidate": {
+      "tests": 2,
+      "passes": 2,
+      "errors": 0,
+      "failures": 0
+    },
+    "oldModuleMethods": 15,
+    "newModuleMethods": 16,
+    "noOldMethodEdited": true
+  },
+  "primarySemanticsSources": [
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+    "https://docs.github.com/en/actions/learn-github-actions/contexts",
+    "https://github.com/actions/upload-artifact/blob/v7.0.2/action.yml"
+  ],
+  "actualBoundary": {
+    "sourceBlobsCreatedAndFullReadback": true,
+    "sourceTextChecks": true,
+    "pythonExecuted": false,
+    "yamlRuntimeExecuted": false,
+    "workflowDispatched": false,
+    "hostExecuted": false,
+    "compilerExecuted": false,
+    "testsRun": false,
+    "refsChanged": false,
+    "releasePublished": false,
+    "nativeAuthority": false
+  },
+  "sourceOnlyVerdict": "READY_FOR_INDEPENDENT_SOURCE_PEER_AND_ROOT_PORTABLE_STRUCTURAL_TESTS; hosted producer/checker acceptance remains pending",
+  "metadataHistory": {
+    "priorReceipt": "ed1f64921acfc6b6fd1333d15e7191eccbf8828d",
+    "note": "Clarified the reusable-workflow row only: the selector is not declared in workflow_call. Operative source and all checks unchanged."
+  }
+}

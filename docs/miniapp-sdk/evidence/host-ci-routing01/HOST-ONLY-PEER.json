@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_HOST_ONLY_RUNTIME_WORKFLOW_SOURCE_REVIEW",
+  "reviewer": "/root/miniapps_share",
+  "author": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "CLEAR_SOURCE_ONLY",
+  "correctionRequested": false,
+  "scope": "Two source files in the existing registered workflow and existing RuntimeReuseWorkflowTests class; immutable source/inventory review only.",
+  "fixedBase": {
+    "commit": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+    "tree": "3da57d8158445f855c97a46c7e1e9c8f5f50fad9",
+    "parent": "c6c72ef61a434078dc9b91b3620ea273405e7b61"
+  },
+  "currentPreimages": {
+    "commit": "b3367c5d8f447a5bc0648be983656dfb95118aa7",
+    "workflow": {
+      "path": ".github/workflows/build-runtime-bundle.yml",
+      "git": "649d0512656591f09fa37feb62385729984ce44d",
+      "bytes": 46917,
+      "sha256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61"
+    },
+    "test": {
+      "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+      "git": "31ddaedcfa95f4ec5c3573f67844a2d493725bf5",
+      "bytes": 11378,
+      "sha256": "e2e96542cca07f7b1ba2fa0563bc9b3cf1a474a202de95eeece4149ae615ee83"
+    },
+    "fullParentBodiesExact": true,
+    "limit": "The Root-reported evidence-only whole commit delta is attributed; this peer independently fetched both source preimages and the named supporting paths at b336."
+  },
+  "authorPacket": {
+    "receipt": {
+      "git": "f5254986d6ee4ada94eab98aa5c2172255547bf9",
+      "bytes": 27940,
+      "sha256": "293f4568107117a57200f1b0ef39d4dbd0493138b4bbbb840a1c475f8d2c2c4a"
+    },
+    "readback": {
+      "git": "0c35ef70d219107664729a527ca767c0c107b1a6",
+      "bytes": 2011,
+      "sha256": "7c6dd5cf55d4f2d493404cef89bf8dc6e75e7056fc3169e99c1dfe5e0dec9846"
+    },
+    "members": [
+      {
+        "role": "workflowVerified",
+        "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+        "bytes": 51230,
+        "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb",
+        "fullReadbackExact": true,
+        "exact": true
+      },
+      {
+        "role": "testVerified",
+        "gitBlob": "847ee1b21d7a42207f338abcce929fecde7464fa",
+        "bytes": 16846,
+        "sha256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2",
+        "fullReadbackExact": true,
+        "exact": true
+      },
+      {
+        "role": "patch",
+        "gitBlob": "a3e44e96ac778a4086aba1c21f037dd7a779aeac",
+        "bytes": 11136,
+        "sha256": "5a43266e7b88a63d8d6626849fec5b800f5dcb0d14af1a0349e2691808ea3d3c",
+        "fullReadbackExact": true,
+        "exact": true
+      },
+      {
+        "role": "inputBundleVerified",
+        "gitBlob": "8eda2dffb8e12d07dc217c392ca5de686c5a2197",
+        "bytes": 151077,
+        "sha256": "ffde23e63270d4526f06ce98cc6fbe684ad4e8878b86db2ff0c0295c8dc3f727",
+        "fullReadbackExact": true,
+        "exact": true
+      },
+      {
+        "role": "sourceReceiptVerified",
+        "gitBlob": "f5254986d6ee4ada94eab98aa5c2172255547bf9",
+        "bytes": 27940,
+        "sha256": "293f4568107117a57200f1b0ef39d4dbd0493138b4bbbb840a1c475f8d2c2c4a",
+        "fullReadbackExact": true,
+        "exact": true
+      }
+    ],
+    "totalPayloadBytes": 258229,
+    "totalWithReadbackBytes": 260240,
+    "allSixCompleteBodiesExact": true
+  },
+  "independentChecks": {
+    "sourceRows": [
+      {
+        "role": "workflowParent",
+        "git": "649d0512656591f09fa37feb62385729984ce44d",
+        "bytes": 46917,
+        "sha256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "workflowCandidate",
+        "git": "30ccd93f18152ad0a645ba4311228de3f6769222",
+        "bytes": 51230,
+        "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "testParent",
+        "key": "testParent",
+        "git": "31ddaedcfa95f4ec5c3573f67844a2d493725bf5",
+        "bytes": 11378,
+        "sha256": "e2e96542cca07f7b1ba2fa0563bc9b3cf1a474a202de95eeece4149ae615ee83",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "testCandidate",
+        "git": "847ee1b21d7a42207f338abcce929fecde7464fa",
+        "bytes": 16846,
+        "sha256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "prepare",
+        "key": "prepare",
+        "git": "904e2272331bb141af96aef9ad37b0f1e756936a",
+        "bytes": 5553,
+        "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "checker",
+        "key": "checker",
+        "git": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+        "bytes": 18028,
+        "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "reuse",
+        "key": "reuse",
+        "path": "Scripts/Runtime/verify_runtime_reuse.py",
+        "git": "be966b3086b8a4f51e36cf30d967c394b3437d06",
+        "bytes": 10507,
+        "sha256": "6dad51537864129eefa3441db8ad03504563fcbf10f9402f806ae3f1bd36cf74",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "nativeIdentity",
+        "key": "nativeIdentity",
+        "path": "Scripts/Runtime/runtime_native_identity.py",
+        "git": "63a340ddfaff66f517e118ab9fabf90847d62632",
+        "bytes": 3239,
+        "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "assembly",
+        "key": "assembly",
+        "path": "Scripts/Runtime/assemble-runtime-bundle.sh",
+        "git": "1abdbd66ab9b599269ffa53adbf56969f85a24ce",
+        "bytes": 10990,
+        "sha256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "lock",
+        "git": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+        "bytes": 7967,
+        "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "prepareTypes",
+        "git": "1375ddf6c60c384585a5cfa7af77646831852154",
+        "bytes": 7527,
+        "sha256": "29ee92b2d9fef04f1d6b364c59ee03d787abc05b629f931809733c23b054e778",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "stage",
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "git": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "archive",
+        "path": "Scripts/Runtime/runtime_host_archive.py",
+        "git": "02d345a91e7093a208825522ab1e85135b9d5c97",
+        "bytes": 13467,
+        "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a",
+        "fullReadbackExact": true
+      },
+      {
+        "role": "hostAuthoring",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "git": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "bytes": 102252,
+        "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+        "fullReadbackExact": true
+      }
+    ],
+    "allNineAuthorOriginalRowsExact": true,
+    "authorOriginalRowsBytes": 122106,
+    "forwardAndReverseGroups": [
+      {
+        "path": ".github/workflows/build-runtime-bundle.yml",
+        "groups": [
+          {
+            "label": "manual-only optional Boolean",
+            "byteOffset": 36,
+            "oldBytes": 33,
+            "newBytes": 247,
+            "beforeSHA256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61",
+            "afterSHA256": "3cc9a3eadc02d482beb090ec101a966c98a205e3d1c81de859d1272901908af7",
+            "forwardExact": true
+          },
+          {
+            "label": "manual-only independent original Host validation job",
+            "byteOffset": 1216,
+            "oldBytes": 22,
+            "newBytes": 3930,
+            "beforeSHA256": "3cc9a3eadc02d482beb090ec101a966c98a205e3d1c81de859d1272901908af7",
+            "afterSHA256": "3e7a5b8a33ebd084415f46aaee15ac265f7ebc391775553ed5e88a2a597f711b",
+            "forwardExact": true
+          },
+          {
+            "label": "skip original planner only in explicit manual Host mode",
+            "byteOffset": 5130,
+            "oldBytes": 56,
+            "newBytes": 154,
+            "beforeSHA256": "3e7a5b8a33ebd084415f46aaee15ac265f7ebc391775553ed5e88a2a597f711b",
+            "afterSHA256": "8dc577222004ab19838bcfabcc3d58328fba65355179976106d483fac30d6c5e",
+            "forwardExact": true
+          },
+          {
+            "label": "fence original always publisher in explicit manual Host mode",
+            "byteOffset": 45349,
+            "oldBytes": 142,
+            "newBytes": 235,
+            "beforeSHA256": "8dc577222004ab19838bcfabcc3d58328fba65355179976106d483fac30d6c5e",
+            "afterSHA256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb",
+            "forwardExact": true
+          }
+        ],
+        "fullForwardAndReverseExact": true
+      },
+      {
+        "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+        "groups": [
+          {
+            "label": "existing workflow class structural regression",
+            "byteOffset": 11329,
+            "oldBytes": 0,
+            "newBytes": 5468,
+            "beforeSHA256": "e2e96542cca07f7b1ba2fa0563bc9b3cf1a474a202de95eeece4149ae615ee83",
+            "afterSHA256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2",
+            "forwardExact": true
+          }
+        ],
+        "fullForwardAndReverseExact": true
+      }
+    ],
+    "strictPatch": {
+      "files": [
+        {
+          "path": ".github/workflows/build-runtime-bundle.yml",
+          "hunks": 3,
+          "forwardExact": true,
+          "reverseExact": true
+        },
+        {
+          "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+          "hunks": 1,
+          "forwardExact": true,
+          "reverseExact": true
+        }
+      ],
+      "totalHunks": 4
+    },
+    "oldSixStepBodies": [
+      {
+        "job": "plan-runtime",
+        "bytes": 6014,
+        "sha256": "fc6518c657d0c532aaed728f8d4e863081e6f693fe3f807292e605a7a7082c38",
+        "exact": true
+      },
+      {
+        "job": "build-node",
+        "bytes": 13078,
+        "sha256": "d99a1395494c8ce481e25df59c92551d1c1439fa9c1d4aab99f42769470e03d8",
+        "exact": true
+      },
+      {
+        "job": "prepare-python-runtime",
+        "bytes": 4432,
+        "sha256": "abc28cef658f6f3033d8ced7be811c54fc9403ba5abab1b9ed8f05c526882863",
+        "exact": true
+      },
+      {
+        "job": "prepare-runtime-host",
+        "bytes": 3535,
+        "sha256": "128aa5b6b555f4fb134a2ab276e5895a7c36703f49f9c0eefb2d7a0938858e0d",
+        "exact": true
+      },
+      {
+        "job": "assemble-runtime-bundle",
+        "bytes": 10426,
+        "sha256": "e783dd02492dc1ef86dd43f2cfe4f54ae43e2cb0034e82827dbbde02679ab02c",
+        "exact": true
+      },
+      {
+        "job": "publish-runtime-release",
+        "bytes": 5595,
+        "sha256": "7a1611e57746e3e200d405810b799a22f4492d5e57d52954646d4a84ca60c8a4",
+        "exact": true
+      }
+    ],
+    "oldStepTotalBytes": 43080,
+    "allSixStepBodiesExact": true,
+    "workflowCall": {
+      "bytes": 258,
+      "sha256": "b8b0dd93d5c03c572a51afb57769987179175d4e8711fba470d1ce32a6e359b1",
+      "exact": true
+    },
+    "permissionsConcurrency": {
+      "bytes": 136,
+      "sha256": "bc650ea25f6e94e243fcc347507c27e59909450d1ef6f1a936603fb9a8fb1e4c",
+      "exact": true
+    },
+    "oldTests": {
+      "methodCount": 15,
+      "allFullBodiesImportsClassHelpersFooterExact": true,
+      "insertBytes": 5468,
+      "authorOffsetBytes": 11329,
+      "newMethod": "test_manual_host_validation_keeps_original_producer_and_cannot_publish",
+      "newModuleMethods": 16,
+      "selectedClassMethods": 2
+    }
+  },
+  "branchAnalysis": {
+    "predicate": "github.event_name == 'workflow_dispatch' && inputs.host_only_validation == true",
+    "manualInput": {
+      "type": "boolean",
+      "required": false,
+      "default": false
+    },
+    "workflowCallHasNewInput": false,
+    "reasoning": [
+      "Host-only true admits only the new independent Ubuntu job and explicitly rejects plan-runtime. The original plan has no status-check override, so its normal success behavior is unchanged for all non-Host-only events.",
+      "build-node, prepare-python-runtime and prepare-runtime-host still need plan-runtime and have no always/status-check override in their job conditions. A skipped planner therefore prevents every one of their steps, including any internal always() steps.",
+      "assemble-runtime-bundle still has always() but also explicitly requires needs.plan-runtime.result == 'success' and the original current-Host/native conditions. It cannot pass the skipped-plan condition.",
+      "publish-runtime-release retains always() for ordinary runs and adds the explicit negative Host-only predicate. Its release queries/downloads/create and notification steps cannot run in Host-only mode, even with the unchanged publish_release default true.",
+      "With manual false or omitted, the new job is skipped and original planner/publisher conditions reduce to their former semantics. Existing workflow_call parameters and job steps remain unchanged.",
+      "Reusable workflows inherit the caller event context; this review does not assume workflow_call is a literal runtime event name. The new selector is not declared in workflow_call, so the existing callers cannot supply it as a reusable input."
+    ],
+    "statusCheckJobs": [
+      "assemble-runtime-bundle retains explicit successful-plan requirement",
+      "publish-runtime-release explicitly excludes Host-only"
+    ],
+    "hostJobAlwaysSteps": [
+      "Preserve Host validation evidence",
+      "Upload Host validation evidence"
+    ],
+    "ordinaryPublishReleaseDefaultUnchanged": true,
+    "concurrencyUnchanged": true,
+    "concurrencyMeaning": "Same runtime-core-bundle ref queue with cancel-in-progress:false; no new bypass or cancellation of existing work."
+  },
+  "newJob": {
+    "runner": "ubuntu-latest",
+    "timeoutMinutes": 20,
+    "timeoutOrigin": "Same existing prepare-runtime-host job bound; no workflow budget raised.",
+    "permissions": {
+      "contents": "read"
+    },
+    "unspecifiedTokenPermissions": "none per GitHub documented job-level permission semantics",
+    "topLevelPermissionsRemainForOldJobs": true,
+    "checkout": {
+      "action": "actions/checkout@v7.0.1",
+      "ref": "${{ github.sha }}",
+      "persistCredentials": false
+    },
+    "node": {
+      "action": "actions/setup-node@v7.1.0",
+      "version": "24.5.0",
+      "source": "RuntimeDependencies.lock.json 088982b2f1566d4825b2dffedd4cd141d25b8eea"
+    },
+    "newSecretsOrCredentialSetup": false,
+    "newNativeBuildCommands": false,
+    "newReleaseQueriesOrRepositoryWrites": false,
+    "purposefulWrites": "Owned fresh Host/compiler/tooling build outputs and proof artifacts through the original producer; the job is not filesystem read-only.",
+    "preparation": {
+      "command": "bash Scripts/Runtime/prepare-runtime-host.sh",
+      "parent": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "unchanged": true,
+      "freshOutputTest": "test ! -e build/runtime-host",
+      "noRestoreAction": true,
+      "currentHostAuthoringExists": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+      "defaultStageEngines": [
+        "expo",
+        "nativescript",
+        "scriptwidget"
+      ],
+      "stage": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "requiredOriginalOperations": [
+        "both original tooling installers with --ignore-scripts",
+        "prepare-types",
+        "ScriptWidget type check",
+        "SDK audit write and check",
+        "reachability write and check",
+        "default all-engine stageSDK",
+        "original grammar dependency install",
+        "original Host npm test",
+        "actual archive validation",
+        "packed --jitless fixture smoke"
+      ],
+      "noCurrentHostTestCountCredit": true,
+      "freshnessReason": "Current original archive reuse requires output metadata/archive bytes and returns false on OSError. The new absence fence and no restore step force the producer path."
+    },
+    "documentation": {
+      "command": "node Scripts/MiniApps/check-authoring-examples.mjs --sdk-archive build/runtime-host/RuntimeHostResources.zip --require-sdk-docs --report build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "source": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+      "unchanged": true,
+      "allFourOriginalGuideProjects": true,
+      "allThreeEngines": true,
+      "stagedGuideBytesMustMatchCurrentRepository": true,
+      "strictOriginalTypePoliciesAndAssignmentsRemain": true
+    },
+    "failureHandling": {
+      "shell": "bash, set -euo pipefail",
+      "teeDoesNotHideProducerExit": true,
+      "noContinueOnError": true,
+      "documentationRequiresPriorSuccess": true,
+      "alwaysEvidence": true,
+      "alwaysArtifactUpload": true,
+      "identity": [
+        "run ID",
+        "run attempt",
+        "source SHA",
+        "prepare outcome",
+        "documentation outcome",
+        "actual Git HEAD/status/binary diff",
+        "tool versions",
+        "input hashes"
+      ],
+      "archiveAndBothInstallerReceiptsPreserved": true,
+      "noSyntheticPassMarker": true,
+      "retentionDays": 14,
+      "artifactName": "runtime-host-validation-${{ github.run_id }}-${{ github.run_attempt }}",
+      "ifNoFilesFound": "error",
+      "limit": "Ordinary failures retain available logs/outputs. Runner loss, hard cancellation or timeout can interrupt collection/upload; always() does not guarantee delivery. Checkout failure may leave only partial identity evidence."
+    }
+  },
+  "portableRoute": {
+    "inputBundle": {
+      "git": "8eda2dffb8e12d07dc217c392ca5de686c5a2197",
+      "bytes": 151077,
+      "sha256": "ffde23e63270d4526f06ce98cc6fbe684ad4e8878b86db2ff0c0295c8dc3f727"
+    },
+    "files": [
+      {
+        "path": ".github/workflows/build-runtime-bundle.yml",
+        "gitBlob": "649d0512656591f09fa37feb62385729984ce44d",
+        "bytes": 46917,
+        "sha256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61",
+        "encoding": "utf-8",
+        "hashExact": true,
+        "fullIndependentBodyEqual": true
+      },
+      {
+        "path": ".github/workflows/build-runtime-bundle.yml",
+        "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+        "bytes": 51230,
+        "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb",
+        "encoding": "utf-8",
+        "hashExact": true,
+        "fullIndependentBodyEqual": true
+      },
+      {
+        "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+        "gitBlob": "847ee1b21d7a42207f338abcce929fecde7464fa",
+        "bytes": 16846,
+        "sha256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2",
+        "encoding": "utf-8",
+        "hashExact": true,
+        "fullIndependentBodyEqual": true
+      },
+      {
+        "path": "Scripts/Runtime/verify_runtime_reuse.py",
+        "gitBlob": "be966b3086b8a4f51e36cf30d967c394b3437d06",
+        "bytes": 10507,
+        "sha256": "6dad51537864129eefa3441db8ad03504563fcbf10f9402f806ae3f1bd36cf74",
+        "encoding": "utf-8",
+        "hashExact": true,
+        "fullIndependentBodyEqual": true
+      },
+      {
+        "path": "Scripts/Runtime/runtime_native_identity.py",
+        "gitBlob": "63a340ddfaff66f517e118ab9fabf90847d62632",
+        "bytes": 3239,
+        "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2",
+        "encoding": "utf-8",
+        "hashExact": true,
+        "fullIndependentBodyEqual": true
+      },
+      {
+        "path": "Scripts/Runtime/assemble-runtime-bundle.sh",
+        "gitBlob": "1abdbd66ab9b599269ffa53adbf56969f85a24ce",
+        "bytes": 10990,
+        "sha256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264",
+        "encoding": "utf-8",
+        "hashExact": true,
+        "fullIndependentBodyEqual": true
+      }
+    ],
+    "uniqueBodies": 6,
+    "uniqueBytes": 139729,
+    "variants": {
+      "baseline": {
+        "files": 5,
+        "bytes": 88499,
+        "exact": true
+      },
+      "candidate": {
+        "files": 5,
+        "bytes": 92812,
+        "exact": true
+      }
+    },
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests",
+      "-v"
+    ],
+    "cwd": "Source root containing the five canonical paths from the bundle.",
+    "prerequisites": [
+      "Genuine Python3.10+ for the imported union-type annotation",
+      "Existing PyYAML; no installation or substitute parser was executed"
+    ],
+    "importBoundary": "test_runtime_reuse imports the original verify_runtime_reuse, which imports original runtime_native_identity. Both CLI blocks remain main-guarded; the two selected methods read YAML and assembly source. They do not invoke Git, gh, npm, Node builds, native_identity, archive extraction, compilers or network.",
+    "selectedMethods": [
+      "test_reuse_requires_current_host_and_carries_exact_receipt_into_bundle",
+      "test_manual_host_validation_keeps_original_producer_and_cannot_publish"
+    ],
+    "expectedBaseline": {
+      "passes": 1,
+      "errors": 1,
+      "failures": 0,
+      "reason": "Missing host_only_validation KeyError in the appended test with original workflow; not an import or fixture failure."
+    },
+    "expectedCandidate": {
+      "passes": 2,
+      "errors": 0,
+      "failures": 0
+    },
+    "status": "NOT_RUN_BY_REVIEWER",
+    "scopeLimit": "Structural checks cannot replace actual GitHub job scheduling, original all-engine producer, shipping-doc result or Apple/native acceptance."
+  },
+  "metadataHistory": {
+    "authorPriorReceipt": "ed1f64921acfc6b6fd1333d15e7191eccbf8828d",
+    "authorFinalClarification": "Reusable selector is not declared; operative sources unchanged.",
+    "reviewDiagnostic": "An initial reviewer-only test slice omitted one separating LF and did not reverse. Exact positional whole-body and independently located full insertion reverse both passed; this was not an author or source finding."
+  },
+  "remainingRootGates": [
+    "Root controls ownership coordination/integration; author receipt records Main ownership reply as an integration prerequisite.",
+    "Run only the existing two-method structural class with genuine dependency inputs.",
+    "A later exact-SHA Host-only run must supply actual fresh original producer and strict shipping-documentation proof.",
+    "No native app, SDK ActionsLab, Shortcuts UI or physical device acceptance is implied."
+  ],
+  "primaryDocumentation": [
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "reviewed": "Boolean dispatch inputs, job-level needs/permissions, skipped dependencies."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions",
+      "reviewed": "Default success() and status functions; boolean/missing-input coercion."
+    }
+  ],
+  "actualBoundary": {
+    "sourceGitFetches": true,
+    "pureTextHashAndInverseChecks": true,
+    "pythonOrYAMLExecuted": false,
+    "testsRun": false,
+    "hostCommands": false,
+    "workflowDispatch": false,
+    "sourceOrRefMutation": false,
+    "secretOrCredentialActions": false,
+    "nativeAuthority": false
+  }
+}
