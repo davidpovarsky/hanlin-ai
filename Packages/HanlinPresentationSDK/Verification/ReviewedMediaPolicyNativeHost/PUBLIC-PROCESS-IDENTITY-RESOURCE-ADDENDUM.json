@@ -1,0 +1,24 @@
+{
+  "status": "ACTUAL_METADATA_PASS_WITH_INCOMPLETE_PEER_JOIN",
+  "originalResultSHA256": "407d60d80d3cb73d93c6849f6d74cadc71aa30bb3714d07daedcc1a1f5aa250c",
+  "originalPhysicalSHA256": "8c4b279754f83f13c657c5087ad4b88095cbd10b6f3fb20087bf9e16e380edf6",
+  "originalRun": "2026-12-11T09:21:11.951415Z–09:21:12.063818Z",
+  "observedAtEntry": {
+    "availableRAMBytes": 8761733283,
+    "pressureLevel": 1,
+    "originalRequiredRAMBytes": 8589934592,
+    "thenKnownPeer": "Cherri4GiB physical + ordinary0.5GiB + prospectiveInspector0.75GiB, own0.25GiB, OS2.5GiB"
+  },
+  "laterOwnerReport": {
+    "source": "Parent relayed Hanlin coordinator messages0b5d/1b73 after the qualification completed",
+    "controllerPID": 51611,
+    "job": "job_e8fd365a185f",
+    "enteredAt": "2026-12-11T09:18:56Z",
+    "ramGiB": 6,
+    "newDiskGiB": 8,
+    "previousCherriPhysicalReturn": "2518 consumed by that owner before entry"
+  },
+  "completeActualPeerJoinProven": false,
+  "qualification": "The original setuid process identity/reap/closure case actually passed. The entry accounting missed replacement of the then-known4GiB phase by the genuine6GiB phase. Retain the observed success and raw admission; do not claim complete joined allocation or rerun the valid identity case merely to erase this caveat.",
+  "nextStep": "All subsequent phases must join actualS6/8 or consume its real physical closure; no original58a resolver/BFT retry. New b318 host/source generation stays distinct."
+}
