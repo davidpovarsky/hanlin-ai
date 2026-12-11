@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent bounded Gauge and original refresh failure-custody source peer",
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+  "verdict": "CLEAR_SOURCE_ONLY_NO_CORRECTION_REQUESTED",
+  "packet": {
+    "payloads": [
+      {
+        "role": "gauge",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+        "gitBlob": "ee6ca7a4a4e26f8fae5792fd88c46c1f8bfda2ee",
+        "bytes": 8334,
+        "sha256": "0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1"
+      },
+      {
+        "role": "manifest",
+        "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+        "gitBlob": "de8fe2f6570163925f34b3a99e99e2ca40467a0a",
+        "bytes": 259207,
+        "sha256": "aa2fcf56cfc481781122a9e4400daaa035c6e4c3dd3b73c5bd229d7334eb2a33"
+      },
+      {
+        "role": "native-test",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+        "gitBlob": "69d2674a347dc53c299b5903cccd66e537bc69a9",
+        "bytes": 19018,
+        "sha256": "eac8841828aa1a2082e7cfc1a3ed8b4c3ec6a5872124abd67bd59ed6414292d5"
+      },
+      {
+        "role": "refresh",
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+        "bytes": 32038,
+        "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200"
+      },
+      {
+        "role": "resolver",
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+        "bytes": 30267,
+        "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3"
+      },
+      {
+        "role": "node-test",
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+        "bytes": 11302,
+        "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616"
+      },
+      {
+        "role": "patch",
+        "path": null,
+        "gitBlob": "7e5e94c65df1bb2caee7d796e671b53eecb932d7",
+        "bytes": 13187,
+        "sha256": "7d9389d142b65fb89ce3290461729794f3d4fe679646a839b8c66dd51c8bf26f"
+      },
+      {
+        "role": "receipt",
+        "path": null,
+        "gitBlob": "7e699a2fb7f7e1dacd38f40e4ba311b64b038f28",
+        "bytes": 38112,
+        "sha256": "ad80a6a4c2dc37c0084750479b0085f17c81e9732d471dfc5830a4941a9ef4ab"
+      }
+    ],
+    "payloadCount": 8,
+    "payloadBytes": 411465,
+    "authorReadback": {
+      "gitBlob": "81b07af9e3fcf8ec879de72147b30b7489b89aaf",
+      "bytes": 3314,
+      "sha256": "ea785d87d818d40e159e47e4c3670863d877e85a8837b03b431e357eacca918b"
+    },
+    "totalObjects": 9,
+    "totalBytes": 414779,
+    "independentFullBodyAndMembershipChecks": true
+  },
+  "findings": [
+    {
+      "topic": "Gauge product behavior",
+      "finding": "The only local Gauge implementation change replaces string-only Double parsing with its existing getPropDouble helper (17 bytes smaller). The helper checks Double then numeric String and preserves the existing nil/unparseable default0.6. Both finite/nonnegative diagnostic guards and every other local Gauge byte remain unchanged. Nonfinite-to-default behavior introduced in the new upstream body is intentionally not adopted because the existing Hanlin diagnostic is a retained product contract."
+    },
+    {
+      "topic": "Immutable upstream boundary",
+      "finding": "Both complete old4da256/19533 and fresh1bc8d280/5ee69 files were independently fetched through their exact repository commit/path and raw-hash verified. The complete upstream difference is one parser group, +59 bytes. This authentic new source is not identified as the missing next side from failed run48712239622."
+    },
+    {
+      "topic": "Manifest ownership",
+      "finding": "The whole259-row source manifest changes only /files/22/{commit,upstreamBlob,localSHA256,adaptation}. All258 other rows and all top-level state are exact. The updated local SHA matches ee6ca7; byteIdentical remains false and adaptation text explains the preserved finite-value policy."
+    },
+    {
+      "topic": "Meaningful original native regression",
+      "finding": "The new named method is inserted into the existing rendering suite, using unchanged context/frozenElement/raster helpers and ScriptWidgetElementView/ImageRenderer. Original HanlinWidgetJSON preserves numeric values as typed HanlinValue, nativeElement converts numeric cases to NSNumber, and the original gauge dispatcher reaches buildSystem. Consequently numeric0.2/0.8 exercise the actual old string-only default bug, while the numeric negative case checks the retained diagnostic. Equality to string counterparts plus distinct-value raster inequality prevents a shared default from satisfying the test. All prior17,461 test bytes are recovered exactly by removing the1,557-byte insertion."
+    },
+    {
+      "topic": "Failure stays failure",
+      "finding": "mergeOriginal retains its exact original git merge-file --diff3 -p argv,16MiB maxBuffer, input projection, equality shortcuts, nonzero status rejection and success cleanup. The new error-path writes add four actual input identities and inputs.json before the same throw. Failure to write evidence also fails; no catch admits a conflicted merge. All previous apply/backup/rollback and CLI rejection logic are unchanged."
+    },
+    {
+      "topic": "Provenance fidelity",
+      "finding": "previousIdentity is captured before a possible npm path relocation. sourceIdentity records raw local/old/new byte hashes and the old/fresh immutable origin selectors; the four retained files instead describe the exact buffers passed to the original merge after existing target projection. Those different meanings are explicit and both are preserved. No failed historical commit is invented."
+    },
+    {
+      "topic": "Existing artifact route",
+      "finding": "The only resolver edit sends mergeCache to path.join(path.dirname(report),'merge-conflicts'). The default report remains build/acceptance/miniapp-upstreams/resolution.json. The independently read unchanged build-ios26 workflow already uploads build/acceptance/miniapp-upstreams with if:always() for both original paths, so the new diagnostic files use an existing artifact destination. No workflow or merge-engine replacement is part of this cut."
+    },
+    {
+      "topic": "Original portable regression",
+      "finding": "All13 Node test declarations remain in the original test file. The existing conflict test retains assert.rejects and now validates merge status1, null signal, sourceIdentity equality, exact filenames, complete side bytes and byte/SHA256/Git identities including conflict.diff markers. The successful merge and original SlotView preservation cases stay unchanged. The extra import is node:crypto."
+    },
+    {
+      "topic": "Original portable dependency closure",
+      "finding": "The exact six-file86,875-byte closure is sufficient for node --test Scripts/MiniApps/Tests/upstream-resolution.test.mjs: its remaining imports are Node built-ins. resolveUpstreams and buildOriginalExpoSource retain guarded CLI entry points; selected tests call pure helpers or mergeOriginal. The tests use temporary directories and original git merge-file, and do not invoke npm, registry/network resolution, Swift, Xcode or native compilation."
+    }
+  ],
+  "originalPairs": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "gitBlob": "0b68e0188ca44b06863f7898c443efb9cd777949",
+      "bytes": 8351,
+      "sha256": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8"
+    },
+    {
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "gitBlob": "b2f713eff066d75d4ac906d4025d6451190b4265",
+      "bytes": 259141,
+      "sha256": "b3ee81caddf4afcdf772f193625a19a9cfd9c65b0f3c1f0350410231868ac244"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+      "gitBlob": "58028c645216e07a43e47918f32691c04226689a",
+      "bytes": 17461,
+      "sha256": "dad830f5257f7394955c7e0f8e5375af343924e6d2ca828b63e03e3caad1cb01"
+    },
+    {
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "gitBlob": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+      "bytes": 31046,
+      "sha256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987"
+    },
+    {
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "gitBlob": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+      "bytes": 30118,
+      "sha256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "gitBlob": "561d96b99e2ee37f36bfb97f46281dcc107ed098",
+      "bytes": 9882,
+      "sha256": "2b8ab415f6343b2cdf33cf9029aa5b39f52b5a9959f6d52dd31a3fd7e3cea16e"
+    }
+  ],
+  "checks": {
+    "inverseFiles": 6,
+    "positionalGroups": 11,
+    "wholeForwardReverse": true,
+    "strictPatchFiles": 6,
+    "strictPatchHunks": 11,
+    "inverseDetails": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+        "groups": 1,
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+        "groups": 1,
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+        "groups": 1,
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "groups": 5,
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "groups": 1,
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "groups": 2,
+        "wholeForward": true,
+        "wholeReverse": true
+      }
+    ],
+    "strictPatch": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+        "hunks": 1,
+        "exact": true
+      },
+      {
+        "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+        "hunks": 1,
+        "exact": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+        "hunks": 1,
+        "exact": true
+      },
+      {
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "hunks": 5,
+        "exact": true
+      },
+      {
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "hunks": 1,
+        "exact": true
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "hunks": 2,
+        "exact": true
+      }
+    ],
+    "manifest": {
+      "rows": 259,
+      "changedRows": 1,
+      "unchangedRows": 258,
+      "leafChanges": [
+        {
+          "path": "/files/22/commit",
+          "before": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+          "after": "1bc8d280eaa0ed4c36be9baeb3fcd87f1c7c3ec9"
+        },
+        {
+          "path": "/files/22/upstreamBlob",
+          "before": "19533fb8da6946e83a0ceab8c9d1959c9c52c07d",
+          "after": "5ee69c50f1c6a95e380e5c44932a16a61d5665fd"
+        },
+        {
+          "path": "/files/22/localSHA256",
+          "before": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8",
+          "after": "0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1"
+        },
+        {
+          "path": "/files/22/adaptation",
+          "before": "Swift 6 MainActor isolation; reject nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regression added.",
+          "after": "Swift 6 MainActor isolation; preserve original numeric/string system Gauge values while rejecting nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regressions retained."
+        }
+      ]
+    },
+    "tests": {
+      "nodeCount": 13,
+      "oldNodeNamesPreserved": true,
+      "nativeExistingNamedMethods": 6,
+      "nativeNewNamedMethods": 1,
+      "nativeInsertedBytes": 1557,
+      "frozenNativeAllPriorBytesExact": true
+    }
+  },
+  "supportingSources": [
+    {
+      "role": "getprop",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetRuntimeElement.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "2575d8fc0f23f7d0d5e2ac9ceeb28a56b893da16",
+      "bytes": 7415,
+      "sha256": "01700ef51410fbb254fe2d44267c15e1c0e1bd19cbeea6be55807504f722de87"
+    },
+    {
+      "role": "upstream-old",
+      "path": "Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "repository": "everettjf/scriptwidget",
+      "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+      "gitBlob": "19533fb8da6946e83a0ceab8c9d1959c9c52c07d",
+      "bytes": 7858,
+      "sha256": "660a69edc149997e0823d27d6fc1dc07bac88cccfea28ff89f2ab0b56e89b825"
+    },
+    {
+      "role": "upstream-fresh",
+      "path": "Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "repository": "everettjf/scriptwidget",
+      "commit": "1bc8d280eaa0ed4c36be9baeb3fcd87f1c7c3ec9",
+      "gitBlob": "5ee69c50f1c6a95e380e5c44932a16a61d5665fd",
+      "bytes": 7917,
+      "sha256": "57c68dbdb944cdde863386197dca3807fc293cf1846ef2a4e3ec2d337a8824aa"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+      "gitBlob": "1f425879b377f498d87b0a003beb76a20df2176c",
+      "bytes": 22385,
+      "sha256": "2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777",
+      "commit": "c6e31273e35a139acedb69edefcee00bbfe16c9f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
+      "gitBlob": "c4d85040c8160179a36116bb474996bd486e2b63",
+      "bytes": 2635,
+      "sha256": "7372481af84e7e8991bbd77dbcf598b7ca09bd204f63ffdcb2c73d6b93dc43e0",
+      "commit": "c6e31273e35a139acedb69edefcee00bbfe16c9f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift",
+      "gitBlob": "b8a7db9444e2ff3a05b229359e69b33699ed592e",
+      "bytes": 6916,
+      "sha256": "55ef079020840873491c983687a2839b7da84ee80f4270fb7d4ad3b91d1fc1b3",
+      "commit": "c6e31273e35a139acedb69edefcee00bbfe16c9f"
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "commit": "5d1d7cbe97c674152f6317a2fc40761306b4470f"
+    }
+  ],
+  "portableInputs": [
+    {
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+      "bytes": 11302,
+      "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616"
+    },
+    {
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+      "bytes": 30267,
+      "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3"
+    },
+    {
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+      "bytes": 32038,
+      "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200"
+    },
+    {
+      "path": "Scripts/MiniApps/upstream-fetch.mjs",
+      "gitBlob": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+      "bytes": 2220,
+      "sha256": "762ec94347f12c2ae7cc8bf3b6f4296d5d730c6980b8689f67abf8427df59743"
+    },
+    {
+      "path": "Scripts/Expo/build-original-expo-source.mjs",
+      "gitBlob": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+      "bytes": 9828,
+      "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/Fixtures/expo-ui-58.0.29/SlotView.swift",
+      "gitBlob": "f6645b2990a7cfd6a8cee8aeee20e671744ff556",
+      "bytes": 1220,
+      "sha256": "cdaa678a318b3a57c40305235feaa5c1a50e052179f2900a335cafced9772747"
+    }
+  ],
+  "failedCIBoundary": {
+    "runID": 48712239622,
+    "failedUpstreamCommit": null,
+    "failedUpstreamBody": null,
+    "currentFreshSourceRepresentsFailedRun": false,
+    "actualFailureArtifactScope": "Root reports authenticated original failure artifacts with no conflict.diff/next-commit identity. This source peer does not claim its own host or artifact download.",
+    "labelSHA256IsNotContentIdentity": true
+  },
+  "executionBoundary": {
+    "reviewerNodeExecution": "NOT_RUN",
+    "reviewerNativeExecution": "NOT_RUN",
+    "nativeGaugeRaster": "NOT_RUN",
+    "currentNodeBinaryQualification": "ROOT_OWNED",
+    "newNativeCompilerOrDeviceAcceptance": false,
+    "hostActions": false,
+    "pythonASTOrImports": false,
+    "refsTreesCommits": false
+  },
+  "laterRootReport": {
+    "independentlyReviewedHere": false,
+    "description": "After operative source clearance Root reported genuine GCP original Node execution: old resolver/refresh with new test had12 pass/1 failure at absent inputs.json; candidate had13 pass/0 failure/0 skipped, natural0/.247s. ActualNodev24.22.0 differs from native CI pin24.5.0. Root has raw RESULT SHA fbc53db28425d009dadaa5754b18bc0dfe505f96d103e201a686343a4c457410 and will publish it. That separate execution report is not used to manufacture source or native acceptance."
+  }
+}

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
@@ -41,8 +42,29 @@ test('three-way native refresh preserves host adaptations and applies upstream c
 });
 test('conflicting native changes produce a repair diff and fail instead of discarding adaptations',async()=>{
   const cache=await mkdtemp(path.join(tmpdir(),'hanlin-original-conflict-'));
-  try {await assert.rejects(mergeOriginal({local:Buffer.from('host\n'),previous:Buffer.from('original\n'),next:Buffer.from('upstream\n'),cache,label:'Component.swift'}),/three-way conflict/);}
-  finally {await rm(cache,{recursive:true,force:true});}
+  const local=Buffer.from('host\n'),previous=Buffer.from('original\n'),next=Buffer.from('upstream\n');
+  const sourceIdentity={
+    local:{path:'Host/Component.swift'},
+    previous:{identity:{repository:'fixture/original',commit:'1'.repeat(40),path:'Component.swift'}},
+    upstream:{identity:{repository:'fixture/original',commit:'2'.repeat(40),path:'Component.swift'}}
+  };
+  try {
+    await assert.rejects(mergeOriginal({local,previous,next,cache,label:'Component.swift',sourceIdentity}),/three-way conflict/);
+    const directory=path.join(cache,'merge-'+createHash('sha256').update('Component.swift').digest('hex'));
+    const record=JSON.parse(await readFile(path.join(directory,'inputs.json'),'utf8'));
+    assert.equal(record.mergeExitCode,1);assert.equal(record.signal,null);
+    assert.deepEqual(record.sourceIdentity,sourceIdentity);
+    assert.deepEqual(record.inputs.map(item=>item.file),['local','previous','upstream','conflict.diff']);
+    const expected=new Map([['local',local],['previous',previous],['upstream',next]]);
+    for(const item of record.inputs) {
+      const bytes=await readFile(path.join(directory,item.file));
+      assert.equal(item.bytes,bytes.length);
+      assert.equal(item.sha256,createHash('sha256').update(bytes).digest('hex'));
+      assert.equal(item.gitBlob,createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'));
+      if(expected.has(item.file))assert.deepEqual(bytes,expected.get(item.file));
+      else {assert.match(bytes.toString(),/<<<<<<< /);assert.match(bytes.toString(),/upstream/);}
+    }
+  } finally {await rm(cache,{recursive:true,force:true});}
 });
 
 test('original widget imports use the existing unified widget target namespace',()=>{

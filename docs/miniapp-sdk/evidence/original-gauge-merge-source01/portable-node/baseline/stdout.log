@@ -1,0 +1,37 @@
+✔ Expo uses its published coherent matrix rather than unrelated latest React or Worklets (2.345201ms)
+✔ a package publication must contain its original integrity (0.366023ms)
+✔ native source identity changes for native versions, installed graph, Xcode, and producer (1.280292ms)
+✔ generated runtime metadata uses exact native and original ScriptWidget identities (0.939161ms)
+✔ three-way native refresh preserves host adaptations and applies upstream changes (22.709947ms)
+✖ conflicting native changes produce a repair diff and fail instead of discarding adaptations (12.360649ms)
+✔ original widget imports use the existing unified widget target namespace (2.992636ms)
+✔ actual native host ABI metadata changes with the original React Native and Hermes graph (0.757352ms)
+✔ prepared widget namespace keeps original universal layout without importing the React Yoga hook (0.744717ms)
+✔ public Native API metadata uses the same real Worklets and React Native versions (1.00055ms)
+✔ React declaration resolution intersects original Expo and RN ranges including disjunctions (1.879243ms)
+✔ an unconstrained original NativeScript compiler peer preserves the verified per-engine toolchains (0.286189ms)
+✔ SlotView refresh preserves native children and upstream changes without a React shadow hook (17.960388ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 203.303758
+
+✖ failing tests:
+
+test at Scripts/MiniApps/Tests/upstream-resolution.test.mjs:43:1
+✖ conflicting native changes produce a repair diff and fail instead of discarding adaptations (12.360649ms)
+  Error: ENOENT: no such file or directory, open '/mnt/development/projects/shortcuts-gauge-source-20261211-0443-3be487f3/baseline/tmp/hanlin-original-conflict-FoKI6q/merge-d25c6cd01d6eb6c65f315399b44af98c9497f3f9f0bc5beb3c7ae173a996e6b7/inputs.json'
+      at async open (node:internal/fs/promises:1345:25)
+      at async readFile (node:internal/fs/promises:2003:14)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/shortcuts-gauge-source-20261211-0443-3be487f3/baseline/Scripts/MiniApps/Tests/upstream-resolution.test.mjs:54:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/mnt/development/projects/shortcuts-gauge-source-20261211-0443-3be487f3/baseline/tmp/hanlin-original-conflict-FoKI6q/merge-d25c6cd01d6eb6c65f315399b44af98c9497f3f9f0bc5beb3c7ae173a996e6b7/inputs.json'
+  }

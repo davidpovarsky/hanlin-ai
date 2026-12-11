@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_GAUGE_NATIVE_AND_APPLICATION_PREPARATION_ACTUAL_RECEIPT",
+  "sourceCommit": "34d0f3328b8afba41fd50d4e07f034ee1000e053",
+  "sourceTree": "11ab65bf8b33c30a5c4bf9f6a3cf283b1824d861",
+  "root": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "package": {
+    "status": "PASS",
+    "run": 48716804871,
+    "job": 149753236442,
+    "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48716804871",
+    "workflow": ".github/workflows/validate-expo-runtime-spike.yml",
+    "scope": "widget-package",
+    "filter": "originalGaugeRejectsUnsafeNumbersAndPreservesValidNeedle|systemGaugePreservesNumericAndStringValues",
+    "swiftMethods": 2,
+    "swiftCases": 2,
+    "swiftDurationSeconds": 1.457,
+    "buildDurationSeconds": 330.79,
+    "methodResults": [
+      {
+        "name": "originalGaugeRejectsUnsafeNumbersAndPreservesValidNeedle",
+        "seconds": 1.283,
+        "status": "PASS"
+      },
+      {
+        "name": "systemGaugePreservesNumericAndStringValues",
+        "seconds": 1.456,
+        "status": "PASS"
+      }
+    ],
+    "nodeTests": 9,
+    "nodeResults": "PASS repeated existing compiler/fixture suite, not new distinct coverage",
+    "rawLog": {
+      "gitBlob": "d6c13eec2aa90b73f0e04a2d69a0e7fb76d556bc",
+      "bytes": 107672,
+      "sha256": "6be32f16ba84f148ba68c238e9a457520b5fda387645957fb5908b498f5d23f6"
+    }
+  },
+  "application": {
+    "status": "SOURCE_PREPARATION_FAILED_BEFORE_COMPILATION",
+    "run": 48716503989,
+    "job": 149752710362,
+    "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48716503989",
+    "failureUTC": "2026-12-11T04:56:37.1335650Z",
+    "error": "Original source merge needs repair: ScriptWidgetRuntime.swift",
+    "sixAppMethods": "NOT_RUN",
+    "rawLog": {
+      "gitBlob": "f7c59396a9f0f25aaa9d19c80e3f7be6c46896f3",
+      "bytes": 102798,
+      "sha256": "9c37475c4cb8b8768b225f449621b4716142e1796b5dabaf7534105276696c8c"
+    },
+    "actualMergeInputs": {
+      "gitBlob": "55c73a468dcfea1dc18039f152ea1ffcda361253",
+      "bytes": 2412,
+      "sha256": "49df28aad34ef636b5104a0298a34d55c65140e1f253d4024458b2df6135f80e"
+    },
+    "actualConflict": {
+      "gitBlob": "db3f80ccd4bb1e2e681ed36f0841c730beccaab1",
+      "bytes": 78895,
+      "sha256": "66e98b7b7eb7f9ae8bdb8aa2c9846ef511b1d8930bece6b80db0b5d2789c2163"
+    },
+    "upstreamIdentity": {
+      "identity": {
+        "repository": "everettjf/scriptwidget",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+        "path": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift"
+      },
+      "bytes": 72178,
+      "sha256": "e124476df1ef145d80ca09ec876f8248b7e52a38c0d794775738da3ee1ba1e3f",
+      "gitBlob": "81ed68dd8bd2ada18624b624d45dcf69b1e19a15"
+    }
+  },
+  "artifact": {
+    "id": 16488668250,
+    "zipBytes": 63880,
+    "zipSHA256": "d5b21b9cde619c869eb4f2f610e334079554a478f535794d495dcece9783c6d6",
+    "observedUTC": "2026-12-11T05:06:39.551111+00:00",
+    "ownedRoot": "/mnt/development/projects/shortcuts-gauge-source-20261211-0443-3be487f3/ci02-native",
+    "allEntries": [
+      {
+        "path": "simulator-logs/miniapp-upstream-inputs.patch",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "simulator-logs/miniapp-upstream-resolution.log",
+        "bytes": 840,
+        "sha256": "8fdc0c8bcc4807146285af5fae94a5fa7267c2ef7ebb91a91e0bac13010e0e03"
+      },
+      {
+        "path": "build/acceptance/miniapp-upstreams/merge-conflicts/merge-f309ece51f7bbee796db7aab0a16384e42ba65a6c1ad1bf90941ea971f7b4ef6/conflict.diff",
+        "bytes": 78895,
+        "sha256": "66e98b7b7eb7f9ae8bdb8aa2c9846ef511b1d8930bece6b80db0b5d2789c2163"
+      },
+      {
+        "path": "simulator-logs/miniapp-upstream-resolution.json",
+        "bytes": 591,
+        "sha256": "8cf8fa192dea8f027edff2440ebd07e038250b4176990a44239d6dd962a5b18c"
+      },
+      {
+        "path": "build/acceptance/miniapp-upstreams/merge-conflicts/merge-f309ece51f7bbee796db7aab0a16384e42ba65a6c1ad1bf90941ea971f7b4ef6/inputs.json",
+        "bytes": 2412,
+        "sha256": "49df28aad34ef636b5104a0298a34d55c65140e1f253d4024458b2df6135f80e"
+      },
+      {
+        "path": "build/acceptance/miniapp-upstreams/merge-conflicts/merge-f309ece51f7bbee796db7aab0a16384e42ba65a6c1ad1bf90941ea971f7b4ef6/local",
+        "bytes": 76687,
+        "sha256": "d60e840bb8bfa5f8ed637eaaacb8d881167b440aa1b8b4ff11a5bdf115ef6e2f"
+      },
+      {
+        "path": "build/acceptance/miniapp-upstreams/merge-conflicts/merge-f309ece51f7bbee796db7aab0a16384e42ba65a6c1ad1bf90941ea971f7b4ef6/previous",
+        "bytes": 70509,
+        "sha256": "7040cab9a460f5845ee96114c396b7e27e46caf8c9e62614a717e25adb1af574"
+      },
+      {
+        "path": "build/acceptance/miniapp-upstreams/merge-conflicts/merge-f309ece51f7bbee796db7aab0a16384e42ba65a6c1ad1bf90941ea971f7b4ef6/upstream",
+        "bytes": 72178,
+        "sha256": "e124476df1ef145d80ca09ec876f8248b7e52a38c0d794775738da3ee1ba1e3f"
+      },
+      {
+        "path": "build/acceptance/miniapp-upstreams/resolution.json",
+        "bytes": 591,
+        "sha256": "8cf8fa192dea8f027edff2440ebd07e038250b4176990a44239d6dd962a5b18c"
+      }
+    ]
+  },
+  "limitations": [
+    "Package rendering acceptance is not iOS application or system Shortcuts/Share/Snippet acceptance.",
+    "The second application failure is different from the previous unknown-input Gauge conflict. Its exact Runtime inputs are now retained by the existing report artifact path.",
+    "Provider summary success does not override native job failure.",
+    "No Scaleway native run, signing, archive, TestFlight upload or physical-device acceptance occurred in this evidence step."
+  ]
+}
