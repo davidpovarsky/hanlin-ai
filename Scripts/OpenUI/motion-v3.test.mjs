@@ -42,12 +42,13 @@ test('explicit Motion v3 additions preserve original and v1/v2 catalog admission
   assert.equal(Object.keys(motionLibrary.components).length, 73);
   assert.deepEqual(Object.keys(motionV2Library.components).filter(name => !motionLibrary.components[name]).sort(),
     ['MotionParallaxPhotos', 'MotionProgressRing', 'MotionStudyCard']);
-  assert.deepEqual(Object.keys(motionV3Library.components).filter(name => !motionV2Library.components[name]), ['MotionToggle', 'MotionConfirm', 'MotionTabs', 'MotionScratch']);
+  assert.deepEqual(Object.keys(motionV3Library.components).filter(name => !motionV2Library.components[name]), ['MotionToggle', 'MotionConfirm', 'MotionTabs', 'MotionScratch', 'MotionPullCord']);
   for (const library of [openuiLibrary, torahLibrary, motionLibrary, motionV2Library]) {
     assert.equal(library.components.MotionToggle, undefined);
     assert.equal(library.components.MotionConfirm, undefined);
     assert.equal(library.components.MotionTabs, undefined);
     assert.equal(library.components.MotionScratch, undefined);
+    assert.equal(library.components.MotionPullCord, undefined);
   }
   assert.ok(!motionV3Library.components.VisualCardBlock);
 });

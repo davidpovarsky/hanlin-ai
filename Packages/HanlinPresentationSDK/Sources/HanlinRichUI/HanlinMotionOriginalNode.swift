@@ -15,7 +15,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -119,6 +119,26 @@ import HanlinLocalization
                     }
                     .toggleStyle(LiquidToggleStyle(color: .accentColor))
                     .disabled(!element.isEnabled)
+                } else { unavailable }
+            case "MotionPullCord":
+                if let cord = pullCordConfiguration {
+                    HStack(alignment: .top, spacing: 16) {
+                        Text(verbatim: cord.label).font(HanlinTypography.body)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        PullCord(isOn: Binding(get: {
+                            // Keep rapid original taps/pulls on the existing
+                            // pending Boolean owner, never a second local value.
+                            actions.value(fallback: p["currentValue"])?.bool
+                                ?? p["defaultValue"]?.bool ?? false
+                        }, set: { value in
+                            guard element.isEnabled else { return }
+                            actions.setValue(.bool(value))
+                        }), color: .accentColor)
+                        .allowsHitTesting(element.isEnabled)
+                        .disabled(!element.isEnabled)
+                        .accessibilityLabel(Text(verbatim: cord.label))
+                        .accessibilityValue(Text(verbatim: cord.isOn ? cord.onLabel : cord.offLabel))
+                    }
                 } else { unavailable }
             case "MotionTabs":
                 if let name = text("name", maxLength: 80), !name.isEmpty,
@@ -263,6 +283,28 @@ import HanlinLocalization
             default: unavailable
             }
         }
+    }
+
+    private struct PullCordConfiguration {
+        let label: String
+        let onLabel: String
+        let offLabel: String
+        let isOn: Bool
+    }
+
+    private var pullCordConfiguration: PullCordConfiguration? {
+        guard let name = text("name", maxLength: 80), !name.isEmpty,
+              let label = text("label"), !label.isEmpty,
+              let onLabel = text("onLabel", maxLength: 80), !onLabel.isEmpty,
+              let offLabel = text("offLabel", maxLength: 80), !offLabel.isEmpty,
+              p["defaultValue"] == nil || p["defaultValue"] == .null
+                  || p["defaultValue"]?.bool != nil,
+              p["currentValue"] == nil || p["currentValue"] == .null
+                  || p["currentValue"]?.bool != nil else { return nil }
+        let current = actions.value(fallback: p["currentValue"])
+        guard current == nil || current == .null || current?.bool != nil else { return nil }
+        return PullCordConfiguration(label: label, onLabel: onLabel, offLabel: offLabel,
+                                     isOn: current?.bool ?? p["defaultValue"]?.bool ?? false)
     }
 
     private struct ScratchIdentity: Hashable {

@@ -2147,7 +2147,12 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV3Types": [
+        "MotionPullCord"
+      ],
+      "openUIV3Status": "sourceOnly",
+      "openUIV3Notes": "Original packaged PullCord with the existing Boolean owner, localized visible/accessibility labels, and original tap/pull/accessibility callback; explicit unreleased hanlin.motion@3 only. Original Reset/hydration and independent fields share the existing owner. Packaged gesture, haptic, temporary stretch/swing, and Reduce Motion bytes remain unchanged; disabled hit testing belongs to the adapter. Original generation, native action/state acceptance and physical short/threshold/disabled pull evidence are pending."
     },
     {
       "id": "ML-065",

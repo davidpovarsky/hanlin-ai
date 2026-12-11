@@ -10,6 +10,15 @@ export const motionScratchProps = z.object({
   value: reactive(z.boolean().optional()),
 });
 
+export const motionPullCordProps = z.object({
+  name: z.string().min(1).max(80),
+  label: z.string().min(1).max(160),
+  onLabel: z.string().min(1).max(80),
+  offLabel: z.string().min(1).max(80),
+  defaultValue: z.boolean().optional(),
+  value: reactive(z.boolean().optional()),
+});
+
 // Native-only registration over the original parser and reactive store.
 // LiquidToggleStyle remains the provenance-pinned SwiftUI implementation.
 export const motionV3Definitions = [
@@ -51,6 +60,12 @@ export const motionV3Definitions = [
     name: 'MotionScratch',
     description: 'Original MotionLibrary Scratch Card. Supply a visible localized reveal instruction and a text answer. The original scratch callback writes true to the shared Boolean field; stored or bound false wins over a default true. An admitted original Reset of that field also recreates only the ephemeral scratch cover, even while the Boolean is already false; unrelated fields and normal hydration keep their identities. A localized accessible reveal action uses the same callback and hides the answer from accessibility until revealed. This is a study presentation, not secret storage.',
     props: motionScratchProps,
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionPullCord',
+    description: 'Original MotionLibrary Pull Cord Boolean control. Supply a visible localized label and localized on/off accessibility values. A tap, a threshold pull, or the original accessible action toggles the existing shared Boolean owner; a stored or bound false wins over a default true. Original Reset and hydration update that same value. The original cord owns only its temporary stretch/swing, which returns when the gesture ends. Disabled or streaming controls cannot receive pointer gestures or write their Boolean. Use for a local Boolean preference, not an implicit host or device command.',
+    props: motionPullCordProps,
     component: () => null,
   }),
 ];
