@@ -1,0 +1,149 @@
+{
+  "schema": "PublicKinfoABIQualification.v1",
+  "state": "PASS_ACTUAL_ARM64_ABI_ONLY",
+  "sourceSHA256": "310481a523039a681041f1c45b4cdd6aa133a24ce91319a54fddfd7d43656e67",
+  "actualResultSHA256": "8fef31e15f7598121037c0b2d51790cd6d8e85c1d7d2af61ce4334c283b993f0",
+  "physicalClosureSHA256": "d7910c48cd3b8714ff3b4d197139eec4d5bf505f745f1cdcb8ced7b6383de6ab",
+  "originalFiles": [
+    {
+      "path": "PHYSICAL-CLOSURE.json",
+      "sha256": "d7910c48cd3b8714ff3b4d197139eec4d5bf505f745f1cdcb8ced7b6383de6ab",
+      "bytes": 736,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-clang-path.json",
+      "sha256": "41efa6b4775f0a14b857a4433a7ba433036ab4c8b5edc44895680aa5f1acdf8c",
+      "bytes": 172,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-clang-version.json",
+      "sha256": "4b9779377b307c39a6c401f01adc30c2b5f5babc233f4e1937f5df883b178f94",
+      "bytes": 243,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-compile.json",
+      "sha256": "c81340f35478d4139c8303c0ad4c7cacf63c73fe039d2029bec7bac6f0266b3b",
+      "bytes": 604,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-developer-path.json",
+      "sha256": "f4e2c8a0a911049aa40a766c21203b2ef7553d70538f736df3e9ea3e985872ed",
+      "bytes": 166,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-read-abi.json",
+      "sha256": "31df01091084589198ac00c44729f0139a3058c1e15258a6981a711ea4d72783",
+      "bytes": 203,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-sdk-path.json",
+      "sha256": "39afb690bac142ded63682b739683074aed14e7c00c0263e923ca6d613653126",
+      "bytes": 193,
+      "mode": 420
+    },
+    {
+      "path": "RESULT.json",
+      "sha256": "8fef31e15f7598121037c0b2d51790cd6d8e85c1d7d2af61ce4334c283b993f0",
+      "bytes": 4910,
+      "mode": 420
+    },
+    {
+      "path": "clang-path.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "clang-path.stdout",
+      "sha256": "083060ae79a9cc17bc69cb6166b1e16396c638b533de036324d8c6d49b77af24",
+      "bytes": 93,
+      "mode": 420
+    },
+    {
+      "path": "clang-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "clang-version.stdout",
+      "sha256": "4e8a77bcb032deb6591b0db384ff9808d01d9030f00e2d877394df88a12a2536",
+      "bytes": 201,
+      "mode": 420
+    },
+    {
+      "path": "compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "developer-path.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "developer-path.stdout",
+      "sha256": "024e83842db917ed79a567b48b5f70bf468a2a914d5dc6df59f9d19c25ad3a0e",
+      "bytes": 43,
+      "mode": 420
+    },
+    {
+      "path": "kinfo-abi",
+      "sha256": "372e572a1d364cb6608cd986a1f7a1e068b94d29a004414981f0166585e701ca",
+      "bytes": 33432,
+      "mode": 493
+    },
+    {
+      "path": "kinfo_abi.c",
+      "sha256": "310481a523039a681041f1c45b4cdd6aa133a24ce91319a54fddfd7d43656e67",
+      "bytes": 1147,
+      "mode": 420
+    },
+    {
+      "path": "read-abi.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "read-abi.stdout",
+      "sha256": "dccbf936b8a9145b1f5b9a382c8ff4ca53d3087ea7d6d6dd928f7a531e40c2f0",
+      "bytes": 353,
+      "mode": 420
+    },
+    {
+      "path": "sdk-path.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "sdk-path.stdout",
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1",
+      "bytes": 99,
+      "mode": 420
+    }
+  ],
+  "parserBoundary": [
+    "This exact installedSDK/arm64 little-endian layout can be hardpinned, requiring Darwin+arm64+64-bit pointer+little-endian, exact648-byte returned kinfo record, known constants and six field widths/offsets.",
+    "Decode pid/ppid/pgid as signed32, state as unsigned8, start_sec as signed64 and start_usec as signed32. Require exactpositivePID/parent/group, SZOMB5, valid microsecond birth and original>1secondpre-run margin.",
+    "A full public sysctl(KERN_PROC_PID) response is required; errors, zero/partial/oversize or different identity do not synthesize terminal data. Do not retry as an elevated/alternate permission fallback.",
+    "No e_vm or zero-initialized kinfo memory field was read. Separate original TASKINFO4,arg0 exactzeroESRCH remains required by the proposed adapter, plus twofreshterminalrecords/interveningSHORTBSDESRCH and all ownership/liveedge guards.",
+    "This qualifier only compiled offsetof/sizeof. It did not query any process through sysctl, prove a productionadapter, or execute native tests."
+  ],
+  "nativeTests": 0
+}

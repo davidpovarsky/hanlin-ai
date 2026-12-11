@@ -1,0 +1,15 @@
+test_disappearance_is_a_transition_and_does_not_create_terminal_metadata (test_public_terminal_libproc.TerminalAdapterTests.test_disappearance_is_a_transition_and_does_not_create_terminal_metadata) ... ok
+test_incomplete_and_denied_reads_never_fall_back_to_ps_or_zero_usage (test_public_terminal_libproc.TerminalAdapterTests.test_incomplete_and_denied_reads_never_fall_back_to_ps_or_zero_usage) ... ok
+test_live_task_is_refused_even_if_its_resident_field_would_be_zero (test_public_terminal_libproc.TerminalAdapterTests.test_live_task_is_refused_even_if_its_resident_field_would_be_zero) ... ok
+test_microsecond_reuse_or_parent_group_change_is_rejected (test_public_terminal_libproc.TerminalAdapterTests.test_microsecond_reuse_or_parent_group_change_is_rejected) ... ok
+test_real_traced_adapter_uses_public_terminal_path_without_scalar_child (test_public_terminal_libproc.TerminalAdapterTests.test_real_traced_adapter_uses_public_terminal_path_without_scalar_child) ... NOTEBOOK_NATIVE59_API_TRACE {"api": "libproc_init", "monotonic": 61655.540053223, "stage": "begin"}
+NOTEBOOK_NATIVE59_API_TRACE {"api": "libproc_init", "monotonic": 61655.540904845, "stage": "end"}
+ok
+test_two_fresh_terminal_reads_surround_original_live_esrch (test_public_terminal_libproc.TerminalAdapterTests.test_two_fresh_terminal_reads_surround_original_live_esrch) ... ok
+test_unqualified_architecture_and_buffer_size_fail_closed (test_public_terminal_libproc.TerminalAdapterTests.test_unqualified_architecture_and_buffer_size_fail_closed) ... ok
+test_wrong_live_or_recent_identity_is_rejected_before_task_read (test_public_terminal_libproc.TerminalAdapterTests.test_wrong_live_or_recent_identity_is_rejected_before_task_read) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.040s
+
+OK

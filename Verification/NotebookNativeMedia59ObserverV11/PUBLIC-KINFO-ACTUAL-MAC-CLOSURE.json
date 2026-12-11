@@ -1,0 +1,44 @@
+{
+  "nativeCases": 0,
+  "resultSHA256": "5505220e1f07a98c9c0c8a6087994c45f5015e6643945bc3ce350fa27d273b2e",
+  "samples": [
+    {
+      "at": "2026-12-11T08:01:02.403708+00:00",
+      "pids": [
+        {
+          "enumerated": false,
+          "errno": 3,
+          "pid": 50488,
+          "shortBytes": 0
+        },
+        {
+          "enumerated": false,
+          "errno": 3,
+          "pid": 50506,
+          "shortBytes": 0
+        }
+      ],
+      "privateGroup50488Members": []
+    },
+    {
+      "at": "2026-12-11T08:01:03.449217+00:00",
+      "pids": [
+        {
+          "enumerated": false,
+          "errno": 3,
+          "pid": 50488,
+          "shortBytes": 0
+        },
+        {
+          "enumerated": false,
+          "errno": 3,
+          "pid": 50506,
+          "shortBytes": 0
+        }
+      ],
+      "privateGroup50488Members": []
+    }
+  ],
+  "sourceSHA256": "095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6",
+  "state": "CLOSED"
+}

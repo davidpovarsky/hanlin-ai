@@ -114,6 +114,8 @@ API_TRACE_IDENTITIES = {
     "libproc_init": (), "proc_listallpids": (),
     "proc_pidinfo": ("pid", "flavor"), "owned_detail_pidinfo_rusage": ("pid",),
     "sysctl_procargs2": ("pid",), "terminal_ps": ("pid",),
+    "terminal_libproc": ("pid",),
+    "terminal_sysctl": ("pid",),
 }
 _API_TRACE_TAIL = deque(maxlen=API_TRACE_LIMIT)
 _API_TRACE_TRANSPORT = dict(initialized=False, fd=None, attempted=0, dropped=0)
@@ -471,8 +473,78 @@ class PublicLibproc:
         return parse_public_argv(buffer.raw[:size.value])
 
 
-class TracedPublicLibproc(PublicLibproc):
-    """Trace the unchanged public adapter; no argv, environment or result values."""
+def parse_public_terminal_kinfo(raw, expected_pid, minimum_birth):
+    """Six public scalar fields from the installed arm64 SDK's kinfo_proc.
+
+    Actual sizeof/offsetof qualifier 8fef31e1: Xcode27.0/MacOSX27.0,648bytes.
+    No pointer, argv, credential, task counter or dummy vmspace is decoded.
+    """
+    if len(raw) != 648:
+        raise ObservationError("public terminal kinfo size does not match qualified ABI")
+    def scalar(offset, size, signed=True):
+        return int.from_bytes(raw[offset:offset + size], "little", signed=signed)
+    pid, parent, group = scalar(40, 4), scalar(560, 4), scalar(564, 4)
+    state, seconds, micros = scalar(36, 1, False), scalar(0, 8), scalar(8, 4)
+    if (pid != expected_pid or pid <= 0 or parent <= 0 or group <= 0 or state != 5
+            or seconds <= 0 or not 0 <= micros < 1000000):
+        raise MetadataTransition("census PID is not a complete public terminal identity")
+    epoch = seconds + micros / 1000000
+    if not 0 < epoch < minimum_birth - 1:
+        raise MetadataTransition("terminal census PID does not predate the owned run")
+    return dict(pid=pid, ppid=parent, pgid=group, birthEpoch=epoch,
+                birthIdentity="%s:%06d" % (seconds, micros))
+
+
+class PublicTerminalLibproc(PublicLibproc):
+    """Use ps's public KERN_PROC_PID metadata without starting a scalar child.
+
+    This is the primary terminal path, not a fallback after a permission denial.
+    SZOMB is published after proc_task detaches; an additional TASKINFO exact
+    zero/ESRCH read proves no live task was observed. Terminal zero is not a live
+    RSS measurement. The unchanged caller requires two fresh identities around
+    SHORTBSD zero/ESRCH and excludes every protected/prospective owned edge.
+    """
+
+    def __init__(self):
+        super().__init__()
+        if (sys.platform != "darwin" or os.uname().machine != "arm64"
+                or sys.byteorder != "little" or self.C.sizeof(self.C.c_void_p) != 8):
+            raise ObservationError("public terminal kinfo ABI is qualified only for arm64 macOS")
+
+    def terminal_census_metadata(self, pid, minimum_birth):
+        import errno
+        C = self.C
+        mib = (C.c_int * 4)(1, 14, 1, pid)  # CTL_KERN,KERN_PROC,KERN_PROC_PID.
+        value = C.create_string_buffer(648)
+        length = C.c_size_t(C.sizeof(value))
+        C.set_errno(0)
+        result = self.libc.sysctl(mib, 4, value, C.byref(length), None, 0)
+        error = C.get_errno()
+        if result != 0:
+            if error == errno.ESRCH:
+                raise MetadataTransition("terminal census PID disappeared during public sysctl")
+            raise ObservationError("public terminal sysctl denied or unavailable: pid=%s errno=%s" %
+                                   (pid, error))
+        if length.value == 0:
+            raise MetadataTransition("terminal census PID disappeared during public sysctl")
+        if length.value != C.sizeof(value):
+            raise ObservationError("incomplete public terminal kinfo record")
+        row = parse_public_terminal_kinfo(value.raw, pid, minimum_birth)
+        task = self.All._fields_[1][1]()  # The already-qualified proc_taskinfo ABI.
+        C.set_errno(0)
+        size = self.lib.proc_pidinfo(pid, 4, 0, C.byref(task), C.sizeof(task))
+        error = C.get_errno()
+        if size == C.sizeof(task):
+            raise MetadataTransition("terminal census PID has readable live task metadata")
+        if size != 0 or error != errno.ESRCH:
+            raise ObservationError("public terminal task absence unproven: pid=%s size=%s errno=%s" %
+                                   (pid, size, error))
+        return dict(row, state="Z", rssBytes=0,
+                    terminalEvidence="public-KERN_PROC_PID-SZOMB-and-TASKINFO-zero-ESRCH")
+
+
+class TracedPublicLibproc(PublicTerminalLibproc):
+    """Trace public metadata, including terminal reads; never log argv or values."""
 
     def call(self, api, operation, *args, **identity):
         emit_api_trace(api, "begin", **identity)
@@ -501,7 +573,7 @@ class TracedPublicLibproc(PublicLibproc):
         return self.call("sysctl_procargs2", super().arguments, pid, pid=pid)
 
     def terminal_census_metadata(self, pid, minimum_birth):
-        return self.call("terminal_ps", super().terminal_census_metadata,
+        return self.call("terminal_sysctl", super().terminal_census_metadata,
                          pid, minimum_birth, pid=pid)
 
 

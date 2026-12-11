@@ -1,0 +1,104 @@
+{
+  "schema": "IndependentPublicKinfoAdapterReview.v1",
+  "at": "2026-12-11T07:59:48.197320+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "state": "ACCEPTED_SOURCE_AND_ACTUAL_METADATA_FOR_ORIGINAL_NATIVE_GATE",
+  "helperSHA256": "095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6",
+  "baseSHA256": "03f8c44cc2896f62b54cc433474c0077a737f4a20ff3f73a9de9dfe6b30e0acd",
+  "exactDiffSHA256": "09b914751c428b57291ddf52c2d23d6c47b3c71264346f51fd29b0d7bfb394a9",
+  "warmWorkerUnchangedSHA256": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833",
+  "oldMethods": 57,
+  "unchangedOldMethods": 56,
+  "changedOldMethods": [
+    "TracedPublicLibproc.terminal_census_metadata"
+  ],
+  "addedDefinitions": [
+    "PublicTerminalLibproc.__init__",
+    "PublicTerminalLibproc.terminal_census_metadata",
+    "parse_public_terminal_kinfo"
+  ],
+  "actualABIResultSHA256": "8fef31e15f7598121037c0b2d51790cd6d8e85c1d7d2af61ce4334c283b993f0",
+  "actualAdapterResultSHA256": "5505220e1f07a98c9c0c8a6087994c45f5015e6643945bc3ce350fa27d273b2e",
+  "actualAdapterResultProvenance": "Exact original stdout record plus original qualifier's explicit canonical JSON serialization; result hash independently reconstructed, no new execution.",
+  "actualAdapter": {
+    "startedAt": "2026-12-11T07:58:02.345425+00:00",
+    "parentPID": 50488,
+    "parentPGID": 50488,
+    "helperSHA256": "095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6",
+    "nativeAcceptance": false,
+    "state": "PASS",
+    "childPID": 50506,
+    "terminal": {
+      "pid": 50506,
+      "ppid": 50488,
+      "pgid": 50488,
+      "birthEpoch": 1796975882.346042,
+      "birthIdentity": "1796975882:346042",
+      "state": "Z",
+      "rssBytes": 0,
+      "terminalEvidence": "public-KERN_PROC_PID-SZOMB-and-TASKINFO-zero-ESRCH"
+    },
+    "terminalSeconds": 0.0015913748648017645,
+    "protectedParentRefused": true,
+    "liveIdentityRefused": true,
+    "reapedOwnChild": true,
+    "fullSnapshot": {
+      "seconds": 0.04164458392187953,
+      "globalProcessCount": 1624,
+      "detailedPIDs": [
+        50488
+      ],
+      "verifiedAbsentCensusPIDs": [],
+      "verifiedOldZombieCensusPIDs": [
+        {
+          "pid": 26884,
+          "ppid": 26883,
+          "pgid": 26883,
+          "birthEpoch": 1796974985.344513,
+          "birthIdentity": "1796974985:344513",
+          "state": "Z",
+          "rssBytes": 0,
+          "terminalEvidence": "public-KERN_PROC_PID-SZOMB-and-TASKINFO-zero-ESRCH"
+        },
+        {
+          "pid": 39736,
+          "ppid": 39735,
+          "pgid": 39735,
+          "birthEpoch": 1796975481.955,
+          "birthIdentity": "1796975481:955000",
+          "state": "Z",
+          "rssBytes": 0,
+          "terminalEvidence": "public-KERN_PROC_PID-SZOMB-and-TASKINFO-zero-ESRCH"
+        },
+        {
+          "pid": 50428,
+          "ppid": 50426,
+          "pgid": 50426,
+          "birthEpoch": 1796975880.996555,
+          "birthIdentity": "1796975880:996555",
+          "state": "Z",
+          "rssBytes": 0,
+          "terminalEvidence": "public-KERN_PROC_PID-SZOMB-and-TASKINFO-zero-ESRCH"
+        }
+      ],
+      "ownPhysicalBytes": 19382824
+    },
+    "finishedAt": "2026-12-11T07:58:03.601417+00:00"
+  },
+  "focusedTestLogSHA256": "0852bd8fd459dc4d4e684e61eb89233536d5998141bb39ee2e729f7570439c7a",
+  "focusedActualTests": 8,
+  "retainedPriorOriginalTests": 46,
+  "testsRunByReviewer": 0,
+  "MacReadsOrExecutionForThisReview": 0,
+  "decisions": [
+    "Parser six offsets and signed widths match the independently compiled installedSDK arm64/little-endian648-byte ABI exactly. Platform, pointer width, endianness and exact response size fail closed.",
+    "KERN_PROC_PID is the primary public scalar metadata query, the same public authority used by ps; no fullBSD permission failure fallback, escalation, argv or credential/task-memory decoding.",
+    "SZOMB5, positive exactidentity/edges, microsecond birth and original>1s age are mandatory; originalTASKINFO4/arg0 must be zeroESRCH. Live fulltask/partial/denied/otherzero refusals preserved.",
+    "Two fresh terminal records and intervening13arg0ESRCH, fullcensus/liveedge/prospectiveowned checks and ownedphysicalfootprint remain unchanged.",
+    "Original3s/8s deadlines, snapshot retry/counting, worker lifecycle/ownership/cleanup and native59 assertions are unchanged. No subprocess terminal ps call in the production traced path.",
+    "Actual full adapter case exercised1624processes including three old foreign zombies, protectedparent refusal and liveidentity refusal, then reaped its exact ownchild; no nativeacceptance inferred.",
+    "Prior4689 fullBSD adapter was actually rejected for EPERM; its rawfailure/closure and earlier loaderERROR remain historical evidence, not relabeled."
+  ],
+  "nativeAcceptance": "NOT_RUN; original native gate still required",
+  "entryPrerequisite": "Root must consume actual metadata physicalclosure and fresh source/resource/lock/GUI admission before one native dispatch."
+}

@@ -1,0 +1,65 @@
+{
+  "childPID": 50506,
+  "finishedAt": "2026-12-11T07:58:03.601417+00:00",
+  "fullSnapshot": {
+    "detailedPIDs": [
+      50488
+    ],
+    "globalProcessCount": 1624,
+    "ownPhysicalBytes": 19382824,
+    "seconds": 0.04164458392187953,
+    "verifiedAbsentCensusPIDs": [],
+    "verifiedOldZombieCensusPIDs": [
+      {
+        "birthEpoch": 1796974985.344513,
+        "birthIdentity": "1796974985:344513",
+        "pgid": 26883,
+        "pid": 26884,
+        "ppid": 26883,
+        "rssBytes": 0,
+        "state": "Z",
+        "terminalEvidence": "public-KERN_PROC_PID-SZOMB-and-TASKINFO-zero-ESRCH"
+      },
+      {
+        "birthEpoch": 1796975481.955,
+        "birthIdentity": "1796975481:955000",
+        "pgid": 39735,
+        "pid": 39736,
+        "ppid": 39735,
+        "rssBytes": 0,
+        "state": "Z",
+        "terminalEvidence": "public-KERN_PROC_PID-SZOMB-and-TASKINFO-zero-ESRCH"
+      },
+      {
+        "birthEpoch": 1796975880.996555,
+        "birthIdentity": "1796975880:996555",
+        "pgid": 50426,
+        "pid": 50428,
+        "ppid": 50426,
+        "rssBytes": 0,
+        "state": "Z",
+        "terminalEvidence": "public-KERN_PROC_PID-SZOMB-and-TASKINFO-zero-ESRCH"
+      }
+    ]
+  },
+  "helperSHA256": "095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6",
+  "liveIdentityRefused": true,
+  "nativeAcceptance": false,
+  "parentPGID": 50488,
+  "parentPID": 50488,
+  "protectedParentRefused": true,
+  "reapedOwnChild": true,
+  "startedAt": "2026-12-11T07:58:02.345425+00:00",
+  "state": "PASS",
+  "terminal": {
+    "birthEpoch": 1796975882.346042,
+    "birthIdentity": "1796975882:346042",
+    "pgid": 50488,
+    "pid": 50506,
+    "ppid": 50488,
+    "rssBytes": 0,
+    "state": "Z",
+    "terminalEvidence": "public-KERN_PROC_PID-SZOMB-and-TASKINFO-zero-ESRCH"
+  },
+  "terminalSeconds": 0.0015913748648017645
+}
