@@ -186,7 +186,8 @@ struct HanlinA2UICatalogConfigurationTests {
         defer { session.close() }
         try session.receive(Fixture.frames[0]).get()
         let surface = try #require(session.surface(Fixture.surfaceID))
-        let index = try #require(surface.function(named: "@index", catalogID: Fixture.catalogID))
+        #expect(surface.function(named: "@index", catalogID: Fixture.catalogID) == nil)
+        let index = try #require(surface.function(named: "@index", catalogID: nil))
         #expect(index.api.allowedCallers == .rendererOnly)
         let context = DataContext(dataModel: DataModel(), path: "/items/2", functionHandler: surface,
                                   protocolVersion: .v10, index: 2)
