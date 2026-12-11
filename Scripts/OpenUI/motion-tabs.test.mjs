@@ -64,7 +64,9 @@ for (const locale of ['en', 'he']) {
       assert.equal(h.find('MotionTabs').props.currentValue, 0);
       assert.equal(h.find('MotionNumber').props.value, 0);
       h.runtime.update(program, true, saved); await settle();
-      assert.equal(h.state.$section, 2);
+      // Hydration restores the supplied snapshot without echoing a new outbound edit.
+      assert.equal(h.runtime.store.getSnapshot().$section, 2);
+      assert.equal(h.state.$section, 0); // Last actual callback was the Reset above.
       assert.equal(h.find('MotionTabs').props.currentValue, 2);
       assert.equal(h.find('MotionNumber').props.value, 2);
       assert.deepEqual(h.errors, []); assert.deepEqual(h.calls, []); assert.deepEqual(h.events, []);
