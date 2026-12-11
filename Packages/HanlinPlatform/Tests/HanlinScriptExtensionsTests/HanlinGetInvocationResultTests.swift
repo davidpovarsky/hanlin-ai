@@ -1,5 +1,6 @@
 import AppIntents
 import Foundation
+import HanlinExtensionContracts
 import HanlinPlatformContracts
 @testable import HanlinScriptExtensions
 import Testing
@@ -290,6 +291,47 @@ struct HanlinGetInvocationResultTests {
         #expect(result == expected)
         #expect(try store.receipt(for: historical.id) == before)
         #expect(try recordBytes(in: store) == beforeBytes)
+    }
+
+    @Test func preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution() async throws {
+        try #require(!Task.isCancelled)
+        // The original package test process has no app-owned host configuration.
+        try #require(Bundle.main.object(
+            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
+        let validID = UUID()
+        do {
+            _ = try await HanlinGetInvocationResultIntent(invocationID: validID).perform()
+            Issue.record("An unconfigured package test host unexpectedly returned a public Get result.")
+            return
+        } catch HanlinExtensionConfigurationError.notConfigured {}
+
+        for invalid in ["", "latest", "../ResumeQueue", validID.uuidString + "/result"] {
+            let invalidReader = Task<Void, Error> {
+                var intent = HanlinGetInvocationResultIntent()
+                intent.invocationID = invalid
+                withUnsafeCurrentTask { $0?.cancel() }
+                try #require(Task.isCancelled)
+                _ = try await intent.perform()
+            }
+            do {
+                try await invalidReader.value
+                Issue.record("A pre-cancelled public Get accepted an invalid invocation identifier.")
+            } catch HanlinGetInvocationResultError.invalidInvocation {}
+            try #require(!Task.isCancelled)
+        }
+
+        let reader = Task<Void, Error> {
+            let intent = HanlinGetInvocationResultIntent(invocationID: validID)
+            // Cancel this task before its first public perform await; no scheduling race.
+            withUnsafeCurrentTask { $0?.cancel() }
+            try #require(Task.isCancelled)
+            _ = try await intent.perform()
+        }
+        do {
+            try await reader.value
+            Issue.record("A pre-cancelled public Get returned a file.")
+        } catch is CancellationError {}
+        #expect(!Task.isCancelled)
     }
 
     private func recordBytes(in store: HanlinScriptExtensionStore) throws -> [String: Data] {
