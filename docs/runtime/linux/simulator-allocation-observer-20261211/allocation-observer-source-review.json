@@ -1,0 +1,117 @@
+{
+  "behavioralFindings": {
+    "accounting": "Successful counts preserve files-only os.walk(followlinks=False), lstat, regular-file st_blocks*512, pathwise hard-link counting, and disappearing-file skips. No logical-size or du substitution.",
+    "boundedObserver": "Parent performs no observed-root filesystem inspection. Fixed os.posix_spawn worker, nonblocking capped pipe reads and WNOHANG polling enforce the observation protocol; cancellation uses only the stopped Event.",
+    "explicitTightening": "Root directory validation and os.walk error propagation make incomplete traversal unavailable; these are documented fail-closed error-policy changes.",
+    "finalization": "Original body errors and cleanup outcomes remain; unavailable final measurements are null with separate errors and FAILED status. VMM returns nonzero after failed final telemetry; dispatcher restores signal handlers even if summary writing fails.",
+    "integerSuccess": "Requires complete valid response, natural exit zero and direct-child reap. Missing or invalid measurements never become zero.",
+    "ownership": "Only the unreaped direct worker PID may be signalled. No signal is sent after reap or ownership loss. Unresolved/lost reap is sticky and prevents a replacement observation in that controller context.",
+    "preservedOriginals": "Original guest cleanup, source-pin validation, resource caps, higher-level deadlines,16-second join and caller cancellation callback remain unchanged."
+  },
+  "blockingFindings": [],
+  "fourCorrections": [
+    {
+      "change": "Add -S to the fixed same-file worker invocation.",
+      "findingResolved": "System site initialization is suppressed before the standard-library worker route and project imports."
+    },
+    {
+      "change": "Limit the complete worker error prefix to256 characters.",
+      "findingResolved": "At most12 ASCII-escaped bytes per code point plus39 envelope bytes yields3111 bytes, below the unchanged4096-byte response cap."
+    },
+    {
+      "change": "Validate WIFEXITED/WIFSIGNALED and decode the terminal status before marking the child reaped.",
+      "findingResolved": "Nonterminal status retains ownership for bounded cleanup instead of making an unsupported closure claim."
+    },
+    {
+      "change": "Move VMM finished_at and dispatcher finished_at/duration after final storage observation.",
+      "findingResolved": "Recorded final timing includes the new final observation; summary persistence remains outside that completed observation."
+    }
+  ],
+  "independentSourceChecks": {
+    "allSevenR2FrozenFileIdentitiesMatch": true,
+    "bothOriginalS10IdentitiesPreserved": true,
+    "fullOriginalToR2PatchReproducesExactly": true,
+    "fullS10LineSpanInverseExact": true,
+    "method": "Source reads, hashes, exact string/line comparisons and AST parsing only; no module import or code execution.",
+    "originalChangedDefinitions": {
+      "dispatcher": [
+        "Operation",
+        "Operation.run"
+      ],
+      "sharedGuard": [
+        "allocated_bytes",
+        "guarded_invoke",
+        "guarded_invoke.monitor",
+        "run"
+      ]
+    },
+    "originalModuleAssignmentsExact": true,
+    "r1FreezeAndBothR1CandidateIdentitiesPreserved": true,
+    "r1ToR2PatchReproducesExactly": true,
+    "sixJournalOperationsForwardAndInverseExact": true,
+    "unchangedOriginalDefinitions": {
+      "dispatcher": 28,
+      "sharedGuard": 15
+    }
+  },
+  "limits": [
+    "This does not prove a16-second whole-monitor or controller deadline.",
+    "Process startup, unrelated filesystem I/O, existing probes/callbacks, guest cleanup and summary writes retain their separate limitations.",
+    "Sending a signal does not prove closure; an unreaped observer remains explicitly unresolved.",
+    "The old runtime specification does not authenticate these changed source bytes. Future controller/specification binding remains root-owned and UNBOUND here.",
+    "No Mac admission, native/APFS calibration, guest/Simulator execution, product integration or acceptance is established."
+  ],
+  "newPolicy": {
+    "historicalOrMacAPFSCalibrated": false,
+    "maximumResponseBytes": 4096,
+    "observationSeconds": 1,
+    "reapSeconds": 1,
+    "workerErrorPrefixCharacters": 256
+  },
+  "reviewedFreeze": {
+    "bytes": 1580,
+    "cohort": "hanlin-poc-bounded-allocation-observer-source-preparation-ff770f81-r2",
+    "sha256": "435e72cefa0b2795f7f89b5f5a1fcb9b37ef4e76a62d4b25ab75b25685c8aa6b"
+  },
+  "reviewedSource": [
+    {
+      "candidate": {
+        "bytes": 48665,
+        "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03"
+      },
+      "original": {
+        "bytes": 35819,
+        "gitBlob": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+      },
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py"
+    },
+    {
+      "candidate": {
+        "bytes": 48873,
+        "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f"
+      },
+      "original": {
+        "bytes": 48500,
+        "gitBlob": "4365ae0c7342799904d41810f26379733f6f8b51",
+        "sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc"
+      },
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py"
+    }
+  ],
+  "schema": 1,
+  "scope": "Independent source review of two maintained files; full R1 review reused with affected-only R2 correction review.",
+  "sourceOrigin": {
+    "originalCommit": "97173cf51d35d1e5f417b59659f0cb4e812590db",
+    "repository": "davidpovarsky/hanlin-ai"
+  },
+  "status": "CLOSED_NO_BLOCKING_SOURCE_FINDINGS_FOR_R2_ALLOCATION_OBSERVER",
+  "testsAndExecution": {
+    "functionalTestExecution": "Root only; not authorized or performed by this review",
+    "functionalTestSourceReview": "Separate owner",
+    "nativeOrTargetExecution": false,
+    "reviewerModuleImports": 0,
+    "reviewerTestsRun": 0,
+    "reviewerWorkerRuns": 0
+  }
+}

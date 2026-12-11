@@ -672,19 +672,25 @@ class Operation:
             except BaseException as input_error:
                 self.state["input_closeout_error"] = type(input_error).__name__ + ": " + str(input_error)
         finally:
-            self.cleanup()
-            self.state.update(finished_at=utc(), duration_seconds=time.monotonic() - self.started,
-                              workspace_allocated_bytes=self.guard.allocated_bytes(self.work),
-                              free_disk_bytes=shutil.disk_usage(self.work).free)
-            if self.state["workspace_allocated_bytes"] > 2 * GiB or self.state["free_disk_bytes"] < 6 * GiB:
-                self.state.update(status="FAILED", final_storage_reserve_exceeded=True)
-            # A cancellation received during final hashing or device/process
-            # cleanup cannot be turned into a successful operation. Do not
-            # raise here: the cleanup and its retained outcome must survive.
-            if self.cancel is not None:
-                self.state.update(status="FAILED", final_cancellation_received=self.cancel)
-            save(self.work / "receipts/summary.json", self.state)
-            for number, handler in previous.items(): signal.signal(number, handler)
+            try:
+                try:
+                    self.cleanup()
+                except BaseException as error:
+                    self.state.update(status="FAILED", cleanup_failed=True,
+                                      cleanup_closeout_error=type(error).__name__ + ": " + str(error))
+                self.guard.record_final_storage(self.work, self.state, allocation_key="workspace_allocated_bytes")
+                allocated, free = self.state["workspace_allocated_bytes"], self.state["free_disk_bytes"]
+                if (allocated is not None and allocated > 2 * GiB) or (free is not None and free < 6 * GiB):
+                    self.state.update(status="FAILED", final_storage_reserve_exceeded=True)
+                # A cancellation received during final hashing or device/process
+                # cleanup cannot be turned into a successful operation. Do not
+                # raise here: the cleanup and its retained outcome must survive.
+                if self.cancel is not None:
+                    self.state.update(status="FAILED", final_cancellation_received=self.cancel)
+                self.state.update(finished_at=utc(), duration_seconds=time.monotonic() - self.started)
+                save(self.work / "receipts/summary.json", self.state)
+            finally:
+                for number, handler in previous.items(): signal.signal(number, handler)
         print(json.dumps({key: self.state[key] for key in ("status", "started_at", "finished_at", "duration_seconds")}, indent=2))
         return 0 if self.state["status"] == "EXECUTED_PASS" else 1
 

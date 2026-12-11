@@ -1,0 +1,228 @@
+{
+  "actual": {
+    "directRunnerReaped": true,
+    "environment": {
+      "dontWriteBytecode": true,
+      "isolated": true,
+      "machine": "x86_64",
+      "noSite": true,
+      "pythonVersion": "3.12.16",
+      "system": "Linux"
+    },
+    "errors": 0,
+    "everySelectedMethodHasObservations": true,
+    "executionReceiptRunnerReturncode": 0,
+    "executionReceiptStatus": "PASS",
+    "expectedFailures": 0,
+    "failures": 0,
+    "originalMethodsNotSelected": 40,
+    "outerCleanupUnresolved": false,
+    "outerError": null,
+    "outerSignals": 0,
+    "outerTimeoutExpired": false,
+    "passedMethods": 7,
+    "rawObservations": 24,
+    "rootReportedInvocations": 1,
+    "savedInvocationsReviewed": 1,
+    "selector": "test_vmm.AllocationObservationControls",
+    "skipped": 0,
+    "supervisorExitZero": "Root-reported; saved supervisor source and PASS receipt independently agree with its success return condition.",
+    "testsRun": 7,
+    "unexpectedSuccesses": 0
+  },
+  "blockingFindings": [],
+  "limits": [
+    "Timeout/cancellation use real controlled sleeping children, not a hung filesystem syscall or an uninterruptible kernel task.",
+    "Nonterminal and unresolved-reap cases use mocked child/wait/signal/clock seams; their synthetic elapsed values are not native timings.",
+    "Finalization checks execute selected exact AST tails with controlled telemetry, signals and clocks; neither full VMM nor dispatcher entry is invoked.",
+    "The seven direct-child confirmations do not establish a host-wide PID/process-group census or future PID absence.",
+    "Only the seven new methods were selected; the original40 methods and historical native/desktop campaigns were not replayed.",
+    "This local Linux run does not establish Mac/APFS calibration, native/Simulator/guest acceptance, engine performance, product integration or a16-second whole-controller guarantee.",
+    "Higher-level limits and source pins retain their reviewed source qualifications. A future native runtime specification and admission remain root-owned and unestablished here."
+  ],
+  "methodOutcomes": [
+    {
+      "finding": "A real controlled sleeping child reached its blocking point, timed out, was signalled only by its owned PID and was reaped. The assertion allows2.5s for1s observation plus1s reap and0.5s scheduling allowance.",
+      "method": "test_blocked_observer_timeout_reaps_only_its_owned_pid",
+      "observations": 2,
+      "outcome": "PASS"
+    },
+    {
+      "finding": "Controlled failures preserve prior error/phase/cleanup data and null unavailable measurements. Exact VMM and dispatcher finalization tails return1 where expected; controlled summary-save failure still restores both mocked handlers and does not claim a saved summary.",
+      "method": "test_final_storage_preserves_failure_and_exact_finalizers_return_truthfully",
+      "observations": 4,
+      "outcome": "PASS"
+    },
+    {
+      "finding": "Fully mocked nonterminal status stays unreaped; mocked unresolved cleanup is sticky and permits no second spawn. The synthetic PID is not a real process observation.",
+      "method": "test_nonterminal_or_unreaped_observer_never_claims_closure",
+      "observations": 2,
+      "outcome": "PASS"
+    },
+    {
+      "finding": "Two real controlled workers demonstrate rejection of a boolean count with exit0 and an integer count with exit7. Holding the observer lock returns BUSY without spawning.",
+      "method": "test_protocol_or_busy_observer_cannot_report_success",
+      "observations": 5,
+      "outcome": "PASS"
+    },
+    {
+      "finding": "A pre-set event creates no child; cancellation after a real controlled child starts kills and reaps that child, and the requester thread closes.",
+      "method": "test_stopped_event_cancels_before_spawn_and_during_observation",
+      "observations": 3,
+      "outcome": "PASS"
+    },
+    {
+      "finding": "The local fixture produces the expected16384-byte allocated count, including two hard-link names and sparse-file allocation while excluding symlink targets. Disappearance is a controlled lstat seam; separate real same-file workers return16384 and empty-directory zero.",
+      "method": "test_success_preserves_blocks_links_and_disappearing_file",
+      "observations": 5,
+      "outcome": "PASS"
+    },
+    {
+      "finding": "A real same-file worker returns UNAVAILABLE/exit1 for the Unicode missing path, with1186 response bytes within4096. A controlled traversal-error seam propagates PermissionError rather than returning a numeric count.",
+      "method": "test_unavailable_unicode_root_and_traversal_error_are_not_zero",
+      "observations": 3,
+      "outcome": "PASS"
+    }
+  ],
+  "outcome": "PASS_LOCAL_ALLOCATION_OBSERVER_FUNCTIONAL_CONTROLS_ONLY",
+  "ownershipEvidence": {
+    "actualDirectReapConfirmations": 7,
+    "actualDirectWorkerChildren": 7,
+    "confirmation": "Each recorded worker is joined to its prior child_reaped result and a subsequent actual waitpid ChildProcessError in the selected test source.",
+    "controlledSyntheticWorkers": 4,
+    "globalPIDOrProcessGroupAbsenceEstablished": false,
+    "intentionalActualWorkerKills": 2,
+    "killReasons": [
+      "TIMEOUT",
+      "CANCELLED"
+    ],
+    "mockedPIDAndSignalRecords": "Confined to explicitly labelled mock/finalization seams; never counted as real children or real signals.",
+    "otherActualWorkerSignals": 0,
+    "sameFileMeasurementWorkers": 3,
+    "workerOutcomeCounts": {
+      "CANCELLED": 1,
+      "COMPLETE": 2,
+      "PROTOCOL_ERROR": 2,
+      "TIMEOUT": 1,
+      "UNAVAILABLE": 1
+    }
+  },
+  "rawEvidence": {
+    "cohort": "hanlin-poc-allocation-observer-functional-actual-ff770f81-r1",
+    "files": [
+      {
+        "bytes": 2351,
+        "path": "invocation.json",
+        "sha256": "836743ffa9f57fe3f8074ae2339f15807c36842962dded5dd3063b1cfbf04217"
+      },
+      {
+        "bytes": 2169,
+        "path": "execution.json",
+        "sha256": "6d013a7944b3673fe8a2cda664ccd2cee158321ca63e10d1191f831eeed94a59"
+      },
+      {
+        "bytes": 26365,
+        "path": "result.json",
+        "sha256": "814e5f83514357ad885bab6e88a4190bf2171e3f167f44453c06efeb309038ef"
+      },
+      {
+        "bytes": 182,
+        "path": "stdout.txt",
+        "sha256": "8f90af4b11405da22cf399ad8b4081d986d4035f9c83bfccbf6c30f2de6e35cd"
+      },
+      {
+        "bytes": 1288,
+        "path": "stderr.txt",
+        "sha256": "04a8420687aea50f8eae7019230f474418a381f6a2fe58c92f234251335b1760"
+      },
+      {
+        "bytes": 5515,
+        "path": "runner.py",
+        "sha256": "1a80b6d622070cf4c45dc8c091997fc8862a0428b104bea3b141cf82b64cf15b"
+      },
+      {
+        "bytes": 4924,
+        "path": "supervisor.py",
+        "sha256": "19d9835b6066391b5353ed2b639b9d0cf6c67e0382389d09c8a1186d1e9c4453"
+      }
+    ]
+  },
+  "reviewReferencesAsRecordedInInvocation": {
+    "entry": {
+      "bytes": 8283,
+      "sha256": "5829d4e512a3a0679981cb2a43f92ef50a64f4c30bbab41ea26e091d777a3f94"
+    },
+    "sourcePeer": {
+      "bytes": 5972,
+      "sha256": "08060f23af31bc414f81c51a8427b2858a1e54855f26a2fcfaa36a969a36795c"
+    },
+    "testSourcePeer": {
+      "bytes": 6858,
+      "sha256": "915ec3e84fe2937ce441d11728d942afb0117ae4d1fbea6ed3cc20a57a7781b0"
+    }
+  },
+  "reviewerActions": {
+    "originalREADMEEdited": false,
+    "processProbes": 0,
+    "reviewedModuleImports": 0,
+    "savedMetadataAndSourceComparisonOnly": true,
+    "sourceEdits": 0,
+    "testReplays": 0,
+    "workerOrTargetRuns": 0
+  },
+  "schema": 1,
+  "scope": "Independent review of one saved local invocation of test_vmm.AllocationObservationControls; no test replay or process probe.",
+  "sourceVerification": {
+    "bytes": 197343,
+    "files": 6,
+    "guardAndDispatcherMatchReviewedR2": true,
+    "invocationBeforeAfterAndCurrentBytesMatch": true,
+    "rawReceiptAndStreamIdentityJoinsMatch": true,
+    "runnerAndSupervisorMatchInvocation": true
+  },
+  "stagedSources": [
+    {
+      "bytes": 44713,
+      "path": "Scripts/Runtime/linux-poc/test_vmm.py",
+      "sha256": "490d8676a0a7d9ac38b32d027c74a6ca90514f3beb24b309f396757271a2bcda"
+    },
+    {
+      "bytes": 48665,
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03"
+    },
+    {
+      "bytes": 48873,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f"
+    },
+    {
+      "bytes": 11363,
+      "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    {
+      "bytes": 18624,
+      "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    {
+      "bytes": 25105,
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    }
+  ],
+  "status": "CLOSED_NO_BLOCKING_SAVED_RESULT_FINDINGS",
+  "timing": {
+    "cancelObservationElapsedOriginalLexeme": "0.05090771099639824",
+    "executionElapsedOriginalLexeme": "1.6286764809992746",
+    "executionFinishedAtUTC": "2026-12-11T03:35:43.731067+00:00",
+    "executionStartedAtUTC": "2026-12-11T03:35:42.103784+00:00",
+    "qualification": "These are distinct receipt, selected-suite and observation timing scopes. The supervisor captures its finished timestamp before reading the result and calculating the receipt elapsed value. No engine benchmark or Mac/APFS calibration follows.",
+    "selectedTestsElapsedOriginalLexeme": "1.455053781006427",
+    "selectedTestsFinishedAtUTC": "2026-12-11T03:35:43.690374+00:00",
+    "selectedTestsStartedAtUTC": "2026-12-11T03:35:42.235306+00:00",
+    "timeoutObservationElapsedOriginalLexeme": "1.0104547259979881",
+    "unittestDisplaySeconds": "1.455"
+  }
+}

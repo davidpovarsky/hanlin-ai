@@ -15,8 +15,51 @@ import shutil
 import signal
 import stat
 import subprocess
+import sys
 import threading
 import time
+
+
+def _allocated_bytes_walk(root):
+    """Worker-only walk: preserve pathwise regular-file st_blocks accounting."""
+    root = Path(root)
+    if not stat.S_ISDIR(root.lstat().st_mode):
+        raise OSError("allocation root is not a real directory")
+
+    def unavailable(error):
+        raise error
+
+    total = 0
+    for directory, _, files in os.walk(root, followlinks=False, onerror=unavailable):
+        for name in files:
+            path = Path(directory) / name
+            try:
+                info = path.lstat()
+            except FileNotFoundError:
+                continue
+            if stat.S_ISREG(info.st_mode):
+                total += info.st_blocks * 512
+    return total
+
+
+def _allocation_worker_main():
+    """Only this stdlib route runs in the disposable observation process."""
+    if len(sys.argv) != 3:
+        return 2
+    try:
+        result = {"status": "COMPLETE", "allocated_bytes": _allocated_bytes_walk(sys.argv[2])}
+        code = 0
+    except Exception as error:
+        result = {"status": "UNAVAILABLE", "error": (type(error).__name__ + ": " + str(error))[:256]}
+        code = 1
+    os.write(1, (json.dumps(result, sort_keys=True) + "\n").encode("utf-8"))
+    return code
+
+
+# This route deliberately precedes project imports: it cannot enter run(),
+# launch a guest or import the original POC dependency modules.
+if __name__ == "__main__" and sys.argv[1:2] == ["--allocated-bytes-worker"]:
+    raise SystemExit(_allocation_worker_main())
 
 import candidate_identity as identity
 import rehearsal_driver as retained
@@ -88,18 +131,210 @@ def validate_spec(path):
     return spec
 
 
-def allocated_bytes(root):
-    total = 0
-    for directory, _, files in os.walk(root, followlinks=False):
-        for name in files:
-            path = Path(directory) / name
+# New observer sub-budgets, not historical or Mac/APFS-calibrated limits.
+# They bound parent polling/reap waits; process startup and unrelated I/O do
+# not acquire a universal OS-level deadline or prove the 16-second thread join.
+ALLOCATION_OBSERVATION_SECONDS = 1.0
+ALLOCATION_REAP_SECONDS = 1.0
+ALLOCATION_MAX_RESPONSE_BYTES = 4096
+_ALLOCATION_OBSERVER_LOCK = threading.Lock()
+_ALLOCATION_OBSERVER_FAILURE = None
+
+
+class AllocationObservationError(RuntimeError):
+    def __init__(self, observation):
+        self.observation = observation
+        super().__init__("allocation observation " + observation["status"])
+
+
+def _poll_allocation_child(observation):
+    if observation["child_reaped"] or observation.get("ownership_unavailable"):
+        return
+    try:
+        pid, status = os.waitpid(observation["pid"], os.WNOHANG)
+        if pid == observation["pid"]:
+            if os.WIFEXITED(status):
+                returncode = os.WEXITSTATUS(status)
+            elif os.WIFSIGNALED(status):
+                returncode = -os.WTERMSIG(status)
+            else:
+                observation["errors"].append("nonterminal allocation observer waitpid status")
+                return
+            observation["child_returncode"] = returncode
+            observation["child_reaped"] = True
+        elif pid != 0:
+            raise RuntimeError("unexpected allocation observer waitpid result")
+    except (OSError, RuntimeError) as error:
+        observation["ownership_unavailable"] = True
+        observation["errors"].append("waitpid: " + str(error)[:512])
+
+
+def _reap_allocation_child(observation):
+    """Never signal a reaped/lost PID and never wait without a deadline."""
+    if observation["pid"] is None:
+        return
+    _poll_allocation_child(observation)
+    if observation["child_reaped"] or observation.get("ownership_unavailable"):
+        return
+    deadline = time.monotonic() + ALLOCATION_REAP_SECONDS
+    try:
+        # This is the actual unreaped direct child, not a process discovered by
+        # name or a guest/process group. The worker never starts descendants.
+        os.kill(observation["pid"], signal.SIGKILL)
+        observation["signals"].append({"pid": observation["pid"], "signal": int(signal.SIGKILL)})
+    except ProcessLookupError:
+        pass  # Exit is not a reaping/closure claim; waitpid must still confirm.
+    except OSError as error:
+        observation["errors"].append("kill: " + str(error)[:512])
+    while not observation["child_reaped"] and not observation.get("ownership_unavailable"):
+        _poll_allocation_child(observation)
+        remaining = deadline - time.monotonic()
+        if observation["child_reaped"] or remaining <= 0:
+            break
+        time.sleep(min(0.01, remaining))
+
+
+def allocated_bytes(root, *, timeout=ALLOCATION_OBSERVATION_SECONDS, stopped=None):
+    """Return an integer only for a complete, naturally exited/reaped worker."""
+    global _ALLOCATION_OBSERVER_FAILURE
+    if type(timeout) not in (int, float) or not math.isfinite(timeout) or not 0 < timeout <= ALLOCATION_OBSERVATION_SECONDS:
+        raise ValueError("allocation observation can only tighten the one-second sub-budget")
+    observation = {"status": "UNAVAILABLE", "pid": None, "child_reaped": None, "child_returncode": None,
+                   "observation_seconds": timeout, "reap_seconds": ALLOCATION_REAP_SECONDS,
+                   "received_bytes": 0, "signals": [], "errors": []}
+    if not _ALLOCATION_OBSERVER_LOCK.acquire(blocking=False):
+        observation["status"] = "BUSY"
+        raise AllocationObservationError(observation)
+    read_fd = write_fd = None
+    pending = None
+    result = None
+    started = time.monotonic()
+    deadline = started + timeout
+    try:
+        if _ALLOCATION_OBSERVER_FAILURE is not None:
+            observation = dict(_ALLOCATION_OBSERVER_FAILURE, subsequent_call_refused=True)
+            raise AllocationObservationError(observation)
+        if stopped is not None and stopped.is_set():
+            observation["status"] = "CANCELLED"
+        else:
+            # No root resolve/stat/walk runs in this thread. Process startup
+            # itself is not claimed interruptible by the polling deadline.
+            if not os.path.isabs(sys.executable) or not os.path.isabs(__file__):
+                raise RuntimeError("absolute existing interpreter and observer source required")
+            read_fd, write_fd = os.pipe()
+            if min(read_fd, write_fd) <= 2:
+                raise RuntimeError("normal standard descriptors required for observer pipe")
+            os.set_blocking(read_fd, False)
+            actions = [(os.POSIX_SPAWN_OPEN, 0, "/dev/null", os.O_RDONLY, 0),
+                       (os.POSIX_SPAWN_DUP2, write_fd, 1), (os.POSIX_SPAWN_DUP2, write_fd, 2),
+                       (os.POSIX_SPAWN_CLOSE, read_fd), (os.POSIX_SPAWN_CLOSE, write_fd)]
+            observation["pid"] = os.posix_spawn(
+                sys.executable, [sys.executable, "-I", "-S", "-B", __file__, "--allocated-bytes-worker", os.fspath(root)],
+                {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}, file_actions=actions)
+            observation["child_reaped"] = False
+            os.close(write_fd)
+            write_fd = None
+            data = bytearray()
+            eof = False
+            while True:
+                if stopped is not None and stopped.is_set():
+                    observation["status"] = "CANCELLED"
+                    break
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    observation["status"] = "TIMEOUT"
+                    break
+                if not eof:
+                    try:
+                        block = os.read(read_fd, ALLOCATION_MAX_RESPONSE_BYTES + 1 - len(data))
+                    except BlockingIOError:
+                        block = None
+                    if block == b"":
+                        eof = True
+                    elif block is not None:
+                        data.extend(block)
+                        observation["received_bytes"] = len(data)
+                        if len(data) > ALLOCATION_MAX_RESPONSE_BYTES:
+                            observation["status"] = "PROTOCOL_ERROR"
+                            observation["errors"].append("observer response exceeds its fixed bound")
+                            break
+                _poll_allocation_child(observation)
+                if observation.get("ownership_unavailable"):
+                    break
+                if eof and observation["child_reaped"]:
+                    try:
+                        value = json.loads(data.decode("utf-8"))
+                        if (type(value) is dict and set(value) == {"status", "allocated_bytes"} and
+                                value["status"] == "COMPLETE" and type(value["allocated_bytes"]) is int and
+                                value["allocated_bytes"] >= 0 and observation["child_returncode"] == 0):
+                            result = value["allocated_bytes"]
+                            observation["status"] = "COMPLETE"
+                        elif (type(value) is dict and set(value) == {"status", "error"} and
+                              value["status"] == "UNAVAILABLE" and type(value["error"]) is str and
+                              len(value["error"]) <= 512 and observation["child_returncode"] == 1):
+                            observation["errors"].append(value["error"])
+                        else:
+                            raise ValueError("response/exit do not prove a complete allocation measurement")
+                    except (UnicodeError, ValueError, TypeError) as error:
+                        observation["status"] = "PROTOCOL_ERROR"
+                        observation["errors"].append(str(error)[:512])
+                    break
+                time.sleep(min(0.01, max(0, deadline - time.monotonic())))
+    except BaseException as error:
+        pending = error
+        if not isinstance(error, AllocationObservationError):
+            observation["errors"].append((type(error).__name__ + ": " + str(error))[:512])
+    finally:
+        if not observation.get("subsequent_call_refused"):
             try:
-                info = path.lstat()
-            except FileNotFoundError:
-                continue
-            if stat.S_ISREG(info.st_mode):
-                total += info.st_blocks * 512
-    return total
+                _reap_allocation_child(observation)
+            except BaseException as error:
+                observation["errors"].append("reap: " + (type(error).__name__ + ": " + str(error))[:512])
+                if pending is None:
+                    pending = error
+            for fd in (read_fd, write_fd):
+                if fd is not None:
+                    try:
+                        os.close(fd)
+                    except OSError as error:
+                        observation["errors"].append("pipe close: " + str(error)[:512])
+            observation["elapsed_seconds"] = time.monotonic() - started
+            if observation["pid"] is not None and observation["child_reaped"] is not True:
+                observation["status"] = "CLEANUP_UNRESOLVED"
+                _ALLOCATION_OBSERVER_FAILURE = observation
+            elif observation["status"] == "COMPLETE" and (pending is not None or observation["errors"]):
+                observation["status"] = "UNAVAILABLE"
+        _ALLOCATION_OBSERVER_LOCK.release()
+    if pending is not None and not isinstance(pending, Exception):
+        raise pending
+    if observation["status"] == "COMPLETE" and pending is None and not observation["errors"]:
+        return result
+    raise AllocationObservationError(observation) from pending
+
+
+def record_final_storage(work, state, *, allocation_key="owned_allocated_bytes"):
+    """Retain unavailable final telemetry without replacing the body's error."""
+    errors = []
+    try:
+        state[allocation_key] = allocated_bytes(work)
+    except BaseException as error:
+        state[allocation_key] = None
+        item = {"field": allocation_key, "error": type(error).__name__ + ": " + str(error)}
+        if isinstance(error, AllocationObservationError):
+            item["allocation_observation"] = error.observation
+        errors.append(item)
+    if _ALLOCATION_OBSERVER_FAILURE is not None:
+        state["free_disk_bytes"] = None
+        errors.append({"field": "free_disk_bytes", "error": "not probed after unresolved allocation observer"})
+    else:
+        try:
+            state["free_disk_bytes"] = shutil.disk_usage(work).free
+        except BaseException as error:
+            state["free_disk_bytes"] = None
+            errors.append({"field": "free_disk_bytes", "error": type(error).__name__ + ": " + str(error)})
+    if errors:
+        state["status"] = "FAILED"
+        state.setdefault("final_telemetry_errors", []).extend(errors)
 
 
 def processes(timeout=3):
@@ -324,7 +559,7 @@ def guarded_invoke(command, work, env, timeout, stem, *, limits=None, cancellati
                             "owned process identity changed")
                     group = owned_descendants(table, state["owned_identity"], state["known_descendants"])
                     sample.update(owned_processes=group, group_rss_bytes=sum(item["rss_bytes"] for item in group),
-                                  owned_allocated_bytes=allocated_bytes(work), free_disk_bytes=shutil.disk_usage(work).free)
+                                  owned_allocated_bytes=allocated_bytes(work, stopped=stopped), free_disk_bytes=shutil.disk_usage(work).free)
                     log_bytes = sum(p.stat().st_size for p in (work / "receipts").glob("*.log"))
                     sample["raw_log_bytes"] = log_bytes
                     if sample["group_rss_bytes"] > limits["maximum_owned_group_rss_bytes"]:
@@ -361,6 +596,11 @@ def guarded_invoke(command, work, env, timeout, stem, *, limits=None, cancellati
                     sample["telemetry_error"] = str(error)
                     if failures >= 2:
                         state["reason"] = "two_consecutive_resource_telemetry_failures"
+                    if isinstance(error, AllocationObservationError):
+                        sample["allocation_observation"] = error.observation
+                        state["allocation_observation_error"] = error.observation
+                        if error.observation["status"] == "CLEANUP_UNRESOLVED":
+                            state["reason"] = "allocation_observer_cleanup_unresolved"
                 output.write(json.dumps(sample, sort_keys=True) + "\n")
                 output.flush()
                 if state["reason"]:
@@ -372,9 +612,11 @@ def guarded_invoke(command, work, env, timeout, stem, *, limits=None, cancellati
 
     thread = threading.Thread(target=monitor, name="owned-vmm-resource-watchdog", daemon=True)
     thread.start()
+    invocation_finished = False
     try:
         result = poc.invoke(command, work, env, timeout, stem,
                             on_start=lambda process: launched.__setitem__("process", process))
+        invocation_finished = True
     finally:
         stopped.set()
         thread.join(timeout=16)
@@ -390,11 +632,20 @@ def guarded_invoke(command, work, env, timeout, stem, *, limits=None, cancellati
         except (OSError, RuntimeError, subprocess.SubprocessError) as error:
             state["reason"] = state["reason"] or "final_owned_process_telemetry_failed"
             state["cleanup_error"] = str(error)
+        if invocation_finished and not state["reason"] and state["thread_closed"] and state["samples"] > 0:
+            final_storage = {}
+            record_final_storage(work, final_storage)
+            state["final_storage"] = final_storage
+            if final_storage.get("final_telemetry_errors"):
+                state["reason"] = "final_storage_telemetry_failed"
+            elif (final_storage["owned_allocated_bytes"] > limits["maximum_owned_allocated_bytes"] or
+                  final_storage["free_disk_bytes"] < limits["minimum_host_free_disk_bytes"]):
+                state["reason"] = "final_storage_reserve_exceeded"
         state["samples_sha256"] = poc.digest(samples_path)
         poc.write_json(work / "receipts" / (stem + "-resource-summary.json"), state)
     require(not state["reason"] and state["thread_closed"] and state["samples"] > 0, "resource watchdog did not close with available evidence")
-    require(allocated_bytes(work) <= limits["maximum_owned_allocated_bytes"] and
-            shutil.disk_usage(work).free >= limits["minimum_host_free_disk_bytes"], "final storage reserve exceeded")
+    require(state["final_storage"]["owned_allocated_bytes"] <= limits["maximum_owned_allocated_bytes"] and
+            state["final_storage"]["free_disk_bytes"] >= limits["minimum_host_free_disk_bytes"], "final storage reserve exceeded")
     return result
 
 
@@ -566,9 +817,8 @@ def run(args, source):
         state.update(failed_phase=phase, error=type(error).__name__ + ": " + str(error))
         raise
     finally:
+        record_final_storage(work, state)
         state["finished_at"] = poc.utc_now()
-        state["owned_allocated_bytes"] = allocated_bytes(work)
-        state["free_disk_bytes"] = shutil.disk_usage(work).free
         poc.write_json(work / "receipts/vmm-summary.json", state)
     print(json.dumps({key: state[key] for key in ("status", "scope", "check_count", "finished_at")}, indent=2))
-    return 0
+    return 0 if state["status"] == "EXECUTED_PASS" else 1
