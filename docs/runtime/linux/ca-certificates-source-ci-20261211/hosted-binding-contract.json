@@ -1,0 +1,228 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "additionalRecipeScopeQualification": {
+    "GPLScriptComment": "# There is a GPL-2.0-or-later script inside the source but it is not shipped",
+    "GPLScriptCommentQualification": "Original recipe statement only. No member inspection, binary composition proof, exemption, exclusion or notice suppression follows.",
+    "ancillaryDeclarations": {
+      "install": {
+        "endLine": 17,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "install",
+        "rawAssignmentOrFirstLine": "install=\"$pkgname.post-deinstall\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 17
+      },
+      "subpackages": {
+        "endLine": 13,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "subpackages",
+        "rawAssignmentOrFirstLine": "subpackages=\"$pkgname-doc $pkgname-bundle::noarch\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 13
+      },
+      "triggers": {
+        "endLine": 16,
+        "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+        "literalValueIfUnambiguous": "ca-certificates.trigger=/usr/share/ca-certificates:/usr/local/share/ca-certificates:/etc/ssl/certs:/etc/ca-certificates/update.d",
+        "name": "triggers",
+        "rawAssignmentOrFirstLine": "triggers=\"ca-certificates.trigger=/usr/share/ca-certificates:/usr/local/share/ca-certificates:/etc/ssl/certs:/etc/ca-certificates/update.d\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 16
+      }
+    },
+    "archiveCustodyQualification": "One shared archive/origin. Two installed tuples confer no automatic two-row custody credit.",
+    "buildInputCompletenessEstablished": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "installedTupleQualification": "Use the two exact aarch64 ledger tuples. Do not recompute their architecture from the unevaluated ::noarch subpackage declaration.",
+    "legalClearance": false,
+    "noticeInventoryComplete": false,
+    "sourceAndChecksumBoundary": "The original zero local-source and other-checksum counts apply only to the complete source= token list and checksum universe. They do not establish all recipe inputs, ancillary file custody or complete corresponding source.",
+    "sourceGitRevisionAsserted": false
+  },
+  "childArgvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/ca-certificates-source-ci-20261211/collect_ca_certificates_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "2cb286c7fa2242c815a18058114f08d3c33b1abff346ee6b730017969bf61053"
+  ],
+  "collectorDelta": {
+    "bytes": 1515,
+    "sha256": "2e24f56de553db26b440eb4faf37824b23a438953c494b970189851128071d4c"
+  },
+  "currentReadiness": {
+    "actualAuthorized": false,
+    "genuineReferencePackBound": false,
+    "hostedInterpreterQualified": false,
+    "hostedSourcePeerClosed": false,
+    "outerFinalBinding": false,
+    "resourceAdmission": false,
+    "sourceCommitBound": false
+  },
+  "existingExternalAndClosureContract": {
+    "artifactRetention": "Preserve raw stdout/stderr and numeric external status even on failure. Existing upload includes hidden evidence and compression-level0.",
+    "attempt": 1,
+    "closure": "Require the original saved result, pid==pgid and ownedLeaderExited, then read-only leader/group absence twice1s apart. Only ProcessLookupError establishes absence; missing/alive/denied/error is FAIL or UNKNOWN. No uncertain or foreign signals.",
+    "externalArgvTemplate": [
+      "/usr/bin/timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "655s",
+      "/usr/bin/python3",
+      "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-bound-ff770f81-r1/dispatch.py"
+    ],
+    "externalScheduleSeconds": 660,
+    "forecastsAreQuotas": false,
+    "freshDiskForecastBytes": 167772160,
+    "freshMemAvailableForecastBytes": 1073741824,
+    "notAuthoredOrExecutedHere": true
+  },
+  "external660EnforcementAndPhysicalClosure": "Root/workflow responsibility. The unchanged outer records direct leader exit; it does not independently prove all descendants absent or enforce external660.",
+  "fixedExternalBindingDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-bound-ff770f81-r1",
+  "fixedExternalFiles": {
+    "boundOuter": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-bound-ff770f81-r1/dispatch.py",
+    "closedHostedSourcePeer": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-bound-ff770f81-r1/hosted-source-peer.json",
+    "collectorDelta": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-bound-ff770f81-r1/collector-delta.patch"
+  },
+  "genuineReferenceQualification": {
+    "allSevenSavedOriginalBodiesExact": true,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "hostedObjectPresenceEstablished": false,
+    "nativeExporterAuthored": false,
+    "otherPackagePackSubstitutionAllowed": false,
+    "packIdentity": null,
+    "referenceBindings": {
+      "bytes": 2789,
+      "sha256": "acab042b678230f769dcc7867d72d608368f9451898d71fd9709e87ce0364b91"
+    },
+    "rootOwnsPackCreationAndImport": true,
+    "savedReferenceBytes": 630378,
+    "unchangedDocuments": 7,
+    "unchangedNativeReads": 14
+  },
+  "historicalProfilesAndAttemptsQualification": "The original CA_CERTIFICATES unbound profile, initial compatibility gap, root narrow semantic authorization, closed package peer and earlier codec history remain immutable. Prior package use stays UNKNOWN; this distinct hosted profile is NOT_RUN. No automatic retry or fallback and no first-ever package execution claim.",
+  "historicalProfilesAndPermissionStopsPreserved": true,
+  "hostedSourcePeer": null,
+  "lateBinding": [
+    {
+      "currentEntryTextSites": 1,
+      "placeholder": "ROOT_BOUND_NEW_COMMIT",
+      "requiredValue": "Exact genuine later CA_CERTIFICATES_HOSTED_SOURCE commit, not preparation context, caller-selected branch or dynamically read HEAD."
+    },
+    {
+      "currentOuterTextSites": null,
+      "placeholder": "ROOT_BOUND_HOSTED_SOURCE_PEER_SHA256",
+      "qualification": "No outer is authored here; later literal sites must be separately counted and reviewed.",
+      "requiredValue": "Exact future different-author hosted CA_CERTIFICATES source-peer digest, for a separately prepared original outer."
+    }
+  ],
+  "lateBindingMustReceiveFocusedPeer": true,
+  "nativeLeafObjectID": null,
+  "nativeObjectCount": null,
+  "newCustodyRows": 0,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalOuterDeltaJoinPreserved": "Existing original absolute-path/delta join is a future binding prerequisite; no outer source is changed or authored here.",
+  "originalSelfCopyPreserved": "Original supervisor self-copy remains a future binding prerequisite. Stage the future dispatcher outside the clean CA_CERTIFICATES_HOSTED_SOURCE checkout.",
+  "outerAndChildEnvironment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "outerMechanismLineage": {
+    "closedHostedFreeze": {
+      "bytes": 4985,
+      "sha256": "b00cf6e111862fb7b89f12586d8d133f60156f133560194bfdfefb17d94bf8ee"
+    },
+    "closedHostedPeer": {
+      "bytes": 8387,
+      "sha256": "0c4bea6af5dd866c500d09f8f4341828a6839766fa803310b1405498c1fefa05"
+    },
+    "originalBindingContract": {
+      "bytes": 8442,
+      "sha256": "7f11888efb6788b96419db834334e49e7c723974ad484df2c1fc73343ad3e3a6"
+    },
+    "thisCohortDoesNotClaimAnOuterExists": true
+  },
+  "outerPreparationState": "NOT_AUTHORED; root must separately bind the original UNIT7 hosted mechanism.",
+  "outerTemplate": null,
+  "resourceForecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "rootSelectedParentContext": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+  "rootSelectedParentQualification": "Root-attributed source and custody context only; root must freshly bind the actual parent and runtime commit. No branch read, runtime qualification or authority update occurs here.",
+  "rootSelectedWorkflowSequence": [
+    "Root freshly verifies the publication parent and publishes the exact runtime profile as CA_CERTIFICATES_HOSTED_SOURCE.",
+    "After the genuine commit and closed hosted source peer exist, root separately binds and reviews the original UNIT7 supervisor.",
+    "Root separately binds the existing workflow, outer and exact genuine reference pack at a later workflow commit W.",
+    "The existing W checkout copies exact outer, peer, delta and pack outside the source checkout.",
+    "The fixed CA_CERTIFICATES_HOSTED_SOURCE checkout remains clean and receives only the separately qualified original offline object import.",
+    "Only after original fresh prerequisites may root select one original invocation with literal expectedHead=CA_CERTIFICATES_HOSTED_SOURCE. This source cohort does not authorize it."
+  ],
+  "runtimeProfile": {
+    "collector": {
+      "bytes": 41740,
+      "sha256": "a75ad4bcf1362b5dee0b067639a92698a5e79bbb5ef46840ec32ddb4000afdea"
+    },
+    "entry": {
+      "bytes": 10355,
+      "sha256": "b659a75049ba87cfca80c0e46faa579015ce36d198ed5748a9b8a1961737d98f"
+    },
+    "plan": {
+      "bytes": 20077,
+      "sha256": "2cb286c7fa2242c815a18058114f08d3c33b1abff346ee6b730017969bf61053"
+    },
+    "prefix": "docs/runtime/linux/ca-certificates-source-ci-20261211",
+    "referenceBindings": {
+      "bytes": 2789,
+      "sha256": "acab042b678230f769dcc7867d72d608368f9451898d71fd9709e87ce0364b91"
+    },
+    "repository": "/home/runner/work/hanlin-ai/hanlin-ai",
+    "runtimeFiles": [
+      "collect_ca_certificates_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourceCommitAndWorkflowCommitAreDistinct": true,
+  "sourceCommitLabel": "CA_CERTIFICATES_HOSTED_SOURCE",
+  "sourceCommitS": null,
+  "state": "SOURCE_ONLY_CA_CERTIFICATES_BZIP2_INITIAL_HOSTED_PROFILE_CONTRACT_NOT_RUN",
+  "workflowAndBoundOuterCommitW": null,
+  "workflowAndTestOwnership": "Root owns all later fixed existing-workflow binding and actual. No workflow, test, native exporter or dispatcher is authored here."
+}
