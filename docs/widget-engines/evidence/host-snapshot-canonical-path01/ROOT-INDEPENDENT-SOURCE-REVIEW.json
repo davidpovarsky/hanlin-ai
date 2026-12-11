@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "RootIndependentCanonicalSnapshotObserverReview",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root",
+  "reviewerAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "author": "/root/presentation_sdk",
+  "status": "CLEAR_SOURCE_ONLY_CANDIDATE_NOT_RUN",
+  "reviewedAt": "2026-12-11T10:35:40Z",
+  "baseCommit": "bdfc2a50807084783cfd59591413d70834dcd82a",
+  "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+  "objects": {
+    "originalTest": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+    "candidateTest": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+    "patch": "06223a99c148b179b98efd930580a79ec0c3ebd1",
+    "authorReceipt": "852712b33390cca7b85f79f9883b714b1ecd0b33",
+    "providerCustody": "c99926850ac19e720735c9c831a7ade8c8464429",
+    "fullRawLog": "e9909e724693bc634462a54f0b29208a9009b3e0",
+    "unchangedAuthoring": "f43fa15aa4daf523d93cc403cb2963111e22824d"
+  },
+  "independentVerification": {
+    "candidate": 23948,
+    "original": 23929,
+    "wholeForwardInverseExact": true,
+    "oldMethodCount": 14,
+    "newMethodCount": 14,
+    "namesExact": true,
+    "newCode": "const filename = await fs.realpath(path.join(f.project, f.file));",
+    "expectedValuesUntouched": true,
+    "raw": 5075672,
+    "oneStrictHunk": true,
+    "onlyAddedCode": "await fs.realpath(...)",
+    "deltaBytes": 19,
+    "allOtherBytesExact": true,
+    "fullOriginalCandidatePatchAndLogFetched": true,
+    "currentTestReadAtExactBaseRef": true
+  },
+  "actualFailure": {
+    "run": 48757754006,
+    "job": 149889734950,
+    "head": "1524c41f8f99ddf6019c02587d1969a4ea98c590",
+    "step": 18,
+    "tests": 350,
+    "pass": 348,
+    "fail": 1,
+    "skip": 1,
+    "cancelled": 0,
+    "todo": 0,
+    "durationMS": 325721.25325,
+    "line": 300,
+    "actual": "export const saved = \"untouched\";\n",
+    "expected": "import {Layout, Dip} from '@native-values/components';\nconst layout = new Layout();\nlayout.width={unit:\"dip\",value:1};",
+    "nativeBFTAndSix": "NOT_RUN"
+  },
+  "sourceReasoning": {
+    "projectInput": "Unchanged projectInput resolves request.projectRoot through fs.realpath at line117.",
+    "editorFile": "inspectMiniAppSource obtains the sourceRoot-relative filename at1413, checks realpath containment at1414–15, and sameFile at1442 compares resolved path strings against that canonical-root filename.",
+    "snapshots": "The original host at1453–59 returns virtual editorSource/version only for sameFile; otherwise it reads the actual disk fixture.",
+    "restoration": "withSourceSnapshot retains its original finally at1476–77 restoring editorSource and incrementing proposalGeneration. The outer finally disposes the original service at1563–64.",
+    "observer": "The old test probes the language-service host using an unresolved mkdtemp-root path. The new realpath lookup supplies the identity used by that service for this regular fixture file.",
+    "qualification": "This explains the actual saved-fixture value and fixes the source observation contract. The log does not contain both absolute alias spellings, so no particular /var versus /private/var pair is claimed as directly observed."
+  },
+  "preserved": {
+    "methodCount": 14,
+    "orderedMethodNames": true,
+    "allAssertions": true,
+    "allThreeModes": [
+      "accepted",
+      "failure",
+      "cancellation"
+    ],
+    "singleOriginalServiceAssertion": true,
+    "changedSnapshotAssertion": true,
+    "exactRestoredSource": true,
+    "exactVersion": "23:binding-2",
+    "unchangedDiskAssertion": true,
+    "fixtureDeclarations": true,
+    "originalCompiler": true,
+    "productionCode": true,
+    "resourceAndReuseGuards": true
+  },
+  "executionBoundary": {
+    "testCallsByRoot": 0,
+    "candidateExecution": "NOT_RUN",
+    "GCP": "No local fixture admitted below unchanged1GiB producer floor",
+    "next": "Integrate normal source-reviewed correction and run the existing original hosted prerequisite; acceptance requires its actual unchanged assertion results and subsequent native results.",
+    "doNotTransfer": "An original fingerprint including Tests invalidates old prepared Host proofs automatically; no existing proof is relabelled."
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_NATIVE_VALUE_TEST_CANONICAL_OBSERVER_CORRECTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/presentation_sdk",
+  "integrationOwner": "/root",
+  "status": "SOURCE_ONLY_ACTUAL_FAILURE_PRESERVED_CANDIDATE_NOT_RUN",
+  "baseCommit": "1524c41f8f99ddf6019c02587d1969a4ea98c590",
+  "compatibleCurrentSourceJoins": [
+    {
+      "ref": "9e0e2dcc34a9c4ebc7b04295ab9e067745f109d8",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "gitBlob": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+      "bytes": 23929,
+      "sha256": "88f90be30e0f17084a8ddcabf551cae0eb7c5bad13d6db3f49538cf81eed69d6",
+      "equalTo1524": true
+    },
+    {
+      "ref": "9e0e2dcc34a9c4ebc7b04295ab9e067745f109d8",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+      "bytes": 102252,
+      "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+      "equalTo1524": true
+    },
+    {
+      "ref": "9e0e2dcc34a9c4ebc7b04295ab9e067745f109d8",
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "equalTo1524": true
+    },
+    {
+      "ref": "bdfc2a50807084783cfd59591413d70834dcd82a",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "gitBlob": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+      "bytes": 23929,
+      "sha256": "88f90be30e0f17084a8ddcabf551cae0eb7c5bad13d6db3f49538cf81eed69d6",
+      "equalTo1524": true
+    },
+    {
+      "ref": "bdfc2a50807084783cfd59591413d70834dcd82a",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+      "bytes": 102252,
+      "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+      "equalTo1524": true
+    },
+    {
+      "ref": "bdfc2a50807084783cfd59591413d70834dcd82a",
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "equalTo1524": true
+    }
+  ],
+  "actualFailure": {
+    "run": 48757754006,
+    "job": 149889734950,
+    "head": "1524c41f8f99ddf6019c02587d1969a4ea98c590",
+    "rawLog": {
+      "gitBlob": "e9909e724693bc634462a54f0b29208a9009b3e0",
+      "bytes": 5075672,
+      "sha256": "1891fbaa2b645604696ba1cafd43a80cc94cbedbe28f435ad637aceb926dbb17",
+      "fullReadbackExact": true
+    },
+    "providerStepCustody": {
+      "gitBlob": "c99926850ac19e720735c9c831a7ade8c8464429",
+      "bytes": 16479,
+      "sha256": "a2275f939a077bdcf06785055fa46948002b51da3593611c47bd9e3e46c97f2d",
+      "fullReadbackExact": true
+    },
+    "classification": "Original mandatory Runtime Host Node suite assertion failure during App6 step18. 350 tests:348 passed,1 failed,1 skipped. No App6 build-for-testing or case began.",
+    "failingTest": "the same original service restores exact source and version after accepted failed and cancelled proposal analysis",
+    "testLine": 268,
+    "assertionLine": 300
+  },
+  "change": {
+    "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+    "original": {
+      "gitBlob": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+      "bytes": 23929,
+      "sha256": "88f90be30e0f17084a8ddcabf551cae0eb7c5bad13d6db3f49538cf81eed69d6"
+    },
+    "candidate": {
+      "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+      "bytes": 23948,
+      "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a",
+      "fullReadbackExact": true
+    },
+    "strictPatch": {
+      "gitBlob": "06223a99c148b179b98efd930580a79ec0c3ebd1",
+      "bytes": 1016,
+      "sha256": "fe6529032fa6032e7b1df184f668ab0d48d995342a4487d10391bc2d21751399",
+      "fullReadbackExact": true
+    },
+    "scope": "Only the observer filename is resolved through fs.realpath before the existing instrumented language service is created.",
+    "wholeInverseGroup": {
+      "offset": 18960,
+      "old": "  const filename = path.join(f.project, f.file);",
+      "new": "  const filename = await fs.realpath(path.join(f.project, f.file));",
+      "preimage": {
+        "gitBlob": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+        "bytes": 23929,
+        "sha256": "88f90be30e0f17084a8ddcabf551cae0eb7c5bad13d6db3f49538cf81eed69d6"
+      },
+      "postimage": {
+        "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+        "bytes": 23948,
+        "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a"
+      }
+    },
+    "byteDelta": 19,
+    "strictOneHunkApplyExact": true,
+    "completeForwardAndReverseExact": true
+  },
+  "sourceDiagnosis": {
+    "originalProductionContract": "projectInput(request) obtains fs.realpath(request.projectRoot); sourceRoot and the editor filename are consequently rooted at that canonical directory. inspectMiniAppSource's sameFile compares path.resolve(name) against this canonical editor filename. getScriptSnapshot/getScriptVersion use the virtual editor values only for this exact key.",
+    "failingObserverContract": "The existing test instead asks both functions for path.join(f.project,f.file) without filesystem canonicalization. A filesystem alias can make this a different key; the snapshot reader then returns the deliberately unchanged disk text and version0 instead of the editor snapshot.",
+    "actualEvidenceJoin": "The raw App6 assertion's actual string is exactly the fixture's saved on-disk string. Its expected value is the unchanged original editor source. Production's nested withSourceSnapshot finally and service-dispose finally remain byte-exact and are not removed or bypassed.",
+    "precisionBoundary": "The raw job log does not print the failing fixture's two absolute alias spellings. No literal /var-to-/private/var observation is invented. The canonical-key mismatch is established by the original reader/producer contracts and observed disk-versus-editor value; the correction still requires actual regression execution.",
+    "existingPattern": "Original composition fixture17d0 and bindings fixture8350 both use fs.realpath(await fs.mkdtemp(...)) before observing the same language-service host. This correction applies that already-used filesystem identity contract only to the failing observer filename.",
+    "preservedFileGuard": "The production source-root/inside/realpath guards are unchanged. The final fs.readFile assertion still addresses the same real fixture file and requires the exact untouched saved bytes."
+  },
+  "preservation": {
+    "allOriginalTestNames": [
+      "original NativeScript unions expose all three length records despite many scalar and template arms",
+      "explicit alternative edits preserve Unicode and every byte outside the authenticated RHS",
+      "an original scalar opening permits only an explicit complete alternative and carries no number implicitly",
+      "declared homogeneous arrays reuse the original ordered value policy and factory",
+      "original writable property and receiver authorities reject readonly private getter and foreign targets",
+      "bindings calls shorthand spreads accessors computed keys and ambiguous literal openings remain read-only",
+      "runtime class objects and unsupported original record shapes never become constructor surrogates",
+      "the original aggregate schema budget allows nine alternatives and visibly rejects exhaustion without truncation",
+      "ordered exact keys and selected schemas reject duplicate unsafe missing and cross-alternative values",
+      "Apply reauthenticates exact source SDK target and alternative identities and rejects combined requests",
+      "original comments and diagnostic multiplicity survive accepted edits and reject newly introduced identical errors",
+      "the same original service restores exact source and version after accepted failed and cancelled proposal analysis",
+      "native enumeration is explicitly opt-in and never queries binding candidates or executes authored source",
+      "the affected original Expo consumer retains insertion replacement and ordered values after exact policy extraction"
+    ],
+    "methodCountBefore": 14,
+    "methodCountAfter": 14,
+    "allNamesExact": true,
+    "allExistingAssertionsExact": true,
+    "lexicalAssertCallCount": 73,
+    "modes": [
+      "accepted",
+      "failure",
+      "cancellation"
+    ],
+    "serviceCountAssertion": 1,
+    "changedAssertion": true,
+    "restoredAssertion": "exact original source",
+    "versionAssertion": "23:binding-2",
+    "diskAssertion": "export const saved = \"untouched\";\n",
+    "entirePrefixAndSuffixExact": true,
+    "importsUnchanged": true,
+    "productionChanges": 0,
+    "expectedValueChanges": 0,
+    "skipChanges": 0,
+    "deadlineChanges": 0
+  },
+  "sharedRoute": {
+    "appWorkflow": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+    "pairedWorkflow": {
+      "gitBlob": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+      "bytes": 39762,
+      "sha256": "2a1385a5cecaadd87c214ce556526514613faa571653eed8d8d61227c3c0dab4"
+    },
+    "appChain": [
+      "prepare-runtime-core.sh",
+      "runtime_host_archive.py sync",
+      "prepare-runtime-host.sh",
+      "npm test -> node --test Tests/*.test.mjs"
+    ],
+    "pairedStep15": "Prepare existing native dependencies and Runtime host",
+    "pairedSourceBehavior": "After original engine/Metro preparation, step15 calls prepare-runtime-core.sh. With no admitted host-proof reuse it then calls prepare-runtime-host.sh. A missing/incompatible bundled Host may already reach that same builder from core's sync. This is the full original Host suite, not dependency installation alone.",
+    "originalQualifiedReuse": "When steps.host-proof.outputs.reused is true, the original workflow sets HANLIN_REQUIRE_PREPARED_HOST_REUSE=1 and validates the authenticated prepared Host rather than rerunning accepted suites. That guard and fatal refusal are unchanged.",
+    "changedTestInvalidatesReuse": "Original runtime_host_archive.py input_hash walks all Host files including Tests, excluding only node_modules/.git and .DS_Store. This one test change therefore alters the existing source fingerprint; no cache bypass or new proof format is required.",
+    "currentRunBoundary": "Paired48762176559/job149904630989 was independently observed with steps13/14 success and step15 in_progress. Notebook48762392530/head9e is Root-reported submitted. Neither future result is inferred from the shared source, and no cancellation/retry was performed.",
+    "postResolverBoundary": "The failed App6 log reports21 upstream input changes. Original upstream artifact16507712991 and smoke artifact16510527681 are bound in the actual custody. Full artifact contents were not parsed by this source-only reviewer, so no full post-resolution vector is asserted unchanged."
+  },
+  "originalRegression": {
+    "tool": "Existing Node test runner and genuine original Host TypeScript dependency",
+    "focusedArgv": [
+      "node",
+      "--test",
+      "--test-name-pattern=the same original service restores exact source and version after accepted failed and cancelled proposal analysis",
+      "Tests/miniapp-visual-native-values.test.mjs"
+    ],
+    "workingDirectory": "The original prepared Host work tree with its exact source modules and original package/lock/compiler; Root owns admission.",
+    "mandatoryBuilderCommand": "npm test (original package script: node --test Tests/*.test.mjs)",
+    "expectedBehavior": "The same original accepted/failure/cancellation modes must still prove one language service, actual temporary proposal analysis, exact restored source and23:binding-2 version, and unchanged disk bytes. Any exception/assertion remains failure.",
+    "actualCandidateResult": null,
+    "baseline": "The immutable actual Mac/App6 failure is retained. No synthetic baseline failure or missing-input/import failure is credited.",
+    "hostArchiveOrNativeCredit": false
+  },
+  "ownership": {
+    "rootAuthorized": "Focused test-only realpath correction after the actual failure; Root will independently peer and integrate.",
+    "peerScopeChecks": "Both Source and Share reported no active writer in this exact test/Studio production path.",
+    "originalTestLastChange": "65922079ff2e7e7b580d469e0f92c1114da3eb22 (recover original frozen Studio native-value source)",
+    "noOwnerBranchOrWorktreeWrite": true
+  },
+  "sourceReadset": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "gitBlob": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+      "bytes": 23929,
+      "sha256": "88f90be30e0f17084a8ddcabf551cae0eb7c5bad13d6db3f49538cf81eed69d6"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+      "bytes": 102252,
+      "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+      "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+      "bytes": 14657,
+      "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+      "gitBlob": "17d0b268f21cbd5a3cabb0d8d364e83cc32b3617",
+      "bytes": 23543,
+      "sha256": "1a7f5f63a17e0ea222af5118e888ee8616950c98e2adba379161af659ab1e9d5"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+      "gitBlob": "8350db153556decfa002d3008b1335e460152c61",
+      "bytes": 17424,
+      "sha256": "f12a70b217a5d219d0f89e3136ecf915e067b9b00d9401517a596ea1fe93bef1"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "bytes": 5553,
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+    },
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+      "bytes": 13467,
+      "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a"
+    },
+    {
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+      "bytes": 30267,
+      "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3"
+    }
+  ],
+  "objects": [
+    {
+      "role": "original complete raw failure",
+      "gitBlob": "e9909e724693bc634462a54f0b29208a9009b3e0",
+      "bytes": 5075672,
+      "sha256": "1891fbaa2b645604696ba1cafd43a80cc94cbedbe28f435ad637aceb926dbb17",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "actual provider/run/step custody",
+      "gitBlob": "c99926850ac19e720735c9c831a7ade8c8464429",
+      "bytes": 16479,
+      "sha256": "a2275f939a077bdcf06785055fa46948002b51da3593611c47bd9e3e46c97f2d",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "candidate test",
+      "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+      "bytes": 23948,
+      "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "strict source patch",
+      "gitBlob": "06223a99c148b179b98efd930580a79ec0c3ebd1",
+      "bytes": 1016,
+      "sha256": "fe6529032fa6032e7b1df184f668ab0d48d995342a4487d10391bc2d21751399",
+      "fullReadbackExact": true
+    }
+  ],
+  "operations": {
+    "pureJavaScriptTextAndHashChecks": true,
+    "githubFullReadbacks": true,
+    "hostCalls": 0,
+    "ASTOrProductImports": 0,
+    "compilerCalls": 0,
+    "testCalls": 0,
+    "workflowChanges": 0,
+    "refWrites": 0,
+    "dispatches": 0,
+    "automaticRetries": 0
+  }
+}
