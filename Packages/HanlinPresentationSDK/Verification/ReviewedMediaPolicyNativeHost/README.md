@@ -234,3 +234,11 @@ and physical-return receipts remain immutable.
 ## Original b318 native59 Mac2 attempt06
 
 The current optional diagnostic transport from 1c9586d0eba475c5dd7a72bb6b5957519dfdd16f is bound to the existing original Mac2 execution route. The signed original Mac1 BFT Products, original 294e descriptor and exact one-field a0f10 Mac2 checker relocation remain separate and unchanged. No new build, resolve, SDK generation or large product transfer is performed. Current source binding22ab73ca and independent root review0a4fd729 preserve every original case, ownership/resource/freshness/deadline rule. Tiny staging5a72 completed16:38:56 under original ROOT EX/SDK SH with761 source files,267 signed app members and20 pins exact. This is STAGED/NOT_RUN; current owner handoff and original fresh admission remain necessary. Mac1-06 is still unentered and must not be dispatched concurrently.
+
+## Actual Mac1 original59 attempt06 and complete physical return
+
+Mac1-06 actually entered16:54:40 and reached the original test-without-building process after a completed simulator boot. It accepted26 complete resource samples, then stopped on strict mid-sample metadata disappearance of previously observed owned children. Zero native case bodies began. RESULT e43ea4ae is RESOURCE_ABORT / NOT_RUN, not a product failure or pass. The protected fast guard did not prove whether the two PIDs were fully reaped or still-enumerated terminal nodes.
+
+Evidence/B318-Mac1-06/RESULT-SUMMARY.json binds the complete70-file raw archive b175 and verified fresh restore adcf. Independent physical c321 at16:57:17 confirms163knownPIDs/154recordedPGs absent twice, five normal locks free,761source/267signedApp/20pins/original294 exact and ownB2C6 Shutdown. All3.5GiB physical/3GiB NEW returned.
+
+The earlier staging statements above are preserved historical publication states. Mac1-06 has now run; Mac2-06 remains never dispatched. Candidate267d adds a separately reviewed complete public absence proof for precisely remembered non-anchor children; it does not relabel this failure or claim native07 acceptance.

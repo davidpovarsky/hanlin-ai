@@ -1,0 +1,57 @@
+{
+  "actualTestProcessStartedAt": "2026-12-11T16:55:20.135+00:00",
+  "at": "2026-12-11T17:15:25.939429+00:00",
+  "completeResourceSamples": 26,
+  "executionHost": "Mac1",
+  "expectedInvocations": 59,
+  "expectedMethods": 36,
+  "failure": "Strict metadata transitions for remembered owned41326 TASKALLINFO2 and41368 SHORTBSDINFO13; no current complete absence/terminal proof was attempted by original protected fast guard.",
+  "failureLimit": "Raw06 does not establish reaped versus still-enumerated terminal state at failure. No benign ESRCH, fake final metrics or native acceptance is inferred.",
+  "finishedAt": "2026-12-11T16:56:07.174364+00:00",
+  "inputPreservation": {
+    "executionDescriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+    "originalDescriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+    "pins": 20,
+    "signedAppMembers": 267,
+    "sourceFiles": 761
+  },
+  "mac2Attempt06": "STAGED_NOT_DISPATCHED",
+  "nativeStatus": "NOT_RUN",
+  "nativeTestProcessExit": -15,
+  "nextSourceCandidateOnly": "267d4964f09ff34b075f9fe1cff831485924845e",
+  "noAutomaticRetry": true,
+  "observedPeakPhysicalBytes": 1156143720,
+  "observedTestCaseStartCount": 0,
+  "observerResultSHA256": "8ee99c55ece89e36bf35ae4a527f1cdd006faf1f23331ba419d5fd1797116897",
+  "operationalSHA": "1c9586d0eba475c5dd7a72bb6b5957519dfdd16f",
+  "ownedSimulator": {
+    "finalState": "Shutdown",
+    "preserved": true,
+    "uuid": "B2C6B650-63D7-42D3-AA7C-BE48F569AD58"
+  },
+  "physicalClosureAt": "2026-12-11T16:57:17.655600+00:00",
+  "physicalClosureCounts": {
+    "absenceSamples": 2,
+    "knownPIDs": 163,
+    "normalLocks": 5,
+    "recordedPGs": 154
+  },
+  "physicalClosureSHA256": "c321c0fe570dbdd77d64ae69371dcf6a8eb5476fbad45f1d4dcc0601f0b0b961",
+  "productSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "rawArchive": {
+    "bytes": 207147,
+    "file": "RAW.tar.gz",
+    "freshRestoreSHA256": "adcf807417e648ecc6602ded78e9aa5dc55634b6387bfb35f5eb93c1358b8a7a",
+    "originalFiles": 70,
+    "sha256": "b175a69df0775a20aa2dbf02daa47e5214b02a80f8b72aefd876f1ae2d9a49d9"
+  },
+  "resourceReturn": {
+    "futureAllocation": 0,
+    "ownNEWGiB": 3,
+    "ownPhysicalGiB": 3.5
+  },
+  "resultSHA256": "e43ea4ae36abd843825fa5d85e4c6db864691a999059549028e4907b24ce3a71",
+  "startedAt": "2026-12-11T16:54:40.384140+00:00",
+  "state": "RESOURCE_ABORT",
+  "testTimedOut": false
+}
