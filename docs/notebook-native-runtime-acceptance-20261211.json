@@ -1,0 +1,72 @@
+{
+  "acceptanceBoundary": {
+    "accepted": "Runtime execution and immutable native dependency source/publication component",
+    "notClaimed": [
+      "native59 acceptance",
+      "mounted14 acceptance",
+      "consumer14 acceptance",
+      "Application20 acceptance",
+      "UIKit product acceptance",
+      "final Notebook integration",
+      "product merge",
+      "TestFlight release"
+    ]
+  },
+  "catalogSHA256": "15ff8c858f54139eae467910cb2b55380048716cdc87849f34f79d2ae1a66f14",
+  "hostCI": {
+    "jitlessRealFetchArchiveSmoke": "EXECUTED_PASS",
+    "jobID": 150247328767,
+    "runID": 48859802663,
+    "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48859802663",
+    "shippingDocumentation": {
+      "jsonBlocks": 7,
+      "projects": [
+        "expo-guide",
+        "nativescript-guide",
+        "scriptwidget-guide",
+        "scriptwidget-controls"
+      ],
+      "sourceSamples": 14,
+      "status": "EXECUTED_PASS"
+    },
+    "tests": {
+      "cancelled": 0,
+      "failed": 0,
+      "passed": 325,
+      "skipScope": "One original default-suite long-running Node test; not represented as executed",
+      "skipped": 1,
+      "total": 326
+    },
+    "workflowConclusion": "success"
+  },
+  "integrationRule": "Use the original SDK installer and source validation. Preserve the catalog producerSourceCommit and prepared Host provenance; this metadata leaf does not change runtime sources or test semantics.",
+  "kind": "Notebook runtime and native dependency component acceptance",
+  "nativeAssets": {
+    "archiveBytes": 289208662,
+    "frameworks": 15,
+    "nodeHostSourceValidated": true,
+    "originalCompleteSourceVerification": "EXECUTED_PASS",
+    "originalCompleteSourceVerificationReceiptSHA256": "737dccbf89cdc5e67dc9329325c961d5977168123738a6169b71b156a6d987ff",
+    "originalExportAndVerifyReceiptSHA256": "9d94eea04148b92537a3f4bdae6265d59601518196a1270647a05935ba198ece",
+    "originalPublicationAndAllURLReadbackReceiptSHA256": "d4cca21de9e0049bf8fdb6a362e414b16a99da69e8fe54c8ccc0db48a76d5cbb",
+    "originalToolSHA256": "fad044e7a60c72a40c59795a83b4394dc163715122282054c8713c29265d9e3b",
+    "preparationInputCount": 16,
+    "pythonRearchiveDifference": "Only two symlink permission bytes changed from0755to0777 in central directory metadata; every other ZIP byte is unchanged. No native binary was rebuilt.",
+    "supportGroups": 5,
+    "totalArchives": 20,
+    "unchangedOldArchiveCount": 18
+  },
+  "producerSourceCommit": "62c072b605fa9a5c6ebf41f5a9a6a72818633dc9",
+  "recordedAtUTC": "2026-12-11T20:35:42Z",
+  "releaseTag": "sdk-native-v1-734db0c0e6fd70700fcace1297beef2482c1d14180d60d087c1bbd5ddfdbda31",
+  "releaseURL": "https://github.com/davidpovarsky/hanlin-ai/releases/tag/sdk-native-v1-734db0c0e6fd70700fcace1297beef2482c1d14180d60d087c1bbd5ddfdbda31",
+  "runtimeArchive": {
+    "bytes": 82030833,
+    "originalRequiredPreparedReuseReceiptSHA256": "134128aebca572471e4f020c156b8e0bb414964255d49bb450d4ae5c9e6f6520",
+    "sdkInputCount": 445,
+    "sdkInputSHA256": "e24ac276b7075d9cf959adc22051787d38cddebeccc8aa48736df92bde2ffd01",
+    "sha256": "6308204a9f217959de5dadc238351f4003fe857afcb6d14acb7c3c32e4303205",
+    "sourceInputsSHA256": "d4d1f7ed9620bf1a3e257a30f886c366bd8284b870ef03965dec9ea8d7efa89c"
+  },
+  "schemaVersion": 1
+}
