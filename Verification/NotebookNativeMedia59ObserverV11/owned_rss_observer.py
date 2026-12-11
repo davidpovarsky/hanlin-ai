@@ -130,14 +130,16 @@ def api_trace_from_stderr(raw):
     return sanitized_api_trace(records)
 
 
-def api_trace_from_error(error):
+def api_trace_from_error(error, *, first_snapshot_timeout=False):
     seen = set()
     for _ in range(8):
         if error is None or id(error) in seen:
             break
         seen.add(id(error))
-        trace = sanitized_api_trace(getattr(error, "public_api_trace_tail", []))
-        if not trace and isinstance(error, subprocess.TimeoutExpired):
+        attribute = ("first_snapshot_timeout_api_trace_tail" if first_snapshot_timeout
+                     else "public_api_trace_tail")
+        trace = sanitized_api_trace(getattr(error, attribute, []))
+        if not first_snapshot_timeout and not trace and isinstance(error, subprocess.TimeoutExpired):
             trace = api_trace_from_stderr(error.stderr)
         if trace:
             return trace
@@ -811,9 +813,10 @@ def require_sample_deadline(deadline):
 def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
     """One timeout retry may use a remaining original metadata attempt, never a new budget."""
     timeout_retries = 0
+    first_timeout_trace = []
     for metadata_attempt in range(4):
-        require_sample_deadline(deadline)
         try:
+            require_sample_deadline(deadline)
             phases = read_phases(phase_dir, scope.owner_pid)
             observer_phase = dispatch.read(phase_dir)
             if any(phase["name"] == observer_phase["name"] for phase in phases):
@@ -832,7 +835,10 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
             required = (boot_complete.is_file() or test_started or scope.device_seen) and not shutdown_started
             owned = scope.select(rows, births, arguments, phases, required)
             return snapshot, owned, timeout_retries
-        except SnapshotChildTimeout:
+        except SnapshotChildTimeout as error:
+            if not timeout_retries:
+                first_timeout_trace = api_trace_from_error(error)
+            error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
             if timeout_retries or metadata_attempt == 3:
                 raise
             if time.monotonic() + 3 > deadline:
@@ -841,11 +847,15 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
             # subprocess.run reaped only its direct child. The existing observer
             # group above accounts any reparented scalar-ps descendants. No signal,
             # new process group, scope update, cached sample, or LIVE publication.
-        except MetadataTransition:
+        except MetadataTransition as error:
+            error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
             if metadata_attempt == 3:
                 raise
             require_sample_deadline(deadline)
             time.sleep(0.05)
+        except BaseException as error:
+            error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
+            raise
     raise ObservationError("original bounded snapshot attempts exhausted")
 
 
@@ -983,6 +993,8 @@ def main():
     except BaseException as error:
         failure = dict(state="ABORT_REQUIRED", at=utc(), error=repr(error),
                        publicAPITraceTail=api_trace_from_error(error),
+                       firstSnapshotTimeoutAPITraceTail=api_trace_from_error(
+                           error, first_snapshot_timeout=True),
                        samples=number, observedPeakRSSBytes=scope.peak if scope else None,
                        observedPeakPhysicalFootprintBytes=scope.footprint_peak if scope else None,
                        memoryMetric=metric,

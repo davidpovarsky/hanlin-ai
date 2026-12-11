@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-11T05:04:44.938958+00:00",
+  "reviewerOwner": "agent-b9056924491c4923bd4bce8bb5423d1d",
+  "sourceBase": "9f45015b0ac6bac046792112430af505d3963d14",
+  "helperSHA256": "73eaebb3d42ea006f8f7ca9274602d790e406add8d5fd5506a77b518af726df9",
+  "diffSHA256": "23e7eddd4c06ea22468b2ddaa505eb6f9d40348be08bc03f8e1ed6f4af23dec9",
+  "reason": "Actual native59 attempt03 ended with second3s SnapshotChildTimeout and empty final publicAPITraceTail. First exception leaves the original retry catch and was not reachable. Its historical trace content is unknown. Preserve it prospectively without changing acceptance.",
+  "change": "Retain at most32 sanitized API records from first SnapshotChildTimeout in a separate firstSnapshotTimeoutAPITraceTail failure field; final publicAPITraceTail remains separate. Current API adapter, ownership, scope selection, command3s, four metadata attempts, single timeout retry, live8s freshness, resource limits and native suite are unchanged.",
+  "changedDefinitions": [
+    "api_trace_from_error",
+    "main",
+    "snapshot_for_tick"
+  ],
+  "unchangedExistingTestFiles": {
+    "test_snapshot_timeout.py": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b",
+    "test_public_census_exit.py": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae",
+    "test_api_trace.py": "eaf8fc752efff0f05b411fd76b7b9b9471abbc4bfd4269f7e62d46dd2b8fcd1e",
+    "test_owned_rss_observer.py": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b",
+    "test_public_old_zombie.py": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279"
+  },
+  "qualification": {
+    "finalTestMethods": 1,
+    "finalScenarios": 5,
+    "finalResult": "PASS",
+    "testSHA256": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a",
+    "finalLogSHA256": "5a460b9104d36ccb2180d5e42359c6862a80b10ae8cf3d25ba8444cb2baf96d3",
+    "scenarios": [
+      "Two distinct timeout chains retain nonempty first and final tails separately",
+      "Second timeout has empty stderr; first tail retained, final remains empty",
+      "Terminal child abort keeps its own final tail",
+      "Original four-attempt metadata exhaustion keeps first tail",
+      "Original deadline at retry remains fatal and retains first tail"
+    ],
+    "executionHistory": [
+      "Initial fixture failed three subcases because mocked read_phases reused its mutated list; unchanged helper, fixture corrected to fresh list. Failure log9a22 retained.",
+      "One four-scenario pass54d6 then root requested explicit nonempty distinct timeout chains. Final five-scenario pass5a46; no case-count inflation."
+    ],
+    "originalReal3sProofReused": "c7faefcff4233762118fec3bb07bab148ba75aae8867dd8260aa5350c47efe88",
+    "unchanged65SuiteRerun": false
+  },
+  "actualNativeEvidence": {
+    "resultSHA256": "87812fc7b16a4fd4b497e0439fc5d92b160096f6914805aacf503491a3f61339",
+    "observerResultSHA256": "8e328c8db0d14bf26763f948e0f427f2e7498248ccde089ffd34e39d5548ccdd",
+    "physicalClosureSHA256": "059b698053d4f9bd6337de31e1250d14449fa71a61d9f6e60c8c2f68710aaf77",
+    "cases": 0,
+    "status": "NOT_RUN"
+  },
+  "nativeAcceptanceClaim": false,
+  "newMacExecution": false
+}
