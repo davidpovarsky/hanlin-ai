@@ -19,7 +19,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider","MotionPoint"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -123,6 +123,16 @@ import HanlinLocalization
                     }
                     .toggleStyle(LiquidToggleStyle(color: .accentColor))
                     .disabled(!element.isEnabled)
+                } else { unavailable }
+            case "MotionPoint":
+                if let point = pointSliderConfiguration {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: point.label).font(HanlinTypography.body)
+                        originalPointSlider(point)
+                        Text(verbatim: pointValueLabel(point))
+                            .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                    }
                 } else { unavailable }
             case "MotionVerticalSlider":
                 if let slider = verticalSliderConfiguration {
@@ -312,6 +322,144 @@ import HanlinLocalization
             default: unavailable
             }
         }
+    }
+
+    private enum PointAxis: Equatable { case x, y }
+
+    private struct PointValue {
+        let x: Double
+        let y: Double
+    }
+
+    private struct PointSliderConfiguration {
+        let label: String
+        let xLabel: String
+        let yLabel: String
+        let increaseYLabel: String
+        let decreaseYLabel: String
+        let xBounds: ClosedRange<Double>
+        let yBounds: ClosedRange<Double>
+        let xStep: Double
+        let yStep: Double
+        let value: PointValue
+    }
+
+    private func pointBounds(_ minimumKey: String, _ maximumKey: String) -> ClosedRange<Double>? {
+        guard let minimum = p[minimumKey]?.number, let maximum = p[maximumKey]?.number,
+              minimum.isFinite, maximum.isFinite, minimum < maximum,
+              (maximum - minimum).isFinite else { return nil }
+        return minimum...maximum
+    }
+
+    private func pointValue(_ value: PresentationValue?, xBounds: ClosedRange<Double>,
+                            yBounds: ClosedRange<Double>) -> PointValue? {
+        guard let pair = value?.array, pair.count == 2,
+              let x = bounded(pair[0].number, xBounds),
+              let y = bounded(pair[1].number, yBounds) else { return nil }
+        // Coordinates are independent: x > y is valid and never reordered.
+        return PointValue(x: x, y: y)
+    }
+
+    private var pointSliderConfiguration: PointSliderConfiguration? {
+        guard let name = text("name", maxLength: 80), !name.isEmpty,
+              let label = text("label"), !label.isEmpty,
+              let xLabel = text("xLabel", maxLength: 80), !xLabel.isEmpty,
+              let yLabel = text("yLabel", maxLength: 80), !yLabel.isEmpty,
+              let increaseYLabel = text("increaseYLabel", maxLength: 80), !increaseYLabel.isEmpty,
+              let decreaseYLabel = text("decreaseYLabel", maxLength: 80), !decreaseYLabel.isEmpty,
+              increaseYLabel != decreaseYLabel,
+              let xBounds = pointBounds("xMinimum", "xMaximum"),
+              let yBounds = pointBounds("yMinimum", "yMaximum"),
+              p["xStep"] == nil || p["xStep"] == .null || p["xStep"]?.number != nil,
+              p["yStep"] == nil || p["yStep"] == .null || p["yStep"]?.number != nil else { return nil }
+        let xStep = p["xStep"]?.number ?? 0.001
+        let yStep = p["yStep"]?.number ?? 0.001
+        guard xStep.isFinite, xStep > 0, yStep.isFinite, yStep > 0,
+              let fallback = pointValue(p["defaultValue"], xBounds: xBounds, yBounds: yBounds),
+              p["currentValue"] == nil || p["currentValue"] == .null
+                  || pointValue(p["currentValue"], xBounds: xBounds, yBounds: yBounds) != nil else { return nil }
+        let pending = actions.value(fallback: p["currentValue"])
+        let value: PointValue
+        if pending == nil || pending == .null {
+            value = fallback
+        } else {
+            guard let current = pointValue(pending, xBounds: xBounds, yBounds: yBounds) else { return nil }
+            value = current
+        }
+        return PointSliderConfiguration(label: label, xLabel: xLabel, yLabel: yLabel,
+            increaseYLabel: increaseYLabel, decreaseYLabel: decreaseYLabel,
+            xBounds: xBounds, yBounds: yBounds, xStep: xStep, yStep: yStep, value: value)
+    }
+
+    private func currentPointValue(_ configuration: PointSliderConfiguration) -> PointValue? {
+        let pending = actions.value(fallback: p["currentValue"])
+        if pending == nil || pending == .null { return configuration.value }
+        return pointValue(pending, xBounds: configuration.xBounds, yBounds: configuration.yBounds)
+    }
+
+    private func pointBinding(_ configuration: PointSliderConfiguration, axis: PointAxis) -> Binding<Double> {
+        Binding(get: {
+            let pair = currentPointValue(configuration) ?? configuration.value
+            return axis == .x ? pair.x : pair.y
+        }, set: { value in
+            let bounds = axis == .x ? configuration.xBounds : configuration.yBounds
+            guard element.isEnabled, value.isFinite, bounds.contains(value),
+                  let pair = currentPointValue(configuration) else { return }
+            // Upstream drag writes x then y. Each setter must merge into the
+            // latest original pending pair, never the previous render snapshot.
+            let next = axis == .x ? PointValue(x: value, y: pair.y) : PointValue(x: pair.x, y: value)
+            actions.setValue(.array([.number(next.x), .number(next.y)]))
+        })
+    }
+
+    private func pointValueLabel(_ configuration: PointSliderConfiguration) -> String {
+        configuration.xLabel + ": " + configuration.value.x.formatted(.number.locale(locale))
+            + ", " + configuration.yLabel + ": " + configuration.value.y.formatted(.number.locale(locale))
+    }
+
+    private func originalPointSlider(_ configuration: PointSliderConfiguration) -> some View {
+        Sliders.PointSlider(
+            x: pointBinding(configuration, axis: .x), xBounds: configuration.xBounds, xStep: configuration.xStep,
+            y: pointBinding(configuration, axis: .y), yBounds: configuration.yBounds, yStep: configuration.yStep)
+            .pointSliderStyle(Sliders.RectangularPointSliderStyle(
+                thumb: Sliders.DefaultThumb()
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: configuration.label + ", " + configuration.xLabel))
+                    .accessibilityValue(Text(verbatim: pointValueLabel(configuration)))
+                    .accessibilityAdjustableAction { direction in
+                        adjustPointThumb(axis: .x, direction: direction)
+                    }
+                    .accessibilityAction(named: Text(verbatim: configuration.increaseYLabel)) {
+                        adjustPointThumb(axis: .y, direction: .increment)
+                    }
+                    .accessibilityAction(named: Text(verbatim: configuration.decreaseYLabel)) {
+                        adjustPointThumb(axis: .y, direction: .decrement)
+                    }
+            ))
+            // Only the original control is mirrored for RTL. Upstream local
+            // coordinates, thumb drag/snap math and default empty options stay
+            // unchanged; y still increases upward. Text is outside this mirror.
+            .frame(height: 180)
+            .scaleEffect(x: layoutDirection == .rightToLeft ? -1 : 1, y: 1)
+            .allowsHitTesting(element.isEnabled)
+            .disabled(!element.isEnabled)
+    }
+
+    private func adjustPointThumb(axis: PointAxis, direction: AccessibilityAdjustmentDirection) {
+        guard element.isEnabled, let configuration = pointSliderConfiguration else { return }
+        let old = axis == .x ? configuration.value.x : configuration.value.y
+        let bounds = axis == .x ? configuration.xBounds : configuration.yBounds
+        let step = axis == .x ? configuration.xStep : configuration.yStep
+        let proposed: Double
+        switch direction {
+        case .increment: proposed = min(bounds.upperBound, old + step)
+        case .decrement: proposed = max(bounds.lowerBound, old - step)
+        @unknown default: return
+        }
+        guard proposed.isFinite else { return }
+        // Public axis actions take one bounded step through the same Binding.
+        // They do not claim to reproduce upstream off-grid pointer snapping.
+        pointBinding(configuration, axis: axis).wrappedValue = proposed
     }
 
     private struct VerticalSliderConfiguration {

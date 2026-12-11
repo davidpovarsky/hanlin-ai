@@ -7775,7 +7775,12 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV3Types": [
+        "MotionPoint"
+      ],
+      "openUIV3Status": "sourceOnly",
+      "openUIV3Notes": "Original pinned MIT Sliders PointSlider/RectangularPointSliderStyle/DefaultThumb through one existing [x, y] reactive/form owner. Original x/y drag setters merge into the latest pending pair; coordinates are independent and are never reordered. Localized x-adjustable and named y actions use the same binding; zero, Set/Reset, hydration, independent fields and disabled streaming are explicit. The original visual control alone mirrors x in RTL, with y upward and default empty options unchanged. Invalid live coordinates are unavailable without rewriting the owner. Source proposal only: dependency resolve/Swift compilation, three hosted native invocations, actual two-axis drag/snapping, RTL, disabled drag, VoiceOver and effective public custom-action exposure remain pending; generated assets need original build.mjs and metadata-owner review."
     },
     {
       "id": "ML-225",

@@ -57,6 +57,25 @@ export const motionVerticalSliderProps = z.object({
   value: reactive(z.number().optional()),
 });
 
+// One finite [x, y] pair belongs to the existing field owner. Native validation
+// checks each independent axis, increasing bounds and evaluated live values.
+export const motionPointProps = z.object({
+  name: z.string().min(1).max(80),
+  label: z.string().min(1).max(160),
+  xLabel: z.string().min(1).max(80),
+  yLabel: z.string().min(1).max(80),
+  increaseYLabel: z.string().min(1).max(80),
+  decreaseYLabel: z.string().min(1).max(80),
+  xMinimum: z.number(),
+  xMaximum: z.number(),
+  yMinimum: z.number(),
+  yMaximum: z.number(),
+  defaultValue: z.array(z.number()).length(2),
+  xStep: z.number().positive().optional(),
+  yStep: z.number().positive().optional(),
+  value: reactive(z.array(z.number()).length(2).optional()),
+});
+
 // Native-only registration over the original parser and reactive store.
 // LiquidToggleStyle remains the provenance-pinned SwiftUI implementation.
 export const motionV3Definitions = [
@@ -122,6 +141,12 @@ export const motionV3Definitions = [
     name: 'MotionVerticalSlider',
     description: 'Original MIT SpaceNation Sliders ValueSlider with its VerticalValueSliderStyle and DefaultThumb. Supply a localized visible label, finite minimum < maximum, a scalar defaultValue inside those bounds, and an optional positive step (original default 0.001). Bind one scalar through the existing reactive/form owner; stored zero remains zero. The original thumb drag increases upward in both locales. Localized adjustable actions take one bounded step through that same binding; original drag snapping and empty default style options stay upstream. Original Set, Reset and hydration retain the shared value. Invalid or out-of-bounds live data is unavailable without rewriting the owner. Disabled and streaming hit testing and callbacks are guarded. This is a local numeric preference, with no implicit host effect or editing-completion action.',
     props: motionVerticalSliderProps,
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionPoint',
+    description: 'Original MIT SpaceNation Sliders PointSlider with RectangularPointSliderStyle and DefaultThumb. Supply one [x, y] defaultValue, finite increasing x/y bounds, a visible localized label, localized x/y axis labels and distinct localized increaseYLabel/decreaseYLabel actions. Optional positive xStep/yStep use the original 0.001 defaults. One existing reactive/form owner holds both independent coordinates; x may exceed y and zero is preserved. Original drag and public axis actions share bindings that merge into the latest pending pair. The real thumb is adjustable along x and exposes the supplied y actions. Only the original control mirrors horizontally in RTL; y increases upward. Set, Reset and hydration retain the same owner. Malformed or out-of-bounds live pairs become unavailable without normalization. Empty upstream style options, drag snapping, disabled/streaming gates and original source stay unchanged. No implicit host or editing-completion action.',
+    props: motionPointProps,
     component: () => null,
   }),
 ];
