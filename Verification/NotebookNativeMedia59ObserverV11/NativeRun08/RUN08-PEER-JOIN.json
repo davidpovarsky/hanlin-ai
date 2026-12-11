@@ -1,0 +1,65 @@
+{
+  "state": "STRICTLY_INCREASED_PEER_RESERVE_ONLY_NOT_DISPATCHED",
+  "baseSHA256": "d1abf6a9ae7fda444e5a38ddbdb688cbcd10e4da7b77bc495017b22cb1f85640",
+  "sourceSHA256": "92cbdf23dbfdb75dac8cf813417667f3c15a2e87cdb0820eee37300365ab9197",
+  "diffSHA256": "383b0c9bac94ed2fcf443b51e8dbf0243e7c280060e21a927e6317e3d6f65caa",
+  "changes": [
+    {
+      "old": "'--peer-remaining-gib','0.5'",
+      "new": "'--peer-remaining-gib','2'",
+      "occurrences": 1
+    },
+    {
+      "old": "'peerRemainingBytes':int(0.5*1024**3)",
+      "new": "'peerRemainingBytes':2*1024**3",
+      "occurrences": 1
+    },
+    {
+      "old": "available_memory>=6*1024**3",
+      "new": "available_memory>=7.5*1024**3",
+      "occurrences": 1
+    },
+    {
+      "old": "'ordinaryMetadata0point5GiB':int(0.5*1024**3)",
+      "new": "'joinedPeerMetadata2GiB':2*1024**3",
+      "occurrences": 1
+    },
+    {
+      "old": "free>5.125*1024**3",
+      "new": "free>5.875*1024**3",
+      "occurrences": 1
+    },
+    {
+      "old": "'ordinaryMetadataNEW0point125GiB':int(0.125*1024**3)",
+      "new": "'joinedPeerMetadataNEW0point875GiB':int(0.875*1024**3)",
+      "occurrences": 1
+    },
+    {
+      "old": "'peerRemainingBudgetBytes':int(0.125*1024**3)",
+      "new": "'peerRemainingBudgetBytes':int(0.875*1024**3)",
+      "occurrences": 1
+    },
+    {
+      "old": "'peerRAMForecastBytes':int(0.5*1024**3)",
+      "new": "'peerRAMForecastBytes':2*1024**3",
+      "occurrences": 1
+    },
+    {
+      "old": "Mac1 finite native59 after Sidebar/Apple GUI and BFT physical return; ordinary metadata0.5GiB RAM/0.125GiB NEW fully joined; root must verify current owner receipts and refuse any unjoined workload before dispatch",
+      "new": "Mac1 finite native59 after PRO02 callback2 actual physical a3ac1e2c; joined PRO02 finite publication1GiB RAM/0.5GiB NEW plus Cherri metadata0.5GiB RAM/0.25GiB NEW and ordinary metadata0.5GiB RAM/0.125GiB NEW; Inspector retirement physically f4955cc8 returned; root must verify actual identities/current scope and refuse any unjoined producer before dispatch",
+      "occurrences": 2
+    }
+  ],
+  "ownPhysicalGiB": 3.5,
+  "ownNewGiB": 3,
+  "peerGiB": 2,
+  "peerNewGiB": 0.875,
+  "osGiB": 2,
+  "osDiskGiB": 2,
+  "initialRAMGiB": 7.5,
+  "initialDiskGiB": 5.875,
+  "originalManagedDiskFloorGiB": 6,
+  "original59TestsSourceDescriptorProductsHelper095047AllUnchanged": true,
+  "nativeCases": 0,
+  "syntaxOnly": true
+}
