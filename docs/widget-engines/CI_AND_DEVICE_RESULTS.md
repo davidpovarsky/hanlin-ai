@@ -286,3 +286,11 @@ The actual provider artifact `16571680888` was independently acquired and checke
 
 The binary archive remains in owned volatile tmpfs custody; **encrypted archive transfer is pending**. This record does not accept a later commit's freshly generated fingerprint, a Mac proof import, Apple/native execution, or physical Shortcuts/Share/Snippet and next-action behavior. The earlier entries and their historical scopes remain unchanged.
 
+## 2026-12-11 — Get MiniApp Result: public pre-cancellation
+
+The exact candidate `8ba4b9d88948bf125747272bc80739f0644e6c8f`, based on `2f494cc6b5874c0627d48b88cc461294fe99a2a1`, adds `Task.checkCancellation()` after invocation UUID validation and before default host/store resolution. Invalid UUID precedence, ordinary host resolution and the exact-invocation result reader remain unchanged. The tested production `f40e47bd` and final test `7d35f2a7` are retained exactly, including the nonfatal `var intent` warning.
+
+The original `widget-package` workflow selected only `preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution`. [Baseline run 48893726877](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48893726877) at `7e2ae935` compiled successfully and reported one intended failure from `.notConfigured`. [Candidate run 48893835961](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48893835961) at `8ba4b9d8` reported one selected test passed. Both used the same final test, Xcode 27.2 (`27B52`) / Swift 6.4.2, and each passed nine original JavaScript prerequisites. The ten earlier Get methods were unselected; no full eleven-method / twenty-case execution is inferred.
+
+[Focused evidence and independent acceptance](../miniapp-sdk/evidence/get-result-pre-cancel01/README.md) retain the complete provider/logs, both artifact identities and all six raw members, original source/gate snapshots and the separate in-memory artifact-reader terminal. Acceptance covers the public pre-cancelled call and malformed-ID precedence in the real unconfigured package host. Configured-app operation, real Shortcuts/Share/Snippet next-action behavior, simulator/device UI and physical acceptance remain open. The original workflow and all dependency locks are unchanged.
+
