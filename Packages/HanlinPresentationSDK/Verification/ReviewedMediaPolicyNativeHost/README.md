@@ -91,3 +91,9 @@ app/test signatures, resources, arm64 product and generated descriptor before
 running the five entire original suites once. Reconcile all59 actual arguments,
 failures and skips. This mode itself runs no Xcode, simulator, app or test, and
 its generated test_status remains NOT_RUN.
+
+## Approved b318 source successor
+
+The selected installed-profile mode now requires original b3184a0beeb9af105ab4f574cb175165d9bf9e92, the direct child of58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa. Only the reviewed native image accessibility modifier changed in production. All six original host/test files remain byte-identical;36 declarations and59 argument invocations retain their assertions. Historical26c INPUTS and the failed58a resolver remain unchanged.
+
+Use the original6315 installer/check in a new owned SDK destination first, then generate a fresh separate output through this original recipe. The original ten-product/15-target profile and three linked test products are unchanged. New actual installation, generated graph/source receipt, resolver/BFT and runtime acceptance must bind b318; no6b or58a product result is carried across. This operational branch descends from b318 and records the exact reviewed617/fc997/9f4/55a fixture contributions with Git provenance.

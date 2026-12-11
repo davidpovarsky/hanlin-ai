@@ -33,7 +33,7 @@ FILES = [
 def identifier(name):
     return hashlib.sha256(("HanlinReviewedMediaPolicyNativeHost:" + name).encode()).hexdigest()[:24].upper()
 
-SELECTED_SOURCE = "58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa"
+SELECTED_SOURCE = "b3184a0beeb9af105ab4f574cb175165d9bf9e92"
 SELECTED_PRODUCTS = [
     "HanlinMiniAppsBridge", "HanlinMiniAppsPicker", "HanlinPresentationKit",
     "HanlinRichUI", "HanlinChatUI", "HanlinExternalBridge",
@@ -130,7 +130,7 @@ def generate(sdk_root=None, output_dir=None, sdk_lock=None):
         assert output != HERE and not output.exists(), "Never overwrite historical or earlier fixture output"
         binding = selected_profile(sdk_root, sdk_lock)
         package_root = Path(binding["sdk_root"])
-        # Bind exact selected58a bytes without requiring a Git store in the
+        # Bind exact selected original revision bytes without requiring a Git store in the
         # original archived test-source snapshot used for Apple staging.
         original_inputs = json.loads((HERE / "INPUTS.json").read_text())["test_sources"]
         expected_sources = {entry["path"]: entry["sha256"] for entry in original_inputs}
@@ -260,8 +260,9 @@ def generate(sdk_root=None, output_dir=None, sdk_lock=None):
         manifest.update({
             "reviewed_base": "26c0541c1504760f64ffed58d8a1dbc3bff033ef",
             "production_contribution": "e3e59a47e743f60c45f85c9cc43c80d0b79cd740",
-            "test_fixture_contribution": SELECTED_SOURCE,
-            "consumer_source_selection": "Exact selected58a with the original installed Notebook union10 SDK profile; no runtime or storage substitute",
+            "test_fixture_contribution": "58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa",
+            "native_image_identity_contribution": SELECTED_SOURCE,
+            "consumer_source_selection": "Exact selected original revision with the original installed Notebook union10 SDK profile; no runtime or storage substitute",
             "selected_profile": binding,
             "production_source_route": "One original installed HanlinSDK package reference; the three original test-linked products resolve within its unchanged ten-product graph",
             "package_manifest_sha256": digest(package_root / "Package.swift"),
@@ -271,7 +272,7 @@ def generate(sdk_root=None, output_dir=None, sdk_lock=None):
                 "unchanged": True,
             },
         })
-        manifest["case_inventory"]["basis"] = "All five whole test files are exact selected58a; all36 declarations/59 original argument invocations and the foreground/network/visual assertions are retained. The separate bounded HTTP fixture cleanup and documented absent legacy callback API remain explicit."
+        manifest["case_inventory"]["basis"] = "All five whole test files are exact selected original revision; all36 declarations/59 original argument invocations and the foreground/network/visual assertions are retained. The separate bounded HTTP fixture cleanup and documented absent legacy callback API remain explicit."
         manifest["visual_followup"].pop("production_unchanged_from")
         manifest["visual_followup"]["visual_assertions_unchanged_from"] = "26c0541c1504760f64ffed58d8a1dbc3bff033ef"
     (output/"INPUTS.json").write_text(json.dumps(manifest,indent=2)+"\n")
@@ -295,8 +296,8 @@ def generate(sdk_root=None, output_dir=None, sdk_lock=None):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sdk-root", type=Path, help="Existing original installed selected58a union10 SDK")
-    parser.add_argument("--sdk-lock", type=Path, help="Original consumer HanlinSDK.lock.json selecting58a")
+    parser.add_argument("--sdk-root", type=Path, help="Existing original installed selected original revision union10 SDK")
+    parser.add_argument("--sdk-lock", type=Path, help="Original consumer HanlinSDK.lock.json selecting the exact original revision")
     parser.add_argument("--output-dir", type=Path, help="Fresh separate fixture directory; historical output is never reused")
     args = parser.parse_args()
     generate(args.sdk_root, args.output_dir, args.sdk_lock)
