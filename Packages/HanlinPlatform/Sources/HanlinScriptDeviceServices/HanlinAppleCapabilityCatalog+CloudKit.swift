@@ -36,10 +36,18 @@ extension HanlinAppleCapabilityCatalog {
                 properties["mutations"] = ["type": "array", "items": mutation, "minItems": 1, "maxItems": 100]
                 required.append("mutations")
             }
+            var request = object(properties, required: required)
+            if operation == .query {
+                request["if"] = ["required": ["cursor"]]
+                request["then"] = ["properties": [
+                    "filters": ["maxItems": 0],
+                    "sort": ["maxItems": 0]
+                ]]
+            }
             var entry = descriptor(
                 operationID: "cloudkit." + operation.rawValue, family: "cloudkit", framework: "CloudKit",
                 english: "CloudKit: " + operation.rawValue, hebrew: "CloudKit: " + operation.rawValue,
-                request: cloudSchemaDocument(object(properties, required: required)),
+                request: cloudSchemaDocument(request),
                 response: cloudNativeResponseSchema(operationID: "cloudkit." + operation.rawValue),
                 swiftSymbol: "HanlinAppleCloudService.execute(_:authorizedAssets:)",
                 sourceFile: "HanlinAppleCloudService.swift",
