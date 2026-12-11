@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "integrationParent": "eeeeca37407f4c5469f488cdd86dc5d5bb430c6f",
+  "authorBase": "87a53f1d74dc774ef6893898abfa64e360f235c8",
+  "productPaths": [
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+    "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift"
+  ],
+  "rootVerification": "All eight payload complete-body Git/SHA256 matches and both whole-file inverses independently verified. Reviewed changed admission method and full appended regression. Intervening821 type fix and eeee evidence do not touch these two paths.",
+  "sourceVerdict": "CLEAR_SCOPED_SOURCE",
+  "nativeAcceptance": "NOT_RUN",
+  "previousCI": "OriginalCI48707173843 on821 covers executor and action channel only; it does not compile or execute this app-hosted adapter regression.",
+  "limits": [
+    "Check is after original preparation; no rollback of that preparation is claimed.",
+    "Cancellation arriving after the new check is not atomically fenced.",
+    "Actual OS intent uses a distinct already-guarded claimed adapter; it is unchanged.",
+    "Root remains integration/native owner."
+  ]
+}

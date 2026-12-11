@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "kind": "immutable-blob-full-readback",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "manifest": {
+    "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/MANIFEST.json",
+    "gitBlob": "de1f71e413864eba94117ec8ac6ac13604978b8c",
+    "bytes": 4158,
+    "sha256": "edff8b71c7a266744498386c03a0782296a80035088675a24cdb20b7dfe7c163",
+    "created": true,
+    "fullReadbackExact": true
+  },
+  "payloadCount": 8,
+  "payloadBytes": 281208,
+  "rows": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "bytes": 202675,
+      "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c",
+      "created": true,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+      "bytes": 43161,
+      "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1",
+      "created": true,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/CHANGE.patch",
+      "gitBlob": "85410e6aa319d5bbc3fbadf0c043df441a176a69",
+      "bytes": 6503,
+      "sha256": "43dc6da94b32054918ea78836531742acca9237551b694f073c01bd2771ebbbd",
+      "created": true,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/INVERSE.json",
+      "gitBlob": "017d9962d2603cf26d5bca4e08763313baf7a171",
+      "bytes": 7234,
+      "sha256": "70a3ea1babfd565e2b15c33bd1247816e375bbbd2bfb3d3f2d5bdde9a535f167",
+      "created": true,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/READSET.json",
+      "gitBlob": "d706f530b7f7e8c7492fa0c9b4421ed51f932f36",
+      "bytes": 7850,
+      "sha256": "d602d977595c2baacd9effe90e08d07ede1121df4db7fc60e7676149a6fca8ec",
+      "created": true,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/SOURCE-CHECKS.json",
+      "gitBlob": "f52d7da5dd1a2e6590f0f583b5699ff9890eb724",
+      "bytes": 4742,
+      "sha256": "57bc07065bcbd52e528caa0b9e19e742d0d0ddf73bfeccef2fc1b71f8bc0905a",
+      "created": true,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/TEST-PLAN.json",
+      "gitBlob": "46b4e49533fe5c7d9ccfef413b5fc0200837b6ee",
+      "bytes": 5860,
+      "sha256": "30d9be3efb37e35ea03227edacef5ad7d058adf70799285b77fb6b4eb448ea9c",
+      "created": true,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/README.md",
+      "gitBlob": "f9a94fd637b0045934b71bced08814a19ca08c8c",
+      "bytes": 3183,
+      "sha256": "8219992cd9b9f52b2b7743809986412ff8866979dd90ac00a54d09054084fd85",
+      "created": true,
+      "fullReadbackExact": true
+    }
+  ],
+  "method": "Each exact UTF-8 body was created as an immutable Git blob, fetched fully and compared as a complete string. UTF-8 byte length, SHA256 and Git blob SHA1 were independently calculated with the retained pure-JavaScript metadata helper.",
+  "scope": "Source and metadata only. No host, product import, compiler, tests, workflow, ref, tree or commit action.",
+  "unreferenced": true
+}

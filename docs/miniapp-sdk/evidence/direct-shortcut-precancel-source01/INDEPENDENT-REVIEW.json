@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "scope": "DIRECT_SHORTCUT_PRE_CANCELLED_ADMISSION_INDEPENDENT_SOURCE_PEER",
+  "reviewer": "/root/shortcuts_source",
+  "author": "/root/miniapps_share",
+  "integrationOwner": "/root",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "correctionsRequested": [],
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "87a53f1d74dc774ef6893898abfa64e360f235c8",
+  "exactPacket": {
+    "manifest": {
+      "gitBlob": "de1f71e413864eba94117ec8ac6ac13604978b8c",
+      "bytes": 4158,
+      "sha256": "edff8b71c7a266744498386c03a0782296a80035088675a24cdb20b7dfe7c163"
+    },
+    "authorReadback": {
+      "gitBlob": "9f52f99f26491d3bd9d8d79a50a97c636c4cead6",
+      "bytes": 3513,
+      "sha256": "e529b7c9edef3fa96094657161286880ac8004dc442c7a049fb4a222446c35d3"
+    },
+    "payloads": 8,
+    "payloadBytes": 281208,
+    "totalObjects": 10,
+    "totalBytes": 288879,
+    "allFullFetchHashByteExact": true,
+    "readbackRowsEqualManifest": true
+  },
+  "products": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "preimage": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+      "candidate": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "bytes": 202675,
+      "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c",
+      "change": "One 37-byte try Task.checkCancellation() immediately before enqueue; the complete rest of the 202638-byte source restores exactly."
+    },
+    {
+      "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "preimage": "642b7981687acf4c56c20fe8169f4f7aa30890ea",
+      "candidate": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+      "bytes": 43161,
+      "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1",
+      "change": "One 5157-byte same-file extension/method appended to the entire exact 38004-byte original."
+    }
+  ],
+  "independentChecks": {
+    "bothProductPreimagesFetchedAtExactBasePaths": true,
+    "allPayloadGitSHA1SHA256AndUTF8LengthsVerified": true,
+    "manifestAndAuthorReadbackMembershipAgree": true,
+    "inverse": [
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "groups": 1,
+        "forwardGit": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+        "reverseGit": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+        "groups": 1,
+        "forwardGit": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+        "reverseGit": "642b7981687acf4c56c20fe8169f4f7aa30890ea",
+        "forwardExact": true,
+        "reverseExact": true
+      }
+    ],
+    "strictPatch": [
+      {
+        "hunk": 1,
+        "oldLineCount": 6,
+        "newLineCount": 7,
+        "forwardSHA256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c",
+        "reverseSHA256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+        "strictForwardAndReverseExact": true
+      },
+      {
+        "hunk": 2,
+        "oldLineCount": 3,
+        "newLineCount": 90,
+        "forwardSHA256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1",
+        "reverseSHA256": "9e09c2083d836ba868e5a993a248a7945b80d18c4ced2409d3df8bc24888fd4e",
+        "strictForwardAndReverseExact": true
+      }
+    ],
+    "originalDirectMethod": {
+      "gitBlob": "d0ecddd30e6138d3528de148c88f3bd073ed106b",
+      "bytes": 1392,
+      "sha256": "4d1e97277fc6faf9a48c464012e416ac451368d3cc8d7e22d9b99df5f1fc204b"
+    },
+    "candidateDirectMethod": {
+      "gitBlob": "ad88a7e0f69ee2de0991df63aadc242cda03a52a",
+      "bytes": 1429,
+      "sha256": "49a943266e9b500a2360396f44bca63acfce0285e40beb3675efdbdc5cb87d0c"
+    },
+    "allOtherProductionBytesExact": true,
+    "allOriginalTestBytesExact": true,
+    "originalTestMethods": 5,
+    "candidateTestMethods": 6,
+    "addedTestMethods": 1,
+    "addedTestName": "testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
+    "oldAssertionsAndFixtureHelpersPreserved": true,
+    "originalClaimedPathAndPreparePreserved": true,
+    "allEightAuthorSourcePathsVerifiedAtFixedBase": true,
+    "extraStoreLockHelperResolvedAtFixedBase": true
+  },
+  "semanticFindings": [
+    "The retained direct app-owned adapter prepares background delivery, checks the original extensionStore/executor availability, then enqueues before calling the current PR53 executor. The executor already checks cancellation before claim; therefore an already-cancelled direct call can leave a new queued record in the original source. This is a source inference, not an observed Apple baseline.",
+    "The new guard is after prepareShortcutDispatch and both store/executor guards and before synchronous enqueue. The existing activeStoreOperations defer covers the new throw. The uncancelled execution, original queued-to-needsForeground handling and terminal result mapping remain byte-exact.",
+    "Original foreground-envelope validation wins before the added cancellation check. Queue validation occurs later and is intentionally not reached for a caller already cancelled at this boundary; the patch does not claim to preserve later queue-error precedence for that caller.",
+    "Preparation still registers the package grant store and calls the existing atomic store restore/recovery. The guard is not a rollback of preparation and is not an atomic cancellation fence against cancellation arriving after the check.",
+    "The current OS HanlinRunMiniAppShortcutIntent invokes executeClaimedShortcutCommand under the existing lease-owned executor. That method already checks cancellation after preparation; its entire body and OS caller remain unchanged. This finding must not be attributed to that OS path.",
+    "The real queue stores pending commands at ResumeQueue/<lowercase UUID>.json and terminal records at ResumeQueue/Receipts/<lowercase UUID>.json. Exact duplicate enqueue retains the original record; terminal claim returns no new claim. The fixture uses those exact existing paths and retains the same command ID, creation time, delivery and identity across legitimate retry and duplicate."
+  ],
+  "regressionReview": {
+    "deterministicCancellation": "A separate Task<Void, Error> self-cancels using withUnsafeCurrentTask before both adapter calls. It asserts the cancelled flag; the parent checks it remains uncancelled. No sleep or cross-task cancellation race is introduced.",
+    "validation": "The foreground-delivery command is rejected as failed/invalidEnvelope through original preparation even though the child is cancelled. Unexpected errors are recorded and rethrown.",
+    "meaningfulBaselineBoundary": "With the current PR53 executor present in both arms, old direct source can enqueue and then receive CancellationError before claiming. The new test checks selected command/receipt/queue-file absence, so an already queued record is an observable failure. Preparation uses the unchanged synchronous NSRecursiveLock helper and has no added cancellation branch.",
+    "cancellationOutcome": "Candidate requires CancellationError, selected command/receipt and both selected files absent, no started probe, no active native session/window, and exact unrelated command bytes/receipt unchanged.",
+    "realRetry": "The original installed fixture and original window-factory immediate mode execute the same envelope without cancellation. Probe nonce/stored value/moduleCalls/headless mode/no attached window, succeeded receipt/value and attempt 1 are asserted.",
+    "duplicate": "The exact same command must return the same typed value and retain the exact completed receipt and terminal bytes. The original source returns terminal receipts without another claim.",
+    "callbackCountQualification": "Observations.started is keyed by nonce: its count asserts one nonce, not a raw callback count. Replay discrimination also uses the complete returned Probe JSON (including window identity), exact completed receipt and terminal bytes. No exhaustive late-callback guarantee is inferred.",
+    "fixtures": "The existing Fixture, package installation, production bootstrap, NativeScript factory, decoding, root selection and best-effort cleanup are unchanged. The appended same-file extension may access the existing private helpers and inherits the class MainActor isolation.",
+    "sourceCountsOnly": {
+      "originalMethods": 5,
+      "candidateMethods": 6,
+      "newMethods": 1,
+      "parameterized": false
+    },
+    "nativeStatus": "NOT_RUN"
+  },
+  "originalSourceReadset": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitBlob": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+    },
+    {
+      "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "gitBlob": "642b7981687acf4c56c20fe8169f4f7aa30890ea",
+      "bytes": 38004,
+      "sha256": "9e09c2083d836ba868e5a993a248a7945b80d18c4ced2409d3df8bc24888fd4e"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "gitBlob": "979bc9fde3703a9813044b83195caf1ddfc08496",
+      "bytes": 6528,
+      "sha256": "038a8321814cb3924c18ec61304d5e32e3ff6e0dd8e19f0e5fb0a10e4f8a2aaf"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "gitBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift",
+      "gitBlob": "a20d066aaaff53be71652a79a12160274aea2784",
+      "bytes": 40516,
+      "sha256": "7402b0237d625ad1c0f920b2a2b1824d488ab99896eb3393a25b73ded11fe78d"
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Capabilities/HanlinHostCapabilityAuthority.swift",
+      "gitBlob": "45a2ed81868b2611f7bdc9758009051cc0e1be0b",
+      "bytes": 3782,
+      "sha256": "6f372d9093da79833936db07e72b33a806f5ab43a59338c938f4424ec9ce70bf"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "gitBlob": "bde661c558fe445576949bf6773b7b3e1f39a4da",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "gitBlob": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+      "bytes": 31860,
+      "sha256": "a3e52795996881112c2936773d1880581e091d4591a5d560a5b61d3e19e18bb2"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift",
+      "gitBlob": "512b38ccdd73737f4449ec8943ada3b76f3fae38",
+      "bytes": 523,
+      "sha256": "ee87c52bc778c1a3848c37e125a709378f69e032ca91f80cc58f250a3c81a3f5"
+    }
+  ],
+  "reviewLimits": {
+    "sourceAndMetadataOnly": true,
+    "ASTImportCompilerOrTestsInvoked": false,
+    "hostOrProtectedNamespaceAccess": false,
+    "refsTreesCommitsOrWorkflowDispatchChanged": false,
+    "productSourceEditedByReviewer": false,
+    "runtimeAuthority": null,
+    "actualBaseline": null,
+    "actualCandidate": null,
+    "actualCompiledDiscovery": null,
+    "currentPR53PackageCI": "The Root-reported package/executor CI is separate from this UIKit app-hosted test; no result is promoted by this review.",
+    "route": "Author TEST-PLAN leaves current app-hosted selector/argv/destination/tool and native source closure pending. The fixed paired/native selector audit is author provenance; this peer does not relabel those routes as selecting the new method.",
+    "futureAcceptance": "Use the original MiniApps app-hosted XCTest route and real prepared NativeScript resources, with original isolation/serialization and an explicit selected method. No new harness, current native pass or physical Shortcuts acceptance is established.",
+    "externalOwner": "Root retains external owner coordination, final composition and integration authority."
+  },
+  "reviewerDiagnostics": [
+    "The first guessed HanlinScriptStore/HanlinStoreFileAccess.swift read returned 404, and default-branch code search returned no results. Bounded fixed-commit directory reads then located the actual HanlinPlatformContracts helper 512b38cc; no repository-wide absence or runtime failure was inferred.",
+    "An initial local method-span slice omitted its final LF. Including that exact LF reproduces both author method byte/Git/SHA identities (1392 and 1429 bytes); no source discrepancy.",
+    "A batched source display was output-truncated; the complete Git bodies remained retained/hash-verified and the relevant full direct/prepare/initializer/fixture/queue sections were subsequently read in bounded spans. No full-source hash was derived from truncated display."
+  ]
+}

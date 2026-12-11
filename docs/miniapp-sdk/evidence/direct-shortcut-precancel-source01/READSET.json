@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "87a53f1d74dc774ef6893898abfa64e360f235c8",
+  "sources": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitBlob": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+    },
+    {
+      "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "gitBlob": "642b7981687acf4c56c20fe8169f4f7aa30890ea",
+      "bytes": 38004,
+      "sha256": "9e09c2083d836ba868e5a993a248a7945b80d18c4ced2409d3df8bc24888fd4e"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "gitBlob": "979bc9fde3703a9813044b83195caf1ddfc08496",
+      "bytes": 6528,
+      "sha256": "038a8321814cb3924c18ec61304d5e32e3ff6e0dd8e19f0e5fb0a10e4f8a2aaf"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "gitBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift",
+      "gitBlob": "a20d066aaaff53be71652a79a12160274aea2784",
+      "bytes": 40516,
+      "sha256": "7402b0237d625ad1c0f920b2a2b1824d488ab99896eb3393a25b73ded11fe78d"
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Capabilities/HanlinHostCapabilityAuthority.swift",
+      "gitBlob": "45a2ed81868b2611f7bdc9758009051cc0e1be0b",
+      "bytes": 3782,
+      "sha256": "6f372d9093da79833936db07e72b33a806f5ab43a59338c938f4424ec9ce70bf"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "gitBlob": "bde661c558fe445576949bf6773b7b3e1f39a4da",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "gitBlob": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+      "bytes": 31860,
+      "sha256": "a3e52795996881112c2936773d1880581e091d4591a5d560a5b61d3e19e18bb2"
+    }
+  ],
+  "additionalRouting": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "bytes": 123586,
+      "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+      "role": "Existing routing inspected; no new execution or route admission."
+    },
+    {
+      "path": "Scripts/ProductSplit/run_native_acceptance.py",
+      "gitBlob": "17237f4eaaefacc353eebc9325bbb8e6c0554ccd",
+      "bytes": 84161,
+      "sha256": "f5c977a16d9025c713ddf353d389343c857570b8b42d31bc4eac3ad71699c951",
+      "role": "Existing routing inspected; no new execution or route admission."
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "gitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+      "bytes": 39855,
+      "sha256": "e8126142f626106b9b7dc444d20cf5d36382a24df0f92e4c6614ee2f4a4e74e5",
+      "role": "Existing routing inspected; no new execution or route admission."
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "role": "Existing routing inspected; no new execution or route admission."
+    }
+  ],
+  "instructions": [
+    {
+      "path": "AGENTS.md",
+      "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "readScope": "Complete body"
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "readScope": "Complete body"
+    },
+    {
+      "path": "PROJECT_BOARD.md",
+      "gitBlob": "5cc830fddee2ca2e001e8ee29084a45e93922492",
+      "bytes": 68606,
+      "sha256": "0b7cf7f9bfa025c931289b15c20e755259528666688f5686b3626e45e9904119",
+      "readScope": "Relevant source/runtime/Shortcuts/Share entries"
+    },
+    {
+      "path": "docs/ai-team/TEAM.md",
+      "gitBlob": "914bd46ac31e882f3f3fbb9ea96f5880a95571f6",
+      "bytes": 7567,
+      "sha256": "1e07b8abc9fc718390a04e7e6faf2516e122b620575782fef04a9f73f8957882",
+      "readScope": "Complete body"
+    },
+    {
+      "path": "docs/ai-team/PROJECT_ASSIGNMENTS.md",
+      "gitBlob": "d87b147fb675d2a02a455da8b2c8ffade45f3a48",
+      "bytes": 4837,
+      "sha256": "25fa724e2a9a5ea6706ad24ec23bfcfc7c9f58ac1e4d14adee8cb017c86cf6bd",
+      "readScope": "Complete body"
+    },
+    {
+      "path": "docs/ai-team/ASANA_POLICY.md",
+      "gitBlob": "645269db0d0c7dc90cb5e35efc637e41c2089aca",
+      "bytes": 7325,
+      "sha256": "a7f4e21f6264a05885d959eea9615d379ee6298aca2e80e94d6ca7dcfb21816c",
+      "readScope": "Complete body"
+    },
+    {
+      "path": ".agents/roles/noam.md",
+      "gitBlob": "3be1a49a9a4f3d691a54ffa10089b78e13f7a449",
+      "bytes": 844,
+      "sha256": "b2f1aec90b55ec5ff5315eb0dd65b928f2a25bb2d74c76bd7b97572c8b676aef",
+      "readScope": "Complete body"
+    }
+  ],
+  "productPreimages": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitBlob": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+    },
+    {
+      "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "gitBlob": "642b7981687acf4c56c20fe8169f4f7aa30890ea",
+      "bytes": 38004,
+      "sha256": "9e09c2083d836ba868e5a993a248a7945b80d18c4ced2409d3df8bc24888fd4e"
+    }
+  ],
+  "tasks": [
+    {
+      "taskID": "1220917834401761",
+      "status": "OPEN",
+      "modifiedAt": "2026-12-11T02:40:09.995Z",
+      "latestComment": "1221400360368504",
+      "findingRelevance": "Original invocation-specific state, cancellation and no replay; current SDK consumer graph PASS is separate from Apple runtime."
+    },
+    {
+      "taskID": "1220374076182161",
+      "status": "OPEN",
+      "modifiedAt": "2026-12-10T17:28:28.218Z",
+      "latestComment": "1221386214436458",
+      "findingRelevance": "Preserve original Share ingestion, exact invocation receipts and separate actual-system acceptance."
+    },
+    {
+      "taskID": "1220917858139541",
+      "status": "OPEN",
+      "modifiedAt": "2026-11-28T19:44:01.180Z",
+      "findingRelevance": "Original independent window/action cancellation and original NativeScript concurrency suite."
+    },
+    {
+      "taskID": "1220918048749109",
+      "status": "OPEN",
+      "modifiedAt": "2026-12-10T17:00:35.202Z",
+      "latestComment": "1221384941799796",
+      "findingRelevance": "Running cancellation remains a request until original handler drains."
+    }
+  ],
+  "ownership": {
+    "author": "/root/miniapps_share",
+    "integrationOwner": "/root",
+    "sameTeamNoOverlap": [
+      "/root/shortcuts_source",
+      "/root/presentation_sdk"
+    ],
+    "isolatedSourceAuthorization": "Root explicitly authorized this exact two-path source candidate at PR53 after the concrete finding.",
+    "externalIntegration": "Root coordinates original external owner 2ce; no applied ACK, live-workspace ownership, release or ref update is inferred."
+  },
+  "boundary": "Only the retained direct adapter is modified. Current HanlinRunMiniAppShortcutIntent uses executeClaimedShortcutCommand; that path, its validation, the PR53 executor and the queue remain unchanged."
+}
