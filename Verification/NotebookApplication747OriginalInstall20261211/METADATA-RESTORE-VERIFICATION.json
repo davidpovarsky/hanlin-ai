@@ -1,0 +1,10 @@
+{
+  "state": "EXACT_MODE_AND_NANOSECOND_MTIME_RESTORED_FROM_ORIGINAL_MANIFEST",
+  "at": "2026-12-11T23:54:33.689014+00:00",
+  "files": 43,
+  "rawHashesUnchanged": true,
+  "archiveUnchanged": true,
+  "tarFloatingTimestampCorrections": 43,
+  "manifestSHA256": "9c70f806cf8582bc3fa295c31ef63b39f47492445eaaad0a6f3c6caa08ac58a2",
+  "description": "Archive extraction preserved all content; exact mode and nanosecond times are reapplied from original captured manifest to avoid tar/Python float timestamp rounding."
+}

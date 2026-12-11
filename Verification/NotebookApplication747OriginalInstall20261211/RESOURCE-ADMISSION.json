@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-11T23:47:36.173298+00:00",
+  "memory": {
+    "physicalBytes": 17179869184,
+    "pressureLevel": 1,
+    "freePercent": 50,
+    "availableEstimateBytes": 8589934592
+  },
+  "freeBytes": 7135469568,
+  "ownRAMGiB": 1,
+  "ownTotalNewDiskGiB": 2.125,
+  "alreadyStagedAllocatedBytes": 123731968,
+  "ownRemainingNewDiskBytes": 2157969408,
+  "actualPeerJoin": {
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "observedEpoch": 1797032856.0766542,
+    "at": "2026-12-11T23:47:36.076662+00:00",
+    "actualRAMGiB": 0,
+    "actualNEWGiB": 0,
+    "heavyOperations": [],
+    "closures": {
+      "P2Mac1Exporter": "1861c8eed6dfde0ce8682eb04581b97b83ed081a75fbee87c89847f06bbbf03b",
+      "P2Aggregate": "6cf5546b8e7cf66223359104e56bf1023740a1ca7b396d5d3829f39570cb74d3",
+      "InspectorA2UI": "f194b0134dc8f6285b757aaa362435023c2a969bcc2b35acf2fee107a88612a2",
+      "ownInputStage": "b9f3c660e9f6d60ab843a7b4a42ae758b7cd93cf0c020d52f5e005b7f62c6b83"
+    },
+    "unenteredProposalsNotCharged": [
+      "d14Mac1archive200MiB",
+      "editorBFT03",
+      ".25RAM16MiBsigningtransit"
+    ]
+  },
+  "ordinaryRAMGiB": 0.5,
+  "ordinaryNewDiskGiB": 0.5,
+  "osRAMGiB": 2.5,
+  "osDiskGiB": 4,
+  "originalMetadataRAMFloorGiB": 6,
+  "effectiveRAMFloorGiB": 6,
+  "effectiveDiskFloorGiB": 6.509765625,
+  "originalDiskLifetimeLedgerSHA256": "743dc1a397eec41e0d63a751e320b9d7b3e30ddcf4d2d794e3465812b8783579",
+  "originalDeadlinesUnchanged": true,
+  "productAssertionsUnchanged": true
+}

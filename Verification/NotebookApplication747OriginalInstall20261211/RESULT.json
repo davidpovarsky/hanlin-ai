@@ -1,0 +1,523 @@
+{
+  "state": "PASS_ORIGINAL_APPLICATION_INSTALL_CHECK",
+  "startedAt": "2026-12-11T23:47:36.155849+00:00",
+  "sourceRevision": "7473538ac5e008fd27733f6f429af2d1cc3582c3",
+  "baseRevision": "473cefe69f2561db3cbec8585e8bb23cda7dc61d",
+  "controllerPID": 60750,
+  "wholeSeconds": 360,
+  "originalInstallerRevision": "9a50fd6ccb2f676e07d56e51a50d6d7b18a241e7",
+  "originalCustodySHA256": "f8714617ac9e4a61a58756ec0be7191b254c72afbe2f6f1cac3a7ccce793eb68",
+  "productBuildInvoked": false,
+  "nativeTestsInvoked": false,
+  "swiftManifestEvaluation": true,
+  "commands": [
+    {
+      "phase": "current-process-census",
+      "command": [
+        "/bin/ps",
+        "-axo",
+        "pid,ppid,pgid,comm"
+      ],
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-11T23:47:36.274948+00:00",
+        "phase": "current-process-census",
+        "identity": {
+          "pid": 60755,
+          "ppid": 60750,
+          "pgid": 60755,
+          "birth": [
+            1797032856,
+            175220
+          ]
+        },
+        "pid": 60755,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.10033295885659754,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "b520f6768d2c31f25913a88cda93bbe972162671ba971a61536406dbcbbd54e4"
+      }
+    },
+    {
+      "phase": "existing-owned-head",
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/Vendor/HanlinSDK",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-11T23:47:36.409354+00:00",
+        "phase": "existing-owned-head",
+        "identity": {
+          "pid": 60756,
+          "ppid": 60750,
+          "pgid": 60756,
+          "birth": [
+            1797032856,
+            379483
+          ]
+        },
+        "pid": 60756,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.030209708027541637,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "34f951cef34a318789c308ad6675a678faa6bae431dbca76d1f6e7f57e150a9f"
+      }
+    },
+    {
+      "phase": "import-native-proof-objects",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-c",
+        "import subprocess\nfrom pathlib import Path\nwith Path('/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/original-application747-continuation-01/native-proof-objects.pack').open('rb') as stream:\n subprocess.run(['/usr/bin/git','--git-dir','/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/canonical473.git','index-pack','--stdin'],stdin=stream,check=True)\n"
+      ],
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-11T23:47:37.907224+00:00",
+        "phase": "import-native-proof-objects",
+        "identity": {
+          "pid": 60757,
+          "ppid": 60750,
+          "pgid": 60757,
+          "birth": [
+            1797032856,
+            410976
+          ]
+        },
+        "pid": 60757,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 1.4964344999752939,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "1d6d297681e07062e1dd8497a498d64bd3a9bc1340b9850637d49cc2cc152ec7"
+      }
+    },
+    {
+      "phase": "import-CURRENT747-DELTA",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-c",
+        "import subprocess\nfrom pathlib import Path\nwith Path('/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/original-application747-continuation-01/CURRENT747-DELTA.pack').open('rb') as stream:\n subprocess.run(['/usr/bin/git','--git-dir','/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/canonical473.git','index-pack','--stdin'],stdin=stream,check=True)\n"
+      ],
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-11T23:47:38.211398+00:00",
+        "phase": "import-CURRENT747-DELTA",
+        "identity": {
+          "pid": 60764,
+          "ppid": 60750,
+          "pgid": 60764,
+          "birth": [
+            1797032858,
+            141395
+          ]
+        },
+        "pid": 60764,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.07021783385425806,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "f0cdb6d4fcaaf741b436a7aee6956f4ab3ff77261bcd8d2a62d4ed643cb105c9"
+      }
+    },
+    {
+      "phase": "current-published-commit",
+      "command": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/canonical473.git",
+        "cat-file",
+        "-t",
+        "7473538ac5e008fd27733f6f429af2d1cc3582c3"
+      ],
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-11T23:47:38.263889+00:00",
+        "phase": "current-published-commit",
+        "identity": {
+          "pid": 60766,
+          "ppid": 60750,
+          "pgid": 60766,
+          "birth": [
+            1797032858,
+            212357
+          ]
+        },
+        "pid": 60766,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.051763624884188175,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "50836eee574ecff79dea3b4fd40673d7d000f7a5f177d8a6a3000b59c78383b8"
+      }
+    },
+    {
+      "phase": "install-original",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/original-application747-continuation-01/installer-source-747/Scripts/SDK/install.py",
+        "--host-root",
+        "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6",
+        "--lock",
+        "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/original-application747-continuation-01/HanlinSDK.lock.json",
+        "--destination",
+        "Vendor/HanlinSDK",
+        "--cache",
+        "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache",
+        "--source-cache",
+        "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/canonical473.git"
+      ],
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-11T23:48:32.615548+00:00",
+        "phase": "install-original",
+        "identity": {
+          "pid": 60767,
+          "ppid": 60750,
+          "pgid": 60767,
+          "birth": [
+            1797032858,
+            264810
+          ]
+        },
+        "pid": 60767,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 54.351082667009905,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "061e3107df8f9a91504dafbed11492599df9d57fbba4b984f190386f4a1b8472"
+      }
+    },
+    {
+      "phase": "check-original",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/original-application747-continuation-01/installer-source-747/Scripts/SDK/install.py",
+        "--host-root",
+        "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6",
+        "--lock",
+        "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/original-application747-continuation-01/HanlinSDK.lock.json",
+        "--destination",
+        "Vendor/HanlinSDK",
+        "--check"
+      ],
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-11T23:48:39.094662+00:00",
+        "phase": "check-original",
+        "identity": {
+          "pid": 61512,
+          "ppid": 60750,
+          "pgid": 61512,
+          "birth": [
+            1797032912,
+            616704
+          ]
+        },
+        "pid": 61512,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 6.47819258319214,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "061e3107df8f9a91504dafbed11492599df9d57fbba4b984f190386f4a1b8472"
+      }
+    }
+  ],
+  "admission": {
+    "at": "2026-12-11T23:47:36.173298+00:00",
+    "memory": {
+      "physicalBytes": 17179869184,
+      "pressureLevel": 1,
+      "freePercent": 50,
+      "availableEstimateBytes": 8589934592
+    },
+    "freeBytes": 7135469568,
+    "ownRAMGiB": 1,
+    "ownTotalNewDiskGiB": 2.125,
+    "alreadyStagedAllocatedBytes": 123731968,
+    "ownRemainingNewDiskBytes": 2157969408,
+    "actualPeerJoin": {
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "observedEpoch": 1797032856.0766542,
+      "at": "2026-12-11T23:47:36.076662+00:00",
+      "actualRAMGiB": 0,
+      "actualNEWGiB": 0,
+      "heavyOperations": [],
+      "closures": {
+        "P2Mac1Exporter": "1861c8eed6dfde0ce8682eb04581b97b83ed081a75fbee87c89847f06bbbf03b",
+        "P2Aggregate": "6cf5546b8e7cf66223359104e56bf1023740a1ca7b396d5d3829f39570cb74d3",
+        "InspectorA2UI": "f194b0134dc8f6285b757aaa362435023c2a969bcc2b35acf2fee107a88612a2",
+        "ownInputStage": "b9f3c660e9f6d60ab843a7b4a42ae758b7cd93cf0c020d52f5e005b7f62c6b83"
+      },
+      "unenteredProposalsNotCharged": [
+        "d14Mac1archive200MiB",
+        "editorBFT03",
+        ".25RAM16MiBsigningtransit"
+      ]
+    },
+    "ordinaryRAMGiB": 0.5,
+    "ordinaryNewDiskGiB": 0.5,
+    "osRAMGiB": 2.5,
+    "osDiskGiB": 4,
+    "originalMetadataRAMFloorGiB": 6,
+    "effectiveRAMFloorGiB": 6,
+    "effectiveDiskFloorGiB": 6.509765625,
+    "originalDiskLifetimeLedgerSHA256": "743dc1a397eec41e0d63a751e320b9d7b3e30ddcf4d2d794e3465812b8783579",
+    "originalDeadlinesUnchanged": true,
+    "productAssertionsUnchanged": true
+  },
+  "products": [
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinAgentCore",
+    "HanlinHostContracts",
+    "HanlinPlatformContracts",
+    "HanlinApplication"
+  ],
+  "selectedTargets": 88,
+  "applicationSourceCount": 759,
+  "binaryTargets": [
+    "Libffi",
+    "ReactNativeHeaders",
+    "React",
+    "ReactNativeDependencies",
+    "hermesvm",
+    "ExpoModulesJSI",
+    "ExpoModulesCore",
+    "ExpoModulesWorklets",
+    "ExpoUI",
+    "ExpoAsset",
+    "ExpoBrownfield",
+    "TNSWidgets",
+    "NSCWinterTC",
+    "ios_system",
+    "files",
+    "text",
+    "tar",
+    "curl_ios",
+    "libssh2",
+    "openssl",
+    "awk",
+    "Python",
+    "NodeMobile"
+  ],
+  "managedNativeTargets": [
+    "Libffi",
+    "ReactNativeHeaders",
+    "React",
+    "ReactNativeDependencies",
+    "hermesvm",
+    "ExpoModulesJSI",
+    "ExpoModulesCore",
+    "ExpoModulesWorklets",
+    "ExpoUI",
+    "ExpoAsset",
+    "ExpoBrownfield",
+    "TNSWidgets",
+    "NSCWinterTC",
+    "Python",
+    "NodeMobile"
+  ],
+  "filesystemPackages": [
+    {
+      "identity": "node",
+      "manifestSHA256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+      "name": "HanlinNodeBridge",
+      "packageName": "HanlinNodeBridge",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node",
+      "products": [
+        "HanlinNodeBridge"
+      ],
+      "targets": [
+        "HanlinNodeBridge"
+      ]
+    },
+    {
+      "identity": "artifacts",
+      "manifestSHA256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+      "name": "HanlinExpoLibffi",
+      "packageName": "HanlinExpoLibffi",
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts",
+      "products": [
+        "HanlinExpoLibffi"
+      ],
+      "targets": [
+        "Libffi"
+      ]
+    },
+    {
+      "identity": "sources",
+      "manifestSHA256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+      "name": "HanlinExpoNativeCore",
+      "packageName": "HanlinExpoNativeCore",
+      "path": "Packages/HanlinExpoNativeAPI/Sources",
+      "products": [
+        "HanlinExpoNativeCore"
+      ],
+      "targets": [
+        "HanlinExpoNativeAPICore",
+        "HanlinExpoWorklets"
+      ]
+    },
+    {
+      "identity": "hanlinnativescriptcoresupport",
+      "manifestSHA256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+      "name": "HanlinNativeScriptCoreSupport",
+      "packageName": "HanlinNativeScriptCoreSupport",
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport",
+      "products": [
+        "HanlinNativeScriptCoreSupport"
+      ],
+      "targets": [
+        "HanlinNativeScriptCoreSupport",
+        "NSCWinterTC",
+        "TNSWidgets"
+      ]
+    },
+    {
+      "identity": "nodemobile",
+      "manifestSHA256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+      "name": "HanlinNodeMobileBinary",
+      "packageName": "HanlinNodeMobileBinary",
+      "path": "Vendor/NodeMobile",
+      "products": [
+        "NodeMobile"
+      ],
+      "targets": [
+        "NodeMobile"
+      ]
+    }
+  ],
+  "sourcePaths": [
+    "AI_HLY",
+    "AI_HLY/Downstream/RuntimeCore/Node/Native",
+    "AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
+    "AI_HLY/Downstream/RuntimeCore/Python/Native",
+    "Packages/HanlinAgentSDK/Sources/CSQLite",
+    "Packages/HanlinAgentSDK/Sources/HanlinAgentCore",
+    "Packages/HanlinAgentSDK/Sources/HanlinHostContracts",
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters",
+    "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON",
+    "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime",
+    "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI",
+    "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+    "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI",
+    "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore",
+    "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets",
+    "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative",
+    "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset",
+    "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge",
+    "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI",
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge",
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime",
+    "Packages/HanlinParityMiniApp/Sources/HanlinParityMiniApp",
+    "Packages/HanlinPlatform/Sources/HanlinChatCore",
+    "Packages/HanlinPlatform/Sources/HanlinExtensionContracts",
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore",
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler",
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts",
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+    "Packages/HanlinPlatform/Sources/HanlinScriptServices",
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore",
+    "Packages/HanlinPlatform/Sources/HanlinScriptUI",
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+    "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime",
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK",
+    "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler",
+    "Packages/HanlinPresentationSDK/Sources/HanlinA2UI",
+    "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation",
+    "Packages/HanlinPresentationSDK/Sources/HanlinAgentActivityCore",
+    "Packages/HanlinPresentationSDK/Sources/HanlinAgentActivityUI",
+    "Packages/HanlinPresentationSDK/Sources/HanlinAgentTestingUI",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatPresentation",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI",
+    "Packages/HanlinPresentationSDK/Sources/HanlinComponentKit",
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+    "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI",
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit",
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI",
+    "Packages/HanlinProductSplit/Sources/HanlinProductSplit",
+    "Packages/HanlinQuickJS/Sources/CQuickJS",
+    "Packages/HanlinSefariaMiniApp/Sources/HanlinSefariaMiniApp",
+    "Packages/HanlinSkillFormat/Sources/HanlinSkillFormat",
+    "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp",
+    "Packages/HanlinWidgetSDK/HostResources",
+    "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets",
+    "Packages/HanlinWidgetSDK/Sources/HanlinWidgetUI",
+    "Packages/HanlinWikipediaMiniApp/Sources/HanlinWikipediaMiniApp",
+    "Packages/IOSSystemLite/Sources/IOSSystemLite",
+    "Packages/IOSSystemLite/Sources/IOSSystemStreamBridge",
+    "Packages/TorahLibraryKit/Sources/TorahLibraryKit",
+    "Scripts/NativeScript/build-metadata-tool.py",
+    "Scripts/NativeScript/metadata_public_headers.py",
+    "Vendor/NodeMobile/Package.swift"
+  ],
+  "manifestSHA256": "2a21fad92dc7188eef3279bd0a641d9d3db58823e7d4d5bc3a8de972b7ae9213",
+  "generatedManifestSHA256": "0cd37dab9cb46eeb84382190ba66706321948fbfcbc262baaf8473a73a9c7c06",
+  "installationSHA256": "061e3107df8f9a91504dafbed11492599df9d57fbba4b984f190386f4a1b8472",
+  "nativeInstallationSHA256": "5371179d9ca9e100e03f9e4dc1941264d47856eb3b25484e15a0862ed7fd055c",
+  "applicationSourcesSHA256": "0b5bb5ef3a3d0d5aad621090e2ae4b549acd88d78d265f8ce72d85786264f870",
+  "freeAfterBytes": 5937889280,
+  "originalCurrentRuntimeSourceValidation": "PASSED_BY_ORIGINAL_INSTALL_AND_CHECK",
+  "factory10": "NOT_RUN",
+  "crossApp20": "NOT_RUN",
+  "consumerRepinned": false,
+  "finishedAt": "2026-12-11T23:48:39.171643+00:00",
+  "seconds": 63.01597449998371,
+  "physicalClosure": "INDEPENDENT_VERIFICATION_REQUIRED"
+}

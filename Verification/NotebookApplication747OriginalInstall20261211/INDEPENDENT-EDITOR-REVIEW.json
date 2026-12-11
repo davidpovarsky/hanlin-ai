@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-11T23:30:54.028290+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "verdict": "SOURCE_CLEAR_FOR_EXISTING_ORIGINAL_INSTALL_ROUTE_CONDITIONAL_ACTUAL_ADMISSION_AND_FULL",
+  "controllerPath": "/mnt/development/projects/evidence/notebook-hanlin-application473-5d1c1ec6/original-application747-continuation-01/CONTROLLER.py",
+  "controllerSHA256": "d0a0de80a98a23f76673c89836a671e74577791c08dc96097cdbddcdf3ca56c0",
+  "previousControllerSHA256": "8de1cdcdd13094c859d59fb98ffc6d8a40fb29c5c814e00d5dd9f41300c89457",
+  "exactFourHunkDiffSHA256": "c5899dc2a27a55901e2adc2aa941fa99eb4ff3bbb74626db82408603287fea6e",
+  "ledgerSHA256": "743dc1a397eec41e0d63a751e320b9d7b3e30ddcf4d2d794e3465812b8783579",
+  "inputsSHA256": "92e9d508bb8ec801164a61a43bdb740aee999ae93e4656a0ab87007fd000e160",
+  "completeOldControllerRead": true,
+  "exactFourHunkDeltaRegenerated": true,
+  "scope": "Bounded read of existing original controller, input provenance and lifetime arithmetic; no installer rewrite or runtime test.",
+  "findings": [
+    "Original f871 run_owned and actual prior473/source custody remain; no shared cache or foreign lock operation added.",
+    "The parsed successful index-pack object ID must be40 lowercase hex characters. Its resulting canonical pack and own transferred input must both be exactly123166559 bytes and SHA256 d4400a5cc931e7e58e7f92e0c2469d977d6dbbd9873051459dc73a4f9cc387b0 before the input is unlinked.",
+    "The retained canonical pack is rehashed after unlink and an exact retirement receipt is saved before native extraction; no whole cache or source deletion and no APFS saving assumed.",
+    "Original360 whole/240 install/60 check,6GiB metadata RAM floor,4GiB OS disk,1GiB ownRAM and peer freshness/current heavy census remain.",
+    "Exact11 products including HanlinApplication, AI_Hanlin target/application source count, canonical original Swift source identity and original install/check equality remain required.",
+    "Lifetime arithmetic is coherent only if the conditional retirement actually completes; native peak2176364108 and2.125GiB allocation leave105337268 headroom."
+  ],
+  "limitations": [
+    "No Mac execution, fresh capacity, real copied pack, installation success or physical closure is claimed by this source review.",
+    "The source-derived budget is not a measured runtime peak; any actual admission/refusal and physical handback remain separately required.",
+    "No product build, factory10, crossApp20 or consumer acceptance is inferred."
+  ]
+}

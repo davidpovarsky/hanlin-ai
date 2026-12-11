@@ -1,0 +1,83 @@
+{
+  "source": "7473538ac5e008fd27733f6f429af2d1cc3582c3",
+  "base": "473cefe69f2561db3cbec8585e8bb23cda7dc61d",
+  "files": {
+    "ACTUAL-EXISTING-NATIVE-DESTINATIONS.json": {
+      "bytes": 5076,
+      "sha256": "8b1538406d42c921de15505f48ad5c3ba3a272e6fca42e08ac76e6efdd318667"
+    },
+    "SOURCE-CONTINUATION.json": {
+      "bytes": 6579,
+      "sha256": "d1417312c3cac579de6f21e519096e9a608acdb7a59c9c30d82b8e70602d81ab"
+    },
+    "CONTROLLER.py": {
+      "bytes": 11560,
+      "sha256": "d0a0de80a98a23f76673c89836a671e74577791c08dc96097cdbddcdf3ca56c0"
+    },
+    "HanlinSDK.lock.json": {
+      "bytes": 370,
+      "sha256": "5763cd21f62dd789240d2fc9fbcf61781b0e5a9e230e7cd5fc4003d9e7db1a00"
+    },
+    "ORIGINAL-INSTALL-DISK-LIFETIMES.json": {
+      "bytes": 2662,
+      "sha256": "743dc1a397eec41e0d63a751e320b9d7b3e30ddcf4d2d794e3465812b8783579"
+    },
+    "CURRENT747-DELTA.pack": {
+      "bytes": 83717,
+      "sha256": "d906fa8b4bf54cd05b42c2d9d3c00f3d5898f63669d868ac77b3c7db866152d9"
+    },
+    "EXACT-WIDGET-PREPARATION-RESTORE.json": {
+      "bytes": 2113,
+      "sha256": "bbe8042323a0ed76c2763bda73e7319ca7d5276711952c8322ecea9d6d05b984"
+    },
+    "installer-source-747/Scripts/SDK/verify_miniapps_source_preservation.py": {
+      "bytes": 6504,
+      "sha256": "328b7fda8474270016448271e36ef7605876d80aa06d8a9dff4250e1964745e9"
+    },
+    "installer-source-747/Scripts/SDK/update_project.py": {
+      "bytes": 40873,
+      "sha256": "8a1abd31c6e750b7bd731dea4ef08cab528c5c266f0f39f2f935770d3471a70a"
+    },
+    "installer-source-747/Scripts/SDK/native_artifacts.py": {
+      "bytes": 55791,
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570"
+    },
+    "installer-source-747/Scripts/SDK/check_bridge_input_boundary.py": {
+      "bytes": 11902,
+      "sha256": "af4ef5402fb8f5c95adf519e26231cf2da03bcb0b51b81133c627aa4fc2cf552"
+    },
+    "installer-source-747/Scripts/SDK/materialize_application_profile.py": {
+      "bytes": 27490,
+      "sha256": "103023920bab30c7e237ace9dca975689ac2c0bfe7e5adead978bac63e74dc49"
+    },
+    "installer-source-747/Scripts/SDK/generate_app_intents_resources.py": {
+      "bytes": 8492,
+      "sha256": "422abf3c5367c70e0899bb6e01b919c234db009c5e21c3b60196a42a012924b3"
+    },
+    "installer-source-747/Scripts/SDK/verify_bundle_resources.py": {
+      "bytes": 7440,
+      "sha256": "321fd8cf770b4461de8514394c1a1397539c483b893a96890a25f9a0c6f5bb5d"
+    },
+    "installer-source-747/Scripts/SDK/install.py": {
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+    },
+    "installer-source-747/Scripts/SDK/check_registry_identity_boundary.py": {
+      "bytes": 12472,
+      "sha256": "654110c8b532777d992c3c27fa03f7573be60a02e54da7908cdec31f689cc44f"
+    },
+    "installer-source-747/Scripts/SDK/generate_manifest.py": {
+      "bytes": 27167,
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448"
+    },
+    "native-proof-objects.pack": {
+      "bytes": 123166559,
+      "sha256": "d4400a5cc931e7e58e7f92e0c2469d977d6dbbd9873051459dc73a4f9cc387b0"
+    }
+  },
+  "originalCustodySHA256": "f8714617ac9e4a61a58756ec0be7191b254c72afbe2f6f1cac3a7ccce793eb68",
+  "originalWholeSeconds": 360,
+  "originalInstallSeconds": 240,
+  "originalCheckSeconds": 60,
+  "notActualExecution": true
+}

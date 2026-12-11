@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-11T23:15:59.981513+00:00",
+  "action": "Restore only four absent prepared Widget files from exact published support archive; preserve existing fifth and original installed receipt",
+  "originalMeasurementFailure": "Prepared Expo Widget source inventory differs",
+  "sourceReceiptSHA256": "d70d0ffe1fdc02cb80d2dc6608eef0a0afed60775edd29df9a5f4b7ddc73bd41",
+  "archiveSHA256": "38cb9a54ef21b4d488650072820a21a0ea8313fc7fdabcba0aa819b6573bdfa9",
+  "restored": [
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt"
+  ],
+  "state": "RESTORED_EXACT_PUBLISHED_PREPARATION",
+  "before": {
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60"
+  },
+  "after": {
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60"
+  },
+  "receiptUnchanged": true,
+  "codeChanged": false,
+  "nativeTestsRun": 0,
+  "custodyReleased": true
+}

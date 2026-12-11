@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-11T23:29:27.809768+00:00",
+  "state": "SOURCE_DERIVED_WORST_CASE_NOT_ACTUAL_INSTALL",
+  "allocationNewDiskBytes": 2281701376,
+  "allocationNewDiskGiB": 2.125,
+  "parts": {
+    "all20CompressedArchives": 289208662,
+    "all20ExpandedNativePaths": 855517457,
+    "sourceDeltaTransferAndImportedPack": 167434,
+    "fullSourceRematerializationConservativeAllowance": 132019654,
+    "pristineDestinationBackupAllowance": 8388608,
+    "originalValidatorTemporarySource": 289745078,
+    "filesystemAllocationAndMetadataAllowance": 201326592,
+    "swiftManifestAndGitIndexTransientAllowance": 268435456,
+    "controllerEvidenceAndInstallerAllowance": 8388608,
+    "proofTransferredThenVerifiedRetiredBeforeNative": 246333118
+  },
+  "headroomBytes": 105337268,
+  "originalValidatorFiles": 9322,
+  "trackedLibffiLogicalBytes": 53246,
+  "actualExistingNativePathsSHA256": "8b1538406d42c921de15505f48ad5c3ba3a272e6fca42e08ac76e6efdd318667",
+  "originalInstallerSource": "9a50fd6ccb2f676e07d56e51a50d6d7b18a241e7",
+  "publishedSource": "7473538ac5e008fd27733f6f429af2d1cc3582c3",
+  "originalCustodySHA256": "f8714617ac9e4a61a58756ec0be7191b254c72afbe2f6f1cac3a7ccce793eb68",
+  "originalWholeSeconds": 360,
+  "originalInstallSeconds": 240,
+  "originalCheckSeconds": 60,
+  "originalMetadataRAMFloorGiB": 6,
+  "originalOSDiskGiB": 4,
+  "ownRAMGiB": 1,
+  "ordinaryNewDiskGiB": 0.5,
+  "description": "Original installer retains allcompressed archives; each extraction sequentially renames on samefilesystem into final location, no extra expanded copy. All final expanded/native paths charged once; whole289745078 originalvalidator temporary source charged additionally. Proofinput+importpack both charged. Full132019654 source rematerialization conservatively charged though existing. Original managed receipts and content validations unchanged. Python member data/size unchanged; only two symlinkmetadataattrs changed in published archive. No cache cleanup credit and no future peer allocation inferred. Phase lifetime refinement: only after original index-pack returns success, hash the resulting canonical Git pack byte-for-byte against d440 and the input. Then unlink just the redundant own transferred proof file. Exact GCP input remains and canonical Git pack remains. Its123166559 bytes do not coexist with native extraction; currentdelta input remains charged twice. This retirement is executed and recorded before native install, not speculative cleanup credit.",
+  "allLifetimeAllocationsSumBytes": 2299530667,
+  "phasePeaks": {
+    "importConservativeBytes": 856670862,
+    "nativeAndCheckWorstCaseBytes": 2176364108
+  },
+  "peakBytes": 2176364108
+}

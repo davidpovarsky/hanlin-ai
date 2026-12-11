@@ -1,0 +1,85 @@
+{
+  "status": "PHYSICALLY_CLOSED",
+  "at": "2026-12-11T23:49:26.357990+00:00",
+  "resultState": "PASS_ORIGINAL_APPLICATION_INSTALL_CHECK",
+  "resultSHA256": "3c9d301860111e892cb3465ff485c94e3e2418d9a67b34f9b6acf482d5d923ae",
+  "controllerSHA256": "d0a0de80a98a23f76673c89836a671e74577791c08dc96097cdbddcdf3ca56c0",
+  "knownPIDs": [
+    60750,
+    60755,
+    60756,
+    60757,
+    60764,
+    60766,
+    60767,
+    61512
+  ],
+  "knownPrivateGroups": [
+    60750,
+    60755,
+    60756,
+    60757,
+    60764,
+    60766,
+    60767,
+    61512
+  ],
+  "samples": [
+    {
+      "at": "2026-12-11T23:49:24.970889+00:00",
+      "matches": [],
+      "allKnownPIDsAndPrivateGroupsAbsent": true
+    },
+    {
+      "at": "2026-12-11T23:49:25.672072+00:00",
+      "matches": [],
+      "allKnownPIDsAndPrivateGroupsAbsent": true
+    }
+  ],
+  "ownRootOperationLockAcquiredAndReleasedNormally": true,
+  "allOriginalSubprocessGroupsClosed": true,
+  "sourceCacheAndSDKPreserved": true,
+  "sourceRevision": "7473538ac5e008fd27733f6f429af2d1cc3582c3",
+  "installationState": "installed",
+  "retainedHashes": {
+    "Package.swift": "2a21fad92dc7188eef3279bd0a641d9d3db58823e7d4d5bc3a8de972b7ae9213",
+    "docs/agent-sdk/unified-package-manifest.json": "0cd37dab9cb46eeb84382190ba66706321948fbfcbc262baaf8473a73a9c7c06",
+    ".hanlin-sdk/installation.json": "061e3107df8f9a91504dafbed11492599df9d57fbba4b984f190386f4a1b8472",
+    ".hanlin-sdk/native-artifacts-installed.json": "5371179d9ca9e100e03f9e4dc1941264d47856eb3b25484e15a0862ed7fd055c"
+  },
+  "nativePathsExist": {
+    "AI_HLY/RuntimeHostResources.zip": true,
+    "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework": true,
+    "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework": true,
+    "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework": true,
+    "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework": true,
+    "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework": true,
+    "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework": true,
+    "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework": true,
+    "Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks": true,
+    "Packages/HanlinExpoRuntime/Artifacts/React.xcframework": true,
+    "Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders": true,
+    "Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework": true,
+    "Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework": true,
+    "Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework": true,
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle": true,
+    "Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework": true,
+    "Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework": true,
+    "Packages/HanlinNativeScriptRuntime/Artifacts/dependency-closure.json": true,
+    "Packages/HanlinNativeScriptRuntime/Artifacts/native-api-usage.json": true,
+    "Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator-upstream.py": true,
+    "Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator.py": true,
+    "Vendor/NodeMobile/NodeMobile.xcframework": true,
+    "Vendor/Python/Python-VERSIONS": true,
+    "Vendor/Python/Python.xcframework": true,
+    "build/nativescript-metadata-tool/bin": true,
+    "build/nativescript-metadata-tool/provenance.json": true
+  },
+  "signals": [],
+  "returnedRAMGiB": 1,
+  "returnedNEWPlanningGiB": 2.125,
+  "futureAllocation": null,
+  "freeBytes": 5930815488,
+  "productBuildInvoked": false,
+  "nativeTestsInvoked": false
+}

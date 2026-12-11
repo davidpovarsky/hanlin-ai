@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-11T23:53:12.817357+00:00",
+  "testedSource": "7473538ac5e008fd27733f6f429af2d1cc3582c3",
+  "installerSource": "9a50fd6ccb2f676e07d56e51a50d6d7b18a241e7",
+  "state": "PASS_ORIGINAL_APPLICATION_INSTALL_CHECK",
+  "resultSHA256": "3c9d301860111e892cb3465ff485c94e3e2418d9a67b34f9b6acf482d5d923ae",
+  "fullSHA256": "99171a6bac898f3ef88d912cdf83b25bce216628492d240759b3fa0f3d06ef86",
+  "products": [
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinAgentCore",
+    "HanlinHostContracts",
+    "HanlinPlatformContracts",
+    "HanlinApplication"
+  ],
+  "applicationSwiftFiles": 759,
+  "targetOwners": 88,
+  "nativeTestCount": 0,
+  "testScope": "Original full11 SDK consumer install and read-onlycheck, not runtime acceptance",
+  "archiveSHA256": "e34993dc475057663a24cbf41e4d0eb6555b9829cd564c9c5f7c507ebea9dbbf",
+  "releaseOwner": "PRO02 agent-e6f2288e8ca740e481a2369c4de28709"
+}
