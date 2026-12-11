@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-11T16:37:31.521804+00:00",
+  "status": "SOURCE_REVIEW_CLEAR_FRESH_HOST_ADMISSION_REQUIRED",
+  "original": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac1-06-control/runner.py",
+  "candidate": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-06-control/runner.py",
+  "originalSHA256": "73c719947bdb252c848f951ec492ba8387f0aaa17373bd5415df32709e2da7d7",
+  "candidateSHA256": "22ab73ca95c00c1470d0dfe0d5a5f8a1bb0ad0f6cf297d63e507c51c47cba904",
+  "independentWholeFileDiffExactlyPublished": true,
+  "diffSHA256": "023ab2adabad351c0c2e68a57c01a9dc8985d3dfff0dd302bbf73e75f1e9cdc4",
+  "numericLiteralCounts": [
+    145,
+    148
+  ],
+  "review": "Root read entire delta. Only host/run identity, current peer narrative, and previously executed Mac2 intake/MainThreadChecker descriptor relocation verification are added. Original3.5physicalRAM/3NEW/900native/300case/1800observer/3srequest/8sfreshness/fourattempts/59arguments remain intact. Original294 retained, executiona0f requires byte/parsed exact single relocation plus identical Apple checker SHA and signature/Xcode. No rebuild/resolve/product copy. Current source/lock/pin/signature/physical peer/capacity checks still required; no native acceptance from this review.",
+  "W32PhysicalRootReadSHA256": "12fe9d02b2aee80d15aadd61bf81dc95fa9f2afc2e01ff907f9ee4cc9de19cdd",
+  "W32FullReturnAt": "2026-12-11T16:20:50.205018+00:00",
+  "productSource": "b3184a0beeb9af105ab4f574cb175165d9bf9e92"
+}

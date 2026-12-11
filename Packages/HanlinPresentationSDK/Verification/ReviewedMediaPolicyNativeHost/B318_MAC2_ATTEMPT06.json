@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-11T16:36:06.259996+00:00",
+  "state": "SOURCE_BOUND_NOT_DISPATCHED",
+  "mac1CurrentRunnerSHA256": "73c719947bdb252c848f951ec492ba8387f0aaa17373bd5415df32709e2da7d7",
+  "mac2ActualOriginalRunnerSHA256": "85a2bd9729f0e37728b802ae7472a15013ec297ca99750472f3463634270504e",
+  "runnerSHA256": "22ab73ca95c00c1470d0dfe0d5a5f8a1bb0ad0f6cf297d63e507c51c47cba904",
+  "diffSHA256": "023ab2adabad351c0c2e68a57c01a9dc8985d3dfff0dd302bbf73e75f1e9cdc4",
+  "exactReverseToCurrentMac1": true,
+  "existingCurrentNumericLiteralsPreserved": true,
+  "currentMac1NumericCount": 145,
+  "newMac2NumericCount": 148,
+  "numericAdditionScope": "Only exact already-executed original Mac2 descriptor/checker/version/intake fragment; original resource/test/deadline/control literals unchanged",
+  "helperSHA256": "38c5210a008a3aedced8db51bf0c41a80180c948defe3be39e2297eca05ef41b",
+  "warmWorkerSHA256": "09ef9608be3bac6a4be731896d089d424d6d6eee2802a6fd7c5d6a43edb3c475",
+  "operationalSource": "1c9586d0eba475c5dd7a72bb6b5957519dfdd16f",
+  "productSource": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "originalDescriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "executionDescriptorSHA256": "a0f10bcae1bc02c0c30f54b0401bfac339be5d840b281e04acebf0e03260554a",
+  "originalIntakeSHA256": "b687316f63e9904b52a04b9b730709ccaa0ed0f1f2cfcd8bf977a0053bde8b91",
+  "unchangedScope": [
+    "36 methods /59 arguments",
+    "761 source inputs /267 signed app members",
+    "original BFT65728",
+    "20 exact dependency pins",
+    "3.5GiB physical cap /3GiB NEW",
+    "0.5GiB peer RAM /2.5GiB OS RAM /6.5GiB entry",
+    "3s request /8s LIVE /4attempts",
+    "900s native /300s case /1800s observer",
+    "all original cleanup/ownership/native assertions"
+  ],
+  "noMacAction": true,
+  "nativeCasesStarted": 0
+}

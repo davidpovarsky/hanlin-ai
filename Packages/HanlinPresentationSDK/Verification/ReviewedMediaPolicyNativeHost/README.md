@@ -230,3 +230,7 @@ arguments are unchanged. Tiny source staging completed16:09:55UTC; native06
 has not been dispatched by this publication. Genuine S07/Gauge resource handoff
 and the unchanged original admission remain necessary. All actual05 failure
 and physical-return receipts remain immutable.
+
+## Original b318 native59 Mac2 attempt06
+
+The current optional diagnostic transport from 1c9586d0eba475c5dd7a72bb6b5957519dfdd16f is bound to the existing original Mac2 execution route. The signed original Mac1 BFT Products, original 294e descriptor and exact one-field a0f10 Mac2 checker relocation remain separate and unchanged. No new build, resolve, SDK generation or large product transfer is performed. Current source binding22ab73ca and independent root review0a4fd729 preserve every original case, ownership/resource/freshness/deadline rule. Tiny staging5a72 completed16:38:56 under original ROOT EX/SDK SH with761 source files,267 signed app members and20 pins exact. This is STAGED/NOT_RUN; current owner handoff and original fresh admission remain necessary. Mac1-06 is still unentered and must not be dispatched concurrently.
