@@ -851,12 +851,59 @@ def same_process_metadata(first, second):
     return all(first[key] == second[key] for key in ("pid", "ppid", "pgid", "comm"))
 
 
-def checked_public_detail(api, pid, first, started, full=False, *, census_completed=None):
+def refresh_coherent_public_detail(api, pid, first, anchor, started, census_completed):
+    """One current row read; the original short census never supplies a birth."""
+    anchor_lifetime = precise_process_lifetime(anchor, anchor["birthEpoch"])
+    if anchor_lifetime is None:
+        raise MetadataTransition("precise lifetime unavailable for coherent row refresh: %s" % pid)
+    before = api.bsd(pid)
+    current = api.detail(pid)
+    second = api.short(pid)
+    latest = api.bsd(pid)
+    if (current["pid"] != pid or current["ppid"] != first["ppid"]
+            or not all(same_process_metadata(current, row)
+                       for row in (before, second, latest))
+            or not all(row["birthIdentity"] == anchor["birthIdentity"]
+                       and row["birthEpoch"] == anchor["birthEpoch"]
+                       and row["birthEpoch"] <= census_completed
+                       for row in (before, current, latest))
+            or precise_process_lifetime(current, current["birthEpoch"]) != anchor_lifetime
+            or current["comm"] == "launchd_sim"):
+        error = MetadataTransition("process identity changed during coherent row refresh: %s" % pid)
+        error.public_metadata_failure = sanitized_public_metadata_failure(dict(
+            stage="precise-reread", fullDetail=True, pid=pid,
+            snapshotStartedEpoch=started, censusCompletedEpoch=census_completed,
+            observedEpoch=time.time(),
+            census=before, detail=current, second=second, latest=latest))
+        raise error
+    return current
+
+
+def checked_public_detail(api, pid, first, started, full=False, *, census_completed=None,
+                          coherent_refreshes=None):
     detail = api.detail(pid) if full else api.bsd(pid)
     second = api.short(pid)
     if (detail["pid"] != pid or not same_process_metadata(first, detail)
             or not same_process_metadata(first, second)
             or detail["birthEpoch"] > (started if census_completed is None else census_completed)):
+        # Only stale mutable fields of an already required full row qualify.
+        # Keep launcher authority, parent changes and incomplete current reads strict.
+        if (full and coherent_refreshes is not None and census_completed is not None
+                and detail["pid"] == pid
+                and all(row["pid"] == pid and row["ppid"] == first["ppid"]
+                        for row in (detail, second))
+                and same_process_metadata(detail, second)
+                and detail["birthEpoch"] <= census_completed
+                and (first["comm"] != detail["comm"] or first["pgid"] != detail["pgid"])
+                and "launchd_sim" not in (first["comm"], detail["comm"])):
+            current = refresh_coherent_public_detail(
+                api, pid, first, detail, started, census_completed)
+            coherent_refreshes.append(dict(
+                pid=pid, previousCommand=first["comm"], command=current["comm"],
+                previousProcessGroup=first["pgid"], processGroup=current["pgid"],
+                parentPID=current["ppid"], birthIdentity=current["birthIdentity"],
+                resourceStartAbsoluteTime=current["resourceStartAbsoluteTime"]))
+            return current
         error = MetadataTransition("process identity changed across public snapshots: %s" % pid)
         error.public_metadata_failure = sanitized_public_metadata_failure(dict(
             stage="census-to-detail", fullDetail=full, pid=pid,
@@ -1003,6 +1050,29 @@ def verify_absent_remembered_child(api, request, pid, error, census_row=None):
                 priorMetricsReused=False)
 
 
+def public_snapshot_candidates(rows, request, launchers):
+    candidates = descendants(rows, {request["ownerPID"]} | set(launchers) | set(request["rememberedPIDs"]))
+    groups = {phase["pgid"] for phase in request["phases"]}
+    candidates |= {pid for pid, row in rows.items() if row["pgid"] in groups}
+    candidates |= {phase["pid"] for phase in request["phases"] if phase["pid"] in rows}
+    return descendants(rows, candidates), groups
+
+
+def require_public_terminal_edges(rows, protected, candidates, groups,
+                                  old_zombies, retained_terminals):
+    protected_edges = protected | candidates | groups
+    owned_groups = {rows[pid]["pgid"] for pid in candidates}
+    for terminal in old_zombies:
+        if (terminal["ppid"] in protected_edges
+                or terminal["pgid"] in protected_edges | owned_groups):
+            raise MetadataTransition("terminal census PID touches a prospective owned tree/group")
+    for terminal in retained_terminals:
+        if (terminal["pid"] in candidates | groups | owned_groups
+                or terminal["ppid"] in protected_edges
+                or terminal["pgid"] in protected_edges | owned_groups):
+            raise MetadataTransition("retained terminal touches prospective owned authority or metrics")
+
+
 def collect_public_snapshot(request, api=None):
     api = api or PublicLibproc()
     started = time.time()
@@ -1068,27 +1138,16 @@ def collect_public_snapshot(request, api=None):
         if before["birthIdentity"] != after["birthIdentity"]:
             raise MetadataTransition("eligible launcher changed during exact UUID read")
     launchers = exact_launchers(arguments, request["deviceUUID"], request["deviceRoot"])
-    candidates = descendants(rows, {request["ownerPID"]} | set(launchers) | set(request["rememberedPIDs"]))
-    groups = {phase["pgid"] for phase in request["phases"]}
-    candidates |= {pid for pid, row in rows.items() if row["pgid"] in groups}
-    candidates |= {phase["pid"] for phase in request["phases"] if phase["pid"] in rows}
-    candidates = descendants(rows, candidates)
-    protected_edges = protected | candidates | groups
-    owned_groups = {rows[pid]["pgid"] for pid in candidates}
-    for terminal in old_zombies:
-        if (terminal["ppid"] in protected_edges
-                or terminal["pgid"] in protected_edges | owned_groups):
-            raise MetadataTransition("terminal census PID touches a prospective owned tree/group")
-    for terminal in retained_terminals:
-        if (terminal["pid"] in candidates | groups | owned_groups
-                or terminal["ppid"] in protected_edges
-                or terminal["pgid"] in protected_edges | owned_groups):
-            raise MetadataTransition("retained terminal touches prospective owned authority or metrics")
+    candidates, groups = public_snapshot_candidates(rows, request, launchers)
+    require_public_terminal_edges(rows, protected, candidates, groups,
+                                  old_zombies, retained_terminals)
+    coherent_refreshes = []
     births = {}
     for pid in sorted(candidates):
         try:
             detail = checked_public_detail(api, pid, rows[pid], started, full=True,
-                                           census_completed=census_completed)
+                                           census_completed=census_completed,
+                                           coherent_refreshes=coherent_refreshes)
         except ProcessDisappeared as error:
             proof = verify_absent_remembered_child(api, request, pid, error, rows[pid])
             if any(other != pid and (row["ppid"] == pid or row["pgid"] == pid)
@@ -1101,7 +1160,19 @@ def collect_public_snapshot(request, api=None):
             continue
         rows[pid] = detail
         births[pid] = detail["birthEpoch"]
+    if coherent_refreshes:
+        # Re-evaluate the complete current graph, never retain stale group authority
+        # or silently omit a newly required/previously required live member.
+        current_candidates, current_groups = public_snapshot_candidates(rows, request, launchers)
+        if current_candidates != candidates or current_groups != groups:
+            raise MetadataTransition("coherent row refresh changed the required ownership closure")
+        omitted = set(absent) | {row["pid"] for row in old_zombies}
+        if any(row["ppid"] in omitted or row["pgid"] in omitted for row in rows.values()):
+            raise MetadataTransition("exited census PID still anchors a live parent/group edge")
+        require_public_terminal_edges(rows, protected, current_candidates, current_groups,
+                                      old_zombies, retained_terminals)
     return dict(rows=rows, births=births, arguments=arguments,
+                coherentCensusRefreshes=coherent_refreshes,
                 adapter="public-libproc-short-graph-owned-taskallinfo", startedEpoch=started,
                 censusCompletedEpoch=census_completed,
                 globalProcessCount=len(rows), detailedPIDs=sorted(candidates),

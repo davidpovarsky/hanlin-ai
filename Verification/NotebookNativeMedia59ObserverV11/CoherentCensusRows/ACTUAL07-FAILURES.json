@@ -1,0 +1,97 @@
+{
+  "failures": [
+    {
+      "census": {
+        "comm": "xpcproxy_sim",
+        "pgid": 3500,
+        "pid": 3515,
+        "ppid": 3500
+      },
+      "censusCompletedEpoch": 1797011132.770592,
+      "detail": {
+        "birthEpoch": 1797011132.32363,
+        "birthIdentity": "1797011132:323630",
+        "comm": "xpcproxy_sim",
+        "pgid": 3515,
+        "pid": 3515,
+        "ppid": 3500,
+        "resourceStartAbsoluteTime": 2200638377760
+      },
+      "fullDetail": true,
+      "latest": null,
+      "observedEpoch": 1797011132.894038,
+      "pid": 3515,
+      "second": {
+        "comm": "xpcproxy_sim",
+        "pgid": 3515,
+        "pid": 3515,
+        "ppid": 3500
+      },
+      "snapshotStartedEpoch": 1797011132.770135,
+      "stage": "census-to-detail"
+    },
+    {
+      "census": {
+        "comm": "xpcproxy_sim",
+        "pgid": 3509,
+        "pid": 3509,
+        "ppid": 3500
+      },
+      "censusCompletedEpoch": 1797011133.9242811,
+      "detail": {
+        "birthEpoch": 1797011132.322055,
+        "birthIdentity": "1797011132:322055",
+        "comm": "accountsd",
+        "pgid": 3509,
+        "pid": 3509,
+        "ppid": 3500,
+        "resourceStartAbsoluteTime": 2200638339947
+      },
+      "fullDetail": true,
+      "latest": null,
+      "observedEpoch": 1797011134.138772,
+      "pid": 3509,
+      "second": {
+        "comm": "accountsd",
+        "pgid": 3509,
+        "pid": 3509,
+        "ppid": 3500
+      },
+      "snapshotStartedEpoch": 1797011133.923532,
+      "stage": "census-to-detail"
+    },
+    {
+      "census": {
+        "comm": "xpcproxy_sim",
+        "pgid": 3510,
+        "pid": 3510,
+        "ppid": 3500
+      },
+      "censusCompletedEpoch": 1797011135.310192,
+      "detail": {
+        "birthEpoch": 1797011132.322295,
+        "birthIdentity": "1797011132:322295",
+        "comm": "mediaremoted",
+        "pgid": 3510,
+        "pid": 3510,
+        "ppid": 3500,
+        "resourceStartAbsoluteTime": 2200638345715
+      },
+      "fullDetail": true,
+      "latest": null,
+      "observedEpoch": 1797011135.666063,
+      "pid": 3510,
+      "second": {
+        "comm": "mediaremoted",
+        "pgid": 3510,
+        "pid": 3510,
+        "ppid": 3500
+      },
+      "snapshotStartedEpoch": 1797011135.3089778,
+      "stage": "census-to-detail"
+    }
+  ],
+  "sourceNativeCases": 0,
+  "sourceSHA256": "b9e042d20da614a0afd3805de3aadb95ad7783792b6e86b12475749ebd2abcc4",
+  "sourceState": "ABORT_REQUIRED"
+}

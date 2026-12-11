@@ -1,0 +1,50 @@
+{
+  "actualFailureSHA256": "b9e042d20da614a0afd3805de3aadb95ad7783792b6e86b12475749ebd2abcc4",
+  "actualNativeResultSHA256": "7c07122db3735e026e61ef4dffd25c01c693280123beb64965bef91ea9526d96",
+  "actualPhysicalReturnSHA256": "46d9ae861ac1ac54b73ff2f884be2cb07ae679f109ff78790331d66f70da8f0d",
+  "agent": "agent-b9056924491c4923bd4bce8bb5423d1d",
+  "allOriginalTestFilesUnchanged": 16,
+  "allOtherExistingDefinitionsByteIdentical": true,
+  "at": "2026-12-11T18:04:35.258839+00:00",
+  "base": "267d4964f09ff34b075f9fe1cff831485924845e",
+  "baselineExpectedRefusals": 3,
+  "closureAndTerminalContactRefusals": 3,
+  "currentMetadataNegativeMutations": 18,
+  "directlyAffectedOriginalMethods": 4,
+  "executedMethods": 8,
+  "executionMode": "SUBAGENT",
+  "independentReview": "PENDING",
+  "macActions": false,
+  "newMethods": 4,
+  "newTimeoutsOrRetries": false,
+  "originalNative59": "NOT_RUN",
+  "owner": "/root/ui_upstream",
+  "state": "FOCUSED_GCP_CONTROLS_PASS_INDEPENDENT_REVIEW_PENDING",
+  "testRun": {
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_coherent_census_rows",
+      "test_owned_rss_observer.OwnedResourceTests.test_identity_change_between_short_and_detailed_snapshots_retries_fail_closed",
+      "test_owned_rss_observer.OwnedResourceTests.test_birth_change_after_short_confirmation_retries_fail_closed",
+      "test_owned_rss_observer.OwnedResourceTests.test_full_global_graph_but_details_only_for_prospective_owned_trees",
+      "test_retained_terminal_graph.RetainedTerminalTests.test_complete_foreign_terminal_preserves_both_live_edges_and_owned_metrics"
+    ],
+    "cwd": "/mnt/development/projects/hanlin-native59-coherent-rows-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+    "durationSeconds": 0.2493864509742707,
+    "exitCode": 0,
+    "finishedAt": "2026-12-11T18:02:56.118218+00:00",
+    "helperSHA256": "f90c8f95e2ab912688a1d2d8558b5e2e382b6bdad86a2e167f0d1f0980e2f3ad",
+    "logSHA256": "91f06790e94d8f2191cd2e3ad3e0514178d2a24e76c658d9a27fdb14534da4df",
+    "macExecution": false,
+    "nativeAcceptance": false,
+    "originalTestsModified": false,
+    "startedAt": "2026-12-11T18:02:55.868528+00:00",
+    "testSHA256": "ca771f4120903e7d175e7c8cfa9721b2c31c3de423f17c345ce7746dc63d6235",
+    "testSummary": [
+      "Ran 8 tests in 0.048s"
+    ]
+  }
+}
