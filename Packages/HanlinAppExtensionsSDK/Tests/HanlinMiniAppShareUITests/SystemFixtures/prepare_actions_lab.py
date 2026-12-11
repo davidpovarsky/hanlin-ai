@@ -36,6 +36,16 @@ SDK_INPUTS = {
     "Examples/ActionsLab/Info.plist": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
     "Examples/ActionsLab/Group.entitlements": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
 }
+# Exact SDK66117 preparation inputs and QA values from its authenticated project.
+SDK12_INPUTS = {
+    **SDK_INPUTS,
+    "Examples/ActionsLab/generate.py": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+    "Examples/ActionsLab/project.yml": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+}
+SDK12_QA_BINDING = {
+    "appBundleIdentifier": "il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+    "appGroupIdentifier": "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+}
 # Match one complete original input profile; never combine hashes across releases.
 # The second profile is canonical SDK580beb56669020ad9771ee669d3dd78df8c791a9.
 SDK_INPUT_PROFILES = (
@@ -45,6 +55,7 @@ SDK_INPUT_PROFILES = (
         "Examples/ActionsLab/generate.py": "94835eac6651603893b4b25064da655a0d30924914129b73ba87eadca6afd25b",
         "Examples/ActionsLab/project.yml": "a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185",
     },
+    SDK12_INPUTS,
 )
 FIXTURE_INPUTS = {
     "HanlinSystemShareLab.swift": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
@@ -162,6 +173,14 @@ def prepare_actions_lab(*, sdk_root: Path, sdk_revision: str,
         "StorageNamespace": "SystemShareQA/3be487f3",
     } or "HanlinExtensionHost" in host_info:
         raise ValueError("The original host/extension storage binding differs")
+    sdk12_qa = all(
+        sdk_inputs.get(relative, {}).get("sha256") == expected
+        for relative, expected in SDK12_INPUTS.items()
+    )
+    if sdk12_qa:
+        configuration = dict(configuration,
+                             AppGroupIdentifier=SDK12_QA_BINDING["appGroupIdentifier"])
+        qa_info["HanlinExtensionHost"] = configuration
     host_info["HanlinExtensionHost"] = configuration
 
     def dependencies(names: tuple[str, ...]) -> list[dict]:
@@ -241,6 +260,25 @@ def prepare_actions_lab(*, sdk_root: Path, sdk_revision: str,
         "products": list(PRODUCTS), "commands": commands,
         "producerExecuted": False, "buildExecuted": False, "systemTestsExecuted": False,
     }
+    # Bind only owned derived metadata/source; every canonical fixture stays exact.
+    qa_files = {}
+    if sdk12_qa:
+        bundle = SDK12_QA_BINDING["appBundleIdentifier"]
+        original_tests = (fixture / "HanlinShareSystemTests/HanlinShareSystemTests.swift").read_bytes()
+        old_bundle = b'"com.itorah.shortcuts.kit.actionslab"'
+        new_bundle = ('"' + bundle + '"').encode("utf-8")
+        if original_tests.count(old_bundle) != 3:
+            raise ValueError("The canonical system test app identity binding differs")
+        qa_files = {
+            "HanlinMiniAppsQA-Info.plist": plistlib.dumps(qa_info, sort_keys=False),
+            "HanlinShareSystemTests.swift": original_tests.replace(old_bundle, new_bundle),
+        }
+        qa_settings = overlay["targets"]["HanlinMiniAppsQA"]["settings"]["base"]
+        qa_settings["PRODUCT_BUNDLE_IDENTIFIER"] = bundle + ".hanlinshare"
+        qa_settings["INFOPLIST_FILE"] = str(output / "HanlinMiniAppsQA-Info.plist")
+        ui = overlay["targets"]["HanlinShareSystemTests"]
+        ui["sources"] = [str(output / "HanlinShareSystemTests.swift")]
+        ui["settings"]["base"]["PRODUCT_BUNDLE_IDENTIFIER"] = bundle + ".shareuitests"
     encoded_json = lambda value: (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
     files = {
         "HanlinSDK.lock.json": encoded_json({"revision": hanlin_revision, "products": list(PRODUCTS)}),
@@ -248,6 +286,7 @@ def prepare_actions_lab(*, sdk_root: Path, sdk_revision: str,
         "Info.plist": plistlib.dumps(host_info, sort_keys=False),
         "project.json": encoded_json(overlay),
     }
+    files.update(qa_files)
     receipt["outputs"] = {
         name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
         for name, data in files.items()
