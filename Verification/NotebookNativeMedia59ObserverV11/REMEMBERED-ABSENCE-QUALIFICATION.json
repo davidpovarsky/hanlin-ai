@@ -1,0 +1,88 @@
+{
+  "OwnedScopeByteIdentical": true,
+  "actual06CauseLimit": "Raw06 does not prove whether41326/41368 were reaped or still-enumerated terminal at the failing instant.",
+  "at": "2026-12-11T17:13:14.986179+00:00",
+  "baseline": "1c9586d0eba475c5dd7a72bb6b5957519dfdd16f",
+  "diffSHA256": "ac94210204290d3148ddb9550e06ddd3fd229f8e4d812680e3ac3cbb105bfb1f",
+  "evidenceSemantics": "lastAcceptedIdentity is historical. Fresh proof concerns absence of this PID only; no current terminal identity, RSS, footprint, or reused last metrics is asserted.",
+  "focused": {
+    "affectedOriginalMethods": 3,
+    "commandWallSeconds": 0.43731065501924604,
+    "executedPass": 12,
+    "failed": 0,
+    "invocations": 1,
+    "log": "FOCUSED-01.log",
+    "logSHA256": "2864012db121de7888275596b099ff0ea6642fbbcc6775651e32118226de6a2e",
+    "newDistinctMethods": 9,
+    "platform": "GCP Linux",
+    "realChild": {
+      "exitCode": 0,
+      "nativeAppleClaim": false,
+      "pid": 1368604,
+      "procPresence": [
+        true,
+        false,
+        false
+      ],
+      "publicAPI": "original deterministic API seam; no actual Darwin call",
+      "reaped": true
+    },
+    "skipped": 0,
+    "unitSeconds": 0.092
+  },
+  "helperSHA256": "51d12782a6f59b235b29a3cd3038f61afd3f7d37ec0661d8f45d7ee20386beb7",
+  "independentSourceReview": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/independent-native06-disappearance-review-01/CANDIDATE01-INDEPENDENT-SOURCE-REVIEW.json",
+    "sha256": "ef9bc6b5ccf3fad1c4dde969e7c6c0598277897107a5c4b984e00906b87d9ea5"
+  },
+  "nativeAcceptance": "NOT_RUN; no07 allocation",
+  "originalDefinitions": {
+    "added": [
+      "verify_absent_remembered_child"
+    ],
+    "changed": [
+      "collect_public_snapshot",
+      "snapshot_for_tick",
+      "main"
+    ],
+    "count": 52,
+    "unchanged": 49
+  },
+  "originalTestFiles": {
+    "allByteIdentical": true,
+    "count": 15,
+    "paths": {
+      "Verification/NotebookNativeMedia59ObserverV11/test_api_trace.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_census_time_anchor.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_child_startup.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_nonblocking_trace.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_optional_trace_transport.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_owned_rss_observer.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_public_census_exit.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_public_old_zombie.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_public_terminal_libproc.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_request_deadline_drain.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_retained_terminal_graph.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_retry_trace.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_timeout.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_terminal_reap_retry.py": true,
+      "Verification/NotebookNativeMedia59ObserverV11/test_warm_snapshot_worker.py": true
+    }
+  },
+  "schema": 1,
+  "scope": "Separate fully-proven-absent previously accepted non-anchor child path only",
+  "testSHA256": "f5f65f188c9506c7bb826d097073d57a2a190759e8f0b3873c3e587d5b6c6e57",
+  "unchangedRequirements": [
+    "full public census",
+    "exact public zero/ESRCH only",
+    "two fresh absence censuses with intervening SHORT13 proof",
+    "no enumerated zombie fallback",
+    "owner/phase PID/phase PG/launcher authority",
+    "all-current-row parent/group edge refusal",
+    "precise live lifetime/reuse guards",
+    "3s request/8s freshness/four attempts/one timeout retry",
+    "original physical cap/headroom/metrics",
+    "all original59 case bodies/source/products/descriptor"
+  ],
+  "warmWorkerSHA256": "09ef9608be3bac6a4be731896d089d424d6d6eee2802a6fd7c5d6a43edb3c475"
+}

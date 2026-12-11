@@ -960,6 +960,49 @@ def verify_retained_terminal_census_pid(api, pid, error, protected, snapshot_epo
     return first
 
 
+def verify_absent_remembered_child(api, request, pid, error, census_row=None):
+    """Prove current absence; a prior accepted identity supplies no current metrics."""
+    history = [row for row in request.get("rememberedProcesses", [])
+               if isinstance(row, dict) and row.get("pid") == pid]
+    anchors = ({request["ownerPID"]}
+               | {phase["pid"] for phase in request["phases"]}
+               | {phase["pgid"] for phase in request["phases"]})
+    if (not isinstance(error, ProcessDisappeared) or error.pid != pid
+            or error.flavor not in (2, 3, 13) or pid in anchors
+            or pid not in request["rememberedPIDs"] or len(history) != 1):
+        raise error
+    previous = history[0]
+    birth = previous.get("birthEpoch")
+    if (type(previous.get("pid")) is not int
+            or type(birth) not in (int, float) or not math.isfinite(birth)
+            or not isinstance(previous.get("comm"), str)
+            or not previous["comm"] or previous["comm"] == "launchd_sim"
+            or precise_process_lifetime(previous, birth) is None):
+        raise error
+    if census_row is not None and (census_row.get("pid") != pid
+            or census_row.get("comm") != previous["comm"]):
+        raise MetadataTransition("absent remembered child has no matching captured command")
+    short_error = error
+    if error.flavor != 13:
+        try:
+            api.short(pid)
+        except ProcessDisappeared as again:
+            if again.pid != pid or again.flavor != 13:
+                raise
+            short_error = again
+        else:
+            raise MetadataTransition("remembered child is readable after detail disappearance")
+    # The original proof performs two fresh whole censuses around another
+    # exact SHORTBSDINFO zero/ESRCH. No terminal/zombie fallback is permitted.
+    verify_exited_census_pid(api, pid, short_error, anchors, minimum_birth=None)
+    return dict(pid=pid, triggerFlavor=error.flavor,
+                lastAcceptedIdentity={key: previous[key] for key in
+                    ("pid", "comm", "birthEpoch", "birthIdentity", "resourceStartAbsoluteTime")},
+                proof="two-fresh-public-censuses-and-intervening-SHORTBSDINFO-zero-ESRCH",
+                confirmedAtEpoch=time.time(), currentMetricsIncluded=False,
+                priorMetricsReused=False)
+
+
 def collect_public_snapshot(request, api=None):
     api = api or PublicLibproc()
     started = time.time()
@@ -971,6 +1014,7 @@ def collect_public_snapshot(request, api=None):
         return dict(births=result)
     rows, absent, old_zombies = {}, [], []
     retained_terminals = []
+    absent_remembered = []
     protected = {request["ownerPID"]} | set(request["rememberedPIDs"]) | {phase["pid"] for phase in request["phases"]}
     census_pids = api.pids()
     census_completed = time.time()
@@ -981,6 +1025,11 @@ def collect_public_snapshot(request, api=None):
         try:
             row = api.short(pid)
         except ProcessDisappeared as error:
+            if pid in request["rememberedPIDs"]:
+                proof = verify_absent_remembered_child(api, request, pid, error)
+                absent.append(pid)
+                absent_remembered.append(proof)
+                continue
             if hasattr(api, "terminal_graph_metadata"):
                 terminal = verify_retained_terminal_census_pid(
                     api, pid, error, protected, census_completed)
@@ -1037,8 +1086,19 @@ def collect_public_snapshot(request, api=None):
             raise MetadataTransition("retained terminal touches prospective owned authority or metrics")
     births = {}
     for pid in sorted(candidates):
-        detail = checked_public_detail(api, pid, rows[pid], started, full=True,
-                                       census_completed=census_completed)
+        try:
+            detail = checked_public_detail(api, pid, rows[pid], started, full=True,
+                                           census_completed=census_completed)
+        except ProcessDisappeared as error:
+            proof = verify_absent_remembered_child(api, request, pid, error, rows[pid])
+            if any(other != pid and (row["ppid"] == pid or row["pgid"] == pid)
+                   for other, row in rows.items()):
+                raise MetadataTransition("exited census PID still anchors a live parent/group edge")
+            del rows[pid]
+            candidates.remove(pid)
+            absent.append(pid)
+            absent_remembered.append(proof)
+            continue
         rows[pid] = detail
         births[pid] = detail["birthEpoch"]
     return dict(rows=rows, births=births, arguments=arguments,
@@ -1046,6 +1106,7 @@ def collect_public_snapshot(request, api=None):
                 censusCompletedEpoch=census_completed,
                 globalProcessCount=len(rows), detailedPIDs=sorted(candidates),
                 verifiedAbsentCensusPIDs=sorted(absent),
+                verifiedAbsentRememberedChildren=sorted(absent_remembered, key=lambda row: row["pid"]),
                 verifiedOldZombieCensusPIDs=sorted(old_zombies, key=lambda row: row["pid"]),
                 retainedTerminalCensusNodes=sorted(retained_terminals, key=lambda row: row["pid"]))
 
@@ -1395,7 +1456,12 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
                 mode="snapshot", ownerPID=scope.owner_pid,
                 deviceUUID=scope.device_uuid, deviceRoot=scope.device_root,
                 minimumBirth=minimum_birth, phases=phases,
-                rememberedPIDs=sorted(scope.previous)))
+                rememberedPIDs=sorted(scope.previous),
+                rememberedProcesses=[dict(pid=pid, birthEpoch=identity[0],
+                    comm=identity[1], birthIdentity=identity[2][0],
+                    resourceStartAbsoluteTime=identity[2][1])
+                    for pid, identity in sorted(scope.previous.items())
+                    if identity[2] is not None]))
             require_sample_deadline(deadline)
             rows, births, arguments = snapshot["rows"], snapshot["births"], snapshot["arguments"]
             boot_complete = phase_dir / "RESULT-bootstatus.json"
@@ -1562,6 +1628,7 @@ def main():
                           metadataTransitions=snapshot.get("metadataTransitions", []),
                           owned=owned, machine=machine, policy=policy,
                           verifiedAbsentCensusPIDs=snapshot.get("verifiedAbsentCensusPIDs", []),
+                          verifiedAbsentRememberedChildren=snapshot.get("verifiedAbsentRememberedChildren", []),
                           verifiedOldZombieCensusPIDs=snapshot.get("verifiedOldZombieCensusPIDs", []),
                           retainedTerminalCensusNodes=snapshot.get("retainedTerminalCensusNodes", []),
                           nativeAcceptanceClaim=False)

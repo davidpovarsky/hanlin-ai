@@ -1,0 +1,42 @@
+{
+  "status": "SOURCE_CLEAR_PENDING_FOCUSED_CONTROLS_AND_ACTUAL_NATIVE",
+  "atUTC": "2026-12-11T17:12:12.902252+00:00",
+  "helperSHA256": "51d12782a6f59b235b29a3cd3038f61afd3f7d37ec0661d8f45d7ee20386beb7",
+  "diffSHA256": "ac94210204290d3148ddb9550e06ddd3fd229f8e4d812680e3ac3cbb105bfb1f",
+  "warmWorkerSHA256": "09ef9608be3bac6a4be731896d089d424d6d6eee2802a6fd7c5d6a43edb3c475",
+  "oldTopLevelDefinitions": 52,
+  "unchangedDefinitions": 49,
+  "changedDefinitions": [
+    "collect_public_snapshot",
+    "snapshot_for_tick",
+    "main"
+  ],
+  "addedDefinitions": [
+    "verify_absent_remembered_child"
+  ],
+  "removedDefinitions": [],
+  "mechanicalPreservation": [
+    "PublicLibproc",
+    "PublicTerminalLibproc",
+    "PublicRetainedTerminalLibproc",
+    "checked_public_detail",
+    "verify_exited_census_pid",
+    "verify_retained_terminal_census_pid",
+    "precise_process_lifetime",
+    "OwnedScope",
+    "evaluate"
+  ],
+  "reviewedContract": [
+    "Both initial SHORT13 and later detail ProcessDisappeared enter the narrow remembered-child path only. Non13 requires a new actual SHORT13 zero/ESRCH before the original strict absence helper.",
+    "Exact last accepted precise birth/resourceStart/command is passed by the already-authenticated parent. Legacy or missing identity keeps old refusal.",
+    "Owner, phase PID/PG and remembered/current launchd_sim anchors are excluded. Still-enumerated terminal/live processes, partial/permission failures and PID reappearance remain refused; no zombie fallback.",
+    "Initial omission joins the existing all-row edge guard. Detail omission checks every current row for surviving parent/group references before removing only the absent row.",
+    "Original OwnedScope, true live metrics and historical peak behavior remain exact. The proof labels prior identity lastAcceptedIdentity and explicitly says no current metrics/prior counter reuse.",
+    "Original3s request,8s freshness,fourattempt count, warm token/sequence and worker unchanged; new child proof executes inside those same deadlines."
+  ],
+  "notClaimed": [
+    "No terminal state or resource counters for actual41326/41368 are inferred.",
+    "No tests/import execution, Mac action, native59 pass or new run authorization.",
+    "Source review does not replace the focused original-seam controls or actual native acceptance."
+  ]
+}
