@@ -259,6 +259,9 @@ public enum ProfileResolver {
         guard let profile = host.availableProfiles.first(where: { $0.reference == reference }) else {
             throw PresentationResolutionError.profileUnavailable
         }
+        if host.availableProfiles.contains(where: { $0.reference == reference && $0 != profile }) {
+            throw PresentationResolutionError.duplicateRegistration(reference.key)
+        }
         let shell = try ShellRegistry(host.shells).shell(profile.shellID)
         let registry = try ComponentCatalogRegistry(host.catalogProviders)
         let catalogs = try profile.catalogIDs.map { try registry.catalog($0) }
