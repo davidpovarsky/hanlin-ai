@@ -1,0 +1,92 @@
+{
+  "schema": "original-pr50-sqc-five-path-intake-author-readback-v1",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+  "status": "SOURCE_ONLY_READY_FOR_REVIEW",
+  "payloads": [
+    {
+      "role": "serializer",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+      "bytes": 6063,
+      "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254",
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "role": "workspaceTests",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+      "bytes": 29838,
+      "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2",
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "role": "catalogTests",
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "gitBlob": "e0f877ddd177d5fb5c351e2496e7636991b5edcb",
+      "bytes": 22573,
+      "sha256": "63700334829dfc7d141fb1ffecdc42f4ca8489aa6a3174fc52f893c56f5ef5c0",
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "role": "integrationTests",
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "gitBlob": "58266c2b6813ce32b12443fbca7307e696cfc6fa",
+      "bytes": 30222,
+      "sha256": "8bcfea83455a44eab48916314a5d9d28cc1770299fe36074944c4fc435ecf6d7",
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "role": "consumerTests",
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "gitBlob": "67cc22e2b3227cdcc1d03c53c00f1613ef167346",
+      "bytes": 34176,
+      "sha256": "fe4d938518e73952f53bfed0473192f9b89de378151907de1430f40156f7eb91",
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "gitBlob": "e8d2f4bdbadf644e4877c7a9cabb07b78a909133",
+      "bytes": 11653,
+      "sha256": "44094d7d057e0d7b83ba7ffd2c1aeaf606a4b4c7d0ccf8062f4e453e5cd63f96",
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "role": "source-receipt",
+      "gitBlob": "233211ac1ed20a6bdf302aa746da60510a1ccb7e",
+      "bytes": 67893,
+      "sha256": "b799c1554e56da2304dc5c57f899309cfb508e1d046bf5ec38c16be615165905",
+      "fullRemoteReadbackExact": true
+    }
+  ],
+  "payloadCount": 7,
+  "payloadBytes": 202418,
+  "sourceBodies": "All five complete candidates equal existing original SQC paths at a105a34; all five exact preimages were fetched at Root510.",
+  "verification": {
+    "originalSequentialHunks": 14,
+    "strictFinalPatchHunks": 11,
+    "wholeForwardAndReverse": true,
+    "allIntermediateGitByteSHA256Exact": true,
+    "workspaceOld14AndHelpersExact": true,
+    "catalogOtherEightExact": true,
+    "integrationOnlyFourNestedTryTokens": true,
+    "consumerEntireNineMethodSuiteExact": true,
+    "duplicateNodeAndChannelExcluded": true,
+    "SDK580AndLocksUntouched": true
+  },
+  "scope": {
+    "candidateCommit": null,
+    "candidateTree": null,
+    "sourcePaths": 5,
+    "lockPaths": 0,
+    "packagePaths": 0,
+    "workflowPaths": 0,
+    "hostCalls": 0,
+    "testsRun": 0,
+    "refsWritten": 0,
+    "compilerCalls": 0,
+    "nativeAcceptance": false
+  },
+  "remaining": "Root/independent intake review, original current-SDK resolver/lock gates and actual composed-source native evidence. Historical macOS package result and owner-reported iOS subset retain their original limits."
+}

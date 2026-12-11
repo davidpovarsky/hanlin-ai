@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/presentation_sdk",
+  "scope": "Independent source and retained-evidence review of SQC's isolated PR50 app-lock successor; no adoption, merge, native rerun or host action.",
+  "verdict": "CLEAR_SOURCE_ONLY_FOR_REVIEWED_SQC_BRANCH; NEW_IOS_BFT_AND_12_TEST_CLAIMS_PENDING_IMMUTABLE_RAW_EVIDENCE; CURRENT_ROOT_COMPOSITION_REQUIRES_EXPLICIT_PR50_SOURCE_INTAKE_AND_CURRENT_SDK_LOCK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "owner": {
+    "agent": "agent-be8b01af1f9f45a5ab208dc394e0a370",
+    "handoff": "msg-9b38799451b44e6bb851087ed0bc6114",
+    "branch": "sqc/hanlin-pr50-app-lock-059263eb"
+  },
+  "lineage": {
+    "candidate": {
+      "commit": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+      "tree": "ea2eba89beef70f736a18688bb3fe45391e4a6a8",
+      "parent": "31d53175be39bc7982846118406bdaad6b705027"
+    },
+    "PR50": {
+      "number": 50,
+      "head": "878ea23bc2894f0cd2fad8d2fd580caf65daa1e6",
+      "tree": "321ad44be23412c00baaa6535f41780bd0d019a8",
+      "parent": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+      "base": "ac1f71d3f0941c2b833245877288389b8966695d",
+      "draft": true,
+      "state": "open",
+      "candidateIsNotTheObservedPR50Head": true
+    },
+    "candidateDelta": {
+      "sevenCommits": [
+        {
+          "sha": "2501ef9d9bf1735ef96dd1bd0fe9932f76d9d514",
+          "parents": [
+            "878ea23bc2894f0cd2fad8d2fd580caf65daa1e6"
+          ],
+          "subject": "Record original app package resolution for PR 50"
+        },
+        {
+          "sha": "7c8c397748e4ad0fba309e26153aaadca923e87d",
+          "parents": [
+            "2501ef9d9bf1735ef96dd1bd0fe9932f76d9d514"
+          ],
+          "subject": "Reuse original Host regression fix on the app lock candidate"
+        },
+        {
+          "sha": "c7c7062e9aab056cfd74ef306e1e0b038c37e685",
+          "parents": [
+            "7c8c397748e4ad0fba309e26153aaadca923e87d"
+          ],
+          "subject": "Use the original HanlinObject for action request serialization"
+        },
+        {
+          "sha": "60e18a476b0f06b458acc94231536d34fb5ca636",
+          "parents": [
+            "c7c7062e9aab056cfd74ef306e1e0b038c37e685"
+          ],
+          "subject": "Propagate validation errors inside the four Swift Testing requirements"
+        },
+        {
+          "sha": "99b5c576d4247b8bb9d6fa433c5b7a08906d2eff",
+          "parents": [
+            "60e18a476b0f06b458acc94231536d34fb5ca636"
+          ],
+          "subject": "Exercise the native dynamic binding and renderer-local index in the host catalog fixture"
+        },
+        {
+          "sha": "31d53175be39bc7982846118406bdaad6b705027",
+          "parents": [
+            "99b5c576d4247b8bb9d6fa433c5b7a08906d2eff"
+          ],
+          "subject": "Use the canonical schema URI and unqualified system-function lookup"
+        },
+        {
+          "sha": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+          "parents": [
+            "31d53175be39bc7982846118406bdaad6b705027"
+          ],
+          "subject": "Register the pinned A2UI schemas for the custom catalog fixture"
+        }
+      ],
+      "exactChangedPaths": 6,
+      "newEvidencePaths": 0,
+      "strictHunks": 16
+    },
+    "integration": {
+      "commit": "b3367c5d8f447a5bc0648be983656dfb95118aa7",
+      "tree": "d1df75ff0760bdcb0359e083a8a36c990c654609",
+      "parent": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+      "mergeBase": "ac1f71d3f0941c2b833245877288389b8966695d",
+      "status": "diverged",
+      "scopeLimit": "The a105...b336 comparison returned a capped 300-file array. No whole-root file census is claimed. All directly relevant source files listed below were independently fetched at exact commits."
+    }
+  },
+  "changedFiles": [
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "original": {
+        "gitBlob": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+        "bytes": 11500,
+        "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+      },
+      "candidate": {
+        "gitBlob": "4886539b96005350e87dd422ff5b55461dc3f5db",
+        "bytes": 12752,
+        "sha256": "b65ba20b72541e38a5551ceebc5614cadd405937d24b820b2a1ee4383cd97486"
+      },
+      "currentRoot": {
+        "gitBlob": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+        "bytes": 11500,
+        "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+      },
+      "strictPatch": {
+        "hunks": 6,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "patchSHA256": "a697a95819f073467dad28bcc1c2bbef41af72df092d4da6e779c74aaf2eb678"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "original": {
+        "gitBlob": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+        "bytes": 23929,
+        "sha256": "88f90be30e0f17084a8ddcabf551cae0eb7c5bad13d6db3f49538cf81eed69d6"
+      },
+      "candidate": {
+        "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+        "bytes": 23948,
+        "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a"
+      },
+      "currentRoot": {
+        "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+        "bytes": 23948,
+        "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a"
+      },
+      "strictPatch": {
+        "hunks": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "patchSHA256": "7194608c8145e68401e41980a098364bd9a4e4452e83727759edbf1adf6d24ca"
+      }
+    },
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "original": {
+        "gitBlob": "5ac1fea5758b97763a129d54f13d936ea9166f29",
+        "bytes": 30206,
+        "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197"
+      },
+      "candidate": {
+        "gitBlob": "58266c2b6813ce32b12443fbca7307e696cfc6fa",
+        "bytes": 30222,
+        "sha256": "8bcfea83455a44eab48916314a5d9d28cc1770299fe36074944c4fc435ecf6d7"
+      },
+      "currentRoot": {
+        "gitBlob": "5ac1fea5758b97763a129d54f13d936ea9166f29",
+        "bytes": 30206,
+        "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197"
+      },
+      "strictPatch": {
+        "hunks": 4,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "patchSHA256": "96d6c528ae1b5056808a4deef0435c6f40a4674e2b314d16b2e5069dcfbb1563"
+      }
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "original": {
+        "gitBlob": "31902294afb6d07d9f3538c8056ecd676bccf342",
+        "bytes": 21664,
+        "sha256": "8d3b43931b54dd7bcb8c2b72a2b5be21156e9f0c09a444e82b505d25d2a0d122"
+      },
+      "candidate": {
+        "gitBlob": "e0f877ddd177d5fb5c351e2496e7636991b5edcb",
+        "bytes": 22573,
+        "sha256": "63700334829dfc7d141fb1ffecdc42f4ca8489aa6a3174fc52f893c56f5ef5c0"
+      },
+      "currentRoot": {
+        "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac",
+        "bytes": 21568,
+        "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55"
+      },
+      "strictPatch": {
+        "hunks": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "patchSHA256": "bd06995b4689cec6d32a60a9693e69beb5b671d054750d90034d09e7433fbc68"
+      }
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "original": {
+        "gitBlob": "b6f63e715eaf63f54b1e37f8276dce0a9828e56c",
+        "bytes": 34032,
+        "sha256": "1094d99d47890c36ae4517a4293c5ec610baf32265255f061965a8891b53afa8"
+      },
+      "candidate": {
+        "gitBlob": "67cc22e2b3227cdcc1d03c53c00f1613ef167346",
+        "bytes": 34176,
+        "sha256": "fe4d938518e73952f53bfed0473192f9b89de378151907de1430f40156f7eb91"
+      },
+      "currentRoot": {
+        "gitBlob": "b6f63e715eaf63f54b1e37f8276dce0a9828e56c",
+        "bytes": 34032,
+        "sha256": "1094d99d47890c36ae4517a4293c5ec610baf32265255f061965a8891b53afa8"
+      },
+      "strictPatch": {
+        "hunks": 3,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "patchSHA256": "d5cdd9454b737fe202cff9af958aac35b55bfb9529a9318568c6b686c12ba964"
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "original": {
+        "gitBlob": "e3276433a393bc3844c5446d7f351bb40a7f771e",
+        "bytes": 8678,
+        "sha256": "91997bcf2f94d0ef76e1b0ed61e2f1da73101947c21c47ff2efdd0308d1940e6"
+      },
+      "candidate": {
+        "gitBlob": "11afb60199e29a8c88d5cedf782bfe6ea9454800",
+        "bytes": 8682,
+        "sha256": "a544e891aa747e36892530b4e1447e4b429983d0fced8425e7a49ae2c5477cce"
+      },
+      "currentRoot": {
+        "gitBlob": "11afb60199e29a8c88d5cedf782bfe6ea9454800",
+        "bytes": 8682,
+        "sha256": "a544e891aa747e36892530b4e1447e4b429983d0fced8425e7a49ae2c5477cce"
+      },
+      "strictPatch": {
+        "hunks": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "patchSHA256": "27ee1d63e803a8111ce6a7fdd315f350fb9246d542f24ef23f53192868536d28"
+      }
+    }
+  ],
+  "sourceFindings": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "judgment": "Exact previously reviewed Root canonical-realpath fixture correction; already identical at b336.",
+      "detail": "One 19-byte net replacement awaits fs.realpath(path.join(...)); all original modes, assertions and production finally remain outside this delta. No extra acceptance attributed to SQC."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "judgment": "Exact previously reviewed Root HanlinObject declaration fix; already identical at b336.",
+      "detail": "Only the local object declaration changes from [String: HanlinJSONValue] to HanlinObject<HanlinJSONValue>. No guards, values or wire actions change."
+    },
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "judgment": "Four nested try tokens only.",
+      "detail": "The complete old file is restored by removing the four tokens inside the original try #require calls. All 21 @Test declarations and 69 #expect calls, all test bodies and fixtures otherwise remain exact. Build compilation is not accepted without actual BFT records."
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "judgment": "Corrects the fixture expectation to pinned original A2UI system-function semantics and adds actual local evaluation assertions.",
+      "detail": "Catalog v1.0 adds IndexFunction; its allowedCallers is rendererOnly. MessageProcessor.generateV10InlineFunctions deliberately excludes the reserved @ namespace, and omits functions when empty. NodeResolver.function returns IndexFunction only with catalogID nil. The successor verifies no advertised functions, local @index membership, rejection of a qualified call, renderer-only authority, and index 2 plus offset 1 equals 3. The other eight methods and all size/admission/session-isolation checks are unchanged. @Test count stays 9; #expect grows 74 to 78."
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "judgment": "The existing native fixture uses the pinned original DynamicString schema and its original remote-schema registry.",
+      "detail": "Adds A2UIJSON import, exact v1.0 common_types DynamicString $ref and A2UICommonSchema.allSchemas. The existing anyOf string-or-strict-@path object, required fields and additionalProperties:false remain. NodeResolver.classifySchema uses the referenced type name to create DataBinding<String>; resolveDynamicString keeps the original data-model setter and A2UITextField uses Node.binding. This fixes fixture semantics without replacing the processor or weakening validation. All 30,645 bytes from the original public suite declaration through end-of-file are exact; all 9 methods and 75 #expect calls remain."
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "judgment": "Candidate-local lock additions are internally consistent with its old SDK revision and optional TaskVisualization dependency closure.",
+      "detail": "All 44 old pin objects are exact; only five pins and originHash change. TaskVisualizationKit c26 Package.swift names the three added graph dependencies. The locked b4c SDK revision agrees with this candidate's old installer pin and PBX, but conflicts with current Root SDK580. No fresh resolver execution is established by source or originHash alone."
+    }
+  ],
+  "originalContracts": {
+    "a2uiRepository": "a2ui-project/a2ui",
+    "exactPin": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+    "fullFetchedFiles": [
+      {
+        "path": "swift/core/Sources/A2UICore/Catalogs/Catalog.swift",
+        "gitBlob": "77e7c71183644764970ba0ab9a4e6c1d7d1126a2",
+        "bytes": 10563,
+        "sha256": "4d24f6ad6748cb24789ec913a35f590ff39a3bc21566b6d248d193ce8872ac50"
+      },
+      {
+        "path": "swift/core/Sources/A2UICore/Catalogs/IndexFunction.swift",
+        "gitBlob": "a9bc9ca4bf7ba5e88e7a58ac5487a0bb8ba014ca",
+        "bytes": 1781,
+        "sha256": "3df8b6a7346a51506747786a1d27aa7267e2a028864dd4d15a5c327ba9fe3d79"
+      },
+      {
+        "path": "swift/core/Sources/A2UICore/Catalogs/AllowedCallers.swift",
+        "gitBlob": "8cc2abbd9d568e001fa1090011860d40f53cf492",
+        "bytes": 808,
+        "sha256": "c0623aecc85c2e9deb231c440d8b66faafe969605438978b194c55c1a0bb9f0f"
+      },
+      {
+        "path": "swift/core/Sources/A2UICore/Catalogs/ComponentAPI.swift",
+        "gitBlob": "e1a6aa4d883e2e03589a34fbaacc1a57302b342b",
+        "bytes": 2600,
+        "sha256": "b66922988c5b4cf9a8c1a3bc71834f7b2a896e6938bd1b7509951d30ed5aade0"
+      },
+      {
+        "path": "swift/core/Sources/A2UICore/Processing/MessageProcessor.swift",
+        "gitBlob": "dbc5972980885dfa07712c27bb6f84d32e887ca7",
+        "bytes": 69663,
+        "sha256": "457bed304dab46b1671b0f38fee73389e6b5004392592304de24d0d0ff88f5a4"
+      },
+      {
+        "path": "swift/core/Sources/A2UICore/Models/Node.swift",
+        "gitBlob": "fb508b5ad6db3fd0b5eb2594dcd10dcd5dafdb8b",
+        "bytes": 22205,
+        "sha256": "334866e674c69f5b497a36fd3d2662bda095dd3f84997b8c3fe154852aae7b10"
+      },
+      {
+        "path": "swift/core/Sources/A2UICore/Models/SurfaceViewModel.swift",
+        "gitBlob": "127ce02d9edbb32747da49132c9803ced53efd4c",
+        "bytes": 20136,
+        "sha256": "165cecd21284bbedc69d4d0c63cc2e2a7128e994c0ada1da3ccfca72742e3b71"
+      },
+      {
+        "path": "swift/core/Sources/A2UICore/State/DataContext.swift",
+        "gitBlob": "154052878990edea914f0d2684ca539b232c8c42",
+        "bytes": 28487,
+        "sha256": "1e2efa7f184a8dda24cea95e3fdb29bfad07cc87d47d20595f18195a06d703d4"
+      },
+      {
+        "path": "swift/core/Sources/A2UICore/Resolution/NodeResolver.swift",
+        "gitBlob": "dae3fd571bccb894dc6ba290c45111c7fcb9bd1d",
+        "bytes": 100472,
+        "sha256": "f45e0d0553dad4ebbfa48a38d689e2fbd9ccbe53a9daddd659d6f2fb46b04eba"
+      },
+      {
+        "path": "swift/core/Sources/A2UIJSON/A2UISchemaRegistry.swift",
+        "gitBlob": "f6153c1c8349b72f245c7338bab9c9b8c6e0f3e8",
+        "bytes": 1240,
+        "sha256": "dd4364ac582fe9c86cdce882073edb41b2704475403c8844f53c71e2e67e2181"
+      },
+      {
+        "path": "swift/core/Sources/A2UIJSON/RemoteSchemaAliases.swift",
+        "gitBlob": "2dee846ff366d77900b9c8a5d7cf8f6b3f8fde19",
+        "bytes": 3451,
+        "sha256": "191670766a3e6273ad25de7dc3ec5fe5f6e3034da4e87418d7bb44d14826f5b1"
+      },
+      {
+        "path": "swift/core/Tools/A2UISchemaGenerator/A2UISchemaGenerator.swift",
+        "gitBlob": "2e3d883a9070451942875b0b63148d8b4b38c73a",
+        "bytes": 23414,
+        "sha256": "0d39e7e6ebdf922847bb82679250dc2ac67132d0515002055e3a0563b1bea972"
+      },
+      {
+        "path": "swift/swiftui/Sources/BasicCatalog/A2UITextField.swift",
+        "gitBlob": "dbc3d652f59d1381178dae314dfd315810389a85",
+        "bytes": 3942,
+        "sha256": "81184de9d7baf7b4e4b599c38c3d9f5760a0d3049fd62fcebe6a88ccbe9ed6bc"
+      },
+      {
+        "path": "swift/swiftui/Sources/A2UISwiftUI/DataBinding+SwiftUI.swift",
+        "gitBlob": "51cb7334a037639a2caeb32a7a0c4ec2efaae37b",
+        "bytes": 3034,
+        "sha256": "0f59fc928c4acf2163fae9100e7e8147d4d1022bb4815d3bbccd4b81bec5efb9"
+      },
+      {
+        "path": "specification/v1_0/json/common_types.json",
+        "gitBlob": "166fd3b39e5f28b4d29f7ff8b8e7650e52a72040",
+        "bytes": 13111,
+        "sha256": "c4e78305be1de73eecb37f8179ba169730250611703683af291b18135a6430dc"
+      }
+    ],
+    "schemaScope": "DynamicString permits string, DataBinding, FunctionCall in the original remote schema; retaining the fixture's narrower string/@path anyOf means this change does not add function-valued fixture input acceptance.",
+    "optionalTaskVisualization": "The canonical HanlinPresentationSDK Package.swift is byte-identical on a105 and b336. HanlinA2UI does not acquire a TaskVisualizationKit dependency; the existing optional HanlinTaskVisualizationUI target carries it. No package manifest or renderer changes occur in the six-path SQC delta."
+  },
+  "lock": {
+    "oldCount": 44,
+    "newCount": 49,
+    "all44PreviousPinObjectsExact": true,
+    "removed": [],
+    "addedPins": [
+      {
+        "identity": "advancedkanban",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/NerdSnipe-Inc/AdvancedKanban.git",
+        "state": {
+          "revision": "17c093670ca6198c9b86ed22cf9c7b0d5f527df9"
+        }
+      },
+      {
+        "identity": "forcegraph",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/ianleon/ForceGraph.git",
+        "state": {
+          "revision": "55354c76d179a3ebbe58199544442d5f5f10765c"
+        }
+      },
+      {
+        "identity": "itorahshortcutskit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+        "state": {
+          "revision": "b4c9891f9f941096a31b653615ef2a66c69a4a8d"
+        }
+      },
+      {
+        "identity": "swiftflow",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/SwiftFlow.git",
+        "state": {
+          "revision": "b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280"
+        }
+      },
+      {
+        "identity": "task-visualization-kit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/task-visualization-kit",
+        "state": {
+          "revision": "c26ea9b07345e0950d2849830bb6e8883016d626"
+        }
+      }
+    ],
+    "oldOriginHash": "5ed3fa13c65a954a841001023ae8d324add8a4813dd2211095d80ad3c28fbaf3",
+    "newOriginHash": "14f8f2117ea914a17e97cc034e1410f53b42c3ea3529077ddbca4b70cf6ddb25",
+    "originHashStatus": "Observed source lock data; not a newly fetched actual resolver receipt."
+  },
+  "testPreservation": [
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "originalMarkers": 21,
+      "candidateMarkers": 21,
+      "originalExpects": 69,
+      "candidateExpects": 69,
+      "allFunctionNamesUnchanged": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "originalMarkers": 9,
+      "candidateMarkers": 9,
+      "originalExpects": 74,
+      "candidateExpects": 78,
+      "allFunctionNamesUnchanged": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "originalMarkers": 9,
+      "candidateMarkers": 9,
+      "originalExpects": 75,
+      "candidateExpects": 75,
+      "allFunctionNamesUnchanged": true,
+      "fullSuiteAndSuffixByteExact": true,
+      "suiteAndSuffixBytes": 30645
+    }
+  ],
+  "relevantRootSource": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "candidate": {
+        "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+        "bytes": 6947,
+        "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+      },
+      "root": {
+        "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+        "bytes": 6947,
+        "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "candidate": {
+        "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+      },
+      "root": {
+        "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "candidate": {
+        "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      "root": {
+        "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36",
+        "bytes": 27260,
+        "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0"
+      }
+    },
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "candidate": {
+        "gitBlob": "53e187e7888054abca7dad9721c4d9c51f4e9584",
+        "bytes": 447,
+        "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300"
+      },
+      "root": {
+        "gitBlob": "54eb018dc1236b251e9a78725667f6294a4d6b95",
+        "bytes": 447,
+        "sha256": "e267e26a25b99b4b28e01de9bbd5c4841743bea81c7a7dea85cea5c6fc9343e9"
+      }
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "candidate": {
+        "gitBlob": "88299c5d455a09c6e696ebed3ad8ca3865a3de36",
+        "bytes": 341932,
+        "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350"
+      },
+      "root": {
+        "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+        "bytes": 341932,
+        "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2"
+      }
+    }
+  ],
+  "composition": {
+    "alreadyPresentExactly": [
+      "Node fixture 284d17f754db79c6d0ce9dd92943d9597fc6b169",
+      "ActionChannel 11afb60199e29a8c88d5cedf782bfe6ea9454800"
+    ],
+    "pendingPR50OriginalProduction": "Root still has 181a6511b49ee6d6c89daa0e3c01b50d50fd7d24; candidate has reviewed a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1 native-catalog capability serializer. The app catalog test at Root also lacks the original PR50 two expected-native-ID expressions.",
+    "pendingPR50OriginalPackageRegression": "Root e26be5c54765b0495b1fc5dc6b516fcb68441f36 has 14 methods. Candidate afdfb43af9376056918b8ddc598ca723037e2509 has the one original 2,578-byte regression addition, 15 methods. Removing that one span restores Root exactly.",
+    "currentPBX": "Whole candidate/current PBX comparison differs only in the SDK revision b4c9891f9f941096a31b653615ef2a66c69a4a8d -> 580beb56669020ad9771ee669d3dd78df8c791a9. The SQC lock therefore must not replace current Root's lock.",
+    "candidateFixtureAdaptations": "The three Swift test-file changes can be considered only with their exact current preimages and the original PR50 serializer/expected-ID changes. This receipt does not apply, cherry-pick or authorize them.",
+    "unrelatedWork": "Current PR59/60/Notebook changes, SDK580 consumer contracts, source/locks/selectors and optional product boundaries remain independent. A successful isolated SQC run is not an acceptance of the composed current Root tree."
+  },
+  "retainedAcceptedHistory": {
+    "peer": {
+      "gitBlob": "65a4b8faabff00b7442afd5f1cf050a20560c299",
+      "bytes": 10839,
+      "sha256": "2e9db84cdbddc98059290dc9b20e5e923f2c93651c02d7517070f2a0c06c1d73"
+    },
+    "rootAcceptance": {
+      "gitBlob": "f7d5424c11ee2904399f21d18ab9a6ef0f06a5ae",
+      "bytes": 2391,
+      "sha256": "0ccdcd9387840e12195d80273410826de2e46bb2dcdfd767fbb7c38f8f6efe8d"
+    },
+    "actualSource": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+    "packageTestBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+    "unchangedTestAndPackageSourceJoinedToCandidate": true,
+    "accepted": "Previously recovered macOS private package run: 15 methods / 28 concrete invocations, zero failures. Its original receipt is retained and not replayed.",
+    "unchangedLimits": "Prior private profile, no exact native launch argv or retrospective PID closure, no app-host/iOS/native UI or real persistence acceptance. Its existence does not authenticate the new stock-app run."
+  },
+  "newOwnerReportedEvidence": {
+    "status": "UNVERIFIED_RAW_BODY_NOT_YET_SUPPLIED_OR_RECOVERED",
+    "build": {
+      "xcode": "27.2",
+      "build": "27B52",
+      "claimed": "stock build-for-testing PASS",
+      "logSHA256": "78a47da97f6cd24c521f22857753e5c2dd764973ea69d7bc670e2cecca06ed81"
+    },
+    "tests": {
+      "device": "iPhone 17 simulator",
+      "os": "27.2",
+      "osBuild": "24B8117",
+      "resultName": "StockAppCatalogContract3",
+      "claimedMethods": 12,
+      "claimedCatalogMethods": 9,
+      "claimedConsumerMethods": 3,
+      "claimedFailures": 0,
+      "claimedSkips": 0,
+      "summarySHA256": "b4bcae1a26c373c7a1f80b5c3719fa4db0daa1a46637ee9fdc74fa9c1ab9efaf"
+    },
+    "baseline": {
+      "commit": "60e18a476b0f06b458acc94231536d34fb5ca636",
+      "claimedCatalogMethods": 9,
+      "claimedFailures": 4,
+      "status": "Raw failure evidence pending; no causal red/green inference."
+    },
+    "repositoryObservation": "Seven a105 commits add no evidence paths; observed PR50 remains at 878 with historical macOS-only records and no issue comments. This is not a repository-wide claim that external or unreferenced evidence does not exist.",
+    "exactSelectorLimit": "The public consumer file contains nine methods. A claimed three-consumer result cannot accept all nine; their exact three names must be supplied.",
+    "requestedDurableInputs": [
+      "Full immutable BFT stdout/stderr/log plus actual command, return code and actual source/worktree input identities; verify claimed log SHA.",
+      "Actual StockAppCatalogContract3 raw xcresult summary and full selected test tree/statuses, exact 9+3 selectors and command/result-bundle identities; verify claimed summary SHA.",
+      "Before/after source/lock and resolved checkout identities that bind the executed candidate and actual build products/xctestrun to the test invocation; preserve any dirty overlays explicitly.",
+      "Actual Xcode/toolchain and simulator model/UDID/runtime identity records, not only claimed version labels.",
+      "Retained raw baseline 60e evidence and exact selected names/failures; no rerun required.",
+      "Known child/process closure records if they exist; absent records remain explicit unknowns and must not be replaced with a later generic process observation."
+    ]
+  },
+  "acceptanceBoundary": {
+    "sourceOnly": true,
+    "newBFTAccepted": false,
+    "newIOS12Accepted": false,
+    "allConsumer9Accepted": false,
+    "canonicalIntegration21Accepted": false,
+    "currentRootNativeAccepted": false,
+    "realTaskPersistenceAccepted": false,
+    "shareShortcutsRichSnippetAccepted": false,
+    "needsExistingEvidence": true,
+    "reviewerRequestedRerun": false,
+    "currentRootRequiredGatesRemainUnchanged": true
+  },
+  "operations": {
+    "hostCalls": 0,
+    "shellCalls": 0,
+    "compilerCalls": 0,
+    "testCalls": 0,
+    "CIChanges": 0,
+    "dispatches": 0,
+    "sourceEdits": 0,
+    "refChanges": 0,
+    "mergeOrAdoption": 0
+  }
+}

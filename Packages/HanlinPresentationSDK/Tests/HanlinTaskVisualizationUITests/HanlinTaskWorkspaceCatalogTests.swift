@@ -51,6 +51,46 @@ struct HanlinTaskWorkspaceCatalogTests {
         #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)
     }
 
+    @Test func advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved() throws {
+        let fixture = try Fixture()
+        defer { fixture.session.close() }
+        let expected = fixture.configuration.nativeCatalogs(locale: Locale(identifier: "en")).map(\.id).sorted()
+        for includeInlineCatalogs in [false, true] {
+            let bytes = try fixture.configuration.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)
+            let root = try #require(try JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+            let version = try #require(root["1.0"] as? [String: Any])
+            #expect(version["supportedCatalogIds"] as? [String] == expected)
+
+            let originalBytes = try fixture.session.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)
+            let originalRoot = try #require(try JSONSerialization.jsonObject(with: originalBytes) as? [String: Any])
+            let originalVersion = try #require(originalRoot["1.0"] as? [String: Any])
+            #expect(originalVersion["supportedCatalogIds"] as? [String] == fixture.configuration.catalogIDs.sorted())
+            if includeInlineCatalogs {
+                let inline = try #require(version["inlineCatalogs"] as? [[String: Any]])
+                let originalInline = try #require(originalVersion["inlineCatalogs"] as? [[String: Any]])
+                #expect(inline.compactMap { $0["catalogId"] as? String }.sorted() == expected)
+                for catalog in inline {
+                    let id = try #require(catalog["catalogId"] as? String)
+                    let original = try #require(originalInline.first { $0["catalogId"] as? String == id })
+                    #expect(NSDictionary(dictionary: catalog).isEqual(to: original))
+                }
+            } else {
+                #expect(version["inlineCatalogs"] == nil)
+            }
+        }
+        #if os(iOS)
+        #expect(expected.contains(HanlinA2UIIngress.mediaCatalogID))
+        #else
+        #expect(!expected.contains(HanlinA2UIIngress.mediaCatalogID))
+        #endif
+        let legacyMedia = #"{"version":"1.0","createSurface":{"surfaceId":"legacy-media","catalogId":"https://hanlin.ai/a2ui/catalogs/media/v1"}}"#
+        let inspected = try HanlinA2UIIngress.inspect(Data(legacyMedia.utf8))
+        #expect(inspected.surfaceID == "legacy-media")
+        try fixture.session.receive(legacyMedia).get()
+        #expect(fixture.session.surface("legacy-media") != nil)
+        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)
+    }
+
     enum InvalidShape: CaseIterable { case missingMode, literalMode, taskRecords, callback, numericID, longID }
 
     @Test(arguments: InvalidShape.allCases)
