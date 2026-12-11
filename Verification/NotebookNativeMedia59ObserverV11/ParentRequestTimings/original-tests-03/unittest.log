@@ -1,0 +1,191 @@
+test_original_three_second_timeout_retains_only_bounded_api_trace_after_budget_error (test_api_trace.RealSnapshotDiagnosticTest.test_original_three_second_timeout_retains_only_bounded_api_trace_after_budget_error) ... FAIL
+test_child_listed_during_census_and_later_reuse_boundaries (test_census_time_anchor.PublicCensusTimeAnchorTests.test_child_listed_during_census_and_later_reuse_boundaries) ... ERROR
+test_exact_child_skips_parent_imports_preserves_protocol_and_full_pipe (test_child_startup.ChildStartupTest.test_exact_child_skips_parent_imports_preserves_protocol_and_full_pipe) ... ok
+test_captured_transitions_refresh_once_keep_live_descendants_and_fresh_metrics (test_coherent_census_rows.CoherentCensusRowsTests.test_captured_transitions_refresh_once_keep_live_descendants_and_fresh_metrics) ... ERROR
+test_precision_current_metadata_and_unreadable_metrics_still_refuse (test_coherent_census_rows.CoherentCensusRowsTests.test_precision_current_metadata_and_unreadable_metrics_still_refuse) ... ok
+test_required_closure_and_new_terminal_group_contacts_refuse (test_coherent_census_rows.CoherentCensusRowsTests.test_required_closure_and_new_terminal_group_contacts_refuse) ... ok
+test_stable_rows_keep_original_single_detail_and_foreign_metadata_only (test_coherent_census_rows.CoherentCensusRowsTests.test_stable_rows_keep_original_single_detail_and_foreign_metadata_only) ... ok
+test_saturated_pipe_drops_only_transport_preserving_snapshot_and_exception (test_nonblocking_trace.NonblockingTraceTest.test_saturated_pipe_drops_only_transport_preserving_snapshot_and_exception) ... FAIL
+test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost (test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost) ... ERROR
+test_birth_change_after_short_confirmation_retries_fail_closed (test_owned_rss_observer.OwnedResourceTests.test_birth_change_after_short_confirmation_retries_fail_closed) ... ok
+test_birth_filter_requires_exact_original_new_device_receipt (test_owned_rss_observer.OwnedResourceTests.test_birth_filter_requires_exact_original_new_device_receipt) ... ok
+test_duplicate_launcher_and_owner_pid_reuse_fail_closed (test_owned_rss_observer.OwnedResourceTests.test_duplicate_launcher_and_owner_pid_reuse_fail_closed) ... ok
+test_ended_phase_does_not_acquire_a_reused_foreign_group (test_owned_rss_observer.OwnedResourceTests.test_ended_phase_does_not_acquire_a_reused_foreign_group) ... ok
+test_explicit_footprint_policy_preserves_separate_raw_rss_and_unknown_guard (test_owned_rss_observer.OwnedResourceTests.test_explicit_footprint_policy_preserves_separate_raw_rss_and_unknown_guard) ... ok
+test_full_global_graph_but_details_only_for_prospective_owned_trees (test_owned_rss_observer.OwnedResourceTests.test_full_global_graph_but_details_only_for_prospective_owned_trees) ... ok
+test_full_phase_group_and_device_tree_without_foreign_processes (test_owned_rss_observer.OwnedResourceTests.test_full_phase_group_and_device_tree_without_foreign_processes) ... ok
+test_identity_change_between_short_and_detailed_snapshots_retries_fail_closed (test_owned_rss_observer.OwnedResourceTests.test_identity_change_between_short_and_detailed_snapshots_retries_fail_closed) ... ok
+test_invalid_minimal_process_census_is_not_accepted (test_owned_rss_observer.OwnedResourceTests.test_invalid_minimal_process_census_is_not_accepted) ... ok
+test_live_device_coverage_is_mandatory_after_boot (test_owned_rss_observer.OwnedResourceTests.test_live_device_coverage_is_mandatory_after_boot) ... ok
+test_old_foreign_launchers_never_have_arguments_requested (test_owned_rss_observer.OwnedResourceTests.test_old_foreign_launchers_never_have_arguments_requested) ... ok
+test_open_unattributed_phase_fails_instead_of_reporting_zero (test_owned_rss_observer.OwnedResourceTests.test_open_unattributed_phase_fails_instead_of_reporting_zero) ... ok
+test_public_adapter_request_uses_same_bounded_child_without_ps (test_owned_rss_observer.OwnedResourceTests.test_public_adapter_request_uses_same_bounded_child_without_ps) ... ok
+test_public_argv_parser_stops_before_environment_and_keeps_exact_uuid (test_owned_rss_observer.OwnedResourceTests.test_public_argv_parser_stops_before_environment_and_keeps_exact_uuid) ... ok
+test_remembered_reparented_child_keeps_resource_detail (test_owned_rss_observer.OwnedResourceTests.test_remembered_reparented_child_keeps_resource_detail) ... ok
+test_reparented_child_exec_with_same_birth_fails_closed (test_owned_rss_observer.OwnedResourceTests.test_reparented_child_exec_with_same_birth_fails_closed) ... ok
+test_reparented_device_child_stays_counted_and_pid_reuse_is_excluded (test_owned_rss_observer.OwnedResourceTests.test_reparented_device_child_stays_counted_and_pid_reuse_is_excluded) ... ok
+test_reused_leader_in_other_group_does_not_release_old_live_group (test_owned_rss_observer.OwnedResourceTests.test_reused_leader_in_other_group_does_not_release_old_live_group) ... ok
+test_rss_cap_and_remaining_headroom_use_occupied_own_rss_once (test_owned_rss_observer.OwnedResourceTests.test_rss_cap_and_remaining_headroom_use_occupied_own_rss_once) ... ok
+test_terminal_marker_does_not_hide_unbound_live_group_members (test_owned_rss_observer.OwnedResourceTests.test_terminal_marker_does_not_hide_unbound_live_group_members) ... ok
+test_unknown_launcher_birth_fails_before_any_argument_request (test_owned_rss_observer.OwnedResourceTests.test_unknown_launcher_birth_fails_before_any_argument_request) ... ok
+test_unreadable_live_metadata_never_disappears_from_global_graph (test_owned_rss_observer.OwnedResourceTests.test_unreadable_live_metadata_never_disappears_from_global_graph) ... ok
+test_dangling_parent_or_group_blocks_exclusion_of_unseen_descendants (test_public_census_exit.PublicCensusExitTests.test_dangling_parent_or_group_blocks_exclusion_of_unseen_descendants) ... ok
+test_esrch_pid_still_enumerated_cannot_be_omitted (test_public_census_exit.PublicCensusExitTests.test_esrch_pid_still_enumerated_cannot_be_omitted) ... ok
+test_exited_unknown_pid_requires_two_fresh_absences_and_second_esrch (test_public_census_exit.PublicCensusExitTests.test_exited_unknown_pid_requires_two_fresh_absences_and_second_esrch) ... ok
+test_new_readable_lifetime_during_second_probe_is_not_discarded (test_public_census_exit.PublicCensusExitTests.test_new_readable_lifetime_during_second_probe_is_not_discarded) ... ok
+test_owner_phase_and_remembered_disappearance_do_not_use_unknown_pid_exception (test_public_census_exit.PublicCensusExitTests.test_owner_phase_and_remembered_disappearance_do_not_use_unknown_pid_exception) ... ok
+test_permission_refusal_never_becomes_absence_even_if_pid_not_listed_later (test_public_census_exit.PublicCensusExitTests.test_permission_refusal_never_becomes_absence_even_if_pid_not_listed_later) ... ok
+test_public_info_types_only_zero_esrch_as_disappearance (test_public_census_exit.PublicCensusExitTests.test_public_info_types_only_zero_esrch_as_disappearance) ... ok
+test_real_child_exits_between_enumeration_and_short_metadata (test_public_census_exit.PublicCensusExitTests.test_real_child_exits_between_enumeration_and_short_metadata) ... ok
+test_reappearance_between_confirmations_retries_instead_of_hiding_reuse (test_public_census_exit.PublicCensusExitTests.test_reappearance_between_confirmations_retries_instead_of_hiding_reuse) ... ok
+test_verified_foreign_exit_does_not_drop_retained_reparented_owned_descendant (test_public_census_exit.PublicCensusExitTests.test_verified_foreign_exit_does_not_drop_retained_reparented_owned_descendant) ... ok
+test_adapter_requests_only_exact_scalar_metadata (test_public_old_zombie.OldZombieTests.test_adapter_requests_only_exact_scalar_metadata) ... ok
+test_command_enforces_utc_c_locale_and_original_three_second_timeout (test_public_old_zombie.OldZombieTests.test_command_enforces_utc_c_locale_and_original_three_second_timeout) ... ok
+test_direct_protected_parent_or_group_is_never_excluded (test_public_old_zombie.OldZombieTests.test_direct_protected_parent_or_group_is_never_excluded) ... ok
+test_first_permission_refusal_never_uses_terminal_metadata (test_public_old_zombie.OldZombieTests.test_first_permission_refusal_never_uses_terminal_metadata) ... ok
+test_parser_requires_one_complete_old_terminal_zero_rss_row (test_public_old_zombie.OldZombieTests.test_parser_requires_one_complete_old_terminal_zero_rss_row) ... ok
+test_prospective_owned_parent_group_or_shared_group_is_never_excluded (test_public_old_zombie.OldZombieTests.test_prospective_owned_parent_group_or_shared_group_is_never_excluded) ... ok
+test_protected_pid_never_reaches_terminal_fallback (test_public_old_zombie.OldZombieTests.test_protected_pid_never_reaches_terminal_fallback) ... ok
+test_reparented_remembered_owned_child_remains_accounted (test_public_old_zombie.OldZombieTests.test_reparented_remembered_owned_child_remains_accounted) ... ok
+test_second_read_rejects_reuse_and_every_identity_transition (test_public_old_zombie.OldZombieTests.test_second_read_rejects_reuse_and_every_identity_transition) ... ok
+test_second_short_must_be_same_typed_zero_esrch (test_public_old_zombie.OldZombieTests.test_second_short_must_be_same_typed_zero_esrch) ... ok
+test_stable_old_foreign_zombie_is_explicit_and_keeps_full_owned_detail (test_public_old_zombie.OldZombieTests.test_stable_old_foreign_zombie_is_explicit_and_keeps_full_owned_detail) ... ok
+test_terminal_anchor_of_any_live_edge_is_never_excluded (test_public_old_zombie.OldZombieTests.test_terminal_anchor_of_any_live_edge_is_never_excluded) ... ok
+test_disappearance_is_a_transition_and_does_not_create_terminal_metadata (test_public_terminal_libproc.TerminalAdapterTests.test_disappearance_is_a_transition_and_does_not_create_terminal_metadata) ... ok
+test_incomplete_and_denied_reads_never_fall_back_to_ps_or_zero_usage (test_public_terminal_libproc.TerminalAdapterTests.test_incomplete_and_denied_reads_never_fall_back_to_ps_or_zero_usage) ... ok
+test_live_task_is_refused_even_if_its_resident_field_would_be_zero (test_public_terminal_libproc.TerminalAdapterTests.test_live_task_is_refused_even_if_its_resident_field_would_be_zero) ... ok
+test_microsecond_reuse_or_parent_group_change_is_rejected (test_public_terminal_libproc.TerminalAdapterTests.test_microsecond_reuse_or_parent_group_change_is_rejected) ... ok
+test_real_traced_adapter_uses_public_terminal_path_without_scalar_child (test_public_terminal_libproc.TerminalAdapterTests.test_real_traced_adapter_uses_public_terminal_path_without_scalar_child) ... ok
+test_two_fresh_terminal_reads_surround_original_live_esrch (test_public_terminal_libproc.TerminalAdapterTests.test_two_fresh_terminal_reads_surround_original_live_esrch) ... ok
+test_unqualified_architecture_and_buffer_size_fail_closed (test_public_terminal_libproc.TerminalAdapterTests.test_unqualified_architecture_and_buffer_size_fail_closed) ... ok
+test_wrong_live_or_recent_identity_is_rejected_before_task_read (test_public_terminal_libproc.TerminalAdapterTests.test_wrong_live_or_recent_identity_is_rejected_before_task_read) ... ok
+test_all_current_parent_and_group_edges_block_both_absence_entrypoints (test_remembered_child_absence.RememberedChildAbsenceTests.test_all_current_parent_and_group_edges_block_both_absence_entrypoints) ... ok
+test_changed_captured_command_is_not_a_precise_exit_identity (test_remembered_child_absence.RememberedChildAbsenceTests.test_changed_captured_command_is_not_a_precise_exit_identity) ... ok
+test_enumerated_zombie_readable_and_reappeared_pid_still_refuse (test_remembered_child_absence.RememberedChildAbsenceTests.test_enumerated_zombie_readable_and_reappeared_pid_still_refuse) ... ok
+test_missing_duplicate_or_imprecise_history_does_not_unprotect_remembered_pid (test_remembered_child_absence.RememberedChildAbsenceTests.test_missing_duplicate_or_imprecise_history_does_not_unprotect_remembered_pid) ... ok
+test_original_refusal_and_both_short_and_detail_absence_routes (test_remembered_child_absence.RememberedChildAbsenceTests.test_original_refusal_and_both_short_and_detail_absence_routes) ... ERROR
+test_original_tick_serializes_prior_identity_and_preserves_absence_proof (test_remembered_child_absence.RememberedChildAbsenceTests.test_original_tick_serializes_prior_identity_and_preserves_absence_proof) ... ok
+test_owner_phase_group_and_launcher_anchors_remain_protected (test_remembered_child_absence.RememberedChildAbsenceTests.test_owner_phase_group_and_launcher_anchors_remain_protected) ... ok
+test_partial_permission_wrong_pid_and_flavor_never_become_absence (test_remembered_child_absence.RememberedChildAbsenceTests.test_partial_permission_wrong_pid_and_flavor_never_become_absence) ... ok
+test_real_child_reaped_during_detail_is_proved_absent_at_original_api_seam (test_remembered_child_absence.RememberedChildAbsenceTests.test_real_child_reaped_during_detail_is_proved_absent_at_original_api_seam) ... ok
+test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap (test_request_deadline_drain.RequestDeadlineDrainTests.test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap) ... {"realSubprocesses": [{"name": "baseline", "seconds": 0.10816117795184255, "pid": 1433114, "reaped": true, "saturatedBytes": 0, "parentOnlyImports": ["argparse", "hashlib", "tempfile", "uuid"]}, {"name": "candidate", "seconds": 0.10381709493231028, "pid": 1433115, "reaped": true, "saturatedBytes": 0, "parentOnlyImports": []}, {"name": "candidate-full-pipe", "seconds": 0.13813783694058657, "pid": 1433117, "reaped": true, "saturatedBytes": 65536, "parentOnlyImports": []}], "originalThreeSecondBound": true, "exceptionProtocolPreserved": true, "nativeAcceptanceClaim": false}
+COHERENT_ROW_REFUSALS [{"error": "MetadataTransition", "mutation": "before-birth"}, {"error": "MetadataTransition", "mutation": "current-birth"}, {"error": "MetadataTransition", "mutation": "latest-birth"}, {"error": "MetadataTransition", "mutation": "current-resource-start"}, {"error": "MetadataTransition", "mutation": "missing-anchor-resource"}, {"error": "MetadataTransition", "mutation": "current-pid"}, {"error": "MetadataTransition", "mutation": "refreshed-short-pid"}, {"error": "MetadataTransition", "mutation": "initial-parent"}, {"error": "MetadataTransition", "mutation": "before-parent"}, {"error": "MetadataTransition", "mutation": "current-parent"}, {"error": "MetadataTransition", "mutation": "current-name"}, {"error": "MetadataTransition", "mutation": "latest-name"}, {"error": "MetadataTransition", "mutation": "initial-second-name"}, {"error": "MetadataTransition", "mutation": "refreshed-short-group"}, {"error": "MetadataTransition", "mutation": "post-census-birth"}, {"error": "MetadataTransition", "mutation": "launcher-name"}, {"error": "ObservationError", "mutation": "precise-unreadable"}, {"error": "ObservationError", "mutation": "resource-unreadable"}]
+REAL_CONTROLLED_CHILD {"pid": 1433121, "returnCode": 0, "reaped": true, "probes": [{"kind": "actual-proc-census", "present": true}, {"kind": "original-public-API-seam", "state": "ZERO_ESRCH"}, {"kind": "actual-proc-census", "present": false}, {"kind": "original-public-API-seam", "state": "ZERO_ESRCH"}, {"kind": "actual-proc-census", "present": false}], "nativeAppleClaim": false, "scope": "Linux child lifetime with original deterministic public-API seam"}
+{"fixture": "real-delayed-diagnostic-drain", "source": "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11", "startedEpoch": 1797021268.9882588, "elapsedSeconds": 3.020692180027254, "requestDeadlineSeconds": 3, "errorType": "SnapshotChildTimeout", "ownedPIDs": [1433123], "ownedChildrenReaped": true, "foreignPID": 1433122, "foreignStillAlive": true, "parentRequest": {"schema": 1, "requestDeadlineSeconds": 3, "failureStage": "receive", "custody": "CLOSED", "outcome": "DEADLINE", "diagnosticCaptureMayBeIncomplete": true, "requestStartedEpoch": 1797021268.989247, "requestSequence": 1, "failureAfterSeconds": 3.0156473559327424, "requestElapsedSeconds": 3.0192969599738717, "diagnosticDrainSeconds": 2.9376741310115904, "diagnosticReadCalls": 45, "diagnosticDeadlineExits": 2, "workerPID": 1433123, "receiveFacts": {"responseBytesReceived": 0, "socketReadCalls": 0, "selectorCalls": 1, "selectorWaitSeconds": 0.0766686029965058, "jsonDecodeSeconds": 0, "responseExpectedBytes": null, "responseFullyReceived": false, "diagnosticReadBudgetExhausted": false}, "sendFacts": {"payloadBytes": 87, "frameBytes": 91, "jsonEncodeSeconds": 4.37259441241622e-05, "socketSendSeconds": 2.4934066459536552e-05, "payloadEncoded": true, "sendAttempted": true, "sendCompleted": true}, "stages": [{"stage": "prior_drain", "startedSeconds": 0.0, "elapsedSeconds": 1.8242979422211647e-05}, {"stage": "worker_start", "startedSeconds": 1.8242979422211647e-05, "elapsedSeconds": 0.0010384289780631661}, {"stage": "send", "startedSeconds": 0.0010566719574853778, "elapsedSeconds": 9.988306555896997e-05}, {"stage": "receive", "startedSeconds": 0.0011565550230443478, "elapsedSeconds": 3.014493654947728}, {"stage": "cleanup", "startedSeconds": 3.0156502099707723, "elapsedSeconds": 0.0035833800211548805}]}}
+ok
+test_complete_foreign_terminal_preserves_both_live_edges_and_owned_metrics (test_retained_terminal_graph.RetainedTerminalTests.test_complete_foreign_terminal_preserves_both_live_edges_and_owned_metrics) ... ok
+test_complete_proof_rejects_microsecond_reuse_parent_group_or_command_change (test_retained_terminal_graph.RetainedTerminalTests.test_complete_proof_rejects_microsecond_reuse_parent_group_or_command_change) ... ok
+test_first_permission_or_wrong_typed_failure_never_reads_terminal_metadata (test_retained_terminal_graph.RetainedTerminalTests.test_first_permission_or_wrong_typed_failure_never_reads_terminal_metadata) ... ok
+test_live_partial_denied_or_incomplete_public_metadata_never_becomes_terminal (test_retained_terminal_graph.RetainedTerminalTests.test_live_partial_denied_or_incomplete_public_metadata_never_becomes_terminal) ... ok
+test_live_reappearance_permission_or_wrong_esrch_cannot_complete_proof (test_retained_terminal_graph.RetainedTerminalTests.test_live_reappearance_permission_or_wrong_esrch_cannot_complete_proof) ... ok
+test_pre_run_foreign_terminal_launcher_is_retained_without_device_authority (test_retained_terminal_graph.RetainedTerminalTests.test_pre_run_foreign_terminal_launcher_is_retained_without_device_authority) ... ok
+test_prospective_owned_parent_group_or_shared_group_never_receives_zero_metrics (test_retained_terminal_graph.RetainedTerminalTests.test_prospective_owned_parent_group_or_shared_group_never_receives_zero_metrics) ... ok
+test_real_original_warm_protocol_preserves_null_metrics_and_complete_fresh_edges (test_retained_terminal_graph.RetainedTerminalTests.test_real_original_warm_protocol_preserves_null_metrics_and_complete_fresh_edges) ... ok
+test_runner_phase_and_remembered_roots_refuse_before_new_terminal_reads (test_retained_terminal_graph.RetainedTerminalTests.test_runner_phase_and_remembered_roots_refuse_before_new_terminal_reads) ... ok
+test_terminal_launcher_never_supplies_device_authority_or_argv (test_retained_terminal_graph.RetainedTerminalTests.test_terminal_launcher_never_supplies_device_authority_or_argv) ... ok
+test_two_complete_public_proofs_retain_young_identity_without_resource_values (test_retained_terminal_graph.RetainedTerminalTests.test_two_complete_public_proofs_retain_young_identity_without_resource_values) ... ok
+test_first_timeout_tail_survives_original_retry_and_terminal_failure (test_snapshot_retry_trace.SnapshotRetryDiagnosticTest.test_first_timeout_tail_survives_original_retry_and_terminal_failure) ... ok
+test_real_three_second_child_timeout_is_typed_and_direct_child_is_reaped (test_snapshot_timeout.RealBoundedCommandTest.test_real_three_second_child_timeout_is_typed_and_direct_child_is_reaped) ... ok
+test_dispatch_group_must_match_actual_public_process_identity (test_snapshot_timeout.SnapshotTimeoutTests.test_dispatch_group_must_match_actual_public_process_identity) ... ok
+test_dispatch_is_exact_aware_and_raw_digest_pinned (test_snapshot_timeout.SnapshotTimeoutTests.test_dispatch_is_exact_aware_and_raw_digest_pinned) ... ok
+test_late_complete_snapshot_is_rejected_before_scope_selection (test_snapshot_timeout.SnapshotTimeoutTests.test_late_complete_snapshot_is_rejected_before_scope_selection) ... ok
+test_later_observer_pid_reuse_cannot_inherit_group_custody (test_snapshot_timeout.SnapshotTimeoutTests.test_later_observer_pid_reuse_cannot_inherit_group_custody) ... ok
+test_main_does_not_renew_live_when_retry_finishes_after_last_good_deadline (test_snapshot_timeout.SnapshotTimeoutTests.test_main_does_not_renew_live_when_retry_finishes_after_last_good_deadline) ... ok
+test_main_initial_birth_timeout_never_reaches_snapshot_retry (test_snapshot_timeout.SnapshotTimeoutTests.test_main_initial_birth_timeout_never_reaches_snapshot_retry) ... ok
+test_main_machine_timeout_is_fatal_without_retry_or_live (test_snapshot_timeout.SnapshotTimeoutTests.test_main_machine_timeout_is_fatal_without_retry_or_live) ... ok
+test_main_publishes_only_complete_fresh_retry_sample_then_original_stop (test_snapshot_timeout.SnapshotTimeoutTests.test_main_publishes_only_complete_fresh_retry_sample_then_original_stop) ... ok
+test_missing_or_incomplete_dispatch_exhausts_existing_metadata_budget_without_launch (test_snapshot_timeout.SnapshotTimeoutTests.test_missing_or_incomplete_dispatch_exhausts_existing_metadata_budget_without_launch) ... ok
+test_no_retry_without_remaining_full_three_second_budget (test_snapshot_timeout.SnapshotTimeoutTests.test_no_retry_without_remaining_full_three_second_budget) ... ok
+test_observer_must_already_have_its_original_dedicated_process_group (test_snapshot_timeout.SnapshotTimeoutTests.test_observer_must_already_have_its_original_dedicated_process_group) ... ok
+test_one_timeout_budget_is_shared_across_metadata_retries (test_snapshot_timeout.SnapshotTimeoutTests.test_one_timeout_budget_is_shared_across_metadata_retries) ... ok
+test_one_timeout_rereads_phases_and_recollects_full_owned_group_without_scope_mutation (test_snapshot_timeout.SnapshotTimeoutTests.test_one_timeout_rereads_phases_and_recollects_full_owned_group_without_scope_mutation) ... ok
+test_only_actual_full_snapshot_timeout_is_typed_and_both_children_keep_three_seconds (test_snapshot_timeout.SnapshotTimeoutTests.test_only_actual_full_snapshot_timeout_is_typed_and_both_children_keep_three_seconds) ... ok
+test_oserror_and_command_nonzero_are_never_typed_as_snapshot_timeout (test_snapshot_timeout.SnapshotTimeoutTests.test_oserror_and_command_nonzero_are_never_typed_as_snapshot_timeout) ... ok
+test_ownership_failure_does_not_retry_or_mutate_previous (test_snapshot_timeout.SnapshotTimeoutTests.test_ownership_failure_does_not_retry_or_mutate_previous) ... ok
+test_protocol_abort_and_malformed_response_do_not_retry (test_snapshot_timeout.SnapshotTimeoutTests.test_protocol_abort_and_malformed_response_do_not_retry) ... ok
+test_second_timeout_aborts_with_no_third_child_or_scope_history (test_snapshot_timeout.SnapshotTimeoutTests.test_second_timeout_aborts_with_no_third_child_or_scope_history) ... ok
+test_timeout_on_fourth_original_attempt_does_not_add_a_fifth (test_snapshot_timeout.SnapshotTimeoutTests.test_timeout_on_fourth_original_attempt_does_not_add_a_fifth) ... ok
+test_wrong_dispatch_owner_pid_group_or_timestamp_fails_closed_before_snapshot (test_snapshot_timeout.SnapshotTimeoutTests.test_wrong_dispatch_owner_pid_group_or_timestamp_fails_closed_before_snapshot) ... ok
+test_no_reap_wait_without_full_next_three_second_budget (test_terminal_reap_retry.TerminalReapRetryTests.test_no_reap_wait_without_full_next_three_second_budget) ... REAL_RETAINED_WARM_PROBE {"workerPID": 1433126, "processCount": 1, "requestSequences": [1, 2], "requestSeconds": [0.19554787897504866, 0.001341317081823945], "exactOwnedChildReaped": true, "foreignGraphFixture": true, "retainedNullMetrics": true, "nativeAcceptance": false}
+{"control": "insufficient-budget", "syntheticAttemptTimes": [100.0], "remainingOriginalMetadataSeconds": 3.75, "sleepCalls": [], "nativeAcceptance": false}
+ok
+test_persistent_transition_keeps_four_attempts_and_fails_without_live (test_terminal_reap_retry.TerminalReapRetryTests.test_persistent_transition_keeps_four_attempts_and_fails_without_live) ... {"control": "persistent-transition", "syntheticAttemptTimes": [100.0, 101.0, 102.0, 103.0], "remainingBudget": [8.0, 7.0, 6.0, 5.0], "originalDeadline": 108, "nativeAcceptance": false}
+ok
+test_real_parent_reap_opportunity_precedes_fresh_complete_census (test_terminal_reap_retry.TerminalReapRetryTests.test_real_parent_reap_opportunity_precedes_fresh_complete_census) ... {"control": "real-parent-reap", "pid": 1433128, "actualAttemptMonotonic": [960762.237862758, 960763.238912432], "actualParentReapedMonotonic": [960762.488473988], "requestCount": 2, "childReturnCode": 0, "parentErrors": [], "publicCensusIsControlledFixture": true, "nativeAcceptance": false}
+ok
+test_actual_three_second_timeout_reaps_only_owned_child_before_retry (test_warm_snapshot_worker.WarmSnapshotTests.test_actual_three_second_timeout_reaps_only_owned_child_before_retry) ... ok
+test_observer_routes_real_fresh_worker_values_and_types_only_actual_snapshot_timeout (test_warm_snapshot_worker.WarmSnapshotTests.test_observer_routes_real_fresh_worker_values_and_types_only_actual_snapshot_timeout) ... ok
+test_same_real_worker_recollects_changed_graph_and_owned_memory (test_warm_snapshot_worker.WarmSnapshotTests.test_same_real_worker_recollects_changed_graph_and_owned_memory) ... ok
+test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts (test_warm_snapshot_worker.WarmSnapshotTests.test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts) ... ok
+
+======================================================================
+ERROR: test_child_listed_during_census_and_later_reuse_boundaries (test_census_time_anchor.PublicCensusTimeAnchorTests.test_child_listed_during_census_and_later_reuse_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_census_time_anchor.py", line 59, in test_child_listed_during_census_and_later_reuse_boundaries
+    "native59_census_original_anchor", os.environ["BASELINE_OBSERVER_PATH"])
+                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 685, in __getitem__
+KeyError: 'BASELINE_OBSERVER_PATH'
+
+======================================================================
+ERROR: test_captured_transitions_refresh_once_keep_live_descendants_and_fresh_metrics (test_coherent_census_rows.CoherentCensusRowsTests.test_captured_transitions_refresh_once_keep_live_descendants_and_fresh_metrics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_coherent_census_rows.py", line 164, in test_captured_transitions_refresh_once_keep_live_descendants_and_fresh_metrics
+    "original_native07_coherence", os.environ["BASELINE_OBSERVER_PATH"])
+                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 685, in __getitem__
+KeyError: 'BASELINE_OBSERVER_PATH'
+
+======================================================================
+ERROR: test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost (test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_optional_trace_transport.py", line 125, in test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost
+    baseline_dir = Path(os.environ["BASELINE_OBSERVER_DIR"]).resolve()
+                        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 685, in __getitem__
+KeyError: 'BASELINE_OBSERVER_DIR'
+
+======================================================================
+ERROR: test_original_refusal_and_both_short_and_detail_absence_routes (test_remembered_child_absence.RememberedChildAbsenceTests.test_original_refusal_and_both_short_and_detail_absence_routes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_remembered_child_absence.py", line 131, in test_original_refusal_and_both_short_and_detail_absence_routes
+    "native59_before_owned_absence", os.environ["BASELINE_OBSERVER_PATH"])
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 685, in __getitem__
+KeyError: 'BASELINE_OBSERVER_PATH'
+
+======================================================================
+FAIL: test_original_three_second_timeout_retains_only_bounded_api_trace_after_budget_error (test_api_trace.RealSnapshotDiagnosticTest.test_original_three_second_timeout_retains_only_bounded_api_trace_after_budget_error)
+----------------------------------------------------------------------
+owned_rss_observer.ObservationError: sampler command exit 1: /usr/bin/python3: Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ModuleNotFoundError: No module named 'owned_rss_observer'
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_api_trace.py", line 65, in test_original_three_second_timeout_retains_only_bounded_api_trace_after_budget_error
+    with self.assertRaisesRegex(observer.ObservationError, "no complete original 3s") as caught:
+AssertionError: "no complete original 3s" does not match "sampler command exit 1: /usr/bin/python3: Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ModuleNotFoundError: No module named 'owned_rss_observer'
+"
+
+======================================================================
+FAIL: test_saturated_pipe_drops_only_transport_preserving_snapshot_and_exception (test_nonblocking_trace.NonblockingTraceTest.test_saturated_pipe_drops_only_transport_preserving_snapshot_and_exception)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_nonblocking_trace.py", line 107, in test_saturated_pipe_drops_only_transport_preserving_snapshot_and_exception
+    self.assertEqual(ok, {
+AssertionError: {'apiTraceTail': [{'api': 'libproc_init', '[858 chars]ORT'} != {'state': 'OK', 'value': {'rows': {'123': {[84 chars]ot'}}
+Diff is 1623 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 111 tests in 12.751s
+
+FAILED (failures=2, errors=4)

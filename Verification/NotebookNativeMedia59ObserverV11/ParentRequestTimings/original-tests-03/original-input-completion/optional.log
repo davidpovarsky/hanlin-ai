@@ -1,0 +1,15 @@
+test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost (test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost) ... FAIL
+
+======================================================================
+FAIL: test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost (test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_optional_trace_transport.py", line 204, in test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost
+    self.assertEqual(stable(expected["value"]), stable(result["value"]))
+AssertionError: {'row[194001 chars]'}, 'adapter': 'public-libproc-short-graph-own[194 chars]: []} != {'row[194001 chars]'}, 'coherentCensusRefreshes': [], 'adapter': [265 chars]: []}
+Diff is 395930 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 3.924s
+
+FAILED (failures=1)
