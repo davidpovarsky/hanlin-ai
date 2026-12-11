@@ -974,6 +974,10 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         }
         guard bound == 0 else { throw Self.error("bind", errno) }
         guard Darwin.listen(fd, 8) == 0 else { throw Self.error("listen", errno) }
+        let flags = Darwin.fcntl(fd, F_GETFL)
+        guard flags >= 0, Darwin.fcntl(fd, F_SETFL, flags | O_NONBLOCK) == 0 else {
+            throw Self.error("nonblocking listener", errno)
+        }
         var length = socklen_t(MemoryLayout<sockaddr_in>.size)
         let named = withUnsafeMutablePointer(to: &address) {
             $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
@@ -988,11 +992,34 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         Thread.detachNewThread {
             defer { completion.leave() }
             while !storage.values.withLock({ $0.stopped }) {
+                // Darwin shutdown on a listening socket returns ENOTCONN and
+                // does not wake a blocked accept. Polling keeps cancellation
+                // bounded without closing a descriptor the worker still owns.
+                var readiness = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
+                let ready = Darwin.poll(&readiness, 1, 100)
+                if ready < 0 {
+                    let code = errno
+                    if code == EINTR { continue }
+                    if !storage.values.withLock({ $0.stopped }) {
+                        storage.values.withLock { $0.failures.append("listener poll: \(code)") }
+                    }
+                    break
+                }
+                if storage.values.withLock({ $0.stopped }) { break }
+                if ready == 0 { continue }
+                guard readiness.revents & Int16(POLLIN) != 0 else {
+                    let events = readiness.revents
+                    storage.values.withLock {
+                        $0.failures.append("listener poll events: \(events)")
+                    }
+                    break
+                }
                 let client = Darwin.accept(fd, nil, nil)
                 if client < 0 {
-                    if errno == EINTR { continue }
+                    let code = errno
+                    if code == EINTR || code == EAGAIN || code == EWOULDBLOCK { continue }
                     if !storage.values.withLock({ $0.stopped }) {
-                        storage.values.withLock { $0.failures.append("accept: \(errno)") }
+                        storage.values.withLock { $0.failures.append("accept: \(code)") }
                     }
                     break
                 }
@@ -1023,23 +1050,22 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
     var failures: [String] { shared.values.withLock { $0.failures } }
     var connections: Int { shared.values.withLock { $0.connections } }
 
-    /// Wake accept without releasing its descriptor for reuse until the worker
-    /// exits. Each accepted socket has bounded I/O, so cleanup also joins it.
+    /// Join the bounded listener/client worker before releasing its descriptor
+    /// for reuse. The original three-second cleanup requirement is unchanged.
     @discardableResult
     func stop() -> Bool {
-        let shouldStop = shared.values.withLock {
-            if $0.stopped { return false }
-            $0.stopped = true
-            return true
-        }
-        if shouldStop { Darwin.shutdown(listenFD, SHUT_RDWR) }
+        shared.values.withLock { $0.stopped = true }
         guard finished.wait(timeout: .now() + 3) == .success else { return false }
         let shouldClose = shared.values.withLock {
             if $0.closed { return false }
             $0.closed = true
             return true
         }
-        if shouldClose { Darwin.close(listenFD) }
+        if shouldClose, Darwin.close(listenFD) != 0 {
+            let code = errno
+            shared.values.withLock { $0.failures.append("close listener: \(code)") }
+            return false
+        }
         return true
     }
 
@@ -1049,7 +1075,11 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         let deadline = ContinuousClock.now.advanced(by: .seconds(2))
         var timeout = timeval(tv_sec: 0, tv_usec: 250_000)
         var noSignal: Int32 = 1
-        guard Darwin.setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout,
+        // Accepted-socket flag inheritance differs across platforms. Preserve
+        // the original bounded blocking HTTP I/O after nonblocking accept.
+        let flags = Darwin.fcntl(client, F_GETFL)
+        guard flags >= 0, Darwin.fcntl(client, F_SETFL, flags & ~O_NONBLOCK) == 0,
+              Darwin.setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout,
                                 socklen_t(MemoryLayout<timeval>.size)) == 0,
               Darwin.setsockopt(client, SOL_SOCKET, SO_SNDTIMEO, &timeout,
                                 socklen_t(MemoryLayout<timeval>.size)) == 0,
