@@ -672,3 +672,75 @@ test('NativeScript rewrites constant-template dynamic imports to emitted modules
   const module = await import(pathToFileURL(entry).href);
   assert.equal((await module.later()).answer, 42);
 });
+
+test('NativeScript ignores local require bindings without hiding unbound packages in another emitted file', async t => {
+  const f = await fixture(t);
+  const source = 'export const values: string[] = [require("local data")];\n'
+    + 'function require(value: string): string { return value; }\n'
+    + 'function throughParameter(require: (value: string) => string): string { return require("local data"); }\n'
+    + 'values.push(throughParameter(value => value));\n'
+    + '{ const require = (value: string): string => value; values.push(require("local data")); }\n';
+  const shadowSource = 'function require(value) { return value; }\nrequire("local data");\n';
+  const unboundSource = 'module.exports = require("fixture-unbound-runtime");\n';
+  const packageSource = 'module.exports = {answer: 42};\n';
+  await fs.writeFile(f.entry, source);
+  await fs.writeFile(path.join(f.project, 'shadow.js'), shadowSource);
+  await fs.writeFile(path.join(f.project, 'unbound.js'), unboundSource);
+  const configPath = path.join(f.project, 'tsconfig.json');
+  const config = JSON.parse(await fs.readFile(configPath));
+  Object.assign(config.compilerOptions, {allowJs: true, checkJs: false});
+  config.include = ['*.ts', '*.js'];
+  await fs.writeFile(configPath, JSON.stringify(config));
+  const packageRoot = path.join(f.project, 'node_modules/fixture-unbound-runtime');
+  await fs.mkdir(packageRoot, {recursive: true});
+  await fs.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({name: 'fixture-unbound-runtime', version: '1.0.0', main: 'index.cjs'}));
+  await fs.writeFile(path.join(packageRoot, 'index.cjs'), packageSource);
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.project, 'package.json'))).dependencies ?? {}, {});
+
+  const report = await f.run('build');
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const stage = report.preparedPackagePath;
+  const app = path.join(stage, 'nativescript/app');
+  assert.equal(await fs.readFile(path.join(stage, 'source/index.ts'), 'utf8'), source);
+  assert.equal(await fs.readFile(path.join(stage, 'source/shadow.js'), 'utf8'), shadowSource);
+  assert.equal(await fs.readFile(path.join(stage, 'source/unbound.js'), 'utf8'), unboundSource);
+  assert.equal(await fs.readFile(path.join(app, 'node_modules/fixture-unbound-runtime/index.cjs'), 'utf8'), packageSource);
+  const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);
+  assert.deepEqual(module.values, ['local data', 'local data', 'local data']);
+  const unboundPath = path.join(app, 'modules/unbound.js');
+  const context = {module: {exports: {}}, require: createRequire(pathToFileURL(unboundPath))};
+  runInNewContext(await fs.readFile(unboundPath, 'utf8'), context);
+  assert.equal(context.module.exports.answer, 42);
+});
+
+test('NativeScript retains undeclared packages loaded by a genuine createRequire binding', async t => {
+  const f = await fixture(t);
+  await fs.rm(f.entry);
+  const source = 'import {createRequire as makeRequire} from "node:module";\n'
+    + 'const require = makeRequire(import.meta.url);\n'
+    + 'export const answer = require("fixture-created-runtime").answer;\n';
+  const packageSource = 'module.exports = {answer: 42};\n';
+  await fs.writeFile(path.join(f.project, 'index.js'), source);
+  const authoringPath = path.join(f.project, 'hanlin.authoring.json');
+  const authoring = JSON.parse(await fs.readFile(authoringPath));
+  authoring.entry = 'index.js';
+  await fs.writeFile(authoringPath, JSON.stringify(authoring));
+  const configPath = path.join(f.project, 'tsconfig.json');
+  const config = JSON.parse(await fs.readFile(configPath));
+  Object.assign(config.compilerOptions, {allowJs: true, checkJs: false});
+  config.include = ['*.ts', '*.js'];
+  await fs.writeFile(configPath, JSON.stringify(config));
+  const packageRoot = path.join(f.project, 'node_modules/fixture-created-runtime');
+  await fs.mkdir(packageRoot, {recursive: true});
+  await fs.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({name: 'fixture-created-runtime', version: '1.0.0', main: 'index.cjs'}));
+  await fs.writeFile(path.join(packageRoot, 'index.cjs'), packageSource);
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.project, 'package.json'))).dependencies ?? {}, {});
+
+  const report = await f.run('build');
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const app = path.join(report.preparedPackagePath, 'nativescript/app');
+  assert.equal(await fs.readFile(path.join(report.preparedPackagePath, 'source/index.js'), 'utf8'), source);
+  assert.equal(await fs.readFile(path.join(app, 'node_modules/fixture-created-runtime/index.cjs'), 'utf8'), packageSource);
+  const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);
+  assert.equal(module.answer, 42);
+});
