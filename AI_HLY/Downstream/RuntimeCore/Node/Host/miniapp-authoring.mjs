@@ -823,7 +823,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
   host.resolveModuleNames = parsed.compilerHost.resolveModuleNames;
   host.resolveTypeReferenceDirectives = parsed.compilerHost.resolveTypeReferenceDirectives;
   const program = ts.createProgram({rootNames: [...sourceFiles.map(file => file.fileName),
-    ...parsed.program.getRootFileNames().filter(file => file.endsWith('.d.ts'))], options, host});
+    ...parsed.program.getRootFileNames().filter(file => parsed.program.getSourceFile(file)?.isDeclarationFile)], options, host});
   const diagnostics = ts.getPreEmitDiagnostics(program);
   if (diagnostics.some(item => item.category === ts.DiagnosticCategory.Error))
     return diagnostics.map(item => normalizedDiagnostic(ts, item, input.sourceRoot));
