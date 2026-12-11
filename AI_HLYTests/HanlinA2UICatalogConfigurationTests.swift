@@ -176,9 +176,22 @@ struct HanlinA2UICatalogConfigurationTests {
         let inline = try #require(v10["inlineCatalogs"] as? [[String: Any]])
         let custom = try #require(inline.first { $0["catalogId"] as? String == Fixture.catalogID })
         let components = try #require(custom["components"] as? [String: Any])
-        let functions = try #require(custom["functions"] as? [String: Any])
         #expect(components.keys.sorted() == [Fixture.componentName])
-        #expect(functions.keys.sorted() == ["@index"])
+        #expect(custom["functions"] == nil)
+
+        let native = try #require(configuration.nativeCatalogs(locale: Locale(identifier: "he"))
+            .first { $0.id == Fixture.catalogID })
+        #expect(native.functions.keys.sorted() == ["@index"])
+        let session = HanlinA2UISession(catalogs: configuration, onEvent: { _ in })
+        defer { session.close() }
+        try session.receive(Fixture.frames[0]).get()
+        let surface = try #require(session.surface(Fixture.surfaceID))
+        let index = try #require(surface.function(named: "@index", catalogID: Fixture.catalogID))
+        #expect(index.api.allowedCallers == .rendererOnly)
+        let context = DataContext(dataModel: DataModel(), path: "/items/2", functionHandler: surface,
+                                  protocolVersion: .v10, index: 2)
+        let localResult = try index.evaluate(arguments: ["offset": .integer(1)], context: context)
+        #expect(localResult == .integer(3))
         #expect(custom["theme"] == nil)
 
         let standard = try HanlinA2UICatalogConfiguration.standard.rendererCapabilitiesJSON()

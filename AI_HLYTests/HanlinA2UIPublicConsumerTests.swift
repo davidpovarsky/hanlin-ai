@@ -37,7 +37,7 @@ enum A2UICatalogConfigurationFixture {
             "id":{"type":"string","maxLength":128},
             "component":{"const":\(quotedName)},
             "label":{"type":"string"},
-            "value":{"anyOf":[
+            "value":{"$ref":"common_types.json#/$defs/DynamicString","anyOf":[
               {"type":"string"},
               {"type":"object","properties":{"@path":{"type":"string"}},
                "required":["@path"],"additionalProperties":false}
