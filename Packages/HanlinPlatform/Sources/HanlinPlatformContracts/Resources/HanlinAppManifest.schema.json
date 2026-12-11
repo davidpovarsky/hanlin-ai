@@ -158,10 +158,10 @@
           "$ref": "#/$defs/actionIdentifier"
         },
         "inputSchema": {
-          "$ref": "#/$defs/schema"
+          "$ref": "#/$defs/jsonSchemaDocument"
         },
         "outputSchema": {
-          "$ref": "#/$defs/schema"
+          "$ref": "#/$defs/jsonSchemaDocument"
         },
         "risk": {
           "$ref": "#/$defs/risk"
@@ -515,6 +515,89 @@
       ],
       "type": "object"
     },
+    "jsonSchemaDocument": {
+      "additionalProperties": true,
+      "properties": {
+        "contentHash": {
+          "type": "string"
+        },
+        "dialect": {
+          "type": "string"
+        },
+        "findings": {
+          "items": {
+            "additionalProperties": true,
+            "properties": {
+              "keyword": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "information",
+                  "warning",
+                  "error"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "severity",
+              "path",
+              "message"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "root": {
+          "additionalProperties": true,
+          "properties": {
+            "type": {
+              "const": "object"
+            },
+            "value": {
+              "items": {
+                "additionalProperties": true,
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/value"
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "type": "object"
+        },
+        "sourceProviderInstanceID": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "dialect",
+        "root",
+        "findings"
+      ],
+      "type": "object"
+    },
     "localizedValue": {
       "additionalProperties": true,
       "properties": {
@@ -563,7 +646,7 @@
           "$ref": "#/$defs/identifier"
         },
         "parameterSchema": {
-          "$ref": "#/$defs/schema"
+          "$ref": "#/$defs/jsonSchemaDocument"
         },
         "requiredCapabilities": {
           "items": {
@@ -679,14 +762,27 @@
           },
           "type": "array"
         },
-        "id": {
-          "$ref": "#/$defs/identifier"
+        "logicalID": {
+          "additionalProperties": true,
+          "properties": {
+            "localToolID": {
+              "$ref": "#/$defs/identifier"
+            },
+            "providerInstanceID": {
+              "$ref": "#/$defs/identifier"
+            }
+          },
+          "required": [
+            "providerInstanceID",
+            "localToolID"
+          ],
+          "type": "object"
         },
         "inputSchema": {
-          "$ref": "#/$defs/schema"
+          "$ref": "#/$defs/jsonSchemaDocument"
         },
         "outputSchema": {
-          "$ref": "#/$defs/schema"
+          "$ref": "#/$defs/jsonSchemaDocument"
         },
         "owner": {
           "$ref": "#/$defs/toolOwner"
@@ -834,7 +930,7 @@
         }
       },
       "required": [
-        "id",
+        "logicalID",
         "owner",
         "title",
         "summary",
