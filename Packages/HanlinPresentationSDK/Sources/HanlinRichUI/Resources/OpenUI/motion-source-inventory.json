@@ -1322,7 +1322,12 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV3Types": [
+        "MotionTabs"
+      ],
+      "openUIV3Status": "sourceOnly",
+      "openUIV3Notes": "Original BouncyTabBar selects a bounded local section index through the existing reactive owner; only the isolated unreleased hanlin.motion@3 candidate admits it. It does not replace app navigation or the original Tabs content engine. Asset generation, native taps/selection, RTL, VoiceOver and Reduce Motion acceptance are pending."
     },
     {
       "id": "ML-038",

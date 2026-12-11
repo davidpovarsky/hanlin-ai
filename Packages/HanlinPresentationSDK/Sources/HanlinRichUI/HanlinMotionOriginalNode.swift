@@ -15,7 +15,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -120,6 +120,24 @@ import HanlinLocalization
                     .toggleStyle(LiquidToggleStyle(color: .accentColor))
                     .disabled(!element.isEnabled)
                 } else { unavailable }
+            case "MotionTabs":
+                if let name = text("name", maxLength: 80), !name.isEmpty,
+                   let items = tabItems,
+                   p["defaultValue"] == nil || p["defaultValue"] == .null
+                       || integer(p["defaultValue"]?.number, 0...(items.count - 1)) != nil,
+                   p["currentValue"] == nil || p["currentValue"] == .null
+                       || integer(p["currentValue"]?.number, 0...(items.count - 1)) != nil {
+                    BouncyTabBar(selection: Binding(get: {
+                        // The original shared owner supplies the selected index;
+                        // zero is a real selection, not an absent default.
+                        integer(actions.value(fallback: p["currentValue"])?.number, 0...(items.count - 1))
+                            ?? integer(p["defaultValue"]?.number, 0...(items.count - 1)) ?? 0
+                    }, set: { value in
+                        guard element.isEnabled, items.indices.contains(value) else { return }
+                        actions.setValue(.number(Double(value)))
+                    }), items: items, color: .accentColor)
+                    .disabled(!element.isEnabled)
+                } else { unavailable }
             case "MotionCheck":
                 if let checked = p["checked"]?.bool {
                     HStack(spacing: 12) {
@@ -206,6 +224,17 @@ import HanlinLocalization
             default: unavailable
             }
         }
+    }
+
+    private var tabItems: [BouncyTabBar.Item]? {
+        guard let array = p["items"]?.array, (2...5).contains(array.count) else { return nil }
+        let items = array.compactMap { item -> BouncyTabBar.Item? in
+            guard let object = item.object,
+                  let symbol = object["symbol"]?.string, !symbol.isEmpty, symbol.count <= 80,
+                  let title = object["title"]?.string, !title.isEmpty, title.count <= 32 else { return nil }
+            return .init(symbol, title)
+        }
+        return items.count == array.count ? items : nil
     }
 
     private struct FanItem: Identifiable {

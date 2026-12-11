@@ -1,28 +1,28 @@
-name: Qualify original Motion v3 confirmation
+name: Qualify original Motion v3 section selection
 
 on:
   push:
     branches:
-      - hanlin/ml035-slide-confirm-v3-20261211-f0c3921f
+      - hanlin/ml037-bouncy-tabs-v3-20261211-f0c3921f
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: motion-confirm-v3-${{ github.ref }}
+  group: motion-tabs-v3-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   original-node:
-    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref == 'refs/heads/hanlin/ml035-slide-confirm-v3-20261211-f0c3921f'
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref == 'refs/heads/hanlin/ml037-bouncy-tabs-v3-20261211-f0c3921f'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
         shell: bash
     env:
-      EVIDENCE: ${{ github.workspace }}/build/motion-confirm-v3-evidence
+      EVIDENCE: ${{ github.workspace }}/build/motion-tabs-v3-evidence
     steps:
       - name: Checkout isolated candidate
         id: checkout
@@ -35,6 +35,7 @@ jobs:
             Packages/HanlinPresentationSDK/Sources/HanlinRichUI
             Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionToggleTests.swift
             Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionConfirmTests.swift
+            Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionTabsTests.swift
             RuntimeDependencies.lock.json
           sparse-checkout-cone-mode: false
 
@@ -44,13 +45,13 @@ jobs:
           python3 - <<'PY'
           import hashlib,json,os,pathlib,subprocess
           root=pathlib.Path.cwd()
-          evidence=root/"build/motion-confirm-v3-evidence"
+          evidence=root/"build/motion-tabs-v3-evidence"
           evidence.mkdir(parents=True,exist_ok=False)
           def git(*args):return subprocess.check_output(["git",*args],text=True).strip()
-          expected=json.loads(r'''{"Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionOriginalNode.swift":"88feb3d689c9168b2626856b0c40b729dfac48cd3756634cc0354e51a2a0b50c","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift":"2dc9e8812486678adea82cf30a46b1d8bac0933352f8b15e830d0675b312684f","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionSourceInventory.swift":"e3818f935ad03840c0cb46824ac3f619dd9259a3e61adb3d8f15a7e2313bf3ab","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/LiquidToggleStyle.swift":"c0d637932f051527e9e496757176d8f24a4f4a70a6d7c00b91ce712bd04f5d83","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-source-inventory.json":"961449ed41241c651623099e2f8d223fa7ceb94d4ef899669a4ae380c1b1f4f5","Scripts/OpenUI/motion-v3.jsx":"2cfd9348a45ec46e8df4705776e8b1a03c7b01da87b7368888829cb0ec34942f","Scripts/OpenUI/catalogs.jsx":"fb286d30ded361c0a9e9ad340a9d551e23730d8d1e3c9373ae796b228223d7cf","Scripts/OpenUI/native-runtime.mjs":"4669dbc3ffcbd4ebfd6821608d40022076c8c44a6b7f04d06b59686b519641ca","Scripts/OpenUI/bridge.jsx":"2dc39f108816db80149a22b60bab1f2709c4e666b81e70c7eb11d5231f08e86b","Scripts/OpenUI/build.mjs":"772793a7e293786f127e621aac133067fd6ec7505f83babea1308f026ef9b534","Scripts/OpenUI/motion-v3.test.mjs":"12d3d627283893e07aad9ec5634ababc5ebb942369d5f37888079581d1258c9f","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionToggleTests.swift":"585850348ec1d64e68138b18e73d81a1db9128f13167d3c09b03fdf37105daf3","Scripts/OpenUI/package.json":"037df17fa2f202377a49b52c06f1e48d92ffe8777e1960681ed617cbb9724d0d","Scripts/OpenUI/package-lock.json":"be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9","Scripts/OpenUI/motion-catalog.jsx":"6e925c9c3a9591399e7a79562f87b22ff46fcc9d137d3ff8c7c0206538a3c12b","Scripts/OpenUI/motion-v2.jsx":"291a0bef43e919ed106271c241397d6ce8f0fdb94615ca1c27538fa9a6ac33c4","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/MotionLibrary-LICENSE.txt":"4f92942961d88df5bd7c548376e2dcc07e34a8a838cc1293e1a3a8f75a1bf33a","RuntimeDependencies.lock.json":"960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/SlideToConfirm.swift":"d600be09c45f59f6bf58d8ffacf966f3f06fd007acefe5ee7f298df0b1653eb4","Scripts/OpenUI/motion-confirm.test.mjs":"61a7de121dd448b22b9f5d74789e1792f271534f5a1b365f5daca876bdac56e0","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionConfirmTests.swift":"7009c5fd571582d7988391ca5e99db55c252de6457d7938ddbc4fb77fbf492af"}''')
-          allowed=set(json.loads(r'''["Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionOriginalNode.swift","Scripts/OpenUI/motion-v3.jsx","Scripts/OpenUI/native-runtime.mjs","Scripts/OpenUI/motion-v3.test.mjs","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-source-inventory.json","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/SlideToConfirm.swift","Scripts/OpenUI/motion-confirm.test.mjs","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionConfirmTests.swift",".github/workflows/qualify-motion-toggle-v3.yml"]'''))
+          expected=json.loads(r'''{"Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionOriginalNode.swift":"dfe2f64d436b6be03f5dfc03e698865cde6eb62f02d4fb07be0958d50187241b","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift":"2dc9e8812486678adea82cf30a46b1d8bac0933352f8b15e830d0675b312684f","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionSourceInventory.swift":"e3818f935ad03840c0cb46824ac3f619dd9259a3e61adb3d8f15a7e2313bf3ab","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/LiquidToggleStyle.swift":"c0d637932f051527e9e496757176d8f24a4f4a70a6d7c00b91ce712bd04f5d83","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-source-inventory.json":"6bc9b05093af95e1e1d691c9fa9b84468a581e1f2ff614aa182ab5b9879d0ae6","Scripts/OpenUI/motion-v3.jsx":"39820138db8f0f4227c2456d41d2ec04a016b72567e991b34fb2855134d80f0f","Scripts/OpenUI/catalogs.jsx":"fb286d30ded361c0a9e9ad340a9d551e23730d8d1e3c9373ae796b228223d7cf","Scripts/OpenUI/native-runtime.mjs":"9ab3603c82ebc4fa64415134c6c8bc857579a92baad2b3c398be67bec41cbef1","Scripts/OpenUI/bridge.jsx":"2dc39f108816db80149a22b60bab1f2709c4e666b81e70c7eb11d5231f08e86b","Scripts/OpenUI/build.mjs":"772793a7e293786f127e621aac133067fd6ec7505f83babea1308f026ef9b534","Scripts/OpenUI/motion-v3.test.mjs":"24532f12fcefc841667b061de74d0741cdaa195543675ee53f3871675b3f00bc","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionToggleTests.swift":"585850348ec1d64e68138b18e73d81a1db9128f13167d3c09b03fdf37105daf3","Scripts/OpenUI/package.json":"037df17fa2f202377a49b52c06f1e48d92ffe8777e1960681ed617cbb9724d0d","Scripts/OpenUI/package-lock.json":"be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9","Scripts/OpenUI/motion-catalog.jsx":"6e925c9c3a9591399e7a79562f87b22ff46fcc9d137d3ff8c7c0206538a3c12b","Scripts/OpenUI/motion-v2.jsx":"291a0bef43e919ed106271c241397d6ce8f0fdb94615ca1c27538fa9a6ac33c4","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/MotionLibrary-LICENSE.txt":"4f92942961d88df5bd7c548376e2dcc07e34a8a838cc1293e1a3a8f75a1bf33a","RuntimeDependencies.lock.json":"960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/SlideToConfirm.swift":"d600be09c45f59f6bf58d8ffacf966f3f06fd007acefe5ee7f298df0b1653eb4","Scripts/OpenUI/motion-confirm.test.mjs":"61a7de121dd448b22b9f5d74789e1792f271534f5a1b365f5daca876bdac56e0","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionConfirmTests.swift":"7009c5fd571582d7988391ca5e99db55c252de6457d7938ddbc4fb77fbf492af","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/BouncyTabBar.swift":"e9e5895588aedc17f3020480ca45f85e1c5dff8d0263dc8f9680c42fd2503f7f","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionTabsTests.swift":"402c0533d7b71baf1b4a5f6e3dad4b799dd5e68a746bc352630c24c52435c2bb","Scripts/OpenUI/motion-tabs.test.mjs":"ba4e5ff303efe11576f0de2047147c885c721061277a331cc4cfd31d0d7da9c2"}''')
+          allowed=set(json.loads(r'''["Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionOriginalNode.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/BouncyTabBar.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-source-inventory.json","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionTabsTests.swift","Scripts/OpenUI/motion-tabs.test.mjs","Scripts/OpenUI/motion-v3.jsx","Scripts/OpenUI/motion-v3.test.mjs","Scripts/OpenUI/native-runtime.mjs",".github/workflows/qualify-motion-toggle-v3.yml"]'''))
           assert git("rev-parse","HEAD")==os.environ["GITHUB_SHA"]
-          assert git("rev-parse","HEAD^")=="c77d7fa52fed943dcfbb5b9f2ee08033dafefeff"
+          assert git("rev-parse","HEAD^")=="093c4d092d48f499ab9c741e648994e60fcd3062"
           changed=set(git("diff","--name-only","HEAD^","HEAD").splitlines())
           assert changed==allowed,{"unexpected":sorted(changed-allowed),"missing":sorted(allowed-changed)}
           for name,wanted in expected.items():
@@ -111,14 +112,14 @@ jobs:
           trap 'printf "%s\n" "$((SECONDS - step_started_seconds))" > "$EVIDENCE/original-generator-duration-seconds.txt"' EXIT
           node build.mjs 2>&1 | tee "$EVIDENCE/original-generator.log"
 
-      - name: Qualify original Motion versions and confirmation action cases
+      - name: Qualify original Motion versions and tab binding cases
         id: motion-tests
         timeout-minutes: 3
         working-directory: Scripts/OpenUI
         run: |
           step_started_seconds=$SECONDS
           trap 'printf "%s\n" "$((SECONDS - step_started_seconds))" > "$EVIDENCE/motion-runtime-tests-duration-seconds.txt"' EXIT
-          node --test motion-catalog.test.mjs motion-v2.test.mjs motion-v3.test.mjs motion-confirm.test.mjs 2>&1 | tee "$EVIDENCE/motion-runtime-tests.log"
+          node --test motion-catalog.test.mjs motion-v2.test.mjs motion-v3.test.mjs motion-confirm.test.mjs motion-tabs.test.mjs 2>&1 | tee "$EVIDENCE/motion-runtime-tests.log"
 
       - name: Retain actual outputs and strict unchanged-version comparison
         if: always() && steps.checkout.outcome == 'success'
@@ -132,7 +133,7 @@ jobs:
           python3 - <<'PY'
           import hashlib,json,os,pathlib,shutil,subprocess,traceback
           root=pathlib.Path.cwd()
-          evidence=root/"build/motion-confirm-v3-evidence"
+          evidence=root/"build/motion-tabs-v3-evidence"
           evidence.mkdir(parents=True,exist_ok=True)
           outcomes={name:os.environ.get(name) for name in ("INSTALL_OUTCOME","BASE_TESTS_OUTCOME","GENERATOR_OUTCOME","MOTION_TESTS_OUTCOME")}
           result={"schemaVersion":1,"status":"NOT_QUALIFIED","sourceSHA":os.environ["GITHUB_SHA"],"runID":os.environ["GITHUB_RUN_ID"],"runAttempt":os.environ["GITHUB_RUN_ATTEMPT"],"outcomes":outcomes,"nativeTests":"NOT_RUN","nativeVisualAcceptance":"NOT_RUN","metadataTupleAcceptance":"PENDING_OWNER_REVIEW"}
@@ -149,7 +150,7 @@ jobs:
               generated=root/"Scripts/OpenUI/.catalogs.generated.mjs"
               if generated.is_file():shutil.copy2(generated,evidence/"generated/catalogs.generated.mjs")
               (evidence/"generated-source.patch").write_bytes(subprocess.check_output(["git","diff","--binary","--full-index","--","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI"]))
-              (evidence/"source-status.nul").write_bytes(subprocess.check_output(["git","status","--porcelain=v1","-z","--untracked-files=all","--","Scripts/OpenUI","Packages/HanlinPresentationSDK/Sources/HanlinRichUI","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionToggleTests.swift","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionConfirmTests.swift"]))
+              (evidence/"source-status.nul").write_bytes(subprocess.check_output(["git","status","--porcelain=v1","-z","--untracked-files=all","--","Scripts/OpenUI","Packages/HanlinPresentationSDK/Sources/HanlinRichUI","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionToggleTests.swift","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionConfirmTests.swift","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionTabsTests.swift"]))
               assert all(value=="success" for value in outcomes.values()),outcomes
               for name in ("original-prompt.txt","torah-prompt.txt","motion-prompt.txt","motion-v2-prompt.txt"):
                   assert before[name]==after[name],name+" changed"
@@ -158,14 +159,14 @@ jobs:
                   assert current[key]==inputs["catalogBefore"][key],key+" changed"
               v2=set(current["motionV2"]["components"]);v3=set(current["motionV3"]["components"])
               assert current["motionV3"]["id"]=="hanlin.motion" and current["motionV3"]["version"]==3
-              assert v3-v2=={"MotionToggle","MotionConfirm"} and not v2-v3
+              assert v3-v2=={"MotionToggle","MotionConfirm","MotionTabs"} and not v2-v3
               assert after["motion-v3-prompt.txt"]["bytes"]>0
               assert current["invocationMetadata"]["bridgeSHA256"]==after["bridge.js"]["sha256"]
               allowed={"bridge.js","bridge.js.LEGAL.txt","bridge.css","index.html","catalog-manifest.json","motion-v3-prompt.txt","THIRD_PARTY_NOTICES.md"}
               assert set(result["generatedAssets"]["changed"])<=allowed,result["generatedAssets"]["changed"]
               result["status"]="PASS_ORIGINAL_NODE_TESTS_AND_GENERATION_NATIVE_PENDING"
               result["legacyPromptsAndCatalogsUnchanged"]=True
-              result["declaredAdditionalFunctionalInvocations"]=4
+              result["declaredAdditionalFunctionalInvocations"]=5
               code=0
           except Exception as error:
               result["error"]=repr(error)
@@ -193,7 +194,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: motion-confirm-v3-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/motion-confirm-v3-evidence
+          name: motion-tabs-v3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/motion-tabs-v3-evidence
           if-no-files-found: error
           retention-days: 14
