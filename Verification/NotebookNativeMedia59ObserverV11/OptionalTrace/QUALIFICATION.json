@@ -1,0 +1,214 @@
+{
+  "at": "2026-12-11T16:00:01.453853+00:00",
+  "status": "SOURCE_AND_FOCUSED_LINUX_IPC_QUALIFIED_NATIVE_PENDING",
+  "baseSHA": "727aaa2b29ffdb364d493a2a381e7705e23bf2b7",
+  "helperSHA256": "38c5210a008a3aedced8db51bf0c41a80180c948defe3be39e2297eca05ef41b",
+  "warmSHA256": "09ef9608be3bac6a4be731896d089d424d6d6eee2802a6fd7c5d6a43edb3c475",
+  "productionDiffSHA256": "236b2251f54e9cf873a909080292a5a1a77819729d69535459487bcb8c51a662",
+  "testSHA256": "e18e4edf9d0fad28160700b22e16beca531bde54e085ab8ca67474c53a49367d",
+  "actualDistinctTestMethods": 2,
+  "actualTotalMethodInvocations": 3,
+  "newMethodInvocations": 2,
+  "originalIdentityNegativeMethodInvocations": 1,
+  "originalIdentityNegativeScenarios": 4,
+  "firstRawLogSHA256": "a501b1f105209ec26f04cca4bcdc0115e33ab4d73d2de8ae280fb0c20ce9b5cf",
+  "finalRawLogSHA256": "013f200034340c3513185186e59953816090e770ac066c8cf28cc242e72f1afe",
+  "firstSourcePreservedSHA256": "b6f0634569ae30510da654cac02d1a4f15d760774da04c923df09377d0ba710f",
+  "controlCorrectionOnly": "Forced error attempt observed in controlled child; ready authenticated frame may legally beat optional stderr. Full32-record original memory tail comparison retained. Original identity negative method not repeated.",
+  "controlledResults": {
+    "baselineWireCostDeadlineSeconds": 3.0040250869933516,
+    "candidateFullGraphSeconds": 0.33705621596891433,
+    "baselineReadyFrameDeadlineSeconds": 3.3030991159612313,
+    "candidateReadyFrameSeconds": 0.18867161206435412,
+    "baselineWholeRequestDiagnosticReads": 1128,
+    "candidateWholeRequestDiagnosticReads": 64,
+    "globalRows": 2011,
+    "everyOriginalAPIAndOwnedDetailVerified": true,
+    "allOwnedControlledChildrenReaped": true,
+    "independentSameExecutableChildSurvivedOwnedCleanup": true
+  },
+  "environment": "GCP Linux Python3 real subprocess/socket/pipe; original FakePublicProc seam, controlled optional-write/read latency. Not actual Darwin API, native59 or exclusive Mac05 cause proof.",
+  "guardPreservation": {
+    "requestSeconds": 3,
+    "sampleFreshnessSeconds": 8,
+    "maximumAttemptsPerTick": 4,
+    "timeoutRetryOnce": true,
+    "OwnedScopeByteIdentical": true,
+    "fullCollectorByteIdentical": true,
+    "originalTestFilesByteIdentical": 14
+  },
+  "definitions": {
+    "owned_rss_observer.py": {
+      "originalDefinitionCount": 68,
+      "unchanged": [
+        "emit_child_stage",
+        "ProcessDisappeared.__init__",
+        "utc",
+        "atomic_json",
+        "sanitized_api_trace",
+        "api_trace_from_stderr",
+        "api_trace_from_error",
+        "sanitized_child_stages",
+        "child_stages_from_stderr",
+        "child_stages_from_error",
+        "api_trace_transport_from_error",
+        "parent_request_diagnostics_from_error",
+        "command",
+        "parse_processes",
+        "PublicLibproc.__init__",
+        "PublicLibproc.pids",
+        "PublicLibproc.info",
+        "PublicLibproc.row",
+        "PublicLibproc.short",
+        "PublicLibproc.bsd",
+        "PublicLibproc.with_birth",
+        "PublicLibproc.detail",
+        "PublicLibproc.terminal_census_metadata",
+        "PublicLibproc.arguments",
+        "parse_public_terminal_kinfo",
+        "PublicTerminalLibproc.__init__",
+        "PublicTerminalLibproc.terminal_census_metadata",
+        "parse_retained_terminal_kinfo",
+        "PublicRetainedTerminalLibproc.terminal_graph_metadata",
+        "TracedPublicLibproc.call",
+        "TracedPublicLibproc.__init__",
+        "TracedPublicLibproc.pids",
+        "TracedPublicLibproc.info",
+        "TracedPublicLibproc.detail",
+        "TracedPublicLibproc.arguments",
+        "TracedPublicLibproc.terminal_census_metadata",
+        "TracedPublicLibproc.terminal_graph_metadata",
+        "parse_public_argv",
+        "sanitized_public_metadata_failure",
+        "public_metadata_failure_from_error",
+        "same_process_metadata",
+        "checked_public_detail",
+        "parse_old_zombie_metadata",
+        "verify_old_zombie_census_pid",
+        "verify_exited_census_pid",
+        "verify_retained_terminal_census_pid",
+        "collect_public_snapshot",
+        "births_for",
+        "public_snapshot_child",
+        "new_device_birth_floor",
+        "exact_launchers",
+        "descendants",
+        "read_phases",
+        "precise_process_lifetime",
+        "OwnedScope.__init__",
+        "OwnedScope.select",
+        "ObserverDispatch.__init__",
+        "ObserverDispatch.read",
+        "require_sample_deadline",
+        "snapshot_for_tick",
+        "machine_sample",
+        "evaluate",
+        "main"
+      ],
+      "changed": [
+        "reset_api_trace",
+        "api_trace_transport_status",
+        "emit_api_trace",
+        "sanitized_parent_request_diagnostics",
+        "public_snapshot_request"
+      ],
+      "added": []
+    },
+    "warm_snapshot_worker.py": {
+      "originalDefinitionCount": 13,
+      "unchanged": [
+        "remaining",
+        "receive_exact",
+        "receive_frame",
+        "send_frame",
+        "WarmSnapshotWorker.launch_argv",
+        "WarmSnapshotWorker.start",
+        "WarmSnapshotWorker.close",
+        "serve"
+      ],
+      "changed": [
+        "WarmSnapshotWorker.__init__",
+        "WarmSnapshotWorker.capture_stderr",
+        "WarmSnapshotWorker.receive",
+        "WarmSnapshotWorker.request",
+        "original_result"
+      ],
+      "added": []
+    }
+  },
+  "originalTests": [
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_api_trace.py",
+      "sha256": "2ac1a9e7b9fe7a2a9a55708b16c92f52d06648de01755fc4fde3d6c93b35bcba",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_census_time_anchor.py",
+      "sha256": "32c6ea906b6a23882a436e70d463cc29297916784b9a59804ccb7f55cea1f30c",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_child_startup.py",
+      "sha256": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_nonblocking_trace.py",
+      "sha256": "600a84bf8d142a94b4b3cc7b8c8264f8599ed2b3a262f87357f1099af2e1de94",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_owned_rss_observer.py",
+      "sha256": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_census_exit.py",
+      "sha256": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_old_zombie.py",
+      "sha256": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_terminal_libproc.py",
+      "sha256": "dc76faa5ca11189f54c2baf85d01ed1334e5da9c76b0a3716277d79ae552b8a8",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_request_deadline_drain.py",
+      "sha256": "1e61b925ac0caae2dd4bb53346f6ddc09cec4983c659da7f2fd23b0878df86c8",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_retained_terminal_graph.py",
+      "sha256": "adba52d6e674eff2578c3646c6d0f4ca4026e572187c654e4800ecb67c99af5d",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_retry_trace.py",
+      "sha256": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_timeout.py",
+      "sha256": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_terminal_reap_retry.py",
+      "sha256": "6c7f2521e41322bbe96a905d84f9d09e9435dcacc9dffcc9f434eb6a20fad1a1",
+      "byteIdentical": true
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_warm_snapshot_worker.py",
+      "sha256": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259",
+      "byteIdentical": true
+    }
+  ],
+  "nativeCasesExecuted": 0,
+  "native06Dispatched": false,
+  "currentMacAllocation": 0
+}

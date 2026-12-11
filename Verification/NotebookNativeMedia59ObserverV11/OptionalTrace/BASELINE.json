@@ -1,0 +1,16 @@
+{
+  "baseSHA": "727aaa2b29ffdb364d493a2a381e7705e23bf2b7",
+  "packetSHA256": "52bcd4b3ae225abd98ed2231fc40615ab5e31d6d89d392fcd217847180721dd7",
+  "packetBytes": 22783,
+  "files": [
+    {
+      "path": "owned_rss_observer.py",
+      "sha256": "b449aef7b6d42c6982552a1a549de3216350af9d8a903ddc3ce2e3df35e783af"
+    },
+    {
+      "path": "warm_snapshot_worker.py",
+      "sha256": "26fe2e6a0547f3f892a6ea10e11b002b6c797dc93501eba075ad31bde9ed01a2"
+    }
+  ],
+  "purpose": "Immutable original control inputs only, never deployed as production/helper fallback"
+}

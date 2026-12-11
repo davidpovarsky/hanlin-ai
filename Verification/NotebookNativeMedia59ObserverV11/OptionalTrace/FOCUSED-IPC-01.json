@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-11T15:56:34.233611+00:00",
+  "finishedAt": "2026-12-11T15:56:43.917813+00:00",
+  "seconds": 9.684237228007987,
+  "exitCode": 0,
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "sentinelx",
+    "--",
+    "env",
+    "BASELINE_OBSERVER_DIR=/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/optional-trace-01/baseline",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost",
+    "test_warm_snapshot_worker.WarmSnapshotTests.test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts"
+  ],
+  "helperSHA256": "38c5210a008a3aedced8db51bf0c41a80180c948defe3be39e2297eca05ef41b",
+  "warmSHA256": "09ef9608be3bac6a4be731896d089d424d6d6eee2802a6fd7c5d6a43edb3c475",
+  "testSHA256": "b6f0634569ae30510da654cac02d1a4f15d760774da04c923df09377d0ba710f",
+  "logSHA256": "a501b1f105209ec26f04cca4bcdc0115e33ab4d73d2de8ae280fb0c20ce9b5cf",
+  "environment": "GCP Linux Python3 real owned subprocess IPC with original public-API fixture; no Darwin or native test claim",
+  "newDistinctMethods": 1,
+  "existingAffectedMethod": 1,
+  "existingUnchangedIdentityNegativeScenarios": [
+    "stale-sequence",
+    "foreign-pid",
+    "foreign-token",
+    "partial-eof"
+  ],
+  "originalNativeTestsRun": 0
+}

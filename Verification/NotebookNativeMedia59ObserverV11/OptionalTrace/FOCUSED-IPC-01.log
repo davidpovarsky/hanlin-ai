@@ -1,0 +1,8 @@
+{"actualNativeCases": 0, "allGlobalRowsAndOwnedDetailsUnchanged": true, "allOwnedChildrenReaped": true, "baselineFloodDeadlineSeconds": 3.003932432970032, "baselineReadyFrameRejectedSeconds": 3.234628143021837, "candidateCompleteSnapshotSeconds": 0.19801300403196365, "candidateReadyFrameAcceptedSeconds": 0.16730744997039437, "controlledDiagnosticLatencyOnly": true, "foreignSameExecutableSurvivedOwnedCleanup": true, "originalFullMemoryErrorTailPreserved": true, "ownedChildrenLaunched": 7, "wholeRequestReads": {"baseline": 1241, "candidate": 64}, "wireTransport": {"attempted": 4152, "dropped": 4151, "lastCapturedRecordProvesLastAPICall": false, "maximumRecordBytes": 512, "mode": "best-effort-nonblocking-pipe", "originalErrorRecordsForced": true, "rateLimited": 4151, "samplingAppliesOnlyToWire": true, "stderrMayHaveGaps": true, "wireMinimumIntervalSeconds": 0.05}}
+test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost (test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost) ... ok
+test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts (test_warm_snapshot_worker.WarmSnapshotTests.test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 9.385s
+
+OK

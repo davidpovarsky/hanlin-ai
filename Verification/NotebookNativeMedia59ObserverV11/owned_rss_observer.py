@@ -119,7 +119,9 @@ API_TRACE_IDENTITIES = {
     "retained_terminal_graph": ("pid",),
 }
 _API_TRACE_TAIL = deque(maxlen=API_TRACE_LIMIT)
-_API_TRACE_TRANSPORT = dict(initialized=False, fd=None, attempted=0, dropped=0)
+_API_TRACE_TRANSPORT = dict(initialized=False, fd=None, attempted=0, dropped=0,
+                            wireMinimumIntervalSeconds=0, lastWireMonotonic=None,
+                            rateLimited=0)
 
 
 def sanitized_api_trace(records):
@@ -151,9 +153,14 @@ def sanitized_api_trace(records):
     return list(tail)
 
 
-def reset_api_trace():
+def reset_api_trace(*, wire_interval_seconds=0):
+    if type(wire_interval_seconds) not in (int, float) or wire_interval_seconds not in (0, 0.05):
+        raise ObservationError("invalid optional API trace wire interval")
     _API_TRACE_TAIL.clear()
-    _API_TRACE_TRANSPORT.update(initialized=False, fd=None, attempted=0, dropped=0)
+    _API_TRACE_TRANSPORT.update(
+        initialized=False, fd=None, attempted=0, dropped=0,
+        wireMinimumIntervalSeconds=wire_interval_seconds,
+        lastWireMonotonic=None, rateLimited=0)
 
 
 def api_trace_transport_status(counts=None):
@@ -167,6 +174,14 @@ def api_trace_transport_status(counts=None):
         if (type(attempted) is int and type(dropped) is int
                 and 0 <= dropped <= attempted):
             result.update(attempted=attempted, dropped=dropped)
+            limited = counts.get("rateLimited")
+            interval = counts.get("wireMinimumIntervalSeconds")
+            if (type(limited) is int and 0 <= limited <= dropped
+                    and type(interval) in (int, float) and interval in (0, 0.05)):
+                result.update(rateLimited=limited,
+                              wireMinimumIntervalSeconds=interval,
+                              samplingAppliesOnlyToWire=True,
+                              originalErrorRecordsForced=True)
     return result
 
 
@@ -178,6 +193,16 @@ def emit_api_trace(api, stage, **identity):
     _API_TRACE_TAIL.append(checked[0])
     transport = _API_TRACE_TRANSPORT
     transport["attempted"] += 1
+    # Keep every original memory-tail record. Only optional pipe transport is
+    # sampled in the warm worker; original error records are always attempted.
+    interval = transport["wireMinimumIntervalSeconds"]
+    previous = transport["lastWireMonotonic"]
+    if (interval and stage != "error" and previous is not None
+            and item["monotonic"] - previous < interval):
+        transport["dropped"] += 1
+        transport["rateLimited"] += 1
+        return
+    transport["lastWireMonotonic"] = item["monotonic"]
     try:
         if not transport["initialized"]:
             transport["initialized"] = True
@@ -327,6 +352,26 @@ def sanitized_parent_request_diagnostics(value):
         if type(value["workerPID"]) is not int or value["workerPID"] <= 1:
             return {}
         result["workerPID"] = value["workerPID"]
+    if "receiveFacts" in value:
+        facts = value["receiveFacts"]
+        if not isinstance(facts, dict):
+            return {}
+        clean = {}
+        for key in ("responseBytesReceived", "socketReadCalls", "selectorCalls",
+                    "selectorWaitSeconds", "jsonDecodeSeconds"):
+            number = facts.get(key)
+            if type(number) not in (int, float) or not 0 <= number < float("inf"):
+                return {}
+            clean[key] = number
+        expected = facts.get("responseExpectedBytes")
+        if expected is not None and (type(expected) is not int or not 0 < expected <= 16 * 1024 * 1024):
+            return {}
+        clean["responseExpectedBytes"] = expected
+        for key in ("responseFullyReceived", "diagnosticReadBudgetExhausted"):
+            if type(facts.get(key)) is not bool:
+                return {}
+            clean[key] = facts[key]
+        result["receiveFacts"] = clean
     stages = value.get("stages")
     if not isinstance(stages, list) or not 1 <= len(stages) <= 6:
         return {}
@@ -1043,6 +1088,9 @@ def public_snapshot_request(request):
     value = result["value"]
     if "snapshotTransport" in result:
         value["snapshotTransport"] = result["snapshotTransport"]
+        if "apiTraceTransport" in result:
+            value["snapshotTransport"]["diagnosticTransport"] = api_trace_transport_status(
+                result["apiTraceTransport"])
     for key in ("rows", "births", "arguments"):
         if key in value:
             value[key] = {int(pid): row for pid, row in value[key].items()}

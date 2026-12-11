@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-11T15:58:49.680885+00:00",
+  "finishedAt": "2026-12-11T15:58:59.275254+00:00",
+  "seconds": 9.594407703028992,
+  "exitCode": 0,
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "sentinelx",
+    "--",
+    "env",
+    "BASELINE_OBSERVER_DIR=/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/optional-trace-01/baseline",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost"
+  ],
+  "helperSHA256": "38c5210a008a3aedced8db51bf0c41a80180c948defe3be39e2297eca05ef41b",
+  "warmSHA256": "09ef9608be3bac6a4be731896d089d424d6d6eee2802a6fd7c5d6a43edb3c475",
+  "testSHA256": "e18e4edf9d0fad28160700b22e16beca531bde54e085ab8ca67474c53a49367d",
+  "logSHA256": "013f200034340c3513185186e59953816090e770ac066c8cf28cc242e72f1afe",
+  "reason": "Fix only control observation: forced error wire attempt is measured in child; parent is intentionally allowed to accept complete authenticated frame before optional stderr read. Exact full32-record error tail assertion remains. First passed raw/test source preserved.",
+  "actualMethodsThisInvocation": 1,
+  "originalIdentityNegativesNotRepeated": true,
+  "nativeCases": 0,
+  "environment": "GCP Linux real owned subprocess IPC, synthetic unchanged public API seam"
+}

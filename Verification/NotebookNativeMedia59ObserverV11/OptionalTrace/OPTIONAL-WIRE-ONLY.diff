@@ -1,0 +1,236 @@
+diff --git a/Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py b/Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py
+index ff1d2b4b..d09bb040 100644
+--- a/Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py
++++ b/Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py
+@@ -119,7 +119,9 @@ API_TRACE_IDENTITIES = {
+     "retained_terminal_graph": ("pid",),
+ }
+ _API_TRACE_TAIL = deque(maxlen=API_TRACE_LIMIT)
+-_API_TRACE_TRANSPORT = dict(initialized=False, fd=None, attempted=0, dropped=0)
++_API_TRACE_TRANSPORT = dict(initialized=False, fd=None, attempted=0, dropped=0,
++                            wireMinimumIntervalSeconds=0, lastWireMonotonic=None,
++                            rateLimited=0)
+ 
+ 
+ def sanitized_api_trace(records):
+@@ -151,9 +153,14 @@ def sanitized_api_trace(records):
+     return list(tail)
+ 
+ 
+-def reset_api_trace():
++def reset_api_trace(*, wire_interval_seconds=0):
++    if type(wire_interval_seconds) not in (int, float) or wire_interval_seconds not in (0, 0.05):
++        raise ObservationError("invalid optional API trace wire interval")
+     _API_TRACE_TAIL.clear()
+-    _API_TRACE_TRANSPORT.update(initialized=False, fd=None, attempted=0, dropped=0)
++    _API_TRACE_TRANSPORT.update(
++        initialized=False, fd=None, attempted=0, dropped=0,
++        wireMinimumIntervalSeconds=wire_interval_seconds,
++        lastWireMonotonic=None, rateLimited=0)
+ 
+ 
+ def api_trace_transport_status(counts=None):
+@@ -167,6 +174,14 @@ def api_trace_transport_status(counts=None):
+         if (type(attempted) is int and type(dropped) is int
+                 and 0 <= dropped <= attempted):
+             result.update(attempted=attempted, dropped=dropped)
++            limited = counts.get("rateLimited")
++            interval = counts.get("wireMinimumIntervalSeconds")
++            if (type(limited) is int and 0 <= limited <= dropped
++                    and type(interval) in (int, float) and interval in (0, 0.05)):
++                result.update(rateLimited=limited,
++                              wireMinimumIntervalSeconds=interval,
++                              samplingAppliesOnlyToWire=True,
++                              originalErrorRecordsForced=True)
+     return result
+ 
+ 
+@@ -178,6 +193,16 @@ def emit_api_trace(api, stage, **identity):
+     _API_TRACE_TAIL.append(checked[0])
+     transport = _API_TRACE_TRANSPORT
+     transport["attempted"] += 1
++    # Keep every original memory-tail record. Only optional pipe transport is
++    # sampled in the warm worker; original error records are always attempted.
++    interval = transport["wireMinimumIntervalSeconds"]
++    previous = transport["lastWireMonotonic"]
++    if (interval and stage != "error" and previous is not None
++            and item["monotonic"] - previous < interval):
++        transport["dropped"] += 1
++        transport["rateLimited"] += 1
++        return
++    transport["lastWireMonotonic"] = item["monotonic"]
+     try:
+         if not transport["initialized"]:
+             transport["initialized"] = True
+@@ -327,6 +352,26 @@ def sanitized_parent_request_diagnostics(value):
+         if type(value["workerPID"]) is not int or value["workerPID"] <= 1:
+             return {}
+         result["workerPID"] = value["workerPID"]
++    if "receiveFacts" in value:
++        facts = value["receiveFacts"]
++        if not isinstance(facts, dict):
++            return {}
++        clean = {}
++        for key in ("responseBytesReceived", "socketReadCalls", "selectorCalls",
++                    "selectorWaitSeconds", "jsonDecodeSeconds"):
++            number = facts.get(key)
++            if type(number) not in (int, float) or not 0 <= number < float("inf"):
++                return {}
++            clean[key] = number
++        expected = facts.get("responseExpectedBytes")
++        if expected is not None and (type(expected) is not int or not 0 < expected <= 16 * 1024 * 1024):
++            return {}
++        clean["responseExpectedBytes"] = expected
++        for key in ("responseFullyReceived", "diagnosticReadBudgetExhausted"):
++            if type(facts.get(key)) is not bool:
++                return {}
++            clean[key] = facts[key]
++        result["receiveFacts"] = clean
+     stages = value.get("stages")
+     if not isinstance(stages, list) or not 1 <= len(stages) <= 6:
+         return {}
+@@ -1043,6 +1088,9 @@ def public_snapshot_request(request):
+     value = result["value"]
+     if "snapshotTransport" in result:
+         value["snapshotTransport"] = result["snapshotTransport"]
++        if "apiTraceTransport" in result:
++            value["snapshotTransport"]["diagnosticTransport"] = api_trace_transport_status(
++                result["apiTraceTransport"])
+     for key in ("rows", "births", "arguments"):
+         if key in value:
+             value[key] = {int(pid): row for pid, row in value[key].items()}
+diff --git a/Verification/NotebookNativeMedia59ObserverV11/warm_snapshot_worker.py b/Verification/NotebookNativeMedia59ObserverV11/warm_snapshot_worker.py
+index dd903bcd..4a76a623 100644
+--- a/Verification/NotebookNativeMedia59ObserverV11/warm_snapshot_worker.py
++++ b/Verification/NotebookNativeMedia59ObserverV11/warm_snapshot_worker.py
+@@ -79,6 +79,7 @@ class WarmSnapshotWorker:
+         self.diagnostic_read_calls = 0
+         self.diagnostic_deadline_exits = 0
+         self.diagnostic_capture_may_be_incomplete = False
++        self.receive_facts = {}
+ 
+     def launch_argv(self, descriptor):
+         return [sys.executable, str(Path(__file__).resolve()), "--serve",
+@@ -115,7 +116,7 @@ class WarmSnapshotWorker:
+         try:
+             # Diagnostics retain their original work bound and share the request's
+             # absolute deadline. Missing diagnostics never become a resource sample.
+-            for _ in range(64):
++            for _ in range(max(0, 64 - self.diagnostic_read_calls)):
+                 if time.monotonic() >= deadline:
+                     self.diagnostic_deadline_exits += 1
+                     self.diagnostic_capture_may_be_incomplete = True
+@@ -133,6 +134,7 @@ class WarmSnapshotWorker:
+                 del self.tail[:-262144]
+             else:
+                 self.diagnostic_capture_may_be_incomplete = True
++                self.receive_facts["diagnosticReadBudgetExhausted"] = True
+         finally:
+             self.diagnostic_drain_seconds += time.monotonic() - started
+ 
+@@ -142,15 +144,22 @@ class WarmSnapshotWorker:
+         self.connection.setblocking(False)
+         with selectors.DefaultSelector() as selector:
+             selector.register(self.connection, selectors.EVENT_READ, "socket")
+-            selector.register(self.process.stderr, selectors.EVENT_READ, "stderr")
++            if self.diagnostic_read_calls < 64:
++                selector.register(self.process.stderr, selectors.EVENT_READ, "stderr")
+             while True:
++                waiting = time.monotonic()
+                 events = selector.select(remaining(deadline))
++                self.receive_facts["selectorCalls"] += 1
++                self.receive_facts["selectorWaitSeconds"] += time.monotonic() - waiting
+                 if not events:
+                     raise TimeoutError("original three-second snapshot request expired")
+-                for key, _ in events:
++                # A complete resource frame has priority over optional diagnostics.
++                for key, _ in sorted(events, key=lambda event: event[0].data != "socket"):
+                     remaining(deadline)
+                     if key.data == "stderr":
+                         self.capture_stderr(deadline)
++                        if self.diagnostic_read_calls >= 64:
++                            selector.unregister(self.process.stderr)
+                         remaining(deadline)
+                         continue
+                     try:
+@@ -159,16 +168,26 @@ class WarmSnapshotWorker:
+                         continue
+                     if not chunk:
+                         raise WorkerError("owned snapshot worker closed an incomplete response")
++                    self.receive_facts["socketReadCalls"] += 1
+                     data.extend(chunk)
++                    self.receive_facts["responseBytesReceived"] = len(data)
+                     if expected is None and len(data) >= 4:
+                         expected = struct.unpack("!I", data[:4])[0]
+                         if not 0 < expected <= RESPONSE_LIMIT:
+                             raise WorkerError("snapshot response exceeds its bound")
++                        self.receive_facts["responseExpectedBytes"] = expected
+                     if expected is not None and len(data) >= expected + 4:
+                         if len(data) != expected + 4:
+                             raise WorkerError("unsolicited trailing snapshot response")
+-                        result = json.loads(data[4:])
+-                        self.capture_stderr(deadline)
++                        self.receive_facts["responseFullyReceived"] = True
++                        remaining(deadline)
++                        decoding = time.monotonic()
++                        try:
++                            result = json.loads(data[4:])
++                        finally:
++                            self.receive_facts["jsonDecodeSeconds"] += time.monotonic() - decoding
++                        # Full frame/deadline/identity validation must not wait for
++                        # optional debug bytes; the exact error tail is in the frame.
+                         remaining(deadline)
+                         return result
+ 
+@@ -186,6 +205,10 @@ class WarmSnapshotWorker:
+         self.diagnostic_read_calls = 0
+         self.diagnostic_deadline_exits = 0
+         self.diagnostic_capture_may_be_incomplete = False
++        self.receive_facts = dict(
++            responseBytesReceived=0, responseExpectedBytes=None, socketReadCalls=0,
++            selectorCalls=0, selectorWaitSeconds=0, jsonDecodeSeconds=0,
++            responseFullyReceived=False, diagnosticReadBudgetExhausted=False)
+ 
+         def stage(name):
+             nonlocal stage_name, stage_started
+@@ -229,7 +252,11 @@ class WarmSnapshotWorker:
+             result["snapshotTransport"] = dict(
+                 mode="warm-serial", workerPID=child_pid, requestSequence=sequence,
+                 requestSeconds=time.monotonic() - started,
+-                deadlineSeconds=REQUEST_SECONDS, reusedSnapshot=False)
++                deadlineSeconds=REQUEST_SECONDS, reusedSnapshot=False,
++                receiveFacts=dict(self.receive_facts),
++                diagnosticDrainSeconds=self.diagnostic_drain_seconds,
++                diagnosticReadCalls=self.diagnostic_read_calls,
++                diagnosticCaptureMayBeIncomplete=self.diagnostic_capture_may_be_incomplete)
+             return result
+         except BaseException as error:
+             failed = time.monotonic()
+@@ -263,7 +290,7 @@ class WarmSnapshotWorker:
+                 diagnosticCaptureMayBeIncomplete=self.diagnostic_capture_may_be_incomplete,
+                 custody="CLOSED" if custody_closed else "UNCLOSED",
+                 outcome="DEADLINE" if timed_out else "ERROR",
+-                stages=stages)
++                stages=stages, receiveFacts=dict(self.receive_facts))
+             if child_pid is not None:
+                 diagnostics["workerPID"] = child_pid
+             failure.parent_request_diagnostics = diagnostics
+@@ -292,14 +319,16 @@ class WarmSnapshotWorker:
+ 
+ def original_result(request):
+     import owned_rss_observer as observer
+-    observer.reset_api_trace()
++    observer.reset_api_trace(wire_interval_seconds=0.05)
+     observer._CHILD_STAGE_MEMORY.clear()
+     observer._CHILD_STAGE_COUNTS.update(attempted=0, dropped=0)
+     observer.emit_child_stage("imports-ready")
+     try:
+         api = observer.TracedPublicLibproc()
+         observer.emit_child_stage("collector-entry")
+-        return dict(state="OK", value=observer.collect_public_snapshot(request, api=api))
++        value = observer.collect_public_snapshot(request, api=api)
++        return dict(state="OK", value=value,
++                    apiTraceTransport=observer.api_trace_transport_status(observer._API_TRACE_TRANSPORT))
+     except observer.MetadataTransition as error:
+         state, message = "RETRY", str(error)
+         metadata_failure = observer.public_metadata_failure_from_error(error)

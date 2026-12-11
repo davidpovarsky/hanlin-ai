@@ -1,0 +1,7 @@
+{"actualNativeCases": 0, "allGlobalRowsAndOwnedDetailsUnchanged": true, "allOwnedChildrenReaped": true, "baselineFloodDeadlineSeconds": 3.0040250869933516, "baselineReadyFrameRejectedSeconds": 3.3030991159612313, "candidateCompleteSnapshotSeconds": 0.33705621596891433, "candidateReadyFrameAcceptedSeconds": 0.18867161206435412, "controlledDiagnosticLatencyOnly": true, "foreignSameExecutableSurvivedOwnedCleanup": true, "originalFullMemoryErrorTailPreserved": true, "ownedChildrenLaunched": 7, "wholeRequestReads": {"baseline": 1128, "candidate": 64}, "wireTransport": {"attempted": 4152, "dropped": 4151, "lastCapturedRecordProvesLastAPICall": false, "maximumRecordBytes": 512, "mode": "best-effort-nonblocking-pipe", "originalErrorRecordsForced": true, "rateLimited": 4151, "samplingAppliesOnlyToWire": true, "stderrMayHaveGaps": true, "wireMinimumIntervalSeconds": 0.05}}
+test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost (test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 9.353s
+
+OK
