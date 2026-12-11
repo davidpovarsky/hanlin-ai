@@ -2,6 +2,9 @@
 import SwiftUI
 import Foundation
 import Sliders
+#if canImport(Reorderable)
+import Reorderable
+#endif
 import HanlinPresentationKit
 import HanlinLocalization
 
@@ -19,7 +22,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider","MotionPoint"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider","MotionPoint","MotionReorder"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -124,6 +127,19 @@ import HanlinLocalization
                     .toggleStyle(LiquidToggleStyle(color: .accentColor))
                     .disabled(!element.isEnabled)
                 } else { unavailable }
+            case "MotionReorder":
+                #if canImport(Reorderable)
+                if let reorder = reorderConfiguration {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: reorder.label).font(HanlinTypography.body)
+                        originalReorder(reorder)
+                    }
+                } else { unavailable }
+                #else
+                // The pinned original package contains UIKit-only sample
+                // declarations. Native macOS has no substitute renderer.
+                unavailable
+                #endif
             case "MotionPoint":
                 if let point = pointSliderConfiguration {
                     VStack(alignment: .leading, spacing: 8) {
@@ -323,6 +339,154 @@ import HanlinLocalization
             }
         }
     }
+
+    #if canImport(Reorderable)
+    private struct ReorderItem: Identifiable {
+        let key: String
+        let label: String
+        // Preserve the original JS string identity, including distinct UTF-8
+        // spellings that Swift String otherwise compares canonically.
+        var id: Data { Data(key.utf8) }
+    }
+
+    private struct ReorderConfiguration {
+        let label: String
+        let positionLabel: String
+        let earlierLabel: String
+        let laterLabel: String
+        let items: [ReorderItem]
+        let value: [String]
+        let ordered: [ReorderItem]
+    }
+
+    private func reorderValue(_ value: PresentationValue?, items: [ReorderItem]) -> [String]? {
+        guard let values = value?.array, values.count == items.count else { return nil }
+        let keys = values.compactMap(\.string)
+        guard keys.count == values.count else { return nil }
+        let identities = keys.map { Data($0.utf8) }
+        guard Set(identities).count == identities.count,
+              Set(identities) == Set(items.map(\.id)) else { return nil }
+        return keys
+    }
+
+    private var reorderConfiguration: ReorderConfiguration? {
+        guard let name = text("name", maxLength: 80), !name.isEmpty,
+              let label = text("label"), !label.isEmpty,
+              let positionLabel = text("positionLabel", maxLength: 80), !positionLabel.isEmpty,
+              let earlierLabel = text("moveEarlierLabel", maxLength: 80), !earlierLabel.isEmpty,
+              let laterLabel = text("moveLaterLabel", maxLength: 80), !laterLabel.isEmpty,
+              !earlierLabel.utf8.elementsEqual(laterLabel.utf8),
+              let rows = p["items"]?.array else { return nil }
+        let items = rows.compactMap { value -> ReorderItem? in
+            guard let row = value.object,
+                  let key = row["id"]?.string, !key.isEmpty, key.count <= 80,
+                  let label = row["label"]?.string, !label.isEmpty, label.count <= 160 else { return nil }
+            return ReorderItem(key: key, label: label)
+        }
+        guard items.count == rows.count, Set(items.map(\.id)).count == items.count,
+              let fallback = reorderValue(p["defaultValue"], items: items),
+              p["currentValue"] == nil || p["currentValue"] == .null
+                  || reorderValue(p["currentValue"], items: items) != nil else { return nil }
+        let pending = actions.value(fallback: p["currentValue"])
+        let value: [String]
+        if pending == nil || pending == .null { value = fallback }
+        else {
+            guard let current = reorderValue(pending, items: items) else { return nil }
+            value = current
+        }
+        let byID = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) })
+        let ordered = value.compactMap { byID[Data($0.utf8)] }
+        guard ordered.count == items.count else { return nil }
+        return ReorderConfiguration(label: label, positionLabel: positionLabel,
+            earlierLabel: earlierLabel, laterLabel: laterLabel, items: items, value: value, ordered: ordered)
+    }
+
+    private func currentReorderValue(_ configuration: ReorderConfiguration) -> [String]? {
+        let pending = actions.value(fallback: p["currentValue"])
+        if pending == nil || pending == .null { return configuration.value }
+        return reorderValue(pending, items: configuration.items)
+    }
+
+    private func moveReorderItem(_ key: String, relativeTo target: String, after: Bool,
+                                 configuration: ReorderConfiguration) {
+        guard element.isEnabled, let current = currentReorderValue(configuration),
+              let from = current.firstIndex(where: { $0.utf8.elementsEqual(key.utf8) }),
+              let to = current.firstIndex(where: { $0.utf8.elementsEqual(target.utf8) }),
+              from != to else { return }
+        var next = current
+        // Exactly the original .move insertion convention. Stable IDs map the
+        // callback's rendered indices onto the latest pending owner. A repeated
+        // crossing remains before/after its target instead of toggling a stale
+        // pair, and a later callback never moves a different card by accident.
+        next.move(fromOffsets: IndexSet(integer: from), toOffset: after ? to + 1 : to)
+        guard !zip(next, current).allSatisfy({ pair in pair.0.utf8.elementsEqual(pair.1.utf8) }) else { return }
+        actions.setValue(.array(next.map { .string($0) }))
+    }
+
+    private func moveReorderItem(_ key: String, by distance: Int, configuration: ReorderConfiguration) {
+        guard element.isEnabled, let current = currentReorderValue(configuration),
+              let from = current.firstIndex(where: { $0.utf8.elementsEqual(key.utf8) }),
+              current.indices.contains(from + distance) else { return }
+        moveReorderItem(key, relativeTo: current[from + distance], after: distance > 0,
+                        configuration: configuration)
+    }
+
+    private func reorderPosition(_ key: String, configuration: ReorderConfiguration) -> String {
+        guard let current = currentReorderValue(configuration),
+              let index = current.firstIndex(where: { $0.utf8.elementsEqual(key.utf8) }) else { return "" }
+        return configuration.positionLabel + " " + (index + 1).formatted(.number.locale(locale))
+            + " / " + current.count.formatted(.number.locale(locale))
+    }
+
+    private func originalReorder(_ configuration: ReorderConfiguration) -> some View {
+        ScrollView(.horizontal) {
+            ReorderableHStack(configuration.ordered, onMove: { from, to in
+                guard configuration.ordered.indices.contains(from),
+                      configuration.ordered.indices.contains(to), from != to else { return }
+                moveReorderItem(configuration.ordered[from].key,
+                    relativeTo: configuration.ordered[to].key, after: to > from,
+                    configuration: configuration)
+            }) { item in
+                HStack(spacing: 10) {
+                    Image(systemName: "line.3.horizontal")
+                        .foregroundStyle(.secondary).padding(10)
+                        .dragHandle().accessibilityHidden(true)
+                    Text(verbatim: item.label).font(HanlinTypography.body)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(width: 176, alignment: .leading).padding(8)
+                .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+                .padding(4)
+                // Labels keep the host language. The original drag axis remains
+                // physically left-to-right; mirrored RTL dragging is not claimed.
+                .environment(\.layoutDirection, layoutDirection)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: configuration.label + ", " + item.label))
+                .accessibilityValue(Text(verbatim: reorderPosition(item.key, configuration: configuration)))
+                .accessibilityAction(named: Text(verbatim: configuration.earlierLabel)) {
+                    moveReorderItem(item.key, by: -1, configuration: configuration)
+                }
+                .accessibilityAction(named: Text(verbatim: configuration.laterLabel)) {
+                    moveReorderItem(item.key, by: 1, configuration: configuration)
+                }
+                .disabled(!element.isEnabled)
+            }
+            // Only true membership changes reset upstream transient drag state.
+            // Order edits, label changes, Set/Reset and equal hydration retain it.
+            .id(Set(configuration.items.map(\.id)))
+            .dragDisabled(!element.isEnabled)
+            .allowsHitTesting(element.isEnabled)
+            .disabled(!element.isEnabled)
+            .transaction { transaction in
+                if reduceMotion { transaction.animation = nil; transaction.disablesAnimations = true }
+            }
+        }
+        .environment(\.layoutDirection, .leftToRight)
+        .accessibilityElement(children: .contain)
+        // Use the original default manual scrolling. The optional upstream
+        // edge-autoscroll task is not started by this adapter.
+    }
+    #endif
 
     private enum PointAxis: Equatable { case x, y }
 

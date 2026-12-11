@@ -33,7 +33,9 @@ let package = Package(
                  revision: "c43082ca764fae39e3b4ebae644d93aa23a5070b"),
         .package(url: "https://github.com/phosphor-icons/swift", exact: "2.1.0"),
         .package(url: "https://github.com/spacenation/swiftui-sliders",
-                 revision: "0e7b1b664f4ec2de0e2cb530d3601f19dd6dd688")
+                 revision: "0e7b1b664f4ec2de0e2cb530d3601f19dd6dd688"),
+        .package(url: "https://github.com/visfitness/reorderable",
+                 revision: "b24bb0285de065df1e46bf288eba770202e79482")
     ],
     targets: [
         .target(name: "HanlinLocalization", resources: [.process("Resources")]),
@@ -61,7 +63,9 @@ let package = Package(
         ]),
         .target(name: "HanlinRichUI", dependencies: [
             "HanlinPresentationKit", "HanlinLocalization",
-            .product(name: "Sliders", package: "swiftui-sliders")
+            .product(name: "Sliders", package: "swiftui-sliders"),
+            .product(name: "Reorderable", package: "reorderable",
+                     condition: .when(platforms: [.iOS, .macCatalyst]))
         ],
                 resources: [.copy("Resources/OpenUI")]),
         .target(name: "HanlinComponentKit", dependencies: [

@@ -76,6 +76,23 @@ export const motionPointProps = z.object({
   value: reactive(z.array(z.number()).length(2).optional()),
 });
 
+// Stable item IDs and one complete ordered-ID array use the original field
+// owner. Native validation also requires unique IDs and an exact permutation.
+// Empty and single-item collections retain the original component behavior.
+export const motionReorderProps = z.object({
+  name: z.string().min(1).max(80),
+  label: z.string().min(1).max(160),
+  positionLabel: z.string().min(1).max(80),
+  moveEarlierLabel: z.string().min(1).max(80),
+  moveLaterLabel: z.string().min(1).max(80),
+  items: z.array(z.object({
+    id: z.string().min(1).max(80),
+    label: z.string().min(1).max(160),
+  })),
+  defaultValue: z.array(z.string().min(1).max(80)),
+  value: reactive(z.array(z.string().min(1).max(80)).optional()),
+});
+
 // Native-only registration over the original parser and reactive store.
 // LiquidToggleStyle remains the provenance-pinned SwiftUI implementation.
 export const motionV3Definitions = [
@@ -147,6 +164,12 @@ export const motionV3Definitions = [
     name: 'MotionPoint',
     description: 'Original MIT SpaceNation Sliders PointSlider with RectangularPointSliderStyle and DefaultThumb. Supply one [x, y] defaultValue, finite increasing x/y bounds, a visible localized label, localized x/y axis labels and distinct localized increaseYLabel/decreaseYLabel actions. Optional positive xStep/yStep use the original 0.001 defaults. One existing reactive/form owner holds both independent coordinates; x may exceed y and zero is preserved. Original drag and public axis actions share bindings that merge into the latest pending pair. The real thumb is adjustable along x and exposes the supplied y actions. Only the original control mirrors horizontally in RTL; y increases upward. Set, Reset and hydration retain the same owner. Malformed or out-of-bounds live pairs become unavailable without normalization. Empty upstream style options, drag snapping, disabled/streaming gates and original source stay unchanged. No implicit host or editing-completion action.',
     props: motionPointProps,
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionReorder',
+    description: 'Original MIT VisFitness ReorderableHStack on iOS and Mac Catalyst; native macOS is explicitly unavailable. Supply stable unique item IDs with localized text labels, a complete ordered-ID defaultValue, a visible group label and localized positionLabel/moveEarlierLabel/moveLaterLabel. The ordered-ID array belongs to the existing reactive/form owner. Original grip dragging and localized public accessibility moves use the same stable-ID mapping and original move convention; Set, Reset and hydration retain that owner. Empty and single-item collections are valid. Invalid live permutations are unavailable without normalization. Actual membership changes recreate only upstream transient drag state; reordering, labels and equal hydration do not. Original drag coordinates and horizontal layout remain physically left-to-right in every locale, while card text and accessibility labels use the host language; mirrored RTL drag is unsupported. Scroll manually outside the grip; automatic edge scrolling and cross-view drops are not enabled. Disabled/streaming gestures and writes are guarded. No implicit host effect or invented drag-completion action.',
+    props: motionReorderProps,
     component: () => null,
   }),
 ];
