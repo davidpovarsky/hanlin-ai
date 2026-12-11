@@ -75,6 +75,10 @@ class WarmSnapshotWorker:
         self.head = bytearray()
         self.tail = bytearray()
         self.completed = 0
+        self.diagnostic_drain_seconds = 0
+        self.diagnostic_read_calls = 0
+        self.diagnostic_deadline_exits = 0
+        self.diagnostic_capture_may_be_incomplete = False
 
     def launch_argv(self, descriptor):
         return [sys.executable, str(Path(__file__).resolve()), "--serve",
@@ -104,21 +108,33 @@ class WarmSnapshotWorker:
         finally:
             child.close()
 
-    def capture_stderr(self):
+    def capture_stderr(self, deadline):
         if self.process is None or self.process.stderr is None:
             return
-        # Fixed work bound even if a defective child continuously emits output.
-        for _ in range(64):
-            try:
-                chunk = os.read(self.process.stderr.fileno(), 4096)
-            except BlockingIOError:
-                break
-            if not chunk:
-                break
-            if len(self.head) < 8192:
-                self.head.extend(chunk[:8192 - len(self.head)])
-            self.tail.extend(chunk)
-            del self.tail[:-262144]
+        started = time.monotonic()
+        try:
+            # Diagnostics retain their original work bound and share the request's
+            # absolute deadline. Missing diagnostics never become a resource sample.
+            for _ in range(64):
+                if time.monotonic() >= deadline:
+                    self.diagnostic_deadline_exits += 1
+                    self.diagnostic_capture_may_be_incomplete = True
+                    break
+                try:
+                    chunk = os.read(self.process.stderr.fileno(), 4096)
+                except BlockingIOError:
+                    break
+                if not chunk:
+                    break
+                self.diagnostic_read_calls += 1
+                if len(self.head) < 8192:
+                    self.head.extend(chunk[:8192 - len(self.head)])
+                self.tail.extend(chunk)
+                del self.tail[:-262144]
+            else:
+                self.diagnostic_capture_may_be_incomplete = True
+        finally:
+            self.diagnostic_drain_seconds += time.monotonic() - started
 
     def receive(self, deadline):
         data = bytearray()
@@ -132,8 +148,10 @@ class WarmSnapshotWorker:
                 if not events:
                     raise TimeoutError("original three-second snapshot request expired")
                 for key, _ in events:
+                    remaining(deadline)
                     if key.data == "stderr":
-                        self.capture_stderr()
+                        self.capture_stderr(deadline)
+                        remaining(deadline)
                         continue
                     try:
                         chunk = self.connection.recv(65536)
@@ -150,7 +168,7 @@ class WarmSnapshotWorker:
                         if len(data) != expected + 4:
                             raise WorkerError("unsolicited trailing snapshot response")
                         result = json.loads(data[4:])
-                        self.capture_stderr()
+                        self.capture_stderr(deadline)
                         remaining(deadline)
                         return result
 
@@ -158,23 +176,44 @@ class WarmSnapshotWorker:
         if os.getpid() != self.owner_pid or not self.guard.acquire(False):
             raise WorkerError("snapshot worker requires its original serial caller")
         started = time.monotonic()
+        started_epoch = time.time()
         deadline = started + REQUEST_SECONDS
         child_pid = None
+        stages = []
+        stage_name = "prior_drain"
+        stage_started = started
+        self.diagnostic_drain_seconds = 0
+        self.diagnostic_read_calls = 0
+        self.diagnostic_deadline_exits = 0
+        self.diagnostic_capture_may_be_incomplete = False
+
+        def stage(name):
+            nonlocal stage_name, stage_started
+            now = time.monotonic()
+            stages.append(dict(stage=stage_name, startedSeconds=stage_started - started,
+                               elapsedSeconds=now - stage_started))
+            stage_name, stage_started = name, now
+
         try:
             # A previous completed response was sent after all of its trace writes.
-            # Drain its bounded residual output before assigning the next request.
+            # Its optional residual diagnostics share this request's existing clock.
             if self.process is not None:
-                self.capture_stderr()
+                self.capture_stderr(deadline)
+            remaining(deadline)
             self.head.clear()
             self.tail.clear()
+            stage("worker_start")
             self.start()
             child_pid = self.process.pid
             self.sequence += 1
             sequence = self.sequence
+            stage("send")
             send_frame(self.connection,
                        dict(token=self.token, sequence=sequence, request=request),
                        REQUEST_LIMIT, deadline)
+            stage("receive")
             response = self.receive(deadline)
+            stage("validate")
             if (not isinstance(response, dict)
                     or set(response) != {"token", "sequence", "pid", "result"}
                     or response["token"] != self.token
@@ -193,23 +232,46 @@ class WarmSnapshotWorker:
                 deadlineSeconds=REQUEST_SECONDS, reusedSnapshot=False)
             return result
         except BaseException as error:
+            failed = time.monotonic()
+            failure_stage = stage_name
             timed_out = isinstance(error, TimeoutError)
+            stage("cleanup")
+            custody_closed = False
             try:
-                self.capture_stderr()
-                self.close()
+                # Close the exact owned child before any optional final diagnostics.
+                # An expired deadline cannot delay its kill/reap with a pipe drain.
+                self.close(deadline)
+                custody_closed = True
             except BaseException as closing_error:
                 failure = WorkerError("snapshot child custody was not closed: %r" % closing_error)
             else:
                 failure = (WorkerDeadline if timed_out else WorkerError)(str(error))
+            stage("complete")
             failure.stderr_head = bytes(self.head)
             failure.stderr_tail = bytes(self.tail)
             failure.worker_pid = child_pid
             failure.sequence = self.sequence
+            diagnostics = dict(
+                schema=1, requestDeadlineSeconds=REQUEST_SECONDS,
+                requestStartedEpoch=started_epoch, requestSequence=self.sequence,
+                failureStage=failure_stage,
+                failureAfterSeconds=failed - started,
+                requestElapsedSeconds=time.monotonic() - started,
+                diagnosticDrainSeconds=self.diagnostic_drain_seconds,
+                diagnosticReadCalls=self.diagnostic_read_calls,
+                diagnosticDeadlineExits=self.diagnostic_deadline_exits,
+                diagnosticCaptureMayBeIncomplete=self.diagnostic_capture_may_be_incomplete,
+                custody="CLOSED" if custody_closed else "UNCLOSED",
+                outcome="DEADLINE" if timed_out else "ERROR",
+                stages=stages)
+            if child_pid is not None:
+                diagnostics["workerPID"] = child_pid
+            failure.parent_request_diagnostics = diagnostics
             raise failure from error
         finally:
             self.guard.release()
 
-    def close(self):
+    def close(self, deadline=None):
         if os.getpid() != self.owner_pid:
             raise WorkerError("foreign process cannot close snapshot custody")
         if self.connection is not None:
@@ -221,7 +283,9 @@ class WarmSnapshotWorker:
             if self.process.poll() is None:
                 self.process.kill()
             self.process.wait(timeout=1)
-            self.capture_stderr()
+            # There is no new diagnostic budget during failure or ordinary close.
+            if deadline is not None:
+                self.capture_stderr(deadline)
             self.process.stderr.close()
             self.process = None
 

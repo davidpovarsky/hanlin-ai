@@ -302,6 +302,61 @@ def api_trace_transport_from_error(error, *, attribute="public_api_trace_transpo
     return api_trace_transport_status()
 
 
+def sanitized_parent_request_diagnostics(value):
+    if not isinstance(value, dict):
+        return {}
+    stage_names = {"prior_drain", "worker_start", "send", "receive", "validate", "cleanup"}
+    if (value.get("schema") != 1 or value.get("requestDeadlineSeconds") != 3
+            or value.get("failureStage") not in stage_names
+            or value.get("custody") not in {"CLOSED", "UNCLOSED"}
+            or value.get("outcome") not in {"DEADLINE", "ERROR"}
+            or type(value.get("diagnosticCaptureMayBeIncomplete")) is not bool):
+        return {}
+    result = {key: value[key] for key in
+              ("schema", "requestDeadlineSeconds", "failureStage", "custody",
+               "outcome", "diagnosticCaptureMayBeIncomplete")}
+    for key in ("requestStartedEpoch", "requestSequence", "failureAfterSeconds",
+                "requestElapsedSeconds", "diagnosticDrainSeconds",
+                "diagnosticReadCalls", "diagnosticDeadlineExits"):
+        number = value.get(key)
+        if (type(number) not in (int, float) or not 0 <= number < float("inf")):
+            return {}
+        result[key] = number
+    if "workerPID" in value:
+        if type(value["workerPID"]) is not int or value["workerPID"] <= 1:
+            return {}
+        result["workerPID"] = value["workerPID"]
+    stages = value.get("stages")
+    if not isinstance(stages, list) or not 1 <= len(stages) <= 6:
+        return {}
+    result["stages"] = []
+    for record in stages:
+        if not isinstance(record, dict) or record.get("stage") not in stage_names:
+            return {}
+        clean = {"stage": record["stage"]}
+        for key in ("startedSeconds", "elapsedSeconds"):
+            number = record.get(key)
+            if type(number) not in (int, float) or not 0 <= number < float("inf"):
+                return {}
+            clean[key] = number
+        result["stages"].append(clean)
+    return result
+
+
+def parent_request_diagnostics_from_error(error):
+    seen = set()
+    for _ in range(8):
+        if error is None or id(error) in seen:
+            break
+        seen.add(id(error))
+        result = sanitized_parent_request_diagnostics(
+            getattr(error, "parent_request_diagnostics", None))
+        if result:
+            return result
+        error = error.__cause__ or error.__context__
+    return {}
+
+
 def command(argv, allow_empty_ps=False, full_snapshot=False):
     env = dict(os.environ, LC_ALL="C", LANG="C", TZ="UTC")
     try:
@@ -762,6 +817,8 @@ def public_snapshot_request(request):
             failure = kind("warm public snapshot failed: %s" % error)
             failure.public_api_trace_tail = api_trace_from_stderr(getattr(error, "stderr_tail", b""))
             failure.public_child_stages = child_stages_from_stderr(getattr(error, "stderr_head", b""))
+            failure.parent_request_diagnostics = sanitized_parent_request_diagnostics(
+                getattr(error, "parent_request_diagnostics", None))
             raise failure from error
     if result.get("state") == "RETRY":
         failure = MetadataTransition(result["error"])
@@ -1283,6 +1340,7 @@ def main():
             _WARM_SNAPSHOT_WORKER = None
         failure = dict(state="ABORT_REQUIRED", at=utc(), error=repr(error),
                        warmWorkerClosureError=worker_close_error,
+                       warmSnapshotRequestFailure=parent_request_diagnostics_from_error(error),
                        snapshotMetadataTransitions=getattr(error, "snapshot_metadata_transitions", []),
                        publicAPITraceTail=api_trace_from_error(error),
                        publicSnapshotChildStages=child_stages_from_error(error),

@@ -1,0 +1,15 @@
+{"fixture": "real-delayed-diagnostic-drain", "source": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/request-deadline-01/baseline-original4db", "startedEpoch": 1796995261.088519, "elapsedSeconds": 8.452052889973857, "requestDeadlineSeconds": 3, "errorType": "SnapshotChildTimeout", "ownedPIDs": [1271255], "ownedChildrenReaped": true, "foreignPID": 1271254, "foreignStillAlive": true, "parentRequest": {}}
+test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap (test_request_deadline_drain.RequestDeadlineDrainTests.test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap) ... FAIL
+
+======================================================================
+FAIL: test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap (test_request_deadline_drain.RequestDeadlineDrainTests.test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-terminal-reap-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_request_deadline_drain.py", line 98, in test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap
+    self.assertLess(elapsed, 4.2)
+AssertionError: 8.452052889973857 not less than 4.2
+
+----------------------------------------------------------------------
+Ran 1 test in 8.456s
+
+FAILED (failures=1)

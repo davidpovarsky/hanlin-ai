@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T13:22:01.422096+00:00",
+  "scope": "Original warm snapshot diagnostic-drain deadline and parent failure timing only",
+  "baseCommit": "4db83a8facbd95342f8f026e1ddf914d306fc042",
+  "branch": "fix/notebook-native59-request-deadline-20261211-5d1c1ec6",
+  "production": {
+    "owned_rss_observer.py": {
+      "originalSHA256": "1af596bf2cc50d0b33eff82ac8594723b1cb8ffcc4f8ee22709d7e649b978ed9",
+      "candidateSHA256": "1e659b203b7a58f727e751dccb32864e2b0a7efbf6de60dfc9473daf45c09363",
+      "originalDefinitions": 60,
+      "unchangedDefinitions": 58,
+      "changedDefinitions": [
+        "public_snapshot_request",
+        "main"
+      ],
+      "newDefinitions": [
+        "sanitized_parent_request_diagnostics",
+        "parent_request_diagnostics_from_error"
+      ]
+    },
+    "warm_snapshot_worker.py": {
+      "originalSHA256": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833",
+      "candidateSHA256": "b361454904717c771f95c80feb405b230e8cb062cd4436f6b84cabb3cf47c8a4",
+      "originalDefinitions": 13,
+      "unchangedDefinitions": 8,
+      "changedDefinitions": [
+        "WarmSnapshotWorker.__init__",
+        "WarmSnapshotWorker.capture_stderr",
+        "WarmSnapshotWorker.receive",
+        "WarmSnapshotWorker.request",
+        "WarmSnapshotWorker.close"
+      ],
+      "newDefinitions": []
+    }
+  },
+  "unchangedOriginalTests": {
+    "test_api_trace.py": "2ac1a9e7b9fe7a2a9a55708b16c92f52d06648de01755fc4fde3d6c93b35bcba",
+    "test_child_startup.py": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641",
+    "test_nonblocking_trace.py": "600a84bf8d142a94b4b3cc7b8c8264f8599ed2b3a262f87357f1099af2e1de94",
+    "test_owned_rss_observer.py": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b",
+    "test_public_census_exit.py": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae",
+    "test_public_old_zombie.py": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279",
+    "test_public_terminal_libproc.py": "dc76faa5ca11189f54c2baf85d01ed1334e5da9c76b0a3716277d79ae552b8a8",
+    "test_snapshot_retry_trace.py": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a",
+    "test_snapshot_timeout.py": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b",
+    "test_terminal_reap_retry.py": "6c7f2521e41322bbe96a905d84f9d09e9435dcacc9dffcc9f434eb6a20fad1a1",
+    "test_warm_snapshot_worker.py": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259"
+  },
+  "newControlSHA256": "1e61b925ac0caae2dd4bb53346f6ddc09cec4983c659da7f2fd23b0878df86c8",
+  "diffSHA256": "588e836f2aa9bb1a7fb2d01507529fc6a94d29859b216b73d9fb1ecbe268feeb",
+  "executionSHA256": "9851576d54127a939eacb8a115d06555c36073a816211deeb37abb865b75eb9a",
+  "execution": {
+    "at": "2026-12-11T13:21:17.296925+00:00",
+    "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "baselineExpectedRed": true,
+    "distinctCandidateMethods": 5,
+    "candidateReturnCode": 0,
+    "results": [
+      {
+        "name": "baseline-expected-red",
+        "startedAt": "2026-12-11T13:21:00.839160+00:00",
+        "finishedAt": "2026-12-11T13:21:09.591742+00:00",
+        "seconds": 8.752619561972097,
+        "returncode": 1,
+        "command": [
+          "sudo",
+          "-n",
+          "-u",
+          "sentinelx",
+          "--",
+          "env",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "NOTEBOOK_WARM_TEST_SOURCE=/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/request-deadline-01/baseline-original4db",
+          "python3",
+          "-m",
+          "unittest",
+          "-v",
+          "test_request_deadline_drain.RequestDeadlineDrainTests.test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap"
+        ],
+        "log": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/request-deadline-01/baseline-expected-red.log",
+        "logSHA256": "4f6e8a600e002df74bed96ed2896859cc8bbe37f63cce566868fe694bcd8f4fd",
+        "output": "{\"fixture\": \"real-delayed-diagnostic-drain\", \"source\": \"/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/request-deadline-01/baseline-original4db\", \"startedEpoch\": 1796995261.088519, \"elapsedSeconds\": 8.452052889973857, \"requestDeadlineSeconds\": 3, \"errorType\": \"SnapshotChildTimeout\", \"ownedPIDs\": [1271255], \"ownedChildrenReaped\": true, \"foreignPID\": 1271254, \"foreignStillAlive\": true, \"parentRequest\": {}}\ntest_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap (test_request_deadline_drain.RequestDeadlineDrainTests.test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap) ... FAIL\n\n======================================================================\nFAIL: test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap (test_request_deadline_drain.RequestDeadlineDrainTests.test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-native59-terminal-reap-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_request_deadline_drain.py\", line 98, in test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap\n    self.assertLess(elapsed, 4.2)\nAssertionError: 8.452052889973857 not less than 4.2\n\n----------------------------------------------------------------------\nRan 1 test in 8.456s\n\nFAILED (failures=1)\n"
+      },
+      {
+        "name": "candidate-five-controls",
+        "startedAt": "2026-12-11T13:21:09.591885+00:00",
+        "finishedAt": "2026-12-11T13:21:17.296836+00:00",
+        "seconds": 7.704969194950536,
+        "returncode": 0,
+        "command": [
+          "sudo",
+          "-n",
+          "-u",
+          "sentinelx",
+          "--",
+          "env",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "python3",
+          "-m",
+          "unittest",
+          "-v",
+          "test_request_deadline_drain.RequestDeadlineDrainTests.test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap",
+          "test_warm_snapshot_worker.WarmSnapshotTests"
+        ],
+        "log": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/request-deadline-01/candidate-five-controls.log",
+        "logSHA256": "a88f80cd471eed84b333bb59dabfde5e0d5a56d2cfe7ae07fef6de45277bc202",
+        "output": "{\"fixture\": \"real-delayed-diagnostic-drain\", \"source\": \"/mnt/development/projects/hanlin-native59-terminal-reap-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11\", \"startedEpoch\": 1796995269.8417957, \"elapsedSeconds\": 3.0066654989495873, \"requestDeadlineSeconds\": 3, \"errorType\": \"SnapshotChildTimeout\", \"ownedPIDs\": [1271430], \"ownedChildrenReaped\": true, \"foreignPID\": 1271429, \"foreignStillAlive\": true, \"parentRequest\": {\"schema\": 1, \"requestDeadlineSeconds\": 3, \"failureStage\": \"receive\", \"custody\": \"CLOSED\", \"outcome\": \"DEADLINE\", \"diagnosticCaptureMayBeIncomplete\": true, \"requestStartedEpoch\": 1796995269.8423557, \"requestSequence\": 1, \"failureAfterSeconds\": 3.0018380699912086, \"requestElapsedSeconds\": 3.005598212010227, \"diagnosticDrainSeconds\": 2.938120286911726, \"diagnosticReadCalls\": 45, \"diagnosticDeadlineExits\": 2, \"workerPID\": 1271430, \"stages\": [{\"stage\": \"prior_drain\", \"startedSeconds\": 0.0, \"elapsedSeconds\": 1.2455973774194717e-05}, {\"stage\": \"worker_start\", \"startedSeconds\": 1.2455973774194717e-05, \"elapsedSeconds\": 0.0012559880269691348}, {\"stage\": \"send\", \"startedSeconds\": 0.0012684440007433295, \"elapsedSeconds\": 0.00011474895291030407}, {\"stage\": \"receive\", \"startedSeconds\": 0.0013831929536536336, \"elapsedSeconds\": 3.0004580749664456}, {\"stage\": \"cleanup\", \"startedSeconds\": 3.001841267920099, \"elapsedSeconds\": 0.0036940519930794835}]}}\ntest_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap (test_request_deadline_drain.RequestDeadlineDrainTests.test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap) ... ok\ntest_actual_three_second_timeout_reaps_only_owned_child_before_retry (test_warm_snapshot_worker.WarmSnapshotTests.test_actual_three_second_timeout_reaps_only_owned_child_before_retry) ... ok\ntest_observer_routes_real_fresh_worker_values_and_types_only_actual_snapshot_timeout (test_warm_snapshot_worker.WarmSnapshotTests.test_observer_routes_real_fresh_worker_values_and_types_only_actual_snapshot_timeout) ... ok\ntest_same_real_worker_recollects_changed_graph_and_owned_memory (test_warm_snapshot_worker.WarmSnapshotTests.test_same_real_worker_recollects_changed_graph_and_owned_memory) ... ok\ntest_stale_foreign_token_and_partial_response_are_not_retryable_timeouts (test_warm_snapshot_worker.WarmSnapshotTests.test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 7.420s\n\nOK\n"
+      }
+    ],
+    "MacActions": 0,
+    "nativeCases": 0
+  },
+  "actualNativeReference": {
+    "result": "0834628ae4cc2aa9e69055b6e8f11d68192d6d608f74d1e97ec6b86d2e89f0b7",
+    "physical": "825d336df91599c0ec5003978d53038a4f6a84f70cc07679dc7e62442ca9ce56",
+    "nativeCases": 0
+  },
+  "invariants": [
+    "Original three-second request starts before optional drain/start/send/receive/validation",
+    "Original eight-second LIVE freshness, four attempts and one typed timeout retry unchanged",
+    "Collector, terminal-birth predicate, adapters, scope, ownership and resource metrics unchanged",
+    "Original direct Popen child only kill/reap and one-second wait retained; no group or foreign signal",
+    "No new time allowance for diagnostics; incomplete traces explicitly reported",
+    "No test bodies or assertions from original warm controls changed"
+  ],
+  "limitations": [
+    "The actual Mac failure does not establish a unique blocking API or sole causal mechanism",
+    "Deterministic Linux pipe-latency regression demonstrates the diagnosed enclosure gap and its correction, not native59 acceptance",
+    "OS scheduling or a single syscall cannot be made hard real-time by Python deadline checks",
+    "Native successor remains NOT_RUN and requires genuine current capacity/owner admission"
+  ],
+  "MacActions": 0
+}
