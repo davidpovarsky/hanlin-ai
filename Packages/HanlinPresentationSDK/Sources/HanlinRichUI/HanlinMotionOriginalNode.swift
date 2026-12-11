@@ -19,7 +19,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -123,6 +123,16 @@ import HanlinLocalization
                     }
                     .toggleStyle(LiquidToggleStyle(color: .accentColor))
                     .disabled(!element.isEnabled)
+                } else { unavailable }
+            case "MotionVerticalSlider":
+                if let slider = verticalSliderConfiguration {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: slider.label).font(HanlinTypography.body)
+                        originalVerticalSlider(slider)
+                        Text(verbatim: slider.value.formatted(.number.locale(locale)))
+                            .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                    }
                 } else { unavailable }
             case "MotionRange":
                 if let range = rangeConfiguration {
@@ -302,6 +312,83 @@ import HanlinLocalization
             default: unavailable
             }
         }
+    }
+
+    private struct VerticalSliderConfiguration {
+        let label: String
+        let bounds: ClosedRange<Double>
+        let step: Double
+        let value: Double
+    }
+
+    private var verticalSliderConfiguration: VerticalSliderConfiguration? {
+        guard let name = text("name", maxLength: 80), !name.isEmpty,
+              let label = text("label"), !label.isEmpty,
+              let minimum = p["minimum"]?.number, let maximum = p["maximum"]?.number,
+              minimum.isFinite, maximum.isFinite, minimum < maximum,
+              (maximum - minimum).isFinite,
+              p["step"] == nil || p["step"] == .null || p["step"]?.number != nil else { return nil }
+        let step = p["step"]?.number ?? 0.001 // Original floating-point initializer default.
+        guard step.isFinite, step > 0 else { return nil }
+        let bounds = minimum...maximum
+        guard let fallback = bounded(p["defaultValue"]?.number, bounds),
+              p["currentValue"] == nil || p["currentValue"] == .null
+                  || bounded(p["currentValue"]?.number, bounds) != nil else { return nil }
+        let pending = actions.value(fallback: p["currentValue"])
+        let value: Double
+        if pending == nil || pending == .null {
+            value = fallback
+        } else {
+            guard let current = bounded(pending?.number, bounds) else { return nil }
+            value = current
+        }
+        return VerticalSliderConfiguration(label: label, bounds: bounds, step: step, value: value)
+    }
+
+    private func verticalSliderBinding(_ configuration: VerticalSliderConfiguration) -> Binding<Double> {
+        Binding(get: {
+            // Original pointer and adjustable actions use the same pending
+            // scalar owner, including zero and successive edits before render.
+            bounded(actions.value(fallback: p["currentValue"])?.number, configuration.bounds)
+                ?? configuration.value
+        }, set: { value in
+            guard element.isEnabled, value.isFinite, configuration.bounds.contains(value) else { return }
+            actions.setValue(.number(value))
+        })
+    }
+
+    private func originalVerticalSlider(_ configuration: VerticalSliderConfiguration) -> some View {
+        Sliders.ValueSlider(value: verticalSliderBinding(configuration),
+                            in: configuration.bounds, step: configuration.step)
+            .valueSliderStyle(Sliders.VerticalValueSliderStyle(
+                thumb: Sliders.DefaultThumb()
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: configuration.label))
+                    .accessibilityValue(Text(verbatim: configuration.value.formatted(.number.locale(locale))))
+                    .accessibilityAdjustableAction { direction in
+                        adjustVerticalThumb(direction: direction)
+                    }
+            ))
+            // Preserve the original 44-point thumb interaction width and
+            // upward value direction in both host locales. Options stay at
+            // the original empty default: no interactive-track gesture added.
+            .frame(width: 44, height: 180)
+            .allowsHitTesting(element.isEnabled)
+            .disabled(!element.isEnabled)
+    }
+
+    private func adjustVerticalThumb(direction: AccessibilityAdjustmentDirection) {
+        guard element.isEnabled, let configuration = verticalSliderConfiguration else { return }
+        let proposed: Double
+        switch direction {
+        case .increment: proposed = min(configuration.bounds.upperBound, configuration.value + configuration.step)
+        case .decrement: proposed = max(configuration.bounds.lowerBound, configuration.value - configuration.step)
+        @unknown default: return
+        }
+        guard proposed.isFinite else { return }
+        // One public adjustable step, bounded by the supplied domain. Original
+        // pointer drag and its snapping math remain entirely upstream.
+        verticalSliderBinding(configuration).wrappedValue = proposed
     }
 
     private struct RangeConfiguration {

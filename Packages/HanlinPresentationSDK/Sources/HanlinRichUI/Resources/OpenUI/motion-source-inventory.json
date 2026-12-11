@@ -7801,7 +7801,12 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV3Types": [
+        "MotionVerticalSlider"
+      ],
+      "openUIV3Status": "sourceOnly",
+      "openUIV3Notes": "Original pinned MIT Sliders ValueSlider/VerticalValueSliderStyle/DefaultThumb through the existing scalar field owner. Localized adjustable actions and the original thumb drag share one binding; zero, Set/Reset, hydration, independent values and disabled streaming are explicit. The original upward axis, empty default options and pointer snapping remain unchanged. Native validation refuses malformed or out-of-bounds live scalars without writing back. Source proposal only: Swift package resolution/compilation, three native invocations, physical vertical drag/snapping, disabled drag, RTL, VoiceOver and large-font evidence remain pending; generated asset tuple requires the original generator and metadata-owner review."
     },
     {
       "id": "ML-226",

@@ -45,6 +45,18 @@ export const motionRangeProps = z.object({
   value: reactive(z.array(z.number()).length(2).optional()),
 });
 
+// One finite scalar belongs to the same existing reactive/form field owner.
+// Native validation also checks increasing bounds and the evaluated live value.
+export const motionVerticalSliderProps = z.object({
+  name: z.string().min(1).max(80),
+  label: z.string().min(1).max(160),
+  minimum: z.number(),
+  maximum: z.number(),
+  defaultValue: z.number(),
+  step: z.number().positive().optional(),
+  value: reactive(z.number().optional()),
+});
+
 // Native-only registration over the original parser and reactive store.
 // LiquidToggleStyle remains the provenance-pinned SwiftUI implementation.
 export const motionV3Definitions = [
@@ -104,6 +116,12 @@ export const motionV3Definitions = [
     name: 'MotionRange',
     description: 'Original MIT SpaceNation Sliders two-handle range control. Supply finite minimum < maximum, an ordered two-number defaultValue inside those bounds, localized visible/lower/upper labels, and an optional positive step (original default 0.001). Bind one [lower, upper] value through the existing reactive/form owner; stored zero and collapsed ranges are valid. Original drag and localized adjustable thumb actions share that same binding; crossing pushes the other endpoint as in the original default style. Original Set, Reset and hydration retain the shared value. Invalid order or out-of-bounds live data is not silently written back or clamped in the owner. Uses host RTL geometry, disabled hit testing and streaming guards. This is a local numeric range, with no implicit host effect or editing-completion action.',
     props: motionRangeProps,
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionVerticalSlider',
+    description: 'Original MIT SpaceNation Sliders ValueSlider with its VerticalValueSliderStyle and DefaultThumb. Supply a localized visible label, finite minimum < maximum, a scalar defaultValue inside those bounds, and an optional positive step (original default 0.001). Bind one scalar through the existing reactive/form owner; stored zero remains zero. The original thumb drag increases upward in both locales. Localized adjustable actions take one bounded step through that same binding; original drag snapping and empty default style options stay upstream. Original Set, Reset and hydration retain the shared value. Invalid or out-of-bounds live data is unavailable without rewriting the owner. Disabled and streaming hit testing and callbacks are guarded. This is a local numeric preference, with no implicit host effect or editing-completion action.',
+    props: motionVerticalSliderProps,
     component: () => null,
   }),
 ];
