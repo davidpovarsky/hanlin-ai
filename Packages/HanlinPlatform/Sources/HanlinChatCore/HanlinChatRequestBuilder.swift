@@ -255,7 +255,7 @@ public struct HanlinChatRequestBuilder: Sendable {
             let path = components.percentEncodedPath
             var normalizedPath = path
             if path.hasSuffix("/chat/completions") {
-                normalizedPath = path.replacingOccurrences(of: "/chat/completions", with: "/messages")
+                normalizedPath = String(path.dropLast("/chat/completions".count)) + "/messages"
             } else if !path.contains("/messages") {
                 let base = path.hasSuffix("/") ? String(path.dropLast()) : path
                 let pathSuffix = base.hasSuffix("/v1") ? "/messages" : "/v1/messages"
