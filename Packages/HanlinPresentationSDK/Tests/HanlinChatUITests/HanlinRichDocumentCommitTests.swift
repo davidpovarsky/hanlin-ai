@@ -503,4 +503,37 @@ struct HanlinRichDocumentCommitTests {
         #expect(bound == original && session.document == original)
     }
 
+    @Test func authoredSameValueNativeFailureDoesNotAcknowledgeOrBlockRetry() throws {
+        let controller = HanlinRichDocumentController(), session = try makeSession()
+        controller.attach(session)
+        let original = session.document
+        let revision = session.replacementRevision
+        var bound = original
+        var held = true
+        var attempts = 0, writes = 0
+        let binding = Binding(get: { bound }, set: { bound = $0 })
+        let apply: @MainActor (HanlinRichDocument) throws -> Void = { next in
+            attempts += 1
+            if held { throw OpenUICommitError.invalidState("Held native stage") }
+            writes += 1
+            bound = next
+        }
+        var rejected = false
+        do {
+            try controller.applyAuthoredDocument(original, to: binding,
+                validateBinding: {}, applyDocument: apply)
+        } catch OpenUICommitError.invalidState(let message) {
+            rejected = message == "Held native stage"
+        }
+        #expect(rejected && attempts == 1 && writes == 0)
+        #expect(session.replacementRevision == revision)
+        #expect(bound == original && session.document == original)
+        held = false
+        try controller.applyAuthoredDocument(original, to: binding,
+            validateBinding: {}, applyDocument: apply)
+        #expect(attempts == 2 && writes == 1)
+        #expect(session.replacementRevision == revision + 1)
+        #expect(bound == original && session.document == original)
+    }
+
 }

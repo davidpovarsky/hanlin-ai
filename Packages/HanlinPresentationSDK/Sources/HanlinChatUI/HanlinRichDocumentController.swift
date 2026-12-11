@@ -1,4 +1,5 @@
 #if canImport(SwiftUI) && canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
+import Foundation
 import SwiftUI
 import Observation
 import HanlinPresentationKit
@@ -89,13 +90,15 @@ public final class HanlinRichDocumentController {
     /// editor's old value, even when the new owner has identical document bytes.
     func applyAuthoredDocument(_ next: HanlinRichDocument,
                                to binding: Binding<HanlinRichDocument>,
-                               validateBinding: @MainActor () throws -> Void) throws {
+                               validateBinding: @MainActor () throws -> Void,
+                               applyDocument: (@MainActor (HanlinRichDocument) throws -> Void)? = nil) throws {
         let revision = replacementRevision
         let current = sessions.values.compactMap(\.session)
         let sessionRevisions = current.map { ($0.id, $0.replacementRevision) }
         try validateBinding()
         let proposedBytes = try Self.authoringReadbackBytes(next)
-        binding.wrappedValue = next
+        if let applyDocument { try applyDocument(next) }
+        else { binding.wrappedValue = next }
         let accepted = binding.wrappedValue
         try validateBinding()
         guard revision == replacementRevision,
