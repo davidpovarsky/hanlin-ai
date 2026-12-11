@@ -114,3 +114,10 @@ The exact selected b318 graph resolved and built successfully; B318-RESOLVE-BUIL
 The published observer repair4db83 uses the already reviewed app-observer cadence inside the existing native deadline: a one-second parent-reap opportunity only when at least four seconds remain. The original four attempts, three-second full request, eight-second freshness, terminal-birth and ownership predicates, physical-footprint metric and all original test bodies remain. The actual expected baseline error and seven focused GCP passes are retained separately in that observer commit.
 
 run_b318_native59_mac2.py now binds a fresh attempt02 directory and simulator name to that reviewed helper. Its original native commands,36 declarations/59 invocations, budgets, signatures and cleanup are unchanged. The accepted BFT is reused; no build or resolver repeat is required. Root independently reviewed the exact operational delta. Attempt02 is not dispatched by this publication and requires genuine current producer handoffs and fresh original resource/lock/source admission.
+
+
+## Original Mac1 continuation after the closed Mac2 metadata failure
+
+The Mac2 original59 attempt01 started zero native cases and is physically closed by 102463a51b3e0f3fc7b7378d6232f832cb321aab32f6c7ccfb116d3d9eb0dc05. The reviewed terminal-reap cadence is published in 4db83a8facbd95342f8f026e1ddf914d306fc042; its focused seven Linux controls are not native product acceptance. Mac2 attempt02 remains staged and NOT_DISPATCHED.
+
+The next selected route reuses the original Mac1 BFT65728, all761 source inputs and267 signed app records, and original294e descriptor without relocation. They were actually reverified under the five normal own locks at12:45:42UTC. The original Mac1 controller changes only its fresh evidence/simulator identity, accepted helper pin and truthful coordination text. Actual root-owned capacity retirement, PRO02 foreground return and a fresh complete resource/source/lock admission remain required. Original59 is still NOT_RUN. There is no new BFT, test change, resource-threshold change, or automatic retry.

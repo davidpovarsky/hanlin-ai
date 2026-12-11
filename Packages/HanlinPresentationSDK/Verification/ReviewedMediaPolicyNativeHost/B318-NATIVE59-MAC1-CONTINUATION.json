@@ -1,0 +1,92 @@
+{
+  "createdAt": "2026-12-11T12:47:11.343143+00:00",
+  "state": "SOURCE_BOUND_NOT_DISPATCHED",
+  "previousReviewedMac1RunnerSHA256": "111b8485f572585ef3bdf354515dee5456e06159915f2cb395118cb6481d0826",
+  "runnerSHA256": "e25656f189bbbb9dcd08ccd032053a49686c99a8b4d46b15013457a07a280ada",
+  "deltaSHA256": "94a17d3faef72ef9cd7b011a76f30e194049a05e7d104d8c94e3f74c3dd3cd05",
+  "exactChanges": [
+    {
+      "before": "original59-native-mac1-01",
+      "after": "original59-native-mac1-02",
+      "occurrences": 1
+    },
+    {
+      "before": "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac1-01",
+      "after": "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac1-02",
+      "occurrences": 1
+    },
+    {
+      "before": "095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6",
+      "after": "1af596bf2cc50d0b33eff82ac8594723b1cb8ffcc4f8ee22709d7e649b978ed9",
+      "occurrences": 1
+    },
+    {
+      "before": "Original b318 native59 after actual BFT physical91368; finite peer envelope2GiB RAM/0.875GiB NEW must be joined against current actual owner receipts in NATIVE-ADMISSION.json before dispatch; no unjoined compiler, native test or GUI producer is permitted",
+      "after": "Original b318 native59 Mac1 attempt02 uses unchanged original BFT65728 and descriptor294e, current source761/app267 exact at12:45UTC. Mac2 prior01 is physically closed102463; Mac2 attempt02 remains staged NOT_DISPATCHED. Completed root UIKit3 physicala27 and exact owned capacity retirement must be joined with actual PRO02 GUI handback and current peers before entry. Unchanged conservative peer envelope2GiB RAM/0.875GiB NEW and OS2GiB; no unjoined compiler, native or GUI producer.",
+      "occurrences": 2
+    }
+  ],
+  "mechanicallyReversedToPreviousOriginal": true,
+  "numericConstantsUnchanged": true,
+  "observerSource": "4db83a8facbd95342f8f026e1ddf914d306fc042",
+  "observerRootReviewSHA256": "aefee55c39981ca094d4632a140aa8a72e8d3097162798192700a380c80b4801",
+  "currentInputReadSHA256": "295530f0846fe942d293b99e52da78d5592b9769e544a691eaeecc6d55c08c76",
+  "requiredSource": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "actualBFT": "65728d77057e25a401727ad93ab38cbce40cd5b720a68abdd892178e2db454d6",
+  "originalDescriptor": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "descriptorRelocation": "NONE",
+  "originalDevice": "new iPhone18Pro/iOS27.0 build24A434",
+  "budgetsUnchanged": {
+    "initialAggregateDiskGiB": 5.875,
+    "postBootMacStorageEntryGiB": 6,
+    "ongoingControllerAbortBelowGiB": 2,
+    "outerBootHeadroomGiB": 8,
+    "ownPhysicalGiB": 3.5,
+    "ownNEWGiB": 3,
+    "peerRAMGiB": 2,
+    "peerNEWGiB": 0.875,
+    "OSGiB": 2,
+    "nativeCommandSeconds": 900,
+    "caseSeconds": 300,
+    "snapshotSeconds": 3,
+    "freshnessSeconds": 8
+  },
+  "execution": {
+    "newBFT": false,
+    "newTests": 0,
+    "nativeDispatch": false,
+    "Mac2AlternativeDispatch": false
+  },
+  "requirements": [
+    "Actual root-owned capacity retirement complete and original source/signatures still exact.",
+    "Current PRO02 actual foreground handback plus fresh complete peer/resource/lock admission.",
+    "One original native attempt only; preserve original Mac2 failed01 and unentered02 controls unchanged."
+  ],
+  "originalMac1Read": {
+    "at": "2026-12-11T12:45:42.410725+00:00",
+    "mode": "READ_ONLY_OWN_ORIGINAL_INPUTS",
+    "Mac1NativeAllocation": false,
+    "state": "ORIGINAL_INPUTS_EXACT",
+    "sourceFiles": 761,
+    "appRecords": 267,
+    "buildResultSHA256": "65728d77057e25a401727ad93ab38cbce40cd5b720a68abdd892178e2db454d6",
+    "buildPhysicalSHA256": "91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8",
+    "descriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+    "checkerSHA256": "1ab99e516a208f4ce91fcde55af17ee83a4aedfc9687ec1eeade456943ea32e8",
+    "descriptorRelocation": "NONE",
+    "XcodePath": "/Applications/Xcode.app",
+    "XcodeVersion": "27.0",
+    "XcodeBuild": "27A266",
+    "freeBytes": 6108811264,
+    "locksAcquired": [
+      "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/operation.lock",
+      "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/operation.lock",
+      "/Users/m1/.local/state/mac-storage/locks/d31d589ce47bdf6e89138469.workspace.lock",
+      "/Users/m1/.local/state/mac-storage/locks/35bc46f414164281a2585ee3.lock",
+      "/Users/m1/.local/state/mac-storage/locks/384e31e70e439aa2cde56b91.packages.lock"
+    ],
+    "sourceMutations": 0,
+    "deviceActions": 0,
+    "normalLocksReleased": true
+  }
+}
