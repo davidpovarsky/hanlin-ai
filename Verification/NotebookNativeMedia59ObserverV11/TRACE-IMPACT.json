@@ -1,0 +1,51 @@
+{
+  "base": "0ba3090e4d6f4c4cac4786ae67966599075fddbc",
+  "originalHelperSHA256": "f7b7673d427ad6e4f5e303c71a17bed51c47ade33eb5dd1ec7a115aa131d7be4",
+  "changedOriginalDefinitions": [
+    "command",
+    "public_snapshot_request",
+    "public_snapshot_child",
+    "main"
+  ],
+  "byteIdenticalOriginalDefinitions": [
+    "ObservationError",
+    "SnapshotChildTimeout",
+    "MetadataTransition",
+    "ProcessDisappeared",
+    "utc",
+    "atomic_json",
+    "parse_processes",
+    "PublicLibproc",
+    "parse_public_argv",
+    "same_process_metadata",
+    "checked_public_detail",
+    "parse_old_zombie_metadata",
+    "verify_old_zombie_census_pid",
+    "verify_exited_census_pid",
+    "collect_public_snapshot",
+    "births_for",
+    "new_device_birth_floor",
+    "exact_launchers",
+    "descendants",
+    "read_phases",
+    "precise_process_lifetime",
+    "OwnedScope",
+    "ObserverDispatch",
+    "require_sample_deadline",
+    "snapshot_for_tick",
+    "machine_sample",
+    "evaluate"
+  ],
+  "originalAssertionsAndFixturesByteIdentical": true,
+  "unchangedExistingTestsExecutedAgain": false,
+  "newTest": "one real original3s child timeout with inert API trace, error-context retention, sanitization and exact forwarding",
+  "nativeCases": 0,
+  "changedSourceOnlyDiagnostics": true,
+  "unchangedOriginalTestFiles": {
+    "test_owned_rss_observer.py": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b",
+    "test_public_census_exit.py": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae",
+    "test_public_old_zombie.py": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279",
+    "test_snapshot_timeout.py": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b"
+  },
+  "original65QualificationLogSHA256": "f4c63a518f2843ad8f6cb6b311568c26480bf56bc4a1f383af94694acd7b6159"
+}

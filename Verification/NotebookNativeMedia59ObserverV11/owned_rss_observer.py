@@ -9,6 +9,8 @@ the caller's new evidence directory. Python 3.9+, macOS command adapters.
 """
 
 import argparse
+from collections import deque
+import math
 import datetime as dt
 import hashlib
 import json
@@ -61,6 +63,89 @@ def atomic_json(path, value):
     os.replace(temporary, path)
 
 
+# Only the public snapshot child emits these bounded, metadata-only records.
+API_TRACE_PREFIX = "NOTEBOOK_NATIVE59_API_TRACE "
+API_TRACE_LIMIT = 32
+API_TRACE_IDENTITIES = {
+    "libproc_init": (), "proc_listallpids": (),
+    "proc_pidinfo": ("pid", "flavor"), "owned_detail_pidinfo_rusage": ("pid",),
+    "sysctl_procargs2": ("pid",), "terminal_ps": ("pid",),
+}
+_API_TRACE_TAIL = deque(maxlen=API_TRACE_LIMIT)
+
+
+def sanitized_api_trace(records):
+    tail = deque(maxlen=API_TRACE_LIMIT)
+    if not isinstance(records, (list, tuple, deque)):
+        return []
+    for item in records:
+        if (not isinstance(item, dict) or type(item.get("api")) is not str
+                or item["api"] not in API_TRACE_IDENTITIES):
+            continue
+        identities = API_TRACE_IDENTITIES[item["api"]]
+        if set(item) != {"api", "stage", "monotonic"} | set(identities):
+            continue
+        if item["stage"] not in ("begin", "end", "error"):
+            continue
+        moment = item["monotonic"]
+        if type(moment) not in (int, float) or moment < 0:
+            continue
+        try:
+            if not math.isfinite(moment):
+                continue
+        except OverflowError:
+            continue
+        if "pid" in identities and (type(item["pid"]) is not int or item["pid"] <= 0):
+            continue
+        if "flavor" in identities and (type(item["flavor"]) is not int or item["flavor"] not in (2, 3, 13)):
+            continue
+        tail.append(dict(item))
+    return list(tail)
+
+
+def emit_api_trace(api, stage, **identity):
+    item = dict(api=api, stage=stage, monotonic=time.monotonic(), **identity)
+    checked = sanitized_api_trace([item])
+    if not checked:
+        raise ObservationError("invalid public API diagnostic record")
+    _API_TRACE_TAIL.append(checked[0])
+    print(API_TRACE_PREFIX + json.dumps(checked[0], sort_keys=True),
+          file=sys.stderr, flush=True)
+
+
+def api_trace_from_stderr(raw):
+    if isinstance(raw, bytes):
+        raw = raw[-262144:].decode("utf-8", "replace")
+    if not isinstance(raw, str):
+        return []
+    records = []
+    # Bound parsing as well as retained output; never copy arbitrary stderr.
+    for line in raw[-262144:].splitlines():
+        if not line.startswith(API_TRACE_PREFIX) or len(line) > 512:
+            continue
+        try:
+            records.append(json.loads(line[len(API_TRACE_PREFIX):]))
+        except (ValueError, TypeError):
+            continue
+    return sanitized_api_trace(records)
+
+
+def api_trace_from_error(error):
+    seen = set()
+    for _ in range(8):
+        if error is None or id(error) in seen:
+            break
+        seen.add(id(error))
+        trace = sanitized_api_trace(getattr(error, "public_api_trace_tail", []))
+        if not trace and isinstance(error, subprocess.TimeoutExpired):
+            trace = api_trace_from_stderr(error.stderr)
+        if trace:
+            return trace
+        # The unchanged insufficient-retry-budget raise retains __context__.
+        error = error.__cause__ or error.__context__
+    return []
+
+
 def command(argv, allow_empty_ps=False, full_snapshot=False):
     env = dict(os.environ, LC_ALL="C", LANG="C", TZ="UTC")
     try:
@@ -74,8 +159,11 @@ def command(argv, allow_empty_ps=False, full_snapshot=False):
     if result.returncode != 0:
         if allow_empty_ps and result.returncode == 1 and not result.stdout.strip():
             return ""  # All explicitly queried processes exited naturally.
-        raise ObservationError("sampler command exit %s: %s: %s" %
-                               (result.returncode, argv[0], result.stderr[:500]))
+        failure = ObservationError("sampler command exit %s: %s: %s" %
+                                   (result.returncode, argv[0], result.stderr[:500]))
+        if full_snapshot:
+            failure.public_api_trace_tail = api_trace_from_stderr(result.stderr)
+        raise failure
     return result.stdout
 
 
@@ -227,6 +315,40 @@ class PublicLibproc:
         if self.libc.sysctl(mib, 3, buffer, C.byref(size), None, 0) != 0:
             raise ObservationError("eligible launcher argv unavailable: pid=%s errno=%s" % (pid, C.get_errno()))
         return parse_public_argv(buffer.raw[:size.value])
+
+
+class TracedPublicLibproc(PublicLibproc):
+    """Trace the unchanged public adapter; no argv, environment or result values."""
+
+    def call(self, api, operation, *args, **identity):
+        emit_api_trace(api, "begin", **identity)
+        try:
+            value = operation(*args)
+        except BaseException:
+            emit_api_trace(api, "error", **identity)
+            raise
+        emit_api_trace(api, "end", **identity)
+        return value
+
+    def __init__(self):
+        self.call("libproc_init", super().__init__)
+
+    def pids(self):
+        return self.call("proc_listallpids", super().pids)
+
+    def info(self, pid, flavor, kind):
+        return self.call("proc_pidinfo", super().info, pid, flavor, kind,
+                         pid=pid, flavor=flavor)
+
+    def detail(self, pid):
+        return self.call("owned_detail_pidinfo_rusage", super().detail, pid, pid=pid)
+
+    def arguments(self, pid):
+        return self.call("sysctl_procargs2", super().arguments, pid, pid=pid)
+
+    def terminal_census_metadata(self, pid, minimum_birth):
+        return self.call("terminal_ps", super().terminal_census_metadata,
+                         pid, minimum_birth, pid=pid)
 
 
 def parse_public_argv(raw):
@@ -404,9 +526,13 @@ def public_snapshot_request(request):
                    full_snapshot=request.get("mode") == "snapshot")
     result = json.loads(text)
     if result.get("state") == "RETRY":
-        raise MetadataTransition(result["error"])
+        failure = MetadataTransition(result["error"])
+        failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
+        raise failure
     if result.get("state") != "OK":
-        raise ObservationError(result.get("error", "public snapshot has no complete result"))
+        failure = ObservationError(result.get("error", "public snapshot has no complete result"))
+        failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
+        raise failure
     value = result["value"]
     for key in ("rows", "births", "arguments"):
         if key in value:
@@ -421,13 +547,16 @@ def births_for(pids):
 
 
 def public_snapshot_child():
+    _API_TRACE_TAIL.clear()
     try:
-        value = collect_public_snapshot(json.loads(sys.argv[2]))
+        value = collect_public_snapshot(json.loads(sys.argv[2]), api=TracedPublicLibproc())
         result = dict(state="OK", value=value)
     except MetadataTransition as error:
-        result = dict(state="RETRY", error=str(error))
+        result = dict(state="RETRY", error=str(error),
+                      apiTraceTail=sanitized_api_trace(_API_TRACE_TAIL))
     except BaseException as error:
-        result = dict(state="ABORT", error=repr(error))
+        result = dict(state="ABORT", error=repr(error),
+                      apiTraceTail=sanitized_api_trace(_API_TRACE_TAIL))
     print(json.dumps(result, sort_keys=True))
     return 0
 
@@ -853,6 +982,7 @@ def main():
             time.sleep(max(0, args.interval - (time.monotonic() - tick)))
     except BaseException as error:
         failure = dict(state="ABORT_REQUIRED", at=utc(), error=repr(error),
+                       publicAPITraceTail=api_trace_from_error(error),
                        samples=number, observedPeakRSSBytes=scope.peak if scope else None,
                        observedPeakPhysicalFootprintBytes=scope.footprint_peak if scope else None,
                        memoryMetric=metric,
