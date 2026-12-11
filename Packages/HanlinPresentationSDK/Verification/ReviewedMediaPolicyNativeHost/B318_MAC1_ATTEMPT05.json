@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T15:13:17.979723+00:00",
+  "state": "SOURCE_ONLY_NOT_STAGED_NOT_DISPATCHED",
+  "baseActualRunnerSHA256": "9eaebb5b882f5ebe0fac6605907e9482c69f0e6c81d8e3b2398fc4aa36ba31dd",
+  "candidateRunnerSHA256": "3e183a1589591f141664ac793a324135878189ab8d1ad48ca035acefe460dd59",
+  "bindingDiffSHA256": "8c7f28d5a5e27ad3aefe24c111b46974cd4738d5aa7c33f6a342ae35f79efa07",
+  "stringIdentityChanges": 5,
+  "changedOccurrences": 6,
+  "all145NumericLiteralsIdentical": true,
+  "fullMechanicalReverseIdentical": true,
+  "diagnosticCommit": "500cf5ef5d16d9b4173971908da9362775ddf5e0",
+  "observerCommit": "727aaa2b29ffdb364d493a2a381e7705e23bf2b7",
+  "helperSHA256": "b449aef7b6d42c6982552a1a549de3216350af9d8a903ddc3ce2e3df35e783af",
+  "warmSHA256": "26fe2e6a0547f3f892a6ea10e11b002b6c797dc93501eba075ad31bde9ed01a2",
+  "preservedSourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "preservedBFTSHA256": "65728d77057e25a401727ad93ab38cbce40cd5b720a68abdd892178e2db454d6",
+  "preservedOriginalDescriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "originalCounts": {
+    "methods": 36,
+    "arguments": 59,
+    "sourceFiles": 761,
+    "signedAppRecords": 267,
+    "pins": 20
+  },
+  "nativeCasesExecutedByThisBinding": 0,
+  "nativeStatus": "NOT_RUN",
+  "actual04RawCommit": "af46511bd83003d2eade26ba31119ccd2970eab2",
+  "actual04PhysicalSHA256": "66ca5793cdb347f1f542d65bd72b74a60b1a32d69d6af132b8a84e9832cbc62e",
+  "requiresFreshActualPDF4AndPeerPhysicalHandoff": true,
+  "noNewTestsHarnessOrMacAction": true
+}

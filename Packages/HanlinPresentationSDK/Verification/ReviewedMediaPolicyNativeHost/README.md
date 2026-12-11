@@ -184,3 +184,26 @@ was explicitly unowned; the later real sampled private3049 group was checked.
 All3.5GiB RAM/3GiB NEW were returned. No retry or standing native reservation.
 The64-file raw packetbf6f9def and initial post-dispatch PID-absence read are
 preserved in Evidence/B318-Mac1-04. No encrypted archive restore is claimed.
+
+## Original Mac1 attempt05: reviewed source and stage only
+
+The exact original04 runner is advanced by five string identities/six
+occurrences only: new evidence/device names, published727aaa helperb449/
+warm26fe, and truthful current peer prerequisites. All145 numeric constants,
+36 methods/59 arguments,761 source inputs,267 signed app records,20 pins,
+accepted BFT65728 and original294e descriptor remain unchanged. Root review
+fee8090e mechanically verified the complete reverse diff.
+
+The diagnostic500cf5e commit retains bounded compared public identity fields.
+Its separately reviewed727aaa descendant fixes the reachable census time
+anchor bug proven by one focused method (four collector calls), while
+retaining the original start, precise reuse rejection and all3s/8s budgets.
+This does not retrospectively establish the condition that failed for3173.
+
+The four operational files were staged15:20:55UTC under ROOT EX/SDK SH.
+STAGING865a and input6386 verify all current inputs; no compiler, simulator,
+GUI or native test was started. ROOT PDF4 physically returned, but actual
+Inspector archival I/O, PRO02 S07 and any device cleanup must still be joined
+or physically returned before entry. The current source publication is
+NOT_DISPATCHED and does not claim a native result or a standing reservation.
+Actual04/03 and all earlier failures and closure receipts remain unchanged.

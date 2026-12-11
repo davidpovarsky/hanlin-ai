@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T15:19:27.057528+00:00",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "review": "ACCEPT_SOURCE_FOR_ORIGINAL_NATIVE05_AFTER_FRESH_PEER_JOIN",
+  "observerSHA": "727aaa2b29ffdb364d493a2a381e7705e23bf2b7",
+  "diagnosticSHA": "500cf5ef5d16d9b4173971908da9362775ddf5e0",
+  "publishedFiles": {
+    "owned_rss_observer.py": "b449aef7b6d42c6982552a1a549de3216350af9d8a903ddc3ce2e3df35e783af",
+    "warm_snapshot_worker.py": "26fe2e6a0547f3f892a6ea10e11b002b6c797dc93501eba075ad31bde9ed01a2",
+    "test_census_time_anchor.py": "32c6ea906b6a23882a436e70d463cc29297916784b9a59804ccb7f55cea1f30c"
+  },
+  "runnerSHA256": "3e183a1589591f141664ac793a324135878189ab8d1ad48ca035acefe460dd59",
+  "original04RunnerSHA256": "9eaebb5b882f5ebe0fac6605907e9482c69f0e6c81d8e3b2398fc4aa36ba31dd",
+  "all145NumericLiteralsIdentical": true,
+  "mechanicalReverseExact": true,
+  "focusedRegression": {
+    "distinctMethods": 1,
+    "collectorInvocations": 4,
+    "rawSHA256": "9adbcd5039d117d21dbef19e7061fc24e9be0aa99a80e0164870ac21a5b10a31",
+    "testSHA256": "32c6ea906b6a23882a436e70d463cc29297916784b9a59804ccb7f55cea1f30c",
+    "actualMacResult": false
+  },
+  "reason": "Census wall-clock start precedes public PID list acquisition; a child can legitimately join the returned census after that earlier timestamp. A finite nondecreasing census-completion anchor corrects only that birth upper bound. Original snapshot start/freshness/request deadlines, full graph edges, exact repeated metadata/lifetime reads, owner scope and metric accounting remain. Baseline same-metadata birth-during-census refuses; candidate includes/counts; post-census birth and precise lifetime reuse both refuse. Diagnostic fields are bounded public scalar identities only.",
+  "actual04Cause": "UNKNOWN: raw04 omitted paired fields; no retroactive3173 classification",
+  "nativeAcceptance": "NOT_RUN; original59 remains required",
+  "actualPDF4Closure": "d24cdc17169a540e75f7b13276a0d3d29eba1b956b4cc7ae905b4fef1d97ab33",
+  "next": "Only original05 stage/execute after current peers fit. Extra actual archive RAM must be counted or physically returned; no assumed expiry, no second harness/ABI campaign."
+}
