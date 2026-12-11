@@ -216,6 +216,23 @@ async function closeOriginalWidgetTypes({root,cache,files,manifest,changes,publi
   }
 }
 
+// These are the upstream app's record browser/migration/export screens and
+// its UI store. No native JSExport provider/runtime references them; they
+// require the original app's separate action catalog, not the runtime API.
+const originalApplicationUI=new Set([
+  'Common/ScriptWidgetDiagnosticExportView.swift','Common/ScriptWidgetRecordStore.swift',
+  'Common/ScriptWidgetRecordsView.swift','Common/ScriptWidgetStorageUpgradeView.swift',
+  'Common/ScriptWidgetSettingsView.swift'
+]);
+export function originalServiceRelativePath(item) {
+  const originalRoot='Shared/ScriptWidgetRuntime/';
+  if(item.type!=='blob'||!item.path.startsWith(originalRoot)||!item.path.endsWith('.swift'))return null;
+  const relative=item.path.slice(originalRoot.length);
+  if(originalApplicationUI.has(relative))return null;
+  if(!['Common/','Plugin/','Widget/API/','Widget/Runtime/'].some(folder=>relative.startsWith(folder))&&relative!=='Widget/Component/ScriptWidgetRuntimeElement.swift')return null;
+  return relative;
+}
+
 export async function refreshOriginalSources({root,cache,publications,archives,mergeCache=cache}) {
   const manifestPath='docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json';
   const manifest=await json(path.join(root,manifestPath));
@@ -357,22 +374,11 @@ export async function refreshOriginalSources({root,cache,publications,archives,m
     files.set(local,bytes);manifest.files.push({repository:'everettjf/scriptwidget',commit,upstream:item.path,upstreamBlob:blob(bytes),local,localSHA256:sha(bytes),byteIdentical:true,adaptation:'New original component; native compilation required.'});
     changes.push({path:local,originalAfterSHA256:sha(bytes),added:true});
   }
-  // These are the upstream app's record browser/migration/export screens and
-  // its UI store. No native JSExport provider/runtime references them; they
-  // require the original app's separate action catalog, not the runtime API.
-  const originalApplicationUI=new Set([
-    'Common/ScriptWidgetDiagnosticExportView.swift','Common/ScriptWidgetRecordStore.swift',
-    'Common/ScriptWidgetRecordsView.swift','Common/ScriptWidgetStorageUpgradeView.swift'
-  ]);
   const serviceRoot='Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/';
   if(manifest.files.some(entry=>entry.local.startsWith(serviceRoot))) {
-    const originalRoot='Shared/ScriptWidgetRuntime/';
     const knownServiceFiles=new Set(manifest.files.map(entry=>entry.local));
     for(const item of tree.tree??[]) {
-      if(item.type!=='blob'||!item.path.startsWith(originalRoot)||!item.path.endsWith('.swift'))continue;
-      const relative=item.path.slice(originalRoot.length);
-      if(originalApplicationUI.has(relative))continue;
-      if(!['Common/','Plugin/','Widget/API/','Widget/Runtime/'].some(folder=>relative.startsWith(folder))&&relative!=='Widget/Component/ScriptWidgetRuntimeElement.swift')continue;
+      const relative=originalServiceRelativePath(item);if(relative===null)continue;
       const local=serviceRoot+relative;if(knownServiceFiles.has(local))continue;
       if(existsSync(path.join(root,local)))throw new Error('New original service source collides with a host file: '+local);
       const bytes=await source(raw('everettjf/scriptwidget',commit,item.path),cache);files.set(local,bytes);

@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ORIGINAL_RUNTIME_REFRESH_SOURCE_REVIEW",
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "CLEAR_SOURCE_ONLY_CORRECTED_ORIGINAL_REFRESH_CLOSURE",
+  "scope": "Read-only Git bodies, complete Git tree joins, exact source transformations and existing fixture review. No original export, generator, native compiler or test was executed by this reviewer.",
+  "base": {
+    "commit": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+    "tree": "7331e4738e3ac9e8f52e44cee734a38e2da0fa50",
+    "nextIntegrationBaseReportedByRoot": "82bb6f366f8782c6fe747dc0a677dc2fce1bdefd",
+    "nextBaseQualification": "Root reports PR59 changes only Share producer/test/evidence and no Runtime input path; this review independently joins d03."
+  },
+  "priorSourceReview": {
+    "gitBlob": "4003272bdda31034af8fcc7fcdd3c0b13a6dfd5a",
+    "bytes": 16918,
+    "sha256": "43107b6d05e341199181f6f2e9ac3e21e57309908954ddb1462c70596f9c0493",
+    "verdict": "Intermediate Runtime/manifest/native-test correction; genuine dependency refresh required."
+  },
+  "historicalClosure": {
+    "gitBlob": "0f606e1d58e946fecda452402d72855939ff6260",
+    "bytes": 91582,
+    "sha256": "4501d2664a8c70642b23bf4f363e4776a11f4aa1c1b4bfde630dcda75b7742f0",
+    "retainedFindings": {
+      "settingsUI": {
+        "status": "BLOCKING_COHERENT_RAW_PACKAGE",
+        "introduced": "7573f64c1d3e592a4ef1f76b9c104dd7c79ecb5f",
+        "missingSource": "760e1e0f5f638363da4c7a080773221bd05719ee",
+        "types": [
+          "ScriptWidgetSettingsMigration",
+          "ScriptWidgetRecordKind"
+        ],
+        "existingExcludedPath": "Common/ScriptWidgetRecordStore.swift",
+        "ownerAssignedCorrection": "Extend existing originalApplicationUI with SettingsView; existing Node regression; Source owns"
+      },
+      "wrapperDigest": {
+        "status": "BLOCKING_PHYSICAL_INPUT_AUTHENTICATION",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+        "gitBlob": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+        "bytes": 30192,
+        "declared": "a056b0f95a33dc962c4cf0843369aa599b9351499a2a8206679347a9295a926d",
+        "actual": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4",
+        "preserveOriginalManifest": true,
+        "firstDetectedBy": "Root full267 body verification",
+        "independentRetainedBodyConfirmed": true
+      },
+      "countText": {
+        "status": "NONOPERATIVE_DESCRIPTION",
+        "actual": "97 existing +3 new +6 catalog =106 raw next paths"
+      },
+      "noRuntime": true
+    }
+  },
+  "originalEngine": {
+    "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+    "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+    "bytes": 32038,
+    "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200"
+  },
+  "correction": {
+    "production": {
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "gitBlob": "25c88f07a76b964f6730121ae3268a196a7db729",
+      "bytes": 32216,
+      "sha256": "0617838b9c2286bfc46bf3888e0a8e41827375a6b5d73a4ffa2d1cd2eb562297"
+    },
+    "test": {
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "gitBlob": "b58d3a2e5e01a6ea7576373093ebe540e12d354f",
+      "bytes": 13017,
+      "sha256": "9997c85e5632a6a09b4f39e46e98dfd6187c2ae75aed55e9b3c77a5cdc26f922"
+    },
+    "independentChecks": {
+      "productionFullReverseAndForward": true,
+      "oldGit": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+      "newGit": "25c88f07a76b964f6730121ae3268a196a7db729",
+      "movedBlock": {
+        "bytes": 1008,
+        "sha256": "c7b87810275e66ea8f5d9dd002a29a03da156748fb223b179cc8fcdb460fc1e7"
+      },
+      "oldServiceBlock": {
+        "bytes": 1853,
+        "sha256": "9cdce451b5c0b77de9a71efda74e03a0e9b3a7268a69b9f05d86cc742b4d6d0f"
+      },
+      "newServiceBlock": {
+        "bytes": 1023,
+        "sha256": "6181c062541d7ee23739a169451475fb9070bc9c05b431e7b170eda42b92ddba"
+      },
+      "unchangedScannerTail": {
+        "bytes": 659,
+        "sha256": "1d699207363ee9426bfd040d3bd641f164827d93f2b080b6781c175c0c7b2654"
+      },
+      "allEarlierFunctionsExact": true,
+      "entireRefreshBeforeScannerExact": true,
+      "entireRefreshAfterScannerExact": true,
+      "treeMetadataSelection": {
+        "old": 55,
+        "current": 54,
+        "removed": [
+          "Common/ScriptWidgetSettingsView.swift"
+        ],
+        "added": [],
+        "execution": "independent Boolean comparison of authenticated tree rows; no source module imported or invoked"
+      },
+      "testFullReverse": true,
+      "oldMethods": 13,
+      "newMethods": 14,
+      "appendBytes": 1687,
+      "testStatus": "NOT_RUN",
+      "oldBaselineCannotImportNewExport": true
+    },
+    "receipt": {
+      "gitBlob": "1b7eb10fcf72df3ce11bd06b12d1849ac4025f6e",
+      "bytes": 16837,
+      "sha256": "769867e2862ca00924acec67842dcbcfac4fe27df1373f1cdd365b69b4089835"
+    },
+    "patch": {
+      "gitBlob": "86fd60934b07283e95c96458b432ed4b7f2619d7",
+      "bytes": 6556,
+      "sha256": "bdc3cae6c145ee805ada6b4ca1453571f666b64e7efab267291f1168a83a2c3e"
+    },
+    "authorInverseReplay": [
+      {
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "groups": 2,
+        "forward": true,
+        "reverse": true,
+        "allIntermediateDigests": true
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "groups": 2,
+        "forward": true,
+        "reverse": true,
+        "allIntermediateDigests": true
+      }
+    ],
+    "strictPatch": [
+      {
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "hunks": 2,
+        "wholeResultExact": true
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "hunks": 2,
+        "wholeResultExact": true
+      }
+    ]
+  },
+  "originalExportContract": {
+    "export": "refreshOriginalSources",
+    "arguments": "{root,cache,publications,archives,mergeCache}",
+    "currentArchives": "Map keyed by package names; each value {file,sha256,paths:new Set(actualTarMembers)}. Every complete archive must first match authentic declared SHA512 and SHA256.",
+    "originalPrivateHelper": "publicationArchive in resolve-upstreams.mjs is not exported. Importing that module does not provide it as a named export, and the broader resolver CLI is outside this component scope.",
+    "inputRoot": "Owned isolated exact input copy; no fake Git, command interception or source/manifest substitutions beyond reviewed overlays.",
+    "headGate": "Original actual git ls-remote must return632ed5bc1e8f1b8447a0f6b8299ca04e3915434b. Check result.receipt.scriptWidgetCommit before applying any returned files. A different HEAD or thrown error is retained and stops publication.",
+    "output": "Persist the entire returned Map and exact receipt, with actual file identities. Do not cherry-pick only Runtime changes; actual guard-preserving dependency merges and generated/catalog output identities remain required.",
+    "timeBoundary": "Original fetchOriginalResponse has 60000ms HTTP timeout. Existing Git/tar calls have output bounds but no component-wide or per-process timeout; the original admitted finite Root operation remains required."
+  },
+  "archiveSource": {
+    "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+    "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+    "bytes": 30267,
+    "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3",
+    "publicationProvenance": {
+      "path": "Scripts/MiniApps/upstream-resolution.json",
+      "gitBlob": "6a9440bd9ceb0d531da6210b08df08e53b5c7fbe",
+      "bytes": 15092,
+      "sha256": "a2491cd97db234c8a88e9e21b34538862a76c5e28f13b17678c4e8870968e1ad"
+    },
+    "tuples": [
+      {
+        "name": "@expo/ui",
+        "version": "58.0.29",
+        "tarball": "https://registry.npmjs.org/@expo/ui/-/ui-58.0.29.tgz",
+        "integrity": "sha512-+zeaoDU1zS1rKe1afVsH8sh7+b+HNZyq93ZL0BRJ03RtrxZyYxKljqOcl78Q9NkX1oOO8CdQxzhFa8Dl6o52ug==",
+        "sha256": "559c84d9d72234fb5df033794e94dfb04cd6f99989f14685c3abbb397dc3f37c"
+      },
+      {
+        "name": "expo-modules-core",
+        "version": "58.1.0",
+        "tarball": "https://registry.npmjs.org/expo-modules-core/-/expo-modules-core-58.1.0.tgz",
+        "integrity": "sha512-eXHOPyxHkDyTxUWnKEatC+Hx4tLoPWCPd5pCynAU4WkaBvAG/l5t/wu5jXiE5eh2CRr2NU4iAQePX2zUfNEVhA==",
+        "sha256": "bb1bcaac52c1409fa58bb7268bae8eed9b472acb91c1653687013890e1a27524"
+      },
+      {
+        "name": "expo-widgets",
+        "version": "58.0.29",
+        "tarball": "https://registry.npmjs.org/expo-widgets/-/expo-widgets-58.0.29.tgz",
+        "integrity": "sha512-iDq5M3+T5OXcldvHmUbedptclmMLeckMwSHa7KDdUeqy0l/EStNphANZB1QiCMwcDaxwDKQ0/47BkrQXv6EtOQ==",
+        "sha256": "438dec5be1800a7b2bc9dd6987f15a9226831a54aec94e1243a1075a8e1fa670"
+      }
+    ],
+    "physicalArchivesVerifiedByReviewer": false
+  },
+  "generation": {
+    "source": {
+      "path": "Scripts/MiniApps/generate-scriptwidget-types.mjs",
+      "gitBlob": "52c840d15eeb61db4ddcaa90367c21b7cba2e641",
+      "bytes": 2623,
+      "sha256": "1bfd0374d0340080c9dd256126eef9b03b3f1d579a874fdd921cd87bc372ae13"
+    },
+    "package": {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/package.json",
+      "gitBlob": "089153bcb5adf57dc25f206a9dad3114c9cff80d",
+      "bytes": 18,
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae"
+    },
+    "commands": [
+      "node <owned-root>/Scripts/MiniApps/generate-scriptwidget-types.mjs",
+      "node <owned-root>/Scripts/MiniApps/generate-scriptwidget-types.mjs --check"
+    ],
+    "priorGate": "Full accepted-HEAD returned Map persisted first.",
+    "catalogBodies": [
+      {
+        "path": "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+        "upstream": "Editor/editorfe/src/scriptWidgetAPI.js",
+        "gitBlob": "1fae4232f1c180ed92afcc6a0e5d800c7dfc3f14",
+        "bytes": 16302,
+        "sha256": "11651690dce50b4f1505be5f4a90f228fac00fe2cf22b27efebd1645edcd4e61",
+        "hashOrigin": "independent complete upstream source read"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/upstream/storageAPICatalog.js",
+        "upstream": "Editor/editorfe/src/storageAPICatalog.js",
+        "gitBlob": "00cc0440463e0d9f88f61325a6fe7f78f0c99c58",
+        "bytes": 2067,
+        "sha256": "9b9cb5e46575b38697d56d0263fa147d50cd9bef6685f82ddd175ebe561b9f45",
+        "hashOrigin": "independent complete upstream source read"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+        "upstream": "Editor/editorfe/src/dataAPICatalog.js",
+        "gitBlob": "352c8a8229176e9b054a50a1543976739189f050",
+        "bytes": 50645,
+        "sha256": "8d65401a39d233916bf91ee3ab8872cbfc6e4b4277d3a8694fa790f57f475a50",
+        "hashOrigin": "independent complete upstream source read"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/upstream/LICENSE",
+        "upstream": "LICENSE",
+        "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "hashOrigin": "same Git blob as current provenance-bound local source"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/upstream/NOTICE",
+        "upstream": "NOTICE",
+        "gitBlob": "885cae4bc3587ea750e8f15e543d2358d4306c54",
+        "bytes": 592,
+        "sha256": "39d8aedeb5890cc1a1cda786d80b0133faf27f72df1158beacd1406ed275c249",
+        "hashOrigin": "same Git blob as current provenance-bound local source"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/upstream/systemAPICatalog.js",
+        "upstream": "Editor/editorfe/src/systemAPICatalog.js",
+        "gitBlob": "73a003e7444444f2278e4398499c1cfbf8abb0ae",
+        "bytes": 23085,
+        "sha256": "78f83702de1766718ebfde97151a373094fe38f2e480d0b915d99e968b862c90",
+        "hashOrigin": "independent complete upstream source read"
+      }
+    ],
+    "imports": "scriptWidgetAPI -> storageAPICatalog + dataAPICatalog; data -> systemAPICatalog; no further module import.",
+    "output": "Scripts/MiniApps/scriptwidget/components.d.ts",
+    "expectedOutputSHA256": null,
+    "unmappedCurrentComponentPropertyTypes": [],
+    "notExecuted": true
+  },
+  "testMeaning": {
+    "methodsBefore": 13,
+    "methodsAfter": 14,
+    "oldBodiesExact": true,
+    "newMethod": "original service discovery excludes app settings UI while retaining native settings and platform services",
+    "coverage": "Retains seven eligible paths; rejects five app-only paths and six type/prefix/suffix/folder fence variants; uses the production predicate called by the original scanner.",
+    "baseline": "The old source does not export the new predicate. A new-fixture import error against the old module is not a defect-detecting red test. No shim or visibility baseline is introduced.",
+    "nodeActualReport": {
+      "source": "Root collaboration message only",
+      "receiptSHA256": "d8c41a5962a1ac266545a57ab899dcdfae32e906252f54d6f6539a4ce91ffd1c",
+      "reportedResult": "14 PASS,0 fail,0 skip; Node24.22.0;179.692846ms",
+      "independentRawGitRead": false
+    },
+    "nativeTest": "Real-session settings/XML method remains separate and NOT_RUN by this reviewer."
+  },
+  "unresolved": {
+    "actualRootMaterialization": false,
+    "originalExportResult": false,
+    "originalTypesOutput": false,
+    "completeRawPackageCompilation": false,
+    "nativeSettingsOrBluetoothOrAudioCapability": false,
+    "refChangesByReviewer": false
+  },
+  "currentClosure": {
+    "gitBlob": "da2ca4836331eac1c0212166f42da4a1ca7a026d",
+    "bytes": 111264,
+    "sha256": "c97ce3d44e37c02e1b7461fcadc507f5644f48028312a3b030701909e4805e34"
+  },
+  "currentInputClosure": {
+    "counts": {
+      "baseFiles": 266,
+      "baseBytes": 7663453,
+      "refreshFiles": 266,
+      "refreshBytes": 7665532,
+      "withCarriedTestFiles": 268,
+      "withCarriedTestBytes": 7688758,
+      "withCompleteNodeValidationFiles": 271,
+      "withCompleteNodeValidationBytes": 7730073,
+      "nodeValidationFiles": 6,
+      "nodeValidationBytes": 88768
+    },
+    "fullBasePathBlobModeByteJoins": 266,
+    "manifestRows": 259,
+    "uniqueManifestLocalPaths": 258,
+    "completeSubsetSwiftRows": 113,
+    "subsetRowsOutsideManifest": [
+      "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/DictionaryContext.swift",
+      "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/HanlinExpoWidgetOriginalBootstrap.swift"
+    ],
+    "allManifestInputDigestsIndependentlyFetched": false,
+    "digestEvidence": "Current tree joins independently prove exact Git identity/mode/size. Manifest digests were declared by the original manifest. This reviewer independently verifies the sole stale wrapper digest from its full current body; Root reports full physical input-body validation. Do not conflate these two evidence levels.",
+    "onlyInputCorrection": [
+      {
+        "index": 147,
+        "before": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+          "mode": "100644",
+          "gitBlob": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+          "bytes": 30192,
+          "sha256": "a056b0f95a33dc962c4cf0843369aa599b9351499a2a8206679347a9295a926d"
+        },
+        "after": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+          "mode": "100644",
+          "gitBlob": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+          "bytes": 30192,
+          "sha256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4"
+        }
+      }
+    ],
+    "reviewedOriginalOverlaysPreserved": true,
+    "expectedNativeAdditions": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+        "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+        "upstreamBlob": "ed84052156c5034109b493ee4d2c9e3b2946a4ff",
+        "bytes": 9630,
+        "presentInCurrentGit": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
+        "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetSystemAudio.swift",
+        "upstreamBlob": "b91219b175a736f6e74f2dec04b366ed851df822",
+        "bytes": 9276,
+        "presentInCurrentGit": false
+      }
+    ],
+    "nextRequests": {
+      "originalURLs": 100,
+      "currentExistingScriptWidget": 97,
+      "newNative": 2,
+      "catalog": 6,
+      "nextRawPaths": 105,
+      "treeRequests": 1
+    },
+    "completeNodeClosure": [
+      {
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "mode": "100644",
+        "gitBlob": "b58d3a2e5e01a6ea7576373093ebe540e12d354f",
+        "bytes": 13017,
+        "sha256": "9997c85e5632a6a09b4f39e46e98dfd6187c2ae75aed55e9b3c77a5cdc26f922"
+      },
+      {
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "mode": "100644",
+        "gitBlob": "25c88f07a76b964f6730121ae3268a196a7db729",
+        "bytes": 32216,
+        "sha256": "0617838b9c2286bfc46bf3888e0a8e41827375a6b5d73a4ffa2d1cd2eb562297"
+      },
+      {
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "mode": "100644",
+        "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+        "bytes": 30267,
+        "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3"
+      },
+      {
+        "path": "Scripts/MiniApps/upstream-fetch.mjs",
+        "mode": "100644",
+        "gitBlob": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+        "bytes": 2220,
+        "sha256": "762ec94347f12c2ae7cc8bf3b6f4296d5d730c6980b8689f67abf8427df59743"
+      },
+      {
+        "path": "Scripts/Expo/build-original-expo-source.mjs",
+        "mode": "100644",
+        "gitBlob": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+        "bytes": 9828,
+        "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/Fixtures/expo-ui-58.0.29/SlotView.swift",
+        "mode": "100644",
+        "gitBlob": "f6645b2990a7cfd6a8cee8aeee20e671744ff556",
+        "bytes": 1220,
+        "sha256": "cdaa678a318b3a57c40305235feaa5c1a50e052179f2900a335cafced9772747"
+      }
+    ],
+    "treeNodeJoins": [
+      {
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "originalTreeJoin": true,
+        "overlay": true
+      },
+      {
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "originalTreeJoin": true,
+        "overlay": true
+      },
+      {
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "originalTreeJoin": true,
+        "overlay": false
+      },
+      {
+        "path": "Scripts/MiniApps/upstream-fetch.mjs",
+        "originalTreeJoin": true,
+        "overlay": false
+      },
+      {
+        "path": "Scripts/Expo/build-original-expo-source.mjs",
+        "originalTreeJoin": true,
+        "overlay": false
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/Fixtures/expo-ui-58.0.29/SlotView.swift",
+        "originalTreeJoin": true,
+        "overlay": false
+      }
+    ],
+    "authenticTreeLinks": {
+      "root": "7331e4738e3ac9e8f52e44cee734a38e2da0fa50",
+      "packages": "261eb5f0245b8ac1bffb828f28c78b9baad22fac",
+      "packageTrees": [
+        {
+          "path": "Packages/HanlinPlatform",
+          "tree": "60f59ebe4d0117f64ee44602fe08dfa68a24a8c8",
+          "truncated": false
+        },
+        {
+          "path": "Packages/HanlinExpoRuntime",
+          "tree": "8e0bc9ff6dc85a51c526278a28c7a2d46d7f1757",
+          "truncated": false
+        },
+        {
+          "path": "Packages/HanlinExpoWidgetSubset",
+          "tree": "fc93855b928d82feed59819077aae3fb698709b0",
+          "truncated": false
+        },
+        {
+          "path": "Packages/HanlinWidgetSDK",
+          "tree": "b0327bc0f5117004c2aa6f02042c704c00e986e2",
+          "truncated": false
+        }
+      ],
+      "scripts": "3260e7eeb3b74c48fab8ba5a5158d9a3384c1a74",
+      "docsWidgetEngines": "4b9053126c380074f48505ddd563ccccfdcee29e",
+      "allRelevantTreesComplete": true
+    }
+  },
+  "resolvedFindings": [
+    {
+      "finding": "The old source scanner would import SettingsView while explicitly excluding its RecordStore dependency.",
+      "correction": "25c88 extracts the original service predicate and adds only SettingsView to the existing app-UI exclusion. This preserves runtime Metadata/Settings, Bluetooth and Audio sources; all original selection fences and write/merge guards remain. 55-to-54 is an independent authenticated-tree policy comparison, not a compiler run.",
+      "proof": [
+        "7573f64c1d3e592a4ef1f76b9c104dd7c79ecb5f",
+        "760e1e0f5f638363da4c7a080773221bd05719ee",
+        "25c88f07a76b964f6730121ae3268a196a7db729"
+      ]
+    },
+    {
+      "finding": "The old closure copied a stale SHA256 from the original manifest for current wrapper10bc.",
+      "correction": "da2ca changes only the closure input digest to actual0164. The original manifest itself is not edited for that row. The existing host-adapter branch updates localSHA256 from actual bytes on a successful genuine refresh.",
+      "proof": [
+        "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+        "da2ca4836331eac1c0212166f42da4a1ca7a026d"
+      ]
+    }
+  ],
+  "conclusion": "No remaining scoped source blocker in the corrected input closure or original service-selection correction. This verdict permits Root to assess its bounded original component invocation; it is not an execution grant or acceptance of an as-yet-unproduced coherent package. The real returned map, actual archives, generator outputs and native build/test facts remain Root-owned later evidence.",
+  "supportingReadset": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+      "bytes": 32038,
+      "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+      "bytes": 11302,
+      "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616"
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetSettingsView.swift",
+      "gitBlob": "7573f64c1d3e592a4ef1f76b9c104dd7c79ecb5f",
+      "bytes": 19665,
+      "sha256": "8f5148ef2a6c8b39ba0bbad07aca5ee5d311a7e2beff06d91b203ebaa376ce46"
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetRecordStore.swift",
+      "gitBlob": "760e1e0f5f638363da4c7a080773221bd05719ee",
+      "bytes": 51280,
+      "sha256": "12cd0ea72632cba9adc243973de74c6fb2bc7d0cfe36d07aaf929ab7db0112aa"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "gitBlob": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+      "bytes": 30192,
+      "sha256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4"
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": null,
+      "gitBlob": "482f7cae3ca1235441e8661d6af1ac1ea2f4c84e",
+      "bytes": 40395,
+      "sha256": "32029d80339ee98a645ef8b8e0e8c377350194ffd10a24a8a0b9d9bbcb9a022a"
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": null,
+      "gitBlob": "ed84052156c5034109b493ee4d2c9e3b2946a4ff",
+      "bytes": 9630,
+      "sha256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902"
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetSystemAudio.swift",
+      "gitBlob": "b91219b175a736f6e74f2dec04b366ed851df822",
+      "bytes": 9276,
+      "sha256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41"
+    }
+  ],
+  "sourceGuardCompatibility": {
+    "priorFullReview": "4003272bdda31034af8fcc7fcdd3c0b13a6dfd5a",
+    "noNativeUIOrNewRendererAdded": true,
+    "originalRuntimeSettingsUse": "WidgetPackageSettings and manifest types from genuine Metadata refresh, original namespaced native Storage, and current Package/RunningState/version definitions. No SettingsView/RecordStore import is needed by the runtime binding.",
+    "pendingLocalMerges": "Metadata row175 retains local domain validation; Package row177 retains original host metadata, selected execution and snapshot limits while advancing original native API version; RunningState retains original cancellation/accounting/session guards. Their exact outputs must come from the genuine original merge and be reviewed.",
+    "runtimeOverlay": "23f1 retains all four authenticated632 Runtime additions and the captured XML session; it was independently reviewed earlier. No current-source substitution or historical acceptance is introduced."
+  },
+  "creationScope": "This review is the only artifact authored by this lane in this task. No product source, tree, commit, branch/ref, host, compiler or test operation."
+}

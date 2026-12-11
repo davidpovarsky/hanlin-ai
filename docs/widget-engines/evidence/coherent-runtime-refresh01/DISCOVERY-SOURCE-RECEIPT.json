@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_SETTINGS_APPLICATION_UI_BOUNDARY_CORRECTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceCommit": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+  "sourceTree": "7331e4738e3ac9e8f52e44cee734a38e2da0fa50",
+  "problem": {
+    "upstreamCommit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+    "settingsView": {
+      "path": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetSettingsView.swift",
+      "gitBlob": "7573f64c1d3e592a4ef1f76b9c104dd7c79ecb5f",
+      "bytes": 19665,
+      "sha256": "8f5148ef2a6c8b39ba0bbad07aca5ee5d311a7e2beff06d91b203ebaa376ce46"
+    },
+    "excludedRecordStore": {
+      "path": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetRecordStore.swift",
+      "gitBlob": "760e1e0f5f638363da4c7a080773221bd05719ee",
+      "bytes": 51280,
+      "sha256": "12cd0ea72632cba9adc243973de74c6fb2bc7d0cfe36d07aaf929ab7db0112aa"
+    },
+    "dependency": "SettingsView calls ScriptWidgetSettingsMigration.Outcome/appliesTo/migrate and ScriptWidgetRecordKind.load; those declarations are in the already-excluded original app RecordStore. Its live store also uses original app manager/App Group identities.",
+    "boundary": "Add only Common/ScriptWidgetSettingsView.swift to the existing originalApplicationUI exclusions. Runtime settings declarations remain in Common/ScriptMetadata.swift. No Records engine or app storage UI is imported."
+  },
+  "changes": [
+    {
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "before": {
+        "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+        "bytes": 32038,
+        "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200"
+      },
+      "after": {
+        "gitBlob": "25c88f07a76b964f6730121ae3268a196a7db729",
+        "bytes": 32216,
+        "sha256": "0617838b9c2286bfc46bf3888e0a8e41827375a6b5d73a4ffa2d1cd2eb562297"
+      },
+      "groups": [
+        {
+          "label": "extract existing service-selection branch and add SettingsView to its existing app-UI exclusion",
+          "beforeUTF8Offset": 14974,
+          "afterUTF8Offset": 14974,
+          "before": "",
+          "after": "// These are the upstream app's record browser/migration/export screens and\n// its UI store. No native JSExport provider/runtime references them; they\n// require the original app's separate action catalog, not the runtime API.\nconst originalApplicationUI=new Set([\n  'Common/ScriptWidgetDiagnosticExportView.swift','Common/ScriptWidgetRecordStore.swift',\n  'Common/ScriptWidgetRecordsView.swift','Common/ScriptWidgetStorageUpgradeView.swift',\n  'Common/ScriptWidgetSettingsView.swift'\n]);\nexport function originalServiceRelativePath(item) {\n  const originalRoot='Shared/ScriptWidgetRuntime/';\n  if(item.type!=='blob'||!item.path.startsWith(originalRoot)||!item.path.endsWith('.swift'))return null;\n  const relative=item.path.slice(originalRoot.length);\n  if(originalApplicationUI.has(relative))return null;\n  if(!['Common/','Plugin/','Widget/API/','Widget/Runtime/'].some(folder=>relative.startsWith(folder))&&relative!=='Widget/Component/ScriptWidgetRuntimeElement.swift')return null;\n  return relative;\n}\n\n",
+          "beforeBytes": 0,
+          "afterBytes": 1008,
+          "intermediateBeforeSHA256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200",
+          "intermediateAfterSHA256": "74462e4cb4d49100b830e8a396931dacf54f35d2078f2cc1dff817ed55b7efb6"
+        },
+        {
+          "label": "call the same exported predicate from the original scanner; preserve known-file/collision/fetch/write tail",
+          "beforeUTF8Offset": 27627,
+          "afterUTF8Offset": 28635,
+          "before": "  // These are the upstream app's record browser/migration/export screens and\n  // its UI store. No native JSExport provider/runtime references them; they\n  // require the original app's separate action catalog, not the runtime API.\n  const originalApplicationUI=new Set([\n    'Common/ScriptWidgetDiagnosticExportView.swift','Common/ScriptWidgetRecordStore.swift',\n    'Common/ScriptWidgetRecordsView.swift','Common/ScriptWidgetStorageUpgradeView.swift'\n  ]);\n  const serviceRoot='Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/';\n  if(manifest.files.some(entry=>entry.local.startsWith(serviceRoot))) {\n    const originalRoot='Shared/ScriptWidgetRuntime/';\n    const knownServiceFiles=new Set(manifest.files.map(entry=>entry.local));\n    for(const item of tree.tree??[]) {\n      if(item.type!=='blob'||!item.path.startsWith(originalRoot)||!item.path.endsWith('.swift'))continue;\n      const relative=item.path.slice(originalRoot.length);\n      if(originalApplicationUI.has(relative))continue;\n      if(!['Common/','Plugin/','Widget/API/','Widget/Runtime/'].some(folder=>relative.startsWith(folder))&&relative!=='Widget/Component/ScriptWidgetRuntimeElement.swift')continue;\n",
+          "after": "  const serviceRoot='Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/';\n  if(manifest.files.some(entry=>entry.local.startsWith(serviceRoot))) {\n    const knownServiceFiles=new Set(manifest.files.map(entry=>entry.local));\n    for(const item of tree.tree??[]) {\n      const relative=originalServiceRelativePath(item);if(relative===null)continue;\n",
+          "beforeBytes": 1194,
+          "afterBytes": 364,
+          "intermediateBeforeSHA256": "74462e4cb4d49100b830e8a396931dacf54f35d2078f2cc1dff817ed55b7efb6",
+          "intermediateAfterSHA256": "0617838b9c2286bfc46bf3888e0a8e41827375a6b5d73a4ffa2d1cd2eb562297"
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "before": {
+        "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+        "bytes": 11302,
+        "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616"
+      },
+      "after": {
+        "gitBlob": "b58d3a2e5e01a6ea7576373093ebe540e12d354f",
+        "bytes": 13017,
+        "sha256": "9997c85e5632a6a09b4f39e46e98dfd6187c2ae75aed55e9b3c77a5cdc26f922"
+      },
+      "groups": [
+        {
+          "label": "import existing production scanner predicate for original-suite coverage",
+          "beforeUTF8Offset": 413,
+          "afterUTF8Offset": 413,
+          "before": "import {mergeOriginal,originalInHostTarget} from '../refresh-original-sources.mjs';\n",
+          "after": "import {mergeOriginal,originalInHostTarget,originalServiceRelativePath} from '../refresh-original-sources.mjs';\n",
+          "beforeBytes": 84,
+          "afterBytes": 112,
+          "intermediateBeforeSHA256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616",
+          "intermediateAfterSHA256": "3fd9a832d0cb5c25b019400daae604b09bb9d6d2d315164ed3191012ffff59e1"
+        },
+        {
+          "label": "append one candidate-only discovery regression; all13 prior methods unchanged",
+          "beforeUTF8Offset": 11302,
+          "afterUTF8Offset": 11330,
+          "before": "",
+          "after": "\ntest('original service discovery excludes app settings UI while retaining native settings and platform services',()=>{\n  const prefix='Shared/ScriptWidgetRuntime/';\n  const services=[\n    'Common/ScriptMetadata.swift',\n    'Widget/Runtime/ScriptWidgetRuntime.swift',\n    'Widget/Runtime/ScriptWidgetRunningState.swift',\n    'Widget/API/ScriptWidgetRuntimeBluetooth.swift',\n    'Widget/API/ScriptWidgetSystemAudio.swift',\n    'Plugin/ScriptWidgetDataSources.swift',\n    'Widget/Component/ScriptWidgetRuntimeElement.swift'\n  ];\n  const applicationUI=[\n    'Common/ScriptWidgetDiagnosticExportView.swift',\n    'Common/ScriptWidgetRecordStore.swift',\n    'Common/ScriptWidgetRecordsView.swift',\n    'Common/ScriptWidgetStorageUpgradeView.swift',\n    'Common/ScriptWidgetSettingsView.swift'\n  ];\n  const entries=[...applicationUI,...services].map(relative=>({type:'blob',path:prefix+relative}));\n  assert.deepEqual(entries.map(originalServiceRelativePath).filter(relative=>relative!==null),services);\n  for(const relative of applicationUI)assert.equal(originalServiceRelativePath({type:'blob',path:prefix+relative}),null,relative);\n  const rejected=[\n    {type:'tree',path:prefix+'Common/ScriptMetadata.swift'},\n    {type:'commit',path:prefix+'Widget/Runtime/ScriptWidgetRuntime.swift'},\n    {type:'blob',path:'Other/ScriptWidgetRuntime/Common/ScriptMetadata.swift'},\n    {type:'blob',path:prefix+'Common/ScriptMetadata.swift.json'},\n    {type:'blob',path:prefix+'Widget/Presentation/ScriptWidgetSettingsView.swift'},\n    {type:'blob',path:prefix+'Widget/Component/OtherElement.swift'}\n  ];\n  for(const entry of rejected)assert.equal(originalServiceRelativePath(entry),null,entry.path);\n});\n",
+          "beforeBytes": 0,
+          "afterBytes": 1687,
+          "intermediateBeforeSHA256": "3fd9a832d0cb5c25b019400daae604b09bb9d6d2d315164ed3191012ffff59e1",
+          "intermediateAfterSHA256": "9997c85e5632a6a09b4f39e46e98dfd6187c2ae75aed55e9b3c77a5cdc26f922"
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "checks": {
+    "oldFullTreeSelected": 55,
+    "newFullTreeSelected": 54,
+    "onlyRemoved": [
+      {
+        "path": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetSettingsView.swift",
+        "gitBlob": "7573f64c1d3e592a4ef1f76b9c104dd7c79ecb5f",
+        "bytes": 19665
+      }
+    ],
+    "unchangedExistingTests": 13,
+    "totalTests": 14,
+    "refresherWholeInverse": true,
+    "testWholeInverse": true,
+    "nativeOrNodeExecuted": false,
+    "strictPatch": {
+      "files": 2,
+      "hunks": 4,
+      "strictWholeResults": true
+    },
+    "sameLoopUsesExtractedPredicate": true,
+    "onlyBehaviorChange": "exclude SettingsView",
+    "oldBlobPrefixSwiftFolderFencesPreserved": true,
+    "knownFileCollisionFetchManifestGatesPreserved": true,
+    "originalMergeAndFailureCustodyUnchanged": true
+  },
+  "patch": {
+    "gitBlob": "86fd60934b07283e95c96458b432ed4b7f2619d7",
+    "bytes": 6556,
+    "sha256": "bdc3cae6c145ee805ada6b4ca1453571f666b64e7efab267291f1168a83a2c3e"
+  },
+  "originalTestRoute": {
+    "command": "node --test Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+    "selectedMethods": 14,
+    "oldMethods": 13,
+    "addedMethod": "original service discovery excludes app settings UI while retaining native settings and platform services",
+    "files": [
+      {
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "mode": "100644",
+        "gitBlob": "b58d3a2e5e01a6ea7576373093ebe540e12d354f",
+        "bytes": 13017,
+        "sha256": "9997c85e5632a6a09b4f39e46e98dfd6187c2ae75aed55e9b3c77a5cdc26f922"
+      },
+      {
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "mode": "100644",
+        "gitBlob": "25c88f07a76b964f6730121ae3268a196a7db729",
+        "bytes": 32216,
+        "sha256": "0617838b9c2286bfc46bf3888e0a8e41827375a6b5d73a4ffa2d1cd2eb562297"
+      },
+      {
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "mode": "100644",
+        "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+        "bytes": 30267,
+        "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3"
+      },
+      {
+        "path": "Scripts/MiniApps/upstream-fetch.mjs",
+        "mode": "100644",
+        "gitBlob": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+        "bytes": 2220,
+        "sha256": "762ec94347f12c2ae7cc8bf3b6f4296d5d730c6980b8689f67abf8427df59743"
+      },
+      {
+        "path": "Scripts/Expo/build-original-expo-source.mjs",
+        "mode": "100644",
+        "gitBlob": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+        "bytes": 9828,
+        "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/Fixtures/expo-ui-58.0.29/SlotView.swift",
+        "mode": "100644",
+        "gitBlob": "f6645b2990a7cfd6a8cee8aeee20e671744ff556",
+        "bytes": 1220,
+        "sha256": "cdaa678a318b3a57c40305235feaa5c1a50e052179f2900a335cafced9772747"
+      }
+    ],
+    "totalBytes": 88768,
+    "installedPrerequisites": [
+      "original Node ESM/node:test runtime",
+      "git for existing merge-file tests"
+    ],
+    "packageInstallRequired": false,
+    "additionalFixturesRequired": false,
+    "networkRequestedByTests": false,
+    "importSideEffects": "Only original definitions/imports are evaluated; resolve-upstreams and build-original-expo-source CLI entry points remain guarded by import.meta.url and are not invoked by this test.",
+    "baselineBoundary": "Old 7bffc does not export originalServiceRelativePath. Running the new fixture against it would fail import and is not a defect-detecting baseline. No compatibility shim or baseline API export is supplied.",
+    "executionInThisLane": false,
+    "rootReportedActual": {
+      "status": "14PASS_0FAIL_0SKIP",
+      "node": "24.22.0",
+      "durationSeconds": 0.1797,
+      "receiptSHA256": "d8c41a5962a1ac266545a57ab899dcdfae32e906252f54d6f6539a4ce91ffd1c",
+      "source": "Root collaboration message; raw execution receipt is not independently fetched in this source packet"
+    },
+    "nativeRuntimeRegression": "The separate six-method original session fixture still requires genuine coherent refreshed dependencies; baseline/candidate must share them and vary only Runtime9310 versus23f1."
+  },
+  "staleInputDigest": {
+    "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+    "gitBlob": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+    "bytes": 30192,
+    "manifestDeclaredSHA256": "a056b0f95a33dc962c4cf0843369aa599b9351499a2a8206679347a9295a926d",
+    "actualFullBlobSHA256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4",
+    "action": "Correct only the input closure attribution. Preserve the original manifest input. The existing host-adapter branch recomputes localSHA256 from actual local bytes on successful refresh.",
+    "priorClosure": "0f606e1d58e946fecda452402d72855939ff6260",
+    "priorRootMaterialization": "Failed whole-byte validation before root creation; do not call it successful or reclassify it."
+  },
+  "readset": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+      "bytes": 32038,
+      "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+      "bytes": 11302,
+      "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616"
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetSettingsView.swift",
+      "gitBlob": "7573f64c1d3e592a4ef1f76b9c104dd7c79ecb5f",
+      "bytes": 19665,
+      "sha256": "8f5148ef2a6c8b39ba0bbad07aca5ee5d311a7e2beff06d91b203ebaa376ce46"
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetRecordStore.swift",
+      "gitBlob": "760e1e0f5f638363da4c7a080773221bd05719ee",
+      "bytes": 51280,
+      "sha256": "12cd0ea72632cba9adc243973de74c6fb2bc7d0cfe36d07aaf929ab7db0112aa"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "gitBlob": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+      "bytes": 30192,
+      "sha256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4"
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": null,
+      "gitBlob": "482f7cae3ca1235441e8661d6af1ac1ea2f4c84e",
+      "bytes": 40395,
+      "sha256": "32029d80339ee98a645ef8b8e0e8c377350194ffd10a24a8a0b9d9bbcb9a022a"
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": null,
+      "gitBlob": "ed84052156c5034109b493ee4d2c9e3b2946a4ff",
+      "bytes": 9630,
+      "sha256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902"
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetSystemAudio.swift",
+      "gitBlob": "b91219b175a736f6e74f2dec04b366ed851df822",
+      "bytes": 9276,
+      "sha256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41"
+    }
+  ],
+  "acceptance": {
+    "sourceObjectsOnly": true,
+    "refChanges": false,
+    "hostProcessByAuthor": false,
+    "compilerByAuthor": false,
+    "nativeBuild": false,
+    "nativeTests": false,
+    "actualCoherentRefreshOutputs": null
+  }
+}

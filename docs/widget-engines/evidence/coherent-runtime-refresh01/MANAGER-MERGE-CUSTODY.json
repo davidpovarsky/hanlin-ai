@@ -1,0 +1,104 @@
+{
+  "observedAt": "2026-12-11T06:15:45.089464+00:00",
+  "directory": "/mnt/development/projects/shortcuts-runtime-refresh-20261211-0553-3be487f3/cache/merge-7ce4e8bc7b4c6d4a08f11ec8c0444b669d1a5b2c9bea730895b0ec90cd6e85cc",
+  "files": [
+    {
+      "name": "inputs.json",
+      "bytes": 2328,
+      "sha256": "cb2b304f4576f385882057cd4d43413b2057fe3574fed7a306914cff67c9d545",
+      "gitBlob": "746ff4295c68f60fff3313cafab9c39db81da592",
+      "published": true
+    },
+    {
+      "name": "local",
+      "bytes": 86253,
+      "sha256": "3f02e5259e3deb5c41858ba9a4f0392ef640827b251f90de206a4e19bd7aa277",
+      "gitBlob": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef",
+      "published": true
+    },
+    {
+      "name": "previous",
+      "bytes": 86266,
+      "sha256": "16d5521c70b797b9acd5c9890792fc29fb00eaedca404b460b5bca75caece5d6",
+      "gitBlob": "1f5c8257450a152370d9296b8de15dcb5fcf850a",
+      "published": true
+    },
+    {
+      "name": "upstream",
+      "bytes": 87383,
+      "sha256": "ca7e1b65826f4706aa1597e609a0a90d67203890215e93333109a7efd9dfbd66",
+      "gitBlob": "be49b2207a93d6eaa0989034e8531f11259b9d53",
+      "published": true
+    },
+    {
+      "name": "conflict.diff",
+      "bytes": 87892,
+      "sha256": "ce06fccb8814d0a2878bb29690876c8a6a9beda98250b8808194d935b8d2410b",
+      "gitBlob": "14dbffa69272fb5aa3fd25c5ebf39037408978e7",
+      "published": true
+    }
+  ],
+  "sourceInputsUnchanged": true,
+  "inputs": {
+    "schemaVersion": 1,
+    "label": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift <- Shared/ScriptWidgetRuntime/Common/ScriptManager.swift",
+    "target": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
+    "sourceIdentity": {
+      "local": {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
+        "bytes": 86253,
+        "sha256": "3f02e5259e3deb5c41858ba9a4f0392ef640827b251f90de206a4e19bd7aa277",
+        "gitBlob": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef"
+      },
+      "previous": {
+        "identity": {
+          "repository": "everettjf/scriptwidget",
+          "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+          "path": "Shared/ScriptWidgetRuntime/Common/ScriptManager.swift"
+        },
+        "bytes": 86266,
+        "sha256": "16d5521c70b797b9acd5c9890792fc29fb00eaedca404b460b5bca75caece5d6",
+        "gitBlob": "1f5c8257450a152370d9296b8de15dcb5fcf850a"
+      },
+      "upstream": {
+        "identity": {
+          "repository": "everettjf/scriptwidget",
+          "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+          "path": "Shared/ScriptWidgetRuntime/Common/ScriptManager.swift"
+        },
+        "bytes": 87383,
+        "sha256": "ca7e1b65826f4706aa1597e609a0a90d67203890215e93333109a7efd9dfbd66",
+        "gitBlob": "be49b2207a93d6eaa0989034e8531f11259b9d53"
+      }
+    },
+    "inputs": [
+      {
+        "file": "local",
+        "bytes": 86253,
+        "sha256": "3f02e5259e3deb5c41858ba9a4f0392ef640827b251f90de206a4e19bd7aa277",
+        "gitBlob": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef"
+      },
+      {
+        "file": "previous",
+        "bytes": 86266,
+        "sha256": "16d5521c70b797b9acd5c9890792fc29fb00eaedca404b460b5bca75caece5d6",
+        "gitBlob": "1f5c8257450a152370d9296b8de15dcb5fcf850a"
+      },
+      {
+        "file": "upstream",
+        "bytes": 87383,
+        "sha256": "ca7e1b65826f4706aa1597e609a0a90d67203890215e93333109a7efd9dfbd66",
+        "gitBlob": "be49b2207a93d6eaa0989034e8531f11259b9d53"
+      },
+      {
+        "file": "conflict.diff",
+        "bytes": 87892,
+        "sha256": "ce06fccb8814d0a2878bb29690876c8a6a9beda98250b8808194d935b8d2410b",
+        "gitBlob": "14dbffa69272fb5aa3fd25c5ebf39037408978e7"
+      }
+    ],
+    "mergeExitCode": 1,
+    "signal": null,
+    "error": null
+  }
+}
