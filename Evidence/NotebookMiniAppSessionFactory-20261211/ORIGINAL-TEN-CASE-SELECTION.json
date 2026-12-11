@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-11T08:32:10.656278+00:00",
+  "status": "PREPARED_EXACT_ORIGINAL_SELECTION_NOT_RUN",
+  "draftSHA256": "00a70b2461439ef418de83b2af0c57ca1d75a9aad5f5553d329a9e601c66dc57",
+  "base": "047b54c15cda38ba85f1850792b3b1f1a624468b",
+  "project": "AI_HLY.xcodeproj",
+  "scheme": "AI_HLY",
+  "configuration": "Debug",
+  "host": "AI_Hanlin.app",
+  "target": "AI_HLYTests",
+  "originalTestEnvironment": {
+    "HANLIN_UNIT_TEST_HOST": "1"
+  },
+  "selectors": [
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionsFollowCurrentServicesWithoutQueuingAnotherPublication()",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionCannotReplaceOwnerConfigurationAndPublishesThroughOwner()",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionsShareTheOriginalStoreAndBalancedTransferAccounting()",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppPreviewKeepsOriginalTransferLifetimeUntilDiscardAndSessionRelease()",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionsObserveOriginalStoreInstallAndEnablementMutations()",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests/disablingOriginalExpoPackageShutsDownBothLiveMiniAppSessions()",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionRestoreAndDismissLeaveTheOwnersDurableQueueUntouched()",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppNotificationIngressStaysWithOwnerAcrossUnavailableStorageAndChildRestore()",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionCreationPreservesTheExistingForegroundContinuation()",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionAdmissionAndCallbacksStayIndependent()"
+  ],
+  "selectionArguments": [
+    "-only-testing:AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionsFollowCurrentServicesWithoutQueuingAnotherPublication()",
+    "-only-testing:AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionCannotReplaceOwnerConfigurationAndPublishesThroughOwner()",
+    "-only-testing:AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionsShareTheOriginalStoreAndBalancedTransferAccounting()",
+    "-only-testing:AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppPreviewKeepsOriginalTransferLifetimeUntilDiscardAndSessionRelease()",
+    "-only-testing:AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionsObserveOriginalStoreInstallAndEnablementMutations()",
+    "-only-testing:AI_HLYTests/HanlinScriptingPlatformCompositionTests/disablingOriginalExpoPackageShutsDownBothLiveMiniAppSessions()",
+    "-only-testing:AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionRestoreAndDismissLeaveTheOwnersDurableQueueUntouched()",
+    "-only-testing:AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppNotificationIngressStaysWithOwnerAcrossUnavailableStorageAndChildRestore()",
+    "-only-testing:AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionCreationPreservesTheExistingForegroundContinuation()",
+    "-only-testing:AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionAdmissionAndCallbacksStayIndependent()"
+  ],
+  "expected": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "missing": 0
+  },
+  "originalInputs": [
+    {
+      "path": "Scripts/Expo/build-probe.mjs",
+      "sha256": "cdead47d9914543725e0e3160a14a13d91b31b2d584b737f0eb95c1b5539618c"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2"
+    }
+  ],
+  "candidateFiles": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "sha256": "ac72b4a9f56c952c12ea5b10336d6a48224c816270bdc00cf40b9f701418cdcb"
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+    }
+  ],
+  "fixture": {
+    "bundle": "AI_HLYTests/Fixtures/HostServicesProbe.bundle",
+    "archive": "ExpoSwiftUIProbeA.hanlinExpo",
+    "originalProducer": "Scripts/Expo/build-probe.mjs",
+    "requirement": "Reuse actual original Metro artifact only with source/hash proof; otherwise original producer preparation in owned source. Missing artifact fails the original #require. No substitute archive.",
+    "artifactSHA256": null
+  },
+  "entryRequirements": [
+    "Producer cross-review and current source integration custody; source branch is not a product merge.",
+    "Original managed HanlinApp build-for-testing for the changed exact source, then same original AI_HLYTests eight selectors.",
+    "Fresh physical Mac capacity and owners, original source/cache leases, owned simulator and bounded original runner; no current allocation.",
+    "Retain original result/xcresult, verify all eight exact identities with no skip/failure, then real owned PID/group/device closure."
+  ],
+  "notChanged": [
+    "Original paired-product runner and its existing plans/counts",
+    "Original HanlinMiniApps CrossApp seven-variant tests",
+    "Original Package/pins/host/project scheme",
+    "Original framework/runtime implementations and permission gates"
+  ],
+  "additionalScope": "Two concrete findings extended original eight cases: actual owner-published catalog observation/store mutation and two real original Expo sessions shutting down after owner disable. Preview case now includes active-preview release.",
+  "runtimeBound": {
+    "actionReplySeconds": 60,
+    "nativeTeardownCaseSeconds": 240,
+    "newRuntime": false,
+    "realOtherPackageTeardownAcceptance": "NOT_RUN"
+  }
+}

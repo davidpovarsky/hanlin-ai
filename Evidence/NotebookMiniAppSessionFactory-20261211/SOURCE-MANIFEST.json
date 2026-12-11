@@ -1,0 +1,32 @@
+{
+  "status": "SOURCE_PROPOSAL_NATIVE_NOT_RUN",
+  "base": "047b54c15cda38ba85f1850792b3b1f1a624468b",
+  "sourceDraftSHA256": "00a70b2461439ef418de83b2af0c57ca1d75a9aad5f5553d329a9e601c66dc57",
+  "sourceFiles": {
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": "ac72b4a9f56c952c12ea5b10336d6a48224c816270bdc00cf40b9f701418cdcb",
+    "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278",
+    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+  },
+  "unchangedCrossAppTestsSHA256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+  "checks": {
+    "gitDiffCheck": "PASS",
+    "SwiftCompilerOnGCP": "UNAVAILABLE",
+    "nativeCases": {
+      "expected": 10,
+      "executed": 0,
+      "status": "NOT_RUN"
+    }
+  },
+  "sourceOwner": "agent-b9056924491c4923bd4bce8bb5423d1d",
+  "parentConversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+  "producerCrossReview": "REQUESTED_NOT_YET_RECEIVED",
+  "productIntegration": "NOT_PERFORMED",
+  "protectedCurrentProducerGuard": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+  "historicalEvidenceRoot": "/mnt/development/projects/evidence/notebook-miniapp-session-factory-5d1c1ec6",
+  "sourceReview": {
+    "root": "6d9274a6655e6791a4f7d373acb9106bcd99a3a064ccbd384b4429ceea825256",
+    "independent": "ce2ec4744fe98f392ad21141fd065a463465020adbb7b9e13274a24f7906e480",
+    "status": "SOURCE_ACCEPTED_FOR_ISOLATED_PROPOSAL_PENDING_PRODUCER_AND_NATIVE"
+  }
+}

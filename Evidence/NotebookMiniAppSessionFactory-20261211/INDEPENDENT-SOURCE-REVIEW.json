@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "utc": "2026-12-11T08:34:16.528799+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "status": "DRAFT04_SOURCE_ACCEPTED_FOR_ISOLATED_PUBLICATION_CONDITIONAL_ORIGINAL_NATIVE_EXECUTION",
+  "fullDiffSHA256": "00a70b2461439ef418de83b2af0c57ca1d75a9aad5f5553d329a9e601c66dc57",
+  "incrementalDiffSHA256": "63f173261db0fb2ffab607b94540a86e942dcea7582557832490bd26bd8bf5b7",
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "sha256": "ac72b4a9f56c952c12ea5b10336d6a48224c816270bdc00cf40b9f701418cdcb"
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+    }
+  ],
+  "sourceFindings": [
+    "One owner-backed original observable installedPackages array replaces copied child arrays. Child getters/setters route to owner; creation no longer republishes a snapshot. Original Observation tracking reads the owner stored property, so sibling views can invalidate without a second catalog/store.",
+    "The real install/disable/enable test pre-creates siblings, performs original import/install/store operations, verifies shared published and authoritative snapshots and enabled resource lookup, and checks a lock-protected one-shot Observation invalidation.",
+    "Original disable/uninstall/rollback dismissal sites now close only presentations whose activeApplicationID matches the affected installed package, across owner and live weak children. Existing dismissActiveApplication performs actual per-session runtime shutdown. Install/update semantics and unrelated packages remain unchanged.",
+    "The new native Expo test retains two actual runtime/controller references, executes the original installed Hermes echo via each original channel, disables the package, verifies both original runtimes closed and later disabled route rejects. The ordinal19\u219220/41\u219242 fixture semantics were independently checked against original HanlinExpoHostServicesAcceptanceTests.",
+    "Original60s reply bound is retained in a structured throwing task group with cancellation; overall test240s. The class-isolated suite and file-scoped locked Sendable observation probe are coherent with the original Swift6 target. Actual compilation/execution remains necessary.",
+    "Preview lifetime regression now also releases a child while it is still previewReady, proving weak registry admission rather than only release after discard. Earlier exact original local predicate/global transfer gates remain intact."
+  ],
+  "priorDraftQualification": "Draft01/02 blocked findings and draft03 conditional receipt remain historical; draft04 closes the copied-catalog issue as well. No previous receipt implies native or final product acceptance.",
+  "limits": [
+    "Ten new cases remain NOT_RUN; no reviewer tests/Mac actions or compile claim.",
+    "Live disable coverage is for already-active original child sessions plus later disabled route; concurrent in-flight launch interleavings are not claimed by this test. Original external generation/retirement admission remains unchanged.",
+    "Separate producer approval, original native composition acceptance and Notebook mounted product gates remain required."
+  ],
+  "reviewerTestsRun": 0,
+  "reviewerMacActions": 0,
+  "reviewerProductionEdits": 0
+}

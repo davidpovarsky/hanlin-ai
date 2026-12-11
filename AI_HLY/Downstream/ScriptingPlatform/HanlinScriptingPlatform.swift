@@ -43,7 +43,7 @@ extension HanlinScriptingApplicationServices {
 @Observable
 final class HanlinScriptingPlatform {
     var assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? {
-        applicationServices?.assistantServiceFactory
+        currentApplicationServices?.assistantServiceFactory
     }
 
     /// Production defaults preserve bootstrap behavior; unit fixtures own their store and queue.
@@ -169,7 +169,14 @@ final class HanlinScriptingPlatform {
         }
     }
 
-    private(set) var installedPackages: [HanlinStoredPackageSnapshot] = []
+    private var ownedInstalledPackages: [HanlinStoredPackageSnapshot] = []
+    private(set) var installedPackages: [HanlinStoredPackageSnapshot] {
+        get { miniAppSessionOwner?.installedPackages ?? ownedInstalledPackages }
+        set {
+            if let miniAppSessionOwner { miniAppSessionOwner.installedPackages = newValue }
+            else { ownedInstalledPackages = newValue }
+        }
+    }
     private(set) var bootstrapError: String?
     private(set) var pendingResumeCommands: [HanlinScriptResumeCommand] = []
     private(set) var resumeCommandRejections: [HanlinInvocationQueueRejection] = []
@@ -205,7 +212,8 @@ final class HanlinScriptingPlatform {
                                    command: HanlinScriptResumeCommand,
                                    store: HanlinScriptExtensionStore) throws {
         try Task.checkCancellation()
-        guard actionPresentationAllowed, platform.actionPresentationAllowed,
+        guard miniAppSessionOwner == nil,
+              actionPresentationAllowed, platform.actionPresentationAllowed,
               command.invocation.delivery?.source == .shortcuts,
               command.invocation.delivery?.canPresentUI == true,
               command.invocation.continueInForeground,
@@ -269,7 +277,11 @@ final class HanlinScriptingPlatform {
     private var analyzer: HanlinScriptAnalyzer?
     private var store: HanlinAtomicScriptStore?
     private var bundler: HanlinScriptingBundler?
-    private var extensionStore: HanlinScriptExtensionStore?
+    private var ownedExtensionStore: HanlinScriptExtensionStore?
+    private var extensionStore: HanlinScriptExtensionStore? {
+        if let miniAppSessionOwner { return miniAppSessionOwner.extensionStore }
+        return ownedExtensionStore
+    }
     private var invocationExecutor: HanlinInvocationExecutor?
     /// Supplied by the owning MiniApps scene; never a process-global current request.
     var externalMiniAppOperation: HanlinMiniAppExternalOperation?
@@ -277,6 +289,7 @@ final class HanlinScriptingPlatform {
 
     func requireLaunchAdmission() throws {
         try Task.checkCancellation()
+        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
         if let externalMiniAppCanLaunch, !externalMiniAppCanLaunch() {
             throw CancellationError()
         }
@@ -293,12 +306,30 @@ final class HanlinScriptingPlatform {
     }
     private var expoSession: HanlinExpoSession?
     private var expoHostServices: ExpoHostServicesAdapter?
-    private(set) var isTransferringProductData = false
-    private var activeStoreOperations = 0
+    private var localProductTransferActive = false
+    private(set) var isTransferringProductData: Bool {
+        get { miniAppSessionOwner?.isTransferringProductData ?? localProductTransferActive }
+        set { localProductTransferActive = newValue }
+    }
+    private var localActiveStoreOperations = 0
+    private var activeStoreOperations: Int {
+        get { miniAppSessionOwner?.activeStoreOperations ?? localActiveStoreOperations }
+        set {
+            if let miniAppSessionOwner { miniAppSessionOwner.activeStoreOperations = newValue }
+            else { localActiveStoreOperations = newValue }
+        }
+    }
     private var scriptingStorageCheckpoint: UUID?
     // Native engine teardown can finish on another thread.
     // A fresh process gives transfer an observable quiescence boundary.
-    private var needsFreshProcessForTransfer = false
+    private var localNeedsFreshProcessForTransfer = false
+    private var needsFreshProcessForTransfer: Bool {
+        get { miniAppSessionOwner?.needsFreshProcessForTransfer ?? localNeedsFreshProcessForTransfer }
+        set {
+            if let miniAppSessionOwner { miniAppSessionOwner.needsFreshProcessForTransfer = newValue }
+            else { localNeedsFreshProcessForTransfer = newValue }
+        }
+    }
     private var isLaunching = false
     private var isExecutingHeadlessNativeScriptAction = false
     private var isProcessingResumeCommands = false
@@ -307,6 +338,19 @@ final class HanlinScriptingPlatform {
     private var queuedNativeScriptAdmissions: Set<UUID> = []
     private var systemUIContinuation: CheckedContinuation<HanlinScriptingSystemUIResult, any Error>?
     private var applicationServices: (any HanlinScriptingApplicationServices)?
+    // Only the composition owner configures application services and owns the
+    // durable foreground queue. A presentation session follows current service
+    // replacement/revocation without retaining an obsolete configuration.
+    private let miniAppSessionOwner: HanlinScriptingPlatform?
+    private final class MiniAppSessionReference {
+        weak var platform: HanlinScriptingPlatform?
+        init(_ platform: HanlinScriptingPlatform) { self.platform = platform }
+    }
+    private var miniAppSessions: [MiniAppSessionReference] = []
+    private var currentApplicationServices: (any HanlinScriptingApplicationServices)? {
+        if let miniAppSessionOwner { return miniAppSessionOwner.currentApplicationServices }
+        return applicationServices
+    }
     private var applicationServicesGeneration = UUID()
     private let initialization: Initialization
     private let actionPresentationAllowed: Bool
@@ -321,6 +365,7 @@ final class HanlinScriptingPlatform {
 
     init(rootOverride: URL? = nil, initialization: Initialization = .live,
          actionPresentationAllowed: Bool = true, registersForegroundContinuation: Bool = true) {
+        self.miniAppSessionOwner = nil
         self.initialization = initialization
         self.actionPresentationAllowed = actionPresentationAllowed
         self.registersForegroundContinuation = registersForegroundContinuation
@@ -378,11 +423,11 @@ final class HanlinScriptingPlatform {
             store = try HanlinAtomicScriptStore(root: installed)
             do {
                 let sharedStore = try initialization.makeExtensionStore()
-                extensionStore = sharedStore
+                ownedExtensionStore = sharedStore
                 invocationExecutor = HanlinInvocationExecutor(store: sharedStore)
             } catch {
                 Self.logger.warning("extension_unavailable: App Group extension store unavailable: \(Self.safeMessage(error), privacy: .public)")
-                extensionStore = nil
+                ownedExtensionStore = nil
             }
             stagingRoot = staging
         } catch {
@@ -390,6 +435,31 @@ final class HanlinScriptingPlatform {
             bootstrapError = Self.safeMessage(error)
         }
         registerWidgetHostActionContinuation()
+    }
+
+    /// A note or external invocation owns its controllers and callbacks while
+    /// retaining the original configured store and application lifetime.
+    func makeMiniAppSession() -> HanlinScriptingPlatform {
+        let owner = miniAppSessionOwner ?? self
+        let session = HanlinScriptingPlatform(miniAppSessionOwner: owner)
+        owner.miniAppSessions.removeAll { $0.platform == nil }
+        owner.miniAppSessions.append(MiniAppSessionReference(session))
+        return session
+    }
+
+    private init(miniAppSessionOwner owner: HanlinScriptingPlatform) {
+        miniAppSessionOwner = owner
+        initialization = owner.initialization
+        actionPresentationAllowed = owner.actionPresentationAllowed
+        registersForegroundContinuation = false
+        analyzer = owner.analyzer
+        bundler = owner.bundler
+        store = owner.store
+        stagingRoot = owner.stagingRoot
+        installedRoot = owner.installedRoot
+        bootstrapError = owner.bootstrapError
+        // Do not construct another store, executor, engine or foreground
+        // registration. The original launch methods create this session's UI.
     }
 
     private func registerWidgetHostActionContinuation() {
@@ -422,6 +492,21 @@ final class HanlinScriptingPlatform {
     }
 
     #if DEBUG || HANLIN_TESTING
+    /// Read-only identity and accounting for the original shared store lifetime.
+    var miniAppSessionStorageState: (
+        storeIdentity: ObjectIdentifier?, activeOperations: Int, requiresFreshProcess: Bool,
+        pendingNotificationEventIDs: Set<UUID>, ownsInvocationExecutor: Bool,
+        transferPresentationsIdle: Bool
+    ) {
+        (store.map { ObjectIdentifier($0) }, activeStoreOperations, needsFreshProcessForTransfer,
+         Set(pendingNotificationEvents.keys), invocationExecutor != nil,
+         (miniAppSessionOwner ?? self).productTransferPresentationsAreIdle)
+    }
+
+    /// The actual runtime reference lets native acceptance observe shutdown;
+    /// tests cannot install a substitute session or controller through this seam.
+    var miniAppActiveExpoSession: HanlinExpoSession? { expoSession }
+
     /// Observe the rejecting MainActor turn without draining or changing any owner.
     private func traceProductTransferRejection(
         _ phase: String, idle: Bool, checkpointBusy: Bool = false
@@ -451,7 +536,30 @@ final class HanlinScriptingPlatform {
     }
     #endif
 
+    /// The original local transfer lifetime applies to every live presentation,
+    /// including a completed import whose preview remains open after its await.
+    private var localProductTransferPresentationIsIdle: Bool {
+        let idle: Bool
+        switch activity {
+        case .idle, .failed: idle = true
+        case .importing, .previewReady, .installing: idle = false
+        }
+        return idle && !isLaunching && !isExecutingHeadlessNativeScriptAction
+            && !isProcessingResumeCommands && queuedNativeScriptAdmissions.isEmpty
+            && activeApplicationID == nil && shortcutPresentation == nil
+            && applicationSession == nil && !hasNativeScriptApplicationSession
+            && expoSession == nil && systemUIContinuation == nil
+    }
+
+    private var productTransferPresentationsAreIdle: Bool {
+        localProductTransferPresentationIsIdle && miniAppSessions.allSatisfy {
+            $0.platform?.localProductTransferPresentationIsIdle ?? true
+        }
+    }
+
     private func beginProductTransfer() throws {
+        // Presentation sessions cannot transfer the composition owner's store.
+        guard miniAppSessionOwner == nil else { throw HanlinProductTransferError.busy }
         try HanlinMiniAppHost.shared.validateVisibilityStorage()
         guard !needsFreshProcessForTransfer else { throw HanlinProductTransferError.restartRequired }
         let idle: Bool
@@ -459,13 +567,11 @@ final class HanlinScriptingPlatform {
         case .idle, .failed: idle = true
         case .importing, .previewReady, .installing: idle = false
         }
-        guard idle, !isTransferringProductData, activeStoreOperations == 0,
+        miniAppSessions.removeAll { $0.platform == nil }
+        guard productTransferPresentationsAreIdle,
+              !isTransferringProductData, activeStoreOperations == 0,
               !HanlinMiniAppSystemEntrypoints.shared.hasPendingWork,
-              !HanlinScriptingApplicationSession.hasPendingDisposals,
-              !isLaunching, !isExecutingHeadlessNativeScriptAction, !isProcessingResumeCommands,
-              queuedNativeScriptAdmissions.isEmpty, activeApplicationID == nil, shortcutPresentation == nil,
-              applicationSession == nil, !hasNativeScriptApplicationSession, expoSession == nil,
-              systemUIContinuation == nil else {
+              !HanlinScriptingApplicationSession.hasPendingDisposals else {
             #if DEBUG || HANLIN_TESTING
             traceProductTransferRejection("combined-guard", idle: idle)
             #endif
@@ -582,28 +688,39 @@ final class HanlinScriptingPlatform {
         defer { trace("exit") }
         #endif
         guard !isTransferringProductData else { return }
-        #if DEBUG || HANLIN_TESTING
-        trace("notification-events.persist.begin")
-        #endif
-        persistPendingNotificationEvents()
-        #if DEBUG || HANLIN_TESTING
-        trace("notification-events.persist.end")
-        #endif
+        if miniAppSessionOwner == nil {
+            #if DEBUG || HANLIN_TESTING
+            trace("notification-events.persist.begin")
+            #endif
+            persistPendingNotificationEvents()
+            #if DEBUG || HANLIN_TESTING
+            trace("notification-events.persist.end")
+            #endif
+        }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
         guard let store else { return }
         do {
+            if miniAppSessionOwner == nil {
+                #if DEBUG || HANLIN_TESTING
+                trace("grant-store.bind.begin")
+                #endif
+                await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)
+                #if DEBUG || HANLIN_TESTING
+                trace("grant-store.bind.end")
+                #endif
+            }
             #if DEBUG || HANLIN_TESTING
-            trace("grant-store.bind.begin")
-            #endif
-            await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)
-            #if DEBUG || HANLIN_TESTING
-            trace("grant-store.bind.end")
             trace("package-store.restore.begin")
             #endif
             installedPackages = try await store.restore()
             #if DEBUG || HANLIN_TESTING
             trace("package-store.restore.end")
+            #endif
+            // Restoring a note's catalog is not foreground-queue admission.
+            // Snapshot publication and durable queue draining stay with owner.
+            guard miniAppSessionOwner == nil else { return }
+            #if DEBUG || HANLIN_TESTING
             trace("pending-commands.scan.begin")
             #endif
             let scan = try extensionStore?.scanPendingCommands(limit: 128)
@@ -727,6 +844,10 @@ final class HanlinScriptingPlatform {
     }
 
     func submitResumeCommand(_ command: HanlinScriptResumeCommand) throws {
+        if let miniAppSessionOwner {
+            try miniAppSessionOwner.submitResumeCommand(command)
+            return
+        }
         guard let extensionStore else { throw HanlinScriptExtensionStoreError.appGroupUnavailable }
         try extensionStore.enqueue(command)
         try reloadPendingResumeCommands()
@@ -737,6 +858,10 @@ final class HanlinScriptingPlatform {
     /// retaining transient failures for retry; action execution continues apart
     /// from the notification presentation deadline and obeys Host admission.
     func receiveNotificationEvent(_ event: HanlinNotificationEvent) throws {
+        if let miniAppSessionOwner {
+            try miniAppSessionOwner.receiveNotificationEvent(event)
+            return
+        }
         if let previous = pendingNotificationEvents[event.id], previous != event {
             throw HanlinInvocationQueueError.duplicateIdentity
         }
@@ -748,11 +873,12 @@ final class HanlinScriptingPlatform {
     }
 
     private func persistPendingNotificationEvents() {
+        guard miniAppSessionOwner == nil else { return }
         guard !pendingNotificationEvents.isEmpty, !isTransferringProductData else { return }
         if extensionStore == nil {
             do {
                 let sharedStore = try initialization.makeExtensionStore()
-                extensionStore = sharedStore
+                ownedExtensionStore = sharedStore
                 invocationExecutor = HanlinInvocationExecutor(store: sharedStore)
                 registerWidgetHostActionContinuation()
             } catch {
@@ -779,6 +905,7 @@ final class HanlinScriptingPlatform {
     /// Called by both products' existing foreground lifecycle. Persisted
     /// extension events remain queued while the Host is inactive/unavailable.
     func resumePendingInvocations(recoverDeliveredNotifications: Bool = false) async {
+        guard miniAppSessionOwner == nil else { return }
         guard UIApplication.shared.applicationState == .active, !isTransferringProductData else { return }
         persistPendingNotificationEvents()
         if recoverDeliveredNotifications {
@@ -857,7 +984,10 @@ final class HanlinScriptingPlatform {
     }
 
     private func prepareShortcutDispatch(_ command: HanlinScriptResumeCommand, allowsUI: Bool) async throws {
-        guard command.invocation.delivery?.source == .shortcuts,
+        // The original Shortcuts provider owns its own durable lease. A note's
+        // presentation session is never another executor for that global queue.
+        guard miniAppSessionOwner == nil,
+              command.invocation.delivery?.source == .shortcuts,
               command.invocation.delivery?.canPresentUI == allowsUI,
               command.invocation.continueInForeground == allowsUI,
               actionPresentationAllowed == allowsUI,
@@ -887,18 +1017,24 @@ final class HanlinScriptingPlatform {
     }
 
     func cancelResumeCommand(_ id: UUID) throws {
+        if let miniAppSessionOwner {
+            try miniAppSessionOwner.cancelResumeCommand(id)
+            return
+        }
         guard let extensionStore else { throw HanlinScriptExtensionStoreError.appGroupUnavailable }
         _ = try extensionStore.requestCancellation(id)
         try reloadPendingResumeCommands()
     }
 
     private func reloadPendingResumeCommands() throws {
+        guard miniAppSessionOwner == nil else { return }
         let scan = try extensionStore?.scanPendingCommands(limit: 128)
         pendingResumeCommands = scan?.commands ?? []
         resumeCommandRejections = scan?.rejections ?? []
     }
 
     func configure(applicationServices: (any HanlinScriptingApplicationServices)?) {
+        guard miniAppSessionOwner == nil else { return }
         self.applicationServices = applicationServices
         let generation = UUID()
         applicationServicesGeneration = generation
@@ -910,6 +1046,10 @@ final class HanlinScriptingPlatform {
     }
 
     func acknowledgeResumeCommand(_ command: HanlinScriptResumeCommand) {
+        if let miniAppSessionOwner {
+            miniAppSessionOwner.acknowledgeResumeCommand(command)
+            return
+        }
         do {
             try extensionStore?.acknowledge(command.id)
             pendingResumeCommands.removeAll { $0.id == command.id }
@@ -1236,6 +1376,17 @@ final class HanlinScriptingPlatform {
         if case .failed = activity { activity = .idle }
     }
 
+    private func dismissInstalledPackagePresentations(_ id: HanlinInstalledPackageID) {
+        let owner = miniAppSessionOwner ?? self
+        if owner.activeApplicationID == id { owner.dismissActiveApplication() }
+        owner.miniAppSessions.removeAll { $0.platform == nil }
+        for reference in owner.miniAppSessions {
+            if let platform = reference.platform, platform.activeApplicationID == id {
+                platform.dismissActiveApplication()
+            }
+        }
+    }
+
     func uninstall(_ id: HanlinInstalledPackageID) async {
         guard !isTransferringProductData else { return }
         activeStoreOperations += 1
@@ -1243,7 +1394,7 @@ final class HanlinScriptingPlatform {
         guard let store else { return }
         do {
             try invalidateExtensionWidgets(for: id)
-            if activeApplicationID == id { dismissActiveApplication() }
+            dismissInstalledPackagePresentations(id)
             try await store.uninstall(id)
             widgetPublicationDiagnostics[id] = nil
             installedPackages = try await store.snapshots()
@@ -1260,7 +1411,7 @@ final class HanlinScriptingPlatform {
         guard let store else { return }
         do {
             try invalidateExtensionWidgets(for: id)
-            if activeApplicationID == id { dismissActiveApplication() }
+            dismissInstalledPackagePresentations(id)
             _ = try await store.rollback(id, to: generation)
             installedPackages = try await store.snapshots()
             try await refreshExtensionSnapshot()
@@ -1276,7 +1427,7 @@ final class HanlinScriptingPlatform {
         guard let store else { return }
         do {
             try invalidateExtensionWidgets(for: id)
-            if !enabled, activeApplicationID == id { dismissActiveApplication() }
+            if !enabled { dismissInstalledPackagePresentations(id) }
             try await store.setEnabled(enabled, for: id)
             if !enabled { widgetPublicationDiagnostics[id] = nil }
             installedPackages = try await store.snapshots()
@@ -1394,7 +1545,9 @@ final class HanlinScriptingPlatform {
         guard !isLaunching else { return }
         if activeApplicationID == id { return }
         isLaunching = true
+        activeStoreOperations += 1
         defer {
+            activeStoreOperations -= 1
             isLaunching = false
             Task { @MainActor [weak self] in try? await self?.processPendingResumeCommands() }
         }
@@ -2077,7 +2230,18 @@ final class HanlinScriptingPlatform {
         guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
-        guard let store, let extensionStore else { return }
+        guard let store else { return }
+        if let miniAppSessionOwner {
+            // A session can mutate the original catalog through the existing
+            // install/capability APIs. Publish its current authoritative store
+            // through the composition owner, never from a stale session copy.
+            miniAppSessionOwner.installedPackages = try await store.snapshots()
+            try await miniAppSessionOwner.refreshExtensionSnapshot()
+            widgetPublicationDiagnostics = miniAppSessionOwner.widgetPublicationDiagnostics
+            lastWidgetStorageDiagnostic = miniAppSessionOwner.lastWidgetStorageDiagnostic
+            return
+        }
+        guard let extensionStore else { return }
 
         // Original Expo registrations share the same installed catalog lifecycle.
         // Keep disabled choices, remove uninstalled data, and invalidate old
@@ -2668,6 +2832,10 @@ final class HanlinScriptingPlatform {
     }
 
     func publishCompactAgentConfig() async {
+        if let miniAppSessionOwner {
+            await miniAppSessionOwner.publishCompactAgentConfig()
+            return
+        }
         guard let applicationServices else { return }
         commitCompactAgentConfig(using: applicationServices)
     }
@@ -2682,6 +2850,7 @@ final class HanlinScriptingPlatform {
     }
 
     private func processPendingResumeCommands() async throws {
+        guard miniAppSessionOwner == nil else { return }
         guard !isTransferringProductData, shortcutPresentation == nil else { return }
         guard let invocationExecutor else { return }
         guard !isProcessingResumeCommands else {
@@ -3295,7 +3464,7 @@ final class HanlinScriptingPlatform {
     func performAssistant(
         _ request: HanlinScriptingAssistantRequest
     ) async throws -> AsyncThrowingStream<HanlinScriptingAssistantChunk, Error> {
-        guard let applicationServices else {
+        guard let applicationServices = currentApplicationServices else {
             throw HanlinScriptingNativeError(
                 name: "Error",
                 code: "assistant_configuration_unavailable",
