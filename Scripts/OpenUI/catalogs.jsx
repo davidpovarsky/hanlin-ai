@@ -4,6 +4,7 @@ import { defineComponent, action, useTriggerAction, useIsStreaming } from '@open
 import { openuiLibrary } from '@openuidev/react-ui';
 import { motionDefinitions, motionNames } from './motion-catalog.jsx';
 import { motionV2Definitions } from './motion-v2.jsx';
+import { motionV3Definitions } from './motion-v3.jsx';
 
 export const nativeComponentNames = [
   'Stack', 'Card', 'CardHeader', 'InlineHeader', 'TextContent', 'MarkDownRenderer',
@@ -48,6 +49,7 @@ export const motionLibrary = openuiLibrary.extend({ components: {
   remove: Object.keys(openuiLibrary.components).filter(name => !nativeComponentNames.includes(name) && name !== 'Icon'),
 } });
 export const motionV2Library = motionLibrary.extend({components:{add:motionV2Definitions}});
+export const motionV3Library = motionV2Library.extend({components:{add:motionV3Definitions}});
 export { motionNames };
-export const libraries = { 'openui.original@1': openuiLibrary, 'hanlin.torah@1': torahLibrary, 'hanlin.motion@1': motionLibrary, 'hanlin.motion@2': motionV2Library };
+export const libraries = { 'openui.original@1': openuiLibrary, 'hanlin.torah@1': torahLibrary, 'hanlin.motion@1': motionLibrary, 'hanlin.motion@2': motionV2Library, 'hanlin.motion@3': motionV3Library };
 export { openuiLibrary };

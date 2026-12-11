@@ -1,0 +1,198 @@
+name: Qualify original Motion Toggle v3
+
+on:
+  push:
+    branches:
+      - hanlin/ml036-liquid-toggle-v3-20261211-f0c3921f
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: motion-toggle-v3-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-node:
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref == 'refs/heads/hanlin/ml036-liquid-toggle-v3-20261211-f0c3921f'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      EVIDENCE: ${{ github.workspace }}/build/motion-toggle-v3-evidence
+    steps:
+      - name: Checkout isolated candidate
+        id: checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            Scripts/OpenUI
+            Packages/HanlinPresentationSDK/Sources/HanlinRichUI
+            Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionToggleTests.swift
+            RuntimeDependencies.lock.json
+          sparse-checkout-cone-mode: false
+
+      - name: Authenticate exact candidate and original dependency lock
+        id: inputs
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path.cwd()
+          evidence=root/"build/motion-toggle-v3-evidence"
+          evidence.mkdir(parents=True,exist_ok=False)
+          def git(*args):return subprocess.check_output(["git",*args],text=True).strip()
+          expected=json.loads(r'''{"Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionOriginalNode.swift":"e8b37c3ce1d1af9d768aabe8688860485bc51b5c32ba5dc5abe63ffa97a8532f","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift":"2dc9e8812486678adea82cf30a46b1d8bac0933352f8b15e830d0675b312684f","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionSourceInventory.swift":"e3818f935ad03840c0cb46824ac3f619dd9259a3e61adb3d8f15a7e2313bf3ab","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/LiquidToggleStyle.swift":"c0d637932f051527e9e496757176d8f24a4f4a70a6d7c00b91ce712bd04f5d83","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-source-inventory.json":"56808e391e58022e22a4fbd610979ec6865063fdd976924420d7b8c2818f7033","Scripts/OpenUI/motion-v3.jsx":"f86e9e8f5842695c40169fcd0224d8c59e646a8e0696380807c782da87f47de8","Scripts/OpenUI/catalogs.jsx":"fb286d30ded361c0a9e9ad340a9d551e23730d8d1e3c9373ae796b228223d7cf","Scripts/OpenUI/native-runtime.mjs":"760f3a65758a5034ff2fd729aa6c59af52347c92f5c5520ab41e3a6a06fc3b19","Scripts/OpenUI/bridge.jsx":"2dc39f108816db80149a22b60bab1f2709c4e666b81e70c7eb11d5231f08e86b","Scripts/OpenUI/build.mjs":"772793a7e293786f127e621aac133067fd6ec7505f83babea1308f026ef9b534","Scripts/OpenUI/motion-v3.test.mjs":"b808fcdbe0af3411172282fc4e1750422101502713c9726633aa380f5484dac6","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionToggleTests.swift":"585850348ec1d64e68138b18e73d81a1db9128f13167d3c09b03fdf37105daf3","Scripts/OpenUI/package.json":"037df17fa2f202377a49b52c06f1e48d92ffe8777e1960681ed617cbb9724d0d","Scripts/OpenUI/package-lock.json":"be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9","Scripts/OpenUI/motion-catalog.jsx":"6e925c9c3a9591399e7a79562f87b22ff46fcc9d137d3ff8c7c0206538a3c12b","Scripts/OpenUI/motion-v2.jsx":"291a0bef43e919ed106271c241397d6ce8f0fdb94615ca1c27538fa9a6ac33c4","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/MotionLibrary-LICENSE.txt":"4f92942961d88df5bd7c548376e2dcc07e34a8a838cc1293e1a3a8f75a1bf33a","RuntimeDependencies.lock.json":"960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"}''')
+          allowed=set(json.loads(r'''["Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionOriginalNode.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionSourceInventory.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/LiquidToggleStyle.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-source-inventory.json","Scripts/OpenUI/motion-v3.jsx","Scripts/OpenUI/catalogs.jsx","Scripts/OpenUI/native-runtime.mjs","Scripts/OpenUI/bridge.jsx","Scripts/OpenUI/build.mjs","Scripts/OpenUI/motion-v3.test.mjs","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionToggleTests.swift",".github/workflows/qualify-motion-toggle-v3.yml"]'''))
+          assert git("rev-parse","HEAD")==os.environ["GITHUB_SHA"]
+          assert git("rev-parse","HEAD^")=="e2e9bd874310d5cd3a95372af1e0a6204a4d66d4"
+          changed=set(git("diff","--name-only","HEAD^","HEAD").splitlines())
+          assert changed==allowed,{"unexpected":sorted(changed-allowed),"missing":sorted(allowed-changed)}
+          for name,wanted in expected.items():
+              path=root/name
+              assert path.is_file() and not path.is_symlink(),name
+              assert hashlib.sha256(path.read_bytes()).hexdigest()==wanted,name
+          lock=json.loads((root/"RuntimeDependencies.lock.json").read_bytes())
+          assert lock["node"]["version"]=="24.5.0"
+          npm=json.loads((root/"Scripts/OpenUI/package-lock.json").read_bytes())
+          assert npm["lockfileVersion"]==3
+          assert npm["packages"][""]["dependencies"]==json.loads((root/"Scripts/OpenUI/package.json").read_bytes())["dependencies"]
+          for name,row in npm["packages"].items():
+              if name:
+                  assert row.get("integrity") and row.get("resolved","").startswith("https://registry.npmjs.org/"),name
+          assets=root/"Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI"
+          before={str(p.relative_to(assets)):{"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"bytes":p.stat().st_size} for p in sorted(assets.rglob("*")) if p.is_file()}
+          (evidence/"SOURCE-INPUTS.json").write_text(json.dumps({"sourceSHA":os.environ["GITHUB_SHA"],"parentSHA":git("rev-parse","HEAD^"),"expectedSHA256":expected,"changedPaths":sorted(changed),"resourceBefore":before,"catalogBefore":json.loads((assets/"catalog-manifest.json").read_bytes())},indent=2)+"\n")
+          (evidence/"source-head.txt").write_text(git("rev-parse","HEAD")+"\n")
+          (evidence/"source-parent.txt").write_text(git("rev-parse","HEAD^")+"\n")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as stream:stream.write("node_version="+lock["node"]["version"]+"\n")
+          PY
+
+      - name: Set up the original pinned host Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ steps.inputs.outputs.node_version }}
+
+      - name: Record actual portable tool provenance
+        run: |
+          node -e 'console.log(JSON.stringify({version:process.version,platform:process.platform,arch:process.arch,versions:process.versions},null,2))' > "$EVIDENCE/node-provenance.json"
+          npm --version > "$EVIDENCE/npm-version.txt"
+          python3 --version > "$EVIDENCE/python-version.txt"
+
+      - name: Install only the original locked OpenUI dependencies
+        id: install
+        timeout-minutes: 5
+        working-directory: Scripts/OpenUI
+        run: |
+          step_started_seconds=$SECONDS
+          trap 'printf "%s\n" "$((SECONDS - step_started_seconds))" > "$EVIDENCE/npm-ci-duration-seconds.txt"' EXIT
+          npm ci --no-audit --no-fund 2>&1 | tee "$EVIDENCE/npm-ci.log"
+
+      - name: Run the original package test command
+        id: base-tests
+        timeout-minutes: 4
+        working-directory: Scripts/OpenUI
+        run: |
+          step_started_seconds=$SECONDS
+          trap 'printf "%s\n" "$((SECONDS - step_started_seconds))" > "$EVIDENCE/original-npm-tests-duration-seconds.txt"' EXIT
+          npm test 2>&1 | tee "$EVIDENCE/original-npm-tests.log"
+
+      - name: Run the original asset generator
+        id: generator
+        timeout-minutes: 3
+        working-directory: Scripts/OpenUI
+        run: |
+          step_started_seconds=$SECONDS
+          trap 'printf "%s\n" "$((SECONDS - step_started_seconds))" > "$EVIDENCE/original-generator-duration-seconds.txt"' EXIT
+          node build.mjs 2>&1 | tee "$EVIDENCE/original-generator.log"
+
+      - name: Qualify original Motion versions and the five real v3 cases
+        id: motion-tests
+        timeout-minutes: 3
+        working-directory: Scripts/OpenUI
+        run: |
+          step_started_seconds=$SECONDS
+          trap 'printf "%s\n" "$((SECONDS - step_started_seconds))" > "$EVIDENCE/motion-runtime-tests-duration-seconds.txt"' EXIT
+          node --test motion-catalog.test.mjs motion-v2.test.mjs motion-v3.test.mjs 2>&1 | tee "$EVIDENCE/motion-runtime-tests.log"
+
+      - name: Retain actual outputs and strict unchanged-version comparison
+        if: always() && steps.checkout.outcome == 'success'
+        timeout-minutes: 2
+        env:
+          INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          BASE_TESTS_OUTCOME: ${{ steps.base-tests.outcome }}
+          GENERATOR_OUTCOME: ${{ steps.generator.outcome }}
+          MOTION_TESTS_OUTCOME: ${{ steps.motion-tests.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,shutil,subprocess,traceback
+          root=pathlib.Path.cwd()
+          evidence=root/"build/motion-toggle-v3-evidence"
+          evidence.mkdir(parents=True,exist_ok=True)
+          outcomes={name:os.environ.get(name) for name in ("INSTALL_OUTCOME","BASE_TESTS_OUTCOME","GENERATOR_OUTCOME","MOTION_TESTS_OUTCOME")}
+          result={"schemaVersion":1,"status":"NOT_QUALIFIED","sourceSHA":os.environ["GITHUB_SHA"],"runID":os.environ["GITHUB_RUN_ID"],"runAttempt":os.environ["GITHUB_RUN_ATTEMPT"],"outcomes":outcomes,"nativeTests":"NOT_RUN","nativeVisualAcceptance":"NOT_RUN","metadataTupleAcceptance":"PENDING_OWNER_REVIEW"}
+          code=1
+          try:
+              inputs=json.loads((evidence/"SOURCE-INPUTS.json").read_bytes())
+              for name,wanted in inputs["expectedSHA256"].items():
+                  assert hashlib.sha256((root/name).read_bytes()).hexdigest()==wanted,name
+              assets=root/"Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI"
+              after={str(p.relative_to(assets)):{"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"bytes":p.stat().st_size} for p in sorted(assets.rglob("*")) if p.is_file()}
+              before=inputs["resourceBefore"]
+              result["generatedAssets"]={"before":before,"after":after,"changed":sorted(k for k in set(before)|set(after) if before.get(k)!=after.get(k))}
+              shutil.copytree(assets,evidence/"generated/OpenUI")
+              generated=root/"Scripts/OpenUI/.catalogs.generated.mjs"
+              if generated.is_file():shutil.copy2(generated,evidence/"generated/catalogs.generated.mjs")
+              (evidence/"generated-source.patch").write_bytes(subprocess.check_output(["git","diff","--binary","--full-index","--","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI"]))
+              (evidence/"source-status.nul").write_bytes(subprocess.check_output(["git","status","--porcelain=v1","-z","--untracked-files=all","--","Scripts/OpenUI","Packages/HanlinPresentationSDK/Sources/HanlinRichUI","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionToggleTests.swift"]))
+              assert all(value=="success" for value in outcomes.values()),outcomes
+              for name in ("original-prompt.txt","torah-prompt.txt","motion-prompt.txt","motion-v2-prompt.txt"):
+                  assert before[name]==after[name],name+" changed"
+              current=json.loads((assets/"catalog-manifest.json").read_bytes())
+              for key in ("original","torah","native","motion","motionV2","packages"):
+                  assert current[key]==inputs["catalogBefore"][key],key+" changed"
+              v2=set(current["motionV2"]["components"]);v3=set(current["motionV3"]["components"])
+              assert current["motionV3"]["id"]=="hanlin.motion" and current["motionV3"]["version"]==3
+              assert v3-v2=={"MotionToggle"} and not v2-v3
+              assert after["motion-v3-prompt.txt"]["bytes"]>0
+              assert current["invocationMetadata"]["bridgeSHA256"]==after["bridge.js"]["sha256"]
+              allowed={"bridge.js","bridge.js.LEGAL.txt","bridge.css","index.html","catalog-manifest.json","motion-v3-prompt.txt","THIRD_PARTY_NOTICES.md"}
+              assert set(result["generatedAssets"]["changed"])<=allowed,result["generatedAssets"]["changed"]
+              result["status"]="PASS_ORIGINAL_NODE_TESTS_AND_GENERATION_NATIVE_PENDING"
+              result["legacyPromptsAndCatalogsUnchanged"]=True
+              result["newFunctionalTestInvocations"]=5
+              code=0
+          except Exception as error:
+              result["error"]=repr(error)
+              result["traceback"]=traceback.format_exc()
+          finally:
+              (evidence/"VALIDATION.json").write_text(json.dumps(result,indent=2)+"\n")
+              timing=[]
+              for label,key in (("npm-ci","INSTALL_OUTCOME"),("original-npm-tests","BASE_TESTS_OUTCOME"),("original-generator","GENERATOR_OUTCOME"),("motion-runtime-tests","MOTION_TESTS_OUTCOME")):
+                  path=evidence/(label+"-duration-seconds.txt")
+                  value=path.read_text().strip() if path.is_file() else ""
+                  seconds=int(value) if value.isdigit() else None
+                  timing.append({"step":label,"outcome":outcomes[key],"elapsedSeconds":seconds,"durationStatus":"MEASURED" if seconds is not None else "NOT_MEASURED"})
+              measured=[row["elapsedSeconds"] for row in timing if row["elapsedSeconds"] is not None]
+              performance={"schemaVersion":1,"runID":result["runID"],"sourceSHA":result["sourceSHA"],"scope":"Original OpenUI command steps only; excludes checkout/setup/artifact upload","measurements":timing,"totalMeasuredCommandSeconds":sum(measured) if measured else None,"estimatedSavings":None,"baselineComparison":"NOT_MEASURED","nativeTests":"NOT_RUN"}
+              (evidence/"ci-performance-report.json").write_text(json.dumps(performance,indent=2)+"\n")
+              with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as stream:
+                  stream.write("## Original OpenUI qualification\n\n"+result["status"]+"\n\n| Step | Outcome | Measured seconds |\n| --- | --- | --- |\n")
+                  for row in timing:stream.write("| "+row["step"]+" | "+str(row["outcome"])+" | "+(str(row["elapsedSeconds"]) if row["elapsedSeconds"] is not None else "NOT_MEASURED")+" |\n")
+                  stream.write("\nNo time savings are estimated. Native tests and physical interaction evidence remain NOT_RUN.\n")
+              print(json.dumps({"status":result["status"],"sourceSHA":result["sourceSHA"],"outcomes":outcomes,"nativeTests":"NOT_RUN"}))
+          raise SystemExit(code)
+          PY
+
+      - name: Upload actual source, logs and generated resources
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: motion-toggle-v3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/motion-toggle-v3-evidence
+          if-no-files-found: error
+          retention-days: 14

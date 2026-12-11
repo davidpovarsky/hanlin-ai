@@ -133,6 +133,14 @@
         "upstream": "https://github.com/BigTsung/SwiftUI-Motion-Library/blob/541f258939b7e0b69c4225174c98b42931150317/Sources/MotionLibrary/Card/FlipCard.swift",
         "originalSHA256": "fd7a4f50f506338fd4d9b2ea7ca42946d5e0ef10f213edda491e8f8891661e1d",
         "adaptation": ""
+      },
+      {
+        "sourcePath": "Vendor/MotionLibrary/Sources/MotionLibrary/Button/LiquidToggleStyle.swift",
+        "sdkFile": "MotionOriginal/LiquidToggleStyle.swift",
+        "sha256": "c0d637932f051527e9e496757176d8f24a4f4a70a6d7c00b91ce712bd04f5d83",
+        "upstream": "https://github.com/BigTsung/SwiftUI-Motion-Library/blob/541f258939b7e0b69c4225174c98b42931150317/Sources/MotionLibrary/Button/LiquidToggleStyle.swift",
+        "originalSHA256": "c0d637932f051527e9e496757176d8f24a4f4a70a6d7c00b91ce712bd04f5d83",
+        "adaptation": ""
       }
     ]
   },
@@ -1278,7 +1286,12 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV3Types": [
+        "MotionToggle"
+      ],
+      "openUIV3Status": "sourceOnly",
+      "openUIV3Notes": "Original LiquidToggleStyle with the existing reactive Boolean owner; explicit hanlin.motion@3 only. Asset generation, Swift compilation and native interaction acceptance are pending."
     },
     {
       "id": "ML-037",

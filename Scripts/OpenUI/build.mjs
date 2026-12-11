@@ -30,7 +30,7 @@ await writeFile(resolve(out, 'index.html'), `<!doctype html><html dir="auto"><he
 const { outputFiles } = await build({ entryPoints: [resolve(dir, 'catalogs.jsx')], bundle: true,
   write: false, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic' });
 await writeFile(resolve(dir, '.catalogs.generated.mjs'), outputFiles[0].contents);
-const { openuiLibrary, torahLibrary, nativeComponentNames, motionLibrary, motionNames, motionV2Library } = await import('./.catalogs.generated.mjs');
+const { openuiLibrary, torahLibrary, nativeComponentNames, motionLibrary, motionNames, motionV2Library, motionV3Library } = await import('./.catalogs.generated.mjs');
 const options = { inlineMode: true, bindings: true, builtinFunctions: true };
 const routing = `Use ordinary Markdown for prose and fenced openui-lang for rich UI. Add renderTarget=react or renderTarget=swiftui on each fence header. You choose each block's renderer. A whole response may be one OpenUI block. Every block in this message shares the same $variables and form state, even across renderers. React includes the complete original catalog. SwiftUI supports: ${nativeComponentNames.join(', ')}. Select React for other original components. Do not output JavaScript or JSX. Use only real tools supplied by the host. Query/Mutation and @ToAssistant use the existing host permissions.`;
 await writeFile(resolve(out, 'original-prompt.txt'), openuiLibrary.prompt({ ...options, preamble: routing }));
@@ -42,11 +42,14 @@ await writeFile(resolve(out, 'motion-prompt.txt'), motionLibrary.prompt({ ...opt
     'The complete original React catalog remains a separate profile. Native motion types: ' + motionNames.join(', ') }));
 await writeFile(resolve(out, 'motion-v2-prompt.txt'), motionV2Library.prompt({...options,
   preamble:'Native SwiftUI-only editorial catalog. Use ordinary Markdown for explanations. Use real data and sources, never fake actions or status. Use MotionParallaxPhotos for image browsing, MotionStudyCard for study questions and MotionProgressRing for actual measured progress. Existing model and permission contracts remain.'}));
+await writeFile(resolve(out, 'motion-v3-prompt.txt'), motionV3Library.prompt({...options,
+  preamble:'Native SwiftUI-only Motion catalog version 3. Includes the original version 2 components and MotionToggle for a real Boolean preference. Supply a localized visible label and use an existing reactive Boolean for shared state. Never invent actions, status or data. Existing host permissions and streaming guards remain.'}));
 await writeFile(resolve(out, 'catalog-manifest.json'), JSON.stringify({
   original: { id: 'openui.original', version: 1, components: Object.keys(openuiLibrary.components) },
   native: nativeComponentNames,
   motion: { id: 'hanlin.motion', version: 1, components: Object.keys(motionLibrary.components) },
   motionV2: { id: 'hanlin.motion', version: 2, components: Object.keys(motionV2Library.components) },
+  motionV3: { id: 'hanlin.motion', version: 3, components: Object.keys(motionV3Library.components) },
   torah: { id: 'hanlin.torah', version: 1, components: Object.keys(torahLibrary.components) },
   packages: JSON.parse(await readFile(resolve(dir, 'package.json'), 'utf8')).dependencies,
   invocationMetadata: { ...amendment.provenance, bridgeSHA256, runtimeModules },

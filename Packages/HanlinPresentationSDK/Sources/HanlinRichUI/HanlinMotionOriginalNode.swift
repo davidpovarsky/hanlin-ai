@@ -15,7 +15,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -99,6 +99,25 @@ import HanlinLocalization
                         guard element.isEnabled, (0...maximum).contains(value) else { return }
                         actions.setValue(.number(Double(value)))
                     }), maximum: maximum, color: .accentColor, size: 24)
+                    .disabled(!element.isEnabled)
+                } else { unavailable }
+            case "MotionToggle":
+                if let name = text("name", maxLength: 80), !name.isEmpty,
+                   let label = text("label"), !label.isEmpty,
+                   p["defaultValue"] == nil || p["defaultValue"] == .null || p["defaultValue"]?.bool != nil,
+                   p["currentValue"] == nil || p["currentValue"] == .null || p["currentValue"]?.bool != nil {
+                    Toggle(isOn: Binding(get: {
+                        // Read the original pending owner so rapid edits cannot
+                        // toggle a stale evaluated snapshot.
+                        actions.value(fallback: p["currentValue"])?.bool
+                            ?? p["defaultValue"]?.bool ?? false
+                    }, set: { value in
+                        guard element.isEnabled else { return }
+                        actions.setValue(.bool(value))
+                    })) {
+                        Text(verbatim: label).font(HanlinTypography.body)
+                    }
+                    .toggleStyle(LiquidToggleStyle(color: .accentColor))
                     .disabled(!element.isEnabled)
                 } else { unavailable }
             case "MotionCheck":
