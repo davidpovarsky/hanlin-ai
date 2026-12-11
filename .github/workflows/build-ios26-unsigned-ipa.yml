@@ -2521,6 +2521,11 @@ jobs:
           compression-level: 0
           retention-days: 30
 
+      - name: Configure read-only access to the pinned Shortcuts SDK
+        uses: ./.github/actions/itorah-shortcuts-sdk-read-access
+        with:
+          read_key: ${{ secrets.ITORAH_SHORTCUTS_SDK_READ_KEY }}
+
       - name: Resolve Swift Package dependencies
         run: |
           set -euxo pipefail

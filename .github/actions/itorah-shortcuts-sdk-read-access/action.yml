@@ -1,0 +1,11 @@
+name: Read the pinned iTorah Shortcuts SDK
+description: Job-local SSH read access to the single private SDK repository.
+inputs:
+  read_key:
+    description: Approved read-only iTorahShortcutsKit deploy key from the dedicated Actions secret.
+    required: true
+runs:
+  using: node24
+  main: read-access.mjs
+  post: cleanup.mjs
+  post-if: always()
