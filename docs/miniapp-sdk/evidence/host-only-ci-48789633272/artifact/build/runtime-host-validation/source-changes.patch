@@ -1,0 +1,36 @@
+diff --git a/docs/miniapp-sdk/extension-reachability.json b/docs/miniapp-sdk/extension-reachability.json
+index 26d82962..bc9648a7 100644
+--- a/docs/miniapp-sdk/extension-reachability.json
++++ b/docs/miniapp-sdk/extension-reachability.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "sourceCommit": "2aae6add681965db0d03fed5c6da608e669ffa13",
++  "sourceCommit": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
+   "uncommittedSourcePaths": [],
+   "status": "IN_PROGRESS_SOURCE_AUDIT",
+diff --git a/docs/miniapp-sdk/extension-reachability.md b/docs/miniapp-sdk/extension-reachability.md
+index a3b3fe7b..96124eb6 100644
+--- a/docs/miniapp-sdk/extension-reachability.md
++++ b/docs/miniapp-sdk/extension-reachability.md
+@@ -2,7 +2,7 @@
+ 
+ Status: **IN_PROGRESS — source audit only**.
+ 
+-Base commit: `2aae6add681965db0d03fed5c6da608e669ffa13`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).
++Base commit: `510cb49d05aa4d5a4e31366de9fab3fca373fb59`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).
+ Runtime/API/version authority is [source-inventory.json](source-inventory.json); this matrix consumes it rather than maintaining a second SDK contract.
+ 
+ The share, translation, widget and notification ingress categories × two native app engines × five canonical Host runtimes form 40 cells. Live Activity, Host AppIntent, Shortcuts, Spotlight, camera capture and foreground add 60 more. These 100 cells describe conditional Host-runtime passthrough, not all original widget, control or presentation capabilities. Spotlight without a declared action only opens its prepared app; camera capture reaches a Host handler after the system handoff.
+diff --git a/docs/miniapp-sdk/source-inventory.json b/docs/miniapp-sdk/source-inventory.json
+index 40612faf..fd858d5e 100644
+--- a/docs/miniapp-sdk/source-inventory.json
++++ b/docs/miniapp-sdk/source-inventory.json
+@@ -1,5 +1,5 @@
+ {
+-  "sourceCommit": "2aae6add681965db0d03fed5c6da608e669ffa13",
++  "sourceCommit": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+   "uncommittedSourcePaths": [],
+   "schemaVersion": 1,
+   "auditParser": {

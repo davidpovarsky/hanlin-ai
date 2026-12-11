@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "kind": "ACTUAL_CI_ARTIFACT_READBACK",
+  "startedAtUTC": "2026-12-11T13:41:18.314446+00:00",
+  "finishedAtUTC": "2026-12-11T13:41:40.366718+00:00",
+  "host": "host_d9371d7904a92eba",
+  "uid": 999,
+  "initialFreeBytes": 1190223872,
+  "initialAvailableRAM": 7141408768,
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/host-ci-run48789633272-artifact01",
+  "sourceCommit": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+  "run": 48789633272,
+  "job": 149998963020,
+  "artifact": 16524498400,
+  "archive": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/host-ci-run48789633272-artifact01/runtime-host-validation-48789633272-1.zip",
+    "bytes": 86425458,
+    "sha256": "90fd1299790d22dfa62efd62c9221428f48d29ba7b5a5c3f7c7e7d103b60fe7a",
+    "providerDigestExact": true
+  },
+  "command": [
+    "gh",
+    "api",
+    "repos/davidpovarsky/hanlin-ai/actions/artifacts/16524498400/zip",
+    "--allow-escape-sequences"
+  ],
+  "childPid": 1282205,
+  "exit": 0,
+  "index": [
+    {
+      "path": "build/runtime-host/RuntimeHostResources.zip",
+      "bytes": 82072580,
+      "compressedBytes": 82072580,
+      "crc32": "d8fbd304",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "cd6aab3399a1c72cb5872ffd2187c360facd54a2c559df0eed6dce327990fb6c"
+    },
+    {
+      "path": "build/runtime-host/host-metadata.json",
+      "bytes": 358,
+      "compressedBytes": 358,
+      "crc32": "c6037ca4",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "46af0cddd120ae987b17494cd9024da624d43652360fbd68e407f26fa24cc731"
+    },
+    {
+      "path": "build/runtime-host/runtime-host.sha256",
+      "bytes": 91,
+      "compressedBytes": 91,
+      "crc32": "2f59a6df",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "9e337267f56990c99c61768e247620cf2c09df99c82288c187bae8fc1336e561"
+    },
+    {
+      "path": "build/runtime-host-validation/actual-source-commit.txt",
+      "bytes": 41,
+      "compressedBytes": 41,
+      "crc32": "91bdd9d8",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "5c8dca4f230548b79d13fc44279f5001923013400ea9f79dc764d6f79b127795"
+    },
+    {
+      "path": "build/runtime-host-validation/disk-usage.txt",
+      "bytes": 797,
+      "compressedBytes": 797,
+      "crc32": "4b87026a",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "90234c70a103f3a161280f9d4a86aaafaae15090d29b570629fb7a34c0a1eacb"
+    },
+    {
+      "path": "build/runtime-host-validation/documentation-check.log",
+      "bytes": 701,
+      "compressedBytes": 701,
+      "crc32": "2919715c",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "2b514da0d7a0245c28edeb23be8765de13b084d85cfbd79453df906ee4907e40"
+    },
+    {
+      "path": "build/runtime-host-validation/input-hashes.txt",
+      "bytes": 945,
+      "compressedBytes": 945,
+      "crc32": "cf0338e2",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "a54a2952ea238100828fd6623103dea00a09a81044e71dca767010d8fa4af9bb"
+    },
+    {
+      "path": "build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "bytes": 21475,
+      "compressedBytes": 21475,
+      "crc32": "bc4cdbc7",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "58e1710eced5097218baa75e918c418cbaad8c0eeea74370f2d85292c2eece28"
+    },
+    {
+      "path": "build/runtime-host-validation/node-version.txt",
+      "bytes": 8,
+      "compressedBytes": 8,
+      "crc32": "1b4e9b4f",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a"
+    },
+    {
+      "path": "build/runtime-host-validation/npm-version.txt",
+      "bytes": 7,
+      "compressedBytes": 7,
+      "crc32": "f101b920",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b"
+    },
+    {
+      "path": "build/runtime-host-validation/prepare-host.log",
+      "bytes": 43426,
+      "compressedBytes": 43426,
+      "crc32": "30785676",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "6af2dfffe43f0d460e7750a8d5778aa6578f20b82a99cd1a93fe94293695fc4c"
+    },
+    {
+      "path": "build/runtime-host-validation/run-identity.txt",
+      "bytes": 123,
+      "compressedBytes": 123,
+      "crc32": "f36e3055",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "e2aa64243167a31158ce25b47dd890d5f62ae37ee06155bdb15970335a0c1492"
+    },
+    {
+      "path": "build/runtime-host-validation/source-changes.patch",
+      "bytes": 2288,
+      "compressedBytes": 2288,
+      "crc32": "45af9e3f",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "c971f52414d6c995f383831cf732502eefd3314a3750e8a8f52ef4ff76668959"
+    },
+    {
+      "path": "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+      "bytes": 3296888,
+      "compressedBytes": 3296888,
+      "crc32": "5918a2c9",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "a3052e39629847cda298be610fd57e7fdb5133c128b9834d857880bde179c2da"
+    },
+    {
+      "path": "build/runtime-host-validation/source-status.txt",
+      "bytes": 136,
+      "compressedBytes": 136,
+      "crc32": "21464842",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "62f0b79897964b1febc4cd57e3d032dda823cb929a1b0bc39e22e4ffe470a31b"
+    },
+    {
+      "path": "build/acceptance/expo-type-declarations/corrections.json",
+      "bytes": 3600,
+      "compressedBytes": 3600,
+      "crc32": "67032874",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82"
+    },
+    {
+      "path": "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json",
+      "bytes": 978744,
+      "compressedBytes": 978744,
+      "crc32": "9871ed0a",
+      "mode": 33188,
+      "directory": false,
+      "sha256": "8ca9177907e3f6e52dadfca45dd795473617097ae66c97d4e44d3a0187754678"
+    }
+  ],
+  "objects": [
+    {
+      "role": "build/runtime-host/host-metadata.json",
+      "gitBlob": "3de7dda1438cc2c6bb4d5e9016217d8ce9a1094b",
+      "bytes": 358,
+      "sha256": "46af0cddd120ae987b17494cd9024da624d43652360fbd68e407f26fa24cc731",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host/runtime-host.sha256",
+      "gitBlob": "5fadfbb81bd9cf0425fa5be29910689f77309936",
+      "bytes": 91,
+      "sha256": "9e337267f56990c99c61768e247620cf2c09df99c82288c187bae8fc1336e561",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/actual-source-commit.txt",
+      "gitBlob": "a075097244108900921c29327542778aedb66114",
+      "bytes": 41,
+      "sha256": "5c8dca4f230548b79d13fc44279f5001923013400ea9f79dc764d6f79b127795",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/disk-usage.txt",
+      "gitBlob": "88dc2e9c9fad95733413671b12d2f45792d851f6",
+      "bytes": 797,
+      "sha256": "90234c70a103f3a161280f9d4a86aaafaae15090d29b570629fb7a34c0a1eacb",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/documentation-check.log",
+      "gitBlob": "4457f4268114df5599a37e570bafebd292b06640",
+      "bytes": 701,
+      "sha256": "2b514da0d7a0245c28edeb23be8765de13b084d85cfbd79453df906ee4907e40",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/input-hashes.txt",
+      "gitBlob": "f04a4656d36104d81d37297148396ddf26de97ba",
+      "bytes": 945,
+      "sha256": "a54a2952ea238100828fd6623103dea00a09a81044e71dca767010d8fa4af9bb",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "gitBlob": "e1b9334f87813185ed46d4b392a2321580792df7",
+      "bytes": 21475,
+      "sha256": "58e1710eced5097218baa75e918c418cbaad8c0eeea74370f2d85292c2eece28",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/node-version.txt",
+      "gitBlob": "13bbaed213cc275ed305da4967fd80497031c8a5",
+      "bytes": 8,
+      "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/npm-version.txt",
+      "gitBlob": "326ba189b4705d73b0ef34ce129b7e1291422da9",
+      "bytes": 7,
+      "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/prepare-host.log",
+      "gitBlob": "e510910d86f38e7830e06e8dd66a331d02f85b35",
+      "bytes": 43426,
+      "sha256": "6af2dfffe43f0d460e7750a8d5778aa6578f20b82a99cd1a93fe94293695fc4c",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/run-identity.txt",
+      "gitBlob": "18087faf151697e667feaf803050c894a934e3b4",
+      "bytes": 123,
+      "sha256": "e2aa64243167a31158ce25b47dd890d5f62ae37ee06155bdb15970335a0c1492",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/source-changes.patch",
+      "gitBlob": "3db275f367def6a6aece200bbf6215f78db1c606",
+      "bytes": 2288,
+      "sha256": "c971f52414d6c995f383831cf732502eefd3314a3750e8a8f52ef4ff76668959",
+      "readbackExact": true
+    },
+    {
+      "role": "build/runtime-host-validation/source-status.txt",
+      "gitBlob": "ac4fa0f2c4f2fddc6218b9d539ac3361f76f4a2d",
+      "bytes": 136,
+      "sha256": "62f0b79897964b1febc4cd57e3d032dda823cb929a1b0bc39e22e4ffe470a31b",
+      "readbackExact": true
+    },
+    {
+      "role": "build/acceptance/expo-type-declarations/corrections.json",
+      "gitBlob": "b1ae37a9280f9215026534f3370008b392cfc096",
+      "bytes": 3600,
+      "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+      "readbackExact": true
+    },
+    {
+      "role": "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json",
+      "gitBlob": "2b9e24da663bdfcb1fe6d9bb48beaecd3250c106",
+      "bytes": 978744,
+      "sha256": "8ca9177907e3f6e52dadfca45dd795473617097ae66c97d4e44d3a0187754678",
+      "readbackExact": true
+    }
+  ],
+  "archiveStatus": "Full provider ZIP retained locally; encrypted Development Archive upload and restore not yet performed. No source, dependency or native execution."
+}
