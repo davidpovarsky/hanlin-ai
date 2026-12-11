@@ -657,7 +657,7 @@ function runtimeImports(ts, emittedSources) {
     const isRuntimeRequire = node => {
       const local = declarations(node);
       // A genuine createRequire binding remains a runtime package loader.
-      return local.length === 0 || local.some(declaration => {
+      return (local.length === 0 && node.text === 'require') || local.some(declaration => {
         if (!ts.isVariableDeclaration(declaration) || !declaration.initializer) return false;
         let initializer = declaration.initializer;
         while (ts.isParenthesizedExpression(initializer)) initializer = initializer.expression;
@@ -674,7 +674,7 @@ function runtimeImports(ts, emittedSources) {
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);
       if (ts.isCallExpression(node) &&
           (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression)
-            && node.expression.text === 'require' && isRuntimeRequire(node.expression))) add(node.arguments[0]);
+            && isRuntimeRequire(node.expression))) add(node.arguments[0]);
       ts.forEachChild(node, visit);
     };
     visit(ast);

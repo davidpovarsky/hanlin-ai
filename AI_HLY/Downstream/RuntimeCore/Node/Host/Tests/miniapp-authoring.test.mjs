@@ -888,3 +888,53 @@ test('NativeScript rebuilds relocated packages from the retained runtime depende
   const rebuiltPackage = JSON.parse(await fs.readFile(path.join(outputDirectory, 'nativescript/app/package.json')));
   assert.equal(rebuiltPackage.dependencies[dependency], '1.0.0');
 });
+
+test('NativeScript retains packages loaded through a renamed createRequire binding', async t => {
+  const {root, project, entry, run} = await fixture(t);
+  const packageName = 'fixture-renamed-runtime-loader';
+  const installed = path.join(project, 'node_modules', packageName);
+  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});
+  const runtimeSource = 'module.exports = {answer: 42};\n';
+  await fs.mkdir(installed, {recursive: true});
+  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);
+  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);
+
+  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));
+  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);
+  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);
+  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));
+  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));
+  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));
+  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({
+    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']
+  }));
+  await fs.rm(entry);
+  const source = [
+    "import {createRequire as makeLoader} from 'node:module';",
+    'const loadPackage = makeLoader(import.meta.url);',
+    'const localLabel = value => value;',
+    "export const answer = loadPackage('fixture-renamed-runtime-loader').answer;",
+    "export const localValue = localLabel('ordinary-local-data');",
+    "export const globalValue = String('ordinary-global-data');"
+  ].join('\n') + '\n';
+  await fs.writeFile(path.join(project, 'index.js'), source);
+
+  // A sibling output cannot resolve the original project's node_modules by ancestry.
+  const output = path.join(root, 'prepared-renamed-loader');
+  const report = await run('build', {outputDirectory: output});
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const app = path.join(output, 'nativescript', 'app');
+  const copied = path.join(app, 'node_modules', packageName);
+  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  });
+  assert.equal(manifestExists, true, 'RENAMED_CREATE_REQUIRE_PACKAGE_NOT_COPIED');
+  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);
+  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);
+  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);
+  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);
+  assert.equal(loaded.answer, 42);
+  assert.equal(loaded.localValue, 'ordinary-local-data');
+  assert.equal(loaded.globalValue, 'ordinary-global-data');
+});
