@@ -1,0 +1,132 @@
+--- V9/owned_rss_observer.py
++++ V10/owned_rss_observer.py
+@@ -201,6 +201,13 @@
+                     rssBytes=int(value.task.resident),
+                     physicalFootprintBytes=int(usage.footprint),
+                     resourceStartAbsoluteTime=int(usage.start))
++
++    def terminal_census_metadata(self, pid, minimum_birth):
++        # Only initial short-info zero/ESRCH for an unknown enumerated PID.
++        # Scalar public metadata only: no argv, environment, signal, or reap.
++        value = command(["/bin/ps", "-p", str(pid), "-o",
++                         "pid=,ppid=,pgid=,rss=,stat=,lstart="])
++        return parse_old_zombie_metadata(value, pid, minimum_birth)
+ 
+     def arguments(self, pid):
+         # Only creation/birth-qualified launchd_sim candidates reach this call.
+@@ -257,11 +264,55 @@
+     return detail
+ 
+ 
+-def verify_exited_census_pid(api, pid, error, protected):
++def parse_old_zombie_metadata(text, expected_pid, minimum_birth):
++    """Require one old, zero-RSS terminal row; ps birth has one-second precision."""
++    lines = [line.strip() for line in text.splitlines() if line.strip()]
++    if len(lines) != 1:
++        raise MetadataTransition("terminal census metadata is not one complete row")
++    fields = lines[0].split(None, 5)
++    if len(fields) != 6:
++        raise MetadataTransition("terminal census metadata is malformed")
++    try:
++        pid, parent, group, rss_kib = map(int, fields[:4])
++        birth = dt.datetime.strptime(fields[5], "%a %b %d %H:%M:%S %Y").replace(
++            tzinfo=dt.timezone.utc)
++    except (ValueError, OverflowError):
++        raise MetadataTransition("terminal census metadata identity is malformed")
++    state = fields[4]
++    if (pid != expected_pid or pid <= 0 or parent <= 0 or group <= 0
++            or rss_kib != 0 or not re.fullmatch(r"Z[A-Za-z+<>]*", state)):
++        raise MetadataTransition("census PID is not a zero-RSS terminal process")
++    epoch = birth.timestamp()
++    if not 0 < epoch < minimum_birth - 1:
++        raise MetadataTransition("terminal census PID does not predate the owned run")
++    return dict(pid=pid, ppid=parent, pgid=group, rssBytes=0, state=state,
++                birthEpoch=epoch, birthIdentity="%s:ps-second" % int(epoch))
++
++
++def verify_old_zombie_census_pid(api, pid, protected, minimum_birth):
++    first = api.terminal_census_metadata(pid, minimum_birth)
++    if first["ppid"] in protected or first["pgid"] in protected:
++        raise MetadataTransition("terminal census PID touches a protected ownership edge")
++    try:
++        api.short(pid)
++    except ProcessDisappeared as again:
++        if again.pid != pid or again.flavor != 13:
++            raise
++    else:
++        raise MetadataTransition("terminal census PID became readable during verification")
++    second = api.terminal_census_metadata(pid, minimum_birth)
++    if first != second:
++        raise MetadataTransition("terminal census PID identity changed during verification")
++    return first
++
++
++def verify_exited_census_pid(api, pid, error, protected, minimum_birth=None):
+     """Never replace unreadable live metadata or owned identity with zero usage."""
+     if error.pid != pid or error.flavor != 13 or pid in protected:
+         raise error
+     if pid in api.pids():
++        if minimum_birth is not None and hasattr(api, "terminal_census_metadata"):
++            return verify_old_zombie_census_pid(api, pid, protected, minimum_birth)
+         raise MetadataTransition("ESRCH census PID is still publicly enumerated: %s" % pid)
+     try:
+         api.short(pid)
+@@ -284,18 +335,24 @@
+             first = api.short(pid)
+             result[pid] = checked_public_detail(api, pid, first, started)["birthEpoch"]
+         return dict(births=result)
+-    rows, absent = {}, []
++    rows, absent, old_zombies = {}, [], []
+     protected = {request["ownerPID"]} | set(request["rememberedPIDs"]) | {phase["pid"] for phase in request["phases"]}
+     for pid in api.pids():
+         try:
+             row = api.short(pid)
+         except ProcessDisappeared as error:
+-            absent.append(verify_exited_census_pid(api, pid, error, protected))
++            verified = verify_exited_census_pid(api, pid, error, protected,
++                                                request["minimumBirth"])
++            if isinstance(verified, dict):
++                old_zombies.append(verified)
++            else:
++                absent.append(verified)
+             continue
+         if row["pid"] != pid or row["ppid"] < 0 or row["pgid"] < 0 or pid in rows:
+             raise ObservationError("invalid public process graph")
+         rows[pid] = dict(row, rssBytes=None)
+-    if any(row["ppid"] in absent or row["pgid"] in absent for row in rows.values()):
++    omitted = set(absent) | {row["pid"] for row in old_zombies}
++    if any(row["ppid"] in omitted or row["pgid"] in omitted for row in rows.values()):
+         raise MetadataTransition("exited census PID still anchors a live parent/group edge")
+     if not rows or request["ownerPID"] not in rows:
+         raise ObservationError("original runner absent from public process graph")
+@@ -316,6 +373,12 @@
+     candidates |= {pid for pid, row in rows.items() if row["pgid"] in groups}
+     candidates |= {phase["pid"] for phase in request["phases"] if phase["pid"] in rows}
+     candidates = descendants(rows, candidates)
++    protected_edges = protected | candidates | groups
++    owned_groups = {rows[pid]["pgid"] for pid in candidates}
++    for terminal in old_zombies:
++        if (terminal["ppid"] in protected_edges
++                or terminal["pgid"] in protected_edges | owned_groups):
++            raise MetadataTransition("terminal census PID touches a prospective owned tree/group")
+     births = {}
+     for pid in sorted(candidates):
+         detail = checked_public_detail(api, pid, rows[pid], started, full=True)
+@@ -324,7 +387,8 @@
+     return dict(rows=rows, births=births, arguments=arguments,
+                 adapter="public-libproc-short-graph-owned-taskallinfo", startedEpoch=started,
+                 globalProcessCount=len(rows), detailedPIDs=sorted(candidates),
+-                verifiedAbsentCensusPIDs=sorted(absent))
++                verifiedAbsentCensusPIDs=sorted(absent),
++                verifiedOldZombieCensusPIDs=sorted(old_zombies, key=lambda row: row["pid"]))
+ 
+ 
+ def public_snapshot_request(request):
+@@ -684,6 +748,7 @@
+             record = dict(schema=1, sequence=number, at=utc(), samplerSeconds=latency,
+                           owned=owned, machine=machine, policy=policy,
+                           verifiedAbsentCensusPIDs=snapshot.get("verifiedAbsentCensusPIDs", []),
++                          verifiedOldZombieCensusPIDs=snapshot.get("verifiedOldZombieCensusPIDs", []),
+                           nativeAcceptanceClaim=False)
+             with (output / "SAMPLES.jsonl").open("a", encoding="utf-8") as handle:
+                 handle.write(json.dumps(record, sort_keys=True) + "\n")

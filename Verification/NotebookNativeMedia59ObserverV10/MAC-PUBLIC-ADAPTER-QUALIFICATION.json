@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T01:38:48.107624+00:00",
+  "helperSHA256": "cb3876e8b2ff5be6f47c6d8060357057c5f6f45f1903c40e7327838484d2c10d",
+  "nativeAcceptanceClaim": false,
+  "ownerPID": 38317,
+  "initialDiagnosticPID": 2810,
+  "samples": [
+    {
+      "state": "PASS",
+      "seconds": 0.183433833,
+      "globalProcessCount": 1883,
+      "detailedPIDs": [
+        38317,
+        38321
+      ],
+      "verifiedAbsentCensusPIDs": [
+        38314
+      ],
+      "verifiedOldZombieCensusPIDs": [
+        {
+          "birthEpoch": 1796951745.0,
+          "birthIdentity": "1796951745:ps-second",
+          "pgid": 2809,
+          "pid": 2810,
+          "ppid": 2809,
+          "rssBytes": 0,
+          "state": "Z"
+        }
+      ],
+      "ownerPhysicalFootprintBytes": 14287256
+    },
+    {
+      "state": "PASS",
+      "seconds": 0.142000542,
+      "globalProcessCount": 1884,
+      "detailedPIDs": [
+        38317,
+        38325
+      ],
+      "verifiedAbsentCensusPIDs": [],
+      "verifiedOldZombieCensusPIDs": [
+        {
+          "birthEpoch": 1796951745.0,
+          "birthIdentity": "1796951745:ps-second",
+          "pgid": 2809,
+          "pid": 2810,
+          "ppid": 2809,
+          "rssBytes": 0,
+          "state": "Z"
+        }
+      ],
+      "ownerPhysicalFootprintBytes": 15794584
+    }
+  ],
+  "originalShortError": {
+    "pid": 2810,
+    "flavor": 13,
+    "typedZeroESRCH": true
+  },
+  "verifiedDiagnosticTerminal": {
+    "pid": 2810,
+    "ppid": 2809,
+    "pgid": 2809,
+    "rssBytes": 0,
+    "state": "Z",
+    "birthEpoch": 1796951745.0,
+    "birthIdentity": "1796951745:ps-second"
+  },
+  "qualified": true
+}
