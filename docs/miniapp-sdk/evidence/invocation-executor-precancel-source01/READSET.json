@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "a8248fa73d38faabc5b5d02cd4ba569c20823a2d",
+  "consumerCommit": "7e9605655f7ecbf7aaa63c6a91e96c030e734302",
+  "platformTree": {
+    "gitTree": "84a7c9d6e5d23546ea503bc8e719d524f08cb6e2",
+    "entries": 783,
+    "truncated": false
+  },
+  "sources": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "gitBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+      "bytes": 6454,
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "gitBlob": "aa0782d307e902db8df747f9fbc4828f0e2cc942",
+      "bytes": 31227,
+      "sha256": "6be995f40515d09bceda51fa2226960b75942386f53a5c62237cfe5646ff9d90"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "gitBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "gitBlob": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+      "bytes": 71534,
+      "sha256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "gitBlob": "81d1129a45f03e0aeb0cbbd002b4dd770e3c130b",
+      "bytes": 2003,
+      "sha256": "741f081f06f7ac255cc8edfdbddb99c2319aef1892a80153f91a672470b91fb7"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "gitBlob": "814ec0f05cfe59eb46a1dd9dc35be7b8bf77f5a1",
+      "bytes": 14103,
+      "sha256": "e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    {
+      "path": ".github/workflows/validate-scripting-runtime.yml",
+      "gitBlob": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312",
+      "bytes": 10010,
+      "sha256": "395ea6430af04b1ca8c66386af45073a1b0abc4d0c6ed20a1c46b30854fe0016"
+    }
+  ],
+  "productPreimages": {
+    "directFileReadAtBothCommits": true,
+    "paths": [
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift"
+    ],
+    "unchangedAtConsumer": true
+  },
+  "ownership": {
+    "rootAuthorized": true,
+    "author": "/root/miniapps_share",
+    "independentPeer": "/root/presentation_sdk",
+    "sourcePeerNoWriterOverlap": true,
+    "presentationPeerNoWriterOverlap": true,
+    "rootOwnsIntegrationAndRuntime": true
+  },
+  "scope": {
+    "hostActions": false,
+    "testsExecuted": false,
+    "refChanges": false,
+    "commitsCreated": false
+  }
+}

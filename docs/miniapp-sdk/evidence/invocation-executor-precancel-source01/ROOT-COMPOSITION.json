@@ -1,0 +1,37 @@
+{
+  "baseCommit": "5a35e20e5e21d74dc4acf68200bce54e179d9eee",
+  "baseProductCommit": "7e9605655f7ecbf7aaa63c6a91e96c030e734302",
+  "baseTree": "71914cc546f3f9289735dabf955ec91360da5e03",
+  "productFiles": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "kind": "product",
+      "mode": "100644",
+      "gitBlob": "979bc9fde3703a9813044b83195caf1ddfc08496",
+      "bytes": 6528,
+      "sha256": "038a8321814cb3924c18ec61304d5e32e3ff6e0dd8e19f0e5fb0a10e4f8a2aaf",
+      "original": {
+        "gitBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+        "bytes": 6454,
+        "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57"
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "kind": "product",
+      "mode": "100644",
+      "gitBlob": "956ea9361b0b16fa06735a7c9d66e728582957e6",
+      "bytes": 34556,
+      "sha256": "5fdab6a9be811c4cdaf333541f14a1819bd015304f919c0b2f9e2dd5b38f9887",
+      "original": {
+        "gitBlob": "aa0782d307e902db8df747f9fbc4828f0e2cc942",
+        "bytes": 31227,
+        "sha256": "6be995f40515d09bceda51fa2226960b75942386f53a5c62237cfe5646ff9d90"
+      }
+    }
+  ],
+  "rootFullBodyAndInverseVerified": true,
+  "independentPeerGit": "242c13b68317062a2146a7849a1ef50f1b2033b6",
+  "runtimeStatus": "NOT_RUN",
+  "note": "Two original executor entry guards; all prior test source exact. Existing SDK580 consumer eight-host-test acceptance is a separate prior source cohort; it is not native acceptance for this change."
+}

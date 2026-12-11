@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "kind": "source-only-text-and-hash-checks",
+  "compileStatus": "NOT_RUN",
+  "runtimeStatus": "NOT_RUN",
+  "products": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "original": {
+        "gitBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+        "bytes": 6454,
+        "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57"
+      },
+      "candidate": {
+        "gitBlob": "979bc9fde3703a9813044b83195caf1ddfc08496",
+        "bytes": 6528,
+        "sha256": "038a8321814cb3924c18ec61304d5e32e3ff6e0dd8e19f0e5fb0a10e4f8a2aaf"
+      },
+      "exactInsertions": 2,
+      "addedBytes": 74
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "original": {
+        "gitBlob": "aa0782d307e902db8df747f9fbc4828f0e2cc942",
+        "bytes": 31227,
+        "sha256": "6be995f40515d09bceda51fa2226960b75942386f53a5c62237cfe5646ff9d90"
+      },
+      "candidate": {
+        "gitBlob": "956ea9361b0b16fa06735a7c9d66e728582957e6",
+        "bytes": 34556,
+        "sha256": "5fdab6a9be811c4cdaf333541f14a1819bd015304f919c0b2f9e2dd5b38f9887"
+      },
+      "originalPrefixBytes": 31227,
+      "appendedBytes": 3329
+    }
+  ],
+  "originalsPreserved": {
+    "fullTestPrefix": true,
+    "originalTestMethods": [
+      "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+      "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+      "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+      "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+      "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+      "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+      "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+      "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+      "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+      "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+      "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+      "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+      "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+      "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+      "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+      "runningCancellationIsARequestUntilTheActualExecutorReturns",
+      "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+      "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+      "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt",
+      "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+      "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+      "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+      "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+      "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask"
+    ],
+    "originalMethods": 24,
+    "originalDeclaredCases": 27,
+    "originalAssertionLines": 126,
+    "originalAssertionLinesSHA256": "3d12f815f40f7dbb5b57b70faea539a754e4342e02dd83aa252dd57d4533cfbb",
+    "privateExecutorTail": {
+      "bytes": 4170,
+      "sha256": "b599c6609a1ef7d8c18f5c3be9536ba1176106f6949eb4d3df5fe4be2c7c618c",
+      "wholeExact": true
+    }
+  },
+  "newTest": {
+    "method": "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+    "arguments": [
+      false,
+      true
+    ],
+    "newMethods": 1,
+    "newDeclaredCases": 2,
+    "totalMethods": 25,
+    "totalDeclaredCases": 29,
+    "noNewSleep": true,
+    "noNewEngine": true,
+    "noGlobalConfigurationWrites": true
+  },
+  "wholeSourceReversals": 2,
+  "inverseGroups": 3,
+  "strictUnifiedPatch": {
+    "files": 2,
+    "hunks": 3,
+    "forwardExact": true
+  },
+  "newFiles": 0,
+  "packageLockProjectGeneratorChanges": 0,
+  "nativeClaims": false
+}

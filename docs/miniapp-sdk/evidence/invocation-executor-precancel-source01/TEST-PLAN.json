@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "existing-suite-source-plan",
+  "status": "NOT_RUN",
+  "method": "HanlinInvocationQueueTests.preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:)",
+  "declaredCases": [
+    {
+      "queued": false,
+      "entrypoint": "execute(command)",
+      "initialSelectedState": "absent"
+    },
+    {
+      "queued": true,
+      "entrypoint": "execute(invocationID)",
+      "initialSelectedState": "queued"
+    }
+  ],
+  "route": {
+    "workflowPath": ".github/workflows/validate-scripting-runtime.yml",
+    "workflowGitBlob": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312",
+    "job": "validate-scripting-runtime",
+    "runtime_job_foundation_only": false,
+    "existingRunnerLabel": "xcode-27",
+    "existingJobTimeoutMinutes": 20,
+    "packagePath": "Packages/HanlinPlatform",
+    "target": "HanlinScriptExtensionsTests",
+    "existingResolveArgv": [
+      "swift",
+      "package",
+      "--package-path",
+      "Packages/HanlinPlatform",
+      "resolve"
+    ],
+    "existingTestArgvWithFocusedSourceFilter": [
+      "swift",
+      "test",
+      "--package-path",
+      "Packages/HanlinPlatform",
+      "--filter",
+      "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry"
+    ],
+    "filterIsSourceProposalNotCompiledDiscovery": true,
+    "workflowDispatched": false,
+    "runnerMappingOrAvailabilityEstablished": false
+  },
+  "baseline": {
+    "executor": {
+      "gitBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+      "bytes": 6454,
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57"
+    },
+    "tests": {
+      "gitBlob": "956ea9361b0b16fa06735a7c9d66e728582957e6",
+      "bytes": 34556,
+      "sha256": "5fdab6a9be811c4cdaf333541f14a1819bd015304f919c0b2f9e2dd5b38f9887"
+    },
+    "status": "NOT_RUN",
+    "expectedSourceDistinction": "The original overload durably claims before the first child cancellation check. The new assertions should reject its admitted return and changed record; actual diagnostics and counts must be recorded without predicting a fixed assertion total. In the queued case the wrongly terminalized record can move into Receipts, so the saved baseline may also show the original Data(contentsOf:) missing-file error; preserve it rather than relabel every diagnostic as a pure assertion."
+  },
+  "candidate": {
+    "executor": {
+      "gitBlob": "979bc9fde3703a9813044b83195caf1ddfc08496",
+      "bytes": 6528,
+      "sha256": "038a8321814cb3924c18ec61304d5e32e3ff6e0dd8e19f0e5fb0a10e4f8a2aaf"
+    },
+    "tests": {
+      "gitBlob": "956ea9361b0b16fa06735a7c9d66e728582957e6",
+      "bytes": 34556,
+      "sha256": "5fdab6a9be811c4cdaf333541f14a1819bd015304f919c0b2f9e2dd5b38f9887"
+    },
+    "status": "NOT_RUN",
+    "expected": "Both declared argument cases reject pre-cancelled callers before admission, preserve selected/sibling bytes, then permit one uncancelled same-ID result and preserve it on a terminal retry."
+  },
+  "existingAssertions": {
+    "methods": 24,
+    "cases": 27,
+    "bytesPreserved": true,
+    "executed": false
+  },
+  "prerequisites": [
+    "Root-owned complete original package source and dependency/toolchain custody; no stripped Foundation target.",
+    "Root authorization and actual runner/resource admission before execution.",
+    "Discover and record the actual Swift Testing selection; zero executed cases is not acceptance.",
+    "Keep the same appended test bytes for baseline and candidate; only executor source changes between those comparisons."
+  ],
+  "limits": [
+    "An entry cancellation checkpoint is cooperative, not atomic with later claim/enqueue; cancellation arriving afterward follows the unchanged original execution and drain path.",
+    "No changed handler result, lease, polling, deadline, retry, terminal persistence or foreground/background policy.",
+    "This suite imports AppIntents; no Linux-only, compiler, hosted-runner or native AppIntent UI acceptance is claimed.",
+    "No new runner, helper process, workflow, queue or store implementation."
+  ]
+}
