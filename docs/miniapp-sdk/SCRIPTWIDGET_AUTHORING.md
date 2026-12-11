@@ -131,6 +131,7 @@ return contract.
 
 In ScriptWidget, supply a JSON value through the original presentation binding:
 
+<!-- miniapp-snippet: widget.snippet-result -->
 ~~~ts
 $presentation.setResult({ selected: ["א", "ב"], accepted: true });
 ~~~
@@ -145,6 +146,7 @@ translation-only meaning.
 The corresponding original Expo Widgets callback returns its existing effects
 field:
 
+<!-- miniapp-snippet: widget.expo-result-effect -->
 ~~~ts
 return {
   ...props,

@@ -480,3 +480,40 @@ test('settings declarations reject drift in the original lazy readonly resolver'
       /Original settings value or read-only lazy binding changed/);
   } finally { await rm(temporary, {recursive: true, force: true}); }
 });
+
+test('the original compiler checks both exact contextual snippet result examples from the public guide', async () => {
+  const guide = await readFile(path.join(root, 'docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md'), 'utf8');
+  function fragment(id) {
+    const marker = '<!-- miniapp-snippet: ' + id + ' -->\n~~~ts\n';
+    const start = guide.indexOf(marker);
+    assert.ok(start >= 0, 'Missing labelled guide fragment: ' + id);
+    assert.equal(guide.indexOf(marker, start + marker.length), -1);
+    const end = guide.indexOf('\n~~~', start + marker.length);
+    assert.ok(end > start, 'Missing closing guide fence: ' + id);
+    return guide.slice(start + marker.length, end + 1);
+  }
+  const result = fragment('widget.snippet-result');
+  const effect = fragment('widget.expo-result-effect');
+  const effectModule = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));
+  // Supply only the callback's typed inputs/return context; retain the guide body verbatim.
+  const callback = body => [
+    'import type {NativePresentationPropsEffect, WidgetActionJSON} from ' + effectModule + ';',
+    'function select(props: Record<string, WidgetActionJSON>, value: WidgetActionJSON): NativePresentationPropsEffect & {selected: WidgetActionJSON} {',
+    body,
+    '}'
+  ].join('\n');
+  assert.deepEqual(await diagnostics(result), []);
+  assert.deepEqual(await diagnostics(callback(effect)), []);
+
+  const invalidResult = result.replace('accepted: true', 'accepted: () => true');
+  assert.notEqual(invalidResult, result);
+  const resultErrors = await diagnostics(invalidResult);
+  assert.equal(resultErrors.length, 1, JSON.stringify(resultErrors));
+  assert.ok(resultErrors.every(item => item.code === 2345 || item.code === 2322));
+
+  const invalidEffect = effect.replace('output: { selected: value }', 'output: { selected: () => value }');
+  assert.notEqual(invalidEffect, effect);
+  const effectErrors = await diagnostics(callback(invalidEffect));
+  assert.equal(effectErrors.length, 1, JSON.stringify(effectErrors));
+  assert.ok(effectErrors.every(item => item.code === 2345 || item.code === 2322));
+});

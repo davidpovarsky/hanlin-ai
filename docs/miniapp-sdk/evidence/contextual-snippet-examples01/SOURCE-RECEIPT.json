@@ -1,0 +1,573 @@
+{
+  "schema": "hanlin-contextual-snippet-guide-source-repair/v1",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW_AND_ROOT_EXECUTION",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedFailureBase": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+  "currentComposedBase": {
+    "commit": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+    "allThreePreimagesWholeExact": true
+  },
+  "problem": {
+    "runId": 48769908581,
+    "jobId": 149931075872,
+    "step": 15,
+    "at": "2026-12-11T11:33:07.4626360Z",
+    "error": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md:134: unclassified fenced block",
+    "failureReview": {
+      "gitBlob": "3d1d669eabdfa78c986105d46a604f39432a585b",
+      "bytes": 15820,
+      "sha256": "d80e20eb2a95b01445e8b99fec306469660444aabe0c137adc3cbb6c4eea80a4"
+    },
+    "evidenceAttribution": "Presentation independently read the whole actual job log and provider; this author fetched its complete immutable failure review and independently joined the current guide, checker, inventory and test sources. No duplicate 5MB log fetch or execution.",
+    "rawLog": {
+      "gitBlob": "3f53592fdedd34b19d7e36374b7a45ccabf771a9",
+      "bytes": 5193200,
+      "sha256": "eb1da60584ccd32b076512ad79bce75f41d955cb826cd71db1fcf80cbb79b9e9"
+    },
+    "phaseBoundary": "Host tests had reported349 pass/0fail/1skip. The guide inventory check failed before guide-project validation/native52; this failure is separate from private SDK authentication."
+  },
+  "scope": "Three existing paths only: two hidden guide labels, two explicit contextual classification rows, one appended existing-suite test. No checker, runtime, compiler, declarations, generator, workflow, pin, lock, native selector or .share-only OpenUI guard change.",
+  "sources": [
+    {
+      "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+      "parent": "ca9f51fde9fbc6744ddb73f444643eb35b695959",
+      "gitBlob": "db3c6b94cb54fb5522c33fb883606d4077c9c47a",
+      "bytes": 14819,
+      "sha256": "ad60d1d40ce5f6e01aebb626687e6269cfc29b19944eb850af1a2a5d4a64ce55",
+      "mode": "100644",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/authoring-examples.json",
+      "parent": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+      "gitBlob": "12001153b5a61ede6d9e4d13cddc988540995eff",
+      "bytes": 5459,
+      "sha256": "d8469b87a409b1a627ee2883215a06d83ac7776e9f95dc0e9187559fcbd6a6c3",
+      "mode": "100644",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "parent": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+      "gitBlob": "0f6ea97f6a5700684c947b5ecd2774e358a68c60",
+      "bytes": 33826,
+      "sha256": "bc5b9c84ac73424152978f313efe67d3da0f65a73d919461d24bf4cdcd8cff16",
+      "mode": "100644",
+      "fullReadbackExact": true
+    }
+  ],
+  "patch": {
+    "path": "SOURCE.patch",
+    "gitBlob": "adcf65e312bec122db864415491ed531b5f0f0c7",
+    "bytes": 4738,
+    "sha256": "09d5bf0d03257616a80e2c8c42d37a54a6874a3024eaa9a816aa93e8f142fa77",
+    "fullReadbackExact": true
+  },
+  "patchChecks": [
+    {
+      "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+      "hunks": 2,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "Scripts/MiniApps/authoring-examples.json",
+      "hunks": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "hunks": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "completeSequentialInverseGroups": [
+    {
+      "role": "guide",
+      "utf8ByteOffset": 10965,
+      "oldText": "~~~ts\n$presentation.setResult({ selected: [\"א\", \"ב\"], accepted: true });\n~~~",
+      "newText": "<!-- miniapp-snippet: widget.snippet-result -->\n~~~ts\n$presentation.setResult({ selected: [\"א\", \"ב\"], accepted: true });\n~~~",
+      "before": {
+        "gitBlob": "ca9f51fde9fbc6744ddb73f444643eb35b695959",
+        "bytes": 14719,
+        "sha256": "86ea0ebb585f0c900d5539253ef9e3f7ebb938f67e0ba5b43eb49c9979e7bc3d"
+      },
+      "after": {
+        "gitBlob": "3f30663578950f3055539923a5cbf46d176a5882",
+        "bytes": 14767,
+        "sha256": "1cf1973b1c7252a04616dd260eb1e56621c9b0f20601d6b86ac59064e0461a57"
+      },
+      "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md"
+    },
+    {
+      "role": "guide",
+      "utf8ByteOffset": 11608,
+      "oldText": "~~~ts\nreturn {\n  ...props,\n  selected: value,\n  __hanlinPresentationEffect: { output: { selected: value } }\n};\n~~~",
+      "newText": "<!-- miniapp-snippet: widget.expo-result-effect -->\n~~~ts\nreturn {\n  ...props,\n  selected: value,\n  __hanlinPresentationEffect: { output: { selected: value } }\n};\n~~~",
+      "before": {
+        "gitBlob": "3f30663578950f3055539923a5cbf46d176a5882",
+        "bytes": 14767,
+        "sha256": "1cf1973b1c7252a04616dd260eb1e56621c9b0f20601d6b86ac59064e0461a57"
+      },
+      "after": {
+        "gitBlob": "db3c6b94cb54fb5522c33fb883606d4077c9c47a",
+        "bytes": 14819,
+        "sha256": "ad60d1d40ce5f6e01aebb626687e6269cfc29b19944eb850af1a2a5d4a64ce55"
+      },
+      "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md"
+    },
+    {
+      "role": "inventory",
+      "utf8ByteOffset": 3413,
+      "oldText": "        {\n          \"id\": \"widget.regeneration-commands\",\n          \"language\": \"bash\",\n          \"kind\": \"excluded\",\n          \"reason\": \"Repository shell instructions; not executed by the snippet checker\"\n        }",
+      "newText": "        {\n          \"id\": \"widget.regeneration-commands\",\n          \"language\": \"bash\",\n          \"kind\": \"excluded\",\n          \"reason\": \"Repository shell instructions; not executed by the snippet checker\"\n        },\n        {\n          \"id\": \"widget.snippet-result\",\n          \"language\": \"ts\",\n          \"kind\": \"excluded\",\n          \"reason\": \"Contextual ScriptWidget native-presentation result call. Assigned to the original scriptwidget-services.test.mjs compiler fixture, which extracts this exact labelled guide body; not independently typechecked or executed by the guide checker.\"\n        },\n        {\n          \"id\": \"widget.expo-result-effect\",\n          \"language\": \"ts\",\n          \"kind\": \"excluded\",\n          \"reason\": \"Return-body excerpt from an existing Expo Widgets callback whose props and value are supplied by that callback. Assigned to the original scriptwidget-services.test.mjs compiler fixture with the actual NativePresentationPropsEffect and WidgetActionJSON types; not independently typechecked or executed by the guide checker.\"\n        }",
+      "before": {
+        "gitBlob": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+        "bytes": 4606,
+        "sha256": "3ff3b2272bb77eb22fcc3df81063aab3994ec555b1e78562ee9e256b3cd0aa26"
+      },
+      "after": {
+        "gitBlob": "12001153b5a61ede6d9e4d13cddc988540995eff",
+        "bytes": 5459,
+        "sha256": "d8469b87a409b1a627ee2883215a06d83ac7776e9f95dc0e9187559fcbd6a6c3"
+      },
+      "path": "Scripts/MiniApps/authoring-examples.json"
+    },
+    {
+      "role": "serviceTests",
+      "utf8ByteOffset": 31705,
+      "oldText": "",
+      "newText": "\ntest('the original compiler checks both exact contextual snippet result examples from the public guide', async () => {\n  const guide = await readFile(path.join(root, 'docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md'), 'utf8');\n  function fragment(id) {\n    const marker = '<!-- miniapp-snippet: ' + id + ' -->\\n~~~ts\\n';\n    const start = guide.indexOf(marker);\n    assert.ok(start >= 0, 'Missing labelled guide fragment: ' + id);\n    assert.equal(guide.indexOf(marker, start + marker.length), -1);\n    const end = guide.indexOf('\\n~~~', start + marker.length);\n    assert.ok(end > start, 'Missing closing guide fence: ' + id);\n    return guide.slice(start + marker.length, end + 1);\n  }\n  const result = fragment('widget.snippet-result');\n  const effect = fragment('widget.expo-result-effect');\n  const effectModule = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));\n  // Supply only the callback's typed inputs/return context; retain the guide body verbatim.\n  const callback = body => [\n    'import type {NativePresentationPropsEffect, WidgetActionJSON} from ' + effectModule + ';',\n    'function select(props: Record<string, WidgetActionJSON>, value: WidgetActionJSON): NativePresentationPropsEffect & {selected: WidgetActionJSON} {',\n    body,\n    '}'\n  ].join('\\n');\n  assert.deepEqual(await diagnostics(result), []);\n  assert.deepEqual(await diagnostics(callback(effect)), []);\n\n  const invalidResult = result.replace('accepted: true', 'accepted: () => true');\n  assert.notEqual(invalidResult, result);\n  const resultErrors = await diagnostics(invalidResult);\n  assert.equal(resultErrors.length, 1, JSON.stringify(resultErrors));\n  assert.ok(resultErrors.every(item => item.code === 2345 || item.code === 2322));\n\n  const invalidEffect = effect.replace('output: { selected: value }', 'output: { selected: () => value }');\n  assert.notEqual(invalidEffect, effect);\n  const effectErrors = await diagnostics(callback(invalidEffect));\n  assert.equal(effectErrors.length, 1, JSON.stringify(effectErrors));\n  assert.ok(effectErrors.every(item => item.code === 2345 || item.code === 2322));\n});\n",
+      "before": {
+        "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+        "bytes": 31705,
+        "sha256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a"
+      },
+      "after": {
+        "gitBlob": "0f6ea97f6a5700684c947b5ecd2774e358a68c60",
+        "bytes": 33826,
+        "sha256": "bc5b9c84ac73424152978f313efe67d3da0f65a73d919461d24bf4cdcd8cff16"
+      },
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+    }
+  ],
+  "inverseChecks": "All four sequential source groups carry complete before/after bodies for the edited spans, byte offsets and intermediate Git/SHA identities. Deleting the two exact labels restores the entire ca9 guide. Removing the two inventory rows restores every original parsed leaf. Removing the appended2,121-byte test restores all31,705 original test bytes.",
+  "preservation": {
+    "originalGuideBytes": 14719,
+    "newLabelsBytes": 100,
+    "bothRawFencedBodiesExact": [
+      {
+        "id": "widget.snippet-result",
+        "source": "$presentation.setResult({ selected: [\"א\", \"ב\"], accepted: true });\n",
+        "bytes": 69,
+        "sha256": "9bcfd3cfb80e6e211dfbfb3484cb48ac2ce38b0f1659e660e4cc8b06c1032a0a",
+        "presentVerbatimInOriginalGuide": true
+      },
+      {
+        "id": "widget.expo-result-effect",
+        "source": "return {\n  ...props,\n  selected: value,\n  __hanlinPresentationEffect: { output: { selected: value } }\n};\n",
+        "bytes": 105,
+        "sha256": "8d43ec0334b9aee96f95b2813a2c2645f4990cd43ad038fb753922e8b862a657",
+        "presentVerbatimInOriginalGuide": true
+      }
+    ],
+    "originalInventory": {
+      "gitBlob": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+      "blocks": 29,
+      "source": 14,
+      "json": 7,
+      "excluded": 8
+    },
+    "candidateInventory": {
+      "blocks": 31,
+      "source": 14,
+      "json": 7,
+      "excluded": 10,
+      "newRows": [
+        {
+          "id": "widget.snippet-result",
+          "language": "ts",
+          "kind": "excluded",
+          "reason": "Contextual ScriptWidget native-presentation result call. Assigned to the original scriptwidget-services.test.mjs compiler fixture, which extracts this exact labelled guide body; not independently typechecked or executed by the guide checker."
+        },
+        {
+          "id": "widget.expo-result-effect",
+          "language": "ts",
+          "kind": "excluded",
+          "reason": "Return-body excerpt from an existing Expo Widgets callback whose props and value are supplied by that callback. Assigned to the original scriptwidget-services.test.mjs compiler fixture with the actual NativePresentationPropsEffect and WidgetActionJSON types; not independently typechecked or executed by the guide checker."
+        }
+      ]
+    },
+    "allOriginalInventoryRowsAndOrderExact": true,
+    "checker": {
+      "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+      "gitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+      "bytes": 18028,
+      "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8"
+    },
+    "checkerWholeBodyUnchanged": true,
+    "originalTests": {
+      "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+      "bytes": 31705,
+      "sha256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a",
+      "allBytesExactPrefix": true,
+      "declared": 19,
+      "names": [
+        "generated API inventory agrees with actual installed native exports and original catalog provenance",
+        "real TypeScript accepts typed original services, nullable results, native await and JSX",
+        "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+        "a new original native method cannot silently receive a fabricated result schema",
+        "actual presentation bindings preserve native context, regions, action values and diagnostics",
+        "freshly generated action parameters retain the real JSON typing contract",
+        "native action parameter bindings reject conversion, payload and registration drift",
+        "the original compiler checks explicit snippet results in both original engine surfaces",
+        "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+        "new native surface kinds cannot silently leave exported authoring declarations stale",
+        "published ScriptWidget native selection example passes the original strict TypeScript compiler",
+        "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+        "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+        "OpenUI documentation metadata is accepted by the original strict TypeScript compiler",
+        "file JSON reads preserve native undefined results",
+        "unrefined optional synchronous native results require an explicit result schema",
+        "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+        "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+        "settings declarations reject drift in the original lazy readonly resolver"
+      ]
+    },
+    "newTest": {
+      "name": "the original compiler checks both exact contextual snippet result examples from the public guide",
+      "appendedBytes": 2121,
+      "declaredTotal": 20,
+      "body": "\ntest('the original compiler checks both exact contextual snippet result examples from the public guide', async () => {\n  const guide = await readFile(path.join(root, 'docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md'), 'utf8');\n  function fragment(id) {\n    const marker = '<!-- miniapp-snippet: ' + id + ' -->\\n~~~ts\\n';\n    const start = guide.indexOf(marker);\n    assert.ok(start >= 0, 'Missing labelled guide fragment: ' + id);\n    assert.equal(guide.indexOf(marker, start + marker.length), -1);\n    const end = guide.indexOf('\\n~~~', start + marker.length);\n    assert.ok(end > start, 'Missing closing guide fence: ' + id);\n    return guide.slice(start + marker.length, end + 1);\n  }\n  const result = fragment('widget.snippet-result');\n  const effect = fragment('widget.expo-result-effect');\n  const effectModule = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));\n  // Supply only the callback's typed inputs/return context; retain the guide body verbatim.\n  const callback = body => [\n    'import type {NativePresentationPropsEffect, WidgetActionJSON} from ' + effectModule + ';',\n    'function select(props: Record<string, WidgetActionJSON>, value: WidgetActionJSON): NativePresentationPropsEffect & {selected: WidgetActionJSON} {',\n    body,\n    '}'\n  ].join('\\n');\n  assert.deepEqual(await diagnostics(result), []);\n  assert.deepEqual(await diagnostics(callback(effect)), []);\n\n  const invalidResult = result.replace('accepted: true', 'accepted: () => true');\n  assert.notEqual(invalidResult, result);\n  const resultErrors = await diagnostics(invalidResult);\n  assert.equal(resultErrors.length, 1, JSON.stringify(resultErrors));\n  assert.ok(resultErrors.every(item => item.code === 2345 || item.code === 2322));\n\n  const invalidEffect = effect.replace('output: { selected: value }', 'output: { selected: () => value }');\n  assert.notEqual(invalidEffect, effect);\n  const effectErrors = await diagnostics(callback(invalidEffect));\n  assert.equal(effectErrors.length, 1, JSON.stringify(effectErrors));\n  assert.ok(effectErrors.every(item => item.code === 2345 || item.code === 2322));\n});\n"
+    },
+    "originalGuideRegressionSuite": {
+      "gitBlob": "9c18648c2928ed4e68e6b4836eccd7630e9e9248",
+      "bytes": 8683,
+      "sha256": "e40ace95a429ba0ee013f2832a00e1d0d004106a18e2f7709ecd6275726c682e"
+    },
+    "originalGuideRegressionSuiteUnchanged": true
+  },
+  "classification": {
+    "originalRule": "extractGuideBlocks requires a label before each ordinary fence. readGuideExamples requires exact inventory count, unique known ID, unchanged language, and a nonempty reason for excluded entries. prepareGuideProjects requires every nonexcluded entry to have its original source/config assignment.",
+    "originalConventions": "The existing29-entry inventory excludes eight architecture/host-inventory/host-Swift/directory/shell blocks with explicit reasons. It contains no prior TypeScript contextual-fragment exclusion convention. This proposal does not pretend otherwise.",
+    "newRuleUsage": "The original explicit-exclusion mechanism is used for these two context excerpts only. Their original full guide text remains visible, their raw code is unchanged, and the existing guide report continues to emit them as excluded/NOT_RUN. Both exact guide bodies are additionally assigned to the original real compiler fixture through the appended test; exclusion is not a substitute for that separate acceptance.",
+    "reasonForContext": "The Expo return body refers to its existing callback's props and value and is not a standalone TS module. The shared example pair explains native result operations within an existing presentation. Its compiler check is kept in the canonical presentation-result fixture without weakening or changing840c's fixed project/coverage rules.",
+    "stagedGuideBinding": "The mandatory --require-sdk-docs comparison remains exact. An older staged archive containingca9 cannot satisfy candidate db3 documentation identity. The original staging/RuntimeHost route must genuinely include the candidate guide before the full paired guide gate; no archive hand-edit or bypass is proposed."
+  },
+  "existingCompilerCoverage": {
+    "source": {
+      "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+      "bytes": 31705,
+      "sha256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a"
+    },
+    "exactExistingFixture": {
+      "name": "the original compiler checks explicit snippet results in both original engine surfaces",
+      "source": "test('the original compiler checks explicit snippet results in both original engine surfaces', async () => {\n  const effectModule = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));\n  const valid = await diagnostics([\n    'import type {NativePresentationEffect, NativePresentationContext} from ' + effectModule + ';',\n    'const context: NativePresentationContext = {kind: \"share\", sessionID: \"exact-id\", inputText: \"\", parameters: null, allowsReplacement: false};',\n    'void context;',\n    '$presentation.setResult({label: \"שלום\", selected: [true, null, 3]});',\n    '$presentation.setResult(null);',\n    'const effect: NativePresentationEffect = {output: {confirmed: true, items: []}};',\n    'void effect;'\n  ].join('\\n'));\n  assert.deepEqual(valid, []);\n  const invalid = await diagnostics([\n    'import type {NativePresentationEffect} from ' + effectModule + ';',\n    '$presentation.setResult(undefined);',\n    '$presentation.setResult(() => 1);',\n    'const effect: NativePresentationEffect = {output: {callback: () => 1}};',\n    'void effect;'\n  ].join('\\n'));\n  assert.equal(invalid.length, 3);\n  assert.ok(invalid.every(item => item.code === 2345 || item.code === 2322));\n});",
+      "bytes": 1216,
+      "sha256": "6060751fe70f1f10a752c384ccf88edb2977456c3f5a2331513c706635d5cb52"
+    },
+    "actualCoverage": "The original positive fixture checks a real Share NativePresentationContext, $presentation.setResult with a JSON object/array/null, and a typed NativePresentationEffect.output object. Its negatives reject undefined/functions for setResult and a function nested in output. It does not extract either current guide fragment, does not check the outer __hanlinPresentationEffect property via NativePresentationPropsEffect, and does not execute callbacks.",
+    "exactOriginalDiagnostics": {
+      "source": "async function diagnostics(source, declarationsRoot = sdk) {\n  const definitions = ['components.d.ts', 'host-globals.d.ts'].map(name => path.join(declarationsRoot, name));\n  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-native-types-'));\n  try {\n    const file = path.join(temporary, 'consumer.tsx');\n    await writeFile(file, source);\n    const program = ts.createProgram([...definitions, file], {\n      strict: true, skipLibCheck: false, noEmit: true, target: ts.ScriptTarget.ES2023,\n      module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler,\n      jsx: ts.JsxEmit.Preserve, lib: ['lib.es2023.d.ts'], types: []\n    });\n    return ts.getPreEmitDiagnostics(program).map(item => ({\n      code: item.code, message: ts.flattenDiagnosticMessageText(item.messageText, '\\n'),\n      file: item.file?.fileName, line: item.file && item.start !== undefined ? item.file.getLineAndCharacterOfPosition(item.start).line + 1 : undefined\n    }));\n  } finally { await rm(temporary, {recursive: true, force: true}); }\n}",
+      "bytes": 1052,
+      "sha256": "966dafa7a79cbb875baf0497ebd0cd272ea2c76be00a0ee79927e78e0579254e"
+    },
+    "compilerPolicies": {
+      "strict": true,
+      "skipLibCheck": false,
+      "noEmit": true,
+      "target": "ES2023",
+      "module": "ESNext",
+      "moduleResolution": "Bundler",
+      "jsx": "Preserve",
+      "lib": [
+        "lib.es2023.d.ts"
+      ],
+      "types": []
+    },
+    "candidateCoverage": "The new test extracts both exact labelled tilde-fenced guide bodies including their terminal LF. It compiles setResult directly. It supplies only typed props/value parameters and the actual NativePresentationPropsEffect & {selected: WidgetActionJSON} return context around the unchanged Expo body. Two independent positive compilations must have zero diagnostics. A function-valued mutation of each body must produce exactly one genuine TypeScript2322/2345 diagnostic. No SDK stub or implementation copy is introduced.",
+    "authenticTypes": {
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "gitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+      "bytes": 8757,
+      "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8"
+    },
+    "unchangedUntestedBehaviors": [
+      "No JavaScript example or callback is executed.",
+      "No proof of props-spread runtime values, event dispatch, renderer behavior or installed-program selection.",
+      "No proof of invocation identity, state revision/replay, durable commit/ACK, cancellation, confirmation UI, background-only completion or next-Shortcut consumption.",
+      "No static proof that arbitrary runtime numbers are finite or dynamic values are acyclic/JSON-serializable; existing native validation remains authoritative."
+    ],
+    "baselineBoundary": "Using the final new test with the old unlabelled guide fails at the label assertion before compilation; do not report that as compiler-negative red. The genuine failed paired run already records the original unclassified-fence refusal. The candidate's two function-valued mutations supply the meaningful compiler-negative checks."
+  },
+  "executionHandoff": {
+    "status": "NOT_RUN_BY_AUTHOR",
+    "reviewer": "/root/presentation_sdk",
+    "dispatcher": "/root",
+    "focusedReadset": {
+      "inputs": [
+        {
+          "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+          "gitBlob": "0f6ea97f6a5700684c947b5ecd2774e358a68c60",
+          "bytes": 33826,
+          "sha256": "bc5b9c84ac73424152978f313efe67d3da0f65a73d919461d24bf4cdcd8cff16",
+          "mode": "100644",
+          "role": "serviceTestsCandidate"
+        },
+        {
+          "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+          "gitBlob": "db3c6b94cb54fb5522c33fb883606d4077c9c47a",
+          "bytes": 14819,
+          "sha256": "ad60d1d40ce5f6e01aebb626687e6269cfc29b19944eb850af1a2a5d4a64ce55",
+          "mode": "100644",
+          "role": "guideCandidate"
+        },
+        {
+          "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "gitBlob": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+          "bytes": 19542,
+          "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c",
+          "mode": "100644",
+          "role": "generator"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+          "gitBlob": "50c23f2f2ad781d6b049e19b58af6697578291de",
+          "bytes": 4115,
+          "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5",
+          "mode": "100644",
+          "role": "shapes"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+          "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+          "bytes": 5240,
+          "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651",
+          "mode": "100644",
+          "role": "components"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+          "gitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+          "bytes": 2528,
+          "sha256": "603148dada2fd81794f8bd2953e6da8aa3f4aaf8bed1176d50435c31b1136c7a",
+          "mode": "100644",
+          "role": "hostTypes"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+          "gitBlob": "20aaab30b1d159b4064201ad5ba2c47488ca0000",
+          "bytes": 2616,
+          "sha256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42",
+          "mode": "100644",
+          "role": "manifestTypes"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+          "gitBlob": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+          "bytes": 7728,
+          "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797",
+          "mode": "100644",
+          "role": "serviceTypes"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+          "gitBlob": "70bda2655831ca38ccc700cf7a02babb178194cb",
+          "bytes": 70881,
+          "sha256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1",
+          "mode": "100644",
+          "role": "originalTypes"
+        },
+        {
+          "path": "Scripts/MiniApps/native-presentations.d.ts",
+          "gitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+          "bytes": 8757,
+          "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106",
+          "mode": "100644",
+          "role": "nativeTypes"
+        }
+      ],
+      "totals": {
+        "files": 10,
+        "bytes": 170052
+      }
+    },
+    "importEffects": "At test import, the actual generator346cd imports only Node builtins and pure service-shapes50c23. Its CLI condition compares argv[1] with its own file URL, so importing it from this selected test does not run generation or read native/catalog files. The test imports the genuine compiler from HANLIN_AUTHORING_TYPESCRIPT. The new case reads the guide and six genuine declaration files, and the existing diagnostics helper owns/deletes its temporary consumer.tsx directory.",
+    "focusedCommand": {
+      "environment": {
+        "HANLIN_AUTHORING_TYPESCRIPT": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js"
+      },
+      "argv": [
+        "node",
+        "--test",
+        "--test-name-pattern=^the original compiler checks both exact contextual snippet result examples from the public guide$",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "cwd": "Root-owned source tree containing the ten exact relative inputs",
+      "selection": "One new top-level test, four real compiler invocations; the other19 callbacks are filtered by the existing Node test runner. Preserve its actual filtered-test counters rather than manufacturing a whole-suite PASS.",
+      "acceptance": "Require the exact named case to pass naturally with no error/cancellation, complete unchanged input hashes, captured stdout/stderr/exit and empty owned diagnostic temporary directories. This is independent of full guide-checker/staged-document acceptance."
+    },
+    "originalFullSuiteCommand": {
+      "environment": {
+        "HANLIN_AUTHORING_TYPESCRIPT": "Genuine compiler entry freshly qualified by Root"
+      },
+      "argv": [
+        "node",
+        "--test",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "declarations": 20,
+      "prerequisites": "The full suite additionally needs the original native/catalog/manifest/source inputs used by its19 preserved tests. The10-file focused closure does not qualify those unselected callbacks, and no duplicate run of the previously passed19 is required by this handoff."
+    },
+    "originalMandatoryGuideCommand": {
+      "argv": [
+        "node",
+        "Scripts/MiniApps/check-authoring-examples.mjs",
+        "--sdk-archive",
+        "build/runtime-host/RuntimeHostResources.zip",
+        "--require-sdk-docs",
+        "--report",
+        "$SPLIT_EVIDENCE/miniapp-documentation-snippets.json"
+      ],
+      "workflow": "validate-app-split.yml",
+      "workflowGit": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+      "note": "The auth insertion does not change this original command. It requires the genuine newly staged candidate guide and all original Expo/NativeScript/ScriptWidget SDK inputs; focused compiler acceptance is not full Host52 acceptance."
+    },
+    "compilerReuse": {
+      "descriptor": {
+        "path": "docs/widget-engines/evidence/api110-sdk-staging01/miniapp-sdk.json",
+        "gitBlob": "fb357d56202927a2b5e5607a826677dd8bc1cd79",
+        "bytes": 133547,
+        "sha256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d"
+      },
+      "originalStager": {
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3",
+        "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8"
+      },
+      "retainedRoot": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+      "entry": {
+        "path": "scriptwidget/typescript/lib/typescript.js",
+        "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+        "bytes": 45
+      },
+      "compilerSubtreeFiles": 146,
+      "compilerSubtreeBytes": 24357235,
+      "installedIdentity": {
+        "packageName": "@typescript/typescript6",
+        "packageVersion": "6.0.2",
+        "compilerVersion": "6.0.3"
+      },
+      "keyRows": [
+        {
+          "path": "scriptwidget/typescript/lib/typescript.js",
+          "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+          "bytes": 45
+        },
+        {
+          "path": "scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2023.d.ts",
+          "sha256": "1e9332c23e9a907175e0ffc6a49e236f97b48838cc8aec9ce7e4cec21e544b65",
+          "bytes": 960
+        },
+        {
+          "path": "scriptwidget/typescript/node_modules/@typescript/old/lib/typescript.js",
+          "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+          "bytes": 9144216
+        },
+        {
+          "path": "scriptwidget/typescript/node_modules/@typescript/old/package.json",
+          "sha256": "9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9",
+          "bytes": 3527
+        },
+        {
+          "path": "scriptwidget/typescript/package.json",
+          "sha256": "d9b8fb53c67c947fece83bcb73fa8512227ea6a12b110e096fdab8ecdc02b655",
+          "bytes": 841
+        }
+      ],
+      "closureSource": "The complete146-row compiler inventory is in the genuine descriptor. Original copyCompilerClosure recursively copies the package's declared dependency closure, including @typescript/old and its compiler/standard libraries. The entry is the original45-byte npm-alias module, not a substituted compiler.",
+      "declarationJoins": [
+        {
+          "path": "scriptwidget/components.d.ts",
+          "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+          "bytes": 5240,
+          "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651"
+        },
+        {
+          "path": "scriptwidget/host-globals.d.ts",
+          "gitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+          "bytes": 2528,
+          "sha256": "603148dada2fd81794f8bd2953e6da8aa3f4aaf8bed1176d50435c31b1136c7a"
+        },
+        {
+          "path": "scriptwidget/widget-manifest.d.ts",
+          "gitBlob": "20aaab30b1d159b4064201ad5ba2c47488ca0000",
+          "bytes": 2616,
+          "sha256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42"
+        },
+        {
+          "path": "scriptwidget/service-types.d.ts",
+          "gitBlob": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+          "bytes": 7728,
+          "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797"
+        },
+        {
+          "path": "scriptwidget/original-api.d.ts",
+          "gitBlob": "70bda2655831ca38ccc700cf7a02babb178194cb",
+          "bytes": 70881,
+          "sha256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1"
+        }
+      ],
+      "nativeTypeJoins": [
+        {
+          "path": "scriptwidget/node_modules/@hanlin/system-surfaces/index.d.ts",
+          "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106",
+          "bytes": 8757
+        }
+      ],
+      "physicalStatus": "Root's actual fresh199-file qualification1b80 is now fully fetched/hash-exact by this author. It preserves the descriptor and all198 payloads, including the146 compiler rows; no payload write. The author performed no host read or compiler invocation. The retired Expo645 installation is not used.",
+      "fullGraphReinstallationRequiredForFocusedTest": false,
+      "newInstallOrAlternativeCompilerProposed": false,
+      "freshPhysicalQualification": {
+        "gitBlob": "1b80c3b88ae3ae8ba804f4664af6d68811907e37",
+        "bytes": 33731,
+        "sha256": "f62a057b25d419e71dabdef090c9cb0975c879e2e91ec33cb9e963e7ee3e47d6",
+        "independentlyFullFetchedAndHashExact": true,
+        "performedBy": "/root",
+        "at": "2026-12-11T12:22:06Z",
+        "reportedInventory": {
+          "payloads": 198,
+          "withDescriptorFiles": 199,
+          "bytes": 26142707,
+          "compilerFiles": 146,
+          "compilerBytes": 24357235
+        },
+        "payloadWrites": 0
+      }
+    },
+    "inputManifest": {
+      "path": "INPUT-MANIFEST.json",
+      "gitBlob": "f1ea36be0a8aba998b36dcf7bc06cab865f23126",
+      "bytes": 5448,
+      "sha256": "0e2ed5305a556bcff57a61b78d1df9a4c9d954e55d78f39c5e0c1d08fd48540c"
+    }
+  },
+  "authorActions": {
+    "host": false,
+    "tests": false,
+    "ASTOrImportExecution": false,
+    "compiler": false,
+    "workflowDispatch": false,
+    "refs": false,
+    "credentialChanges": false
+  },
+  "operativePeerAtSeal": "Presentation reported source-clear for the three candidates and is completing patch/final membership. Its final durable verdict is separate.",
+  "sourceOwnership": "Source confirmed no active writer in the guide, inventory or existing service test; Presentation is the sole independent peer."
+}
