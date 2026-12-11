@@ -1,0 +1,73 @@
+ScriptWidget catalog: 29 component declarations generated from original source.
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @babel/plugin-transform-arrow-functions@7.29.7
+npm warn Found: @babel/core@7.29.7
+npm warn node_modules/@babel/core
+npm warn   dev @babel/core@"^7.26.0" from the root project
+npm warn   49 more (@babel/helper-create-class-features-plugin, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @babel/core@"^7.0.0-0" from @babel/plugin-transform-arrow-functions@7.29.7
+npm warn node_modules/@babel/plugin-transform-arrow-functions
+npm warn   @babel/plugin-transform-arrow-functions@"^7.27.1" from react-native-worklets@0.13.0
+npm warn   node_modules/react-native-worklets
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @babel/plugin-transform-shorthand-properties@7.29.7
+npm warn Found: @babel/core@7.29.7
+npm warn node_modules/@babel/core
+npm warn   dev @babel/core@"^7.26.0" from the root project
+npm warn   49 more (@babel/helper-create-class-features-plugin, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @babel/core@"^7.0.0-0" from @babel/plugin-transform-shorthand-properties@7.29.7
+npm warn node_modules/@babel/plugin-transform-shorthand-properties
+npm warn   @babel/plugin-transform-shorthand-properties@"^7.27.1" from react-native-worklets@0.13.0
+npm warn   node_modules/react-native-worklets
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @babel/plugin-transform-template-literals@7.29.7
+npm warn Found: @babel/core@7.29.7
+npm warn node_modules/@babel/core
+npm warn   dev @babel/core@"^7.26.0" from the root project
+npm warn   49 more (@babel/helper-create-class-features-plugin, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @babel/core@"^7.0.0-0" from @babel/plugin-transform-template-literals@7.29.7
+npm warn node_modules/@babel/plugin-transform-template-literals
+npm warn   @babel/plugin-transform-template-literals@"^7.27.1" from react-native-worklets@0.13.0
+npm warn   node_modules/react-native-worklets
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @babel/preset-typescript@7.29.7
+npm warn Found: @babel/core@7.29.7
+npm warn node_modules/@babel/core
+npm warn   dev @babel/core@"^7.26.0" from the root project
+npm warn   49 more (@babel/helper-create-class-features-plugin, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @babel/core@"^7.0.0-0" from @babel/preset-typescript@7.29.7
+npm warn node_modules/@babel/preset-typescript
+npm warn   @babel/preset-typescript@"^7.28.5" from react-native-worklets@0.13.0
+npm warn   node_modules/react-native-worklets
+npm warn   1 more (babel-preset-expo)
+npm warn ERESOLVE overriding peer dependency
+npm warn ERESOLVE overriding peer dependency
+npm warn ERESOLVE overriding peer dependency
+npm warn ERESOLVE overriding peer dependency
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-native-worklets@0.13.0
+npm warn Found: @babel/core@7.29.7
+npm warn node_modules/@babel/core
+npm warn   dev @babel/core@"^7.26.0" from the root project
+npm warn   49 more (@babel/helper-create-class-features-plugin, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @babel/core@"*" from react-native-worklets@0.13.0
+npm warn node_modules/react-native-worklets
+npm warn   react-native-worklets@"0.13.0" from the root project
+npm warn   3 more (@nativescript/react-native, @expo/ui, expo-modules-core)
+
+up to date in 14s
+
+up to date in 641ms
+ScriptWidget catalog: 29 component declarations generated from original source.
+{"schemaVersion": 1, "sourceOwnership": "one original source path per target", "applicationModule": "AI_Hanlin", "applicationSourceCount": 761, "selectedProducts": null, "products": ["HanlinSchemaValidation", "HanlinHostContracts", "HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinShareExtensionUI", "HanlinMiniAppShareUI", "HanlinNotificationExtension", "HanlinTranslationUI", "HanlinKeyboardUI", "HanlinNotificationContentUI", "HanlinCameraCaptureUI", "HanlinExpoNativeAPI", "HanlinExpoWidgetNative", "HanlinExpoWidgetsOriginal", "HanlinExpoWidgetsExtension", "HanlinExpoRuntime", "HanlinExpoWidgetSubset", "HanlinExternalBridge", "HanlinExternalBridgeUI", "HanlinMiniAppsBridge", "HanlinMiniAppsPicker", "HanlinNativeScriptRuntime", "HanlinParityMiniApp", "HanlinExtensionContracts", "HanlinPlatformContracts", "HanlinMiniAppCore", "HanlinScriptContracts", "HanlinScriptCompiler", "HanlinScriptStore", "HanlinScriptRuntime", "HanlinScriptingSDK", "HanlinScriptUI", "HanlinScriptServices", "HanlinScriptDeviceServices", "HanlinScriptExtensions", "HanlinChatCore", "HanlinScriptingApplicationRuntime", "HanlinLocalization", "HanlinAgentActivityCore", "HanlinAgentActivityUI", "HanlinPresentationKit", "HanlinRichUI", "HanlinComponentKit", "HanlinChatUI", "HanlinAgentTestingUI", "HanlinChatPresentation", "HanlinA2UI", "HanlinTaskVisualizationUI", "HanlinMiniAppsUI", "HanlinProductSplit", "HanlinQuickJS", "HanlinSefariaMiniApp", "HanlinSkillFormat", "HanlinTextStudioMiniApp", "HanlinTorahTools", "HanlinWidgetUI", "HanlinWikipediaMiniApp", "IOSSystemLite", "TorahLibraryKit", "HanlinApplication"], "targets": 133, "localPackageEdgesRemaining": 3, "localPackageEdgesInClosure": 5, "retainedPackages": [{"name": "HanlinNodeBridge", "identity": "node", "path": "AI_HLY/Downstream/RuntimeCore/Node", "packageName": "HanlinNodeBridge", "manifestSHA256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f", "targets": ["HanlinNodeBridge"], "dependencies": [{"name": "HanlinNodeMobileBinary", "identity": "nodemobile", "path": "Vendor/NodeMobile"}]}, {"name": "HanlinExpoLibffi", "identity": "artifacts", "path": "Packages/HanlinExpoNativeAPI/Artifacts", "packageName": "HanlinExpoLibffi", "manifestSHA256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4", "targets": ["Libffi"], "dependencies": []}, {"name": "HanlinExpoNativeCore", "identity": "sources", "path": "Packages/HanlinExpoNativeAPI/Sources", "packageName": "HanlinExpoNativeCore", "manifestSHA256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02", "targets": ["HanlinExpoWorklets", "HanlinExpoNativeAPICore"], "dependencies": [{"name": "HanlinExpoLibffi", "identity": "artifacts", "path": "Packages/HanlinExpoNativeAPI/Artifacts"}]}, {"name": "HanlinNativeScriptCoreSupport", "identity": "hanlinnativescriptcoresupport", "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport", "packageName": "HanlinNativeScriptCoreSupport", "manifestSHA256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936", "targets": ["HanlinNativeScriptCoreSupport", "TNSWidgets", "NSCWinterTC"], "dependencies": []}, {"name": "HanlinNodeMobileBinary", "identity": "nodemobile", "path": "Vendor/NodeMobile", "packageName": "HanlinNodeMobileBinary", "manifestSHA256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61", "targets": ["NodeMobile"], "dependencies": []}], "inputs": {"Packages/HanlinAgentSDK/Package.swift": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71", "Packages/HanlinAppExtensionsSDK/Package.swift": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd", "Packages/HanlinExpoNativeAPI/Package.swift": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c", "Packages/HanlinExpoRuntime/Package.swift": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490", "Packages/HanlinExpoWidgetSubset/Package.swift": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41", "Packages/HanlinExternalBridge/Package.swift": "32b0070968a3bac9a501152401a545736f9f77e7730bbfbdb1e0a3b1be9330be", "Packages/HanlinMiniAppsBridge/Package.swift": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e", "Packages/HanlinNativeScriptRuntime/Package.swift": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7", "Packages/HanlinParityMiniApp/Package.swift": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b", "Packages/HanlinPlatform/Package.swift": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82", "Packages/HanlinPresentationSDK/Package.swift": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586", "Packages/HanlinProductSplit/Package.swift": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a", "Packages/HanlinQuickJS/Package.swift": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e", "Packages/HanlinSefariaMiniApp/Package.swift": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c", "Packages/HanlinSkillFormat/Package.swift": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741", "Packages/HanlinTextStudioMiniApp/Package.swift": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d", "Packages/HanlinTorahTools/Package.swift": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a", "Packages/HanlinWidgetSDK/Package.swift": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658", "Packages/HanlinWikipediaMiniApp/Package.swift": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e", "Packages/IOSSystemLite/Package.swift": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab", "Packages/TorahLibraryKit/Package.swift": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6", "AI_HLY/Downstream/RuntimeCore/Node/Package.swift": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f", "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4", "Packages/HanlinExpoNativeAPI/Sources/Package.swift": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02", "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936", "Vendor/NodeMobile/Package.swift": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61", "Scripts/SDK/application_products.json": "4c3c2fc46b489b6c79996e75edf3cbd1be7d18920509f14b4fc375fe8ef17fcd"}}
+MiniApp originals applied: Expo 58.1.2, React Native 0.88.2, NativeScript 9.1.4/9.1.1; 21 source input changes. Report: /Users/runner/work/hanlin-ai/hanlin-ai/build/acceptance/miniapp-upstreams/resolution.json

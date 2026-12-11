@@ -1,0 +1,524 @@
+{
+  "kind": "NOTEBOOK_ORIGINAL_UI_AND_MINIAPP_FACTORY_SOURCE_COMPOSITION_HANDOFF",
+  "status": "SOURCE_FEASIBLE_REQUIRES_OWNER_COMPOSITION_AND_EXACT_PROFILE_EXPORT",
+  "author": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "request": {
+    "owner": "b905",
+    "inboxMessage": "msg6482c30ffdb642b29843203d01817cb1",
+    "authority": "Root source-only dependency analysis; no product mutation, host, ref, producer, compiler, test or allocation.",
+    "consumerCompanions": {
+      "candidatePrefix": "bf17",
+      "companionPrefix": "3e5",
+      "installedUnionProfilePrefix": "407178",
+      "fullIdentities": null,
+      "reason": "Root requested exact owner companion manifests. The supplied prefixes are not promoted to authenticated objects."
+    }
+  },
+  "sourceCuts": [
+    {
+      "role": "selected original UI",
+      "commit": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "tree": "191e546648975f640a6bb904dcf2c7b283fe5c5a",
+      "soleParent": "58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa"
+    },
+    {
+      "role": "original per-session factory",
+      "commit": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c",
+      "tree": "18670eba398e60b99bdfc02c7e7959586ac8ee00",
+      "soleParent": "9e0e2dcc34a9c4ebc7b04295ab9e067745f109d8",
+      "originalFourFileCut": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+      "originalFourFileParent": "047b54c15cda38ba85f1850792b3b1f1a624468b"
+    }
+  ],
+  "conclusion": [
+    "The existing export is root product HanlinApplication, whose Swift module/target is AI_Hanlin. Both complete root manifests explicitly include the provider, platform and external-session files. No separate application-adapter product was found in the inspected original root/Presentation manifests.",
+    "HanlinMiniAppsUI is a leaf product with closure-injection services. It does not declare connectedToHanlin; the public extension is compiled in AI_Hanlin. Merely adding import HanlinMiniAppsUI to the existing UI-only union does not deliver that factory.",
+    "The original selected-product generator/installer can include HanlinApplication in a future single-revision host product selection. That is the smallest already-existing export mechanism, but it brings the canonical application/native dependency closure. It is not a lightweight new adapter or a proof that the present union10 already contains it.",
+    "Neither source cut alone supplies both requested contracts. The selected b318 retains the media-policy View/Editor API; e5d has the per-session original factory but lacks that initializer. A producer-owned composition is required before changing any consumer source pin or installation."
+  ],
+  "exactContracts": {
+    "selectedUI": {
+      "view": "732970b239ab289748c3cc3df9027beafba2cf0d",
+      "configuration": "00fbca108c635987822cf2203715e2368b5c2888",
+      "details": [
+        "Both public HanlinRichDocumentView and HanlinRichDocumentEditor accept configuration: OpenUIRendererConfiguration.",
+        "The View threads the same configuration through OpenUI, supplies mediaPolicy to Markdown, and discards openURL under bundledOnly. The Editor passes the same configuration to its View.",
+        "bundledOnly is a separate media-acquisition policy from live input and original commit acknowledgement; it uses original bundled resources and explicitly supplied native images. Preserve the selected original source/resource closure and Notebook's existing NoteDocument/atomic-save authority.",
+        "The factory e5d RichDocumentView de382 has no configuration parameter. Its Presentation tree has 40 different blob paths relative to b318, including unrelated modules/pins. This is a tree-identity comparison, not approval to copy all differences."
+      ]
+    },
+    "factory": {
+      "provider": "c36f436651a4058454f848407c0334694e9b3796",
+      "platform": "d1803aa831e5e313ed95178904473cfa74499924",
+      "externalSession": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+      "details": [
+        "connectedToHanlin invokes HanlinMiniAppsProvider(platform: HanlinScriptingPlatform.shared.makeMiniAppSession()). It does not create a new persistent owner.",
+        "makeMiniAppSession flattens an existing child to its owner; the child retains original analyzer, bundler, atomic store, staging/installed roots and bootstrap state. It does not construct a new executor, store, engine or foreground registration.",
+        "The owner retains weak child references. Current application services/catalog/store operations and transfer lifetime retain the reviewed original owner/delegation rules. Per-session controllers/callbacks remain local.",
+        "The four-file original factory source peer 3800df35 remains source-only. This handoff reuses it and checks the actual factory definitions/selected source identities; it does not replay its entire native review."
+      ]
+    },
+    "publicRuntimePreparation": {
+      "configuration": "a71c1c7fa0ebdc3a357d3c0038db183283208231",
+      "lifecycle": "64f0a800069ad664376f48968aa794f8466ba0e1",
+      "selectedContext": "b20f68b4c52592fff8b04988e76b9d1e093ed4e2",
+      "factoryContext": "4dc19b6d61a434b7cad187bb7295dc28ade89f3c",
+      "details": [
+        "Original HanlinApplicationContext.prepareApplication() is public and identical in both cuts. It reuses its once-only preparation task, loads Expo definitions, prepares NativeScript providers, configures the original shared HanlinScriptingPlatform from the existing model context, publishes its compact configuration, and invokes RuntimeLifecycleBridge.prepareApplication().",
+        "Use an already-owned compatible original application context/process configuration if this is the chosen application export. This report does not prescribe a new context, database, per-note store, or replacement constructor.",
+        "The original process runtime refuses incompatible configuration/model-container ownership. Additional notes must not replace that owner.",
+        "HanlinAssistantServices.prepare() alone calls RuntimeLifecycleBridge.prepareApplication(); it is not evidence that HanlinScriptingPlatform.shared received its original application services.",
+        "Build-time build-probe/runtime ZIP production is distinct from this in-process preparation. Neither one substitutes for the other."
+      ]
+    },
+    "platform": {
+      "declaredDefaultRoot": "iOS 27 / macOS 26, Swift tools 6.2, Swift 6",
+      "actualFactoryGate": "Original hosted iOS Simulator route",
+      "boundary": "The MiniAppsUI service declaration is guarded by SwiftUI+UIKit. Root manifest platform declarations alone do not establish a native macOS factory or Notebook mount result."
+    }
+  },
+  "composition": {
+    "preimageJoins": [
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "factoryParent": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+        "b318": "9700d15bd7effbd377772963e2e873b3b93f1b87",
+        "preimageExact": false,
+        "factoryCandidate": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb"
+      },
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+        "factoryParent": "8e2014c313f316438c60ea337a1d0d68dbd4ff4e",
+        "b318": "8e2014c313f316438c60ea337a1d0d68dbd4ff4e",
+        "preimageExact": true,
+        "factoryCandidate": "c36f436651a4058454f848407c0334694e9b3796"
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "factoryParent": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+        "b318": "4f5806217d368be21667b23a80b3976dd3023c5a",
+        "preimageExact": false,
+        "factoryCandidate": "d1803aa831e5e313ed95178904473cfa74499924"
+      },
+      {
+        "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+        "factoryParent": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+        "b318": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+        "preimageExact": true,
+        "factoryCandidate": "e5ede47880e38693fa628ad345c7a4a63e22b513"
+      }
+    ],
+    "minimumOriginalRoute": [
+      "Retain selected b318 original UI/renderer/resources/pins and its current application context. Have the producer owner reconcile the original fec268 four-file factory delta on this chosen source; only provider and test preimages match directly.",
+      "The platform and external-session preimages differ, so copying complete e5d files would overwrite unrelated source. Preserve both original implementations/guards and independently review the narrow composition before deriving a new single producer identity.",
+      "After the exact owner union407178 manifest is supplied, derive its product list unchanged plus the existing HanlinApplication product if the host intentionally admits that full application closure. Never install two different producer revisions defining the same Hanlin modules side-by-side.",
+      "Use the existing Scripts/SDK/install.py with the authentic immutable host lock and existing destination/source-cache authority. It invokes generate_manifest.py --products, Swift package dump-package, sparse canonical-source materialization, graph equality and original managed-native artifact installation.",
+      "The original generator emits only its two owned outputs, Package.swift and docs/agent-sdk/unified-package-manifest.json, recording selected products, applicationModule/applicationSourceCount, retained packages and exact manifest inputs. Capture new genuine installation/provenance; do not reuse the UI-only receipt for the expanded closure.",
+      "Retain original runtime dependencies and prepare outputs, then use the existing public process bootstrap before a per-note connectedToHanlin facade. Preserve Notebook's original note persistence independently."
+    ],
+    "commandTemplates": {
+      "sourceSelection": [
+        "python3",
+        "Scripts/SDK/generate_manifest.py",
+        "--products",
+        "<exact original owner union products>",
+        "HanlinApplication"
+      ],
+      "sourceCheck": [
+        "python3",
+        "Scripts/SDK/generate_manifest.py",
+        "--check",
+        "--products",
+        "<same exact products>"
+      ],
+      "installer": [
+        "python3",
+        "<same immutable producer>/Scripts/SDK/install.py",
+        "--host-root",
+        "<existing owned host>",
+        "--lock",
+        "<reviewed immutable host lock>",
+        "--destination",
+        "<existing owned destination>",
+        "--source-cache",
+        "<existing approved source cache>"
+      ],
+      "installerCheck": [
+        "python3",
+        "<same immutable producer>/Scripts/SDK/install.py",
+        "--host-root",
+        "<same host>",
+        "--lock",
+        "<same lock>",
+        "--destination",
+        "<same destination>",
+        "--check"
+      ],
+      "status": "SOURCE-SUPPORTED TEMPLATES ONLY; owner companion list, composition commit, actual paths and runtime admission remain unbound."
+    },
+    "coreAIProfileBoundary": "materialize_application_profile.py5f2b is a different existing whole-application CoreAI27 route. It rejects --products and requires its exact CoreAI dependency/full graph. It is not the existing union10 profile and must not be substituted merely to export the factory.",
+    "noNewLeanProductClaim": true
+  },
+  "originalBuildPreparation": {
+    "appResources": [
+      "AI_HLY/RuntimeHostResources.zip",
+      "Vendor/Python/Python.xcframework",
+      "AI_HLY/Downstream/RuntimeCore/Node/Package.swift and its original native dependency closure",
+      "original Expo/NativeScript packages/resources"
+    ],
+    "route": [
+      "Original prepare-runtime-core.sh85d verifies its locked native bundle/Node/Python identity, uses original Apple plutil/lipo/ditto checks, and prepares the original payload locations.",
+      "Original prepare-runtime-host.sh904e installs/verifies the real Expo+NativeScript tooling graphs; runs prepare-types, component check, audit/reachability writers/checks; performs exact fingerprinted Host reuse or full staging, npm Host tests, ZIP validation and JITless smoke.",
+      "Original no-argument node Scripts/Expo/build-probe.mjsbeed produces genuine HostServicesProbe/ExpoSwiftUIProbeA via original semantic checks and Metro. --widgets-only returns too early and cannot satisfy the factory fixture.",
+      "The original hosted workflow310046367 / 0db884a retains upstream resolution, actual output-vector custody, dependency preparation, build-for-testing, actual xctestrun admission and exact ten result requirements. No new command/profile bypass is proposed."
+    ],
+    "actualNewProducerOutputs": null,
+    "actualRuntimePreparation": null
+  },
+  "acceptanceBoundaries": {
+    "selectedUI": {
+      "reportedOwnerVector": "Original 59 plus mounted14 pending",
+      "currentEvidence": "b318 Verification INPUTS9ff6 and preparea7d0 were fully read; they describe five suites/36 declarations/59 expected invocations with NOT_RUN status.",
+      "staleStoredInput": {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+        "storedManifestSHA256": "762498a79dd8557a4af613474ee7eb2853ce1bc6940060f6d099fbed081a006c",
+        "actualB318SHA256": "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84",
+        "implication": "Stored historical INPUTS is not current prepared-fixture evidence. Original prepare.py hashes actual test inputs and writes the derived manifest; use genuine current output/owner companion before execution, not a fabricated updated receipt."
+      },
+      "mounted14Companion": null
+    },
+    "factory": {
+      "sourcePeer": "3800df35e618faaa3f24d5344e84e35fe5a5a6a6",
+      "route": "de1fb7d5d478ac099ce31e910a84bdfc81a9fe29",
+      "route9e": "73a271b14b9da035c5b8533f4a0e0840456cd379",
+      "e5dRoute": "10df7f66aac22ca1e2aa087e1f2547aa37457f61",
+      "tests": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+      "selectedMethods": [
+        {
+          "name": "miniAppSessionsFollowCurrentServicesWithoutQueuingAnotherPublication",
+          "declarations": 1
+        },
+        {
+          "name": "miniAppSessionCannotReplaceOwnerConfigurationAndPublishesThroughOwner",
+          "declarations": 1
+        },
+        {
+          "name": "miniAppSessionsShareTheOriginalStoreAndBalancedTransferAccounting",
+          "declarations": 1
+        },
+        {
+          "name": "miniAppPreviewKeepsOriginalTransferLifetimeUntilDiscardAndSessionRelease",
+          "declarations": 1
+        },
+        {
+          "name": "miniAppSessionsObserveOriginalStoreInstallAndEnablementMutations",
+          "declarations": 1
+        },
+        {
+          "name": "disablingOriginalExpoPackageShutsDownBothLiveMiniAppSessions",
+          "declarations": 1
+        },
+        {
+          "name": "miniAppSessionRestoreAndDismissLeaveTheOwnersDurableQueueUntouched",
+          "declarations": 1
+        },
+        {
+          "name": "miniAppNotificationIngressStaysWithOwnerAcrossUnavailableStorageAndChildRestore",
+          "declarations": 1
+        },
+        {
+          "name": "miniAppSessionCreationPreservesTheExistingForegroundContinuation",
+          "declarations": 1
+        },
+        {
+          "name": "miniAppSessionAdmissionAndCallbacksStayIndependent",
+          "declarations": 1
+        }
+      ],
+      "expected": 10,
+      "requirements": "Original actual fixture, prepared host/native graph, real build-for-testing, exact current descriptor, natural xcodebuild0, ten Passed identities, no failure/skip/omission.",
+      "actualStatus": "NOT_RUN here. P reports e5d run48772010389 reached Host349 PASS/0FAIL/1SKIP and RuntimeCore PASS, then private SDK authentication failed before BFT; this lane did not independently reread that raw run."
+    },
+    "combinedAcceptance": null
+  },
+  "pendingOwnerInputs": [
+    "Full bf17/3e5 candidate and installed profile407178 identities and exact union10 products/outputs",
+    "Owner selection of one composition source and explicit ownership for the two nonmatching factory preimages",
+    "Existing configured Notebook process/application owner and intended application product admission",
+    "Genuine new installation/profile/native runtime/fixture outputs and separate original test acceptance"
+  ],
+  "readset": [
+    {
+      "role": "b318_provider",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "gitBlob": "8e2014c313f316438c60ea337a1d0d68dbd4ff4e",
+      "bytes": 10013,
+      "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67"
+    },
+    {
+      "role": "factory_provider",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "gitBlob": "c36f436651a4058454f848407c0334694e9b3796",
+      "bytes": 10087,
+      "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+    },
+    {
+      "role": "b318_platform",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitBlob": "4f5806217d368be21667b23a80b3976dd3023c5a",
+      "bytes": 194610,
+      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+    },
+    {
+      "role": "factory_platform",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitBlob": "d1803aa831e5e313ed95178904473cfa74499924",
+      "bytes": 210801,
+      "sha256": "ac72b4a9f56c952c12ea5b10336d6a48224c816270bdc00cf40b9f701418cdcb"
+    },
+    {
+      "role": "b318_externalSession",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "gitBlob": "9700d15bd7effbd377772963e2e873b3b93f1b87",
+      "bytes": 19617,
+      "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f"
+    },
+    {
+      "role": "factory_externalSession",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+      "bytes": 21778,
+      "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+    },
+    {
+      "role": "b318_factoryTests",
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+      "bytes": 23420,
+      "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+    },
+    {
+      "role": "factory_tests",
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+      "bytes": 43265,
+      "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+    },
+    {
+      "role": "b318_richView",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift",
+      "gitBlob": "732970b239ab289748c3cc3df9027beafba2cf0d",
+      "bytes": 28577,
+      "sha256": "ba05fcd4d1c6a5314ef86cb2f9dc4acc2100e9d11ace43e97c99eaf1c2f31d79"
+    },
+    {
+      "role": "factory_richView",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift",
+      "gitBlob": "de38227d2a0b8dc5f148664c43a55981039c4188",
+      "bytes": 27640,
+      "sha256": "e5b63070c07f031cf75a60d42f3fc4dfb761097247df3fd96390c54a613f5cd6"
+    },
+    {
+      "role": "b318_rendererConfig",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift",
+      "gitBlob": "00fbca108c635987822cf2203715e2368b5c2888",
+      "bytes": 4913,
+      "sha256": "2aa38a3c541441d8c787c2cc83cacdf9b9db84d6a65276411b4dfcdc9ac12c82"
+    },
+    {
+      "role": "miniServices",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+      "gitBlob": "b30673fa4c3ab9232a6153a8894ed67f991ddc2b",
+      "bytes": 1877,
+      "sha256": "0a0efd44f373f4069e39388b5a85a8b568943d8496abea6d121e246e9162f0db"
+    },
+    {
+      "role": "b318_rootPackage",
+      "path": "Package.swift",
+      "gitBlob": "14b6d5774b84f52389ee85c20432ea1205c4c2cb",
+      "bytes": 103253,
+      "sha256": "c02935d93f271f1846a67d08bac20344e25fe98b94738f48ce12add805b803d5"
+    },
+    {
+      "role": "factory_rootPackage",
+      "path": "Package.swift",
+      "gitBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69"
+    },
+    {
+      "role": "b318_presentationPackage",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "gitBlob": "fdfc08d37be529f2b61eba11a7f348bacfacac8a",
+      "bytes": 6427,
+      "sha256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c"
+    },
+    {
+      "role": "factory_presentationPackage",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+    },
+    {
+      "role": "b318_generator",
+      "path": "Scripts/SDK/generate_manifest.py",
+      "gitBlob": "64082e5c9d42031335e609381aee48f329b3671c",
+      "bytes": 27167,
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448"
+    },
+    {
+      "role": "factory_generator",
+      "path": "Scripts/SDK/generate_manifest.py",
+      "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+      "bytes": 31443,
+      "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+    },
+    {
+      "role": "b318_installer",
+      "path": "Scripts/SDK/install.py",
+      "gitBlob": "019f556042a1bc44a934657a7def750649e7022d",
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076"
+    },
+    {
+      "role": "factory_installer",
+      "path": "Scripts/SDK/install.py",
+      "gitBlob": "586300f213d332fe0401a6e05743872d0a54e934",
+      "bytes": 29635,
+      "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5"
+    },
+    {
+      "role": "materializer",
+      "path": "Scripts/SDK/materialize_application_profile.py",
+      "gitBlob": "5f2bee2456c4b6cfba2a7aeadd2614d279dda35c",
+      "bytes": 27490,
+      "sha256": "103023920bab30c7e237ace9dca975689ac2c0bfe7e5adead978bac63e74dc49"
+    },
+    {
+      "role": "b318_appProducts",
+      "path": "Scripts/SDK/application_products.json",
+      "gitBlob": "c3103d3c970222c6528cf14433d2c4570c2fd384",
+      "bytes": 4855,
+      "sha256": "4b6456ae89317c0802fe3d3768c01955b4b03cec2edf711312e17c5bbf4eeb25"
+    },
+    {
+      "role": "applicationContext",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "gitBlob": "4dc19b6d61a434b7cad187bb7295dc28ade89f3c",
+      "bytes": 7509,
+      "sha256": "6736435a819e426288579ded237bf11705c7dcb3b113de95d438509cffcf11a9"
+    },
+    {
+      "role": "b318_appContext",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "gitBlob": "b20f68b4c52592fff8b04988e76b9d1e093ed4e2",
+      "bytes": 22611,
+      "sha256": "75843da438fd01a8a816a64c33f68efcb2164075b630c427359f33a48f6d9d88"
+    },
+    {
+      "role": "applicationLifecycle",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",
+      "gitBlob": "64f0a800069ad664376f48968aa794f8466ba0e1",
+      "bytes": 3852,
+      "sha256": "c048fc2fff8707940b105686bed6c95e21959d99d8af1862a8c3e0d5b6eaae32"
+    },
+    {
+      "role": "runtimeConfig",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/HanlinApplicationRuntimeConfiguration.swift",
+      "gitBlob": "a71c1c7fa0ebdc3a357d3c0038db183283208231",
+      "bytes": 8570,
+      "sha256": "3f99953ec857cd7209a1532f1dcb8e54b15e832fc2eacfa611f2e272b5eec897"
+    },
+    {
+      "role": "assistantServices",
+      "path": "AI_HLY/Downstream/SDK/HanlinAssistantServices.swift",
+      "gitBlob": "dc6a7a50ce21eb8cc773cb70080cfad4d3d08d6f",
+      "bytes": 4515,
+      "sha256": "eba00b331436c06e64dc0869bf57b02cfb1a6fd89167047182ee6336f3f5e459"
+    },
+    {
+      "role": "runtimeCorePreparation",
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+    },
+    {
+      "role": "runtimeHostPreparation",
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "bytes": 5553,
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+    },
+    {
+      "role": "originalProbe",
+      "path": "Scripts/Expo/build-probe.mjs",
+      "gitBlob": "beed016ccc35094bc6f2b8a4415b0ac1879d9907",
+      "bytes": 7556,
+      "sha256": "cdead47d9914543725e0e3160a14a13d91b31b2d584b737f0eb95c1b5539618c"
+    },
+    {
+      "role": "b318_mediaInputs",
+      "path": "Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/INPUTS.json",
+      "gitBlob": "9ff6b099399d373616e4e7c396341fe224822194",
+      "bytes": 4748,
+      "sha256": "26b5a970b7bd03a01237f31944352171c5dae7979eb9fb8f6e65a42b43ac6194"
+    },
+    {
+      "role": "b318_mediaPrepare",
+      "path": "Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/prepare.py",
+      "gitBlob": "a7d0daa1d5fe8e2b7349d5ca1382a6f28cd8d605",
+      "bytes": 11031,
+      "sha256": "3ad9684ece436d6f2fac99b2310cc271cb6e322f2d7a29049c8a20da95c33ccf"
+    },
+    {
+      "role": "b318_previewTest",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "gitBlob": "f7760d33ffa2e9e3a0afac7e67dd58b58afdad94",
+      "bytes": 63072,
+      "sha256": "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84"
+    },
+    {
+      "role": "factory_sourcePeer",
+      "path": null,
+      "gitBlob": "3800df35e618faaa3f24d5344e84e35fe5a5a6a6",
+      "bytes": 20403,
+      "sha256": "faf41e272a9b85ca438f3dcfa6549f38bd3eb60327090fe46ed9246ba8a1cd82"
+    },
+    {
+      "role": "factory_route",
+      "path": null,
+      "gitBlob": "de1fb7d5d478ac099ce31e910a84bdfc81a9fe29",
+      "bytes": 25061,
+      "sha256": "d08c313d32b5f238542bc657515389aab2060e42d0745664532413deb32d0453"
+    },
+    {
+      "role": "factory_9eRoute",
+      "path": null,
+      "gitBlob": "73a271b14b9da035c5b8533f4a0e0840456cd379",
+      "bytes": 19193,
+      "sha256": "4d51f388b715faac629a624c7883c46c2097441c4d281057db0a092e36405403"
+    },
+    {
+      "role": "factory_e5Review",
+      "path": null,
+      "gitBlob": "10df7f66aac22ca1e2aa087e1f2547aa37457f61",
+      "bytes": 11660,
+      "sha256": "6f597207a8e813ddd6e217ff7708b2f3cb2fbd02567295b54ca19e84d6329dee"
+    }
+  ],
+  "operations": {
+    "gitReads": true,
+    "pureJSIdentityAndTextChecks": true,
+    "unreferencedReportBlob": true,
+    "sourceEdits": 0,
+    "refWrites": 0,
+    "hostCalls": 0,
+    "producerCalls": 0,
+    "compilerCalls": 0,
+    "testCalls": 0,
+    "resourceOrNativeGrants": 0
+  }
+}
