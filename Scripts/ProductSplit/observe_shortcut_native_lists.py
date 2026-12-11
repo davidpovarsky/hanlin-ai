@@ -53,7 +53,7 @@ SOURCE_FILES = tuple(FIXTURE + "/" + name for name in FIXTURE_FILES) + (
     "Scripts/ProductSplit/observe_shortcut_long_running.py",
     "Scripts/ProductSplit/observe_share_translation_surfaces.py",
     "Scripts/CI/Tests/test_shortcut_native_lists.py",
-    "Scripts/CI/Tests/fixtures/native_lists_actionsdata.json",
+    "Scripts/CI/Tests/Fixtures/native_lists_actionsdata.json",
 )
 
 
