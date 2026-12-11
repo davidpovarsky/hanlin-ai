@@ -1,0 +1,200 @@
+diff --git a/Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py b/Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py
+index 56668203..2bf49ec2 100644
+--- a/Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py
++++ b/Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py
+@@ -116,6 +116,7 @@ API_TRACE_IDENTITIES = {
+     "sysctl_procargs2": ("pid",), "terminal_ps": ("pid",),
+     "terminal_libproc": ("pid",),
+     "terminal_sysctl": ("pid",),
++    "retained_terminal_graph": ("pid",),
+ }
+ _API_TRACE_TAIL = deque(maxlen=API_TRACE_LIMIT)
+ _API_TRACE_TRANSPORT = dict(initialized=False, fd=None, attempted=0, dropped=0)
+@@ -598,7 +599,87 @@ class PublicTerminalLibproc(PublicLibproc):
+                     terminalEvidence="public-KERN_PROC_PID-SZOMB-and-TASKINFO-zero-ESRCH")
+ 
+ 
+-class TracedPublicLibproc(PublicTerminalLibproc):
++def parse_retained_terminal_kinfo(raw, expected_pid, snapshot_epoch):
++    """Complete public identity for a retained graph node, never an omission.
++
++    The original pre-run parser remains unchanged. These same six qualified
++    SDK scalar fields admit no live state, invalid birth, or later-than-census
++    process. No command, resource counter, or resource lifetime is fabricated.
++    """
++    if len(raw) != 648:
++        raise ObservationError("retained terminal kinfo size does not match qualified ABI")
++    def scalar(offset, size, signed=True):
++        return int.from_bytes(raw[offset:offset + size], "little", signed=signed)
++    pid, parent, group = scalar(40, 4), scalar(560, 4), scalar(564, 4)
++    state, seconds, micros = scalar(36, 1, False), scalar(0, 8), scalar(8, 4)
++    if (pid != expected_pid or pid <= 0 or parent <= 0 or group <= 0 or state != 5
++            or seconds <= 0 or not 0 <= micros < 1000000):
++        raise MetadataTransition("retained census PID is not a complete public terminal identity")
++    epoch = seconds + micros / 1000000
++    if (type(snapshot_epoch) not in (int, float) or not math.isfinite(snapshot_epoch)
++            or epoch > snapshot_epoch):
++        raise MetadataTransition("terminal identity was born after the snapshot began")
++    return dict(pid=pid, ppid=parent, pgid=group, birthEpoch=epoch,
++                birthIdentity="%s:%06d" % (seconds, micros))
++
++
++class PublicRetainedTerminalLibproc(PublicTerminalLibproc):
++    """Keep complete unknown terminal identities in the graph without metrics.
++
++    SHORTBSDINFO arg1 uses the original qualified public 64-byte struct. The
++    old pre-run omission API and its stricter age/ownership rules are unchanged.
++    This route cannot supply a runner, phase, launcher, or owned-resource proof.
++    """
++
++    def terminal_graph_metadata(self, pid, snapshot_epoch):
++        import errno
++        C = self.C
++        mib = (C.c_int * 4)(1, 14, 1, pid)
++        value = C.create_string_buffer(648)
++        length = C.c_size_t(C.sizeof(value))
++        C.set_errno(0)
++        result = self.libc.sysctl(mib, 4, value, C.byref(length), None, 0)
++        error = C.get_errno()
++        if result != 0:
++            if error == errno.ESRCH:
++                raise MetadataTransition("retained terminal PID disappeared during public sysctl")
++            raise ObservationError("retained terminal sysctl denied or unavailable: pid=%s errno=%s" %
++                                   (pid, error))
++        if length.value == 0:
++            raise MetadataTransition("retained terminal PID disappeared during public sysctl")
++        if length.value != C.sizeof(value):
++            raise ObservationError("incomplete retained terminal kinfo record")
++        row = parse_retained_terminal_kinfo(value.raw, pid, snapshot_epoch)
++
++        short = self.Short()
++        C.set_errno(0)
++        size = self.lib.proc_pidinfo(pid, 13, 1, C.byref(short), C.sizeof(short))
++        error = C.get_errno()
++        if size != C.sizeof(short):
++            if size == 0 and error == errno.ESRCH:
++                raise MetadataTransition("retained terminal PID disappeared during public short info")
++            raise ObservationError("retained terminal short metadata unavailable: pid=%s size=%s errno=%s" %
++                                   (pid, size, error))
++        command_bytes = bytes(short.comm)
++        if (short.status != 5 or (short.pid, short.ppid, short.pgid) !=
++                (row["pid"], row["ppid"], row["pgid"]) or not command_bytes):
++            raise MetadataTransition("public short metadata does not match terminal identity")
++        command = command_bytes.decode("utf-8", "backslashreplace")
++
++        task = self.All._fields_[1][1]()
++        C.set_errno(0)
++        size = self.lib.proc_pidinfo(pid, 4, 0, C.byref(task), C.sizeof(task))
++        error = C.get_errno()
++        if size == C.sizeof(task):
++            raise MetadataTransition("retained terminal PID has readable live task metadata")
++        if size != 0 or error != errno.ESRCH:
++            raise ObservationError("retained terminal task absence unproven: pid=%s size=%s errno=%s" %
++                                   (pid, size, error))
++        return dict(row, comm=command, state="Z",
++                    terminalEvidence="public-KERN_PROC_PID-SZOMB-SHORTBSDINFO-arg1-and-TASKINFO-zero-ESRCH")
++
++
++class TracedPublicLibproc(PublicRetainedTerminalLibproc):
+     """Trace public metadata, including terminal reads; never log argv or values."""
+ 
+     def call(self, api, operation, *args, **identity):
+@@ -631,6 +712,10 @@ class TracedPublicLibproc(PublicTerminalLibproc):
+         return self.call("terminal_sysctl", super().terminal_census_metadata,
+                          pid, minimum_birth, pid=pid)
+ 
++    def terminal_graph_metadata(self, pid, snapshot_epoch):
++        return self.call("retained_terminal_graph", super().terminal_graph_metadata,
++                         pid, snapshot_epoch, pid=pid)
++
+ 
+ def parse_public_argv(raw):
+     import struct
+@@ -736,6 +821,26 @@ def verify_exited_census_pid(api, pid, error, protected, minimum_birth=None):
+     return pid
+ 
+ 
++def verify_retained_terminal_census_pid(api, pid, error, protected, snapshot_epoch):
++    """Return a complete retained node or leave exact absence to the old path."""
++    if error.pid != pid or error.flavor != 13 or pid in protected:
++        raise error
++    if pid not in api.pids():
++        return None
++    first = api.terminal_graph_metadata(pid, snapshot_epoch)
++    try:
++        api.short(pid)
++    except ProcessDisappeared as again:
++        if again.pid != pid or again.flavor != 13:
++            raise
++    else:
++        raise MetadataTransition("retained terminal PID became live during verification")
++    second = api.terminal_graph_metadata(pid, snapshot_epoch)
++    if first != second:
++        raise MetadataTransition("retained terminal identity changed during verification")
++    return first
++
++
+ def collect_public_snapshot(request, api=None):
+     api = api or PublicLibproc()
+     started = time.time()
+@@ -746,11 +851,19 @@ def collect_public_snapshot(request, api=None):
+             result[pid] = checked_public_detail(api, pid, first, started)["birthEpoch"]
+         return dict(births=result)
+     rows, absent, old_zombies = {}, [], []
++    retained_terminals = []
+     protected = {request["ownerPID"]} | set(request["rememberedPIDs"]) | {phase["pid"] for phase in request["phases"]}
+     for pid in api.pids():
+         try:
+             row = api.short(pid)
+         except ProcessDisappeared as error:
++            if hasattr(api, "terminal_graph_metadata"):
++                terminal = verify_retained_terminal_census_pid(
++                    api, pid, error, protected, started)
++                if terminal is not None:
++                    rows[pid] = dict(terminal, rssBytes=None)
++                    retained_terminals.append(terminal)
++                    continue
+             verified = verify_exited_census_pid(api, pid, error, protected,
+                                                 request["minimumBirth"])
+             if isinstance(verified, dict):
+@@ -770,6 +883,10 @@ def collect_public_snapshot(request, api=None):
+     for pid, row in rows.items():
+         if row["comm"] != "launchd_sim":
+             continue
++        if row.get("terminalEvidence"):
++            if row["birthEpoch"] < request["minimumBirth"]:
++                continue  # Same original launcher age filter; no argv or authority.
++            raise MetadataTransition("retained terminal launcher cannot establish device authority")
+         before = checked_public_detail(api, pid, row, started)
+         if before["birthEpoch"] < request["minimumBirth"]:
+             continue
+@@ -789,6 +906,11 @@ def collect_public_snapshot(request, api=None):
+         if (terminal["ppid"] in protected_edges
+                 or terminal["pgid"] in protected_edges | owned_groups):
+             raise MetadataTransition("terminal census PID touches a prospective owned tree/group")
++    for terminal in retained_terminals:
++        if (terminal["pid"] in candidates | groups | owned_groups
++                or terminal["ppid"] in protected_edges
++                or terminal["pgid"] in protected_edges | owned_groups):
++            raise MetadataTransition("retained terminal touches prospective owned authority or metrics")
+     births = {}
+     for pid in sorted(candidates):
+         detail = checked_public_detail(api, pid, rows[pid], started, full=True)
+@@ -798,7 +920,8 @@ def collect_public_snapshot(request, api=None):
+                 adapter="public-libproc-short-graph-owned-taskallinfo", startedEpoch=started,
+                 globalProcessCount=len(rows), detailedPIDs=sorted(candidates),
+                 verifiedAbsentCensusPIDs=sorted(absent),
+-                verifiedOldZombieCensusPIDs=sorted(old_zombies, key=lambda row: row["pid"]))
++                verifiedOldZombieCensusPIDs=sorted(old_zombies, key=lambda row: row["pid"]),
++                retainedTerminalCensusNodes=sorted(retained_terminals, key=lambda row: row["pid"]))
+ 
+ 
+ def public_snapshot_request(request):
+@@ -1306,6 +1429,7 @@ def main():
+                           owned=owned, machine=machine, policy=policy,
+                           verifiedAbsentCensusPIDs=snapshot.get("verifiedAbsentCensusPIDs", []),
+                           verifiedOldZombieCensusPIDs=snapshot.get("verifiedOldZombieCensusPIDs", []),
++                          retainedTerminalCensusNodes=snapshot.get("retainedTerminalCensusNodes", []),
+                           nativeAcceptanceClaim=False)
+             with (output / "SAMPLES.jsonl").open("a", encoding="utf-8") as handle:
+                 handle.write(json.dumps(record, sort_keys=True) + "\n")

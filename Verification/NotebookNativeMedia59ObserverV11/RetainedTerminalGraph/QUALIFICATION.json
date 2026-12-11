@@ -1,0 +1,138 @@
+{
+  "OwnedScopeByteIdentical": true,
+  "addedDefinitions": [
+    "PublicRetainedTerminalLibproc.terminal_graph_metadata",
+    "TracedPublicLibproc.terminal_graph_metadata",
+    "parse_retained_terminal_kinfo",
+    "verify_retained_terminal_census_pid"
+  ],
+  "archive": {
+    "files": 60,
+    "freshRestoreSHA256": "56c705763d8f0ababb189c75a66f6dd980b24e4bd04c4d10b69f1017c7d7818e",
+    "path": "RAW.tar.gz",
+    "sha256": "9292019b75583c5bc5d5fd340504d05a929ea48bcb04eac964cf136b7f2a2a37"
+  },
+  "at": "2026-12-11T14:37:50.696422+00:00",
+  "authoringCorrection": {
+    "effect": "Metadata authoring stopped before copying/writing qualification; no tests rerun or source changed",
+    "initialDocumentationAssertion": "11 existing test files",
+    "verified": "12 at c547; test_request_deadline_drain.py was added by c547 to the prior11"
+  },
+  "baseSHA": "c547f7a86f2418e4607c92f545781ecbeeb87448",
+  "changedOriginalDefinitions": [
+    "collect_public_snapshot",
+    "main"
+  ],
+  "focused": {
+    "distinctMethods": 15,
+    "explanation": "First13 includes9new+4affectedoriginal; second3 includes2new+1affectedrepeat. No unaffected suite rerun.",
+    "failed": 0,
+    "firstLogSHA256": "986a494ef34d75d80223eb6ad482cdfab0333014464a6c1e30be8627b9df99d5",
+    "methodInvocations": 16,
+    "platform": "GCP Linux",
+    "secondLogSHA256": "e84db166a869957a7f65c04c2fefcbb076645b82922e442938229bf8fa3e59eb",
+    "skipped": 0
+  },
+  "helperSHA256": "c88eb2b8bb92074a894b20d3a64361f21f2ba74d8c3bf8f941fee0b214226eef",
+  "mac": {
+    "actualRetainedTerminalNodes": 1,
+    "admissionCorrection": {
+      "actualCapacityStillFit": true,
+      "correctedCompleteRequiredRAMGiB": 4.5,
+      "kind": "Actual peer forecast omission retained; no retroactive full join claim",
+      "originalAdmissionAvailableRAMBytes": 8074538516,
+      "originalMetadataDiskFloorGiB": 6,
+      "originalRequiredRAMGiB": 3.5,
+      "peer": "PRO02 warmUI entered14:26:58,1GiB RAM/.125GiB NEW, no full physical closure consumed at14:31:58",
+      "source": "Root actual peer reconciliation after qualifier; no API rerun"
+    },
+    "globalProcessCount": 1955,
+    "limitations": "No owned-terminal acceptance, foreign rusage permission, retrospective80029 classification or universal process lifetime claim.",
+    "liveRusage": {
+      "errno": 0,
+      "physicalFootprintBytes": 4915560,
+      "residentBytes": 8077312,
+      "resourceExitAbsoluteTime": 0,
+      "resourceStartAbsoluteTime": 35600072519387,
+      "returnCode": 0
+    },
+    "physicalReturnedAt": "2026-12-11T14:32:04.743919+00:00",
+    "physicalSHA256": "e74c9c8d094a8e8f2eb5a5d03d37113de0156b64864d61b28da830839d464b9f",
+    "prior01": "FAILED fixture: live metadata captured before interpreter READY; complete terminal proof passed but cross-state comm assertion failed. No terminal rusage/warm pass from01; physical handback61.4s after entry disclosed.",
+    "prior02": "REFUSED before controlled child using conservatively stale Inspector3RAM forecast. Original gate held; initial read-only closer method typo and corrected physical closure retained.",
+    "resultSHA256": "0af4a219a0e0004d3f95f0015e33d95c7b23ced25fd21c8e4419246808d211b6",
+    "seconds": 0.312910916,
+    "state": "PASS_PUBLIC_RETAINED_GRAPH_API_ONLY",
+    "terminalRusage": {
+      "errno": 0,
+      "physicalFootprintBytes": 0,
+      "residentBytes": 8077312,
+      "resourceExitAbsoluteTime": 35600072966067,
+      "resourceStartAbsoluteTime": 35600072519387,
+      "returnCode": 0
+    },
+    "warmSeconds": 0.095892584
+  },
+  "native59": "NOT_RUN; no product test acceptance",
+  "originalTests": [
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_api_trace.py",
+      "sha256": "2ac1a9e7b9fe7a2a9a55708b16c92f52d06648de01755fc4fde3d6c93b35bcba"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_child_startup.py",
+      "sha256": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_nonblocking_trace.py",
+      "sha256": "600a84bf8d142a94b4b3cc7b8c8264f8599ed2b3a262f87357f1099af2e1de94"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_owned_rss_observer.py",
+      "sha256": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_census_exit.py",
+      "sha256": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_old_zombie.py",
+      "sha256": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_terminal_libproc.py",
+      "sha256": "dc76faa5ca11189f54c2baf85d01ed1334e5da9c76b0a3716277d79ae552b8a8"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_request_deadline_drain.py",
+      "sha256": "1e61b925ac0caae2dd4bb53346f6ddc09cec4983c659da7f2fd23b0878df86c8"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_retry_trace.py",
+      "sha256": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_timeout.py",
+      "sha256": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_terminal_reap_retry.py",
+      "sha256": "6c7f2521e41322bbe96a905d84f9d09e9435dcacc9dffcc9f434eb6a20fad1a1"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_warm_snapshot_worker.py",
+      "sha256": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259"
+    }
+  ],
+  "rootReviewSHA256": "3cda2325d03a46f2eb9225454c47ae00f062a43f71ce77f085c65f8a283bfa96",
+  "sourceSemantics": [
+    "Retain complete public terminal identity/comm/parent/group graph with null metrics; no live-zero fallback.",
+    "Original prior-run omission remains unchanged; new qualified adapter retains full nodes first.",
+    "Protected/remembered/prospective-owned/eligible launcher authority remain fail-closed; OwnedScope unchanged.",
+    "Original3s request/8s freshness/four attempts/one-timeout retry/caps/native59 assertions unchanged."
+  ],
+  "status": "ROOT_REVIEWED_OPERATIONAL_CANDIDATE_NATIVE_PENDING",
+  "testSHA256": "adba52d6e674eff2578c3646c6d0f4ca4026e572187c654e4800ecb67c99af5d",
+  "unchangedOriginalDefinitionCount": 60,
+  "warmSHA256": "b361454904717c771f95c80feb405b230e8cb062cd4436f6b84cabb3cf47c8a4"
+}

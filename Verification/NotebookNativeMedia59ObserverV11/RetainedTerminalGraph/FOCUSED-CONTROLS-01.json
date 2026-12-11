@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-11T14:11:19.783316+00:00",
+  "platform": "Google Cloud Linux Python3; no Mac/native execution",
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "sentinelx",
+    "--",
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_retained_terminal_graph",
+    "test_public_old_zombie.OldZombieTests.test_stable_old_foreign_zombie_is_explicit_and_keeps_full_owned_detail",
+    "test_public_census_exit.PublicCensusExitTests.test_esrch_pid_still_enumerated_cannot_be_omitted",
+    "test_public_census_exit.PublicCensusExitTests.test_verified_foreign_exit_does_not_drop_retained_reparented_owned_descendant",
+    "test_public_terminal_libproc.TerminalAdapterTests.test_two_fresh_terminal_reads_surround_original_live_esrch"
+  ],
+  "returncode": 0,
+  "durationSeconds": 0.425106122973375,
+  "newDistinctMethods": 9,
+  "originalAffectedMethods": 4,
+  "sourceSHA256": "73fe318dc7f747802e5e4e9e33da97b0f62fe0bdc7a0aad2426b5beb4260734e",
+  "testSHA256": "e29e15bdbfaeb3a58450708f9c853ea1b784adda8c64e6c4b70c2bed9709c041",
+  "logSHA256": "986a494ef34d75d80223eb6ad482cdfab0333014464a6c1e30be8627b9df99d5",
+  "oldMethodsReason": "Four original adapter/legacy-census and reparented-ownership seams are directly crossed by the modified collector; no old deadline or full65 suite rerun."
+}

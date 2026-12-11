@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-11T14:14:31.943689+00:00",
+  "platform": "Google Cloud Linux real original warm subprocess/IPC and synthetic graph; not Apple/native",
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "sentinelx",
+    "--",
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_retained_terminal_graph.RetainedTerminalTests.test_pre_run_foreign_terminal_launcher_is_retained_without_device_authority",
+    "test_retained_terminal_graph.RetainedTerminalTests.test_real_original_warm_protocol_preserves_null_metrics_and_complete_fresh_edges",
+    "test_retained_terminal_graph.RetainedTerminalTests.test_terminal_launcher_never_supplies_device_authority_or_argv"
+  ],
+  "returncode": 0,
+  "durationSeconds": 0.4900304460898042,
+  "newDistinctMethods": 2,
+  "rerunSpecificallyChangedLauncherMethod": 1,
+  "sourceSHA256": "c88eb2b8bb92074a894b20d3a64361f21f2ba74d8c3bf8f941fee0b214226eef",
+  "testSHA256": "adba52d6e674eff2578c3646c6d0f4ca4026e572187c654e4800ecb67c99af5d",
+  "logSHA256": "e84db166a869957a7f65c04c2fefcbb076645b82922e442938229bf8fa3e59eb",
+  "qualificationTotalIfPass": "15 distinct methods;16 invocations including one deliberate affected launcher rerun; no full13 repeat"
+}

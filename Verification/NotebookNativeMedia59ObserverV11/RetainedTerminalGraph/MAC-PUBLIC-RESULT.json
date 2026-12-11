@@ -1,0 +1,257 @@
+{
+  "actualOwnedTerminalGraphRefused": "retained terminal touches prospective owned authority or metrics",
+  "admission": {
+    "OSDiskGiB": 2,
+    "OSRAMGiB": 2.5,
+    "allowedHeavyRoots": [],
+    "at": "2026-12-11T14:31:58.387610+00:00",
+    "availableRAMBytes": 8074538516,
+    "freeBytes": 8723582976,
+    "joinedPeerProof": "Inspector original BFT91503 fully returned ec2f3b368d4bf1680836b5dbfa4678053e415be250257df5c34ee2cc790d5d99 at14:29:12, consumed read-only and freshly rechecked. Inspector/UI/root current zero heavy allocation; ordinary0.5 and OS2.5 retained. The scenario in02 never entered. No native04.",
+    "ordinaryNEWGiB": 0.5,
+    "ordinaryRAMGiB": 0.5,
+    "originalMetadataDiskFloorGiB": 6,
+    "ownNEWGiB": 0.0625,
+    "ownRAMGiB": 0.5,
+    "peerNEWGiB": 0,
+    "peerRAMGiB": 0,
+    "pressure": 1,
+    "requiredDiskBytes": 6442450944,
+    "requiredRAMBytes": 3758096384,
+    "unjoinedHeavy": []
+  },
+  "allKnownPopenReaped": true,
+  "completeTerminalProof": {
+    "classification": "controlled own child; standalone API proof, no foreign/owned-scope acceptance",
+    "row": {
+      "birthEpoch": 1796999518.388008,
+      "birthIdentity": "1796999518:388008",
+      "comm": "Python",
+      "pgid": 95583,
+      "pid": 95583,
+      "ppid": 95576,
+      "state": "Z",
+      "terminalEvidence": "public-KERN_PROC_PID-SZOMB-SHORTBSDINFO-arg1-and-TASKINFO-zero-ESRCH"
+    },
+    "seconds": 0.0009379999999999944
+  },
+  "consumedInspectorPhysicalReturn": {
+    "at": "2026-12-11T14:29:12.481618+00:00",
+    "freshKnownPIDsAndGroupsAbsent": true,
+    "sha256": "ec2f3b368d4bf1680836b5dbfa4678053e415be250257df5c34ee2cc790d5d99"
+  },
+  "controlledChildReadyAt": "2026-12-11T14:31:58.406233+00:00",
+  "controlledChildReaped": true,
+  "controllerGroupAuthorityClaim": false,
+  "controllerIdentity": {
+    "birthEpoch": 1796999518.104524,
+    "birthIdentity": "1796999518:104524",
+    "comm": "Python",
+    "pgid": 95576,
+    "pid": 95576,
+    "ppid": 28244
+  },
+  "controllerPGID": 95576,
+  "controllerPID": 95576,
+  "finishedAt": "2026-12-11T14:31:58.544172+00:00",
+  "liveRusage": {
+    "errno": 0,
+    "physicalFootprintBytes": 4915560,
+    "residentBytes": 8077312,
+    "resourceExitAbsoluteTime": 0,
+    "resourceStartAbsoluteTime": 35600072519387,
+    "returnCode": 0
+  },
+  "nativeCases": 0,
+  "observedChildrenMaxRSSBytes": 18219008,
+  "observedParentAndLiveChildPhysicalBytes": 26870528,
+  "observedSelfMaxRSSBytes": 27738112,
+  "originalWarmWorkerReaped": true,
+  "ownNEWGiB": 0.0625,
+  "ownOperationLockReleased": true,
+  "ownRAMGiB": 0.5,
+  "processes": [
+    {
+      "at": "2026-12-11T14:31:58.281072+00:00",
+      "command": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,comm="
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-11T14:31:58.363555+00:00",
+      "name": "admission-process-census",
+      "pgid": 95579,
+      "pid": 95579,
+      "privateGroup": true
+    },
+    {
+      "at": "2026-12-11T14:31:58.379078+00:00",
+      "command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-11T14:31:58.380873+00:00",
+      "name": "admission-memory",
+      "pgid": 95580,
+      "pid": 95580,
+      "privateGroup": true
+    },
+    {
+      "at": "2026-12-11T14:31:58.382668+00:00",
+      "command": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-11T14:31:58.383851+00:00",
+      "name": "admission-physical",
+      "pgid": 95581,
+      "pid": 95581,
+      "privateGroup": true
+    },
+    {
+      "at": "2026-12-11T14:31:58.385735+00:00",
+      "command": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-11T14:31:58.387146+00:00",
+      "name": "admission-pressure",
+      "pgid": 95582,
+      "pid": 95582,
+      "privateGroup": true
+    },
+    {
+      "at": "2026-12-11T14:31:58.390305+00:00",
+      "identity": {
+        "birthEpoch": 1796999518.388008,
+        "birthIdentity": "1796999518:388008",
+        "comm": "Python",
+        "pgid": 95583,
+        "pid": 95583,
+        "ppid": 95576
+      },
+      "name": "controlled-child",
+      "pgid": 95583,
+      "pid": 95583,
+      "privateGroup": true
+    },
+    {
+      "at": "2026-12-11T14:31:58.441277+00:00",
+      "identity": {
+        "birthEpoch": 1796999518.439255,
+        "birthIdentity": "1796999518:439255",
+        "comm": "Python",
+        "pgid": 95576,
+        "pid": 95585,
+        "ppid": 95576
+      },
+      "name": "original-warm-worker",
+      "pgid": 95576,
+      "pid": 95585,
+      "privateGroup": false
+    }
+  ],
+  "protectedRootRefused": true,
+  "realWarmSnapshot": {
+    "actualRetainedNodeCount": 1,
+    "detailedPIDs": [
+      95576,
+      95585
+    ],
+    "emptyCountWouldNotClaimNullMetricCoverage": true,
+    "globalProcessCount": 1955,
+    "nullMetricsPreserved": true,
+    "retainedTerminalCensusNodes": [
+      {
+        "birthEpoch": 1796998886.715144,
+        "birthIdentity": "1796998886:715144",
+        "comm": "sshd",
+        "pgid": 91198,
+        "pid": 91199,
+        "ppid": 91198,
+        "state": "Z",
+        "terminalEvidence": "public-KERN_PROC_PID-SZOMB-SHORTBSDINFO-arg1-and-TASKINFO-zero-ESRCH"
+      }
+    ],
+    "seconds": 0.095892584,
+    "separateRealLinuxProtocolProof": "e84db166a869957a7f65c04c2fefcbb076645b82922e442938229bf8fa3e59eb",
+    "snapshotTransport": {
+      "deadlineSeconds": 3,
+      "mode": "warm-serial",
+      "requestSeconds": 0.095665834,
+      "requestSequence": 1,
+      "reusedSnapshot": false,
+      "workerPID": 95585
+    }
+  },
+  "rusageLifetimeQualification": {
+    "positiveExit": true,
+    "reportedFootprintPreserved": 0,
+    "sameStart": true
+  },
+  "scope": "One public API/controlled-child qualifier only",
+  "sdk": {
+    "headers": {
+      "usr/include/libproc.h": {
+        "bytes": 7575,
+        "sha256": "246d87709fc6b9157ce5cf3c475656ac48e0e1ae8bbdc46cf45acd34294448cd"
+      },
+      "usr/include/sys/_types/_pid_t.h": {
+        "bytes": 1458,
+        "matchesOriginal8fefABI": true,
+        "sha256": "052a6dbbec8e30623c2d33dd373992f6c5d0c57c57ed4949d2b48c4ab0976487"
+      },
+      "usr/include/sys/_types/_timeval.h": {
+        "bytes": 1667,
+        "matchesOriginal8fefABI": true,
+        "sha256": "f723018fec267200e915777897515b5d7ed20901bcb294873f94b1d835f9ae45"
+      },
+      "usr/include/sys/proc.h": {
+        "bytes": 11852,
+        "matchesOriginal8fefABI": true,
+        "sha256": "593af71b2740ba6248995691280bcb15f8900d46b1d9868f7345084aa0692949"
+      },
+      "usr/include/sys/proc_info.h": {
+        "bytes": 31262,
+        "sha256": "e427fa96b348537b21552b9de71e01039410bcad2cedee5584c5e5fddafd70fc"
+      },
+      "usr/include/sys/resource.h": {
+        "bytes": 20410,
+        "sha256": "1067178025c5fd88c9a1b8206a07c2695ef94dd471fe2783f06c512995382961"
+      },
+      "usr/include/sys/sysctl.h": {
+        "bytes": 37975,
+        "matchesOriginal8fefABI": true,
+        "sha256": "d6d627d3353607f4078079051e09ea0e9a3b32a6771934be1ac5d89fbe93b1c7"
+      }
+    },
+    "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "priorActualKinfoABI": "8fef31e15f7598121037c0b2d51790cd6d8e85c1d7d2af61ce4334c283b993f0",
+    "shortABI": {
+      "bytes": 64,
+      "commBytes": 16,
+      "commOffset": 16
+    }
+  },
+  "seconds": 0.312910916,
+  "sourceSHA256": "c88eb2b8bb92074a894b20d3a64361f21f2ba74d8c3bf8f941fee0b214226eef",
+  "startedAt": "2026-12-11T14:31:58.231284+00:00",
+  "state": "PASS_PUBLIC_RETAINED_GRAPH_API_ONLY",
+  "terminalRusage": {
+    "errno": 0,
+    "physicalFootprintBytes": 0,
+    "residentBytes": 8077312,
+    "resourceExitAbsoluteTime": 35600072966067,
+    "resourceStartAbsoluteTime": 35600072519387,
+    "returnCode": 0
+  },
+  "warmSHA256": "b361454904717c771f95c80feb405b230e8cb062cd4436f6b84cabb3cf47c8a4",
+  "wholeLimitSeconds": 60,
+  "writtenBytesBeforeFinalReceipt": 575206
+}
