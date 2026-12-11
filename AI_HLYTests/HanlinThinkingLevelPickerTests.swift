@@ -79,6 +79,7 @@ struct HanlinThinkingLevelPickerTests {
             .environment(\.layoutDirection, language == .hebrew ? .rightToLeft : .leftToRight)
             .dynamicTypeSize(control.largeType ? .accessibility3 : .large)
             .chatMotionPreferences()
+            .environment(\.accessibilityEnabled, true)
         }
     }
 

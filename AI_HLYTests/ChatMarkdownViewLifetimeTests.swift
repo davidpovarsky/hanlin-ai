@@ -201,6 +201,7 @@ struct ChatMarkdownViewLifetimeTests {
             .environment(\.layoutDirection, language == "he" ? .rightToLeft : .leftToRight)
             .hanlinResponseMotion(.init(streaming: .wordReveal))
             .chatMotionPreferences()
+            .environment(\.accessibilityEnabled, true)
             // Test only: override the effective SwiftUI accessibility value.
             // The original preference mapping and renderer read this same value;
             // this does not change the device-wide UIAccessibility setting.
