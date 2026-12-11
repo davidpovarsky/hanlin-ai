@@ -33,7 +33,7 @@ struct CanonicalMiniAppIntegrationTests {
         let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
             Data("{\"const\":\(value)}".utf8), defaultDialect: .draft2020_12)
         let validateResponse = try #require(
-            HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))
+            try HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))
         try validateResponse(.integer(value))
         let adjacent = value == Int64.max ? value - 1 : value + 1
         #expect(throws: (any Error).self) {
@@ -48,7 +48,7 @@ struct CanonicalMiniAppIntegrationTests {
             Data(#"{"type":"object","properties":{"text":{"type":"string"}},"required":["text"],"additionalProperties":false}"#.utf8),
             defaultDialect: .draft2020_12)
         let validateResponse = try #require(
-            HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))
+            try HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))
         try validateResponse(.object(["text": .string("שלום🙂")]))
         #expect(throws: (any Error).self) {
             try validateResponse(.object(["text": .integer(1)]))
@@ -116,7 +116,7 @@ struct CanonicalMiniAppIntegrationTests {
             Data(#"{"type":"string"}"#.utf8), defaultDialect: .draft2020_12)
         let action = try directResponseAction(handler: nil, outputSchema: schema)
         let validateResponse = try #require(
-            HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
+            try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
                 actionName: "ReadValue", handler: "legacy.js", exportedSymbol: "ReadValue",
                 declaredActions: [action]))
         try validateResponse(.string("legacy result"))
@@ -139,7 +139,7 @@ struct CanonicalMiniAppIntegrationTests {
             Data(#"{"const":"exact action"}"#.utf8), defaultDialect: .draft2020_12)
         let action = try directResponseAction(outputSchema: schema)
         let exact = try #require(
-            HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
+            try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
                 actionName: "ReadValue", handler: "intent.js", exportedSymbol: "ReadValue",
                 declaredActions: [action]))
         try exact(.string("exact action"))
