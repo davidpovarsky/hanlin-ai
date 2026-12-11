@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "scope": "ORIGINAL_FULL_INVOCATION_QUEUE_ACCEPTANCE",
+  "sourceCommit": "eeeeca37407f4c5469f488cdd86dc5d5bb430c6f",
+  "productEquivalentParent": "821434c41257ed6b394d0e4319fb9e85c0826167",
+  "sourceEquivalence": "eeeeca differs from821 only by five CI02 evidence files; all product/test/lock/workflow files are identical.",
+  "workflowID": 360824688,
+  "workflowPath": ".github/workflows/validate-expo-runtime-spike.yml",
+  "workflowBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+  "runID": 48709577017,
+  "jobID": 149729192679,
+  "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48709577017",
+  "conclusion": "success",
+  "finishedBy": "2026-12-11T04:01:19Z",
+  "selectedFilter": "HanlinInvocationQueueTests",
+  "actualResults": {
+    "swiftMethods": 25,
+    "concreteInvocations": 29,
+    "nonParameterizedMethods": 22,
+    "parameterizedMethods": 3,
+    "parameterizedCases": 7,
+    "suiteSeconds": 1.151,
+    "buildSeconds": 147.87,
+    "nodeTests": 9,
+    "nodePassed": 9,
+    "nodeFailed": 0
+  },
+  "actualPassedLines": [
+    "2026-12-11T04:01:12.0008570Z ✔ Test interruptedNonIdempotentWorkIsDeferredWithoutReplay() passed after 0.113 seconds.",
+    "2026-12-11T04:01:12.0009530Z ✔ Test registeredIdempotentRecoveryFencesOutTheOriginalOwner() passed after 0.113 seconds.",
+    "2026-12-11T04:01:12.0010500Z ✔ Test malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore() passed after 0.113 seconds.",
+    "2026-12-11T04:01:12.0011450Z ✔ Test runningCancellationIsARequestUntilTheActualExecutorReturns() passed after 0.113 seconds.",
+    "2026-12-11T04:01:12.0012500Z ✔ Test unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases() passed after 0.114 seconds.",
+    "2026-12-11T04:01:12.0013500Z ✔ Test legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue() passed after 0.113 seconds.",
+    "2026-12-11T04:01:12.0014750Z ✔ Test cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) with 2 test cases passed after 0.114 seconds.",
+    "2026-12-11T04:01:12.0015780Z ✔ Test expiredQueuedAndCancelledQueuedCommandsNeverStart() passed after 0.114 seconds.",
+    "2026-12-11T04:01:12.0016890Z ✔ Test cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest() passed after 0.114 seconds.",
+    "2026-12-11T04:01:12.0017890Z ✔ Test lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart() passed after 0.114 seconds.",
+    "2026-12-11T04:01:12.0026720Z ✔ Test cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother() passed after 0.127 seconds.",
+    "2026-12-11T04:01:12.0029220Z ✔ Test cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) with 3 test cases passed after 0.127 seconds.",
+    "2026-12-11T04:01:12.0030230Z ✔ Test duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload() passed after 0.128 seconds.",
+    "2026-12-11T04:01:12.0031760Z ✔ Test cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask() passed after 0.133 seconds.",
+    "2026-12-11T04:01:12.0041660Z ✔ Test concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner() passed after 0.133 seconds.",
+    "2026-12-11T04:01:12.0043130Z ✔ Test damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes() passed after 0.170 seconds.",
+    "2026-12-11T04:01:12.0047620Z ✔ Test unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes() passed after 0.171 seconds.",
+    "2026-12-11T04:01:12.0048870Z ✔ Test preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) with 2 test cases passed after 0.175 seconds.",
+    "2026-12-11T04:01:12.0049830Z ✔ Test twoPackagesReceiveTheirOwnDurableResultsAndFailures() passed after 0.175 seconds.",
+    "2026-12-11T04:01:12.0050860Z ✔ Test ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry() passed after 0.178 seconds.",
+    "2026-12-11T04:01:12.0052360Z ✔ Test busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt() passed after 0.179 seconds.",
+    "2026-12-11T04:01:12.0053830Z ✔ Test ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable() passed after 0.181 seconds.",
+    "2026-12-11T04:01:12.0055690Z ✔ Test atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts() passed after 0.205 seconds.",
+    "2026-12-11T04:01:12.0056740Z ✔ Test actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt() passed after 1.150 seconds.",
+    "2026-12-11T04:01:12.0057900Z ✔ Test ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt() passed after 1.150 seconds."
+  ],
+  "actualCaseStartLines": [
+    "2026-12-11T04:01:11.9965030Z ◇ Test case passing 1 argument running → false to cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) started.",
+    "2026-12-11T04:01:11.9970580Z ◇ Test case passing 1 argument running → true to cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) started.",
+    "2026-12-11T04:01:11.9972620Z ◇ Test case passing 1 argument queued → false to preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) started.",
+    "2026-12-11T04:01:11.9973960Z ◇ Test case passing 1 argument queued → true to preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) started.",
+    "2026-12-11T04:01:11.9980150Z ◇ Test case passing 1 argument value → \"\" to cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) started.",
+    "2026-12-11T04:01:11.9992680Z ◇ Test case passing 1 argument value → \"latest\" to cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) started.",
+    "2026-12-11T04:01:12.0007200Z ◇ Test case passing 1 argument value → \"../ResumeQueue\" to cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) started."
+  ],
+  "priorIndependentChannelCoverage": {
+    "runID": 48707173843,
+    "sourceCommit": "821434c41257ed6b394d0e4319fb9e85c0826167",
+    "methods": 12,
+    "concreteInvocations": 12
+  },
+  "distinctCoverageAcrossBoth": {
+    "swiftMethods": 37,
+    "concreteInvocations": 41,
+    "nodeMethods": 9,
+    "qualification": "The two pre-cancel cases and original Node9 re-executed inCI03 are not counted twice."
+  },
+  "rawLog": {
+    "gitBlob": "afb7bbfac861fcf93d9e66af8a742f03e0c8772f",
+    "bytes": 86653,
+    "sha256": "80a9cb09ff0ab509000dbc921bc6e5c7b0f460a6f786bf0d7d732f87f653317c"
+  },
+  "artifactMetadata": [
+    {
+      "id": 16485675304,
+      "name": "widget-package-evidence-48709577017",
+      "size_in_bytes": 8246,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16485675304",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16485675304/zip",
+      "expired": false,
+      "created_at": "2026-12-11T04:01:13Z",
+      "expires_at": "2026-12-25T04:01:12Z",
+      "updated_at": "2026-12-11T04:01:13Z",
+      "digest": "sha256:3196e4f07c7173df9a7d88feaed14abccfba0c6f17ff38c08e9f7ed4342e0bd9",
+      "workflow_run": {
+        "id": 48709577017,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "fix/invocation-precancel-20261211-3be487f3",
+        "head_sha": "eeeeca37407f4c5469f488cdd86dc5d5bb430c6f"
+      }
+    }
+  ],
+  "limits": {
+    "directAdapterPR55": "NOT_RUN",
+    "nativeReloadPR56": "NOT_RUN",
+    "SDKNameMoney": "NOT_RUN",
+    "AppleShareSnippetUI": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "archiveSigningDistribution": "NOT_RUN",
+    "artifactDownloaded": false,
+    "compilerWarningsPreserved": true
+  }
+}
