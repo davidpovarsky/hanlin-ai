@@ -18,6 +18,33 @@ extension HanlinAppleCapabilityCatalog {
         ], required: ["kind", "recordName"])
         mutation["if"] = ["required": ["kind"], "properties": ["kind": ["const": "update"]]] as [String: Any]
         mutation["then"] = ["required": ["expectedChangeTag"], "properties": ["expectedChangeTag": ["minLength": 1]]] as [String: Any]
+        mutation["allOf"] = [
+            [
+                "if": ["required": ["kind"], "properties": ["kind": ["const": "create"]]] as [String: Any],
+                "then": [
+                    "not": ["required": ["expectedChangeTag"]],
+                    "properties": ["clearFields": ["maxItems": 0]]
+                ] as [String: Any]
+            ],
+            [
+                "if": ["required": ["kind"], "properties": ["kind": ["const": "delete"]]] as [String: Any],
+                "then": [
+                    "not": ["required": ["expectedChangeTag"]],
+                    "properties": [
+                        "fields": ["maxProperties": 0], "assets": ["maxProperties": 0],
+                        "clearFields": ["maxItems": 0]
+                    ]
+                ] as [String: Any]
+            ],
+            [
+                "if": ["required": ["kind"], "properties": ["kind": ["const": "update"]]] as [String: Any],
+                "then": ["anyOf": [
+                    ["required": ["fields"], "properties": ["fields": ["minProperties": 1]]] as [String: Any],
+                    ["required": ["assets"], "properties": ["assets": ["minProperties": 1]]] as [String: Any],
+                    ["required": ["clearFields"], "properties": ["clearFields": ["minItems": 1]]] as [String: Any]
+                ]]
+            ]
+        ] as [[String: Any]]
         return HanlinAppleCloudOperation.allCases.map { operation in
             var properties: [String: Any] = ["operation": ["type": "string", "const": operation.rawValue]]
             var required = ["operation"]
