@@ -1,0 +1,58 @@
+{
+  "kind": "ACTUAL_NESTED_PHYSICAL_CLOSURE_AND_READBACK",
+  "observerPID": 1390581,
+  "atUTC": "2026-12-11T18:24:12.093014+00:00",
+  "job": "job_dbbd2b483f79",
+  "observations": [
+    {
+      "atUTC": "2026-12-11T18:24:11.643399+00:00",
+      "pidAbsent": true,
+      "processGroupAbsent": true
+    },
+    {
+      "atUTC": "2026-12-11T18:24:12.043735+00:00",
+      "pidAbsent": true,
+      "processGroupAbsent": true
+    }
+  ],
+  "sourceAndNoChildDesign": "Exact61ca metadata-only script has no subprocess creation",
+  "resultGit": "fb17c630c3f3116b5ac3894164f87ff26a712fe0",
+  "objects": [
+    {
+      "file": "miniapp-sdk.json",
+      "bytes": 5291613,
+      "sha256": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3",
+      "exact": true
+    },
+    {
+      "file": "sdk-source-inputs.json",
+      "bytes": 78357,
+      "sha256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+      "exact": true
+    },
+    {
+      "file": "nested-archive-index.json",
+      "bytes": 8975700,
+      "sha256": "9ead7745c52a7db251cfe4289263c44ecea98bb8aac7567ac3a1500671f39cee",
+      "exact": true
+    },
+    {
+      "file": "prepared-documents.json",
+      "bytes": 1131939,
+      "sha256": "158915ea198fc1e0f2979e3ddc235a4468da6af366a214c8bc31921473737a5a",
+      "exact": true
+    }
+  ],
+  "allocatedBytes": 15527936,
+  "tmpfsFree": 2760757248,
+  "retainedCustodyNotFreed": true,
+  "scopeRAMReturned": true,
+  "newRootForecastReturnedExceptActualRetainedBytes": true,
+  "receiptGit": "fb17c630c3f3116b5ac3894164f87ff26a712fe0",
+  "executionSource": "61ca5cf240ddf620d45813822fbd0b14c8d7ab01",
+  "inputs": "cd501be9e2d719eba4762b918d1a95e627b21047",
+  "sourcePeer": "86a613925f636393edad7f2a8f61c35041b82e93",
+  "naturalExit": 0,
+  "jobStarted": "2026-12-11T18:21:26.130030+00:00",
+  "jobFinished": "2026-12-11T18:21:32.523760+00:00"
+}

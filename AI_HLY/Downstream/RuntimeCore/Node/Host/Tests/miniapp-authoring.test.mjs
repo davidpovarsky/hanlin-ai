@@ -1060,3 +1060,106 @@ test('NativeScript retains packages loaded through an alias of a genuine loader'
   assert.equal(loaded.answer, 42);
   assert.equal(loaded.localValue, 'ordinary-alias-data');
 });
+
+test('NativeScript retains packages resolved through a genuine runtime loader', async t => {
+  const {root, project, entry, run} = await fixture(t);
+  const packageName = 'fixture-loader-resolve';
+  const installed = path.join(project, 'node_modules', packageName);
+  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});
+  const runtimeSource = 'module.exports = {answer: 42};\n';
+  await fs.mkdir(installed, {recursive: true});
+  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);
+  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);
+  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));
+  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);
+  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);
+  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));
+  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));
+  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));
+  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({
+    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']
+  }));
+  await fs.rm(entry);
+  const source = [
+    "import {createRequire} from 'node:module';",
+    'const loadPackage = createRequire(import.meta.url);',
+    "export const resolved = loadPackage.resolve('fixture-loader-resolve');",
+    'export const answer = loadPackage(resolved).answer;',
+    'const localResolver = {resolve: value => value};',
+    "export const localValue = localResolver.resolve('ordinary-resolve-data');"
+  ].join('\n') + '\n';
+  await fs.writeFile(path.join(project, 'index.js'), source);
+  const inputs = new Map(await Promise.all([
+    'index.js', 'tsconfig.json', 'hanlin.authoring.json', 'package.json',
+    'node_modules/' + packageName + '/package.json', 'node_modules/' + packageName + '/index.cjs'
+  ].map(async name => [name, await fs.readFile(path.join(project, name), 'utf8')])));
+  // A sibling output cannot resolve the original project's node_modules by ancestry.
+  const output = path.join(root, 'prepared-loader-resolve');
+  const report = await run('build', {outputDirectory: output});
+  for (const [name, bytes] of inputs)
+    assert.equal(await fs.readFile(path.join(project, name), 'utf8'), bytes);
+  assert.equal(report.succeeded, true, JSON.stringify({report}));
+  assert.equal(report.preparedPackagePath, output);
+  const app = path.join(output, 'nativescript', 'app');
+  const copied = path.join(app, 'node_modules', packageName);
+  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  });
+  assert.equal(manifestExists, true, JSON.stringify({marker: 'RESOLVED_RUNTIME_PACKAGE_NOT_COPIED', report}));
+  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);
+  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);
+  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);
+  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);
+  assert.equal(loaded.answer, 42);
+  assert.equal(loaded.resolved, await fs.realpath(path.join(copied, 'index.cjs')));
+  assert.equal(loaded.localValue, 'ordinary-resolve-data');
+});
+
+test('NativeScript includes explicit SDK declaration roots for ESM and CommonJS types', async t => {
+  const f = await fixture(t);
+  const sdkConfigPath = path.join(f.sdk, 'original', 'tsconfig.sdk-roots.json');
+  const declarations = new Map([
+    ['sdk-legacy.d.ts', 'type SdkExplicitLegacyValue = 0;\n'],
+    ['sdk-esm.d.mts', 'export {};\ndeclare global { type SdkExplicitESMValue = 20; }\n'],
+    ['sdk-common.d.cts', 'export {};\ndeclare global { type SdkExplicitCommonJSValue = 22; }\n']
+  ]);
+  for (const [name, text] of declarations)
+    await fs.writeFile(path.join(f.sdk, 'original', name), text);
+  await fs.writeFile(sdkConfigPath, JSON.stringify({files: [...declarations.keys()]}));
+  const sdkManifestPath = path.join(f.sdk, 'miniapp-sdk.json');
+  const sdkManifest = JSON.parse(await fs.readFile(sdkManifestPath, 'utf8'));
+  sdkManifest.engines.nativescript.tsconfigPath = 'original/tsconfig.sdk-roots.json';
+  await fs.writeFile(sdkManifestPath, JSON.stringify(sdkManifest));
+  const source = [
+    'const esm: SdkExplicitESMValue = 20;',
+    'const common: SdkExplicitCommonJSValue = 22;',
+    'const legacy: SdkExplicitLegacyValue = 0;',
+    'export const answer = esm + common + legacy;'
+  ].join('\n') + '\n';
+  await fs.writeFile(f.entry, source);
+  const projectInputs = ['index.ts', 'tsconfig.json', 'package.json', 'hanlin.authoring.json'];
+  const sdkInputs = [sdkManifestPath, sdkConfigPath,
+    ...[...declarations.keys()].map(name => path.join(f.sdk, 'original', name))];
+  for (const filename of sdkInputs)
+    assert.equal(path.relative(f.project, filename).startsWith('..' + path.sep), true);
+  const snapshots = new Map(await Promise.all([
+    ...projectInputs.map(name => path.join(f.project, name)), ...sdkInputs
+  ].map(async filename => [filename, await fs.readFile(filename, 'utf8')])));
+  const validation = await f.run('validate');
+  for (const [filename, bytes] of snapshots)
+    assert.equal(await fs.readFile(filename, 'utf8'), bytes);
+  assert.equal(validation.succeeded, true, JSON.stringify({marker: 'SDK_DECLARATION_ROOTS_NOT_INCLUDED', validation}));
+  const output = path.join(f.root, 'sdk-explicit-declaration-roots');
+  const build = await f.run('build', {outputDirectory: output});
+  for (const [filename, bytes] of snapshots)
+    assert.equal(await fs.readFile(filename, 'utf8'), bytes);
+  if (!build.succeeded) await assert.rejects(fs.stat(output), {code: 'ENOENT'});
+  assert.equal(build.succeeded, true, JSON.stringify({validation, build}));
+  assert.equal(build.preparedPackagePath, output);
+  for (const name of projectInputs)
+    assert.equal(await fs.readFile(path.join(output, 'source', name), 'utf8'),
+      snapshots.get(path.join(f.project, name)));
+  const emitted = await import(pathToFileURL(path.join(output, 'nativescript/app/modules/index.mjs')).href);
+  assert.equal(emitted.answer, 42);
+});

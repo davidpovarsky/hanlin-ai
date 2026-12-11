@@ -302,7 +302,7 @@ async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, usePr
         : undefined;
     });
   const rootNames = [...new Set([...parsed.fileNames, input.entryFile, ...input.assistantTools.map(tool => tool.sourceFile),
-    ...(base.fileNames ?? []).filter(file => file.endsWith('.d.ts'))])];
+    ...(base.fileNames ?? []).filter(file => ts.isDeclarationFileName(file))])];
   const program = ts.createProgram({rootNames, options, host: compilerHost, projectReferences: parsed.projectReferences});
   const diagnostics = [...base.errors, ...(sourceConfig.error ? [sourceConfig.error] : []),
     ...parsed.errors, ...(collectDiagnostics ? ts.getPreEmitDiagnostics(program) : [])];
@@ -735,7 +735,9 @@ function runtimeImports(ts, emittedSources) {
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);
       if (ts.isCallExpression(node) &&
           (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression)
-            && isRuntimeRequire(node.expression))) add(node.arguments[0]);
+            && isRuntimeRequire(node.expression)
+            || ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'resolve'
+              && ts.isIdentifier(node.expression.expression) && isRuntimeRequire(node.expression.expression))) add(node.arguments[0]);
       ts.forEachChild(node, visit);
     };
     visit(ast);
@@ -845,7 +847,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
   host.resolveModuleNames = parsed.compilerHost.resolveModuleNames;
   host.resolveTypeReferenceDirectives = parsed.compilerHost.resolveTypeReferenceDirectives;
   const program = ts.createProgram({rootNames: [...sourceFiles.map(file => file.fileName),
-    ...parsed.program.getRootFileNames().filter(file => file.endsWith('.d.ts'))], options, host});
+    ...parsed.program.getRootFileNames().filter(file => parsed.program.getSourceFile(file)?.isDeclarationFile)], options, host});
   const diagnostics = ts.getPreEmitDiagnostics(program);
   if (diagnostics.some(item => item.category === ts.DiagnosticCategory.Error))
     return diagnostics.map(item => normalizedDiagnostic(ts, item, input.sourceRoot));
