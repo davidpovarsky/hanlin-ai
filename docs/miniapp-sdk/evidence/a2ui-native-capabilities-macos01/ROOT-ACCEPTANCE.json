@@ -1,0 +1,55 @@
+{
+  "status": "ACCEPT_ACTUAL_MACOS_PACKAGE_SUITE_ONLY",
+  "reviewer": "/root",
+  "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceCommit": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+  "sourceTree": "4b4ae515608e869b75fd38ca87bf3cde797c0821",
+  "actualEvidenceProducer": "agent-37fcf1f778224bb9bbf309e1dcb4ddca",
+  "recovery": "Read-only exact owner-supplied Mac1 path; no test rerun or cache mutation",
+  "actualSuite": {
+    "name": "Original A2UI TaskWorkspace adapter",
+    "methods": 15,
+    "concreteInvocations": 28,
+    "failures": 0,
+    "exitCode": 0,
+    "seconds": 0.39,
+    "recordedStartUTC": "2026-12-11T02:12:20Z",
+    "recordedEndUTC": "2026-12-11T02:15:30Z"
+  },
+  "inputs": {
+    "privateLockSHA256": "37aba09b6003cfd10a7ea867b01ddba3ee9abcdfad2842791deb4c0645a2d8bc",
+    "generatedPackageSHA256": "75646721b40ae3cc2449ff77393570fe3c53851287cf4a1a28d1d4c5af8647c4",
+    "resolvedSHA256": "4705688e15d3a4f5e1ca1762139e2fec569b2a02b7f48d8b71daad7187379626",
+    "taskVisualizationKit": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "resolvedPins": 16,
+    "recordedSourceFiles": 550,
+    "recordedSourceBytes": 27960861
+  },
+  "independentPeer": "65a4b8faabff00b7442afd5f1cf050a20560c299",
+  "accepted": [
+    "The actual private macOS profile built the selected original source and executed all 15 current TaskWorkspace test methods, including PR50 capability regression.",
+    "Byte-identical original before/after proofs and install/check receipts join generated package and all16 pins.",
+    "No product or canonical manifest change accompanies this evidence-only update."
+  ],
+  "notEstablished": [
+    "Failing PR50 baseline",
+    "iOS build or preservation",
+    "App-hosted capability test",
+    "Mounted UI rendering or real persistence",
+    "Snippet/Share/Shortcuts execution",
+    "Exact native launch argv or retrospective known-PID closure"
+  ],
+  "currentPathObservation": {
+    "utc": "2026-12-11T03:13:00.123726+00:00",
+    "matches": 0,
+    "limitation": "No command line under original SQC path at that instant; not retrospective known-PID closure."
+  },
+  "warnings": [
+    "Original NativeOpenUINode weak-capture warning retained.",
+    "Original resolver --skip-update deprecation retained."
+  ],
+  "sourceMutation": false,
+  "nativeRerun": false,
+  "releaseAcceptance": false
+}
