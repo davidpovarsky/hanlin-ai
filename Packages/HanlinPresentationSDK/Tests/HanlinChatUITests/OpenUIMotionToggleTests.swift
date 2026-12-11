@@ -7,20 +7,14 @@ import WebKit
 import HanlinPresentationKit
 @testable import HanlinRichUI
 
-/// Uses the real bundled evaluator and public native actions, returning nil
-/// from the observer so LiquidToggleStyle remains the rendered implementation.
-/// These cases prove native binding and resource admission. A physical tap,
-/// RTL geometry, VoiceOver and Reduce Motion still require native UI evidence.
+/// Uses the real bundled evaluator and the original LiquidSwitch accessibility
+/// action with actual shared-state readback. No Motion custom observer is used.
+/// Physical taps, RTL geometry, spoken VoiceOver and Reduce Motion still require
+/// native UI evidence; original English On/Off values are qualified explicitly.
 @Suite(.serialized)
 @MainActor
 struct OpenUIMotionToggleTests {
-    private struct Entry {
-        let element: OpenUINativeElement
-        let actions: OpenUINativeActions
-    }
-
     @MainActor private final class Recorder {
-        var native: [String: Entry] = [:]
         var production: [PresentationAction] = []
     }
 
@@ -50,54 +44,65 @@ struct OpenUIMotionToggleTests {
 
     @Test(arguments: ["Show vowels", "הצגת ניקוד"])
     func publicNativeBooleanEditsResetAndRestoreUseTheOriginalOwner(_ label: String) async throws {
+        let locale = label == "הצגת ניקוד" ? "he" : "en"
         let fixture = try makeFixture(label: label)
         let recorder = Recorder()
         var saved: [String: PresentationValue] = [:]
-        try await withHost(block(fixture, recorder: recorder)) { _ in
-            try await eventually {
-                entry("MotionToggle", recorder)?.element.isEnabled == true
-                    && entry("MotionToggle", recorder)?.element.properties["currentValue"] == .bool(false)
-            }
-            let toggle = try #require(entry("MotionToggle", recorder))
-            #expect(toggle.element.properties["label"] == .string(label))
-            #expect(toggle.element.properties["defaultValue"] == .bool(true))
-            // The public facade writes the original synchronous pending owner.
-            // No private state, forged acknowledgement or JavaScript setter is used.
-            toggle.actions.setValue(.bool(true))
-            #expect(toggle.actions.value(fallback: .bool(false)) == .bool(true))
-            toggle.actions.setValue(.bool(false))
-            #expect(toggle.actions.value(fallback: .bool(true)) == .bool(false))
-            toggle.actions.setValue(.bool(true))
-            try await eventually {
-                fixture.state.values["$enabled"] == .bool(true)
-                    && entry("MotionCheck", recorder)?.element.properties["checked"] == .bool(true)
-                    && entry("MotionToggle", recorder)?.element.properties["currentValue"] == .bool(true)
-            }
-            saved = fixture.state.values
-            let reset = try #require(entry("Button", recorder))
-            reset.actions.performAction()
+        let content = block(fixture, recorder: recorder)
+            .environment(\.locale, Locale(identifier: locale))
+            .environment(\.layoutDirection, locale == "he" ? .rightToLeft : .leftToRight)
+        try await withHost(content) { host in
             try await eventually {
                 fixture.state.values["$enabled"] == .bool(false)
-                    && entry("MotionCheck", recorder)?.element.properties["checked"] == .bool(false)
-                    && entry("MotionToggle", recorder)?.element.properties["currentValue"] == .bool(false)
+                    && toggle(in: host.view, value: "Off") != nil
+                    && accessibilityObjects(in: host.view).contains { $0.accessibilityLabel == label }
+                    && button(in: host.view, label: "Reset") != nil
+            }
+            let toggleOff = try #require(toggle(in: host.view, value: "Off"))
+            #expect(!toggleOff.accessibilityTraits.contains(.notEnabled))
+            #expect(toggleOff.accessibilityFrame.width > 0 && toggleOff.accessibilityFrame.height > 0)
+            // LiquidSwitch itself exposes these literal English values. This
+            // verifies the existing control, not Hebrew On/Off localization.
+            try #require(toggleOff.accessibilityActivate(), "The original LiquidSwitch button must activate.")
+            try await eventually {
+                fixture.state.values["$enabled"] == .bool(true)
+                    && toggle(in: host.view, value: "On") != nil
+            }
+            let toggleOn = try #require(toggle(in: host.view, value: "On"))
+            try #require(toggleOn.accessibilityActivate())
+            try await eventually {
+                fixture.state.values["$enabled"] == .bool(false)
+                    && toggle(in: host.view, value: "Off") != nil
+            }
+            let currentOff = try #require(toggle(in: host.view, value: "Off"))
+            try #require(currentOff.accessibilityActivate())
+            try await eventually {
+                fixture.state.values["$enabled"] == .bool(true)
+                    && toggle(in: host.view, value: "On") != nil
+            }
+            saved = fixture.state.values
+            let reset = try #require(button(in: host.view, label: "Reset"))
+            try #require(reset.accessibilityActivate(), "The original external Reset button must activate.")
+            try await eventually {
+                fixture.state.values["$enabled"] == .bool(false)
+                    && toggle(in: host.view, value: "Off") != nil
             }
             #expect(recorder.production.isEmpty)
         }
         #expect(saved["$enabled"] == .bool(true))
         let restored = try makeFixture(label: label, initial: saved)
         let restoredRecorder = Recorder()
-        try await withHost(block(restored, recorder: restoredRecorder)) { _ in
+        let restoredContent = block(restored, recorder: restoredRecorder)
+            .environment(\.locale, Locale(identifier: locale))
+            .environment(\.layoutDirection, locale == "he" ? .rightToLeft : .leftToRight)
+        try await withHost(restoredContent) { host in
             try await eventually {
-                entry("MotionToggle", restoredRecorder)?.element.properties["currentValue"] == .bool(true)
+                restored.state.values["$enabled"] == .bool(true)
+                    && toggle(in: host.view, value: "On") != nil
+                    && accessibilityObjects(in: host.view).contains { $0.accessibilityLabel == label }
             }
-            #expect(restored.state.values["$enabled"] == .bool(true))
-            #expect(entry("MotionToggle", restoredRecorder)?.element.properties["label"] == .string(label))
             #expect(restoredRecorder.production.isEmpty)
         }
-    }
-
-    private func entry(_ type: String, _ recorder: Recorder) -> Entry? {
-        recorder.native.values.first { $0.element.typeName == type }
     }
 
     private func makeFixture(label: String, initial: [String: PresentationValue] = [:]) throws -> Fixture {
@@ -122,14 +127,52 @@ struct OpenUIMotionToggleTests {
     }
 
     private func block(_ fixture: Fixture, recorder: Recorder) -> OpenUIBlock {
-        let observing = OpenUIRendererConfiguration(nativeComponent: { element, actions in
-            recorder.native[element.id] = Entry(element: element, actions: actions)
-            return nil
-        })
-        return OpenUIBlock(part: fixture.part, state: fixture.state, configuration: observing) {
+        OpenUIBlock(part: fixture.part, state: fixture.state) {
             recorder.production.append($0)
             return .null
         }
+    }
+
+    // The original app-hosted Thinking tests use these public UIKit container
+    // APIs. A missing or ambiguous real control fails; there is no state-writer
+    // fallback, private selector, synthetic element or renderer replacement.
+    private func accessibilityObjects(in view: UIView) -> [NSObject] {
+        var visited: Set<ObjectIdentifier> = []
+        var objects: [NSObject] = []
+        func visit(_ object: NSObject) {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return }
+            objects.append(object)
+            if let view = object as? UIView {
+                for child in view.subviews { visit(child) }
+            }
+            for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = child as? NSObject { visit(child) }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject { visit(child) }
+                }
+            }
+        }
+        visit(view)
+        return objects
+    }
+
+    private func button(in view: UIView, label: String) -> NSObject? {
+        let matches = accessibilityObjects(in: view).filter {
+            $0.accessibilityLabel == label && $0.accessibilityTraits.contains(.button)
+        }
+        return matches.count == 1 ? matches[0] : nil
+    }
+
+    private func toggle(in view: UIView, value: String) -> NSObject? {
+        let matches = accessibilityObjects(in: view).filter {
+            $0.accessibilityTraits.contains(.button) && $0.accessibilityValue == value
+        }
+        // The fixture has one original LiquidSwitch. An ambiguous public tree
+        // is an unsupported observation, not permission to call a private writer.
+        return matches.count == 1 ? matches[0] : nil
     }
 
     private func eventually(_ condition: @MainActor () -> Bool) async throws {
@@ -140,21 +183,26 @@ struct OpenUIMotionToggleTests {
 
     private func withHost<Content: View>(_ content: Content,
         operation: @MainActor (UIHostingController<Content>) async throws -> Void) async throws {
-        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-        let scene = try #require(scenes.first, "An actual original test-host scene is required.")
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive },
+            "An actual foreground original test-host scene is required.")
         let previous = scene.windows.first { $0.isKeyWindow }
         let window = UIWindow(windowScene: scene), host = UIHostingController(rootView: content)
+        window.frame = scene.coordinateSpace.bounds
         window.rootViewController = host
-        window.makeKeyAndVisible()
         host.loadViewIfNeeded()
+        window.makeKeyAndVisible()
+        window.layoutIfNeeded()
         host.view.layoutIfNeeded()
         defer {
-            host.view.endEditing(true)
+            window.endEditing(true)
             window.isHidden = true
             window.rootViewController = nil
             previous?.makeKey()
         }
+        try #require(window.isKeyWindow && !window.isHidden && host.view.window === window)
         try await operation(host)
     }
+
 }
 #endif
