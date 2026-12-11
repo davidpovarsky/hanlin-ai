@@ -48,3 +48,46 @@ required. Nothing was run or passed against the incomplete preparation.
 The raw51e snapshot and its original PORT-REVIEW receipt remain in history.
 NATIVE-FIXTURE-REVIEW.json records this correction separately. The sole remaining
 test-file delta against4c is the documented absent legacy callback API.
+
+
+## Additional exact58a / Notebook union10 fixture
+
+The optional selected-profile mode creates a new fixture directory from this
+same original graph. It preserves this historical INPUTS.json, project and
+scheme. Provide all three arguments together:
+
+    python3 prepare.py --sdk-root <installed Vendor/HanlinSDK> \
+        --sdk-lock <original consumer HanlinSDK.lock.json> \
+        --output-dir <fresh additional fixture directory>
+
+The selected source is exactly58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa.
+Its production contributione3e59a47 binds React ResizeObserver replies to the
+current channel/generation; the separate58a test-fixture change restores the
+original bounded HTTP listener cleanup. The approved26c legacy-resolver removal
+is retained. Neither change alters the36 test declarations/59 argument cases,
+the real foreground/media/network assertions, the original app host, TEST_HOST,
+BUNDLE_LOADER, automatic simulator signing or LLDB TestAction.
+
+The SDK must already have been installed and checked by the original installer.
+Preparation validates the exact selected revision, original ten-product lock,
+zero binary targets, fifteen unique original target owners, generated manifest
+and graph metadata, and unchanged selected source/resource paths. The Xcode
+fixture links its original three products through one installed HanlinSDK package
+reference. No separate runtime, additional source implementation, copied product
+binary or replacement package graph is introduced.
+
+The new INPUTS.json records the actual installer receipt, lock, manifest,
+source-file and generated graph hashes. Native-source staging may be an original
+Git-free archive: all six source files must match their selected58a hashes.
+SDK source remains the original installed Git checkout and is verified against
+that commit. An existing output directory is refused; historical hashes are not
+rewritten to make the new source pass its predecessor's checks.
+
+Resolve and inspect this real graph before compiler admission. Do not copy the
+frozen6b resolver lock or claim its runtime results for58a. Compare any resolved
+common dependencies against the exact final Notebook app lock and retain all
+actual graph differences. One original build-for-testing must qualify the real
+app/test signatures, resources, arm64 product and generated descriptor before
+running the five entire original suites once. Reconcile all59 actual arguments,
+failures and skips. This mode itself runs no Xcode, simulator, app or test, and
+its generated test_status remains NOT_RUN.
