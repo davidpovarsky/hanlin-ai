@@ -1,0 +1,39 @@
+{
+  "state": "PREPARED_NOT_DISPATCHED",
+  "sourceCommit": "bfcfa4911d6315ded7fab20b81c35c757062f8dd",
+  "originalRunner": "94dfa6a7f27cfdc6217306d5d69f83f192ca58ca65d2dc7177a0cbf4f57735f7",
+  "onlyChanges": [
+    "07to08 isolated evidence/simulator identity",
+    "publicterminalhelper095047 hash binding"
+  ],
+  "records": [
+    {
+      "name": "RUN08-DELTA.diff",
+      "bytes": 3245,
+      "sha256": "856513c09702019de65f3e6f7a1d1b72841a69c2f8d5f339e98aee5703500ad4"
+    },
+    {
+      "name": "owned_rss_observer.py",
+      "bytes": 64531,
+      "sha256": "095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6"
+    },
+    {
+      "name": "runner.py",
+      "bytes": 28793,
+      "sha256": "d1abf6a9ae7fda444e5a38ddbdb688cbcd10e4da7b77bc495017b22cb1f85640"
+    },
+    {
+      "name": "submit_gui_job.py",
+      "bytes": 520,
+      "sha256": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca"
+    },
+    {
+      "name": "warm_snapshot_worker.py",
+      "bytes": 11554,
+      "sha256": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833"
+    }
+  ],
+  "nativeCases": 0,
+  "resourceAllocation": 0,
+  "beforeDispatch": "Physical close/release of PRO02 focused callbacks and fresh producer/resource/GUI check; original3.5physical/3NEW bound unchanged"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "utc": "2026-12-11T08:06:00.495204+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "status": "ACCEPTED_OPERATIONAL_SOURCE_CONDITIONAL_ORIGINAL_NATIVE_EXECUTION",
+  "inputDirectory": "/mnt/development/projects/evidence/notebook-native59-recovery-5d1c1ec6/mac1-recovery08-staging",
+  "sha256": {
+    "runner.py": "d1abf6a9ae7fda444e5a38ddbdb688cbcd10e4da7b77bc495017b22cb1f85640",
+    "owned_rss_observer.py": "095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6",
+    "warm_snapshot_worker.py": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833",
+    "submit_gui_job.py": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca",
+    "RUN08-DELTA.diff": "856513c09702019de65f3e6f7a1d1b72841a69c2f8d5f339e98aee5703500ad4"
+  },
+  "previousRunnerSHA256": "94dfa6a7f27cfdc6217306d5d69f83f192ca58ca65d2dc7177a0cbf4f57735f7",
+  "reverseByteIdentical": true,
+  "onlyChanges": [
+    "separate run08 evidence and owned simulator name",
+    "exact independently reviewed public sysctl terminal helper095047 pin"
+  ],
+  "invariants": "Warm worker, GUI helper, original36 declarations/59 arguments, source/BFT/product hashes, native commands and timing, 3s snapshot/8s freshness, original ownership/cleanup and same3.5GiB owned physical/3GiB NEW resource contract remain byte-identical.",
+  "qualificationReference": "NATIVE59-PUBLIC-KINFO-FINAL-REVIEW.json SHA854b8858d10cc7047910e64a8d90f8d022b2618d64f2654be0c8b1d287e60ac1; actual metadata5505220e, not native acceptance",
+  "reviewerTestsRun": 0,
+  "reviewerMacActions": 0,
+  "entryConditions": "Parent must consume actual physical closure86b94e and current PRO02 focused2 handback, then fresh source/owner/lock/resource/foreground admission. No resource hold granted by this source receipt."
+}

@@ -1,0 +1,29 @@
+--- native07/runner.py
++++ native08/runner.py
+@@ -1,7 +1,7 @@
+ import pathlib,subprocess,json,hashlib,os,datetime,time,shutil,signal,traceback,sys,plistlib,stat,re
+ ROOT=pathlib.Path('/Users/m1/builds/notebook-media-010da439')
+ EV=pathlib.Path(__file__).parent
+-assert EV.name=='evidence-test-b59-mac1-recovery-07','Use the new isolated Mac1 recovery-07 evidence directory'
++assert EV.name=='evidence-test-b59-mac1-recovery-08','Use the new isolated Mac1 recovery-08 evidence directory'
+ SRC=ROOT/'source'
+ assert len(sys.argv)==2
+ BUILD=ROOT/sys.argv[1]
+@@ -23,7 +23,7 @@
+ # iOS boot used 2.362 GiB. This is an explicit larger capacity reservation,
+ # not a product assertion, historical native59 peak, unique host RAM or quota.
+ # All original native cases, timeouts, ownership and cleanup gates remain.
+-RESOURCE_HELPER_SHA='03f8c44cc2896f62b54cc433474c0077a737f4a20ff3f73a9de9dfe6b30e0acd'
++RESOURCE_HELPER_SHA='095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6'
+ RESOURCE_WARM_WORKER_SHA='b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833'
+ resource_observer=None
+ resource_log=None
+@@ -224,7 +224,7 @@
+     assert len(runtime_rows)==1 and runtime_rows[0]['buildversion']=='24A434' and runtime_rows[0]['isAvailable'],runtime_rows
+     device_types=[x for x in current['devicetypes'] if x['name']=='iPhone 18 Pro']
+     assert len(device_types)==1,device_types
+-    name='Notebook-Hanlin-Media59-6b32-5d1c1ec6-Mac1-07'
++    name='Notebook-Hanlin-Media59-6b32-5d1c1ec6-Mac1-08'
+     assert not [x for group in current['devices'].values() for x in group if x['name']==name],'Owned simulator name already exists; reconcile custody before retry'
+     write('PREFLIGHT.json',{'utc':utc(),'uid':os.getuid(),'manager':manager,'manageruid':manageruid,'freeBytes':free,'incrementalBudgetBytes':3*1024**3,'peerRemainingBudgetBytes':int(0.125*1024**3),'osMarginBytes':2*1024**3,'memoryAvailableEstimateBytes':available_memory,'memoryPressureLevel':pressure,'ownRAMForecastBytes':int(3.5*1024**3),'ownRAMControl':'NEW sampled3.5GiB sum of owned process physical-footprint counters; expanded reservation replaces unqualified2GiB operational trial, not a product assertion, unique host RAM, measured native59 peak or OS quota','resourceContract':'NEW_OWNED_PHYSICAL_FOOTPRINT_3POINT5_GIB_V2','rawRSSRetainedAsSeparateCounter':True,'peerRAMForecastStatus':'Mac1 finite native59 after Sidebar/Apple GUI and BFT physical return; ordinary metadata0.5GiB RAM/0.125GiB NEW fully joined; root must verify current owner receipts and refuse any unjoined workload before dispatch','resourceHelperSHA256':RESOURCE_HELPER_SHA,'warmWorkerSHA256':RESOURCE_WARM_WORKER_SHA,'snapshotTransport':'warm-serial','peerRAMForecastBytes':int(0.5*1024**3),'sourceFiles':len(manifest['files']),'sourceUnchanged':True,'copiedOriginalAppRecordsVerified':270,'buildReceiptSHA256':sha(BUILD/'RESULT-BUILD.json'),'originalDescriptorSHA256':sha(original_descriptor),'executionDescriptorSHA256':sha(descriptor),'runtime':runtime_rows[0],'developerStatus':developer,'environment':{k:ENV[k] for k in ['DEVELOPER_DIR','SWIFTPM_MIRROR_CONFIG']}})
+     phase('create-simulator',['/usr/bin/xcrun','simctl','create',name,device_types[0]['identifier'],runtime],60)
