@@ -1,0 +1,110 @@
+{
+  "productCommit": "7e9605655f7ecbf7aaa63c6a91e96c030e734302",
+  "sourceBase": "a8248fa73d38faabc5b5d02cd4ba569c20823a2d",
+  "sdkCommit": "580beb56669020ad9771ee669d3dd78df8c791a9",
+  "review": [
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "onlyRevisionChanged": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+      "oldGit": "0aab921aae17a1114c1ce0580afc24cfa9da4dea",
+      "newGit": "1b3c5eca205824b52f02c450ff603a97637eaad5",
+      "contextBefore": [
+        "    init() {}",
+        "",
+        "    func perform() async throws -> some IntentResult & ReturnsValue<[ConnectedDeviceEntity]> {"
+      ],
+      "removed": [
+        "        let records = await ConnectedDeviceCollector.collect()"
+      ],
+      "added": [
+        "        try Task.checkCancellation()",
+        "        let records = await ConnectedDeviceCollector.collect()",
+        "        try Task.checkCancellation()"
+      ],
+      "contextAfter": [
+        "        let session = UUID().uuidString",
+        "        _ = try ActionSessions.save(records,feature:\"device-snapshots\",id:UUID(uuidString:session)!)",
+        "        try? ActionDiagnostics.record(component:\"devices\",code:\"snapshot-created\",count:records.count)"
+      ]
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+      "oldGit": "392e008bef59b2b0916a7bac276724ea278c63dc",
+      "newGit": "a6fd096d7c9ef132394c3c496ac69518cd7e0e39",
+      "contextBefore": [
+        "    static let typeDisplayRepresentation:TypeDisplayRepresentation = \"iTorah Menu Entry\"",
+        "    static let caseDisplayRepresentations:[Cases:DisplayRepresentation] = [.rich:\"Rich Menu Item\",.vcard:\"vCard File\"]",
+        "}"
+      ],
+      "removed": [
+        "private enum iTorahPickerBindings {",
+        "    static func unified(_ json:String) async throws -> (UUID,[NativePickerRecord],[iTorahUnifiedPickerValue]) {",
+        "        let records = try await PickerEngine.unified(json)",
+        "        let session = try PickerEngine.save(records)",
+        "        let items:[iTorahUnifiedPickerValue] = records.enumerated().map{ index,record in",
+        "            let id = \"\\(session.uuidString):\\(index)\"",
+        "            switch record.kind {",
+        "            case .richObject:return .rich(iTorahRichItem(id:id,record:record))",
+        "            case .contact:return .contact(PickerEngine.person(record,id:id))",
+        "            case .menu,.vcard:return .menu(iTorahMenuItem(id:id,record:record))",
+        "            }",
+        "        }",
+        "        return (session,records,items)",
+        "    }",
+        "    static func matches(_ value:iTorahUnifiedPickerValue,session:UUID,records:[NativePickerRecord]) -> Bool {",
+        "        let id:String;let kind:NativePickerRecord.Kind",
+        "        switch value {",
+        "        case let .rich(e):id=e.id;kind = .richObject",
+        "        case let .menu(e):id=e.id;kind = .menu",
+        "        case let .contact(p):",
+        "            guard case let .applicationDefined(value)=p.identifier else{return false}",
+        "            id=value;kind = .contact",
+        "        }",
+        "        let parts=id.split(separator:\":\",omittingEmptySubsequences:false)",
+        "        guard parts.count==2,UUID(uuidString:String(parts[0]))==session,",
+        "              let i=Int(parts[1]),records.indices.contains(i) else{return false}"
+      ],
+      "added": [
+        "enum iTorahPickerBindings {",
+        "    static func unified(_ json:String) async throws -> (UUID,[NativePickerRecord],[iTorahUnifiedPickerValue]) {",
+        "        let records = try await PickerEngine.unified(json)",
+        "        let session = try PickerEngine.save(records)",
+        "        let items:[iTorahUnifiedPickerValue] = records.enumerated().map{ index,record in",
+        "            let id = \"\\(session.uuidString):\\(index)\"",
+        "            switch record.kind {",
+        "            case .richObject:return .rich(iTorahRichItem(id:id,record:record))",
+        "            case .contact:return .contact(PickerEngine.person(record,id:id))",
+        "            case .menu,.vcard:return .menu(iTorahMenuItem(id:id,record:record))",
+        "            }",
+        "        }",
+        "        return (session,records,items)",
+        "    }",
+        "    static func matches(_ value:iTorahUnifiedPickerValue,session:UUID,records:[NativePickerRecord]) -> Bool {",
+        "        let id:String;let kind:NativePickerRecord.Kind",
+        "        switch value {",
+        "        case let .rich(e):id=e.id;kind = .richObject",
+        "        case let .menu(e):id=e.id;kind = .menu",
+        "        case let .contact(p):",
+        "            guard case let .applicationDefined(value)=p.identifier else{return false}",
+        "            id=value;kind = .contact",
+        "        }",
+        "        let parts=id.split(separator:\":\",omittingEmptySubsequences:false)",
+        "        guard parts.count==2,UUID(uuidString:String(parts[0]))==session,",
+        "              let i=Int(parts[1]),id==\"\\(session.uuidString):\\(i)\",records.indices.contains(i) else{return false}"
+      ],
+      "contextAfter": [
+        "        return records[i].kind==kind",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "onlyRevisionChanged": true
+    }
+  ],
+  "nativeAcceptance": "NOT_RUN"
+}

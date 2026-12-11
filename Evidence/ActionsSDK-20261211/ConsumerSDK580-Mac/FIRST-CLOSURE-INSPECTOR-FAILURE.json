@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_8265e7bb4e6747bf9748a3c4260c0616/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_8265e7bb4e6747bf9748a3c4260c0616/script.py\", line 18, in <module>\n    p=r/x['group']/x['path'];b=p.read_bytes();st=p.stat()\nTypeError: string indices must be integers",
+  "duration": 5.61,
+  "returncode": 1,
+  "hub_request_id": "hreq_1fadfeb1cf3d489a"
+}

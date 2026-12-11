@@ -1,0 +1,57 @@
+{
+  "schema": "HANLIN_ORIGINAL_SHORTCUTS_PIN_GENERATION01",
+  "status": "PASS",
+  "utc": "2026-12-11T02:28:07.780990+00:00",
+  "originalGenerator": "Scripts/SDK/update_project.py:wire_miniapps_shortcuts",
+  "generatorSHA256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+  "generatorInvocationsWithRealOutput": 1,
+  "changedGraphObjects": [
+    "AC1E55973218BB779E3F09F3"
+  ],
+  "originalObject": {
+    "isa": "XCRemoteSwiftPackageReference",
+    "repositoryURL": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+    "requirement": {
+      "kind": "revision",
+      "revision": "b4c9891f9f941096a31b653615ef2a66c69a4a8d"
+    }
+  },
+  "currentObject": {
+    "isa": "XCRemoteSwiftPackageReference",
+    "repositoryURL": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+    "requirement": {
+      "kind": "revision",
+      "revision": "580beb56669020ad9771ee669d3dd78df8c791a9"
+    }
+  },
+  "allOtherGraphObjectsExact": true,
+  "fullPBXSingleRevisionReverseExact": true,
+  "manifestChangedFields": [
+    "revision"
+  ],
+  "sameSixModuleSelection": true,
+  "files": [
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "beforeSHA256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "afterSHA256": "e267e26a25b99b4b28e01de9bbd5c4841743bea81c7a7dea85cea5c6fc9343e9",
+      "bytes": 447
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "beforeSHA256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "afterSHA256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2",
+      "bytes": 341932
+    }
+  ],
+  "other23MaterializedInputsExact": true,
+  "sixBindingsExact": true,
+  "allTenMaterializedLocksExact": true,
+  "sourceChmod": false,
+  "compiler": false,
+  "resolver": false,
+  "testInvocation": false,
+  "A2UIorS3FilesWritten": false,
+  "nativeAcceptance": "NOT_RUN",
+  "executionRoute": "MAC_DIRECT_ORIGINAL_COMMANDS"
+}
