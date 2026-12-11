@@ -1,0 +1,353 @@
+diff --git a/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift b/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift
+index 75ff463c9a3fbdc6f2b1d3bf5428f8d358ef60ef..2672f104892791f93c314ce4ddafecc8e123a967 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift
+@@ -233,6 +233,9 @@
+     case toolApprovalResolved(HanlinAISDKToolApprovalRequest, allowed: Bool)
+     case toolOutputDenied(toolCallID: String, toolName: String)
+     case stepFinished(index: Int, finishReason: String, usage: HanlinChatTokenUsage, meaningfulEventCount: Int)
++    /// The original provider classified this final response as filtered.
++    /// The following finished event retains its raw reason; this is not a retry grant.
++    case responseFiltered
+     case finished(reason: String, usage: HanlinChatTokenUsage)
+     case cancelled
+ }
+diff --git a/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift b/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift
+index dca1b1191ea7fc1b8055e9359c11a6c07496638e..7223f154869eae199985207d01333a4c1a716299 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift
+@@ -735,6 +735,9 @@
+                                     throw HanlinAISDKError.incompleteProviderResponse(reason: rawReason ?? reason.rawValue)
+                                 }
+                                 if observesAcquisition { _ = try await result.waitForFinish() }
++                                if reason == .contentFilter {
++                                    continuation.yield(.responseFiltered)
++                                }
+                                 continuation.yield(.finished(
+                                     reason: rawReason ?? reason.rawValue,
+                                     usage: Self.usage(from: accumulatedUsage)
+diff --git a/AI_HLY/Services/ChatServices/APIManager.swift b/AI_HLY/Services/ChatServices/APIManager.swift
+index 4345086a6bc992ef059a5b2e30f556fefbcf3e8c..2970ec0e78b97c0ffc0aeb6f5c315d8844ff1e1a 100644
+--- a/AI_HLY/Services/ChatServices/APIManager.swift
++++ b/AI_HLY/Services/ChatServices/APIManager.swift
+@@ -5296,6 +5296,18 @@
+         return child
+     }
+ 
++    /// Typed filtering is a terminal classification; provider diagnostics stay raw.
++    static func rejectsSDKTerminalReason(_ reason: String, wasContentFiltered: Bool) -> Bool {
++        !wasContentFiltered && (reason == "other" || reason == "error" || reason == "failed" || reason == "unknown" || reason.isEmpty)
++    }
++
++    /// Presentation only; the caller first joins original terminal admission and producer drain.
++    /// Typed filtering takes precedence over a conflicting raw provider reason.
++    static func completedSDKWarning(reason: String, wasContentFiltered: Bool) -> StreamData? {
++        if wasContentFiltered { return StreamData(errorInfo: "content-filter") }
++        return reason == "length" ? StreamData(errorInfo: "length") : nil
++    }
++
+     private func processSDKAgentEngine(
+         runID: UUID,
+         formattedMessages: [[String: Any]],
+@@ -5466,6 +5478,7 @@
+         var hasCompletedToolAction = false
+         var hasStructuredContent = false
+         var terminalReason: String?
++        var responseWasFiltered = false
+ 
+         do {
+         for try await agentEvent in sdkStream {
+@@ -5745,13 +5758,16 @@
+                     currentStepID = nil
+                 }
+ 
++            case .responseFiltered:
++                responseWasFiltered = true
++
+             case .finished(let reason, let usage):
+                 guard visibleFinalCharacters > 0 || hasCompletedToolAction || hasStructuredContent else {
+                     let error = HanlinAISDKError.incompleteProviderResponse(reason: reason)
+                     await self.agentDiagnosticsRecorder?.complete(status: "failed", error: error.localizedDescription, waitForJournal: false)
+                     throw error
+                 }
+-                if reason == "other" || reason == "error" || reason == "failed" || reason == "unknown" || reason.isEmpty {
++                if Self.rejectsSDKTerminalReason(reason, wasContentFiltered: responseWasFiltered) {
+                     await self.agentDiagnosticsRecorder?.complete(status: "failed", error: "Stream ended unexpectedly without terminal event: \(reason)", waitForJournal: false)
+                     let error = HanlinChatError.networkFailure("Stream ended unexpectedly without terminal event")
+                     throw error
+@@ -5771,7 +5787,9 @@
+             try RuntimeUserOperation.current?.markSucceeded()
+             // A validated terminal response can finish while the ordered diagnostic journal drains.
+             await self.agentDiagnosticsRecorder?.complete(status: "completed", waitForJournal: false)
+-            if terminalReason == "length" { continuation.yield(StreamData(errorInfo: "length")) }
++            if let warning = Self.completedSDKWarning(reason: terminalReason, wasContentFiltered: responseWasFiltered) {
++                continuation.yield(warning)
++            }
+             RuntimeUserOperation.finishStream(continuation)
+             return
+         }
+diff --git a/AI_HLY/Downstream/ChatCore/HanlinConversationStreamProjection.swift b/AI_HLY/Downstream/ChatCore/HanlinConversationStreamProjection.swift
+index b30aaa96501d80e87b239749c7a6f8cf21a95d00..e7e30e503aca398d1790800f967e2421ea2a9894 100644
+--- a/AI_HLY/Downstream/ChatCore/HanlinConversationStreamProjection.swift
++++ b/AI_HLY/Downstream/ChatCore/HanlinConversationStreamProjection.swift
+@@ -346,10 +346,12 @@
+ 
+         // 异常提醒
+         if let error = data.errorInfo, !error.isEmpty, warningKinds.insert(error).inserted {
+-            if error == "length" { assistantMessage.modelFinishReason = "length" }
++            if error == "length" || error == "content-filter" { assistantMessage.modelFinishReason = error }
+             var errorMessage = ""
+             if error == "length" {
+                 errorMessage = String(localized: "The answer reached the configured output limit. The partial answer is saved. Choose Continue to keep going.", bundle: HanlinLocalization.bundle)
++            } else if error == "content-filter" {
++                errorMessage = String(localized: "The provider stopped this response because of its content filtering policy. The partial answer is saved.", bundle: HanlinLocalization.bundle)
+             } else if error == "sensitive" {
+                 errorMessage = currentLanguage.hasPrefix("zh") ? "⚠️ 包含敏感内容！" : "⚠️ Contains sensitive content!"
+             } else {
+diff --git a/AI_HLYTests/HanlinLegacyStreamProjectionAuthorityTests.swift b/AI_HLYTests/HanlinLegacyStreamProjectionAuthorityTests.swift
+index 53238902186ea195f353333519a47dd20469e27d..1ee7da6a9f813927cc4555b69968edc2e261e328 100644
+--- a/AI_HLYTests/HanlinLegacyStreamProjectionAuthorityTests.swift
++++ b/AI_HLYTests/HanlinLegacyStreamProjectionAuthorityTests.swift
+@@ -1,5 +1,6 @@
+ import Foundation
+ import HanlinHostContracts
++import HanlinLocalization
+ import HanlinPersistenceAdapters
+ import SwiftData
+ import Testing
+@@ -28,6 +29,7 @@
+             let text: String?
+             let reasoning: String?
+             let showCanvas: Bool?
++            let modelFinishReason: String?
+         }
+         let title: String?
+         let canvasID: UUID?
+@@ -113,7 +115,8 @@
+                 Stored(title: row.name, canvasID: row.canvas?.id, canvasContent: row.canvas?.content,
+                     canvasHistory: row.canvas?.history,
+                     messages: (row.messages ?? []).sorted { $0.id.uuidString < $1.id.uuidString }.map {
+-                        .init(id: $0.id, role: $0.role, text: $0.text, reasoning: $0.reasoning, showCanvas: $0.showCanvas)
++                        .init(id: $0.id, role: $0.role, text: $0.text, reasoning: $0.reasoning,
++                            showCanvas: $0.showCanvas, modelFinishReason: $0.modelFinishReason)
+                     })
+             }
+         }
+@@ -140,6 +143,47 @@
+         catch { #expect((originalError(error) as? HanlinHostError) == expected) }
+     }
+ 
++    @Test(arguments: [true, false])
++    func terminalWarningPreservesPartialTextAndFilteredPriority(_ filtered: Bool) async throws {
++        try await withFixture { fixture in
++            try await fixture.admit()
++            let foreignBefore = try fixture.stored(fixture.foreign)
++            let projection = fixture.projection()
++            let expectedText = "Original answer plus preserved partial שלום🙂"
++            projection.consume(StreamData(content: " plus preserved partial שלום🙂"))
++            let warning = try #require(APIManager.completedSDKWarning(
++                reason: "length", wasContentFiltered: filtered))
++            let expectedMarker = filtered ? "content-filter" : "length"
++            #expect(!APIManager.rejectsSDKTerminalReason("length", wasContentFiltered: filtered))
++            #expect(warning.errorInfo == expectedMarker)
++            projection.consume(warning)
++            projection.consume(warning)
++            try projection.finish()
++
++            let notices = projection.messages.filter { $0.role == "information" }
++            #expect(notices.count == 1)
++            let notice = try #require(notices.first)
++            let expectedNotice = filtered
++                ? String(localized: "The provider stopped this response because of its content filtering policy. The partial answer is saved.", bundle: HanlinLocalization.bundle)
++                : String(localized: "The answer reached the configured output limit. The partial answer is saved. Choose Continue to keep going.", bundle: HanlinLocalization.bundle)
++            #expect(notice.text == expectedNotice)
++            #expect(fixture.assistant.modelFinishReason == expectedMarker)
++            #expect(fixture.assistant.text == expectedText)
++            #expect(fixture.assistant.reasoning == "Original reasoning")
++            let stored = try fixture.stored(fixture.original)
++            #expect(stored.messages.first { $0.id == fixture.assistant.id }?.text == expectedText)
++            #expect(stored.messages.first { $0.id == fixture.assistant.id }?.modelFinishReason == expectedMarker)
++            #expect(try fixture.stored(fixture.foreign) == foreignBefore)
++            #expect(projection.completionStatus == "completed" && !fixture.context.hasChanges)
++        }
++    }
++
++    @Test(arguments: ["other", "error", "failed", "unknown", ""])
++    func filteredTerminalAdmissionKeepsUnfilteredRejections(_ reason: String) {
++        #expect(!APIManager.rejectsSDKTerminalReason(reason, wasContentFiltered: true))
++        #expect(APIManager.rejectsSDKTerminalReason(reason, wasContentFiltered: false))
++    }
++
+     enum Write: CaseIterable, Sendable, Equatable {
+         case streamText, streamCanvas, finish, failure, cancellation, cancellationReceipt, canvasDirect
+     }
+diff --git a/Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinFilteredCompletionWarningTests.swift b/Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinFilteredCompletionWarningTests.swift
+new file mode 100644
+index 0000000..ef1d057317ae8627bfa61acc054a8caf87d02cc8
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinFilteredCompletionWarningTests.swift
+@@ -0,0 +1,103 @@
++import AISDKProvider
++import Foundation
++import HanlinChatCore
++import Testing
++
++@Suite("Filtered completion warnings preserve original provider diagnostics")
++struct HanlinFilteredCompletionWarningTests {
++    struct Scenario: Sendable {
++        let unified: LanguageModelV3FinishReason.Unified
++        let raw: String?
++        let filtered: Bool
++    }
++
++    static let scenarios: [Scenario] = [
++        .init(unified: .contentFilter, raw: "vendor-policy-stop", filtered: true),
++        .init(unified: .contentFilter, raw: "length", filtered: true),
++        .init(unified: .stop, raw: "content-filter", filtered: false),
++        .init(unified: .length, raw: "length", filtered: false),
++        .init(unified: .contentFilter, raw: nil, filtered: true),
++        .init(unified: .contentFilter, raw: "error", filtered: true),
++        .init(unified: .contentFilter, raw: "", filtered: true)
++    ]
++
++    @Test(arguments: scenarios)
++    func typedFilteringRetainsThePartialAnswerAndRawReasons(_ scenario: Scenario) async throws {
++        let partial = "Original partial שלום🙂"
++        let expectedReason = scenario.raw ?? scenario.unified.rawValue
++        let fixture = Fixture(parts: [
++            .streamStart(warnings: []),
++            .textStart(id: "answer", providerMetadata: nil),
++            .textDelta(id: "answer", delta: partial, providerMetadata: nil),
++            .textEnd(id: "answer", providerMetadata: nil),
++            .finish(finishReason: .init(unified: scenario.unified, raw: scenario.raw),
++                    usage: .init(), providerMetadata: nil)
++        ])
++        let configuration = HanlinChatModelConfiguration(
++            modelID: "filtered-completion-fixture", company: "OPENAI",
++            endpoint: URL(string: "https://completion.invalid/v1")!, apiKey: "fixture-unused")
++        let engine = HanlinAISDKAgentEngine(configuration: configuration, model: .v3(Model(fixture: fixture)))
++        let stream = try await engine.stream(
++            messages: [.init(role: .user, text: "Original filtered completion fixture")],
++            baseSystemPrompt: nil, tools: [], prepareStep: { .init(activeToolAliases: []) })
++        var text = ""
++        var stepReasons: [String] = []
++        var finalReasons: [String] = []
++        var terminalOrder: [String] = []
++        for try await event in stream {
++            switch event {
++            case .textDelta(let value):
++                text += value
++            case .stepFinished(_, let reason, _, _):
++                stepReasons.append(reason)
++            case .responseFiltered:
++                terminalOrder.append("filtered")
++            case .finished(let reason, _):
++                finalReasons.append(reason)
++                terminalOrder.append("finished")
++            case .cancelled:
++                Issue.record("The original completion fixture unexpectedly cancelled")
++            default:
++                break
++            }
++        }
++        let calls = await fixture.callCount
++        #expect(calls == 1)
++        #expect(text == partial)
++        #expect(stepReasons == [expectedReason])
++        #expect(finalReasons == [expectedReason])
++        #expect(terminalOrder == (scenario.filtered ? ["filtered", "finished"] : ["finished"]))
++    }
++
++    private actor Fixture {
++        let parts: [LanguageModelV3StreamPart]
++        private(set) var callCount = 0
++
++        init(parts: [LanguageModelV3StreamPart]) { self.parts = parts }
++
++        func stream() throws -> LanguageModelV3StreamResult {
++            callCount += 1
++            guard callCount == 1 else { throw URLError(.resourceUnavailable) }
++            let parts = parts
++            return .init(stream: AsyncThrowingStream { continuation in
++                for part in parts { continuation.yield(part) }
++                continuation.finish()
++            })
++        }
++    }
++
++    private struct Model: LanguageModelV3 {
++        let fixture: Fixture
++        let provider = "original-filtered-completion-fixture"
++        let modelId = "filtered-completion-fixture"
++        var supportedUrls: [String: [NSRegularExpression]] { get async throws { [:] } }
++
++        func doGenerate(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3GenerateResult {
++            throw URLError(.unsupportedURL)
++        }
++
++        func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {
++            try await fixture.stream()
++        }
++    }
++}
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings
+index 78a51c5810fa1acb83b89ba27c3f8fbdff9f683c..82bfbff7aee3d287dc863edb741016b18b0aa7d9 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings
+@@ -14336,6 +14336,29 @@
+         }
+       }
+     },
++    "The provider stopped this response because of its content filtering policy. The partial answer is saved.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The provider stopped this response because of its content filtering policy. The partial answer is saved."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "הספק עצר את התשובה בהתאם למדיניות סינון התוכן שלו. התשובה החלקית נשמרה."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "服务提供方根据其内容过滤政策停止了本次回答。部分回答已保存。"
++          }
++        }
++      }
++    },
+     "The answer reached the configured output limit. The partial answer is saved. Choose Continue to keep going.": {
+       "extractionState": "manual",
+       "localizations": {
+diff --git a/Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift b/Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift
+index 99f6d1ba4968066da514a7f62f9bd6d63dc96dbd..d42d59828a5a38cffc35866b56bf748cdc233e6e 100644
+--- a/Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift
++++ b/Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift
+@@ -20,6 +20,22 @@
+         #expect(String(localized: resource) == "התגובה נעצרה")
+     }
+ 
++
++    @Test(arguments: ["en", "he", "zh-Hans"])
++    func filteredPartialWarningUsesOriginalLocalizableTable(locale: String) throws {
++        let languageURL = try #require(HanlinLocalization.bundle.url(forResource: locale, withExtension: "lproj"))
++        let language = try #require(Bundle(url: languageURL))
++        let key = "The provider stopped this response because of its content filtering policy. The partial answer is saved."
++        let expected: [String: String] = [
++            "en": "The provider stopped this response because of its content filtering policy. The partial answer is saved.",
++            "he": "הספק עצר את התשובה בהתאם למדיניות סינון התוכן שלו. התשובה החלקית נשמרה.",
++            "zh-Hans": "服务提供方根据其内容过滤政策停止了本次回答。部分回答已保存。"
++        ]
++        let translation = try #require(expected[locale])
++        #expect(language.localizedString(forKey: key,
++            value: "__missing_filtered_completion_translation__", table: "Localizable") == translation)
++    }
++
+     @Test(arguments: ["en", "he", "zh-Hans"])
+     func originalTranslationTablesRemainAvailable(locale: String) throws {
+         let languageURL = try #require(HanlinLocalization.bundle.url(forResource: locale, withExtension: "lproj"))
