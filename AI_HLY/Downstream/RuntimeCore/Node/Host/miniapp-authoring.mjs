@@ -563,7 +563,7 @@ async function copyResources(input, root, didCopy, excludedRoot = root) {
 function relativeImportTransformer(ts, parsed, input, sourceOutputs) {
   return context => {
     const rewrite = (specifier, sourceFile) => {
-      if (!ts.isStringLiteral(specifier)) return specifier;
+      if (!ts.isStringLiteralLike(specifier)) return specifier;
       const resolved = parsed.compilerHost.resolveModuleNames([specifier.text], sourceFile.fileName)[0];
       if (!resolved || !inside(input.sourceRoot, resolved.resolvedFileName) || resolved.resolvedFileName.endsWith('.d.ts')) return specifier;
       const importerOutput = sourceOutputs.get(path.resolve(sourceFile.fileName));

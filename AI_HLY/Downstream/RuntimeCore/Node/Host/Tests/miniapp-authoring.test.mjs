@@ -643,3 +643,32 @@ test('NativeScript keeps dot-prefixed authored modules relative in emitted impor
   assert.equal(module.doubled, 42);
   assert.equal((await module.later()).answer, 21);
 });
+
+test('NativeScript rewrites constant-template dynamic imports to emitted modules', async t => {
+  const f = await fixture(t);
+  const source = 'export const later = () => import(`./helper`);\n';
+  const helperSource = 'export const answer: number = 42;\n';
+  const authored = ts.createSourceFile('index.ts', source, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS);
+  const dynamicArguments = [];
+  const visit = node => {
+    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword)
+      dynamicArguments.push(node.arguments[0]);
+    ts.forEachChild(node, visit);
+  };
+  visit(authored);
+  assert.equal(dynamicArguments.length, 1);
+  assert.ok(ts.isNoSubstitutionTemplateLiteral(dynamicArguments[0]));
+
+  await fs.writeFile(f.entry, source);
+  await fs.writeFile(path.join(f.project, 'helper.ts'), helperSource);
+  const report = await f.run('build');
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const stage = report.preparedPackagePath;
+  assert.equal(await fs.readFile(path.join(stage, 'source/index.ts'), 'utf8'), source);
+  assert.equal(await fs.readFile(path.join(stage, 'source/helper.ts'), 'utf8'), helperSource);
+  const entry = path.join(stage, 'nativescript/app/modules/index.mjs');
+  const emitted = await fs.readFile(entry, 'utf8');
+  assert.match(emitted, /import\("\.\/helper\.mjs"\)/);
+  const module = await import(pathToFileURL(entry).href);
+  assert.equal((await module.later()).answer, 42);
+});
