@@ -268,6 +268,24 @@ async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, usePr
     compilerHost.getCurrentDirectory(), file => compilerHost.getCanonicalFileName(file), options);
   const sdkResolutionCache = ts.createModuleResolutionCache(
     sdkResolutionHost.getCurrentDirectory(), file => sdkResolutionHost.getCanonicalFileName(file), sdkOptions);
+  // A relocated NativeScript package already contains its installed runtime
+  // graph. Keep this last-resort lookup inside that app, including real paths.
+  const packagedApp = input.packagedAuthor && input.engine === 'nativescript'
+    ? child(input.project, 'nativescript/app') : null;
+  const packagedLookup = file => {
+    const resolved = path.resolve(file);
+    if (!packagedApp || !inside(packagedApp, resolved)) return false;
+    try { return inside(packagedApp, ts.sys.realpath(resolved)); } catch { return false; }
+  };
+  const packagedResolutionHost = packagedApp ? {...compilerHost,
+    fileExists: file => packagedLookup(file) && compilerHost.fileExists(file),
+    readFile: file => packagedLookup(file) ? compilerHost.readFile(file) : undefined,
+    directoryExists: directory => packagedLookup(directory) && compilerHost.directoryExists(directory),
+    getDirectories: directory => packagedLookup(directory)
+      ? compilerHost.getDirectories(directory).filter(entry => packagedLookup(path.resolve(directory, entry))) : []
+  } : undefined;
+  const packagedResolutionCache = packagedApp ? ts.createModuleResolutionCache(
+    compilerHost.getCurrentDirectory(), file => compilerHost.getCanonicalFileName(file), options) : undefined;
   const sdkSource = file => file && inside(toolingRoot, file);
   const resolveModule = (name, containingFile) => {
     const fromSDK = sdkSource(containingFile);
@@ -279,8 +297,14 @@ async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, usePr
       return (fromSDK ? ts.resolveModuleName(name, containingFile, sdkOptions, sdkResolutionHost, sdkResolutionCache).resolvedModule : undefined)
         ?? (packageName(name) ? ts.resolveModuleName(name, sdkContainingFile, sdkOptions, sdkResolutionHost, sdkResolutionCache).resolvedModule : undefined);
     }
-    return ts.resolveModuleName(name, containingFile, options, compilerHost, projectResolutionCache).resolvedModule
+    const fromPackagedApp = packagedApp && inside(packagedApp, path.resolve(containingFile));
+    const resolved = ts.resolveModuleName(name, containingFile, options,
+      fromPackagedApp ? packagedResolutionHost : compilerHost,
+      fromPackagedApp ? packagedResolutionCache : projectResolutionCache).resolvedModule
       ?? (packageName(name) ? ts.resolveModuleName(name, sdkContainingFile, sdkOptions, sdkResolutionHost, sdkResolutionCache).resolvedModule : undefined);
+    if (resolved || !packagedApp || !runtimePackageName(name)) return resolved;
+    return ts.resolveModuleName(name, path.join(packagedApp, '__hanlin_authoring__.ts'), options,
+      packagedResolutionHost, packagedResolutionCache).resolvedModule;
   };
   compilerHost.resolveModuleNames = (names, containingFile) => names.map(name => resolveModule(name, containingFile));
   compilerHost.resolveTypeReferenceDirectives = (names, containingFile, redirectedReference, compilerOptions) =>
@@ -606,8 +630,56 @@ function runtimePackageName(specifier) {
 }
 function runtimeImports(ts, emittedSources) {
   const packages = new Set();
-  for (const [file, source] of emittedSources) {
-    const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+  const sources = new Map([...emittedSources].map(([file, source]) =>
+    [slash(file), ts.createSourceFile(slash(file), source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)]));
+  const host = {
+    getSourceFile: file => sources.get(file), getDefaultLibFileName: () => '', writeFile: () => {},
+    getCurrentDirectory: () => slash(process.cwd()), getDirectories: () => [],
+    fileExists: file => sources.has(file), readFile: file => sources.get(file)?.text,
+    getCanonicalFileName: file => file, useCaseSensitiveFileNames: () => true, getNewLine: () => '\n'
+  };
+  const program = ts.createProgram([...sources.keys()],
+    {allowJs: true, noLib: true, noResolve: true, noEmit: true, target: ts.ScriptTarget.Latest}, host);
+  const checker = program.getTypeChecker();
+  for (const ast of sources.values()) {
+    // Separate emitted scripts can share a TypeScript global symbol. Only a
+    // declaration in this actual emitted AST can shadow this file's require.
+    const declarations = node => (checker.getSymbolAtLocation(node)?.declarations ?? [])
+      .filter(declaration => declaration.getSourceFile() === ast);
+    const importsModule = declaration => {
+      let parent = declaration.parent;
+      while (parent && !ts.isImportDeclaration(parent) && !ts.isSourceFile(parent)) parent = parent.parent;
+      return parent && ts.isImportDeclaration(parent) && ts.isStringLiteralLike(parent.moduleSpecifier)
+        && ['node:module', 'module'].includes(parent.moduleSpecifier.text);
+    };
+    const isCreateRequire = (node, seen = new Set()) => {
+      if (ts.isParenthesizedExpression(node)) return isCreateRequire(node.expression, seen);
+      if (ts.isPropertyAccessExpression(node) && node.name.text === 'createRequire' && ts.isIdentifier(node.expression))
+        return declarations(node.expression).some(declaration =>
+          (ts.isNamespaceImport(declaration) || ts.isImportClause(declaration)) && importsModule(declaration));
+      if (!ts.isIdentifier(node)) return false;
+      const symbol = checker.getSymbolAtLocation(node);
+      if (!symbol || seen.has(symbol)) return false;
+      const visited = new Set(seen).add(symbol);
+      return declarations(node).some(declaration =>
+        ts.isImportSpecifier(declaration) && (declaration.propertyName ?? declaration.name).text === 'createRequire' && importsModule(declaration)
+        || ts.isVariableDeclaration(declaration) && declaration.initializer && isCreateRequire(declaration.initializer, visited));
+    };
+    const isRuntimeRequire = (node, seen = new Set()) => {
+      const local = declarations(node);
+      if (local.length === 0 && node.text === 'require') return true;
+      const symbol = checker.getSymbolAtLocation(node);
+      if (!symbol || seen.has(symbol)) return false;
+      const visited = new Set(seen).add(symbol);
+      // Follow initializer aliases of genuine loaders within this emitted AST.
+      return local.some(declaration => {
+        if (!ts.isVariableDeclaration(declaration) || !declaration.initializer) return false;
+        let initializer = declaration.initializer;
+        while (ts.isParenthesizedExpression(initializer)) initializer = initializer.expression;
+        return ts.isIdentifier(initializer) ? isRuntimeRequire(initializer, visited)
+          : ts.isCallExpression(initializer) && isCreateRequire(initializer.expression);
+      });
+    };
     const add = literal => {
       if (literal && ts.isStringLiteralLike(literal)) {
         const name = runtimePackageName(literal.text);
@@ -617,7 +689,8 @@ function runtimeImports(ts, emittedSources) {
     const visit = node => {
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);
       if (ts.isCallExpression(node) &&
-          (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression) && node.expression.text === 'require')) add(node.arguments[0]);
+          (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression)
+            && isRuntimeRequire(node.expression))) add(node.arguments[0]);
       ts.forEachChild(node, visit);
     };
     visit(ast);
@@ -651,6 +724,30 @@ async function copyNativeScriptDependencies(ts, input, parsed, app, emittedSourc
   const nativePlugins = {};
   const directVersions = {};
   const rootModules = path.join(app, 'node_modules');
+  const preparedApp = input.packagedAuthor && input.engine === 'nativescript'
+    ? child(input.project, 'nativescript/app') : null;
+  const preparedSources = new Set();
+  const preparedPackage = async (name, from = preparedApp) => {
+    if (!preparedApp || !from) return null;
+    let directory = from;
+    while (inside(preparedApp, directory)) {
+      const candidate = path.resolve(directory, 'node_modules', name);
+      if (inside(preparedApp, candidate)) {
+        const actual = await fs.realpath(candidate).catch(error => {
+          if (error.code === 'ENOENT') return null;
+          throw error;
+        });
+        if (actual && inside(preparedApp, actual) && await optionalJSON(path.join(actual, 'package.json'))) {
+          preparedSources.add(actual);
+          return actual;
+        }
+      }
+      const parent = path.dirname(directory);
+      if (parent === directory) break;
+      directory = parent;
+    }
+    return null;
+  };
   const copy = async (name, source, importer) => {
     if (provided.has(name)) return;
     let destination = path.join(rootModules, name);
@@ -692,7 +789,10 @@ async function copyNativeScriptDependencies(ts, input, parsed, app, emittedSourc
         ? await installedPackage(dependency, source, parsed.toolingRoot, inside(parsed.toolingRoot, source) ? parsed.toolingRoot : source)
         : parsed.originalPackages.has(dependency)
           ? await installedPackage(dependency, parsed.toolingRoot, undefined, parsed.toolingRoot)
-          : await installedPackage(dependency, source, parsed.toolingRoot);
+          : preparedSources.has(source)
+            ? await preparedPackage(dependency, source)
+              ?? await installedPackage(dependency, parsed.toolingRoot, undefined, parsed.toolingRoot)
+            : await installedPackage(dependency, source, parsed.toolingRoot);
       if (!resolved) {
         if (dependency in optional) continue;
         throw new Error('Original runtime dependency is not installed: ' + dependency + ' (used by ' + name + ').');
@@ -705,7 +805,8 @@ async function copyNativeScriptDependencies(ts, input, parsed, app, emittedSourc
     if (provided.has(name)) continue;
     const source = parsed.originalPackages.has(name)
       ? await installedPackage(name, parsed.toolingRoot, undefined, parsed.toolingRoot)
-      : await installedPackage(name, input.sourceRoot, parsed.toolingRoot);
+      : await installedPackage(name, input.sourceRoot, parsed.toolingRoot)
+        ?? await preparedPackage(name);
     if (!source) throw new Error('Original runtime package is not installed in the project or host SDK: ' + name);
     directSources.set(name, source);
     locations.set(path.join(rootModules, name), source);
