@@ -242,3 +242,9 @@ Mac1-06 actually entered16:54:40 and reached the original test-without-building 
 Evidence/B318-Mac1-06/RESULT-SUMMARY.json binds the complete70-file raw archive b175 and verified fresh restore adcf. Independent physical c321 at16:57:17 confirms163knownPIDs/154recordedPGs absent twice, five normal locks free,761source/267signedApp/20pins/original294 exact and ownB2C6 Shutdown. All3.5GiB physical/3GiB NEW returned.
 
 The earlier staging statements above are preserved historical publication states. Mac1-06 has now run; Mac2-06 remains never dispatched. Candidate267d adds a separately reviewed complete public absence proof for precisely remembered non-anchor children; it does not relabel this failure or claim native07 acceptance.
+
+## Original Mac1 native59 attempt07 binding
+
+Operational source267d4964f09ff34b075f9fe1cff831485924845e is bound to the unchanged original b318 Products/BFT65728 and original294 descriptor. Only four string identities (five occurrences) change from actual06: evidence/device attempt, exact accepted helper51d127, and truthful provenance. All145 numeric constants, original36methods/59arguments, signed761source/267app/20pins, resource caps, request/freshness and cleanup rules remain unchanged. Warm09ef is byte-identical.
+
+Independent source review ef9bc and root's direct exact-diff review accepted the separate proven-absent remembered-child route; recorded focused12/12 controls remain GCP-only. Tiny staging3294 at17:18:44 verified current original inputs under normal locks and returned them. This is STAGED/NOT_RUN, not a future Mac reservation. Genuine current PRO02 source/GUI physical handback and unchanged fresh capacity admission remain required. Actual06/raw91413 is preserved; Mac2-06 remains undispatched.
