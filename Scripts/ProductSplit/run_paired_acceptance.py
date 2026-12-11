@@ -42,7 +42,7 @@ TEST_PLANS = {
         "AI_HLYTests/HanlinOriginalScriptWidgetControlTests",
         "AI_HLYTests/HanlinMiniAppStorageCapacityTests",
         "AI_HLYTests/HanlinOriginalExpoWidgetTests",
-        "AI_HLYUITests/MiniAppAuthoringUITests"], 27),
+        "AI_HLYUITests/MiniAppAuthoringUITests"], 27 if RUN_EXTRA26 else 28),
     "miniapp_sdk04": ([
         "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests/testInstalledExpoActionsReturnActualReplyAndFailure",
         "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests/testPreparedExpoWidgetPublicationReachesExistingConsumer"], 2),
@@ -57,7 +57,7 @@ TEST_PLANS = {
 # The earlier42 app cases never executed after the failed first product build.
 # Complete acceptance combines their exact plan with only the new current cases.
 TEST_PLANS["miniapp_complete"] = (
-    TEST_PLANS["miniapp_authoring"][0] + TEST_PLANS["miniapp_sdk04"][0], 29)
+    TEST_PLANS["miniapp_authoring"][0] + TEST_PLANS["miniapp_sdk04"][0], 29 if RUN_EXTRA26 else 30)
 
 # Additional real-system route in this original runner. The original paired54
 # selectors/counts remain unchanged and are not replaced by this scope.
@@ -208,6 +208,15 @@ def select_original_runtime_tests(test_scope, run_extra26=False):
         runtime_selectors.append(
             "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry")
         runtime_expected += 1
+        runtime_selectors += [
+            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
+            "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
+        ]
+        runtime_expected += 6
     return runtime_selectors, runtime_expected
 
 

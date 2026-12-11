@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_PAIRED_ORDINARY_COUNTS_AND_FROZEN_SOURCE_BINDING_REVIEW",
+  "status": "CLEAR_SOURCE_ONLY_NO_BLOCKING_SCOPED_FINDING",
+  "reviewer": "/root/shortcuts_source",
+  "sourceAuthor": "/root/miniapps_share",
+  "integrationAndExecutionOwner": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+  "scope": "Three-file successor over the already reviewed direct-suite selection packet; no rewrite of the historical paired54+extra26 acceptance.",
+  "findings": [],
+  "membership": {
+    "sourceReceipt": {
+      "gitBlob": "78c137e5cb3b808af7e0070b60dd44b554a69184",
+      "bytes": 36691,
+      "sha256": "dce53abbfda1434a42ef3dcc3ab47d7327e50f288de9d2c37c644b0eec362238"
+    },
+    "authorReadback": {
+      "gitBlob": "feeca32fbeef00b3b13c1025f5d96c49d675c6a1",
+      "bytes": 3331,
+      "sha256": "46e0b184bd19465b2e45ef8a6a9bfc20179042edb8ffdafb1e34ae26e639353a"
+    },
+    "payloads": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "gitBlob": "4a1c2764f4830de04c259c111da460415d178551",
+        "bytes": 124567,
+        "sha256": "770302d4c6f7e0214e6d5a94260ff01322e63a9e831534bbe37c73795ae5812a"
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "gitBlob": "bc68c34143f6a6ebd1f30683360e91d146b90111",
+        "bytes": 26615,
+        "sha256": "cb6bfa31b4ec9958702bafe5120f509f82f351b3bbb18d7e6db444ca232fc0c7"
+      },
+      {
+        "path": "Scripts/ProductSplit/paired_extra26.py",
+        "gitBlob": "659d74f1c321e881d2dfc40fad2e1053c9be11de",
+        "bytes": 34334,
+        "sha256": "f07ee29eecdfc79ed24c538c872ccff263ba087ec5c06691abc857ea599251ce"
+      },
+      {
+        "path": "SOURCE.patch",
+        "gitBlob": "3e85aef16e7293d2dae702e17c4f882fc6f64e97",
+        "bytes": 19840,
+        "sha256": "7c336ebefd1ea3c992b77789c9b70d83fe7eaa67b6fc2f98e4a5458a4b2dbf2d"
+      },
+      {
+        "path": "SOURCE-RECEIPT.json",
+        "gitBlob": "78c137e5cb3b808af7e0070b60dd44b554a69184",
+        "bytes": 36691,
+        "sha256": "dce53abbfda1434a42ef3dcc3ab47d7327e50f288de9d2c37c644b0eec362238"
+      }
+    ],
+    "allSixFullFetchedHashExact": true,
+    "payloadBytes": 242047,
+    "totalBytes": 245378
+  },
+  "inverses": {
+    "files": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "groups": 2,
+        "forwardExact": true,
+        "reverseExact": true,
+        "originalGit": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+        "candidateGit": "4a1c2764f4830de04c259c111da460415d178551"
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "groups": 5,
+        "forwardExact": true,
+        "reverseExact": true,
+        "originalGit": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+        "candidateGit": "bc68c34143f6a6ebd1f30683360e91d146b90111"
+      },
+      {
+        "path": "Scripts/ProductSplit/paired_extra26.py",
+        "groups": 3,
+        "forwardExact": true,
+        "reverseExact": true,
+        "originalGit": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6",
+        "candidateGit": "659d74f1c321e881d2dfc40fad2e1053c9be11de"
+      }
+    ],
+    "allIntermediateHashesExact": true,
+    "groups": 10,
+    "strictPatchHunks": 4,
+    "patchWholeEquality": true
+  },
+  "preservation": {
+    "definitionBlocks": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "count": 23,
+        "unchanged": 23,
+        "changed": []
+      },
+      {
+        "path": "Scripts/ProductSplit/paired_extra26.py",
+        "count": 19,
+        "unchanged": 17,
+        "changed": [
+          "inventory",
+          "source_snapshot"
+        ]
+      }
+    ],
+    "runner": "Only the two top-level expected-count expressions differ from 8d3a. All selector literals, function/class blocks, main, native argv, process controls, result verification and failure handling remain exact.",
+    "extra26": "Only inventory and source_snapshot change. The existing immutable inventory's values are retained, and a narrow comparison is added after the unchanged snapshot construction.",
+    "originalLimits": "Original 210-minute job clock, deadline accounting, same-device/product/input verification, six selectors / 22 definitions / 26 invocations, nonzero/timeout/stop rejection and original continuation gates remain byte-exact.",
+    "unmodifiedBlocks": [
+      "Original54Deadline",
+      "observe_inputs",
+      "capture_inputs",
+      "validate_admission",
+      "run_native",
+      "reconcile",
+      "continue_after_paired"
+    ],
+    "oldCommandClass": {
+      "name": "PairedCommandEvidenceTests",
+      "bytes": 17055,
+      "sha256": "9ffc2d0384030f55e920bbc30eb198699184ec666ed3b854ceeb7366974a72b2",
+      "exact": true
+    },
+    "oldMethodsRetained": 10,
+    "totalMethodsNow": 11,
+    "existingExtra26Tests": {
+      "gitBlob": "474e1c87075802b99b770ed8985671b8bebc56c8",
+      "bytes": 16219,
+      "sha256": "0aa342638bfb780733fb23be3c02f5f8c5c0b3cdac4b7eb716a6ce141cc2688e"
+    },
+    "existingResultVerifier": {
+      "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+    }
+  },
+  "counts": {
+    "sourceDeclarationsOnly": true,
+    "appWildcardRows": [
+      {
+        "path": "AI_HLYTests/HanlinOriginalScriptWidgetAPITests.swift",
+        "gitBlob": "fbf18da97effe1faebc4e9611b2f4428631bb296",
+        "methods": 4
+      },
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+        "methods": 6
+      },
+      {
+        "path": "AI_HLYTests/HanlinOriginalScriptWidgetLiveActivityTests.swift",
+        "gitBlob": "8903395df9044c2be8c5420527e668926cb1c147",
+        "methods": 3
+      },
+      {
+        "path": "AI_HLYTests/HanlinOriginalScriptWidgetControlTests.swift",
+        "gitBlob": "6d0c450c6f892b5fe67764a6efb68a98e62604c5",
+        "methods": 3
+      },
+      {
+        "path": "AI_HLYTests/HanlinMiniAppStorageCapacityTests.swift",
+        "gitBlob": "a67feb75eb35e25c2be713e48e15ed3155a9a733",
+        "methods": 1
+      },
+      {
+        "path": "AI_HLYTests/HanlinOriginalExpoWidgetTests.swift",
+        "gitBlob": "96bc270c0029ef9168636c2ef7ecd265281aa2f4",
+        "methods": 3
+      },
+      {
+        "path": "AI_HLYUITests/MiniAppAuthoringUITests.swift",
+        "gitBlob": "464208a4e7c0b077d65d73fed093efabb883c37c",
+        "methods": 2
+      }
+    ],
+    "exactSwiftTestingSelectors": 6,
+    "completeAdditionalHostSelectors": 2,
+    "originalPresentation": {
+      "gitBlob": "6b019d695ddf634ab1a19f8f10268a2718472af6",
+      "bytes": 14928,
+      "sha256": "200e2c5b9e02b38b2bebbdb91e222893d4622ee3fcaf06186a09c6eda33be182"
+    },
+    "currentPresentation": {
+      "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "bytes": 21606,
+      "sha256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6"
+    },
+    "fiveOriginalMethodsPreserved": true,
+    "addedMethod": "testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+    "ordinaryAuthoring": {
+      "runtime": 24,
+      "app": 28,
+      "total": 52
+    },
+    "ordinaryComplete": {
+      "runtime": 32,
+      "app": 30,
+      "total": 62
+    },
+    "frozen": {
+      "runtime": 25,
+      "app": 29,
+      "extra26": 26,
+      "total": 80,
+      "authoringApp": 27
+    },
+    "directSixMethodOrderAndOriginalCallbackExact": true,
+    "distinction": "The frozen route is not promoted to current 81 or to the ordinary totals. The direct six-method suite belongs to ordinary runtime selection; the extra26 continuation has its own original wildcard/source contract.",
+    "actualNativeDiscovery": "NOT_RUN",
+    "historicalResultsReclassified": false,
+    "countAudit": {
+      "gitBlob": "ca03e35b4f77206bc482f7928ca32426d1939e5f",
+      "bytes": 41653,
+      "sha256": "36e1589e6173933496b33143f1eb0c8e86c3c11733a670a8c3d6c6638c7d7785"
+    }
+  },
+  "frozenSourceBinding": {
+    "inventory": {
+      "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+      "bytes": 60562,
+      "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+    },
+    "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+    "authenticatedByOriginalSHA256Gate": true,
+    "allBindings": 21,
+    "swiftBindings": 20,
+    "orderedSwiftBindingVectorSHA256": "3c151fce0b51c4f96a2f66e88b8382fe98be67e60d071de77da0b494b07e63b6",
+    "excludedHistoricalControlRow": "Scripts/ProductSplit/run_paired_acceptance.py",
+    "excludedControlStillIncludedInBeforeAfterSnapshot": true,
+    "comparison": "All 20 .swift values from the immutable inventory are retained and compared to their real selectedInputs SHA256. Every such path is in the unchanged selected set; no omission, mutable fallback or count replacement.",
+    "knownDrift": [
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "frozenSHA256": "200e2c5b9e02b38b2bebbdb91e222893d4622ee3fcaf06186a09c6eda33be182",
+        "currentSHA256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6",
+        "reason": "Original paired app wildcard now has6 rather than5 methods."
+      },
+      {
+        "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+        "frozenSHA256": "235493a3b33d2a796da655f71c84a6cace6852e9046def2d7562bb162dc4a0f2",
+        "currentSHA256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1",
+        "reason": "The separate extra26 continuation wildcard also now has6 rather than5 methods."
+      }
+    ],
+    "noClaimOnlyTwoFilesDiffer": true,
+    "callOrder": [
+      "RUN_EXTRA26 original main creates the existing evidence directory and job deadline.",
+      "Original Git/SDK/runtime/device metadata and owned simulator creation occur.",
+      "capture_inputs -> observe_inputs -> inventory -> source_snapshot performs the new source equality checks.",
+      "Only then can original SDK fingerprint/toolchain capture return to simctl boot and native builds."
+    ],
+    "lineReferences": {
+      "runnerCapture": 1446,
+      "runnerBoot": 1447,
+      "runnerFirstBuild": 1472,
+      "extraInventoryRetention": 123,
+      "extraEquality": 147
+    },
+    "exactBoundary": "A mismatch raises RuntimeError before boot/build and before the original SDK fingerprint child. It does not precede all host operations: the original simulator creation and metadata calls already happened. Existing failure diagnostics may still run, and the original finally shuts down but preserves the owned simulator for diagnosis.",
+    "continuedNativeWorkOnMismatch": false,
+    "currentSourceAdmittedAsFrozen": false,
+    "scope": "The original full-source/product/toolchain before/after checks remain. This is a 20-file frozen test-content binding, not a claim every repository byte equals the historical commit."
+  },
+  "regression": {
+    "selectedClass": "PairedSwiftTestingSelectorTests",
+    "selectedMethods": [
+      "test_method_filters_match_the_original_swift_testing_signatures",
+      "test_current_runtime_selection_preserves_order_and_frozen_extra26",
+      "test_frozen_extra26_rejects_changed_test_source_before_native_work"
+    ],
+    "unchangedPositive": "Calls the actual source_snapshot with a real temporary file and expects the original file hash.",
+    "mutatedNegative": "Changes the same file bytes, then requires the exact RuntimeError raised by the new hash guard.",
+    "controlExclusionPositive": "The runner metadata file intentionally differs from its obsolete historical control hash; the unchanged-file snapshot still succeeds, proving only Swift rows receive the frozen equality.",
+    "authenticInventoryJoin": "The same test reads the real exact inventory and asserts the new inventory() result retains every authentic binding value.",
+    "mockedBoundary": "Only four bounded Git query responses are mocked. File creation/reads and original hashlib.file_digest are real if Root runs the test. The eight tiny metadata files are explicit unit inputs, not native products or source acceptance receipts.",
+    "baselinePrediction": "With the final test fixed, old runner8d3a fails the two ordinary30 expectations; old extra26f86d accepts the mutated source, so the new assertRaises fails. These are predictions, not observed results.",
+    "candidatePrediction": "The exact candidate is consistent with all three focused methods. No test was run by this peer.",
+    "noFailureOrWarningSuppression": true
+  },
+  "fixture": {
+    "originalArgv": [
+      "<qualified-existing-python3>",
+      "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "PairedSwiftTestingSelectorTests",
+      "-v"
+    ],
+    "files": 10,
+    "baselineBytes": 526735,
+    "candidateBytes": 527136,
+    "rows": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "baselineGit": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+        "candidateGit": "4a1c2764f4830de04c259c111da460415d178551"
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "baselineGit": "bc68c34143f6a6ebd1f30683360e91d146b90111",
+        "candidateGit": "bc68c34143f6a6ebd1f30683360e91d146b90111"
+      },
+      {
+        "path": "Scripts/ProductSplit/simulator_entitlements.py",
+        "baselineGit": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+        "candidateGit": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0"
+      },
+      {
+        "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+        "baselineGit": "92bd68f34e56381a10c38db7689b69cb57ce1792",
+        "candidateGit": "92bd68f34e56381a10c38db7689b69cb57ce1792"
+      },
+      {
+        "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+        "baselineGit": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+        "candidateGit": "92fa1a5990b7ec49dbd60bc84fe129b00603a521"
+      },
+      {
+        "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+        "baselineGit": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+        "candidateGit": "6caba4e4c79d8bf35575d3052e00b0f410f2844a"
+      },
+      {
+        "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+        "baselineGit": "e51005071347c574ecf487d91fac6a479a9eb02e",
+        "candidateGit": "e51005071347c574ecf487d91fac6a479a9eb02e"
+      },
+      {
+        "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "baselineGit": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+        "candidateGit": "fe4b69244e7fa39658804d24c358a270c421ecd3"
+      },
+      {
+        "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+        "baselineGit": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+        "candidateGit": "367932a60c1796e62d5f381cc4b962b5877c8bc3"
+      },
+      {
+        "path": "Scripts/ProductSplit/paired_extra26.py",
+        "baselineGit": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6",
+        "candidateGit": "659d74f1c321e881d2dfc40fad2e1053c9be11de"
+      }
+    ],
+    "allTwentyArmRowByteHashJoinsExact": true,
+    "changedOnly": [
+      "Scripts/ProductSplit/run_paired_acceptance.py",
+      "Scripts/ProductSplit/paired_extra26.py"
+    ],
+    "eightUnchangedTotal": true,
+    "finalTestIdentical": true,
+    "actualOriginalFiles": true,
+    "python": "Qualified existing Python 3.11+ for original hashlib.file_digest; standard library only.",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "<qualified-owned-writable-temp>"
+    },
+    "importEffects": "Existing tempfile.gettempdir() can probe the owned TMPDIR. Imports define original functions/constants; both runner imports are not __main__. PYTHONDONTWRITEBYTECODE=1 avoids bytecode writes. The selected class does not call native main, subprocess execution, an SDK generator or a Swift compiler.",
+    "unitFixtureScope": "All ten staged source/fixture files are the exact original or reviewed Git objects. The explicit eight-file unit fixture created inside one test is confined to the hash-reader regression.",
+    "existingLimitsUnchanged": true
+  },
+  "metadataHistory": {
+    "historicalReceipt": {
+      "gitBlob": "7b38736e506eae43a52783f0609cd250e5ab74c7",
+      "bytes": 36691,
+      "sha256": "79fb00dd4f10545888edc95d9f4d0ebf513103b46d170d660e70d11e5f8c48fc"
+    },
+    "soleSuccessorChange": "sameFinalTestAndOtherEightFilesForBoth → sameFinalTestAndOtherSevenFilesForBoth",
+    "wholeStringInverseExact": true,
+    "semantics": "Eight unchanged files total, comprising the test plus seven others.",
+    "previousDirectPacketUnmodified": true,
+    "priorDirectPacket": {
+      "directParentReceipt": "da7ab08fc82ed7c1d189b657c4de2bec6408621c",
+      "directParentReadback": "ca1875e489dd5326baaadf6b94194b92d5fe32f6",
+      "directPeer": "8edb6812ed2f90b1d91a458c401a2d4964790c9e",
+      "peerScopeAddendum": "bc9d5b72bfbf0a1d7b4b0e585911413db9e9f1ce",
+      "countAudit": "ca03e35b4f77206bc482f7928ca32426d1939e5f",
+      "parentPacketUnmodified": true
+    }
+  },
+  "operations": {
+    "gitReads": true,
+    "pureJavaScriptMetadataAndTextComparison": true,
+    "gitBlobOnlyWrite": true,
+    "sourceImport": false,
+    "AST": false,
+    "compiler": false,
+    "testExecution": false,
+    "hostCalls": false,
+    "refTreeCommitChanges": false,
+    "nativeAcceptance": false
+  },
+  "outcomes": {
+    "portableTests": "NOT_RUN_BY_THIS_PEER",
+    "native": "NOT_RUN",
+    "sourceReview": "CLEAR",
+    "rootAuthority": null
+  },
+  "conclusion": "No author correction is requested. Root may bind the unchanged original focused unittest route after its own current execution admission. Native execution and frozen-route source compatibility remain independently gated."
+}

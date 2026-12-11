@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent bounded source peer",
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+  "baseTree": "319cddb4d472270f0ed720d29502dd4ba6b166a0",
+  "verdict": "CLEAR_SOURCE_ONLY_SEPARATE_APP_COUNT_DRIFT_UNRESOLVED",
+  "scope": "Two-file direct NativeScriptShortcutConcurrencyTests routing addition in the existing paired acceptance runner and existing portable selector regression. No source correction requested.",
+  "packet": {
+    "payloads": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "gitBlob": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+        "bytes": 124521,
+        "sha256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a"
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "gitBlob": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+        "bytes": 22505,
+        "sha256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4"
+      },
+      {
+        "path": "SOURCE.patch",
+        "gitBlob": "ecca620913c37364fed434861ec610c74bc2397a",
+        "bytes": 4869,
+        "sha256": "8ada8f12942df51c2136b16e33771bb6b050bd406618baff0390236ae04db54d"
+      },
+      {
+        "path": "SOURCE-RECEIPT.json",
+        "gitBlob": "da7ab08fc82ed7c1d189b657c4de2bec6408621c",
+        "bytes": 31153,
+        "sha256": "b34de3fb85e4aaa836a236133b87a7b9a3f7addcb06612348ea378ebf8923603"
+      }
+    ],
+    "authorReadback": {
+      "gitBlob": "ca1875e489dd5326baaadf6b94194b92d5fe32f6",
+      "bytes": 1970,
+      "sha256": "c66ee7a12fecb8841324b895ff839a27278be988fd3e8dca94a60142f5e4632b"
+    },
+    "payloadCount": 4,
+    "payloadBytes": 183048,
+    "totalObjects": 5,
+    "totalBytes": 185018,
+    "independentFullBodiesVerified": true
+  },
+  "sourceFindings": [
+    "The sole production delta appends six exact XCTest method selectors and increments expected runtime methods by six inside the existing non-extra26 branch, after the previously accepted cancelled-callback selector. It adds 935 bytes. The complete original runner is restored by one declared positional reverse group.",
+    "The six current test declarations are ordinary async throwing XCTest methods in the app-hosted @MainActor NativeScriptShortcutConcurrencyTests class. Bare method selectors match this XCTest source; no Swift Testing suffix or invented additional parameterized cases are added.",
+    "Independent literal extraction joins the original 17-selector prefix and the original ordered SDK04 union to all 25 frozen MiniApps selectors. All new selectors are unique and absent from that frozen list.",
+    "The focused portable regression retains the original helper and both existing selected methods. Four positional test replacements bind all six declarations, exact ordinary order/counts and frozen absence. All ten original unittest method declarations remain; nine method bodies are whole-byte unchanged. Eight process-control methods remain unselected by the existing focused command.",
+    "The old runner with the same candidate test has an existing helper: source reasoning predicts an exact selector-list mismatch in each of the two ordinary subtests, while the frozen subtest remains unchanged. This is not the earlier missing-helper baseline. No such run is claimed.",
+    "All 23 top-level runner definition names remain in order; the sole changed block is select_original_runtime_tests. The other 22 full top-level blocks are byte-exact, including command orchestration, native main, original timeouts, resource/host constraints, and strict xcresult verification.",
+    "The original result path still verifies that each requested selector appears in real xcresult Test Case nodes, followed by exact passed/failed/skipped counts. Code zero or a suite heading alone is not acceptance. The six pre-existing Swift Testing method selectors still include () and independently match their unchanged source declarations.",
+    "The original HanlinMiniApps scheme still registers HanlinMiniAppsTests with skipped=NO. These are app-hosted UIKit/NativeScript tests and require the original generated runtime resources, supported simulator/destination, build custody and actual execution. This peer does not qualify those prerequisites."
+  ],
+  "actualDirectMethodDeclarations": [
+    "testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+    "testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+    "testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+    "testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+    "testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
+    "testPreCancelledDirectShortcutDoesNotQueueAndCanRetry"
+  ],
+  "countBoundary": [
+    {
+      "scope": "miniapp_authoring",
+      "extra26": false,
+      "expected": 24,
+      "appExpected": 27,
+      "actualCaseExecution": "NOT_RUN",
+      "selectorCount": 24
+    },
+    {
+      "scope": "miniapp_complete",
+      "extra26": false,
+      "expected": 32,
+      "appExpected": 29,
+      "actualCaseExecution": "NOT_RUN",
+      "selectorCount": 32
+    },
+    {
+      "scope": "miniapp_complete",
+      "extra26": true,
+      "expected": 25,
+      "appExpected": 29,
+      "continuation": 26,
+      "actualCaseExecution": "NOT_RUN",
+      "selectorCount": 25
+    }
+  ],
+  "frozenExtra26": {
+    "runtimeSelectors": 25,
+    "appExpected": 29,
+    "continuation": 26,
+    "total": 80,
+    "callbackIncluded": false,
+    "directSuiteIncluded": false,
+    "orderedInventoryExact": true
+  },
+  "separateCurrentAppCountBoundary": {
+    "status": "OUTSIDE_THIS_CHANGE_AND_STILL_UNFIXED_IN_THE_REVIEWED_RUNNER",
+    "authoringExpectedPreserved": 27,
+    "completeExpectedPreserved": 29,
+    "statement": "The current HanlinNativePresentationTests wildcard contains a later reload regression. The author records the resulting pre-existing app-count drift separately. The present 24/32 runtime addition neither repairs that expected-count problem nor makes the complete native route dispatch-ready. Share's subsequent separate count audit is not incorporated into this frozen packet or independently accepted by this peer."
+  },
+  "strictByteChecks": {
+    "wholeInverseChecks": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "groups": [
+          {
+            "label": "append exact direct-adapter methods only in ordinary branch",
+            "offsetBytes": 13985,
+            "oldBytes": 77,
+            "newBytes": 1012,
+            "forward": true
+          }
+        ],
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "groups": [
+          {
+            "label": "bind all six direct XCTest declarations",
+            "offsetBytes": 20188,
+            "oldBytes": 97,
+            "newBytes": 1306,
+            "forward": true
+          },
+          {
+            "label": "ordinary expected runtime counts only",
+            "offsetBytes": 21558,
+            "oldBytes": 98,
+            "newBytes": 98,
+            "forward": true
+          },
+          {
+            "label": "preserve exact original order then callback then direct methods",
+            "offsetBytes": 21937,
+            "oldBytes": 90,
+            "newBytes": 109,
+            "forward": true
+          },
+          {
+            "label": "verify direct selectors absent frozen and unique ordinary",
+            "offsetBytes": 22171,
+            "oldBytes": 78,
+            "newBytes": 213,
+            "forward": true
+          }
+        ],
+        "wholeForward": true,
+        "wholeReverse": true
+      }
+    ],
+    "strictPatchChecks": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "hunks": 1,
+        "exact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "hunks": 1,
+        "exact": true
+      }
+    ],
+    "testMethodCount": 10,
+    "unchangedTestMethodBodies": 9,
+    "onlyChangedTestMethod": "test_current_runtime_selection_preserves_order_and_frozen_extra26",
+    "topLevelRunnerDefinitions": 23,
+    "otherRunnerDefinitionBlocksExact": 22,
+    "finalPacketMembershipExact": true
+  },
+  "originalFocusedCommand": [
+    "<qualified-original-python3>",
+    "Scripts/ProductSplit/test_run_paired_acceptance.py",
+    "PairedSwiftTestingSelectorTests",
+    "-v"
+  ],
+  "fixtureBoundary": {
+    "files": 9,
+    "baselineLogicalBytes": 487711,
+    "candidateLogicalBytes": 488646,
+    "sameCandidateTestForBothArms": true,
+    "selectedUnittestMethods": 2,
+    "actualStatus": "NOT_RUN",
+    "noThirdPartyPythonDependenciesRequiredByTheseSources": true
+  },
+  "supportingRawSources": [
+    {
+      "role": "original-runner",
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "bytes": 123586,
+      "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb"
+    },
+    {
+      "role": "original-test",
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "bytes": 21142,
+      "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72"
+    },
+    {
+      "role": "direct-suite",
+      "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+      "bytes": 43161,
+      "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+    },
+    {
+      "role": "callback-suite",
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af"
+    },
+    {
+      "role": "inventory",
+      "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+      "bytes": 60562,
+      "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+    },
+    {
+      "role": "mini-scheme",
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "role": "entitlements",
+      "path": "Scripts/ProductSplit/simulator_entitlements.py",
+      "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+      "bytes": 3658,
+      "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+    },
+    {
+      "role": "organizer",
+      "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792",
+      "bytes": 156923,
+      "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0"
+    },
+    {
+      "role": "composition",
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+      "bytes": 23420,
+      "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+    },
+    {
+      "role": "authoring",
+      "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+      "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+      "bytes": 13330,
+      "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9"
+    },
+    {
+      "role": "verifier",
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+    },
+    {
+      "role": "workflow",
+      "path": ".github/workflows/validate-app-split.yml",
+      "gitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+      "bytes": 39855,
+      "sha256": "e8126142f626106b9b7dc444d20cf5d36382a24df0f92e4c6614ee2f4a4e74e5"
+    }
+  ],
+  "preservedSwiftTestingDeclarationJoins": [
+    {
+      "selector": "AI_HLYTests/PendingFirstTurnTests/importedMiniAppRepairDispatchesOnceAndPreservesDraftAndSettings()",
+      "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792"
+    },
+    {
+      "selector": "AI_HLYTests/PendingFirstTurnTests/cancelledMiniAppRepairPreservesHomeDraft()",
+      "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792"
+    },
+    {
+      "selector": "AI_HLYTests/HanlinScriptingPlatformCompositionTests/malformedImportedArchiveRetainsOriginalAndStructuredDiagnostic()",
+      "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521"
+    },
+    {
+      "selector": "AI_HLYTests/MiniAppAuthoringToolTests/originalSDKWriteValidateBuildAndRepair()",
+      "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a"
+    },
+    {
+      "selector": "AI_HLYTests/MiniAppAuthoringToolTests/sourceWritePreservesUnrelatedFilesAndTargetsRetainedSource()",
+      "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a"
+    },
+    {
+      "selector": "AI_HLYTests/MiniAppAuthoringToolTests/originalExpoMetroBuildOnEmbeddedNode()",
+      "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a"
+    }
+  ],
+  "authorDiagnostic": "The final descriptive receipt corrects an earlier metadata timeout description: paired AI_HLY authoring timeout is 2100 seconds; MiniApps authoring runtime timeout is 1200 seconds. This correction did not change the runner or test.",
+  "reviewerDiagnostic": "The first JS data extractor selected the earlier SDK04 list-comprehension occurrence instead of the new literal list. It stopped before storing a verdict. Constraining extraction after runtime_expected += 1 resolves the source-only metadata assertion; no source mutation or operative execution occurred.",
+  "limitations": {
+    "portableTests": "NOT_RUN",
+    "nativeCompilation": "NOT_RUN",
+    "nativeTests": "NOT_RUN",
+    "actualRuntimeCaseCount": null,
+    "resourceAdmission": null,
+    "hostOperations": false,
+    "pythonASTOrImports": false,
+    "refsTreesCommitsWritten": false,
+    "reviewArtifactOnly": true
+  }
+}

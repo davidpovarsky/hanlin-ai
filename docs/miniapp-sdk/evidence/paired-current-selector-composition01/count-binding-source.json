@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 1,
+  "kind": "Separate ordinary paired counts and frozen source admission",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+  "composition": {
+    "directParentReceipt": "da7ab08fc82ed7c1d189b657c4de2bec6408621c",
+    "directParentReadback": "ca1875e489dd5326baaadf6b94194b92d5fe32f6",
+    "directPeer": "8edb6812ed2f90b1d91a458c401a2d4964790c9e",
+    "peerScopeAddendum": "bc9d5b72bfbf0a1d7b4b0e585911413db9e9f1ce",
+    "countAudit": "ca03e35b4f77206bc482f7928ca32426d1939e5f",
+    "parentPacketUnmodified": true
+  },
+  "ownership": {
+    "source": "/root/miniapps_share",
+    "soleIndependentPeer": "/root/shortcuts_source",
+    "integrationAndExecution": "/root",
+    "rootAuthorizedSeparateCorrection": true,
+    "noSourceWriterOverlapConfirmed": true
+  },
+  "evidencePrefixProposal": "docs/miniapp-sdk/evidence/direct-shortcut-paired-routing-source01/count-and-frozen-binding-source01",
+  "products": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "preimage": {
+        "gitBlob": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+        "bytes": 124521,
+        "sha256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a"
+      },
+      "candidate": {
+        "gitBlob": "4a1c2764f4830de04c259c111da460415d178551",
+        "bytes": 124567,
+        "sha256": "770302d4c6f7e0214e6d5a94260ff01322e63a9e831534bbe37c73795ae5812a"
+      },
+      "createdAndFullReadback": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "mode": "100644",
+      "preimage": {
+        "gitBlob": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+        "bytes": 22505,
+        "sha256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4"
+      },
+      "candidate": {
+        "gitBlob": "bc68c34143f6a6ebd1f30683360e91d146b90111",
+        "bytes": 26615,
+        "sha256": "cb6bfa31b4ec9958702bafe5120f509f82f351b3bbb18d7e6db444ca232fc0c7"
+      },
+      "createdAndFullReadback": true
+    },
+    {
+      "path": "Scripts/ProductSplit/paired_extra26.py",
+      "mode": "100644",
+      "preimage": {
+        "gitBlob": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6",
+        "bytes": 33979,
+        "sha256": "b3ec17758b36e12fe329ce47cb08e483d906134c4185f7a64ae4a910a393835a"
+      },
+      "candidate": {
+        "gitBlob": "659d74f1c321e881d2dfc40fad2e1053c9be11de",
+        "bytes": 34334,
+        "sha256": "f07ee29eecdfc79ed24c538c872ccff263ba087ec5c06691abc857ea599251ce"
+      },
+      "createdAndFullReadback": true
+    }
+  ],
+  "patch": {
+    "path": "SOURCE.patch",
+    "gitBlob": "3e85aef16e7293d2dae702e17c4f882fc6f64e97",
+    "bytes": 19840,
+    "sha256": "7c336ebefd1ea3c992b77789c9b70d83fe7eaa67b6fc2f98e4a5458a4b2dbf2d"
+  },
+  "changes": {
+    "runner": "Only two count expressions: authoring27 if RUN_EXTRA26 else28; complete29 if RUN_EXTRA26 else30. All23 function blocks, commands, main, result gates and current six direct selectors are byte-exact to8d3a.",
+    "extra26": "Preserve currentPendingSourceBindings values from the already-hash-qualified original inventory. Existing source_snapshot computes its unchanged full snapshot, then enforces exact SHA256 for all20 .swift test-source bindings before returning. The one control runner binding is excluded from this new equality, avoiding an obsolete self-hash while retaining its existing before/after identity check.",
+    "tests": "Use the same unittest module/class, ordinary import/default cross_product, current28/30 assertions and a second definition-only import of the original runner under RUN_EXTRA26 for27/29/25. Append one regression of the actual original source_snapshot hash guard using isolated metadata files and mocked Git-query data.",
+    "noNewWorkflowRunnerHarnessCatalogOrNativeSource": true
+  },
+  "counts": {
+    "ordinaryAuthoring": {
+      "runtime": 24,
+      "app": 28,
+      "total": 52
+    },
+    "ordinaryComplete": {
+      "runtime": 32,
+      "app": 30,
+      "total": 62
+    },
+    "frozenHistorical": {
+      "runtime": 25,
+      "app": 29,
+      "extra26": 26,
+      "total": 80
+    },
+    "currentC6FrozenAdmitted": false,
+    "actualNativeCounts": null
+  },
+  "frozenBinding": {
+    "inventory": {
+      "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+      "bytes": 60562,
+      "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+    },
+    "originalFrozenPresentation": {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "base": "16b4af4490d96c41cb76ed185a1e6d4e828899e7",
+      "gitBlob": "6b019d695ddf634ab1a19f8f10268a2718472af6",
+      "bytes": 14928,
+      "sha256": "200e2c5b9e02b38b2bebbdb91e222893d4622ee3fcaf06186a09c6eda33be182"
+    },
+    "field": "currentPendingSourceBindings",
+    "totalRows": 21,
+    "swiftTestRows": 20,
+    "controlRowsExcludedFromNewEquality": 1,
+    "knownCurrentDrift": [
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "frozenSHA256": "200e2c5b9e02b38b2bebbdb91e222893d4622ee3fcaf06186a09c6eda33be182",
+        "currentSHA256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6",
+        "reason": "Original paired app wildcard now has6 rather than5 methods."
+      },
+      {
+        "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+        "frozenSHA256": "235493a3b33d2a796da655f71c84a6cace6852e9046def2d7562bb162dc4a0f2",
+        "currentSHA256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1",
+        "reason": "The separate extra26 continuation wildcard also now has6 rather than5 methods."
+      }
+    ],
+    "initialCallChain": [
+      "main creates the existing original54 deadline when RUN_EXTRA26 is true.",
+      "Original metadata/runtime/device discovery and owned simulator creation remain unchanged.",
+      "Before simctl boot or native build, main calls capture_inputs.",
+      "capture_inputs calls observe_inputs, which first calls inventory and source_snapshot.",
+      "inventory authenticates the unchanged full inventory SHA and original6 selectors/22 definitions/26 invocations, then retains its exact source-binding values.",
+      "source_snapshot retains four120-second-bounded Git queries, actual file hashing and every existing snapshot field, then rejects any changed bound Swift test source.",
+      "Only a matching source snapshot can continue to original SDK fingerprint/toolchain capture, then the caller's boot/build/test phases.",
+      "All later25/29 result counts, selector arrays, source/product/device identity, job clock and native extra26 reconciliation stay byte-identical."
+    ],
+    "preservedPolicy": "No historical80 result is reassigned; no80→81 promotion. Current c6 is intentionally rejected for frozen execution. Other repository/toolchain/product constraints remain the original before/after custody requirements, not a claim that every repository byte equals the historical commit."
+  },
+  "sourceChecks": {
+    "fullInverse": true,
+    "executed": false,
+    "wholeInverseFiles": 3,
+    "inverseGroups": 10,
+    "strictPatchHunks": 4,
+    "strictPatchFullEquality": true,
+    "allRuntimeSelectorsByteUnchanged": true,
+    "swiftBindings": 20,
+    "protection": [
+      {
+        "source": "runner",
+        "blocks": 23,
+        "unchanged": 23,
+        "changed": [],
+        "protectedBlocks": [
+          {
+            "name": "command",
+            "bytes": 5091,
+            "sha256": "508567be378582a9a04b129575e46dc992d80f2f6e561a4fe46ad1a3f2a2ae15",
+            "exactlyPreserved": true
+          },
+          {
+            "name": "verify_native_result",
+            "bytes": 820,
+            "sha256": "04904096de2f171489f25a3a296973ef5969c5cd05a13f83f1a1e1847283f51b",
+            "exactlyPreserved": true
+          },
+          {
+            "name": "main",
+            "bytes": 46324,
+            "sha256": "c6b6f1bc1f6b5d2b3bbf2766d506a9782aebf9d1d135e1e29c264c0ba3afe559",
+            "exactlyPreserved": true
+          }
+        ]
+      },
+      {
+        "source": "extra26",
+        "blocks": 19,
+        "unchanged": 17,
+        "changed": [
+          "inventory",
+          "source_snapshot"
+        ],
+        "protectedBlocks": [
+          {
+            "name": "Original54Deadline",
+            "bytes": 3238,
+            "sha256": "e38f23e116e437481ca1a588451d68d431f37091a464c342c88678350b750705",
+            "exactlyPreserved": true
+          },
+          {
+            "name": "observe_inputs",
+            "bytes": 1333,
+            "sha256": "a816d9c6e8de37cff2e7dd134ad074f6c4dfdf3d4811cb2b34033e5cc405678e",
+            "exactlyPreserved": true
+          },
+          {
+            "name": "capture_inputs",
+            "bytes": 247,
+            "sha256": "e62c4493aa2b21c737a9b97aadc0245a31f8656acdc5cb1665f0b11bfb6f3f19",
+            "exactlyPreserved": true
+          },
+          {
+            "name": "validate_admission",
+            "bytes": 5596,
+            "sha256": "767e160b52ca598f804f7381dd1c79d28d6fe4176f37524179b4aa6c1d423a80",
+            "exactlyPreserved": true
+          },
+          {
+            "name": "run_native",
+            "bytes": 3267,
+            "sha256": "2ccaba21fb518734199fb4f81a7f35913ea3d5c433f3da898955e8a791d028a9",
+            "exactlyPreserved": true
+          },
+          {
+            "name": "reconcile",
+            "bytes": 4526,
+            "sha256": "5eab251bf98f786ae5e9170a1da500694f519887e1eb4e3074d17c4a6f2ae13a",
+            "exactlyPreserved": true
+          },
+          {
+            "name": "continue_after_paired",
+            "bytes": 6249,
+            "sha256": "7d6e34170b6091f2552ee63062ef437a4d8d2496173de15ed22e92bffce06f6d",
+            "exactlyPreserved": true
+          }
+        ]
+      }
+    ],
+    "oldCommandEvidenceClass": {
+      "bytes": 17055,
+      "sha256": "9ffc2d0384030f55e920bbc30eb198699184ec666ed3b854ceeb7366974a72b2",
+      "unchanged": true
+    },
+    "allTenOldTestMethodsRetained": [
+      "test_failed_minibuild_records_execution_without_starting_ai_or_ui",
+      "test_success_keeps_streamed_output_environment_and_completed_contract",
+      "test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup",
+      "test_launch_failure_is_not_reported_as_an_executed_build",
+      "test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout",
+      "test_timeout_retains_partial_output_kills_child_and_preserves_minus_one",
+      "test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt",
+      "test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup",
+      "test_method_filters_match_the_original_swift_testing_signatures",
+      "test_current_runtime_selection_preserves_order_and_frozen_extra26"
+    ],
+    "totalMethods": 11,
+    "selectedPortableMethods": 3,
+    "sourceImportASTOrExecution": false
+  },
+  "inverses": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "preimage": {
+        "gitBlob": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+        "bytes": 124521,
+        "sha256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a"
+      },
+      "candidate": {
+        "gitBlob": "4a1c2764f4830de04c259c111da460415d178551",
+        "bytes": 124567,
+        "sha256": "770302d4c6f7e0214e6d5a94260ff01322e63a9e831534bbe37c73795ae5812a"
+      },
+      "reverseGroupOrder": true,
+      "wholeEqualityVerified": true,
+      "groups": [
+        {
+          "label": "ordinary authoring count28; frozen27 exact",
+          "offsetUTF16": 1931,
+          "offsetBytes": 1931,
+          "before": "\"AI_HLYUITests/MiniAppAuthoringUITests\"], 27),",
+          "after": "\"AI_HLYUITests/MiniAppAuthoringUITests\"], 27 if RUN_EXTRA26 else 28),",
+          "beforeBytes": 46,
+          "afterBytes": 69,
+          "beforeWholeSHA256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a",
+          "afterWholeSHA256": "ad9097f7e79aa9ef29ea0d50dc9a8d7cacbe356b2ce1b7410d2fd36dddf47dcd"
+        },
+        {
+          "label": "ordinary complete count30; frozen29 exact",
+          "offsetUTF16": 2863,
+          "offsetBytes": 2863,
+          "before": "    TEST_PLANS[\"miniapp_authoring\"][0] + TEST_PLANS[\"miniapp_sdk04\"][0], 29)",
+          "after": "    TEST_PLANS[\"miniapp_authoring\"][0] + TEST_PLANS[\"miniapp_sdk04\"][0], 29 if RUN_EXTRA26 else 30)",
+          "beforeBytes": 76,
+          "afterBytes": 99,
+          "beforeWholeSHA256": "ad9097f7e79aa9ef29ea0d50dc9a8d7cacbe356b2ce1b7410d2fd36dddf47dcd",
+          "afterWholeSHA256": "770302d4c6f7e0214e6d5a94260ff01322e63a9e831534bbe37c73795ae5812a"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "preimage": {
+        "gitBlob": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+        "bytes": 22505,
+        "sha256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4"
+      },
+      "candidate": {
+        "gitBlob": "bc68c34143f6a6ebd1f30683360e91d146b90111",
+        "bytes": 26615,
+        "sha256": "cb6bfa31b4ec9958702bafe5120f509f82f351b3bbb18d7e6db444ca232fc0c7"
+      },
+      "reverseGroupOrder": true,
+      "wholeEqualityVerified": true,
+      "groups": [
+        {
+          "label": "bind ordinary portable import explicitly",
+          "offsetUTF16": 368,
+          "offsetBytes": 368,
+          "before": "with patch.dict(os.environ, {\"SPLIT_EVIDENCE\": tempfile.gettempdir()}):",
+          "after": "with patch.dict(os.environ, {\"SPLIT_EVIDENCE\": tempfile.gettempdir(), \"PAIRED_TEST_SCOPE\": \"cross_product\"}):",
+          "beforeBytes": 71,
+          "afterBytes": 109,
+          "beforeWholeSHA256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4",
+          "afterWholeSHA256": "fd85bfae506263924c46ee53a3f6745986db6e790fa8e8a61bb9870bbf05f2e3"
+        },
+        {
+          "label": "complete current app expected30 in signature regression",
+          "offsetUTF16": 18539,
+          "offsetBytes": 18539,
+          "before": "        self.assertEqual(expected, 29)\n",
+          "after": "        self.assertEqual(expected, 30)\n",
+          "beforeBytes": 39,
+          "afterBytes": 39,
+          "beforeWholeSHA256": "fd85bfae506263924c46ee53a3f6745986db6e790fa8e8a61bb9870bbf05f2e3",
+          "afterWholeSHA256": "66111383c444187178152425380c3aaa3818644730165100069da4d7e8847129"
+        },
+        {
+          "label": "complete current app plan expected30 in selector regression",
+          "offsetUTF16": 19825,
+          "offsetBytes": 19825,
+          "before": "                         (original[\"hanlin\"][\"selectors\"], 29))\n",
+          "after": "                         (original[\"hanlin\"][\"selectors\"], 30))\n",
+          "beforeBytes": 64,
+          "afterBytes": 64,
+          "beforeWholeSHA256": "66111383c444187178152425380c3aaa3818644730165100069da4d7e8847129",
+          "afterWholeSHA256": "c59881b16cc08b12d7ae8d9700c48b0e82309041934e83d24dc3b9fff5aec368"
+        },
+        {
+          "label": "ordinary authoring28 and isolated frozen import assertions",
+          "offsetUTF16": 22422,
+          "offsetBytes": 22422,
+          "before": "        self.assertEqual(runner.TEST_PLANS[\"miniapp_authoring\"][1], 27)\n",
+          "after": "        self.assertEqual(runner.TEST_PLANS[\"miniapp_authoring\"][1], 28)\n\n        with patch.dict(os.environ, {\"SPLIT_EVIDENCE\": tempfile.gettempdir(),\n                                     \"PAIRED_TEST_SCOPE\": \"miniapp_complete_with_extra26\"}):\n            frozen_spec = importlib.util.spec_from_file_location(\n                \"paired_frozen_selector_runner\", HERE / \"run_paired_acceptance.py\")\n            frozen_runner = importlib.util.module_from_spec(frozen_spec)\n            frozen_spec.loader.exec_module(frozen_runner)\n        self.assertTrue(frozen_runner.RUN_EXTRA26)\n        self.assertEqual(frozen_runner.TEST_PLANS[\"miniapp_authoring\"][1], 27)\n        self.assertEqual(frozen_runner.TEST_PLANS[\"miniapp_complete\"],\n                         (original[\"hanlin\"][\"selectors\"], 29))\n        self.assertEqual(frozen_runner.select_original_runtime_tests(\n            frozen_runner.TEST_SCOPE, run_extra26=frozen_runner.RUN_EXTRA26),\n            (old_runtime, 25))\n",
+          "beforeBytes": 72,
+          "afterBytes": 969,
+          "beforeWholeSHA256": "c59881b16cc08b12d7ae8d9700c48b0e82309041934e83d24dc3b9fff5aec368",
+          "afterWholeSHA256": "069eaac862315f41df7722b4ee8db5a3ecb0aba88a567505d6fb431ee78c2168"
+        },
+        {
+          "label": "append original snapshot regression before existing unittest entry",
+          "offsetUTF16": 23391,
+          "offsetBytes": 23391,
+          "before": "\n\nif __name__ == \"__main__\":\n",
+          "after": "\n    def test_frozen_extra26_rejects_changed_test_source_before_native_work(self):\n        import paired_extra26 as extra\n\n        # Exercise the original hash reader on isolated metadata fixtures only.\n        # The Git responses are unit inputs; no product, native or Git command runs.\n        with tempfile.TemporaryDirectory() as temporary:\n            root = Path(temporary)\n            source = \"HanlinMiniAppsTests/OriginalFrozenTests.swift\"\n            original_bytes = b\"original frozen test source\\n\"\n            expected = hashlib.sha256(original_bytes).hexdigest()\n            scope = {\n                \"exactMethods\": [{\"sourceFile\": source}],\n                \"currentSourcePaths\": [source],\n                \"currentSourceBindings\": {\n                    source: expected,\n                    \"Scripts/ProductSplit/run_paired_acceptance.py\": \"0\" * 64,\n                },\n            }\n            paths = {\n                source, \"Scripts/ProductSplit/run_paired_acceptance.py\",\n                \"Scripts/ProductSplit/paired_extra26.py\", \"Scripts/CI/verify_selected_tests.py\",\n                \"AI_HLY.xcodeproj/project.pbxproj\", \"HanlinMiniAppsApp/HanlinMiniApps.entitlements\",\n                \"AI_HLY/AI_HLY.entitlements\", extra.INVENTORY,\n            }\n            for name in paths:\n                path = root / name\n                path.parent.mkdir(parents=True, exist_ok=True)\n                path.write_bytes(original_bytes if name == source else b\"unchanged metadata fixture\\n\")\n\n            def git_output(argv, **options):\n                self.assertEqual(argv[:3], [\"git\", \"-C\", str(root)])\n                self.assertEqual(options, {\"timeout\": 120})\n                arguments = argv[3:]\n                if arguments == [\"rev-parse\", \"HEAD\"]:\n                    return b\"a\" * 40 + b\"\\n\"\n                if arguments == [\"diff\", \"--binary\", \"--no-ext-diff\", \"HEAD\", \"--\"]:\n                    return b\"\"\n                if arguments in ([\"ls-files\", \"--others\", \"--exclude-standard\", \"-z\"],\n                                 [\"ls-files\", \"--stage\", \"-z\"]):\n                    return b\"\"\n                self.fail(\"Unexpected original Git query: \" + repr(arguments))\n\n            with patch.object(extra.subprocess, \"check_output\", side_effect=git_output):\n                before = extra.source_snapshot(root, scope)\n                self.assertEqual(before[\"selectedInputs\"][source], expected)\n                self.assertNotEqual(before[\"selectedInputs\"][\"Scripts/ProductSplit/run_paired_acceptance.py\"],\n                                    scope[\"currentSourceBindings\"][\"Scripts/ProductSplit/run_paired_acceptance.py\"])\n                (root / source).write_bytes(original_bytes + b\"new wildcard test member\\n\")\n                with self.assertRaisesRegex(RuntimeError,\n                                            \"Frozen original paired54/extra26 test source changed\"):\n                    extra.source_snapshot(root, scope)\n\n        document = json.loads((runner.ROOT / extra.INVENTORY).read_text())\n        self.assertEqual(extra.inventory(runner.ROOT)[\"currentSourceBindings\"],\n                         document[\"currentPendingSourceBindings\"])\n\n\nif __name__ == \"__main__\":\n",
+          "beforeBytes": 29,
+          "afterBytes": 3204,
+          "beforeWholeSHA256": "069eaac862315f41df7722b4ee8db5a3ecb0aba88a567505d6fb431ee78c2168",
+          "afterWholeSHA256": "cb6bfa31b4ec9958702bafe5120f509f82f351b3bbb18d7e6db444ca232fc0c7"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/ProductSplit/paired_extra26.py",
+      "preimage": {
+        "gitBlob": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6",
+        "bytes": 33979,
+        "sha256": "b3ec17758b36e12fe329ce47cb08e483d906134c4185f7a64ae4a910a393835a"
+      },
+      "candidate": {
+        "gitBlob": "659d74f1c321e881d2dfc40fad2e1053c9be11de",
+        "bytes": 34334,
+        "sha256": "f07ee29eecdfc79ed24c538c872ccff263ba087ec5c06691abc857ea599251ce"
+      },
+      "reverseGroupOrder": true,
+      "wholeEqualityVerified": true,
+      "groups": [
+        {
+          "label": "retain immutable original source-binding values",
+          "offsetUTF16": 5433,
+          "offsetBytes": 5433,
+          "before": "    scope[\"currentSourcePaths\"] = list(document[\"currentPendingSourceBindings\"])\n",
+          "after": "    scope[\"currentSourcePaths\"] = list(document[\"currentPendingSourceBindings\"])\n    scope[\"currentSourceBindings\"] = document[\"currentPendingSourceBindings\"]\n",
+          "beforeBytes": 81,
+          "afterBytes": 159,
+          "beforeWholeSHA256": "b3ec17758b36e12fe329ce47cb08e483d906134c4185f7a64ae4a910a393835a",
+          "afterWholeSHA256": "afdad046c853af171b5d89c4ba8cfc66149c053b090b74e730b44edb72a464ed"
+        },
+        {
+          "label": "retain snapshot before checking frozen source bindings",
+          "offsetUTF16": 6765,
+          "offsetBytes": 6765,
+          "before": "    return {\"head\": head, \"canonicalWorkingPatchSHA256\": hashlib.sha256(patch).hexdigest(),",
+          "after": "    snapshot = {\"head\": head, \"canonicalWorkingPatchSHA256\": hashlib.sha256(patch).hexdigest(),",
+          "beforeBytes": 91,
+          "afterBytes": 95,
+          "beforeWholeSHA256": "afdad046c853af171b5d89c4ba8cfc66149c053b090b74e730b44edb72a464ed",
+          "afterWholeSHA256": "d82fb4d9f5392c60942d98c4f9803063ecbca5edda75977af2d3e9bd0d604de3"
+        },
+        {
+          "label": "fail closed on changed original Swift test bytes",
+          "offsetUTF16": 7100,
+          "offsetBytes": 7100,
+          "before": "            \"selectedInputs\": {name: sha256(root / name) for name in selected}}\n",
+          "after": "            \"selectedInputs\": {name: sha256(root / name) for name in selected}}\n    for name, expected in scope[\"currentSourceBindings\"].items():\n        if name.endswith(\".swift\"):\n            require(snapshot[\"selectedInputs\"][name] == expected,\n                    \"Frozen original paired54/extra26 test source changed: \" + name)\n    return snapshot\n",
+          "beforeBytes": 80,
+          "afterBytes": 353,
+          "beforeWholeSHA256": "d82fb4d9f5392c60942d98c4f9803063ecbca5edda75977af2d3e9bd0d604de3",
+          "afterWholeSHA256": "f07ee29eecdfc79ed24c538c872ccff263ba087ec5c06691abc857ea599251ce"
+        }
+      ]
+    }
+  ],
+  "portablePlan": {
+    "argv": [
+      "<qualified-existing-python3>",
+      "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "PairedSwiftTestingSelectorTests",
+      "-v"
+    ],
+    "entrypoint": "Existing unittest.main(); no added runner, wrapper or controller.",
+    "cwd": "<fresh-owned-exact-repository-layout>",
+    "selectedMethods": [
+      "test_method_filters_match_the_original_swift_testing_signatures",
+      "test_current_runtime_selection_preserves_order_and_frozen_extra26",
+      "test_frozen_extra26_rejects_changed_test_source_before_native_work"
+    ],
+    "baseline": {
+      "runner": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+      "extra26": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6",
+      "sameFinalTest": "bc68c34143f6a6ebd1f30683360e91d146b90111",
+      "actual": "NOT_RUN",
+      "expectedSourceInference": "Existing two selector methods encounter ordinary29-vs30 assertion failures. The original snapshot accepts a mutated bound test file, so the new assertRaises fails after its unchanged-file positive control. Preserve actual outcomes, including any different setup failure, if run."
+    },
+    "candidate": {
+      "runner": "4a1c2764f4830de04c259c111da460415d178551",
+      "extra26": "659d74f1c321e881d2dfc40fad2e1053c9be11de",
+      "sameFinalTest": "bc68c34143f6a6ebd1f30683360e91d146b90111",
+      "actual": "NOT_RUN",
+      "expectedSourceInference": "All3 original-class methods pass; source inference only."
+    },
+    "sameFinalTestAndOtherSevenFilesForBoth": true,
+    "exactFixture": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "baseline": {
+          "gitBlob": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+          "bytes": 124521,
+          "sha256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a"
+        },
+        "candidate": {
+          "gitBlob": "4a1c2764f4830de04c259c111da460415d178551",
+          "bytes": 124567,
+          "sha256": "770302d4c6f7e0214e6d5a94260ff01322e63a9e831534bbe37c73795ae5812a"
+        }
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "baseline": {
+          "gitBlob": "bc68c34143f6a6ebd1f30683360e91d146b90111",
+          "bytes": 26615,
+          "sha256": "cb6bfa31b4ec9958702bafe5120f509f82f351b3bbb18d7e6db444ca232fc0c7"
+        },
+        "candidate": {
+          "gitBlob": "bc68c34143f6a6ebd1f30683360e91d146b90111",
+          "bytes": 26615,
+          "sha256": "cb6bfa31b4ec9958702bafe5120f509f82f351b3bbb18d7e6db444ca232fc0c7"
+        }
+      },
+      {
+        "path": "Scripts/ProductSplit/simulator_entitlements.py",
+        "baseline": {
+          "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+          "bytes": 3658,
+          "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+        },
+        "candidate": {
+          "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+          "bytes": 3658,
+          "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+        }
+      },
+      {
+        "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+        "baseline": {
+          "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792",
+          "bytes": 156923,
+          "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0"
+        },
+        "candidate": {
+          "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792",
+          "bytes": 156923,
+          "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0"
+        }
+      },
+      {
+        "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+        "baseline": {
+          "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+          "bytes": 23420,
+          "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+        },
+        "candidate": {
+          "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+          "bytes": 23420,
+          "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+        }
+      },
+      {
+        "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+        "baseline": {
+          "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+          "bytes": 13330,
+          "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9"
+        },
+        "candidate": {
+          "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+          "bytes": 13330,
+          "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9"
+        }
+      },
+      {
+        "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+        "baseline": {
+          "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+          "bytes": 60562,
+          "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+        },
+        "candidate": {
+          "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+          "bytes": 60562,
+          "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+        }
+      },
+      {
+        "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "baseline": {
+          "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+          "bytes": 40566,
+          "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af"
+        },
+        "candidate": {
+          "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+          "bytes": 40566,
+          "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af"
+        }
+      },
+      {
+        "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+        "baseline": {
+          "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+          "bytes": 43161,
+          "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+        },
+        "candidate": {
+          "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+          "bytes": 43161,
+          "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+        }
+      },
+      {
+        "path": "Scripts/ProductSplit/paired_extra26.py",
+        "baseline": {
+          "gitBlob": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6",
+          "bytes": 33979,
+          "sha256": "b3ec17758b36e12fe329ce47cb08e483d906134c4185f7a64ae4a910a393835a"
+        },
+        "candidate": {
+          "gitBlob": "659d74f1c321e881d2dfc40fad2e1053c9be11de",
+          "bytes": 34334,
+          "sha256": "f07ee29eecdfc79ed24c538c872ccff263ba087ec5c06691abc857ea599251ce"
+        }
+      }
+    ],
+    "fixtureFiles": 10,
+    "baselineLogicalBytes": 526735,
+    "candidateLogicalBytes": 527136,
+    "changedInputsBetweenPhases": [
+      "Scripts/ProductSplit/run_paired_acceptance.py",
+      "Scripts/ProductSplit/paired_extra26.py"
+    ],
+    "nineOriginalPathsRetained": [
+      "Scripts/ProductSplit/run_paired_acceptance.py",
+      "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "Scripts/ProductSplit/simulator_entitlements.py",
+      "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+      "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift"
+    ],
+    "tenthExistingDependency": "Scripts/ProductSplit/paired_extra26.py",
+    "python": "Existing qualified Python3.11+; original extra26.sha256 uses hashlib.file_digest. No install or substituted hashing helper.",
+    "thirdPartyPackages": [],
+    "originalStdlib": [
+      "pathlib",
+      "hashlib",
+      "importlib.util",
+      "json",
+      "os",
+      "re",
+      "signal",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time",
+      "unittest",
+      "unittest.mock",
+      "datetime",
+      "html",
+      "plistlib",
+      "stat",
+      "shutil",
+      "threading",
+      "uuid",
+      "zipfile",
+      "http.client",
+      "http.server",
+      "urllib.parse",
+      "struct"
+    ],
+    "addedOriginalStdlib": [
+      "collections",
+      "math"
+    ],
+    "importEffects": "Definition-only imports of the two original modules; the second runner import is not __main__. The new test creates8 small temporary metadata files and calls original file hashing. Original Git-query responses alone are mocked; no Git executable, child process, native main, Swift compiler, simulator or SDK producer is invoked by the selected class.",
+    "unitFixtureLimits": "Synthetic Git head and tiny file bodies are unit inputs only; not a real checkout, native product, runtime source receipt or acceptance authority.",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "<qualified-owned-writable-temp>"
+    },
+    "control": "Root may reuse the existing bounded original Python execution/closure family after fresh tool/source/resource qualification. Its limits are not modified by this packet.",
+    "authority": null,
+    "actualTools": null,
+    "resourceAdmission": null,
+    "results": null
+  },
+  "readset": {
+    "baseCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+    "originalCurrentRunner": {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "bytes": 123586,
+      "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb"
+    },
+    "originalCurrentTest": {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "bytes": 21142,
+      "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72"
+    },
+    "composedRunnerParent": {
+      "gitBlob": "8d3a21607bb9affceb738a05223ae22e1aad1d54",
+      "bytes": 124521,
+      "sha256": "b9ca4b96c78847d37058168035517038068e875cee5d8baa16e580710467896a"
+    },
+    "composedTestParent": {
+      "gitBlob": "819ce658c6b651aae5630de8d5e2af98a7b52430",
+      "bytes": 22505,
+      "sha256": "68dd97b907acc250840e12916b6176afd85a94832b7077000552dc8c700b97d4"
+    },
+    "originalExtra26": {
+      "path": "Scripts/ProductSplit/paired_extra26.py",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6",
+      "bytes": 33979,
+      "sha256": "b3ec17758b36e12fe329ce47cb08e483d906134c4185f7a64ae4a910a393835a"
+    },
+    "frozenInventory": {
+      "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+      "bytes": 60562,
+      "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+    },
+    "originalExtra26TestsReadOnly": {
+      "path": "Scripts/CI/Tests/test_paired_extra26.py",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "474e1c87075802b99b770ed8985671b8bebc56c8",
+      "bytes": 16219,
+      "sha256": "0aa342638bfb780733fb23be3c02f5f8c5c0b3cdac4b7eb716a6ce141cc2688e"
+    },
+    "workflow": {
+      "path": ".github/workflows/validate-app-split.yml",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+      "bytes": 39855,
+      "sha256": "e8126142f626106b9b7dc444d20cf5d36382a24df0f92e4c6614ee2f4a4e74e5"
+    },
+    "scheme": {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    "project": {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+      "bytes": 341932,
+      "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2"
+    },
+    "resultVerifier": {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "base": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+    },
+    "countAudit": "ca03e35b4f77206bc482f7928ca32426d1939e5f"
+  },
+  "diagnostics": [
+    "An in-memory-only draft over-escaped four Python byte-literal newline sequences and assigned an unused alias. Text review corrected both before Git publication or execution; no source/body was executed.",
+    "A metadata-only receipt assembly raised an undefined-local ReferenceError before any Git create, host or product execution. Corrected in this final assembly; operative source blobs were unchanged."
+  ],
+  "outcomes": {
+    "portable": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hostCalls": false,
+    "ASTCompilerProductImport": false,
+    "refTreeCommitWrites": false
+  }
+}

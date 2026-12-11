@@ -1,0 +1,38 @@
+test_current_runtime_selection_preserves_order_and_frozen_extra26 (__main__.PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26) ... FAIL
+test_frozen_extra26_rejects_changed_test_source_before_native_work (__main__.PairedSwiftTestingSelectorTests.test_frozen_extra26_rejects_changed_test_source_before_native_work) ... FAIL
+test_method_filters_match_the_original_swift_testing_signatures (__main__.PairedSwiftTestingSelectorTests.test_method_filters_match_the_original_swift_testing_signatures) ... FAIL
+
+======================================================================
+FAIL: test_current_runtime_selection_preserves_order_and_frozen_extra26 (__main__.PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/shortcuts-paired-selectors-20261211-0513-3be487f3/baseline/Scripts/ProductSplit/test_run_paired_acceptance.py", line 347, in test_current_runtime_selection_preserves_order_and_frozen_extra26
+    self.assertEqual(runner.TEST_PLANS["miniapp_complete"],
+AssertionError: Tuples differ: (['AI[1063 chars]testPreparedExpoWidgetPublicationReachesExistingConsumer'], 29) != (['AI[1063 chars]testPreparedExpoWidgetPublicationReachesExistingConsumer'], 30)
+
+First differing element 1:
+29
+30
+
+Diff is 1200 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_frozen_extra26_rejects_changed_test_source_before_native_work (__main__.PairedSwiftTestingSelectorTests.test_frozen_extra26_rejects_changed_test_source_before_native_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/shortcuts-paired-selectors-20261211-0513-3be487f3/baseline/Scripts/ProductSplit/test_run_paired_acceptance.py", line 449, in test_frozen_extra26_rejects_changed_test_source_before_native_work
+    with self.assertRaisesRegex(RuntimeError,
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_method_filters_match_the_original_swift_testing_signatures (__main__.PairedSwiftTestingSelectorTests.test_method_filters_match_the_original_swift_testing_signatures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/shortcuts-paired-selectors-20261211-0513-3be487f3/baseline/Scripts/ProductSplit/test_run_paired_acceptance.py", line 326, in test_method_filters_match_the_original_swift_testing_signatures
+    self.assertEqual(expected, 30)
+AssertionError: 29 != 30
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.023s
+
+FAILED (failures=3)
