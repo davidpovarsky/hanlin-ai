@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_COHERENT_SDK_PROFILE_SOURCE_REVIEW",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root/miniapps_share",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+  "canonicalSDK": "580beb56669020ad9771ee669d3dd78df8c791a9",
+  "sourceReceipt": "8861caf47b73753f333e20fe0135f616f65a47e7",
+  "authorReadback": "5b3c002f93d993be11ea632b074ffa264bf6098c",
+  "packet": [
+    {
+      "role": "adapter",
+      "gitBlob": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+      "bytes": 15397,
+      "sha256": "553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54"
+    },
+    {
+      "role": "test",
+      "gitBlob": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+      "bytes": 43798,
+      "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb"
+    },
+    {
+      "role": "patch",
+      "gitBlob": "b2964acaa33fd222cec0a2cdc5b016a20861edcd",
+      "bytes": 16561,
+      "sha256": "5cfefb0a26edec5d10157f20f37fcf5b0ba3690162e2dcc33849ea9359434668"
+    },
+    {
+      "role": "receipt",
+      "gitBlob": "8861caf47b73753f333e20fe0135f616f65a47e7",
+      "bytes": 57156,
+      "sha256": "d8286757140e375c91cd6be9469e22692dbeb6f6c6e51ce2b6dfdced72bb3a33"
+    },
+    {
+      "role": "readback",
+      "gitBlob": "5b3c002f93d993be11ea632b074ffa264bf6098c",
+      "bytes": 1477,
+      "sha256": "db821bc215cbb323acd3f683029b75019abceae9e10ecba3179c6dccb317dd40"
+    }
+  ],
+  "packetObjects": 5,
+  "packetBytes": 134389,
+  "wholeInverse": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "groups": 2,
+      "allOffsetsVerified": true,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "groups": 2,
+      "allOffsetsVerified": true,
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "strictPatch": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "hunks": 2,
+      "exact": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "hunks": 2,
+      "exact": true
+    }
+  ],
+  "full40HexPatchIndexesAnd100644Modes": true,
+  "sourceDecision": {
+    "problem": "The existing single legacy profile rejects authentic canonical580's generator and project before preparation writes.",
+    "change": "Preserves the original seven-entry SDK_INPUTS; adds a complete second profile overriding only the two genuine changed hashes; accepts any single complete profile with all seven members.",
+    "whyMixedCannotPass": "The all-seven test is nested inside any-profile. A legacy generator with current project, or current generator with legacy project, satisfies neither complete profile.",
+    "unchanged": [
+      "full explicit immutable revision validation",
+      "checkout root and HEAD identity",
+      "tracked regular Git modes, symlink/path and whole Git-body comparisons",
+      "separate source checkout rules",
+      "owned absent output and exact NativeArtifacts path",
+      "all fixed Hanlin fixture content checks",
+      "app insertions, storage bindings, target overlay, product list and lock contents",
+      "original four producer argv and --generate post-read checks",
+      "validation before first write and exclusive file creation",
+      "entire original helper flow and all9 prior test methods"
+    ],
+    "hashesAreCompatibilityProfile": "The seven hashes qualify preparation compatibility, while unchanged checkout_inputs binds the complete selected tracked source set to the caller's genuine revision. This is not a new complete-package hash allowlist.",
+    "noScopeBroadening": "No runtime worker, renderer, generator, installer, native target, fixture identity or signing change."
+  },
+  "sdkProfileEvidence": {
+    "originalFixtureRows": [
+      {
+        "path": "Package.swift",
+        "bytes": 539,
+        "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+        "gitBlob": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13"
+      },
+      {
+        "path": "HostIntegration/install.py",
+        "bytes": 1994,
+        "sha256": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+        "gitBlob": "526c6ded500150988cb556b817f1931b8a890b08"
+      },
+      {
+        "path": "Examples/ActionsLab/generate.py",
+        "bytes": 2381,
+        "sha256": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704",
+        "gitBlob": "d8f19d9609dac0a0660d0217d30776cda50be1d9"
+      },
+      {
+        "path": "Examples/ActionsLab/project.yml",
+        "bytes": 3646,
+        "sha256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe",
+        "gitBlob": "540f0b736dfb9a8fa3a2cc52d563e2c906bb2318"
+      },
+      {
+        "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+        "bytes": 2051,
+        "sha256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+        "gitBlob": "dbf720edc909f87d6af34ce4397d9c0a68a1f491"
+      },
+      {
+        "path": "Examples/ActionsLab/Info.plist",
+        "bytes": 1161,
+        "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+        "gitBlob": "be7e9fd74be7317e792562e72cb8b06816d23d9b"
+      },
+      {
+        "path": "Examples/ActionsLab/Group.entitlements",
+        "bytes": 296,
+        "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+        "gitBlob": "3c6c91362e29af0add8950a92f3a67fb5f1c5403"
+      }
+    ],
+    "currentOverrides": [
+      {
+        "path": "Examples/ActionsLab/generate.py",
+        "bytes": 3344,
+        "sha256": "94835eac6651603893b4b25064da655a0d30924914129b73ba87eadca6afd25b",
+        "gitBlob": "25f1a6d68f80364df2c49502d567f3d771391627"
+      },
+      {
+        "path": "Examples/ActionsLab/project.yml",
+        "bytes": 3752,
+        "sha256": "a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185",
+        "gitBlob": "419e8cdd953aedc7d6df6beb85d5ab1cb3d2d935"
+      }
+    ],
+    "currentSevenBodiesIndependentlyFetched": true,
+    "membership": "Five shared files independently fetched at canonical580; both current changed files fetched at580; both legacy-only changed files fetched at1f1. All literal bodies are exact. The two Hanlin preimages were independently fetched atd03.",
+    "projectAndGenerator": {
+      "projectWhole106Reverse": true,
+      "generatorPrefixBytes": 1560,
+      "generatorPrefixSHA256": "aceb3fb95b4231099315b98da8270fb17282c4bb02da1ce3a5b077b9ef11628c",
+      "unchangedInstallerAndXcodeGenArgv": true,
+      "sourceOnly": true
+    },
+    "fullSDK44Tree": "Author records44/288418 from actual580. This peer did not repeat that complete tree census and does not convert the compatibility-profile check into native/source-stage acceptance."
+  },
+  "regression": {
+    "originalDeclaredMethods": 9,
+    "currentDeclaredMethods": 12,
+    "oldMethodsAndFooterByteExact": true,
+    "selectedOriginalClass": "OptionalSystemSharePreparationTests",
+    "selectedMethods": 7,
+    "oldSelected": 4,
+    "newSelected": 3,
+    "newScenarios": {
+      "validCurrentProfile": 1,
+      "mixedPairs": 2,
+      "missingInputs": 14,
+      "uncommittedCurrentInputs": 2
+    },
+    "sameFinalTestSourceInBothArms": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+    "baselineProducer": "990cc77e026d5d26ebf72cb676a376569d478598",
+    "candidateProducer": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+    "expectedRed": "Complete canonical580 fixture reaches unchanged real checkout validation then the old producer raises its unsupported-input ValueError. This positive method is the discriminator; negative cases do not rely on new wording.",
+    "expectedGreen": "Seven selected methods expected to pass. Actual outcome not observed by this source peer.",
+    "fixtureReality": "Existing TemporaryDirectory fixture uses actual Git init/add/commit and passes its actual fixture commit. Embedded authentic source bodies are data and are never executed as generator/installers. Its commit is not labeled as the whole original SDK commit.",
+    "preserves": {
+      "trackedInputs": true,
+      "originalAppSwitchHash": true,
+      "originalOverlay": true,
+      "originalGeneratorAndXcodeGenCommands": true,
+      "noVendorOrNativeCacheProduced": true
+    },
+    "status": "NOT_RUN"
+  },
+  "portableRoute": {
+    "argv": [
+      "<qualified Python3.10+>",
+      "-B",
+      "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "OptionalSystemSharePreparationTests",
+      "-v"
+    ],
+    "cwd": "isolated source root",
+    "filesPerArm": 13,
+    "baselineBytes": 323789,
+    "candidateBytes": 324313,
+    "onlyArmChange": "prepare_actions_lab.py",
+    "closure": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "gitBlob": "990cc77e026d5d26ebf72cb676a376569d478598",
+        "bytes": 14873,
+        "sha256": "0128ab8d3034ec16e8753ad8499d0d1b3c5e66b59046a44c4198fd211886fdb9"
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "gitBlob": "4bc3da95ba5954341e259674d3ae708e7f69c3be",
+        "bytes": 30449,
+        "sha256": "e8f63a7ea76964d3cceee95d7c7a66bb7799512bb70c6f01739eb6395a0c4c2c"
+      },
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "gitBlob": "0a920bd9d3a11027db7566a9d2456c450f970cc7",
+        "bytes": 57398,
+        "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b"
+      },
+      {
+        "path": "Scripts/ProductSplit/miniapps_extensions.py",
+        "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+        "bytes": 9346,
+        "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "gitBlob": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+        "bytes": 27514,
+        "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586"
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+      },
+      {
+        "path": "Scripts/SDK/install.py",
+        "gitBlob": "586300f213d332fe0401a6e05743872d0a54e934",
+        "bytes": 29635,
+        "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5"
+      },
+      {
+        "path": "Scripts/SDK/generate_manifest.py",
+        "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+        "bytes": 31443,
+        "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+      },
+      {
+        "path": "Scripts/SDK/native_artifacts.py",
+        "gitBlob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+        "bytes": 55791,
+        "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+        "gitBlob": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+        "bytes": 20612,
+        "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+        "gitBlob": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+        "bytes": 7403,
+        "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+        "gitBlob": "670a5714ca21df86605001138f080272e9b1cf51",
+        "bytes": 1540,
+        "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+        "gitBlob": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+        "bytes": 20009,
+        "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+      }
+    ],
+    "baselineOverlays": [
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "gitBlob": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+        "bytes": 43798,
+        "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb"
+      }
+    ],
+    "candidateOverlays": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "gitBlob": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+        "bytes": 15397,
+        "sha256": "553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54"
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "gitBlob": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+        "bytes": 43798,
+        "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb"
+      }
+    ],
+    "allThirteenFullBodiesHashJoined": true,
+    "importReview": "The four original imports only define metadata/functions/classes and adjust sys.path. update_project.FILE is a Path; no read or update() occurs on import. The five separate graph methods' setUpClass is not selected. extension_inventory creates pure dataclass inventory rows.",
+    "projectPBXRequiredForFocusedClass": false,
+    "fullTwelveMethodModuleRequiresAuthenticProjectPBX": true,
+    "tools": "Existing Python3.10+ and Git; owned TMPDIR and disabled bytecode. No Swift/XcodeGen/network/install command in selected preparation tests.",
+    "outerControl": "Original Git subprocess calls have no individual timeout. Root must use its existing finite outer process/resource/cleanup route. This peer adds no runner or execution grant."
+  },
+  "nativeBoundary": {
+    "allOriginalElevenUIFixtureMethods": "Unchanged and NOT_RUN by this work",
+    "genuineGeneratedProfile": "NOT_PRODUCED; current selected products/dependencies/source closure/lock must come from the original generator/installer.",
+    "historicalControls": "Old e959 profile numbers/receipts cannot be relabeled as current. Root must bind genuine current generation/overlay/build artifacts and owned device/environment before native use.",
+    "canonicalVsQA": "Canonical580 retains original app identifiers. Frozen QA6e592/0ea712 is separate and unchanged.",
+    "shortcutsResult": "No current real Shortcuts→Share→exact invocation result→next action or no-foreground acceptance is granted by portable preparation tests."
+  },
+  "diagnostics": [
+    {
+      "event": "Reviewer shared strict patch helper initially expected --- immediately after diff; actual author patch contains standard full40hex index records.",
+      "resolution": "Both old/new index identities and100644 modes were separately checked, then strict unchanged-context application passed all four hunks. No patch/source change."
+    }
+  ],
+  "operations": {
+    "host": false,
+    "Mac": false,
+    "GCP": false,
+    "Python": false,
+    "AST": false,
+    "tests": false,
+    "compiler": false,
+    "installer": false,
+    "generation": false,
+    "refs": false,
+    "sourceMutation": false
+  },
+  "historicalAccounting": "Historical timeout/RSS/unknown-PID records and prior resource accounting remain unchanged; this Git-only review adds no allocation or closure assertion."
+}

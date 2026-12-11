@@ -1,0 +1,23 @@
+test_optional_preparation_accepts_complete_sdk580_profile (__main__.OptionalSystemSharePreparationTests.test_optional_preparation_accepts_complete_sdk580_profile) ... ERROR
+test_optional_preparation_binds_original_targets_storage_and_producers (__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_original_targets_storage_and_producers) ... ok
+test_optional_preparation_preserves_sources_and_exact_original_app_switch (__main__.OptionalSystemSharePreparationTests.test_optional_preparation_preserves_sources_and_exact_original_app_switch) ... ok
+test_optional_preparation_refuses_occupied_or_overlapping_outputs (__main__.OptionalSystemSharePreparationTests.test_optional_preparation_refuses_occupied_or_overlapping_outputs) ... ok
+test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles (__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles) ... ok
+test_optional_preparation_rejects_mixed_sdk_profiles_before_writes (__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_sdk_profiles_before_writes) ... ok
+test_optional_preparation_rejects_stale_missing_or_ambiguous_sources (__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_stale_missing_or_ambiguous_sources) ... ok
+
+======================================================================
+ERROR: test_optional_preparation_accepts_complete_sdk580_profile (__main__.OptionalSystemSharePreparationTests.test_optional_preparation_accepts_complete_sdk580_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/shortcuts-share-profiles-20261211-0549-3be487f3/baseline/Scripts/SDK/tests/test_miniapp_share_adapter.py", line 824, in test_optional_preparation_accepts_complete_sdk580_profile
+    receipt = self.adapter.prepare_actions_lab(**arguments)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/shortcuts-share-profiles-20261211-0549-3be487f3/baseline/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py", line 132, in prepare_actions_lab
+    raise ValueError("Unsupported or missing original SDK input: " + relative)
+ValueError: Unsupported or missing original SDK input: Examples/ActionsLab/generate.py
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.674s
+
+FAILED (errors=1)

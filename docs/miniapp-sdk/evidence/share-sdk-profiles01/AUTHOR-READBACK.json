@@ -1,0 +1,38 @@
+{
+  "kind": "OriginalShareSystemLabCoherentProfilesAuthorReadback",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "fixedBase": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+  "objects": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "gitBlob": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+      "bytes": 15397,
+      "sha256": "553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54"
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "gitBlob": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+      "bytes": 43798,
+      "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb"
+    },
+    {
+      "path": "SOURCE.patch",
+      "gitBlob": "b2964acaa33fd222cec0a2cdc5b016a20861edcd",
+      "bytes": 16561,
+      "sha256": "5cfefb0a26edec5d10157f20f37fcf5b0ba3690162e2dcc33849ea9359434668"
+    },
+    {
+      "path": "SOURCE-RECEIPT.json",
+      "gitBlob": "8861caf47b73753f333e20fe0135f616f65a47e7",
+      "bytes": 57156,
+      "sha256": "d8286757140e375c91cd6be9469e22692dbeb6f6c6e51ce2b6dfdced72bb3a33"
+    }
+  ],
+  "totalObjects": 4,
+  "totalBytes": 132912,
+  "creation": "All four payload objects actually created by GitHub connector and fetched back in full; whole UTF-8 bytes, Git blob IDs and SHA-256 exact.",
+  "sourceOnly": true,
+  "executedTests": 0,
+  "hostOrCompilerOrRefActions": false
+}
