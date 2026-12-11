@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-11T22:40:09.108410+00:00",
+  "sourceCommit": "de91394f9ea009f1ce507a6ec3dd4e1d8d98a6e0",
+  "baseline": "87810fe3ba10832d9aac512361ad660fc23ccdf1",
+  "branch": "fix/notebook-native59-live-budget-profile-20261211-5d1c1ec6",
+  "remoteReadback": "de91394f9ea009f1ce507a6ec3dd4e1d8d98a6e0",
+  "reviewSHA256": "c11d63e3846fcef0d42363064ce0261faec82f7d47b2a46bacd065c36b074fdc",
+  "observerSHA256": "8fe591d436749c4193f74654163e71f3ffb55bd32cc7e28bbed438c6da65bd2c",
+  "workerSHA256": "bef859e4f80558bfa30ce38f7cc72a1512ecf616c561ad942118c674cd681feb",
+  "distinctPassingControls": 45,
+  "testExecutions": 47,
+  "native59": "NOT_ACCEPTED; original10 not entered",
+  "warmProfileSelection": [
+    "--snapshot-transport",
+    "warm-serial",
+    "--snapshot-request-seconds",
+    "5"
+  ],
+  "originalOuterGuards": "LIVE freshness8, firstLIVE10, native900, case300, resource caps/identity and all original product assertions unchanged"
+}
