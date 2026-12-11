@@ -112,7 +112,7 @@ enum NativeToolCanonicalShadowAdapter {
       descriptorRevision: descriptorRevision,
       owner: owner,
       title: try LocalizedValue(["en": entry.title]),
-      summary: try LocalizedValue(["en": entry.summary]),
+      summary: try LocalizedValue(["en": entry.summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? entry.title : entry.summary]),
       inputSchema: document,
       outputSchema: nil,
       capabilities: try entry.requiredCapabilities.map { try HanlinCapabilityID(validating: $0) },

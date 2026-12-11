@@ -210,7 +210,7 @@ struct ChatMarkdownViewLifetimeTests {
     }
 
     private func awaitNativeDocument<Content: View>(in host: UIHostingController<Content>, window: UIWindow,
-        until predicate: @MainActor () -> Bool) async throws {
+        callerLine: Int = #line, until predicate: @MainActor () -> Bool) async throws {
         let deadline = ContinuousClock.now.advanced(by: .seconds(4))
         repeat {
             window.layoutIfNeeded()
@@ -218,7 +218,44 @@ struct ChatMarkdownViewLifetimeTests {
             if predicate() { return }
             try await Task.sleep(for: .milliseconds(20))
         } while ContinuousClock.now < deadline
-        try #require(predicate(), "The actual App Markdown consumer did not reach the required native state.")
+        do {
+            try #require(predicate(), "The actual App Markdown consumer did not reach the required native state.")
+        } catch {
+            print("HANLIN_NATIVE_MARKDOWN_TIMEOUT caller=\(callerLine) keyWindow=\(window.isKeyWindow) attached=\(host.view.window === window) reduceMotion=\(UIAccessibility.isReduceMotionEnabled) voiceOver=\(UIAccessibility.isVoiceOverRunning)")
+            print(nativeDocumentDiagnostics(in: host.view))
+            throw error
+        }
+    }
+
+    /// Failure evidence only: keep the original resolver and every predicate.
+    private func nativeDocumentDiagnostics(in root: NSObject) -> String {
+        var visited: Set<ObjectIdentifier> = []
+        var rows: [String] = []
+        func visit(_ object: NSObject, depth: Int) {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return }
+            let identifier = (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+            let view = object as? UIView
+            rows.append("depth=\(depth) type=\(String(reflecting: type(of: object))) id=\(String(reflecting: identifier)) element=\(object.isAccessibilityElement) traits=\(object.accessibilityTraits.rawValue) label=\(String(reflecting: object.accessibilityLabel)) value=\(String(reflecting: object.accessibilityValue)) attached=\(view?.window != nil) frame=\(String(describing: view?.frame))")
+            if let text = object as? UITextView {
+                rows.append("nativeText=\(String(reflecting: text.textStorage.string))")
+            }
+            if let view {
+                for child in view.subviews { visit(child, depth: depth + 1) }
+            }
+            for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = child as? NSObject { visit(child, depth: depth + 1) }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject {
+                        visit(child, depth: depth + 1)
+                    }
+                }
+            }
+        }
+        visit(root, depth: 0)
+        return rows.joined(separator: "\n")
     }
 
     private func liveAnswerElement(in root: NSObject) -> NSObject? {

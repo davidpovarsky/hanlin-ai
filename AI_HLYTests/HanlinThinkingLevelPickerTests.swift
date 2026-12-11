@@ -38,6 +38,15 @@ struct HanlinThinkingLevelPickerTests {
     }
 
     @MainActor
+    private struct NativeDiagnostics {
+        let view: UIView
+        let window: UIWindow
+        let recorder: Recorder
+        let control: Control
+        let language: Language
+    }
+
+    @MainActor
     private struct Marker: UIViewRepresentable {
         let recorder: Recorder
         func makeUIView(context: Context) -> UIView {
@@ -77,7 +86,9 @@ struct HanlinThinkingLevelPickerTests {
     func nativeAdjustmentsKeepOriginalBindingAndRetireUnavailableActions(_ language: Language) async throws {
         let control = Control(), recorder = Recorder()
         try await withHost(MountedControl(control: control, recorder: recorder, language: language)) { host, window in
-            try await eventually {
+            let diagnostics = NativeDiagnostics(view: host.view, window: window,
+                recorder: recorder, control: control, language: language)
+            try await eventually("initial-control-exposure", diagnostics: diagnostics) {
                 guard let element = element(in: host.view) else { return false }
                 return element.accessibilityTraits.contains(.adjustable)
                     && element.accessibilityValue == label("Brief", language: language)
@@ -90,31 +101,31 @@ struct HanlinThinkingLevelPickerTests {
             #expect(control.selection == 1 && control.writes.isEmpty)
 
             native.accessibilityIncrement()
-            try await eventually { control.selection == 2 && element(in: host.view)?.accessibilityValue == label("Medium", language: language) }
+            try await eventually("increment-to-medium", diagnostics: diagnostics) { control.selection == 2 && element(in: host.view)?.accessibilityValue == label("Medium", language: language) }
             let second = try #require(element(in: host.view))
             second.accessibilityIncrement()
-            try await eventually { control.selection == 3 && element(in: host.view)?.accessibilityValue == label("Deep", language: language) }
+            try await eventually("increment-to-deep", diagnostics: diagnostics) { control.selection == 3 && element(in: host.view)?.accessibilityValue == label("Deep", language: language) }
             let upper = try #require(element(in: host.view))
             upper.accessibilityIncrement()
             #expect(control.selection == 3 && control.writes == [2, 3])
             upper.accessibilityDecrement()
-            try await eventually { control.selection == 2 }
+            try await eventually("decrement-from-upper-stop", diagnostics: diagnostics) { control.selection == 2 }
             #expect(control.writes == [2, 3, 2])
 
             // An external/restored value is not silently coerced on rendering.
             control.selection = 97
-            try await eventually { element(in: host.view)?.accessibilityValue == "97" }
+            try await eventually("external-value-preserved", diagnostics: diagnostics) { element(in: host.view)?.accessibilityValue == "97" }
             #expect(control.writes == [2, 3, 2])
             let unknown = try #require(element(in: host.view))
             unknown.accessibilityDecrement()
-            try await eventually { control.selection == 0 && element(in: host.view)?.accessibilityValue == label("Default", language: language) }
+            try await eventually("unknown-value-deliberate-reset", diagnostics: diagnostics) { control.selection == 0 && element(in: host.view)?.accessibilityValue == label("Default", language: language) }
             let lower = try #require(element(in: host.view))
             lower.accessibilityDecrement()
             #expect(control.selection == 0 && control.writes == [2, 3, 2, 0])
 
             control.width = 220
             control.largeType = true
-            try await eventually {
+            try await eventually("large-type-narrow-layout", diagnostics: diagnostics) {
                 guard let element = element(in: host.view) else { return false }
                 return element.accessibilityFrame.width > 0 && element.accessibilityFrame.width <= 221
                     && element.accessibilityValue == label("Default", language: language)
@@ -123,30 +134,30 @@ struct HanlinThinkingLevelPickerTests {
             #expect(marker.window === window && host.view.window === window)
 
             control.enabled = false
-            try await eventually { element(in: host.view)?.accessibilityTraits.contains(.notEnabled) == true }
+            try await eventually("disabled-trait", diagnostics: diagnostics) { element(in: host.view)?.accessibilityTraits.contains(.notEnabled) == true }
             let disabled = try #require(element(in: host.view))
             let beforeDisabled = control.writes
             disabled.accessibilityIncrement()
             #expect(control.selection == 0 && control.writes == beforeDisabled)
             control.enabled = true
-            try await eventually { element(in: host.view)?.accessibilityTraits.contains(.notEnabled) == false }
+            try await eventually("reenabled-trait", diagnostics: diagnostics) { element(in: host.view)?.accessibilityTraits.contains(.notEnabled) == false }
             let enabled = try #require(element(in: host.view))
             enabled.accessibilityIncrement()
-            try await eventually { control.selection == 1 }
+            try await eventually("reenabled-action", diagnostics: diagnostics) { control.selection == 1 }
 
             let retained = try #require(element(in: host.view))
             control.mounted = false
-            try await eventually { element(in: host.view) == nil && marker.window == nil }
+            try await eventually("retired-control-detached", diagnostics: diagnostics) { element(in: host.view) == nil && marker.window == nil }
             let beforeRetired = control.writes
             retained.accessibilityIncrement()
             #expect(control.selection == 1 && control.writes == beforeRetired)
             control.mounted = true
-            try await eventually { element(in: host.view) != nil && recorder.markers.count == 2 }
+            try await eventually("replacement-control-mounted", diagnostics: diagnostics) { element(in: host.view) != nil && recorder.markers.count == 2 }
             let replacementMarker = try #require(recorder.markers.last)
             #expect(replacementMarker !== marker && replacementMarker.window === window)
             let replacement = try #require(element(in: host.view))
             replacement.accessibilityIncrement()
-            try await eventually { control.selection == 2 }
+            try await eventually("replacement-action", diagnostics: diagnostics) { control.selection == 2 }
 
             // Consume the original snapshot's capability, not a fixture-only availability table.
             let unavailable = HanlinComposerActionBridge.capabilitySnapshot(for: AllModels(
@@ -155,7 +166,7 @@ struct HanlinThinkingLevelPickerTests {
             try #require(!unavailable.supportsThinkingLengthMenu)
             let previouslyAvailable = try #require(element(in: host.view))
             control.capability = unavailable
-            try await eventually { element(in: host.view) == nil }
+            try await eventually("unavailable-control-retired", diagnostics: diagnostics) { element(in: host.view) == nil }
             let beforeUnavailable = control.writes
             previouslyAvailable.accessibilityDecrement()
             #expect(control.selection == 2 && control.writes == beforeUnavailable)
@@ -230,10 +241,69 @@ struct HanlinThinkingLevelPickerTests {
         return find(view)
     }
 
-    private func eventually(_ predicate: @MainActor () -> Bool) async throws {
+    private func eventually(_ stage: String, diagnostics: NativeDiagnostics,
+        fileID: StaticString = #fileID, line: UInt = #line,
+        _ predicate: @MainActor () -> Bool) async throws {
         let deadline = ContinuousClock.now.advanced(by: .seconds(10))
         while !predicate(), ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(20)) }
-        try #require(predicate(), "Original Thinking control did not expose the required native state.")
+        do {
+            try #require(predicate(), "Original Thinking control did not expose the required native state. Stage: \(stage); caller: \(fileID):\(line).")
+        } catch {
+            print(nativeFailureReport(stage: stage, fileID: fileID, line: line, diagnostics: diagnostics))
+            throw error
+        }
+    }
+
+    private func nativeFailureReport(stage: String, fileID: StaticString, line: UInt,
+        diagnostics: NativeDiagnostics) -> String {
+        let selected = element(in: diagnostics.view)
+        var visited: Set<ObjectIdentifier> = []
+        var nodes: [(object: NSObject, path: String)] = []
+        func visit(_ object: NSObject, path: String) {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return }
+            nodes.append((object, path))
+            if let view = object as? UIView {
+                for (index, child) in view.subviews.enumerated() {
+                    visit(child, path: "\(path).subviews[\(index)]")
+                }
+            }
+            for (kind, children) in [("accessibilityElements", object.accessibilityElements ?? []),
+                                     ("automationElements", object.automationElements ?? [])] {
+                for (index, child) in children.enumerated() {
+                    if let child = child as? NSObject { visit(child, path: "\(path).\(kind)[\(index)]") }
+                }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject {
+                        visit(child, path: "\(path).accessibilityElement[\(index)]")
+                    }
+                }
+            }
+        }
+        visit(diagnostics.view, path: "host.view")
+        let candidateIndexes = nodes.indices.filter {
+            (nodes[$0].object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+                == "hanlin-general-thinking-length-picker"
+        }
+        var report = [
+            "[ThinkingNativePredicateTimeout] stage=\(stage) caller=\(fileID):\(line)",
+            "language=\(diagnostics.language.rawValue) selection=\(diagnostics.control.selection) writes=\(diagnostics.control.writes) enabled=\(diagnostics.control.enabled) mounted=\(diagnostics.control.mounted)",
+            "hostWindowMatches=\(diagnostics.view.window === diagnostics.window) hostHidden=\(diagnostics.view.isHidden) hostFrame=\(diagnostics.view.frame) windowKey=\(diagnostics.window.isKeyWindow) windowHidden=\(diagnostics.window.isHidden) sceneActivation=\(String(describing: diagnostics.window.windowScene?.activationState.rawValue))",
+            "markers=\(diagnostics.recorder.markers.count) firstMarkerWindowMatches=\(diagnostics.recorder.markers.first?.window === diagnostics.window) exactIDCandidateIndexes=\(candidateIndexes) subtreeNodes=\(nodes.count)",
+            "firstResolverType=\(String(reflecting: selected.map { type(of: $0) })) isAccessibilityElement=\(String(describing: selected?.isAccessibilityElement)) traits=\(String(describing: selected?.accessibilityTraits.rawValue)) value=\(String(reflecting: selected?.accessibilityValue)) expectedInitialBrief=\(String(reflecting: label("Brief", language: diagnostics.language)))"
+        ]
+        for (index, marker) in diagnostics.recorder.markers.enumerated() {
+            report.append("marker[\(index)] type=\(String(reflecting: type(of: marker))) windowMatches=\(marker.window === diagnostics.window) hasWindow=\(marker.window != nil) hidden=\(marker.isHidden) frame=\(marker.frame)")
+        }
+        for (index, node) in nodes.enumerated() {
+            let object = node.object
+            let identifier = (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+            let attached = (object as? UIView).map { "windowMatches=\($0.window === diagnostics.window) hasWindow=\($0.window != nil)" } ?? "notUIView"
+            report.append("subtree[\(index)] path=\(node.path) type=\(String(reflecting: type(of: object))) isAccessibilityElement=\(object.isAccessibilityElement) id=\(String(reflecting: identifier)) traits=\(object.accessibilityTraits.rawValue) label=\(String(reflecting: object.accessibilityLabel)) value=\(String(reflecting: object.accessibilityValue)) frame=\(object.accessibilityFrame) \(attached)")
+        }
+        return report.joined(separator: "\n")
     }
 
     private func withHost<Content: View>(_ content: Content,

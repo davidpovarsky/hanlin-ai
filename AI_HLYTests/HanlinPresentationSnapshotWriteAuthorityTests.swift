@@ -139,6 +139,8 @@ struct HanlinPresentationSnapshotWriteAuthorityTests {
                 conversationID: fixture.conversationID, context: fixture.context, temporary: false)
             let historical = try fixture.state()
             try await fixture.presentation.drainSnapshotWrites()
+            let scope = fixture.authority.capturedScope(for: fixture.record, in: fixture.context)
+            try scope.perform(on: fixture.record, in: fixture.context) { save in try save() }
             let originalSnapshot = try #require(try fixture.snapshotBytes())
 
             fixture.presentation.select(OpenUICatalogs.motionV2ProfileReference, conversation: fixture.record,
