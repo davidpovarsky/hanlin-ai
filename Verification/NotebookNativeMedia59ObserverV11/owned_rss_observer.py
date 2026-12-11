@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Observe one original native run. Never launch, signal, or shut down anything.
+"""Observe one original native run without controlling its native workload.
+
+Only this observer's direct metadata children may be started or reaped here.
+The original runner retains authority over native processes and devices.
 
 This is an explicit sampled RSS or physical-footprint ceiling, not a kernel
 memory limit or a native test verdict.
@@ -65,6 +68,7 @@ import shlex
 import subprocess
 
 GIB = 1024 ** 3
+_WARM_SNAPSHOT_WORKER = None
 
 
 class ObservationError(RuntimeError):
@@ -671,10 +675,22 @@ def collect_public_snapshot(request, api=None):
 
 
 def public_snapshot_request(request):
-    text = command([sys.executable, str(Path(__file__).resolve()),
-                    "--public-libproc-snapshot", json.dumps(request, separators=(",", ":"))],
-                   full_snapshot=request.get("mode") == "snapshot")
-    result = json.loads(text)
+    if _WARM_SNAPSHOT_WORKER is None:
+        text = command([sys.executable, str(Path(__file__).resolve()),
+                        "--public-libproc-snapshot", json.dumps(request, separators=(",", ":"))],
+                       full_snapshot=request.get("mode") == "snapshot")
+        result = json.loads(text)
+    else:
+        from warm_snapshot_worker import WorkerDeadline, WorkerError
+        try:
+            result = _WARM_SNAPSHOT_WORKER.request(request)
+        except WorkerError as error:
+            kind = (SnapshotChildTimeout if isinstance(error, WorkerDeadline)
+                    and request.get("mode") == "snapshot" else ObservationError)
+            failure = kind("warm public snapshot failed: %s" % error)
+            failure.public_api_trace_tail = api_trace_from_stderr(getattr(error, "stderr_tail", b""))
+            failure.public_child_stages = child_stages_from_stderr(getattr(error, "stderr_head", b""))
+            raise failure from error
     if result.get("state") == "RETRY":
         failure = MetadataTransition(result["error"])
         failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
@@ -690,6 +706,8 @@ def public_snapshot_request(request):
         failure.public_child_stage_transport = api_trace_transport_status(result.get("childStageTransport"))
         raise failure
     value = result["value"]
+    if "snapshotTransport" in result:
+        value["snapshotTransport"] = result["snapshotTransport"]
     for key in ("rows", "births", "arguments"):
         if key in value:
             value[key] = {int(pid): row for pid, row in value[key].items()}
@@ -1070,6 +1088,7 @@ def evaluate(scope, machine, cap, peer_remaining, os_margin, max_pressure, metri
 
 
 def main():
+    global _WARM_SNAPSHOT_WORKER
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--owner-pid", required=True, type=int)
     parser.add_argument("--phase-dir", required=True, type=Path)
@@ -1082,6 +1101,8 @@ def main():
     parser.add_argument("--max-pressure", type=int, default=1)
     parser.add_argument("--interval", type=float, default=1)
     parser.add_argument("--max-seconds", required=True, type=float)
+    parser.add_argument("--snapshot-transport", choices=("oneshot", "warm-serial"),
+                        default="oneshot")
     args = parser.parse_args()
     args.device_uuid = str(uuid.UUID(args.device_uuid)).upper()
     if (args.rss_cap_gib is None) == (args.footprint_cap_gib is None):
@@ -1105,7 +1126,12 @@ def main():
     number = 0
     last_good = None
     scope = None
+    worker = None
     try:
+        if args.snapshot_transport == "warm-serial":
+            from warm_snapshot_worker import WarmSnapshotWorker
+            worker = WarmSnapshotWorker()
+            _WARM_SNAPSHOT_WORKER = worker
         owner_birth = births_for({args.owner_pid}).get(args.owner_pid)
         if owner_birth is None:
             raise ObservationError("original runner was absent at observer binding")
@@ -1134,6 +1160,7 @@ def main():
             completed = require_sample_deadline(deadline)
             latency = completed - tick
             record = dict(schema=1, sequence=number, at=utc(), samplerSeconds=latency,
+                          snapshotTransport=snapshot.get("snapshotTransport", {"mode": "oneshot"}),
                           fullSnapshotTimeoutRetries=timeout_retries,
                           owned=owned, machine=machine, policy=policy,
                           verifiedAbsentCensusPIDs=snapshot.get("verifiedAbsentCensusPIDs", []),
@@ -1151,6 +1178,9 @@ def main():
                 request = json.loads(stop.read_text())
                 if request.get("ownerPID") != args.owner_pid:
                     raise ObservationError("stop request is not bound to original runner")
+                if worker is not None:
+                    worker.close()
+                    _WARM_SNAPSHOT_WORKER = None
                 atomic_json(output / "RESULT.json", dict(
                     state="OBSERVATION_STOPPED_BY_ORIGINAL_RUNNER", at=utc(),
                     samples=number, observedPeakRSSBytes=scope.peak,
@@ -1160,7 +1190,15 @@ def main():
                 return 0
             time.sleep(max(0, args.interval - (time.monotonic() - tick)))
     except BaseException as error:
+        worker_close_error = None
+        if worker is not None:
+            try:
+                worker.close()
+            except BaseException as closing_error:
+                worker_close_error = repr(closing_error)
+            _WARM_SNAPSHOT_WORKER = None
         failure = dict(state="ABORT_REQUIRED", at=utc(), error=repr(error),
+                       warmWorkerClosureError=worker_close_error,
                        publicAPITraceTail=api_trace_from_error(error),
                        publicSnapshotChildStages=child_stages_from_error(error),
                        firstSnapshotTimeoutChildStages=child_stages_from_error(error, first_snapshot_timeout=True),

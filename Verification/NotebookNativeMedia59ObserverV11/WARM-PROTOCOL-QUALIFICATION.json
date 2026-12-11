@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-11T06:47:26.793647+00:00",
+  "state": "CANDIDATE_PROTOCOL_TESTS_PASS_NATIVE_PENDING",
+  "base": "f6ddd9e211db63affedae9c398f28348913f04da",
+  "changedExistingDefinitions": [
+    "public_snapshot_request",
+    "main"
+  ],
+  "allOtherExistingDefinitionsByteIdentical": true,
+  "hashes": {
+    "owned_rss_observer.py": "555f3dca46cae36186511763b47ad7c96a3756f703c67ab840e0a2a27d2ac721",
+    "warm_snapshot_worker.py": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833",
+    "test_warm_snapshot_worker.py": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259",
+    "WARM-PROTOCOL-LOCAL-01.log": "f76dba9a9a73d77c61d055bfa453560360e7eb8519698f56d4afb70b568459a2"
+  },
+  "actualTests": {
+    "newProtocol": 4,
+    "originalSnapshotTimeoutAndOwnership": 21,
+    "total": 25,
+    "failures": 0,
+    "skips": 0,
+    "seconds": 6.975,
+    "invocations": 1,
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "linux",
+    "scope": "real owned/foreign subprocess protocol, complete fresh fake-API graph, original deadline/ownership guards; not macOS/native acceptance"
+  },
+  "deadlineContract": "Each complete request including first spawn, IPC and JSON parsing remains3s; original8s LIVE freshness/fourattempts/one typedtimeoutretry unchanged. Timeout onlyretryable after directchildkill+reap; unknownidentity/EOF/protocolfailure nonretryable. Childusesoriginalobservergroup; foreignprocessesnever signalled.",
+  "scope": "One warm process, freshly instantiated original public-libproc adapter and unchanged fullcollector perrequest; no cachedgraph/snapshot/resourcecounter. Originaloneshot remains default; explicitwarm-serial admission required.",
+  "macOSMetadataQualification": {
+    "status": "PASS_REAL_FRESH_SNAPSHOTS",
+    "originalResultSHA256": "910706320ad349c2324a7058a4ec6552c00eba1b5516f031cd25945d0690b376",
+    "physicalSHA256": "d49574c3affa9bce3472e2c8f6467c9b71bec71d5071329e05c7e2f3a9ef1670",
+    "samples": 2,
+    "processCounts": [
+      1590,
+      1591
+    ],
+    "requestSeconds": [
+      0.04077341710217297,
+      0.03799491701647639
+    ],
+    "actualNewOwnedChildObserved": true,
+    "nativeTests": 0
+  },
+  "native59": "NOT_RUN",
+  "codeReview": "ACCEPTED_BOUNDED_TRANSPORT_SOURCE_NATIVE_PENDING",
+  "independentReviewSHA256": "7e6af56eb6312ab76bec77043651012654875acb65898951869c80c9af79ed88",
+  "documentationOnlyCurrentHelperSHA256": "03f8c44cc2896f62b54cc433474c0077a737f4a20ff3f73a9de9dfe6b30e0acd",
+  "documentationAndPlatformAddendumSHA256": "d82febc0a53918b414f0e07cf3c7d2ddb3899d87c098bd1ae2da048134733acf"
+}

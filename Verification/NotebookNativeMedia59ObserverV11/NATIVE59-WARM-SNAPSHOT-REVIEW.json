@@ -1,0 +1,61 @@
+{
+  "schema": "NotebookEditorIndependentSourceReview.v1",
+  "at": "2026-12-11T06:55:57.265369+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "decision": "ACCEPTED_BOUNDED_TRANSPORT_SOURCE_NATIVE_PENDING",
+  "files": {
+    "owned_rss_observer.py": "555f3dca46cae36186511763b47ad7c96a3756f703c67ab840e0a2a27d2ac721",
+    "warm_snapshot_worker.py": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833",
+    "test_warm_snapshot_worker.py": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259"
+  },
+  "baseline": "f6ddd9e211db63affedae9c398f28348913f04da",
+  "baselineHelperSHA256": "22aa06219b71afb4c73c21544bb575aed90f26024a4293e4542a74e02d332312",
+  "independentASTComparison": {
+    "existingDefinitions": 43,
+    "changed": [
+      "public_snapshot_request",
+      "main"
+    ],
+    "unchanged": 41,
+    "added": 0,
+    "removed": 0
+  },
+  "verified": [
+    "Explicit warm-serial selection only; original oneshot remains default",
+    "Every request creates a new original public-libproc adapter and invokes unchanged complete collector; no census, metrics, phases or ownership result is cached",
+    "Parent three-second elapsed deadline starts before initial spawn and includes request/frame transmission, response and JSON validation; late completion is rejected",
+    "Private inherited socket and direct Popen child bind random token, monotonic request sequence and exact child PID; wrong identity, malformed frame and EOF remain fatal",
+    "Serial caller is bound to original owner PID and a nonblocking guard; concurrent/reparented caller cannot request or close custody",
+    "Only full-snapshot actual deadline failure after exact direct-child kill and wait becomes the existing typed retry; failed closure cannot retry",
+    "Original four metadata attempts, one typed timeout retry, min(tick+8,lastGood+8), fresh phases and original ownership selection/evaluation remain byte-identical",
+    "No process-group change: worker and any reparented scalar-ps helper remain in the observer original dedicated group, covered by existing ObserverDispatch/birth guards; no false full-subtree-reaping claim",
+    "Original normal stop closes/reaps direct worker before successful terminal RESULT; error path records any worker closure failure and requires original runner cleanup",
+    "Bounded diagnostic capture retains separate startup head and API tail; diagnostic drops cannot substitute resource samples"
+  ],
+  "existingQualificationReadOnly": {
+    "gcpTests": 25,
+    "gcpNewProtocolMethods": 4,
+    "gcpOriginalGuardMethods": 21,
+    "gcpInvocations": 1,
+    "gcpSeconds": 6.975,
+    "gcpLogSHA256": "f76dba9a9a73d77c61d055bfa453560360e7eb8519698f56d4afb70b568459a2",
+    "macOSResultSHA256": "910706320ad349c2324a7058a4ec6552c00eba1b5516f031cd25945d0690b376",
+    "macOSPhysicalSHA256": "d49574c3affa9bce3472e2c8f6467c9b71bec71d5071329e05c7e2f3a9ef1670",
+    "macOSFreshCensusCounts": [
+      1590,
+      1591
+    ],
+    "macOSRequestSeconds": [
+      0.04077341710217297,
+      0.03799491701647639
+    ],
+    "newBenignOwnedChildActuallyObserved": true,
+    "actualMacNativeTests": 0
+  },
+  "limits": [
+    "Reviewer executed no tests or Mac action and did not edit observer sources",
+    "Source/native59 remains NOT_RUN for this transport until the original admission and actual execution",
+    "The three-second request bound rejects overdue values; child cleanup may consume the existing remaining freshness budget and never renews it",
+    "Module header still describes no signalling; its only new signalling authority is the exact direct snapshot child, never the native runner, simulator or foreign process"
+  ]
+}

@@ -1,0 +1,277 @@
+"""One owned process, fresh serial libproc requests, original three-second limit.
+
+Only Python imports persist. Every request invokes the unchanged complete
+collector with a new API adapter; no process graph, resource counter, or result
+is reused. A timeout destroys and reaps this direct child before it is retryable.
+"""
+
+import json
+import os
+from pathlib import Path
+import selectors
+import socket
+import struct
+import subprocess
+import sys
+import threading
+import time
+
+REQUEST_LIMIT = 1024 * 1024
+RESPONSE_LIMIT = 16 * 1024 * 1024
+REQUEST_SECONDS = 3
+
+
+class WorkerError(RuntimeError):
+    pass
+
+
+class WorkerDeadline(WorkerError):
+    pass
+
+
+def remaining(deadline):
+    value = deadline - time.monotonic()
+    if value <= 0:
+        raise TimeoutError("original three-second snapshot request expired")
+    return value
+
+
+def receive_exact(connection, count, deadline):
+    chunks = []
+    while count:
+        connection.settimeout(remaining(deadline))
+        chunk = connection.recv(count)
+        if not chunk:
+            raise WorkerError("snapshot socket closed before a complete frame")
+        chunks.append(chunk)
+        count -= len(chunk)
+    return b"".join(chunks)
+
+
+def receive_frame(connection, limit, deadline):
+    size = struct.unpack("!I", receive_exact(connection, 4, deadline))[0]
+    if not 0 < size <= limit:
+        raise WorkerError("snapshot frame size is outside its explicit bound")
+    return json.loads(receive_exact(connection, size, deadline))
+
+
+def send_frame(connection, value, limit, deadline):
+    payload = json.dumps(value, separators=(",", ":")).encode("utf-8")
+    if not 0 < len(payload) <= limit:
+        raise WorkerError("snapshot frame size is outside its explicit bound")
+    connection.settimeout(remaining(deadline))
+    connection.sendall(struct.pack("!I", len(payload)) + payload)
+    remaining(deadline)
+
+
+class WarmSnapshotWorker:
+    def __init__(self):
+        self.owner_pid = os.getpid()
+        self.process = None
+        self.connection = None
+        self.sequence = 0
+        self.token = None
+        self.guard = threading.Lock()
+        self.head = bytearray()
+        self.tail = bytearray()
+        self.completed = 0
+
+    def launch_argv(self, descriptor):
+        return [sys.executable, str(Path(__file__).resolve()), "--serve",
+                str(descriptor), str(self.owner_pid), self.token]
+
+    def start(self):
+        if self.process is not None:
+            if self.process.poll() is not None:
+                raise WorkerError("owned snapshot worker exited unexpectedly")
+            return
+        parent, child = socket.socketpair()
+        self.token = os.urandom(16).hex()
+        self.sequence = 0
+        try:
+            self.process = subprocess.Popen(
+                self.launch_argv(child.fileno()), pass_fds=(child.fileno(),),
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE, close_fds=True,
+                env=dict(os.environ, LC_ALL="C", LANG="C", TZ="UTC"))
+            os.set_blocking(self.process.stderr.fileno(), False)
+            self.connection = parent
+        except BaseException:
+            parent.close()
+            if self.process is not None:
+                self.close()
+            raise
+        finally:
+            child.close()
+
+    def capture_stderr(self):
+        if self.process is None or self.process.stderr is None:
+            return
+        # Fixed work bound even if a defective child continuously emits output.
+        for _ in range(64):
+            try:
+                chunk = os.read(self.process.stderr.fileno(), 4096)
+            except BlockingIOError:
+                break
+            if not chunk:
+                break
+            if len(self.head) < 8192:
+                self.head.extend(chunk[:8192 - len(self.head)])
+            self.tail.extend(chunk)
+            del self.tail[:-262144]
+
+    def receive(self, deadline):
+        data = bytearray()
+        expected = None
+        self.connection.setblocking(False)
+        with selectors.DefaultSelector() as selector:
+            selector.register(self.connection, selectors.EVENT_READ, "socket")
+            selector.register(self.process.stderr, selectors.EVENT_READ, "stderr")
+            while True:
+                events = selector.select(remaining(deadline))
+                if not events:
+                    raise TimeoutError("original three-second snapshot request expired")
+                for key, _ in events:
+                    if key.data == "stderr":
+                        self.capture_stderr()
+                        continue
+                    try:
+                        chunk = self.connection.recv(65536)
+                    except BlockingIOError:
+                        continue
+                    if not chunk:
+                        raise WorkerError("owned snapshot worker closed an incomplete response")
+                    data.extend(chunk)
+                    if expected is None and len(data) >= 4:
+                        expected = struct.unpack("!I", data[:4])[0]
+                        if not 0 < expected <= RESPONSE_LIMIT:
+                            raise WorkerError("snapshot response exceeds its bound")
+                    if expected is not None and len(data) >= expected + 4:
+                        if len(data) != expected + 4:
+                            raise WorkerError("unsolicited trailing snapshot response")
+                        result = json.loads(data[4:])
+                        self.capture_stderr()
+                        remaining(deadline)
+                        return result
+
+    def request(self, request):
+        if os.getpid() != self.owner_pid or not self.guard.acquire(False):
+            raise WorkerError("snapshot worker requires its original serial caller")
+        started = time.monotonic()
+        deadline = started + REQUEST_SECONDS
+        child_pid = None
+        try:
+            # A previous completed response was sent after all of its trace writes.
+            # Drain its bounded residual output before assigning the next request.
+            if self.process is not None:
+                self.capture_stderr()
+            self.head.clear()
+            self.tail.clear()
+            self.start()
+            child_pid = self.process.pid
+            self.sequence += 1
+            sequence = self.sequence
+            send_frame(self.connection,
+                       dict(token=self.token, sequence=sequence, request=request),
+                       REQUEST_LIMIT, deadline)
+            response = self.receive(deadline)
+            if (not isinstance(response, dict)
+                    or set(response) != {"token", "sequence", "pid", "result"}
+                    or response["token"] != self.token
+                    or type(response["sequence"]) is not int
+                    or response["sequence"] != sequence
+                    or type(response["pid"]) is not int
+                    or response["pid"] != child_pid
+                    or not isinstance(response["result"], dict)):
+                raise WorkerError("snapshot response identity does not match its fresh request")
+            remaining(deadline)
+            self.completed += 1
+            result = response["result"]
+            result["snapshotTransport"] = dict(
+                mode="warm-serial", workerPID=child_pid, requestSequence=sequence,
+                requestSeconds=time.monotonic() - started,
+                deadlineSeconds=REQUEST_SECONDS, reusedSnapshot=False)
+            return result
+        except BaseException as error:
+            timed_out = isinstance(error, TimeoutError)
+            try:
+                self.capture_stderr()
+                self.close()
+            except BaseException as closing_error:
+                failure = WorkerError("snapshot child custody was not closed: %r" % closing_error)
+            else:
+                failure = (WorkerDeadline if timed_out else WorkerError)(str(error))
+            failure.stderr_head = bytes(self.head)
+            failure.stderr_tail = bytes(self.tail)
+            failure.worker_pid = child_pid
+            failure.sequence = self.sequence
+            raise failure from error
+        finally:
+            self.guard.release()
+
+    def close(self):
+        if os.getpid() != self.owner_pid:
+            raise WorkerError("foreign process cannot close snapshot custody")
+        if self.connection is not None:
+            self.connection.close()
+            self.connection = None
+        if self.process is not None:
+            # Popen owns this exact direct child and polls before signalling.
+            # No process group, discovered PID, simulator, or foreign child is killed.
+            if self.process.poll() is None:
+                self.process.kill()
+            self.process.wait(timeout=1)
+            self.capture_stderr()
+            self.process.stderr.close()
+            self.process = None
+
+
+def original_result(request):
+    import owned_rss_observer as observer
+    observer.reset_api_trace()
+    observer._CHILD_STAGE_MEMORY.clear()
+    observer._CHILD_STAGE_COUNTS.update(attempted=0, dropped=0)
+    observer.emit_child_stage("imports-ready")
+    try:
+        api = observer.TracedPublicLibproc()
+        observer.emit_child_stage("collector-entry")
+        return dict(state="OK", value=observer.collect_public_snapshot(request, api=api))
+    except observer.MetadataTransition as error:
+        state, message = "RETRY", str(error)
+    except BaseException as error:
+        state, message = "ABORT", repr(error)
+    return dict(state=state, error=message,
+                apiTraceTail=observer.sanitized_api_trace(observer._API_TRACE_TAIL),
+                apiTraceTransport=observer.api_trace_transport_status(observer._API_TRACE_TRANSPORT),
+                childStages=observer.sanitized_child_stages(observer._CHILD_STAGE_MEMORY),
+                childStageTransport=observer.api_trace_transport_status(observer._CHILD_STAGE_COUNTS))
+
+
+def serve(descriptor, parent_pid, token, compute=original_result):
+    if parent_pid <= 1 or len(token) != 32 or os.getppid() != parent_pid:
+        raise WorkerError("snapshot server is not bound to its direct parent")
+    sequence = 0
+    with socket.socket(fileno=descriptor) as connection:
+        while True:
+            message = receive_frame(connection, REQUEST_LIMIT, time.monotonic() + 8)
+            if (os.getppid() != parent_pid or not isinstance(message, dict)
+                    or set(message) != {"token", "sequence", "request"}
+                    or message["token"] != token
+                    or type(message["sequence"]) is not int
+                    or message["sequence"] != sequence + 1
+                    or not isinstance(message["request"], dict)):
+                raise WorkerError("stale, foreign, or malformed snapshot request")
+            sequence += 1
+            # The parent starts the same three-second clock before dispatch;
+            # this local bound cannot extend that stricter outer deadline.
+            deadline = time.monotonic() + REQUEST_SECONDS
+            result = compute(message["request"])
+            send_frame(connection, dict(token=token, sequence=sequence,
+                                       pid=os.getpid(), result=result),
+                       RESPONSE_LIMIT, deadline)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 5 or sys.argv[1] != "--serve":
+        raise SystemExit("exact owned snapshot server invocation required")
+    serve(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
