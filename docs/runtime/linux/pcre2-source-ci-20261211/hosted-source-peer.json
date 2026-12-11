@@ -1,0 +1,202 @@
+{
+  "authorCorrectionRequested": false,
+  "blockingFindings": [],
+  "closedPriorEvidence": {
+    "PCRE2SourcePeer": {
+      "bytes": 13198,
+      "sha256": "3223538b2851c4674f77d5ace629855f12e80d2e8c2ae129c715631542de219f"
+    },
+    "PCRE2SourcePeerFreeze": {
+      "bytes": 1634,
+      "sha256": "3f97fd19a856a13261199ecb95754990c884a0f3f8c41691b557a2b85aae59e5"
+    },
+    "codecSourcePeer": {
+      "bytes": 20035,
+      "sha256": "ecb5b12837eb57e511bc219b66cbf2c19b99a82ec795dd6b5bf98064e32f7664"
+    },
+    "hostedMechanismPeer": {
+      "bytes": 9709,
+      "sha256": "8c33224bc4acab72b1514327c88b95b806e98faff3f5328d65353a65d99a7162"
+    }
+  },
+  "custody": {
+    "accepted": 243,
+    "basis": "Root-attributed preparation context, not a fresh authority read.",
+    "newRows": 0,
+    "remaining": 23,
+    "total": 266
+  },
+  "distributionAllowed": false,
+  "explicitUnboundRequirements": [
+    "genuine runtime source commit and current publication parent",
+    "closed hosted peer binding to a separately prepared original outer",
+    "native reference leaf, object count and actual pack",
+    "fixed existing-workflow binding at a distinct workflow commit",
+    "declared interpreter lzma and bz2 capability",
+    "fresh resource admission, one actual operation and owned closure"
+  ],
+  "gates": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN"
+  },
+  "metadataFindings": {
+    "BZIP2PolicyByteExact": {
+      "bytes": 2442,
+      "sha256": "592a9b31bcaacb43b31f05182cd16e54e1c5a5567e74395435e68401f760643b"
+    },
+    "completeSerializedInverses": {
+      "entry": 34,
+      "hostedContract": 19,
+      "plan": 32
+    },
+    "declaredCollectorPlanEntryDeltaAndReferenceHashJoinsExact": true,
+    "metadataHelpersUnchanged": 14,
+    "onlyEnvironmentValueRebound": "TMPDIR",
+    "onlyRuntimePlanFieldChanged": "outputDirectory",
+    "originalExpectedCommitFlagPresent": true,
+    "originalNineEnvironmentFieldsPreserved": true,
+    "referenceMapByteExact": {
+      "bytes": 2729,
+      "sha256": "ceaa8ef20780c812d2855129d8ad133637e8673666b81d783bce2830900f0f36"
+    },
+    "regularReadHelpersUnchanged": 2,
+    "runtimePlanFields": [
+      "bzip2CodecPolicy",
+      "expectedSHA512",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url"
+    ],
+    "sourcePolicyByteExact": {
+      "bytes": 1861,
+      "sha256": "847677ac49b4c8f7aa39cd1b7e0d9e4c994e50fa74b1b52eb6e71a2bcdc5abf1"
+    },
+    "threeCommittedRuntimeFilesPreserved": true
+  },
+  "privateProofIdentity": {
+    "bytes": 60561,
+    "sha256": "a7cec44fd345740086cfd34d0a9cd787980dff8eede150fca0ed47aa2403134c"
+  },
+  "productAcceptance": false,
+  "qualifications": [
+    "This is a different-author review of four hosted identity literals and their dependent metadata. The earlier PCRE2 package specialization and BZIP2 codec/control review are reused as closed evidence; neither is re-executed or re-approved here.",
+    "The BZIP2 policy retains its original historical NOT_RUN annotation. Later root-reported 16-case local synthetic controls are separate evidence and confer no PCRE2 archive, hosted runtime, or distribution acceptance.",
+    "BZIP2 has no caller decoder memory-limit parameter or hard process-RSS quota in this source. The preserved XZ memory assertion is an inactive inherited invariant, not a BZIP2 memory guard.",
+    "The declared hosted interpreter must provide both the unchanged top-level lzma import and function-local bz2 import. Capability, host resources, archive fit, live HTTP response, archive root, inventory and notices are unobserved.",
+    "The source/base/runtime/workflow commits, peer-to-outer binding, actual outer, native reference leaf/object count/pack, admission and actual invocation remain unbound. The entry is a declaration, not runnable authorization.",
+    "Seven exact saved reference bodies match the source binding, including computed saved Git-blob identities. This does not establish native object availability and does not replace the original fourteen Git reads.",
+    "Original Node239 authority, old Mac lineage, source-policy unbound annotations and the source preparation counters remain unchanged historical text. The separately declared hosted fields govern this prospective source binding; no prior refusal or permission stop is cleared.",
+    "Prior package archive use remains UNKNOWN. This distinct hosted profile remains NOT_RUN; no first-ever execution claim is made.",
+    "Current 243/266 and remaining23 are root-attributed preparation context. No source custody, product, licensing, distribution, signature, G0, G1 or G6 acceptance is granted by this review."
+  ],
+  "reviewBoundary": "This is a different-author review of four hosted identity literals and their dependent metadata. The earlier PCRE2 package specialization and BZIP2 codec/control review are reused as closed evidence; neither is re-executed or re-approved here.",
+  "reviewExecution": {
+    "APIOrNetworkCalls": 0,
+    "all58AuthorFilesBeforeAfterBytesAndStatsExact": true,
+    "archivesOrPacksOpened": 0,
+    "authorMutations": 0,
+    "codecOrAuthenticatorCalls": 0,
+    "hostCalls": 0,
+    "localSourceAndMetadataOnly": true,
+    "nativeGitCommands": 0,
+    "oneDisplayOnlyTruncationQualified": true,
+    "oneImportCountFramingCorrectionRetained": true,
+    "reviewerAssertionStops": 1,
+    "targetCompileOrEvaluation": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "rootOwnsAllAcceptancePublicationAdmissionAndActual": true,
+  "savedReferenceFindings": {
+    "allSavedSHA256SizeAndGitBlobIdentityJoinsExact": true,
+    "bytes": 627243,
+    "documents": 7,
+    "nativeObjectAvailabilityEstablished": false,
+    "originalAuthenticationExecuted": false
+  },
+  "schema": 1,
+  "sourceFindings": {
+    "ASTPreservedAfterOnlyFourStringInverse": true,
+    "BZIP2XZHTTPtarNoticeAndFinallySourcePreserved": true,
+    "allImportsIncludingLocalBZ2Exact": 19,
+    "allOtherSourceBytesExact": true,
+    "authenticationTwoTokenPredicatePreserved": true,
+    "fourQuotedClasses": [
+      "repository",
+      "sourcePrefix",
+      "outputDirectory",
+      "receiptUnit"
+    ],
+    "fullForwardAndInverseExact": true,
+    "mainDifference": "one receipt-unit string only",
+    "moduleLevelImportsExact": 18,
+    "noNewCollectorAlgorithmOrRuntimeMechanism": true,
+    "nonStringConstantsExact": 300,
+    "originalDefinitionsIncludingClass": 19,
+    "originalNumericSpellingsExact": 167,
+    "sites": 4,
+    "unchangedDefinitions": 18
+  },
+  "status": "CLOSED_NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_PCRE2_HOSTED_SPECIALIZATION",
+  "subject": {
+    "authorFreeze": {
+      "bytes": 4985,
+      "sha256": "b00cf6e111862fb7b89f12586d8d133f60156f133560194bfdfefb17d94bf8ee"
+    },
+    "authorManifest": {
+      "bytes": 10642,
+      "sha256": "797f473e4bc7ea8b30ccfc737b7e057809ddc1e96b32ab8d90d5773bc68a223a"
+    },
+    "candidateBytes": 100335,
+    "candidateFiles": 11,
+    "candidateManifest": {
+      "bytes": 1801,
+      "sha256": "6e9a0a121b94d4f7419536270df93074aeddc44268546a4b79a08b92105f38df"
+    },
+    "collector": {
+      "bytes": 41412,
+      "sha256": "e36a52f4b834d13a99e246631d0b511cb45baa2d7b5386d2aa6130ca762bbade"
+    },
+    "delta": {
+      "bytes": 1395,
+      "sha256": "13439ccebb8692b008624634f02f1fadd841850bd770fc29aea765ff8fc0388e"
+    },
+    "entry": {
+      "bytes": 7415,
+      "sha256": "094ab42f74b1bd336e86a44aa7f77cdce6fd23ac96acbfcadff2e0cb745ff087"
+    },
+    "hostedContract": {
+      "bytes": 8442,
+      "sha256": "7f11888efb6788b96419db834334e49e7c723974ad484df2c1fc73343ad3e3a6"
+    },
+    "plan": {
+      "bytes": 16526,
+      "sha256": "72f66c18ff8c0e0e0e0e0c5efb39ebac25a97a1386a24f47a5b8eeebd214419f"
+    },
+    "profile": "PCRE2 fixed initial hosted source",
+    "sourcePrefix": "docs/runtime/linux/pcre2-source-ci-20261211"
+  },
+  "unchangedLimits": {
+    "BZIP2DecoderMemoryLimitBytes": null,
+    "KILLSeconds": 5,
+    "RAMForecastBytes": 1073741824,
+    "TERMSeconds": 10,
+    "acceptedStatus": 200,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "externalScheduleSeconds": 660,
+    "forecastIsQuota": false,
+    "marginBytes": 67108864,
+    "noticeFileBytes": 262144,
+    "noticeFiles": 32,
+    "noticeTotalBytes": 4194304,
+    "outerSeconds": 600,
+    "ownedStorageBytes": 100663296,
+    "redirects": 0,
+    "requestSeconds": 120,
+    "requests": 1,
+    "retries": 0,
+    "workSeconds": 570
+  }
+}
