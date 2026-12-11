@@ -59,7 +59,7 @@ public enum ToolSearchTool {
         let limit = min(max(args.limit ?? 10, 1), 50)
         let offset = max(args.offset ?? 0, 0)
         let found = searchProvider(query, limit, offset, session.activeSkillToolHints)
-        let results = session.capabilityRestriction == nil ? found : found.filter { session.permitsToolAlias($0.alias) }
+        let results = found.filter { session.permitsToolAlias($0.alias) }
 
         guard !results.isEmpty else {
             if offset > 0 {
