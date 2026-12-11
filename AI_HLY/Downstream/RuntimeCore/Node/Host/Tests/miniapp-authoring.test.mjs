@@ -1163,3 +1163,51 @@ test('NativeScript includes explicit SDK declaration roots for ESM and CommonJS 
   const emitted = await import(pathToFileURL(path.join(output, 'nativescript/app/modules/index.mjs')).href);
   assert.equal(emitted.answer, 42);
 });
+
+
+test('Expo resources cannot replace generated bundles or source maps', {
+  skip: process.env.HANLIN_AUTHORING_EXPO_SDK ? false
+    : 'Requires HANLIN_AUTHORING_EXPO_SDK pointing to a genuine staged Expo/Metro SDK.'
+}, async t => {
+  const sdkRoot = path.resolve(process.env.HANLIN_AUTHORING_EXPO_SDK);
+  const sdk = await readMiniAppSDK(sdkRoot, {engine: 'expo'});
+  assert.equal(sdk.engine, 'expo');
+  assert.equal(typeof sdk.selectedEngine.toolingRoot, 'string');
+  const cases = [
+    ['bundle.js', 'globalThis.__authoredResourceSentinel = 99;\n'],
+    ['bundle.js.map', '{"authoredResourceMap":true}\n']
+  ];
+  for (const [index, [resource, resourceBytes]] of cases.entries()) {
+    const f = await fixture(t, 'expo');
+    const scriptFile = path.join(f.project, 'script.json');
+    const script = JSON.parse(await fs.readFile(scriptFile, 'utf8'));
+    delete script.entrypoints;
+    await fs.writeFile(scriptFile, JSON.stringify(script));
+    const authoringFile = path.join(f.project, 'hanlin.authoring.json');
+    const authoring = JSON.parse(await fs.readFile(authoringFile, 'utf8'));
+    authoring.resources = [resource];
+    await fs.writeFile(authoringFile, JSON.stringify(authoring));
+    await fs.writeFile(path.join(f.project, resource), resourceBytes);
+    const inputFiles = ['index.ts', 'tsconfig.json', 'script.json', 'package.json',
+      'hanlin.authoring.json', 'data.json', resource];
+    const originals = new Map(await Promise.all(inputFiles.map(async name =>
+      [name, await fs.readFile(path.join(f.project, name), 'utf8')])));
+    const outputDirectory = path.join(f.root, 'expo-resource-collision-output-' + index);
+    const report = await runMiniAppOperation({operation: 'build', engine: 'expo',
+      projectRoot: f.project, outputDirectory}, {sdkRoot, compiler: ts});
+    for (const [name, bytes] of originals)
+      assert.equal(await fs.readFile(path.join(f.project, name), 'utf8'), bytes, name);
+    let overwrittenOutput = null;
+    if (report.succeeded) {
+      assert.equal(report.preparedPackagePath, outputDirectory, JSON.stringify(report));
+      overwrittenOutput = await fs.readFile(path.join(outputDirectory, resource), 'utf8');
+      assert.equal(overwrittenOutput, resourceBytes, JSON.stringify({resource, report}));
+    }
+    assert.equal(report.succeeded, false, 'EXPO_RESOURCE_OVERWROTE_GENERATED_OUTPUT '
+      + JSON.stringify({resource, report, overwrittenOutput}));
+    assert.ok(report.diagnostics.some(item => item.code === 'MINIAPP_RESOURCE_OUTPUT_COLLISION'
+      && item.file === resource), JSON.stringify(report));
+    assert.equal(report.preparedPackagePath, undefined, JSON.stringify(report));
+    await assert.rejects(fs.stat(outputDirectory), {code: 'ENOENT'});
+  }
+});

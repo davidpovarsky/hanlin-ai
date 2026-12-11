@@ -260,3 +260,17 @@ Added in `HanlinDualWidgetEnginesTests.swift`:
 - **Asana Status:** READ-ONLY.
 - **Latest Physical iPad Verification (2026-11-09):** `OWNER_EXECUTED_FAIL_89401` — owner confirmed failures and supplied the Home Screen instance-picker integrity-error screenshot plus microphone route-change self-stop. The conditional diagnostic button was inaccessible to the owner; do not repeat that collection request. A real fractional-timestamp historical-envelope regression was reproduced and corrected in follow-up, with 40 store/dual-engine tests plus seven JS tests passing in [42528052562](https://github.com/davidpovarsky/hanlin-ai/actions/runs/42528052562) at `8305fff7`. This does not prove repair of the owner's exact persisted store. See [approved execution report](../voice-recording/APPROVED_PLAN_2026-11-08.md); no new distribution or physical PASS.
 
+## 2026-12-11 — Expo generated-output collision protection
+
+### Existing f191 Host and shipping-documentation result
+
+[Run 48850931167](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48850931167), job `150215845851`, executed the original Host and shipping-documentation route at `f191d0ee5689491b3fb939112cd395a1cb3c0b16`: **356 tests, 355 passed, 0 failed, 1 skipped**. All 43 authoring callbacks passed; the skipped long-running Node deadline case remains unaccepted. The documentation check passed 14 source blocks, 7 JSON blocks and all four guide projects. The [execution review](evidence/expo-output-collision-intake01/F191-HOST-ACTUAL-PEER.json) and [subsequent artifact review](evidence/expo-output-collision-intake01/F191-ARCHIVE-ACTUAL-PEER.json) bind these results and the archived source/SDK bytes to that exact run.
+
+### Focused Expo collision regression
+
+The original callback `Expo resources cannot replace generated bundles or source maps` ran with the same final test source `13c94798` in both arms, using genuine retained SDK tooling. Baseline `b941d413` produced **0 passed / 1 intended failure** when a resource overwrote `bundle.js`; that failure stopped the callback before its source-map case. Candidate `d0850731` produced **1 passed / 0 failed**, with no skip or cancellation. Its one callback completed both sequential `bundle.js` and `bundle.js.map` cases, including exact input preservation, the collision diagnostic and absence of a published output. These are two cases within one counted test. All 43 older callbacks were unselected. See the [actual result](evidence/expo-output-collision-intake01/EXPO02-RESULT.json) and [independent review](evidence/expo-output-collision-intake01/EXPO02-ACTUAL-PEER.json).
+
+### Combined integration status
+
+The integration candidate combines that authoring guard and regression with `prepare-runtime-host.sh` source `931e72cd`, which supplies its already-staged SDK to the original `npm test` invocation through `HANLIN_AUTHORING_EXPO_SDK`. **The combined producer, full Host suite and shipping-documentation CI are PENDING on the combined source.** The prior f191 result does not accept this added callback or producer change. Generated audit/reachability documents and source fingerprints must come from the original preparation route for the combined source. Apple native builds, simulator/device execution and physical Shortcuts/Share/Snippet acceptance are **NOT_RUN by this change's recorded validation**.
+

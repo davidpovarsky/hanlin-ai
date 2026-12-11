@@ -967,6 +967,7 @@ async function buildExpo(input, parsed, stage, sdkEngine) {
   // maxWorkers=1 also keeps both compiler worker pools inside the existing Node process.
   config.resolver.unstable_enablePackageExports = true;
   await fs.mkdir(config.fileMapCacheDirectory, {recursive: true});
+  const outputOwners = new Set();
   const bundle = async (entryFile, output) => {
     await fs.mkdir(output, {recursive: true});
     const result = await metro.runBuild(config, {
@@ -981,6 +982,8 @@ async function buildExpo(input, parsed, stage, sdkEngine) {
       const saveAssets = requireSDK(path.join(pluginRoot, 'dist/commands/bundle/saveAssets.js')).default;
       await saveAssets(result.assets, 'ios', output);
     }
+    outputOwners.add(path.resolve(output, 'bundle.js'));
+    outputOwners.add(path.resolve(output, 'bundle.js.map'));
   };
   await bundle(input.entryFile, stage);
   const wrappers = path.join(stage, '.assistant-tool-sources');
@@ -992,7 +995,15 @@ async function buildExpo(input, parsed, stage, sdkEngine) {
   }
   await fs.rm(path.join(stage, '.metro-cache'), {recursive: true, force: true});
   await fs.rm(wrappers, {recursive: true, force: true});
-  await copyResources(input, stage);
+  await copyResources(input, stage, undefined, stage, (relative, _bytes, target) => {
+    if (outputOwners.has(target)) throw Object.assign(
+      new Error('Resource ' + JSON.stringify(relative) + ' would overwrite an emitted runtime module: '
+        + slash(path.relative(stage, target)) + '.'), {
+        miniAppCode: 'MINIAPP_RESOURCE_OUTPUT_COLLISION', filename: path.join(input.sourceRoot, relative),
+        remediation: 'Move this resource to a path that does not replace an emitted runtime module, then build again.'
+      });
+    return true;
+  });
   await writeJSON(path.join(stage, 'script.json'), {...input.script, entry: 'bundle.js', runInApp: true, hanlinRuntime: 'hanlin-expo'});
   const contract = sdkEngine.hostContract;
   const dependencies = Object.fromEntries(Object.entries(input.pkg.dependencies ?? {}).map(([name, version]) =>
