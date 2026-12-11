@@ -31,6 +31,7 @@ public actor HanlinMiniAppActionChannel {
     }
 
     private struct Pending {
+        let admissionID: UUID
         let request: Request
         let continuation: CheckedContinuation<HanlinValue, any Error>
         var delivered = false
@@ -63,16 +64,18 @@ public actor HanlinMiniAppActionChannel {
         guard !isClosed else { throw ChannelError.closed }
         guard pending[id] == nil else { throw ChannelError.duplicateInvocation }
         if let actions, !actions.contains(action) { throw ChannelError.actionNotRegistered(action) }
+        let admissionID = UUID()
         return try await withTaskCancellationHandler {
             try Task.checkCancellation()
             return try await withCheckedThrowingContinuation { continuation in
-                pending[id] = Pending(request: Request(id: id, action: action, caller: caller,
+                pending[id] = Pending(admissionID: admissionID,
+                    request: Request(id: id, action: action, caller: caller,
                     parameters: parameters), continuation: continuation)
                 order.append(id)
                 deliverNext()
             }
         } onCancel: {
-            Task { await self.cancel(id) }
+            Task { await self.cancel(id, admissionID: admissionID) }
         }
     }
 
@@ -121,8 +124,9 @@ public actor HanlinMiniAppActionChannel {
         reader.continuation.resume(returning: item.request)
     }
 
-    private func cancel(_ id: UUID) {
-        guard let item = pending.removeValue(forKey: id) else { return }
+    private func cancel(_ id: UUID, admissionID: UUID) {
+        guard let item = pending[id], item.admissionID == admissionID else { return }
+        pending.removeValue(forKey: id)
         order.removeAll { $0 == id }
         item.continuation.resume(throwing: CancellationError())
     }
