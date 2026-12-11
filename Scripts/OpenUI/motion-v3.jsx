@@ -1,4 +1,4 @@
-import { defineComponent, reactive } from '@openuidev/react-lang';
+import { defineComponent, action, reactive } from '@openuidev/react-lang';
 import { z } from 'zod';
 
 // Native-only registration over the original parser and reactive store.
@@ -12,6 +12,15 @@ export const motionV3Definitions = [
       label: z.string().min(1).max(160),
       defaultValue: z.boolean().optional(),
       value: reactive(z.boolean().optional()),
+    }),
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionConfirm',
+    description: 'Original MotionLibrary Slide to Confirm. Supply a visible localized label and an explicit original action. Local Set/Reset uses the shared state; host effects follow the existing host permission and validation rules. The gesture checkmark acknowledges the user confirmation, not completion of a host effect. Use outside the original Form/Buttons slots, whose schema remains unchanged.',
+    props: z.object({
+      label: z.string().min(1).max(160),
+      action: action(),
     }),
     component: () => null,
   }),

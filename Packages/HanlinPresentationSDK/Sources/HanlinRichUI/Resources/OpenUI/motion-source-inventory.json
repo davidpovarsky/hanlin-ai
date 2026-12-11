@@ -1260,7 +1260,12 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV3Types": [
+        "MotionConfirm"
+      ],
+      "openUIV3Status": "sourceOnly",
+      "openUIV3Notes": "Original packaged SlideToConfirm, including its existing RTL and duplicate-confirm guards, routes explicit actions through the existing native action owner. Only the isolated unreleased hanlin.motion@3 candidate admits it. New generation, functional/native qualification and physical drag/accessibility evidence are pending."
     },
     {
       "id": "ML-036",

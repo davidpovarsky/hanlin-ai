@@ -15,7 +15,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -142,6 +142,20 @@ import HanlinLocalization
                     MorphingText(words, color: .primary, selectedIndex: index)
                         .font(HanlinTypography.title2.weight(.medium))
                         .accessibilityLabel(words[index])
+                } else { unavailable }
+            case "MotionConfirm":
+                if let label = text("label"), !label.isEmpty {
+                    SlideToConfirm(label) {
+                        guard element.isEnabled, p["hasAction"] == .bool(true) else { return }
+                        actions.performAction()
+                    }
+                    .disabled(!element.isEnabled || p["hasAction"] != .bool(true))
+                    .transaction { transaction in
+                        if reduceMotion {
+                            transaction.disablesAnimations = true
+                            transaction.animation = nil
+                        }
+                    }
                 } else { unavailable }
             case "MotionDownload":
                 if let label = text("label", maxLength: 30), p["progress"] == .null || number("progress", in: 0...1) != nil {
