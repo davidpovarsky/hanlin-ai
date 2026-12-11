@@ -150,11 +150,26 @@ struct NativeOpenUINode: View {
             }
             }
         }
-        .accessibilityIdentifier("openui-native-\(type)-\(text("name", fallback: id))")
+        .modifier(NodeAccessibilityIdentity(type: type, identifier: "openui-native-\(type)-\(text("name", fallback: id))"))
         if !text("validationError").isEmpty {
             Text(text("validationError")).font(HanlinTypography.caption).foregroundStyle(.red)
                 .accessibilityLabel(text("validationError"))
         }
+        }
+    }
+
+    /// Image content owns its accessibility identity. A group identifier must not
+    /// replace the actual photo identity or label fallback text as a photo.
+    private struct NodeAccessibilityIdentity: ViewModifier {
+        let type: String
+        let identifier: String
+
+        @ViewBuilder func body(content: Content) -> some View {
+            if type == "Image" || type == "ImageBlock" {
+                content
+            } else {
+                content.accessibilityIdentifier(identifier)
+            }
         }
     }
 

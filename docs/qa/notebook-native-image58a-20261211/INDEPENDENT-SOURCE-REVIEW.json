@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-11T08:53:48.937399+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "status": "ACCEPTED_ISOLATED_SOURCE_CONDITIONAL_ON_ORIGINAL_NATIVE_ACCEPTANCE",
+  "base": "58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa",
+  "sourceSHA256": "6226685131e2cb1056e851f70527226c43fa9d852f662e68d1b808c753c55eae",
+  "diffSHA256": "74f88805c141fe71ec7b8f46d99acf6aa79b6a45b28113037e460e56fbc2c65e",
+  "testSHA256": "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84",
+  "reverseOnlyModifierAndPrivateStructRestoresExactBase": true,
+  "changedProductionFiles": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift"
+  ],
+  "findings": [
+    "Image/ImageBlock bypass only the generic outer accessibility identifier, leaving actual trusted-image hanlin-editorial-photo and isImage trait intact",
+    "Absent bundled key and localPreview alt text receive no photo identity; all URL/media-policy decisions remain byte-identical",
+    "Live native custom Image/ImageBlock content retains its own supplied identity; loss of generic outer Image/ImageBlock identifier is an explicit behavior change",
+    "ImageGallery and all non-image types retain their previous generic identifier and original containment; gallery acquisition/mount/readiness are unchanged",
+    "Original bundledNativeImageUsesOnlyExplicitTrustedValue still performs immediate appeared then exact native element lookup and the denied-key negative assertion without test changes"
+  ],
+  "limitations": [
+    "No compilation, Apple test or UI execution by reviewer",
+    "Native original36/59 acceptance for selected source is still pending; source review does not qualify SwiftUI runtime timing",
+    "No claim of exhaustive external consumers or gallery-timeout repair",
+    "Current installed58a/profile/host were not changed"
+  ]
+}
