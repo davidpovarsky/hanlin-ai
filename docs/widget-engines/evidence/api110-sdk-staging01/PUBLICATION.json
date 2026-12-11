@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_ORIGINAL_SDK_AUDIT_STAGE_AND_PUBLIC_CONSUMERS",
+  "rootCustody": {
+    "status": "PASS_ACTUAL_FULL_DESCRIPTOR_SOURCE_AND_PUBLIC_RESOURCE_CUSTODY",
+    "at": "2026-12-11T09:21:45.759257+00:00",
+    "head": "2aae6add681965db0d03fed5c6da608e669ffa13",
+    "descriptor": {
+      "gitBlob": "fb357d56202927a2b5e5607a826677dd8bc1cd79",
+      "bytes": 133547,
+      "sha256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d"
+    },
+    "sourceInputSHA256": "28e866d5ad5cfc530941ba755dc01fec271e4d9a25d1da1302cb636bb93e10bf",
+    "sourceInputs": 466,
+    "allSourceInputBodiesMatch": true,
+    "filesInDescriptor": 198,
+    "physicalFilesIncludingDescriptor": 199,
+    "allStagedBodiesMatch": true,
+    "stagedPayloadLogicalBytes": 26142707,
+    "consumerResources": [
+      {
+        "path": "Consumer/resource-1.json",
+        "resource": "scriptwidget/native-api.json",
+        "bytes": 111587,
+        "sha256": "acd7ccb614aab81c9d8ca43f197a0d5fd6c5fdd2bf9538ed89d5162340defcc8",
+        "contentSHA256": "4910ef5d75ae9253d120276a5cffd6453a964b51b9bd46fb6af2d6b476391353",
+        "contentExact": true
+      },
+      {
+        "path": "Consumer/resource-2.json",
+        "resource": "scriptwidget/original-api.d.ts",
+        "bytes": 71787,
+        "sha256": "2f97d196eb7ce127254d8f5518c6a65cbf8ccf73d8c54e4d756f969a69b057d7",
+        "contentSHA256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1",
+        "contentExact": true
+      },
+      {
+        "path": "Consumer/resource-3.json",
+        "resource": "scriptwidget/widget-manifest.d.ts",
+        "bytes": 2963,
+        "sha256": "9a9923beec53d2142f78c7f0a82e2b2fe8bad8c8465d30bf9f1d5914b5af5a9b",
+        "contentSHA256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42",
+        "contentExact": true
+      },
+      {
+        "path": "Consumer/resource-4.json",
+        "resource": "scriptwidget/widget-manifest.schema.json",
+        "bytes": 18116,
+        "sha256": "4b079231c7ef79d9d3d404e2800c9ef00f3f0ff4ce504b045bb4c2ab581417b5",
+        "contentSHA256": "332b4aa376ed3f212e4d8bbb2bd83f1bb6d40167270f0e66f137745a1cfc074b",
+        "contentExact": true
+      }
+    ],
+    "discoveryProjectionMatchesOriginalDescriptor": true,
+    "discoveryAddedArraysJoinedToActualFiles": true,
+    "failedCollectorPreserved": "FAILED-COLLECTOR01.json",
+    "sameOriginalReceiptSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+    "manifestCoverage": {
+      "schemaVersion": 1,
+      "status": "COMPLETE_SOURCE_FIELD_ENUMERATION",
+      "nativeAcceptance": "NOT_INFERRED",
+      "fieldCount": 422,
+      "sourceContract": "Decoder keys, extension consumers, nested records, prepared package/authoring reads and schema properties are mapped. Added/removed recognized keys fail until mapped. Loaded source hashes participate in the existing inventory drift check.",
+      "publicReference": "MANIFEST_REFERENCE.md"
+    },
+    "nativeAcceptance": "NOT_RUN",
+    "artifactScope": "Original ScriptWidget-only SDK; no full RuntimeHost/Expo/NativeScript/app or physical acceptance inferred."
+  },
+  "actualExecution": {
+    "status": "PASS_ORIGINAL_AUDIT_REACHABILITY_STAGE_AND_PUBLIC_CONSUMER",
+    "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3",
+    "head": "2aae6add681965db0d03fed5c6da608e669ffa13",
+    "startedAt": "2026-12-11T09:02:19.743998+00:00",
+    "admission": {
+      "freeBefore": 1533800448,
+      "ownedBaseline": 662315008,
+      "newOwnedByteBudget": 67108864,
+      "freeFloor": 1073741824,
+      "ownRSSBudget": 1610612736,
+      "wholeSeconds": 480
+    },
+    "steps": [
+      {
+        "name": "candidate-original-types-check",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/Expo/prepare-types.mjs",
+          "--check"
+        ],
+        "pid": 1104174,
+        "pgid": 1104174,
+        "exitCode": 0,
+        "seconds": 25.288761174073443,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104174
+        ],
+        "peakAggregateOwnRSS": 405749760,
+        "stdoutBytes": 90,
+        "stderrBytes": 0,
+        "stdoutTail": "PASS: five exact pinned declaration-file corrections; no skipLibCheck or runtime changes.\n",
+        "stderrTail": ""
+      },
+      {
+        "name": "original-sdk-audit-write",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/Audit/audit-miniapp-sdk.mjs",
+          "--write"
+        ],
+        "pid": 1104403,
+        "pgid": 1104403,
+        "exitCode": 0,
+        "seconds": 1.2418700569542125,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104403
+        ],
+        "peakAggregateOwnRSS": 127365120,
+        "stdoutBytes": 81,
+        "stderrBytes": 0,
+        "stdoutTail": "Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\n",
+        "stderrTail": ""
+      },
+      {
+        "name": "original-sdk-audit-check",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/Audit/audit-miniapp-sdk.mjs",
+          "--check"
+        ],
+        "pid": 1104440,
+        "pgid": 1104440,
+        "exitCode": 0,
+        "seconds": 0.712242160923779,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104440
+        ],
+        "peakAggregateOwnRSS": 24010752,
+        "stdoutBytes": 77,
+        "stderrBytes": 0,
+        "stdoutTail": "PASS: SDK source inventory matches 104 sources and 223 local public exports.\n",
+        "stderrTail": ""
+      },
+      {
+        "name": "original-reachability-generate",
+        "argv": [
+          "/usr/bin/python3",
+          "Scripts/Audit/audit_miniapp_reachability.py"
+        ],
+        "pid": 1104453,
+        "pgid": 1104453,
+        "exitCode": 0,
+        "seconds": 12.755739541957155,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104453
+        ],
+        "peakAggregateOwnRSS": 138207232,
+        "stdoutBytes": 146,
+        "stderrBytes": 0,
+        "stdoutTail": "Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\n",
+        "stderrTail": ""
+      },
+      {
+        "name": "original-reachability-check",
+        "argv": [
+          "/usr/bin/python3",
+          "Scripts/Audit/audit_miniapp_reachability.py",
+          "--check"
+        ],
+        "pid": 1104597,
+        "pgid": 1104597,
+        "exitCode": 0,
+        "seconds": 10.96037454600446,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104597
+        ],
+        "peakAggregateOwnRSS": 136540160,
+        "stdoutBytes": 73,
+        "stderrBytes": 0,
+        "stdoutTail": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n",
+        "stderrTail": ""
+      },
+      {
+        "name": "original-sdk-stage",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/stage-sdk.mjs",
+          "--repository=/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo",
+          "--output=/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+          "--engines=scriptwidget"
+        ],
+        "pid": 1104745,
+        "pgid": 1104745,
+        "exitCode": 0,
+        "seconds": 20.54270331200678,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104745
+        ],
+        "peakAggregateOwnRSS": 177070080,
+        "stdoutBytes": 222,
+        "stderrBytes": 0,
+        "stdoutTail": "{\"output\":\"/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01\",\"inputSHA256\":\"28e866d5ad5cfc530941ba755dc01fec271e4d9a25d1da1302cb636bb93e10bf\",\"files\":198,\"engines\":[\"scriptwidget\"]}\n",
+        "stderrTail": ""
+      },
+      {
+        "name": "original-public-sdk-discovery",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/miniapp.mjs",
+          "sdk",
+          "--sdk",
+          "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+          "--engine",
+          "scriptwidget",
+          "--report",
+          "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/Evidence/SdkAuditStage02/Consumer/sdk-engine.json"
+        ],
+        "pid": 1104779,
+        "pgid": 1104779,
+        "exitCode": 0,
+        "seconds": 0.7120259170187637,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104779
+        ],
+        "peakAggregateOwnRSS": 7536640,
+        "stdoutBytes": 6959,
+        "stderrBytes": 0,
+        "stdoutTail": "fig\": \"hanlin.authoring.json\",\n    \"documentation\": \"docs/miniapp-sdk/AUTHORING_WORKFLOW.md\",\n    \"operations\": [\n      \"get_miniapp_sdk\",\n      \"write_miniapp\",\n      \"validate_miniapp\",\n      \"build_miniapp\",\n      \"import_miniapp\"\n    ],\n    \"sourceRetention\": \"source/\",\n    \"template\": {\n      \"schemaVersion\": 1,\n      \"engine\": \"scriptwidget\",\n      \"entry\": \"index.tsx\",\n      \"tsconfig\": \"tsconfig.json\"\n    },\n    \"instructions\": [\n      \"Use the selected engine packageVersions and original declarations in toolingRoot.\",\n      \"For chat tools, declare assistantTool metadata and map each entrypoint ID to a dedicated source in hanlin.authoring.json assistantTools. Import @hanlin/assistant-tools with import type.\",\n      \"Use write_miniapp to create script.json, package.json, tsconfig.json, an entry source, and hanlin.authoring.json; it returns a writable sourceRoot.\",\n      \"Run validate_miniapp; repair every error using the reported file and one-based line/column.\",\n      \"Run build_miniapp, then import_miniapp with archive_path from the successful build report.\",\n      \"A queued import is not yet installed; retain its transfer ID and inspect the receiver result.\"\n    ]\n  }\n}\n",
+        "stderrTail": ""
+      },
+      {
+        "name": "original-public-resource-1",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/miniapp.mjs",
+          "sdk",
+          "--sdk",
+          "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+          "--engine",
+          "scriptwidget",
+          "--resource",
+          "scriptwidget/native-api.json",
+          "--report",
+          "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/Evidence/SdkAuditStage02/Consumer/resource-1.json"
+        ],
+        "pid": 1104792,
+        "pgid": 1104792,
+        "exitCode": 0,
+        "seconds": 0.7164130890741944,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104792
+        ],
+        "peakAggregateOwnRSS": 22601728,
+        "stdoutBytes": 111587,
+        "stderrBytes": 0,
+        "stdoutTail": "\\n        \\\"sha256\\\": \\\"cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30\\\"\\n      },\\n      {\\n        \\\"repository\\\": \\\"https://github.com/everettjf/scriptwidget\\\",\\n        \\\"commit\\\": \\\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\\\",\\n        \\\"upstream\\\": \\\"NOTICE\\\",\\n        \\\"local\\\": \\\"NOTICE\\\",\\n        \\\"sha256\\\": \\\"39d8aedeb5890cc1a1cda786d80b0133faf27f72df1158beacd1406ed275c249\\\"\\n      },\\n      {\\n        \\\"repository\\\": \\\"https://github.com/everettjf/scriptwidget\\\",\\n        \\\"commit\\\": \\\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\\\",\\n        \\\"upstream\\\": \\\"Editor/editorfe/src/systemAPICatalog.js\\\",\\n        \\\"local\\\": \\\"systemAPICatalog.js\\\",\\n        \\\"sha256\\\": \\\"78f83702de1766718ebfde97151a373094fe38f2e480d0b915d99e968b862c90\\\"\\n      }\\n    ]\\n  },\\n  \\\"nativeAwaitable\\\": \\\"then(resolve,reject) returns void; await works; no native catch/finally/chaining\\\",\\n  \\\"unavailableOriginalRendererGlobals\\\": [],\\n  \\\"note\\\": \\\"Only actual installed native objects and evaluated utility/host additions are declared. Catalogs describe result shapes, not mock execution.\\\"\\n}\\n\",\n  \"manifestSHA256\": \"df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d\"\n}\n",
+        "stderrTail": ""
+      },
+      {
+        "name": "original-public-resource-2",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/miniapp.mjs",
+          "sdk",
+          "--sdk",
+          "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+          "--engine",
+          "scriptwidget",
+          "--resource",
+          "scriptwidget/original-api.d.ts",
+          "--report",
+          "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/Evidence/SdkAuditStage02/Consumer/resource-2.json"
+        ],
+        "pid": 1104805,
+        "pgid": 1104805,
+        "exitCode": 0,
+        "seconds": 0.7196477939141914,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104805
+        ],
+        "peakAggregateOwnRSS": 22212608,
+        "stdoutBytes": 71787,
+        "stderrBytes": 0,
+        "stdoutTail": "ction JSX components resolve their own builder. */\\ndeclare function $component<P>(name: string, builder: (props: P) => JSX.Element): void;\\n\\n/** Captures the actual original native element for each supplied Dynamic Island region. */\\ndeclare function $dynamic_island(regions: ScriptWidgetDynamicIslandRegions): void;\\n\\n/** Surface kinds projected from Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift. */\\ntype ScriptWidgetPresentationKind = \\\"snippet\\\" | \\\"share\\\" | \\\"translationUI\\\" | \\\"keyboard\\\" | \\\"notificationUI\\\";\\n\\ndeclare const $presentation: {\\n  expandSheet(): void;\\n  finish(replacementText?: string | null): void;\\n  /** Explicit JSON output for Snippet/Share; host confirmation commits the acknowledged result. */\\n  setResult(value: ScriptWidgetJSON): void;\\n  keyboard: {insertText(text: string): void; deleteBackward(): void; adjustTextPosition(offset: number): void; nextInputMode(): void};\\n  notification: {openApp(): void; dismiss(): void};\\n};\\n\\ndeclare namespace JSX { interface GlobalProperties { actionParameters?: ScriptWidgetJSON; } }\\n\",\n  \"manifestSHA256\": \"df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d\"\n}\n",
+        "stderrTail": ""
+      },
+      {
+        "name": "original-public-resource-3",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/miniapp.mjs",
+          "sdk",
+          "--sdk",
+          "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+          "--engine",
+          "scriptwidget",
+          "--resource",
+          "scriptwidget/widget-manifest.d.ts",
+          "--report",
+          "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/Evidence/SdkAuditStage02/Consumer/resource-3.json"
+        ],
+        "pid": 1104818,
+        "pgid": 1104818,
+        "exitCode": 0,
+        "seconds": 0.7142506591044366,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104818
+        ],
+        "peakAggregateOwnRSS": 21569536,
+        "stdoutBytes": 2963,
+        "stderrBytes": 0,
+        "stdoutTail": " | null;\\n  placeholder?: string | null;\\n}\\n\\ninterface WidgetPackageManifest {\\n  formatVersion: 2;\\n  id: string;\\n  name: string;\\n  version: string;\\n  runtimeVersion: \\\"1.0\\\";\\n  minimumRuntimeVersion?: string | null;\\n  timeline?: WidgetPackageTimeline | null;\\n  entry: string;\\n  supportedFamilies: WidgetPackageFamily[];\\n  permissions: WidgetPackagePermission[];\\n  networkDomains: string[];\\n  plugins?: string[] | null;\\n  actions?: WidgetPackageAction[] | null;\\n  controls?: WidgetPackageControl[] | null;\\n  pushUpdates?: WidgetPackagePushUpdates | null;\\n  settings?: WidgetPackageSetting[] | null;\\n  description?: string | null;\\n  category?: string | null;\\n  tags?: string[] | null;\\n  icon?: string | null;\\n  preview?: string | null;\\n  author?: WidgetPackageAuthor | null;\\n  license?: string | null;\\n}\\n\\ntype WidgetPackageControl = {\\n  id: string;\\n  title: string;\\n  subtitle?: string | null;\\n  systemImage: string;\\n} & ({actionID: string; action?: null} | {action: string; actionID?: null})\\n  & ({type: \\\"button\\\"; stateKey?: null} | {type: \\\"toggle\\\"; stateKey: string});\\n\",\n  \"manifestSHA256\": \"df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d\"\n}\n",
+        "stderrTail": ""
+      },
+      {
+        "name": "original-public-resource-4",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/miniapp.mjs",
+          "sdk",
+          "--sdk",
+          "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+          "--engine",
+          "scriptwidget",
+          "--resource",
+          "scriptwidget/widget-manifest.schema.json",
+          "--report",
+          "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/Evidence/SdkAuditStage02/Consumer/resource-4.json"
+        ],
+        "pid": 1104831,
+        "pgid": 1104831,
+        "exitCode": 0,
+        "seconds": 0.7192335879663005,
+        "resourceStop": null,
+        "processGroupAbsent": true,
+        "knownPIDs": [
+          1104831
+        ],
+        "peakAggregateOwnRSS": 23187456,
+        "stdoutBytes": 18116,
+        "stderrBytes": 0,
+        "stdoutTail": "iginal/Original/Common/ScriptMetadata.swift\\\",\\n        \\\"upstream\\\": \\\"Shared/ScriptWidgetRuntime/Common/ScriptMetadata.swift\\\",\\n        \\\"commit\\\": \\\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\\\",\\n        \\\"sha256\\\": \\\"663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc\\\"\\n      },\\n      {\\n        \\\"path\\\": \\\"Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift\\\",\\n        \\\"upstream\\\": \\\"Shared/ScriptWidgetRuntime/Common/ScriptWidgetPackage.swift\\\",\\n        \\\"commit\\\": \\\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\\\",\\n        \\\"sha256\\\": \\\"6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465\\\"\\n      },\\n      {\\n        \\\"path\\\": \\\"Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift\\\",\\n        \\\"upstream\\\": \\\"Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeFetch.swift\\\",\\n        \\\"commit\\\": \\\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\\\",\\n        \\\"sha256\\\": \\\"e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80\\\"\\n      }\\n    ]\\n  }\\n}\\n\",\n  \"manifestSHA256\": \"df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d\"\n}\n",
+        "stderrTail": ""
+      }
+    ],
+    "nativeTests": "NOT_RUN",
+    "fullRuntimeHost": "NOT_RUN_ONLY_ORIGINAL_SDK_PRODUCERS",
+    "trackedChangedPaths": [
+      "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "docs/miniapp-sdk/extension-reachability.json",
+      "docs/miniapp-sdk/extension-reachability.md",
+      "docs/miniapp-sdk/source-inventory.json"
+    ],
+    "generatedDocsAndModifier": [
+      {
+        "path": "Packages/HanlinExpoUI/src/modifiers.ts",
+        "bytes": 472,
+        "gitBlob": "1e0104b4746222faccb3780ebb46341c4c3d2536",
+        "sha256": "56b1efa29241c519d325682828e944becae6b516887908777661b3a574821782",
+        "changed": false
+      },
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "bytes": 151631,
+        "gitBlob": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+        "sha256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86",
+        "changed": true
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "bytes": 244753,
+        "gitBlob": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+        "sha256": "abff65480b635ea22745a8ff8dcf1fa980166cedeff97abd5ed43806efc33a33",
+        "changed": true
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "bytes": 57099,
+        "gitBlob": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+        "sha256": "b6d409e6935f4e9ba07309024a3a4a7354631f7a580d8c23a33d18499061cece",
+        "changed": true
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "bytes": 605146,
+        "gitBlob": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+        "sha256": "f4dc4e9ef31c2de5812a4e0757e2c0b5d6dc5c6000cd16f545a4e92fbc61360b",
+        "changed": true
+      }
+    ],
+    "stagedOutputs": [
+      {
+        "path": "scriptwidget/original-api.d.ts",
+        "bytes": 70881,
+        "gitBlob": "70bda2655831ca38ccc700cf7a02babb178194cb",
+        "sha256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1",
+        "matchesActualTestedGeneratorBytes": true
+      },
+      {
+        "path": "scriptwidget/native-api.json",
+        "bytes": 101587,
+        "gitBlob": "f13b18f4830a802cacb5e261c8ff958fda8fd5e6",
+        "sha256": "4910ef5d75ae9253d120276a5cffd6453a964b51b9bd46fb6af2d6b476391353",
+        "matchesActualTestedGeneratorBytes": true
+      },
+      {
+        "path": "scriptwidget/widget-manifest.d.ts",
+        "bytes": 2616,
+        "gitBlob": "20aaab30b1d159b4064201ad5ba2c47488ca0000",
+        "sha256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42",
+        "matchesActualTestedGeneratorBytes": true
+      },
+      {
+        "path": "scriptwidget/widget-manifest.schema.json",
+        "bytes": 16073,
+        "gitBlob": "9564aae30277b52138363d0680eb80db3d3a1135",
+        "sha256": "332b4aa376ed3f212e4d8bbb2bd83f1bb6d40167270f0e66f137745a1cfc074b",
+        "matchesActualTestedGeneratorBytes": true
+      }
+    ],
+    "sdkDescriptor": {
+      "path": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/miniapp-sdk.json",
+      "bytes": 133547,
+      "sha256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d",
+      "gitBlob": "fb357d56202927a2b5e5607a826677dd8bc1cd79",
+      "keys": [
+        "schemaVersion",
+        "inputSHA256",
+        "engines",
+        "examplesIndexPath",
+        "assistantExamplesIndexPath",
+        "upstream",
+        "files",
+        "sourceInputs",
+        "nativeBinaries"
+      ]
+    },
+    "newOwnedBytes": 30662656,
+    "remainingFree": 1502867456,
+    "testSuiteReplay": false,
+    "finishedAt": "2026-12-11T09:03:37.440175+00:00",
+    "seconds": 77.69616615597624,
+    "freeAfter": 1502867456
+  },
+  "artifacts": [
+    {
+      "path": "miniapp-sdk.json",
+      "gitBlob": "fb357d56202927a2b5e5607a826677dd8bc1cd79",
+      "bytes": 133547,
+      "sha256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d",
+      "fullReadback": true
+    },
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "gitBlob": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+      "bytes": 151631,
+      "sha256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86",
+      "fullReadback": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "gitBlob": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+      "bytes": 244753,
+      "sha256": "abff65480b635ea22745a8ff8dcf1fa980166cedeff97abd5ed43806efc33a33",
+      "fullReadback": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "gitBlob": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+      "bytes": 57099,
+      "sha256": "b6d409e6935f4e9ba07309024a3a4a7354631f7a580d8c23a33d18499061cece",
+      "fullReadback": true
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "gitBlob": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+      "bytes": 605146,
+      "sha256": "f4dc4e9ef31c2de5812a4e0757e2c0b5d6dc5c6000cd16f545a4e92fbc61360b",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/01-SAMPLES.json",
+      "gitBlob": "d90f2a0c2f3522befff845afa6475c9a908c74d6",
+      "bytes": 6725,
+      "sha256": "8bbc2a4fd5dc4c2d8d78e0dab3a6e67c414377cc83d88336110ce5248d3114e0",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/01-candidate-original-types-check-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/01-candidate-original-types-check-stdout.log",
+      "gitBlob": "e306b0aab2810afe97f501d8c95de0d46b3c354d",
+      "bytes": 90,
+      "sha256": "6104127c609c61304c6058c86e9f827fd85219a10aef358ef5957cb8b6ed2723",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/02-SAMPLES.json",
+      "gitBlob": "980ba4be78ca6b7a11e9597a4a7e0e246a207f2d",
+      "bytes": 294,
+      "sha256": "fa25ef2f187e72f5b0cb6c1590692c9ab1cb8607f2bff7415857bf8c53b12d43",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/02-original-sdk-audit-write-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/02-original-sdk-audit-write-stdout.log",
+      "gitBlob": "63984af1b06143bf9dfdcd3f3e972a6f9a9ff8eb",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/03-SAMPLES.json",
+      "gitBlob": "8c3d9e36d9b0a617aea46d4ceaccd7226a57e641",
+      "bytes": 154,
+      "sha256": "670a010085142a8469e39e699e539a3cbdeafa627d6703c32ca3a7bf74bdf299",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/03-original-sdk-audit-check-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/03-original-sdk-audit-check-stdout.log",
+      "gitBlob": "e76e0f6aec1d2afe3eb0aca674e9e316fadcf91e",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/04-SAMPLES.json",
+      "gitBlob": "c9461dbe30418fdfc324f44276ca4297ff9b8cdd",
+      "bytes": 3427,
+      "sha256": "23f9d1f7b7568717db7c121c825bafe6940878b82df43b765716edfa7ec97e50",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/04-original-reachability-generate-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/04-original-reachability-generate-stdout.log",
+      "gitBlob": "1dfaded8b010b2a0370a57ac036c577e8b0afa31",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/05-SAMPLES.json",
+      "gitBlob": "d611155562a9144b0398925d0df6917582eed3b5",
+      "bytes": 2862,
+      "sha256": "a24198bb591350fbb80dc3d48d11bb850a483f26802656036d82c66e62b0467b",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/05-original-reachability-check-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/05-original-reachability-check-stdout.log",
+      "gitBlob": "007a838e3b114e6dd7f9a5a6f43e2b062ea9d29a",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/06-SAMPLES.json",
+      "gitBlob": "01e87d8d99da3c842a83d45512fd7b230373d203",
+      "bytes": 4429,
+      "sha256": "b3e9ececb4a9e28cd7fef8eb62e9bc56183510a0a306cf593f650f7cf23884d5",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/06-original-sdk-stage-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/06-original-sdk-stage-stdout.log",
+      "gitBlob": "665eaf71368686a318d3f319df4228417cbcda4a",
+      "bytes": 222,
+      "sha256": "541bdb446c56495be063b27230e82758e42c052d2db6efc4bfa01d56c683a49b",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/07-SAMPLES.json",
+      "gitBlob": "7e9f0131d871dcb04cacaa334aa3965e35243f23",
+      "bytes": 153,
+      "sha256": "821f80749b6e08491376ca4eff1c6fcf09f4c441bf118fb784212c94499776df",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/07-original-public-sdk-discovery-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/07-original-public-sdk-discovery-stdout.log",
+      "gitBlob": "2fdcf055457a2a8493435631a03f33225e9a5fa1",
+      "bytes": 6959,
+      "sha256": "662fb1f24af63efae128ee4d95fc60bd5ddf2d59c0258e879ee63b6be11a39a2",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/08-SAMPLES.json",
+      "gitBlob": "749f3a8bbe0cb5bd825f881002852ac547d4a978",
+      "bytes": 153,
+      "sha256": "181b5cc128fc0c0bfbbff5beb809ead164a14526d1521afbbb284a93921ad1fa",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/08-original-public-resource-1-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/08-original-public-resource-1-stdout.log",
+      "gitBlob": "281603b981945b2be75e61db663e89063c1c6e23",
+      "bytes": 111587,
+      "sha256": "acd7ccb614aab81c9d8ca43f197a0d5fd6c5fdd2bf9538ed89d5162340defcc8",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/09-SAMPLES.json",
+      "gitBlob": "d4b19563992ac03678169b24df85a3529fe26c28",
+      "bytes": 153,
+      "sha256": "939757ad06f0936f1b8750d3f0125726bb26fc5e3ed67144d482eb1db2ee11e6",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/09-original-public-resource-2-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/09-original-public-resource-2-stdout.log",
+      "gitBlob": "d890332b3f923afe791395726297900c3f3beee7",
+      "bytes": 71787,
+      "sha256": "2f97d196eb7ce127254d8f5518c6a65cbf8ccf73d8c54e4d756f969a69b057d7",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/10-SAMPLES.json",
+      "gitBlob": "231a0236518abff36a222e1b81d52cdb8daaf4a2",
+      "bytes": 154,
+      "sha256": "fe2be078ae571fcc7faee38458e9073475dd7d25f850990eac94e4a31f1d71f4",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/10-original-public-resource-3-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/10-original-public-resource-3-stdout.log",
+      "gitBlob": "14ff31e589f705f434e089cb42d9decda1c09d39",
+      "bytes": 2963,
+      "sha256": "9a9923beec53d2142f78c7f0a82e2b2fe8bad8c8465d30bf9f1d5914b5af5a9b",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/11-SAMPLES.json",
+      "gitBlob": "449e70ffe93cc682eb33d32523991277f98618f7",
+      "bytes": 153,
+      "sha256": "f6de2bfd7beee22e4fa6217397d595fffd57a95e40de3295fa75e186990d538e",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/11-original-public-resource-4-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/11-original-public-resource-4-stdout.log",
+      "gitBlob": "a7d005aa6f055d9c8147ed1b16d35d97fdb6c0b5",
+      "bytes": 18116,
+      "sha256": "4b079231c7ef79d9d3d404e2800c9ef00f3f0ff4ce504b045bb4c2ab581417b5",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/ACTIVE.json",
+      "gitBlob": "a8ba31d32dcb73a3044cfeec77094a28c90ea2ef",
+      "bytes": 581,
+      "sha256": "7c50a000bef7c962a32d78006e3646e90effd1b03c0cd91b68072b203b5ce68a",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/ADMISSION-BASIS.json",
+      "gitBlob": "b489d2cb6db4084e07952ef058d65ca0d0db20b1",
+      "bytes": 409,
+      "sha256": "9c1517b6da990e17247b0f4a3ce3c3f07428e5e1b08749fa3b6567bab83876f6",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/Consumer/resource-1.json",
+      "gitBlob": "281603b981945b2be75e61db663e89063c1c6e23",
+      "bytes": 111587,
+      "sha256": "acd7ccb614aab81c9d8ca43f197a0d5fd6c5fdd2bf9538ed89d5162340defcc8",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/Consumer/resource-2.json",
+      "gitBlob": "d890332b3f923afe791395726297900c3f3beee7",
+      "bytes": 71787,
+      "sha256": "2f97d196eb7ce127254d8f5518c6a65cbf8ccf73d8c54e4d756f969a69b057d7",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/Consumer/resource-3.json",
+      "gitBlob": "14ff31e589f705f434e089cb42d9decda1c09d39",
+      "bytes": 2963,
+      "sha256": "9a9923beec53d2142f78c7f0a82e2b2fe8bad8c8465d30bf9f1d5914b5af5a9b",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/Consumer/resource-4.json",
+      "gitBlob": "a7d005aa6f055d9c8147ed1b16d35d97fdb6c0b5",
+      "bytes": 18116,
+      "sha256": "4b079231c7ef79d9d3d404e2800c9ef00f3f0ff4ce504b045bb4c2ab581417b5",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/Consumer/sdk-engine.json",
+      "gitBlob": "2fdcf055457a2a8493435631a03f33225e9a5fa1",
+      "bytes": 6959,
+      "sha256": "662fb1f24af63efae128ee4d95fc60bd5ddf2d59c0258e879ee63b6be11a39a2",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/FAILED-COLLECTOR01.json",
+      "gitBlob": "6d43679e156b527027cf543d5a5e8d3a19a3407c",
+      "bytes": 523,
+      "sha256": "63d7ebcf890d36332c5c3ee3c660adf867d9a3cadb87d99b7a2d2469c7f6650c",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/RESULT.json",
+      "gitBlob": "15b1cb2dac0a9b939e295219303a5381b18d10c9",
+      "bytes": 18956,
+      "sha256": "9bc0c804360b23eba98740df01510e5ed7062a04db93b7921cc7587b0d28aef5",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/ROOT-CUSTODY.json",
+      "gitBlob": "2539eb53873660d55d2fb8e727ed5254552b0c86",
+      "bytes": 2925,
+      "sha256": "ff205617b4eb3faa7c0e31c323d8615936c9d9333979fd1d228de86b7f018d04",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage02/runner.py",
+      "gitBlob": "798065a6abf1ee549e0f56750a1f5264220c3d1d",
+      "bytes": 9980,
+      "sha256": "43c4a2a82fffe2be1c998abd1a70393506923fd98e7296c03b3b700fbf447e8d",
+      "fullReadback": true
+    },
+    {
+      "path": "AdoptPrevalidation01/RESULT.json",
+      "gitBlob": "e2e193c2833d1433e6e8ed362d93a48e800d3b39",
+      "bytes": 5813,
+      "sha256": "a6d00e855f3e59805d34da6fd6ae742ca372535ae4c053be957ae2537c59285d",
+      "fullReadback": true
+    },
+    {
+      "path": "SdkAuditStage01/ENTRY-REFUSAL.json",
+      "gitBlob": "a4c454a13a3eddff3ee48d329caa50058b097615",
+      "bytes": 371,
+      "sha256": "6168ec88a86eb0d428affa9d1ca3ccc4016b32c5738b89c1d6c091daa87d0715",
+      "fullReadback": true
+    },
+    {
+      "path": "CacheContentRetirement01/RESULT.json",
+      "gitBlob": "aea62e9d0d24948f3dc54b11c2a96b66cd69096f",
+      "bytes": 2461,
+      "sha256": "7c94dc9e3bd6b68c1feb9e0f57fea2b9b92d9e55e0f84e87d855cb58e54aa8b8",
+      "fullReadback": true
+    },
+    {
+      "path": "CacheContentRetirement01/CONTENT-ADDRESS-INVENTORY.json",
+      "gitBlob": "d59fdb6872fc65b91fe08d23e02a10905ac263ca",
+      "bytes": 119919,
+      "sha256": "30e7dac24cde0562bbca37f84a7c3dbab3fb735b5401b339ddf75e3a8259cdb6",
+      "fullReadback": true
+    }
+  ],
+  "sourceOnlyPreflightPeer": "888b1b215610e51a25d263b09c200ff4018dbc6a",
+  "prevalidationActualPeer": "c37d687e9bbb92d646dfcb50ff966bd5a0e38667",
+  "claimBoundary": "No native/physical/E2E/complete RuntimeHost acceptance. No suite replay or runtimeVersion change."
+}

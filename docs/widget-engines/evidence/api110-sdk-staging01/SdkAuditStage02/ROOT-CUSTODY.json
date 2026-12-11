@@ -1,0 +1,65 @@
+{
+  "status": "PASS_ACTUAL_FULL_DESCRIPTOR_SOURCE_AND_PUBLIC_RESOURCE_CUSTODY",
+  "at": "2026-12-11T09:21:45.759257+00:00",
+  "head": "2aae6add681965db0d03fed5c6da608e669ffa13",
+  "descriptor": {
+    "gitBlob": "fb357d56202927a2b5e5607a826677dd8bc1cd79",
+    "bytes": 133547,
+    "sha256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d"
+  },
+  "sourceInputSHA256": "28e866d5ad5cfc530941ba755dc01fec271e4d9a25d1da1302cb636bb93e10bf",
+  "sourceInputs": 466,
+  "allSourceInputBodiesMatch": true,
+  "filesInDescriptor": 198,
+  "physicalFilesIncludingDescriptor": 199,
+  "allStagedBodiesMatch": true,
+  "stagedPayloadLogicalBytes": 26142707,
+  "consumerResources": [
+    {
+      "path": "Consumer/resource-1.json",
+      "resource": "scriptwidget/native-api.json",
+      "bytes": 111587,
+      "sha256": "acd7ccb614aab81c9d8ca43f197a0d5fd6c5fdd2bf9538ed89d5162340defcc8",
+      "contentSHA256": "4910ef5d75ae9253d120276a5cffd6453a964b51b9bd46fb6af2d6b476391353",
+      "contentExact": true
+    },
+    {
+      "path": "Consumer/resource-2.json",
+      "resource": "scriptwidget/original-api.d.ts",
+      "bytes": 71787,
+      "sha256": "2f97d196eb7ce127254d8f5518c6a65cbf8ccf73d8c54e4d756f969a69b057d7",
+      "contentSHA256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1",
+      "contentExact": true
+    },
+    {
+      "path": "Consumer/resource-3.json",
+      "resource": "scriptwidget/widget-manifest.d.ts",
+      "bytes": 2963,
+      "sha256": "9a9923beec53d2142f78c7f0a82e2b2fe8bad8c8465d30bf9f1d5914b5af5a9b",
+      "contentSHA256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42",
+      "contentExact": true
+    },
+    {
+      "path": "Consumer/resource-4.json",
+      "resource": "scriptwidget/widget-manifest.schema.json",
+      "bytes": 18116,
+      "sha256": "4b079231c7ef79d9d3d404e2800c9ef00f3f0ff4ce504b045bb4c2ab581417b5",
+      "contentSHA256": "332b4aa376ed3f212e4d8bbb2bd83f1bb6d40167270f0e66f137745a1cfc074b",
+      "contentExact": true
+    }
+  ],
+  "discoveryProjectionMatchesOriginalDescriptor": true,
+  "discoveryAddedArraysJoinedToActualFiles": true,
+  "failedCollectorPreserved": "FAILED-COLLECTOR01.json",
+  "sameOriginalReceiptSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+  "manifestCoverage": {
+    "schemaVersion": 1,
+    "status": "COMPLETE_SOURCE_FIELD_ENUMERATION",
+    "nativeAcceptance": "NOT_INFERRED",
+    "fieldCount": 422,
+    "sourceContract": "Decoder keys, extension consumers, nested records, prepared package/authoring reads and schema properties are mapped. Added/removed recognized keys fail until mapped. Loaded source hashes participate in the existing inventory drift check.",
+    "publicReference": "MANIFEST_REFERENCE.md"
+  },
+  "nativeAcceptance": "NOT_RUN",
+  "artifactScope": "Original ScriptWidget-only SDK; no full RuntimeHost/Expo/NativeScript/app or physical acceptance inferred."
+}

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "kind": "OriginalScriptWidgetStageCopyAccounting",
+  "status": "SOURCE_ACCOUNTING_ROOT_MEASUREMENTS_NO_EXECUTION",
+  "reviewer": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceCommit": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+  "stage": {
+    "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+    "originalInvocation": "node Scripts/MiniApps/stage-sdk.mjs --repository=<owned real checkout> --output=<owned absent output> --engines=scriptwidget",
+    "scope": "Current original stage and strict graph/generator gates, unchanged."
+  },
+  "sourceReadset": [
+    {
+      "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+    },
+    {
+      "path": "Scripts/MiniApps/install-tooling.mjs",
+      "gitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+      "bytes": 10914,
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120"
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "gitBlob": "88d328637a04350a00f9c955290057e5d0888659",
+      "bytes": 336325,
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56"
+    },
+    {
+      "path": "Scripts/Expo/package.json",
+      "gitBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f",
+      "bytes": 1759,
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "gitBlob": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+      "bytes": 19542,
+      "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+      "gitBlob": "bb6baeb191db718806b68b691fff625ed8a1ddd1",
+      "bytes": 14337,
+      "sha256": "64752dee9d21bbedd7b69f985bb837c0cc43b057efd6c34ef20f4e1b8c256f29"
+    },
+    {
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "gitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+      "bytes": 8757,
+      "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106"
+    }
+  ],
+  "rootOwnedCheckout": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo",
+  "copySet": [
+    {
+      "source": "Scripts/Expo/node_modules/typescript",
+      "destination": "scriptwidget/typescript",
+      "package": "@typescript/typescript6@6.0.2",
+      "rootMeasuredFiles": 9,
+      "rootLogicalBytes": 10548,
+      "rootAllocatedBytes": 45056
+    },
+    {
+      "source": "Scripts/Expo/node_modules/@typescript/old",
+      "destination": "scriptwidget/typescript/node_modules/@typescript/old",
+      "package": "typescript@6.0.3",
+      "rootMeasuredFiles": 140,
+      "rootLogicalBytes": 24346827,
+      "rootAllocatedBytes": 24772608
+    },
+    {
+      "source": "Scripts/MiniApps/scriptwidget",
+      "destination": "scriptwidget",
+      "filter": "Original recursive cp without a filter; measure the complete actual tree, not just tracked or inputReceipt-eligible files.",
+      "rootMeasuredFiles": 18,
+      "rootLogicalBytes": 336164,
+      "rootAllocatedBytes": 372736
+    },
+    {
+      "source": "docs/miniapp-sdk",
+      "destination": "docs/miniapp-sdk",
+      "filter": "Original excludes basenames node_modules,Tests,evidence,.git and names containing .bak.; Root's all-docs total is a conservative upper bound.",
+      "rootMeasuredFiles": 164,
+      "rootLogicalBytes": 4080011,
+      "rootAllocatedBytes": 4444160
+    },
+    {
+      "source": "docs/hanlin-expo-runtime.md",
+      "destination": "docs/hanlin-expo-runtime.md",
+      "rootLogicalBytes": 18662,
+      "rootAllocatedBytes": 20480
+    },
+    {
+      "source": "docs/hanlin-nativescript-guide.md",
+      "destination": "docs/hanlin-nativescript-guide.md",
+      "rootLogicalBytes": 17048,
+      "rootAllocatedBytes": 20480
+    },
+    {
+      "source": "Scripts/MiniApps/system-surfaces/package.json",
+      "destination": "scriptwidget/node_modules/<actual package.name>/package.json",
+      "rootLogicalBytes": 247
+    },
+    {
+      "source": "Scripts/MiniApps/native-presentations.d.ts",
+      "destination": "scriptwidget/node_modules/<actual package.name>/index.d.ts",
+      "gitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+      "independentlyVerifiedBytes": 8757,
+      "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106"
+    }
+  ],
+  "pathCorrection": "The original declaration is Scripts/MiniApps/native-presentations.d.ts, a sibling of system-surfaces. The earlier compact path list was ambiguous; the misjoined system-surfaces/native-presentations.d.ts lookup is not a producer-source defect.",
+  "compilerClosure": {
+    "originalFunction": "copyCompilerClosure",
+    "mechanism": "Each package uses original copyAuthoringTree with excludeDependencyTrees=true; original createRequire(package.json).resolve(dependency+'/package.json') identifies each explicit recursive dependency.",
+    "lockedAlias": "npm:@typescript/typescript6@6.0.2",
+    "aliasDependencies": {
+      "@typescript/old": "npm:typescript@^6"
+    },
+    "lockedOldVersion": "6.0.3",
+    "oldHasNoDeclaredChildDependencies": true,
+    "filters": "b768 isAuthoringFile/excludedDirectories/native-output filters are shared with62e40. The genuine install receipt files[] prefixes node_modules/typescript/ and node_modules/@typescript/old/ can supply the selected logical sizes for this current two-package closure. Actual resolution/receipt integrity remains Root-owned.",
+    "noWholeExpoCopy": "With only scriptwidget, the expo/nativescript copy loop is skipped. The complete installed Expo graph is still verified read-only before copying the actual compiler closure."
+  },
+  "otherWrites": {
+    "fourGeneratedOutputs": [
+      {
+        "path": "scriptwidget/native-api.json",
+        "gitBlob": "f13b18f4830a802cacb5e261c8ff958fda8fd5e6",
+        "bytes": 101587,
+        "sha256": "4910ef5d75ae9253d120276a5cffd6453a964b51b9bd46fb6af2d6b476391353"
+      },
+      {
+        "path": "scriptwidget/original-api.d.ts",
+        "gitBlob": "70bda2655831ca38ccc700cf7a02babb178194cb",
+        "bytes": 70881,
+        "sha256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1"
+      },
+      {
+        "path": "scriptwidget/widget-manifest.d.ts",
+        "gitBlob": "20aaab30b1d159b4064201ad5ba2c47488ca0000",
+        "bytes": 2616,
+        "sha256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42"
+      },
+      {
+        "path": "scriptwidget/widget-manifest.schema.json",
+        "gitBlob": "9564aae30277b52138363d0680eb80db3d3a1135",
+        "bytes": 16073,
+        "sha256": "332b4aa376ed3f212e4d8bbb2bd83f1bb6d40167270f0e66f137745a1cfc074b"
+      }
+    ],
+    "generatedTotalBytes": 191157,
+    "generatedAccounting": "Both original strict generators write four output files in staging. These overwrite copied ScriptWidget files; the conservative write sum counts all191157 bytes again.",
+    "emptyExampleIndexes": {
+      "paths": [
+        "examples/index.json",
+        "assistant-examples/index.json"
+      ],
+      "bytesEach": 43,
+      "totalBytes": 86,
+      "reason": "The original example indices support expo/nativescript only; scriptwidget selection copies no project."
+    },
+    "manifest": {
+      "path": "miniapp-sdk.json",
+      "exactBytes": null,
+      "contents": "Small engine/upstream descriptor objects, sourceInputs path/hash rows, files path/hash/size rows and fixed text. It does not embed source-file contents.",
+      "sourceInputs": "Saved fixed-tree expectation466, subject to genuine current working path/hash census. Original53 fixed and14 recursive input reads are hashing inputs, not full copied trees."
+    }
+  },
+  "originalPeak": {
+    "numericOutputCapDefinedByStage": null,
+    "newTree": "output+'.staging-'+process.pid",
+    "oldTree": "output+'.previous-'+process.pid",
+    "absentOutput": "One new staging tree; final publication is rename-only, not another copy. No npm install, download, archive extraction/creation or native build is part of stage.",
+    "existingOutput": "An old output would coexist with new staging until the original rename/publication removes old. Root must qualify actual absence/ownership for the fresh-output bound.",
+    "failure": "Original catch removes its staging tree and rethrows; original rename failure restores prior output when present. No failure handler changed.",
+    "missingFromFileBytes": "Filesystem directory allocations, original SDK JSON, outer receipts/logs and any actual preexisting output. No physical absence or process claim is made by this reviewer."
+  },
+  "arithmetic": {
+    "rootMeasuredAllocatedCopySubtotal": 29675520,
+    "conservativeLogicalWriteSumBeforeManifestAndOuter": 29009507,
+    "roundingAssumption": "4KiB prospective small-file accounting: surface package4096, declaration12288, generated files196608, example indices8192; not an observed allocation.",
+    "knownCopyAllocationPlusRoundedWrites": 29896704,
+    "prospectiveRootNewBudget": 67108864,
+    "residualForDirectoriesManifestOuterLogs": 37212160,
+    "rootReportedFree": 1266548736,
+    "unchangedRootFreeFloor": 1073741824,
+    "floorPlusProspectiveBudget": 1140850688,
+    "instantaneousAdditionalMargin": 125698048,
+    "status": "Root accepted this prospective64MiB accounting while retaining the1GiB floor; actual fresh inclusive admission and subsequent outcome are solely Root's."
+  },
+  "attribution": "Physical sizes/free space/idle cache retirement are Root-reported. Reviewer made no host, cleanup or graph change. The genuine strict installed-graph receipt and actual compiler resolution remain required; no receipt was replaced.",
+  "companionApp6Review": {
+    "gitBlob": "24d6c3676c7effc1a4e0e867964fd8020315908a",
+    "bytes": 42633,
+    "sha256": "a09a13170eb1a9bdcc21a219dad7053c13e7685d5ebbbb446c5f217034e9c25f"
+  },
+  "reviewerDiagnostic": "One metadata-only code-mode SyntaxError from a stray final brace occurred before any tool call or report mutation. It was corrected; no producer or source was run.",
+  "actions": {
+    "hostCalls": 0,
+    "stageRuns": 0,
+    "testRuns": 0,
+    "sourceEdits": 0,
+    "cleanup": 0,
+    "refWrites": 0
+  },
+  "actualStage": null,
+  "actualManifest": null,
+  "actualPublicReports": null
+}

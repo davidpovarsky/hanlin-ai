@@ -1,0 +1,395 @@
+{
+  "status": "PASS_ORIGINAL_AUDIT_REACHABILITY_STAGE_AND_PUBLIC_CONSUMER",
+  "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3",
+  "head": "2aae6add681965db0d03fed5c6da608e669ffa13",
+  "startedAt": "2026-12-11T09:02:19.743998+00:00",
+  "admission": {
+    "freeBefore": 1533800448,
+    "ownedBaseline": 662315008,
+    "newOwnedByteBudget": 67108864,
+    "freeFloor": 1073741824,
+    "ownRSSBudget": 1610612736,
+    "wholeSeconds": 480
+  },
+  "steps": [
+    {
+      "name": "candidate-original-types-check",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/Expo/prepare-types.mjs",
+        "--check"
+      ],
+      "pid": 1104174,
+      "pgid": 1104174,
+      "exitCode": 0,
+      "seconds": 25.288761174073443,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104174
+      ],
+      "peakAggregateOwnRSS": 405749760,
+      "stdoutBytes": 90,
+      "stderrBytes": 0,
+      "stdoutTail": "PASS: five exact pinned declaration-file corrections; no skipLibCheck or runtime changes.\n",
+      "stderrTail": ""
+    },
+    {
+      "name": "original-sdk-audit-write",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--write"
+      ],
+      "pid": 1104403,
+      "pgid": 1104403,
+      "exitCode": 0,
+      "seconds": 1.2418700569542125,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104403
+      ],
+      "peakAggregateOwnRSS": 127365120,
+      "stdoutBytes": 81,
+      "stderrBytes": 0,
+      "stdoutTail": "Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\n",
+      "stderrTail": ""
+    },
+    {
+      "name": "original-sdk-audit-check",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--check"
+      ],
+      "pid": 1104440,
+      "pgid": 1104440,
+      "exitCode": 0,
+      "seconds": 0.712242160923779,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104440
+      ],
+      "peakAggregateOwnRSS": 24010752,
+      "stdoutBytes": 77,
+      "stderrBytes": 0,
+      "stdoutTail": "PASS: SDK source inventory matches 104 sources and 223 local public exports.\n",
+      "stderrTail": ""
+    },
+    {
+      "name": "original-reachability-generate",
+      "argv": [
+        "/usr/bin/python3",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "pid": 1104453,
+      "pgid": 1104453,
+      "exitCode": 0,
+      "seconds": 12.755739541957155,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104453
+      ],
+      "peakAggregateOwnRSS": 138207232,
+      "stdoutBytes": 146,
+      "stderrBytes": 0,
+      "stdoutTail": "Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\n",
+      "stderrTail": ""
+    },
+    {
+      "name": "original-reachability-check",
+      "argv": [
+        "/usr/bin/python3",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "pid": 1104597,
+      "pgid": 1104597,
+      "exitCode": 0,
+      "seconds": 10.96037454600446,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104597
+      ],
+      "peakAggregateOwnRSS": 136540160,
+      "stdoutBytes": 73,
+      "stderrBytes": 0,
+      "stdoutTail": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n",
+      "stderrTail": ""
+    },
+    {
+      "name": "original-sdk-stage",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/MiniApps/stage-sdk.mjs",
+        "--repository=/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo",
+        "--output=/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+        "--engines=scriptwidget"
+      ],
+      "pid": 1104745,
+      "pgid": 1104745,
+      "exitCode": 0,
+      "seconds": 20.54270331200678,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104745
+      ],
+      "peakAggregateOwnRSS": 177070080,
+      "stdoutBytes": 222,
+      "stderrBytes": 0,
+      "stdoutTail": "{\"output\":\"/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01\",\"inputSHA256\":\"28e866d5ad5cfc530941ba755dc01fec271e4d9a25d1da1302cb636bb93e10bf\",\"files\":198,\"engines\":[\"scriptwidget\"]}\n",
+      "stderrTail": ""
+    },
+    {
+      "name": "original-public-sdk-discovery",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/MiniApps/miniapp.mjs",
+        "sdk",
+        "--sdk",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+        "--engine",
+        "scriptwidget",
+        "--report",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/Evidence/SdkAuditStage02/Consumer/sdk-engine.json"
+      ],
+      "pid": 1104779,
+      "pgid": 1104779,
+      "exitCode": 0,
+      "seconds": 0.7120259170187637,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104779
+      ],
+      "peakAggregateOwnRSS": 7536640,
+      "stdoutBytes": 6959,
+      "stderrBytes": 0,
+      "stdoutTail": "fig\": \"hanlin.authoring.json\",\n    \"documentation\": \"docs/miniapp-sdk/AUTHORING_WORKFLOW.md\",\n    \"operations\": [\n      \"get_miniapp_sdk\",\n      \"write_miniapp\",\n      \"validate_miniapp\",\n      \"build_miniapp\",\n      \"import_miniapp\"\n    ],\n    \"sourceRetention\": \"source/\",\n    \"template\": {\n      \"schemaVersion\": 1,\n      \"engine\": \"scriptwidget\",\n      \"entry\": \"index.tsx\",\n      \"tsconfig\": \"tsconfig.json\"\n    },\n    \"instructions\": [\n      \"Use the selected engine packageVersions and original declarations in toolingRoot.\",\n      \"For chat tools, declare assistantTool metadata and map each entrypoint ID to a dedicated source in hanlin.authoring.json assistantTools. Import @hanlin/assistant-tools with import type.\",\n      \"Use write_miniapp to create script.json, package.json, tsconfig.json, an entry source, and hanlin.authoring.json; it returns a writable sourceRoot.\",\n      \"Run validate_miniapp; repair every error using the reported file and one-based line/column.\",\n      \"Run build_miniapp, then import_miniapp with archive_path from the successful build report.\",\n      \"A queued import is not yet installed; retain its transfer ID and inspect the receiver result.\"\n    ]\n  }\n}\n",
+      "stderrTail": ""
+    },
+    {
+      "name": "original-public-resource-1",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/MiniApps/miniapp.mjs",
+        "sdk",
+        "--sdk",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+        "--engine",
+        "scriptwidget",
+        "--resource",
+        "scriptwidget/native-api.json",
+        "--report",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/Evidence/SdkAuditStage02/Consumer/resource-1.json"
+      ],
+      "pid": 1104792,
+      "pgid": 1104792,
+      "exitCode": 0,
+      "seconds": 0.7164130890741944,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104792
+      ],
+      "peakAggregateOwnRSS": 22601728,
+      "stdoutBytes": 111587,
+      "stderrBytes": 0,
+      "stdoutTail": "\\n        \\\"sha256\\\": \\\"cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30\\\"\\n      },\\n      {\\n        \\\"repository\\\": \\\"https://github.com/everettjf/scriptwidget\\\",\\n        \\\"commit\\\": \\\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\\\",\\n        \\\"upstream\\\": \\\"NOTICE\\\",\\n        \\\"local\\\": \\\"NOTICE\\\",\\n        \\\"sha256\\\": \\\"39d8aedeb5890cc1a1cda786d80b0133faf27f72df1158beacd1406ed275c249\\\"\\n      },\\n      {\\n        \\\"repository\\\": \\\"https://github.com/everettjf/scriptwidget\\\",\\n        \\\"commit\\\": \\\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\\\",\\n        \\\"upstream\\\": \\\"Editor/editorfe/src/systemAPICatalog.js\\\",\\n        \\\"local\\\": \\\"systemAPICatalog.js\\\",\\n        \\\"sha256\\\": \\\"78f83702de1766718ebfde97151a373094fe38f2e480d0b915d99e968b862c90\\\"\\n      }\\n    ]\\n  },\\n  \\\"nativeAwaitable\\\": \\\"then(resolve,reject) returns void; await works; no native catch/finally/chaining\\\",\\n  \\\"unavailableOriginalRendererGlobals\\\": [],\\n  \\\"note\\\": \\\"Only actual installed native objects and evaluated utility/host additions are declared. Catalogs describe result shapes, not mock execution.\\\"\\n}\\n\",\n  \"manifestSHA256\": \"df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d\"\n}\n",
+      "stderrTail": ""
+    },
+    {
+      "name": "original-public-resource-2",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/MiniApps/miniapp.mjs",
+        "sdk",
+        "--sdk",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+        "--engine",
+        "scriptwidget",
+        "--resource",
+        "scriptwidget/original-api.d.ts",
+        "--report",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/Evidence/SdkAuditStage02/Consumer/resource-2.json"
+      ],
+      "pid": 1104805,
+      "pgid": 1104805,
+      "exitCode": 0,
+      "seconds": 0.7196477939141914,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104805
+      ],
+      "peakAggregateOwnRSS": 22212608,
+      "stdoutBytes": 71787,
+      "stderrBytes": 0,
+      "stdoutTail": "ction JSX components resolve their own builder. */\\ndeclare function $component<P>(name: string, builder: (props: P) => JSX.Element): void;\\n\\n/** Captures the actual original native element for each supplied Dynamic Island region. */\\ndeclare function $dynamic_island(regions: ScriptWidgetDynamicIslandRegions): void;\\n\\n/** Surface kinds projected from Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift. */\\ntype ScriptWidgetPresentationKind = \\\"snippet\\\" | \\\"share\\\" | \\\"translationUI\\\" | \\\"keyboard\\\" | \\\"notificationUI\\\";\\n\\ndeclare const $presentation: {\\n  expandSheet(): void;\\n  finish(replacementText?: string | null): void;\\n  /** Explicit JSON output for Snippet/Share; host confirmation commits the acknowledged result. */\\n  setResult(value: ScriptWidgetJSON): void;\\n  keyboard: {insertText(text: string): void; deleteBackward(): void; adjustTextPosition(offset: number): void; nextInputMode(): void};\\n  notification: {openApp(): void; dismiss(): void};\\n};\\n\\ndeclare namespace JSX { interface GlobalProperties { actionParameters?: ScriptWidgetJSON; } }\\n\",\n  \"manifestSHA256\": \"df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d\"\n}\n",
+      "stderrTail": ""
+    },
+    {
+      "name": "original-public-resource-3",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/MiniApps/miniapp.mjs",
+        "sdk",
+        "--sdk",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+        "--engine",
+        "scriptwidget",
+        "--resource",
+        "scriptwidget/widget-manifest.d.ts",
+        "--report",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/Evidence/SdkAuditStage02/Consumer/resource-3.json"
+      ],
+      "pid": 1104818,
+      "pgid": 1104818,
+      "exitCode": 0,
+      "seconds": 0.7142506591044366,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104818
+      ],
+      "peakAggregateOwnRSS": 21569536,
+      "stdoutBytes": 2963,
+      "stderrBytes": 0,
+      "stdoutTail": " | null;\\n  placeholder?: string | null;\\n}\\n\\ninterface WidgetPackageManifest {\\n  formatVersion: 2;\\n  id: string;\\n  name: string;\\n  version: string;\\n  runtimeVersion: \\\"1.0\\\";\\n  minimumRuntimeVersion?: string | null;\\n  timeline?: WidgetPackageTimeline | null;\\n  entry: string;\\n  supportedFamilies: WidgetPackageFamily[];\\n  permissions: WidgetPackagePermission[];\\n  networkDomains: string[];\\n  plugins?: string[] | null;\\n  actions?: WidgetPackageAction[] | null;\\n  controls?: WidgetPackageControl[] | null;\\n  pushUpdates?: WidgetPackagePushUpdates | null;\\n  settings?: WidgetPackageSetting[] | null;\\n  description?: string | null;\\n  category?: string | null;\\n  tags?: string[] | null;\\n  icon?: string | null;\\n  preview?: string | null;\\n  author?: WidgetPackageAuthor | null;\\n  license?: string | null;\\n}\\n\\ntype WidgetPackageControl = {\\n  id: string;\\n  title: string;\\n  subtitle?: string | null;\\n  systemImage: string;\\n} & ({actionID: string; action?: null} | {action: string; actionID?: null})\\n  & ({type: \\\"button\\\"; stateKey?: null} | {type: \\\"toggle\\\"; stateKey: string});\\n\",\n  \"manifestSHA256\": \"df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d\"\n}\n",
+      "stderrTail": ""
+    },
+    {
+      "name": "original-public-resource-4",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/MiniApps/miniapp.mjs",
+        "sdk",
+        "--sdk",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+        "--engine",
+        "scriptwidget",
+        "--resource",
+        "scriptwidget/widget-manifest.schema.json",
+        "--report",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/Evidence/SdkAuditStage02/Consumer/resource-4.json"
+      ],
+      "pid": 1104831,
+      "pgid": 1104831,
+      "exitCode": 0,
+      "seconds": 0.7192335879663005,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1104831
+      ],
+      "peakAggregateOwnRSS": 23187456,
+      "stdoutBytes": 18116,
+      "stderrBytes": 0,
+      "stdoutTail": "iginal/Original/Common/ScriptMetadata.swift\\\",\\n        \\\"upstream\\\": \\\"Shared/ScriptWidgetRuntime/Common/ScriptMetadata.swift\\\",\\n        \\\"commit\\\": \\\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\\\",\\n        \\\"sha256\\\": \\\"663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc\\\"\\n      },\\n      {\\n        \\\"path\\\": \\\"Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift\\\",\\n        \\\"upstream\\\": \\\"Shared/ScriptWidgetRuntime/Common/ScriptWidgetPackage.swift\\\",\\n        \\\"commit\\\": \\\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\\\",\\n        \\\"sha256\\\": \\\"6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465\\\"\\n      },\\n      {\\n        \\\"path\\\": \\\"Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift\\\",\\n        \\\"upstream\\\": \\\"Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeFetch.swift\\\",\\n        \\\"commit\\\": \\\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\\\",\\n        \\\"sha256\\\": \\\"e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80\\\"\\n      }\\n    ]\\n  }\\n}\\n\",\n  \"manifestSHA256\": \"df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d\"\n}\n",
+      "stderrTail": ""
+    }
+  ],
+  "nativeTests": "NOT_RUN",
+  "fullRuntimeHost": "NOT_RUN_ONLY_ORIGINAL_SDK_PRODUCERS",
+  "trackedChangedPaths": [
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+    "docs/miniapp-sdk/extension-reachability.json",
+    "docs/miniapp-sdk/extension-reachability.md",
+    "docs/miniapp-sdk/source-inventory.json"
+  ],
+  "generatedDocsAndModifier": [
+    {
+      "path": "Packages/HanlinExpoUI/src/modifiers.ts",
+      "bytes": 472,
+      "gitBlob": "1e0104b4746222faccb3780ebb46341c4c3d2536",
+      "sha256": "56b1efa29241c519d325682828e944becae6b516887908777661b3a574821782",
+      "changed": false
+    },
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "bytes": 151631,
+      "gitBlob": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+      "sha256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86",
+      "changed": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 244753,
+      "gitBlob": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+      "sha256": "abff65480b635ea22745a8ff8dcf1fa980166cedeff97abd5ed43806efc33a33",
+      "changed": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 57099,
+      "gitBlob": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+      "sha256": "b6d409e6935f4e9ba07309024a3a4a7354631f7a580d8c23a33d18499061cece",
+      "changed": true
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "bytes": 605146,
+      "gitBlob": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+      "sha256": "f4dc4e9ef31c2de5812a4e0757e2c0b5d6dc5c6000cd16f545a4e92fbc61360b",
+      "changed": true
+    }
+  ],
+  "stagedOutputs": [
+    {
+      "path": "scriptwidget/original-api.d.ts",
+      "bytes": 70881,
+      "gitBlob": "70bda2655831ca38ccc700cf7a02babb178194cb",
+      "sha256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1",
+      "matchesActualTestedGeneratorBytes": true
+    },
+    {
+      "path": "scriptwidget/native-api.json",
+      "bytes": 101587,
+      "gitBlob": "f13b18f4830a802cacb5e261c8ff958fda8fd5e6",
+      "sha256": "4910ef5d75ae9253d120276a5cffd6453a964b51b9bd46fb6af2d6b476391353",
+      "matchesActualTestedGeneratorBytes": true
+    },
+    {
+      "path": "scriptwidget/widget-manifest.d.ts",
+      "bytes": 2616,
+      "gitBlob": "20aaab30b1d159b4064201ad5ba2c47488ca0000",
+      "sha256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42",
+      "matchesActualTestedGeneratorBytes": true
+    },
+    {
+      "path": "scriptwidget/widget-manifest.schema.json",
+      "bytes": 16073,
+      "gitBlob": "9564aae30277b52138363d0680eb80db3d3a1135",
+      "sha256": "332b4aa376ed3f212e4d8bbb2bd83f1bb6d40167270f0e66f137745a1cfc074b",
+      "matchesActualTestedGeneratorBytes": true
+    }
+  ],
+  "sdkDescriptor": {
+    "path": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/miniapp-sdk.json",
+    "bytes": 133547,
+    "sha256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d",
+    "gitBlob": "fb357d56202927a2b5e5607a826677dd8bc1cd79",
+    "keys": [
+      "schemaVersion",
+      "inputSHA256",
+      "engines",
+      "examplesIndexPath",
+      "assistantExamplesIndexPath",
+      "upstream",
+      "files",
+      "sourceInputs",
+      "nativeBinaries"
+    ]
+  },
+  "newOwnedBytes": 30662656,
+  "remainingFree": 1502867456,
+  "testSuiteReplay": false,
+  "finishedAt": "2026-12-11T09:03:37.440175+00:00",
+  "seconds": 77.69616615597624,
+  "freeAfter": 1502867456
+}
