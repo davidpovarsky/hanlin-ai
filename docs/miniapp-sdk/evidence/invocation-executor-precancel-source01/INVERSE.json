@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "whole-source-reversible-delta",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "a8248fa73d38faabc5b5d02cd4ba569c20823a2d",
+  "consumerCommit": "7e9605655f7ecbf7aaa63c6a91e96c030e734302",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "original": {
+        "gitBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+        "bytes": 6454,
+        "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57"
+      },
+      "candidate": {
+        "gitBlob": "979bc9fde3703a9813044b83195caf1ddfc08496",
+        "bytes": 6528,
+        "sha256": "038a8321814cb3924c18ec61304d5e32e3ff6e0dd8e19f0e5fb0a10e4f8a2aaf"
+      },
+      "operations": [
+        {
+          "group": 1,
+          "kind": "replace-unique-text",
+          "before": "    public func execute(_ invocationID: UUID, handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {\n",
+          "after": "    public func execute(_ invocationID: UUID, handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {\n        try Task.checkCancellation()\n"
+        },
+        {
+          "group": 2,
+          "kind": "replace-unique-text",
+          "before": "    public func execute(_ command: HanlinScriptResumeCommand,\n                        handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {\n",
+          "after": "    public func execute(_ command: HanlinScriptResumeCommand,\n                        handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {\n        try Task.checkCancellation()\n"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "original": {
+        "gitBlob": "aa0782d307e902db8df747f9fbc4828f0e2cc942",
+        "bytes": 31227,
+        "sha256": "6be995f40515d09bceda51fa2226960b75942386f53a5c62237cfe5646ff9d90"
+      },
+      "candidate": {
+        "gitBlob": "956ea9361b0b16fa06735a7c9d66e728582957e6",
+        "bytes": 34556,
+        "sha256": "5fdab6a9be811c4cdaf333541f14a1819bd015304f919c0b2f9e2dd5b38f9887"
+      },
+      "operations": [
+        {
+          "group": 3,
+          "kind": "append-exact-suffix",
+          "suffix": "\nextension HanlinInvocationQueueTests {\n    @Test(arguments: [false, true])\n    func preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued: Bool) async throws {\n        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root), executor = HanlinInvocationExecutor(store: store)\n        let selected = try command(), other = try command(app: \"demo.two\")\n        try store.enqueue(other)\n        if queued { try store.enqueue(selected) }\n        let selectedFile = root.appending(path: \"ResumeQueue/\\(selected.id.uuidString.lowercased()).json\")\n        let terminalFile = root.appending(path: \"ResumeQueue/Receipts/\\(selected.id.uuidString.lowercased()).json\")\n        let otherFile = root.appending(path: \"ResumeQueue/\\(other.id.uuidString.lowercased()).json\")\n        let otherBytes = try Data(contentsOf: otherFile)\n        let originalCommand = try store.command(for: selected.id)\n        let originalReceipt = try store.receipt(for: selected.id)\n        let selectedBytes: Data?\n        if queued { selectedBytes = try Data(contentsOf: selectedFile) } else { selectedBytes = nil }\n        let request = Task<Void, Error> {\n            withUnsafeCurrentTask { $0?.cancel() }\n            #expect(Task.isCancelled)\n            let handler: HanlinInvocationExecutor.Handler = { _ in\n                Issue.record(\"A pre-cancelled caller started an invocation handler.\")\n                return .null\n            }\n            if queued {\n                _ = try await executor.execute(selected.id, handler: handler)\n            } else {\n                _ = try await executor.execute(selected, handler: handler)\n            }\n        }\n        do {\n            try await request.value\n            Issue.record(\"A pre-cancelled caller was admitted by the executor.\")\n        } catch is CancellationError {}\n        #expect(!Task.isCancelled)\n        #expect(try store.command(for: selected.id) == originalCommand)\n        #expect(try store.receipt(for: selected.id) == originalReceipt)\n        #expect(!FileManager.default.fileExists(atPath: terminalFile.path))\n        if let selectedBytes {\n            #expect(try Data(contentsOf: selectedFile) == selectedBytes)\n        } else {\n            #expect(!FileManager.default.fileExists(atPath: selectedFile.path))\n        }\n        #expect(try Data(contentsOf: otherFile) == otherBytes)\n\n        let completed = try await executor.execute(selected) { command in\n            #expect(command.id == selected.id && command.invocation.parameters == selected.invocation.parameters)\n            return .string(\"EXECUTED_AFTER_PRE_CANCELLED_CALLER\")\n        }\n        #expect(completed?.invocationID == selected.id && completed?.status == .succeeded && completed?.attempt == 1)\n        #expect(completed?.value == .string(\"EXECUTED_AFTER_PRE_CANCELLED_CALLER\"))\n        let terminalBytes = try Data(contentsOf: terminalFile)\n        let repeated = try await executor.execute(selected.id) { _ in\n            Issue.record(\"The completed invocation executed again after its valid retry.\")\n            return .null\n        }\n        #expect(repeated == completed)\n        #expect(try Data(contentsOf: terminalFile) == terminalBytes)\n        #expect(try Data(contentsOf: otherFile) == otherBytes)\n    }\n}\n",
+          "originalPrefixBytes": 31227
+        }
+      ]
+    }
+  ],
+  "forwardWholeBytesExact": true,
+  "reverseWholeBytesExact": true,
+  "operationGroups": 3
+}

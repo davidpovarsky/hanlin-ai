@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-source-review",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "sourceAuthor": "/root/miniapps_share",
+  "integrationOwner": "/root",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "packet": {
+    "manifest": {
+      "gitBlob": "22883d7a0cb77f0958dffa899d05d8cc146ab301",
+      "bytes": 4146,
+      "sha256": "86461288e804153d9c6041c7bdeaa4033ce080f1451cf4925261936474023727"
+    },
+    "authorReadback": {
+      "gitBlob": "9c59aa17f4b2cd4682c0da10b82bac67263968c5",
+      "bytes": 3570,
+      "sha256": "3e4a7697354aa8d95a22ec387d0392606d46f2445088280a5e775b07f70d0394"
+    },
+    "payloadCount": 8,
+    "payloadBytes": 66190,
+    "objects": 10,
+    "bytes": 73906,
+    "allCompleteBodiesAndManifestReadbackRowsVerified": true
+  },
+  "products": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "gitBlob": "979bc9fde3703a9813044b83195caf1ddfc08496",
+      "bytes": 6528,
+      "sha256": "038a8321814cb3924c18ec61304d5e32e3ff6e0dd8e19f0e5fb0a10e4f8a2aaf",
+      "original": {
+        "gitBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+        "bytes": 6454,
+        "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57"
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "gitBlob": "956ea9361b0b16fa06735a7c9d66e728582957e6",
+      "bytes": 34556,
+      "sha256": "5fdab6a9be811c4cdaf333541f14a1819bd015304f919c0b2f9e2dd5b38f9887",
+      "original": {
+        "gitBlob": "aa0782d307e902db8df747f9fbc4828f0e2cc942",
+        "bytes": 31227,
+        "sha256": "6be995f40515d09bceda51fa2226960b75942386f53a5c62237cfe5646ff9d90"
+      }
+    }
+  ],
+  "originalSourceJoins": [
+    {
+      "role": "original queue admission/receipt/write semantics",
+      "gitBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c"
+    },
+    {
+      "role": "original store constructor/lock semantics; full body hash verified, relevant spans inspected",
+      "gitBlob": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+      "bytes": 71534,
+      "sha256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d"
+    }
+  ],
+  "currentProductJoin": {
+    "commit": "7e9605655f7ecbf7aaa63c6a91e96c030e734302",
+    "bothProductPreimagesIndependentlyFetchedByPathAndExact": true,
+    "authorFixedBase": "a8248fa73d38faabc5b5d02cd4ba569c20823a2d"
+  },
+  "preservation": {
+    "productionAddedBytes": 74,
+    "entryGuardInsertions": 2,
+    "wholeSourceReversals": 2,
+    "inverseGroups": 3,
+    "strictPatchFiles": 2,
+    "strictPatchHunks": 3,
+    "wholeForwardReverseExact": true,
+    "privateExecutionTailBytes": 4170,
+    "privateExecutionTailSHA256": "b599c6609a1ef7d8c18f5c3be9536ba1176106f6949eb4d3df5fe4be2c7c618c",
+    "privateTailExact": true,
+    "completeOldTestPrefixBytes": 31227,
+    "completeOldTestPrefixExact": true,
+    "testAppendBytes": 3329
+  },
+  "findings": [
+    "Both new cancellation checks precede active lookup, claim and enqueue. A task already cancelled at entry throws before those operations.",
+    "The complete private execution/drain/handler-outcome tail is exact. Lease, deadline, retry, terminal receipt and committed-success behavior are preserved; no new post-await cancellation check exists.",
+    "The appended existing-suite method uses deterministic child self-cancellation and the real original store. Both queued-ID and unadmitted-command variants verify command/receipt/raw-record preservation or absence, an unchanged sibling, an uncancelled same-ID success at attempt 1, and terminal-byte preservation without replay.",
+    "The existing same-file fixture helpers and cleanup remain exact. Test counts are authored source counts: 24 to 25 methods and 27 to 29 declared cases."
+  ],
+  "baselineMeaning": "The original overload durably admits before its later worker cancellation handling. The new fixture therefore distinguishes actual unwanted admission/mutation. A queued baseline may additionally fail Data(contentsOf:) after the wrongly terminalized record moves to Receipts; the plan preserves that error rather than predicting only assertions or a fixed failure count.",
+  "testPlan": {
+    "gitBlob": "3ac9b578e779b52b0230222087088bd8f0b427b6",
+    "sameFinalTestBytesForBothArms": true,
+    "originalWorkflow": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312",
+    "package": "Packages/HanlinPlatform",
+    "target": "HanlinScriptExtensionsTests",
+    "proposedFilter": "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+    "filterCompiledDiscovery": "NOT_RUN",
+    "runnerAvailability": "NOT_QUALIFIED",
+    "compile": "NOT_RUN",
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "limits": [
+    "Cooperative entry cancellation is not atomic with a later claim/enqueue; later cancellation uses the unchanged original path.",
+    "This review grants no execution or integration authority and makes no full-AppIntent, UI or physical-device acceptance claim.",
+    "The author readset includes additional unchanged cancellation-intent/outcome/package/workflow references; this membership join did not repeat their broader source audit.",
+    "No host, product import, compiler, test, AST, ref, tree or commit operation was performed by this review."
+  ],
+  "transcriptionCorrection": "The earlier chat table contained an extra 9e in the executor SHA text. The actual Git identity, computed source hash and all packet rows were correct; the exact verified SHA appears in products above."
+}

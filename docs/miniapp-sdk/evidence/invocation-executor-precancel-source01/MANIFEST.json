@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "kind": "invocation-executor-precancel-source-packet",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "a8248fa73d38faabc5b5d02cd4ba569c20823a2d",
+  "consumerCommit": "7e9605655f7ecbf7aaa63c6a91e96c030e734302",
+  "author": "/root/miniapps_share",
+  "independentPeer": "/root/presentation_sdk",
+  "integrationOwner": "/root",
+  "sourceStatus": "READY_FOR_ROOT_SOURCE_REVIEW",
+  "compileStatus": "NOT_RUN",
+  "baselineStatus": "NOT_RUN",
+  "candidateStatus": "NOT_RUN",
+  "nativeStatus": "NOT_RUN",
+  "proofPrefixProposal": "docs/miniapp-sdk/evidence/invocation-executor-precancel-source01",
+  "products": 2,
+  "proofPayloads": 6,
+  "payloadCount": 8,
+  "payloadBytes": 66190,
+  "payloads": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "kind": "product",
+      "mode": "100644",
+      "gitBlob": "979bc9fde3703a9813044b83195caf1ddfc08496",
+      "bytes": 6528,
+      "sha256": "038a8321814cb3924c18ec61304d5e32e3ff6e0dd8e19f0e5fb0a10e4f8a2aaf",
+      "original": {
+        "gitBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+        "bytes": 6454,
+        "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57"
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "kind": "product",
+      "mode": "100644",
+      "gitBlob": "956ea9361b0b16fa06735a7c9d66e728582957e6",
+      "bytes": 34556,
+      "sha256": "5fdab6a9be811c4cdaf333541f14a1819bd015304f919c0b2f9e2dd5b38f9887",
+      "original": {
+        "gitBlob": "aa0782d307e902db8df747f9fbc4828f0e2cc942",
+        "bytes": 31227,
+        "sha256": "6be995f40515d09bceda51fa2226960b75942386f53a5c62237cfe5646ff9d90"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/invocation-executor-precancel-source01/CHANGE.patch",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "3a15b641fc16e4c7730ff4a6db1b7af3faee5850",
+      "bytes": 5289,
+      "sha256": "4611ba97ce9e082922ad311497e43d044742e1cf3f065d0ba4ea7952cb323cb8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/invocation-executor-precancel-source01/INVERSE.json",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "3147af5c6e2ece683c05f373b6e6af9faf58bcdf",
+      "bytes": 5891,
+      "sha256": "17ced471cefc350ce76d4b12976e9d141a216bb86bbeed7972f27699943dc14c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/invocation-executor-precancel-source01/READSET.json",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "1cb0c9deec2b44fb8e44c88d05c4e25d8e5bc6c9",
+      "bytes": 3228,
+      "sha256": "05ed8e3228574c1f97a5ed8cb3af7cf6449c6e88419e90a3bb09157befa4a93e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/invocation-executor-precancel-source01/SOURCE-CHECKS.json",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "2555da5946089976a4bfc0d6e66083e296fc33e1",
+      "bytes": 4046,
+      "sha256": "79cbf786fdf6e1c1c6c38c0ec36b38db6c51f7e07d2ed7ad222f672ed6eddc4c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/invocation-executor-precancel-source01/TEST-PLAN.json",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "3ac9b578e779b52b0230222087088bd8f0b427b6",
+      "bytes": 4019,
+      "sha256": "0a97986e665bc9ac020aba94ef86bfce013cebe38aeae0a004a1116222afa3de"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/invocation-executor-precancel-source01/README.md",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "40cd1f28c39eea35fa8c4502f46e1469844a01cd",
+      "bytes": 2633,
+      "sha256": "a54c28a13dc866baa8eec00cdf81c2876062a8b7085766ca0c5fa41eb1e258ec"
+    }
+  ],
+  "counts": {
+    "originalTestMethods": 24,
+    "originalDeclaredCases": 27,
+    "candidateTestMethods": 25,
+    "candidateDeclaredCases": 29,
+    "newMethodCount": 1,
+    "newDeclaredCases": 2
+  },
+  "limits": {
+    "immutableGitBlobsOnly": true,
+    "hostActions": false,
+    "testOrCompilerInvocations": false,
+    "refTreeCommitChanges": false,
+    "workflowDispatch": false,
+    "actualRuntimeAuthority": null
+  }
+}
