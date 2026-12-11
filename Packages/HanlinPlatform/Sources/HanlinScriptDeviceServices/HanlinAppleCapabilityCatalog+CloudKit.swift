@@ -10,12 +10,14 @@ extension HanlinAppleCapabilityCatalog {
             "field": string, "comparison": ["type": "string", "enum": HanlinAppleCloudComparison.allCases.map(\.rawValue)], "value": value
         ], required: ["field", "comparison", "value"])
         let sort = object(["field": string, "ascending": boolean], required: ["field"])
-        let mutation = object([
+        var mutation = object([
             "kind": ["type": "string", "enum": ["create", "update", "delete"]], "recordName": string,
             "expectedChangeTag": string, "fields": ["type": "object", "additionalProperties": value],
             "assets": ["type": "object", "additionalProperties": string],
             "clearFields": ["type": "array", "items": string, "uniqueItems": true]
         ], required: ["kind", "recordName"])
+        mutation["if"] = ["required": ["kind"], "properties": ["kind": ["const": "update"]]] as [String: Any]
+        mutation["then"] = ["required": ["expectedChangeTag"], "properties": ["expectedChangeTag": ["minLength": 1]]] as [String: Any]
         return HanlinAppleCloudOperation.allCases.map { operation in
             var properties: [String: Any] = ["operation": ["type": "string", "const": operation.rawValue]]
             var required = ["operation"]
