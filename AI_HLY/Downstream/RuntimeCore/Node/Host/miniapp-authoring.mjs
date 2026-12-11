@@ -268,6 +268,24 @@ async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, usePr
     compilerHost.getCurrentDirectory(), file => compilerHost.getCanonicalFileName(file), options);
   const sdkResolutionCache = ts.createModuleResolutionCache(
     sdkResolutionHost.getCurrentDirectory(), file => sdkResolutionHost.getCanonicalFileName(file), sdkOptions);
+  // A relocated NativeScript package already contains its installed runtime
+  // graph. Keep this last-resort lookup inside that app, including real paths.
+  const packagedApp = input.packagedAuthor && input.engine === 'nativescript'
+    ? child(input.project, 'nativescript/app') : null;
+  const packagedLookup = file => {
+    const resolved = path.resolve(file);
+    if (!packagedApp || !inside(packagedApp, resolved)) return false;
+    try { return inside(packagedApp, ts.sys.realpath(resolved)); } catch { return false; }
+  };
+  const packagedResolutionHost = packagedApp ? {...compilerHost,
+    fileExists: file => packagedLookup(file) && compilerHost.fileExists(file),
+    readFile: file => packagedLookup(file) ? compilerHost.readFile(file) : undefined,
+    directoryExists: directory => packagedLookup(directory) && compilerHost.directoryExists(directory),
+    getDirectories: directory => packagedLookup(directory)
+      ? compilerHost.getDirectories(directory).filter(entry => packagedLookup(path.resolve(directory, entry))) : []
+  } : undefined;
+  const packagedResolutionCache = packagedApp ? ts.createModuleResolutionCache(
+    compilerHost.getCurrentDirectory(), file => compilerHost.getCanonicalFileName(file), options) : undefined;
   const sdkSource = file => file && inside(toolingRoot, file);
   const resolveModule = (name, containingFile) => {
     const fromSDK = sdkSource(containingFile);
@@ -279,8 +297,14 @@ async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, usePr
       return (fromSDK ? ts.resolveModuleName(name, containingFile, sdkOptions, sdkResolutionHost, sdkResolutionCache).resolvedModule : undefined)
         ?? (packageName(name) ? ts.resolveModuleName(name, sdkContainingFile, sdkOptions, sdkResolutionHost, sdkResolutionCache).resolvedModule : undefined);
     }
-    return ts.resolveModuleName(name, containingFile, options, compilerHost, projectResolutionCache).resolvedModule
+    const fromPackagedApp = packagedApp && inside(packagedApp, path.resolve(containingFile));
+    const resolved = ts.resolveModuleName(name, containingFile, options,
+      fromPackagedApp ? packagedResolutionHost : compilerHost,
+      fromPackagedApp ? packagedResolutionCache : projectResolutionCache).resolvedModule
       ?? (packageName(name) ? ts.resolveModuleName(name, sdkContainingFile, sdkOptions, sdkResolutionHost, sdkResolutionCache).resolvedModule : undefined);
+    if (resolved || !packagedApp || !runtimePackageName(name)) return resolved;
+    return ts.resolveModuleName(name, path.join(packagedApp, '__hanlin_authoring__.ts'), options,
+      packagedResolutionHost, packagedResolutionCache).resolvedModule;
   };
   compilerHost.resolveModuleNames = (names, containingFile) => names.map(name => resolveModule(name, containingFile));
   compilerHost.resolveTypeReferenceDirectives = (names, containingFile, redirectedReference, compilerOptions) =>

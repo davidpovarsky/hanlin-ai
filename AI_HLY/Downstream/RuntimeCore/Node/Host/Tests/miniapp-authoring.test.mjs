@@ -744,3 +744,58 @@ test('NativeScript retains undeclared packages loaded by a genuine createRequire
   const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);
   assert.equal(module.answer, 42);
 });
+
+test('NativeScript revalidates relocated source against its copied project runtime declarations', async t => {
+  const f = await fixture(t);
+  const dependency = 'fixture-relocated-types';
+  const runtime = 'exports.answer = 42;\n';
+  const declarations = 'export declare const answer: number;\n';
+  const source = 'import {answer as value} from "fixture-relocated-types";\nexport const answer: number = value;\n';
+  const packageRoot = path.join(f.project, 'node_modules', dependency);
+  await fs.mkdir(packageRoot, {recursive: true});
+  await fs.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({
+    name: dependency, version: '1.0.0', main: 'index.cjs', types: 'index.d.ts'
+  }));
+  await fs.writeFile(path.join(packageRoot, 'index.cjs'), runtime);
+  await fs.writeFile(path.join(packageRoot, 'index.d.ts'), declarations);
+  const packagePath = path.join(f.project, 'package.json');
+  const projectPackage = JSON.parse(await fs.readFile(packagePath));
+  projectPackage.dependencies = {[dependency]: '1.0.0'};
+  await fs.writeFile(packagePath, JSON.stringify(projectPackage));
+  await fs.writeFile(f.entry, source);
+  const sdk = JSON.parse(await fs.readFile(path.join(f.sdk, 'miniapp-sdk.json')));
+  assert.equal(Object.hasOwn(sdk.engines.nativescript.packageVersions, dependency), false);
+  await assert.rejects(fs.stat(path.join(f.sdk, 'original/node_modules', dependency)), {code: 'ENOENT'});
+
+  const build = await f.run('build');
+  assert.equal(build.succeeded, true, JSON.stringify(build));
+  const copied = path.join(build.preparedPackagePath, 'nativescript/app/node_modules', dependency);
+  assert.equal(await fs.readFile(path.join(build.preparedPackagePath, 'source/index.ts'), 'utf8'), source);
+  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtime);
+  assert.equal(await fs.readFile(path.join(copied, 'index.d.ts'), 'utf8'), declarations);
+  const imported = path.join(f.root, 'imported');
+  await fs.cp(build.preparedPackagePath, imported, {recursive: true});
+  await assert.rejects(fs.stat(path.join(imported, 'source/node_modules')), {code: 'ENOENT'});
+  await assert.rejects(fs.stat(path.join(imported, 'node_modules')), {code: 'ENOENT'});
+
+  const snapshot = async root => {
+    const files = [];
+    const visit = async directory => {
+      for (const entry of (await fs.readdir(directory, {withFileTypes: true})).sort((a, b) => a.name.localeCompare(b.name))) {
+        const file = path.join(directory, entry.name);
+        if (entry.isDirectory()) await visit(file);
+        else { assert.ok(entry.isFile()); files.push([path.relative(root, file), await fs.readFile(file)]); }
+      }
+    };
+    await visit(root);
+    return files;
+  };
+  const beforeValidation = await snapshot(imported);
+  const checked = await f.run('validate', {projectRoot: imported});
+  assert.equal(checked.succeeded, true, JSON.stringify(checked));
+  assert.deepEqual(checked.diagnostics, []);
+  assert.equal(checked.sdk.compilerVersion, ts.version);
+  assert.equal(checked.typecheck.strict, true);
+  assert.equal(checked.typecheck.dependencyDeclarationsChecked, true);
+  assert.deepEqual(await snapshot(imported), beforeValidation);
+});
