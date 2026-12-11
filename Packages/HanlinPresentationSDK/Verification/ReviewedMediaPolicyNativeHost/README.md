@@ -207,3 +207,9 @@ Inspector archival I/O, PRO02 S07 and any device cleanup must still be joined
 or physically returned before entry. The current source publication is
 NOT_DISPATCHED and does not claim a native result or a standing reservation.
 Actual04/03 and all earlier failures and closure receipts remain unchanged.
+
+## Actual Mac1 attempt05 — 2026-12-11 15:38 UTC
+
+The reviewed original05 entered once and completed eleven full owned samples during simulator boot. It stopped before native test execution because the original three-second warm request19 expired and the original eight-second freshness window had no complete retry budget. Actual result b551867d remains RESOURCE_ABORT / NOT_RUN with zero test cases. No native59 acceptance or automatic retry is claimed. The new diagnostics identify actual earlier command/group transitions; they do not prove that any last captured API caused the final timeout.
+
+Evidence/B318-Mac1-05/RESULT-SUMMARY.json binds the preserved raw archive and verified fresh restore. Independent closure08f8 at15:40:33 proves126 recorded PIDs/112 private groups absent twice, all five normal locks free,761 sources/267 signed app members/20pins/original294e unchanged, and the exact owned simulator Shutdown. All3.5GiB physical/3GiB NEW were returned. Historical source binding and staging receipts are unchanged.

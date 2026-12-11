@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T15:44:26.061551+00:00",
+  "status": "ACTUALLY_EXECUTED_INFRASTRUCTURE_ABORT_BEFORE_NATIVE_TESTS",
+  "productSourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "operationalSourceSHA": "727aaa2b29ffdb364d493a2a381e7705e23bf2b7",
+  "originalRunnerSHA256": "3e183a1589591f141664ac793a324135878189ab8d1ad48ca035acefe460dd59",
+  "helperSHA256": "b449aef7b6d42c6982552a1a549de3216350af9d8a903ddc3ce2e3df35e783af",
+  "warmWorkerSHA256": "26fe2e6a0547f3f892a6ea10e11b002b6c797dc93501eba075ad31bde9ed01a2",
+  "startedAt": "2026-12-11T15:38:39.891158+00:00",
+  "finishedAt": "2026-12-11T15:39:27.517380+00:00",
+  "state": "RESOURCE_ABORT",
+  "nativeStatus": "NOT_RUN",
+  "executedNativeCases": 0,
+  "requiredOriginalMethods": 36,
+  "requiredOriginalInvocations": 59,
+  "actualCompleteOwnedSamples": 11,
+  "observedPeakPhysicalFootprintBytes": 820781576,
+  "observedPeakRSSBytesSeparate": 5738119168,
+  "finalObserverError": "ObservationError('no complete original 3s child budget remains for snapshot retry')",
+  "actualWarmFailure": {
+    "custody": "CLOSED",
+    "diagnosticCaptureMayBeIncomplete": true,
+    "diagnosticDeadlineExits": 2,
+    "diagnosticDrainSeconds": 0.7914223310000068,
+    "diagnosticReadCalls": 343,
+    "failureAfterSeconds": 3.8625724590000026,
+    "failureStage": "receive",
+    "outcome": "DEADLINE",
+    "requestDeadlineSeconds": 3,
+    "requestElapsedSeconds": 3.8665874170000016,
+    "requestSequence": 19,
+    "requestStartedEpoch": 1797003547.278569,
+    "schema": 1,
+    "stages": [
+      {
+        "elapsedSeconds": 0.0001718749999994884,
+        "stage": "prior_drain",
+        "startedSeconds": 0.0
+      },
+      {
+        "elapsedSeconds": 0.003804167000001968,
+        "stage": "worker_start",
+        "startedSeconds": 0.0001718749999994884
+      },
+      {
+        "elapsedSeconds": 0.003898082999999275,
+        "stage": "send",
+        "startedSeconds": 0.003976042000001456
+      },
+      {
+        "elapsedSeconds": 3.854699416999999,
+        "stage": "receive",
+        "startedSeconds": 0.007874125000000731
+      },
+      {
+        "elapsedSeconds": 0.003990916999999428,
+        "stage": "cleanup",
+        "startedSeconds": 3.862573542
+      }
+    ],
+    "workerPID": 17791
+  },
+  "rootCauseClaim": "UNKNOWN: receive deadline is observed; last captured API record is not proof of causality. Earlier bounded diagnostics establish real mutable command/group transitions followed by accepted full recensus. No retrospective attribution of previous3173.",
+  "originalBuildResultSHA256": "65728d77057e25a401727ad93ab38cbce40cd5b720a68abdd892178e2db454d6",
+  "originalDescriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "resultSHA256": "b551867d885caa6ffbcf951a10091ae4cc16325c0b862abfdfaa105a5164708e",
+  "observerResultSHA256": "954f9453ad115e1a95cacce882998ccefda5794bbe9475ac522e6556943b88d3",
+  "fullPhysicalSHA256": "08f8a13f31c0a29bda010424e629fc0be5a98d545356d4f6b29bb3bb2cd42436",
+  "fullPhysicalAt": "2026-12-11T15:40:33.616400+00:00",
+  "recordedPIDCount": 126,
+  "recordedPrivatePGCount": 112,
+  "normalLocksChecked": 5,
+  "sourceFilesUnchanged": 761,
+  "signedAppMembersUnchanged": 267,
+  "ownedDevice": {
+    "uuid": "D6E60786-AF1F-4ECA-AFF6-304802A8CB40",
+    "state": "Shutdown",
+    "name": "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac1-05"
+  },
+  "returnedGiB": {
+    "physical": 3.5,
+    "NEW": 3
+  },
+  "futureAllocation": null,
+  "rawSHA256": "585e1c5897607e2a27c523006cf4c10a5eddc8f79636f5c419ee8e04ff12e7ff",
+  "rawBytes": 112640,
+  "rawFileCount": 64,
+  "freshRestoreExact": true,
+  "noBFTOrOriginalTestBodyChange": true,
+  "noAutomaticRetry": true,
+  "productNative59Accepted": false
+}
