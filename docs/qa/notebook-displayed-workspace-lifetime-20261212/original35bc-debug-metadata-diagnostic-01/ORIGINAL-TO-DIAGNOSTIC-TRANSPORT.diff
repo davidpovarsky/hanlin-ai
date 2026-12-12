@@ -1,0 +1,91 @@
+--- original/RUN-RETIREMENT-AND-CLOSURE-TEMPLATE.py
++++ diagnostic/RUN-DIAGNOSTIC-AND-CLOSURE-TEMPLATE.py
+@@ -1,5 +1,5 @@
+ # Existing 21656231 SSH/SCP transport with unchanged 9370 run_owned on Mac.
+-# Root binds one fresh peer document. This script is NOT dispatched by Inspector.
++# Root binds one fresh peer document; this source-only diagnostic is not dispatched here.
+ from pathlib import Path
+ import subprocess,os,signal,time,json,hashlib,datetime,sys
+ BASE=Path(__file__).resolve().parent
+@@ -13,8 +13,8 @@
+ started=time.monotonic();deadline=started+120
+ HOST='scaleway-mac'
+ R='/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6'
+-INPUT=R+'/retire-original59-archived-products-01-inputs'
+-OUT=R+'/retire-original59-archived-products-01'
++INPUT=R+'/original59-debug-metadata-diagnostic-01-inputs'
++OUT=R+'/original59-debug-metadata-diagnostic-01'
+ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ result={'status':'FAILED','startedAt':utc(),'commands':[],'remoteInput':INPUT,'remoteOutput':OUT,
+@@ -41,21 +41,21 @@
+ def ssh(code,label,budget):
+  return call(['sudo','-n','-u','d_povarsky','--','ssh','-oBatchMode=yes','-oConnectTimeout=5',HOST,'/opt/homebrew/bin/python3.12','-'],label,budget,code.encode())
+ try:
+- for name in ['RETIRE-PRODUCTS-TEMPLATE.py','PHYSICAL-CLOSURE-TEMPLATE.py','INPUTS.json']:
++ for name in ['CAPTURE-DEBUG-TEMPLATE.py','PHYSICAL-CLOSURE-TEMPLATE.py','INPUTS.json']:
+   assert sha(BASE/name)==SOURCE_BINDING['files'][name]['sha256'],name
+- controller=(BASE/'RETIRE-PRODUCTS-TEMPLATE.py').read_text()
++ controller=(BASE/'CAPTURE-DEBUG-TEMPLATE.py').read_text()
+  token="PEER_EXPECTED_SHA='BIND_ACTUAL_CURRENT_PEER_SHA256'"
+  assert controller.count(token)==1
+  controller=controller.replace(token,"PEER_EXPECTED_SHA="+repr(hashlib.sha256(peer_bytes).hexdigest()))
+- (EV/'RETIRE-PRODUCTS.py').write_text(controller)
++ (EV/'CAPTURE-DEBUG.py').write_text(controller)
+  (EV/'PHYSICAL-CLOSURE.py').write_bytes((BASE/'PHYSICAL-CLOSURE-TEMPLATE.py').read_bytes())
+  (EV/'CURRENT-PEER-BINDING.json').write_bytes(peer_bytes)
+  im=json.loads((BASE/'INPUTS.json').read_text())
+- files=[BASE/'INPUTS.json',EV/'RETIRE-PRODUCTS.py',EV/'PHYSICAL-CLOSURE.py',EV/'CURRENT-PEER-BINDING.json']
++ files=[BASE/'INPUTS.json',EV/'CAPTURE-DEBUG.py',EV/'PHYSICAL-CLOSURE.py',EV/'CURRENT-PEER-BINDING.json']
+  for name,row in im['files'].items():
+   p=BASE/'inputs'/name;assert sha(p)==row['sha256'] and p.stat().st_size==row['bytes'];files.append(p)
+- archive=Path(SOURCE_BINDING['archive']['path'])
+- assert archive.stat().st_size==54243952 and sha(archive)==SOURCE_BINDING['archive']['sha256']
++ for proof in SOURCE_BINDING['priorFailureReceipts']:
++  p=Path(proof['path']);assert p.is_file() and sha(p)==proof['sha256']
+  hashes={p.name:{'sha256':sha(p),'bytes':p.stat().st_size} for p in files}
+  result['stagedFiles']=hashes;result['peerSHA256']=hashlib.sha256(peer_bytes).hexdigest()
+  # Only a fresh, owner-held control directory is staged. No product/source path is overwritten.
+@@ -80,16 +80,16 @@
+ spec=importlib.util.spec_from_file_location('original_sequential_custody',helper)
+ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ ce=i/'sequential-custody';ce.mkdir()
+-m.EV=ce;m.PHASE='original-products-controller'
+-env=dict(m.ENV,ORIGINAL_RETIREMENT_WHOLE_DEADLINE=str(DEADLINE))
+-sequence={'status':'FAILED','controllerSHA256':sha(i/'RETIRE-PRODUCTS.py'),'closerSHA256':sha(i/'PHYSICAL-CLOSURE.py'),'wholeDeadlineEpoch':DEADLINE,'physicalReturnQualified':False}
++m.EV=ce;m.PHASE='original-debug-metadata-controller'
++env=dict(m.ENV,ORIGINAL_METADATA_WHOLE_DEADLINE=str(DEADLINE))
++sequence={'status':'FAILED','controllerSHA256':sha(i/'CAPTURE-DEBUG.py'),'closerSHA256':sha(i/'PHYSICAL-CLOSURE.py'),'wholeDeadlineEpoch':DEADLINE,'physicalReturnQualified':False}
+ try:
+  remaining=DEADLINE-time.time();assert remaining>90,'Actual post-staging time must cover source work, original cleanup and a usable closer interval'
+  controller_upper=min(60,remaining-60)
+  sequence['actualRemainingAtControllerEntrySeconds']=remaining
+  sequence['controllerUpperSeconds']=controller_upper
+  sequence['closerReservedSeconds']=60
+- rc,closed=m.run_owned(['/opt/homebrew/bin/python3.12',str(i/'RETIRE-PRODUCTS.py')],i.parent,env,timeout=controller_upper,phase='retirement-controller')
++ rc,closed=m.run_owned(['/opt/homebrew/bin/python3.12',str(i/'CAPTURE-DEBUG.py')],i.parent,env,timeout=controller_upper,phase='debug-metadata-controller')
+  sequence['controllerReturnCode']=rc;sequence['controllerClosure']=closed
+ except BaseException as error:
+  sequence['controllerError']=repr(error)
+@@ -103,18 +103,18 @@
+   assert rc==0 and closed['ownedGroupClosed']
+   full=json.loads((e/'PHYSICAL-CLOSURE.json').read_text())
+   assert full['closed'] and full['resultSHA256']==actual_sha
+-  sequence.update(status='PHYSICAL_RETURN_VERIFIED',physicalReturnQualified=True,physicalSHA256=sha(e/'PHYSICAL-CLOSURE.json'),physicalPath=str(e/'PHYSICAL-CLOSURE.json'),retirementSucceeded=full['retirementSucceeded'],freeDiskBytes=full['freeDiskBytes'])
++  sequence.update(status='PHYSICAL_RETURN_VERIFIED',physicalReturnQualified=True,physicalSHA256=sha(e/'PHYSICAL-CLOSURE.json'),physicalPath=str(e/'PHYSICAL-CLOSURE.json'),captureSucceeded=full['captureSucceeded'],freeDiskBytes=full['freeDiskBytes'])
+  except BaseException as error:sequence['physicalError']=repr(error)
+ (ce/'SEQUENCE-RESULT.json').write_text(json.dumps(sequence,indent=2)+'\n')
+ print(json.dumps(sequence),flush=True)
+ raise SystemExit(0 if sequence['physicalReturnQualified'] else 1)
+ '''
+- output=ssh(sequence,'retire-and-immediate-independent-closure',115)
++ output=ssh(sequence,'capture-and-immediate-independent-closure',115)
+  actual=json.loads(output.splitlines()[-1]);result['remoteSequence']=actual
+  assert actual['physicalReturnQualified']
+  result['status']='PHYSICAL_RETURN_VERIFIED'
+  result['MacCurrentAllocationReturned']=True
+- result['retirementSucceeded']=actual['retirementSucceeded']
++ result['captureSucceeded']=actual['captureSucceeded']
+ except BaseException as error:result['error']=repr(error)
+ finally:
+  result.update(finishedAt=utc(),seconds=time.monotonic()-started,

@@ -1,0 +1,142 @@
+{
+  "status": "SOURCE_CLEAR_NOT_EXECUTED",
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "repository": "davidpovarsky/notebook-hebrew",
+  "scope": "Independent GCP-only review of the exact read-only original59 Debug metadata diagnostic, not retirement admission",
+  "candidateDirectory": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-native59-old-products-retirement-01-control/debug-metadata-diagnostic-01",
+  "sourceFiles": {
+    "CAPTURE-DEBUG-TEMPLATE.py": {
+      "sha256": "499c579d3f428c3a55df3d060bce04bc0d6e69740c78d95c2a0c8e63e94caf1d",
+      "bytes": 15445
+    },
+    "PHYSICAL-CLOSURE-TEMPLATE.py": {
+      "sha256": "ab1c174a623d84c1725d628a52c42cfd8df14f428a0843274c373bdb3e16edbd",
+      "bytes": 10974
+    },
+    "RUN-DIAGNOSTIC-AND-CLOSURE-TEMPLATE.py": {
+      "sha256": "630c1505834c167e49da21922f343626d990e3c7f09804c3e8f80a4a33ec2926",
+      "bytes": 8721
+    },
+    "SOURCE-BINDING.json": {
+      "sha256": "d8d9fa7516ffd39ffc4f6efd8ac2ba9a5a193a3aa4127090c702785ec8f6dc5d",
+      "bytes": 4441
+    },
+    "INPUTS.json": {
+      "sha256": "c715a11af6ae63c1a717e93948fe61457dffb110a820a36c99d2de1ec44e5aa1",
+      "bytes": 691
+    }
+  },
+  "originalComparisons": [
+    {
+      "label": "CONTROLLER",
+      "oldSHA": "612d5c35c642f4b9a7c9250e4580206e6bc4639c23dafd127c5a653045e74db2",
+      "newSHA": "499c579d3f428c3a55df3d060bce04bc0d6e69740c78d95c2a0c8e63e94caf1d",
+      "diffExact": true,
+      "unchangedFunctions": [
+        "utc",
+        "sha",
+        "save"
+      ],
+      "changedFunctions": [
+        "timeout"
+      ],
+      "newFunctions": []
+    },
+    {
+      "label": "CLOSER",
+      "oldSHA": "a0437f585bb93bb8e7b7909c802a234b0bd1684bc47ded0db7493f2f00ba28ca",
+      "newSHA": "ab1c174a623d84c1725d628a52c42cfd8df14f428a0843274c373bdb3e16edbd",
+      "diffExact": true,
+      "unchangedFunctions": [
+        "sha",
+        "utc",
+        "timeout"
+      ],
+      "changedFunctions": [],
+      "newFunctions": []
+    },
+    {
+      "label": "TRANSPORT",
+      "oldSHA": "cae3eb1438ac2d8bb9c3422cafa02e74f39c2a4a566c7c145a4b4398dfda2f3b",
+      "newSHA": "630c1505834c167e49da21922f343626d990e3c7f09804c3e8f80a4a33ec2926",
+      "diffExact": true,
+      "unchangedFunctions": [
+        "sha",
+        "utc",
+        "call",
+        "ssh"
+      ],
+      "changedFunctions": [],
+      "newFunctions": []
+    }
+  ],
+  "immutableInputs": {
+    "original-9370-native-helper.py": {
+      "sha256": "9370af21f7bbac148251b9bc305e36c9846ea3e0ba1a201e56e4f061cf6167fa",
+      "bytes": 30326
+    },
+    "original-metadata-contract-reader.py": {
+      "sha256": "aa8fdf782bff43f51951d39bf5d23b57435e36639f21739e6c2e84109dcf0995",
+      "bytes": 4673
+    },
+    "NATIVE-EXPECTED-METADATA.json": {
+      "sha256": "ef06a02ddaae7b4513e505409a9ed9081247e519f78b64a1e4d16f3f4f8c6aaa",
+      "bytes": 283017
+    },
+    "ORIGINAL-MANAGED-PLAN.json": {
+      "sha256": "7bf5701cbedd4c54e9583e114da54c871710f7270f5944c4826583b2cd75f49b",
+      "bytes": 548
+    }
+  },
+  "originalFailure": {
+    "publication": "a3a69cc42d741b1975999a9eaee8f3e91ce41f67",
+    "resultSHA256": "84ae061afb24e485f9bf458459bc68b57819b1113ad1185edae800f0ac77101c",
+    "physicalSHA256": "e063680ed0832e6ef68ed5c8edd4b39e25db7c6b2fbf2c25f28cc5a154eeb932",
+    "deletionInvoked": false,
+    "differingMetadataField": "Not present in the original failure receipts; this diagnostic is intended to retain the missing observation."
+  },
+  "findings": [
+    {
+      "area": "Fixed scope and paths",
+      "result": "CLEAR",
+      "detail": "The sole target is 35bc46f414164281a2585ee3/Build/Products/Debug. The exact original9370 helper and aa8f collector are staged as hash-bound inputs under the new owned input namespace. Original native source-qualification paths use original59-checkout20-source-qualification-01. The sibling descriptor and second Products tree are not traversed by the collector."
+    },
+    {
+      "area": "Saved observation",
+      "result": "CLEAR",
+      "detail": "The unchanged aa8f main function collects the complete native entries/rootXattrs and writes DEBUG-METADATA-SNAPSHOT.json exclusively before returning. Only then does the controller compare native fields with ef06. Equality failure is retained as diagnostic data; no field normalization, ignored metadata, deletion, source qualification, or codesign invocation was added."
+    },
+    {
+      "area": "Identity and protected state",
+      "result": "CLEAR",
+      "detail": "Five normal original locks, fixed source proof hashes, 20-pin lock, workspace state, original plan, descriptor, and the actual currently finished lease remain bound. Target root identity is read before and after. The code does not manufacture a historical lease hash or infer current checkout acceptance."
+    },
+    {
+      "area": "Custody and failure closure",
+      "result": "CLEAR",
+      "detail": "The independent closer uses the union of PROCESS and OWNED-PHASE-EXIT records. A started child without a qualified original private identity refuses closure; genuine no-child spawn refusal remains distinct. Two absent PID/PG samples and normal-lock release are retained. The closer verifies saved evidence rather than recollecting Products. A failed capture may still obtain an honest physical return, with captureSucceeded false and retirementSucceeded false."
+    },
+    {
+      "area": "Finite timing and sequencing",
+      "result": "CLEAR",
+      "detail": "The transport uses the actual remaining time after staging within the original 120-second total. It requires more than90 seconds before starting, retains the original helper20-second cleanup reserve and60-second independent-closer reservation, and invokes the closer in the same SSH sequence after a real RESULT. No model-turn wait or nominal-deadline resource release is introduced."
+    }
+  ],
+  "reviewMethod": {
+    "fullSourcesRead": true,
+    "completeDiffsIndependentlyRecomputed": true,
+    "allFourInputHashesVerified": true,
+    "pythonASTReadOnly": true,
+    "candidateImports": 0,
+    "controllerExecutions": 0,
+    "tests": 0,
+    "MacActions": 0
+  },
+  "limitations": [
+    "The peer document remains deliberately unbound. Root is the sole Mac operator and must bind actual current peers, locks, ownership, and fresh capacity before dispatch.",
+    "This review establishes no current native metadata value or equality, no reclaimed bytes, no product/source/native-test acceptance, and no permission to relax a metadata guard.",
+    "The collector is the authenticated reconstructed original metadata-contract reader aa8f, not a claim of byte equality with an earlier historical collector.",
+    "Notebook current15 and Hanlin displayed-lifetime38 native cases remain NOT_RUN."
+  ],
+  "reviewedAtUTC": "2026-12-12T06:46:50.729295+00:00"
+}

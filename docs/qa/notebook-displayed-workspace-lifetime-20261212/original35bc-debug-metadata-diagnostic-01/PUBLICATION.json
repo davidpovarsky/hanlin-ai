@@ -1,0 +1,87 @@
+{
+  "status": "SOURCE_PUBLISHED_NATIVE_UNENTERED",
+  "atUTC": "2026-12-12T06:47:28.239271+00:00",
+  "scope": "One read-only unchanged original collector snapshot of exact Debug tree; automatic original physical return",
+  "sourceDirectory": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-native59-old-products-retirement-01-control/debug-metadata-diagnostic-01",
+  "sourceBindingSHA256": "d8d9fa7516ffd39ffc4f6efd8ac2ba9a5a193a3aa4127090c702785ec8f6dc5d",
+  "independentReview": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/INDEPENDENT-INSPECTOR-DEBUG-DIAGNOSTIC-REVIEW01.json",
+    "sha256": "6f412ba8af1ac8f96211fd7cbdf0d3bb140339e9d4c5fbeeb6f1ed1f617c4f44",
+    "originalPublicationRepository": "Notebook",
+    "originalPublicationCommit": "e865d9f55d15dff5fc3e9f95b10ad7367713f1c1"
+  },
+  "diagnosisCommit": "a7bf1c17f774c6789b4c371497d3c8cc402f175f",
+  "priorActualFailurePublication": {
+    "repository": "Notebook",
+    "commit": "a3a69cc42d741b1975999a9eaee8f3e91ce41f67"
+  },
+  "files": {
+    "CAPTURE-DEBUG-TEMPLATE.py": {
+      "bytes": 15445,
+      "sha256": "499c579d3f428c3a55df3d060bce04bc0d6e69740c78d95c2a0c8e63e94caf1d"
+    },
+    "CURRENT-PEER-BINDING-TEMPLATE.json": {
+      "bytes": 501,
+      "sha256": "43b67ffe5b3b3c828329abe68feec601596a1a2a6c4970b2e882eb85e42d4f42"
+    },
+    "INDEPENDENT-INSPECTOR-REVIEW.json": {
+      "bytes": 6819,
+      "sha256": "6f412ba8af1ac8f96211fd7cbdf0d3bb140339e9d4c5fbeeb6f1ed1f617c4f44"
+    },
+    "INPUTS.json": {
+      "bytes": 691,
+      "sha256": "c715a11af6ae63c1a717e93948fe61457dffb110a820a36c99d2de1ec44e5aa1"
+    },
+    "ORIGINAL-TO-DIAGNOSTIC-CLOSER.diff": {
+      "bytes": 10463,
+      "sha256": "297f178290b1309abd04e27b6e2389fecd92c6c44c56d951cf1e20f9f6536e61"
+    },
+    "ORIGINAL-TO-DIAGNOSTIC-CONTROLLER.diff": {
+      "bytes": 19575,
+      "sha256": "8b09e05b06f25375e4670b3ac0d6be72e44a1cd6d46e9f785d9fbb522e4b81a1"
+    },
+    "ORIGINAL-TO-DIAGNOSTIC-TRANSPORT.diff": {
+      "bytes": 6274,
+      "sha256": "c357c16faab98c0b2b30f42d5adc9e4a42ecf220191b74250deb850e35c37451"
+    },
+    "PHYSICAL-CLOSURE-TEMPLATE.py": {
+      "bytes": 10974,
+      "sha256": "ab1c174a623d84c1725d628a52c42cfd8df14f428a0843274c373bdb3e16edbd"
+    },
+    "RUN-DIAGNOSTIC-AND-CLOSURE-TEMPLATE.py": {
+      "bytes": 8721,
+      "sha256": "630c1505834c167e49da21922f343626d990e3c7f09804c3e8f80a4a33ec2926"
+    },
+    "SOURCE-BINDING.json": {
+      "bytes": 4441,
+      "sha256": "d8d9fa7516ffd39ffc4f6efd8ac2ba9a5a193a3aa4127090c702785ec8f6dc5d"
+    },
+    "SOURCE-CHECKS.json": {
+      "bytes": 1591,
+      "sha256": "03294ec33de25f62a899c01bfadbe833d34d88a022108c534e783b87ce96ed83"
+    },
+    "inputs/NATIVE-EXPECTED-METADATA.json": {
+      "bytes": 283017,
+      "sha256": "ef06a02ddaae7b4513e505409a9ed9081247e519f78b64a1e4d16f3f4f8c6aaa"
+    },
+    "inputs/ORIGINAL-MANAGED-PLAN.json": {
+      "bytes": 548,
+      "sha256": "7bf5701cbedd4c54e9583e114da54c871710f7270f5944c4826583b2cd75f49b"
+    },
+    "inputs/original-9370-native-helper.py": {
+      "bytes": 30326,
+      "sha256": "9370af21f7bbac148251b9bc305e36c9846ea3e0ba1a201e56e4f061cf6167fa"
+    },
+    "inputs/original-metadata-contract-reader.py": {
+      "bytes": 4673,
+      "sha256": "aa8fdf782bff43f51951d39bf5d23b57435e36639f21739e6c2e84109dcf0995"
+    }
+  },
+  "unchangedOriginalInputs": 4,
+  "sourceControlsAndInputFiles": 14,
+  "currentPeerBound": false,
+  "MacOperations": 0,
+  "tests": 0,
+  "nativeProductAcceptanceClaimed": false,
+  "pending": "Root actual P2/owner coordination, current peer binding and unchanged fresh admission. No dispatch by this lane."
+}

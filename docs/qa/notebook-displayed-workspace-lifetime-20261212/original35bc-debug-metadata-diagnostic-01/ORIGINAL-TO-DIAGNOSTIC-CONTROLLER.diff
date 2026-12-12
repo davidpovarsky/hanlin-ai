@@ -1,0 +1,248 @@
+--- original/RETIRE-PRODUCTS-TEMPLATE.py
++++ diagnostic/CAPTURE-DEBUG-TEMPLATE.py
+@@ -1,21 +1,21 @@
+-# Root-executed exact adaptation of original Workspace14 e36f retirement.
+-# Original 9370 custody/source functions and aa8f metadata reader are imported unchanged.
++# One read-only Debug metadata capture, adapted from actual closed retirement01.
++# Original9370 child custody and exactaa8f metadata collector remain unchanged.
+ # Source template only: current peer SHA must be bound by root before execution.
+-import pathlib,json,hashlib,os,time,signal,datetime,fcntl,subprocess,importlib.util,stat,shutil,sys,re
++import pathlib,json,hashlib,os,time,signal,datetime,fcntl,subprocess,importlib.util,stat,sys,re
+ sys.dont_write_bytecode=True
+ R=pathlib.Path('/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6')
+ S=pathlib.Path('/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6')
+-E=R/'retire-original59-archived-products-01'
+-I=R/'retire-original59-archived-products-01-inputs'
++E=R/'original59-debug-metadata-diagnostic-01'
++I=R/'original59-debug-metadata-diagnostic-01-inputs'
+ D=pathlib.Path('/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3')
+ P=D/'Build/Products'
+-TARGETS=[P/'Debug',P/'Debug-iphonesimulator']
++TARGETS=[P/'Debug']
+ HELPER=I/'original-9370-native-helper.py'
+ HELPER_SHA='9370af21f7bbac148251b9bc305e36c9846ea3e0ba1a201e56e4f061cf6167fa'
+-COLLECTOR=pathlib.Path('/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/archive-producer20-out-01/original-metadata-contract-reader.py')
++COLLECTOR=I/'original-metadata-contract-reader.py'
+ COLLECTOR_SHA='aa8fdf782bff43f51951d39bf5d23b57435e36639f21739e6c2e84109dcf0995'
+ PEER_EXPECTED_SHA='BIND_ACTUAL_CURRENT_PEER_SHA256'
+-INPUT_SHA='bce13854c540a57f30864ee5a05bc3745c8229fe37f216594406150edce58459'
++INPUT_SHA='c715a11af6ae63c1a717e93948fe61457dffb110a820a36c99d2de1ec44e5aa1'
+ PLAN_SHA='7bf5701cbedd4c54e9583e114da54c871710f7270f5944c4826583b2cd75f49b'
+ PIN_SHA='1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108'
+ STATE=pathlib.Path('/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/workspace-state.json')
+@@ -35,9 +35,9 @@
+ def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+ def save(name,value):(E/name).write_text(json.dumps(value,indent=2)+'\n')
+-def timeout(sig,frame):raise TimeoutError('Original archived Products retirement active90/whole120 bound')
++def timeout(sig,frame):raise TimeoutError('Original Debug metadata read active90/whole120 upper bound')
+ signal.signal(signal.SIGALRM,timeout)
+-whole_deadline_epoch=float(os.environ['ORIGINAL_RETIREMENT_WHOLE_DEADLINE'])
++whole_deadline_epoch=float(os.environ['ORIGINAL_METADATA_WHOLE_DEADLINE'])
+ assert 0<whole_deadline_epoch-time.time()<=120
+ # The original90-active/120-whole values remain upper bounds. This small
+ # operation explicitly spends less active time to retain a usable independent
+@@ -52,14 +52,14 @@
+  'wholeDeadlineEpoch':whole_deadline_epoch,'ownRAMGiB':.25,'ownNEWBytes':32*1024**2,
+  'activeSeconds':90,'wholeSeconds':120,'controllerUpperSeconds':60,'controllerDeadlineEpoch':controller_deadline_epoch,'workDeadlineEpoch':work_deadline_epoch,'originalOwnedChildCleanupReserveSeconds':20,'independentCloserReserveSeconds':60,'remainingAtControllerEntrySeconds':remaining_at_entry,'pathsChanged':[],'deletionInvoked':False,'retiredPaths':[],
+  'normalLocks':[],'normalLockIdentities':[],'protectedInputReceipts':{},
+- 'rootAuthorization':'Only archived old native59 Debug and Debug-iphonesimulator; no sibling descriptor/source/checkouts/raw/Mac2 mutation',
+- 'compilerInvoked':False,'GUIUsed':False,'current20CheckoutAcceptanceClaimed':False}
++ 'rootAuthorization':'One read-only original collector snapshot of exact Debug tree; no retirement, product mutation, codesign or source-qualification rerun',
++ 'compilerInvoked':False,'GUIUsed':False,'current20CheckoutAcceptanceClaimed':False,'sourceQualificationInvoked':False,'codesignInvoked':False,'captureSucceeded':False}
+ locks=[];m=None;lease_before=None;raw_before=None;inputs={}
+ try:
+  assert re.fullmatch(r'[0-9a-f]{64}',PEER_EXPECTED_SHA) and re.fullmatch(r'[0-9a-f]{64}',INPUT_SHA),'Unbound source template'
+  assert sha(I/'INPUTS.json')==INPUT_SHA
+  input_manifest=json.loads((I/'INPUTS.json').read_text())
+- assert input_manifest['scope']=='Exact original59 archived Products retirement inputs'
++ assert input_manifest['scope']=='Exact original59 Debug metadata diagnostic inputs'
+  for name,row in input_manifest['files'].items():
+   p=I/name;assert p.is_file() and not p.is_symlink() and p.parent==I
+   assert p.stat().st_size==row['bytes'] and sha(p)==row['sha256'],p
+@@ -75,7 +75,9 @@
+   R/'original59-checkout20-source-qualification-01/PHYSICAL-INDEPENDENT-01.json':'c3c715ed62246500f4899c9bf1ae1653dccaa6d4d807fbcf372b8d04161488fe',
+   R/'original59-checkout20-source-qualification-01/SOURCE-qualification.json':'8305c6b2a98abf0d3eaf26f69c042769016e0d78f695076c47a8bd0ed264b76c',
+   R/'original59-checkout20-source-qualification-01/KNOWN-CACHE-PRESENCE.json':'b75df08674cc4fd6561ee98591d2f796de1adcc2d4aec898252f082f85ad6ad7',
+-  STATE:STATE_SHA,DESCRIPTOR:DESCRIPTOR_SHA})
++  STATE:STATE_SHA,DESCRIPTOR:DESCRIPTOR_SHA,
++   R/'retire-original59-archived-products-01/RESULT.json':'84ae061afb24e485f9bf458459bc68b57819b1113ad1185edae800f0ac77101c',
++   R/'retire-original59-archived-products-01/PHYSICAL-CLOSURE.json':'e063680ed0832e6ef68ed5c8edd4b39e25db7c6b2fbf2c25f28cc5a154eeb932'})
+  for p,h in inputs.items():assert sha(p)==h,p
+  result['protectedInputReceipts']={str(p):h for p,h in inputs.items()}
+  peer=json.loads((I/'CURRENT-PEER-BINDING.json').read_text())
+@@ -84,7 +86,7 @@
+  assert peer['RAMGiB']>=0 and peer['NEWBytes']>=0 and peer['ownerDispositionReferences']
+  spec=importlib.util.spec_from_file_location('original_native59_custody',HELPER)
+  m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+- m.EV=E;m.PHASE='archived-products-retirement';m.ADMISSION={'swiftpmMirrorConfig':None}
++ m.EV=E;m.PHASE='debug-metadata-diagnostic';m.ADMISSION={'swiftpmMirrorConfig':None}
+  m.WHOLE_DEADLINE=time.monotonic()+max(0,controller_deadline_epoch-time.time())
+  plan=json.loads((R/'original59-build-01/MANAGED-PLAN.json').read_text());m.PLAN=plan
+  assert plan==json.loads((I/'ORIGINAL-MANAGED-PLAN.json').read_text())
+@@ -128,7 +130,7 @@
+   'diskFloorBytes':disk_floor,'RAMFloorBytes':ram_floor,'originalDiskFloorBytes':5*1024**3,
+   'originalRAMFloorBytes':int(3.5*1024**3),'OSDiskGiB':4,'OSRAMGiB':2.5,'ordinaryDiskGiB':.5,
+   'ordinaryRAMGiB':.5,'peer':peer,'unjoinedHeavyProcesses':unknown}
+- result['entryQualified']=True;save('ENTRY.json',dict(result,at=utc(),phase='exact-original59-archived-products-retirement'))
++ result['entryQualified']=True;save('ENTRY.json',dict(result,at=utc(),phase='exact-original59-debug-metadata-read'))
+  print(json.dumps({'event':'ENTRY','controllerPID':os.getpid(),'privatePG':os.getpgrp(),'at':utc(),'path':str(E)}),flush=True)
+  assert LEASE.is_file() and not LEASE.is_symlink()
+  lease_before=LEASE.read_bytes();lj=json.loads(lease_before)
+@@ -139,105 +141,57 @@
+   if key in lj:assert lj[key]==plan[key],(key,lj[key],plan[key])
+  result['finishedLeaseSHA256']=hashlib.sha256(lease_before).hexdigest();result['finishedLease']=lj
+  (E/'CURRENT-FINISHED-LEASE.json').write_bytes(lease_before)
+- m.verify_source('before')
++ prior=json.loads((R/'retire-original59-archived-products-01/PHYSICAL-CLOSURE.json').read_text())
++ assert prior['closed'] and not prior['retirementSucceeded'] and not prior['deletionInvoked']
++ assert prior['resultSHA256']=='84ae061afb24e485f9bf458459bc68b57819b1113ad1185edae800f0ac77101c'
+  assert len(m.pin_map(m.LOCK))==20 and sha(m.LOCK)==sha(m.INPUT/'APP20-Package.resolved')==PIN_SHA
+- qual=json.loads((I/'QUALIFICATION.json').read_text());uid=json.loads((I/'UID-GID-ADDENDUM.json').read_text())
+  expected=json.loads((I/'NATIVE-EXPECTED-METADATA.json').read_text())
+- assert qual['status']=='ARCHIVE_AND_SELECTED_FILESYSTEM_RESTORE_VERIFIED_NO_MAC_QUALIFICATION'
+- assert qual['archive']['sha256']=='cd0f3a71de8936d8336548617cc1be46ce81449e5cc5922681697587426776db' and qual['archive']['bytes']==54243952
+- assert qual['restore']['entries']==747 and qual['restore']['files']==590 and qual['restore']['logicalBytes']==185129727
+- assert qual['restore']['everyRestoredTypeModeSizeAndHashRechecked'] and qual['restore']['noAddedOrMissingSelectedPaths']
+- assert uid['everySelectedKindModeUIDGIDSizeSHA256Rechecked'] and uid['noMissingExtraSelectedPaths']
+- assert uid['originalNumericOwners']=={'501:20':747} and uid['nativeExpected']['sha256']==sha(I/'NATIVE-EXPECTED-METADATA.json')
+  assert expected['status']=='EXPECTED_NATIVE_COMPARISON_NOT_A_NATIVE_OBSERVATION' and expected['collectorSHA256']==COLLECTOR_SHA
+- assert [x['root'] for x in expected['trees']]==list(map(str,TARGETS))
+- cspec=importlib.util.spec_from_file_location('original_metadata_contract',COLLECTOR)
+- cm=importlib.util.module_from_spec(cspec);cspec.loader.exec_module(cm)
+- handoff=json.loads((I/'ORIGINAL-HANDOFF-MANIFEST.json').read_text())
+- assert handoff['sourceSHA']==m.SOURCE_SHA and handoff['buildResultSHA256']==sha(R/'original59-build-01/RESULT.json')
+- prefix='builds/'+R.name+'/original59-build-01/'
+- archived_raw=[x for x in handoff['records'] if x['path'].startswith(prefix)]
+- assert len(archived_raw)==512 and sum(x['kind']=='file' for x in archived_raw)==510
+- for row in archived_raw:
+-  path=R/'original59-build-01'/row['path'][len(prefix):]
+-  assert not path.is_symlink() and stat.S_IMODE(path.stat().st_mode)==row['mode'],path
+-  if row['kind']=='file':assert path.is_file() and path.stat().st_size==row['bytes'] and sha(path)==row['sha256'],path
+-  else:assert row['kind']=='directory' and path.is_dir(),path
+- raw_before=cm.collect(R/'original59-build-01');save('ORIGINAL-BUILD-RAW-BEFORE.json',raw_before)
+- app=TARGETS[1]/'HanlinReviewedMediaPolicyNativeHost.app'
+- test=app/'PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest'
+- signatures=[]
+- for n,path in enumerate([app,test]):
+-  output=m.phase('codesign-current-'+str(n),['/usr/bin/codesign','--verify','--strict','--verbose=3',path],10)
+-  signatures.append({'path':str(path),'exitCode':0,'output':output})
+- save('CURRENT-STRICT-SIGNATURES.json',{'records':signatures})
+- aliases={};current=[];identities={};allocated=[]
++ target=TARGETS[0]
++ assert expected['trees'][0]['root']==str(target)
+  assert D.resolve()==D and P.resolve()==P and not P.is_symlink()
+- parent_identity=(P.stat().st_dev,P.stat().st_ino)
+- assert sorted(x.name for x in P.iterdir())==sorted(['Debug','Debug-iphonesimulator',DESCRIPTOR.name])
+- for n,path in enumerate(TARGETS):
+-  assert path.is_dir() and not path.is_symlink() and path.resolve()==path and path.parent==P
+-  data=cm.collect(path);assert data['entries']==expected['trees'][n]['entries'] and data['rootXattrs']==expected['trees'][n]['rootXattrs'],path
+-  current.append(data);save('PROTECTED-PRODUCTS-BEFORE-'+str(n)+'.json',data)
+-  for rel,row in data['entries'].items():
+-   p=path/rel;st=p.lstat()
+-   assert st.st_dev==D.stat().st_dev and st.st_uid==501 and st.st_gid==20
+-   key=(st.st_dev,st.st_ino);assert key not in aliases,('inode alias',p,aliases.get(key));aliases[key]=str(p)
+-   if row['kind']=='file':assert stat.S_ISREG(st.st_mode) and st.st_nlink==1,('file hardlink',p,st.st_nlink)
+-   else:assert row['kind']=='directory' and stat.S_ISDIR(st.st_mode)
+-   identities[str(p)]=(st.st_dev,st.st_ino,st.st_mode,st.st_uid,st.st_gid,st.st_flags,st.st_size,st.st_mtime_ns,st.st_ctime_ns,st.st_nlink)
+-  allocated.append(int(m.phase('allocated-'+str(n),['/usr/bin/du','-sk',path],8).split()[0])*1024)
+- assert sum(len(x['entries']) for x in current)==747
+- assert sum(v.get('bytes',0) for x in current for v in x['entries'].values())==185129727
+- refs=m.phase('process-references',['/bin/ps','-axo','pid=,ppid=,pgid=,comm=,args='],8)
+- holders=[line for line in refs.splitlines() if any(x in line for x in [str(D),str(R/'source'),str(S/'Vendor/HanlinSDK')]) and int(line.split()[0])!=os.getpid()]
+- assert not holders,holders
+- for n,path in enumerate(TARGETS):
+-  rc,closed=m.run_owned(['/usr/sbin/lsof','-n','-P','+D',str(path)],m.SRC,m.ENV,timeout=15,phase='holders-'+str(n))
+-  assert rc==1 and (E/('holders-'+str(n)+'.log')).read_bytes()==b'' and closed['ownedGroupClosed'],(path,rc)
++ assert target.is_dir() and not target.is_symlink() and target.resolve()==target and target.parent==P
++ before=target.lstat()
++ identity_before=(before.st_dev,before.st_ino,before.st_mode,before.st_uid,before.st_gid,before.st_flags,before.st_size,before.st_mtime_ns,before.st_ctime_ns)
++ result['targetIdentityBefore']=identity_before
++ # The unchanged collector persists its complete native observation BEFORE any
++ # comparison. A mismatch is diagnostic data; it never authorizes retirement.
++ snapshot=E/'DEBUG-METADATA-SNAPSHOT.json'
++ assert not snapshot.exists()
++ m.phase('debug-full-metadata',['/opt/homebrew/bin/python3.12','-B',str(COLLECTOR),str(target),str(snapshot)],20)
++ assert snapshot.is_file() and not snapshot.is_symlink()
++ data=json.loads(snapshot.read_text())
++ result['snapshotPath']=str(snapshot);result['snapshotSHA256']=sha(snapshot)
++ assert data['root']==str(target) and isinstance(data['entries'],dict) and '.' in data['entries']
++ assert isinstance(data['rootXattrs'],list) and data['xattrNamesSplitAtNUL'] is True
++ result['capturedEntries']=len(data['entries'])
++ wanted=expected['trees'][0];differences=[]
++ for path in sorted(set(wanted['entries'])|set(data['entries'])):
++  oldrow=wanted['entries'].get(path);newrow=data['entries'].get(path)
++  if oldrow is None or newrow is None:
++   differences.append({'path':path,'field':'entry','expected':oldrow,'actual':newrow})
++  else:
++   for key in sorted(set(oldrow)|set(newrow)):
++    if key not in oldrow or key not in newrow or oldrow.get(key)!=newrow.get(key):
++     differences.append({'path':path,'field':key,'expectedPresent':key in oldrow,'actualPresent':key in newrow,'expected':oldrow.get(key),'actual':newrow.get(key)})
++ if data['rootXattrs']!=wanted['rootXattrs']:
++  differences.append({'path':'.','field':'rootXattrs','expected':wanted['rootXattrs'],'actual':data['rootXattrs']})
++ save('DEBUG-METADATA-DIFFERENCES.json',{'snapshotSHA256':sha(snapshot),'expectedSHA256':sha(I/'NATIVE-EXPECTED-METADATA.json'),'expectedEntries':3,'actualEntries':len(data['entries']),'differences':differences,'matchesExpectedConstraints':not differences,'nativeObservationOnly':True})
++ result['differenceReceiptSHA256']=sha(E/'DEBUG-METADATA-DIFFERENCES.json')
++ result['metadataMatchesExpectedConstraints']=not differences
++ after=target.lstat()
++ identity_after=(after.st_dev,after.st_ino,after.st_mode,after.st_uid,after.st_gid,after.st_flags,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
++ result['targetIdentityAfter']=identity_after
++ assert identity_after==identity_before,'Debug root changed during read'
+  assert LEASE.read_bytes()==lease_before and sha(STATE)==STATE_SHA and sha(DESCRIPTOR)==DESCRIPTOR_SHA
+- assert time.monotonic()-start<70 and controller_deadline_epoch-time.time()>30 and whole_deadline_epoch-time.time()>60,'Preserve original70s delete limit plus actual post-check/owned-cleanup/independent-close reserves'
+- for name,old in identities.items():
+-  p=pathlib.Path(name);st=p.lstat()
+-  assert not p.is_symlink() and p.resolve()==p
+-  now=(st.st_dev,st.st_ino,st.st_mode,st.st_uid,st.st_gid,st.st_flags,st.st_size,st.st_mtime_ns,st.st_ctime_ns,st.st_nlink)
+-  assert old==now,('changed identity',name)
+- assert parent_identity==(P.stat().st_dev,P.stat().st_ino)
+- for h,row in zip(locks,result['normalLockIdentities']):
+-  st=os.fstat(h.fileno());p=pathlib.Path(row['path'])
+-  assert (st.st_dev,st.st_ino)==(row['device'],row['inode'])==(p.stat().st_dev,p.stat().st_ino)
+- before=os.statvfs('/System/Volumes/Data');before_free=before.f_bavail*before.f_frsize
+- intent={'at':utc(),'paths':list(map(str,TARGETS)),'nativeEntryCount':747,'nativeRegularFiles':590,
+-  'logicalBytes':185129727,'allocatedBytesByDu':allocated,'liveNativeFullMetadataMatchesExpected':True,
+-  'flagsACLXattrsVerifiedOnDarwinNow':True,'archiveSHA256':qual['archive']['sha256'],
+-  'archiveQualificationSHA256':sha(I/'QUALIFICATION.json'),'uidGidAddendumSHA256':sha(I/'UID-GID-ADDENDUM.json'),
+-  'expectedNativeMetadataSHA256':sha(I/'NATIVE-EXPECTED-METADATA.json'),'strictSignatures':signatures,
+-  'sourceHostFiles':17,'sourceSDKFiles':736,'twentyPinsSHA256':PIN_SHA,'workspaceStateSHA256':STATE_SHA,
+-  'noProcessReferences':True,'lsofNoHolders':True,'noAliasOrLinkedFile':True,
+-  'normalExclusiveLocks':result['normalLocks'],'parentIdentity':parent_identity,'targetIdentities':{str(p):identities[str(p)] for p in TARGETS},
+-  'currentFinishedLeaseSHA256':result['finishedLeaseSHA256'],'descriptorPreservedAt':str(DESCRIPTOR),
+-  'descriptorSHA256':DESCRIPTOR_SHA,'freeBytesBefore':before_free,'noExclusiveReclaimClaim':True}
+- save('DELETE-INTENT.json',intent);result['deleteIntent']=intent
+- result['deletionInvoked']=True
+- for path in TARGETS:
+-  result['pathsChanged'].append(str(path))
+-  shutil.rmtree(path)
+-  assert not path.exists() and not path.is_symlink()
+-  result['retiredPaths'].append(str(path))
+- after=os.statvfs('/System/Volumes/Data');after_free=after.f_bavail*after.f_frsize
+- m.verify_source('after')
+  assert sha(m.LOCK)==sha(m.INPUT/'APP20-Package.resolved')==PIN_SHA and len(m.pin_map(m.LOCK))==20
+- assert LEASE.read_bytes()==lease_before and sha(STATE)==STATE_SHA and sha(DESCRIPTOR)==DESCRIPTOR_SHA
+- assert cm.collect(R/'original59-build-01')==raw_before
+- for p,h in inputs.items():assert sha(p)==h,p
+- assert sorted(x.name for x in P.iterdir())==[DESCRIPTOR.name] and parent_identity==(P.stat().st_dev,P.stat().st_ino)
+- result.update(status='ARCHIVED_VERIFIED_NATIVE59_TWO_PRODUCTS_TREES_RETIRED',sourceSHA=m.SOURCE_SHA,
+-  hostFiles=17,sdkFiles=736,twentyPinsSHA256=PIN_SHA,workspaceStateSHA256=STATE_SHA,
+-  nativeProductEntries=747,nativeProductBytes=185129727,descriptorSHA256=DESCRIPTOR_SHA,
+-  descriptorPreservedAt=str(DESCRIPTOR),originalBuildRawEntries=len(raw_before['entries']),
+-  allInputBytesVerified=True,currentFullMetadataMatchedBeforeDeletion=True,sourceRawPinsAndLeaseUnchanged=True,
+-  otherDerivedPathsDeleted=False,freeBytesBefore=before_free,freeBytesImmediatelyAfter=after_free,
+-  observedGlobalFreeDelta=after_free-before_free,noPhysicalGainInferenceFromDu=True,noExclusiveReclaimClaim=True)
++ for p,digest in inputs.items():assert sha(p)==digest,p
++ result.update(status='DEBUG_METADATA_SNAPSHOT_CAPTURED',captureSucceeded=True,
++  nativeMetadataSnapshotPersistedBeforeComparison=True,diagnosticOnly=True,
++  sourceQualificationRepeated=False,codesignRepeated=False,
++  priorPhysicalSHA256='e063680ed0832e6ef68ed5c8edd4b39e25db7c6b2fbf2c25f28cc5a154eeb932',
++  sourceAcceptanceClaimed=False,productAcceptanceClaimed=False,
++  pinsStateDescriptorLeaseAndBoundInputsUnchanged=True)
+ except BaseException as e:
+  result['error']=repr(e)
+ finally:
+@@ -250,4 +204,4 @@
+  result['targetsAfter']=[{'path':str(p),'exists':p.exists(),'symlink':p.is_symlink()} for p in TARGETS]
+  save('RESULT.json',result)
+ print(json.dumps({'result':result,'resultSHA256':sha(E/'RESULT.json'),'path':str(E)}),flush=True)
+-raise SystemExit(0 if result['status']=='ARCHIVED_VERIFIED_NATIVE59_TWO_PRODUCTS_TREES_RETIRED' else 1)
++raise SystemExit(0 if result['status']=='DEBUG_METADATA_SNAPSHOT_CAPTURED' else 1)

@@ -1,0 +1,107 @@
+{
+  "status": "SOURCE_ONLY_UNBOUND_NOT_DISPATCHED",
+  "scope": "One original aa8f read-only Debug metadata snapshot with original9370 child custody and automatic independent physical return",
+  "files": {
+    "CAPTURE-DEBUG-TEMPLATE.py": {
+      "sha256": "499c579d3f428c3a55df3d060bce04bc0d6e69740c78d95c2a0c8e63e94caf1d",
+      "bytes": 15445
+    },
+    "PHYSICAL-CLOSURE-TEMPLATE.py": {
+      "sha256": "ab1c174a623d84c1725d628a52c42cfd8df14f428a0843274c373bdb3e16edbd",
+      "bytes": 10974
+    },
+    "RUN-DIAGNOSTIC-AND-CLOSURE-TEMPLATE.py": {
+      "sha256": "630c1505834c167e49da21922f343626d990e3c7f09804c3e8f80a4a33ec2926",
+      "bytes": 8721
+    },
+    "INPUTS.json": {
+      "sha256": "c715a11af6ae63c1a717e93948fe61457dffb110a820a36c99d2de1ec44e5aa1",
+      "bytes": 691
+    },
+    "CURRENT-PEER-BINDING-TEMPLATE.json": {
+      "sha256": "43b67ffe5b3b3c828329abe68feec601596a1a2a6c4970b2e882eb85e42d4f42",
+      "bytes": 501
+    },
+    "SOURCE-CHECKS.json": {
+      "sha256": "03294ec33de25f62a899c01bfadbe833d34d88a022108c534e783b87ce96ed83",
+      "bytes": 1591
+    },
+    "ORIGINAL-TO-DIAGNOSTIC-CONTROLLER.diff": {
+      "sha256": "8b09e05b06f25375e4670b3ac0d6be72e44a1cd6d46e9f785d9fbb522e4b81a1",
+      "bytes": 19575
+    },
+    "ORIGINAL-TO-DIAGNOSTIC-CLOSER.diff": {
+      "sha256": "297f178290b1309abd04e27b6e2389fecd92c6c44c56d951cf1e20f9f6536e61",
+      "bytes": 10463
+    },
+    "ORIGINAL-TO-DIAGNOSTIC-TRANSPORT.diff": {
+      "sha256": "c357c16faab98c0b2b30f42d5adc9e4a42ecf220191b74250deb850e35c37451",
+      "bytes": 6274
+    }
+  },
+  "originalDonors": {
+    "RETIRE-PRODUCTS-TEMPLATE.py": "612d5c35c642f4b9a7c9250e4580206e6bc4639c23dafd127c5a653045e74db2",
+    "PHYSICAL-CLOSURE-TEMPLATE.py": "a0437f585bb93bb8e7b7909c802a234b0bd1684bc47ded0db7493f2f00ba28ca",
+    "RUN-RETIREMENT-AND-CLOSURE-TEMPLATE.py": "cae3eb1438ac2d8bb9c3422cafa02e74f39c2a4a566c7c145a4b4398dfda2f3b"
+  },
+  "originalInputs": {
+    "scope": "Exact original59 Debug metadata diagnostic inputs",
+    "files": {
+      "original-9370-native-helper.py": {
+        "sha256": "9370af21f7bbac148251b9bc305e36c9846ea3e0ba1a201e56e4f061cf6167fa",
+        "bytes": 30326
+      },
+      "original-metadata-contract-reader.py": {
+        "sha256": "aa8fdf782bff43f51951d39bf5d23b57435e36639f21739e6c2e84109dcf0995",
+        "bytes": 4673
+      },
+      "NATIVE-EXPECTED-METADATA.json": {
+        "sha256": "ef06a02ddaae7b4513e505409a9ed9081247e519f78b64a1e4d16f3f4f8c6aaa",
+        "bytes": 283017
+      },
+      "ORIGINAL-MANAGED-PLAN.json": {
+        "sha256": "7bf5701cbedd4c54e9583e114da54c871710f7270f5944c4826583b2cd75f49b",
+        "bytes": 548
+      }
+    }
+  },
+  "priorFailureReceipts": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-native59-old-products-retirement-01-control/actual-dispatch-01/native/RESULT.json",
+      "sha256": "84ae061afb24e485f9bf458459bc68b57819b1113ad1185edae800f0ac77101c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-native59-old-products-retirement-01-control/actual-dispatch-01/native/PHYSICAL-CLOSURE.json",
+      "sha256": "e063680ed0832e6ef68ed5c8edd4b39e25db7c6b2fbf2c25f28cc5a154eeb932"
+    }
+  ],
+  "sourceDiagnosis": {
+    "commit": "a7bf1c17f774c6789b4c371497d3c8cc402f175f",
+    "sha256": "142ee1007aba6d126e02900982eb2f4afc7623980dec4cc4e0c1785af462b3b3"
+  },
+  "fixedNativeRoot": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug",
+  "evidenceNamespace": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-debug-metadata-diagnostic-01",
+  "originalBounds": {
+    "activeUpperSeconds": 90,
+    "wholeUpperSeconds": 120,
+    "controllerUpperSeconds": 60,
+    "originalChildCleanupReserveSeconds": 20,
+    "independentCloserReserveSeconds": 60,
+    "collectorPhaseUpperSeconds": 20,
+    "RAMGiB": 0.25,
+    "NEWBytes": 33554432,
+    "minimumDiskBytes": 5368709120,
+    "minimumRAMBytes": 3758096384
+  },
+  "noMacDispatch": true,
+  "noSourceQualificationCodesignOrTestRerun": true,
+  "noDeletionOrProductMutation": true,
+  "noMetadataNormalization": true,
+  "snapshotSavedBeforeAnyComparison": true,
+  "collectorIsInvokedExactlyOnceByOriginalPhase": true,
+  "physicalCloserDoesNotRecollectProducts": true,
+  "pending": [
+    "Independent source review",
+    "Root actual current peer binding and fresh resource/owner fit after P2 priority"
+  ]
+}

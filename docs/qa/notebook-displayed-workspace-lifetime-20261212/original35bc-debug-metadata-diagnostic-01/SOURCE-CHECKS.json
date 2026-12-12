@@ -1,0 +1,51 @@
+{
+  "sourceOnly": true,
+  "MacActions": 0,
+  "controllerExecutions": 0,
+  "tests": 0,
+  "syntax": "ast.parse only; no import or execution",
+  "comparisons": [
+    {
+      "file": "CAPTURE-DEBUG-TEMPLATE.py",
+      "donorSHA256": "612d5c35c642f4b9a7c9250e4580206e6bc4639c23dafd127c5a653045e74db2",
+      "sha256": "499c579d3f428c3a55df3d060bce04bc0d6e69740c78d95c2a0c8e63e94caf1d",
+      "unchangedFunctions": [
+        "utc",
+        "sha",
+        "save"
+      ],
+      "changedFunctions": [
+        "timeout"
+      ],
+      "newFunctions": [],
+      "diffSHA256": "8b09e05b06f25375e4670b3ac0d6be72e44a1cd6d46e9f785d9fbb522e4b81a1"
+    },
+    {
+      "file": "PHYSICAL-CLOSURE-TEMPLATE.py",
+      "donorSHA256": "a0437f585bb93bb8e7b7909c802a234b0bd1684bc47ded0db7493f2f00ba28ca",
+      "sha256": "ab1c174a623d84c1725d628a52c42cfd8df14f428a0843274c373bdb3e16edbd",
+      "unchangedFunctions": [
+        "sha",
+        "utc",
+        "timeout"
+      ],
+      "changedFunctions": [],
+      "newFunctions": [],
+      "diffSHA256": "297f178290b1309abd04e27b6e2389fecd92c6c44c56d951cf1e20f9f6536e61"
+    },
+    {
+      "file": "RUN-DIAGNOSTIC-AND-CLOSURE-TEMPLATE.py",
+      "donorSHA256": "cae3eb1438ac2d8bb9c3422cafa02e74f39c2a4a566c7c145a4b4398dfda2f3b",
+      "sha256": "630c1505834c167e49da21922f343626d990e3c7f09804c3e8f80a4a33ec2926",
+      "unchangedFunctions": [
+        "sha",
+        "utc",
+        "call",
+        "ssh"
+      ],
+      "changedFunctions": [],
+      "newFunctions": [],
+      "diffSHA256": "c357c16faab98c0b2b30f42d5adc9e4a42ecf220191b74250deb850e35c37451"
+    }
+  ]
+}
