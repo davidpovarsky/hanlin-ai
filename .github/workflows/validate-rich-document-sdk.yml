@@ -1,0 +1,149 @@
+name: Validate original Presentation SDK and rich documents
+
+on:
+  push:
+    branches: ['integration/hanlin-main-sdk-lifetime-next-20261212-f0c3921f']
+    paths:
+      - '.github/workflows/validate-rich-document-sdk.yml'
+      - 'Packages/HanlinPresentationSDK/**'
+      - 'Packages/HanlinPlatform/**'
+      - 'Packages/HanlinAgentSDK/**'
+      - 'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh'
+      - 'Scripts/CI/select_stable_xcode.py'
+      - 'Scripts/OpenUI/rich-document.test.mjs'
+      - 'Scripts/OpenUI/native-runtime.mjs'
+      - 'Scripts/OpenUI/package.json'
+      - 'Scripts/OpenUI/package-lock.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: original-presentation-rich-document-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-sdk:
+    if: github.repository == 'davidpovarsky/hanlin-ai'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      HANLIN_RICH_TEMPLATE_OUTPUT: ${{ github.workspace }}/build/presentation-sdk-evidence/actual-swift-rich-templates.json
+      HANLIN_RICH_PROJECTION_OUTPUT: ${{ github.workspace }}/build/presentation-sdk-evidence/actual-swift-rich-projection.json
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24.5.0'
+          cache: npm
+          cache-dependency-path: Scripts/OpenUI/package-lock.json
+
+      - name: Authenticate unchanged original test entrypoints
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path.cwd()
+          evidence = root / 'build/presentation-sdk-evidence'
+          evidence.mkdir(parents=True, exist_ok=True)
+          pinned = {
+              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '7310fb21d32445c5116f6f5e2fd0dfb06583c3cfdd2fe7d498243dfd4407e4f9',
+              'Scripts/CI/select_stable_xcode.py': 'cd75030ec922df607480cc3490e41b2630df683adf4032cff2e93046a97e5258',
+              'Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HanlinRichDocumentTests.swift': '9721c1383a7811c152e67038cd944a52b1b1ac05e99d769abb2d6e8e270c3cf1',
+              'Scripts/OpenUI/rich-document.test.mjs': '1133428e993d9214ee30079ed394f4201d8b67de7f866302e496b192a44a694d',
+          }
+          observed = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in pinned}
+          if observed != pinned:
+              raise SystemExit('Original authoring/test/runner input changed; review the affected gate before running.')
+          if subprocess.check_output(['node', '--version'], text=True).strip() != 'v24.5.0':
+              raise SystemExit('Original Node version differs.')
+          inputs = {}
+          for directory in ['Packages/HanlinPresentationSDK', 'Packages/HanlinPlatform', 'Packages/HanlinAgentSDK', 'Scripts/OpenUI']:
+              paths = subprocess.check_output(['git', 'ls-files', '-z', directory], text=True).split('\0')
+              for name in filter(None, paths):
+                  path = root / name
+                  if path.is_file():
+                      inputs[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+          (evidence / 'workflow-inputs.json').write_text(json.dumps({
+              'source': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+              'sdkCompositionSource': 'a81bbe07e8d3d2a161d15b136e99ead22552741d',
+              'run': os.environ['GITHUB_RUN_ID'],
+              'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'scope': 'Original SDK Foundation tests, generic iOS compilation, actual Swift authoring to original OpenUI runtime. No Main UI or release credit.',
+              'entrypoints': observed, 'inputs': inputs,
+          }, indent=2) + '\n')
+          PY
+
+      - name: Execute original Presentation SDK Foundation and iOS build script
+        id: presentation
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, time
+          evidence = pathlib.Path('build/presentation-sdk-evidence')
+          started = time.monotonic()
+          with (evidence / 'original-runner.log').open('w') as output:
+              result = subprocess.run(['bash', 'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh'],
+                  stdout=output, stderr=subprocess.STDOUT, check=False)
+          record = {'command': ['bash', 'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh'],
+              'seconds': time.monotonic() - started, 'exitCode': result.returncode}
+          status_path = evidence / 'process-status.json'
+          status = json.loads(status_path.read_text()) if status_path.is_file() else {}
+          fixture = pathlib.Path(os.environ['HANLIN_RICH_TEMPLATE_OUTPUT'])
+          fixture_record = {'exists': fixture.is_file()}
+          if fixture.is_file():
+              data = fixture.read_bytes()
+              fixture_record.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+          record.update(originalStatus=status, actualSwiftFixture=fixture_record)
+          (evidence / 'original-runner-performance.json').write_text(json.dumps(record, indent=2) + '\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('foundation_succeeded=' + str(status.get('foundation_test_exit') == 0 and fixture.is_file()).lower() + '\n')
+          print(json.dumps(record))
+          if result.returncode:
+              log = evidence / 'original-runner.log'
+              print('\n'.join(log.read_text(errors='replace').splitlines()[-160:]))
+          raise SystemExit(result.returncode)
+          PY
+
+      - name: Execute original rich document runtime tests with actual Swift output
+        if: ${{ always() && steps.presentation.outputs.foundation_succeeded == 'true' }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, time
+          root = pathlib.Path.cwd()
+          evidence = root / 'build/presentation-sdk-evidence'
+          fixture = pathlib.Path(os.environ['HANLIN_RICH_TEMPLATE_OUTPUT'])
+          if not fixture.is_file():
+              raise SystemExit('Actual original Swift fixture is mandatory.')
+          rows = []
+          commands = [
+              ('original-npm-ci', ['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund']),
+              ('original-rich-document-tests', ['node', '--test', 'rich-document.test.mjs']),
+          ]
+          for name, command in commands:
+              started = time.monotonic()
+              with (evidence / (name + '.log')).open('w') as output:
+                  result = subprocess.run(command, cwd=root / 'Scripts/OpenUI',
+                      stdout=output, stderr=subprocess.STDOUT, check=False)
+              rows.append({'name': name, 'command': command, 'seconds': time.monotonic() - started,
+                  'exitCode': result.returncode})
+              (evidence / 'original-rich-document-performance.json').write_text(json.dumps({
+                  'actualSwiftFixtureSHA256': hashlib.sha256(fixture.read_bytes()).hexdigest(),
+                  'commands': rows, 'previousPortableSuitesReexecuted': False,
+              }, indent=2) + '\n')
+              print(json.dumps(rows[-1]))
+              if result.returncode:
+                  print('\n'.join((evidence / (name + '.log')).read_text(errors='replace').splitlines()[-160:]))
+                  raise SystemExit(result.returncode)
+          PY
+
+      - name: Retain original logs, Swift output, resolution and build result
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: original-presentation-rich-document-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/presentation-sdk-evidence
+          if-no-files-found: error
+          retention-days: 14
