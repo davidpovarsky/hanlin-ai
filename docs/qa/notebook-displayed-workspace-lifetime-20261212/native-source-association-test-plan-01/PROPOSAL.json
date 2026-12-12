@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "reviewer": "/root/editor_ud_recovery",
+  "status": "SOURCE_ONLY_TEST_PROPOSAL_NO_TEST_WRITER_ASSIGNED",
+  "conclusion": "Seven meaningful native cases can use the existing real Workspace/window/binding fixture and original producer association API. No new host, mocked document identifiers, issued conversation IDs or authority permits are needed.",
+  "rootWorktree": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6",
+  "observedRootHEAD": "633892568fc763b20302f723afde5f0cb40650e1",
+  "producerAPIStatus": "Parent-designated final 6c493 API/readback must be authenticated before implementation. No test writer is assigned. The short revision was absent in this lane's existing Hanlin mirror; no replacement API or fresh fetch is claimed.",
+  "sourceSnapshot": [
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinNativeSource.swift",
+      "relativePath": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinNativeSource.swift",
+      "sha256": "68412dff14d90f4afff7d464bded4575e119a7e62e91faf892c4b73cbfd46cd6",
+      "bytes": 6504,
+      "recheckedSHA256": "68412dff14d90f4afff7d464bded4575e119a7e62e91faf892c4b73cbfd46cd6"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinConversationAssociation.swift",
+      "relativePath": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinConversationAssociation.swift",
+      "sha256": "4cabff8d409dfb28c015b47285db702b1c3f1bd4eb635c642e68315a865e5a87",
+      "bytes": 4701,
+      "recheckedSHA256": "4cabff8d409dfb28c015b47285db702b1c3f1bd4eb635c642e68315a865e5a87"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+      "relativePath": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+      "sha256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0",
+      "bytes": 33754,
+      "recheckedSHA256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+      "relativePath": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+      "sha256": "c5131722f986deca298ef8070f390fbf0ac1f6533ff8e52f96260a172dfdc810",
+      "bytes": 15610,
+      "recheckedSHA256": "c5131722f986deca298ef8070f390fbf0ac1f6533ff8e52f96260a172dfdc810"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift",
+      "relativePath": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift",
+      "sha256": "99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c",
+      "bytes": 6335,
+      "recheckedSHA256": "99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "relativePath": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "sha256": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95",
+      "bytes": 54053,
+      "recheckedSHA256": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookKit/Sources/NotebookKit/Files/FileOperations.swift",
+      "relativePath": "Packages/NotebookKit/Sources/NotebookKit/Files/FileOperations.swift",
+      "sha256": "08f70e2e9a6b3ca9fe5a23568ed2052cedf4ec7c7e93a3fcb4db2bc6e8c8a1de",
+      "bytes": 34764,
+      "recheckedSHA256": "08f70e2e9a6b3ca9fe5a23568ed2052cedf4ec7c7e93a3fcb4db2bc6e8c8a1de"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookKit/Tests/NotebookKitTests/FileAttributeTests.swift",
+      "relativePath": "Packages/NotebookKit/Tests/NotebookKitTests/FileAttributeTests.swift",
+      "sha256": "a9e222a0fedb26f7953820841fb1fd0330baf153b626c75db01893a86d2ce2df",
+      "bytes": 3627,
+      "recheckedSHA256": "a9e222a0fedb26f7953820841fb1fd0330baf153b626c75db01893a86d2ce2df"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookKit/Tests/NotebookKitTests/FileUndoTests.swift",
+      "relativePath": "Packages/NotebookKit/Tests/NotebookKitTests/FileUndoTests.swift",
+      "sha256": "b90b5f07e937f291b4a9dd3f1607b3b620b7e689cb260572bd6ee0b3f29a476f",
+      "bytes": 18124,
+      "recheckedSHA256": "b90b5f07e937f291b4a9dd3f1607b3b620b7e689cb260572bd6ee0b3f29a476f"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookKit/Tests/NotebookKitTests/NoteDocumentTests.swift",
+      "relativePath": "Packages/NotebookKit/Tests/NotebookKitTests/NoteDocumentTests.swift",
+      "sha256": "85b82a58634f74b093e8da6ec83cc498062546a9a21fae19e691de4745adc5f6",
+      "bytes": 50625,
+      "recheckedSHA256": "85b82a58634f74b093e8da6ec83cc498062546a9a21fae19e691de4745adc5f6"
+    }
+  ],
+  "fixtureReuse": {
+    "originalNativeSetup": "Existing displayed-lifetime fixture: sole registered HanlinApplicationContext and required real hostServices; actual foreground UIWindowScene/UIWindow; Workspace.open; original editor view and loaded NoteDocument; real captureNativeSelection. Reuse its original retirement/drain, close/allWritten and native-window cleanup.",
+    "originalScope": "NotebookHanlinSourceScope's execution validator is fileprivate. Receive it from the original RendererHost factory following actual capability/window mounting. Do not directly construct a fake scope or change its visibility for tests.",
+    "genuineConversationIDs": "The old fixture constructs ChatRecords(id: UUID()). Reuse native setup only. For the new cases, original Association.resolve/createConversation must issue every tested conversation ID and place source metadata in its original model row.",
+    "freshBinding": "After edits, save, rename or reopen, settle the actual original operation and recapture a new real binding/scope. The binding deliberately pins note/window, epoch, URL, selection, exact source/saved text and modification.",
+    "cleanup": "Retire/drain original renderer/lifetime/services, hide and release only owned windows, close original notes and await NoteDocument.allWritten, delete only producer-issued fixture rows and its own temporary files, restore prior key window. Preserve all 15 old test method bodies.",
+    "history": "Keep fixture-owned association bytes and original row/history snapshots in memory for exact comparison. No new mapping/history store, whole-store reset, foreign-row cleanup or exported user data."
+  },
+  "cases": [
+    {
+      "name": "testReopeningOriginalNoteReusesProducerConversation",
+      "operation": "Resolve the original note through a genuine source scope; retain its producer-issued ID and data/history. Close it, reopen the same physical file in a fresh real Workspace/window and resolve through a newly captured scope.",
+      "assertions": [
+        "New NoteDocument/binding object; same actual persistent native document and volume identity.",
+        "Same producer conversation ID and no extra row.",
+        "Original history and file bytes preserved."
+      ],
+      "limit": "This is same-Application-context note reopen, not a process-restart test."
+    },
+    {
+      "name": "testRenameAndOldPathReplacementDoNotTransferOriginalHistory",
+      "operation": "Resolve A; rename using await workspace.rename(A,to:...).value. Before renewing the moved original's association, create a different real file at old A and capture it in another real window. Then resolve moved B.",
+      "assertions": [
+        "Old-path replacement has distinct real native identity and is refused while the stored location remains A; original row/data/history unchanged.",
+        "Moved original B returns the original ID and CAS-renews location through its original bookmark/document identity.",
+        "After genuine B renewal, a new eligible A may receive a distinct producer-issued row, but never the original ID/history."
+      ],
+      "limit": "No permanent URL ban is claimed after valid renewal; that is not the current source policy."
+    },
+    {
+      "name": "testOriginalCoordinatedSavePreservesNativeAssociation",
+      "operation": "Use the actual binding.replaceSelection or original editor, call original NoteDocument.saveNow(), await document.saved() and real disk bytes, then capture a fresh binding/scope and resolve.",
+      "assertions": [
+        "Exactly requested bytes persist; old one-use binding refuses further writes.",
+        "Persistent document/volume identity and original conversation/history are retained.",
+        "If the existing FileAttributeTests xattr marker is used, its original preservation assertion remains."
+      ],
+      "limit": "This exercises unchanged coordinated save/FileOperations.replace. Success alone is not a claim that replaceItemAt specifically ran successfully; there is no branch hook."
+    },
+    {
+      "name": "testOriginalAtomicFallbackDoesNotRebindReplacementAtStoredPath",
+      "operation": "After association, close the note and await allWritten. Move the original fixture file to a retained sibling so stored path A is genuinely absent. Invoke unchanged FileOperations.replace(A,with:bytes), whose existing fileExists=false guard reaches its Data.write(.atomic) fallback. Open replacement A through a fresh real native binding.",
+      "assertions": [
+        "Exact replacement bytes and distinct real native identity.",
+        "Original stored-path association refuses reassignment; original ID/data/history unchanged.",
+        "Moved original remains recoverable under its real identity."
+      ],
+      "limit": "Guaranteed new-file/replacement fallback coverage; no fabricated claim of forcing the separate existing-file replaceItemAt-error branch or every filesystem's save semantics."
+    },
+    {
+      "name": "testDuplicateOriginalAssociationsRefuseWithoutChangingHistory",
+      "operation": "Resolve the first row naturally, then create a second row with the same opaque association using the producer createConversation API. Resolve the valid original source.",
+      "assertions": [
+        "ambiguousSourceAssociation is surfaced.",
+        "No third row, renewal, merge, reassignment or deletion.",
+        "Both original association arrays and histories remain unchanged before owned teardown."
+      ],
+      "limit": "Both conversation IDs must come from the original producer."
+    },
+    {
+      "name": "testCorruptOriginalAssociationFailsClosedAndPreservesRows",
+      "operation": "Use the producer's bounded opaque-association API for an owned row containing malformed source data; keep a valid live native source and resolve.",
+      "assertions": [
+        "Actual decode/association failure is surfaced.",
+        "No silent repair, new row, reassignment or history deletion.",
+        "The corrupt bytes and fixture-owned histories remain exact until explicit teardown."
+      ],
+      "limit": "Exact producer error enum/signature remains pending final API readback."
+    },
+    {
+      "name": "testStaleBookmarkRenewalCASPreservesNewerOriginalAssociation",
+      "operation": "Retain stored A bytes; rename original to B and obtain a pending renewal via NativeSource.match on a fresh real binding. Rename to C and let actual Association.resolve commit C. Submit held B through original replaceConversationSourceAssociation(expected:A).",
+      "assertions": [
+        "Original producer rejects stale expected bytes.",
+        "C association bytes, original conversation ID and history stay exact, with no new row.",
+        "A current C resolution still selects the same original conversation."
+      ],
+      "limit": "Actual stale commit boundary, not an invented asynchronous race in the synchronous MainActor resolve body."
+    }
+  ],
+  "currentSourceNote": "Association4cab, read after original d051 changed during review, now repeats real file matching after uniqueness scan and after the producer operation. Issued row/association is preserved if terminal identity validation fails. The case plan remains source-only.",
+  "proposedNewTestFile": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeSourceAssociationTests.swift",
+  "requirements": {
+    "testsWritten": false,
+    "productionChangesProposed": false,
+    "originalMethodsChanged": false,
+    "host": "Genuine existing full Application native host, same registered AI_Hanlin context/module and configured hostServices. Old Session15/Workspace14 package hosts do not provide that contract.",
+    "unavailableNativeIdentity": "Fail honestly if persistent documentIdentifier/volume/real scene is unavailable. Do not manufacture IDs or mask with a skip.",
+    "nextInput": "Final producer API publication/readback and root delegation of a narrow test file. No Mac/build/test admission follows from this proposal."
+  },
+  "actions": {
+    "GCPSourceReads": true,
+    "sourceOrTestEdits": 0,
+    "testInvocations": 0,
+    "MacOperations": 0,
+    "MacAllocation": 0,
+    "newRunner": false
+  },
+  "createdUTC": "2026-12-12T07:23:13.255329+00:00"
+}
