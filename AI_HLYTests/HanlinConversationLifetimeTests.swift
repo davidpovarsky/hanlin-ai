@@ -449,8 +449,7 @@ struct HanlinConversationTerminalSnapshotTests {
             let state = try f.state()
             state.set(.string("queued"), for: "field")
             f.presentation.retireSnapshotCallbacks()
-            f.authority.invalidate()
-            try await f.admit() // The existing queued item keeps its OLD original permit.
+            try await f.admit() // Original per-conversation replacement leaves the queued writer on its OLD permit.
             for _ in 0..<2 {
                 do {
                     try await f.presentation.drainSnapshotWrites()
@@ -492,14 +491,13 @@ struct HanlinConversationTerminalSnapshotTests {
             let state = try f.state()
             state.set(.string("old queued"), for: "field")
             let originalJoin = f.presentation.captureSnapshotWritesForDrain()
-            f.authority.invalidate()
+            try await f.admit() // The original per-conversation binding replaces the queued permit.
             do {
                 try await originalJoin()
                 Issue.record("A captured old writer reported a successful revoked write")
             } catch { #expect(error as? HanlinHostError == .staleContext) }
             #expect(!f.presentation.hasPendingSnapshotWrites)
 
-            try await f.admit()
             state.set(.string("new admitted"), for: "field")
             // The original global first failure remains sticky by design.
             try? await f.presentation.drainSnapshotWrites()
@@ -520,13 +518,12 @@ struct HanlinConversationTerminalSnapshotTests {
             let oldState = try f.state()
             oldState.set(.string("revoked original"), for: "field")
             let oldJoin = f.presentation.captureSnapshotWritesForDrain(for: f.message, conversation: f.record)
-            f.authority.invalidate()
+            try await f.admit() // The original per-conversation binding replaces the queued permit.
             do {
                 try await oldJoin()
                 Issue.record("The captured original writer ignored its revoked permit")
             } catch { #expect(error as? HanlinHostError == .staleContext) }
 
-            try await f.admit()
             let successor = ChatMessages(role: "assistant", text: "Successor answer", record: f.record)
             f.context.insert(successor)
             f.record.messages = [f.message, successor]

@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_CORRECTION_TESTS_NOT_RUN",
+  "atUTC": "2026-12-12T04:00:54.332354+00:00",
+  "base": "19cda64d0af61271c1feea76de2bcfae132edbd1",
+  "reviewerFinding": "The original legacy authority invalidate() is permanent; three successor tests incorrectly expected readmission on the same permanently revoked authority.",
+  "correction": "Use only the existing original admitLegacyWrite per-conversation Binding replacement boundary before awaiting the old queued writer. Keep the same authority/store/context, every assertion, the old queued permit, and the permanent-invalid-only negative case.",
+  "changedTestMethods": [
+    "replacedAuthorityCannotBeRefreshedByTerminalSnapshotRetirement",
+    "capturedSnapshotJoinRetainsTheOriginalFailureAfterAValidSuccessor",
+    "exactMessageSnapshotJoinDoesNotAdoptAPredecessorsStickyFailure"
+  ],
+  "methodCount": 14,
+  "assertionsChanged": false,
+  "productionChanged": false,
+  "nativeTestsRun": 0,
+  "oldTestSHA256": "5dbf06bbd079943bf36754b63caea5ca164bf93a03aa146888681b861c809c6e",
+  "newTestSHA256": "7d1efe1b6395203a9dc413cd229319a325feff68cfffdb3dbee44ea400224d31",
+  "originalAuthoritySourceSHA256Prefix": "758a6eb7",
+  "originalLegacyCutoverSourceSHA256Prefix": "0a56fc7f"
+}
