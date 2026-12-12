@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR_NATIVE_PENDING",
+  "reviewer": "editor_ud_recovery",
+  "scope": "Read-only complete original B550-to9ab preparation-source comparison; no product, fixture semantics or native acceptance inferred.",
+  "candidatePath": "Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/prepare.py",
+  "diffSHA256": "6c94332a479e690cfb9800b1be1a2e0ac0282ce79a85f8046dd5e5685fd6a7b2",
+  "authorChecksSHA256": "8f5962aa32aa6e51730d32383203f882cf1d2f8dba568fc118086e7192573729",
+  "atUTC": "2026-12-12T05:43:36.040805+00:00",
+  "baselineCommit": "921dac6edadd26913cb4118e255c68b7b6ef007a",
+  "baselineSHA256": "b550c202b662b07a572c38a1b5fe286f23d6b2f830f3baff139f9ee02ba0c66e",
+  "baselineBytes": 19392,
+  "candidateSource": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+  "candidateSHA256": "ab9bb4286e182bd58d3462f4d9b8163a637d3e77fd71530a9234c2324413d794",
+  "candidateBytes": 19591,
+  "headOldRecipeSHA256": "3ad9684ece436d6f2fac99b2310cc271cb6e322f2d7a29049c8a20da95c33ccf",
+  "headOldRecipeBytes": 11031,
+  "completeInverseByteExact": true,
+  "unchangedTopLevelDefinitions": [
+    "identifier",
+    "digest",
+    "git",
+    "selected_profile"
+  ],
+  "changedDefinitionOnly": "generate; selectedSource constant also updated",
+  "originalAssertionsByteASTIdentical": true,
+  "assertionCount": 39,
+  "numericLiteralCount": 19,
+  "numericLiteralsIdentical": true,
+  "sixCurrentExpectedSourceHashes": [
+    {
+      "path": "Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
+      "sha256": "5e927de5426a858fc6faebed0556a4b8ede949ef3eb689b1f6d7f6173bf1a20e",
+      "bytes": 276,
+      "matchesSelectedExpected": true,
+      "historicalHashUnchanged": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sha256": "c6a745f159813b877fb6ffabc8f9e67818baf12f18d463f0f4d7797c5423f3b4",
+      "bytes": 64151,
+      "matchesSelectedExpected": true,
+      "historicalHashUnchanged": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "sha256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b",
+      "bytes": 11451,
+      "matchesSelectedExpected": true,
+      "historicalHashUnchanged": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "sha256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88",
+      "bytes": 12172,
+      "matchesSelectedExpected": true,
+      "historicalHashUnchanged": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift",
+      "sha256": "2e1872d07b08ca00101fb623d3bec769213ab4df62abc3770617ba63aeaa7287",
+      "bytes": 12010,
+      "matchesSelectedExpected": true,
+      "historicalHashUnchanged": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "sha256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7",
+      "bytes": 26547,
+      "matchesSelectedExpected": true,
+      "historicalHashUnchanged": true
+    }
+  ],
+  "protectedSourceIdentity": [
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+      "sameAsOriginal921": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/extract_target.py",
+      "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+      "sameAsOriginal921": true
+    },
+    {
+      "path": "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/project.pbxproj",
+      "sha256": "9443466ee77dac5545cc112957379ccd1ccc116673571eeac4d767e29b2773a4",
+      "sameAsOriginal921": true
+    },
+    {
+      "path": "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/xcshareddata/xcschemes/ComposerNativeHost.xcscheme",
+      "sha256": "5c834a5ae4e67261dbe71a9a1afc7fc4328555e6296a1df31d8ac1784de91a97",
+      "sameAsOriginal921": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "sha256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c",
+      "sameAsOriginal921": true
+    }
+  ],
+  "packageManifestDeltasSinceB318": [],
+  "direct9abParent": "68fdb80c889aca7bdb85dd74dfea6f49b9a27f1a",
+  "noGenerationTestsImportsOrMacActions": true,
+  "findings": [],
+  "reviewedBehavior": [
+    "Selected source is exact9ab; expected OpenUILocalPreview fixture is exactc6; five other source inputs remain historical and current-exact.",
+    "Contribution labels preserve originalb318 native-image change and identify separate68f bundled-media policy plus9ab public accessibility fixture.",
+    "Existing selected_profile still requires installed schema1 receipt and lock at exact selected revision, original repository, ten ordered products, fifteen unique original target owners, no binary/filesystem/managed native substitution, exact8e7 manifest/927 graph, all input hashes and clean selected original source paths.",
+    "Original graph source helpers, host PBX and scheme remain byte-identical to921dac6.",
+    "Selected mode still requires all three SDK-root/lock/output arguments and a fresh output distinct from historical HERE; no historical fixture overwrite.",
+    "Original host target loading/dependency, TEST_HOST/BUNDLE_LOADER, Automatic simulator signing, original LLDB debugger/launcher, exact27.0/Swift6/testability and original selected test files/counts remain unchanged."
+  ],
+  "limits": [
+    "Original783e installation against actual9ab and its exact lock/receipt must exist before selected_profile may pass; oldb318 installation cannot be relabeled.",
+    "Generation, actual generated graph, resolution, BFT signatures/resources and all36methods/59invocations remain original execution gates.",
+    "The c6 fixture is matched to its already reviewed source identity; this review does not rerun or substitute its earlier semantic review or native tests.",
+    "No imports or execution of prepare.py, no generation, tests, Mac actions, source edits, SDK installation, resolver or build."
+  ]
+}
