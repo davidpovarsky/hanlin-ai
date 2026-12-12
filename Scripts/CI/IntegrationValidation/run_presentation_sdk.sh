@@ -143,65 +143,8 @@ try:
     if package_names!=["HanlinPresentationSDK"]:
         raise RuntimeError("Original package-name declaration differs")
     selected_scheme=package_names[0]+"-Package"
-    scheme_argv=["xcodebuild","-list","-json",
-        "-clonedSourcePackagesDirPath",str(scratch/"NativeSourcePackages"),
-        "-packageCachePath",str(scratch/"NativePackageCache"),
-        "-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates",
-        "-skipPackagePluginValidation","-skipMacroValidation"]
-    scheme_proof=None
-    try:
-        # Prior original cold BFT took 378.531s; the first 120s listing timed out.
-        # This 600s cold-observation allowance is prospective, not a measured upper bound.
-        listed,scheme_proof=execution.captured(scheme_argv,timeout_seconds=600)
-    except BaseException as error:
-        # Preserve the one original captured frame; do not create a replacement
-        # process owner or infer closure when construction/cancellation failed.
-        trace=error.__traceback__
-        while trace is not None:
-            if trace.tb_frame.f_code is execution.captured.__code__:
-                candidate=trace.tb_frame.f_locals.get("record")
-                if isinstance(candidate,dict):scheme_proof=candidate
-            trace=trace.tb_next
-        (evidence/"native-scheme-list.failure.json").write_text(json.dumps({
-            "error":repr(error),"actualOriginalCaptureRecovered":scheme_proof is not None,
-            "buildInvoked":False},indent=2,sort_keys=True)+"\n")
-        raise
-    finally:
-        if scheme_proof is not None:
-            (evidence/"native-scheme-list.process.json").write_text(
-                json.dumps(scheme_proof,indent=2,sort_keys=True)+"\n")
-    (evidence/"native-scheme-list.stdout.json").write_text(listed.stdout)
-    (evidence/"native-scheme-list.stderr.txt").write_text(listed.stderr)
-    scheme_return=listed.returncode
-    if len(listed.stdout.encode())>1048576 or len(listed.stderr.encode())>1048576:
-        raise RuntimeError("Original scheme-list output exceeds the finite metadata bound")
-    run_app.require_closed_native_process(scheme_proof,successful=True)
-    if listed.returncode!=0:
-        raise RuntimeError("Original bounded Xcode scheme listing failed")
-    catalog=json.loads(listed.stdout)
-    if not isinstance(catalog,dict):
-        raise RuntimeError("Actual Xcode scheme listing must be a dictionary")
-    containers=[(key,catalog[key]) for key in ("workspace","project") if key in catalog]
-    if len(containers)!=1 or not isinstance(containers[0][1],dict):
-        raise RuntimeError("Exactly one actual Xcode package container is required")
-    kind,container=containers[0]
-    schemes=container.get("schemes")
-    if container.get("name")!=package_names[0] or not isinstance(schemes,list) or not all(isinstance(x,str) for x in schemes):
-        raise RuntimeError("Actual original package scheme-list schema differs")
-    def ref(path):
-        with path.open("rb") as stream:digest=hashlib.file_digest(stream,"sha256").hexdigest()
-        return {"path":str(path),"sha256":digest,"bytes":path.stat().st_size}
-    selected=schemes.count(selected_scheme)==1
-    (evidence/"native-scheme-selection.json").write_text(json.dumps({
-        "status":"ACTUAL_PACKAGE_SCHEME_OBSERVED" if selected else "REQUIRED_PACKAGE_SCHEME_NOT_OBSERVED",
-        "packageName":package_names[0],"scheme":selected_scheme,"schemeObserved":selected,
-        "containerKind":kind,"observedSchemes":schemes,"packageManifest":ref(manifest),
-        "listing":ref(evidence/"native-scheme-list.stdout.json"),
-        "stderr":ref(evidence/"native-scheme-list.stderr.txt"),
-        "process":ref(evidence/"native-scheme-list.process.json"),
-        "preBuildObservationOnly":True,"nativeTestsExecuted":False},indent=2,sort_keys=True)+"\n")
-    if not selected:
-        raise RuntimeError("The manifest-derived package scheme is absent; no BFT was started")
+    # This manifest-derived package scheme is prospective at build entry.
+    # Genuine BFT must complete naturally before the original warmed listing proves it.
     argv=["xcodebuild","build-for-testing","-scheme",selected_scheme,
         "-destination","generic/platform=iOS Simulator",
         "-derivedDataPath",str(scratch/"IOSNativeDerivedData"),
@@ -224,8 +167,8 @@ finally:
         "status":"ACTUAL_ORIGINAL_BFT_PROCESS_RESOURCE_OBSERVATION",
         "controllerPID":os.getpid(),"buildReturnCode":result,
         "originalBFTInvoked":build_invoked,"schemeListReturnCode":scheme_return,
-        "observationIncludesOriginalSchemeListing":True,
-        "originalSchemeListCaptureDeadlineSeconds":600,
+        "observationIncludesOriginalSchemeListing":False,
+        "originalSchemeListCaptureDeadlineSeconds":120,
         "elapsedSeconds":time.monotonic()-started,"originalCaptureDeadlineSeconds":1800,
         "xcodeBuildJobs":1,"resourceUnits":"Darwin getrusage ru_maxrss bytes",
         "self":{"maxRSSBytes":own.ru_maxrss,"userCPUSeconds":own.ru_utime,"systemCPUSeconds":own.ru_stime},
@@ -324,11 +267,112 @@ proof={
 PY
     native_resolution_status=$?
   fi
+  native_scheme_status=null
+  if [[ "$native_status" == 0 && "$native_resolution_status" == 0 ]]; then
+    python3 - "$root" "$package" "$scratch" "$evidence" <<'PY'
+from pathlib import Path
+import hashlib,json,os,re,signal,sys
+root,package,scratch,evidence=map(Path,sys.argv[1:5])
+sys.path.insert(0,str(root/"Scripts/CI/SimulatorAcceptance"))
+import execution,run_app
+# This is the unchanged original 120s utility, after genuine original BFT and
+# actual locked-resolution validation have warmed this same package graph.
+def cancelled(number,_frame):
+    raise KeyboardInterrupt("Original post-build scheme listing cancelled: "+str(number))
+previous={number:signal.signal(number,cancelled) for number in (signal.SIGINT,signal.SIGTERM)}
+try:
+    os.chdir(package)
+    manifest=package/"Package.swift"
+    package_names=re.findall(r'let\s+package\s*=\s*Package\s*\(\s*name:\s*"([^"]+)"',manifest.read_text())
+    if package_names!=["HanlinPresentationSDK"]:
+        raise RuntimeError("Original package-name declaration differs")
+    selected_scheme=package_names[0]+"-Package"
+    build_process_path=evidence/"native-build.log.process.json"
+    build_process=json.loads(build_process_path.read_text())
+    run_app.require_closed_native_process(build_process,successful=True)
+    build_argv=build_process["argv"]
+    if (build_process["deadline_seconds"]!=1800 or build_argv[:2]!=["xcodebuild","build-for-testing"]
+            or build_argv.count("-scheme")!=1 or build_argv[build_argv.index("-scheme")+1]!=selected_scheme
+            or build_argv.count("-clonedSourcePackagesDirPath")!=1
+            or build_argv[build_argv.index("-clonedSourcePackagesDirPath")+1]!=str(scratch/"NativeSourcePackages")
+            or build_argv.count("-packageCachePath")!=1
+            or build_argv[build_argv.index("-packageCachePath")+1]!=str(scratch/"NativePackageCache")):
+        raise RuntimeError("The actual original BFT must have warmed this exact package graph")
+    scheme_argv=["xcodebuild","-list","-json",
+        "-clonedSourcePackagesDirPath",str(scratch/"NativeSourcePackages"),
+        "-packageCachePath",str(scratch/"NativePackageCache"),
+        "-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates",
+        "-skipPackagePluginValidation","-skipMacroValidation"]
+    scheme_proof=None
+    try:
+        listed,scheme_proof=execution.captured(scheme_argv,timeout_seconds=120)
+    except BaseException as error:
+        # Preserve the one original captured frame; do not create a replacement
+        # process owner or infer closure when construction/cancellation failed.
+        trace=error.__traceback__
+        while trace is not None:
+            if trace.tb_frame.f_code is execution.captured.__code__:
+                candidate=trace.tb_frame.f_locals.get("record")
+                if isinstance(candidate,dict):scheme_proof=candidate
+            trace=trace.tb_next
+        (evidence/"native-scheme-list.failure.json").write_text(json.dumps({
+            "error":repr(error),"actualOriginalCaptureRecovered":scheme_proof is not None,
+            "buildInvoked":True},indent=2,sort_keys=True)+"\n")
+        raise
+    finally:
+        if scheme_proof is not None:
+            (evidence/"native-scheme-list.process.json").write_text(
+                json.dumps(scheme_proof,indent=2,sort_keys=True)+"\n")
+    (evidence/"native-scheme-list.stdout.json").write_text(listed.stdout)
+    (evidence/"native-scheme-list.stderr.txt").write_text(listed.stderr)
+    scheme_return=listed.returncode
+    if len(listed.stdout.encode())>1048576 or len(listed.stderr.encode())>1048576:
+        raise RuntimeError("Original scheme-list output exceeds the finite metadata bound")
+    run_app.require_closed_native_process(scheme_proof,successful=True)
+    if listed.returncode!=0:
+        raise RuntimeError("Original bounded Xcode scheme listing failed")
+    catalog=json.loads(listed.stdout)
+    if not isinstance(catalog,dict):
+        raise RuntimeError("Actual Xcode scheme listing must be a dictionary")
+    containers=[(key,catalog[key]) for key in ("workspace","project") if key in catalog]
+    if len(containers)!=1 or not isinstance(containers[0][1],dict):
+        raise RuntimeError("Exactly one actual Xcode package container is required")
+    kind,container=containers[0]
+    schemes=container.get("schemes")
+    if container.get("name")!=package_names[0] or not isinstance(schemes,list) or not all(isinstance(x,str) for x in schemes):
+        raise RuntimeError("Actual original package scheme-list schema differs")
+    def ref(path):
+        with path.open("rb") as stream:digest=hashlib.file_digest(stream,"sha256").hexdigest()
+        return {"path":str(path),"sha256":digest,"bytes":path.stat().st_size}
+    selected=schemes.count(selected_scheme)==1
+    (evidence/"native-scheme-selection.json").write_text(json.dumps({
+        "status":"ACTUAL_PACKAGE_SCHEME_OBSERVED" if selected else "REQUIRED_PACKAGE_SCHEME_NOT_OBSERVED",
+        "packageName":package_names[0],"scheme":selected_scheme,"schemeObserved":selected,
+        "containerKind":kind,"observedSchemes":schemes,"packageManifest":ref(manifest),
+        "listing":ref(evidence/"native-scheme-list.stdout.json"),
+        "stderr":ref(evidence/"native-scheme-list.stderr.txt"),
+        "process":ref(evidence/"native-scheme-list.process.json"),
+        "preBuildObservationOnly":False,"postBuildObservationOnly":True,
+        "priorGenuineBFTProcess":ref(build_process_path),
+        "priorResolvedPins":ref(evidence/"native-resolution-proof.json"),
+        "packageGraphWarmedByOriginalBFT":True,"nativeTestsExecuted":False},indent=2,sort_keys=True)+"\n")
+    if not selected:
+        raise RuntimeError("The manifest-derived package scheme was not observed after BFT; no native product is eligible")
+finally:
+    for number,handler in previous.items():
+        signal.signal(number,handler)
+PY
+    native_scheme_status=$?
+  fi
   set -e
-  printf '{"phase":"package-native-build","native_build_exit":%s,"native_resolution_exit":%s,"foundation_tests_executed":false,"generic_build_executed":false,"simulator_created":false,"native_tests_executed":false}\n' "$native_status" "$native_resolution_status" > "$evidence/process-status.json"
+  printf '{"phase":"package-native-build","native_build_exit":%s,"native_resolution_exit":%s,"native_scheme_list_exit":%s,"foundation_tests_executed":false,"generic_build_executed":false,"simulator_created":false,"native_tests_executed":false}\n' "$native_status" "$native_resolution_status" "$native_scheme_status" > "$evidence/process-status.json"
   cat "$evidence/process-status.json"
   if [[ "$native_status" != 0 ]]; then tail -120 "$evidence/native-build.log"; exit "$native_status"; fi
   if [[ "$native_resolution_status" != 0 ]]; then tail -120 "$evidence/native-resolution-validation.log"; exit "$native_resolution_status"; fi
+  if [[ "$native_scheme_status" != 0 ]]; then
+    if [[ -f "$evidence/native-scheme-list.stderr.txt" ]]; then tail -120 "$evidence/native-scheme-list.stderr.txt"; fi
+    exit "$native_scheme_status"
+  fi
   exit 0
 fi
 

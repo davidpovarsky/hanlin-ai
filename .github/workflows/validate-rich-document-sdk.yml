@@ -54,7 +54,7 @@ jobs:
           evidence = root / 'build/presentation-sdk-evidence'
           evidence.mkdir(parents=True, exist_ok=True)
           pinned = {
-              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '7f274596548e57cf9a56c04c919204d9501cee87574107f5550593cedf2354f8',
+              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '23f433d613e473e31b8c9a80ea13b9ee143b3a8d182066a74ea252754226837e',
               'Scripts/CI/select_stable_xcode.py': 'cd75030ec922df607480cc3490e41b2630df683adf4032cff2e93046a97e5258',
               'Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HanlinRichDocumentTests.swift': '9721c1383a7811c152e67038cd944a52b1b1ac05e99d769abb2d6e8e270c3cf1',
               'Scripts/OpenUI/rich-document.test.mjs': '1133428e993d9214ee30079ed394f4201d8b67de7f866302e496b192a44a694d',
@@ -165,7 +165,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 5
+          fetch-depth: 6
           persist-credentials: false
 
       - name: Authenticate original package-native source, lock and actual runner resources
@@ -190,20 +190,21 @@ jobs:
                and os.environ.get("GITHUB_REF")=="refs/heads/qualification/hanlin-original-media-native-20261212-f0c3921f",
                "This optional job belongs only to the reviewed isolated qualification branch")
           source=git("rev-parse","HEAD")
-          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="d46320c816684a488af3c2cce17964e6dbeb19d8"
-               and git("rev-parse","HEAD^^")=="e7da8707f39d252c7912f087cba93c6c65a2da96"
-               and git("rev-parse","HEAD^^^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
-               and git("rev-parse","HEAD^^^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
-               "Actual listing-budget correction, all retained failed parents and original SDK base differ")
+          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="af228e9744c195ff9f6178d63494396c84ef97d8"
+               and git("rev-parse","HEAD^^")=="d46320c816684a488af3c2cce17964e6dbeb19d8"
+               and git("rev-parse","HEAD^^^")=="e7da8707f39d252c7912f087cba93c6c65a2da96"
+               and git("rev-parse","HEAD^^^^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
+               and git("rev-parse","HEAD^^^^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
+               "Actual original-phase ordering, all retained failed parents and original SDK base differ")
           expected_changes=[".github/workflows/validate-rich-document-sdk.yml","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
           changed=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^","HEAD"],text=True,timeout=20).split("\0")))
           expected_original_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift","Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
-          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^^^","HEAD"],text=True,timeout=20).split("\0")))
+          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^^^^","HEAD"],text=True,timeout=20).split("\0")))
           need(changed==expected_changes and original_changes==expected_original_changes
                and not git("status","--porcelain","--untracked-files=no"),
                "Only the reviewed optional entry/scheme correction may differ from the failed parent")
           pins={
-              "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "7f274596548e57cf9a56c04c919204d9501cee87574107f5550593cedf2354f8",
+              "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "23f433d613e473e31b8c9a80ea13b9ee143b3a8d182066a74ea252754226837e",
               "Scripts/CI/SimulatorAcceptance/execution.py": "ad83da07639d77cf67f1669d43a05fa6f38c86ce04093481d1b42b415d551bdf",
               "Scripts/CI/SimulatorAcceptance/run_app.py": "0fcdb7b819de67ecc21305bd9a74765e346881ec370e7b8f8ca4a015e86acb66",
               "Scripts/CI/SimulatorAcceptance/gate.py": "e26c78c8def3fc27ccf256e8e3f8413649391c89677c3f8703804293f313ae7c",
@@ -265,7 +266,7 @@ jobs:
                "The bounded original attempt requires a standard hosted 7GiB ARM64 VM at normal memory pressure")
           record={"status":"SOURCE_AUTHENTICATED_DIRECT_ORIGINAL_XCODE27_BUILD_JOB",
               "sourceSHA":source,"treeSHA":git("rev-parse","HEAD^{tree}"),
-              "parentSHA":"d46320c816684a488af3c2cce17964e6dbeb19d8",
+              "parentSHA":"af228e9744c195ff9f6178d63494396c84ef97d8",
               "originalSDKBaseSHA":"d048acdf816adc716eae1604cd382518b80c5f81",
               "changedPaths":changed,"originalBaseChangedPaths":original_changes,
               "retainedPriorSchemeListTimeout":{"run":48978751550,"job":150646254349,
@@ -274,11 +275,16 @@ jobs:
                   "processSHA256":"588e5b7d176c90037ada5f60e91eb51d6e76d95baea564ac5d71c5c451ebb4a5",
                   "deadlineSeconds":120,"timedOut":True,"originalBFTInvoked":False,
                   "nativeAcceptance":"NOT_RUN"},
-              "schemeObservationBudget":{"deadlineSeconds":600,"prospectiveAllowance":True,
-                  "observedUpperBound":False,"priorColdBFTSeconds":378.531190542,
-                  "priorColdBFTProcessSHA256":"b0fac381e31f3915d645595d3f0f4af89997cd73a74fb3b94778e1d16815cde8",
-                  "reason":"A 120s cold scheme listing timed out; retain finite cold graph observation allowance without inferring its unlogged internal phase",
-                  "BFTDeadlineSecondsUnchanged":1800,"combinedSubprocessDeadlinesSeconds":2400},
+              "retainedPriorUnsupportedListingDeadline":{"run":48979951641,"job":150650228874,
+                  "artifact":16618808247,"artifactBytes":22187623,
+                  "artifactSHA256":"22f99e786e56e877f36b0102ead8c611883ff1b0259185635a3fa845e9a95fd6",
+                  "failure":"Original captured API rejected600s before any scheme process",
+                  "schemeProcessStarted":False,"BFTInvoked":False,"nativeAcceptance":"NOT_RUN"},
+              "originalPhaseOrder":{"phases":["genuine-original-BFT","actual-locked-resolution-validation","original-warmed-scheme-list"],
+                  "prospectiveBuildScheme":"HanlinPresentationSDK-Package","schemeObservedBeforeBuild":False,
+                  "BFTDeadlineSeconds":1800,"postBuildListingDeadlineSeconds":120,
+                  "combinedSubprocessDeadlinesSeconds":1920,
+                  "originalExecutionModuleUnchanged":True,"actualSchemeAndTestDescriptorRequiredForEligibility":True},
               "retainedPriorEmptyTestDescriptor":{"run":48975810734,"job":150636881268,
                   "artifact":16618070637,"artifactSHA256":"8e4fe7d5062054e5a6224acfdf5178653497d938693aab496b074f214e3a1863",
                   "rawDescriptorSHA256":"9a41b8c8c442d3fbc2e58001a66a9cc12ea653bcbd589b3c66d07957d25d6ffc",
@@ -470,36 +476,19 @@ jobs:
                           raw_descriptors.append(row)
                       write_artifact(evidence/"RAW-DESCRIPTORS.json",raw_descriptors)
               record["rawDescriptors"]=raw_descriptors
-              need(result.returncode==0,"Original optional package BFT or actual resolution validation failed")
-              need(status=={"phase":"package-native-build","native_build_exit":0,"native_resolution_exit":0,
+              phase_status=dict(status)
+              scheme_exit=phase_status.pop("native_scheme_list_exit",None)
+              need(phase_status=={"phase":"package-native-build","native_build_exit":0,"native_resolution_exit":0,
                    "foundation_tests_executed":False,"generic_build_executed":False,
-                   "simulator_created":False,"native_tests_executed":False},
-                   "Only the original package-build optional phase may execute")
+                   "simulator_created":False,"native_tests_executed":False}
+                   and type(scheme_exit) is int,
+                   "Retaining Products requires genuine successful original BFT and locked-resolution validation")
               process=json.loads(process_path.read_text())
               app.require_closed_native_process(process,successful=True)
-              selection_path=evidence/"native-scheme-selection.json"
-              selection=json.loads(selection_path.read_text())
-              list_process_path=evidence/"native-scheme-list.process.json"
-              list_process=json.loads(list_process_path.read_text())
-              app.require_closed_native_process(list_process,successful=True)
-              need(selection["status"]=="ACTUAL_PACKAGE_SCHEME_OBSERVED"
-                   and selection["packageName"]=="HanlinPresentationSDK"
-                   and selection["scheme"]=="HanlinPresentationSDK-Package"
-                   and selection["schemeObserved"] is True
-                   and selection["process"]==reference(list_process_path)
-                   and selection["listing"]==reference(evidence/"native-scheme-list.stdout.json")
-                   and selection["stderr"]==reference(evidence/"native-scheme-list.stderr.txt")
-                   and selection["packageManifest"]==reference(package/"Package.swift")
-                   and selection["packageManifest"]["sha256"]=="0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
-                   and list_process["deadline_seconds"]==600
-                   and list_process["argv"][:3]==["xcodebuild","-list","-json"],
-                   "Actual bounded original package-scheme observation differs")
-              record["originalSchemeListGroupsClosed"]=True
-              record["actualNativeSchemeObservation"]=reference(selection_path)
               need(process["deadline_seconds"]==1800
                    and process["argv"][:2]==["xcodebuild","build-for-testing"]
                    and process["argv"].count("-scheme")==1
-                   and process["argv"][process["argv"].index("-scheme")+1]==selection["scheme"]
+                   and process["argv"][process["argv"].index("-scheme")+1]=="HanlinPresentationSDK-Package"
                    and process["argv"].count("-jobs")==1
                    and process["argv"][process["argv"].index("-jobs")+1]=="1"
                    and [arg for arg in process["argv"] if arg.startswith("-only-testing:")]==["-only-testing:"+s for s in selectors]
@@ -532,6 +521,39 @@ jobs:
                    and resolution["rootLockSHA256"]=="322ad4c7429c7e285b08562380f538408f1c0d302b91e0711652e105f7c8b455"
                    and resolution["remotePinCount"]==20 and resolution["resolverUpdatesAllowed"] is False,
                    "Actual Xcode twenty-pin dependency proof is mandatory")
+              scheme_verified=False
+              try:
+                  need(result.returncode==0 and scheme_exit==0,
+                       "Original post-build scheme observation did not complete successfully")
+                  selection_path=evidence/"native-scheme-selection.json"
+                  selection=json.loads(selection_path.read_text())
+                  list_process_path=evidence/"native-scheme-list.process.json"
+                  list_process=json.loads(list_process_path.read_text())
+                  app.require_closed_native_process(list_process,successful=True)
+                  need(selection["status"]=="ACTUAL_PACKAGE_SCHEME_OBSERVED"
+                       and selection["packageName"]=="HanlinPresentationSDK"
+                       and selection["scheme"]=="HanlinPresentationSDK-Package"
+                       and selection["schemeObserved"] is True
+                       and selection["preBuildObservationOnly"] is False
+                       and selection["postBuildObservationOnly"] is True
+                       and selection["packageGraphWarmedByOriginalBFT"] is True
+                       and selection["priorGenuineBFTProcess"]==reference(process_path)
+                       and selection["priorResolvedPins"]==reference(resolution_path)
+                       and selection["process"]==reference(list_process_path)
+                       and selection["listing"]==reference(evidence/"native-scheme-list.stdout.json")
+                       and selection["stderr"]==reference(evidence/"native-scheme-list.stderr.txt")
+                       and selection["packageManifest"]==reference(package/"Package.swift")
+                       and selection["packageManifest"]["sha256"]=="0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
+                       and list_process["deadline_seconds"]==120
+                       and list_process["argv"][:3]==["xcodebuild","-list","-json"],
+                       "Actual bounded original package-scheme observation differs")
+                  record["originalSchemeListGroupsClosed"]=True
+                  record["actualNativeSchemeObservation"]=reference(selection_path)
+                  scheme_verified=True
+              except Exception as error:
+                  record["originalSchemeListGroupsClosed"]=False
+                  record["schemeObservationError"]=repr(error)
+                  record["schemeObservationEligibility"]="UNPROVED"
               # Retain genuine successful Products even if the actual generated target
               # shape needs review. An ephemeral CI runner must not discard that build.
               manifest=app.file_manifest(products)
@@ -540,7 +562,9 @@ jobs:
                   "rawCandidates":raw_descriptors,"sourceSHA":source,"fixtureSHA256":fixture_sha,
                   "selectors":selectors,"expectedInvocationCount":24,"originalPositiveInvocationCount":14,
                   "focusedPolicyInvocationCount":10,"nativeExecuted":False,"usableTarget":False,
-                  "rootReviewRequiredBeforeTest":True,"crossHostDescriptorPortability":"REQUIRES_ACTUAL_REVIEW"}
+                  "rootReviewRequiredBeforeTest":True,"crossHostDescriptorPortability":"REQUIRES_ACTUAL_REVIEW",
+                  "postBuildSchemeObservationVerified":scheme_verified,
+                  "schemeObservationError":record.get("schemeObservationError")}
               recognized=None
               try:
                   need(len(candidates)==1,
@@ -551,9 +575,10 @@ jobs:
                        and bundle.is_relative_to(products) and bundle.name=="HanlinChatUITests.xctest",
                        "Actual test bundle is not contained in these freshly generated package Products")
                   recognized=(descriptor,route,target,retained_descriptor)
-                  target_document.update(status="ACTUAL_TARGET_IDENTIFIED_ROOT_REVIEW_REQUIRED",
+                  target_document.update(status=("ACTUAL_TARGET_IDENTIFIED_ROOT_REVIEW_REQUIRED" if scheme_verified
+                      else "ACTUAL_TARGET_IDENTIFIED_SCHEME_REVIEW_REQUIRED"),
                       descriptor=reference(descriptor),retainedRawDescriptor=reference(retained_descriptor),
-                      route=route,target=target,usableTarget=True)
+                      route=route,target=target,usableTarget=scheme_verified)
               except Exception as error:
                   target_document["recognitionError"]=repr(error)
               target_ref=write_artifact(evidence/"NATIVE-TARGET.json",target_document,2097152)
@@ -570,6 +595,8 @@ jobs:
                   actualDescriptorReview="PENDING_ROOT_REVIEW",
                   descriptorRecognition=target_document["status"],
                   nativeAcceptance="NOT_RUN",originalProductsManifestUnchanged=True)
+              need(scheme_verified,
+                   "Genuine BFT Products are retained, but original post-build scheme observation requires review")
               need(recognized is not None,
                    "Genuine BFT Products and all raw descriptors are retained, but exact native target recognition requires review")
               descriptor,route,target,retained_descriptor=recognized
