@@ -96,6 +96,15 @@ struct SkillDetailView: View {
             resourcePreviewLoadID = UUID()
             resourcePreviewResult = nil
             resourceImportRequest = nil
+            // Presentations and cached metadata belong to the previous Skill.
+            // Refresh through the original loader and retire the previous instruction result.
+            showEditor = false
+            showDeleteConfirm = false
+            resourceToDelete = nil
+            resourceDraftRequest = nil
+            resourceDraftError = nil
+            binaryMetadataResource = nil
+            loadSkillData()
         }
         .task(id: instructionLoadID) {
             guard let descriptor else {
@@ -794,6 +803,9 @@ struct SkillDetailView: View {
     }
 
     private func loadSkillData() {
+        // An older sheet callback must not reload its former Skill after a rebind.
+        guard let presentedResourceSkillID,
+              presentedResourceSkillID.utf8.elementsEqual(skillID.rawValue.utf8) else { return }
         let store = SkillStore.shared
         isOverride = store.hasOverride(for: skillID)
 
