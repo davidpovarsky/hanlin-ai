@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "status": "CURRENT_COMPOSED_SOURCE_CONTRACT_AND_EXPLICIT_PRODUCER_GAP",
+  "notebookSource": "19aed235830f8241ba59ed18eb6bc50e183ef03a",
+  "upstream": {
+    "repository": "davidpovarsky/anytype-swift",
+    "gitlink": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+    "contract": "0.1.6"
+  },
+  "scope": "Read-only intake of the already accepted Notebook UD consumer, currently composed NotesSyncKit, and original bound-editor staging seam. No new external destination implementation, shared write, original provider activation or native test.",
+  "notebookInputs": [
+    {
+      "path": "Packages/NotebookUnifiedDocuments/README.md",
+      "sha256": "fd01bcaa00752433f2047087bd8c1356568520fd167bb8aabe5ff2ff9ce3a288",
+      "bytes": 9680
+    },
+    {
+      "path": "Packages/NotebookUnifiedDocuments/SCOPED-OPERATIONS.md",
+      "sha256": "212be1f93c3bbeed9656fe189730f2b105f2de96c45227e912120ae35bee0e7d",
+      "bytes": 11706
+    },
+    {
+      "path": "Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedClient.swift",
+      "sha256": "c956bf807d92c4b6602c1fbfe7414d5595e38ec91e7346ffa5d91b8751fa04c8",
+      "bytes": 13283
+    },
+    {
+      "path": "Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedEditorStorage.swift",
+      "sha256": "076f9011261f9dffb90e50bd604737b83d022bf0dc05ecded9c33d60f6e64260",
+      "bytes": 29796
+    },
+    {
+      "path": "Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedOperationProvider.swift",
+      "sha256": "3b88d017145c99abced6cf15c9823abf9cf4beb079598237097fbbed202bc11b",
+      "bytes": 1319
+    },
+    {
+      "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncStorage.swift",
+      "sha256": "ad2d741ba9e7e3bd0d70f18071f85e4292cfbc322479c85d1c2c35c0ff05c6fa",
+      "bytes": 1200
+    },
+    {
+      "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncModels.swift",
+      "sha256": "4d3da63ff45374dcd2715b5f6f5bc45d83850d524b451205897868d9a95b18e5",
+      "bytes": 12102
+    }
+  ],
+  "notesSyncInputs": [
+    {
+      "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncEngine.swift",
+      "sha256": "352de45ef28ba1add98841fddc96bacd6575caf8baf0a9493324963eed659086",
+      "bytes": 38182
+    },
+    {
+      "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift",
+      "sha256": "e537b2979c5bab22dcff069fddb27ccc0f4f13d2c304d2d9a32dd2a74911d970",
+      "bytes": 30583
+    },
+    {
+      "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncModels.swift",
+      "sha256": "4d3da63ff45374dcd2715b5f6f5bc45d83850d524b451205897868d9a95b18e5",
+      "bytes": 12102
+    }
+  ],
+  "existingUD": {
+    "entrypoint": "NotebookUnifiedEditorStorage(scope:operations:queueDrainPolicy:resolveReference:registerReference:selection:...) via NotebookUnifiedOperationProvider.withOperation",
+    "originalOwnerEntry": "AnyNativeManagedWorkspace.performEditorOperation<Value: Sendable>(_ operation: @escaping @Sendable (AnyManagedWorkspaceService, AnyStructuralIntentJournal) async throws -> Value) async throws -> Value",
+    "identity": "ManagedDocumentsAdapter creates UnifiedDocumentScope(accountID, workspaceID, spaceID) from the same original service. The original signed document identity binds nativeObjectID and a logical UUID. Neither a local URL nor a display/workspace label grants native authority.",
+    "originalSourceIDAndNamespace": "This scoped single-document editor API is not the requested NotesSync external-source binding contract. No delivered source-v1/contract-v2/schema-v3 host binding is established by this consumer or its native21 receipt.",
+    "operationAndCAS": "Original edit preparation retains its original opaque native snapshot, exact text/block and producer operation UUID; the original queue enqueues that same edit. Captured work may make its first dispatch, attempted work reconciles the retained original request. A historical native version ID is not a current editor CAS.",
+    "acknowledgement": "Notebook accepts only matching original operation/document, nonempty nativeVersionID/nativeResponse, and historicalMutation or nativeReadbackVerified strength for this save path. It records a valid receipt before its final current-owner check. It does not promote nativeAccepted or peer-observed status to saved current content; committed-but-advanced requires an explicit current/draft choice.",
+    "durableRecovery": "The original protected intent journal is the persistent owner. Local pending/known acknowledgements are retained on uncertain write or cancellation/revocation; the original owner may withhold a late callback, in which case its journal remains authoritative. No retry allocates a replacement operation ID.",
+    "oldWriterDrain": "Register synchronous storage+UI revocation with the original workspace before mount. Every SDK and registry await finishes inside its original operation slot. Original workspace cancels/joins calls before teardown; consumer drain must not await those same native calls or close the workspace from within its own borrow.",
+    "queuePolicy": "hostManaged is default; drainOwnedQueue means explicitly authorized whole-original-queue dispatch, not a convenience one-document save."
+  },
+  "currentNotesSync": {
+    "entrypoint": "NotesSyncEngine(destination: URL, stateFolder: URL, normalizer: NotesSyncContentNormalizer)",
+    "sourceIDs": "Manifest sourceID is optional and preserved as an original supplied value; identity is native:SHA256(sourceID) or the original legacy date/folder/title identity. Engine Snapshot.sourceID binds one destination state to its source. The current Note payload exposes id, not a new source-v1 originalSourceID/namespace acknowledgement contract.",
+    "schemas": "The composed engine has completed State.version1 (interrupted entry-journal version2); batch/session/checkpoint/trigger/envelope schemaVersion2. No schema3 external-destination initialization is present in these read sources.",
+    "durableACK": "commitBatch uses the same original process lock, per-note journal and NotesSyncDurableFile (atomic write plus file/directory fsync). It returns the envelope only after imported files/state and the saved immutable session receipt. Exact batch content and claim identity govern replay.",
+    "freshSchema3Choice": "Root's required next-wave choice is a fresh, separate schema-v3 state. This is a future producer/consumer contract, not an implemented migration or permission to reuse/reset the original state. No existing v1/v2 state or source identity is rewritten by this intake.",
+    "otherSourceBoundary": "P2's separately known Notebook3cc84 external49 component is outside this bounded read. Its acceptance is neither rerun nor relabeled as live original UD host authorization."
+  },
+  "gapOwner": {
+    "deliveredGap": "No actual current source-v1/contract-v2/schema-v3 native host authority has been supplied in this intake.",
+    "producerOwner": "Pinkha agent-47d24eb4e77347f6a89ad79ed46edd17",
+    "attribution": "Owner and pending contract are from root's authenticated current Asana1221060790677031 read, comment1221409457548484 and prior request msg-973f7860093d420abfce16bbe8c770d9. I did not reread task history or claim a new owner acknowledgement.",
+    "historicalProducer": "Root reports historical SOURCE_BINDING.md and Tools/ManagedDocuments/UnifiedSourceBinding at53cc23185040a442d9c89a01354d1c50ea6a59cb and2985edb9. Those are historical source, not a current host grant; no competing producer is created here.",
+    "consumerOwner": "PRO02 coordinates next-wave NotesSyncKit; root is routing the current gap to the existing47 producer owner."
+  },
+  "miniAppBoundEditor": {
+    "sourcePath": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+    "sha256": "5a0c6005811c7659989d236b1646af7f0420a9af258511ecff7504855a728508",
+    "actualGap": "Current public NotebookEmbeddedContentChangeHandler is (Data,String) throws -> Void. Its internal stage method chooses UUID() and returns no commit. It cannot directly return the producer's exact operation receipt.",
+    "originalTypedPrimitive": "NotebookEmbeddedContentFormat.replacing(in:expected:payload:fallbackSummary:operationID:syntax:) throws -> (text:String,commit:NotebookEmbeddedContentCommit)",
+    "identity": "The complete expected reference includes document UUID, instance UUID, canonical appID, revision, payload digest, title and fallback summary. Keep the original format's exact CAS/idempotent operation behavior.",
+    "originalStaging": "Original restore(text:actionName:) owns Undo; authoritative content and binding.staged retain the original NotebookEmbeddedContentCommit.",
+    "nonRecursiveBoundary": "flushEmbeddedContent sets binding.isFlushing, awaits each original presentation.commitPendingChanges, then captures binding.staged and awaits original NoteDocument.persistEmbeddedContent. The callback must stage/return its draft receipt and cannot call flush recursively.",
+    "durability": "Only original outer flush/persist and matching saved receipt checks qualify durability. Applied native-draft results remain unconfirmed recovery across cancellation, retirement or persistence failure. No second CAS/store/receipt is introduced.",
+    "ownership": "No editor file changed. Exact M declarations are pending. Any additive returning callback must be minted inside the existing captured editor/binding/load/renderer-generation closure, preserving the existing legacy factory. Coordinate exact EditorController+EmbeddedContent.swift ownership before edits; NotebookEmbeddedContent.swift and NoteDocument already own the primitive and durability."
+  },
+  "acceptance": {
+    "historicalNative21": {
+      "source": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6",
+      "provider": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "reconciliation": "51cd994ad4018d4d3516f5f61a1a1b40b9cc9db342b2b226b721295eb8754bf7",
+      "scope": "Consumer controls with original SDK types and declared transport/registry seams; not current live native host/drain/enrollment/shared writes."
+    },
+    "native7And31": "Preserved as original source-bound editor component receipts; no rerun or new claim.",
+    "newTests": 0,
+    "MacActions": 0,
+    "sharedWritesEnabled": false
+  },
+  "originalSevenUDCoreInputsStillBlobExact": [
+    {
+      "path": "Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedClient.swift",
+      "equal": true,
+      "acceptedBlob": "90e45d51566cc55cc1f769431012e87c40d39799",
+      "currentBlob": "90e45d51566cc55cc1f769431012e87c40d39799",
+      "current19aedBlob": "90e45d51566cc55cc1f769431012e87c40d39799"
+    },
+    {
+      "path": "Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedEditorStorage.swift",
+      "equal": true,
+      "acceptedBlob": "196ee77035018cfdc14cc497ddb192d71bdb698c",
+      "currentBlob": "196ee77035018cfdc14cc497ddb192d71bdb698c",
+      "current19aedBlob": "196ee77035018cfdc14cc497ddb192d71bdb698c"
+    },
+    {
+      "path": "Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedOperationProvider.swift",
+      "equal": true,
+      "acceptedBlob": "17d67eed6dd88ed8135e36d7f1ccb457ebe3535b",
+      "currentBlob": "17d67eed6dd88ed8135e36d7f1ccb457ebe3535b",
+      "current19aedBlob": "17d67eed6dd88ed8135e36d7f1ccb457ebe3535b"
+    },
+    {
+      "path": "Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/NotebookUnifiedEditorStorageTests.swift",
+      "equal": true,
+      "acceptedBlob": "4df03010abb2da733b2ea4d9cd67840aaad3c6fb",
+      "currentBlob": "4df03010abb2da733b2ea4d9cd67840aaad3c6fb",
+      "current19aedBlob": "4df03010abb2da733b2ea4d9cd67840aaad3c6fb"
+    },
+    {
+      "path": "Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/NotebookUnifiedScopedOperationTests.swift",
+      "equal": true,
+      "acceptedBlob": "70f55593be3572015081156da71fc8cb3614eabf",
+      "currentBlob": "70f55593be3572015081156da71fc8cb3614eabf",
+      "current19aedBlob": "70f55593be3572015081156da71fc8cb3614eabf"
+    },
+    {
+      "path": "Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/OriginalSDKFixtures.swift",
+      "equal": true,
+      "acceptedBlob": "dbd89b12fa4b140866b4df9f140a4adad7e063f4",
+      "currentBlob": "dbd89b12fa4b140866b4df9f140a4adad7e063f4",
+      "current19aedBlob": "dbd89b12fa4b140866b4df9f140a4adad7e063f4"
+    },
+    {
+      "path": "Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/QueuedSDKFixture.swift",
+      "equal": true,
+      "acceptedBlob": "8fa8c7aa529b9a908ffade3bb83d8c7751a5904f",
+      "currentBlob": "8fa8c7aa529b9a908ffade3bb83d8c7751a5904f",
+      "current19aedBlob": "8fa8c7aa529b9a908ffade3bb83d8c7751a5904f"
+    }
+  ],
+  "upstreamPrimaryRead": [
+    {
+      "path": "AnyNativeManagedWorkspace.swift",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599/Modules/PinkhaAnyNative/Sources/PinkhaAnyNative/AnyNativeManagedWorkspace.swift",
+      "gitBlob": "6f0360045e367f79b5a1840b7c6dd62d7565f29d"
+    },
+    {
+      "path": "ManagedDocumentsAdapter.swift",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599/Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/ManagedDocumentsAdapter.swift",
+      "gitBlob": "b1140b94158ef8bab85317a99c6f13c91b71241a"
+    },
+    {
+      "path": "EMBEDDABLE-MANAGED-EDITOR.md",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599/Modules/PinkhaAnyNative/EMBEDDABLE-MANAGED-EDITOR.md",
+      "gitBlob": "f46fb9da7b23340a3af687fb30a77bcad097db02"
+    }
+  ]
+}
