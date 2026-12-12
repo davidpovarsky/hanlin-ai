@@ -100,6 +100,8 @@ public struct HanlinMiniAppsLibrary: View {
                 } else if items.isEmpty {
                     ContentUnavailableView(hanlin: "No installed apps", systemImage: "square.grid.2x2",
                                            description: Text("Import an app using package management.", bundle: HanlinLocalization.bundle))
+                } else if !search.isEmpty && filtered.isEmpty {
+                    ContentUnavailableView.search(text: search)
                 }
             }
         } detail: {
