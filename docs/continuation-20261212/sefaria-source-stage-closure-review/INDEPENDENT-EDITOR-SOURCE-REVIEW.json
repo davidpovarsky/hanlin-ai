@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CLEAR_FOR_BOUNDED_CLOSE_AND_TRANSPORT_ONLY",
+  "reviewer": "/root/editor_ud_recovery",
+  "scope": "Independent GCP-only read of close_worker and sequential transport; root separately owns source/cache qualification and handoff review.",
+  "controls": {
+    "stage": "f4013fa3eb85bd90a9a9d9ff391dbfdbd1696ff6644059bf3a4ec35ffea2764d",
+    "transport": "cc878c8de94f97c74cc6665983e301afdfc98198041a24e388d55e95d46b1183",
+    "originalQualifier": "f9a3e08a9374f2f42b3ff317101a10caaf846aa085527d3f6dc5d061ea2b342f",
+    "originalTransport": "78de414314d654bbc4836b9e7e3559bd57473800d28a3473b2ff89971176fe35",
+    "transportDiff": "a828a4bc401aaca2155d2554cd32e1ebaa4dfd19eedd475ad2fd9a2cfc45de5d",
+    "binding": "f5b9dfcda7a408a35c27be136b62f1bb07fe2461b179bc67eb07259428deebad"
+  },
+  "findings": [
+    {
+      "topic": "Original physical closure preserved",
+      "finding": "Removing exactly the three added stage-postcondition/report lines recovers original close_worker. It still binds its executable to ENTRY, matches controller PID/private PG and RESULT, requires every command's PROCESS/EXIT and reaped result, checks equal receipt cardinalities, observes all original lock identities while held, and takes two empty PID/PG samples. Missing child receipts, live group members or unavailable locks cannot yield PHYSICALLY_CLOSED."
+    },
+    {
+      "topic": "Actual postconditions are additional gates",
+      "finding": "The added verify_stage_result runs before PHYSICALLY_CLOSED and uses actual sourceStaged/cacheHandedOff booleans. It verifies old preserved source or exact current source plus its retained old tree; a completed handoff additionally binds moved directory identities and unchanged original state. Failed/partial handoff cannot be relabeled successful by the closer. A partial rollback that cannot satisfy its recorded postconditions also refuses this closure; recovery remains an operator responsibility."
+    },
+    {
+      "topic": "Physical return and product outcome stay distinct",
+      "finding": "The closer carries the actual RESULT.status as qualificationStatus. The transport requires a successful closer and PHYSICALLY_CLOSED, then sends FULL without changing the stage status to success. A source-staging failure may be physically closed only when the unchanged custody and actual postcondition gates pass."
+    },
+    {
+      "topic": "One absolute deadline",
+      "finding": "The authorized source/cache phase uses one 120-second deadline created before staging, passes that same epoch to worker and closer, and retains 35 seconds before the worker's active-command deadline. No clock is reset for the physical close or receipt retrieval. The original read helper and transport call retain their existing bounded termination/reap paths; no source-only claim is made that worst-case host scheduling will fit."
+    },
+    {
+      "topic": "FULL precedes small receipt retrieval",
+      "finding": "The transport records RETURNED and notifies all three original peers only after real physical closure. It then retrieves only RESULT.json and PHYSICAL-CLOSURE.json, checks the returned per-file SHA256 and bytes, and records rawMirrorExit. A later download/notification failure does not invent stage success or erase the already observed physical return."
+    },
+    {
+      "topic": "Current admission remains unbound",
+      "finding": "The peer file must be separately supplied, non-symlink, recent and match own .5 GiB RAM/64 MiB NEW. The reviewed template has no current P2 grant or native entry. This source review supplies neither."
+    }
+  ],
+  "limits": [
+    "No source-stage/cache-handoff implementation acceptance beyond the added closer's call shape; root owns that separate review.",
+    "No helper/controller execution, rehearsal, Mac query, source mutation, test, resolver, compiler, GUI, or native acceptance.",
+    "Only the original native controller/child scope is reported physically returned; the subsequent bounded receipt fetch is transport metadata work.",
+    "Current peer/deadline binding and authentic same-script admission are required before any actual operation."
+  ],
+  "macAllocation": 0,
+  "nativeTests": "NOT_RUN",
+  "mechanicalSourceProof": {
+    "oldQualifierSHA256": "f9a3e08a9374f2f42b3ff317101a10caaf846aa085527d3f6dc5d061ea2b342f",
+    "stageSHA256": "f4013fa3eb85bd90a9a9d9ff391dbfdbd1696ff6644059bf3a4ec35ffea2764d",
+    "oldTransportSHA256": "78de414314d654bbc4836b9e7e3559bd57473800d28a3473b2ff89971176fe35",
+    "transportSHA256": "cc878c8de94f97c74cc6665983e301afdfc98198041a24e388d55e95d46b1183",
+    "fullTransportDiffRecomputedExact": true,
+    "threeAddedCloseLinesInverseExact": true,
+    "runReadAndAcquireByteIdentical": true,
+    "transportThreeDefinitionsByteIdentical": true,
+    "fullBeforeReceiptFetch": true,
+    "noControlExecuted": true
+  }
+}
