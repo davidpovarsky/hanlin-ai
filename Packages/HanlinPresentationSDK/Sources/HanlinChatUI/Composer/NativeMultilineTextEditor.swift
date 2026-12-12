@@ -78,18 +78,22 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
     }
 
     /// One-shot caret placement after an explicit suggestion replacement.
-    /// It is accepted only for the matching text and draft owner.
+    /// It is accepted only for the matching text and draft owner. A host can
+    /// explicitly return keyboard focus to that same mounted editor.
     public struct SelectionRequest: Sendable {
         public let id: UUID
         public let ownerID: UUID?
         public let text: String
         public let range: NSRange
+        public let requestsFocus: Bool
 
-        public init(text: String, range: NSRange, ownerID: UUID? = nil) {
+        public init(text: String, range: NSRange, ownerID: UUID? = nil,
+                    requestsFocus: Bool = false) {
             self.id = UUID()
             self.ownerID = ownerID
             self.text = text
             self.range = range
+            self.requestsFocus = requestsFocus
         }
     }
 
@@ -173,7 +177,9 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
     private static let editorInsets = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
 
     @MainActor private static func editorFont(surface: HanlinHostSurface, dynamicTypeSize: DynamicTypeSize) -> UIFont {
-        surface.uiFont(for: .composer, dynamicTypeSize: dynamicTypeSize) ?? HanlinTypography.uiFont(.body)
+        surface.uiFont(for: .composer, dynamicTypeSize: dynamicTypeSize)
+            ?? HanlinTypography.uiFont(.body, compatibleWith:
+                UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(dynamicTypeSize)))
     }
 
     @MainActor public static func minimumLineHeight(surface: HanlinHostSurface, dynamicTypeSize: DynamicTypeSize) -> CGFloat {
@@ -470,6 +476,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         private var isRebindingOwner = false
         private var isSynchronizingText = false
         private var appliedSelectionRequestID: UUID?
+        private var isApplyingSelectionRequest = false
         private var isAttached = true
         private var measurementGeneration: UInt64 = 0
         private var heightUpdateTask: Task<Void, Never>?
@@ -727,15 +734,47 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         }
 
         func applySelectionRequest(in textView: UITextView) {
-            guard let request = parent.selectionRequest,
+            guard !isApplyingSelectionRequest, let request = parent.selectionRequest,
                   appliedSelectionRequestID != request.id,
-                  request.ownerID == nil || request.ownerID == parent.currentTextState?.ownerID,
-                  request.text.utf8.elementsEqual((textView.text ?? "").utf8),
-                  Range(request.range, in: request.text) != nil else { return }
+                  selectionRequestMatches(request, in: textView,
+                                          allowingEmptyPlaceholder: request.requestsFocus) else { return }
+            isApplyingSelectionRequest = true
+            defer { isApplyingSelectionRequest = false }
+            if request.requestsFocus {
+                guard isAttached, textView.window?.isKeyWindow == true,
+                      textView.isUserInteractionEnabled, textView.isEditable,
+                      textView.markedTextRange == nil,
+                      request.text.utf8.elementsEqual(parent.currentText.utf8),
+                      textView.isFirstResponder || textView.becomeFirstResponder() else { return }
+                // Becoming first responder calls the host synchronously. A host
+                // may replace its draft or request during that callback.
+                guard isAttached, textView.isFirstResponder,
+                      textView.window?.isKeyWindow == true,
+                      textView.isUserInteractionEnabled, textView.isEditable,
+                      textView.markedTextRange == nil,
+                      request.text.utf8.elementsEqual(parent.currentText.utf8),
+                      selectionRequestMatches(request, in: textView) else { return }
+            }
             appliedSelectionRequestID = request.id
             isSynchronizingText = true
             textView.selectedRange = request.range
             isSynchronizingText = false
+        }
+
+        private func selectionRequestMatches(_ request: SelectionRequest, in textView: UITextView,
+                                             allowingEmptyPlaceholder: Bool = false) -> Bool {
+            let nativeText = textView.text ?? ""
+            // A resigned empty editor displays its original placeholder. Only an
+            // explicit focus return can pass that preflight; didBeginEditing must
+            // remove the placeholder before the strict post-focus check.
+            let displaysEmptyPlaceholder = allowingEmptyPlaceholder && request.requestsFocus
+                && request.text.isEmpty && parent.currentText.isEmpty
+                && textView.textColor == .placeholderText
+                && nativeText.utf8.elementsEqual(parent.placeholderText.utf8)
+            return parent.selectionRequest?.id == request.id
+                && (request.ownerID == nil || request.ownerID == parent.currentTextState?.ownerID)
+                && (request.text.utf8.elementsEqual(nativeText.utf8) || displaysEmptyPlaceholder)
+                && Range(request.range, in: request.text) != nil
         }
 
         private func publishCapabilityQuery(in textView: UITextView) {

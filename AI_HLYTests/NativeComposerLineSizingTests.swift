@@ -1,7 +1,9 @@
 import SwiftUI
 import UIKit
 import Testing
+import HanlinPresentationKit
 @testable import AI_Hanlin
+@testable import HanlinChatUI
 
 @MainActor
 @Suite("Native composer automatic line sizing")
@@ -224,9 +226,11 @@ struct NativeComposerLineSizingTests {
         _ body: (MultilineInnerTextView) throws -> Void
     ) throws {
         let scene = try #require(UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }.first)
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
         let previousKeyWindow = scene.windows.first { $0.isKeyWindow }
         let window = UIWindow(windowScene: scene)
+        window.frame = scene.coordinateSpace.bounds
         let root = UIViewController()
         window.rootViewController = root
         window.makeKeyAndVisible()
@@ -235,23 +239,324 @@ struct NativeComposerLineSizingTests {
         view.font = .preferredFont(forTextStyle: .body)
         view.textColor = .label
         root.view.addSubview(view)
+        root.view.layoutIfNeeded()
+        view.layoutIfNeeded()
         defer {
             view.resignFirstResponder()
             window.isHidden = true
+            window.rootViewController = nil
             previousKeyWindow?.makeKey()
         }
+        try #require(window.isKeyWindow && !window.isHidden)
+        try #require(view.window === window)
+        try #require(scene.activationState == .foregroundActive)
         try #require(view.becomeFirstResponder())
+        try #require(view.isFirstResponder)
         try body(view)
     }
 
     private func editor(for draft: HanlinComposerDraft,
-                        onFocusChange: ((Bool) -> Void)? = nil) -> NativeMultilineTextEditor {
+                        onFocusChange: ((Bool) -> Void)? = nil,
+                        selectionRequest: NativeMultilineTextEditor.SelectionRequest? = nil) -> NativeMultilineTextEditor {
         NativeMultilineTextEditor(
             text: Binding(get: { draft.text }, set: { draft.text = $0 }),
             textHeight: .constant(0), placeholderText: "Message", maxHeight: 300,
             onFocusChange: onFocusChange,
-            readCurrentTextState: { draft.snapshot }
+            readCurrentTextState: { draft.snapshot },
+            selectionRequest: selectionRequest
         )
+    }
+
+
+    @Test("A caret-only request preserves the unfocused native editor")
+    func selectionRequestDefaultsToCaretOnly() throws {
+        let prefix = "Prefix שלום 🌍 "
+        let draft = HanlinComposerDraft(text: prefix + " suffix")
+        let request = NativeMultilineTextEditor.SelectionRequest(
+            text: draft.text, range: NSRange(location: (prefix as NSString).length, length: 0),
+            ownerID: draft.snapshot.ownerID)
+        #expect(!request.requestsFocus)
+        var focus: [Bool] = []
+        let coordinator = NativeMultilineTextEditor.Coordinator(editor(
+            for: draft, onFocusChange: { focus.append($0) }, selectionRequest: request))
+        try withFocusedNativeEditor { view in
+            view.text = draft.text
+            view.delegate = coordinator
+            defer { view.delegate = nil }
+            try #require(view.resignFirstResponder())
+            try #require(!view.isFirstResponder && !coordinator.isEditing)
+            focus.removeAll()
+            view.selectedRange = NSRange(location: (draft.text as NSString).length, length: 0)
+            let unchanged = draft.snapshot
+
+            coordinator.applySelectionRequest(in: view)
+
+            #expect(view.selectedRange == request.range)
+            #expect(!view.isFirstResponder && !coordinator.isEditing)
+            #expect(focus.isEmpty)
+            #expect(draft.snapshot == unchanged)
+        }
+    }
+
+    @Test("An explicit focus request restores the UTF-16 caret once and real native typing")
+    func explicitSelectionFocusIsOneShotAndPreservesInsertionPoint() throws {
+        let prefix = "Prefix שלום 🌍 "
+        let suffix = " suffix"
+        let draft = HanlinComposerDraft(text: prefix + suffix)
+        let range = NSRange(location: (prefix as NSString).length, length: 0)
+        let request = NativeMultilineTextEditor.SelectionRequest(
+            text: draft.text, range: range, ownerID: draft.snapshot.ownerID, requestsFocus: true)
+        var focus: [Bool] = []
+        let coordinator = NativeMultilineTextEditor.Coordinator(editor(
+            for: draft, onFocusChange: { focus.append($0) }, selectionRequest: request))
+        try withFocusedNativeEditor { view in
+            view.text = draft.text
+            view.delegate = coordinator
+            defer { view.delegate = nil }
+            try #require(view.resignFirstResponder())
+            try #require(!view.isFirstResponder)
+            focus.removeAll()
+            let end = NSRange(location: (draft.text as NSString).length, length: 0)
+            view.selectedRange = end
+            let unchanged = draft.snapshot
+
+            coordinator.applySelectionRequest(in: view)
+
+            try #require(view.isFirstResponder && coordinator.isEditing)
+            #expect(view.selectedRange == range)
+            #expect(focus == [true])
+            #expect(draft.snapshot == unchanged)
+
+            // Keep the same owner and exact text so this proves consumption of
+            // this request ID, rather than rejection of a later text mismatch.
+            try #require(view.resignFirstResponder())
+            view.selectedRange = end
+            coordinator.applySelectionRequest(in: view)
+            #expect(!view.isFirstResponder && !coordinator.isEditing)
+            #expect(view.selectedRange == end)
+            #expect(focus == [true, false])
+            #expect(draft.snapshot == unchanged)
+
+            let next = NativeMultilineTextEditor.SelectionRequest(
+                text: draft.text, range: range, ownerID: draft.snapshot.ownerID, requestsFocus: true)
+            coordinator.rebind(to: editor(for: draft, onFocusChange: { focus.append($0) },
+                                         selectionRequest: next), in: view)
+            coordinator.applySelectionRequest(in: view)
+            try #require(view.isFirstResponder && coordinator.isEditing)
+            try #require(view.selectedRange == range)
+            #expect(focus == [true, false, true])
+            view.insertText("כאן")
+            #expect(view.text == prefix + "כאן" + suffix)
+            #expect(draft.text == prefix + "כאן" + suffix)
+            #expect(draft.snapshot.revision != unchanged.revision)
+            #expect(view.selectedRange == NSRange(location: range.location + ("כאן" as NSString).length,
+                                                  length: 0))
+        }
+    }
+
+    @Test("A stale owner cannot focus or move another draft's identical native text")
+    func selectionFocusRejectsStaleOwner() throws {
+        let a = HanlinComposerDraft(text: "Same שלום 🌍")
+        let b = HanlinComposerDraft(text: a.text)
+        let request = NativeMultilineTextEditor.SelectionRequest(
+            text: a.text, range: NSRange(location: 0, length: 0),
+            ownerID: a.snapshot.ownerID, requestsFocus: true)
+        var focus: [Bool] = []
+        let coordinator = NativeMultilineTextEditor.Coordinator(editor(
+            for: b, onFocusChange: { focus.append($0) }, selectionRequest: request))
+        try withFocusedNativeEditor { view in
+            view.text = b.text
+            view.delegate = coordinator
+            defer { view.delegate = nil }
+            try #require(view.resignFirstResponder())
+            focus.removeAll()
+            let selection = NSRange(location: (b.text as NSString).length, length: 0)
+            view.selectedRange = selection
+            let unchangedA = a.snapshot
+            let unchangedB = b.snapshot
+            try #require(unchangedA.ownerID != unchangedB.ownerID)
+
+            coordinator.applySelectionRequest(in: view)
+
+            #expect(!view.isFirstResponder && !coordinator.isEditing)
+            #expect(view.selectedRange == selection)
+            #expect(focus.isEmpty)
+            #expect(a.snapshot == unchangedA)
+            #expect(b.snapshot == unchangedB)
+        }
+    }
+
+    @Test("Focus requires the exact bytes of both native text and the current owner",
+          arguments: [false, true])
+    func selectionFocusRejectsCanonicalEquivalentByteMismatch(_ nativeMatchesRequest: Bool) throws {
+        let composed = "\u{e9} שלום"
+        let decomposed = "e\u{301} שלום"
+        try #require(composed == decomposed)
+        try #require(!composed.utf8.elementsEqual(decomposed.utf8))
+        let draft = HanlinComposerDraft(text: decomposed)
+        let request = NativeMultilineTextEditor.SelectionRequest(
+            text: composed, range: NSRange(location: 0, length: 0),
+            ownerID: draft.snapshot.ownerID, requestsFocus: true)
+        var focus: [Bool] = []
+        let coordinator = NativeMultilineTextEditor.Coordinator(editor(
+            for: draft, onFocusChange: { focus.append($0) }, selectionRequest: request))
+        try withFocusedNativeEditor { view in
+            // The second argument models a pending native value that matches
+            // the request while the actual owner has different UTF-8 bytes.
+            let native = nativeMatchesRequest ? composed : decomposed
+            view.text = native
+            view.delegate = coordinator
+            defer { view.delegate = nil }
+            try #require(view.resignFirstResponder())
+            focus.removeAll()
+            let selection = NSRange(location: (native as NSString).length, length: 0)
+            view.selectedRange = selection
+            let unchanged = draft.snapshot
+
+            coordinator.applySelectionRequest(in: view)
+
+            #expect(!view.isFirstResponder && !coordinator.isEditing)
+            #expect(view.selectedRange == selection)
+            #expect(view.text.utf8.elementsEqual(native.utf8))
+            #expect(focus.isEmpty)
+            #expect(draft.snapshot == unchanged)
+        }
+    }
+
+    private enum IneligibleSelectionFocus: CaseIterable, Sendable {
+        case interactionDisabled
+        case readOnly
+        case detached
+    }
+
+    @Test("Disabled, read-only and detached native editors refuse focus requests",
+          arguments: IneligibleSelectionFocus.allCases)
+    private func selectionFocusRejectsIneligibleNativeView(_ reason: IneligibleSelectionFocus) throws {
+        let draft = HanlinComposerDraft(text: "Retained שלום 🌍")
+        let request = NativeMultilineTextEditor.SelectionRequest(
+            text: draft.text, range: NSRange(location: 0, length: 0),
+            ownerID: draft.snapshot.ownerID, requestsFocus: true)
+        var focus: [Bool] = []
+        let coordinator = NativeMultilineTextEditor.Coordinator(editor(
+            for: draft, onFocusChange: { focus.append($0) }, selectionRequest: request))
+        try withFocusedNativeEditor { view in
+            view.text = draft.text
+            view.delegate = coordinator
+            defer { view.delegate = nil }
+            try #require(view.resignFirstResponder())
+            try #require(!view.isFirstResponder)
+            focus.removeAll()
+            switch reason {
+            case .interactionDisabled:
+                view.isUserInteractionEnabled = false
+                try #require(view.window?.isKeyWindow == true && !view.isUserInteractionEnabled)
+            case .readOnly:
+                view.isEditable = false
+                try #require(view.window?.isKeyWindow == true && !view.isEditable)
+            case .detached:
+                NativeMultilineTextEditor.dismantleUIView(view, coordinator: coordinator)
+                view.removeFromSuperview()
+                try #require(view.window == nil)
+            }
+            let selection = NSRange(location: (draft.text as NSString).length, length: 0)
+            view.selectedRange = selection
+            let unchanged = draft.snapshot
+
+            coordinator.applySelectionRequest(in: view)
+
+            #expect(!view.isFirstResponder && !coordinator.isEditing)
+            #expect(view.selectedRange == selection)
+            #expect(focus.isEmpty)
+            #expect(draft.snapshot == unchanged)
+        }
+    }
+
+    @Test("A synchronous focus callback cannot apply a superseded owner's request")
+    func selectionFocusRevalidatesAfterSynchronousOwnerChange() throws {
+        let a = HanlinComposerDraft(text: "Same שלום 🌍")
+        let b = HanlinComposerDraft(text: a.text)
+        let requestA = NativeMultilineTextEditor.SelectionRequest(
+            text: a.text, range: NSRange(location: 0, length: 0),
+            ownerID: a.snapshot.ownerID, requestsFocus: true)
+        let requestB = NativeMultilineTextEditor.SelectionRequest(
+            text: b.text, range: NSRange(location: 5, length: 0),
+            ownerID: b.snapshot.ownerID, requestsFocus: true)
+        let replacement = editor(for: b, selectionRequest: requestB)
+        weak var activeCoordinator: NativeMultilineTextEditor.Coordinator?
+        weak var activeView: UITextView?
+        var focus: [Bool] = []
+        var selectionAtOwnerChange: NSRange?
+        let coordinator = NativeMultilineTextEditor.Coordinator(editor(
+            for: a, onFocusChange: { focused in
+                focus.append(focused)
+                guard focused, let current = activeCoordinator, let native = activeView else { return }
+                current.rebind(to: replacement, in: native)
+                selectionAtOwnerChange = native.selectedRange
+                // Exercise the real synchronous reentry while the first request
+                // is still being applied; it must not consume the new request.
+                current.applySelectionRequest(in: native)
+            }, selectionRequest: requestA))
+        activeCoordinator = coordinator
+        try withFocusedNativeEditor { view in
+            activeView = view
+            view.text = a.text
+            view.delegate = coordinator
+            defer { view.delegate = nil }
+            try #require(view.resignFirstResponder())
+            focus.removeAll()
+            view.selectedRange = NSRange(location: (a.text as NSString).length, length: 0)
+            let unchangedA = a.snapshot
+            let unchangedB = b.snapshot
+
+            coordinator.applySelectionRequest(in: view)
+
+            try #require(view.isFirstResponder && coordinator.isEditing)
+            let duringCallback = try #require(selectionAtOwnerChange)
+            try #require(duringCallback != requestA.range && duringCallback != requestB.range)
+            #expect(view.selectedRange == duringCallback)
+            #expect(focus == [true])
+            #expect(a.snapshot == unchangedA)
+            #expect(b.snapshot == unchangedB)
+
+            coordinator.applySelectionRequest(in: view)
+            #expect(view.selectedRange == requestB.range)
+            #expect(view.isFirstResponder)
+            #expect(a.snapshot == unchangedA)
+            #expect(b.snapshot == unchangedB)
+        }
+    }
+
+    @Test("An empty real draft can regain focus from its authentic native placeholder")
+    func selectionFocusAcceptsEmptyDraftPlaceholder() throws {
+        let draft = HanlinComposerDraft()
+        let request = NativeMultilineTextEditor.SelectionRequest(
+            text: "", range: NSRange(location: 0, length: 0),
+            ownerID: draft.snapshot.ownerID, requestsFocus: true)
+        var focus: [Bool] = []
+        let coordinator = NativeMultilineTextEditor.Coordinator(editor(
+            for: draft, onFocusChange: { focus.append($0) }, selectionRequest: request))
+        try withFocusedNativeEditor { view in
+            view.text = ""
+            view.delegate = coordinator
+            defer { view.delegate = nil }
+            // The actual end-editing callback installs the production placeholder.
+            try #require(view.resignFirstResponder())
+            try #require(!view.isFirstResponder && !coordinator.isEditing)
+            try #require(view.text == "Message" && view.textColor == .placeholderText)
+            focus.removeAll()
+            let unchanged = draft.snapshot
+
+            coordinator.applySelectionRequest(in: view)
+
+            try #require(view.isFirstResponder && coordinator.isEditing)
+            #expect(view.text.isEmpty && view.textColor == .label)
+            #expect(view.selectedRange == NSRange(location: 0, length: 0))
+            #expect(focus == [true])
+            #expect(draft.snapshot == unchanged)
+            view.insertText("א")
+            #expect(view.text == "א")
+            #expect(draft.text == "א")
+        }
     }
 
     @Test("Equal-string A-to-B rebinding commits pending native input only to A")
@@ -577,6 +882,126 @@ struct NativeComposerLineSizingTests {
         #expect(fallback.forceScroll)
         #expect(fallback.maximum == 60)
         #expect(view.textLayoutManager === manager)
+    }
+
+
+    @Test("The original surface measures its explicit native Dynamic Type before compact layout")
+    func originalSurfaceExplicitDynamicTypeFitsNativeLineAndControls() throws {
+        let surface = HanlinHostSurface.original
+        let nativeInsets = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
+        let cases: [(DynamicTypeSize, UIContentSizeCategory)] = [
+            (.large, .large),
+            (.accessibility5, .accessibilityExtraExtraExtraLarge)
+        ]
+        var minimumLines: [CGFloat] = []
+        for (size, category) in cases {
+            // Exercise the real system-font fallback, not a profile typography
+            // override. UIKit is the independent expected font for each size.
+            try #require(surface.uiFont(for: .composer, dynamicTypeSize: size) == nil)
+            let traits = UITraitCollection(preferredContentSizeCategory: category)
+            let expectedFont = UIFont.preferredFont(forTextStyle: .body, compatibleWith: traits)
+            let font = HanlinTypography.uiFont(.body, compatibleWith: traits)
+            #expect(font.pointSize == expectedFont.pointSize)
+            #expect(abs(font.lineHeight - expectedFont.lineHeight) < 0.001)
+            let expectedLine = ceil(expectedFont.lineHeight + nativeInsets.top + nativeInsets.bottom)
+            let minimum = NativeMultilineTextEditor.minimumLineHeight(
+                surface: surface, dynamicTypeSize: size)
+            #expect(minimum == expectedLine)
+            minimumLines.append(minimum)
+        }
+        try #require(minimumLines.count == 2)
+        #expect(minimumLines[1] > minimumLines[0])
+
+        // This is the compact input's 138-point budget with its separate
+        // accessory/capability overhead absent, not a replacement UI oracle.
+        // Feed the actual explicit font measurement into the existing geometry
+        // instead of supplying the old test's fixed 80-point line constant.
+        let available: CGFloat = 138
+        let line = minimumLines[1]
+        let layout = HanlinMorphGeometry.layout(
+            availableHeight: available, accessoryNaturalHeight: 0,
+            capabilitiesHeight: 0, naturalEditorHeight: HanlinMorphStyle.editorMinimumHeight,
+            toolbarHeight: HanlinMorphStyle.inputControlHitSize,
+            isPanelExpanded: false, isEditorExpanded: false, minimumLineHeight: line)
+        #expect(layout.editorHeight >= line)
+        #expect(layout.editorMaximumHeight >= line)
+        #expect(layout.inputHeight - layout.editorHeight >= HanlinMorphStyle.inputControlHitSize)
+        #expect(layout.inputSpacingScale < 1)
+        let outer = HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
+        #expect(layout.hostOverhead + layout.inputHeight
+            + outer * layout.inputSpacingScale <= available + 0.001)
+    }
+
+    @Test("Wide shallow original geometry keeps all capability chips beside a full native line")
+    func wideShallowCapabilitiesPreserveNativeLineAndControlBudget() throws {
+        let width: CGFloat = 832
+        let chipHeight: CGFloat = 36
+        let chipCount = 3
+        let hit = HanlinMorphStyle.inputControlHitSize
+        let line = NativeMultilineTextEditor.minimumLineHeight(
+            surface: .original, dynamicTypeSize: .accessibility5)
+
+        // Exercise both compact landscape budgets, with and without the original quick-thinking action.
+        for height in [CGFloat(124), CGFloat(138)] {
+            for fixedControls in [3, 4] {
+                let side = try #require(HanlinMorphGeometry.capabilitySideWidth(
+                    availableWidth: width, availableHeight: height,
+                    capabilitiesHeight: chipHeight, capabilityCount: chipCount,
+                    minimumLineHeight: line, fixedControlCount: fixedControls))
+                let chipContentWidth = side - HanlinMorphStyle.capabilityHorizontalInset * 2
+                #expect(chipContentWidth >= CGFloat(chipCount) * hit
+                    + CGFloat(chipCount - 1) * HanlinMorphStyle.hostSpacing)
+                #expect(side <= width / 3)
+
+                // Pass the remaining real row width to the existing control
+                // layout rather than accepting a side column that crushes it.
+                let composerWidth = width - side - HanlinMorphStyle.hostSpacing
+                let rowWidth = composerWidth - HanlinMorphStyle.horizontalInset * 2
+                    - HanlinMorphStyle.launcherSize - HanlinMorphStyle.launcherInputSpacing
+                    - HanlinMorphStyle.inputControlsInset * 2
+                let controls = HanlinMorphGeometry.controlRowBudget(
+                    width: rowWidth, fixedControlCount: fixedControls,
+                    spacing: HanlinMorphStyle.inputControlsSpacing)
+                #expect(controls.controlWidth == hit)
+                #expect(controls.spacing == HanlinMorphStyle.inputControlsSpacing)
+                #expect(controls.modelMaximumWidth >= hit * 2)
+
+                let stacked = HanlinMorphGeometry.layout(
+                    availableHeight: height, accessoryNaturalHeight: 0,
+                    capabilitiesHeight: chipHeight, naturalEditorHeight: line,
+                    toolbarHeight: hit, isPanelExpanded: false,
+                    isEditorExpanded: false, minimumLineHeight: line)
+                #expect(stacked.editorHeight < line)
+                let beside = HanlinMorphGeometry.layout(
+                    availableHeight: height, accessoryNaturalHeight: 0,
+                    capabilitiesHeight: 0, naturalEditorHeight: line,
+                    toolbarHeight: hit, isPanelExpanded: false,
+                    isEditorExpanded: false, minimumLineHeight: line)
+                #expect(beside.hostOverhead == 0)
+                #expect(beside.editorHeight >= line)
+                #expect(beside.editorMaximumHeight >= line)
+                #expect(beside.inputHeight - beside.editorHeight >= hit)
+                let outer = HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
+                #expect(beside.inputHeight + outer * beside.inputSpacingScale <= height + 0.001)
+            }
+        }
+
+        // Keep the original vertical arrangement when it already fits, and
+        // reject side placement that would shrink native actions on a narrow host.
+        #expect(HanlinMorphGeometry.capabilitySideWidth(
+            availableWidth: 440, availableHeight: 600,
+            capabilitiesHeight: chipHeight, capabilityCount: chipCount,
+            minimumLineHeight: line, fixedControlCount: 4) == nil)
+        #expect(HanlinMorphGeometry.capabilitySideWidth(
+            availableWidth: 320, availableHeight: 138,
+            capabilitiesHeight: chipHeight, capabilityCount: chipCount,
+            minimumLineHeight: line, fixedControlCount: 4) == nil)
+        let normalLine = NativeMultilineTextEditor.minimumLineHeight(
+            surface: .original, dynamicTypeSize: .large)
+        #expect(HanlinMorphGeometry.capabilitySideWidth(
+            availableWidth: width, availableHeight: 138,
+            capabilitiesHeight: chipHeight, capabilityCount: chipCount,
+            minimumLineHeight: normalLine, fixedControlCount: 4) == nil)
     }
 
     @Test("Empty, accessibility font, and constrained viewport use current font metrics")

@@ -67,6 +67,38 @@ public enum HanlinMorphGeometry {
         public let inputSpacingScale: CGFloat
     }
 
+    /// Move the original detached row beside the original composer only when
+    /// their vertical stack cannot expose a full native font line. The decision
+    /// uses the host viewport and fixed controls, never the resulting editor height.
+    /// Wider groups retain their original horizontal scrolling in the bounded column.
+    public static func capabilitySideWidth(availableWidth: CGFloat, availableHeight: CGFloat,
+                                           capabilitiesHeight: CGFloat, capabilityCount: Int,
+                                           minimumLineHeight: CGFloat, fixedControlCount: Int) -> CGFloat? {
+        let width = finiteHeight(availableWidth)
+        let height = finiteHeight(availableHeight)
+        let capabilities = finiteHeight(capabilitiesHeight)
+        let line = max(HanlinMorphStyle.editorMinimumHeight, finiteHeight(minimumLineHeight))
+        let controls = HanlinMorphStyle.inputControlHitSize
+        guard capabilityCount > 0, capabilities > 1,
+              height < line + controls + capabilities + HanlinMorphStyle.hostSpacing,
+              height >= line + controls else { return nil }
+
+        let chipInsets = HanlinMorphStyle.capabilityHorizontalInset * 2
+        let naturalWidth = CGFloat(capabilityCount) * controls
+            + CGFloat(capabilityCount - 1) * HanlinMorphStyle.hostSpacing + chipInsets
+        let column = min(naturalWidth, width / 3)
+        // Reserve every fixed native action plus two action widths for the
+        // existing compressible model source; keep the original shell insets.
+        let count = CGFloat(max(0, fixedControlCount))
+        let composerMinimum = HanlinMorphStyle.horizontalInset * 2
+            + HanlinMorphStyle.launcherSize + HanlinMorphStyle.launcherInputSpacing
+            + (count + 2) * controls + count * HanlinMorphStyle.inputControlsSpacing
+            + HanlinMorphStyle.inputControlsInset * 2
+        guard column >= controls + chipInsets,
+              width - column - HanlinMorphStyle.hostSpacing >= composerMinimum else { return nil }
+        return column
+    }
+
     public static func layout(availableHeight: CGFloat, accessoryNaturalHeight: CGFloat,
                               capabilitiesHeight: CGFloat, naturalEditorHeight: CGFloat,
                               toolbarHeight: CGFloat, isPanelExpanded: Bool,

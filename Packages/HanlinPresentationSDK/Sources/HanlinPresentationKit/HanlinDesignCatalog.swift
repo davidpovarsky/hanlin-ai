@@ -32,7 +32,14 @@ public enum HanlinTypography {
     #if canImport(UIKit)
     /// Use for native editors and Markdown so they follow the same family.
     @MainActor public static func uiFont(_ style: UIFont.TextStyle) -> UIFont {
-        let base = UIFont.preferredFont(forTextStyle: style)
+        uiFont(style, compatibleWith: nil)
+    }
+
+    /// Native consumers with a SwiftUI size override must measure and render
+    /// with that same category, including the system-font fallback.
+    @MainActor public static func uiFont(_ style: UIFont.TextStyle,
+                                        compatibleWith traits: UITraitCollection?) -> UIFont {
+        let base = UIFont.preferredFont(forTextStyle: style, compatibleWith: traits)
         let family: UIFontDescriptor.SystemDesign
         switch design {
         case .rounded: family = .rounded
@@ -80,6 +87,7 @@ public enum HanlinMorphStyle {
     public static let topInset: CGFloat = 12
     public static let bottomInset: CGFloat = 14
     public static let hostSpacing: CGFloat = 6
+    public static let capabilityHorizontalInset: CGFloat = 22
     public static let sendButtonSize: CGFloat = 34
     public static let sendButtonInset: CGFloat = 9
     public static let editorMinimumHeight: CGFloat = 38
