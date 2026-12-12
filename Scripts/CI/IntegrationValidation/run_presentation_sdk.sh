@@ -122,7 +122,7 @@ PY
   set +e
   python3 - "$root" "$package" "$scratch" "$evidence" "${native_selectors[@]}" <<'PY'
 from pathlib import Path
-import hashlib,json,os,re,resource,signal,sys,time
+import hashlib,json,os,re,resource,signal,subprocess,sys,time
 root,package,scratch,evidence=map(Path,sys.argv[1:5])
 selectors=sys.argv[5:]
 sys.path.insert(0,str(root/"Scripts/CI/SimulatorAcceptance"))
@@ -131,12 +131,72 @@ import execution,run_app
 # This path creates no simulator and imports no private Mac admission module.
 def cancelled(number,_frame):
     raise KeyboardInterrupt("Original package BFT cancelled: "+str(number))
+def observe_memory(snapshot):
+    # Boundary observations only. The original BFT owns its unchanged deadline
+    # and process group; these same short CI utilities are not a peak monitor.
+    snapshot.update(status="OBSERVING",captures={},snapshotOnly=True)
+    for name,argv,limit in (
+        ("pressure",["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"],5),
+        ("vm",["/usr/bin/vm_stat"],10)):
+        row={"argv":argv,"deadlineSeconds":limit,"startedAtUTC":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
+             "returnCode":None,"timedOut":False,"stdout":"","stderr":"","error":None}
+        snapshot["captures"][name]=row
+        began=time.monotonic()
+        try:
+            observed=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                text=True,encoding="utf-8",errors="replace",timeout=limit,check=False)
+            row.update(returnCode=observed.returncode,stdout=observed.stdout,stderr=observed.stderr)
+            if observed.returncode!=0:
+                row["error"]="Observation utility returned a nonzero status"
+        except subprocess.TimeoutExpired as error:
+            row.update(timedOut=True,error=repr(error),stdout=error.stdout or "",stderr=error.stderr or "")
+        except Exception as error:
+            row["error"]=repr(error)
+        except BaseException as error:
+            row["error"]=repr(error)
+            snapshot["status"]="INTERRUPTED"
+            raise
+        finally:
+            row["elapsedSeconds"]=time.monotonic()-began
+            row["finishedAtUTC"]=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
+            for channel in ("stdout","stderr"):
+                value=row[channel]
+                if isinstance(value,bytes):value=value.decode("utf-8","replace")
+                raw=value.encode("utf-8")
+                row[channel+"Bytes"]=len(raw)
+                row[channel+"SHA256"]=hashlib.sha256(raw).hexdigest()
+                row[channel+"Truncated"]=len(raw)>65536
+                row[channel]=raw[:65536].decode("utf-8","replace")
+                if len(raw)>65536 and row["error"] is None:
+                    row["error"]="Observation text exceeded its 64KiB retained bound"
+    snapshot["status"]="OBSERVED" if all(
+        row["returnCode"]==0 and not row["timedOut"] and row["error"] is None
+        for row in snapshot["captures"].values()) else "FAILED_OR_PARTIAL"
+    try:
+        pressure=snapshot["captures"]["pressure"]
+        vm=snapshot["captures"]["vm"]
+        if pressure["returnCode"]==0 and pressure["error"] is None:
+            snapshot["memoryPressureLevel"]=int(pressure["stdout"].strip())
+        if vm["returnCode"]==0 and vm["error"] is None:
+            match=re.search(r"page size of (\d+) bytes",vm["stdout"])
+            if match is None:raise ValueError("VM page-size observation is missing")
+            pages={m.group(1):int(m.group(2)) for m in re.finditer(r"^([^:\n]+):\s+(\d+)\.",vm["stdout"],re.M)}
+            snapshot["pageSizeBytes"]=int(match.group(1))
+            snapshot["pages"]=pages
+            snapshot["availableRAMSnapshotBytes"]=(pages["Pages free"]+pages["Pages inactive"]+pages["Pages speculative"])*snapshot["pageSizeBytes"]
+            snapshot["availableRAMMethod"]="free+inactive+speculative pages"
+    except Exception as error:
+        snapshot["parseError"]=repr(error)
+        snapshot["status"]="FAILED_OR_PARTIAL"
+
 previous={number:signal.signal(number,cancelled) for number in (signal.SIGINT,signal.SIGTERM)}
 started=time.monotonic()
 result=None
 scheme_return=None
 build_invoked=False
+memory_snapshots={"before":{"status":"NOT_OBSERVED"},"after":{"status":"NOT_OBSERVED"}}
 try:
+    observe_memory(memory_snapshots["before"])
     os.chdir(package)
     manifest=package/"Package.swift"
     package_names=re.findall(r'let\s+package\s*=\s*Package\s*\(\s*name:\s*"([^"]+)"',manifest.read_text())
@@ -152,7 +212,7 @@ try:
         "-packageCachePath",str(scratch/"NativePackageCache"),
         "-resultBundlePath",str(evidence/"NativeBuild.xcresult"),
         "-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates",
-        "-skipPackagePluginValidation","-skipMacroValidation","-jobs","1",
+        "-skipPackagePluginValidation","-skipMacroValidation","-jobs","2",
         *["-only-testing:"+selector for selector in selectors],
         "ARCHS=arm64","ONLY_ACTIVE_ARCH=YES","CODE_SIGNING_ALLOWED=NO"]
     if execution.deadline(argv)!=1800:
@@ -160,25 +220,37 @@ try:
     build_invoked=True
     result=execution.logged(argv,evidence/"native-build.log")
 finally:
-    for number,handler in previous.items():
-        signal.signal(number,handler)
-    own=resource.getrusage(resource.RUSAGE_SELF)
-    children=resource.getrusage(resource.RUSAGE_CHILDREN)
-    observation={
-        "status":"ACTUAL_ORIGINAL_BFT_PROCESS_RESOURCE_OBSERVATION",
-        "controllerPID":os.getpid(),"buildReturnCode":result,
-        "originalBFTInvoked":build_invoked,"schemeListReturnCode":scheme_return,
-        "observationIncludesOriginalSchemeListing":False,
-        "originalSchemeListCaptureDeadlineSeconds":120,
-        "elapsedSeconds":time.monotonic()-started,"originalCaptureDeadlineSeconds":1800,
-        "xcodeBuildJobs":1,"requestedBuildArchitecture":"arm64","onlyActiveArchitectureRequested":True,
-        "resourceUnits":"Darwin getrusage ru_maxrss bytes",
-        "self":{"maxRSSBytes":own.ru_maxrss,"userCPUSeconds":own.ru_utime,"systemCPUSeconds":own.ru_stime},
-        "reapedChildren":{"maxRSSBytes":children.ru_maxrss,"userCPUSeconds":children.ru_utime,"systemCPUSeconds":children.ru_stime},
-        "rssValuesAreNotConcurrentProcessTreePeak":True,
-        "entryRAMFitOrMeasuredPeakNotInferred":True,"nativeTestsExecuted":False}
-    (evidence/"native-build-resource-observation.json").write_text(
-        json.dumps(observation,indent=2,sort_keys=True)+"\n")
+    try:
+        # A returned original logged call has already drained its owned group.
+        # Do not start further observations after an unresolved original exception.
+        if build_invoked and result is not None:
+            observe_memory(memory_snapshots["after"])
+        else:
+            memory_snapshots["after"]["reason"]="Original BFT did not return a recorded result"
+    finally:
+        for number,handler in previous.items():
+            signal.signal(number,handler)
+        own=resource.getrusage(resource.RUSAGE_SELF)
+        children=resource.getrusage(resource.RUSAGE_CHILDREN)
+        observation={
+            "status":"ACTUAL_ORIGINAL_BFT_PROCESS_RESOURCE_OBSERVATION",
+            "controllerPID":os.getpid(),"buildReturnCode":result,
+            "originalBFTInvoked":build_invoked,"schemeListReturnCode":scheme_return,
+            "observationIncludesOriginalSchemeListing":False,
+            "originalSchemeListCaptureDeadlineSeconds":120,
+            "elapsedSeconds":time.monotonic()-started,"originalCaptureDeadlineSeconds":1800,
+            "elapsedIncludesBoundedMemorySnapshots":True,
+            "xcodeBuildJobs":2,"requestedBuildArchitecture":"arm64","onlyActiveArchitectureRequested":True,
+            "resourceUnits":"Darwin getrusage ru_maxrss bytes",
+            "self":{"maxRSSBytes":own.ru_maxrss,"userCPUSeconds":own.ru_utime,"systemCPUSeconds":own.ru_stime},
+            "reapedChildren":{"maxRSSBytes":children.ru_maxrss,"userCPUSeconds":children.ru_utime,"systemCPUSeconds":children.ru_stime},
+            "rssValuesAreNotConcurrentProcessTreePeak":True,
+            "rusageIncludesBoundedMemorySnapshotUtilities":True,
+            "memorySnapshotsAreBoundaryObservations":True,"memorySnapshots":memory_snapshots,
+            "memorySnapshotFailuresDoNotRelabelOriginalBFT":True,
+            "entryRAMFitOrMeasuredPeakNotInferred":True,"nativeTestsExecuted":False}
+        (evidence/"native-build-resource-observation.json").write_text(
+            json.dumps(observation,indent=2,sort_keys=True)+"\n")
 raise SystemExit(result)
 PY
   native_status=$?

@@ -54,7 +54,7 @@ jobs:
           evidence = root / 'build/presentation-sdk-evidence'
           evidence.mkdir(parents=True, exist_ok=True)
           pinned = {
-              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '7545a6f3cefbfa9f0954a6c37edcc9c26dbf44f86980a572e41c505d947e0813',
+              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '2bf70fdfba935ceb1acc6cd362728662abaf421699ff627cae2b4f925cc23cf1',
               'Scripts/CI/select_stable_xcode.py': 'cd75030ec922df607480cc3490e41b2630df683adf4032cff2e93046a97e5258',
               'Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HanlinRichDocumentTests.swift': '9721c1383a7811c152e67038cd944a52b1b1ac05e99d769abb2d6e8e270c3cf1',
               'Scripts/OpenUI/rich-document.test.mjs': '1133428e993d9214ee30079ed394f4201d8b67de7f866302e496b192a44a694d',
@@ -165,7 +165,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 7
+          fetch-depth: 8
           persist-credentials: false
 
       - name: Authenticate original package-native source, lock and actual runner resources
@@ -190,22 +190,23 @@ jobs:
                and os.environ.get("GITHUB_REF")=="refs/heads/qualification/hanlin-original-media-native-20261212-f0c3921f",
                "This optional job belongs only to the reviewed isolated qualification branch")
           source=git("rev-parse","HEAD")
-          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="29d6b9f79d3943855f7e6de27692c6e8454b30c9"
-               and git("rev-parse","HEAD^^")=="af228e9744c195ff9f6178d63494396c84ef97d8"
-               and git("rev-parse","HEAD^^^")=="d46320c816684a488af3c2cce17964e6dbeb19d8"
-               and git("rev-parse","HEAD^^^^")=="e7da8707f39d252c7912f087cba93c6c65a2da96"
-               and git("rev-parse","HEAD^^^^^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
-               and git("rev-parse","HEAD^^^^^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
-               "Actual architecture-only child, all retained failed parents and original SDK base differ")
+          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="c5d97c0d844df46f67d0a4ef480acc0095d6c81b"
+               and git("rev-parse","HEAD^^")=="29d6b9f79d3943855f7e6de27692c6e8454b30c9"
+               and git("rev-parse","HEAD^^^")=="af228e9744c195ff9f6178d63494396c84ef97d8"
+               and git("rev-parse","HEAD^^^^")=="d46320c816684a488af3c2cce17964e6dbeb19d8"
+               and git("rev-parse","HEAD^^^^^")=="e7da8707f39d252c7912f087cba93c6c65a2da96"
+               and git("rev-parse","HEAD^^^^^^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
+               and git("rev-parse","HEAD^^^^^^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
+               "Actual two-job observation child, retained failed parents and original SDK base differ")
           expected_changes=[".github/workflows/validate-rich-document-sdk.yml","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
           changed=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^","HEAD"],text=True,timeout=20).split("\0")))
           expected_original_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift","Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
-          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^^^^^","HEAD"],text=True,timeout=20).split("\0")))
+          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^^^^^^","HEAD"],text=True,timeout=20).split("\0")))
           need(changed==expected_changes and original_changes==expected_original_changes
                and not git("status","--porcelain","--untracked-files=no"),
-               "Only the reviewed native architecture entry/workflow correction may differ from the failed parent")
+               "Only the reviewed two-job entry/workflow observation correction may differ from the failed parent")
           pins={
-              "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "7545a6f3cefbfa9f0954a6c37edcc9c26dbf44f86980a572e41c505d947e0813",
+              "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "2bf70fdfba935ceb1acc6cd362728662abaf421699ff627cae2b4f925cc23cf1",
               "Scripts/CI/SimulatorAcceptance/execution.py": "ad83da07639d77cf67f1669d43a05fa6f38c86ce04093481d1b42b415d551bdf",
               "Scripts/CI/SimulatorAcceptance/run_app.py": "0fcdb7b819de67ecc21305bd9a74765e346881ec370e7b8f8ca4a015e86acb66",
               "Scripts/CI/SimulatorAcceptance/gate.py": "e26c78c8def3fc27ccf256e8e3f8413649391c89677c3f8703804293f313ae7c",
@@ -251,9 +252,9 @@ jobs:
               "futureNEWForecastBytes":future_new,"diskHeadroomBytes":headroom,
               "priorUncalibratedRAMEstimateBytes":prior_ram,
               "memoryPressureLevel":pressure,"normalMemoryPressureRequired":1,
-              "memoryAdmission":"bounded single-job original build on a fresh isolated standard hosted VM; actual host architecture is recorded separately",
+              "memoryAdmission":"prospective bounded two-job original build on a fresh isolated standard hosted VM; actual host architecture is recorded separately; aggregate working-set fit is not measured",
               "availableSnapshotIsNotWorkloadPeakOrFreeAllocationGuarantee":True,
-              "RAMWorkingSetPeakVerified":False,"xcodeBuildJobs":1,
+              "RAMWorkingSetPeakVerified":False,"xcodeBuildJobs":2,
               "forecastIsProspectiveEstimate":True,"observedPackageBuildPeak":None,
               "forecastBasis":"3 GiB source/dependency/cache growth + 2 GiB build products and intermediates + 2 GiB mode-preserving transfer + 1 GiB logs/results/metadata; one GiB separate CI disk headroom",
               "mainMacResourcePolicyApplied":False,"privateMacLeaseAcquired":False}
@@ -268,9 +269,21 @@ jobs:
                "The bounded original attempt requires a standard hosted VM with at least 7GiB RAM at normal memory pressure")
           record={"status":"SOURCE_AUTHENTICATED_DIRECT_ORIGINAL_XCODE27_BUILD_JOB",
               "sourceSHA":source,"treeSHA":git("rev-parse","HEAD^{tree}"),
-              "parentSHA":"29d6b9f79d3943855f7e6de27692c6e8454b30c9",
+              "parentSHA":"c5d97c0d844df46f67d0a4ef480acc0095d6c81b",
               "originalSDKBaseSHA":"d048acdf816adc716eae1604cd382518b80c5f81",
               "changedPaths":changed,"originalBaseChangedPaths":original_changes,
+              "retainedPriorArm64PackageBFTTimeout":{"run":48987191091,"job":150673291852,
+                  "sourceSHA":"c5d97c0d844df46f67d0a4ef480acc0095d6c81b",
+                  "artifact":16623037527,"artifactBytes":22368018,
+                  "artifactSHA256":"6b42447917908fc8fa40455d501e31995404bcf0807c904e9d2af8d710c5e1ab",
+                  "processSHA256":"b5fcb8099c45a9f9990847c46930067bba3a244dcd293d665bceb61ca59463ab",
+                  "resourceObservationSHA256":"d0e0bdae73f9fce568e9412787681013efbe0c2afe60f23f80004063738cb356",
+                  "fullBuildLogSHA256":"2bf411dc33b42be2fb5a27e988f38bc85957146d43987177db7bde7005c8f352",
+                  "deadlineSeconds":1800,"durationSeconds":1800.273362042,
+                  "timedOut":True,"xcodeBuildJobs":1,"targetArchitecture":"arm64",
+                  "recordedTargetGraphCount":120,"aggregatePeakMeasured":False,
+                  "perTargetDurationsAvailable":False,"sourceCompilePassClaimed":False,
+                  "nativeAcceptance":"NOT_RUN"},
               "retainedPriorSchemeListTimeout":{"run":48978751550,"job":150646254349,
                   "artifact":16619005902,"artifactBytes":22187950,
                   "artifactSHA256":"3862890956f64768b6e8a893da26f0030b617c3a392fcf3d8fbe7c75176f4cdd",
@@ -505,7 +518,7 @@ jobs:
                    and process["argv"].count("-scheme")==1
                    and process["argv"][process["argv"].index("-scheme")+1]=="HanlinPresentationSDK-Package"
                    and process["argv"].count("-jobs")==1
-                   and process["argv"][process["argv"].index("-jobs")+1]=="1"
+                   and process["argv"][process["argv"].index("-jobs")+1]=="2"
                    and [arg for arg in process["argv"] if arg.startswith("ARCHS=")]==["ARCHS=arm64"]
                    and [arg for arg in process["argv"] if arg.startswith("ONLY_ACTIVE_ARCH=")]==["ONLY_ACTIVE_ARCH=YES"]
                    and [arg for arg in process["argv"] if arg.startswith("-only-testing:")]==["-only-testing:"+s for s in selectors]
@@ -516,7 +529,11 @@ jobs:
               resource_path=evidence/"native-build-resource-observation.json"
               measured=json.loads(resource_path.read_text())
               need(measured["status"]=="ACTUAL_ORIGINAL_BFT_PROCESS_RESOURCE_OBSERVATION"
-                   and measured["buildReturnCode"]==0 and measured["xcodeBuildJobs"]==1
+                   and measured["buildReturnCode"]==0 and measured["xcodeBuildJobs"]==2
+                   and measured["memorySnapshotsAreBoundaryObservations"] is True
+                   and measured["rusageIncludesBoundedMemorySnapshotUtilities"] is True
+                   and measured["memorySnapshotFailuresDoNotRelabelOriginalBFT"] is True
+                   and set(measured["memorySnapshots"])=={"before","after"}
                    and measured["requestedBuildArchitecture"]=="arm64"
                    and measured["onlyActiveArchitectureRequested"] is True
                    and measured["originalCaptureDeadlineSeconds"]==1800
