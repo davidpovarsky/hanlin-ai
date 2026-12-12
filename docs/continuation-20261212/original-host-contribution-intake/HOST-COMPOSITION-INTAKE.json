@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "title": "Original full-Application host composition and Torah contribution intake",
+  "reviewer": "/root/editor_ud_recovery",
+  "status": "PUBLIC_FACTORY_AND_DOMAIN_CONTRIBUTOR_FOUND; ORIGINAL_FULL_APP_ADDITIVE_COMPOSITION_PORT_NOT_FOUND_IN_REVIEWED_SOURCE",
+  "sourceOnly": true,
+  "primaryPins": {
+    "hanlin": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+    "originalHanlin": "1a380afd7f9e78bf5630af0043dad2e219da8c6a",
+    "notebook": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+    "torahInspectorKit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+  },
+  "scope": {
+    "method": "Immutable Git blob and exact-symbol reads from the existing owned repositories, with an independent connected GitHub read of HanlinApplicationConfiguration at the same pin.",
+    "noSourceMutation": true,
+    "noNewCheckout": true,
+    "noClone": true,
+    "noHistoryScan": true,
+    "noMacAction": true,
+    "noParserCompilerOrNative": true
+  },
+  "principalSourceComparison": {
+    "count": 12,
+    "allByteEqual": true,
+    "detailsFile": "SOURCE-INTAKE.json"
+  },
+  "conclusion": [
+    "The existing HanlinApplicationHostServicesFactory is the real consumer hook: it is called after the actual original root or delegated-child Session identity and original store/host exist.",
+    "Returning the original services preserves the original concrete capabilities and callbacks, but adds no Notebook read/selection/quote tools.",
+    "The public HanlinTorahToolContributor is existing domain implementation. It deliberately expects attachment in the original host catalog and execute switch; it is not an AgentSession, host, dispatcher, or grant store.",
+    "At the reviewed pins, the original full-App HanlinAppHostIntegration is internal and has no public additive-contributor installer. Its only additionalTools argument is the internal split tool. No production composite/delegating HanlinHostIntegration implementation was found in the bounded canonical module trace.",
+    "An outer host which merely appends tools and forwards the unchanged original invocation cannot transparently preserve existing tools: the original host recomputes its own catalog and requires exact routingTableRevision equality. Revision translation or keeping an unchanged revision for a changed aggregate would introduce unreviewed composition semantics.",
+    "The coordinated producer gap is an additive composition boundary in the same original host, covering complete catalog revision, original execution/consent, capability/profile exposure and exact provenance. This review proposes no new public API name or replacement host/runtime/store."
+  ],
+  "publicAPIs": [
+    {
+      "symbol": "HanlinApplicationHostServices",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift"
+      },
+      "signature": "public struct HanlinApplicationHostServices: Sendable",
+      "fields": [
+        "host: any HanlinHostIntegration",
+        "capabilities: (any HanlinHostCapabilitySource)?",
+        "interactions: (any HanlinHostInteractionSource)?",
+        "onHostResult",
+        "onHostProgress",
+        "onRunCompletion",
+        "onSessionInvalidated"
+      ],
+      "notes": "The four optional callbacks observe original Session results/progress/completion/invalidation. They do not replace original presentation or store callbacks."
+    },
+    {
+      "symbol": "HanlinApplicationHostServicesFactory",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift"
+      },
+      "signature": "@MainActor @Sendable (HanlinHostSession, HanlinApplicationHostServices) async throws -> HanlinApplicationHostServices",
+      "consumerConfiguration": "HanlinApplicationConfiguration.init(... hostServices: HanlinApplicationHostServicesFactory? = nil, ...)"
+    },
+    {
+      "symbol": "HanlinHostIntegration",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift"
+      },
+      "members": [
+        "apiVersion",
+        "context(for:)",
+        "catalog(for:)",
+        "execute(_:progress:)",
+        "cancel(_:)",
+        "open(_:)"
+      ],
+      "notes": "Host remains live authority, including exact schemas, current revision, permission, cancellation and native mutation/receipt truth."
+    },
+    {
+      "symbol": "HanlinHostCapabilitySource",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift"
+      },
+      "signature": "func prepareStep(_ step: Int, session: HanlinHostSession) async throws -> HanlinHostStepPreparation"
+    },
+    {
+      "symbol": "HanlinHostAgentProfileSource",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentToolScope.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentToolScope.swift"
+      },
+      "signature": "public protocol HanlinHostAgentProfileSource: HanlinHostCapabilitySource; func prepareAgentProfile(_:session:) async throws -> HanlinAgentToolScope"
+    },
+    {
+      "symbol": "HanlinHostInteractionSource",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostInteraction.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostInteraction.swift"
+      },
+      "signature": "func prepareInteraction(_ request: HanlinHostInteractionRequest) async throws -> HanlinHostInteractionContinuation",
+      "notes": "Input admission for the same canonical model turn, not business mutation or tool execution."
+    },
+    {
+      "symbol": "HanlinHostCancellationDrainSource",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift"
+      },
+      "signature": "func drainCancelledInvocation(_ invocation: HanlinToolInvocationID) async -> HanlinHostExecutionResult?",
+      "notes": "Optional dynamic host capability used by Dispatcher at cancellation and normal EOF. No such conformance found on this concrete App host; a future composition must not erase a real supplied conformance."
+    },
+    {
+      "symbol": "HanlinHostNavigationTransitionSource",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostNavigationTransition.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostNavigationTransition.swift"
+      },
+      "signature": "func openWithContextTransition(_:session:) async throws -> HanlinHostNavigationReceipt",
+      "notes": "Optional dynamic host capability; ordinary open does not confer its successor-context behavior."
+    }
+  ],
+  "originalSessionWiring": {
+    "source": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift"
+    },
+    "rootLines": [
+      1505,
+      1600
+    ],
+    "childLines": [
+      1837,
+      1888
+    ],
+    "steps": [
+      "Issue original context/session identity from original conversation/scene generation.",
+      "Construct or retain the original conversation store and internal HanlinAppHostIntegration.",
+      "Set original toolAdapter and scoped consent callback.",
+      "Invoke configuration.hostServices with identity and original host/capabilities/interactions.",
+      "Construct the original HanlinAgentSession using the returned services and original engine/store.",
+      "Wire original presentation/store/split effects and then the returned observation callbacks."
+    ],
+    "childBoundary": "The factory is also called for genuine delegated child identities. Child identity must not be rewritten to the displayed parent."
+  },
+  "originalConcreteHostConstraints": {
+    "source": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift"
+    },
+    "actualConformances": [
+      "HanlinHostIntegration",
+      "HanlinHostAgentProfileSource",
+      "HanlinHostInteractionSource"
+    ],
+    "access": "internal @MainActor final class",
+    "catalog": {
+      "lines": [
+        62,
+        81
+      ],
+      "internalBuilder": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolCatalog.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinOriginalToolCatalog.swift"
+      },
+      "additionalTools": "includesSplit ? [try Self.splitTool()] : []",
+      "revision": "Canonical SHA256 over every emitted descriptor, alias, write guarantee and exact original schema; cached with original adapter/generation/split state."
+    },
+    "invocationGuard": {
+      "executionSource": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift"
+      },
+      "lines": [
+        63,
+        73
+      ],
+      "condition": "current.revision == invocation.request.routingTableRevision",
+      "splitAlsoEnforces": true
+    },
+    "exposure": {
+      "hostLines": [
+        84,
+        109
+      ],
+      "sessionSource": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift"
+      },
+      "profileLines": [
+        558,
+        570
+      ],
+      "stepLines": [
+        650,
+        669
+      ],
+      "facts": [
+        "Session dynamically casts capabilities to HanlinHostAgentProfileSource.",
+        "Original App profile preparation resolves its own original adapter/catalog scope.",
+        "Step preparation supplies original active aliases/skill IDs/instructions.",
+        "Adding catalog entries without corresponding original scoped exposure does not make them usable.",
+        "Replacing this concrete capabilities value with a basic prepareStep-only object loses original profile behavior."
+      ]
+    },
+    "knownComponentRoute": {
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLY/Downstream/SDK/HanlinAssistantConversationHost.swift",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinAssistantConversationHost.swift"
+      },
+      "api": "beginRequest(hostCatalog: HanlinHostCatalog, attachments: [HanlinCapabilityAttachment] = []) async throws",
+      "limit": "Public assistant-component route made by HanlinAssistantServices; not an installer into the existing full-Application host. It owns separate request-scoped AssistantCapabilitySession preparation. No replacement of the present full-App route is proposed."
+    }
+  },
+  "torahContribution": {
+    "source": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolContributor.swift",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolContributor.swift"
+    },
+    "authoritySource": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahHostAuthority.swift",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahHostAuthority.swift"
+    },
+    "schemaSource": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift"
+    },
+    "historicalOwnerRecord": {
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "Packages/HanlinTorahTools/README.md",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/Packages/HanlinTorahTools/README.md"
+      },
+      "task": "1221075583825090",
+      "ownerAsRecorded": "PRO-02 corpus/domain contributor, /root/corpus",
+      "hostContractAsRecorded": "f2e6b256ae7b94a0da938f30bd2998d1003fe71c",
+      "notLiveWriterClaim": true
+    },
+    "initializer": "public init(registry: TorahProviderRegistry, authority: HanlinTorahHostAuthority, nativeQuoteInsertion: HanlinTorahNativeQuoteInsertion? = nil) throws",
+    "methods": [
+      "tools(for: HanlinHostContext, alongside: [HanlinHostTool]) async throws -> [HanlinHostTool]",
+      "recognizes(_ invocation: HanlinHostInvocation) -> Bool",
+      "execute(_ invocation: HanlinHostInvocation) async -> HanlinHostExecutionResult"
+    ],
+    "providerIdentity": "torah.shared",
+    "descriptorRevision": 2,
+    "operations": [
+      {
+        "alias": "torah_get_section",
+        "guarantee": "readOnly"
+      },
+      {
+        "alias": "torah_search_text",
+        "guarantee": "readOnly"
+      },
+      {
+        "alias": "torah_cite",
+        "guarantee": "readOnly"
+      },
+      {
+        "alias": "torah_insert_quote",
+        "guarantee": "atomicRevisionMutation"
+      }
+    ],
+    "authoritySignatures": [
+      "@Sendable (HanlinHostContext) async throws -> HanlinTorahAccess",
+      "@Sendable (HanlinHostInvocation, HanlinTorahOperation) async throws -> HanlinTorahAccess"
+    ],
+    "authorityContract": "Both callbacks are required, rechecking live app/account/workspace/scene, selection/source revision, full catalog, original reservation, cancellation and effective consent before and after provider suspension. Original Inspector context must also be validated when used. Network defaults false and cannot be enabled by model arguments.",
+    "registry": "Uses the existing TorahProviderRegistry and its original read/search/citation operations, preserving exact source fields and bounded output; it owns no separate provider or execution engine.",
+    "collision": "tools(for:alongside:) rejects both alias and logical-ID collisions. Original application TorahStudyNativeTools defines torah_get_section and torah_search_text; if those originals are exposed, both old and new operations cannot simply be appended.",
+    "nativeInsertion": "Absent unless real original document/revision/selection, operation permission and native callback exist. The callback requires atomic original effect checks and an actual correlated receipt; a draft or void UI callback is insufficient.",
+    "graph": "Root HanlinSDK already exports HanlinTorahTools. Add that product to the same existing Hanlin package dependency, not a second nested package graph; Kit is exact fc4b0aca347e6ad9f9172231b3f06d0fba184fea.",
+    "acceptance": "README records authored synthetic domain-contributor tests as NOT_RUN by that author. This intake establishes no later acceptance or Notebook runtime integration."
+  },
+  "sourceContextAndProvenance": {
+    "appIssueSource": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift"
+    },
+    "facts": [
+      "Original root Session context objectReference is the conversation UUID; selectionReferences defaults empty and sourceRevision defaults nil.",
+      "A factory cannot change that issued context while preserving original Session equality. The current original context does not satisfy Torah native insertion anchors.",
+      "Notebook current ServiceScopes validates existing source/Session ownership and returns original services unchanged."
+    ],
+    "hBoundary": {
+      "reviewedPin": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "symbolSearch": "No originalDisplayedLifetime, displayedSource or HanlinApplicationHostServices extension in the exact SDK and ChatCore source directories.",
+      "currentNotebookUse": "Notebook5c08 ServiceScopes calls original.originalDisplayedLifetime(for: session).",
+      "laterNotification": {
+        "pin": "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7",
+        "parent": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+        "source": "Sibling UI reported authentic Mini-to-A handoff during this review.",
+        "independentlyReadOrAdopted": false
+      },
+      "limit": "H's separately published provenance source must be composed/pinned independently. Do not relabel its API as present at 6c187 or infer adoption from this intake."
+    }
+  },
+  "concreteConsumerHook": {
+    "file": {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "ref": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift",
+      "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/5c08d365419bbd25ba9ca5c65edaff0907f5f422/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift"
+    },
+    "sha256": "7c6ecf1515954155cae57cc17a3d424ae719c02dfdb21406c905c5d6a858da0a",
+    "method": "services(for:original:)",
+    "position": "After the existing genuine origin/registration and original.host.context(for:) validation, before return original.",
+    "status": "Real hook exists, but no verified public additive installer into the supplied concrete original App host was found.",
+    "requiredOwnerWork": "Coordinate with canonical producer owner to expose contributor installation/composition within the same original host/catalog/execution/capability and provenance boundary. Keep original Services and all callback/interactions/optional concrete behavior. This report supplies requirements and existing interfaces, not a speculative implementation."
+  },
+  "acceptance": {
+    "sourceIntake": "COMPLETE",
+    "compiler": "NOT_RUN",
+    "native": "NOT_RUN",
+    "visual": "NOT_RUN",
+    "notebookToolsInstalled": false,
+    "currentMac1Allocation": 0,
+    "currentMac2Allocation": 0,
+    "originalUIKitRoute": "Unchanged, frozen, unentered"
+  }
+}
