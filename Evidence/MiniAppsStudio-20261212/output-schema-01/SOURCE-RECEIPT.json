@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "kind": "Original Studio system-surfaces output-schema documentation source proposal",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/presentation_sdk",
+  "disposition": "AUTHORED_SOURCE_ONLY_INDEPENDENT_PEER_PENDING",
+  "authority": "Root authorized a separate concrete already-owned Presentation/Studio source/doc gap while Main/FINAL01 native-view lifecycle scope remains blocked. Root owns this guide integration; Share confirmed no active/pending/unpublished/equivalent guide writer and is the assigned independent peer.",
+  "currentSource": {
+    "commit": "b94f4cc740981d4f40f613aaaf5a45355c80b6dd",
+    "tree": "4a526731e2233b1cd2090eb152f11ccc672f3f6b",
+    "pr60": {
+      "head": "b94f4cc740981d4f40f613aaaf5a45355c80b6dd",
+      "state": "open",
+      "draft": true,
+      "ref": "fix/coherent-widget-runtime-20261211-3be487f3"
+    },
+    "noCurrentMainEquivalenceClaim": true
+  },
+  "file": {
+    "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+    "preimage": {
+      "git": "42f007576dacfde6ef9ef72abc24dedc36b3bdd0",
+      "bytes": 33120,
+      "sha256": "478c5fffac193d2fb6c024bd78c2ecc62d63fedde2deed81a90979f06a963001"
+    },
+    "postimage": {
+      "git": "eb39c5bde878aa1d6eb5255d4a0c311c67ef7c19",
+      "bytes": 33834,
+      "sha256": "3ad1d95f7a515a03b4fc580d2ac7a662465398c092ddb4ba8256fad5afe5d8f8"
+    },
+    "preserveExistingFileMode": true
+  },
+  "finding": "The existing guide mentions declared output-schema validation only in its final OpenUI section; the shared original native confirmation path already applies the same registered-action contract to widget presentations. It does not state where authors declare that schema or separate core nonterminal draft rejection from the public Snippet error lifecycle.",
+  "change": "Declare any optional result schema in the matching registered\n`actions[].outputSchema` in `script.json`. The original native descriptor binds\nthat action's schema for both widget and OpenUI presentations. Confirmation\nvalidates the exact selected output before writing a terminal success. Saving\nstate or setting output is not proof that the schema has passed.\n\nA schema rejection leaves the shared executor's draft nonterminal; surface\nerror handling still applies. **Run MiniApp Snippet** attempts to cancel its\nsession and propagates the error, so this core behavior does not promise an\neditable retry in the same system Snippet. Omitting the schema preserves the\nexisting JSON-output and confirmation checks.\n\n",
+  "semanticBoundaries": [
+    "The existing registered actions[].outputSchema field remains the source of the optional action result contract. The current installed-catalog publisher binds it into both descriptor forms with the same exact action/handler authority; this edit introduces no metadata field or schema engine.",
+    "Original widget/OpenUI confirmation validates the exact selected output before terminal success; persisted state/output alone is not a schema acceptance result.",
+    "A schema rejection at the shared executor leaves the draft nonterminal, but the public Run MiniApp Snippet error path attempts cancellation and propagates an error. No same-session Apple UI retry promise is made.",
+    "Schema omission preserves the original JSON-output and confirmation checks; action authority and exact revision remain enforced.",
+    "No behavior, caller, runtime, renderer, catalog, store or system integration is changed by documentation."
+  ],
+  "completeInverse": {
+    "groupCount": 1,
+    "groups": [
+      {
+        "index": 1,
+        "label": "Document existing action output-schema confirmation and public Snippet error lifecycle",
+        "offsetUTF16": 16564,
+        "offsetUTF8": 16590,
+        "before": "A supplied output enables confirmation only after the original executor\nacknowledges its durable current revision. Setting output does not approve or\nclose the surface. Cancellation seals that invocation and old callbacks cannot\nrevive it. The existing `$presentation.finish(text)` translation behavior is\npreserved; it is not a substitute for Snippet or Share confirmation.\n\n",
+        "after": "A supplied output enables confirmation only after the original executor\nacknowledges its durable current revision. Setting output does not approve or\nclose the surface. Cancellation seals that invocation and old callbacks cannot\nrevive it. The existing `$presentation.finish(text)` translation behavior is\npreserved; it is not a substitute for Snippet or Share confirmation.\n\nDeclare any optional result schema in the matching registered\n`actions[].outputSchema` in `script.json`. The original native descriptor binds\nthat action's schema for both widget and OpenUI presentations. Confirmation\nvalidates the exact selected output before writing a terminal success. Saving\nstate or setting output is not proof that the schema has passed.\n\nA schema rejection leaves the shared executor's draft nonterminal; surface\nerror handling still applies. **Run MiniApp Snippet** attempts to cancel its\nsession and propagates the error, so this core behavior does not promise an\neditable retry in the same system Snippet. Omitting the schema preserves the\nexisting JSON-output and confirmation checks.\n\n",
+        "beforeBytes": 376,
+        "afterBytes": 1090,
+        "beforeWhole": {
+          "git": "42f007576dacfde6ef9ef72abc24dedc36b3bdd0",
+          "bytes": 33120,
+          "sha256": "478c5fffac193d2fb6c024bd78c2ecc62d63fedde2deed81a90979f06a963001"
+        },
+        "afterWhole": {
+          "git": "eb39c5bde878aa1d6eb5255d4a0c311c67ef7c19",
+          "bytes": 33834,
+          "sha256": "3ad1d95f7a515a03b4fc580d2ac7a662465398c092ddb4ba8256fad5afe5d8f8"
+        },
+        "prefixSHA256": "21bb3f347c1c76db850c15ba149c53b95fc5c3494a1e71f51921931ed95003c2",
+        "suffixSHA256": "b533579d33782ed72a2ed0e0cc4ffdbfc897393e4082da75fdc6d97c46f4047a",
+        "completeForwardExact": true,
+        "completeReverseExact": true
+      }
+    ],
+    "wholeForwardExact": true,
+    "wholeReverseExact": true,
+    "all33120OriginalBytesPreserved": true
+  },
+  "strictPatch": {
+    "git": "67ee3f2a7b261207e7e492c9ea8a639ab27e3ac0",
+    "bytes": 1333,
+    "sha256": "5b4acd5a4c5ada62292be714db871446597d019eb7b46d13ff9b697a437631f3",
+    "files": [
+      {
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "hunks": 1,
+        "additions": 12,
+        "deletions": 0,
+        "segmentGit": "67ee3f2a7b261207e7e492c9ea8a639ab27e3ac0",
+        "segmentBytes": 1333,
+        "segmentSHA256": "5b4acd5a4c5ada62292be714db871446597d019eb7b46d13ff9b697a437631f3",
+        "forwardExact": true,
+        "reverseExact": true
+      }
+    ],
+    "hunks": 1,
+    "additions": 12,
+    "deletions": 0,
+    "noFuzz": true,
+    "wholeForwardAndReverse": true,
+    "fullRemoteBodyReadbackExact": true
+  },
+  "protectedDocContent": {
+    "allOldBytesExact": true,
+    "acceptedRendererFormatParagraphAndMatrixExact": true,
+    "codeFences": [
+      {
+        "index": 1,
+        "bytes": 453,
+        "sha256": "657e071f935850a64a5d88ac3bb1549dc5a4d0ec20bbc4bcaf92f11184778af9",
+        "wholeExact": true
+      },
+      {
+        "index": 2,
+        "bytes": 484,
+        "sha256": "44d6ce725758cea9b1d8497922743ae7e522934eca8dba260bf5597d79cd00ad",
+        "wholeExact": true
+      },
+      {
+        "index": 3,
+        "bytes": 712,
+        "sha256": "6b63e4a6e3c018f1e38722a6c4e5d9dd26b1eb68f5f9417470a15424d163d1e9",
+        "wholeExact": true
+      },
+      {
+        "index": 4,
+        "bytes": 675,
+        "sha256": "a4f3eb8ca270a9c56633c9fdcb80e14b3e9f045f1f9128888e46fbd583540062",
+        "wholeExact": true
+      },
+      {
+        "index": 5,
+        "bytes": 740,
+        "sha256": "6b2d71ef6ba5cc5cc9b59355335287b9db34dbbb6fac793605e660000d1b0ee1",
+        "wholeExact": true
+      },
+      {
+        "index": 6,
+        "bytes": 184,
+        "sha256": "dc75afcab56989a345e8f33ffbbccfb4d205dbb7e28af9318723168bf24554d2",
+        "wholeExact": true
+      },
+      {
+        "index": 7,
+        "bytes": 418,
+        "sha256": "8977113e29916a78f3c5476d7ba0b5fb9d95e32d2611b0db36ef0bf6705558bc",
+        "wholeExact": true
+      },
+      {
+        "index": 8,
+        "bytes": 95,
+        "sha256": "02751f7b994a0f986668cdbad85ded3587c789156efd85fcdf15633fbc9f2bcb",
+        "wholeExact": true
+      },
+      {
+        "index": 9,
+        "bytes": 170,
+        "sha256": "a346dfe3ca2ae2d10d6b20929d9a617b794f782bcfc9d15b1ced216ba6aa65dc",
+        "wholeExact": true
+      }
+    ],
+    "codeFenceCount": 9,
+    "existingSnippetMarkers": 4,
+    "allMarkersExact": true,
+    "existingExamplesAndAcceptanceLimitsUnchanged": true
+  },
+  "sourceReadset": {
+    "completeBodies": 8,
+    "bytes": 352565,
+    "rows": [
+      {
+        "role": "registration",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "git": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+        "bytes": 20137,
+        "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6",
+        "claim": "Registered actions[].outputSchema is decoded into the existing HanlinActionDescriptor; missing output schema remains nil.",
+        "lines": [
+          301,
+          308
+        ],
+        "completeBodyRead": true,
+        "currentCommit": "b94f4cc740981d4f40f613aaaf5a45355c80b6dd",
+        "execution": "NOT_RUN_IN_THIS_TASK"
+      },
+      {
+        "role": "executor",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "git": "2698b167b6b404ca8042baed66dbac782274c1e7",
+        "bytes": 40848,
+        "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272",
+        "claim": "Confirmation binds exact descriptor/input/artifact/revision, validates selected output before terminal completion, and leaves the state unmodified when that validation throws.",
+        "lines": [
+          468,
+          504
+        ],
+        "completeBodyRead": true,
+        "currentCommit": "b94f4cc740981d4f40f613aaaf5a45355c80b6dd",
+        "execution": "NOT_RUN_IN_THIS_TASK"
+      },
+      {
+        "role": "binding",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+        "git": "895f80c02a8bb24abce5f4cdfe12c9baceb8e0c8",
+        "bytes": 6479,
+        "sha256": "387351a7448edc20cb5becdd149dfb7e7c3ac269d0241233fea0cbc782603366",
+        "claim": "Shared widget/OpenUI descriptor schema dispatch and exact registered action schema binding; undeclared legacy or schema-less declarations keep nil without changing existing confirmation checks.",
+        "lines": [
+          85,
+          120
+        ],
+        "completeBodyRead": true,
+        "currentCommit": "b94f4cc740981d4f40f613aaaf5a45355c80b6dd",
+        "execution": "NOT_RUN_IN_THIS_TASK"
+      },
+      {
+        "role": "validator",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",
+        "git": "36948ce0ff3658a60f494125b7d1a7869174e56a",
+        "bytes": 1644,
+        "sha256": "f2169d22d36c2f1f56b6bc0b2c322a61329d543ef23208d564d7a2074891b60c",
+        "claim": "The original bounded schema plan distinguishes unavailable/rejected schema and preserves cancellation.",
+        "lines": [
+          1,
+          43
+        ],
+        "completeBodyRead": true,
+        "currentCommit": "b94f4cc740981d4f40f613aaaf5a45355c80b6dd",
+        "execution": "NOT_RUN_IN_THIS_TASK"
+      },
+      {
+        "role": "publicSnippet",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "git": "3406983a80355d60211b79cf6085ef3449e9e333",
+        "bytes": 21806,
+        "sha256": "946681bb9c8c7a1e9eea3949310a0b874bd17804185464488b8247647d7917c5",
+        "claim": "Run MiniApp Snippet confirms using validateNative, then on error attempts original cancellation and propagates an error; no same-session editable retry promise.",
+        "lines": [
+          261,
+          306
+        ],
+        "completeBodyRead": true,
+        "currentCommit": "b94f4cc740981d4f40f613aaaf5a45355c80b6dd",
+        "execution": "NOT_RUN_IN_THIS_TASK"
+      },
+      {
+        "role": "nativeFixture",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+        "git": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362",
+        "bytes": 30563,
+        "sha256": "f2d2a9be9ebd739d189ca24f7dfcf1966bd31fd3d199c2fc7e9675c3600d407a",
+        "claim": "Existing core fixtures cover missing/rejecting validator, exact retained draft, corrected output and action binding. Its explicit comment separates core retry from RunSnippet public error cancellation.",
+        "lines": [
+          268,
+          317
+        ],
+        "completeBodyRead": true,
+        "currentCommit": "b94f4cc740981d4f40f613aaaf5a45355c80b6dd",
+        "execution": "NOT_RUN_IN_THIS_TASK"
+      },
+      {
+        "role": "richFixture",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+        "git": "5b522638197a53faaced93454439cdfd89db3db5",
+        "bytes": 20287,
+        "sha256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+        "claim": "Existing rich fixtures cover missing/rejecting validator, retained draft, corrected output and durable winner; source inspection only.",
+        "lines": [
+          168,
+          220
+        ],
+        "completeBodyRead": true,
+        "currentCommit": "b94f4cc740981d4f40f613aaaf5a45355c80b6dd",
+        "execution": "NOT_RUN_IN_THIS_TASK"
+      },
+      {
+        "role": "installedCatalogPublisher",
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "git": "d1803aa831e5e313ed95178904473cfa74499924",
+        "bytes": 210801,
+        "sha256": "ac72b4a9f56c952c12ea5b10336d6a48224c816270bdc00cf40b9f701418cdcb",
+        "claim": "The actual current catalog publisher reads package.appDescriptor().actions, binds each widget/OpenUI descriptor through the shared original actionID/exportedSymbol/prepared-handler checks, and publishes those descriptors into the installed intentEntities record consumed by native confirmation.",
+        "lines": [
+          2473,
+          2549
+        ],
+        "completeBodyRead": true,
+        "currentCommit": "b94f4cc740981d4f40f613aaaf5a45355c80b6dd",
+        "execution": "NOT_RUN_IN_THIS_TASK"
+      }
+    ],
+    "currentPathJoins": "Current immutable directory/file/tree reads bind all eight source/test paths. The original production publisher is explicitly joined in this final receipt; only its relevant binding path was semantically inspected. Already-held complete bodies were reused where available, and no native/fixture test was executed."
+  },
+  "asanaAndOwnership": {
+    "taskSnapshots": [
+      {
+        "label": "Presentation",
+        "task": "1220636669052920",
+        "modifiedAt": "2026-12-12T18:50:23.784Z",
+        "completed": false,
+        "returnedComments": 50,
+        "latestStory": {
+          "gid": "1221440586468077",
+          "createdAt": "2026-12-12T18:50:23.783Z"
+        },
+        "afterLifecycleRequest": []
+      },
+      {
+        "label": "Studio",
+        "task": "1221078484607767",
+        "modifiedAt": "2026-12-12T18:22:22.074Z",
+        "completed": false,
+        "returnedComments": 50,
+        "latestStory": {
+          "gid": "1221440590324212",
+          "createdAt": "2026-12-12T18:22:22.073Z"
+        },
+        "afterLifecycleRequest": []
+      },
+      {
+        "label": "ARCH",
+        "task": "1221233946586333",
+        "modifiedAt": "2026-12-12T18:22:20.156Z",
+        "completed": false,
+        "returnedComments": 50,
+        "latestStory": {
+          "gid": "1221440590315759",
+          "createdAt": "2026-12-12T18:22:20.155Z"
+        },
+        "afterLifecycleRequest": []
+      }
+    ],
+    "lifecycleRequest": "1221440586468077",
+    "requestAt": "2026-12-12T18:50:23.783Z",
+    "boundedFinding": "No later reply or exact owner/ref/driver clearance appeared in the current returned task records. This is an Asana observation, not an inference from the offline inbox or a claim about all other channels.",
+    "blockedSourceScope": [
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "AI_HLYTests/HanlinNativePresentationTests.swift"
+    ],
+    "productAuthoringInBlockedScope": 0,
+    "rootLaterHandoff": "Root separately reports its recovered original inbox requests to Main/SQC; those pending joins remain Root-owned and are not satisfied by this doc proposal."
+  },
+  "existingTests": {
+    "native": [
+      "declaredSchemaKeepsRejectedDraftCorrectable",
+      "nativeActionSchemaBindingUsesTheOriginalDeclaration"
+    ],
+    "rich": [
+      "declaredSchemaRequiresAValidatorBeforeTheTerminalWrite",
+      "rejectedOutputRemainsCorrectableAndTheCommittedWinnerIsDurable"
+    ],
+    "status": "Existing source assertions inspected only. No new execution or inherited PASS is claimed."
+  },
+  "sourceDelivery": {
+    "candidateFullReadback": {
+      "git": "eb39c5bde878aa1d6eb5255d4a0c311c67ef7c19",
+      "bytes": 33834,
+      "sha256": "3ad1d95f7a515a03b4fc580d2ac7a662465398c092ddb4ba8256fad5afe5d8f8",
+      "full": true,
+      "wholeTextEqual": true
+    },
+    "patchFullReadback": {
+      "git": "67ee3f2a7b261207e7e492c9ea8a639ab27e3ac0",
+      "bytes": 1333,
+      "sha256": "5b4acd5a4c5ada62292be714db871446597d019eb7b46d13ff9b697a437631f3",
+      "full": true
+    },
+    "receiptReadback": "Final receipt identity and complete remote readback are supplied in the final handoff.",
+    "installedSDK": "Git source publication alone does not update the installed SDK. Root retains its original staging/fingerprint and Host/docs producer responsibilities.",
+    "supersededReceipt": {
+      "git": "7c35552fb95bdd171f9ec2b423af43c007b36bea",
+      "bytes": 17477,
+      "sha256": "25dadf2af3aeae3a11d923048e9f482c6dcab35f5c252cf5dc86c7c8890e80ab",
+      "status": "Intermediate source receipt before the explicit installed-catalog caller join; candidate/patch/inverse unchanged.",
+      "fullRemoteReadbackExact": true
+    }
+  },
+  "actions": {
+    "authoredProductCodePaths": 0,
+    "authoredTestPaths": 0,
+    "authoredDocPaths": 1,
+    "hostCalls": 0,
+    "compilerCalls": 0,
+    "generatorCalls": 0,
+    "testsRun": 0,
+    "workflowDispatches": 0,
+    "artifactGETs": 0,
+    "treeOrCommitWrites": 0,
+    "branchOrRefWrites": 0,
+    "AsanaWritesThisTask": 0
+  },
+  "next": "Share independently reviews this exact one-file paragraph insertion; Root owns source integration. Actual native-view lifecycle work still awaits the precise owner/ref/driver join."
+}
