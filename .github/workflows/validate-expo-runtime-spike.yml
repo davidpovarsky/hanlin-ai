@@ -7,7 +7,7 @@ on:
         description: Focused widget package verification or the existing app/simulator validation
         type: choice
         default: full
-        options: [full, widget-package, widget-native-subset]
+        options: [full, widget-package, widget-native-subset, bridge-package]
       simulator_suite:
         description: Restrict a full simulator run after inspecting dependency impact
         type: choice
@@ -69,13 +69,14 @@ jobs:
             build/widget-native-subset
           retention-days: 14
   validate-widget-package:
-    if: inputs.validation_scope == 'widget-package'
+    if: inputs.validation_scope == 'widget-package' || inputs.validation_scope == 'bridge-package'
     name: Compile widget source and execute package regression tests
     runs-on: xcode-27
     timeout-minutes: 30
     env:
       HANLIN_WIDGET_EVIDENCE_DIR: ${{ github.workspace }}/build-logs/widgets/rendered
       WIDGET_PACKAGE_TEST_FILTER: ${{ inputs.package_test_filter }}
+      WIDGET_PACKAGE_TEST_PATH: ${{ inputs.validation_scope == 'bridge-package' && 'Packages/HanlinMiniAppsBridge' || 'Packages/HanlinPlatform' }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
@@ -91,6 +92,7 @@ jobs:
           echo "DEVELOPER_DIR=$selected_xcode/Contents/Developer" >> "$GITHUB_ENV"
           echo "build=$(DEVELOPER_DIR="$selected_xcode/Contents/Developer" xcodebuild -version | sed -n '2s/^Build version //p')" >> "$GITHUB_OUTPUT"
       - uses: actions/cache/restore@v6.1.0
+        if: inputs.validation_scope == 'widget-package'
         id: widget-spm-cache
         with:
           path: Packages/HanlinPlatform/.build
@@ -108,9 +110,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          swift test --package-path Packages/HanlinPlatform --filter "$WIDGET_PACKAGE_TEST_FILTER" 2>&1 | tee build-logs/widgets/package-tests.log
+          if [[ "$WIDGET_PACKAGE_TEST_PATH" == 'Packages/HanlinMiniAppsBridge' ]]; then
+            test "$WIDGET_PACKAGE_TEST_FILTER" = 'MiniAppCatalogLocaleIdentifierTests'
+          fi
+          swift test --package-path "$WIDGET_PACKAGE_TEST_PATH" --filter "$WIDGET_PACKAGE_TEST_FILTER" 2>&1 | tee build-logs/widgets/package-tests.log
       - uses: actions/cache/save@v6.1.0
-        if: success() && steps.widget-spm-cache.outputs.cache-hit != 'true'
+        if: success() && inputs.validation_scope == 'widget-package' && steps.widget-spm-cache.outputs.cache-hit != 'true'
         with:
           path: Packages/HanlinPlatform/.build
           key: ${{ steps.widget-spm-cache.outputs.cache-primary-key }}
