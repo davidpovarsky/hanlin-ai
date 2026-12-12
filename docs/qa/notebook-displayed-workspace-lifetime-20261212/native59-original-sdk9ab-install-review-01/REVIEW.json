@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CLEAR_ORIGINAL_INSTALL_ADAPTATION_ACTUAL_EXECUTION_PENDING",
+  "reviewer": "editor_ud_recovery",
+  "candidate": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-original-sdk9ab-install-01/ORIGINAL-INSTALL-CONTROLLER9AB.py",
+    "sha256": "1d2f12c98ef569679682b0779bec0f775bd119ebd97a39e7b59d968280fb2cf2",
+    "bytes": 11667,
+    "sourceRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+    "recipeRevision": "1bdfbc8ff3bd9b321c41487fd3e034e34a1805a8"
+  },
+  "baseline": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-b318-install-fresh-restore/union-profile-02/CONTROLLER.py",
+    "sha256": "73ab939f9ac8e9693c432997ae8d483d84a2fd004714d0536b64143c9abcc549",
+    "bytes": 10879
+  },
+  "binding": {
+    "diffSHA256": "5b6633726f808435282ac7a2fb074bd90342307a01d3514c372ec86bfae22a29",
+    "proofSHA256": "b75c57558d83db49e343885b25ab1f70b06e82bf3a9052b5d41570a1efa72adc",
+    "independentlyRegeneratedDiffExact": true,
+    "unchangedDefinitions": [
+      "save",
+      "invoke"
+    ],
+    "byteIdenticalSegments": {
+      "installCheck736Graph": {
+        "byteIdentical": true,
+        "bytes": 1801,
+        "sha256": "aa206244a56509933bd6614ae614070efe1658157bfe7156c525239b8dd4a08d"
+      },
+      "staticResourceProtection": {
+        "byteIdentical": true,
+        "bytes": 1331,
+        "sha256": "5fef77d5a63031ce8100fcd4c53c211bb0ace9523124fb1f7b9d19030f65a892"
+      },
+      "failureRollbackAndFinalReceipt": {
+        "byteIdentical": true,
+        "bytes": 836,
+        "sha256": "04ae34f3a46b3c98b76d5cb90e6b7ded7d4cc514db85d55ff59cdb8d57d3e37b"
+      }
+    }
+  },
+  "packet": {
+    "path": "/dev/shm/notebook-native59-sdk9ab-source-5d1c1ec6.tar.gz",
+    "sha256": "c4d6c80e6c6dfafdc8cd58c4bea56a990e15d0fdd8c694349cac49fe0155acd2",
+    "bytes": 9580437,
+    "archiveEntries": 125,
+    "regularFiles": 87,
+    "directories": 38,
+    "regularBytes": 10403538,
+    "symlinks": 0,
+    "hardlinks": 0,
+    "unsafeOrDuplicatePaths": false,
+    "sourcePacketReadySHA256": "532172d3d62f1bcc296a82459f01c0544b6950f8a432fe8f98773b17bd7537eb",
+    "canonicalMetadataSHA256": "1ad4efaaaa8d5c0a0f061b1e63fd26db1a52a08ed788b118792429280aebdd46",
+    "canonicalRecords": 808,
+    "allRecordModesPathsAndBlobIDsMatch9abGit": true,
+    "selectedSourceFiles": 736,
+    "selectedSetEqualsCompleteGitFilesUnderAll15SourcePaths": true,
+    "hostSources": 16,
+    "allHostPacketBytesSizesModesMatchDeclaredVector": true,
+    "allHostSourceBytesMatchPublished1bdfGit": true,
+    "lockSHA256": "d5248e2318c0d3cb4baca8ffe5516f791dfb1ea1f2a0d5eaeca1b081b141a188"
+  },
+  "authenticInstaller": {
+    "previousSHA256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+    "previousCommit": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+    "currentSHA256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+    "currentCommit": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+    "actualDelta": "Only one removed BOOTSTRAP_PATTERNS entry for Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift. No installer function body changed. That package is absent from this selected union10/15-source-path profile.",
+    "originalCustodySHA256": "f8714617ac9e4a61a58756ec0be7191b254c72afbe2f6f1cac3a7ccce793eb68",
+    "bothInstallerAndCustodyPacketBytesRehashed": true
+  },
+  "guardFindings": [
+    "The new Mac2 node/UID501 and source-owner checks bind an isolated new root. Actual expected public identity headers remain checked against the installed Xcode.app SDK before admission.",
+    "The old failed-attempt closure is replaced by a truthful new-source staging receipt requiring PASS, the exact9ab revision, exactc4d6 packet, exact new owned root and priorDestinationAbsent=true. The controller still refuses any existing Vendor/HanlinSDK before worktree creation. This is conditional on genuine staging, not a claim it already happened.",
+    "The source cache must have no alternates; original Git worktree creation and original sparse bootstrap require clean exact9ab HEAD. Original install then --check outputs must be identical and installed at the selected revision.",
+    "The original exact ordered products/source paths,15 owners, zero binary/managed-native/filesystem packages, manifest8e7b2c94 and receipt927bedfe checks remain. Every selected file is checked as a non-symlink regular file with original Git blob and mode; exactly736 are required.",
+    "Whole180, worktree15, bootstrap20, install130, check20, static-resource lsof8 and25-second closure reserve remain. save/invoke, install/check/736/graph block, protected-resource block and failure rollback/final receipt are byte-identical.",
+    "Own RAM.75GiB and NEW.25GiB remain. Required RAM is max(original6GiB, own.75+OS2.5+ordinary.5+actualpeerRAM). Actual disk requirement uses coordinated OS6GiB plus own.25+ordinary.5+actualpeerNEW, stricter than historical OS2GiB.",
+    "Current peer input requires the owning agent, Mac2, exact phase, unexpired startBy and nonnegative integral peer bytes. It remains unbound until the operator has an authentic current owner/capacity window.",
+    "Static resource flags are limited to two newly created owned source directories after original empty-handle/UID/type/inode/zero-initial-flags checks. Same failure cleanup reverses only the recorded added flags. Storage pin explicitly claims no active compute and records a review time.",
+    "RESULT continues to require independent physical verification; controller success is not build/native acceptance."
+  ],
+  "limitations": [
+    "No original/candidate controller or installer was imported or executed. No SDK install, generator, resolver, compiler, test, Mac probe or mutation occurred during this review.",
+    "This review authenticates the existing frozen packet and source adaptation, not future Mac staging or live resource availability.",
+    "Actual source-stage receipt, current peer binding, original admission, installation/--check and independent physical closure remain required; original host generation, BFT and native59 are separately admitted phases.",
+    "Main/A release priority and donor ownership are unchanged. Source clearance supplies no Mac2 heavy or future allocation grant.",
+    "No concrete source blocker was found within the requested bounded adaptation."
+  ],
+  "reviewedAtUTC": "2026-12-12T06:08:29.859329+00:00"
+}
