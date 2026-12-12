@@ -149,3 +149,37 @@ public struct TextStudioMiniAppProvider: HanlinCompiledMiniAppProvider, Sendable
 public typealias TextStudioMiniAppView = NativeAppTextStudioRootView
 #endif
 
+
+#if canImport(SwiftUI)
+/// The registered app explicitly adopts document-owned instances. An unsupported,
+/// expired or malformed instance never falls through to makeRootView/UserDefaults.
+extension TextStudioMiniAppProvider: HanlinCompiledInstanceMiniAppProvider {
+    @MainActor
+    public func makeInstancePresentation(
+        context: HanlinMiniAppHostContext,
+        instance: HanlinMiniAppInstanceContext,
+        snapshot: HanlinMiniAppInstanceSnapshot
+    ) throws -> HanlinMiniAppInstancePresentation {
+        #if canImport(UIKit) || canImport(AppKit)
+        guard context.appID == appID, instance.identity.appID == appID,
+              snapshot.identity == instance.identity else {
+            throw HanlinMiniAppInstanceError.foreignInstance
+        }
+        let session = try NativeAppTextStudioInstanceSession(
+            instance: instance, snapshot: snapshot)
+        return HanlinMiniAppInstancePresentation(
+            view: AnyView(NavigationStack {
+                NativeAppTextStudioRootView(instanceSession: session)
+                    .id(ObjectIdentifier(session))
+                    .hanlinMiniAppDismissControl()
+            }),
+            commitPendingChanges: { try await session.commitPendingChanges() },
+            replaceSnapshot: { try session.replaceSnapshot($0) },
+            revoke: { session.revoke() },
+            hasPendingChanges: { session.hasPendingChanges })
+        #else
+        throw HanlinMiniAppInstanceError.unsupportedRuntime
+        #endif
+    }
+}
+#endif
