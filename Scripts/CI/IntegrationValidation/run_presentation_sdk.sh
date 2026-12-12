@@ -153,7 +153,8 @@ try:
         "-resultBundlePath",str(evidence/"NativeBuild.xcresult"),
         "-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates",
         "-skipPackagePluginValidation","-skipMacroValidation","-jobs","1",
-        *["-only-testing:"+selector for selector in selectors],"CODE_SIGNING_ALLOWED=NO"]
+        *["-only-testing:"+selector for selector in selectors],
+        "ARCHS=arm64","ONLY_ACTIVE_ARCH=YES","CODE_SIGNING_ALLOWED=NO"]
     if execution.deadline(argv)!=1800:
         raise RuntimeError("Original BFT deadline changed")
     build_invoked=True
@@ -170,7 +171,8 @@ finally:
         "observationIncludesOriginalSchemeListing":False,
         "originalSchemeListCaptureDeadlineSeconds":120,
         "elapsedSeconds":time.monotonic()-started,"originalCaptureDeadlineSeconds":1800,
-        "xcodeBuildJobs":1,"resourceUnits":"Darwin getrusage ru_maxrss bytes",
+        "xcodeBuildJobs":1,"requestedBuildArchitecture":"arm64","onlyActiveArchitectureRequested":True,
+        "resourceUnits":"Darwin getrusage ru_maxrss bytes",
         "self":{"maxRSSBytes":own.ru_maxrss,"userCPUSeconds":own.ru_utime,"systemCPUSeconds":own.ru_stime},
         "reapedChildren":{"maxRSSBytes":children.ru_maxrss,"userCPUSeconds":children.ru_utime,"systemCPUSeconds":children.ru_stime},
         "rssValuesAreNotConcurrentProcessTreePeak":True,
