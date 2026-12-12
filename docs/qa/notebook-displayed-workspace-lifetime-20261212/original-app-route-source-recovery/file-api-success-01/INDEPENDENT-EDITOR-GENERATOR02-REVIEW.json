@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-12T05:08:22.385252+00:00",
+  "reviewer": "/root/editor_ud_recovery",
+  "status": "SOURCE_CLEAR; FRESH_ACTUAL_ADMISSION_AND_EXECUTION_PENDING",
+  "candidate": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/displayed-lifetime-manifest-01/MAC-GENERATE02-TEMPLATE.py",
+    "bytes": 6427,
+    "sha256": "e35bf37c75ccf5185b514004907b78200645539e03733783c668a346460a7be4"
+  },
+  "baseline": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/displayed-lifetime-manifest-01/MAC-GENERATE-TEMPLATE.py",
+    "sha256": "9b86f79991557723acb33680a0bf504eb8fad264cd01f8c1cd1d364db8f031ed"
+  },
+  "completeDiffSHA256": "b547d9edf6aa4814e5156389c73e6100685d1b0f15b1003f10ccb603f9a33363",
+  "authenticInterpreterSourceReceipt": "ab332760392cd685306115944d53aa87e902019a5064cb34cbb3a2e3c29e65fb",
+  "operatorReportedInterpreterVerification": {
+    "command": "/opt/homebrew/bin/python3.12 --version",
+    "output": "Python 3.12.16",
+    "exitCode": 0,
+    "atUTC": "2026-12-12T05:06:21Z",
+    "receiptSHA256": "19338b81130091b28dc9abbeb3e3561b8a569e1713ff57fd089901f3b768e383",
+    "independentReviewerMacProbe": false
+  },
+  "reviewedDelta": [
+    "Use the original explicit Python3.12 -B command and original PATH/PYTHONDONTWRITEBYTECODE/GIT_OPTIONAL_LOCKS settings; no generator edit.",
+    "Retain existing stage only after authentic exact prior FULLd35f hash/status; rehash all831 original preimage bytes before command entry.",
+    "No repeat archive transfer or extraction; original verified vector remains exactbf759.",
+    "Use a newly created evidence02 and distinct module-cache02; original failed evidence remains untouched.",
+    "Same original generator then --check under unchanged b064 private child/process-group custody and common180-second work interval.",
+    "Original exact one-source insertion and full receipt count759-to760 comparison,829 postflight hashes and generated-output capture remain unchanged.",
+    "Original1GiB RAM/512MiB NEW,4.5GiB base disk/3GiB base RAM,180work/240whole and fresh peer arithmetic remain unchanged."
+  ],
+  "preservedFailedAttempt": {
+    "fullSHA256": "d35f178f007b7eed01d46d14fb2515374a5ae58a7585043aba6753f8bc2fcb6f",
+    "status": "FAILED naturally before generation; no --check execution; not relabeled"
+  },
+  "remainingOperatorWork": [
+    "Bind fresh actual P2 slot/entry deadline and genuine current peer bytes.",
+    "Run original commands once, retain their actual results, then independently prove physical return."
+  ],
+  "reviewActions": {
+    "MacReads": 0,
+    "MacWrites": 0,
+    "GeneratorRuns": 0,
+    "Tests": 0,
+    "ProductionChanges": 0
+  }
+}

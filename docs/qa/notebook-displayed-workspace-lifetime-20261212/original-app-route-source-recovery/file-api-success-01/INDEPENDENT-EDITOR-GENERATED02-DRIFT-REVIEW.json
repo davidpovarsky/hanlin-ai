@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-12T05:20:27.897711+00:00",
+  "reviewer": "/root/editor_ud_recovery",
+  "status": "REAL_DEPENDENCY_COHORT_DRIFT; NOT_WHITESPACE; NO_PIN_EQUIVALENCE",
+  "actualOperation": {
+    "generateExitCode": 0,
+    "checkExitCode": 0,
+    "postguard": "FAILED at full generated Package.swift comparison",
+    "fullSHA256": "620f3b6f98ffb586ec908356efd0b2dc87efffeb0ca05fe340a34800ba07f2ed",
+    "resultAndClosureSHA256": "123520ae1141806224c6f70a51caf2f234fa6840ebab793cf2ccfd6c001d5a88",
+    "noRerun": true,
+    "postflight829": "Not reached in original utility; root separately recovering immutable hashes"
+  },
+  "actualOutputs": {
+    "Package.swift": {
+      "bytes": 103267,
+      "sha256": "70c9a1da28559d237a9faadfb2848d682c824334a90c20b569c466c0b725c9aa"
+    },
+    "docs/agent-sdk/unified-package-manifest.json": {
+      "bytes": 7353,
+      "sha256": "492c5833f1afefdbdab3dd40e15c90887238877f4d9b68953102cde325e3bbf7"
+    }
+  },
+  "exactDelta": {
+    "manifest": "Exactly the expected lifetime source insertion PLUS SwiftSoup requirement revision:bba848db50462894e7fc0891d018dfecad4ef11e -> exact:2.14.4. All remaining manifest bytes equal predicted baseline.",
+    "receipt": "Exactly applicationSourceCount759->760 PLUS HanlinPresentationSDK input SHA7b47bafaa85df2081e07444b79e685642d99a21f2ec9293bec5411ae39e01c82 -> e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c. All remaining receipt values equal."
+  },
+  "sourceProvenance": {
+    "source": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+    "rootManifestSHA256": "c02935d93f271f1846a67d08bac20344e25fe98b94738f48ce12add805b803d5",
+    "rootReceiptSHA256": "c0e0237134cdc7b99114a327903e2048fe4e1a2d2315df89b865b78540ad5b1d",
+    "modulePath": "Packages/HanlinPresentationSDK/Package.swift",
+    "moduleSHA256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c",
+    "changeCommit": "51e2b2a3e8a9a024aaadfa0ab5d61fbcede68f08",
+    "parentModuleSHA256": "7b47bafaa85df2081e07444b79e685642d99a21f2ec9293bec5411ae39e01c82",
+    "graphFilesLeftUnchangedByChangeCommit": [
+      "Package.swift",
+      "docs/agent-sdk/unified-package-manifest.json",
+      "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    ],
+    "portReview": {
+      "path": "Verification/NotebookReviewedMediaPolicy/PORT-REVIEW.json",
+      "sha256": "95cd5108be3add58b1fad887d45095ba5e7a4e9d922c350473b83d211635c0a4"
+    },
+    "portDocument": {
+      "path": "docs/agent-sdk/notebook-reviewed-media-policy-20261209.md",
+      "sha256": "14869fc41ffd70b45ef70cc0d90989fbe53e6100aee2473eb0ae5f0bdae266fa"
+    },
+    "documentedIntent": "The original media-policy port expressly changed SwiftSoup to exact2.14.4 to match Notebook NotesSync, preserved other scope and required actual whole-graph pin admission. It did not claim full native/app/release acceptance or create a hand-written lock."
+  },
+  "originalRevisionIntent": {
+    "normalizationCommit": "b76f713d86c7b6d234341450403ffc8ddc4e386e",
+    "originalVersionedLockRow": {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup.git",
+      "state": {
+        "revision": "bba848db50462894e7fc0891d018dfecad4ef11e",
+        "version": "2.8.7"
+      }
+    },
+    "normalization": "Intentionally removed version metadata to match existing exact-revision requirements, preserving revisionbba848.",
+    "compositionCommit": "ef6c7e2cedb2505ff106b594181c896b65a7fea8",
+    "compositionIntent": "Retained exact upstream constraints and recorded original generator/check; later isolated media port changed module requirement only."
+  },
+  "appLock": {
+    "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+    "row": {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup",
+      "state": {
+        "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+      }
+    }
+  },
+  "actualAcceptedComponentResolution": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/original-swiftpm-resolve-04-actual/Package.resolved",
+    "sha256": "47e5c7f4a5bd6277f7abffeaab2f9c60f879f05a3a2d6ec7a6603953a89c3f92",
+    "row": {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup",
+      "state": {
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "version": "2.14.4"
+      }
+    },
+    "resultSHA256": "584a4cae4c400b101e9436952c742d9d3e6ad5894dbff4428b8ff534486c980d",
+    "fullSHA256": "18983f3eb96ba523930cb774e633b585ed682bce32becfda201b2dec4f65ff57",
+    "pristineSHA256": "c4fc0febbd7b0f41410b6410e126ea386d024534f2d077fa75ec145e8cb345fd",
+    "cleanCheckout": {
+      "identity": "swiftsoup",
+      "checkout": "/Users/m1/caches/managed/derived/5ac85251f1ff18b5db02f17f/checkouts/SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    "source": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+    "actualResolverInvocations": 1
+  },
+  "conclusion": "The older full app and newer accepted Presentation component deliberately use different SwiftSoup revisions. Generator02 faithfully reflects the newer module manifest; the checked-in generated root/receipt/app lock still describe the older cohort. This cannot be admitted as lifetime-only formatting or a pin-equivalent replacement. Root/source owner must explicitly reconcile the intended whole graph and qualify its real lock before claiming full-app acceptance. No blind downgrade of the accepted component or guard removal is endorsed.",
+  "reviewCorrection": "The initial 831-file input receipt contained both the stale receipt-declared7b47 hash and actuale2a entry. My initial source review did not identify this mismatch; the unchanged postguard correctly exposed it.",
+  "reviewerActions": {
+    "MacReads": 0,
+    "MacWrites": 0,
+    "GeneratorRuns": 0,
+    "SourceChanges": 0,
+    "ReadOnlyCanonicalTagLookup": 1
+  },
+  "currentMacAllocations": {
+    "Mac1": 0,
+    "Mac2": 0
+  }
+}
