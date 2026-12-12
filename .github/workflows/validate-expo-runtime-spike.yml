@@ -14,7 +14,7 @@ on:
         default: all
         options: [all, native-widgets]
       package_test_filter:
-        description: Swift test filter; textstudio-package requires TextStudioInstanceInputTests, textstudio-uikit requires TextStudioInstanceInputTests/mountedUIKitEditorScalesWithoutChangingTextOrSelection
+        description: Swift test filter; textstudio-package requires TextStudioInstanceInputTests, textstudio-uikit requires TextStudioInstanceInputTests/mountedUIKitEditorScalesWithoutChangingTextOrSelection()
         type: string
         default: 'HanlinDualWidgetEnginesTests|HanlinOriginalScriptWidgetRenderingTests|HanlinScriptExtensionStoreTests|HanlinScriptAnalyzerTests'
       simulator_tests:
@@ -146,7 +146,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$WIDGET_PACKAGE_TEST_PATH" = 'Packages/HanlinTextStudioMiniApp'
-          test "$WIDGET_PACKAGE_TEST_FILTER" = 'TextStudioInstanceInputTests/mountedUIKitEditorScalesWithoutChangingTextOrSelection'
+          test "$WIDGET_PACKAGE_TEST_FILTER" = 'TextStudioInstanceInputTests/mountedUIKitEditorScalesWithoutChangingTextOrSelection()'
           LOG_DIR="$GITHUB_WORKSPACE/build-logs/widgets"
           RESULT_BUNDLE="$LOG_DIR/textstudio-uikit.xcresult"
           test ! -e "$RESULT_BUNDLE"
