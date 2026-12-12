@@ -1,0 +1,76 @@
+{
+  "schema": "ROOT_PLUGIN03_UNINSTALL_SCOPED_SOURCE_PEER_V1",
+  "status": "SOURCE_CLEAR_NO_CORRECTION_REQUESTED",
+  "reviewer": "/root",
+  "producer": "/root/backlog_product",
+  "taskID": "1221194469175870",
+  "repository": "davidpovarsky/hanlin-ai",
+  "proposal": {
+    "gitBlob": "eadaeaabf3d38172966871e86ba82a70f9a1c9dc",
+    "bytes": 120485,
+    "sha256": "9b87c4b27706128f1ae82ef31fa70895535dd5308226dc5d7baab0ffaaca3e48",
+    "completeEntries": 17
+  },
+  "source": {
+    "parent": "92e2fb116bf270ea58ee52cceaeaf718c1ba1e61",
+    "tree": "a37b8b3456e7914d2f38efb1b6011026989dcd98",
+    "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServerDetailView.swift",
+    "before": {
+      "bytes": 9231,
+      "sha256": "2899008e2ceae7c4a467fb80e7a1532116afc127ffd4c8822fd8ba3760a36244",
+      "gitBlob": "4aad1240fe07f59dae4e81e1e575560914cdea06"
+    },
+    "after": {
+      "bytes": 10219,
+      "sha256": "bafa8c1702c7049dd6e67847a65d2dd5dc71e2496b3a82c3ab49b89dea77363c",
+      "gitBlob": "b44d3733f7977bab50149c684463711e589b217e"
+    },
+    "patch": {
+      "bytes": 4149,
+      "sha256": "d173670c4c2c1d861a73c10b5355c38fd6c567234802b1cb592d91fe0f469ffb",
+      "gitBlob": "bb78a4fa1b6aa864758af611c0cc7082bdf0b155"
+    },
+    "hunks": 5,
+    "additions": 30,
+    "deletions": 6
+  },
+  "mechanical": {
+    "entries": 17,
+    "aggregateBytes": 109195,
+    "beforeMatchesActualClosedCed572Request": true,
+    "forwardExact": true,
+    "inverseExact": true,
+    "hunks": 5,
+    "adds": 30,
+    "dels": 6,
+    "before": {
+      "bytes": 9231,
+      "sha256": "2899008e2ceae7c4a467fb80e7a1532116afc127ffd4c8822fd8ba3760a36244"
+    },
+    "after": {
+      "bytes": 10219,
+      "sha256": "bafa8c1702c7049dd6e67847a65d2dd5dc71e2496b3a82c3ab49b89dea77363c"
+    },
+    "patch": {
+      "bytes": 4149,
+      "sha256": "d173670c4c2c1d861a73c10b5355c38fd6c567234802b1cb592d91fe0f469ffb"
+    },
+    "native": "NOT_COMPILED_NOT_RUN"
+  },
+  "sourceFindings": [
+    "Root independently authenticated all17 complete proposal records. Whole strict patch forward and inverse reproduce both exact files; the full beforeimage also equals the actual ced572 publication tree request in the separately authenticated d5cf50d9 terminal capsule. The92e2 child changed InstallView only.",
+    "The original complete view hid shared provider.lastError while installState was failed. Its original Uninstall action awaited a nonthrowing wrapper that converted the request failure into that shared error. The new uninstallError renders outside that suppression branch and persists independently of shared provider updates.",
+    "The new method captures the genuine descriptor and acquires its local flag synchronously before enqueuing Task. Save, replacement and uninstall guards mutually refuse active local work; original provider-wide administration remains authoritative. Form and toolbar disabling cover their separate SwiftUI locations.",
+    "The existing throwing uninstallReporting remains the only request outcome. Normal return dismisses the stale descriptor form; catch retains the form and its request-local failure; defer releases only this local flag. No automatic retry or global-lastError success inference is introduced.",
+    "Root matched both full uninstall wrapper/reporting methods and original remote error wrapper to the complete47244-byte original provider. Storage admission, remote redaction, metadata sequence and best-effort DELETE are unchanged. A failure may follow partial effects; this view neither rolls back nor claims failure means no effect.",
+    "Root separately normalized only the added !isUninstalling guard in each accepted Save and replacement method and obtained byte-identical original bodies. Existing environment preimage, committed secret-reference projection, replacement dismissal and helpers remain unchanged."
+  ],
+  "limitations": [
+    "Source-only static peer, not compilation, UI interaction, native acceptance or uninstall execution.",
+    "Normal return has only the existing reporting method semantics; it is not a stronger process-shutdown, filesystem-deletion, credential-removal or durability receipt.",
+    "No new provider/store/helper/fixture and no accepted-test replay.",
+    "Exact current external-owner joins are separate. Their pending status in the frozen proposal is historical; publication must use actual returned joins and expected-head fast-forward."
+  ],
+  "publicationPlan": "Reviewed existing9-call3-write6-read expected92e2 plan; sole100644 exactb44d postimage. No source publication entered by Root.",
+  "runtime": "NOT_COMPILED_NOT_RUN"
+}

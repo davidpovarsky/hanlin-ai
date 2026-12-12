@@ -1,0 +1,126 @@
+{
+  "schema": "HANLIN_ROOT_MINI_INSTANCE_PRODUCER_SCOPED_PEER_V1",
+  "status": "SCOPED_SOURCE_CLEAR_WITH_EXPLICIT_UNFINISHED_INTEGRATION",
+  "reviewer": "/root",
+  "capsule": {
+    "gitBlob": "cb6b73a8e91bc06993b96777e3e3138b975af4e4",
+    "bytes": 2167858,
+    "sha256": "f8ea161f18e01ffde25a1b61e97ebb3c058e247f7fe8e304664fb6f428604d4c",
+    "completeArtifacts": 180,
+    "allByteSHAAuthenticated": true
+  },
+  "originalIntake": "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7",
+  "publicationParent": null,
+  "productionFiles": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "before": {
+        "bytes": 10087,
+        "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+      },
+      "after": {
+        "bytes": 12814,
+        "sha256": "1b96c0b5b79c1f067d362f8c2a2b7b585f2b5440f4a00cfd4158ae6258066dee"
+      },
+      "patch": {
+        "bytes": 3750,
+        "sha256": "8677b0562198ec6b56e872c847860b4f67fcbb482157d51113d3faa92a9ee952"
+      },
+      "hunks": 2,
+      "additions": 49,
+      "deletions": 1,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+      "before": {
+        "bytes": 1877,
+        "sha256": "0a0efd44f373f4069e39388b5a85a8b568943d8496abea6d121e246e9162f0db"
+      },
+      "after": {
+        "bytes": 2852,
+        "sha256": "9e3ab9abc5092953eb3ad7581f978cbe56c5b84eb28252e3927034e0e70dad0c"
+      },
+      "patch": {
+        "bytes": 2335,
+        "sha256": "c6d14b0ea86acc1ff66777668336e3d4d6f21c60effa4d38ef3c63c37baf6fbc"
+      },
+      "hunks": 2,
+      "additions": 14,
+      "deletions": 0,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "before": {
+        "bytes": 23370,
+        "sha256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99"
+      },
+      "after": {
+        "bytes": 25647,
+        "sha256": "a58e963be37e18c2516061084828c93dd930ee501bf3a19eec968ed30d6c4d07"
+      },
+      "patch": {
+        "bytes": 2944,
+        "sha256": "537e5c4a1c1a2e1458c9a1270c760bcfc5485f0a4702c5438a4378e4b177edc3"
+      },
+      "hunks": 1,
+      "additions": 47,
+      "deletions": 0,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "before": {
+        "bytes": 4344,
+        "sha256": "51e5059bb9e1ec6848024bd31e5e4be78774dff600ad25e2ae2bd01b9c29bab8"
+      },
+      "after": {
+        "bytes": 18183,
+        "sha256": "efb167a14c62fc07d59b3cd962fd862f7c0ff794255607ae942cf83e924b1c2a"
+      },
+      "patch": {
+        "bytes": 14967,
+        "sha256": "bd5a1c1d3076af786271324907e874582d69bd7ba947bb7b5b8ec49cd31aac90"
+      },
+      "hunks": 2,
+      "additions": 316,
+      "deletions": 0,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "sourceReview": [
+    "The document-instance facade captures immutable native documentID/instanceID/canonical appID and weakly holds the actual issued native access. Closed, foreign, cancelled or retired pre-entry access cannot become a standalone launch. Original access remains responsible for real permission, full-reference CAS and native receipt authority.",
+    "After the awaited native writer returns, the exact applied/notApplied/unresolved outcome is always retained. Mismatched receipt identity/operationID, task cancellation and retired source are returned as delivery conditions alongside that outcome. No post-write throw, fabricated commit, second CAS, receipt store or rollback is introduced.",
+    "Opaque reference/payload/commit bytes are forwarded without producer interpretation or replacement. Snapshot validation before mounting and authoritative replacement goes back to the original owner. Reading a draft, draining app input and revocation are never labeled durable save.",
+    "The explicit provider route uses the original configured makeMiniAppSession factory and canonical Host. It validates genuine selected item/instance/snapshot and explicitly requires the registered compiled provider's instance-presentation protocol. It does not use ordinary makeRootView as fallback, and currently rejects scripted engines.",
+    "One mounted handle retains the original presentation and forwards real drain, replacement and pending-input hooks. Idempotent revoke first retires the instance capability, then invokes app cleanup and releases the original owned session. The underlying app hooks and native owner's retain/drain/flush ordering still require real implementation.",
+    "The actual Host candidate is a focused addition over SDK040e4; strict forward/inverse restores every original SDK Host byte. Original standalone launch, app principal, shared storage, request broker and existing capability validation are preserved. Their unmodified app-global authority is not converted into document-state authority by this port."
+  ],
+  "uncoveredIntegrationStillRequired": [
+    "The original Editor adapter must retain the issued access for the mount, use full native reference/operationID and original staged commit, and supply a truthful original commit encoding. It must not recursively flush from an already-draining input frontier.",
+    "No registered production app implements the new protocol yet. Real per-instance permission/consent enforcement and lifecycle task cleanup at app adoption remain unverified. The weak document-state facade alone does not prove revocation of every unmodified app-global storage, broker or network capability.",
+    "Scripted state replacement and original pending-input drain/late-cancelled completion remain unfinished. The existing inbound operation/action transport is not itself an adopted lifecycle receipt.",
+    "Original native format/128KiB/unknown-field/immutable-asset admission, durable save/reopen/export/UndoRedo and inline/fullscreen/RTL/accessibility require their actual original owners and product acceptance.",
+    "SDK must establish a coherent real parent containing the full Platform/Bridge/ScriptStore dependency graph. The mixed before-image qualification is not a source publication base."
+  ],
+  "validation": {
+    "changedProductionRoundtrip": "Four complete exact forward/inverse patches,426+/1-; no unrelated byte changes",
+    "fixture": "Six authored methods, one SwiftUI-conditional; independent B fixture source review is separate and ongoing",
+    "compiler": "NOT_RUN",
+    "productTests": "NOT_RUN",
+    "native": "NOT_RUN",
+    "newRuntimeEntries": 0,
+    "scope": "Original provenance/native-effect delivery and actual producer/lifecycle source paths, not full SDK graph or native adapter acceptance"
+  },
+  "authority": {
+    "sourcePeerOnly": true,
+    "publication": false,
+    "MainAdoption": false,
+    "hostAllocation": false
+  }
+}
