@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "at": "2026-12-12T10:11:13.798888+00:00",
+  "status": "SOURCE_CLEAR",
+  "scope": "Bounded independent source review of actual original Sefaria two-case state/cache recovery02; no controller, transport, resolver, compiler or native test executed by reviewer.",
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/recover_original_state_and_checkouts.py",
+      "bytes": 32782,
+      "sha256": "5b03e8c8fe802fc0453a1bf73441b48175c2df3ce20359af08c9a4a28905c145"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/TRANSPORT-RECOVERY-TEMPLATE.py",
+      "bytes": 7662,
+      "sha256": "57730deac2b1e043b293ec235193623afd5ba5ed29faef16899714acc579dc2e"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/SOURCE-BINDING.json",
+      "bytes": 2925,
+      "sha256": "5dd56e0f4fda0dc87e9636070aca8c76b998bed204575a10e446b5b9e95874eb"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/CANDIDATE01-TO-02.diff",
+      "bytes": 1618,
+      "sha256": "77985856c08fe9c656b6628f06cdd47716ad6da2a9d55c0867401e9f4b38b640"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/ACTUAL-STAGE-TO-RECOVERY.diff",
+      "bytes": 19161,
+      "sha256": "5d1979728e2b995ff639727dfb55a656e977d12667f71b50a25b20c4aa818c8a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/ACTUAL-TRANSPORT-TO-RECOVERY.diff",
+      "bytes": 6095,
+      "sha256": "bd20f4eefb2b526647b2b402327e8fef756a24105ca722fbf31b2be2e6fb84c5"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/AUTHENTIC-FDDD-WORKSPACE-STATE.json",
+      "bytes": 6166,
+      "sha256": "fe0734a3ff93d4dd9e1c4b12ddc3b7259559fd7662406c6ec5c0ff6c3c468aa7"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/ORIGINAL-FDDD-PLAN.json",
+      "bytes": 552,
+      "sha256": "26011ecfd522925fd73a178e2b9aa30545844d2b29eed829ab174226da1404c2"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/CURRENT-ROOT-STATE-HANDLING.json",
+      "bytes": 3808,
+      "sha256": "dd4a96c2aa3ac550890c0bdf14b445e9209cf7a3aa092865e749e52ebf7cbd16"
+    }
+  ],
+  "originals": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/stage_source_and_original_cache.py",
+      "sha256": "f4013fa3eb85bd90a9a9d9ff391dbfdbd1696ff6644059bf3a4ec35ffea2764d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/TRANSPORT-STAGE-TEMPLATE.py",
+      "sha256": "cc878c8de94f97c74cc6665983e301afdfc98198041a24e388d55e95d46b1183"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/recover_original_state_and_checkouts.CANDIDATE01.py",
+      "sha256": "3dd70e2ab2dbc3576fc4b7d1202b98121bddb6239bfdc4f8e00228fa3eaa366c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/original-state-cache-recovery-02-control/TRANSPORT-RECOVERY-TEMPLATE.CANDIDATE01.py",
+      "sha256": "850b6a8424e1f62c40b0b8b5f6ea347c26ca6fc4966e83bb482c4a6585c31062"
+    }
+  ],
+  "mechanical": {
+    "completeControllerDiffExact": true,
+    "completeTransportDiffExact": true,
+    "onlyThreeMetadataVariableLinesChangedSinceCandidate01": true,
+    "transportOnlyUpdatesExpectedControllerHash": true,
+    "originalByteIdenticalDefinitions": [
+      "acquire",
+      "canonical_objects",
+      "checkout_qualification",
+      "current_lease",
+      "git",
+      "mapped_old_rows",
+      "metadata",
+      "no_holders",
+      "now",
+      "original_verify_at",
+      "protected",
+      "rename_owned",
+      "run_read",
+      "safe_directory",
+      "save",
+      "sha",
+      "verify"
+    ]
+  },
+  "findingClosed": {
+    "candidate01": "The initial donor file metadata variable item was shadowed by the dependency loop; returned metadata incorrectly described the final dependency. Original file owner/hash guards still executed.",
+    "candidate02": "state_metadata retains the native file preimage separately. Reversing exactly the three announced line replacements recovers 3dd70e2a; transport only rebinds the new hash."
+  },
+  "findings": [
+    {
+      "area": "Existing source and original state",
+      "assessment": "Existing current594 and relocated original591 inputs are verified without another source extraction or source rename. Prior actual stage RESULT814319 and FULL3e501 are hash-bound. Authentic fddd state fe073 is retained at its original location; a separately written, fsynced, hash-verified copy is renamed into an absent5bb state without editing or re-encoding JSON."
+    },
+    {
+      "area": "Original dependency ownership",
+      "assessment": "Original source/package/native-operation locks, original helper/plan identity, absent-or-finished original5bb lease and finished fddd lease remain required. Seven exact clean revisions, canonical origins, required commits, object-link meanings and no-holder checks precede reversible directory moves. Five local entries are kept for original SwiftPM graph handling; upstream source evidence is not claimed to equal the installed Apple binary."
+    },
+    {
+      "area": "Rollback and retained evidence",
+      "assessment": "Each directory/file move records expected device/inode. Failure reverses only recorded identities. Successful complete rollback clears stateRecovered/cacheHandedOff and restores moved protected-hash paths. Partial rollback cannot satisfy close_worker postconditions; it cannot produce a qualified FULL. No deletion or source/bare repository retirement is introduced."
+    },
+    {
+      "area": "Actual process return",
+      "assessment": "Original PROCESS/EXIT one-to-one checks, reaped child evidence, controller/private-group identity, two independent PID/PG absence samples and the three normal lock identities remain. Both protected hashes and actual source/state/cache postconditions must pass before PHYSICALLY_CLOSED. A failed worker may truthfully return resources only after those original postconditions pass; recovery success is not inferred from outer exit or physical return."
+    },
+    {
+      "area": "Timing and transport",
+      "assessment": "The original120-second absolute clock begins before staging and is passed unchanged to worker and closer. Original35-second cleanup/closure reserve and bounded child cleanup remain. Transport requires an actual PHYSICALLY_CLOSED record before announcing FULL; subsequent receipt fetch failure does not retract a genuinely observed closure. Deadlines are not reset and no next phase is automatically entered."
+    }
+  ],
+  "bounds": {
+    "wholeSeconds": 120,
+    "closureReserveSeconds": 35,
+    "RAMGiB": 0.5,
+    "NEWBytes": 67108864,
+    "osDiskGiB": 4,
+    "ordinaryDiskGiB": 0.5,
+    "osRAMGiB": 2.5,
+    "ordinaryRAMGiB": 0.5
+  },
+  "remaining": [
+    "Current actual owner/peer disposition and same-script fresh capacity must still bind before dispatch.",
+    "This source review proves no native restoration result, compiler warmth, reclaimed space, resolution success or native test acceptance.",
+    "The original source transport outage was reconciled by reading all five exact files before the single successful correction; no unknown write was treated as success."
+  ],
+  "reviewerMacOperations": 0,
+  "tests": "NOT_RUN"
+}
