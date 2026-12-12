@@ -12,6 +12,45 @@ import Testing
 struct HanlinWorkspaceDisplayedLifetimeTests {
     @MainActor private final class Source { var current = true }
 
+    @MainActor private final class Signal {
+        private var fired = false
+        private var waiters: [CheckedContinuation<Void, Never>] = []
+        func wait() async {
+            if fired { return }
+            await withCheckedContinuation { waiters.append($0) }
+        }
+        func fire() {
+            fired = true
+            let pending = waiters
+            waiters.removeAll()
+            for waiter in pending { waiter.resume() }
+        }
+    }
+
+    @MainActor private final class PullGate {
+        let entered = Signal(), release = Signal()
+        var validations = 0
+        var reentrantDrainRejected = false
+        func validate(_ lifetime: HanlinConversationLifetime, retiring: Bool) async throws {
+            validations += 1
+            if validations == 3 {
+                // The first original chunk completed both authority checks.
+                // This is the actual second pull's pre-read authority callback.
+                if retiring {
+                    do {
+                        try await lifetime.invalidateAndDrain()
+                        Issue.record("A direct original pull was allowed to drain itself")
+                    } catch {
+                        reentrantDrainRejected = error as? HanlinHostError == .unresolvedWrite
+                    }
+                }
+                entered.fire()
+                await release.wait()
+            }
+            try lifetime.validateMountedSource()
+        }
+    }
+
     @MainActor private final class Fixture {
         let application: HanlinApplicationContext
         let record: ChatRecords
@@ -285,6 +324,131 @@ struct HanlinWorkspaceDisplayedLifetimeTests {
             #expect(receipt.artifact == nil && receipt.registrationError != nil)
             #expect(try Data(contentsOf: url) == Data("wire publication".utf8))
             #expect(try f.store.artifacts().count == 1)
+        }
+    }
+
+    @Test
+    func directPullRetirementJoinsTheOriginalFileReaderBeforeCompleting() async throws {
+        try await withFixture(bound: false) { f in
+            let lifetime = try #require(f.lifetime)
+            let terminalEntered = Signal()
+            try lifetime.bind(owner: f.owner, sourceID: f.sceneID, record: f.record,
+                modelContext: f.application.modelContainer.mainContext, sceneID: f.sceneID,
+                validate: { [source = f.source] in
+                    guard source.current else { throw HanlinHostError.staleContext }
+                }, retire: { { terminalEntered.fire() } })
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".bin")
+            defer { try? FileManager.default.removeItem(at: url) }
+            let bytes = Data("abcdef".utf8)
+            try bytes.write(to: url)
+            let handle = try FileHandle(forReadingFrom: url)
+            defer { try? handle.close() }
+            let gate = PullGate()
+            let original = try HanlinFileService.readStream(handle: handle, byteCount: bytes.count,
+                chunkSize: 2, validateAuthority: { try await gate.validate(lifetime, retiring: true) })
+            let stream = try HanlinWorkspaceLifetimeStream.following(original,
+                lifetime: HanlinWorkspaceLifetimeBinding(lifetime))
+            let pull = Task { @MainActor in
+                var iterator = stream.makeAsyncIterator()
+                let first = try await iterator.next(isolation: MainActor.shared)
+                #expect(first == Data(bytes.prefix(2)))
+                return try await iterator.next(isolation: MainActor.shared)
+            }
+            defer { gate.release.fire(); pull.cancel() }
+            await gate.entered.wait()
+            #expect(gate.validations == 3 && gate.reentrantDrainRejected && lifetime.isInvalidated)
+            #expect(try handle.offset() == 2)
+            var drained = false
+            let joining = Task { @MainActor in
+                try await lifetime.invalidateAndDrain()
+                drained = true
+            }
+            await terminalEntered.wait()
+            await Task.yield()
+            #expect(!drained)
+            gate.release.fire()
+            do {
+                _ = try await pull.value
+                Issue.record("An original read returned bytes after source retirement")
+            } catch HanlinHostError.staleContext {}
+            try await joining.value
+            #expect(drained && gate.validations == 3)
+            var readAfterCloseWasRefused = false
+            do { _ = try handle.read(upToCount: 1) }
+            catch { readAfterCloseWasRefused = true }
+            #expect(readAfterCloseWasRefused)
+            #expect(try Data(contentsOf: url) == bytes)
+        }
+    }
+
+    @Test
+    func directPullCancellationKeepsTheOriginalReaderCancellationAndClosesItsHandle() async throws {
+        try await withFixture { f in
+            let lifetime = try #require(f.lifetime)
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".bin")
+            defer { try? FileManager.default.removeItem(at: url) }
+            let bytes = Data("abcdef".utf8)
+            try bytes.write(to: url)
+            let handle = try FileHandle(forReadingFrom: url)
+            defer { try? handle.close() }
+            let gate = PullGate()
+            let original = try HanlinFileService.readStream(handle: handle, byteCount: bytes.count,
+                chunkSize: 2, validateAuthority: { try await gate.validate(lifetime, retiring: false) })
+            let stream = try HanlinWorkspaceLifetimeStream.following(original,
+                lifetime: HanlinWorkspaceLifetimeBinding(lifetime))
+            let pull = Task { @MainActor in
+                var iterator = stream.makeAsyncIterator()
+                let first = try await iterator.next(isolation: MainActor.shared)
+                #expect(first == Data(bytes.prefix(2)))
+                return try await iterator.next(isolation: MainActor.shared)
+            }
+            defer { gate.release.fire(); pull.cancel() }
+            await gate.entered.wait()
+            #expect(gate.validations == 3 && !lifetime.isInvalidated)
+            pull.cancel()
+            gate.release.fire()
+            do {
+                _ = try await pull.value
+                Issue.record("The original reader did not report cancellation")
+            } catch is CancellationError {}
+            try await lifetime.drainOriginalOperations()
+            #expect(!lifetime.isInvalidated && gate.validations == 3)
+            var readAfterCloseWasRefused = false
+            do { _ = try handle.read(upToCount: 1) }
+            catch { readAfterCloseWasRefused = true }
+            #expect(readAfterCloseWasRefused)
+            #expect(try Data(contentsOf: url) == bytes)
+        }
+    }
+
+    @Test(arguments: ["retired", "released"])
+    func issuedStreamKeepsSerialBytesAndNeverDowngradesItsSuppliedLifetime(reason: String) async throws {
+        try await withFixture { f in
+            let access = try f.issued(f.lifetime)
+            let bytes = Data("original serial bytes".utf8)
+            let artifact = try await access.create(bytes, title: "Original stream", mimeType: "text/plain")
+            let stream = try await access.stream(reference: artifact.referenceID, chunkSize: 3)
+            var iterator = stream.makeAsyncIterator()
+            let first = try await iterator.next(isolation: MainActor.shared)
+            let second = try await iterator.next(isolation: MainActor.shared)
+            #expect(first == Data(bytes.prefix(3)) && second == Data(bytes.dropFirst(3).prefix(3)))
+            weak var supplied = f.lifetime
+            if reason == "retired" { f.lifetime?.invalidate() }
+            else {
+                f.lifetime = nil
+                #expect(supplied == nil)
+            }
+            do {
+                _ = try await iterator.next(isolation: MainActor.shared)
+                Issue.record("A retired or released source supplied a later chunk")
+            } catch HanlinHostError.staleContext {}
+            // A separate legacy handle still uses its original stream and authority.
+            let legacy = try f.issued(nil)
+            let legacyStream = try await legacy.stream(reference: artifact.referenceID, chunkSize: 3)
+            var collected = Data()
+            for try await chunk in legacyStream { collected.append(chunk) }
+            #expect(collected == bytes)
+            #expect(f.store.fullPayload(for: artifact.referenceID) == String(decoding: bytes, as: UTF8.self))
         }
     }
 }
