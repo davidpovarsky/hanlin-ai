@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "Independent native payload-format production and fixture source review",
+  "reviewer": "/root/editor_ud_recovery",
+  "sourceOwner": "/root",
+  "sourceWorktree": "/mnt/development/projects/notebook-inline-native-commit-5d1c1ec6",
+  "branch": "fix/notebook-native-textstudio-format-20261212-5d1c1ec6",
+  "parent": "30229108fc95b3adac9bf4ca97a899dd2da5f873",
+  "files": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent.swift",
+      "sha256": "866a45b40d8ee1c121a40d243bf176bf639d0b3c4264b1f97e201b10f4c888c0",
+      "bytes": 19923
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent+Duplicate.swift",
+      "sha256": "438ce6baa8e3ba2fa57bfd174fbde5ecfe9b1f97cf9b6129825acfc9bd9a85b6",
+      "bytes": 3480
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentPayloadFormatTests.swift",
+      "sha256": "31d2d7b7564a98e237758af7d60f4708166f3869348e38a1ae02153bcf4977d9",
+      "bytes": 12684
+    }
+  ],
+  "production": {
+    "disposition": "SOURCE_CLEAR",
+    "completeOriginalFormatEnumBodyUnchanged": true,
+    "findings": [
+      "The explicit payload format is validated against the app ID at construction and native envelope decoding. Only the reserved canonical TextStudio app ID may carry nativeapp.textstudio.state, and it may no longer be decoded as hanlin.rich-document.",
+      "Every valid app ID has one permitted payload format. This avoids adding a mutable, unbound format dimension to the existing complete-reference CAS.",
+      "The existing rich-document constructor default, envelope version, JSON field names, optional operation omission, payload Data encoding and sorted-key encoding are retained. The legacy fixture records a fixed expected envelope instead of generating its own expectation through the changed implementation.",
+      "Replacing a payload preserves the existing selected format. Duplicating a note preserves the format while using the original owner-provided opaque payload remapping callback and independently generated document/instance identities.",
+      "The complete original NotebookEmbeddedContentFormat body is byte-identical: parsing bounds, invalid-data preservation, metadata identity, full-reference CAS, current-operation replay and unrelated-source behavior are unchanged.",
+      "NotebookEmbeddedContentCommit gains Codable for its existing complete reference and optional operation ID. It does not gain a persistence or authority API. The original NoteDocument persistence boundary still checks actual saved source against every full reference and operation ID after its existing atomic writer completes.",
+      "Native payload bytes remain opaque and bounded by the original limits. No inner TextStudio schema, app runtime, asset transaction, provider registration, second store or second CAS is introduced."
+    ],
+    "compatibilityBoundary": "The previous rich envelope using the reserved nativeapp.textstudio app ID is now deliberately refused. This is an explicit ownership/format rule, not a claim that every formerly syntactically accepted arbitrary app/format pair is retained."
+  },
+  "fixture": {
+    "methods": [
+      "testLegacyRichEnvelopeRetainsItsExactSerializedContract",
+      "testMixedOriginalFormatsRoundTripWithoutReencodingTheirPayloads",
+      "testCanonicalAppAndPayloadFormatCannotBeRelabelled",
+      "testNativeCASReplayAndOriginalCommitPreserveTheChosenFormat",
+      "testNativeDuplicatePreservesBothFormatsAndCreatesIndependentIdentities",
+      "testHeldOriginalAtomicSaveAndReopenRetainMixedFormats"
+    ],
+    "count": 6,
+    "semanticOracles": [
+      "Frozen legacy rich envelope byte equality and decoding",
+      "Mixed rich/TextStudio opaque payload roundtrip in both original note syntaxes",
+      "Wrong canonical app/format pairing and unknown-format source preservation",
+      "Actual original native CAS/replay and roundtrip of the full native commit",
+      "Original native duplication callback, independent identities and preserved format",
+      "Real NoteDocument held-save refusal followed by original atomic save and reopen"
+    ],
+    "coverageBoundary": "Opaque native format fixtures do not qualify the actual TextStudio payload decoder, registered producer, mounted runtime, asset behavior or an end-to-end miniapp.",
+    "executionStatus": "NOT_RUN",
+    "disposition": "SOURCE_CLEAR",
+    "cleanup": [
+      "The original EditorHarness is retained immediately after construction and before the initial file write can throw.",
+      "The fixture tracks its real NoteDocument objects and any held move. Teardown retires the same editor, balances the held original move if present, closes its notes and native window, and awaits the original NoteDocument.allWritten barrier.",
+      "Only the fixture's own successful temporary directories are removed. testRun?.totalFailureCount == 0 includes assertion failures and unexpected exceptions; nil also preserves evidence.",
+      "All five pure-format test bodies are unchanged. The native persistence/reopen body keeps every payload and assertion while registering ownership and clearing the balanced move hold.",
+      "The six-case file now uses the original macOS conditional boundary. This qualifies a macOS test source scope, not an iOS execution claim."
+    ],
+    "finalSHA256": "31d2d7b7564a98e237758af7d60f4708166f3869348e38a1ae02153bcf4977d9",
+    "finalBytes": 12684,
+    "cleanupDeltaSHA256": "6e4c5b0ff7470d41fe112a5943381508571cabc98639206092e684fdfb5e6e85"
+  },
+  "preservedOldInputs": {
+    "scope": "Packages/NotebookKit/Tests/NotebookKitTests at original302291 versus current Git index",
+    "count": 116,
+    "changed": [],
+    "packageSHA256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b"
+  },
+  "originalAPIs": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "sha256": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95",
+      "bytes": 54053
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift",
+      "sha256": "e78f524c6763cb920cc5111b276dcca84addb542f57be2731d45ca9a65a823b5",
+      "bytes": 9778
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift",
+      "sha256": "0a40591898d254aa02dfbc66047f0b881feb91df841951d47ecff55e9ba22be6",
+      "bytes": 26141
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTests.swift",
+      "sha256": "863315b8d28d5039f5634eb9fdceefad12c09ae1eec952176dcd4858ea9d1b96",
+      "bytes": 17488
+    }
+  ],
+  "reviewerActions": {
+    "mac": false,
+    "compiler": false,
+    "parser": false,
+    "tests": false,
+    "productionEdits": false,
+    "testEdits": false
+  },
+  "guardSuccessor": {
+    "sha256": "f936ede6639039e4156c2ce84355bb7d1d57a1978cfa570d6592c27729516803",
+    "bytes": 11388,
+    "exactOriginalBody": true
+  },
+  "disposition": "SOURCE_CLEAR",
+  "reviewedAtUTC": "2026-12-12T10:57:21.857284+00:00",
+  "fullDiff": {
+    "sha256": "c4cb62a278ed3aca127ed21d2cb9426f526ad26b79f10b32251d8d0725892dc2",
+    "bytes": 20798,
+    "base": "30229108fc95b3adac9bf4ca97a899dd2da5f873"
+  },
+  "resolvedFindings": [
+    {
+      "candidateSHA256": "963d821a80855ec78ba4b4f0a8681fb4704f7f597dc7057c5c5615e9bfb28dd1",
+      "finding": "The new fixture imports AppKit and uses the macOS-only EditorHarness without a platform boundary.",
+      "resolution": "Added only #if os(macOS), #endif and a separating blank line. The original body was reproduced byte-for-byte.",
+      "qualification": "The older NotebookEmbeddedContentTests fixture also imports AppKit unguarded, so this review does not claim a newly demonstrated whole-package iOS regression. The guard scopes this new fixture correctly."
+    },
+    {
+      "candidateSHA256": "f936ede6639039e4156c2ce84355bb7d1d57a1978cfa570d6592c27729516803",
+      "finding": "The new native fixture did not close its created window or remove its owned folder; an initial file-write error preceded note cleanup registration.",
+      "resolution": "Added the original fixture ownership/teardown pattern, preserving all six oracles and using the original writer barrier before successful-directory removal.",
+      "reviewAttribution": "Bounded original NoteDocument/EditorHarness cleanup analysis by /root/ui_upstream_recovery, independently read and verified against the final source by this reviewer.",
+      "qualification": "Neither reviewer found an ordinary throwing escape between the original beginMove and endMove in the initial body. This is fixture ownership hygiene plus future failure-path protection, not a reproduced held-save hang."
+    },
+    {
+      "candidateSHA256": "2e831416674ff9f0a584a89b15f0ffd855dee9e426cd5012ca3b5337757e7bf8",
+      "finding": "Using XCTest failureCount alone could discard fixture evidence after an unexpected exception.",
+      "resolution": "Only failureCount was changed to totalFailureCount. The complete final file is byte-exact to that single-property substitution.",
+      "reviewAttribution": "Identified by /root/ui_upstream_recovery; independently verified in the final delta."
+    }
+  ],
+  "limitations": [
+    "No Swift compiler, parser, test, Mac command, native runtime, installation or product execution was performed by this review.",
+    "The payload format boundary is an explicit native source contract. The actual TextStudio schema, producer implementation, registration, mounted state, assets and full application behavior remain outside this leaf.",
+    "The previous native staging10 and bound-consumer5 cohorts remain separate and NOT_RUN. This source review transfers no historical acceptance to these six new cases.",
+    "Actual semantic compilation and the original coordinated native test route remain required. No new harness, build controller, resource forecast or admission was created."
+  ]
+}
