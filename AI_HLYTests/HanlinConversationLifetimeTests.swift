@@ -512,4 +512,42 @@ struct HanlinConversationTerminalSnapshotTests {
             } catch { #expect(error as? HanlinHostError == .staleContext) }
         }
     }
+
+    @Test
+    func exactMessageSnapshotJoinDoesNotAdoptAPredecessorsStickyFailure() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let oldState = try f.state()
+            oldState.set(.string("revoked original"), for: "field")
+            let oldJoin = f.presentation.captureSnapshotWritesForDrain(for: f.message, conversation: f.record)
+            f.authority.invalidate()
+            do {
+                try await oldJoin()
+                Issue.record("The captured original writer ignored its revoked permit")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+
+            try await f.admit()
+            let successor = ChatMessages(role: "assistant", text: "Successor answer", record: f.record)
+            f.context.insert(successor)
+            f.record.messages = [f.message, successor]
+            try f.context.save()
+            let state = try #require(f.presentation.state(for: successor, conversation: f.record,
+                conversationID: #require(f.record.id), context: f.context, temporary: false))
+            state.set(.string("new admitted"), for: "field")
+            let successorJoin = f.presentation.captureSnapshotWritesForDrain(for: successor, conversation: f.record)
+            try await successorJoin()
+            let bytes = try #require(successor.presentationSnapshotData)
+            let snapshot = try JSONDecoder().decode(MessagePresentationSnapshot.self, from: bytes)
+            #expect(snapshot.values["field"] == .string("new admitted") && !f.context.hasChanges)
+            do {
+                try await oldJoin()
+                Issue.record("The predecessor's original failure was lost")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            do {
+                try await f.presentation.drainSnapshotWrites()
+                Issue.record("The existing global failure policy was changed")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            try await successorJoin()
+        }
+    }
 }

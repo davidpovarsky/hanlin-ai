@@ -146,10 +146,25 @@ final class HanlinAppRichPresentation {
     /// returned join is awaited; its new writes and failures are not adopted.
     /// This does not retire the presentation, enqueue a write, or refresh a permit.
     func captureSnapshotWritesForDrain() -> @MainActor () async throws -> Void {
-        let originalWrites = Array(pendingSnapshotSaves.values)
-        let originalFailure = writeFailure
+        capturedSnapshotWriteJoin(Array(pendingSnapshotSaves.values), priorFailure: writeFailure)
+    }
+
+    /// A reusable controller captures this immediately after its original
+    /// state(for:) call, before yielding. Exact object identities retain that
+    /// request's queued result without adopting a predecessor's sticky failure.
+    func captureSnapshotWritesForDrain(for message: ChatMessages, conversation: ChatRecords)
+        -> @MainActor () async throws -> Void {
+        let originals = pendingSnapshotSaves.values.filter {
+            $0.message === message && $0.conversation === conversation
+        }
+        return capturedSnapshotWriteJoin(originals, priorFailure: nil)
+    }
+
+    private func capturedSnapshotWriteJoin(_ originalWrites: [PendingSnapshotWrite],
+                                          priorFailure: (any Error)?)
+        -> @MainActor () async throws -> Void {
         return {
-            var firstFailure = originalFailure
+            var firstFailure = priorFailure
             for queued in originalWrites {
                 do { try await queued.drain() }
                 catch { firstFailure = firstFailure ?? error }
