@@ -39,6 +39,7 @@ struct KnowledgeWritingView: View {
         
     @State private var ocred: Bool = false
     @State private var isOCR: Bool = false
+    @State private var activeOCRRequestID: UUID? = nil
     @State private var ocrImage: UIImage? = nil
     @State private var showPhotoSourceOptions = false // 控制 ActionSheet
     @State private var isSourceOptionsVisible = false // 控制 ActionSheet
@@ -205,6 +206,7 @@ struct KnowledgeWritingView: View {
             if presentedBinding == knowledgeBinding {
                 importsArePresented = false
                 retireKnowledgeImports()
+                retireOCRRequest()
                 retireTextTransformation()
             }
             _ = saveVisibleDraft(showFailure: false)
@@ -955,30 +957,49 @@ struct KnowledgeWritingView: View {
     
     // MARK: OCR 扫描
     private func processOCR() {
-        Task {
-            guard let image = ocrImage else {
-                errorMessage = "请先选择或拍摄一张图片"
-                showErrorAlert = true
-                isOCR = false
-                return
+        let binding = knowledgeBinding
+        guard isCurrentImportPresentation(binding: binding) else { return }
+        guard let image = ocrImage else {
+            retireOCRRequest()
+            errorMessage = "请先选择或拍摄一张图片"
+            showErrorAlert = true
+            return
+        }
+        let requestID = UUID()
+        activeOCRRequestID = requestID
+        ocred = false
+        isOCR = true
+        Task { @MainActor in
+            defer {
+                if activeOCRRequestID == requestID {
+                    activeOCRRequestID = nil
+                    isOCR = false
+                }
             }
-            
-            ocred = false
-            isOCR = true
-            original = message
-            
+            guard isCurrentOCRRequest(requestID, binding: binding) else { return }
             do {
                 let optimizer = SystemOptimizer(context: modelContext)
                 let ocrMessage = try await optimizer.ocrPrompt(inputImage: image)
+                guard isCurrentOCRRequest(requestID, binding: binding) else { return }
+                original = message
                 message.append("\n")
                 message.append(ocrMessage)
                 ocred = true
             } catch {
+                guard isCurrentOCRRequest(requestID, binding: binding) else { return }
                 errorMessage = error.localizedDescription // 捕获错误信息
                 showErrorAlert = true // 显示错误弹窗
             }
-            isOCR = false // 优化结束
         }
+    }
+
+    private func isCurrentOCRRequest(_ requestID: UUID, binding: KnowledgeSnapshot.Binding) -> Bool {
+        activeOCRRequestID == requestID && isCurrentImportPresentation(binding: binding)
+    }
+
+    private func retireOCRRequest() {
+        activeOCRRequestID = nil
+        isOCR = false
     }
     
     // MARK: 资源选择区域
@@ -1124,6 +1145,7 @@ struct KnowledgeWritingView: View {
         clearPendingDraftSave()
         clearEmbeddingRun()
         retireKnowledgeImports()
+        retireOCRRequest()
         retireTextTransformation()
         presentedBinding = binding
     }
