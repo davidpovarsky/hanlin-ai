@@ -1,0 +1,139 @@
+name: Qualify original OpenUI assets for Main SDK integration
+
+on:
+  push:
+    branches:
+      - integration/hanlin-main-sdk-lifetime-next-20261212-f0c3921f
+    paths:
+      - 'Scripts/OpenUI/**'
+      - '.github/workflows/qualify-openui-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: main-sdk-openui-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-openui:
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref == 'refs/heads/integration/hanlin-main-sdk-lifetime-next-20261212-f0c3921f'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the isolated source candidate
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Scripts/OpenUI/
+            /Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/
+            /RuntimeDependencies.lock.json
+            /.github/workflows/qualify-openui-assets.yml
+      - name: Authenticate original inputs and exact source composition
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path.cwd()
+          out=root/"build/main-sdk-openui-evidence"
+          out.mkdir(parents=True,exist_ok=False)
+          def git(*args):return subprocess.check_output(["git",*args])
+          assert git("rev-parse","HEAD").decode().strip()==os.environ["GITHUB_SHA"]
+          assert git("rev-parse","HEAD^").decode().strip()=="740b351a2ba0941b23f55c77d3ed1c2812ed752a"
+          allowed=set(json.loads(r'''[".github/workflows/qualify-openui-assets.yml","AI_HLY/ChatView.swift","AI_HLY/Downstream/Agents/HanlinAgentWorkflowRunsView.swift","AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift","AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift","AI_HLY/Downstream/Agents/HanlinWorkflowRunCenter.swift","AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift","AI_HLY/Downstream/ChatCore/HanlinConversationMutation.swift","AI_HLY/Downstream/ChatInput/HanlinDraftPersistence.swift","AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift","AI_HLY/Downstream/ChatPresentation/HanlinOpenUIPresentation.swift","AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift","AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift","AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift","AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift","AI_HLY/Downstream/SDK/HanlinApplicationContext.swift","AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift","AI_HLY/Downstream/SDK/HanlinConversationController.swift","AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift","AI_HLY/Downstream/SDK/HanlinConversationView.swift","AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift","AI_HLY/Model/ChatRecords.swift","AI_HLYTests/HanlinApplicationDisplayedSourceTests.swift","AI_HLYTests/HanlinApplicationSourceAssociationTests.swift","AI_HLYTests/HanlinConversationLifetimeTests.swift","AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift","AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift","AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift","HanlinMiniAppsTests/CrossAppInvocationTests.swift","Package.swift","Packages/HanlinPresentationSDK/Package.swift","Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift","Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift","Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinPhotoInspection.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/image-placeholder.svg","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift","Scripts/Audit/Tests/expo-operation-contract.test.mjs","Scripts/Audit/miniapp-expo-operations.mjs","Scripts/OpenUI/bridge.jsx","Scripts/SDK/install.py","Scripts/SDK/native_artifacts.py","Scripts/SDK/tests/test_install.py","Scripts/SDK/tests/test_native_artifacts.py"]'''))
+          changed=set(git("diff","--name-only","HEAD^","HEAD").decode().splitlines())
+          assert changed==allowed,{"unexpected":sorted(changed-allowed),"missing":sorted(allowed-changed)}
+          sha=json.loads(r'''{"AI_HLY/ChatView.swift":"cbc3e01d7f87d8e967c76e212770b16cf5ee35ce67030ca9edc8c4b7f5070918","AI_HLY/Downstream/SDK/HanlinConversationController.swift":"cbef2e9eb3148bc6a33a9a6bc92717a2a6fc276002ff0b8ef7f9ffaa972d79cc","AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift":"f7507ac7e7fdee059e6e494eced10fcf8cdd07225a7ef0b901b74f17e0615a48","AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift":"7c30810d0d21416faa730af67e9b5ee524aced0794de63b09edd69c875e2b144","AI_HLY/Downstream/ChatPresentation/HanlinOpenUIPresentation.swift":"c758b1862efbf448d8ef7eca97e69120a38cd15abe821854b6f394ad4092f87e","Package.swift":"d3d24a8f76edddd773ec4f65b81cf809e9987e3f99fa55329cd5fdc34bce0f86","Packages/HanlinPresentationSDK/Package.swift":"0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c","Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift":"58ae4645e7700887d0f7ba21946781a9c780e1ca2171df72747e545a55147a2d","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift":"87a0ea150c1e3b538de013537a27584c5c835b25895d103ea3757ecbd8b2b881","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift":"6be369a1d531189b9719c424ba9c3dfea5cae1d000ab708dd4dca29338bbf87f","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift":"37125c31c19aa57c548e042e6aa107a93e721b7534bafd034d99954ff8b3ad02","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinPhotoInspection.swift":"0261a0f3406d4d306393055f6dd999c27509299572003db0368b1fdcff476634","Scripts/OpenUI/bridge.jsx":"dfac9636f8ea0044c5f8e769ca64dfa8ecdf7b7c356289a17664c482957a646f","Scripts/SDK/native_artifacts.py":"08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2","Scripts/SDK/tests/test_native_artifacts.py":"907b6532a56501bf5704f9383bccc065935f93f27e1d1cdf58b28d8e6e7e17ab"}''')
+          blobs=json.loads(r'''{"AI_HLY/Downstream/Agents/HanlinAgentWorkflowRunsView.swift":"bcbe648daf335999c487ac2212f7a822ca604940","AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift":"d5b1c06b7cf3ea61734cd1fcea5d7f24ca3825ac","AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift":"0ec1e8cc5515205301d87f3f759a56e3e02ada3f","AI_HLY/Downstream/Agents/HanlinWorkflowRunCenter.swift":"0b71d8e42b5bf0f8182a2a0f1f2cf4b8e20a17c4","AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift":"d4a8d798cc63d2a83460e5523170be2bd90c5f2e","AI_HLY/Downstream/ChatCore/HanlinConversationMutation.swift":"4240e15e4f365e241bda818be94942d9a522c700","AI_HLY/Downstream/ChatInput/HanlinDraftPersistence.swift":"ff88424b5832831512fcc8c902ff85fa6c2050ff","AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift":"fcb5ad403391661e8ddf75152c20e5d17b5a12eb","AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift":"c36f436651a4058454f848407c0334694e9b3796","AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift":"44fbf4cf8d85066bc3b496de04458c83a87bf43e","AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift":"08f9bceab82beb68e489eee4382f399c54727b0d","AI_HLY/Downstream/SDK/HanlinApplicationContext.swift":"63298b881b4985231547e1300e2e054b7d6d2183","AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift":"e821b3d4e89816707010e9b35de5c6e59db75663","AI_HLY/Downstream/SDK/HanlinConversationView.swift":"f5fb5f9b976d147d656eb3a27fd3271b37197710","AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift":"24e405b0a4dce807d14b4e052172b1b7c029222e","AI_HLY/Model/ChatRecords.swift":"215bc59e7d16a55c13e813f397c34cb7c63eacb1","AI_HLYTests/HanlinApplicationDisplayedSourceTests.swift":"ba338a6cb01bff8a6c4e724a70b246ac48995ec6","AI_HLYTests/HanlinApplicationSourceAssociationTests.swift":"4cb48124135c62bf0a6e308e540469c78d9d555f","AI_HLYTests/HanlinConversationLifetimeTests.swift":"8418d8526dd90505c7c9c13abc41db9b2a455618","AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift":"e5ede47880e38693fa628ad345c7a4a63e22b513","AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift":"ba270425447448dd8acee7064989c292411bbb74","AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift":"15eb2a3357e1c86ce9094f5e7bdebed52d84a25c","HanlinMiniAppsTests/CrossAppInvocationTests.swift":"fe4b69244e7fa39658804d24c358a270c421ecd3","Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift":"594cc7ee7ee10b61d6092c06ea16f6990d3bf867","Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift":"b59b2b01a6df626e8c2758da7260b5367d3ec8f6","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/image-placeholder.svg":"d0b2067b69bb376a8773f138293503f079d38bd2","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html":"488fa63a3977a0a1a018c725a004412cc1b52ab5","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift":"9f27312c83ce98f5e214523ee48c7c7910ad5b40","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift":"f7760d33ffa2e9e3a0afac7e67dd58b58afdad94","Scripts/Audit/Tests/expo-operation-contract.test.mjs":"9423a69545751e6c29fcb26d309ac5432adfef08","Scripts/Audit/miniapp-expo-operations.mjs":"8df8a384ef97fcfe56f627ccbf12f5346b003aad","Scripts/SDK/install.py":"57da54ad1bf5fbb3e61d50279861a0f3c290b872","Scripts/SDK/tests/test_install.py":"0ed534a534762aa3e216d42d69dd50b3b5f5ada6","Scripts/OpenUI/.gitignore":"8bcc9991f14e35aa109e3ab165afd4f072ef720f","Scripts/OpenUI/bridge.css":"34a85062589c6bfecb4f3e28e4758380fcc309c6","Scripts/OpenUI/bridge.test.mjs":"bd7452642d69010f5793ea54a3733fa1403c752a","Scripts/OpenUI/build.mjs":"9c2d8257169995c151f38edacaccfedea7455976","Scripts/OpenUI/catalogs.jsx":"a8a52f4f41edb138c3ad6d552d35d3528973daaf","Scripts/OpenUI/invocation-metadata.mjs":"f4a73690e0a4c04719374eb5ef2a20c5818890d0","Scripts/OpenUI/invocation-metadata.test.mjs":"dbc87ad22c03d5307fa2e7a70e2ba6ce2075f0b0","Scripts/OpenUI/motion-catalog.jsx":"4130d66f8c83cae6790dc4552974dfb7c6a5d44a","Scripts/OpenUI/motion-catalog.test.mjs":"9267f33d7eac1ac19ebb56bb72be388ca25d9b0a","Scripts/OpenUI/motion-v2.jsx":"6d8a1d859b9bb54c7439ed7d07c6a8c28f80ee20","Scripts/OpenUI/motion-v2.test.mjs":"5312a59046bd3ca35139785309ec78bdbbf9c721","Scripts/OpenUI/native-boolean-group.test.mjs":"79b1af0a89b6f26115783c0bddcaafbc77318617","Scripts/OpenUI/native-input-order.test.mjs":"260079d59e4a21966b53f26c186565316f3ede48","Scripts/OpenUI/native-preview.test.mjs":"baee67f0c8c56d1f4f6ec671da8970ddd9d442db","Scripts/OpenUI/native-runtime.mjs":"497ff42b64697df81dfe033f6e3aa5048963d39a","Scripts/OpenUI/native-selection-chart.test.mjs":"667ce7f2170293cf8f54c014b6f86db8dcf128af","Scripts/OpenUI/native-tabs.test.mjs":"9df245245e5722c35716ded475a73ea1437c82be","Scripts/OpenUI/package-lock.json":"b3dbbb7a9badb5f9c291f35d8c270a35e6c6b7ad","Scripts/OpenUI/package.json":"36a3e12067f6bd83f6a20ecf6c9f19ea52205226","Scripts/OpenUI/react-hydration-host.js":"a284d369829f4c476a88f8cacbe531d8fcd21367","Scripts/OpenUI/react-hydration-wk.swift":"d654207cede07c2dc93c5db874590f7d596631bf","Scripts/OpenUI/react-hydration-wk.test.js":"a36a1583b03c8e88ed46c89a6e652ce459d3e0e2","Scripts/OpenUI/rich-document.test.mjs":"62f5c1132d00e2231b74079de013f0efeb2e7f09","Scripts/OpenUI/state-wire.mjs":"18edcb543f6f00c9eec088248d452c97e7852eb1","Scripts/OpenUI/stream-continuity.test.mjs":"0672a1d41ab3ecfe94ff7f9558dc03f7460925ba","Scripts/OpenUI/tool-wire.mjs":"a3190b3538ec0bbc474397cc58283ea2a97319e6","Scripts/OpenUI/tool-wire.test.mjs":"bcce9853b62416a8e68a3b7bae6c59d56019c0c6","RuntimeDependencies.lock.json":"088982b2f1566d4825b2dffedd4cd141d25b8eea"}''')
+          for path,wanted in sha.items():
+              assert hashlib.sha256(git("show","HEAD:"+path)).hexdigest()==wanted,path
+          for path,wanted in blobs.items():
+              assert git("rev-parse","HEAD:"+path).decode().strip()==wanted,path
+          lock=json.loads((root/"Scripts/OpenUI/package-lock.json").read_bytes())
+          package=json.loads((root/"Scripts/OpenUI/package.json").read_bytes())
+          assert lock["lockfileVersion"]==3 and lock["packages"][""]["dependencies"]==package["dependencies"]
+          for name,row in lock["packages"].items():
+              if name:assert row.get("integrity") and row.get("resolved","").startswith("https://registry.npmjs.org/"),name
+          runtime=json.loads((root/"RuntimeDependencies.lock.json").read_bytes())
+          assert runtime["node"]["version"]=="24.5.0"
+          before=json.loads((root/"Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json").read_bytes())
+          (out/"SOURCE-INPUTS.json").write_text(json.dumps({"sourceSHA":os.environ["GITHUB_SHA"],"baseSHA":"740b351a2ba0941b23f55c77d3ed1c2812ed752a","sdkProducerSHA":"f91adaddd263c096e7deab79b2c1ff407a9cd98e","composedSHA256":sha,"originalBlobs":blobs,"changedPaths":sorted(changed),"catalogBefore":before,"nativeStatus":"NOT_RUN","reuseClaimed":False,"pendingChecks":[{"test":"Scripts/OpenUI/rich-document.test.mjs","status":"PENDING_AUTHENTIC_SWIFT_FIXTURE","reason":"Requires the unchanged Swift authoring test output via HANLIN_RICH_TEMPLATE_OUTPUT; no fixture is fabricated or credited."}]},indent=2)+"\n")
+          PY
+      - name: Use the original pinned Node version
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24.5.0'
+      - name: Run the original generator and affected portable contracts
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,subprocess,time
+          root=pathlib.Path.cwd()
+          out=root/"build/main-sdk-openui-evidence"
+          work=root/"Scripts/OpenUI"
+          rows=[]
+          operations=[("install",["npm","ci","--no-audit","--no-fund"],300),("generate",["node","build.mjs"],180),("original-contract-tests",["npm","test"],180),("affected-bridge-tests",["node","--test","bridge.test.mjs","native-preview.test.mjs"],180)]
+          try:
+              for name,argv,timeout in operations:
+                  start=time.monotonic()
+                  with (out/(name+".log")).open("wb") as log:
+                      try:
+                          result=subprocess.run(argv,cwd=work,stdout=log,stderr=subprocess.STDOUT,timeout=timeout)
+                          code=result.returncode
+                      except subprocess.TimeoutExpired:
+                          code=124
+                  rows.append({"name":name,"argv":argv,"seconds":time.monotonic()-start,"exitCode":code,"status":"EXECUTED_PASS" if code==0 else "FAILED"})
+                  print(json.dumps(rows[-1]),flush=True)
+                  if code:raise SystemExit(code)
+          finally:
+              (out/"ci-performance-report.json").write_text(json.dumps({"schemaVersion":1,"sourceSHA":os.environ["GITHUB_SHA"],"runID":os.environ["GITHUB_RUN_ID"],"scope":"Original locked OpenUI generation and affected portable tests","commands":rows,"totalMeasuredSeconds":sum(x["seconds"] for x in rows),"estimatedSavings":None,"nativeStatus":"NOT_RUN","reusedTests":[],"pendingChecks":[{"test":"Scripts/OpenUI/rich-document.test.mjs","status":"PENDING_AUTHENTIC_SWIFT_FIXTURE","reason":"Requires the unchanged Swift authoring test output via HANLIN_RICH_TEMPLATE_OUTPUT; no fixture is fabricated or credited."}]},indent=2)+"\n")
+          PY
+      - name: Seal the generated assets and unchanged catalogs
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path.cwd()
+          out=root/"build/main-sdk-openui-evidence"
+          prefix="Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/"
+          paths=[prefix+"bridge.js",prefix+"catalog-manifest.json"]
+          changed=subprocess.check_output(["git","diff","--name-only"],text=True).splitlines()
+          assert set(changed)==set(paths),changed
+          untracked=subprocess.check_output(["git","ls-files","--others","--exclude-standard","--",prefix],text=True).splitlines()
+          assert not untracked,{"unexpectedUntrackedGeneratedResources":untracked}
+          before=json.loads((out/"SOURCE-INPUTS.json").read_bytes())["catalogBefore"]
+          after=json.loads((root/paths[1]).read_bytes())
+          bridge=hashlib.sha256((root/paths[0]).read_bytes()).hexdigest()
+          assert after["invocationMetadata"]["bridgeSHA256"]==bridge
+          before["invocationMetadata"].pop("bridgeSHA256")
+          after["invocationMetadata"].pop("bridgeSHA256")
+          assert before==after,"Unchanged catalog/API/package/provenance fields differ"
+          files={p:{"sha256":hashlib.sha256((root/p).read_bytes()).hexdigest(),"bytes":(root/p).stat().st_size} for p in paths}
+          (out/"GENERATED-OUTPUTS.json").write_text(json.dumps({"sourceSHA":os.environ["GITHUB_SHA"],"files":files,"generation":"EXECUTED_PASS","nativeStatus":"NOT_RUN","productAdoption":False,"pendingChecks":[{"test":"Scripts/OpenUI/rich-document.test.mjs","status":"PENDING_AUTHENTIC_SWIFT_FIXTURE","reason":"Requires the unchanged Swift authoring test output via HANLIN_RICH_TEMPLATE_OUTPUT; no fixture is fabricated or credited."}]},indent=2)+"\n")
+          (out/"generated-source.patch").write_bytes(subprocess.check_output(["git","diff","--binary","--full-index","--",*paths]))
+          print(json.dumps({"generation":"EXECUTED_PASS","files":files,"nativeStatus":"NOT_RUN"}))
+          PY
+      - name: Commit only the two original generated outputs
+        env:
+          EXPECTED_SOURCE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json
+          git commit -m 'build: regenerate original OpenUI assets for Main SDK composition'
+          git push origin 'HEAD:refs/heads/integration/hanlin-main-sdk-lifetime-next-20261212-f0c3921f'
+          git rev-parse HEAD > build/main-sdk-openui-evidence/generated-commit.txt
+      - name: Retain actual source, generation and test evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: main-sdk-openui-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/main-sdk-openui-evidence
+          if-no-files-found: warn
+          retention-days: 14

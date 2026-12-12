@@ -45,14 +45,50 @@ public final class HanlinApplicationContext {
     public static var schema: Schema { AppDataManager.schema }
     public static var modelTypes: [any PersistentModel.Type] { AppDataManager.modelTypes }
 
+    /// Maximum stored byte count for opaque host navigation metadata.
+    public static let maximumConversationSourceAssociationBytes = 65_536
+
     /// Creates an empty conversation using the shared localized title and
     /// the original model readiness/selection policy.
     @discardableResult
     public func createConversation(title: String? = nil, modelID: UUID? = nil) throws -> UUID {
+        try createConversation(title: title, modelID: modelID, sourceAssociation: nil)
+    }
+
+    /// Saves the association on the newly generated original conversation in
+    /// the same save. The bytes are local navigation metadata, not a principal,
+    /// document identity, permission, or grant to execute a host operation.
+    /// Omit this overload to preserve the original nil association.
+    @discardableResult
+    public func createConversation(title: String? = nil, modelID: UUID? = nil,
+                                   sourceAssociation: Data?) throws -> UUID {
+        // Reject oversized input before preload can insert or save anything.
+        try HanlinConversationSourceAssociation.validate(sourceAssociation)
         dataManager.preloadDataIfNeeded()
-        let record = try HanlinConversationCreation.create(in: modelContainer.mainContext, title: title, modelID: modelID)
+        let record = try HanlinConversationCreation.create(in: modelContainer.mainContext,
+            title: title, modelID: modelID, sourceAssociation: sourceAssociation)
         guard let id = record.id else { throw HanlinApplicationError.invalidConversation }
         return id
+    }
+
+    /// Returns the exact host bytes on the original durable conversation.
+    /// Nil and an empty Data value remain distinct.
+    public func conversationSourceAssociation(_ id: UUID) throws -> Data? {
+        try HanlinConversationSourceAssociation.read(record(id), in: modelContainer.mainContext)
+    }
+
+    /// Replaces the bytes only when they exactly match the expected value.
+    /// A mismatch throws storeConflict. An identical replacement does not save,
+    /// but still validates the original managed write authority.
+    ///
+    /// This synchronous MainActor comparison covers this context's current row;
+    /// it is not a database CAS across independently stale contexts or processes.
+    /// A successful unmanaged save retains the original context-wide save
+    /// semantics, including any other pending host edits.
+    public func replaceConversationSourceAssociation(_ id: UUID, with replacement: Data?,
+                                                     expected: Data?) throws {
+        try HanlinConversationSourceAssociation.replace(record(id), with: replacement,
+            expected: expected, in: modelContainer.mainContext)
     }
 
     /// Creates a conversation that has never belonged to SwiftData. Keep this
@@ -179,9 +215,11 @@ enum HanlinConversationCreation {
     static var defaultTitle: String { String(localized: "New chat", bundle: HanlinLocalization.bundle) }
 
     static func create(in context: ModelContext, title: String? = nil, modelID: UUID? = nil,
-                       requiresProvider: Bool = true) throws -> ChatRecords {
+                       requiresProvider: Bool = true, sourceAssociation: Data? = nil) throws -> ChatRecords {
+        try HanlinConversationSourceAssociation.validate(sourceAssociation)
         let record = try makeDetached(in: context, title: title, modelID: modelID,
                                       requiresProvider: requiresProvider)
+        record.hostSourceAssociationData = sourceAssociation
         context.insert(record)
         do { try context.save() }
         catch {
@@ -218,6 +256,42 @@ enum HanlinConversationCreation {
         try HanlinAgentPresentation.applyToNewConversation(record,
             profile: models[selectedIndex].agentProfileSnapshot(), context: context)
         return record
+    }
+}
+
+/// An opaque field on the original conversation, using its original writer
+/// admission. There is no secondary mapping store or independent transaction.
+@MainActor
+enum HanlinConversationSourceAssociation {
+    static func validate(_ bytes: Data?) throws {
+        guard (bytes?.count ?? 0) <= HanlinApplicationContext.maximumConversationSourceAssociationBytes else {
+            throw HanlinHostError.storageLimitExceeded
+        }
+    }
+
+    static func read(_ record: ChatRecords, in context: ModelContext) throws -> Data? {
+        try HanlinConversationMutation.requireOriginal(record, in: context)
+        return record.hostSourceAssociationData
+    }
+
+    static func replace(_ record: ChatRecords, with replacement: Data?, expected: Data?,
+                        in context: ModelContext,
+                        scope: HanlinApplicationLegacyWriteAuthority.MutationScope? = nil) throws {
+        try validate(replacement)
+        try HanlinConversationMutation.requireOriginal(record, in: context)
+        let scope = scope ?? HanlinApplicationLegacyWriteAuthority.capture(for: record, in: context)
+        try scope.perform(on: record, in: context) { save in
+            let previous = record.hostSourceAssociationData
+            guard previous == expected else { throw HanlinHostError.storeConflict }
+            guard previous != replacement else { return }
+            record.hostSourceAssociationData = replacement
+            do { try save() }
+            catch {
+                // Preserve unrelated pending host edits, insertions, and deletions.
+                record.hostSourceAssociationData = previous
+                throw error
+            }
+        }
     }
 }
 

@@ -17,6 +17,7 @@ final class HanlinAppRichPresentation {
     @ObservationIgnored private var pendingSnapshotSaves: [PresentationMessageIdentity: PendingSnapshotWrite] = [:]
     @ObservationIgnored private var snapshotDrainWaiters: [CheckedContinuation<Void, Never>] = []
     @ObservationIgnored private var writeFailure: (any Error)?
+    @ObservationIgnored private var snapshotCallbacksRetired = false
     @ObservationIgnored private let legacyWriteAuthority: HanlinApplicationLegacyWriteAuthority?
     @ObservationIgnored private let temporaryBinding: TemporaryOwnerBinding?
 
@@ -75,6 +76,24 @@ final class HanlinAppRichPresentation {
         let temporaryBinding: TemporaryOwnerBinding?
         let scope: HanlinApplicationLegacyWriteAuthority.MutationScope
         var shouldSave: Bool
+        var retirementSnapshot: MessagePresentationSnapshot?
+        private var completion: Result<Void, any Error>?
+        private var completionWaiters: [CheckedContinuation<Void, Never>] = []
+
+        func finish(_ result: Result<Void, any Error>) {
+            guard completion == nil else { return }
+            completion = result
+            let waiters = completionWaiters
+            completionWaiters.removeAll()
+            for waiter in waiters { waiter.resume() }
+        }
+
+        func drain() async throws {
+            while completion == nil {
+                await withCheckedContinuation { completionWaiters.append($0) }
+            }
+            try completion?.get()
+        }
 
         init(store: MessageOpenUIStateStore, message: ChatMessages, conversation: ChatRecords,
              context: ModelContext, scope: HanlinApplicationLegacyWriteAuthority.MutationScope,
@@ -98,6 +117,17 @@ final class HanlinAppRichPresentation {
 
     var hasPendingSnapshotWrites: Bool { !pendingSnapshotSaves.isEmpty }
 
+    /// Close callbacks on this same owner and freeze only already-queued values.
+    /// A retained renderer may still mutate its store after its callback is removed.
+    func retireSnapshotCallbacks() {
+        guard !snapshotCallbacksRetired else { return }
+        snapshotCallbacksRetired = true
+        for queued in pendingSnapshotSaves.values {
+            queued.retirementSnapshot = queued.store?.snapshot
+        }
+        for store in stores.values { store.onChange = nil }
+    }
+
     /// Stop the original producer before awaiting this boundary. It joins the
     /// existing queue, including its actual errors; cancellation does not turn a
     /// queued writer into a successful drain. Initialization still uses
@@ -109,6 +139,38 @@ final class HanlinAppRichPresentation {
         }
         // Keep the first failure even if a later state or profile succeeds.
         if let writeFailure { throw writeFailure }
+    }
+
+    /// Capture only the original writes already queued at this synchronous
+    /// request boundary. A reusable controller may admit a successor while the
+    /// returned join is awaited; its new writes and failures are not adopted.
+    /// This does not retire the presentation, enqueue a write, or refresh a permit.
+    func captureSnapshotWritesForDrain() -> @MainActor () async throws -> Void {
+        capturedSnapshotWriteJoin(Array(pendingSnapshotSaves.values), priorFailure: writeFailure)
+    }
+
+    /// A reusable controller captures this immediately after its original
+    /// state(for:) call, before yielding. Exact object identities retain that
+    /// request's queued result without adopting a predecessor's sticky failure.
+    func captureSnapshotWritesForDrain(for message: ChatMessages, conversation: ChatRecords)
+        -> @MainActor () async throws -> Void {
+        let originals = pendingSnapshotSaves.values.filter {
+            $0.message === message && $0.conversation === conversation
+        }
+        return capturedSnapshotWriteJoin(originals, priorFailure: nil)
+    }
+
+    private func capturedSnapshotWriteJoin(_ originalWrites: [PendingSnapshotWrite],
+                                          priorFailure: (any Error)?)
+        -> @MainActor () async throws -> Void {
+        return {
+            var firstFailure = priorFailure
+            for queued in originalWrites {
+                do { try await queued.drain() }
+                catch { firstFailure = firstFailure ?? error }
+            }
+            if let firstFailure { throw firstFailure }
+        }
     }
 
     private func recordWriteFailure(_ failure: any Error) {
@@ -145,6 +207,7 @@ final class HanlinAppRichPresentation {
     /// Keep the host-selected version when pinning a conversation presentation.
     func select(_ profile: PresentationReference, conversation: ChatRecords, conversationID: UUID,
                 context: ModelContext, temporary: Bool) {
+        guard !snapshotCallbacksRetired else { return }
         let scope = captureWriteScope(for: conversation, in: context)
         do {
             if temporaryBinding != nil && !temporary { throw HanlinHostError.staleContext }
@@ -181,6 +244,7 @@ final class HanlinAppRichPresentation {
 
     func state(for message: ChatMessages, conversation: ChatRecords, conversationID: UUID,
                context: ModelContext, temporary: Bool) -> MessageOpenUIStateStore? {
+        guard !snapshotCallbacksRetired else { return nil }
         do {
             if temporaryBinding != nil && !temporary { throw HanlinHostError.staleContext }
             _ = try temporaryBinding?.requireCurrent(conversation: conversation,
@@ -217,6 +281,7 @@ final class HanlinAppRichPresentation {
     private func scheduleSnapshot(_ store: MessageOpenUIStateStore, message: ChatMessages,
                                   conversation: ChatRecords, context: ModelContext,
                                   temporary: Bool, save: Bool) {
+        guard !snapshotCallbacksRetired else { return }
         let identity = store.identity
         // Revocation may synchronously deliver the original producer's last
         // presentation event. It cannot enqueue another ephemeral write.
@@ -240,7 +305,11 @@ final class HanlinAppRichPresentation {
             temporary: temporary, temporaryBinding: temporaryBinding, save: save)
         pendingSnapshotSaves[identity] = queued
         DispatchQueue.main.async { [weak self, queued] in
-            guard let self else { return }
+            guard let self else {
+                queued.finish(.failure(HanlinHostError.staleContext))
+                return
+            }
+            var result: Result<Void, any Error> = .success(())
             defer {
                 if self.pendingSnapshotSaves[identity] === queued {
                     self.pendingSnapshotSaves.removeValue(forKey: identity)
@@ -250,6 +319,7 @@ final class HanlinAppRichPresentation {
                     self.snapshotDrainWaiters.removeAll()
                     waiters.forEach { $0.resume() }
                 }
+                queued.finish(result)
             }
             do {
                 // Explicit close cancels this exact queued ephemeral writer.
@@ -281,13 +351,20 @@ final class HanlinAppRichPresentation {
                     try self.requireOriginalMessage(queued, message: message, conversation: conversation, context: context)
                 }
 
-                // Read the current original store after the queue hop, so an
-                // initialization snapshot cannot overwrite a newer field edit.
-                // Stable object-key order makes a real unchanged snapshot a
-                // byte no-op without changing the original Codable contract.
+                // While live, initialization must retain newer admitted edits.
+                // At terminal closure only the value frozen on this existing
+                // queued writer is eligible; never fall back to a late mutation.
+                let snapshot: MessagePresentationSnapshot
+                if self.snapshotCallbacksRetired {
+                    guard let original = queued.retirementSnapshot,
+                          original.identity == identity else { throw HanlinHostError.staleContext }
+                    snapshot = original
+                } else {
+                    snapshot = store.snapshot
+                }
                 let encoder = JSONEncoder()
                 encoder.outputFormatting = [.sortedKeys]
-                let bytes = try encoder.encode(store.snapshot)
+                let bytes = try encoder.encode(snapshot)
                 if let temporaryOwner {
                     try temporaryOwner.performMutation(on: conversation, in: context) { _ in
                         if message.presentationSnapshotData != bytes { message.presentationSnapshotData = bytes }
@@ -306,7 +383,10 @@ final class HanlinAppRichPresentation {
                         if queued.shouldSave && !temporary { try save() }
                     }
                 }
-            } catch { self.recordWriteFailure(error) }
+            } catch {
+                result = .failure(error)
+                self.recordWriteFailure(error)
+            }
         }
     }
 

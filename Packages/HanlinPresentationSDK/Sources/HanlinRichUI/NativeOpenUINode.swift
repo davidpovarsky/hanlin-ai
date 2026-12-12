@@ -106,6 +106,7 @@ struct NativeOpenUINode: View {
         let value: PresentationValue
         let runtime: ObjectIdentifier
         let policy: OpenUIRendererPolicy
+        let mediaPolicy: OpenUIMediaPolicy
         let renderer: PresentationRendererGeneration?
         let isReady: Bool
     }
@@ -576,6 +577,7 @@ struct NativeOpenUINode: View {
 
     private var imageGallery: some View {
         let source = GallerySource(value: value, runtime: ObjectIdentifier(runtime), policy: configuration.policy,
+                                   mediaPolicy: configuration.mediaPolicy,
                                    renderer: runtime.rendererGeneration, isReady: runtime.isReady)
         let mount = galleryMount
         let currentMount = $galleryMount
@@ -592,8 +594,10 @@ struct NativeOpenUINode: View {
                     if source.policy == .live {
                         guard source.isReady, let renderer = source.renderer, runtime.isReady,
                               runtime.rendererGeneration == renderer else { return }
-                    } else {
+                    } else if source.mediaPolicy == .inherited {
                         guard configuration.bundledPreviewImage?(item.object?["src"]?.string ?? "") != nil else { return }
+                    } else {
+                        guard configuration.bundledImages[item.object?["src"]?.string ?? ""] != nil else { return }
                     }
                     let entries = array("images").enumerated().map { offset, row in
                         HanlinPhotoInspectionEntry(id: String(offset),
@@ -855,7 +859,7 @@ struct NativeOpenUINode: View {
         return Text(value.displayText)
     }
     private func markdown(_ source: String) -> Text {
-        guard configuration.policy == .localPreview else { return Text(.init(source)) }
+        guard configuration.policy == .localPreview || configuration.mediaPolicy == .bundledOnly else { return Text(.init(source)) }
         return Text(Self.previewMarkdown(source))
     }
 
@@ -877,7 +881,9 @@ struct NativeOpenUINode: View {
             guard let obj=item.object,let id=obj["id"]?.string,!id.isEmpty,id.count<=80,
                   seen.insert(id).inserted,let src=obj["src"]?.string,src.count<=2048,
                   let alt=obj["alt"]?.string,alt.count<=160 else { return nil }
-            return .init(id:id,url:src,alt:alt,loaded:configuration.bundledPreviewImage?(src))
+            let loaded = configuration.mediaPolicy == .bundledOnly
+                ? configuration.bundledImages[src] : configuration.bundledPreviewImage?(src)
+            return .init(id:id,url:src,alt:alt,loaded:loaded)
         }
     }
     @ViewBuilder private var parallaxPhotos: some View {
@@ -918,11 +924,16 @@ struct NativeOpenUINode: View {
                 HanlinPhotoInspection(request:request,configuration:configuration){photoInspection=nil}
             }
             .onChange(of:entries.map(\.url)) { _,_ in photoInspection=nil }
+            .onChange(of:configuration.mediaPolicy) { _,_ in photoInspection=nil }
         } else { Text("Preview unavailable",bundle:HanlinLocalization.bundle).foregroundStyle(.secondary) }
     }
 
     @ViewBuilder private func depthImage(_ entry:HanlinPhotoInspectionEntry,entries:[HanlinPhotoInspectionEntry]) -> some View {
-        if let loaded=entry.loaded {
+        if configuration.mediaPolicy == .bundledOnly {
+            if let loaded = configuration.bundledImages[entry.url] {
+                depthButton(loaded,entry:entry,entries:entries)
+            } else { Text(entry.alt).foregroundStyle(.secondary) }
+        } else if let loaded=entry.loaded {
             depthButton(loaded,entry:entry,entries:entries)
         } else if configuration.policy == .live,let url=URL(string:entry.url),
                   url.scheme?.lowercased()=="https",url.host != nil,url.user == nil,url.password == nil {
@@ -951,7 +962,8 @@ struct NativeOpenUINode: View {
         let name: String
         func body(content: Content) -> some View {
             if type == "Image" || type == "ImageBlock" {
-                content.accessibilityIdentifier("hanlin-editorial-photo")
+                // The actual image owns its identity; fallback text is not a photo.
+                content
             } else if type == "MotionStudyCard" {
                 content.accessibilityIdentifier("hanlin-study-card")
             } else if type == "MotionParallaxPhotos" {
@@ -971,12 +983,28 @@ struct NativeOpenUINode: View {
         }
         .onChange(of: url) { _, _ in photoInspection = nil }
         .onChange(of: configuration.policy) { _, _ in photoInspection = nil }
+        .onChange(of: configuration.mediaPolicy) { _, _ in photoInspection = nil }
     }
 
     @ViewBuilder private func image(url: String, alt: String,
                                    previewIdentifier: String? = nil,
                                    openPreview: (@MainActor (Image) -> Void)? = nil) -> some View {
-        if configuration.policy == .localPreview {
+        if configuration.mediaPolicy == .bundledOnly {
+            // Live restricted input keeps the original commit scope. Media is
+            // supplied by the trusted host, never acquired from a model URL.
+            if let local = configuration.bundledImages[url] {
+                RoundedRectangle(cornerRadius: 12).fill(.secondary.opacity(0.08))
+                    .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                    .overlay { local.resizable().scaledToFit() }
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: alt))
+                    .accessibilityAddTraits(.isImage)
+                    .accessibilityIdentifier("hanlin-editorial-photo")
+            } else {
+                Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
+            }
+        } else if configuration.policy == .localPreview {
             if let local = configuration.bundledPreviewImage?(url) {
                 photoThumbnail(local, alt: alt, previewIdentifier: previewIdentifier, openPreview: openPreview)
             } else {

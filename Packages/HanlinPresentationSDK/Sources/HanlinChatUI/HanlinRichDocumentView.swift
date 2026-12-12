@@ -15,6 +15,8 @@ import UIKit
 @MainActor
 public struct HanlinRichDocumentView: View {
     public let document: HanlinRichDocument
+    public let configuration: OpenUIRendererConfiguration
+    @Environment(\.openURL) private var inheritedOpenURL
     public let onChange: @MainActor (HanlinRichDocument) -> Void
     public let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     private let suppliedController: HanlinRichDocumentController?
@@ -25,11 +27,19 @@ public struct HanlinRichDocumentView: View {
 
     public init(document: HanlinRichDocument,
                 controller: HanlinRichDocumentController? = nil,
+                configuration: OpenUIRendererConfiguration = .bundled,
                 onChange: @escaping @MainActor (HanlinRichDocument) -> Void,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         self.document = document; self.onChange = onChange; self.perform = perform
+        self.configuration = configuration
         self.suppliedController = controller
         _session = State(initialValue: HanlinRichDocumentSession(document: document))
+    }
+
+    private static func markdown(_ text: String, mediaPolicy: OpenUIMediaPolicy) -> AttributedString {
+        var value = (try? AttributedString(markdown: text)) ?? AttributedString(text)
+        if mediaPolicy == .bundledOnly { value.imageURL = nil; value.link = nil }
+        return value
     }
 
     public var body: some View {
@@ -44,13 +54,13 @@ public struct HanlinRichDocumentView: View {
                     switch part.payload {
                     case .markdown(let text):
                         #if canImport(UIKit)
-                        HanlinMarkdownView(text: text)
+                        HanlinMarkdownView(text: text, mediaPolicy: configuration.mediaPolicy)
                         #else
-                        Text((try? AttributedString(markdown: text)) ?? AttributedString(text)).textSelection(.enabled)
+                        Text(Self.markdown(text, mediaPolicy: configuration.mediaPolicy)).textSelection(.enabled)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         #endif
                     case .openUI:
-                        OpenUIBlock(part: part, state: session.state, commitScope: controller.inputScope,
+                        OpenUIBlock(part: part, state: session.state, configuration: configuration, commitScope: controller.inputScope,
                             validateState: session.validateRendererSnapshot, perform: perform)
                     }
                 }
@@ -64,6 +74,8 @@ public struct HanlinRichDocumentView: View {
         .hanlinRichDocumentInputHost(controller)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-rich-document")
+        .environment(\.openURL, configuration.mediaPolicy == .bundledOnly
+            ? OpenURLAction { _ in .discarded } : inheritedOpenURL)
         .allowsHitTesting(!controller.isCommitting)
         .onAppear { controller.attach(session); session.onChange = onChange; session.receive(document) }
         .onDisappear { controller.detach(session) }
@@ -137,7 +149,10 @@ final class HanlinRichDocumentSession {
 public struct HanlinRichDocumentEditor: View {
     @Binding private var document: HanlinRichDocument
     private let actions: [HanlinRichDocumentAction]
+    private let configuration: OpenUIRendererConfiguration
     private let perform: @MainActor (PresentationAction) async throws -> PresentationValue
+    private let validateBinding: @MainActor () throws -> Void
+    private let applyDocument: (@MainActor (HanlinRichDocument) throws -> Void)?
     private let suppliedController: HanlinRichDocumentController?
     @State private var ownedController = HanlinRichDocumentController()
     @State private var insertion: HanlinRichDocumentTemplate?
@@ -149,10 +164,18 @@ public struct HanlinRichDocumentEditor: View {
 
     private var controller: HanlinRichDocumentController { suppliedController ?? ownedController }
 
+    /// A host whose native draft stage can reject an edit supplies applyDocument.
+    /// It updates this same binding or throws; success is not a persistence ACK.
     public init(document: Binding<HanlinRichDocument>, controller: HanlinRichDocumentController? = nil,
+                configuration: OpenUIRendererConfiguration = .bundled,
                 actions: [HanlinRichDocumentAction] = [],
+                validateBinding: @escaping @MainActor () throws -> Void = {},
+                applyDocument: (@MainActor (HanlinRichDocument) throws -> Void)? = nil,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         _document = document; self.actions = actions; self.perform = perform
+        self.validateBinding = validateBinding
+        self.applyDocument = applyDocument
+        self.configuration = configuration
         self.suppliedController = controller
     }
 
@@ -197,17 +220,17 @@ public struct HanlinRichDocumentEditor: View {
                     Label { localized("Rich content") } icon: { Image(systemName: "doc.richtext") }
                 } description: { localized("Add text, checklists, cards, tables, charts or forms.") }
             } else {
-                HanlinRichDocumentView(document: document, controller: controller, onChange: { document = $0 }, perform: perform)
+                HanlinRichDocumentView(document: document, controller: controller, configuration: configuration, onChange: { document = $0 }, perform: perform)
             }
             if let error { localized(error).font(.callout).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-editor-error") }
         }
         .hanlinRichDocumentInputHost(controller)
         .sheet(item: $insertion) { template in
             HanlinRichDocumentInsertion(template: template, actions: actions) { input in
-                try await controller.commitPendingChanges()
+                try await commitAuthoringInput()
                 let next = try HanlinRichDocumentAuthoring.appending(template, input: input, to: document)
-                document = next
-                try controller.replaceDocument(next)
+                try controller.applyAuthoredDocument(next, to: $document,
+                    validateBinding: validateBinding, applyDocument: applyDocument)
             }
             .hanlinRichDocumentInputHost(controller)
         }
@@ -215,10 +238,18 @@ public struct HanlinRichDocumentEditor: View {
         .sheet(isPresented: $arrangingContent) { arrangementSheet.hanlinRichDocumentInputHost(controller) }
     }
 
+    /// The same native owner must survive the original input frontier. The
+    /// validator is supplied by that owner; document equality grants no authority.
+    func commitAuthoringInput() async throws {
+        try validateBinding()
+        try await controller.commitPendingChanges()
+        try validateBinding()
+    }
+
     private func afterPendingInput(_ action: @escaping @MainActor () throws -> Void) {
         Task { @MainActor in
             do {
-                try await controller.commitPendingChanges()
+                try await commitAuthoringInput()
                 try action(); error = nil
             } catch { self.error = error.localizedDescription }
         }
@@ -270,8 +301,8 @@ public struct HanlinRichDocumentEditor: View {
                                 }
                                 next.source = sections.joined(separator: "\n")
                                 next = try next.updatingSnapshot(next.snapshot)
-                                _ = try next.encodedJSON(); document = next
-                                try controller.replaceDocument(next)
+                                try controller.applyAuthoredDocument(next, to: $document,
+                                    validateBinding: validateBinding, applyDocument: applyDocument)
                                 editingText = false; error = nil
                             }
                         } label: { localized("Save") }
@@ -331,8 +362,8 @@ public struct HanlinRichDocumentEditor: View {
                                     }
                                 }.joined(separator: "\n")
                                 if partDrafts.isEmpty { next.plainText = ""; next.snapshot.values = [:] }
-                                _ = try next.encodedJSON(); document = next
-                                try controller.replaceDocument(next)
+                                try controller.applyAuthoredDocument(next, to: $document,
+                                    validateBinding: validateBinding, applyDocument: applyDocument)
                                 arrangingContent = false; error = nil
                             }
                         } label: { localized("Save") }
