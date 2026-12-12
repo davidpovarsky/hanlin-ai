@@ -83,7 +83,7 @@ struct SkillImportView: View {
         case .input:
             return SkillL10n.string("Import Skill")
         case .preview:
-            return SkillL10n.string("Skill Preview")
+            return String(localized: "Skill Preview", table: "SkillImportFlow", bundle: HanlinLocalization.bundle)
         }
     }
 
@@ -235,7 +235,7 @@ struct SkillImportView: View {
                         Button {
                             installStaged(staged)
                         } label: {
-                            Text(SkillL10n.string("Install Skill"))
+                            Text(String(localized: "Install Skill", table: "SkillImportFlow", bundle: HanlinLocalization.bundle))
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 8)
                         }
@@ -336,7 +336,7 @@ struct SkillImportView: View {
             Button {
                 downloadAndInspect()
             } label: {
-                Label(SkillL10n.string("Download & Inspect"), systemImage: "arrow.down.circle")
+                Label(String(localized: "Download & Inspect", table: "SkillImportFlow", bundle: HanlinLocalization.bundle), systemImage: "arrow.down.circle")
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
             }
@@ -346,7 +346,7 @@ struct SkillImportView: View {
             .padding(.horizontal, 40)
 
             if isProcessing {
-                ProgressView(SkillL10n.string("Downloading & Inspecting..."))
+                ProgressView(String(localized: "Downloading & Inspecting...", table: "SkillImportFlow", bundle: HanlinLocalization.bundle))
                 Text(downloadProgressDescription)
                     .font(HanlinTypography.caption)
                     .foregroundStyle(.secondary)
@@ -385,7 +385,7 @@ struct SkillImportView: View {
         let attempt = beginInspection()
         let trimmed = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let url = URL(string: trimmed), url.scheme?.lowercased() == "https" else {
-            presentation.inspectionFailed(attempt: attempt, message: "Please enter a valid HTTPS URL.")
+            presentation.inspectionFailed(attempt: attempt, message: String(localized: "Please enter a valid HTTPS URL.", table: "SkillImportFlow", bundle: HanlinLocalization.bundle))
             return
         }
         importTask = Task { @MainActor in
