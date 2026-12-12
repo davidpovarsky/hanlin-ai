@@ -1,0 +1,76 @@
+{
+  "schema": "notebook.owned35bc.swiftpm-config-source-publication.v1",
+  "atUTC": "2026-12-12T11:26:37.392043+00:00",
+  "parent": "a36df8fbd2c944e8f717bf9b5c2d2048824fcf00",
+  "source": "1429eb585123fe1cf24fe36ca06fc32b22e052e3001297cc407df5441ef0c5f1",
+  "rootReview": "b59fdeed156a9cffdf28a7d9eeab2be759d1cdbb4c39eae103f1b32a9cb04399",
+  "files": [
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/swiftpm-mirror-config-correction-03/retire_owned35bc_bares.py",
+      "sha256": "1429eb585123fe1cf24fe36ca06fc32b22e052e3001297cc407df5441ef0c5f1",
+      "bytes": 42954
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/swiftpm-mirror-config-correction-03/SWIFTPM-BARE-CONFIG-CORRECTION.diff",
+      "sha256": "416e43510d1058c014e07d462b2ac3b4df4c0bab87c0afa1d205fc8e473f9c25",
+      "bytes": 1157
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/swiftpm-mirror-config-correction-03/SWIFTPM-BARE-CONFIG-CORRECTION.json",
+      "sha256": "195e114c0c997c7ef6f001f188e345a13f1122b7eee7e26b145802e40c411a0b",
+      "bytes": 2267
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/swiftpm-mirror-config-correction-03/MAKTABAH-CONFIG-DIAGNOSIS02.json",
+      "sha256": "3376f36c1034f01604c69f1375910b5357d954e227a75a6daf45c61d5d166b97",
+      "bytes": 4028
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/swiftpm-mirror-config-correction-03/ROOT-SWIFTPM-CONFIG-REVIEW03.json",
+      "sha256": "b59fdeed156a9cffdf28a7d9eeab2be759d1cdbb4c39eae103f1b32a9cb04399",
+      "bytes": 1321
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/swiftpm-mirror-config-correction-03/ROOT-EXACT-NATIVE-RESULT.json",
+      "sha256": "db165c469a651ba644c281aca583525ce55f0f9854e52e917185044a1514a169",
+      "bytes": 23590
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/swiftpm-mirror-config-correction-03/ROOT-EXACT-NATIVE-FULL.json",
+      "sha256": "62467b3d02914636dba2b3ed1d418a44c04716cc46fd1a3fd5d6b8945157fc05",
+      "bytes": 1144
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/swiftpm-mirror-config-correction-03/ROOT-PROVIDER-RESULT.json",
+      "sha256": "57db7f991f69c0cc84513fdf1b77a37959d0691ac7898b09a2245c122cc5b4d4",
+      "bytes": 8522
+    }
+  ],
+  "scope": "Exact four standard clone values and fresh E03 only; all original retirement/resource/borrower gates retained. Original b1bc remains in parent evidence and native02 is untouched.",
+  "runtimeProductChange": false,
+  "actual02": "NO_ELIGIBLE_REPOSITORY/0 retired/0 credit; genuine FULL returned",
+  "actual03": {
+    "operator": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+    "providerJob": "job_f2596fe85392",
+    "providerNaturalExit": 0,
+    "resultStatus": "RETIRED_ELIGIBLE_SUBSET",
+    "retiredCount": 1,
+    "allocatedRetiredBytes": 740278272,
+    "observedVolumeDeltaBytes": -2973696,
+    "freeSpaceCreditBytes": 0,
+    "physicalState": "PHYSICALLY_CLOSED",
+    "physicalReturnedAt": "2026-12-12T11:23:23.326153+00:00",
+    "freeBytesAtClosure": 7194062848,
+    "sixBorrowedRepositoriesPreserved": true,
+    "nativeAcceptance": false
+  },
+  "MacScopeUI": 0,
+  "native59Acceptance": false,
+  "publicationWhitespaceCheck": {
+    "initialGenericExit": 2,
+    "onlyFinding": "The preserved unified-diff evidence has its required blank context-line marker (one space) on line5. The patch is kept byte-exact.",
+    "allSourceAndJSONFilesCheck": "PASS; only the literal .diff evidence is excluded from whitespace lint",
+    "diffSHA256": "416e43510d1058c014e07d462b2ac3b4df4c0bab87c0afa1d205fc8e473f9c25",
+    "noGitConfigChange": true
+  }
+}

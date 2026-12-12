@@ -1,0 +1,486 @@
+{
+  "status": "RETIRED_ELIGIBLE_SUBSET",
+  "pid": 45027,
+  "pgid": 45027,
+  "startedAt": "2026-12-12T11:23:10.537240+00:00",
+  "commands": [
+    {
+      "index": 0,
+      "pid": 45034,
+      "pgid": 45034,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "at": "2026-12-12T11:23:10.540320+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "pid": 45035,
+      "pgid": 45035,
+      "argv": [
+        "/usr/bin/vm_stat"
+      ],
+      "at": "2026-12-12T11:23:10.543090+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "0d505ce114bd75ed813b097f4158c950f15c2b42bd3317a9df385cd8facb24e0",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "pid": 45046,
+      "pgid": 45046,
+      "argv": [
+        "/bin/ls",
+        "-lde",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/HEAD",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/config",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/description",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/applypatch-msg.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/commit-msg.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/fsmonitor-watchman.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/post-update.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/pre-applypatch.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/pre-commit.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/pre-merge-commit.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/pre-push.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/pre-rebase.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/pre-receive.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/prepare-commit-msg.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/push-to-checkout.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/sendemail-validate.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/hooks/update.sample",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/info",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/info/exclude",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/objects",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/objects/info",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/objects/pack",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/objects/pack/pack-32b55083e16b5738f35978a8f00392041367a907.idx",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/objects/pack/pack-32b55083e16b5738f35978a8f00392041367a907.pack",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/objects/pack/pack-32b55083e16b5738f35978a8f00392041367a907.rev",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/packed-refs",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/refs",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/refs/heads",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/refs/tags"
+      ],
+      "at": "2026-12-12T11:23:15.522986+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "2720c6944971527e788d338d7029749903aeb361b8a82fbf3d3b5b73a743023a",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "pid": 45065,
+      "pgid": 45065,
+      "argv": [
+        "/bin/ls",
+        "-lde",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/HEAD",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/config",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/description",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/applypatch-msg.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/commit-msg.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/fsmonitor-watchman.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/post-update.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/pre-applypatch.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/pre-commit.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/pre-merge-commit.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/pre-push.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/pre-rebase.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/pre-receive.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/prepare-commit-msg.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/push-to-checkout.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/sendemail-validate.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/hooks/update.sample",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/info",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/info/exclude",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/objects",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/objects/info",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/objects/pack",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/objects/pack/pack-32b55083e16b5738f35978a8f00392041367a907.idx",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/objects/pack/pack-32b55083e16b5738f35978a8f00392041367a907.pack",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/objects/pack/pack-32b55083e16b5738f35978a8f00392041367a907.rev",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/packed-refs",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/refs",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/refs/heads",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d/refs/tags"
+      ],
+      "at": "2026-12-12T11:23:19.098444+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "2ab0e2a5443952197399f5e6c1d3af2b65bd40033fe9b3bfb1429aab73657a73",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "pid": 45066,
+      "pgid": 45066,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d",
+        "rev-parse",
+        "--is-bare-repository"
+      ],
+      "at": "2026-12-12T11:23:19.104188+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "pid": 45067,
+      "pgid": 45067,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d",
+        "rev-parse",
+        "--is-shallow-repository"
+      ],
+      "at": "2026-12-12T11:23:19.115008+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "pid": 45068,
+      "pgid": 45068,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d",
+        "config",
+        "--local",
+        "--no-includes",
+        "--null",
+        "--list"
+      ],
+      "at": "2026-12-12T11:23:19.124907+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "6d06b04c18f1c9c4e9a40716d229ce96c7ac8e474a37c43ddfa4d41a6ed93026",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "pid": 45069,
+      "pgid": 45069,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d",
+        "rev-parse",
+        "--verify",
+        "a2a44d34d312fa2eb229a6b4e003ed88b068faad^{commit}"
+      ],
+      "at": "2026-12-12T11:23:19.135181+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "7415d01086d6892fa29c4d614a43412ae567b6f7d704f3b028537667f6deb314",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "pid": 45070,
+      "pgid": 45070,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d",
+        "for-each-ref",
+        "--format=%(refname)%00%(objectname)%00%(objecttype)"
+      ],
+      "at": "2026-12-12T11:23:19.151489+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "9f322b62bc62b9176fc8841c9d18e1840ec6aa3d648e246cef3b94c414d73b7e",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "pid": 45071,
+      "pgid": 45071,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d",
+        "rev-parse",
+        "--is-bare-repository"
+      ],
+      "at": "2026-12-12T11:23:19.171100+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "pid": 45072,
+      "pgid": 45072,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d",
+        "rev-parse",
+        "--is-shallow-repository"
+      ],
+      "at": "2026-12-12T11:23:19.182017+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "pid": 45073,
+      "pgid": 45073,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d",
+        "config",
+        "--local",
+        "--no-includes",
+        "--null",
+        "--list"
+      ],
+      "at": "2026-12-12T11:23:19.192209+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "6d06b04c18f1c9c4e9a40716d229ce96c7ac8e474a37c43ddfa4d41a6ed93026",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "pid": 45074,
+      "pgid": 45074,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d",
+        "rev-parse",
+        "--verify",
+        "a2a44d34d312fa2eb229a6b4e003ed88b068faad^{commit}"
+      ],
+      "at": "2026-12-12T11:23:19.201900+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "7415d01086d6892fa29c4d614a43412ae567b6f7d704f3b028537667f6deb314",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "pid": 45075,
+      "pgid": 45075,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d",
+        "for-each-ref",
+        "--format=%(refname)%00%(objectname)%00%(objecttype)"
+      ],
+      "at": "2026-12-12T11:23:19.217228+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "9f322b62bc62b9176fc8841c9d18e1840ec6aa3d648e246cef3b94c414d73b7e",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "pid": 45076,
+      "pgid": 45076,
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d",
+        "fsck",
+        "--connectivity-only",
+        "--no-reflogs"
+      ],
+      "at": "2026-12-12T11:23:19.235394+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "pid": 45080,
+      "pgid": 45080,
+      "argv": [
+        "/usr/sbin/lsof",
+        "-nP",
+        "-Fpn",
+        "+D",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d"
+      ],
+      "at": "2026-12-12T11:23:19.439448+00:00",
+      "returncode": 1,
+      "childReaped": true,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "pid": 45082,
+      "pgid": 45082,
+      "argv": [
+        "/usr/sbin/lsof",
+        "-nP",
+        "-Fpn",
+        "+D",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d"
+      ],
+      "at": "2026-12-12T11:23:19.821535+00:00",
+      "returncode": 1,
+      "childReaped": true,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "pid": 45084,
+      "pgid": 45084,
+      "argv": [
+        "/usr/sbin/lsof",
+        "-nP",
+        "-Fpn",
+        "+D",
+        "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d"
+      ],
+      "at": "2026-12-12T11:23:20.127608+00:00",
+      "returncode": 1,
+      "childReaped": true,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "pid": 45086,
+      "pgid": 45086,
+      "argv": [
+        "/usr/sbin/lsof",
+        "-nP",
+        "-Fpn",
+        "+D",
+        "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d"
+      ],
+      "at": "2026-12-12T11:23:20.366319+00:00",
+      "returncode": 1,
+      "childReaped": true,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "protectedHashes": {
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/MANAGED-PLAN.json": "7bf5701cbedd4c54e9583e114da54c871710f7270f5944c4826583b2cd75f49b",
+    "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/workspace-state.json": "cbad29b7aae0b01e59d77b923a4c21c9d22c7645c76061dc622b2284a6a965df",
+    "/Users/m1/.local/state/mac-storage/leases/35bc46f414164281a2585ee3.json": "8c70df96218f8909ff839eb5df5e1d750bc23927c0f0cfbfd1b4ce20c3bb27e9",
+    "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/HanlinReviewedMediaPolicyNativeHost_iphonesimulator27.0-arm64.xctestrun": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/inputs/APP20-Package.resolved": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108"
+  },
+  "candidates": [
+    {
+      "identity": "maktabah",
+      "source": "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d",
+      "canonical": "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/Maktabah-7323c00d",
+      "status": "RETIRED",
+      "proof": "QUALIFIED-maktabah.json",
+      "proofSHA256": "b7b3a4f659b805bad7052ecc23f9ab9cfbefa8386072515e52500538f0219c59",
+      "allocatedFileBytes": 740278272
+    },
+    {
+      "identity": "swiftmath",
+      "source": "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/SwiftMath-843ed1ef",
+      "canonical": "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/SwiftMath-843ed1ef",
+      "status": "PRESERVED_UNQUALIFIED",
+      "reason": "AssertionError('A preserved checkout borrows this source object store')"
+    },
+    {
+      "identity": "swiftsoup",
+      "source": "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/SwiftSoup-04d4e63a",
+      "canonical": "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/SwiftSoup-04d4e63a",
+      "status": "PRESERVED_UNQUALIFIED",
+      "reason": "AssertionError('A preserved checkout borrows this source object store')"
+    },
+    {
+      "identity": "torahinspectorkit",
+      "source": "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/TorahInspectorKit-776a6c0e",
+      "canonical": "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/TorahInspectorKit-776a6c0e",
+      "status": "PRESERVED_UNQUALIFIED",
+      "reason": "AssertionError('A preserved checkout borrows this source object store')"
+    },
+    {
+      "identity": "beautiful-mermaid-swift",
+      "source": "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/beautiful-mermaid-swift-b33dfee2",
+      "canonical": "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/beautiful-mermaid-swift-b33dfee2",
+      "status": "PRESERVED_UNQUALIFIED",
+      "reason": "AssertionError('A preserved checkout borrows this source object store')"
+    },
+    {
+      "identity": "elk-swift",
+      "source": "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/elk-swift-c0e11bee",
+      "canonical": "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/elk-swift-c0e11bee",
+      "status": "PRESERVED_UNQUALIFIED",
+      "reason": "AssertionError('A preserved checkout borrows this source object store')"
+    },
+    {
+      "identity": "zstd",
+      "source": "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/zstd-bc97cb5e",
+      "canonical": "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91/repositories/zstd-bc97cb5e",
+      "status": "PRESERVED_UNQUALIFIED",
+      "reason": "AssertionError('A preserved checkout borrows this source object store')"
+    }
+  ],
+  "retired": [
+    "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d"
+  ],
+  "freeSpaceCredit": 0,
+  "nativeAcceptance": "NOT_RUN",
+  "canonicalCacheModified": false,
+  "checkoutModified": false,
+  "capacity": {
+    "freeBytesBefore": 7196811264,
+    "requiredDiskBytes": 4848615424,
+    "availableRAMBytes": 3979231232,
+    "requiredRAMBytes": 3758096384,
+    "pressure": 1,
+    "peerSHA256": "72ca6dc8132749b6828c655726b21f33c01a1de30608e37d5919b86bc68613a8"
+  },
+  "retentionProof": "RETENTION-PROOF.json",
+  "retentionProofSHA256": "50e3d940202f56264664c1637fe4f852f3b5445cffd2e6c6a2f1ab41ae9fed25",
+  "normalLocksReleased": true,
+  "allStartedChildrenReaped": true,
+  "endedAt": "2026-12-12T11:23:20.657708+00:00",
+  "freeBytesAfter": 7193837568,
+  "observedVolumeDeltaBytes": -2973696,
+  "exclusiveAttributionClaimed": false,
+  "mutations": "Only exact qualified source bare repositories and this operation's small receipts; no chmod/chflags, checkout/canonical/source/Products changes"
+}

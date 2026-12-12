@@ -1,0 +1,20 @@
+--- retire_owned35bc_bares.ACTUAL02-b1bc.py
++++ retire_owned35bc_bares.py
+@@ -11,7 +11,7 @@
+ import base64, configparser, ctypes, datetime, fcntl, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, time
+ 
+ ROOT = Path("/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6")
+-E = ROOT / "owned35bc-source-bare-retirement-02"
++E = ROOT / "owned35bc-source-bare-retirement-03"
+ D = Path("/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3")
+ SOURCE = Path("/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3")
+ CANONICAL = Path("/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91")
+@@ -300,6 +300,8 @@
+         "core.repositoryformatversion":{"0"},"core.filemode":{"true"},"core.bare":{"true"},
+         "core.ignorecase":{"true","false"},"core.precomposeunicode":{"true","false"},
+         "core.logallrefupdates":{"false"},
++        "core.symlinks":{"true"},"core.fsmonitor":{"false"},"core.longpaths":{"true"},
++        "remote.origin.tagopt":{"--no-tags"},
+         "remote.origin.url":{origin},"remote.origin.mirror":{"true"},
+         "remote.origin.fetch":{"+refs/*:refs/*","+refs/heads/*:refs/remotes/origin/*"},
+     }

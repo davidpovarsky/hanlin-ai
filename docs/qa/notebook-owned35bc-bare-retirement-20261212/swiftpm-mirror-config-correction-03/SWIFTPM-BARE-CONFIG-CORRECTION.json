@@ -1,0 +1,68 @@
+{
+  "schema": "notebook.owned35bc.original-swiftpm-config-correction.v1",
+  "atUTC": "2026-12-12T11:09:18.474280+00:00",
+  "author": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "status": "SOURCE_ONLY_FOR_ROOT_REVIEW",
+  "actual02Result": "47f53d66ac5ce9e279dba87a31e6ea662f7a53d1741e23f06f7031a7f6fbace3",
+  "originalSHA256": "b1bc27934ff130338a4c225cb106547e8cdbd0f2bc8215cb3f6834d03bb9cdc6",
+  "candidateSHA256": "1429eb585123fe1cf24fe36ca06fc32b22e052e3001297cc407df5441ef0c5f1",
+  "diffSHA256": "416e43510d1058c014e07d462b2ac3b4df4c0bab87c0afa1d205fc8e473f9c25",
+  "sourceBytes": 42954,
+  "exactAdditions": {
+    "core.symlinks": [
+      "true"
+    ],
+    "core.fsmonitor": [
+      "false"
+    ],
+    "core.longpaths": [
+      "true"
+    ],
+    "remote.origin.tagopt": [
+      "--no-tags"
+    ]
+  },
+  "originalDefinitionCount": 24,
+  "unchangedDefinitions": [
+    "now",
+    "sha",
+    "save",
+    "metadata",
+    "acquire",
+    "run_read",
+    "budget",
+    "save_proof",
+    "real_directory",
+    "list_xattrs_nofollow",
+    "retained_metadata",
+    "hash_stream",
+    "allowed_git_path",
+    "inventory_bare",
+    "assert_inventory_unchanged",
+    "git_read",
+    "no_open_holders",
+    "checkouts_and_borrowers",
+    "verify_checkouts",
+    "verify_retention",
+    "protected_unchanged",
+    "retire_qualified",
+    "close_worker"
+  ],
+  "soleChangedDefinition": "bare_contract",
+  "inverseSourceByteExact": true,
+  "unchangedOriginalAllowlistItems": true,
+  "unchangedStrictUnknownKeyAndValuePredicate": true,
+  "onlyOtherChange": "Fresh native evidence directory E03; original peer.scope remains unchanged",
+  "diagnosisReceipt": "MAKTABAH-CONFIG-DIAGNOSIS02.json",
+  "diagnosisSHA256": "3376f36c1034f01604c69f1375910b5357d954e227a75a6daf45c61d5d166b97",
+  "validation": "Python syntax compilation plus AST literal-set/inverse/full definition comparison only; worker not imported or executed",
+  "preserved": [
+    "actual02 source and native evidence",
+    "all byte/ref/pin/fsck/borrower/ACL/xattr/retention gates",
+    "six actual borrowed repositories remain ineligible",
+    "180-second whole/35-second cleanup/.5GiB RAM/16MiB NEW/original custody and resource controls"
+  ],
+  "MacAction": false,
+  "reclaimCreditBytes": 0,
+  "native03": "NOT_RUN"
+}

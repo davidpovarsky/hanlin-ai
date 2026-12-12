@@ -1,0 +1,28 @@
+{
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "at": "2026-12-12T11:13:19.019191+00:00",
+  "status": "SOURCE_CLEAR",
+  "original": "b1bc27934ff130338a4c225cb106547e8cdbd0f2bc8215cb3f6834d03bb9cdc6",
+  "candidate": "1429eb585123fe1cf24fe36ca06fc32b22e052e3001297cc407df5441ef0c5f1",
+  "diff": "416e43510d1058c014e07d462b2ac3b4df4c0bab87c0afa1d205fc8e473f9c25",
+  "wholeInverseVerified": true,
+  "unchangedDefinitions": 23,
+  "onlyChangedDefinition": "bare_contract",
+  "exactAcceptedValues": {
+    "core.symlinks": "true",
+    "core.fsmonitor": "false",
+    "core.longpaths": "true",
+    "remote.origin.tagopt": "--no-tags"
+  },
+  "basis": "Actual source/canonical config both295B/hash294c47bf; independent original SwiftPM/Git primary source diagnosis3376f36c. Public-source semantics, not installed-version attestation.",
+  "preserved": [
+    "all other accepted values unchanged",
+    "strict unknown key/value refusal",
+    "same pin/ref/config/origin/object/fsck/full-byte/borrower/ACL/xattr/metadata/retention predicates",
+    "same five-lock/finished-lease/current-pressure/fresh-fit/180s/35s/.5GiB/16MiB contract",
+    "six real borrowed repositories remain ineligible"
+  ],
+  "native": "NOT_RUN",
+  "deletionCredit": 0,
+  "scope": "same original conditional seven candidates, no additional target"
+}

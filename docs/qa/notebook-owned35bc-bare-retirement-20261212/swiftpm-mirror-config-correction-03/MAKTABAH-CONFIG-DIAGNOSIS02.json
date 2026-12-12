@@ -1,0 +1,75 @@
+{
+  "schema": "notebook.owned35bc.maktabah-config-diagnosis.v1",
+  "scope": "Read-only diagnosis of the already-recorded cleanup02 Maktabah config refusal; no worker/controller changes or cleanup replay.",
+  "author": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "actualResult": {
+    "sha256": "47f53d66ac5ce9e279dba87a31e6ea662f7a53d1741e23f06f7031a7f6fbace3",
+    "status": "NO_ELIGIBLE_REPOSITORY",
+    "retired": [],
+    "reclaimedBytes": 0,
+    "provider": "job_e2e1ac113175",
+    "providerNaturalExit": 0,
+    "physicalReturnedAtUTC": "2026-12-12T10:57:41.414200+00:00"
+  },
+  "read": {
+    "method": "SentinelX native read-only file API; no Mac script or child process",
+    "path": "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3/repositories/Maktabah-7323c00d/config",
+    "bytes": 295,
+    "untruncated": true,
+    "sha256": "294c47bf4b70adfa615c64a0d7e21cac64faef90dc5a2ad01c1b8b9471853b82",
+    "matchesRecordedSourceAndCanonical": true,
+    "recordedProof": "actual-dispatch-02/native/CHECKOUT-BORROWER-PROOF.json",
+    "initialRoutingOnlyError": "First call used host4b... without underscore; agent_offline/no file access. One subsequent exact read used authenticated host_4b47bdb65d00e49d."
+  },
+  "unsupportedKeys": [
+    {
+      "key": "core.symlinks",
+      "observedBoolean": true,
+      "sourceMeaning": "SwiftPM clone explicitly enables symlink support."
+    },
+    {
+      "key": "core.fsmonitor",
+      "observedBoolean": false,
+      "sourceMeaning": "SwiftPM clone explicitly disables fsmonitor to avoid creating its monitor process."
+    },
+    {
+      "key": "core.longpaths",
+      "observedBoolean": true,
+      "sourceMeaning": "SwiftPM clone explicitly enables the Windows long-path setting."
+    },
+    {
+      "key": "remote.origin.tagopt",
+      "valueOmitted": true,
+      "standardOptionEqualityVerified": true,
+      "sourceMeaning": "The observed value exactly matches the original Git mirror-clone option that disables automatic tag following; no credential or remote URL value is reproduced."
+    }
+  ],
+  "sourceProvenance": [
+    {
+      "url": "https://api.github.com/repos/swiftlang/swift-package-manager/contents/Sources/SourceControl/GitRepository.swift?ref=swift-6.2-RELEASE",
+      "sha256": "ed95645afca2e37e3798d9e800c63cfeb10080d452d39a527aed5834bce65a1b",
+      "section": "SwiftPM GitRepositoryProvider.clone lines163–178 and fetch lines197–203",
+      "finding": "The exact three booleans are passed as clone configuration; fetch invokes the same clone with --mirror."
+    },
+    {
+      "url": "https://api.github.com/repos/git/git/contents/builtin/clone.c?ref=v2.50.1",
+      "sha256": "28f1e3cd1e6757548bafd987a44e53503f7f58d557ab5218ba602117be94b561",
+      "section": "Git clone option_mirror lines1026–1029 and remote tagOpt lines1304–1308",
+      "finding": "Mirror sets option_tags=0; the original clone writes the standard remote tag option when option_tags is false."
+    },
+    {
+      "url": "https://git-scm.com/docs/git-config",
+      "section": "core.symlinks, core.fsmonitor, remote.<name>.tagOpt",
+      "finding": "Official definitions confirm the platform booleans and tag-following semantics."
+    }
+  ],
+  "conclusion": "The exact current bare_contract allowlist omits four ordinary clone settings matching the primary SwiftPM/Git implementation. This explains the config assertion; it does not establish all remaining retirement gates.",
+  "limitations": [
+    "Primary release source explains the observed bytes but is not an attestation of the installed Xcode/Git executable version.",
+    "No claim that a later refs/object/connectivity/byte-equality/retention gate would pass.",
+    "The six other repositories are actual borrowers and remain ineligible.",
+    "No source allowance was broadened; no new cleanup attempt, probe, scan, deletion or reclaim credit.",
+    "No full config, remote URL, credential, token or authentication value is written in this receipt."
+  ],
+  "recordedAtUTC": "2026-12-12T11:08:25.624101+00:00"
+}
