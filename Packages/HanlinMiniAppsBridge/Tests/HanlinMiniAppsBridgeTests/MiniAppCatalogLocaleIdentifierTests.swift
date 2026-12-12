@@ -31,7 +31,7 @@ struct MiniAppCatalogLocaleIdentifierTests {
         let decoded = try JSONDecoder().decode(MiniAppCatalogItem.self, from: data)
         let locale = Locale(identifier: identifier)
 
-        #expect(locale.identifier == identifier)
+        #expect(locale.identifier.replacingOccurrences(of: "_", with: "-") == fixture.canonical)
         #expect(decoded == item)
         #expect(try encoder.encode(decoded) == data)
         #expect(decoded.title(locale: Locale(identifier: fixture.language)) == "Language title")
