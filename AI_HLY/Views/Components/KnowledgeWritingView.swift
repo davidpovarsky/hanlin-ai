@@ -246,8 +246,9 @@ struct KnowledgeWritingView: View {
                         }
                     // 编辑模式标题
                     TextField(String(localized: "请输入知识名称", bundle: HanlinLocalization.bundle), text: $newKnowledgeTitle, onCommit: {
-                        renameKnowledgeRecord(to: newKnowledgeTitle)
-                        isEditingTitle = false
+                        if renameKnowledgeRecord(to: newKnowledgeTitle) {
+                            isEditingTitle = false
+                        }
                     })
                     .textFieldStyle(RoundedBorderTextFieldStyle())
                     .frame(width: UIScreen.main.bounds.width * 0.4)
@@ -274,41 +275,45 @@ struct KnowledgeWritingView: View {
     }
     
     // 重命名知识文档
-    private func renameKnowledgeRecord(to baseName: String) {
-        guard !baseName.isEmpty,
-              baseName != knowledgeRecord.name else { return }
+    private func renameKnowledgeRecord(to baseName: String) -> Bool {
+        if !baseName.isEmpty, baseName != knowledgeRecord.name {
+            let predicate = #Predicate<KnowledgeRecords> { rec in
+                rec.name == baseName ||
+                rec.name.starts(with: "\(baseName)_")
+            }
+            let descriptor = FetchDescriptor<KnowledgeRecords>(predicate: predicate)
+            let matches = (try? modelContext.fetch(descriptor)) ?? []
+            let conflicts = matches.filter { $0.id != knowledgeRecord.id }
 
-        let predicate = #Predicate<KnowledgeRecords> { rec in
-            rec.name == baseName ||
-            rec.name.starts(with: "\(baseName)_")
-        }
-        let descriptor = FetchDescriptor<KnowledgeRecords>(predicate: predicate)
-        let matches = (try? modelContext.fetch(descriptor)) ?? []
-        let conflicts = matches.filter { $0.id != knowledgeRecord.id }
-
-        var maxIndex = 0
-        for rec in conflicts {
-            let name = rec.name
-            if name == baseName {
-                maxIndex = max(maxIndex, 1)
-            } else if name.hasPrefix("\(baseName)_") {
-                let suffix = name.dropFirst(baseName.count + 1)
-                if let num = Int(suffix) {
-                    maxIndex = max(maxIndex, num + 1)
+            var maxIndex = 0
+            for rec in conflicts {
+                let name = rec.name
+                if name == baseName {
+                    maxIndex = max(maxIndex, 1)
+                } else if name.hasPrefix("\(baseName)_") {
+                    let suffix = name.dropFirst(baseName.count + 1)
+                    if let num = Int(suffix) {
+                        maxIndex = max(maxIndex, num + 1)
+                    }
                 }
             }
+
+            let finalName = maxIndex > 0
+                ? "\(baseName)_\(maxIndex)"
+                : baseName
+
+            knowledgeRecord.name  = finalName
+            newKnowledgeTitle     = finalName
         }
-
-        let finalName = maxIndex > 0
-            ? "\(baseName)_\(maxIndex)"
-            : baseName
-
-        knowledgeRecord.name  = finalName
-        newKnowledgeTitle     = finalName
         do {
+            // An equal title may be a retry after a failed save. Always persist.
             try modelContext.save()
+            return true
         } catch {
-            print("保存失败：\(error)")
+            errorMessage = error.localizedDescription
+            canReloadDraft = false
+            showErrorAlert = true
+            return false
         }
     }
     
