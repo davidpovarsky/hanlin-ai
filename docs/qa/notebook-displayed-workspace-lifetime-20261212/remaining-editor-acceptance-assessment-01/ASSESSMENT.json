@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "createdUTC": "2026-12-12T07:13:40.707868+00:00",
+  "reviewer": "/root/editor_ud_recovery",
+  "status": "RETAINED_EVIDENCE_SCOPE_ASSESSMENT_NO_EXECUTION",
+  "conclusion": "Exactly three original UIKit embedded-content reload activation obligations remain without native acceptance. The existing supported XCUI three-case route is source-reviewed and staged but has no build/native result. No retained evidence justifies repeating the valid native7/31/21 cohorts or the accepted AppKit reload5.",
+  "validHistoricalComponents": [
+    {
+      "cohort": "native21",
+      "source": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6",
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "14 adapter and 7 scoped-operation cases; original natural command success and accepted reconciliation remain source-bound; raw wrapper failure was preserved."
+    },
+    {
+      "cohort": "native31",
+      "source": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "8 authority-retirement, 17 SDK and 6 draft-lifecycle cases."
+    },
+    {
+      "cohort": "native7",
+      "source": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "5 additional presentation cases and 2 overlaps, not 7 new identities."
+    },
+    {
+      "cohort": "AppKit reload5",
+      "source": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Original same-document/direct-load/reentrancy and failed-provider-load acceptance; separate platform component."
+    },
+    {
+      "cohort": "AppKit rich-export11",
+      "source": "a648f8ecbeb5cdd9b28bbc73d38b0bc742e95e60",
+      "passed": 11,
+      "scope": "Preserve original component acceptance; no UIKit exposure inference."
+    },
+    {
+      "cohort": "UIKit rich-export3",
+      "source": "49242d1e686dcbbac8c66f11ff94db9f5a34ece6",
+      "passed": 3,
+      "scope": "Preserve original component acceptance; different obligations from the pending reload activation cases."
+    }
+  ],
+  "historicalLedgerLimits": {
+    "sixOriginalCohortsSelectedPasses": 95,
+    "identityUnion": 81,
+    "repeatedIdentitiesAcrossSelectedCohorts": 14,
+    "wholeCurrentProductAcceptance": false,
+    "taskTrackerQueriedNow": false,
+    "frozen57AcceptanceTransferred": false,
+    "scope": "Original source, selectors, pins, overlap and reconciliation records remain authoritative. The old scope document predates later native02 failures; its UIKit NOT_RUN wording is not used as a current result."
+  },
+  "latestOriginalFourCaseAttempt": {
+    "source": "d2ee3e5d2551456a9737f31f5397073d60a223e8",
+    "resultSHA256": "2b933380b22ec0249e7ab31e5fd74842bc6ac690501dbd691f064420b46262e7",
+    "physicalSHA256": "14e05c71d687463de77419464ef225d59e564650cce3afaab5bd755ea2ba8a77",
+    "rows": [
+      {
+        "method": "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+        "outcome": "failed",
+        "duration": "5.696 seconds"
+      },
+      {
+        "method": "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+        "outcome": "passed",
+        "duration": "0.055 seconds"
+      },
+      {
+        "method": "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+        "outcome": "failed",
+        "duration": "5.051 seconds"
+      },
+      {
+        "method": "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+        "outcome": "failed",
+        "duration": "5.037 seconds"
+      }
+    ],
+    "acceptedWholeGroup": false,
+    "failureBoundary": "Three activation-discovery waits failed before a real content-button activation. The observed mapping-reentry case passed. This proves neither a product lifecycle failure nor the absence of the rendered SwiftUI Button.",
+    "mappingPassRecountedByNewRoute": false
+  },
+  "remainingGroup": {
+    "source": "eb82569db542cf09a3d13f8a9c8bb273481dc12d",
+    "target": "NotebookEditorSDKReloadUITests",
+    "class": "EditorSDKUIKitReloadUITests",
+    "selectors": [
+      "NotebookEditorSDKReloadUITests/EditorSDKUIKitReloadUITests/testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "NotebookEditorSDKReloadUITests/EditorSDKUIKitReloadUITests/testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "NotebookEditorSDKReloadUITests/EditorSDKUIKitReloadUITests/testSynchronousUIKitActivationReloadNeverMountsRetiredContent"
+    ],
+    "count": 3,
+    "assertionMappingRows": 47,
+    "coverage": "Second real activation; same-ID retirement with authority retained/checkpoint refusal; direct same-byte equality and zero edited events/writes; synchronous reload callback with no premature mount, then a valid later mount.",
+    "newRouteBuild": "NOT_RUN",
+    "newRouteNative": "NOT_RUN",
+    "oldNineUnitMethods": "Preserved byte-identical by original source review; not selected by the new route.",
+    "productionIdentities": "Original three production leaves remain unchanged from d2 in the source binding."
+  },
+  "boundedNextRunProposal": {
+    "state": "PROPOSAL_ONLY_NOT_ADMITTED",
+    "host": "Original already-staged Mac1 route; any Mac2 move requires its original authenticated intake and current owner admission, not assumed portability.",
+    "existingMacRunner": "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/native-uikit-reload-ui01/run_uikit4.py",
+    "runnerSHA256": "b06485698cf0274ebe5705e14379e099e972cc08f2a169b04c5785132746f5fa",
+    "entryTemplate": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/MAC1-ORIGINAL-UI-BFT01-ENTRY-TEMPLATE.py",
+    "entrySHA256": "f3496601a647200798b97b17453c9c3ab9b5f7676d0b74d31fc7beedba0bb2c8",
+    "physicalTemplate": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/MAC1-UI-BFT01-PHYSICAL-TEMPLATE.py",
+    "physicalSHA256": "316d094edb7eb491e129a84eb8dc76af1487f69051614be860be2821d8e98852",
+    "actualStageFullSHA256": "47a2f12f53a87405ea3126d451995917033458bc0c6aa00cbb8f92e2bb743ab1",
+    "phase1": "One existing original cold BFT at authentic owner handback and fresh resource/normal-lock admission. No repeated source stage or unchanged four-pin resolve. Retain current301 and historical903 Products exactly before overwrite; debit only a completed verified retention.",
+    "phase1Bounds": {
+      "RAMGiB": 3,
+      "NEWBytes": 3221225472,
+      "diskOSGiB": 4,
+      "RAMOSGiB": 2.5,
+      "ordinaryDiskGiB": 0.5,
+      "ordinaryRAMGiB": 0.5,
+      "minimumDiskBeforeRealPeersBytes": 8053063680,
+      "buildSeconds": 900,
+      "jobs": 2,
+      "verifiedRetentionDebitOnlyBytes": 247111680,
+      "remainingNEWAfterActualRetentionBytes": 2974113792
+    },
+    "phase1RequiredResult": "Actual generated UI-runner/test-bundle/target-app descriptor, exact three-selector binding and strict dual artifact/signature checks must pass before any native phase.",
+    "phase2": "After successful BFT and genuine physical handback, admit only the existing three native XCUI selectors with original native guards and legitimate system UI automation authorization. No automatic native dispatch or broader suite.",
+    "warmForecastAllowed": false,
+    "reason": "Original compiler caches were actually retired. Former .375GiB native-growth forecast is invalid and is not reused.",
+    "currentFitClaim": false,
+    "currentUIAuthorizationClaim": false
+  },
+  "separateContractLimits": {
+    "sharedWriterAcceptance": "The retained UD ledger leaves real producer/owner/ACL/canonical write ACK and cross-application editor obligations separately scoped. A repeated local cohort cannot establish those contracts.",
+    "providerStatusClaim": "No fresh provider ACK, task status, shared-writer authorization or whole-Application acceptance is asserted by this read.",
+    "settings": "The settings097 source review is separate from this source cohort; neither this ledger nor prior component passes accept a future composed Notebook release."
+  },
+  "actionsThisAssessment": {
+    "GCPReadOnlyEvidenceReview": true,
+    "sourceEdits": 0,
+    "testInvocations": 0,
+    "MacOperations": 0,
+    "Mac1Allocation": 0,
+    "Mac2Allocation": 0,
+    "newControlHarness": false
+  },
+  "references": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/current-component-source-scope-01/ACCEPTANCE-SCOPE.json",
+      "sha256": "311534c8339b6855f5dc4d5a2ae1351a92f064101079c9181f63dee437aca545",
+      "bytes": 38124
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/current-component-source-scope-01/ORIGINAL-COHORTS.json",
+      "sha256": "a5a02be050989a3e1a23e4037c36e374211f81a20998aecfbf5357d43f1b5b42",
+      "bytes": 37882
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/current-component-source-scope-01/ORIGINAL-COVERAGE.json",
+      "sha256": "ed01042ab48db2d2143b138e660fb64710ba2f10c437fd74ed4c4bcd5eff950b",
+      "bytes": 67223
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/current-component-source-scope-01/SOURCE-IMPACT.json",
+      "sha256": "cb20e3d969964f326743456e3ba38c1d1c9086eb418f7f16ee9963f2d742d890",
+      "bytes": 830
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/current-component-source-scope-01/ORIGINAL-APPKIT-RELOAD5-ACCEPTANCE.json",
+      "sha256": "c41170a069dd452bf4e8ab32297eb845e8052d907ad72842d76596aac99ce18e",
+      "bytes": 10598
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/current-component-source-scope-01/ORIGINAL-APPKIT-RICH11-ACCEPTANCE.json",
+      "sha256": "a0b06a1176aaeba63e43d4103f7b880afe06b7f2c789ec9fee5d0b53798f658b",
+      "bytes": 1757
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/current-component-source-scope-01/ORIGINAL-UIKIT-RICH3-ACCEPTANCE.json",
+      "sha256": "91e1f5504533a24ef1787bbfbcb2f64a0d588a8c08f3b9712f4b262f5254b69b",
+      "bytes": 3461
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/PUBLICATION.json",
+      "sha256": "430234f2dc5d22fd0cd83fa037e02adef9e9bab68de68398c2aa33a3a1048a60",
+      "bytes": 1584
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/ORIGINAL-THREE-ASSERTION-MAP.json",
+      "sha256": "9f72c0decea90e1568f7487b0e2bdc847d4ad1e5c59cbc925c76f7ef50f02c1c",
+      "bytes": 12178
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/payload/native-uikit-reload-ui01/EXPECTED-UIKIT-RELOAD3.json",
+      "sha256": "67b0888bf90a18cd0f0f98686fb80b7a3915386c12541502dd148b1d88db15e1",
+      "bytes": 2529
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/BFT01-OPERATIONAL-SOURCE-BINDING.json",
+      "sha256": "d769d385921ff3b89a307cbf72a2646e51e38118bb56b4c31e1221820e088310",
+      "bytes": 1042
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/COLD-BUILD-FORECAST.json",
+      "sha256": "539a082f16e97711db3bfebb69f27cc9ef03cd6c4e0bc7915869bac17b6f8e76",
+      "bytes": 1535
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-automation-native01-control/ACTUAL-NATIVE02-FULL-READBACK.json",
+      "sha256": "fbed79dc4af146b63d07c378d7f648effb28829723f04877bff775d0a5c8955d",
+      "bytes": 5907
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/actual-source-stage/fresh-restore/native-uikit-reload-ui01-source-stage-01/PHYSICAL-CLOSURE.json",
+      "sha256": "47a2f12f53a87405ea3126d451995917033458bc0c6aa00cbb8f92e2bb743ab1",
+      "bytes": 1681
+    }
+  ]
+}
