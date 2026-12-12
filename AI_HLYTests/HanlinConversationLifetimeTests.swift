@@ -210,6 +210,72 @@ struct HanlinConversationLifetimeTests {
     }
 
     @Test
+    func terminalBoundaryJoinsAnExistingOperationAndPreservesItsCompletedReceipt() async throws {
+        try await withApp { f in
+            try f.bind()
+            let entered = Signal(), release = Signal()
+            defer { release.fire() }
+            let original = Task { @MainActor in
+                try await HanlinConversationLifetime.withOriginalOperation(lifetime: f.lifetime) {
+                    entered.fire()
+                    await release.wait()
+                    return "original completed effect receipt"
+                }
+            }
+            await entered.wait()
+            f.lifetime.invalidate()
+            var returned = false
+            let joining = Task { @MainActor in
+                try await f.lifetime.invalidateAndDrain()
+                returned = true
+            }
+            await Task.yield()
+            #expect(!returned)
+            release.fire()
+            #expect(try await original.value == "original completed effect receipt")
+            try await joining.value
+            #expect(returned)
+            var lateBodyRan = false
+            do {
+                try await HanlinConversationLifetime.withOriginalOperation(lifetime: f.lifetime) {
+                    lateBodyRan = true
+                }
+                Issue.record("A retired source admitted a new async body")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(!lateBodyRan)
+        }
+    }
+
+    @Test
+    func capturedRequestRevokersRunOnceAndAllRealDrainsFinishAfterFailure() async throws {
+        try await withApp { f in
+            try f.bind()
+            let firstID = UUID(), secondID = UUID()
+            var revoked = Set<UUID>(), drained = Set<UUID>()
+            try f.lifetime.retainOriginalRetirement(id: firstID, revoke: {
+                revoked.insert(firstID)
+                return {
+                    drained.insert(firstID)
+                    throw HanlinHostError.unresolvedWrite
+                }
+            })
+            try f.lifetime.retainOriginalRetirement(id: secondID, revoke: {
+                revoked.insert(secondID)
+                return { drained.insert(secondID) }
+            })
+            f.lifetime.invalidate()
+            #expect(revoked == [firstID, secondID] && drained.isEmpty)
+            for _ in 0..<2 {
+                do {
+                    try await f.lifetime.invalidateAndDrain()
+                    Issue.record("An original request retirement failure was lost")
+                } catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
+            }
+            #expect(revoked == [firstID, secondID] && drained == [firstID, secondID])
+        }
+    }
+
+    @Test
     func realConversationViewBindsTheDisplayedOwnerAndTerminallyClosesItsCallbacks() async throws {
         try await withApp { f in
             let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }

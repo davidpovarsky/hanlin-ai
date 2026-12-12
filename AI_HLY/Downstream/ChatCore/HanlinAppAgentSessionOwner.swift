@@ -2062,6 +2062,10 @@ final class HanlinAppAgentSessionOwner {
         guard !isExecutingOwnHomePreparation else { throw HanlinHostError.unresolvedWrite }
     }
 
+    /// A token-qualified original caller captures this tail immediately AFTER
+    /// its synchronous cancellation. Awaiting it never cancels a newer request.
+    var retainedInvalidationTail: Task<Void, any Error>? { pendingInvalidation }
+
     /// Destructive cleanup and terminal reporting must observe the retained original
     /// writer result. Capture the exact cancellation chain before the first suspension.
     func invalidateAndDrain() async throws {

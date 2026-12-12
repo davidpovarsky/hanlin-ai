@@ -39,7 +39,7 @@ Apple `swiftc -frontend -parse` ran once on all eight candidate Swift source/tes
 files at 2026-12-12 03:06:55 UTC. It returned 0 without diagnostics in 0.510 seconds.
 It did **not** typecheck modules, compile the app, or execute the tests.
 
-The exact source manifest and seven original parser/ownership receipts are in
+The exact source manifest and original parser/ownership receipts are in
 `evidence/apple-parse-01/`. Original custody helper b0648569 was reused without
 editing its process-control functions. The worker and compiler PIDs/private
 groups were independently observed absent twice; no signal or shared lock was
@@ -73,3 +73,18 @@ Semantic Apple compilation, these native tests, child propagation, and complete
 original-host integration remain pending. Frozen product pins, native59 inputs,
 the current Notebook acceptance candidates, and PRO-02 release ownership are
 unchanged.
+
+## Next implementation wave (not covered by the first syntax receipt)
+
+The same lifetime now counts and joins existing async callback bodies without
+creating a Task. Inline actions use this mechanism through their original final
+publication and write-failure handling. Token-qualified child requests can
+register their original synchronous revoker and retained drain; the original
+owner exposes its already-existing invalidation tail for an exact post-cancel
+capture that cannot cancel a newer request. Two focused tests were added, bringing
+the written count to eleven. These successor edits remain UNCOMPILED/NOT_RUN.
+
+Main/A/B/C and SDK Root plus three lanes joined exact six-path no-writer scope
+at 2026-12-12 03:19 UTC (Main message 26f86005; SDK cf81f984). Workspace and workflow
+implementation may now proceed in separate owned worktrees. Their integration
+and actual Apple acceptance are still open.

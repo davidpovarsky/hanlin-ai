@@ -2061,6 +2061,12 @@ struct ChatView: View {
 
     @MainActor
     private func performRichAction(_ action: PresentationAction) async throws -> PresentationValue {
+        try await HanlinConversationLifetime.withOriginalOperation(lifetime: conversationLifetime) {
+            try await performOriginalRichAction(action)
+        }
+    }
+
+    private func performOriginalRichAction(_ action: PresentationAction) async throws -> PresentationValue {
         try Task.checkCancellation()
         let appID = HanlinApplicationContextRegistry.configuration(for: context.container).appIdentifier
         guard admitsCurrentExecutionScene, observedMutationOrigin == currentMutationOrigin,
@@ -2087,6 +2093,9 @@ struct ChatView: View {
             var coordinator: AgentRunCoordinator?
             var deniedThisInvocation = false
             var writeFailure: Error?
+            defer {
+                if let writeFailure { conversationLifetime?.rememberWriteFailure(writeFailure) }
+            }
             func requireCurrentAction() throws {
                 guard admitsCurrentExecutionScene, observedMutationOrigin == originalOrigin,
                       currentMutationOrigin == originalOrigin,
@@ -2539,8 +2548,10 @@ struct ChatView: View {
             // Continue every original cleanup even when an earlier writer failed.
             do { try await owner.invalidateAndDrain() } catch { failure = error }
             await producerTail?.value
+            do { try await lifetime.drainOriginalRetirements() } catch { failure = failure ?? error }
             do { try await lifetime.drainOriginalTasks() } catch { failure = failure ?? error }
             do { try await lifetime.drainDraftTasks() } catch { failure = failure ?? error }
+            do { try await lifetime.drainOriginalOperations() } catch { failure = failure ?? error }
             do { try await presentation.drainSnapshotWrites() } catch { failure = failure ?? error }
             await api?.completeAgentDiagnostics(status: "cancelled")
             do { try projection?.requireNoPersistenceFailure() } catch { failure = failure ?? error }
