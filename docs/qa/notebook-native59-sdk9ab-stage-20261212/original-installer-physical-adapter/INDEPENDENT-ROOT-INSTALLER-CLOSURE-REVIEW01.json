@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "at": "2026-12-12T09:17:20.152619+00:00",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "status": "SOURCE_CLEAR_WITH_EXPLICIT_INTERVAL_BINDING",
+  "adapterSHA256": "06bfe3c596c6740f4582724650351e539cef0747bb13dc993919022c98ad8e8a",
+  "originalProtocolSHA256": "0ab273c10fc9a40a7ca16fb9922f52f2ca176b03d850952d725e914851d62082",
+  "originalProtocolRead": true,
+  "originalInstallerUnchanged": "1d2f12c98ef569679682b0779bec0f775bd119ebd97a39e7b59d968280fb2cf2",
+  "custodyProof": {
+    "f871RecoveredFromExactPacket": false,
+    "packet": null
+  },
+  "findings": [
+    "Authentic actual0ab protocol, newly bound adapter; no claim historical executable was recovered.",
+    "Original controller/phase PID and private-group receipt sets must match, including failed phases absent from RESULT.commands. Unknown/partial custody fails closed.",
+    "Two original owned PID/group absence samples; normal own lock and exact staged immutable inputs; mutable Git administration explicitly excluded from unchanged claim.",
+    "Original successful profile requires all736 source/Git blobs/modes, exact original receipt/lock/generated2-file state and protected static directory inode/mode/flags. Failed installation cannot become accepted.",
+    "No install/check/resolve/compiler/native test invoked by closer; no foreign signals. Actual outer transport/provider must return naturally before publishing final operational handback."
+  ],
+  "bindingRequirements": [
+    "Use actual /opt/homebrew/bin/python3.12 matching original f871.",
+    "Coordinate at most180 seconds original installer plus40 seconds physical closer in the real finite interval, e.g.220 total; do not extend installer180 or silently place closer outside a180-only slot.",
+    "The adapter's15-second active alarm preserves25-second original owned-child cleanup within its40. Actual incomplete receipt or timeout must remain unqualified until diagnosed."
+  ],
+  "syntaxParse": "PASS",
+  "compilerOrNativeTests": "NOT_RUN",
+  "macOperations": 0
+}
