@@ -21,6 +21,7 @@ struct MemoryArchiveView: View {
     @State private var memoryContent = ""
     @State private var memoryToEdit: MemoryArchive? = nil
     @State private var saveError: String? = nil
+    @State private var deletionError: String? = nil
 
     // 获取用户的 useMemory 状态（默认 true）
     private var memoryEnabledBinding: Binding<Bool> {
@@ -183,6 +184,14 @@ struct MemoryArchiveView: View {
 
     private var memoryListView: some View {
         List {
+            if let deletionError {
+                Text(deletionError)
+                    .foregroundColor(.red)
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("hanlin-memory-deletion-error")
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+            }
             if searchText.isEmpty {
                 // MARK: 信息提示区
                 VStack(alignment: .center) {
@@ -368,14 +377,24 @@ struct MemoryArchiveView: View {
     }
 
     private func deleteMemory(_ memory: MemoryArchive) {
+        deletionError = nil
         modelContext.delete(memory)
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            deletionError = error.localizedDescription
+        }
     }
 
     private func clearAllMemories() {
+        deletionError = nil
         for memory in memories {
             modelContext.delete(memory)
         }
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            deletionError = error.localizedDescription
+        }
     }
 }
