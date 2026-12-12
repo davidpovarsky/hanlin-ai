@@ -1,0 +1,138 @@
+{
+  "MacActions": 0,
+  "archiveAndRestored747Protected": true,
+  "candidates": [
+    {
+      "allCurrentBytesModesMatchRetainedArchive": true,
+      "allCurrentPathsCovered": true,
+      "allocatedBytes": 61661184,
+      "archive": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/actual-bft-native01/ORIGINAL-BFT-NATIVE01-RAW.tar.gz",
+      "archiveBeforeAfterExact": true,
+      "archiveMetadata": {
+        "allocatedBytes": 55455744,
+        "ctimeNs": 1797020907148157200,
+        "device": 2049,
+        "inode": 3528708,
+        "links": 1,
+        "mode": 420,
+        "mtimeNs": 1797020907148157200,
+        "size": 55440796
+      },
+      "archiveSHA256": "d6a69b0296b5c41723ad85b5812355d6613b10198769981bbe778368dad0f1e7",
+      "candidate": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/actual-bft-native01/fresh-restore/native-uikit4-test-01/Tests.xcresult",
+      "currentRowsDigest": "78c0d5fa8f746cdbe0a96fdce8335664834f3447eaa930e06e5c6a03fc3e66c2",
+      "directoryCount": 2,
+      "fileCount": 1792,
+      "hardlinkCountOne": true,
+      "logicalBytes": 55252165,
+      "rootIdentity": {
+        "allocatedBytes": 4096,
+        "ctimeNs": 1797020909254540500,
+        "device": 2049,
+        "inode": 4046752,
+        "links": 3,
+        "mode": 1517,
+        "mtimeNs": 1797020909254540500,
+        "size": 4096
+      }
+    },
+    {
+      "allCurrentBytesModesMatchRetainedArchive": true,
+      "allCurrentPathsCovered": true,
+      "allocatedBytes": 56532992,
+      "archive": "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/EDITOR-HOST-UIKIT01-RAW-AND-PRODUCT-COMPLETE.tar.gz",
+      "archiveBeforeAfterExact": true,
+      "archiveMetadata": {
+        "allocatedBytes": 16220160,
+        "ctimeNs": 1796963888124766500,
+        "device": 2049,
+        "inode": 8988476,
+        "links": 1,
+        "mode": 420,
+        "mtimeNs": 1796963887961750300,
+        "size": 16214758
+      },
+      "archiveSHA256": "43005edae438b532b0f9c57e08e35102ae0f484dd89140f3e3e98ad0d9faa1d2",
+      "candidate": "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/uikit-host01-complete-product/libNotebookKit.dylib",
+      "currentRowsDigest": "aed11d58ef72b0c4743c2f39ef16d744edd5c21bb0d57c88d0a2701ae31b6f5e",
+      "directoryCount": 0,
+      "fileCount": 1,
+      "hardlinkCountOne": true,
+      "logicalBytes": 56525680,
+      "rootIdentity": {
+        "allocatedBytes": 56532992,
+        "ctimeNs": 1796963890303982000,
+        "device": 2049,
+        "inode": 9480559,
+        "links": 1,
+        "mode": 493,
+        "mtimeNs": 1796962627000000000,
+        "size": 56525680
+      }
+    }
+  ],
+  "currentFreeBytes": 152690688,
+  "deleted": [],
+  "futureConsumerInOwnerLane": false,
+  "guards": [
+    "Retire neither retained compressed archive nor any source, plain JSON, log, manifest or attachment.",
+    "The old host archive has a verified historical encrypted PUT and GCP full-member readback; its historical fresh remote GET timed out. This assessment does not relabel that GET or qualify deleting the last compressed archive.",
+    "The first UIKit4 decoded xcresult is covered by the unchanged retained complete archive and original full fresh-restore manifest. No new extraction or test execution occurred.",
+    "Actual allocated-byte sum is a candidate measurement, not already reclaimed disk or an admission credit.",
+    "Root remains the only prospective retirement operator and must freshly check exact identities and active holders before any deletion.",
+    "cd0f and the current 747-entry tmpfs restore remain protected for root's pending Mac35bc qualification."
+  ],
+  "observedAtUTC": "2026-12-12T06:14:31.502347+00:00",
+  "owner": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "readOnly": true,
+  "rejectedCredits": [
+    {
+      "reason": "Already retired under retained receipt; no second removal credit.",
+      "scope": "native-diagnostic-warm-forecast-01/actual-closed/native-uikit4-diagnostic-test-01/Tests.xcresult"
+    },
+    {
+      "reason": "Already retired under retained receipt; no second removal credit.",
+      "scope": "original-automation-native01-control/actual-native02-full-raw/fresh-restore/native-uikit4-diagnostic-test-02/Tests.xcresult"
+    },
+    {
+      "reason": "Two hardlinks; removing only this name yields no disk credit. Raw archive retained.",
+      "scope": "native-diagnostic-warm-forecast-01/ACTUAL-NATIVE-DIAGNOSTICS.tar.gz"
+    },
+    {
+      "reason": "No independently qualified superseded duplicate available in inspected scope; kept.",
+      "scope": "Other preserved transport archives"
+    }
+  ],
+  "retainedProofs": [
+    {
+      "bytes": 940,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/actual-bft-native01/GCP-FRESH-RESTORE.json",
+      "sha256": "bd12a731a03221eeaf948c679e001970fe2d8b412be2de139d3d835756512c6a"
+    },
+    {
+      "bytes": 547158,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/actual-bft-native01/fresh-restore/SOURCE-RAW-MANIFEST.json",
+      "sha256": "8184664ed6d1191fc1bad1b8912c1202c38d245f45b470eca3eeeaec0d65e735"
+    },
+    {
+      "bytes": 1627,
+      "path": "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/UIKIT-HOST01-GCP-COMPLETE-READBACK.json",
+      "sha256": "32d02c6035360d0cef33e3df3be3d0402ef51cbc4515640e5082b24e17478ca0"
+    },
+    {
+      "bytes": 6207,
+      "path": "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/EDITOR-HOST-UIKIT01-COMPLETE-RECEIPT.json",
+      "sha256": "feba4a8b0e069628b4d98108d7a631fd8cb1bae2ab4ba9852a3e1ad47bbb9c5f"
+    },
+    {
+      "bytes": 767,
+      "path": "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/UIKIT-HOST01-ARCHIVE-HISTORY.json",
+      "sha256": "8b59a5edf0918ea73eacc64443cc08517bb373720baa7a17ab572b9f76f567dd"
+    }
+  ],
+  "schema": "NotebookOwnedGCPDecodedDuplicateAssessment.v1",
+  "scope": "Read-only assessment of exactly the known conversation-owned editor evidence roots; no broad foreign scan, Mac action or deletion.",
+  "status": "TWO_DECODED_CANDIDATES_QUALIFIED_BY_BYTES_ROOT_CURRENT_HOLDER_CHECK_PENDING",
+  "testsRun": 0,
+  "totalCandidateAllocatedBytes": 118194176
+}
