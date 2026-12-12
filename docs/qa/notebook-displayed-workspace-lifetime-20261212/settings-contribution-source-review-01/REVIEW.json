@@ -1,0 +1,104 @@
+{
+  "schema": "notebook.settings-contributions.independent-review.v1",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "disposition": "SOURCE_CLEAR_NATIVE_BUILD_AND_UI_NOT_RUN",
+  "source": {
+    "repository": "Notebook",
+    "base": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0",
+    "publishedCommit": "09728e9abba24a39e4463f48592e3b8ebbd4a2ae",
+    "worktree": "/mnt/development/projects/notebook-settings-contributions-5d1c1ec6",
+    "patchSHA256": "2dcaa989e92a9e81f822825cb8b614f31cfde3387c0a77cd6e03ad5d82e334e8",
+    "proofSHA256": "5b640c7a1daa465e7fb865c1b866f5a2863ad28669c744305c26ea9904b0990b",
+    "files": [
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookSettingsContribution.swift",
+        "sha256": "87392a45ee06b0c3557feb9bccfb6535ed1e54a06d77def9b1b9c05adbb008e1"
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+        "sha256": "6c2f19e2e34b9107820f128df843d7556d1e8ee0fcab83b6cdca9135fb1eaafa",
+        "parentSHA256": "503fd7ce9de362fe9f12f9106ebbd8d9241952ef1e113b0fe96ce7dcdf14157d"
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/TouchScene.swift",
+        "sha256": "0537c1e5fb2116e4b9cfc14a7e24af1b3902e5b80922d8f90a25bb5cdd848d5f",
+        "parentSHA256": "27281f5d97a35fe8834dc093db02ef87e5601708c54497e3b9a76666acc0ca61"
+      }
+    ]
+  },
+  "mechanicalChecks": {
+    "fullGitIndexDiffByteExactToFrozenPatch": true,
+    "threeCurrentFilesByteExactToIndex": true,
+    "twoOriginalSceneBlobsIndependentlyBound": true,
+    "existingTestsAndOtherSourceOutsideThreeFileDelta": true,
+    "packageReadFromImmutableGitBecauseSparseWorkingCopyOmitsIt": true,
+    "packageSHA256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+    "packageFacts": "Normal directory source discovery; no target source whitelist/exclusion; existing swiftLanguageMode(.v5), macOS/iOS27.0. New file is in original NotebookKit source directory without a manifest change."
+  },
+  "findings": [
+    {
+      "area": "Isolation/API",
+      "result": "No concrete blocker found",
+      "reason": "Contribution, builder, row view and presented content stay MainActor-isolated. Public immutable nonisolated String id supplies the synchronous Identifiable witness. Empty static environment default creates no actor-isolated instance. No detached task, new store, service owner or cross-actor access was introduced."
+    },
+    {
+      "area": "Empty-default compatibility",
+      "result": "Source-compatible existing construction calls retained",
+      "reason": "Both Scene initializer overloads retain their original labels and forwarded initialization, with the additional argument defaulting to[]. Original AppIconTip/Reminder/Workspace setup remains in its original initializer. Empty contributions omit the Section and leave the selected item nil; original settings forms/navigation remain."
+    },
+    {
+      "area": "Native presentation/dismissal",
+      "result": "Correct environment placement",
+      "reason": "DismissAction is read in NotebookSettingsContributionContent, inside the actual sheet. That native action is passed to the supplied builder. It is not captured from the presenting settings view or a document window."
+    },
+    {
+      "area": "Selection and removal",
+      "result": "Coherent stable-ID behavior",
+      "reason": "Presentation state stores only String identity. Rows use stable contribution IDs; presented content resolves the current environment value. Removing the selected ID clears selection; no matching contribution renders no stale builder content during dismissal."
+    },
+    {
+      "area": "Replacement",
+      "result": "Current builder resolution, no arbitrary child-state reset guarantee",
+      "reason": "Same-ID contribution replacement resolves the current builder instead of storing the old contribution closure in selection state. SwiftUI may retain state belonging to an unchanged child identity. This source does not promise destruction/reset of caller-supplied State/StateObject on same-ID replacement; a true new logical contribution needs appropriate caller identity."
+    },
+    {
+      "area": "Multiple windows",
+      "result": "No new global presentation state",
+      "reason": "Rows hold local State in each original settings view instance. iOS injects contributions at each WindowGroup root, reaching the existing PhoneBrowser/PadBrowser settings sheets; macOS injects into its original Settings scene. The existing Workspace.shared remains unchanged."
+    },
+    {
+      "area": "Caller responsibility",
+      "result": "Stable unique IDs required",
+      "reason": "The public contribution contract documents stable unique IDs within a scene. Duplicate IDs are outside that contract; the review does not claim runtime duplicate rejection or lifetime cancellation of arbitrary asynchronous work owned by supplied content."
+    }
+  ],
+  "primaryReferences": [
+    {
+      "url": "https://developer.apple.com/documentation/swiftui/dismissaction.md",
+      "supports": "DismissAction must be read in the environment of the presentation it dismisses; the candidate reads it in the presented content view."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/swiftui/view/sheet(item:ondismiss:content:).md",
+      "supports": "Native item-driven sheet uses an optional Identifiable binding and a view-producing closure."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/swiftui/environmentkey.md",
+      "supports": "Private environment key, typed default, EnvironmentValues accessor and explicit environment modifier follow the documented pattern."
+    },
+    {
+      "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0434-global-actor-isolated-types-usability.md",
+      "supports": "Swift6 permits explicit nonisolated Sendable stored properties in global-actor value types; global-actor closure rules support the declared builder isolation."
+    }
+  ],
+  "limits": {
+    "compilerInvocations": 0,
+    "tests": 0,
+    "MacActions": 0,
+    "sourceEditsByReviewer": 0,
+    "nativeVisualAcceptance": "NOT_RUN",
+    "sameIDReplacementDoesNotProveChildStateReset": true,
+    "appBootstrapAndHanlinIntegrationReviewOutsideScope": true,
+    "noAcceptanceTransferToFrozenReleaseOrFutureComposition": true
+  },
+  "sealedAtUTC": "2026-12-12T07:08:22.104126+00:00"
+}
