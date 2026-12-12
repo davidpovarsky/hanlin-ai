@@ -651,8 +651,11 @@ private struct NativeAppTextStudioInstanceEditor: UIViewRepresentable {
         view.delegate = view
         view.text = session.store.draft
         view.backgroundColor = .clear
-        view.font = .monospacedSystemFont(
-            ofSize: UIFont.preferredFont(forTextStyle: .body).pointSize, weight: .regular)
+        let basePointSize = UIFont.preferredFont(
+            forTextStyle: .body,
+            compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)).pointSize
+        view.font = UIFontMetrics(forTextStyle: .body).scaledFont(
+            for: .monospacedSystemFont(ofSize: basePointSize, weight: .regular))
         view.adjustsFontForContentSizeCategory = true
         view.textAlignment = .natural
         view.accessibilityIdentifier = "miniapps.textstudio.editor"
