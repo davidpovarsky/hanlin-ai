@@ -9,6 +9,7 @@ struct MCPServerDetailView: View {
     @State private var draft: MCPServerDescriptor
     @State private var environment: [MCPEnvironmentDraft]
     @State private var replacingPackage = false
+    @State private var replacementError: String?
     @State private var isSaving = false
     @State private var saveError: String?
 
@@ -29,7 +30,7 @@ struct MCPServerDetailView: View {
                     Button(MCPL10n.string("Repair / Reinstall")) {
                         replacePackage(latestCompatible: false)
                     }
-                    .disabled(replacingPackage)
+                    .disabled(replacingPackage || provider.isPerformingAdministration)
                     NavigationLink(MCPL10n.string("View diagnostics")) {
                         MCPServerDiagnosticsView(server: draft)
                     }
@@ -93,16 +94,19 @@ struct MCPServerDetailView: View {
             }
             Section(MCPL10n.string("Package management")) {
                 Button(MCPL10n.string("Update")) { replacePackage(latestCompatible: true) }
-                    .disabled(replacingPackage)
+                    .disabled(replacingPackage || provider.isPerformingAdministration)
                 Button(MCPL10n.string("Repair / Reinstall")) {
                     replacePackage(latestCompatible: false)
                 }
-                    .disabled(replacingPackage)
+                    .disabled(replacingPackage || provider.isPerformingAdministration)
                 if replacingPackage { MCPInstallProgressView(state: provider.installState) }
                 if case .failed = provider.installState {
                     EmptyView()
-                } else if let error = provider.lastError, error != saveError {
+                } else if let error = provider.lastError, error != saveError, error != replacementError {
                     Text(error).foregroundStyle(.red)
+                }
+                if let replacementError {
+                    Text(replacementError).foregroundStyle(.red)
                 }
             }
             Section(MCPL10n.string("Compatibility")) {
@@ -157,11 +161,20 @@ struct MCPServerDetailView: View {
     }
 
     private func replacePackage(latestCompatible: Bool) {
+        guard !replacingPackage, !isSaving, !provider.isPerformingAdministration else { return }
+        let capturedServer = draft
         replacingPackage = true
-        Task {
-            await provider.replacePackage(draft, latestCompatible: latestCompatible)
-            replacingPackage = false
-            if provider.lastError == nil { dismiss() }
+        replacementError = nil
+        Task { @MainActor in
+            defer { replacingPackage = false }
+            do {
+                _ = try await provider.replacePackageReporting(
+                    capturedServer, latestCompatible: latestCompatible
+                )
+                dismiss()
+            } catch {
+                replacementError = error.localizedDescription
+            }
         }
     }
 
