@@ -113,7 +113,7 @@ import HanlinLocalization
                    let label = text("label"), !label.isEmpty,
                    p["defaultValue"] == nil || p["defaultValue"] == .null || p["defaultValue"]?.bool != nil,
                    p["currentValue"] == nil || p["currentValue"] == .null || p["currentValue"]?.bool != nil {
-                    Toggle(isOn: Binding(get: {
+                    let value = Binding(get: {
                         // Read the original pending owner so rapid edits cannot
                         // toggle a stale evaluated snapshot.
                         actions.value(fallback: p["currentValue"])?.bool
@@ -121,10 +121,19 @@ import HanlinLocalization
                     }, set: { value in
                         guard element.isEnabled else { return }
                         actions.setValue(.bool(value))
-                    })) {
+                    })
+                    Toggle(isOn: value) {
                         Text(verbatim: label).font(HanlinTypography.body)
+                            .accessibilityHidden(true)
                     }
                     .toggleStyle(LiquidToggleStyle(color: .accentColor))
+                    // Keep the original LiquidSwitch button as the single
+                    // semantic child, with the host's label and localized state.
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(Text(verbatim: label))
+                    .accessibilityValue(value.wrappedValue
+                        ? Text("On", tableName: "AgentPresentation", bundle: HanlinLocalization.bundle)
+                        : Text("Off", tableName: "AgentPresentation", bundle: HanlinLocalization.bundle))
                     .disabled(!element.isEnabled)
                 } else { unavailable }
             case "MotionReorder":

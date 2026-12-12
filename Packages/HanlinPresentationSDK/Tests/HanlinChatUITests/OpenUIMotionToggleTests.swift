@@ -10,7 +10,7 @@ import HanlinPresentationKit
 /// Uses the real bundled evaluator and the original LiquidSwitch accessibility
 /// action with actual shared-state readback. No Motion custom observer is used.
 /// Physical taps, RTL geometry, spoken VoiceOver and Reduce Motion still require
-/// native UI evidence; original English On/Off values are qualified explicitly.
+/// native UI evidence; English and Hebrew state values use independent oracles.
 @Suite(.serialized)
 @MainActor
 struct OpenUIMotionToggleTests {
@@ -45,6 +45,8 @@ struct OpenUIMotionToggleTests {
     @Test(arguments: ["Show vowels", "הצגת ניקוד"])
     func publicNativeBooleanEditsResetAndRestoreUseTheOriginalOwner(_ label: String) async throws {
         let locale = label == "הצגת ניקוד" ? "he" : "en"
+        let off = locale == "he" ? "כבוי" : "Off"
+        let on = locale == "he" ? "מופעל" : "On"
         let fixture = try makeFixture(label: label)
         let recorder = Recorder()
         var saved: [String: PresentationValue] = [:]
@@ -54,38 +56,37 @@ struct OpenUIMotionToggleTests {
         try await withHost(content) { host in
             try await eventually {
                 fixture.state.values["$enabled"] == .bool(false)
-                    && toggle(in: host.view, value: "Off") != nil
-                    && accessibilityObjects(in: host.view).contains { $0.accessibilityLabel == label }
+                    && toggle(in: host.view, label: label, value: off) != nil
                     && button(in: host.view, label: "Reset") != nil
             }
-            let toggleOff = try #require(toggle(in: host.view, value: "Off"))
+            let toggleOff = try #require(toggle(in: host.view, label: label, value: off))
             #expect(!toggleOff.accessibilityTraits.contains(.notEnabled))
             #expect(toggleOff.accessibilityFrame.width > 0 && toggleOff.accessibilityFrame.height > 0)
-            // LiquidSwitch itself exposes these literal English values. This
-            // verifies the existing control, not Hebrew On/Off localization.
+            // Activate the original button through the public accessibility API.
+            // The label and localized state must belong to that same element.
             try #require(toggleOff.accessibilityActivate(), "The original LiquidSwitch button must activate.")
             try await eventually {
                 fixture.state.values["$enabled"] == .bool(true)
-                    && toggle(in: host.view, value: "On") != nil
+                    && toggle(in: host.view, label: label, value: on) != nil
             }
-            let toggleOn = try #require(toggle(in: host.view, value: "On"))
+            let toggleOn = try #require(toggle(in: host.view, label: label, value: on))
             try #require(toggleOn.accessibilityActivate())
             try await eventually {
                 fixture.state.values["$enabled"] == .bool(false)
-                    && toggle(in: host.view, value: "Off") != nil
+                    && toggle(in: host.view, label: label, value: off) != nil
             }
-            let currentOff = try #require(toggle(in: host.view, value: "Off"))
+            let currentOff = try #require(toggle(in: host.view, label: label, value: off))
             try #require(currentOff.accessibilityActivate())
             try await eventually {
                 fixture.state.values["$enabled"] == .bool(true)
-                    && toggle(in: host.view, value: "On") != nil
+                    && toggle(in: host.view, label: label, value: on) != nil
             }
             saved = fixture.state.values
             let reset = try #require(button(in: host.view, label: "Reset"))
             try #require(reset.accessibilityActivate(), "The original external Reset button must activate.")
             try await eventually {
                 fixture.state.values["$enabled"] == .bool(false)
-                    && toggle(in: host.view, value: "Off") != nil
+                    && toggle(in: host.view, label: label, value: off) != nil
             }
             #expect(recorder.production.isEmpty)
         }
@@ -98,14 +99,40 @@ struct OpenUIMotionToggleTests {
         try await withHost(restoredContent) { host in
             try await eventually {
                 restored.state.values["$enabled"] == .bool(true)
-                    && toggle(in: host.view, value: "On") != nil
-                    && accessibilityObjects(in: host.view).contains { $0.accessibilityLabel == label }
+                    && toggle(in: host.view, label: label, value: on) != nil
             }
             #expect(restoredRecorder.production.isEmpty)
         }
     }
 
-    private func makeFixture(label: String, initial: [String: PresentationValue] = [:]) throws -> Fixture {
+    @Test(arguments: ["Show vowels", "הצגת ניקוד"])
+    func streamingToggleRetainsDisabledOriginalProjectionAndRejectsActivation(_ label: String) async throws {
+        let locale = label == "הצגת ניקוד" ? "he" : "en"
+        let off = locale == "he" ? "כבוי" : "Off"
+        let fixture = try makeFixture(label: label, complete: false)
+        let recorder = Recorder()
+        let content = block(fixture, recorder: recorder)
+            .environment(\.locale, Locale(identifier: locale))
+            .environment(\.layoutDirection, locale == "he" ? .rightToLeft : .leftToRight)
+        try await withHost(content) { host in
+            try await eventually {
+                fixture.state.values["$enabled"] == .bool(false)
+                    && toggle(in: host.view, label: label, value: off)?
+                        .accessibilityTraits.contains(.notEnabled) == true
+            }
+            let control = try #require(toggle(in: host.view, label: label, value: off))
+            #expect(control.accessibilityFrame.width > 0 && control.accessibilityFrame.height > 0)
+            _ = control.accessibilityActivate()
+            try await Task.sleep(for: .milliseconds(100))
+            #expect(fixture.state.values["$enabled"] == .bool(false))
+            #expect(toggle(in: host.view, label: label, value: off)?
+                .accessibilityTraits.contains(.notEnabled) == true)
+            #expect(recorder.production.isEmpty)
+        }
+    }
+
+    private func makeFixture(label: String, initial: [String: PresentationValue] = [:],
+                             complete: Bool = true) throws -> Fixture {
         let host = try OpenUICatalogs.host(appID: "openui-motion-toggle-tests",
                                           capabilities: ["original-host-actions"], motionV3: true)
         let identity = PresentationMessageIdentity(appID: host.appID, conversationID: UUID(), messageID: UUID())
@@ -122,7 +149,7 @@ struct OpenUIMotionToggleTests {
         """
         let part = MessageRichPart(id: "motion-toggle-part", identity: identity, streamOrder: 0,
             catalogVersions: state.profile.catalogs.map(\.reference),
-            payload: .openUI(program: source, target: .swiftui), isComplete: true)
+            payload: .openUI(program: source, target: .swiftui), isComplete: complete)
         return Fixture(part: part, state: state)
     }
 
@@ -166,13 +193,15 @@ struct OpenUIMotionToggleTests {
         return matches.count == 1 ? matches[0] : nil
     }
 
-    private func toggle(in view: UIView, value: String) -> NSObject? {
+    private func toggle(in view: UIView, label: String, value: String) -> NSObject? {
         let matches = accessibilityObjects(in: view).filter {
-            $0.accessibilityTraits.contains(.button) && $0.accessibilityValue == value
+            $0.accessibilityLabel == label && $0.accessibilityTraits.contains(.button)
         }
-        // The fixture has one original LiquidSwitch. An ambiguous public tree
+        // The fixture has one original LiquidSwitch. Its label and localized
+        // value must belong to the same unique button. An ambiguous public tree
         // is an unsupported observation, not permission to call a private writer.
-        return matches.count == 1 ? matches[0] : nil
+        guard matches.count == 1, matches[0].accessibilityValue == value else { return nil }
+        return matches[0]
     }
 
     private func eventually(_ condition: @MainActor () -> Bool) async throws {
