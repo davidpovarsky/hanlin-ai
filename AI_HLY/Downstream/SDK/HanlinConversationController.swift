@@ -622,6 +622,7 @@ public final class HanlinConversationController {
             await application.prepareApplication()
             try requireCurrent(token)
             let context = application.modelContainer.mainContext
+            let toolPreparation = application.configuration.toolPreparation
             let record = try currentRecord()
             let models = try context.fetch(FetchDescriptor<AllModels>(
                 sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
@@ -641,7 +642,8 @@ public final class HanlinConversationController {
             try access.requireSelectable(model)
             guard let modelName = model.name else { throw HanlinConversationControllerError.unavailableModel }
             let admittedProfile = try model.agentProfileSnapshot()
-            let capabilityCatalog = HanlinComposerCapabilities.catalog(agentModels: models)
+            let capabilityCatalog = HanlinComposerCapabilities.catalog(agentModels: models,
+                toolPreparation: toolPreparation)
             try HanlinComposerCapabilities.validate(request.capabilityAttachments, catalog: capabilityCatalog)
             if let restriction = request.capabilityRestriction {
                 try HanlinComposerCapabilities.validate(restriction, catalog: capabilityCatalog)
@@ -704,9 +706,15 @@ public final class HanlinConversationController {
                 rowID: assistant.id, uiRunID: coordinator.runID, temporary: isTemporary,
                 interaction: request.interaction, displayedSource: displayedRequests[token]?.displayedSource)
             var originalToolScope = await MCPRuntimeProvider.shared.requestScope(chatID: conversationID, temporary: isTemporary)
+            try requireCurrent(token)
+            originalToolScope = try originalToolScope.preparingTools(toolPreparation)
             originalToolScope.capabilityRestriction = request.capabilityRestriction
+            // Original registry and profile declarations can change while the
+            // request suspends. Revalidate against the live catalog at admission.
+            let currentCapabilityCatalog = try HanlinComposerCapabilities.catalog(in: context,
+                toolPreparation: toolPreparation)
             let toolScope = try HanlinComposerCapabilities.scope(originalToolScope,
-                attachments: request.capabilityAttachments, catalog: capabilityCatalog)
+                attachments: request.capabilityAttachments, catalog: currentCapabilityCatalog)
             try requireCurrent(token)
             state = .streaming
             continuation.yield(.state(.streaming))

@@ -1550,7 +1550,9 @@ final class HanlinAppAgentSessionOwner {
                     namespace: namespace, conversationID: request.conversationID, temporary: request.temporary)
                 bindings = []
             }
-            let originalHost = HanlinAppHostIntegration(identity: identity, store: originalStore, isCurrent: { [weak self] in
+            let applicationConfiguration = HanlinApplicationContextRegistry.configuration(for: modelContext.container)
+            let originalHost = HanlinAppHostIntegration(identity: identity, store: originalStore,
+                toolPreparation: applicationConfiguration.toolPreparation, isCurrent: { [weak self] in
                 guard let self, self.contextGeneration == generation else { return false }
                 if self.homeOperation != nil {
                     guard let binding = self.homeBinding?.binding else { return false }
@@ -1566,7 +1568,6 @@ final class HanlinAppAgentSessionOwner {
             let originalServices = HanlinApplicationHostServices(host: originalHost,
                 capabilities: originalHost, interactions: originalHost)
                 .bindingOriginalDisplayedSource(request.displayedSource, for: identity)
-            let applicationConfiguration = HanlinApplicationContextRegistry.configuration(for: modelContext.container)
             let services = try await applicationConfiguration.hostServices?(identity, originalServices) ?? originalServices
             try request.requireDisplayedSource(modelContext: modelContext)
             guard contextGeneration == generation else { throw HanlinHostError.staleContext }
@@ -1886,7 +1887,9 @@ final class HanlinAppAgentSessionOwner {
             throw HanlinHostError.duplicateInvocation
         }
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
-        let childHost = HanlinAppHostIntegration(identity: identity, store: childStore, isCurrent: { [weak self, weak parent] in
+        let configuration = HanlinApplicationContextRegistry.configuration(for: modelContext.container)
+        let childHost = HanlinAppHostIntegration(identity: identity, store: childStore,
+            toolPreparation: configuration.toolPreparation, isCurrent: { [weak self, weak parent] in
             guard let self, let parent, self.contextGeneration == generation,
                   self.activeUIRunID == request.uiRunID else { return false }
             return (try? self.requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)) != nil
@@ -1899,7 +1902,6 @@ final class HanlinAppAgentSessionOwner {
         }
         let original = HanlinApplicationHostServices(host: childHost, capabilities: childHost, interactions: childHost)
             .bindingOriginalDisplayedSource(request.displayedSource, for: identity)
-        let configuration = HanlinApplicationContextRegistry.configuration(for: modelContext.container)
         let services = try await configuration.hostServices?(identity, original) ?? original
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
         let child = HanlinAgentSession(identity: identity, host: services.host, engine: engine, store: childStore,

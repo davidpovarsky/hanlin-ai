@@ -56,11 +56,31 @@ final class HanlinAISDKToolAdapter {
         didSet {
             cachedToolDefinitions = nil
             catalogGeneration = UUID()
+            toolPreparationIsCurrent = true
         }
     }
     /// PreparedTools owns an immutable authority. Only replacement can change its routes or schemas.
     private(set) var catalogGeneration = UUID()
     private var cachedToolDefinitions: [HanlinAISDKToolDefinition]?
+    private var toolPreparationIsCurrent = true
+    /// A weak link to this adapter's actual original Host; never a contributor.
+    weak var contributionHost: HanlinAppHostIntegration?
+
+    func requireCurrentToolPreparation(_ expected: HanlinApplicationToolPreparation?) throws {
+        guard toolPreparationIsCurrent, preparedTools.toolPreparation == expected else {
+            throw HanlinHostError.staleContext
+        }
+    }
+
+    private func availableAliasesForDiscovery() async throws -> Set<String> {
+        try requireCurrentToolPreparation(preparedTools.toolPreparation)
+        let aliases = Set(preparedTools.authority.schemasByAlias.keys.filter(session.permitsToolAlias))
+        guard preparedTools.toolPreparation != nil else { return aliases }
+        guard let host = contributionHost else { throw HanlinHostError.staleContext }
+        let available = try await host.availableToolAliases(for: self)
+        try requireCurrentToolPreparation(preparedTools.toolPreparation)
+        return aliases.intersection(available)
+    }
     let catalog: HanlinSkillCatalog
     let skillStore: SkillStore
     let modelContext: ModelContext?
@@ -190,8 +210,10 @@ final class HanlinAISDKToolAdapter {
         let originalScope: AssistantToolRequestScope
         if let bound = session.boundToolScope { originalScope = bound }
         else {
-            originalScope = await MCPRuntimeProvider.shared.requestScope(
+            var scope = await MCPRuntimeProvider.shared.requestScope(
                 chatID: chatUUID, temporary: session.isTemporaryChat)
+            scope.toolPreparation = preparedTools.toolPreparation
+            originalScope = scope
         }
         do {
             let scope = try HanlinComposerCapabilities.scope(originalScope, attachments: session.catalogAttachments,
@@ -203,6 +225,12 @@ final class HanlinAISDKToolAdapter {
             self.preparedTools = refreshed
             session.syncMCPTools(activeMCPAliases: refreshed.mcpAliases)
         } catch {
+            if preparedTools.toolPreparation != nil {
+                // A failed selected-provider refresh cannot reuse old availability.
+                toolPreparationIsCurrent = false
+                cachedToolDefinitions = nil
+                catalogGeneration = UUID()
+            }
             if session.capabilityRestriction != nil {
                 session.revokeCapabilityRestriction()
                 cachedToolDefinitions = nil
@@ -212,26 +240,32 @@ final class HanlinAISDKToolAdapter {
 
     /// Evaluates currently active tool aliases for model exposure in the next step,
     /// enforcing a per-step active schema byte budget so prompt token overhead stays bounded.
-    func currentActiveToolAliases() -> [String] {
+    func currentActiveToolAliases(availableContributionAliases: Set<String> = []) -> [String] {
+        guard toolPreparationIsCurrent else { return [] }
         if session.capabilityRestriction != nil {
             do { try session.requireCurrentCapabilityRestriction() }
             catch { return [] }
         }
         if session.capabilityRestriction?.isEmpty == true { return [] }
+        let declared = preparedTools.declaredContributionAliases
+        let sizes = preparedTools.schemaSizes().filter { !declared.contains($0.key) || availableContributionAliases.contains($0.key) }
         let aliases = AssistantToolExposurePlanner.activeAliases(session: session,
-            sizes: preparedTools.schemaSizes(), mcpAliases: preparedTools.mcpAliases,
+            sizes: sizes, mcpAliases: preparedTools.mcpAliases,
             supportsReportProgress: supportsReportProgress,
             maxActiveStepSchemaBytes: maxActiveStepSchemaBytes)
-        guard session.capabilityRestriction != nil else { return aliases }
-        return aliases.filter { preparedTools.authority.schemasByAlias[$0] == nil || session.permitsToolAlias($0) }
+        let available = aliases.filter {
+            !preparedTools.declaredContributionAliases.contains($0) || availableContributionAliases.contains($0)
+        }
+        guard session.capabilityRestriction != nil else { return available }
+        return available.filter { preparedTools.authority.schemasByAlias[$0] == nil || session.permitsToolAlias($0) }
     }
 
     /// Generates step preparation metadata for `HanlinAISDKAgentEngine` and binds diagnostics round.
-    func prepareStep(stepNumber: Int) async -> HanlinAISDKStepPreparation {
+    func prepareStep(stepNumber: Int, availableContributionAliases: Set<String> = []) async -> HanlinAISDKStepPreparation {
         currentStepIndex = stepNumber
         let visibleSkills = await catalog.modelVisibleSkills(store: skillStore)
         await session.retainCurrentlyEligibleSkills(modelSkills: visibleSkills, catalog: catalog, store: skillStore)
-        let active = currentActiveToolAliases()
+        let active = currentActiveToolAliases(availableContributionAliases: availableContributionAliases)
         let sizes = preparedTools.schemaSizes()
         let visibleBytes = active.reduce(0) { $0 + (sizes[$1] ?? 400) }
         let prep = HanlinAISDKStepPreparation(
@@ -276,11 +310,13 @@ final class HanlinAISDKToolAdapter {
     /// Builds all available tool definitions for the SDK engine.
     /// Dynamic visibility is managed per step via `prepareStep()`.
     func allToolDefinitions() throws -> [HanlinAISDKToolDefinition] {
+        try requireCurrentToolPreparation(preparedTools.toolPreparation)
         try session.requireCurrentCapabilityRestriction()
         if session.capabilityRestriction?.isEmpty == true { return [] }
         if let budget = maxActiveStepSchemaBytes, session.agentProfile != nil {
             let sizes = preparedTools.schemaSizes()
             let required = session.profileDirectToolAliases.union(session.explicitlySelectedToolAliases)
+                .subtracting(preparedTools.declaredContributionAliases)
             let bytes = required.reduce(0) { $0 + (sizes[$1] ?? 400) }
             guard bytes <= budget else {
                 throw HanlinComposerCapabilityError.invalid("The selected direct tools exceed this model's schema budget. Change the tool selection or model; direct tools were not silently deferred.")
@@ -314,6 +350,9 @@ final class HanlinAISDKToolAdapter {
         // 6. Canonical tools (guarantee uniqueness and prevent collision with meta tools)
         var seenNames = Set(definitions.map(\.name))
         for (alias, rawSchema) in preparedTools.authority.schemasByAlias {
+            // Current contributed schemas are supplied by the real Host, with
+            // their original effect policy and bytes, not an executable shadow.
+            guard !preparedTools.declaredContributionAliases.contains(alias) else { continue }
             guard session.permitsToolAlias(alias), !seenNames.contains(alias) else {
                 continue
             }
@@ -365,15 +404,24 @@ final class HanlinAISDKToolAdapter {
                 )))
                 let isZh = self.currentLanguage.hasPrefix("zh")
                 self.callbacks.onStreamData?(StreamData(operationalState: isZh ? "加载技能..." : "Loading skill..."))
-                let availableAliases = Set(self.preparedTools.authority.schemasByAlias.keys.filter(self.session.permitsToolAlias))
-                let result = await LoadSkillTool.execute(
-                    argumentsJSON: argumentsJSON,
-                    session: self.session,
-                    catalog: self.catalog,
-                    schemaSizes: self.preparedTools.schemaSizes(),
-                    availableAliases: availableAliases,
-                    store: self.skillStore
-                )
+                let result: String
+                do {
+                    let availableAliases = try await self.availableAliasesForDiscovery()
+                    let loaded = await LoadSkillTool.execute(
+                        argumentsJSON: argumentsJSON,
+                        session: self.session,
+                        catalog: self.catalog,
+                        schemaSizes: self.preparedTools.schemaSizes(),
+                        availableAliases: availableAliases,
+                        store: self.skillStore
+                    )
+                    // Loading original skill resources can suspend. The next
+                    // model step still intersects exposure with its live Host.
+                    _ = try await self.availableAliasesForDiscovery()
+                    result = loaded
+                } catch {
+                    result = "Error: The original tool catalog is no longer current. No contributed tool is available."
+                }
                 let duration = Date().timeIntervalSince(executionStart)
                 let isError = result.hasPrefix("Error:")
                 let userSummary = LoadSkillTool.userFacingSummary(
@@ -533,15 +581,23 @@ final class HanlinAISDKToolAdapter {
                 )))
                 let isZh = self.currentLanguage.hasPrefix("zh")
                 self.callbacks.onStreamData?(StreamData(operationalState: isZh ? "搜索工具..." : "Searching tools..."))
-                let result = ToolSearchTool.execute(
-                    argumentsJSON: argumentsJSON,
-                    session: self.session,
-                    searchProvider: { [weak self] q, l, o, _ in
-                        guard let self else { return [] }
-                        return self.preparedTools.search(query: q, limit: l, offset: o, preferredAliases: self.session.activeSkillToolHints,
-                            allowedAliases: Set(self.preparedTools.authority.schemasByAlias.keys.filter(self.session.permitsToolAlias)))
-                    }
-                )
+                let result: String
+                do {
+                    // This is the final await before the original synchronous
+                    // search records exposure; no catalog subset is cached.
+                    let availableAliases = try await self.availableAliasesForDiscovery()
+                    result = ToolSearchTool.execute(
+                        argumentsJSON: argumentsJSON,
+                        session: self.session,
+                        searchProvider: { [weak self] q, l, o, _ in
+                            guard let self else { return [] }
+                            return self.preparedTools.search(query: q, limit: l, offset: o, preferredAliases: self.session.activeSkillToolHints,
+                                allowedAliases: availableAliases)
+                        }
+                    )
+                } catch {
+                    result = "Error: The original tool catalog is no longer current. No tool was activated."
+                }
                 let duration = Date().timeIntervalSince(executionStart)
                 let isError = result.hasPrefix("Error:")
                 let userSummary = ToolSearchTool.userFacingSummary(

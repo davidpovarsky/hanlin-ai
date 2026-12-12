@@ -166,7 +166,7 @@ public final class AssistantCapabilitySession {
                 try parent.requireCurrentCapabilityRestriction()
             }
             try HanlinComposerCapabilities.validate(capabilityRestriction,
-                catalog: HanlinComposerCapabilities.catalog()
+                catalog: AssistantToolBridge.capabilityCatalog(toolPreparation: boundToolScope?.toolPreparation)
                     + HanlinAgentAssistantToolExports.descriptors(profiles: availableAgentProfiles))
         } catch {
             revokeCapabilityRestriction()

@@ -89,10 +89,11 @@ public final class HanlinConversationPresentation {
     }
 
     public var availableCapabilities: [HanlinComposerCapabilityDescriptor] {
+        let toolPreparation = context.configuration.toolPreparation
         guard let rows = try? context.modelContainer.mainContext.fetch(FetchDescriptor<AllModels>()) else {
-            return HanlinComposerCapabilities.catalog()
+            return HanlinComposerCapabilities.catalog(agentModels: [], toolPreparation: toolPreparation)
         }
-        return HanlinComposerCapabilities.catalog(agentModels: rows)
+        return HanlinComposerCapabilities.catalog(agentModels: rows, toolPreparation: toolPreparation)
     }
 
     @discardableResult

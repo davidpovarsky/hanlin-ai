@@ -112,11 +112,13 @@ enum HanlinComposerCapabilities {
     /// The mounted composer reads the original live host rows. Agent and
     /// workflow exports keep the same provider identity and request authority
     /// used by AssistantToolBridge; catalog projection executes nothing.
-    static func catalog(agentModels: [AllModels]) -> [HanlinComposerCapabilityDescriptor] {
+    static func catalog(agentModels: [AllModels],
+                        toolPreparation: HanlinApplicationToolPreparation? = nil) -> [HanlinComposerCapabilityDescriptor] {
         let profiles = agentModels.filter {
             $0.identity == "agent" && !$0.isDeleted && $0.modelContext != nil
         }.compactMap { try? $0.agentProfileSnapshot() }
-        return (catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: profiles)).sorted {
+        let original = AssistantToolBridge.capabilityCatalog(toolPreparation: toolPreparation)
+        return (original + HanlinAgentAssistantToolExports.descriptors(profiles: profiles)).sorted {
             let order = $0.title.localizedStandardCompare($1.title)
             return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
         }
@@ -124,13 +126,28 @@ enum HanlinComposerCapabilities {
 
     /// Resolve admission from this application's live store, using the same
     /// original projection as its mounted picker. No host-global authority is added.
-    static func catalog(in context: ModelContext) throws -> [HanlinComposerCapabilityDescriptor] {
-        catalog(agentModels: try context.fetch(FetchDescriptor<AllModels>()))
+    static func catalog(in context: ModelContext,
+                        toolPreparation: HanlinApplicationToolPreparation? = nil) throws -> [HanlinComposerCapabilityDescriptor] {
+        catalog(agentModels: try context.fetch(FetchDescriptor<AllModels>()), toolPreparation: toolPreparation)
     }
 
     #else
     static func catalog() -> [HanlinComposerCapabilityDescriptor] { assistantCatalog() }
     #endif
+
+    /// Request-local declaration projection. Existing global registration and
+    /// the zero-argument picker catalog remain unchanged.
+    static func catalog(replacingToolIDs: Set<HanlinLogicalToolID>,
+                        adding declarations: [HanlinComposerCapabilityDescriptor]) -> [HanlinComposerCapabilityDescriptor] {
+        let original = catalog().filter { descriptor in
+            !replacingToolIDs.contains {
+                descriptor.reference.kind == .tool
+                    && descriptor.reference.sourceID == $0.providerInstanceID.rawValue
+                    && descriptor.reference.capabilityID == $0.localToolID.rawValue
+            }
+        }
+        return original + declarations
+    }
 
     nonisolated static func skillSymbol(_ id: String) -> String {
         switch id {

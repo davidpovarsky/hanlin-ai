@@ -2643,6 +2643,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                     capabilitySession: AssistantCapabilitySession? = nil
     ) async throws -> AsyncThrowingStream<StreamData, Error> {
         
+        let assistantToolScope = try assistantToolScope.preparingTools(
+            HanlinApplicationContextRegistry.configuration(for: context.container).toolPreparation)
         let stableChatID = assistantToolScope.chatID?.uuidString ?? groupID.uuidString
         let frozenProfile: HanlinAgentProfile?
         if let capabilitySession { frozenProfile = capabilitySession.agentProfile }
@@ -2668,7 +2670,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             availableAgentProfiles: availableAgentProfiles
         )
         let agentToolScope = try HanlinComposerCapabilities.scope(assistantToolScope,
-            attachments: session.catalogAttachments, catalog: HanlinComposerCapabilities.catalog()
+            attachments: session.catalogAttachments,
+            catalog: AssistantToolBridge.capabilityCatalog(toolPreparation: assistantToolScope.toolPreparation)
                 + HanlinAgentAssistantToolExports.descriptors(profiles: availableAgentProfiles))
         session.boundToolScope = agentToolScope
         guard session.capabilityAttachments == assistantToolScope.capabilityAttachments,
@@ -3975,13 +3978,15 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                             lifecycleAdmission: admission.lifecycle)
                         let access = try bindDataAccess(request: request, model: profile.model)
                         let profiles = try HanlinAgentAssistantToolExports.profiles(in: context)
+                        let toolPreparation = HanlinApplicationContextRegistry.configuration(for: context.container).toolPreparation
                         let capabilities = AssistantCapabilitySession(chatID: request.conversationID.uuidString,
                             isTemporaryChat: request.temporary, agentProfile: profile, availableAgentProfiles: profiles,
                             teamAssignmentSource: command.teamAssignmentSource)
                         let scope = try HanlinComposerCapabilities.scope(.init(chatID: request.conversationID,
                             mcpServerIDs: [], mcpGloballyEnabled: MCPRuntimeProvider.shared.configuration.isEnabled,
-                            isTemporaryChat: request.temporary), attachments: capabilities.catalogAttachments,
-                            catalog: HanlinComposerCapabilities.catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: profiles))
+                            isTemporaryChat: request.temporary, toolPreparation: toolPreparation), attachments: capabilities.catalogAttachments,
+                            catalog: AssistantToolBridge.capabilityCatalog(toolPreparation: toolPreparation)
+                                + HanlinAgentAssistantToolExports.descriptors(profiles: profiles))
                         capabilities.boundToolScope = scope
                         let legacy = LegacyToolCanonicalAdapter.sources(
                             memoryEnabled: isMemoryEnabled() && profile.memoryScope != .off,
@@ -4111,7 +4116,10 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         if !assistantToolScope.capabilityAttachments.isEmpty && !ifToolUse {
             throw HanlinComposerCapabilityError.toolsUnsupported
         }
-        let capabilityCatalog = try HanlinComposerCapabilities.catalog(in: context)
+        let assistantToolScope = try assistantToolScope.preparingTools(
+            HanlinApplicationContextRegistry.configuration(for: context.container).toolPreparation)
+        let capabilityCatalog = try HanlinComposerCapabilities.catalog(in: context,
+            toolPreparation: assistantToolScope.toolPreparation)
         try HanlinComposerCapabilities.validate(assistantToolScope.capabilityAttachments, catalog: capabilityCatalog)
         if let restriction = assistantToolScope.capabilityRestriction {
             try HanlinComposerCapabilities.validate(restriction, catalog: capabilityCatalog)
@@ -4963,11 +4971,13 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             agentProfile: profile, availableAgentProfiles: profiles)
         let adapter: HanlinAISDKToolAdapter?
         if supportsTools {
-            let catalog = HanlinComposerCapabilities.catalog()
+            let toolPreparation = HanlinApplicationContextRegistry.configuration(for: context.container).toolPreparation
+            let catalog = AssistantToolBridge.capabilityCatalog(toolPreparation: toolPreparation)
                 + HanlinAgentAssistantToolExports.descriptors(profiles: profiles)
             let scope = try HanlinComposerCapabilities.scope(.init(chatID: request.conversationID,
                 mcpServerIDs: [], mcpGloballyEnabled: MCPRuntimeProvider.shared.configuration.isEnabled,
-                isTemporaryChat: request.temporary), attachments: capabilities.catalogAttachments, catalog: catalog)
+                isTemporaryChat: request.temporary, toolPreparation: toolPreparation),
+                attachments: capabilities.catalogAttachments, catalog: catalog)
             capabilities.boundToolScope = scope
             let legacy = LegacyToolCanonicalAdapter.sources(
                 memoryEnabled: isMemoryEnabled() && profile.memoryScope != .off,
@@ -5235,11 +5245,16 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         let adapter: HanlinAISDKToolAdapter?
         if supportsTools {
-            let catalog = HanlinComposerCapabilities.catalog()
+            let configuredPreparation = HanlinApplicationContextRegistry.configuration(for: context.container).toolPreparation
+            if let bound = parentCapabilities.boundToolScope {
+                guard bound.toolPreparation == configuredPreparation else { throw HanlinHostError.staleContext }
+            }
+            let toolPreparation = configuredPreparation
+            let catalog = AssistantToolBridge.capabilityCatalog(toolPreparation: toolPreparation)
                 + HanlinAgentAssistantToolExports.descriptors(profiles: capabilities.availableAgentProfiles)
             let parentScope = try parentCapabilities.restrictingChildScope(.init(chatID: original.conversationID,
                 mcpServerIDs: [], mcpGloballyEnabled: MCPRuntimeProvider.shared.configuration.isEnabled,
-                isTemporaryChat: original.temporary))
+                isTemporaryChat: original.temporary, toolPreparation: toolPreparation))
             let scope = try HanlinComposerCapabilities.scope(parentScope,
                 attachments: capabilities.catalogAttachments, catalog: catalog)
             capabilities.boundToolScope = scope

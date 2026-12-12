@@ -152,6 +152,14 @@ extension AssistantCapabilitySession {
                     && attachment.reference.sourceID == logical.providerInstanceID.rawValue
                     && (attachment.reference.capabilityID == logical.localToolID.rawValue || attachment.reference.capabilityID == "*")
                     ? entry.route.alias : nil
+            case .declaredContribution:
+                let logical = entry.route.logicalToolID
+                let matchesKind = UUID(uuidString: logical.providerInstanceID.rawValue) == nil
+                    ? attachment.reference.kind == .tool : attachment.reference.kind == .mcp
+                return matchesKind
+                    && attachment.reference.sourceID == logical.providerInstanceID.rawValue
+                    && (attachment.reference.capabilityID == logical.localToolID.rawValue || attachment.reference.capabilityID == "*")
+                    ? entry.route.alias : nil
             }
         }.sorted()
     }
