@@ -1,0 +1,961 @@
+{
+  "schemaVersion": 1,
+  "kind": "PR60_CAPABILITIES_BRIDGE_AND_ACTUAL_DOCS_INTAKE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "expectedBranch": "fix/coherent-widget-runtime-20261211-3be487f3",
+  "expectedParent": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+  "expectedParentTree": "180ef537e01c74796600d45c05d412edaeff0772",
+  "sourceCandidate": "443de38c8e0e52702013ea32b373ea68d5e55ff5",
+  "sourceCandidateTree": "e9608122e3b9af2f37e71c3dc0a3ee05675e412e",
+  "sourcePreflight": "09ba10ac5b6424a757561805baedca27e64281cd",
+  "sourceChanges": [
+    {
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "before": {
+        "git": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+        "bytes": 35337,
+        "mode": "100644"
+      },
+      "after": {
+        "git": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+        "bytes": 35410,
+        "mode": "100644",
+        "sha256": "b04cc4bd6d2e32f881928b60b54376f45ea503a6029e3a844bde9145cba2ec72"
+      }
+    },
+    {
+      "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+      "before": {
+        "git": "136298d243a36274977f58f93a822417ecd555db",
+        "bytes": 18534,
+        "mode": "100644"
+      },
+      "after": {
+        "git": "fb4674bce03f0403deb4ea0e7f5ce9b900085f71",
+        "bytes": 25724,
+        "mode": "100644",
+        "sha256": "7d99397c18b732bef30137a66eac8fb9219e0c7de58d10b700c5e48bb9473bf4"
+      }
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+      "before": {
+        "git": "302c176a916e371ba743979f6b5dfe11d89e319b",
+        "bytes": 1639,
+        "mode": "100644"
+      },
+      "after": {
+        "git": "022af3cadea135e244f1a8d000b6177bf4db4218",
+        "bytes": 2016,
+        "mode": "100644",
+        "sha256": "7cc49fb54a02cb68ed667d1ad08ea0d20e809be0f0bf28d0a77cd11102c7691a"
+      }
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+      "before": {
+        "git": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+        "bytes": 4280,
+        "mode": "100644"
+      },
+      "after": {
+        "git": "8cfb037614ae61303805bd4553d821a78afa13b5",
+        "bytes": 4405,
+        "mode": "100644",
+        "sha256": "1275bb0e02cc800335b328e90b7c0ddf7dd79fee70cbe7d1afba5ba791a82f1f"
+      }
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+      "before": {
+        "git": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec",
+        "bytes": 7956,
+        "mode": "100644"
+      },
+      "after": {
+        "git": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+        "bytes": 11398,
+        "mode": "100644",
+        "sha256": "82a662bd511bd1852b7b4ad255fe398f8d5b94613d455de0d3f1ef9a206b7309"
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "before": {
+        "git": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+        "bytes": 18734,
+        "mode": "100644"
+      },
+      "after": {
+        "git": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+        "bytes": 20137,
+        "mode": "100644",
+        "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6"
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "before": {
+        "git": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+        "bytes": 47208,
+        "mode": "100644"
+      },
+      "after": {
+        "git": "f88ddd6b09d1373408d434b1f44458612d13d596",
+        "bytes": 58838,
+        "mode": "100644",
+        "sha256": "5d44a7a4e2cec1773a6fc1faa6774a6a340077b63c34718d1d555f647590d4b1"
+      }
+    },
+    {
+      "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+      "before": {
+        "git": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+        "bytes": 14447,
+        "mode": "100644"
+      },
+      "after": {
+        "git": "a9ec65572e30381767c07a121355649ce593d037",
+        "bytes": 17683,
+        "mode": "100644",
+        "sha256": "5505a56cca091f0e9fe772da1f238d5ff2978bc56ba4fc18361d1a3ee356ac66"
+      }
+    },
+    {
+      "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "before": {
+        "git": "722e830c34603a11062d02c897de1465eb67a050",
+        "bytes": 45510,
+        "mode": "100644"
+      },
+      "after": {
+        "git": "4171e5c60f2433197e5f9eefe915f5b8bfe55ad0",
+        "bytes": 45960,
+        "mode": "100644",
+        "sha256": "75898b59cfa2fe827077e85bc3bc727e8a15df7bfddedca85eb172715e9e3cf0"
+      }
+    }
+  ],
+  "generatedDocumentChanges": [
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "before": {
+        "git": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+        "bytes": 151631,
+        "sha256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86"
+      },
+      "after": {
+        "git": "44bbd92af7026d67566328761c6823b4ba384183",
+        "bytes": 152279,
+        "sha256": "62900ad7086c40c77f99d3b0331437bf92d3ed9cbbd74286fd71a168ec490e02"
+      },
+      "hunks": 8,
+      "additions": 43,
+      "deletions": 42,
+      "gitOldPrefix": "f70ddd12",
+      "gitNewPrefix": "44bbd92a",
+      "exactPositionsContextCounts": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "before": {
+        "git": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+        "bytes": 244753,
+        "sha256": "abff65480b635ea22745a8ff8dcf1fa980166cedeff97abd5ed43806efc33a33"
+      },
+      "after": {
+        "git": "4e0f9d60c4c23d82f77e1667b8080608620bc88e",
+        "bytes": 244753,
+        "sha256": "30613236d78b70a1fbfac63ecd7cd7f6424651b922bdbf342e30822d108fa440"
+      },
+      "hunks": 11,
+      "additions": 13,
+      "deletions": 13,
+      "gitOldPrefix": "26d82962",
+      "gitNewPrefix": "4e0f9d60",
+      "exactPositionsContextCounts": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "before": {
+        "git": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+        "bytes": 57099,
+        "sha256": "b6d409e6935f4e9ba07309024a3a4a7354631f7a580d8c23a33d18499061cece"
+      },
+      "after": {
+        "git": "ee532e61463a0d8cac480c843a5a108ae08881a7",
+        "bytes": 57099,
+        "sha256": "38eebf71542b00a737fb85864b25e435fb3b5b88b1de51191c70e182190d4ab8"
+      },
+      "hunks": 2,
+      "additions": 4,
+      "deletions": 4,
+      "gitOldPrefix": "a3b3fe7b",
+      "gitNewPrefix": "ee532e61",
+      "exactPositionsContextCounts": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "before": {
+        "git": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+        "bytes": 605146,
+        "sha256": "f4dc4e9ef31c2de5812a4e0757e2c0b5d6dc5c6000cd16f545a4e92fbc61360b"
+      },
+      "after": {
+        "git": "fa7984c72dd6ab18021669a6cd07ae59faaf65ce",
+        "bytes": 606386,
+        "sha256": "7e293f67c776db205fb3393f2b120edc0e54841aaf280dc6b2f07fe44d4970d4"
+      },
+      "hunks": 74,
+      "additions": 152,
+      "deletions": 126,
+      "gitOldPrefix": "40612faf",
+      "gitNewPrefix": "fa7984c7",
+      "exactPositionsContextCounts": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "generatedDocumentProducer": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+  "documentSemantics": "Four postimages from original Host run48938887904 / actual artifact16601438528, exact95-hunk recovery and whole inverses; original b9 producer metadata retained. Later Bridge/workflow files are absent from identical104 source-input set. No regenerate/relabel/new-run claim.",
+  "acceptance": {
+    "swift": "b3e2a27a2d42e46f672a9d0a6479a3b71b78c26a",
+    "manifestAudit": "3327e45aed5844eb9d0a752cb8a28f1d725a5e5f",
+    "hostCI": "79ae081a858c5a5cafec975b1483d939f55a26ac",
+    "hostMetadata": "2d4216ab7b18dc3e9fa6952b246949deef18f2e4",
+    "docRecovery": "eb284e1975a1caba8bd63f587a2d80fbbc227fe5",
+    "docPeer": "7dde275acebc9e55dc740692d4e3af91d319e731",
+    "bridge": "388b4d16f4fd04402a7ce1f706e5445bad4913cd"
+  },
+  "ledger": {
+    "path": "docs/widget-engines/CI_AND_DEVICE_RESULTS.md",
+    "preimage": "97e4d14d54b3d48907decd90545a05a5e2a1d39a",
+    "preimageBytes": 75620,
+    "postimage": "327d5e1c211cfbed74a67b1d16bf020efd2a1714",
+    "postimageBytes": 80998,
+    "appendedBytes": 5378,
+    "wholePrefixPreserved": true
+  },
+  "limits": [
+    "All nine source/workflow paths remain exact to tested/reviewed443 candidate",
+    "No new integrated-head test execution is claimed",
+    "Installed native Host fixture is AUTHORED_NOT_RUN",
+    "Real Shortcuts/Share/Snippet and next-action result roundtrip remain NOT_RUN",
+    "No Main merge, SDK dependency repin/version/lock change or release",
+    "Original module owners and existing registries/engines preserved",
+    "Old failures and warnings remain in raw evidence",
+    "Source peer review of this final intake tree is still required before branch CAS"
+  ],
+  "treeOverlay": [
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/source/SWIFT_SOURCE_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "905bc09ec07efd982ccc17e85e5e513991582a87"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/source/SWIFT_PEER_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e9acded62e802880acbb1b54e26caf882fba30b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/source/AUDIT_SOURCE_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1328d8172d1120a2b15b2a81a4b6badc325837c1"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/source/AUDIT_PEER_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33e9d9b8425af8ca50e5a0a094c64c90bd6a03b7"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/source/INSTALLED_HOST_FIXTURE_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97dab3e3af023b354850516ccf4cea2fa5443d38"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/source/INSTALLED_HOST_READINESS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4159f3a3acc5104bbcc1e9ebb439f9c5cbf0d2a1"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/ROOT_ACCEPTANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3e2a27a2d42e46f672a9d0a6479a3b71b78c26a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/ACTUAL_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9719096a6909ee14774b5489a5ded70d695eaa4"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/ACTUAL_READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "147b34222d27450ab1bea0913f7d7817db2bc728"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6113968da49fd5cb26cba1163a54d4263c2ca55d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/ARTIFACT_MEMBERS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1ca1c8e308258bfda458c511db78248008b50bf"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/COMPACT_CUSTODY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8325c9b3ec0a62d47b77dfbfcc77a852b6a9315"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/PRIOR_TRUNCATED_CAPTURE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7a48e3d8788a34052b3737e115a307150f1e236"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/baseline/full-console.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d815439a4b1fb73a0907f80be348ee36fa7cddc5"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/candidate/full-console.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8a02b3e43424b85f65882c25219cca39114d92a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/audit/ROOT_ACCEPTANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3327e45aed5844eb9d0a752cb8a28f1d725a5e5f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/audit/ACTUAL_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df64da9df858a5cadfe6819a80c0c331f0b33eb6"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/audit/ACTUAL_READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d22cd01aacb8652be6a99cabef3c7ee19f998cfd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/audit/PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6797a1405974370694ee4ecfdeb71144dade311"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/audit/ACTUAL_RAW.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7cf2d91f5c0a17607d3161c714e551557b79def"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/audit/CLOSURE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "127e8643a2a49adf84a5153ef6e5e4d8c227a260"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/audit/baseline/stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4a20684a2b25afa0af0dcdf8c66747656117d96"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/audit/candidate/stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d3bae59616263773a458ffcbb201f1195c7b5f5"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/audit/both-stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/ROOT_CI_ACCEPTANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79ae081a858c5a5cafec975b1483d939f55a26ac"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/full-console.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46e24eb6fab78245afcd515ce30f29c8fd3c332c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/PROVIDER_METADATA.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0cac38482b4ea97a26d7d94a057b3748620fb6d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/ROOT_METADATA_ACCEPTANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d4216ab7b18dc3e9fa6952b246949deef18f2e4"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/ACTUAL_READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4694549269cb1945f455b4cb73d351e75ab94cde"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/source/COLLECTOR.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fca638594872098e71997ebcde4b80c29ebf9dd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/source/INPUTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab31fc97a262e458395548342bcfe457f5517035"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/source/SOURCE_RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "229b3e7c6efea1aee909f14e1b663d7fb8f05b1a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/source/PEER_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f796a27d5f595038a662cf67f3d8b2dc8d2939c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/source/WHOLE_INVERSES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d63c8377efe71698ef5934ec6e8ba6f60d2de6b3"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/source/APPLICABILITY.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39987203cb7a3137b145cbf00256c5948dcff678"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/source/AUTHOR_READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1d661e57e1bf26f9ef974caecee7f3e3f4cf3a1"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/prior/REFUSAL_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53855d294b942fc76644c99dcb8de626c7a87caa"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/prior/REFUSAL_READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f382eadcf1811a11b9a4f7c23dea644b0a53dea6"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/prior/PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3a053dcf493da8a1d8a4fad7e596b48bc7ae29e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/prior/stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9872d380c4e9687502fe38b2a06f1778ce84dced"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/prior/TERMINAL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5ea09b5f97f10d5c402c19f2de6c9ce376cf15b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/prior/CLOSURE.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd50c56e5e5bbe14ae48cb74c583774391dc0288"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/prior/CLOSURE_PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb417fb56a109cd8c0e48f9d139601fdbeee717b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/prior/CLOSURE_RAW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b5a01d91dae6cc2e919bf9c9bc4ae2304448fa2"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/docs/ROOT_RECOVERY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb284e1975a1caba8bd63f587a2d80fbbc227fe5"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/docs/STRICT_RECOVERY_HELPER.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2edc0a1bc604d0eab08f07e2e3825ac36d5b27a7"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/docs/PEER_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7dde275acebc9e55dc740692d4e3af91d319e731"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/baseline/package-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "033c01e7b139966029b029816e2f5dc2107f3836"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/baseline/toolchain.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/baseline/javascript-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83d67729c068d3d99f33cfa3ae3c44a16a67f672"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/candidate/javascript-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67312116603213ba989eb7433281042e2d3e25d1"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/candidate/package-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12b3a713467c88f11c27cc0c17cf62d369137c21"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/swift/candidate/toolchain.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host/host-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b909d17252499000653d66a86b5dcb2e117b315c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host/runtime-host.sha256",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5dbde25e16fea1b15d520d3e2f50b76a27f5a07"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/actual-source-commit.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b248ec38585a78ada3ae3b83985befa18184ed4e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/disk-usage.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65215b144355aad1e209048a0f26cf687ff0fbf0"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/documentation-check.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d66c0d90be46a37f1ec5d94a72a4c0f2c74771f1"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/input-hashes.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41e27c144327c42d48072160dbad39a02354f1ca"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9c5015eb0357bebc40b1fbe57b2144a2546c509"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/node-version.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13bbaed213cc275ed305da4967fd80497031c8a5"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/npm-version.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "326ba189b4705d73b0ef34ce129b7e1291422da9"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/prepare-host.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1857931ef7aa172881842b90c53c47601a8fd94a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/run-identity.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2726d671be1e681e8157678d3f3fc402c92162b1"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/source-changes.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5f4440a62f8587b97273d5e4527e8af175acc6f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/runtime-host-validation/source-status.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97ffc95847fa6cc48430d034b1b552276a37c412"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/raw/build/acceptance/expo-type-declarations/corrections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1ae37a9280f9215026534f3370008b392cfc096"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/custody/provider.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "687edb3addd95b9a1f740a338271424e843adddb"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/custody/stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cc15b6660bf61202b9f88ae0f06889706a5ea6a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/custody/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "723821f6b47e11beefd16d9e8a04f874afac82ec"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/custody/closureProvider.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7c2563a53ab841db2dc9ae83117f83c49bb7c6f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/custody/closureOutput.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94263407371c5f521969226c082ccefaf311d805"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/custody/physicalRESULT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a264c7cf1689e516f03ff567c7451bf40dfabcf"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/custody/closureSource.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "934264178fd534290ab4cea0a53921a4d8aea29d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/custody/metadataRecovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0271449b696c9540aea47a782212424731cbbc7d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/custody/actualReview.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e12d4f6e8001a3502d2b715b6f16ffcd849ba41"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/custody/sourcePatchReadonlyReader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dec321442d8bf49c4121e4b64b6ea020527071ef"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/readers/build/runtime-host-validation/disk-usage.txt.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96598fe65a11129ca943c57b807284014ebdd8a7"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/readers/build/runtime-host-validation/documentation-check.log.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "924e93ca390a26e0faa2e342360d21d5885aeeea"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/readers/build/runtime-host-validation/miniapp-documentation-snippets.json.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3db6ef2d59675f88e9279ccdac5d97bc92401abe"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/readers/build/runtime-host-validation/node-version.txt.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9ff49c7b2241dd7fe58cf397be2b0ea67beacf9"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/readers/build/runtime-host-validation/npm-version.txt.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54d9e846d3a3282564c8cda8b59e0e110fcf2af8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/readers/build/runtime-host-validation/prepare-host.log.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36b4d52a47f3968d1f7fce7cae5757a90d24fc31"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/host/readers/build/acceptance/expo-type-declarations/corrections.json.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3018155d8e3e086a3371567a88ffbffffe4019f8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecb26661ea09ac4710e49c83605b135b398074e6"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/installed-action-capabilities01/COMBINED_SOURCE_PREFLIGHT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09ba10ac5b6424a757561805baedca27e64281cd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ACTUAL-AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df8575854cd14c81ef9b1c29dd4bd3202eef62ca"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ACTUAL-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "050942f723e56994083830c20614b60846620346"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ARTIFACT-INPUTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea624a1e7872ed988c98f4e1d73002ff8f9fe046"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ARTIFACT-READER-PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0916d33347656ccddcc37de0095e4e53a33ac45b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ARTIFACT-READER-STDOUT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b3ed870aa42b278d3ea497a7fa37ebb4e9f377b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ARTIFACT-READER.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/baseline/complete-console.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a82f73e44b84df5e1e9edb3c60da8a4c9ea37863"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/baseline/javascript-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccfa64e4a45b554fd824055f5d0c00530d7a2e1d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/baseline/package-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61445dc67c185d6ac8112348c49e25334f3f6524"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/candidate/complete-console.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbb35d2e0a403ab029dfca6d6820c1ac703c9fcc"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/candidate/javascript-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d4bb1c5ef4a82671afe820c42508590e0b9ebe4"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/candidate/package-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d03123ca697cddb58779e1bb5dc315a2a4bad0f5"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/DISPATCH-PREPARATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e18c3e119486b987ce30ab344c44ffce1f4734b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c35f019fd9a2d3da117f284da3becf6379f68085"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aae7766f1c5f28317906f3b4240ad1328dfa8cce"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ROOT-ACCEPTANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "388b4d16f4fd04402a7ce1f706e5445bad4913cd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/shared/toolchain.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/SOURCE-AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b55b75c1e288f289ce88d5d8a15daaae4b0cab2"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/SOURCE-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8472c96fe5061db1f2ab9bf699002abca77ee448"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a59ebbf684251673cf8fec2b54395dc7c762dab2"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/SOURCE.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f599fe3325f7b28488f58a9b96a8429fd9f94374"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/WORKFLOW-ALLOWANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "970ba55cb9aacb1907962fecb5d8df6d11050f22"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/WORKFLOW-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f525271e75fc333f557f2f5da6999041817f04a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/INTAKE_MAP.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d25afd7f17592f555c024f38633c60932d2274ae"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/DISPATCH-PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43cd70d645f4fe961cdffc880c0e1d37eae7d9cd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/DISPATCH.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "105b74c266e4daeedbe7e29c7cfcdb223f7511d6"
+    },
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44bbd92af7026d67566328761c6823b4ba384183"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e0f9d60c4c23d82f77e1667b8080608620bc88e"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee532e61463a0d8cac480c843a5a108ae08881a7"
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa7984c72dd6ab18021669a6cd07ae59faaf65ce"
+    },
+    {
+      "path": "docs/widget-engines/CI_AND_DEVICE_RESULTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "327d5e1c211cfbed74a67b1d16bf020efd2a1714"
+    }
+  ],
+  "treeOverlayScope": "Every change applied to exact443 source tree, excluding this manifest's own file (self-reference deliberately omitted). All other paths are unchanged by tree construction.",
+  "evidenceEntryCounts": {
+    "capabilities": 86,
+    "bridge": 26
+  },
+  "createdUTC": "2026-12-12 07:36:28 UTC"
+}

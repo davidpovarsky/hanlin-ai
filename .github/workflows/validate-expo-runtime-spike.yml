@@ -111,7 +111,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$WIDGET_PACKAGE_TEST_PATH" == 'Packages/HanlinMiniAppsBridge' ]]; then
-            test "$WIDGET_PACKAGE_TEST_FILTER" = 'MiniAppCatalogLocaleIdentifierTests'
+            test "$WIDGET_PACKAGE_TEST_FILTER" = 'MiniAppCatalogLocaleIdentifierTests' || test "$WIDGET_PACKAGE_TEST_FILTER" = 'MiniAppBridgeExactPayloadTests'
           fi
           swift test --package-path "$WIDGET_PACKAGE_TEST_PATH" --filter "$WIDGET_PACKAGE_TEST_FILTER" 2>&1 | tee build-logs/widgets/package-tests.log
       - uses: actions/cache/save@v6.1.0

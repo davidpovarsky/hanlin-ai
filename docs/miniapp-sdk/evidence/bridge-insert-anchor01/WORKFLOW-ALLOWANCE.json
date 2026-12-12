@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_ORIGINAL_BRIDGE_PACKAGE_EXACT_FILTER_EXTENSION_SOURCE_ONLY",
+  "atUTC": "2026-12-12T06:41:04.460Z",
+  "author": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "path": ".github/workflows/validate-expo-runtime-spike.yml",
+  "before": {
+    "gitBlob": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+    "bytes": 35337,
+    "sha256": "57a0c71c62185469435c3928537115306773bfe5c816140e3eae3f70ec09dc3c"
+  },
+  "after": {
+    "gitBlob": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+    "bytes": 35410,
+    "sha256": "b04cc4bd6d2e32f881928b60b54376f45ea503a6029e3a844bde9145cba2ec72"
+  },
+  "groups": [
+    {
+      "before": "            test \"$WIDGET_PACKAGE_TEST_FILTER\" = 'MiniAppCatalogLocaleIdentifierTests'\n",
+      "after": "            test \"$WIDGET_PACKAGE_TEST_FILTER\" = 'MiniAppCatalogLocaleIdentifierTests' || test \"$WIDGET_PACKAGE_TEST_FILTER\" = 'MiniAppBridgeExactPayloadTests'\n",
+      "unique": true,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "preserved": [
+    "All existing locale filter bytes and corresponding original suite",
+    "Original quoted SwiftPM command and fixed bridge-package path",
+    "Original nine Node prerequisites",
+    "xcode-27 runner/30-minute timeout/permissions/cache/upload path",
+    "All other scopes/jobs/conditions"
+  ],
+  "allowance": "Only one extra literal exact equality: MiniAppBridgeExactPayloadTests. No empty/general-regex allowance.",
+  "execution": 0,
+  "refChanges": 0,
+  "peer": "PENDING",
+  "sourceContext": "Main/A/B/C/Mini lane no-writer join for the isolated two-file Bridge helper proposal; original donor request remains unanswered, no global release inferred.",
+  "next": "Independent source review together with exact new test; Root owns later bounded QA refs and any original workflow dispatch."
+}

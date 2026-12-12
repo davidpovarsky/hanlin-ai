@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "kind": "PR60_BRIDGE_INSERT_ANCHOR_EVIDENCE_OVERLAY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "authorAgent": "/root/shortcuts_source",
+  "status": "ISOLATED_BLOBS_PUBLISHED_OVERLAY_NOT_INTEGRATED",
+  "scope": "Only a new evidence README and exact reuse map; no production/test/workflow/ref/host changes or test/reader replay.",
+  "folder": "docs/miniapp-sdk/evidence/bridge-insert-anchor01",
+  "base": {
+    "commit": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+    "tree": "180ef537e01c74796600d45c05d412edaeff0772"
+  },
+  "newFolderAbsence": {
+    "base": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+    "baseTree": "180ef537e01c74796600d45c05d412edaeff0772",
+    "docsTree": "eabd4101e56c93c7ef50ec052c9cb2b812283a48",
+    "miniappSDKTree": "477bc4a49167302b32b1b7f75b872e4bceb3c676",
+    "evidenceTree": "c5449817a2da25445261223ca179665e9bb37554",
+    "folder": "docs/miniapp-sdk/evidence/bridge-insert-anchor01",
+    "absent": true
+  },
+  "sourcePreflightReference": {
+    "gitBlob": "09ba10ac5b6424a757561805baedca27e64281cd",
+    "scope": "Prior independent nine-path direct-tree source preflight; not replaced or expanded by this overlay."
+  },
+  "sourceCohorts": {
+    "commonSoleParent": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+    "baseline": {
+      "commit": "8b3a6365928a7d2e994ac733dc68926730e3e854",
+      "tree": "859100305ee963ee37ad39ce584efdf1dd8291f6",
+      "production": "0432ce9d7c48d253b82f348a71f845f2cd6d827e"
+    },
+    "candidate": {
+      "commit": "443de38c8e0e52702013ea32b373ea68d5e55ff5",
+      "tree": "e9608122e3b9af2f37e71c3dc0a3ee05675e412e",
+      "production": "8cfb037614ae61303805bd4553d821a78afa13b5"
+    },
+    "productionPath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+    "commonTest": {
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+      "mode": "100644",
+      "gitBlob": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+      "bytes": 11398,
+      "sha256": "82a662bd511bd1852b7b4ad255fe398f8d5b94613d455de0d3f1ef9a206b7309"
+    },
+    "commonWorkflow": {
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "gitBlob": "067f3c7ca3a08cf3692b84cf077314d94a208625"
+    },
+    "productSourceCopiesAddedToEvidence": false
+  },
+  "actual": {
+    "review": "050942f723e56994083830c20614b60846620346",
+    "authorReadback": "df8575854cd14c81ef9b1c29dd4bd3202eef62ca",
+    "rootAcceptance": "388b4d16f4fd04402a7ce1f706e5445bad4913cd",
+    "workflowID": 360824688,
+    "event": "workflow_dispatch",
+    "attemptEach": 1,
+    "packageTestFilter": "MiniAppBridgeExactPayloadTests",
+    "baseline": {
+      "run": 48944394059,
+      "job": 150536687554,
+      "buildSucceeded": true,
+      "buildSeconds": 39.09,
+      "passedMethods": 4,
+      "failedMethods": 1,
+      "issues": 2,
+      "nodePass": 9,
+      "nodeFail": 0,
+      "nodeSkipped": 0
+    },
+    "candidate": {
+      "run": 48944395958,
+      "job": 150536690980,
+      "buildSucceeded": true,
+      "buildSeconds": 55.74,
+      "passedMethods": 5,
+      "failedMethods": 0,
+      "issues": 0,
+      "nodePass": 9,
+      "nodeFail": 0,
+      "nodeSkipped": 0
+    },
+    "meaningfulBaseline": "The single new executed method reached the old public insert implementation and reported two failed throws assertions; no compilation-only baseline is claimed.",
+    "reader": {
+      "source": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "naturalExit": 0,
+      "durationSeconds": 1.43,
+      "readOnlyGETs": 2,
+      "automaticRetries": 0,
+      "payloadFilesWritten": 0,
+      "pidsRecorded": false,
+      "independentProcessClosure": false,
+      "peakRSSRecorded": false
+    },
+    "roleCountInActualReadback": 14,
+    "uniqueObjectsInActualReadback": 13,
+    "uniqueBytesInActualReadback": 205350,
+    "all14ActualRolesMapped": true,
+    "artifactMemberRoles": 6,
+    "artifactUniqueMemberBlobs": 5,
+    "artifactMemberRoleBytes": 8496,
+    "artifactUniqueMemberBytes": 8367,
+    "sharedToolchain": {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/shared/toolchain.log",
+      "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "roles": [
+        "48944394059/toolchain.log",
+        "48944395958/toolchain.log"
+      ],
+      "bytesCopiedOnce": 129
+    },
+    "publishedZIPBlobEntries": 0,
+    "baselineNodeConsoleJoin": "All 17 member lines match in order; one additional swift-driver version line is retained in the raw console. The other five member roles have exact contiguous timestamp-normalized joins.",
+    "historicalSourceOnlyAndPredispatchStatusesPreserved": true
+  },
+  "entries": [
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ACTUAL-AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df8575854cd14c81ef9b1c29dd4bd3202eef62ca",
+      "bytes": 4769,
+      "sha256": "92709f617fad6dbc17eb4dd5eb0aece83e42739d4aa79e3628a92fca641ca916",
+      "roles": [
+        "ACTUAL-AUTHOR-READBACK.json"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ACTUAL-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "050942f723e56994083830c20614b60846620346",
+      "bytes": 39025,
+      "sha256": "5e549c5082b405947d68174e299e2673e21f3175a247bf864417a8b3d0e5ce12",
+      "roles": [
+        "ACTUAL-REVIEW.json"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ARTIFACT-INPUTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea624a1e7872ed988c98f4e1d73002ff8f9fe046",
+      "bytes": 427,
+      "sha256": "c29da8feb4627456b083d56095c5e34ce2e6fcc86ad3be1e77b14b4071902ddf",
+      "roles": [
+        "ARTIFACT-INPUTS.json"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ARTIFACT-READER-PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0916d33347656ccddcc37de0095e4e53a33ac45b",
+      "bytes": 11874,
+      "sha256": "b7990f0ab064c29abf2c55eca55bcd76a7158544988ee2c04355efddf115426f",
+      "roles": [
+        "readerProvider"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ARTIFACT-READER-STDOUT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b3ed870aa42b278d3ea497a7fa37ebb4e9f377b",
+      "bytes": 10742,
+      "sha256": "7ffa200d15ba4d38638e7aee7891711ead2ebf304ceb3a4c8568e0a4160a6322",
+      "roles": [
+        "readerOutput"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ARTIFACT-READER.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96",
+      "roles": [
+        "ARTIFACT-READER.py"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/baseline/complete-console.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a82f73e44b84df5e1e9edb3c60da8a4c9ea37863",
+      "bytes": 37026,
+      "sha256": "af28ae10fedfa0f29d4e634d4f03deca47e69b74e24add4edb55efec35d969a4",
+      "roles": [
+        "baselineCompleteLog"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/baseline/javascript-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccfa64e4a45b554fd824055f5d0c00530d7a2e1d",
+      "bytes": 924,
+      "sha256": "ccd30e629d250feb98907e1ccddcf04aab1d3d3c231d6663892ccfb223411648",
+      "roles": [
+        "48944394059/javascript-tests.log"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/baseline/package-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61445dc67c185d6ac8112348c49e25334f3f6524",
+      "bytes": 3626,
+      "sha256": "b8f3c33963969cf48186af5032b62a505e92d9874fdfb48e2fee78b366d9cb21",
+      "roles": [
+        "48944394059/package-tests.log"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/candidate/complete-console.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbb35d2e0a403ab029dfca6d6820c1ac703c9fcc",
+      "bytes": 35817,
+      "sha256": "407f5dc550b75174502282da31da365d72b75c2641ca6b380d98f99a77a6f4b8",
+      "roles": [
+        "candidateCompleteLog"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/candidate/javascript-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d4bb1c5ef4a82671afe820c42508590e0b9ebe4",
+      "bytes": 923,
+      "sha256": "d6ac4a88d2743be376a8f6949de1b82d738689000f8e60bb79de2b6da8d9d923",
+      "roles": [
+        "48944395958/javascript-tests.log"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/candidate/package-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d03123ca697cddb58779e1bb5dc315a2a4bad0f5",
+      "bytes": 2765,
+      "sha256": "a6ec71f099649c97072a3e10b2ffbe73c8c394a0f7dec23f26dec2387b64290a",
+      "roles": [
+        "48944395958/package-tests.log"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/DISPATCH-PREPARATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e18c3e119486b987ce30ab344c44ffce1f4734b",
+      "bytes": 8360,
+      "sha256": "35eb74b23653340dcdb61b3bbac4d42f79030db60b3e95ded0c88c3b112a3709",
+      "roles": [
+        "DISPATCH-PREPARATION.json"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c35f019fd9a2d3da117f284da3becf6379f68085",
+      "bytes": 60256,
+      "sha256": "1d755e8ce6f813ccb57bae15196115d4bfdfb94933bb5f4f02137ebec27eeb60",
+      "roles": [
+        "completeProvider"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aae7766f1c5f28317906f3b4240ad1328dfa8cce",
+      "bytes": 5995,
+      "sha256": "5b8f3d7e3a9769668c26daaf0209955f6dc5b8adeee7c8253dc297c9ec357c43",
+      "roles": [
+        "evidenceFolderReadme"
+      ],
+      "preimage": null,
+      "reusedUnchanged": false,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/ROOT-ACCEPTANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "388b4d16f4fd04402a7ce1f706e5445bad4913cd",
+      "bytes": 12293,
+      "sha256": "3c6b74dbf79ec1a49a4914ad29e42bfaa42e74e546c6de972c9a783bbbe71f7c",
+      "roles": [
+        "ROOT-ACCEPTANCE.json"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/shared/toolchain.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+      "roles": [
+        "48944394059/toolchain.log",
+        "48944395958/toolchain.log"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/SOURCE-AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b55b75c1e288f289ce88d5d8a15daaae4b0cab2",
+      "bytes": 1821,
+      "sha256": "63f56bafc85b30630899cf4905ef4a735352fa4868da3441f19e07572b66a823",
+      "roles": [
+        "SOURCE-AUTHOR-READBACK.json"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/SOURCE-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8472c96fe5061db1f2ab9bf699002abca77ee448",
+      "bytes": 16057,
+      "sha256": "549ef108b1e6b80cea42a29ee228fd2042c4656b381f861ea3c4f2b2f8443f72",
+      "roles": [
+        "SOURCE-PEER.json"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a59ebbf684251673cf8fec2b54395dc7c762dab2",
+      "bytes": 16870,
+      "sha256": "ce534a2c2edc619aba99e33b8a21fdb0a3c0599ad82c4c2c880b29c5e97dcc6f",
+      "roles": [
+        "SOURCE-RECEIPT.json"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/SOURCE.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f599fe3325f7b28488f58a9b96a8429fd9f94374",
+      "bytes": 5015,
+      "sha256": "71ad59cc9b3162b8c0e38168bf645910ffa1de1bbfce94f6eb2cf87b2b196228",
+      "roles": [
+        "SOURCE.patch"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/WORKFLOW-ALLOWANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "970ba55cb9aacb1907962fecb5d8df6d11050f22",
+      "bytes": 1838,
+      "sha256": "cde781b9d684581e2fcef360d748db831d1fd76ca51c65b1ce73fda076ebc6e7",
+      "roles": [
+        "WORKFLOW-ALLOWANCE.json"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-insert-anchor01/WORKFLOW-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f525271e75fc333f557f2f5da6999041817f04a",
+      "bytes": 2850,
+      "sha256": "4d6e505f833e91c4edab3af94e17ec46d3f27043a2ee33e583e869b31f8ae8a4",
+      "roles": [
+        "WORKFLOW-PEER.json"
+      ],
+      "preimage": null,
+      "reusedUnchanged": true,
+      "fullRemoteReadbackExact": true
+    }
+  ],
+  "metrics": {
+    "paths": 23,
+    "uniqueMappedBlobs": 23,
+    "mappedBytes": 281218,
+    "reusedExistingBlobs": 22,
+    "reusedExistingBytes": 275223,
+    "newlyAuthoredMappedFiles": 1,
+    "newReadmeBytes": 5995,
+    "allModes": "100644",
+    "allTypes": "blob",
+    "allMappedBlobsFullyFetchedAndHashExact": true,
+    "allRelativeReadmeLinksResolve": true,
+    "allEntryPreimagesAbsentAtBase": true
+  },
+  "creationInverse": {
+    "operation": "Remove only the 23 listed evidence entries to restore their common absent preimage at the fixed base.",
+    "inheritedFileEdits": 0,
+    "noRemovalOrReversalExecuted": true,
+    "mappingFileIsSeparateHandoffMetadataAndNotSelfReferenced": true
+  },
+  "rootOwnedPendingWork": {
+    "finalIntegrationTreeAndRef": "Root creates and supplies the concrete integration tree; no tree or ref change is performed by this handoff.",
+    "actualDispatchProvider": "A separate dispatch-provider blob had not been supplied for this map. Root will add the authentic object separately; no placeholder entry is created.",
+    "ciLedger": "Root owns the append to docs/widget-engines/CI_AND_DEVICE_RESULTS.md; no ledger edit is included.",
+    "commonFinalManifest": "Root owns the common integration manifest and generated-document/evidence folder composition."
+  },
+  "acceptanceLimits": {
+    "selectedBridgePackageRegressionOnly": true,
+    "realAppHostOrInstalledExpo": false,
+    "simulatorUI": false,
+    "physicalDevice": false,
+    "systemOrAppIntentsTesting": false,
+    "realShortcutsContinuation": false,
+    "standaloneSDKNativePhases": false,
+    "currentPRWholeTreeAcceptance": false,
+    "generatedDocs": {
+      "sourceCommit": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+      "inputCount": 104,
+      "bridgeGuardAndTestsExcluded": true,
+      "noNewProducerRunClaimed": true
+    },
+    "noHostOrCIOrArtifactRetrievalByThisIntake": true,
+    "noRefsOrDefaultBranchMutation": true
+  }
+}

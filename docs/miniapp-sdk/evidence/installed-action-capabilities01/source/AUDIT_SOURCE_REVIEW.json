@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_MANIFEST_AUDIT_PLURAL_ACTION_CAPABILITY_MAPPING_SOURCE",
+  "author": "/root/miniapps_share",
+  "integrationAndExecutionOwner": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "AUTHORED_NOT_RUN_REQUIRES_COMBINED_ORIGINAL_PARSER_SOURCE",
+  "fixedSource": {
+    "commit": "9f15033310f8f0828d95ce6bf8afe4afa303cfb8",
+    "tree": "14442946f5f7f06fe155b29b405f68a334bbb64d",
+    "soleParent": "63951e51c24a7ae3239e77dc619ca3634892037e",
+    "commitAndRootTreeRead": true,
+    "scriptsTree": "8c20d7fd7c6899e7357be533c2db74d6f3ff89ab",
+    "scriptsTreeUntruncated": true,
+    "targetMode": "100644",
+    "guidanceUnchangedFromReadBodies": [
+      {
+        "path": "AGENTS.md",
+        "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+        "bytes": 14136,
+        "mode": "100644"
+      },
+      {
+        "path": "PROJECT_AGENT_GUIDANCE.md",
+        "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+        "bytes": 21181,
+        "mode": "100644"
+      }
+    ]
+  },
+  "authority": {
+    "soleAuthorExactlyTwoAuditPaths": true,
+    "rootRelayedMainJoin": "msg-08a6c22b910b4b6083073e06a10511cc",
+    "rootRelayedCoreJoin": "msg-38eb3d11",
+    "coreJoinIdentifierQualification": "Root supplied this short identifier; no unretained full ID is expanded.",
+    "partnerSwiftAuthor": "/root/presentation_sdk",
+    "independentAuditPeer": "/root/shortcuts_source",
+    "rootOwnsOriginalProducerAndGeneratedOutputs": true,
+    "sourceOnly": true
+  },
+  "contract": {
+    "frozenPeer": "6f723011e6bfd7bedd518e5102c6a11c20d008fa",
+    "sha256": "25e0998d20033f7ac0997cb7b51d10894d9daf286c6ce2a06c3f69512a5fb138",
+    "priorReadOnlyProposal": "c1166e640bf3b78083a3cf96767333f83cd83e4b",
+    "noNewValidatorSchemaOrRegistrationPath": true
+  },
+  "products": [
+    {
+      "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "722e830c34603a11062d02c897de1465eb67a050",
+        "bytes": 45510,
+        "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5"
+      },
+      "candidate": {
+        "gitBlob": "4171e5c60f2433197e5f9eefe915f5b8bfe55ad0",
+        "bytes": 45960,
+        "sha256": "75898b59cfa2fe827077e85bc3bc727e8a15df7bfddedca85eb172715e9e3cf0"
+      },
+      "actualCreatedAndFullReadback": true
+    },
+    {
+      "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+        "bytes": 14447,
+        "sha256": "6b6973b45cc646639e23747c96b5de5d18289065e71608313fcdf77ae82bfd6e"
+      },
+      "candidate": {
+        "gitBlob": "a9ec65572e30381767c07a121355649ce593d037",
+        "bytes": 17683,
+        "sha256": "5505a56cca091f0e9fe772da1f238d5ff2978bc56ba4fc18361d1a3ee356ac66"
+      },
+      "actualCreatedAndFullReadback": true
+    }
+  ],
+  "strictPatch": {
+    "gitBlob": "e312bebd663d28563923abb1d7a98c719e85f2c5",
+    "bytes": 5562,
+    "sha256": "f4e95366473265066da1444d00103347174c098419180d74a7f7065e218307f5",
+    "files": [
+      {
+        "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+        "hunks": [
+          {
+            "oldLine": 224,
+            "oldCount": 7,
+            "newLine": 224,
+            "newCount": 8,
+            "removed": 1,
+            "added": 2
+          }
+        ],
+        "oldLines": 495,
+        "newLines": 496
+      },
+      {
+        "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+        "hunks": [
+          {
+            "oldLine": 183,
+            "oldCount": 3,
+            "newLine": 183,
+            "newCount": 52,
+            "removed": 0,
+            "added": 49
+          }
+        ],
+        "oldLines": 185,
+        "newLines": 234
+      }
+    ],
+    "strictWholeForwardReverseExact": true,
+    "actualCreatedAndFullReadback": true
+  },
+  "completeSequentialTextGroups": [
+    {
+      "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "label": "Map explicit plural capability reader and qualify unchanged legacy fallback",
+      "utf8ByteOffset": 19307,
+      "beforeText": "    capability: ['HanlinCapabilityID', false, 'Metadata: defaults/falls back to inter-app.share, without a new grant gate.'],\n",
+      "afterText": "    capability: ['HanlinCapabilityID', false, 'Metadata: used only when capabilities is absent; defaults/falls back to inter-app.share, without a new grant gate.'],\n    capabilities: ['HanlinCapabilityID[]', false, 'Metadata: when present on a recognized action, overrides capability; every member must be a string accepted by the original HanlinCapabilityID initializer. Preserves declaration order, duplicates and an explicit empty array. Explicit null, non-array containers, non-string members and invalid identifiers fail registration; no fallback or additional grant.'],\n",
+      "beforeSpanBytes": 126,
+      "afterSpanBytes": 576,
+      "parent": {
+        "gitBlob": "722e830c34603a11062d02c897de1465eb67a050",
+        "bytes": 45510,
+        "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5"
+      },
+      "successor": {
+        "gitBlob": "4171e5c60f2433197e5f9eefe915f5b8bfe55ad0",
+        "bytes": 45960,
+        "sha256": "75898b59cfa2fe827077e85bc3bc727e8a15df7bfddedca85eb172715e9e3cf0"
+      }
+    },
+    {
+      "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+      "label": "Append one original audit callback with three source-reader drift mutations",
+      "utf8ByteOffset": 14447,
+      "beforeText": "",
+      "afterText": "\ntest('plural action capabilities remain source-bound and reject plural or legacy reader drift', async () => {\n  const original = await actualSources();\n  const coverage = await auditManifestContracts({source: reader(original)});\n  const script = coverage.families.find(item => item.family === 'script.json');\n  const source = original.get(manifestSources.registration);\n  const plural = script.fields.find(item => item.field === 'actions[].capabilities');\n  const legacy = script.fields.find(item => item.field === 'actions[].capability');\n  for (const [item, name, type] of [\n    [plural, 'capabilities', 'HanlinCapabilityID[]'], [legacy, 'capability', 'HanlinCapabilityID'],\n  ]) {\n    assert(item, 'Both current capability readers must reach the original source map');\n    assert.equal(item.required, false);\n    assert.equal(item.type, type);\n    assert.equal(item.status, 'partial', 'Action metadata does not establish a grant or native acceptance');\n    assert.equal(item.sources.length, 1);\n    assert.equal(item.sources[0].path, manifestSources.registration);\n    assert.equal(item.sources[0].sha256, sha(source));\n    const anchor = 'actionObj[\"' + name + '\"]';\n    assert(source.includes(anchor), 'The positive fixture uses the actual installed parser');\n    assert.equal(item.sources[0].line, source.slice(0, source.indexOf(anchor)).split('\\n').length);\n  }\n  assert.match(plural.semantics, /when present on a recognized action, overrides capability/);\n  assert.match(plural.semantics, /every member must be a string accepted by the original HanlinCapabilityID initializer/);\n  assert.match(plural.semantics, /declaration order, duplicates and an explicit empty array/);\n  assert.match(plural.semantics, /Explicit null, non-array containers, non-string members and invalid identifiers fail registration/);\n  assert.match(plural.semantics, /no fallback or additional grant/);\n  assert.match(legacy.semantics, /used only when capabilities is absent/);\n  assert.match(legacy.semantics, /defaults\\/falls back to inter-app.share, without a new grant gate/);\n  const section = manifestReferenceMarkdown(coverage).split('## script.json\\n')[1]?.split('\\n## ')[0];\n  assert(section, 'The original public reference must contain the scripting manifest family');\n  for (const item of [plural, legacy]) {\n    assert(section.includes('| ' + String.fromCharCode(96) + item.field + String.fromCharCode(96) + ' |'));\n    assert(section.includes(item.semantics));\n  }\n\n  const mutations = [\n    ['renamed plural reader', source.replaceAll('actionObj[\"capabilities\"]', 'actionObj[\"futureCapabilities\"]')],\n    ['removed plural reader', source.replaceAll('actionObj[\"capabilities\"]', 'actionObj[\"capability\"]')],\n    ['renamed legacy reader', source.replaceAll('actionObj[\"capability\"]', 'actionObj[\"futureCapability\"]')],\n  ];\n  for (const [label, changed] of mutations) {\n    assert.notEqual(changed, source, 'The negative mutation must change the actual parser: ' + label);\n    await assert.rejects(auditManifestContracts({source: reader(original,\n      new Map([[manifestSources.registration, changed]]))}),\n      /Unmapped manifest field drift: .*:actions\\[\\]\\./, label);\n  }\n  assert.equal(coverage.nativeAcceptance, 'NOT_INFERRED');\n});\n",
+      "beforeSpanBytes": 0,
+      "afterSpanBytes": 3236,
+      "parent": {
+        "gitBlob": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+        "bytes": 14447,
+        "sha256": "6b6973b45cc646639e23747c96b5de5d18289065e71608313fcdf77ae82bfd6e"
+      },
+      "successor": {
+        "gitBlob": "a9ec65572e30381767c07a121355649ce593d037",
+        "bytes": 17683,
+        "sha256": "5505a56cca091f0e9fe772da1f238d5ff2978bc56ba4fc18361d1a3ee356ac66"
+      }
+    }
+  ],
+  "inverseFormat": {
+    "offsetUnit": "UTF-8 byte offset in the complete preceding body",
+    "forward": "Require beforeText at the exact byte offset and replace it with afterText; require the complete successor length/Git/SHA256.",
+    "reverse": "Require afterText at that same byte offset and replace it with beforeText; require the complete parent tuple. The empty beforeText test group is a strict EOF append.",
+    "allWholeForwardAndInverseChecksPassed": true,
+    "noFuzz": true
+  },
+  "preservation": {
+    "mapPrefix": {
+      "bytes": 19307,
+      "sha256": "d6742399aa67019649bbab47f66a5072518cc41235378512a07c4fc4e2a925a0"
+    },
+    "mapSuffix": {
+      "bytes": 26077,
+      "sha256": "38725e61432d3de8a4e7511496425ec23169573862246005ce9ff5feaf6ec88d"
+    },
+    "topLevelFunctionSpans": [
+      {
+        "name": "requireMatch",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 212,
+        "newBytes": 212,
+        "oldSHA256": "f33e1f05eab12b01a1821f54a23c2402e70385bbbfd10a3af7bdb4cd24cec516",
+        "newSHA256": "f33e1f05eab12b01a1821f54a23c2402e70385bbbfd10a3af7bdb4cd24cec516"
+      },
+      {
+        "name": "ref",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 357,
+        "newBytes": 357,
+        "oldSHA256": "d3a8900952968fd12d7bbb171c921cc60e52b5fec26de628503f3bd4dc4df977",
+        "newSHA256": "d3a8900952968fd12d7bbb171c921cc60e52b5fec26de628503f3bd4dc4df977"
+      },
+      {
+        "name": "between",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 376,
+        "newBytes": 376,
+        "oldSHA256": "69a8e33bc774d2c48b7900cb2f954fc750cecd96d74de383c49e3c98a93b3776",
+        "newSHA256": "69a8e33bc774d2c48b7900cb2f954fc750cecd96d74de383c49e3c98a93b3776"
+      },
+      {
+        "name": "declaration",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 300,
+        "newBytes": 300,
+        "oldSHA256": "dc738c931fe1278fd5d8dc47ec2df7823c27db2c683cfbf089b17cfc85b32943",
+        "newSHA256": "dc738c931fe1278fd5d8dc47ec2df7823c27db2c683cfbf089b17cfc85b32943"
+      },
+      {
+        "name": "assertKeys",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 266,
+        "newBytes": 266,
+        "oldSHA256": "bbe86a1224f4e62c9a9819da066391115bdaa2256a9f36a801d3b3259df50f19",
+        "newSHA256": "bbe86a1224f4e62c9a9819da066391115bdaa2256a9f36a801d3b3259df50f19"
+      },
+      {
+        "name": "reads",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 155,
+        "newBytes": 155,
+        "oldSHA256": "80ca2c708d3695b02094a53e2d6b1ec73ade6868355d494d40e75dbae49424f7",
+        "newSHA256": "80ca2c708d3695b02094a53e2d6b1ec73ade6868355d494d40e75dbae49424f7"
+      },
+      {
+        "name": "storedMembers",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 349,
+        "newBytes": 349,
+        "oldSHA256": "fee5ad3c7db2f83e2739a8741f05ff5686b9e99291a0fc952d1ff083c40d610f",
+        "newSHA256": "fee5ad3c7db2f83e2739a8741f05ff5686b9e99291a0fc952d1ff083c40d610f"
+      },
+      {
+        "name": "field",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 257,
+        "newBytes": 257,
+        "oldSHA256": "cb319d6679c588819802f715ebe1a27a5d86d5e412638a0bcc0b18cee8884182",
+        "newSHA256": "cb319d6679c588819802f715ebe1a27a5d86d5e412638a0bcc0b18cee8884182"
+      },
+      {
+        "name": "addDictionary",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 331,
+        "newBytes": 331,
+        "oldSHA256": "3ddbba930a2563b9f00d5a58d7f127dcccb860bde9065a40385578de8f766078",
+        "newSHA256": "3ddbba930a2563b9f00d5a58d7f127dcccb860bde9065a40385578de8f766078"
+      },
+      {
+        "name": "addRecord",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 4120,
+        "newBytes": 4120,
+        "oldSHA256": "63a77669f51d3b8e8cc93de5758f935e5c821ea72a9b15e3884950d5e25f23b7",
+        "newSHA256": "63a77669f51d3b8e8cc93de5758f935e5c821ea72a9b15e3884950d5e25f23b7"
+      },
+      {
+        "name": "auditManifestContracts",
+        "wholeDeclarationToNextDeclarationSpanExact": false,
+        "oldBytes": 33450,
+        "newBytes": 33900,
+        "oldSHA256": "6524f103d2ea74cb911cc2dafc74a112b157dc70961246f0f440df596a95ddf2",
+        "newSHA256": "db9d3d4ef56b7ea19b422490d3656b06e87cf8504d67bfd1be0ae39fc9ce1b4e"
+      },
+      {
+        "name": "manifestReferenceMarkdown",
+        "wholeDeclarationToNextDeclarationSpanExact": true,
+        "oldBytes": 2672,
+        "newBytes": 2672,
+        "oldSHA256": "27ab042fd19dde7b16b4c72adb72556d2c6e13bbd46211e3cf32b83c85ac1a9f",
+        "newSHA256": "27ab042fd19dde7b16b4c72adb72556d2c6e13bbd46211e3cf32b83c85ac1a9f"
+      }
+    ],
+    "originalTestPrefix": {
+      "gitBlob": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+      "bytes": 14447,
+      "sha256": "6b6973b45cc646639e23747c96b5de5d18289065e71608313fcdf77ae82bfd6e"
+    },
+    "entireOriginalTestPrefixExact": true,
+    "originalCallbackNames": [
+      "all current manifest fields have source authorities and future reader/schema drift is visible",
+      "declared action schemas remain mapped to the original canonical reader and fail on field drift"
+    ],
+    "candidateCallbackNames": [
+      "all current manifest fields have source authorities and future reader/schema drift is visible",
+      "declared action schemas remain mapped to the original canonical reader and fail on field drift",
+      "plural action capabilities remain source-bound and reject plural or legacy reader drift"
+    ]
+  },
+  "mapping": {
+    "changes": [
+      {
+        "field": "actions[].capability",
+        "change": "Only its description gains the absent-plural condition. Type, optionality, partial metadata status and original source anchor stay unchanged."
+      },
+      {
+        "field": "actions[].capabilities",
+        "type": "HanlinCapabilityID[]",
+        "required": false,
+        "status": "partial",
+        "sourceAuthority": "Original recognized-action reader actionObj[\"capabilities\"]",
+        "semantics": "Explicit presence on a recognized action overrides singular capability. Every member uses the original identifier initializer; order, duplicates and [] remain. Explicit null, wrong containers, non-string members and invalid identifiers fail registration. No fallback or new grant."
+      }
+    ],
+    "unchanged": [
+      "Original reads/assertKeys exact-key equality",
+      "Source hashes and exact source lines",
+      "All other field rows and families",
+      "Canonical schema enumeration and original provenance checks",
+      "Existing Markdown producer and partial/native acceptance boundaries"
+    ],
+    "auditIsSourceInventoryNotSwiftExecution": true,
+    "partnerParserKeyJoin": {
+      "parent": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+      "candidate": {
+        "gitBlob": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+        "bytes": 20137,
+        "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6"
+      },
+      "oldKeys": [
+        "capability",
+        "entrypoint",
+        "handler",
+        "id",
+        "inputSchema",
+        "outputSchema",
+        "title"
+      ],
+      "newKeys": [
+        "capabilities",
+        "capability",
+        "entrypoint",
+        "handler",
+        "id",
+        "inputSchema",
+        "outputSchema",
+        "title"
+      ],
+      "oneAddedKeyOnly": true,
+      "pluralLiteralOccurrences": 1,
+      "legacyLiteralOccurrences": 1,
+      "scope": "Source/key dependency join only; separate whole Swift peer and execution pending."
+    }
+  },
+  "regression": {
+    "file": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+    "originalCallbacks": 2,
+    "appendedCallbacks": 1,
+    "candidateCallbacks": 3,
+    "newName": "plural action capabilities remain source-bound and reject plural or legacy reader drift",
+    "actualPositiveSources": "The original actualSources()/reader() mechanism loads all 23 genuine declared authorities. No fake positive parser or added test harness is supplied.",
+    "positiveChecks": [
+      "Both plural and legacy fields have original type, optionality and partial status.",
+      "Each has exactly one actual registration source with its complete hash and exact literal-read line.",
+      "Plural presence, original identifier validation, order/duplicates/empty, malformed-input rejection and unchanged grant boundary are described in the original map.",
+      "Legacy fallback is documented only when plural is absent.",
+      "Both rows and their semantics reach the original generated Markdown function.",
+      "nativeAcceptance remains NOT_INFERRED."
+    ],
+    "negativeMutations": [
+      {
+        "name": "renamed plural reader",
+        "before": "actionObj[\"capabilities\"]",
+        "after": "actionObj[\"futureCapabilities\"]"
+      },
+      {
+        "name": "removed plural reader",
+        "before": "actionObj[\"capabilities\"]",
+        "after": "actionObj[\"capability\"]"
+      },
+      {
+        "name": "renamed legacy reader",
+        "before": "actionObj[\"capability\"]",
+        "after": "actionObj[\"futureCapability\"]"
+      }
+    ],
+    "mutationAssertions": "Each mutation must actually change P's genuine current parser text, then the unchanged source-key guard must reject it with the original action-field-drift diagnostic.",
+    "boundary": "These three mutations prove source-map drift rejection, not runtime Swift behavior of malformed manifest values. The separately owned Swift regression suite must prove runtime plural/legacy semantics.",
+    "allOriginalAssertionsAndHelpersPreservedAsFullPrefix": true,
+    "originalPrefixBytes": 14447,
+    "testExecution": "NOT_RUN",
+    "baselineExpected": "Old map722e with the SAME final test and genuine plural parser2a20 fails the original actions[]. exact-key guard because capabilities is unmapped. This is a source prediction, not an actual result.",
+    "candidateExpected": "The original file has three callbacks after this append. Actual counts and outcomes require Root's authorized original Node run."
+  },
+  "originalTestRoute": {
+    "root": "Repository root, or all exact 25 input files at their original relative paths.",
+    "suiteArgv": [
+      "node",
+      "--test",
+      "Scripts/Audit/Tests/manifest-contracts.test.mjs"
+    ],
+    "focusedArgv": [
+      "node",
+      "--test",
+      "--test-name-pattern",
+      "^plural action capabilities remain source-bound and reject plural or legacy reader drift$",
+      "Scripts/Audit/Tests/manifest-contracts.test.mjs"
+    ],
+    "use": "Optional same-final-test baseline selects only the new callback; candidate runs the original entire file once. This packet grants no execution and creates no runner.",
+    "dependencies": {
+      "externalPackages": [],
+      "originalNodeBuiltins": [
+        "node:test",
+        "node:assert/strict",
+        "node:fs/promises",
+        "node:path",
+        "node:child_process",
+        "node:crypto"
+      ],
+      "typescriptCompilerRequiredForTheseTests": false,
+      "gitFallback": "The original loader uses git show HEAD:<path> only when a declared source file is absent. A fully materialized 25-file input set needs no fallback; missing inputs must not be substituted from another source cohort.",
+      "nodeRuntimeIdentity": null,
+      "resourceAdmission": null
+    },
+    "sourceClosure": {
+      "inputFiles": 25,
+      "candidateBytes": 818067,
+      "candidateRows": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+          "gitBlob": "cfdbd1d3ff7a74b6203860d948957defc4288c58",
+          "bytes": 16364,
+          "sha256": "226d7dbbd6ea1f5ec700fd1d957fbe29a2b96e4932afdc6e09388bce4589b751",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+          "gitBlob": "9b2eaae3b1379e8235f4d008f9574e544bbd6e46",
+          "bytes": 60765,
+          "sha256": "f8aa0682f9a3deb48379c9186f4bc06689eb43b092a1e228ac506a5db7612ed6",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+          "gitBlob": "007141eaa5b2be1ce1cced783b00ec21e802d76e",
+          "bytes": 825,
+          "sha256": "8e99e562bacbe6354bc23caf6a1233930a1e0d61c3abe0444195dd36164f747d",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+          "gitBlob": "34c86b40cd1741240ef4553f8dc4862a9a1e0e27",
+          "bytes": 1806,
+          "sha256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+          "gitBlob": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+          "bytes": 20137,
+          "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6",
+          "fullBodyReadback": true,
+          "fixedBaseGitBlob": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+          "source": "Actual separately owned P parser candidate; whole Swift peer pending"
+        },
+        {
+          "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+          "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+          "bytes": 202675,
+          "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+          "gitBlob": "12af55d026b0c79e1a9c6f6e25377de4ad52e50a",
+          "bytes": 2471,
+          "sha256": "99949d3e4d9b1ade6309b773e2978a3bd1a47d1c76441fd65a30ecabb8f3b844",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+          "gitBlob": "f5e4a69fdf3f870010ce2d8b4524ee426f5aba30",
+          "bytes": 33123,
+          "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+          "gitBlob": "2ab1d53c777cb238d419106db46dabcf29b83c25",
+          "bytes": 5834,
+          "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptSession.swift",
+          "gitBlob": "b14dd15437a8ed95e43df82bdec5a98f95a9f62b",
+          "bytes": 12281,
+          "sha256": "669bf8cd0d83fd17e8c9b6a07fdb4723d8c506ba1f6c5c8466d7796c24681c76",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift",
+          "gitBlob": "d1fea903b3ef96ce2f42180d2ee4adc1beab659a",
+          "bytes": 14831,
+          "sha256": "8de104715db099ce1087971032575e3a29d42f0feb940b5a70765ab72d44e9b5",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "d0850731aa7360fe40c22646ae57ab132d59165d",
+          "bytes": 106417,
+          "sha256": "d5002c82603d8f352a4c1266ac6682a5aead3725669222d35d41a5bcbeb7db5b",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+          "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+          "bytes": 15917,
+          "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+          "gitBlob": "c31b1de6b371dbcdf8e792aa6fa24049f72bd247",
+          "bytes": 5839,
+          "sha256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+          "gitBlob": "2d531a3305dd26654679ed08972e9ff8d211d7df",
+          "bytes": 15251,
+          "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+          "gitBlob": "9564aae30277b52138363d0680eb80db3d3a1135",
+          "bytes": 16073,
+          "sha256": "332b4aa376ed3f212e4d8bbb2bd83f1bb6d40167270f0e66f137745a1cfc074b",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+          "gitBlob": "bb6baeb191db718806b68b691fff625ed8a1ddd1",
+          "bytes": 14337,
+          "sha256": "64752dee9d21bbedd7b69f985bb837c0cc43b057efd6c34ef20f4e1b8c256f29",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+          "gitBlob": "4e6c66fb27727b5e9bc88eb626ed5dec7d97c01b",
+          "bytes": 19099,
+          "sha256": "56caef3c3067881207b3781894d38b892153307cf339878897dac37eb0e68e02",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+          "gitBlob": "346472665b8c40b52adb849ce6023e99397a7a32",
+          "bytes": 39990,
+          "sha256": "663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+          "gitBlob": "170b0fffc76956b1fa3d75dd6e1f98670d6d7688",
+          "bytes": 102752,
+          "sha256": "6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
+          "gitBlob": "6d8be6a21c1a3d35472825464eb1c3f0426d56fc",
+          "bytes": 17233,
+          "sha256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetControls.swift",
+          "gitBlob": "6500ef152e863d5ab9a191cce73567251703ab9e",
+          "bytes": 3638,
+          "sha256": "f79c2efa49d41f215a38293d9dbd068283af9d49066878f5a67c6da03b383063",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+          "gitBlob": "7eed68e359738d9cf720b2a6d063713b9bda8d8e",
+          "bytes": 26766,
+          "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+          "gitBlob": "4171e5c60f2433197e5f9eefe915f5b8bfe55ad0",
+          "bytes": 45960,
+          "sha256": "75898b59cfa2fe827077e85bc3bc727e8a15df7bfddedca85eb172715e9e3cf0",
+          "fullBodyReadback": true
+        },
+        {
+          "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+          "gitBlob": "a9ec65572e30381767c07a121355649ce593d037",
+          "bytes": 17683,
+          "sha256": "5505a56cca091f0e9fe772da1f238d5ff2978bc56ba4fc18361d1a3ee356ac66",
+          "fullBodyReadback": true
+        }
+      ],
+      "baselineOverride": {
+        "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+        "gitBlob": "722e830c34603a11062d02c897de1465eb67a050",
+        "bytes": 45510,
+        "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5"
+      },
+      "baselineBytes": 817617,
+      "fixedBaseAuthorityCount": 23,
+      "fixedBaseAuthorityBytes": 753021,
+      "partnerOverrideOnly": "The registration input is the actual P source candidate2a20, not current9f's singular-only e5a. All22 other declared authority bodies are exact9f inputs.",
+      "currentUnmodified9fPlusNewMapAloneNotReady": true,
+      "actualFilesMaterialized": false
+    }
+  },
+  "originalProducer": {
+    "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+    "gitBlob": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+    "bytes": 22009,
+    "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+    "actualCurrentSourceUnchanged": true,
+    "importedOriginalModules": [
+      {
+        "role": "runtimeContract",
+        "gitBlob": "9154e06990df6d3e961361e7004e476c13870f58",
+        "bytes": 15553,
+        "sha256": "9fcc2854885761158b1160cab56ca1def4a4aaad5baaf5cd76f3d449f258d6a2",
+        "fullReadbackExact": true,
+        "path": "Scripts/Audit/miniapp-runtime-contract.mjs"
+      },
+      {
+        "role": "expoOperations",
+        "gitBlob": "5cbb10d993b364554fdfaf3b3de38482083afc8a",
+        "bytes": 12339,
+        "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+        "fullReadbackExact": true,
+        "path": "Scripts/Audit/miniapp-expo-operations.mjs"
+      }
+    ],
+    "thirdLocalImport": "The reviewed candidate miniapp-manifest-contracts.mjs at its original path.",
+    "compiler": {
+      "package": "@typescript/typescript6",
+      "version": "6.0.2",
+      "defaultResolution": "Original createRequire from Scripts/Expo/package.json resolves typescript.",
+      "optionalOriginalArgument": "--typescript-module <absolute existing genuine compiler module>",
+      "packageJSONCheck": "Original producer reads the compiler's ../package.json and requires exact package name and version before using its actual module.",
+      "qualifiedModulePath": null,
+      "qualifiedCompilerSHA256": null,
+      "tooling": {
+        "path": "Scripts/Expo/package.json",
+        "gitBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f",
+        "bytes": 1759,
+        "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563"
+      },
+      "lock": {
+        "path": "Scripts/Expo/package-lock.json",
+        "gitBlob": "88d328637a04350a00f9c955290057e5d0888659",
+        "bytes": 336325,
+        "qualification": "Exact current tree metadata; full lock body not reread for this packet."
+      }
+    },
+    "originalWriteArgv": [
+      "node",
+      "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "--write"
+    ],
+    "originalCheckArgv": [
+      "node",
+      "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "--check"
+    ],
+    "fullSourceRequirements": [
+      "Use the genuine combined checkout and all original producer sources; the 25-file focused-test closure is not the complete producer input graph.",
+      "Original inspectTS roots are Packages/HanlinExpoUI/src/index.ts, Packages/HanlinExpoUI/src/modifiers.ts, Packages/HanlinExpoNativeAPIJS/src/index.ts and Scripts/NativeScript/host-services.ts; all original recursive local exports must resolve.",
+      "Keep the exact existing locks, package metadata, bridge configuration, original runtime/operation audit imports and all source(file)/json(file) reads enumerated in unchanged220d.",
+      "Use the real reviewed parser and audit map. Existing source-key, source-hash, runtime contract and schema provenance guards remain mandatory.",
+      "The original --write reads genuine git HEAD and tracked/untracked status, records sourceCommit and changed source paths, and writes both generated outputs. No fabricated Git metadata or hand-edited output is supplied.",
+      "Then original --check compares both generated inventory data and Markdown. Current prior output identities alone are not a newly generated result."
+    ],
+    "generatedOutputPreimages": [
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "gitBlob": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+        "bytes": 151631,
+        "fullBodyRead": false,
+        "kind": "current fixed-base directory metadata only"
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "gitBlob": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+        "bytes": 605146,
+        "fullBodyRead": false,
+        "kind": "current fixed-base directory metadata only"
+      }
+    ],
+    "generatedCandidateIdentities": null,
+    "execution": "NOT_RUN_ROOT_OWNED",
+    "originalProducerUnchangedByThisPacket": true
+  },
+  "validation": {
+    "pureTextAndHashChecksOnly": true,
+    "strictPatchFiles": 2,
+    "strictPatchHunks": 2,
+    "completeGroups": 2,
+    "allWholeInverses": true,
+    "allCandidateBodiesReadback": true,
+    "auditModuleExecuted": false,
+    "testsExecuted": false,
+    "swiftParserExecuted": false,
+    "producerExecuted": false,
+    "generatedOutputsWritten": false,
+    "actualResults": null
+  },
+  "operations": {
+    "gitBlobPublicationOnly": true,
+    "hostOrDeviceAction": false,
+    "resourceAllocation": false,
+    "commitRefCIOrWorkflowMutation": false,
+    "parserOrOtherProductSourceMutation": false
+  }
+}

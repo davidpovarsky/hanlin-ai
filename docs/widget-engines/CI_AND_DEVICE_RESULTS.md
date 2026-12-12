@@ -373,3 +373,38 @@ The whole HanlinPlatform tree is tested2bb177799107e615677e22f62e139b2a528174c0;
 Evidence: [original exporter custody](../miniapp-sdk/evidence/expo-collision-index-custody01/README.md). Job `job_b730b82a9b8b` exited 0 in 5.91 s: one POST, one full GET, all 1,898,858 stdin bytes delivered, sampled inclusive peak 82,059,264 B under 128 MiB. The exact gzip `dba1e103deb75459e97ab166c2705c09339050d3` contains all 28,872 file and 4,399 directory rows; decompressed SHA-256 `ab13e39e8f5832c25f5f95d1c858636b5a8cb0e8876837fd20d2dbe3493f2668` equals the original terminal digest. This fills durable row custody; the earlier truncated stdout remains truncated and historical failed attempts remain failures.
 
 Root acceptance `ec636dbb475e4cda2158dafb4333bc22b04058df` checks the complete provider/stdout/source-input identities and known-process closure twice. Source indexes/payloads/recovery ZIPs remain intact. No repeated payload comparison, resource retirement, native/physical acceptance, SDK repin, lock edit or deployment is claimed. Any later retirement requires fresh separate admission and the original automatic sibling backup. This commit changes evidence only; the accepted Core and Bridge source cohorts remain identical.
+
+
+## Installed action capability declarations and current generated docs (2026-12-12)
+
+The original HanlinScriptStore manifest adapter and original Node audit now accept plural action `capabilities` with presence-based precedence over the legacy singular `capability`. Order, duplicates and empty arrays are preserved; explicit invalid/null plural values fail the indexed manifest/schema validation instead of falling back. An absent plural field retains the entire legacy route. No new registry, action engine or app-level permission grant is introduced. The installed Expo fixture uses two capabilities plus input/output schemas; its original Host acceptance method is authored and source-reviewed but remains **NOT_RUN**.
+
+The six source paths were frozen at `b9b916126d4104a8d0b41cbeacede7c298dffa5c`. The final intake also contains the independently accepted Bridge change below. All nine modified source/workflow paths versus `bc1b05757edf45c215a20bb420c8320130ea1ad7` are pinned in source preflight `09ba10ac5b6424a757561805baedca27e64281cd`; final integration does not relabel earlier executions as runs of its new head.
+
+| Actual gate | Baseline | Candidate | Scope |
+| --- | --- | --- | --- |
+| Original Swift ScriptStore suite | 24 methods / 50 expanded cases pass; 6 methods / 29 cases fail, 64 issues | 30 methods / 79 expanded cases pass, 0 issues | Runs 48936924873 / 48936926854; original 22 methods/34 cases plus 8 methods/45 cases |
+| Original manifest audit | 0 pass / 3 fail | 3 pass / 0 fail | Existing Node test command and exact 25-file source input |
+| Original Host-only CI | Not a new baseline run | 356 pass / 0 fail / 1 original skip, 357 total | Run 48938887904, job 150518786526; other six jobs skipped |
+| Installed native Expo Host fixture | NOT_RUN | NOT_RUN | Source acceptance does not execute the app |
+
+Both Swift arms also passed the original Node9 suite. The complete Swift logs retain 27/28 unique ANSI-normalized repository warning headers; the old plain-text count of 8 was incomplete. The Host run retains 75 npm warning lines. No warning-free or full-app acceptance is claimed.
+
+The actual Host artifact `16601438528` is 86,532,037 bytes, SHA-256 `d331ec9c9a050e080aca35eb5f9d59ba0e0e171e9c428e622edcedfb893671f4`. All 17 members were CRC/hash checked; 14 metadata members totaling 178,964 bytes were retained. The accepted corrected collector exited 0 in 7.09 seconds, and its recorded PIDs/process groups were absent in two closure samples. The prior pre-GET tmpfs refusal remains a separate failed attempt. Root metadata acceptance is `2d4216ab7b18dc3e9fa6952b246949deef18f2e4`; full raw custody and limits are in [the capability evidence](../miniapp-sdk/evidence/installed-action-capabilities01/README.md).
+
+Four generated documents were recovered from that actual run's 95-hunk patch, with exact positions, context, counts and whole-file inverse checks; independent peer `7dde275acebc9e55dc740692d4e3af91d319e731` is clear. Their original producer remains `b9b916126d4104a8d0b41cbeacede7c298dffa5c`. The 104 documented source inputs are unchanged by the later Bridge files and workflow filter; no producer rerun or fabricated integration-head timestamp was used. The reachability matrix still has 100 source-derived cells and **zero executed end-to-end cases**.
+
+## Bridge insert rejects a changed selection anchor (2026-12-12)
+
+The original `MiniAppTextEditing` insert route now performs the same byte-exact UTF-8 selection-anchor check already used by replaceSelection, after its existing range check. The production delta is 125 bytes. One new test method was appended; all four existing methods retain their exact source bytes. The existing bridge-package workflow only adds this exact test-filter value to its original condition.
+
+| Original CI arm | Head | Swift result | Original Node result |
+| --- | --- | --- | --- |
+| Baseline, run 48944394059 / job 150536687554 | `8b3a6365928a7d2e994ac733dc68926730e3e854` | 4 pass, 1 failed method with exactly 2 issues | 9 pass, 0 fail/skip/cancel/todo |
+| Candidate, run 48944395958 / job 150536690980 | `443de38c8e0e52702013ea32b373ea68d5e55ff5` | 5 pass, 0 issues | 9 pass, 0 fail/skip/cancel/todo |
+
+Both builds completed before test execution (39.09 s / 55.74 s). Baseline failures are the two new throws expectations for changed Hebrew/canonical Unicode selection bytes, not compile failures. The two QA trees differ only in the 125-byte production guard. All other original jobs and both cache steps were skipped. There were exactly two dispatches and no retries or reruns.
+
+Root acceptance `388b4d16f4fd04402a7ce1f706e5445bad4913cd` joins full consoles, provider metadata, original reader and all six raw artifact members (8,496 bytes). Five members are exact contiguous console spans after timestamps; the baseline Node log is the documented ordered projection that removes only one interleaved swift-driver line. No PID/process-group closure is asserted because this original reader did not record them. [Full Bridge evidence](../miniapp-sdk/evidence/bridge-insert-anchor01/README.md).
+
+This intake changes no SDK version or dependency lock and performs no Main merge, signing or distribution. Installed native Host, physical devices, real Shortcuts/Share/Snippet interaction and returning data to the next Shortcut action remain their separate pending acceptance gates.

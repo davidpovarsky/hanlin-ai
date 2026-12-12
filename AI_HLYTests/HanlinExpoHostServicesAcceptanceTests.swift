@@ -20,6 +20,27 @@ final class HanlinExpoHostServicesAcceptanceTests: XCTestCase {
     func testInstalledExpoActionsReturnActualReplyAndFailure() async throws {
         let fixture = try await installedFixture(inProductionHost: true)
         defer { fixture.platform.dismissActiveApplication(); try? FileManager.default.removeItem(at: fixture.root) }
+        // Both alternatives and the output contract must survive the original installed-package reader.
+        let descriptor = try fixture.package.appDescriptor()
+        let echoAction = try XCTUnwrap(descriptor.actions.first { $0.id.rawValue == "hostServicesEcho" })
+        let expectedCapabilities = [try HanlinCapabilityID(validating: "storage"),
+                                    try HanlinCapabilityID(validating: "inter-app.share")]
+        XCTAssertEqual(echoAction.capabilities, expectedCapabilities,
+                       "The original installed parser must preserve both declared action capabilities")
+        guard echoAction.capabilities == expectedCapabilities else { return }
+        XCTAssertTrue(Set(expectedCapabilities).isSubset(of: Set(descriptor.capabilities.map(\.id))),
+                      "Both alternatives must already be granted to the installed app")
+        let outputSchema = try XCTUnwrap(echoAction.outputSchema)
+        XCTAssertEqual(try outputSchema.canonicalJSONData(), Data(
+            #"{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"computed":{"minimum":0,"type":"integer"},"storageVerified":{"const":true}},"required":["computed","storageVerified"],"type":"object"}"#.utf8))
+        let host = HanlinMiniAppHost.shared
+        await host.refresh(installedPackages: fixture.platform.installedPackages)
+        XCTAssertNil(host.lastError)
+        let publishedItem = try XCTUnwrap(host.items.first { $0.id == fixture.package.appID })
+        let publishedAction = try XCTUnwrap(publishedItem.descriptor.actions.first { $0.id == echoAction.id })
+        XCTAssertEqual(publishedAction, echoAction,
+                       "The broker factory and expectedAction must bind the installed action")
+
         let id = UUID()
         let payload: HanlinValue = .object(["ordinal": .integer(19), "unicode": .string("שלום"),
             "nested": .array([.null, .bool(true)])])
@@ -85,6 +106,75 @@ final class HanlinExpoHostServicesAcceptanceTests: XCTestCase {
         for (name, receipt) in [("notification-installed-expo-result", notificationReceipt),
                                 ("notification-installed-expo-action-error", rejectedReceipt)] {
             let attachment = XCTAttachment(data: try JSONEncoder().encode(receipt), uniformTypeIdentifier: "public.json")
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+
+        // The original notification queue selects the first declared capability (storage).
+        // Exercise the second alternative through that same shared Host registration.
+        let brokerID = UUID()
+        let brokerPayload: HanlinValue = .object(["ordinal": .integer(43), "unicode": .string("שלום🙂")])
+        let brokerValue = try await invoke(fixture, action: "hostServicesEcho", id: brokerID,
+                                           payload: brokerPayload, brokerCapability: expectedCapabilities[1])
+        guard case let .object(brokerReply) = brokerValue else {
+            return XCTFail("The shared Host broker must retain the actual installed JS result")
+        }
+        XCTAssertEqual(brokerReply["id"], .string(brokerID.uuidString))
+        XCTAssertEqual(brokerReply["caller"], .string("hanlin.host"))
+        XCTAssertEqual(brokerReply["action"], .string("hostServicesEcho"))
+        XCTAssertEqual(brokerReply["parameters"], brokerPayload)
+        XCTAssertEqual(brokerReply["computed"], .integer(44))
+        XCTAssertEqual(brokerReply["storageVerified"], .bool(true))
+        let admittedAudit = await host.requestBroker.auditEvents()
+        for acceptedID in [notification.id, brokerID] {
+            let events = admittedAudit.filter { $0.requestID == acceptedID }
+            XCTAssertEqual(events.count, 1)
+            XCTAssertEqual(events.first?.allowed, true)
+            XCTAssertEqual(events.first?.outcome, "success")
+        }
+        attach(brokerValue, name: "expo-installed-second-capability-result")
+
+        // The unchanged real handler can produce this ordinary JSON result. Its
+        // declared output contract must reject it before a queue success is saved.
+        let invalidPayload: HanlinJSONValue = .object(["ordinal": .integer(-2), "unicode": .string("שלום🙂")])
+        let invalidControlID = UUID()
+        let invalidControl = try await invoke(fixture, action: "hostServicesEcho", id: invalidControlID,
+                                              payload: try HanlinValue(jsonValue: invalidPayload))
+        guard case let .object(invalidControlReply) = invalidControl else {
+            return XCTFail("The real Echo handler must produce the invalid-output control")
+        }
+        XCTAssertEqual(invalidControlReply["id"], .string(invalidControlID.uuidString))
+        XCTAssertEqual(invalidControlReply["parameters"], try HanlinValue(jsonValue: invalidPayload))
+        XCTAssertEqual(invalidControlReply["computed"], .integer(-1))
+        XCTAssertEqual(invalidControlReply["storageVerified"], .bool(true))
+        attach(invalidControl, name: "expo-installed-schema-invalid-control")
+
+        let invalidOutput = try notificationEvent(fixture, action: "hostServicesEcho", payload: invalidPayload)
+        XCTAssertNotEqual(invalidOutput.id, invalidControlID)
+        try fixture.platform.receiveNotificationEvent(invalidOutput)
+        let invalidOutputReceipt = try await waitForNotificationReceipt(fixture, id: invalidOutput.id)
+        XCTAssertEqual(invalidOutputReceipt.invocationID, invalidOutput.id)
+        XCTAssertEqual(invalidOutputReceipt.status, .failed)
+        XCTAssertEqual(invalidOutputReceipt.failure, .actionFailed)
+        XCTAssertEqual(invalidOutputReceipt.attempt, 1)
+        XCTAssertNil(invalidOutputReceipt.value)
+        let invalidAudit = await host.requestBroker.auditEvents().filter { $0.requestID == invalidOutput.id }
+        XCTAssertEqual(invalidAudit.count, 1)
+        XCTAssertEqual(invalidAudit.first?.allowed, true)
+        XCTAssertEqual(invalidAudit.first?.outcome, "failure: action_failed")
+        XCTAssertFalse(invalidAudit.contains { $0.outcome == "success" })
+        XCTAssertEqual(try reopened.receipt(for: invalidOutput.id), invalidOutputReceipt)
+        try fixture.platform.receiveNotificationEvent(invalidOutput)
+        await fixture.platform.resumePendingInvocations()
+        XCTAssertEqual(try reopened.receipt(for: invalidOutput.id), invalidOutputReceipt,
+                       "Schema rejection must remain terminal after reopening and redelivery")
+        let retainedInvalidAudit = await host.requestBroker.auditEvents().filter { $0.requestID == invalidOutput.id }
+        XCTAssertEqual(retainedInvalidAudit, invalidAudit,
+                       "Redelivery must not rerun the rejected action or publish success")
+        for (name, data) in [("notification-installed-expo-schema-rejection", try JSONEncoder().encode(invalidOutputReceipt)),
+                             ("notification-installed-expo-schema-rejection-audit", try JSONEncoder().encode(invalidAudit))] {
+            let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
             attachment.name = name
             attachment.lifetime = .keepAlways
             add(attachment)
@@ -222,12 +312,21 @@ final class HanlinExpoHostServicesAcceptanceTests: XCTestCase {
         }
     }
 
-    private func invoke(_ fixture: Fixture, action: String, id: UUID, payload: HanlinValue) async throws -> HanlinValue {
+    private func invoke(_ fixture: Fixture, action: String, id: UUID, payload: HanlinValue,
+                        brokerCapability: HanlinCapabilityID? = nil) async throws -> HanlinValue {
         let completed = XCTestExpectation(description: "Real Expo action acknowledgement: " + action)
         var result: Result<HanlinValue, any Error>?
         let task = Task { @MainActor in
             defer { completed.fulfill() }
             do {
+                if let brokerCapability {
+                    let response = try await HanlinMiniAppHost.shared.requestBroker.request(.init(
+                        id: id, caller: try .init(validating: "hanlin.host"), target: fixture.package.appID,
+                        action: try .init(validating: action), capability: brokerCapability, payload: payload))
+                    XCTAssertEqual(response.requestID, id)
+                    result = .success(response.value)
+                    return
+                }
                 result = .success(try await fixture.platform.executeHeadlessAction(
                     caller: try .init(validating: "hanlin.host"), targetAppID: fixture.package.appID,
                     action: try .init(validating: action), capability: try .init(validating: "inter-app.share"),

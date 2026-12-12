@@ -1,0 +1,1463 @@
+﻿2026-12-12T05:34:30.6208150Z Current runner version: '2.338.2'
+2026-12-12T05:34:30.6228820Z ##[group]Runner Image Provisioner
+2026-12-12T05:34:30.6231050Z Hosted Compute Agent
+2026-12-12T05:34:30.6231890Z Version: 20261111.635
+2026-12-12T05:34:30.6232310Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T05:34:30.6232800Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T05:34:30.6233530Z Worker ID: {f6aa9c2a-ff7e-41db-a91a-193323236719}
+2026-12-12T05:34:30.6234060Z Region: westus
+2026-12-12T05:34:30.6234700Z Cloud: MacCloud
+2026-12-12T05:34:30.6235200Z ##[endgroup]
+2026-12-12T05:34:30.6236300Z ##[group]Operating System
+2026-12-12T05:34:30.6236730Z macOS
+2026-12-12T05:34:30.6237090Z 27.0.1
+2026-12-12T05:34:30.6237450Z 26A434
+2026-12-12T05:34:30.6237930Z ##[endgroup]
+2026-12-12T05:34:30.6238560Z ##[group]Runner Image
+2026-12-12T05:34:30.6239180Z Image: xcode-27-arm64
+2026-12-12T05:34:30.6239620Z Version: 20261123.0387.2
+2026-12-12T05:34:30.6241860Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261123.0387/images/macos/xcode-27-arm64-Readme.md
+2026-12-12T05:34:30.6243500Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387
+2026-12-12T05:34:30.6244170Z ##[endgroup]
+2026-12-12T05:34:30.6245010Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T05:34:30.6246350Z Actions: read
+2026-12-12T05:34:30.6246700Z Contents: read
+2026-12-12T05:34:30.6247070Z Metadata: read
+2026-12-12T05:34:30.6247490Z ##[endgroup]
+2026-12-12T05:34:30.6249140Z Secret source: Actions
+2026-12-12T05:34:30.6249790Z Cache mode: write
+2026-12-12T05:34:30.6250240Z Prepare workflow directory
+2026-12-12T05:34:30.6859200Z Prepare all required actions
+2026-12-12T05:34:30.6906190Z Getting action download info
+2026-12-12T05:34:30.9518360Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-12T05:34:31.1455550Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-12T05:34:31.2537620Z Download action repository 'actions/cache@v6.1.0' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-12T05:34:31.3300930Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-12T05:34:31.4506150Z Complete job name: Compile widget source and execute package regression tests
+2026-12-12T05:34:31.4951980Z ##[group]Run actions/checkout@v7.0.1
+2026-12-12T05:34:31.4952530Z with:
+2026-12-12T05:34:31.4952860Z   repository: davidpovarsky/hanlin-ai
+2026-12-12T05:34:31.4955370Z   token: ***
+2026-12-12T05:34:31.4955680Z   ssh-strict: true
+2026-12-12T05:34:31.4955990Z   ssh-user: git
+2026-12-12T05:34:31.4956310Z   persist-credentials: true
+2026-12-12T05:34:31.4956650Z   clean: true
+2026-12-12T05:34:31.4956980Z   sparse-checkout-cone-mode: true
+2026-12-12T05:34:31.4957340Z   fetch-depth: 1
+2026-12-12T05:34:31.4957660Z   fetch-tags: false
+2026-12-12T05:34:31.4957970Z   show-progress: true
+2026-12-12T05:34:31.4958290Z   lfs: false
+2026-12-12T05:34:31.4958590Z   submodules: false
+2026-12-12T05:34:31.4958960Z   set-safe-directory: true
+2026-12-12T05:34:31.4959320Z   allow-unsafe-pr-checkout: false
+2026-12-12T05:34:31.4959790Z env:
+2026-12-12T05:34:31.4960310Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T05:34:31.4961040Z   WIDGET_PACKAGE_TEST_FILTER: HanlinScriptMiniAppRegistrationTests
+2026-12-12T05:34:31.4961580Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinPlatform
+2026-12-12T05:34:31.4962000Z ##[endgroup]
+2026-12-12T05:34:31.9497910Z Syncing repository: davidpovarsky/hanlin-ai
+2026-12-12T05:34:31.9499280Z ##[group]Getting Git version info
+2026-12-12T05:34:31.9499850Z Working directory is '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-12-12T05:34:31.9500720Z [command]/opt/homebrew/bin/git version
+2026-12-12T05:34:31.9756620Z git version 2.56.1
+2026-12-12T05:34:31.9768320Z ##[endgroup]
+2026-12-12T05:34:31.9773910Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/b78bcee1-556b-4abb-a097-23748ed1dab6/.gitconfig'
+2026-12-12T05:34:31.9778500Z Temporarily overriding HOME='/Users/runner/work/_temp/b78bcee1-556b-4abb-a097-23748ed1dab6' before making global git config changes
+2026-12-12T05:34:31.9779620Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T05:34:31.9782570Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-12T05:34:31.9885280Z Deleting the contents of '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-12-12T05:34:31.9887420Z ##[group]Determining repository object format
+2026-12-12T05:34:31.9888340Z ##[endgroup]
+2026-12-12T05:34:31.9888950Z ##[group]Initializing the repository
+2026-12-12T05:34:31.9891760Z [command]/opt/homebrew/bin/git init /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-12T05:34:32.0119640Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T05:34:32.0120520Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T05:34:32.0121350Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T05:34:32.0121920Z hint: call:
+2026-12-12T05:34:32.0122420Z hint:
+2026-12-12T05:34:32.0122930Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T05:34:32.0123420Z hint:
+2026-12-12T05:34:32.0123930Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T05:34:32.0124750Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T05:34:32.0125390Z hint:
+2026-12-12T05:34:32.0125730Z hint: 	git branch -m <name>
+2026-12-12T05:34:32.0126150Z hint:
+2026-12-12T05:34:32.0126660Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T05:34:32.0127410Z Initialized empty Git repository in /Users/runner/work/hanlin-ai/hanlin-ai/.git/
+2026-12-12T05:34:32.0132910Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-12-12T05:34:32.0213210Z ##[endgroup]
+2026-12-12T05:34:32.0213930Z ##[group]Disabling automatic garbage collection
+2026-12-12T05:34:32.0215880Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-12T05:34:32.0281570Z ##[endgroup]
+2026-12-12T05:34:32.0282190Z ##[group]Setting up auth
+2026-12-12T05:34:32.0282630Z Removing SSH command configuration
+2026-12-12T05:34:32.0285780Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T05:34:32.0346640Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T05:34:32.1303220Z Removing HTTP extra header
+2026-12-12T05:34:32.1307140Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T05:34:32.1364370Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T05:34:32.2129940Z Removing includeIf entries pointing to credentials config files
+2026-12-12T05:34:32.2136660Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T05:34:32.2193770Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T05:34:32.2891370Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-940df0c5-7bbc-48fc-b60e-74f9c1eefa83.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T05:34:32.2946080Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path /Users/runner/work/_temp/git-credentials-940df0c5-7bbc-48fc-b60e-74f9c1eefa83.config
+2026-12-12T05:34:32.3002510Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-940df0c5-7bbc-48fc-b60e-74f9c1eefa83.config
+2026-12-12T05:34:32.3061120Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-940df0c5-7bbc-48fc-b60e-74f9c1eefa83.config
+2026-12-12T05:34:32.3119850Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-940df0c5-7bbc-48fc-b60e-74f9c1eefa83.config
+2026-12-12T05:34:32.3175850Z ##[endgroup]
+2026-12-12T05:34:32.3176440Z ##[group]Fetching the repository
+2026-12-12T05:34:32.3180610Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4181d78474935bda39ec05f77b38a493875910e5:refs/remotes/origin/qa/installed-action-capabilities-baseline-20261212-3be487f3
+2026-12-12T05:34:42.7845170Z From https://github.com/davidpovarsky/hanlin-ai
+2026-12-12T05:34:42.7847190Z  * [new ref]           4181d78474935bda39ec05f77b38a493875910e5 -> origin/qa/installed-action-capabilities-baseline-20261212-3be487f3
+2026-12-12T05:34:42.7864380Z [command]/opt/homebrew/bin/git branch --list --remote origin/qa/installed-action-capabilities-baseline-20261212-3be487f3
+2026-12-12T05:34:42.7949550Z   origin/qa/installed-action-capabilities-baseline-20261212-3be487f3
+2026-12-12T05:34:42.7957180Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/qa/installed-action-capabilities-baseline-20261212-3be487f3
+2026-12-12T05:34:42.8022080Z 4181d78474935bda39ec05f77b38a493875910e5
+2026-12-12T05:34:42.8025900Z ##[endgroup]
+2026-12-12T05:34:42.8026820Z ##[group]Determining the checkout info
+2026-12-12T05:34:42.8027780Z ##[endgroup]
+2026-12-12T05:34:42.8035610Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-12T05:34:42.8128690Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T05:34:42.8194230Z ##[group]Checking out the ref
+2026-12-12T05:34:42.8197150Z [command]/opt/homebrew/bin/git checkout --progress --force -B qa/installed-action-capabilities-baseline-20261212-3be487f3 refs/remotes/origin/qa/installed-action-capabilities-baseline-20261212-3be487f3
+2026-12-12T05:34:44.1524180Z Updating files:  15% (4435/28312)
+2026-12-12T05:34:44.2361990Z Updating files:  16% (4530/28312)
+2026-12-12T05:34:44.3260000Z Updating files:  17% (4814/28312)
+2026-12-12T05:34:44.4011250Z Updating files:  18% (5097/28312)
+2026-12-12T05:34:44.4804210Z Updating files:  19% (5380/28312)
+2026-12-12T05:34:44.5594830Z Updating files:  20% (5663/28312)
+2026-12-12T05:34:44.6512410Z Updating files:  21% (5946/28312)
+2026-12-12T05:34:44.7641770Z Updating files:  22% (6229/28312)
+2026-12-12T05:34:44.8495550Z Updating files:  23% (6512/28312)
+2026-12-12T05:34:44.9048150Z Updating files:  24% (6795/28312)
+2026-12-12T05:34:45.0422360Z Updating files:  24% (6803/28312)
+2026-12-12T05:34:45.1751970Z Updating files:  25% (7078/28312)
+2026-12-12T05:34:45.2695010Z Updating files:  26% (7362/28312)
+2026-12-12T05:34:45.3377780Z Updating files:  27% (7645/28312)
+2026-12-12T05:34:45.4101240Z Updating files:  28% (7928/28312)
+2026-12-12T05:34:45.4762000Z Updating files:  29% (8211/28312)
+2026-12-12T05:34:45.5664150Z Updating files:  30% (8494/28312)
+2026-12-12T05:34:45.6332320Z Updating files:  31% (8777/28312)
+2026-12-12T05:34:45.6917430Z Updating files:  32% (9060/28312)
+2026-12-12T05:34:45.7541900Z Updating files:  33% (9343/28312)
+2026-12-12T05:34:45.7991160Z Updating files:  34% (9627/28312)
+2026-12-12T05:34:45.8650480Z Updating files:  35% (9910/28312)
+2026-12-12T05:34:45.8971060Z Updating files:  36% (10193/28312)
+2026-12-12T05:34:45.9516720Z Updating files:  36% (10322/28312)
+2026-12-12T05:34:46.1113980Z Updating files:  37% (10476/28312)
+2026-12-12T05:34:46.1913290Z Updating files:  38% (10759/28312)
+2026-12-12T05:34:46.2672930Z Updating files:  39% (11042/28312)
+2026-12-12T05:34:46.3513170Z Updating files:  40% (11325/28312)
+2026-12-12T05:34:46.4262960Z Updating files:  41% (11608/28312)
+2026-12-12T05:34:46.5438200Z Updating files:  42% (11892/28312)
+2026-12-12T05:34:46.6889200Z Updating files:  43% (12175/28312)
+2026-12-12T05:34:46.8348780Z Updating files:  44% (12458/28312)
+2026-12-12T05:34:46.8991950Z Updating files:  45% (12741/28312)
+2026-12-12T05:34:46.9939450Z Updating files:  45% (12826/28312)
+2026-12-12T05:34:47.1330320Z Updating files:  46% (13024/28312)
+2026-12-12T05:34:47.2543210Z Updating files:  47% (13307/28312)
+2026-12-12T05:34:47.3685870Z Updating files:  48% (13590/28312)
+2026-12-12T05:34:47.4615630Z Updating files:  49% (13873/28312)
+2026-12-12T05:34:47.5285650Z Updating files:  50% (14156/28312)
+2026-12-12T05:34:47.5947110Z Updating files:  51% (14440/28312)
+2026-12-12T05:34:47.7006240Z Updating files:  52% (14723/28312)
+2026-12-12T05:34:47.7584420Z Updating files:  53% (15006/28312)
+2026-12-12T05:34:47.8539100Z Updating files:  54% (15289/28312)
+2026-12-12T05:34:47.8973270Z Updating files:  55% (15572/28312)
+2026-12-12T05:34:47.9525590Z Updating files:  55% (15688/28312)
+2026-12-12T05:34:48.0553950Z Updating files:  56% (15855/28312)
+2026-12-12T05:34:48.1548100Z Updating files:  57% (16138/28312)
+2026-12-12T05:34:48.2287120Z Updating files:  58% (16421/28312)
+2026-12-12T05:34:48.3864760Z Updating files:  59% (16705/28312)
+2026-12-12T05:34:48.4552910Z Updating files:  60% (16988/28312)
+2026-12-12T05:34:48.6510700Z Updating files:  61% (17271/28312)
+2026-12-12T05:34:48.7184150Z Updating files:  62% (17554/28312)
+2026-12-12T05:34:48.8102070Z Updating files:  63% (17837/28312)
+2026-12-12T05:34:48.8808180Z Updating files:  64% (18120/28312)
+2026-12-12T05:34:48.8966550Z Updating files:  65% (18403/28312)
+2026-12-12T05:34:49.0415890Z Updating files:  65% (18419/28312)
+2026-12-12T05:34:49.0978940Z Updating files:  66% (18686/28312)
+2026-12-12T05:34:49.1401010Z Updating files:  67% (18970/28312)
+2026-12-12T05:34:49.2481920Z Updating files:  68% (19253/28312)
+2026-12-12T05:34:49.4179150Z Updating files:  69% (19536/28312)
+2026-12-12T05:34:49.5162200Z Updating files:  70% (19819/28312)
+2026-12-12T05:34:49.6709090Z Updating files:  71% (20102/28312)
+2026-12-12T05:34:49.8070370Z Updating files:  72% (20385/28312)
+2026-12-12T05:34:49.8966480Z Updating files:  73% (20668/28312)
+2026-12-12T05:34:49.9232830Z Updating files:  73% (20890/28312)
+2026-12-12T05:34:50.2206570Z Updating files:  74% (20951/28312)
+2026-12-12T05:34:50.4201190Z Updating files:  75% (21234/28312)
+2026-12-12T05:34:50.5551380Z Updating files:  76% (21518/28312)
+2026-12-12T05:34:50.6875130Z Updating files:  77% (21801/28312)
+2026-12-12T05:34:50.8076370Z Updating files:  78% (22084/28312)
+2026-12-12T05:34:50.8960890Z Updating files:  79% (22367/28312)
+2026-12-12T05:34:50.9259010Z Updating files:  79% (22591/28312)
+2026-12-12T05:34:51.0023100Z Updating files:  80% (22650/28312)
+2026-12-12T05:34:51.1883510Z Updating files:  81% (22933/28312)
+2026-12-12T05:34:51.2902160Z Updating files:  82% (23216/28312)
+2026-12-12T05:34:51.3891140Z Updating files:  83% (23499/28312)
+2026-12-12T05:34:51.5400730Z Updating files:  84% (23783/28312)
+2026-12-12T05:34:51.6153460Z Updating files:  85% (24066/28312)
+2026-12-12T05:34:51.7119870Z Updating files:  86% (24349/28312)
+2026-12-12T05:34:51.8116950Z Updating files:  87% (24632/28312)
+2026-12-12T05:34:51.8966340Z Updating files:  88% (24915/28312)
+2026-12-12T05:34:51.9941070Z Updating files:  88% (25061/28312)
+2026-12-12T05:34:52.1390260Z Updating files:  89% (25198/28312)
+2026-12-12T05:34:52.2801330Z Updating files:  90% (25481/28312)
+2026-12-12T05:34:52.4254800Z Updating files:  91% (25764/28312)
+2026-12-12T05:34:52.4766820Z Updating files:  92% (26048/28312)
+2026-12-12T05:34:52.5654880Z Updating files:  93% (26331/28312)
+2026-12-12T05:34:52.6234090Z Updating files:  94% (26614/28312)
+2026-12-12T05:34:52.7051960Z Updating files:  95% (26897/28312)
+2026-12-12T05:34:52.7999480Z Updating files:  96% (27180/28312)
+2026-12-12T05:34:52.8968230Z Updating files:  97% (27463/28312)
+2026-12-12T05:34:52.8982290Z Updating files:  97% (27745/28312)
+2026-12-12T05:34:52.9807800Z Updating files:  98% (27746/28312)
+2026-12-12T05:34:53.0556050Z Updating files:  99% (28029/28312)
+2026-12-12T05:34:53.0557200Z Updating files: 100% (28312/28312)
+2026-12-12T05:34:53.0557620Z Updating files: 100% (28312/28312), done.
+2026-12-12T05:34:53.1138050Z Switched to a new branch 'qa/installed-action-capabilities-baseline-20261212-3be487f3'
+2026-12-12T05:34:53.1146930Z branch 'qa/installed-action-capabilities-baseline-20261212-3be487f3' set up to track 'origin/qa/installed-action-capabilities-baseline-20261212-3be487f3'.
+2026-12-12T05:34:53.1201610Z ##[endgroup]
+2026-12-12T05:34:53.1398080Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-12T05:34:53.1522030Z 4181d78474935bda39ec05f77b38a493875910e5
+2026-12-12T05:34:53.2147210Z ##[group]Run actions/setup-node@v7.1.0
+2026-12-12T05:34:53.2147490Z with:
+2026-12-12T05:34:53.2147640Z   node-version: 24.5.0
+2026-12-12T05:34:53.2147810Z   check-latest: false
+2026-12-12T05:34:53.2150340Z   token: ***
+2026-12-12T05:34:53.2150500Z   package-manager-cache: true
+2026-12-12T05:34:53.2150820Z env:
+2026-12-12T05:34:53.2151280Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T05:34:53.2151790Z   WIDGET_PACKAGE_TEST_FILTER: HanlinScriptMiniAppRegistrationTests
+2026-12-12T05:34:53.2152240Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinPlatform
+2026-12-12T05:34:53.2152550Z ##[endgroup]
+2026-12-12T05:34:53.4932570Z Attempting to download 24.5.0...
+2026-12-12T05:34:54.6109750Z Acquiring 24.5.0 - arm64 from https://github.com/actions/node-versions/releases/download/24.5.0-16666195981/node-24.5.0-darwin-arm64.tar.gz
+2026-12-12T05:34:55.2720810Z Extracting ...
+2026-12-12T05:34:55.2933770Z [command]/usr/bin/tar xz --strip 1 -C /Users/runner/work/_temp/f4dee358-6812-41c8-b0ca-186117f7a000 -f /Users/runner/work/_temp/91ba717d-024f-4f53-ae81-5c0a00ccd7f1
+2026-12-12T05:34:57.1174970Z Adding to the cache ...
+2026-12-12T05:35:00.8277180Z ##[group]Environment details
+2026-12-12T05:35:01.2481960Z node: v24.5.0
+2026-12-12T05:35:01.2489500Z npm: 11.5.1
+2026-12-12T05:35:01.2490940Z yarn: 1.22.22
+2026-12-12T05:35:01.2599680Z ##[endgroup]
+2026-12-12T05:35:01.2870560Z ##[group]Run set -euo pipefail
+2026-12-12T05:35:01.2871130Z [36;1mset -euo pipefail[0m
+2026-12-12T05:35:01.2871740Z [36;1mselected_xcode="$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' -print | grep -E '/Xcode_27([._][0-9]+)*\.app$' | sort -V | tail -1)"[0m
+2026-12-12T05:35:01.2872470Z [36;1mtest -n "$selected_xcode"[0m
+2026-12-12T05:35:01.2872940Z [36;1mecho "DEVELOPER_DIR=$selected_xcode/Contents/Developer" >> "$GITHUB_ENV"[0m
+2026-12-12T05:35:01.2873710Z [36;1mecho "build=$(DEVELOPER_DIR="$selected_xcode/Contents/Developer" xcodebuild -version | sed -n '2s/^Build version //p')" >> "$GITHUB_OUTPUT"[0m
+2026-12-12T05:35:01.3042250Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T05:35:01.3042660Z env:
+2026-12-12T05:35:01.3043180Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T05:35:01.3043740Z   WIDGET_PACKAGE_TEST_FILTER: HanlinScriptMiniAppRegistrationTests
+2026-12-12T05:35:01.3044420Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinPlatform
+2026-12-12T05:35:01.3045020Z ##[endgroup]
+2026-12-12T05:35:04.9276920Z ##[group]Run actions/cache/restore@v6.1.0
+2026-12-12T05:35:04.9277440Z with:
+2026-12-12T05:35:04.9277630Z   path: Packages/HanlinPlatform/.build
+2026-12-12T05:35:04.9278150Z   key: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a
+2026-12-12T05:35:04.9278600Z   restore-keys: widget-spm-v1-macOS-ARM64-27B52-
+2026-12-12T05:35:04.9278850Z   enableCrossOsArchive: false
+2026-12-12T05:35:04.9279050Z   fail-on-cache-miss: false
+2026-12-12T05:35:04.9279370Z   lookup-only: false
+2026-12-12T05:35:04.9279600Z env:
+2026-12-12T05:35:04.9280010Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T05:35:04.9280510Z   WIDGET_PACKAGE_TEST_FILTER: HanlinScriptMiniAppRegistrationTests
+2026-12-12T05:35:04.9280990Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinPlatform
+2026-12-12T05:35:04.9281820Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-12T05:35:04.9282130Z ##[endgroup]
+2026-12-12T05:35:05.1179590Z Cache not found for input keys: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a, widget-spm-v1-macOS-ARM64-27B52-
+2026-12-12T05:35:05.1227950Z ##[group]Run set -euo pipefail
+2026-12-12T05:35:05.1228210Z [36;1mset -euo pipefail[0m
+2026-12-12T05:35:05.1228420Z [36;1mmkdir -p build-logs/widgets[0m
+2026-12-12T05:35:05.1228740Z [36;1mxcodebuild -version | tee build-logs/widgets/toolchain.log[0m
+2026-12-12T05:35:05.1229120Z [36;1mswift --version | tee -a build-logs/widgets/toolchain.log[0m
+2026-12-12T05:35:05.1229680Z [36;1mnode --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log[0m
+2026-12-12T05:35:05.1269780Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T05:35:05.1270060Z env:
+2026-12-12T05:35:05.1270410Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T05:35:05.1270860Z   WIDGET_PACKAGE_TEST_FILTER: HanlinScriptMiniAppRegistrationTests
+2026-12-12T05:35:05.1271200Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinPlatform
+2026-12-12T05:35:05.1271540Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-12T05:35:05.1271820Z ##[endgroup]
+2026-12-12T05:35:05.2497890Z Xcode 27.2
+2026-12-12T05:35:05.2499170Z Build version 27B52
+2026-12-12T05:35:09.4976500Z Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+2026-12-12T05:35:09.4977520Z Target: arm64-apple-macosx27.0.0
+2026-12-12T05:35:09.8832080Z ✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (37.552291ms)
+2026-12-12T05:35:09.8833240Z ✔ P3-09: original Expo JSX preserves named slot and nested text nodes (15.07525ms)
+2026-12-12T05:35:09.8837010Z ✔ P3-08: separate executions cannot retain another package global (22.505875ms)
+2026-12-12T05:35:09.8838050Z ✔ P3-15: the widget module closure excludes an unrelated foreground bundle (21.926208ms)
+2026-12-12T05:35:09.8840750Z ✔ P3-03/P3-24: ScriptWidget source functions preserve typed state (13.857708ms)
+2026-12-12T05:35:09.8842110Z ✔ ScriptWidget starts an independent original compile budget for every Babel operation (52.925709ms)
+2026-12-12T05:35:09.8843130Z ✔ P3-12: reserved guard identifiers and malformed JSX fail compilation (3.505208ms)
+2026-12-12T05:35:09.8847690Z ✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (7.970125ms)
+2026-12-12T05:35:09.8848490Z ✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (0.227125ms)
+2026-12-12T05:35:09.8895950Z ℹ tests 9
+2026-12-12T05:35:09.8897000Z ℹ suites 0
+2026-12-12T05:35:09.8897330Z ℹ pass 9
+2026-12-12T05:35:09.8897590Z ℹ fail 0
+2026-12-12T05:35:09.8897890Z ℹ cancelled 0
+2026-12-12T05:35:09.8898150Z ℹ skipped 0
+2026-12-12T05:35:09.8898420Z ℹ todo 0
+2026-12-12T05:35:09.8898720Z ℹ duration_ms 322.703959
+2026-12-12T05:35:09.8922480Z swift-driver version: 1.168.6 
+2026-12-12T05:35:09.9235050Z ##[group]Run set -euo pipefail
+2026-12-12T05:35:09.9235280Z [36;1mset -euo pipefail[0m
+2026-12-12T05:35:09.9235560Z [36;1mif [[ "$WIDGET_PACKAGE_TEST_PATH" == 'Packages/HanlinMiniAppsBridge' ]]; then[0m
+2026-12-12T05:35:09.9236070Z [36;1m  test "$WIDGET_PACKAGE_TEST_FILTER" = 'MiniAppCatalogLocaleIdentifierTests'[0m
+2026-12-12T05:35:09.9236370Z [36;1mfi[0m
+2026-12-12T05:35:09.9236790Z [36;1mswift test --package-path "$WIDGET_PACKAGE_TEST_PATH" --filter "$WIDGET_PACKAGE_TEST_FILTER" 2>&1 | tee build-logs/widgets/package-tests.log[0m
+2026-12-12T05:35:09.9279570Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T05:35:09.9279820Z env:
+2026-12-12T05:35:09.9280110Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T05:35:09.9280560Z   WIDGET_PACKAGE_TEST_FILTER: HanlinScriptMiniAppRegistrationTests
+2026-12-12T05:35:09.9280870Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinPlatform
+2026-12-12T05:35:09.9281530Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-12T05:35:09.9281800Z ##[endgroup]
+2026-12-12T05:35:18.0910760Z Fetching https://github.com/davidpovarsky/swift-ai-sdk.git
+2026-12-12T05:35:18.9771540Z [1/13492] Fetching swift-ai-sdk
+2026-12-12T05:35:19.6218780Z Fetched https://github.com/davidpovarsky/swift-ai-sdk.git (1.53s)
+2026-12-12T05:35:20.1444040Z Fetching https://github.com/apple/swift-argument-parser
+2026-12-12T05:35:20.1445060Z Fetching https://github.com/SwiftyJSON/SwiftyJSON.git
+2026-12-12T05:35:20.8609640Z [1/6329] Fetching swiftyjson
+2026-12-12T05:35:20.9496840Z [634/25818] Fetching swiftyjson, swift-argument-parser
+2026-12-12T05:35:21.6815070Z Fetched https://github.com/apple/swift-argument-parser (1.54s)
+2026-12-12T05:35:21.6924020Z Fetched https://github.com/SwiftyJSON/SwiftyJSON.git (1.54s)
+2026-12-12T05:35:21.7198970Z Fetching https://github.com/open-telemetry/opentelemetry-swift-core.git
+2026-12-12T05:35:21.7325020Z Fetching https://github.com/weichsel/ZIPFoundation.git
+2026-12-12T05:35:22.4471770Z [1/7719] Fetching zipfoundation
+2026-12-12T05:35:22.4645800Z [2/22960] Fetching zipfoundation, opentelemetry-swift-core
+2026-12-12T05:35:23.1335670Z Fetched https://github.com/weichsel/ZIPFoundation.git (1.41s)
+2026-12-12T05:35:23.1436160Z Fetched https://github.com/open-telemetry/opentelemetry-swift-core.git (1.41s)
+2026-12-12T05:35:23.1466010Z Computing version for https://github.com/apple/swift-argument-parser
+2026-12-12T05:35:23.1570100Z Fetching https://github.com/apple/swift-atomics.git
+2026-12-12T05:35:23.7146160Z [1/1937] Fetching swift-atomics
+2026-12-12T05:35:24.3879660Z Fetched https://github.com/apple/swift-atomics.git (1.23s)
+2026-12-12T05:35:24.4334300Z Computed https://github.com/apple/swift-argument-parser at 1.8.2 (4.30s)
+2026-12-12T05:35:24.4335310Z Computing version for https://github.com/weichsel/ZIPFoundation.git
+2026-12-12T05:35:25.0759430Z warning: 'zipfoundation': /Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T05:35:25.0760270Z 21 |     name: "ZIPFoundation",
+2026-12-12T05:35:25.0760640Z 22 |     platforms: [
+2026-12-12T05:35:25.0761300Z 23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+2026-12-12T05:35:25.0762940Z    |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T05:35:25.0763540Z 24 |     ],
+2026-12-12T05:35:25.0763790Z 25 |     products: [
+2026-12-12T05:35:25.0763970Z 
+2026-12-12T05:35:25.0764580Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-12T05:35:25.0825240Z Computed https://github.com/weichsel/ZIPFoundation.git at 0.9.19 (0.65s)
+2026-12-12T05:35:25.0826010Z Computing version for https://github.com/open-telemetry/opentelemetry-swift-core.git
+2026-12-12T05:35:27.7325080Z warning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T05:35:27.7326000Z 11 |     .iOS(.v12),
+2026-12-12T05:35:27.7326280Z 12 |     .tvOS(.v12),
+2026-12-12T05:35:27.7326870Z 13 |     .watchOS(.v4),
+2026-12-12T05:35:27.7327460Z    |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T05:35:27.7328120Z 14 |     .visionOS(.v1),
+2026-12-12T05:35:27.7328690Z 15 |   ],
+2026-12-12T05:35:27.7328780Z 
+2026-12-12T05:35:27.7329350Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-12T05:35:27.7462950Z Computed https://github.com/open-telemetry/opentelemetry-swift-core.git at 2.6.0 (2.66s)
+2026-12-12T05:35:27.7463950Z Computing version for https://github.com/SwiftyJSON/SwiftyJSON.git
+2026-12-12T05:35:29.7397250Z Computed https://github.com/SwiftyJSON/SwiftyJSON.git at 5.0.1 (1.99s)
+2026-12-12T05:35:29.7411110Z Computing version for https://github.com/apple/swift-atomics.git
+2026-12-12T05:35:30.1154780Z Computed https://github.com/apple/swift-atomics.git at 1.3.1 (0.38s)
+2026-12-12T05:35:30.3128900Z Creating working copy for https://github.com/weichsel/ZIPFoundation.git
+2026-12-12T05:35:30.4734810Z Working copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.19
+2026-12-12T05:35:30.4969330Z Creating working copy for https://github.com/apple/swift-argument-parser
+2026-12-12T05:35:30.6474190Z Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+2026-12-12T05:35:30.6707010Z Creating working copy for https://github.com/apple/swift-atomics.git
+2026-12-12T05:35:30.7926710Z Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+2026-12-12T05:35:30.8049320Z Creating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git
+2026-12-12T05:35:31.2335510Z Working copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+2026-12-12T05:35:31.2739130Z Creating working copy for https://github.com/SwiftyJSON/SwiftyJSON.git
+2026-12-12T05:35:31.3359640Z Working copy of https://github.com/SwiftyJSON/SwiftyJSON.git resolved at 5.0.1
+2026-12-12T05:35:31.3584980Z Creating working copy for https://github.com/open-telemetry/opentelemetry-swift-core.git
+2026-12-12T05:35:31.5553650Z Working copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0
+2026-12-12T05:35:32.2513190Z warning: 'zipfoundation': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T05:35:32.2621640Z 21 |     name: "ZIPFoundation",
+2026-12-12T05:35:32.2724780Z 22 |     platforms: [
+2026-12-12T05:35:32.2820760Z 23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+2026-12-12T05:35:32.2822860Z    |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T05:35:32.2825040Z 24 |     ],
+2026-12-12T05:35:32.2825720Z 25 |     products: [
+2026-12-12T05:35:32.2827770Z 
+2026-12-12T05:35:32.2830640Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-12T05:35:32.3473820Z warning: 'opentelemetry-swift-core': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T05:35:32.3476470Z 11 |     .iOS(.v12),
+2026-12-12T05:35:32.3476990Z 12 |     .tvOS(.v12),
+2026-12-12T05:35:32.3477460Z 13 |     .watchOS(.v4),
+2026-12-12T05:35:32.3478100Z    |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T05:35:32.3479640Z 14 |     .visionOS(.v1),
+2026-12-12T05:35:32.3484880Z 15 |   ],
+2026-12-12T05:35:32.3485190Z 
+2026-12-12T05:35:32.3485860Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-12T05:35:46.5903680Z Building for debugging...
+2026-12-12T05:35:46.5904290Z [Computing dependencies]
+2026-12-12T05:35:46.8434620Z [Provisioning 2 / 81]
+2026-12-12T05:35:47.5757600Z [Pre-planning 1 / 2020]
+2026-12-12T05:35:47.6686940Z [Planning 694 / 2020]
+2026-12-12T05:35:47.7847480Z [Planning 1854 / 2020]
+2026-12-12T05:35:48.0168960Z [Planning deferred tasks]
+2026-12-12T05:35:48.1516040Z [Constructing 706 / 4464]
+2026-12-12T05:35:48.1990880Z [Starting]
+2026-12-12T05:35:48.3995520Z [49 / 989] OpenAIProvider
+2026-12-12T05:35:48.5051530Z [159 / 989] HanlinScriptServices
+2026-12-12T05:35:48.6217030Z [326 / 989] HanlinMiniAppCore
+2026-12-12T05:35:48.7216760Z [416 / 989] HanlinPlatform_HanlinWidgetCompiler
+2026-12-12T05:35:48.8351040Z [431 / 989]
+2026-12-12T05:35:48.9344840Z [452 / 989]
+2026-12-12T05:35:49.0911780Z [454 / 989] HanlinPlatform_HanlinScriptExtensions
+2026-12-12T05:35:49.2118820Z [455 / 989] HanlinPlatform_HanlinScriptExtensions
+2026-12-12T05:35:49.3258760Z [460 / 989] HanlinPlatform_HanlinScriptContracts
+2026-12-12T05:35:49.4362050Z [465 / 989] HanlinPlatform_HanlinScriptContracts
+2026-12-12T05:35:49.5381260Z [471 / 989] HanlinPlatform_HanlinScriptExtensions
+2026-12-12T05:35:49.6622710Z [474 / 989] HanlinPlatform_HanlinPlatformContracts
+2026-12-12T05:35:49.7734740Z [479 / 989] HanlinPlatform_HanlinPlatformContracts
+2026-12-12T05:35:58.7330470Z [481 / 989]
+2026-12-12T05:35:59.8241680Z [485 / 996] HanlinPlatformContracts
+2026-12-12T05:36:00.3544580Z [487 / 1038] EventSourceParser
+2026-12-12T05:36:00.3554260Z [488 / 1082] HanlinExtensionContracts
+2026-12-12T05:36:00.4981730Z [490 / 1125]
+2026-12-12T05:36:00.6109770Z [492 / 1162]
+2026-12-12T05:36:00.7598680Z [495 / 1162]
+2026-12-12T05:36:00.8700150Z [499 / 1170]
+2026-12-12T05:36:00.9922040Z [505 / 1170]
+2026-12-12T05:36:01.1127010Z [511 / 1170]
+2026-12-12T05:36:01.2204510Z [516 / 1170]
+2026-12-12T05:36:01.3261730Z [520 / 1170]
+2026-12-12T05:36:01.4421050Z [526 / 1170]
+2026-12-12T05:36:01.5623140Z [531 / 1170]
+2026-12-12T05:36:01.6726160Z [535 / 1170]
+2026-12-12T05:36:01.7860920Z [541 / 1170]
+2026-12-12T05:36:01.9068650Z [545 / 1170]
+2026-12-12T05:36:02.0695690Z [548 / 1170]
+2026-12-12T05:36:02.1962480Z [553 / 1170]
+2026-12-12T05:36:02.3572520Z [555 / 1170]
+2026-12-12T05:36:02.5301010Z [558 / 1170]
+2026-12-12T05:36:02.6803960Z [564 / 1170]
+2026-12-12T05:36:02.7750900Z [569 / 1170]
+2026-12-12T05:36:02.8768220Z [573 / 1170]
+2026-12-12T05:36:02.9775510Z [577 / 1170]
+2026-12-12T05:36:03.1457470Z [583 / 1170]
+2026-12-12T05:36:03.3216120Z [588 / 1170]
+2026-12-12T05:36:03.4605050Z [591 / 1170]
+2026-12-12T05:36:03.6174470Z [594 / 1170]
+2026-12-12T05:36:03.7291660Z [599 / 1170]
+2026-12-12T05:36:03.8787230Z [602 / 1170]
+2026-12-12T05:36:03.9875180Z [604 / 1170]
+2026-12-12T05:36:04.0924960Z [606 / 1170]
+2026-12-12T05:36:04.2264320Z [610 / 1170]
+2026-12-12T05:36:04.4108770Z [613 / 1170] EventSourceParser
+2026-12-12T05:36:04.5329530Z [615 / 1170]
+2026-12-12T05:36:04.8799310Z [619 / 1170] EventSourceParser
+2026-12-12T05:36:05.0172310Z [626 / 1170] OpenTelemetryApi
+2026-12-12T05:36:05.2243920Z [627 / 1170]
+2026-12-12T05:36:05.4803970Z [631 / 1170] AISDKProvider
+2026-12-12T05:36:05.6214280Z [645 / 1170]
+2026-12-12T05:36:05.9943700Z [653 / 1170]
+2026-12-12T05:36:06.0930490Z [654 / 1170]
+2026-12-12T05:36:06.3822270Z [655 / 1170]
+2026-12-12T05:36:06.5673260Z [657 / 1170]
+2026-12-12T05:36:06.7260270Z [665 / 1170] ZIPFoundation-product
+2026-12-12T05:36:06.9731270Z [666 / 1170] ZIPFoundation-product
+2026-12-12T05:36:07.3831040Z [667 / 1170] ZIPFoundation-product
+2026-12-12T05:36:07.5525200Z [669 / 1170]
+2026-12-12T05:36:08.4366900Z [672 / 1170] HanlinExtensionContracts
+2026-12-12T05:36:08.9113790Z [678 / 1170] SwiftyJSON
+2026-12-12T05:36:09.0256840Z [680 / 1170] HanlinPlatformContracts
+2026-12-12T05:36:09.5080510Z [681 / 1170] ZIPFoundation
+2026-12-12T05:36:09.7347010Z [689 / 1170] OpenTelemetrySdk
+2026-12-12T05:36:10.6676260Z [691 / 1170] OpenTelemetryApi-product
+2026-12-12T05:36:10.7854390Z [693 / 1170] OpenTelemetryApi
+2026-12-12T05:36:11.0373370Z [694 / 1170] HanlinPlatformContracts
+2026-12-12T05:36:14.0427900Z [697 / 1170] OpenTelemetryApi
+2026-12-12T05:36:14.2872120Z [698 / 1170] HanlinMiniAppCore
+2026-12-12T05:36:14.4806480Z [700 / 1170] HanlinExtensionContracts-product
+2026-12-12T05:36:14.6504240Z [703 / 1170] AISDKProvider
+2026-12-12T05:36:15.3700930Z [705 / 1170] EventSourceParser
+2026-12-12T05:36:15.5057400Z [706 / 1170] AISDKZodAdapter
+2026-12-12T05:36:15.8292610Z [708 / 1170] AISDKProvider
+2026-12-12T05:36:16.7734390Z [709 / 1170] HanlinPlatformContracts
+2026-12-12T05:36:18.1569300Z [710 / 1170]
+2026-12-12T05:36:18.2855870Z [713 / 1170] OpenTelemetryApi
+2026-12-12T05:36:18.3995200Z [714 / 1170] HanlinPlatformContracts
+2026-12-12T05:36:18.5170880Z [715 / 1170] HanlinExtensionContracts
+2026-12-12T05:36:18.6720520Z [716 / 1170] ZIPFoundation
+2026-12-12T05:36:19.0617600Z [719 / 1171]
+2026-12-12T05:36:19.2496940Z [720 / 1172]
+2026-12-12T05:36:19.3508490Z [721 / 1172] AISDKProvider
+2026-12-12T05:36:19.4783290Z [722 / 1172] HanlinPlatformContracts
+2026-12-12T05:36:19.6550590Z [723 / 1173]
+2026-12-12T05:36:19.9997380Z [725 / 1178] AISDKZodAdapter
+2026-12-12T05:36:20.4859730Z [726 / 1185] OpenTelemetrySdk
+2026-12-12T05:36:20.7766140Z [728 / 1189] HanlinScriptContracts
+2026-12-12T05:36:21.1969310Z [741 / 1223] OpenTelemetrySdk
+2026-12-12T05:36:21.3819930Z [744 / 1223]
+2026-12-12T05:36:21.5398010Z [752 / 1223]
+2026-12-12T05:36:21.7114200Z [754 / 1223]
+2026-12-12T05:36:21.9215060Z [757 / 1223]
+2026-12-12T05:36:22.0217600Z [761 / 1223]
+2026-12-12T05:36:22.1497150Z [765 / 1223]
+2026-12-12T05:36:22.2472980Z [767 / 1223]
+2026-12-12T05:36:22.4118450Z [771 / 1223]
+2026-12-12T05:36:22.5240170Z [775 / 1223]
+2026-12-12T05:36:22.6257180Z [777 / 1223] OpenTelemetrySdk-product
+2026-12-12T05:36:23.2569150Z [778 / 1223] OpenTelemetrySdk-product
+2026-12-12T05:36:23.5450220Z [781 / 1223] OpenTelemetrySdk
+2026-12-12T05:36:23.9744530Z [783 / 1223] HanlinMiniAppCore
+2026-12-12T05:36:24.5297750Z [785 / 1223] HanlinMiniAppCore
+2026-12-12T05:36:24.7213030Z [790 / 1223] HanlinScriptingSDK
+2026-12-12T05:36:25.2350700Z [792 / 1223] HanlinScriptContracts
+2026-12-12T05:36:25.4422730Z [794 / 1223] HanlinScriptStore
+2026-12-12T05:36:27.0088880Z [797 / 1223] AISDKZodAdapter
+2026-12-12T05:36:27.8689040Z [800 / 1223] HanlinMiniAppCore
+2026-12-12T05:36:28.2563140Z [805 / 1225] HanlinScriptingSDK
+2026-12-12T05:36:28.4703730Z [806 / 1228] OpenTelemetrySdk
+2026-12-12T05:36:28.6086380Z [811 / 1232] HanlinScriptingSDK
+2026-12-12T05:36:28.7685460Z [816 / 1232] HanlinScriptingSDK
+2026-12-12T05:36:29.2545080Z [825 / 1232] HanlinScriptStoreTests-product
+2026-12-12T05:36:29.5604800Z [833 / 1233]
+2026-12-12T05:36:29.7516850Z [834 / 1234]
+2026-12-12T05:36:30.0156260Z [836 / 1238] HanlinScriptServices
+2026-12-12T05:36:30.1666640Z [837 / 1240] HanlinScriptRuntime
+2026-12-12T05:36:30.3679580Z [841 / 1240] HanlinScriptServices
+2026-12-12T05:36:30.5301750Z [853 / 1240] HanlinScriptServices
+2026-12-12T05:36:30.6528700Z [860 / 1240] HanlinScriptContracts
+2026-12-12T05:36:31.5103410Z [867 / 1243] AISDKProviderUtils
+2026-12-12T05:36:31.5247920Z [868 / 1243] HanlinScriptRuntime
+2026-12-12T05:36:31.7269850Z [869 / 1249] AISDKProviderUtils
+2026-12-12T05:36:32.6917490Z [871 / 1254] HanlinExtensionContracts-product
+2026-12-12T05:36:33.3127690Z [872 / 1254] AISDKProviderUtils
+2026-12-12T05:36:33.4258400Z [874 / 1254] AISDKProviderUtils
+2026-12-12T05:36:33.5444660Z [876 / 1254] AISDKProviderUtils
+2026-12-12T05:36:33.6584930Z [882 / 1292]
+2026-12-12T05:36:33.8462120Z [884 / 1292]
+2026-12-12T05:36:33.9578840Z [885 / 1292]
+2026-12-12T05:36:34.0923970Z [886 / 1292]
+2026-12-12T05:36:34.2167180Z [887 / 1292]
+2026-12-12T05:36:34.3719240Z [888 / 1292]
+2026-12-12T05:36:34.4817670Z [890 / 1292] HanlinPlatformContractsTests-product
+2026-12-12T05:36:34.6378910Z [897 / 1292]
+2026-12-12T05:36:34.8121020Z [899 / 1292]
+2026-12-12T05:36:34.9826780Z [900 / 1292]
+2026-12-12T05:36:35.1223800Z [901 / 1292]
+2026-12-12T05:36:35.2335910Z [902 / 1292]
+2026-12-12T05:36:35.4450090Z [905 / 1292] HanlinPlatformContractsTests-product
+2026-12-12T05:36:38.9004980Z [908 / 1292] HanlinPlatformContractsTests-product
+2026-12-12T05:36:39.0259550Z [910 / 1292] AISDKProviderUtils
+2026-12-12T05:36:39.1755980Z [911 / 1292] OpenAIProvider
+2026-12-12T05:36:39.3878060Z [913 / 1292]
+2026-12-12T05:36:39.5671370Z [915 / 1292]
+2026-12-12T05:36:39.9680540Z [915 / 1292] OpenAIProvider
+2026-12-12T05:36:40.1634190Z [918 / 1292]
+2026-12-12T05:36:40.9380000Z [922 / 1292] HanlinScriptDeviceServices
+2026-12-12T05:36:45.0660850Z [922 / 1292] HanlinPlatformContractsTests-product
+2026-12-12T05:36:46.0855990Z [924 / 1292] HanlinScriptDeviceServices
+2026-12-12T05:36:47.6255600Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:33:59: [1;33mwarning: [1;39mwill never be executed[0;0m
+2026-12-12T05:36:47.6380740Z  [0;36m31 |[0;0m             return .init(platformSupported: supported, configurationProvided: true,
+2026-12-12T05:36:47.6504940Z  [0;36m32 |[0;0m                          configuredProfileCount: configuration.profiles.count, configurationValid: true,
+2026-12-12T05:36:47.6629890Z  [0;36m33 |[0;0m                          configurationIssues: supported ? [] : ["physical_ios_18_required"],
+2026-12-12T05:36:47.6732320Z     [0;36m|[0;0m                                               |           `- [1;33mwarning: [1;39mwill never be executed[0;0m
+2026-12-12T05:36:47.6833040Z     [0;36m|[0;0m                                               `- [1;39mnote: [1;39mcondition always evaluates to false[0;0m
+2026-12-12T05:36:47.6934430Z  [0;36m34 |[0;0m                          configuredOperations: supported ? HanlinAppleAccessorySetupOperation.allCases : [.capabilities],
+2026-12-12T05:36:47.7035050Z  [0;36m35 |[0;0m                          configuredProfiles: summaries)
+2026-12-12T05:36:47.7135680Z 
+2026-12-12T05:36:47.7161070Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:34:60: [1;33mwarning: [1;39mwill never be executed[0;0m
+2026-12-12T05:36:47.7162730Z  [0;36m32 |[0;0m                          configuredProfileCount: configuration.profiles.count, configurationValid: true,
+2026-12-12T05:36:47.7163880Z  [0;36m33 |[0;0m                          configurationIssues: supported ? [] : ["physical_ios_18_required"],
+2026-12-12T05:36:47.7164930Z  [0;36m34 |[0;0m                          configuredOperations: supported ? HanlinAppleAccessorySetupOperation.allCases : [.capabilities],
+2026-12-12T05:36:47.7166040Z     [0;36m|[0;0m                                                |           `- [1;33mwarning: [1;39mwill never be executed[0;0m
+2026-12-12T05:36:47.7166950Z     [0;36m|[0;0m                                                `- [1;39mnote: [1;39mcondition always evaluates to false[0;0m
+2026-12-12T05:36:47.7167680Z  [0;36m35 |[0;0m                          configuredProfiles: summaries)
+2026-12-12T05:36:47.7168340Z  [0;36m36 |[0;0m         } catch {
+2026-12-12T05:36:47.7168880Z [925 / 1292] HanlinScriptDeviceServices
+2026-12-12T05:36:51.6449130Z [926 / 1292] HanlinScriptDeviceServices
+2026-12-12T05:36:53.7488740Z [932 / 1292] HanlinScriptDeviceServices
+2026-12-12T05:36:54.5304080Z [933 / 1292] HanlinScriptWidgetOriginal
+2026-12-12T05:36:58.0754660Z [934 / 1292] HanlinScriptWidgetOriginal
+2026-12-12T05:36:58.7968220Z [936 / 1292] HanlinScriptDeviceServices
+2026-12-12T05:37:01.0442160Z [936 / 1292] HanlinPlatformContractsTests-product
+2026-12-12T05:37:01.8765390Z [937 / 1292] AISDKProviderUtils
+2026-12-12T05:37:02.0247780Z [941 / 1292] HanlinScriptDeviceServicesTests-product
+2026-12-12T05:37:02.7480200Z [945 / 1294] OpenAICompatibleProvider
+2026-12-12T05:37:03.0727220Z [946 / 1298] OpenAIProvider
+2026-12-12T05:37:04.2306370Z [947 / 1302] OpenAICompatibleProvider
+2026-12-12T05:37:04.6092050Z [948 / 1302] OpenAIProvider
+2026-12-12T05:37:06.5395060Z [949 / 1302] HanlinScriptDeviceServices
+2026-12-12T05:37:09.2472510Z [957 / 1302] OpenAICompatibleProvider
+2026-12-12T05:37:09.2575990Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSoundAnalysisService.swift:319:38: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+2026-12-12T05:37:09.2703980Z [0;36m314 |[0;0m     }
+2026-12-12T05:37:09.2826070Z [0;36m315 |[0;0m     func startFile() {
+2026-12-12T05:37:09.2927010Z [0;36m316 |[0;0m         queue.async {
+2026-12-12T05:37:09.3028750Z     [0;36m|[0;0m                     |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+2026-12-12T05:37:09.3128740Z     [0;36m|[0;0m                     `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+2026-12-12T05:37:09.3231360Z [0;36m317 |[0;0m             guard !self.finished, case .file(let analyzer) = self.native else { return }
+2026-12-12T05:37:09.3331910Z [0;36m318 |[0;0m             self.started = true
+2026-12-12T05:37:09.3433920Z [0;36m319 |[0;0m             analyzer.analyze { [weak self] reachedEOF in self?.fileEnded(reachedEOF) }
+2026-12-12T05:37:09.3535340Z     [0;36m|[0;0m                                      |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+2026-12-12T05:37:09.3610250Z     [0;36m|[0;0m                                      `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+2026-12-12T05:37:09.3611280Z [0;36m320 |[0;0m         }
+2026-12-12T05:37:09.3611910Z [0;36m321 |[0;0m     }
+2026-12-12T05:37:09.3612280Z 
+2026-12-12T05:37:09.3613050Z [#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+2026-12-12T05:37:09.7360770Z [963 / 1302] OpenAIProvider-product
+2026-12-12T05:37:10.7706580Z [964 / 1302] OpenAIProvider-product
+2026-12-12T05:37:11.3575240Z [965 / 1302] OpenAIProvider-product
+2026-12-12T05:37:12.8167580Z [967 / 1303]
+2026-12-12T05:37:12.9336020Z [972 / 1303] HanlinScriptRuntime
+2026-12-12T05:37:13.1432280Z [976 / 1379] HanlinScriptContracts-product
+2026-12-12T05:37:13.2898190Z [981 / 1379]
+2026-12-12T05:37:13.4123710Z [984 / 1379]
+2026-12-12T05:37:13.5343680Z [988 / 1379]
+2026-12-12T05:37:13.6474530Z [992 / 1379]
+2026-12-12T05:37:13.8128430Z [996 / 1379]
+2026-12-12T05:37:13.9494130Z [1002 / 1379]
+2026-12-12T05:37:14.0566880Z [1006 / 1379]
+2026-12-12T05:37:14.1852730Z [1010 / 1379]
+2026-12-12T05:37:14.3215710Z [1014 / 1379]
+2026-12-12T05:37:14.5028040Z [1017 / 1379]
+2026-12-12T05:37:14.6076340Z [1019 / 1379]
+2026-12-12T05:37:14.7069740Z [1023 / 1379]
+2026-12-12T05:37:14.8274470Z [1027 / 1379]
+2026-12-12T05:37:14.9931610Z [1028 / 1379]
+2026-12-12T05:37:15.1811440Z [1030 / 1379]
+2026-12-12T05:37:15.3639410Z [1033 / 1379]
+2026-12-12T05:37:15.4686640Z [1037 / 1379]
+2026-12-12T05:37:15.5751830Z [1040 / 1379]
+2026-12-12T05:37:15.7004790Z [1043 / 1379] OpenAIProvider
+2026-12-12T05:37:15.8006310Z [1048 / 1380] HanlinScriptingSDKTests-product
+2026-12-12T05:37:15.9497890Z [1052 / 1380]
+2026-12-12T05:37:16.0508430Z [1056 / 1380] HanlinScriptServices-product
+2026-12-12T05:37:16.3344280Z [1060 / 1383] HanlinScriptingSDKTests-product
+2026-12-12T05:37:16.6394670Z [1061 / 1383] HanlinScriptingSDKTests-product
+2026-12-12T05:37:16.7641030Z [1062 / 1383] HanlinScriptingSDKTests-product
+2026-12-12T05:37:17.2767720Z [1064 / 1383] HanlinScriptingSDKTests-product
+2026-12-12T05:37:17.6683520Z [1070 / 1383] HanlinScriptWidgetOriginal
+2026-12-12T05:37:18.0845060Z [1070 / 1383] HanlinScriptingSDKTests-product
+2026-12-12T05:37:25.5833830Z [1072 / 1383] HanlinScriptWidgetOriginal
+2026-12-12T05:37:25.8037290Z [1080 / 1389] HanlinScriptServicesTests-product
+2026-12-12T05:37:26.2315460Z [1081 / 1389] HanlinScriptContractsTests-product
+2026-12-12T05:37:26.2433620Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:75:28: [1;33mwarning: [1;39m'CLGeocoder' was deprecated in macOS 26.0: Use MapKit[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-12T05:37:26.2548900Z  [0;36m73 |[0;0m                 return
+2026-12-12T05:37:26.2650360Z  [0;36m74 |[0;0m             }
+2026-12-12T05:37:26.2751500Z  [0;36m75 |[0;0m             let geocoder = CLGeocoder()
+2026-12-12T05:37:26.2853650Z     [0;36m|[0;0m                            `- [1;33mwarning: [1;39m'CLGeocoder' was deprecated in macOS 26.0: Use MapKit[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-12T05:37:26.2958750Z  [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+2026-12-12T05:37:26.3060780Z  [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+2026-12-12T05:37:26.3161880Z 
+2026-12-12T05:37:26.3264720Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:77:51: [1;33mwarning: [1;39m'cancelGeocode()' was deprecated in macOS 26.0: Use MKGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-12T05:37:26.3287060Z  [0;36m75 |[0;0m             let geocoder = CLGeocoder()
+2026-12-12T05:37:26.3287990Z  [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+2026-12-12T05:37:26.3289170Z  [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+2026-12-12T05:37:26.3290880Z     [0;36m|[0;0m                                                   `- [1;33mwarning: [1;39m'cancelGeocode()' was deprecated in macOS 26.0: Use MKGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-12T05:37:26.3292680Z  [0;36m78 |[0;0m             geocoder.reverseGeocodeLocation(CLLocation(latitude: value.coordinate.latitude, longitude: value.coordinate.longitude)) { places, error in
+2026-12-12T05:37:26.3293640Z  [0;36m79 |[0;0m                 cancellation.complete()
+2026-12-12T05:37:26.3294010Z 
+2026-12-12T05:37:26.3295940Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:78:22: [1;33mwarning: [1;39m'reverseGeocodeLocation(_:completionHandler:)' was deprecated in macOS 26.0: Use MKReverseGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-12T05:37:26.3297870Z  [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+2026-12-12T05:37:26.3299050Z  [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+2026-12-12T05:37:26.3300290Z  [0;36m78 |[0;0m             geocoder.reverseGeocodeLocation(CLLocation(latitude: value.coordinate.latitude, longitude: value.coordinate.longitude)) { places, error in
+2026-12-12T05:37:26.3302810Z     [0;36m|[0;0m                      `- [1;33mwarning: [1;39m'reverseGeocodeLocation(_:completionHandler:)' was deprecated in macOS 26.0: Use MKReverseGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-12T05:37:26.3304430Z  [0;36m79 |[0;0m                 cancellation.complete()
+2026-12-12T05:37:26.3305220Z  [0;36m80 |[0;0m                 guard error == nil else { finish(.failure(ScriptWidgetSystemServiceError.unavailable)); return }
+2026-12-12T05:37:26.3306060Z 
+2026-12-12T05:37:26.3306710Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-12T05:37:26.3684030Z [1082 / 1389] HanlinAppleCatalogExporter-product
+2026-12-12T05:37:26.6629100Z [1083 / 1393] HanlinScriptServicesTests-product
+2026-12-12T05:37:27.1658600Z [1084 / 1397] HanlinScriptContractsTests-product
+2026-12-12T05:37:27.3863800Z [1086 / 1399] HanlinScriptContractsTests-product
+2026-12-12T05:37:28.0250420Z [1093 / 1399] HanlinScriptContractsTests-product
+2026-12-12T05:37:28.2267880Z [1098 / 1403] GatewayProvider
+2026-12-12T05:37:28.7193420Z [1099 / 1403] HanlinAppleCatalogExporter-product
+2026-12-12T05:37:29.0800480Z [1101 / 1407] GatewayProvider
+2026-12-12T05:37:29.4099280Z [1101 / 1407] HanlinScriptingSDKTests-product
+2026-12-12T05:37:29.8834330Z [1103 / 1411] HanlinScriptWidgetOriginal
+2026-12-12T05:37:30.1928620Z [1106 / 1411] GoogleProvider
+2026-12-12T05:37:30.4487790Z [1120 / 1411] HanlinScriptServicesTests-product
+2026-12-12T05:37:31.0150860Z [1122 / 1411] HanlinScriptContractsTests-product
+2026-12-12T05:37:31.1886960Z [1123 / 1411] HanlinScriptContractsTests-product
+2026-12-12T05:37:31.8251710Z [1130 / 1411] AnthropicProvider
+2026-12-12T05:37:31.9367930Z [1135 / 1411] HanlinAppleCatalogExporter-product
+2026-12-12T05:37:32.0644950Z [1137 / 1411] GoogleProvider
+2026-12-12T05:37:32.3910600Z [1139 / 1411] HanlinScriptContractsTests-product
+2026-12-12T05:37:32.7460500Z [1142 / 1411] HanlinAppleCatalogExporter-product
+2026-12-12T05:37:33.3458800Z [1144 / 1411] GatewayProvider
+2026-12-12T05:37:34.0438540Z [1146 / 1411] AnthropicProvider
+2026-12-12T05:37:34.2881230Z [1147 / 1411] AnthropicProvider
+2026-12-12T05:37:34.5698600Z [1148 / 1411] GoogleProvider
+2026-12-12T05:37:35.6755940Z [1150 / 1411] GatewayProvider
+2026-12-12T05:37:36.1302970Z [1152 / 1412] HanlinScriptRuntime
+2026-12-12T05:37:36.2325420Z [1155 / 1412]
+2026-12-12T05:37:36.3760060Z [1158 / 1412]
+2026-12-12T05:37:36.8637150Z [1163 / 1413] HanlinScriptRuntimeTests-product
+2026-12-12T05:37:37.0402640Z [1166 / 1416] HanlinScriptRuntimeTests-product
+2026-12-12T05:37:37.1687480Z [1168 / 1432] HanlinScriptRuntimeTests-product
+2026-12-12T05:37:37.2934960Z [1176 / 1432]
+2026-12-12T05:37:37.4201330Z [1178 / 1432]
+2026-12-12T05:37:37.5953550Z [1180 / 1432]
+2026-12-12T05:37:37.6948520Z [1181 / 1432]
+2026-12-12T05:37:37.8191190Z [1184 / 1432]
+2026-12-12T05:37:38.1751990Z [1187 / 1432] HanlinWidgetCompiler
+2026-12-12T05:37:38.3875070Z [1188 / 1432] HanlinWidgetCompiler
+2026-12-12T05:37:38.6218170Z [1190 / 1432] HanlinWidgetCompiler
+2026-12-12T05:37:39.0144030Z [1197 / 1432] HanlinScriptRuntimeTests-product
+2026-12-12T05:37:39.3090160Z [1200 / 1433] HanlinScriptContracts-product
+2026-12-12T05:37:39.4256230Z [1201 / 1437] HanlinScriptStore
+2026-12-12T05:37:39.6423580Z [1214 / 1437] HanlinMiniAppCore-product
+2026-12-12T05:37:40.1090140Z [1216 / 1438] HanlinScriptStore
+2026-12-12T05:37:40.2131020Z [1222 / 1439] AnthropicProvider
+2026-12-12T05:37:41.0171430Z [1224 / 1439] HanlinScriptWidgetOriginal
+2026-12-12T05:37:41.1540720Z [1226 / 1443] HanlinScriptStoreTests-product
+2026-12-12T05:37:41.4686140Z [1228 / 1454] SwiftAISDK
+2026-12-12T05:37:41.5831880Z [1230 / 1454] HanlinMiniAppCoreTests-product
+2026-12-12T05:37:42.9377030Z [1231 / 1454] SwiftAISDK
+2026-12-12T05:37:44.2386780Z [1244 / 1454] SwiftAISDK
+2026-12-12T05:37:45.0799180Z [1245 / 1454] SwiftAISDK
+2026-12-12T05:37:45.6521850Z [1246 / 1454] SwiftAISDK
+2026-12-12T05:37:45.7604200Z [1247 / 1454] SwiftAISDK
+2026-12-12T05:37:48.0421580Z [1248 / 1454] SwiftAISDK-product
+2026-12-12T05:37:48.5719970Z [1249 / 1454] SwiftAISDK-product
+2026-12-12T05:37:50.0969190Z [1250 / 1454] SwiftAISDK-product
+2026-12-12T05:37:50.8154180Z [1254 / 1454] HanlinMiniAppCoreTests-product
+2026-12-12T05:37:51.8909730Z [1255 / 1454] HanlinMiniAppCoreTests-product
+2026-12-12T05:37:52.2741690Z [1258 / 1456] HanlinScriptDeviceServicesTests-product
+2026-12-12T05:37:52.6136350Z [1258 / 1456] HanlinScriptStoreTests-product
+2026-12-12T05:37:52.9042910Z [1261 / 1460] HanlinScriptStoreTests-product
+2026-12-12T05:37:53.6278570Z [1263 / 1460] HanlinScriptStoreTests-product
+2026-12-12T05:37:53.7587950Z [1271 / 1472]
+2026-12-12T05:37:53.9675640Z [1273 / 1472]
+2026-12-12T05:37:54.1471550Z [1274 / 1472] HanlinScriptStoreTests-product
+2026-12-12T05:37:54.3577670Z [1276 / 1472] HanlinScriptStoreTests-product
+2026-12-12T05:37:57.2658910Z [1277 / 1472] HanlinScriptDeviceServicesTests-product
+2026-12-12T05:37:58.9088100Z [1280 / 1472] HanlinScriptDeviceServicesTests-product
+2026-12-12T05:38:03.1483590Z [1281 / 1472] HanlinScriptStoreTests-product
+2026-12-12T05:38:03.8236600Z [1283 / 1472] HanlinScriptStoreTests-product
+2026-12-12T05:38:09.2537540Z [1289 / 1472] HanlinScriptDeviceServicesTests-product
+2026-12-12T05:38:20.7109310Z [1293 / 1472] HanlinScriptDeviceServicesTests-product
+2026-12-12T05:38:20.8025180Z [1294 / 1472] HanlinScriptDeviceServicesTests-product
+2026-12-12T05:38:21.4177270Z [1296 / 1472] HanlinScriptWidgetOriginal
+2026-12-12T05:38:21.5740890Z [1299 / 1472]
+2026-12-12T05:38:23.2644700Z [1305 / 1473]
+2026-12-12T05:38:23.6497160Z [1307 / 1477] HanlinScriptCompiler
+2026-12-12T05:38:25.1979610Z [1310 / 1477] HanlinScriptCompiler
+2026-12-12T05:38:25.6100510Z [1315 / 1477] HanlinScriptCompiler
+2026-12-12T05:38:25.7315610Z [1316 / 1477] HanlinScriptDeviceServices-product
+2026-12-12T05:38:25.8631060Z [1320 / 1478] HanlinChatCore
+2026-12-12T05:38:26.3569030Z [1320 / 1478]
+2026-12-12T05:38:26.9107470Z [1321 / 1482] HanlinMiniAppCore-product
+2026-12-12T05:38:27.3341040Z [1323 / 1482] HanlinChatCore
+2026-12-12T05:38:28.1082840Z [1325 / 1482] HanlinChatCore
+2026-12-12T05:38:28.7983710Z [1332 / 1482] HanlinScriptCompiler
+2026-12-12T05:38:29.6011620Z [1334 / 1483]
+2026-12-12T05:38:29.8723300Z [1335 / 1488]
+2026-12-12T05:38:30.3025400Z [1337 / 1488] HanlinScriptUI
+2026-12-12T05:38:32.2678260Z [1338 / 1488] HanlinScriptUI
+2026-12-12T05:38:32.7071870Z [1339 / 1488] HanlinScriptUI
+2026-12-12T05:38:33.5520570Z [1345 / 1488] HanlinScriptUI
+2026-12-12T05:38:34.0703650Z [1351 / 1489] HanlinScriptUI
+2026-12-12T05:38:34.2252050Z [1355 / 1490] HanlinAppleCatalogExporter-product
+2026-12-12T05:38:34.6645580Z [1357 / 1494] HanlinScriptingApplicationRuntime
+2026-12-12T05:38:35.0872600Z [1358 / 1494] HanlinScriptingApplicationRuntime
+2026-12-12T05:38:35.2720490Z [1360 / 1494] HanlinScriptingApplicationRuntime
+2026-12-12T05:38:36.6497320Z [1366 / 1499] HanlinScriptingApplicationRuntime
+2026-12-12T05:38:36.6602220Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift:31:24: [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+2026-12-12T05:38:36.6705430Z  [0;36m29 |[0;0m     /// True in the widget extension, where WidgetKit draws the elements.
+2026-12-12T05:38:36.6807150Z  [0;36m30 |[0;0m     static let isWidgetExtension = Bundle.main.bundleURL.pathExtension == "appex"
+2026-12-12T05:38:36.6908720Z  [0;36m31 |[0;0m     private static let effectType: (any Decodable.Type)? = {
+2026-12-12T05:38:36.7011440Z     [0;36m|[0;0m                        |- [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+2026-12-12T05:38:36.7114340Z     [0;36m|[0;0m                        |- [1;39mnote: [1;39madd '@MainActor' to make static property 'effectType' part of global actor 'MainActor'[0;0m
+2026-12-12T05:38:36.7225520Z     [0;36m|[0;0m                        `- [1;39mnote: [1;39mdisable concurrency-safety checks if accesses are protected by an external synchronization mechanism[0;0m
+2026-12-12T05:38:36.7328070Z  [0;36m32 |[0;0m         guard isWidgetExtension else { return nil }
+2026-12-12T05:38:36.7456730Z  [0;36m33 |[0;0m         guard let type = _typeByName("9WidgetKit24_ClockHandRotationEffectV") as? any Decodable.Type else {
+2026-12-12T05:38:36.7557970Z 
+2026-12-12T05:38:36.7659440Z [#MutableGlobalVariable]: <https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable>
+2026-12-12T05:38:37.3168540Z [1367 / 1499] HanlinScriptExtensions
+2026-12-12T05:38:37.6579100Z [1369 / 1499] HanlinScriptExtensions
+2026-12-12T05:38:38.7601230Z [1374 / 1499] HanlinScriptingApplicationRuntimeTests-product
+2026-12-12T05:38:42.0073530Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift:31:24: [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+2026-12-12T05:38:42.0175880Z  [0;36m29 |[0;0m     /// True in the widget extension, where WidgetKit draws the elements.
+2026-12-12T05:38:42.0218790Z  [0;36m30 |[0;0m     static let isWidgetExtension = Bundle.main.bundleURL.pathExtension == "appex"
+2026-12-12T05:38:42.0424070Z  [0;36m31 |[0;0m     private static let effectType: (any Decodable.Type)? = {
+2026-12-12T05:38:42.0542690Z     [0;36m|[0;0m                        |- [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+2026-12-12T05:38:42.0646380Z     [0;36m|[0;0m                        |- [1;39mnote: [1;39madd '@MainActor' to make static property 'effectType' part of global actor 'MainActor'[0;0m
+2026-12-12T05:38:42.0746950Z     [0;36m|[0;0m                        `- [1;39mnote: [1;39mdisable concurrency-safety checks if accesses are protected by an external synchronization mechanism[0;0m
+2026-12-12T05:38:42.0870540Z  [0;36m32 |[0;0m         guard isWidgetExtension else { return nil }
+2026-12-12T05:38:42.1032560Z  [0;36m33 |[0;0m         guard let type = _typeByName("9WidgetKit24_ClockHandRotationEffectV") as? any Decodable.Type else {
+2026-12-12T05:38:42.1184090Z 
+2026-12-12T05:38:42.1330220Z [#MutableGlobalVariable]: <https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable>
+2026-12-12T05:38:42.1481990Z [1376 / 1499] HanlinScriptingApplicationRuntime
+2026-12-12T05:38:42.2485580Z [1377 / 1499] HanlinScriptingApplicationRuntime
+2026-12-12T05:38:46.3144240Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:98:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:38:46.3248050Z  [0;36m96 |[0;0m     func validatedIntent() throws -> HanlinGenericWidgetActionIntent {
+2026-12-12T05:38:46.3348530Z  [0;36m97 |[0;0m         _ = try widgetExtensionCommand(commandJSON)
+2026-12-12T05:38:46.3449980Z  [0;36m98 |[0;0m         var intent = HanlinGenericWidgetActionIntent()
+2026-12-12T05:38:46.3551470Z     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:38:46.3663440Z  [0;36m99 |[0;0m         intent.commandJSON = commandJSON
+2026-12-12T05:38:46.3763060Z [0;36m100 |[0;0m         return intent
+2026-12-12T05:38:46.3864130Z 
+2026-12-12T05:38:46.3966560Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:129:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:38:46.4066390Z [0;36m127 |[0;0m     func validatedIntent() throws -> HanlinSetWidgetValueIntent {
+2026-12-12T05:38:46.4167400Z [0;36m128 |[0;0m         _ = try widgetExtensionCommand(commandJSON)
+2026-12-12T05:38:46.4268850Z [0;36m129 |[0;0m         var intent = HanlinSetWidgetValueIntent()
+2026-12-12T05:38:46.4370640Z     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:38:46.4472840Z [0;36m130 |[0;0m         intent.commandJSON = commandJSON
+2026-12-12T05:38:46.4574510Z [0;36m131 |[0;0m         intent.value = value
+2026-12-12T05:38:46.4675380Z 
+2026-12-12T05:38:46.4777000Z [#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+2026-12-12T05:38:46.4878060Z [1377 / 1499] HanlinScriptExtensions
+2026-12-12T05:38:46.6885960Z [1380 / 1499] HanlinScriptingApplicationRuntimeTests-product
+2026-12-12T05:38:46.8256080Z [1382 / 1499]
+2026-12-12T05:38:47.3050510Z [1383 / 1500] HanlinScriptCompilerTests-product/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift:232:16: [1;33mwarning: [1;39mvalue 'commit' was defined but never used; consider replacing with boolean test[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-12T05:38:47.3122330Z  [0;36m230 |[0;0m         var summary = "Storage consistency verified."
+2026-12-12T05:38:47.3123110Z  [0;36m231 |[0;0m 
+2026-12-12T05:38:47.3123640Z  [0;36m232 |[0;0m         if let commit {
+2026-12-12T05:38:47.3124790Z      [0;36m|[0;0m                `- [1;33mwarning: [1;39mvalue 'commit' was defined but never used; consider replacing with boolean test[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-12T05:38:47.3126140Z  [0;36m233 |[0;0m             if let actual = actualRevPrefix, let expected = commitSnapPrefix, actual != expected {
+2026-12-12T05:38:47.3126870Z  [0;36m234 |[0;0m                 failingStage = "checkedRevision"
+2026-12-12T05:38:47.3127200Z 
+2026-12-12T05:38:47.3127630Z [#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+2026-12-12T05:38:47.3128000Z 
+2026-12-12T05:38:47.4397090Z [1385 / 1500] HanlinScriptCompilerTests-product
+2026-12-12T05:38:47.6416280Z [1386 / 1500] AISDKProviderUtils
+2026-12-12T05:38:47.7929050Z [1388 / 1501] OpenAICompatibleProvider
+2026-12-12T05:38:48.4769740Z [1390 / 1501] GoogleProvider
+2026-12-12T05:38:48.6133000Z [1391 / 1504] HanlinLegacyWidgetStoreFixture
+2026-12-12T05:38:49.1811450Z [1391 / 1504] HanlinScriptDeviceServicesTests-product
+2026-12-12T05:38:49.3461880Z [1394 / 1504] AISDKJSONSchema
+2026-12-12T05:38:49.5875900Z [1401 / 1504] HanlinLegacyWidgetStoreFixture
+2026-12-12T05:38:49.8664770Z [1404 / 1504] HanlinLegacyWidgetStoreFixture
+2026-12-12T05:38:49.9820600Z [1410 / 1504] HanlinLegacyWidgetStoreFixture
+2026-12-12T05:38:50.4248780Z [1412 / 1508] HanlinScriptExtensionsTests-product
+2026-12-12T05:38:50.5998800Z [1414 / 1508] HanlinScriptCompilerTests-product
+2026-12-12T05:38:51.2617690Z [1423 / 1508]
+2026-12-12T05:38:51.6288360Z [1426 / 1508] SwiftAISDK
+2026-12-12T05:38:51.8904240Z [1429 / 1508] HanlinChatCore-product
+2026-12-12T05:38:52.6135710Z [1433 / 1509] HanlinChatCoreTests-product
+2026-12-12T05:38:52.8239600Z [1436 / 1509] HanlinScriptUI-product
+2026-12-12T05:38:52.9241200Z [1439 / 1513] HanlinScriptUI-product
+2026-12-12T05:38:54.6510240Z [1440 / 1513] HanlinScriptExtensions
+2026-12-12T05:38:54.9358670Z [1442 / 1513] HanlinChatCoreTests-product
+2026-12-12T05:39:00.2906410Z [1444 / 1513] HanlinChatCoreTests-product
+2026-12-12T05:39:00.3749190Z [1448 / 1513] HanlinScriptCompilerTests-product
+2026-12-12T05:39:01.7771070Z [1450 / 1514] HanlinScriptUITests-product
+2026-12-12T05:39:02.5556790Z [1451 / 1514] HanlinScriptUITests-product
+2026-12-12T05:39:02.6863660Z [1453 / 1518] HanlinScriptUITests-product
+2026-12-12T05:39:02.8752640Z [1454 / 1518] HanlinScriptUITests-product
+2026-12-12T05:39:03.0832170Z [1463 / 1518] HanlinScriptUITests-product
+2026-12-12T05:39:03.7143200Z [1469 / 1519] HanlinScriptUITests-product
+2026-12-12T05:39:04.3143210Z [1469 / 1519] HanlinScriptingApplicationRuntimeTests-product
+2026-12-12T05:39:04.8080810Z [1472 / 1523] HanlinScriptingApplicationRuntimeTests-product
+2026-12-12T05:39:04.9084630Z [1480 / 1523] HanlinScriptingApplicationRuntimeTests-product
+2026-12-12T05:39:05.7426630Z [1482 / 1523] HanlinScriptingApplicationRuntimeTests-product
+2026-12-12T05:39:05.8518650Z [1483 / 1523] HanlinScriptUITests-product
+2026-12-12T05:39:06.0937950Z [1487 / 1523]
+2026-12-12T05:39:06.1967320Z [1488 / 1523]
+2026-12-12T05:39:08.3669710Z [1493 / 1524] HanlinScriptExtensionsTests-product
+2026-12-12T05:39:08.5445880Z [1496 / 1530] HanlinScriptExtensionsTests-product
+2026-12-12T05:39:09.1792430Z [1500 / 1530] HanlinScriptExtensionsTests-product
+2026-12-12T05:39:11.3818820Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:155:15: [1;33mwarning: [1;39m'catch' block is unreachable because no errors are thrown in 'do' block[0;0m
+2026-12-12T05:39:11.3926780Z  [0;36m153 |[0;0m                 try output.seekToEnd()
+2026-12-12T05:39:11.4031620Z  [0;36m154 |[0;0m                 try output.write(contentsOf: bytes)
+2026-12-12T05:39:11.4133350Z  [0;36m155 |[0;0m             } catch {
+2026-12-12T05:39:11.4235110Z      [0;36m|[0;0m               `- [1;33mwarning: [1;39m'catch' block is unreachable because no errors are thrown in 'do' block[0;0m
+2026-12-12T05:39:11.4336850Z  [0;36m156 |[0;0m                 print("Original HTTP diagnostic could not record \(label)/\(phase): \(error)")
+2026-12-12T05:39:11.4439340Z  [0;36m157 |[0;0m             }
+2026-12-12T05:39:11.4540340Z 
+2026-12-12T05:39:11.4643050Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:299:27: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+2026-12-12T05:39:11.4745550Z  [0;36m297 |[0;0m             try program.validate(engine: .scriptwidget)
+2026-12-12T05:39:11.4847960Z  [0;36m298 |[0;0m             try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(program.javaScript)
+2026-12-12T05:39:11.4961410Z  [0;36m299 |[0;0m             let context = try #require(JSContext())
+2026-12-12T05:39:11.5081730Z      [0;36m|[0;0m                           `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+2026-12-12T05:39:11.5185410Z  [0;36m300 |[0;0m             let native = try HanlinOriginalScriptWidgetSession(context: context,
+2026-12-12T05:39:11.5288170Z  [0;36m301 |[0;0m                 root: root.appending(path: label), identity: UUID().uuidString,
+2026-12-12T05:39:11.5389490Z 
+2026-12-12T05:39:11.5491050Z [#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+2026-12-12T05:39:11.5604580Z [1501 / 1530] HanlinScriptingApplicationRuntimeTests-product
+2026-12-12T05:39:12.6721250Z [1504 / 1530] HanlinScriptExtensionsTests-product
+2026-12-12T05:39:17.1939800Z [1514 / 1530] HanlinScriptExtensionsTests-product
+2026-12-12T05:39:17.2078270Z macro expansion #expect:2:7: [1;33mwarning: [1;39mresult of call to 'contains' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-12T05:39:17.2206860Z `- /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetExecutionLimitTests.swift:94:83: [1;39mnote: [1;39mexpanded code originates here[0;0m
+2026-12-12T05:39:17.2310890Z  [0;36m92 |[0;0m         let encoded = String(decoding: try JSONEncoder().encode(source), as: UTF8.self)
+2026-12-12T05:39:17.2434270Z  [0;36m93 |[0;0m         context.evaluateScript("__scriptWidgetPrepareEval(\(encoded))")
+2026-12-12T05:39:17.2588750Z  [0;36m94 |[0;0m         [4;39m#expect((context.exception?.toString() ?? "").contains("caller-selected"))[0;0m
+2026-12-12T05:39:17.2589780Z     [0;36m|[0;0m         `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+2026-12-12T05:39:17.2704660Z [0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+2026-12-12T05:39:17.2843270Z [0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall((context.exception?.toString() ?? "").self,calling: {
+2026-12-12T05:39:17.3048280Z [0;36m    |[0;0m[0;36m2 |[0;0m   $0?.contains($1)
+2026-12-12T05:39:17.3158130Z [0;36m    |[0;0m  [0;36m|[0;0m       `- [1;33mwarning: [1;39mresult of call to 'contains' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-12T05:39:17.3282530Z [0;36m    |[0;0m[0;36m3 |[0;0m },"caller-selected",expression: .__fromFunctionCall(.__fromSyntaxNode(#"(context.exception?.toString() ?? "")"#),"contains",(nil,.__fromStringLiteral(#""caller-selected""#, "caller-selected"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+2026-12-12T05:39:17.3284640Z [0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+2026-12-12T05:39:17.3295250Z  [0;36m95 |[0;0m         let declaration = HanlinNativePresentationMetadata(engine: .scriptwidget, sourcePath: "view.jsx", sourceFormat: "jsx")
+2026-12-12T05:39:17.3402110Z  [0;36m96 |[0;0m         #expect(throws: (any Error).self) {
+2026-12-12T05:39:17.3520280Z 
+2026-12-12T05:39:17.3629080Z macro expansion #expect:1:60: [1;33mwarning: [1;39mleft side of nil coalescing operator '??' has non-optional type 'String?', so the right side is never used[0;0m
+2026-12-12T05:39:17.3735360Z `- /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetExecutionLimitTests.swift:94:83: [1;39mnote: [1;39mexpanded code originates here[0;0m
+2026-12-12T05:39:17.3841510Z  [0;36m92 |[0;0m         let encoded = String(decoding: try JSONEncoder().encode(source), as: UTF8.self)
+2026-12-12T05:39:17.3951670Z  [0;36m93 |[0;0m         context.evaluateScript("__scriptWidgetPrepareEval(\(encoded))")
+2026-12-12T05:39:17.4061620Z  [0;36m94 |[0;0m         [4;39m#expect((context.exception?.toString() ?? "").contains("caller-selected"))[0;0m
+2026-12-12T05:39:17.4168690Z     [0;36m|[0;0m         `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+2026-12-12T05:39:17.4270200Z [0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+2026-12-12T05:39:17.4372080Z [0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall(([4;39mcontext.exception?.toString()[0;0m ?? "").self,calling: {
+2026-12-12T05:39:17.4483530Z [0;36m    |[0;0m  [0;36m|[0;0m                                                            `- [1;33mwarning: [1;39mleft side of nil coalescing operator '??' has non-optional type 'String?', so the right side is never used[0;0m
+2026-12-12T05:39:17.4585550Z [0;36m    |[0;0m[0;36m2 |[0;0m   $0?.contains($1)
+2026-12-12T05:39:17.4691600Z [0;36m    |[0;0m[0;36m3 |[0;0m },"caller-selected",expression: .__fromFunctionCall(.__fromSyntaxNode(#"(context.exception?.toString() ?? "")"#),"contains",(nil,.__fromStringLiteral(#""caller-selected""#, "caller-selected"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+2026-12-12T05:39:17.4802200Z [0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+2026-12-12T05:39:17.4936180Z  [0;36m95 |[0;0m         let declaration = HanlinNativePresentationMetadata(engine: .scriptwidget, sourcePath: "view.jsx", sourceFormat: "jsx")
+2026-12-12T05:39:17.5037970Z  [0;36m96 |[0;0m         #expect(throws: (any Error).self) {
+2026-12-12T05:39:17.5139930Z 
+2026-12-12T05:39:17.5247580Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift:386:17: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:17.5351050Z [0;36m384 |[0;0m 
+2026-12-12T05:39:17.5452690Z [0;36m385 |[0;0m         let invalidIdentityRequest = Task<Void, Error> {
+2026-12-12T05:39:17.5554590Z [0;36m386 |[0;0m             var intent = HanlinInvokeScriptActionIntent(
+2026-12-12T05:39:17.5670310Z     [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:17.5773000Z [0;36m387 |[0;0m                 identity: identity, actionName: "runRuntime", parametersJSON: parameters)
+2026-12-12T05:39:17.5874890Z [0;36m388 |[0;0m             intent.installedPackageID = "../Installed"
+2026-12-12T05:39:17.5974600Z 
+2026-12-12T05:39:17.6076080Z [#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+2026-12-12T05:39:17.6176840Z [#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+2026-12-12T05:39:17.6277220Z [1515 / 1530] HanlinChatCoreTests-product
+2026-12-12T05:39:17.9450480Z [1516 / 1530] HanlinChatCoreTests-product
+2026-12-12T05:39:18.1116530Z [1517 / 1530] HanlinChatCoreTests-product
+2026-12-12T05:39:18.1335080Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:93:69: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'context.objectForKeyedSubscript("__captured")' never equals 'nil' (from macro 'require')[0;0m
+2026-12-12T05:39:18.1443970Z  [0;36m91 |[0;0m                 context.setObject(begin, forKeyedSubscript: "__beginOriginalPromise" as NSString)
+2026-12-12T05:39:18.1546450Z  [0;36m92 |[0;0m                 context.evaluateScript("globalThis.__originalSettlements = []; globalThis.__captured = {token:'original'};")
+2026-12-12T05:39:18.1650210Z  [0;36m93 |[0;0m                 capturedObject = JSManagedValue(value: try #require([4;39mcontext.objectForKeyedSubscript("__captured")[0;0m))
+2026-12-12T05:39:18.1752410Z     [0;36m|[0;0m                                                                     `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'context.objectForKeyedSubscript("__captured")' never equals 'nil' (from macro 'require')[0;0m
+2026-12-12T05:39:18.1854510Z  [0;36m94 |[0;0m                 context.evaluateScript("""
+2026-12-12T05:39:18.1900800Z  [0;36m95 |[0;0m                     (async function(captured) {
+2026-12-12T05:39:18.1901490Z 
+2026-12-12T05:39:18.1906000Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:123:16: [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-12T05:39:18.1913460Z [0;36m121 |[0;0m 
+2026-12-12T05:39:18.1913970Z [0;36m122 |[0;0m     func resolve(_ value: String) {
+2026-12-12T05:39:18.1915180Z [0;36m123 |[0;0m         native.onJavaScriptQueue [4;39m{ autoreleasepool { operation.resolve?.call(withArguments: [value]) } }[0;0m
+2026-12-12T05:39:18.1916390Z     [0;36m|[0;0m                `- [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-12T05:39:18.1917290Z [0;36m124 |[0;0m     }
+2026-12-12T05:39:18.1917590Z [0;36m125 |[0;0m 
+2026-12-12T05:39:18.1917740Z 
+2026-12-12T05:39:18.1919180Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:127:16: [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-12T05:39:18.1921020Z [0;36m125 |[0;0m 
+2026-12-12T05:39:18.1921470Z [0;36m126 |[0;0m     func reject(_ value: String) {
+2026-12-12T05:39:18.1922700Z [0;36m127 |[0;0m         native.onJavaScriptQueue [4;39m{ autoreleasepool { operation.reject?.call(withArguments: [value]) } }[0;0m
+2026-12-12T05:39:18.1924050Z     [0;36m|[0;0m                `- [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-12T05:39:18.1927020Z [0;36m128 |[0;0m     }
+2026-12-12T05:39:18.1927420Z [0;36m129 |[0;0m 
+2026-12-12T05:39:18.1927650Z 
+2026-12-12T05:39:18.1928040Z [#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+2026-12-12T05:39:18.3471630Z [1520 / 1530] HanlinScriptingApplicationRuntimeTests-product
+2026-12-12T05:39:32.3384220Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:368:53: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'HanlinOriginalScriptWidgetSession.supportScript("util.js")' never equals 'nil' (from macro 'require')[0;0m
+2026-12-12T05:39:32.3483650Z  [0;36m366 |[0;0m                 context.exceptionHandler = { _, error in failed(error?.toString() ?? "Native HTTP fixture exception") }
+2026-12-12T05:39:32.3587520Z  [0;36m367 |[0;0m                 context.evaluateScript("globalThis.$storage = {set: __httpTestStore};")
+2026-12-12T05:39:32.3688530Z  [0;36m368 |[0;0m                 context.evaluateScript(try #require([4;39mHanlinOriginalScriptWidgetSession.supportScript("util.js")[0;0m))
+2026-12-12T05:39:32.3789360Z      [0;36m|[0;0m                                                     `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'HanlinOriginalScriptWidgetSession.supportScript("util.js")' never equals 'nil' (from macro 'require')[0;0m
+2026-12-12T05:39:32.3889700Z  [0;36m369 |[0;0m                 context.evaluateScript(program.javaScript)
+2026-12-12T05:39:32.3991890Z  [0;36m370 |[0;0m                 recordStage(label, "evaluating")
+2026-12-12T05:39:32.4018710Z 
+2026-12-12T05:39:32.4104480Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1488:13: [1;33mwarning: [1;39mvariable 'toggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4109420Z [0;36m1486 |[0;0m         let toggleCommand = HanlinWidgetActionCommand(context: context, actionID: "backup", desiredValue: false)
+2026-12-12T05:39:32.4111060Z [0;36m1487 |[0;0m         let toggleOriginal = try HanlinSetWidgetValueIntent(command: toggleCommand, value: false)
+2026-12-12T05:39:32.4113540Z [0;36m1488 |[0;0m         var toggle = try HanlinSetExtensionWidgetValueIntent(wrapping: toggleOriginal)
+2026-12-12T05:39:32.4119960Z      [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'toggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4122690Z [0;36m1489 |[0;0m         for value in [true, true, false, false] {
+2026-12-12T05:39:32.4123880Z [0;36m1490 |[0;0m             // App Intents may restore the intended Boolean after initialization.
+2026-12-12T05:39:32.4124800Z 
+2026-12-12T05:39:32.4128310Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1538:17: [1;33mwarning: [1;39mvariable 'restored' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4130360Z [0;36m1536 |[0;0m             // Exercise the real entry points with parameters restored by the OS,
+2026-12-12T05:39:32.4131550Z [0;36m1537 |[0;0m             // so initializer-only validation cannot admit a different context.
+2026-12-12T05:39:32.4134130Z [0;36m1538 |[0;0m             var restored = HanlinWidgetExtensionActionIntent()
+2026-12-12T05:39:32.4136220Z      [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'restored' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4138740Z [0;36m1539 |[0;0m             restored.commandJSON = original.commandJSON
+2026-12-12T05:39:32.4139640Z [0;36m1540 |[0;0m             await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+2026-12-12T05:39:32.4140130Z 
+2026-12-12T05:39:32.4143250Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1543:17: [1;33mwarning: [1;39mvariable 'restoredToggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4148170Z [0;36m1541 |[0;0m                 _ = try await restored.perform()
+2026-12-12T05:39:32.4149640Z [0;36m1542 |[0;0m             }
+2026-12-12T05:39:32.4151210Z [0;36m1543 |[0;0m             var restoredToggle = HanlinSetExtensionWidgetValueIntent()
+2026-12-12T05:39:32.4155540Z      [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'restoredToggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4163040Z [0;36m1544 |[0;0m             restoredToggle.commandJSON = originalToggle.commandJSON
+2026-12-12T05:39:32.4165680Z [0;36m1545 |[0;0m             restoredToggle.value = true
+2026-12-12T05:39:32.4166580Z 
+2026-12-12T05:39:32.4170670Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1550:13: [1;33mwarning: [1;39mvariable 'oversized' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4173050Z [0;36m1548 |[0;0m             }
+2026-12-12T05:39:32.4173570Z [0;36m1549 |[0;0m         }
+2026-12-12T05:39:32.4174260Z [0;36m1550 |[0;0m         var oversized = HanlinWidgetExtensionActionIntent()
+2026-12-12T05:39:32.4227740Z      [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'oversized' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4230120Z [0;36m1551 |[0;0m         oversized.commandJSON = String(repeating: " ", count: 256 * 1_024 + 1)
+2026-12-12T05:39:32.4232190Z [0;36m1552 |[0;0m         await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+2026-12-12T05:39:32.4232670Z 
+2026-12-12T05:39:32.4234730Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1555:13: [1;33mwarning: [1;39mvariable 'malformed' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4237380Z [0;36m1553 |[0;0m             _ = try await oversized.perform()
+2026-12-12T05:39:32.4263800Z [0;36m1554 |[0;0m         }
+2026-12-12T05:39:32.4264520Z [0;36m1555 |[0;0m         var malformed = HanlinSetExtensionWidgetValueIntent()
+2026-12-12T05:39:32.4266330Z      [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'malformed' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4267610Z [0;36m1556 |[0;0m         malformed.commandJSON = "{"
+2026-12-12T05:39:32.4268760Z [0;36m1557 |[0;0m         await #expect(throws: DecodingError.self) {
+2026-12-12T05:39:32.4269200Z 
+2026-12-12T05:39:32.4270850Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1586:25: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])' never equals 'nil' (from macro 'require')[0;0m
+2026-12-12T05:39:32.4274850Z [0;36m1584 |[0;0m     let image = try #require(renderer.cgImage)
+2026-12-12T05:39:32.4275500Z [0;36m1585 |[0;0m     #expect(image.width == 360 && image.height == 320)
+2026-12-12T05:39:32.4277120Z [0;36m1586 |[0;0m     return try #require([4;39mNSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])[0;0m)
+2026-12-12T05:39:32.4278480Z      [0;36m|[0;0m                         `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])' never equals 'nil' (from macro 'require')[0;0m
+2026-12-12T05:39:32.4284370Z [0;36m1587 |[0;0m }
+2026-12-12T05:39:32.4291110Z [0;36m1588 |[0;0m #endif
+2026-12-12T05:39:32.4293630Z 
+2026-12-12T05:39:32.4295650Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:310:21: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4298060Z [0;36m308 |[0;0m         for invalid in ["", "latest", "../ResumeQueue", validID.uuidString + "/result"] {
+2026-12-12T05:39:32.4298860Z [0;36m309 |[0;0m             let invalidReader = Task<Void, Error> {
+2026-12-12T05:39:32.4300050Z [0;36m310 |[0;0m                 var intent = HanlinGetInvocationResultIntent()
+2026-12-12T05:39:32.4301380Z     [0;36m|[0;0m                     `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4303740Z [0;36m311 |[0;0m                 intent.invocationID = invalid
+2026-12-12T05:39:32.4304310Z [0;36m312 |[0;0m                 withUnsafeCurrentTask { $0?.cancel() }
+2026-12-12T05:39:32.4304580Z 
+2026-12-12T05:39:32.4306910Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:374:13: [1;33mwarning: [1;39mvariable 'ordinary' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4309210Z [0;36m372 |[0;0m             forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
+2026-12-12T05:39:32.4309850Z [0;36m373 |[0;0m         let id = UUID().uuidString
+2026-12-12T05:39:32.4310450Z [0;36m374 |[0;0m         var ordinary = HanlinAwaitInvocationResultIntent()
+2026-12-12T05:39:32.4311650Z     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'ordinary' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4312810Z [0;36m375 |[0;0m         ordinary.invocationID = id
+2026-12-12T05:39:32.4313430Z [0;36m376 |[0;0m         do {
+2026-12-12T05:39:32.4313770Z 
+2026-12-12T05:39:32.4315440Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:383:17: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4317430Z [0;36m381 |[0;0m 
+2026-12-12T05:39:32.4317920Z [0;36m382 |[0;0m         let request = Task<Void, Error> {
+2026-12-12T05:39:32.4318480Z [0;36m383 |[0;0m             var intent = HanlinAwaitInvocationResultIntent()
+2026-12-12T05:39:32.4319710Z     [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4320800Z [0;36m384 |[0;0m             intent.invocationID = id
+2026-12-12T05:39:32.4321570Z [0;36m385 |[0;0m             // Cancel before the public perform await; no scheduling race or host injection.
+2026-12-12T05:39:32.4321920Z 
+2026-12-12T05:39:32.4324110Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift:396:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4325680Z [0;36m394 |[0;0m     @Test(arguments: ["", "latest", "../ResumeQueue"])
+2026-12-12T05:39:32.4326640Z [0;36m395 |[0;0m     func cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value: String) async throws {
+2026-12-12T05:39:32.4327420Z [0;36m396 |[0;0m         var intent = HanlinCancelInvocationIntent()
+2026-12-12T05:39:32.4328520Z     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4329520Z [0;36m397 |[0;0m         intent.invocationID = value
+2026-12-12T05:39:32.4329920Z [0;36m398 |[0;0m         do {
+2026-12-12T05:39:32.4330400Z 
+2026-12-12T05:39:32.4332000Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift:577:21: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4333540Z [0;36m575 |[0;0m         for invalid in ["", "latest", "../ResumeQueue", validID.uuidString + "/result"] {
+2026-12-12T05:39:32.4334230Z [0;36m576 |[0;0m             let invalidRequest = Task<Void, Error> {
+2026-12-12T05:39:32.4334840Z [0;36m577 |[0;0m                 var intent = HanlinCancelInvocationIntent()
+2026-12-12T05:39:32.4336280Z     [0;36m|[0;0m                     `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-12T05:39:32.4337490Z [0;36m578 |[0;0m                 intent.invocationID = invalid
+2026-12-12T05:39:32.4338090Z [0;36m579 |[0;0m                 withUnsafeCurrentTask { $0?.cancel() }
+2026-12-12T05:39:32.4338330Z 
+2026-12-12T05:39:32.4338790Z [#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+2026-12-12T05:39:32.4339950Z [1524 / 1530] HanlinScriptExtensionsTests-product
+2026-12-12T05:39:33.8410800Z [1526 / 1530] HanlinScriptExtensionsTests-product
+2026-12-12T05:39:33.9901800Z [1527 / 1530] HanlinScriptExtensionsTests-product
+2026-12-12T05:39:34.2485320Z [1528 / 1530] HanlinScriptExtensionsTests-product
+2026-12-12T05:39:34.7030460Z Build complete! (228.97 sec)
+2026-12-12T05:39:38.2868450Z ◇ Test run started.
+2026-12-12T05:39:38.2905250Z ↳ Testing Library Version: 2403
+2026-12-12T05:39:38.2906240Z ↳ Target Platform: arm64e-apple-macos14.0
+2026-12-12T05:39:38.2907000Z ◇ Suite "Script Mini App registration and discovery" started.
+2026-12-12T05:39:38.2942020Z ◇ Test "Prepared action identifiers preserve export case, round trip, and reject malformed values" started.
+2026-12-12T05:39:38.2943560Z ◇ Test "Every plural capability member must be a string without partial-list recovery" started.
+2026-12-12T05:39:38.2954120Z ◇ Test "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.2955610Z ◇ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" started.
+2026-12-12T05:39:38.2956660Z ◇ Test "Stored package snapshot conforms to HanlinMiniAppRegistration and validates" started.
+2026-12-12T05:39:38.2957580Z ◇ Test "Ambiguous assistant kinds need an exact registered handler without foreground fallback" started.
+2026-12-12T05:39:38.2958780Z ◇ Test "Legacy descriptor JSON without supportedExposures decodes seamlessly with default derivation" started.
+2026-12-12T05:39:38.2960320Z ◇ Test "HanlinScriptPackageDiscovery discovers registrations and builds catalog snapshot" started.
+2026-12-12T05:39:38.2961370Z ◇ Test "Normal legacy foreground script package gets expected app/index.tsx behavior" started.
+2026-12-12T05:39:38.2962700Z ◇ Test "Prepared action exports retain their identities behind one canonical App Intent bridge" started.
+2026-12-12T05:39:38.2964190Z ◇ Test "Present non-array action capabilities reject registration even with a valid singular" started.
+2026-12-12T05:39:38.2965610Z ◇ Test "Unknown and future exposure raw values survive Codable round-trip" started.
+2026-12-12T05:39:38.2966870Z ◇ Test "NativeScript package preserves nativeScript implementation, runtimeProfile, and exposures" started.
+2026-12-12T05:39:38.2968470Z ◇ Test "Several dedicated assistant tools preserve their sources, configuration and installed identities" started.
+2026-12-12T05:39:38.2970210Z ◇ Test "Exposure-only package does not get fake .app entrypoint and retains declared exposures in catalog snapshot" started.
+2026-12-12T05:39:38.2972080Z ◇ Test "Prepared action handlers resolve to the installed bundle without a second source prefix" started.
+2026-12-12T05:39:38.2973280Z ◇ Test "Different App Intent handlers, runtimes and context sets remain conflicting canonical routes" started.
+2026-12-12T05:39:38.2974530Z ◇ Test "Explicit plural capabilities override every legacy singular shape without union" started.
+2026-12-12T05:39:38.2975620Z ◇ Test "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:38.2976720Z ◇ Test "Declared action schemas preserve exact values through registration and the original catalog" started.
+2026-12-12T05:39:38.2977920Z ◇ Test "Declared schema dialects are preserved as metadata without asserting engine support" started.
+2026-12-12T05:39:38.2979090Z ◇ Test "Identical foreground entries still violate the canonical unique-kind contract" started.
+2026-12-12T05:39:38.2980210Z ◇ Test "Absent action schemas preserve the original input default and absent output" started.
+2026-12-12T05:39:38.2981350Z ◇ Test "Different assistant identities cannot alias the same dedicated handler" started.
+2026-12-12T05:39:38.2982420Z ◇ Test "Absent plural capabilities preserve valid legacy singleton identifiers" started.
+2026-12-12T05:39:38.2983450Z ◇ Test "Ignored malformed action entries retain their original omission and valid action order" started.
+2026-12-12T05:39:38.2984490Z ◇ Test "Legacy-format NativeScript package with hanlinRuntime manifest field resolves to .nativeScript" started.
+2026-12-12T05:39:38.2985650Z ◇ Test "Manifest declared supportedExposures (translation_ui, widget, app_intent) are exposed in appDescriptor" started.
+2026-12-12T05:39:38.2986780Z ◇ Test "Plural capability identifiers propagate the original typed error without normalization" started.
+2026-12-12T05:39:38.2987910Z ◇ Test "Package entrypoint kinds bridge bidirectionally to canonical kinds" started.
+2026-12-12T05:39:38.2989000Z ◇ Test case passing 1 argument json → "null" to "Every plural capability member must be a string without partial-list recovery" started.
+2026-12-12T05:39:38.2990440Z ◇ Test case passing 1 argument json → "true" to "Every plural capability member must be a string without partial-list recovery" started.
+2026-12-12T05:39:38.2992650Z ✘ Test "Every plural capability member must be a string without partial-list recovery" recorded an issue with 1 argument json → "null" at HanlinScriptMiniAppRegistrationTests.swift:1052:25: Issue recorded
+2026-12-12T05:39:38.2994190Z ↳ An invalid member must reject the whole action instead of keeping valid members
+2026-12-12T05:39:38.2995760Z ✘ Test "Every plural capability member must be a string without partial-list recovery" recorded an issue with 1 argument json → "true" at HanlinScriptMiniAppRegistrationTests.swift:1052:25: Issue recorded
+2026-12-12T05:39:38.2996700Z ↳ An invalid member must reject the whole action instead of keeping valid members
+2026-12-12T05:39:38.2997810Z ◇ Test case passing 1 argument json → "0" to "Every plural capability member must be a string without partial-list recovery" started.
+2026-12-12T05:39:38.2999130Z ◇ Test case passing 2 arguments field → "inputSchema", json → "null" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3000460Z ◇ Test case passing 1 argument json → "{}" to "Every plural capability member must be a string without partial-list recovery" started.
+2026-12-12T05:39:38.3001940Z ✘ Test "Every plural capability member must be a string without partial-list recovery" recorded an issue with 1 argument json → "0" at HanlinScriptMiniAppRegistrationTests.swift:1052:25: Issue recorded
+2026-12-12T05:39:38.3002960Z ↳ An invalid member must reject the whole action instead of keeping valid members
+2026-12-12T05:39:38.3010700Z ◇ Test case passing 1 argument json → "[]" to "Every plural capability member must be a string without partial-list recovery" started.
+2026-12-12T05:39:38.3020540Z ✘ Test "Every plural capability member must be a string without partial-list recovery" recorded an issue with 1 argument json → "{}" at HanlinScriptMiniAppRegistrationTests.swift:1052:25: Issue recorded
+2026-12-12T05:39:38.3021520Z ↳ An invalid member must reject the whole action instead of keeping valid members
+2026-12-12T05:39:38.3022660Z ✘ Test "Every plural capability member must be a string without partial-list recovery" recorded an issue with 1 argument json → "[]" at HanlinScriptMiniAppRegistrationTests.swift:1052:25: Issue recorded
+2026-12-12T05:39:38.3023590Z ↳ An invalid member must reject the whole action instead of keeping valid members
+2026-12-12T05:39:38.3024570Z ◇ Test case passing 2 arguments field → "inputSchema", json → "true" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3026010Z ◇ Test case passing 1 argument runtime → .hanlinNativeScript to "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" started.
+2026-12-12T05:39:38.3027320Z ◇ Test case passing 1 argument runtime → .hanlinExpo to "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" started.
+2026-12-12T05:39:38.3028870Z ◇ Test case passing 2 arguments field → "inputSchema", json → "[]" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3030360Z ◇ Test case passing 2 arguments field → "inputSchema", json → ""schema"" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3031560Z ◇ Test case passing 2 arguments field → "inputSchema", json → "{"$schema":1}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3032880Z ◇ Test case passing 2 arguments field → "inputSchema", json → "{"$schema":"relative"}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3034040Z ◇ Test case passing 2 arguments field → "outputSchema", json → "null" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3035250Z ◇ Test case passing 2 arguments field → "outputSchema", json → "true" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3036470Z ◇ Test case passing 2 arguments field → "outputSchema", json → "[]" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3037580Z ◇ Test case passing 2 arguments field → "outputSchema", json → ""schema"" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3038840Z ◇ Test case passing 2 arguments field → "outputSchema", json → "{"$schema":1}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3039980Z ◇ Test case passing 1 argument json → "null" to "Present non-array action capabilities reject registration even with a valid singular" started.
+2026-12-12T05:39:38.3041340Z ✘ Test "Present non-array action capabilities reject registration even with a valid singular" recorded an issue with 1 argument json → "null" at HanlinScriptMiniAppRegistrationTests.swift:1033:25: Issue recorded
+2026-12-12T05:39:38.3042390Z ↳ A present malformed plural field must not fall back to the singular capability
+2026-12-12T05:39:38.3043550Z ◇ Test case passing 1 argument json → ""storage"" to "Present non-array action capabilities reject registration even with a valid singular" started.
+2026-12-12T05:39:38.3044900Z ✘ Test "Present non-array action capabilities reject registration even with a valid singular" recorded an issue with 1 argument json → ""storage"" at HanlinScriptMiniAppRegistrationTests.swift:1033:25: Issue recorded
+2026-12-12T05:39:38.3045900Z ↳ A present malformed plural field must not fall back to the singular capability
+2026-12-12T05:39:38.3047110Z ◇ Test case passing 2 arguments field → "outputSchema", json → "{"$schema":"relative"}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+2026-12-12T05:39:38.3048220Z ◇ Test case passing 1 argument json → "true" to "Present non-array action capabilities reject registration even with a valid singular" started.
+2026-12-12T05:39:38.3049590Z ✘ Test "Present non-array action capabilities reject registration even with a valid singular" recorded an issue with 1 argument json → "true" at HanlinScriptMiniAppRegistrationTests.swift:1033:25: Issue recorded
+2026-12-12T05:39:38.3050490Z ↳ A present malformed plural field must not fall back to the singular capability
+2026-12-12T05:39:38.3051410Z ◇ Test case passing 1 argument json → "0" to "Present non-array action capabilities reject registration even with a valid singular" started.
+2026-12-12T05:39:38.3053150Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3054540Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3055060Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3055500Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3057020Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3058130Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3058600Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3059100Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3060180Z ✘ Test "Present non-array action capabilities reject registration even with a valid singular" recorded an issue with 1 argument json → "0" at HanlinScriptMiniAppRegistrationTests.swift:1033:25: Issue recorded
+2026-12-12T05:39:38.3061350Z ↳ A present malformed plural field must not fall back to the singular capability
+2026-12-12T05:39:38.3062270Z ◇ Test case passing 1 argument json → "{}" to "Present non-array action capabilities reject registration even with a valid singular" started.
+2026-12-12T05:39:38.3063830Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3064900Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3065390Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3065820Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3066960Z ✘ Test "Present non-array action capabilities reject registration even with a valid singular" recorded an issue with 1 argument json → "{}" at HanlinScriptMiniAppRegistrationTests.swift:1033:25: Issue recorded
+2026-12-12T05:39:38.3067900Z ↳ A present malformed plural field must not fall back to the singular capability
+2026-12-12T05:39:38.3069400Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3070490Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3070990Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3071480Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3072960Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3074090Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3074570Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3074990Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3076340Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3077400Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3077870Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3078340Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3079710Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3080980Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3081550Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3081940Z ↳   declared → ["inter-app.share", "storage"]
+2026-12-12T05:39:38.3083330Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3084330Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3084880Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3085380Z ↳   declared → ["inter-app.share", "storage"]
+2026-12-12T05:39:38.3086780Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3087940Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3088600Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3089140Z ↳   declared → ["inter-app.share", "storage"]
+2026-12-12T05:39:38.3090620Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3091750Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3092280Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3092750Z ↳   declared → ["inter-app.share", "storage"]
+2026-12-12T05:39:38.3094190Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3095220Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3095780Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3096200Z ↳   declared → ["inter-app.share", "storage"]
+2026-12-12T05:39:38.3097500Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3098500Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3099090Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3099610Z ↳   declared → ["inter-app.share", "storage"]
+2026-12-12T05:39:38.3101070Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3102100Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3102640Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3102970Z ↳   declared → []
+2026-12-12T05:39:38.3104200Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3105320Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3105730Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3106000Z ↳   declared → []
+2026-12-12T05:39:38.3107220Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3108180Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3108590Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3108850Z ↳   declared → []
+2026-12-12T05:39:38.3110030Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3110980Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3111390Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3111660Z ↳   declared → []
+2026-12-12T05:39:38.3112870Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3113830Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3114230Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3114500Z ↳   declared → []
+2026-12-12T05:39:38.3115680Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3116620Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3117020Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3117290Z ↳   declared → []
+2026-12-12T05:39:38.3117990Z ◇ Test case passing 1 argument singularJSON → ""network.fetch"" to "Explicit plural capabilities override every legacy singular shape without union" started.
+2026-12-12T05:39:38.3119530Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3120500Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3120910Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3121300Z ↳   declared → ["storage", "storage", "inter-app.share"]
+2026-12-12T05:39:38.3122780Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3123760Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3124160Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3124540Z ↳   declared → ["storage", "storage", "inter-app.share"]
+2026-12-12T05:39:38.3125830Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → ""network.fetch"" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3126800Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3127200Z ↳   action.capabilities.map(\.rawValue) → ["network.fetch"]
+2026-12-12T05:39:38.3127550Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3129150Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3130190Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3139720Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3140230Z ↳   declared → ["storage", "storage", "inter-app.share"]
+2026-12-12T05:39:38.3141680Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3142660Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3143090Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3143490Z ↳   declared → ["storage", "storage", "inter-app.share"]
+2026-12-12T05:39:38.3144780Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → ""network.fetch"" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3145750Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3146140Z ↳   action.capabilities.map(\.rawValue) → ["network.fetch"]
+2026-12-12T05:39:38.3146410Z ↳   declared → []
+2026-12-12T05:39:38.3147080Z ◇ Test case passing 1 argument singularJSON → ""Storage"" to "Explicit plural capabilities override every legacy singular shape without union" started.
+2026-12-12T05:39:38.3148790Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3149780Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3150180Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3150580Z ↳   declared → ["storage", "storage", "inter-app.share"]
+2026-12-12T05:39:38.3151840Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3152790Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3153200Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3153580Z ↳   declared → ["storage", "storage", "inter-app.share"]
+2026-12-12T05:39:38.3154960Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → ""Storage"" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3155910Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3156310Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3156660Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3157900Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → ""Storage"" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3158850Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3159240Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3159520Z ↳   declared → []
+2026-12-12T05:39:38.3160210Z ◇ Test case passing 1 argument singularJSON → "absent" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:38.3161230Z ◇ Test case passing 1 argument singularJSON → "null" to "Explicit plural capabilities override every legacy singular shape without union" started.
+2026-12-12T05:39:38.3162720Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "null" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3163700Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3164100Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3164450Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3165680Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "null" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3166650Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3167050Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3167320Z ↳   declared → []
+2026-12-12T05:39:38.3168000Z ◇ Test case passing 1 argument singularJSON → "null" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:38.3168970Z ◇ Test case passing 1 argument singularJSON → "true" to "Explicit plural capabilities override every legacy singular shape without union" started.
+2026-12-12T05:39:38.3170620Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "true" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3171580Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3171980Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3172330Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3173610Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3174580Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3174990Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3176730Z ↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+2026-12-12T05:39:38.3179130Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3180070Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3180600Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3182390Z ↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+2026-12-12T05:39:38.3184670Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "true" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3185610Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3186020Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3186290Z ↳   declared → []
+2026-12-12T05:39:38.3187520Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3188510Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3188910Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3190660Z ↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+2026-12-12T05:39:38.3192970Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3193910Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3194310Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3196580Z ↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+2026-12-12T05:39:38.3199470Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3200690Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3201130Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3202890Z ↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+2026-12-12T05:39:38.3204690Z ◇ Test case passing 1 argument singularJSON → "true" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:38.3206220Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3210810Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3211220Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3212980Z ↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+2026-12-12T05:39:38.3214800Z ◇ Test case passing 1 argument runtime → .hanlinExpo to "Declared action schemas preserve exact values through registration and the original catalog" started.
+2026-12-12T05:39:38.3215790Z ◇ Test case passing 1 argument singularJSON → "0" to "Explicit plural capabilities override every legacy singular shape without union" started.
+2026-12-12T05:39:38.3216770Z ◇ Test case passing 1 argument singularJSON → "0" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:38.3218240Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "0" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3219180Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3219610Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3219960Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3220770Z ◇ Test case passing 1 argument runtime → .hanlinNativeScript to "Declared action schemas preserve exact values through registration and the original catalog" started.
+2026-12-12T05:39:38.3222290Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "0" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3223250Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3223670Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3223940Z ↳   declared → []
+2026-12-12T05:39:38.3224590Z ◇ Test case passing 1 argument singularJSON → "[]" to "Explicit plural capabilities override every legacy singular shape without union" started.
+2026-12-12T05:39:38.3226040Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "[]" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3226970Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3227380Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3227870Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:38.3229110Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "[]" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:38.3230040Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:38.3230440Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:38.3230710Z ↳   declared → []
+2026-12-12T05:39:38.3231380Z ◇ Test case passing 1 argument singularJSON → "[]" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:38.3232340Z ◇ Test case passing 1 argument singularJSON → "{}" to "Explicit plural capabilities override every legacy singular shape without union" started.
+2026-12-12T05:39:39.1481530Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "{}" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:39.1595540Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:39.1697550Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:39.1790550Z ↳   declared → ["storage", "inter-app.share"]
+2026-12-12T05:39:39.1792080Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "{}" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+2026-12-12T05:39:39.1793280Z ↳ action.capabilities.map(\.rawValue) == declared → false
+2026-12-12T05:39:39.1793830Z ↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+2026-12-12T05:39:39.1794210Z ↳   declared → []
+2026-12-12T05:39:39.1795720Z ◇ Test case passing 1 argument singularJSON → "{}" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:39.1797010Z ◇ Test case passing 1 argument singularJSON → """" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:39.1802200Z ◇ Test case passing 1 argument singularJSON → ""Storage"" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:39.1803620Z ◇ Test case passing 1 argument singularJSON → "" storage"" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:39.1805170Z ◇ Test case passing 1 argument singularJSON → ""storage..read"" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:39.1809850Z ◇ Test case passing 1 argument singularJSON → ""תוכן"" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:39.1827240Z ◇ Test case passing 1 argument singularJSON → ""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+2026-12-12T05:39:39.1829600Z ◇ Test case passing 1 argument capability → "storage" to "Absent plural capabilities preserve valid legacy singleton identifiers" started.
+2026-12-12T05:39:39.1830750Z ◇ Test case passing 1 argument capability → "inter-app.share" to "Absent plural capabilities preserve valid legacy singleton identifiers" started.
+2026-12-12T05:39:39.1832930Z ✘ Test "Ignored malformed action entries retain their original omission and valid action order" recorded an issue at HanlinScriptMiniAppRegistrationTests.swift:1105:9: Expectation failed: descriptor.actions.map { $0.capabilities.map(\.rawValue) } == [
+2026-12-12T05:39:39.1835670Z             ["storage", "inter-app.share"], []
+2026-12-12T05:39:39.1836050Z         ]
+2026-12-12T05:39:39.1836600Z ↳ descriptor.actions.map { $0.capabilities.map(\.rawValue) } == [
+2026-12-12T05:39:39.1837060Z               ["storage", "inter-app.share"], []
+2026-12-12T05:39:39.1837390Z           ] → false
+2026-12-12T05:39:39.1838090Z ↳   descriptor.actions.map { $0.capabilities.map(\.rawValue) } → [["inter-app.share"], ["inter-app.share"]]
+2026-12-12T05:39:39.1838640Z ↳   [
+2026-12-12T05:39:39.1838990Z                 ["storage", "inter-app.share"], []
+2026-12-12T05:39:39.1839400Z             ] → [["storage", "inter-app.share"], []]
+2026-12-12T05:39:39.1840390Z ◇ Test case passing 1 argument capability → "network.fetch" to "Absent plural capabilities preserve valid legacy singleton identifiers" started.
+2026-12-12T05:39:39.1846530Z ◇ Test case passing 1 argument capability → "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" to "Absent plural capabilities preserve valid legacy singleton identifiers" started.
+2026-12-12T05:39:39.1849270Z ◇ Test case passing 1 argument capability → "" to "Plural capability identifiers propagate the original typed error without normalization" started.
+2026-12-12T05:39:39.1850400Z ◇ Test case passing 1 argument capability → "Storage" to "Plural capability identifiers propagate the original typed error without normalization" started.
+2026-12-12T05:39:39.1851700Z ◇ Test case passing 1 argument capability → " storage" to "Plural capability identifiers propagate the original typed error without normalization" started.
+2026-12-12T05:39:39.1853440Z ✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+2026-12-12T05:39:39.1854560Z ↳ An invalid plural identifier must not become a legacy default or a partial list
+2026-12-12T05:39:39.1859970Z ✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "Storage" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+2026-12-12T05:39:39.1931450Z ↳ An invalid plural identifier must not become a legacy default or a partial list
+2026-12-12T05:39:39.1936050Z ◇ Test case passing 1 argument capability → "storage " to "Plural capability identifiers propagate the original typed error without normalization" started.
+2026-12-12T05:39:39.1956510Z ◇ Test case passing 1 argument capability → "storage..read" to "Plural capability identifiers propagate the original typed error without normalization" started.
+2026-12-12T05:39:39.1981200Z ✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → " storage" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+2026-12-12T05:39:39.1997750Z ↳ An invalid plural identifier must not become a legacy default or a partial list
+2026-12-12T05:39:39.1998670Z ◇ Test case passing 1 argument capability → ".storage" to "Plural capability identifiers propagate the original typed error without normalization" started.
+2026-12-12T05:39:39.2000080Z ✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "storage " at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+2026-12-12T05:39:39.2001040Z ↳ An invalid plural identifier must not become a legacy default or a partial list
+2026-12-12T05:39:39.2002840Z ✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "storage..read" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+2026-12-12T05:39:39.2004050Z ↳ An invalid plural identifier must not become a legacy default or a partial list
+2026-12-12T05:39:39.2005010Z ◇ Test case passing 1 argument capability → "storage-" to "Plural capability identifiers propagate the original typed error without normalization" started.
+2026-12-12T05:39:39.2006180Z ◇ Test case passing 1 argument capability → "תוכן" to "Plural capability identifiers propagate the original typed error without normalization" started.
+2026-12-12T05:39:39.2007550Z ✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → ".storage" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+2026-12-12T05:39:39.2008510Z ↳ An invalid plural identifier must not become a legacy default or a partial list
+2026-12-12T05:39:39.2010970Z ◇ Test case passing 1 argument capability → "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" to "Plural capability identifiers propagate the original typed error without normalization" started.
+2026-12-12T05:39:39.2013800Z ✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "storage-" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+2026-12-12T05:39:39.2014760Z ↳ An invalid plural identifier must not become a legacy default or a partial list
+2026-12-12T05:39:39.2015920Z ✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "תוכן" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+2026-12-12T05:39:39.2016860Z ↳ An invalid plural identifier must not become a legacy default or a partial list
+2026-12-12T05:39:39.2019930Z ✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+2026-12-12T05:39:39.2022110Z ↳ An invalid plural identifier must not become a legacy default or a partial list
+2026-12-12T05:39:39.2023160Z ✘ Test "Every plural capability member must be a string without partial-list recovery" with 5 test cases failed after 0.050 seconds with 5 issues.
+2026-12-12T05:39:39.2024370Z ✔ Test "Malformed declared action schemas fail registration instead of being discarded" with 12 test cases passed after 0.050 seconds.
+2026-12-12T05:39:39.2025380Z ✔ Test "Prepared action identifiers preserve export case, round trip, and reject malformed values" passed after 0.050 seconds.
+2026-12-12T05:39:39.2026480Z ✔ Test "Stored package snapshot conforms to HanlinMiniAppRegistration and validates" passed after 0.050 seconds.
+2026-12-12T05:39:39.2027440Z ✔ Test "Ambiguous assistant kinds need an exact registered handler without foreground fallback" passed after 0.050 seconds.
+2026-12-12T05:39:39.2028360Z ✔ Test "Legacy descriptor JSON without supportedExposures decodes seamlessly with default derivation" passed after 0.050 seconds.
+2026-12-12T05:39:39.2029360Z ✔ Test "HanlinScriptPackageDiscovery discovers registrations and builds catalog snapshot" passed after 0.050 seconds.
+2026-12-12T05:39:39.2030260Z ✔ Test "Prepared action exports retain their identities behind one canonical App Intent bridge" passed after 0.050 seconds.
+2026-12-12T05:39:39.2031100Z ✔ Test "Normal legacy foreground script package gets expected app/index.tsx behavior" passed after 0.050 seconds.
+2026-12-12T05:39:39.2032280Z ✔ Test "Unknown and future exposure raw values survive Codable round-trip" passed after 0.050 seconds.
+2026-12-12T05:39:39.2033290Z ✘ Test "Present non-array action capabilities reject registration even with a valid singular" with 5 test cases failed after 0.050 seconds with 5 issues.
+2026-12-12T05:39:39.2034270Z ✔ Test "NativeScript package preserves nativeScript implementation, runtimeProfile, and exposures" passed after 0.050 seconds.
+2026-12-12T05:39:39.2035210Z ✔ Test "Several dedicated assistant tools preserve their sources, configuration and installed identities" passed after 0.050 seconds.
+2026-12-12T05:39:39.2036190Z ✔ Test "Exposure-only package does not get fake .app entrypoint and retains declared exposures in catalog snapshot" passed after 0.050 seconds.
+2026-12-12T05:39:39.2037280Z ✔ Test "Prepared action handlers resolve to the installed bundle without a second source prefix" passed after 0.050 seconds.
+2026-12-12T05:39:39.2038260Z ✔ Test "Different App Intent handlers, runtimes and context sets remain conflicting canonical routes" passed after 0.050 seconds.
+2026-12-12T05:39:39.2039510Z ✘ Test "Explicit plural capabilities override every legacy singular shape without union" with 7 test cases failed after 0.050 seconds with 14 issues.
+2026-12-12T05:39:39.2040550Z ✔ Test "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" with 12 test cases passed after 0.050 seconds.
+2026-12-12T05:39:39.2041640Z ✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" with 2 test cases failed after 0.050 seconds with 30 issues.
+2026-12-12T05:39:39.2042640Z ✔ Test "Declared schema dialects are preserved as metadata without asserting engine support" passed after 0.050 seconds.
+2026-12-12T05:39:39.2043560Z ✔ Test "Identical foreground entries still violate the canonical unique-kind contract" passed after 0.050 seconds.
+2026-12-12T05:39:39.2044590Z ✔ Test "Declared action schemas preserve exact values through registration and the original catalog" with 2 test cases passed after 0.050 seconds.
+2026-12-12T05:39:39.2045470Z ✔ Test "Absent action schemas preserve the original input default and absent output" passed after 0.050 seconds.
+2026-12-12T05:39:39.2046350Z ✔ Test "Different assistant identities cannot alias the same dedicated handler" passed after 0.050 seconds.
+2026-12-12T05:39:39.2047260Z ✘ Test "Ignored malformed action entries retain their original omission and valid action order" failed after 0.050 seconds with 1 issue.
+2026-12-12T05:39:39.2048370Z ✔ Test "Absent plural capabilities preserve valid legacy singleton identifiers" with 4 test cases passed after 0.050 seconds.
+2026-12-12T05:39:39.2049490Z ✔ Test "Legacy-format NativeScript package with hanlinRuntime manifest field resolves to .nativeScript" passed after 0.050 seconds.
+2026-12-12T05:39:39.2050440Z ✔ Test "Package entrypoint kinds bridge bidirectionally to canonical kinds" passed after 0.050 seconds.
+2026-12-12T05:39:39.2053440Z ✔ Test "Manifest declared supportedExposures (translation_ui, widget, app_intent) are exposed in appDescriptor" passed after 0.050 seconds.
+2026-12-12T05:39:39.2056400Z ✘ Test "Plural capability identifiers propagate the original typed error without normalization" with 9 test cases failed after 0.050 seconds with 9 issues.
+2026-12-12T05:39:39.2058930Z ✘ Suite "Script Mini App registration and discovery" failed after 0.051 seconds with 64 issues.
+2026-12-12T05:39:39.2060580Z ✘ Test run with 30 tests in 1 suite failed after 0.051 seconds with 64 issues.
+2026-12-12T05:39:39.2061640Z Note: Some test targets reported failures:
+2026-12-12T05:39:39.2062390Z   - HanlinScriptStoreTests (Swift Testing)
+2026-12-12T05:39:39.2094550Z ##[error]Process completed with exit code 1.
+2026-12-12T05:39:39.2325220Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-12T05:39:39.2325540Z with:
+2026-12-12T05:39:39.2325720Z   name: widget-package-evidence-48936924873
+2026-12-12T05:39:39.2325970Z   path: build-logs/widgets
+2026-12-12T05:39:39.2326170Z   retention-days: 14
+2026-12-12T05:39:39.2326370Z   if-no-files-found: warn
+2026-12-12T05:39:39.2326570Z   compression-level: 6
+2026-12-12T05:39:39.2326740Z   overwrite: false
+2026-12-12T05:39:39.2326980Z   include-hidden-files: false
+2026-12-12T05:39:39.2327190Z   archive: true
+2026-12-12T05:39:39.2327430Z env:
+2026-12-12T05:39:39.2327730Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T05:39:39.2328170Z   WIDGET_PACKAGE_TEST_FILTER: HanlinScriptMiniAppRegistrationTests
+2026-12-12T05:39:39.2328530Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinPlatform
+2026-12-12T05:39:39.2328870Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-12T05:39:39.2329140Z ##[endgroup]
+2026-12-12T05:39:39.7904700Z With the provided path, there will be 3 files uploaded
+2026-12-12T05:39:39.7907210Z Artifact name is valid!
+2026-12-12T05:39:39.7907690Z Root directory input is valid!
+2026-12-12T05:39:39.9994840Z Uploading artifact: widget-package-evidence-48936924873.zip
+2026-12-12T05:39:40.0020550Z Beginning upload of artifact content to blob storage
+2026-12-12T05:39:40.0820000Z Uploaded bytes 12912
+2026-12-12T05:39:40.0979110Z Finished uploading artifact content to blob storage!
+2026-12-12T05:39:40.0980010Z SHA256 digest of uploaded artifact is 0d620148947707bac038ddd8a6c8416469f03e330778615303feb83bc5e09e7a
+2026-12-12T05:39:40.0980680Z Finalizing artifact upload
+2026-12-12T05:39:40.4590510Z Artifact widget-package-evidence-48936924873 successfully finalized. Artifact ID 16600242728
+2026-12-12T05:39:40.4591380Z Artifact widget-package-evidence-48936924873 has been successfully uploaded! Final size is 12912 bytes. Artifact ID is 16600242728
+2026-12-12T05:39:40.4592260Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/48936924873/artifacts/16600242728
+2026-12-12T05:39:40.4704930Z Post job cleanup.
+2026-12-12T05:39:40.5803140Z [command]/opt/homebrew/bin/git version
+2026-12-12T05:39:40.6337000Z git version 2.56.1
+2026-12-12T05:39:40.6354290Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/ebe851bc-f970-455d-8607-946f6bf75aa1/.gitconfig'
+2026-12-12T05:39:40.6360510Z Temporarily overriding HOME='/Users/runner/work/_temp/ebe851bc-f970-455d-8607-946f6bf75aa1' before making global git config changes
+2026-12-12T05:39:40.6361370Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T05:39:40.6364550Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-12T05:39:40.6484210Z Removing SSH command configuration
+2026-12-12T05:39:40.6489820Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T05:39:40.6562630Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T05:39:40.7861390Z Removing HTTP extra header
+2026-12-12T05:39:40.7867010Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T05:39:40.7981220Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T05:39:40.9565730Z Removing includeIf entries pointing to credentials config files
+2026-12-12T05:39:40.9582940Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T05:39:40.9648430Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-12-12T05:39:40.9649130Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-12-12T05:39:40.9649630Z includeif.gitdir:/github/workspace/.git.path
+2026-12-12T05:39:40.9650060Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T05:39:40.9655910Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-12-12T05:39:40.9726970Z /Users/runner/work/_temp/git-credentials-940df0c5-7bbc-48fc-b60e-74f9c1eefa83.config
+2026-12-12T05:39:40.9734540Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-940df0c5\-7bbc\-48fc\-b60e\-74f9c1eefa83\.config
+2026-12-12T05:39:40.9811320Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-12-12T05:39:40.9876990Z /Users/runner/work/_temp/git-credentials-940df0c5-7bbc-48fc-b60e-74f9c1eefa83.config
+2026-12-12T05:39:40.9884580Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-940df0c5\-7bbc\-48fc\-b60e\-74f9c1eefa83\.config
+2026-12-12T05:39:40.9953210Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-12T05:39:41.0015050Z /github/runner_temp/git-credentials-940df0c5-7bbc-48fc-b60e-74f9c1eefa83.config
+2026-12-12T05:39:41.0020740Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-940df0c5\-7bbc\-48fc\-b60e\-74f9c1eefa83\.config
+2026-12-12T05:39:41.0126870Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T05:39:41.0192000Z /github/runner_temp/git-credentials-940df0c5-7bbc-48fc-b60e-74f9c1eefa83.config
+2026-12-12T05:39:41.0198330Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-940df0c5\-7bbc\-48fc\-b60e\-74f9c1eefa83\.config
+2026-12-12T05:39:41.0293060Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T05:39:41.1931490Z Removing credentials config '/Users/runner/work/_temp/git-credentials-940df0c5-7bbc-48fc-b60e-74f9c1eefa83.config'
+2026-12-12T05:39:41.2285430Z Cleaning up orphan processes
