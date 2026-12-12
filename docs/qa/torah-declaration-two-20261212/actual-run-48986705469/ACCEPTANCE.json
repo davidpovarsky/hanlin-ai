@@ -1,0 +1,48 @@
+{
+  "allFourPhasesExitZero": true,
+  "allPhaseChildrenReapedAndGroupsAbsentTwice": true,
+  "checkoutCount": 7,
+  "checkoutsBeforeAfterEqual": true,
+  "ciCommit": "1cb64ccd4804aa8d035cb5608eef9608459adf6c",
+  "evidenceSemantics": "Full GitHub job log retained byte-for-byte. Emitted report JSON is reconstructed from its exact original single-line report plus newline. Phase logs are extracted from the complete original BEGIN/END delimiters; no original local-file byte hash was emitted for those logs, so this is a faithful text extraction, not an independent remote-file hash claim.",
+  "extra": 0,
+  "failed": 0,
+  "isolatedCIAllocationsAfterCompletion": 0,
+  "job": 150671752076,
+  "naturalLockSHA256": "74965f14c89822c4224c893ed663778ef8a76a1d7e747f94ee1994593564a68a",
+  "passed": 2,
+  "physicalReturn": true,
+  "priorRuns": [
+    {
+      "id": 48983876722,
+      "status": "SELECTOR_MISMATCH_NO_TEST_BODY_EXECUTED",
+      "testsExecuted": 0,
+      "workflow": "FAILED"
+    },
+    {
+      "id": 48985460250,
+      "status": "GENUINE_TWO_PASSES_POSTCHECKS_NOT_REACHED",
+      "testsPassed": 2,
+      "workflow": "FAILED"
+    }
+  ],
+  "repository": "davidpovarsky/hanlin-ai",
+  "rerunJustification": "The third run completed required post-test source/lock/checkout guards missing after a report-format failure in run02. The same two case identities are counted once, not four or six tests.",
+  "reviewedAt": "2026-12-12T14:52:22.586655+00:00",
+  "run": 48986705469,
+  "scope": "Only the two new original Torah declaration tests. Original thirteen tests were compiled/listed but not selected. Does not accept Application, shared history/principal, live provider, native59, mounted MiniApps or full Notebook.",
+  "sharedMacAllocations": 0,
+  "skipped": 0,
+  "source": "aa02dbe54abc369325ab98cf17238bf4b09d2b44",
+  "sourceBeforeAfterEqual": true,
+  "sourceFiles": 951,
+  "sourceManifestSHA256": "6364af6741ef09db2027044a8ef15580b3b249ce30a01f5cfbf54d2ebfe11bcd",
+  "status": "ACCEPTED_TWO_ORIGINAL_DECLARATIONS_PHYSICALLY_CLOSED",
+  "testSummarySeconds": 4.059,
+  "tests": [
+    "declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork",
+    "declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority"
+  ],
+  "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48986705469",
+  "workflowSHA256": "18fb905c12adfff7b3225b8798a7455d40d03b30adf363cf1626b4a478670263"
+}

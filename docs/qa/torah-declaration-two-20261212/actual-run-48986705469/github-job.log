@@ -1,0 +1,805 @@
+﻿2026-12-12T14:39:49.8704080Z Current runner version: '2.338.2'
+2026-12-12T14:39:49.8728780Z ##[group]Runner Image Provisioner
+2026-12-12T14:39:49.8729410Z Hosted Compute Agent
+2026-12-12T14:39:49.8729800Z Version: 20261111.635
+2026-12-12T14:39:49.8730220Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T14:39:49.8730690Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T14:39:49.8731210Z Worker ID: {f10ea7de-7872-4ebd-801a-fc68ad68c4f3}
+2026-12-12T14:39:49.8731710Z Region: westus
+2026-12-12T14:39:49.8732190Z Cloud: MacCloud
+2026-12-12T14:39:49.8732550Z ##[endgroup]
+2026-12-12T14:39:49.8733550Z ##[group]Operating System
+2026-12-12T14:39:49.8733950Z macOS
+2026-12-12T14:39:49.8734370Z 27.0.1
+2026-12-12T14:39:49.8734730Z 26A434
+2026-12-12T14:39:49.8735150Z ##[endgroup]
+2026-12-12T14:39:49.8735510Z ##[group]Runner Image
+2026-12-12T14:39:49.8737620Z Image: xcode-27-arm64
+2026-12-12T14:39:49.8738750Z Version: 20261123.0387.2
+2026-12-12T14:39:49.8742480Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261123.0387/images/macos/xcode-27-arm64-Readme.md
+2026-12-12T14:39:49.8745410Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387
+2026-12-12T14:39:49.8747270Z ##[endgroup]
+2026-12-12T14:39:49.8749350Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T14:39:49.8755460Z Contents: read
+2026-12-12T14:39:49.8755920Z Metadata: read
+2026-12-12T14:39:49.8756300Z ##[endgroup]
+2026-12-12T14:39:49.8758880Z Secret source: Actions
+2026-12-12T14:39:49.8759520Z Cache mode: write
+2026-12-12T14:39:49.8759990Z Prepare workflow directory
+2026-12-12T14:39:49.9263860Z Prepare all required actions
+2026-12-12T14:39:49.9343180Z Getting action download info
+2026-12-12T14:39:50.4640470Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-12T14:39:51.0661170Z Complete job name: declaration-two
+2026-12-12T14:39:51.1374930Z ##[group]Run echo "TORAH_DEADLINE_UNIX=$(( $(date +%s) + 1800 ))" >> "$GITHUB_ENV"
+2026-12-12T14:39:51.1377580Z [36;1mecho "TORAH_DEADLINE_UNIX=$(( $(date +%s) + 1800 ))" >> "$GITHUB_ENV"[0m
+2026-12-12T14:39:51.1483080Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T14:39:51.1483860Z env:
+2026-12-12T14:39:51.1484300Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-12T14:39:51.1484810Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T14:39:51.1485250Z   LANG: en_US.UTF-8
+2026-12-12T14:39:51.1485610Z ##[endgroup]
+2026-12-12T14:39:51.2803750Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-12T14:39:51.2805560Z with:
+2026-12-12T14:39:51.2806570Z   ref: 1cb64ccd4804aa8d035cb5608eef9608459adf6c
+2026-12-12T14:39:51.2807810Z   fetch-depth: 4
+2026-12-12T14:39:51.2808760Z   filter: blob:none
+2026-12-12T14:39:51.2809810Z   persist-credentials: false
+2026-12-12T14:39:51.2811770Z   sparse-checkout: Packages/HanlinTorahTools
+Packages/HanlinAgentSDK
+Packages/HanlinPlatform
+.github/workflows
+
+2026-12-12T14:39:51.2813890Z   repository: davidpovarsky/hanlin-ai
+2026-12-12T14:39:51.2821790Z   token: ***
+2026-12-12T14:39:51.2822880Z   ssh-strict: true
+2026-12-12T14:39:51.2823890Z   ssh-user: git
+2026-12-12T14:39:51.2824820Z   clean: true
+2026-12-12T14:39:51.2825820Z   sparse-checkout-cone-mode: true
+2026-12-12T14:39:51.2826940Z   fetch-tags: false
+2026-12-12T14:39:51.2828710Z   show-progress: true
+2026-12-12T14:39:51.2829400Z   lfs: false
+2026-12-12T14:39:51.2829970Z   submodules: false
+2026-12-12T14:39:51.2830490Z   set-safe-directory: true
+2026-12-12T14:39:51.2830920Z   allow-unsafe-pr-checkout: false
+2026-12-12T14:39:51.2831340Z env:
+2026-12-12T14:39:51.2831800Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-12T14:39:51.2832430Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T14:39:51.2832850Z   LANG: en_US.UTF-8
+2026-12-12T14:39:51.2833250Z   TORAH_DEADLINE_UNIX: 1797088191
+2026-12-12T14:39:51.2833780Z ##[endgroup]
+2026-12-12T14:39:52.3117070Z Syncing repository: davidpovarsky/hanlin-ai
+2026-12-12T14:39:52.3121010Z ##[group]Getting Git version info
+2026-12-12T14:39:52.3150450Z Working directory is '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-12-12T14:39:52.3158710Z [command]/opt/homebrew/bin/git version
+2026-12-12T14:39:52.3746370Z git version 2.56.1
+2026-12-12T14:39:52.3792330Z ##[endgroup]
+2026-12-12T14:39:52.3810780Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/16871ad5-a06e-4312-ac39-b0a2368ca7c5/.gitconfig'
+2026-12-12T14:39:52.3852990Z Temporarily overriding HOME='/Users/runner/work/_temp/16871ad5-a06e-4312-ac39-b0a2368ca7c5' before making global git config changes
+2026-12-12T14:39:52.3856520Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T14:39:52.3857770Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-12T14:39:52.4074780Z Deleting the contents of '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-12-12T14:39:52.4076480Z ##[group]Initializing the repository
+2026-12-12T14:39:52.4077860Z [command]/opt/homebrew/bin/git init /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-12T14:39:52.4540720Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T14:39:52.4572470Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T14:39:52.4917330Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T14:39:52.5079460Z hint: call:
+2026-12-12T14:39:52.5094660Z hint:
+2026-12-12T14:39:52.5100670Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T14:39:52.5121020Z hint:
+2026-12-12T14:39:52.5121700Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T14:39:52.5122860Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T14:39:52.5123610Z hint:
+2026-12-12T14:39:52.5124120Z hint: 	git branch -m <name>
+2026-12-12T14:39:52.5133340Z hint:
+2026-12-12T14:39:52.5136000Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T14:39:52.5138870Z Initialized empty Git repository in /Users/runner/work/hanlin-ai/hanlin-ai/.git/
+2026-12-12T14:39:52.5145570Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-12-12T14:39:52.5153260Z ##[endgroup]
+2026-12-12T14:39:52.5154090Z ##[group]Disabling automatic garbage collection
+2026-12-12T14:39:52.5154860Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-12T14:39:52.5160510Z ##[endgroup]
+2026-12-12T14:39:52.5163060Z ##[group]Setting up auth
+2026-12-12T14:39:52.5163920Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T14:39:52.5166360Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T14:39:52.7102790Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T14:39:52.7206760Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T14:39:52.9298740Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T14:39:52.9638020Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T14:39:53.2006130Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T14:39:53.2156110Z ##[endgroup]
+2026-12-12T14:39:53.2158710Z ##[group]Fetching the repository
+2026-12-12T14:39:53.2163680Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=4 origin 1cb64ccd4804aa8d035cb5608eef9608459adf6c
+2026-12-12T14:39:53.8884900Z From https://github.com/davidpovarsky/hanlin-ai
+2026-12-12T14:39:53.8904970Z  * branch            1cb64ccd4804aa8d035cb5608eef9608459adf6c -> FETCH_HEAD
+2026-12-12T14:39:53.9030180Z ##[endgroup]
+2026-12-12T14:39:53.9031470Z ##[group]Determining the checkout info
+2026-12-12T14:39:53.9032810Z ##[endgroup]
+2026-12-12T14:39:53.9033810Z ##[group]Setting up sparse checkout
+2026-12-12T14:39:53.9035390Z [command]/opt/homebrew/bin/git sparse-checkout set Packages/HanlinTorahTools Packages/HanlinAgentSDK Packages/HanlinPlatform .github/workflows
+2026-12-12T14:39:53.9093700Z ##[endgroup]
+2026-12-12T14:39:53.9119660Z ##[group]Checking out the ref
+2026-12-12T14:39:53.9123190Z [command]/opt/homebrew/bin/git checkout --progress --force 1cb64ccd4804aa8d035cb5608eef9608459adf6c
+2026-12-12T14:39:55.2070300Z Updating files:   0% (1/1001)
+2026-12-12T14:39:55.2089760Z Updating files:   1% (11/1001)
+2026-12-12T14:39:55.2129280Z Updating files:   2% (21/1001)
+2026-12-12T14:39:55.2155820Z Updating files:   3% (31/1001)
+2026-12-12T14:39:55.2193630Z Updating files:   4% (41/1001)
+2026-12-12T14:39:55.2227170Z Updating files:   5% (51/1001)
+2026-12-12T14:39:55.2249990Z Updating files:   6% (61/1001)
+2026-12-12T14:39:55.2261440Z Updating files:   7% (71/1001)
+2026-12-12T14:39:55.2279500Z Updating files:   8% (81/1001)
+2026-12-12T14:39:55.2324360Z Updating files:   9% (91/1001)
+2026-12-12T14:39:55.2348480Z Updating files:  10% (101/1001)
+2026-12-12T14:39:55.2361090Z Updating files:  11% (111/1001)
+2026-12-12T14:39:55.2380280Z Updating files:  12% (121/1001)
+2026-12-12T14:39:55.2390410Z Updating files:  13% (131/1001)
+2026-12-12T14:39:55.2409120Z Updating files:  14% (141/1001)
+2026-12-12T14:39:55.2430140Z Updating files:  15% (151/1001)
+2026-12-12T14:39:55.2448060Z Updating files:  16% (161/1001)
+2026-12-12T14:39:55.2483370Z Updating files:  17% (171/1001)
+2026-12-12T14:39:55.2527160Z Updating files:  18% (181/1001)
+2026-12-12T14:39:55.2540090Z Updating files:  19% (191/1001)
+2026-12-12T14:39:55.2560050Z Updating files:  20% (201/1001)
+2026-12-12T14:39:55.2589310Z Updating files:  21% (211/1001)
+2026-12-12T14:39:55.2602070Z Updating files:  22% (221/1001)
+2026-12-12T14:39:55.2668080Z Updating files:  23% (231/1001)
+2026-12-12T14:39:55.2708670Z Updating files:  24% (241/1001)
+2026-12-12T14:39:55.2738630Z Updating files:  25% (251/1001)
+2026-12-12T14:39:55.2807090Z Updating files:  26% (261/1001)
+2026-12-12T14:39:55.2820700Z Updating files:  27% (271/1001)
+2026-12-12T14:39:55.2849730Z Updating files:  28% (281/1001)
+2026-12-12T14:39:55.2881400Z Updating files:  29% (291/1001)
+2026-12-12T14:39:55.2894710Z Updating files:  30% (301/1001)
+2026-12-12T14:39:55.2920290Z Updating files:  31% (311/1001)
+2026-12-12T14:39:55.2953450Z Updating files:  32% (321/1001)
+2026-12-12T14:39:55.2969390Z Updating files:  33% (331/1001)
+2026-12-12T14:39:55.2982410Z Updating files:  34% (341/1001)
+2026-12-12T14:39:55.3003810Z Updating files:  35% (351/1001)
+2026-12-12T14:39:55.3028560Z Updating files:  36% (361/1001)
+2026-12-12T14:39:55.3059360Z Updating files:  37% (371/1001)
+2026-12-12T14:39:55.3083110Z Updating files:  38% (381/1001)
+2026-12-12T14:39:55.3105250Z Updating files:  39% (391/1001)
+2026-12-12T14:39:55.3118830Z Updating files:  40% (401/1001)
+2026-12-12T14:39:55.3139980Z Updating files:  41% (411/1001)
+2026-12-12T14:39:55.3170710Z Updating files:  42% (421/1001)
+2026-12-12T14:39:55.3199430Z Updating files:  43% (431/1001)
+2026-12-12T14:39:55.3224480Z Updating files:  44% (441/1001)
+2026-12-12T14:39:55.3245660Z Updating files:  45% (451/1001)
+2026-12-12T14:39:55.3270410Z Updating files:  46% (461/1001)
+2026-12-12T14:39:55.3290640Z Updating files:  47% (471/1001)
+2026-12-12T14:39:55.3302920Z Updating files:  48% (481/1001)
+2026-12-12T14:39:55.3317490Z Updating files:  49% (491/1001)
+2026-12-12T14:39:55.3353010Z Updating files:  50% (501/1001)
+2026-12-12T14:39:55.3402720Z Updating files:  51% (511/1001)
+2026-12-12T14:39:55.3430300Z Updating files:  52% (521/1001)
+2026-12-12T14:39:55.3554440Z Updating files:  53% (531/1001)
+2026-12-12T14:39:55.3635720Z Updating files:  54% (541/1001)
+2026-12-12T14:39:55.3746980Z Updating files:  55% (551/1001)
+2026-12-12T14:39:55.3851270Z Updating files:  56% (561/1001)
+2026-12-12T14:39:55.3950870Z Updating files:  57% (571/1001)
+2026-12-12T14:39:55.4052800Z Updating files:  58% (581/1001)
+2026-12-12T14:39:55.4154060Z Updating files:  59% (591/1001)
+2026-12-12T14:39:55.4255940Z Updating files:  60% (601/1001)
+2026-12-12T14:39:55.4357880Z Updating files:  61% (611/1001)
+2026-12-12T14:39:55.4461970Z Updating files:  62% (621/1001)
+2026-12-12T14:39:55.4561560Z Updating files:  63% (631/1001)
+2026-12-12T14:39:55.4674250Z Updating files:  64% (641/1001)
+2026-12-12T14:39:55.4776570Z Updating files:  65% (651/1001)
+2026-12-12T14:39:55.4877660Z Updating files:  66% (661/1001)
+2026-12-12T14:39:55.4908170Z Updating files:  67% (671/1001)
+2026-12-12T14:39:55.5010140Z Updating files:  68% (681/1001)
+2026-12-12T14:39:55.5099080Z Updating files:  69% (691/1001)
+2026-12-12T14:39:55.5181840Z Updating files:  70% (701/1001)
+2026-12-12T14:39:55.5212520Z Updating files:  71% (711/1001)
+2026-12-12T14:39:55.5215260Z Updating files:  72% (721/1001)
+2026-12-12T14:39:55.5215670Z Updating files:  73% (731/1001)
+2026-12-12T14:39:55.5216100Z Updating files:  74% (741/1001)
+2026-12-12T14:39:55.5216430Z Updating files:  75% (751/1001)
+2026-12-12T14:39:55.5216730Z Updating files:  76% (761/1001)
+2026-12-12T14:39:55.5216990Z Updating files:  77% (771/1001)
+2026-12-12T14:39:55.5217260Z Updating files:  78% (781/1001)
+2026-12-12T14:39:55.5217580Z Updating files:  79% (791/1001)
+2026-12-12T14:39:55.5218290Z Updating files:  80% (801/1001)
+2026-12-12T14:39:55.5218570Z Updating files:  81% (811/1001)
+2026-12-12T14:39:55.5218840Z Updating files:  82% (821/1001)
+2026-12-12T14:39:55.5219110Z Updating files:  83% (831/1001)
+2026-12-12T14:39:55.5219380Z Updating files:  84% (841/1001)
+2026-12-12T14:39:55.5219650Z Updating files:  85% (851/1001)
+2026-12-12T14:39:55.5219980Z Updating files:  86% (861/1001)
+2026-12-12T14:39:55.5220340Z Updating files:  87% (871/1001)
+2026-12-12T14:39:55.5222620Z Updating files:  88% (881/1001)
+2026-12-12T14:39:55.5222930Z Updating files:  89% (891/1001)
+2026-12-12T14:39:55.5223200Z Updating files:  90% (901/1001)
+2026-12-12T14:39:55.5223520Z Updating files:  91% (911/1001)
+2026-12-12T14:39:55.5223820Z Updating files:  92% (921/1001)
+2026-12-12T14:39:55.5224160Z Updating files:  93% (931/1001)
+2026-12-12T14:39:55.5224430Z Updating files:  94% (941/1001)
+2026-12-12T14:39:55.5225640Z Updating files:  95% (951/1001)
+2026-12-12T14:39:55.5228360Z Updating files:  96% (961/1001)
+2026-12-12T14:39:55.5229320Z Updating files:  97% (971/1001)
+2026-12-12T14:39:55.5229680Z Updating files:  98% (981/1001)
+2026-12-12T14:39:55.5230000Z Updating files:  99% (991/1001)
+2026-12-12T14:39:55.5230340Z Updating files: 100% (1001/1001)
+2026-12-12T14:39:55.5230730Z Updating files: 100% (1001/1001), done.
+2026-12-12T14:39:55.5630080Z HEAD is now at 1cb64cc Complete original Torah postchecks before exact suite summary
+2026-12-12T14:39:55.5670990Z ##[endgroup]
+2026-12-12T14:39:55.5895100Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-12T14:39:55.6032760Z 1cb64ccd4804aa8d035cb5608eef9608459adf6c
+2026-12-12T14:39:55.6053880Z ##[group]Removing auth
+2026-12-12T14:39:55.6063230Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T14:39:55.6174180Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T14:39:55.7903010Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T14:39:55.8045740Z http.https://github.com/.extraheader
+2026-12-12T14:39:55.8060880Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T14:39:55.8191300Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T14:39:56.1556120Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T14:39:56.1862140Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T14:39:56.4310700Z ##[endgroup]
+2026-12-12T14:39:56.4644370Z ##[group]Run import hashlib, json, os, re, shutil, signal, subprocess, sys, time
+2026-12-12T14:39:56.4647270Z [36;1mimport hashlib, json, os, re, shutil, signal, subprocess, sys, time[0m
+2026-12-12T14:39:56.4648270Z [36;1mfrom pathlib import Path[0m
+2026-12-12T14:39:56.4648770Z [36;1m[0m
+2026-12-12T14:39:56.4649360Z [36;1mBASE = "aa02dbe54abc369325ab98cf17238bf4b09d2b44"[0m
+2026-12-12T14:39:56.4650200Z [36;1mCONTROL_PARENT = "3a337ef47d66ee42f551d6a4337191699a159564"[0m
+2026-12-12T14:39:56.4651310Z [36;1mFIRST_CONTROL = "d9fff005e1bb3ba95f7d5a353c1db65579d9d391"[0m
+2026-12-12T14:39:56.4652370Z [36;1mWORKFLOW = ".github/workflows/verify-torah-declaration-two.yml"[0m
+2026-12-12T14:39:56.4653240Z [36;1mPACKAGE = "Packages/HanlinTorahTools"[0m
+2026-12-12T14:39:56.4653860Z [36;1mEXPECTED = ([0m
+2026-12-12T14:39:56.4654780Z [36;1m    "declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork",[0m
+2026-12-12T14:39:56.4656260Z [36;1m    "declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority",[0m
+2026-12-12T14:39:56.4657370Z [36;1m)[0m
+2026-12-12T14:39:56.4658040Z [36;1mROOT = Path(os.environ["GITHUB_WORKSPACE"]).resolve()[0m
+2026-12-12T14:39:56.4659550Z [36;1mOUT = Path(os.environ["RUNNER_TEMP"]) / ("torah-declaration-two-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])[0m
+2026-12-12T14:39:56.4660860Z [36;1mOUT.mkdir(exist_ok=False)[0m
+2026-12-12T14:39:56.4661470Z [36;1mSCRATCH = OUT / "swiftpm"[0m
+2026-12-12T14:39:56.4662150Z [36;1mDEADLINE = int(os.environ["TORAH_DEADLINE_UNIX"])[0m
+2026-12-12T14:39:56.4662890Z [36;1mrecords = [][0m
+2026-12-12T14:39:56.4664040Z [36;1mresult = {"source": os.environ["GITHUB_SHA"], "originalSource": BASE, "tests": list(EXPECTED), "status": "NOT_RUN"}[0m
+2026-12-12T14:39:56.4665170Z [36;1m[0m
+2026-12-12T14:39:56.4665570Z [36;1mdef report(name, value):[0m
+2026-12-12T14:39:56.4666380Z [36;1m    text = json.dumps(value, sort_keys=True)[0m
+2026-12-12T14:39:56.4667140Z [36;1m    (OUT / (name + ".json")).write_text(text + "\n")[0m
+2026-12-12T14:39:56.4668050Z [36;1m    print(name + ": " + text, flush=True)[0m
+2026-12-12T14:39:56.4668790Z [36;1m[0m
+2026-12-12T14:39:56.4669180Z [36;1mdef read(args):[0m
+2026-12-12T14:39:56.4670250Z [36;1m    return subprocess.check_output(args, cwd=ROOT, text=True, stderr=subprocess.STDOUT, timeout=15)[0m
+2026-12-12T14:39:56.4671270Z [36;1m[0m
+2026-12-12T14:39:56.4671780Z [36;1mdef processes():[0m
+2026-12-12T14:39:56.4672260Z [36;1m    rows = [][0m
+2026-12-12T14:39:56.4673090Z [36;1m    for line in read(["/bin/ps", "-axo", "pid=,pgid=,uid=,lstart=,comm="]).splitlines():[0m
+2026-12-12T14:39:56.4674070Z [36;1m        p = line.split(None, 8)[0m
+2026-12-12T14:39:56.4674710Z [36;1m        if len(p) == 9:[0m
+2026-12-12T14:39:56.4675780Z [36;1m            rows.append({"pid": int(p[0]), "pgid": int(p[1]), "uid": int(p[2]), "start": " ".join(p[3:8]), "command": p[8]})[0m
+2026-12-12T14:39:56.4676900Z [36;1m    return rows[0m
+2026-12-12T14:39:56.4677420Z [36;1m[0m
+2026-12-12T14:39:56.4678250Z [36;1mdef birth(p):[0m
+2026-12-12T14:39:56.4679640Z [36;1m    return (p["pid"], p["pgid"], p["uid"], p["start"])[0m
+2026-12-12T14:39:56.4680400Z [36;1m[0m
+2026-12-12T14:39:56.4681000Z [36;1mdef group(pgid):[0m
+2026-12-12T14:39:56.4681690Z [36;1m    return [p for p in processes() if p["pgid"] == pgid][0m
+2026-12-12T14:39:56.4682370Z [36;1m[0m
+2026-12-12T14:39:56.4682910Z [36;1mdef source():[0m
+2026-12-12T14:39:56.4683660Z [36;1m    assert read(["git", "rev-parse", "HEAD"]).strip() == os.environ["GITHUB_SHA"][0m
+2026-12-12T14:39:56.4684830Z [36;1m    assert read(["git", "rev-parse", "HEAD^"]).strip() == CONTROL_PARENT[0m
+2026-12-12T14:39:56.4687730Z [36;1m    assert read(["git", "rev-parse", CONTROL_PARENT + "^"]).strip() == FIRST_CONTROL[0m
+2026-12-12T14:39:56.4689130Z [36;1m    assert read(["git", "rev-parse", FIRST_CONTROL + "^"]).strip() == BASE[0m
+2026-12-12T14:39:56.4691710Z [36;1m    changed = read(["git", "diff", "--name-only", BASE, "HEAD"]).splitlines()[0m
+2026-12-12T14:39:56.4693070Z [36;1m    assert changed == [WORKFLOW], changed[0m
+2026-12-12T14:39:56.4693630Z [36;1m    paths = ["Packages/HanlinTorahTools", "Packages/HanlinAgentSDK", "Packages/HanlinPlatform"][0m
+2026-12-12T14:39:56.4694180Z [36;1m    read(["git", "diff", "--exit-code", "HEAD", "--"] + paths)[0m
+2026-12-12T14:39:56.4694830Z [36;1m    entries = read(["git", "ls-tree", "-r", "HEAD", "--"] + paths)[0m
+2026-12-12T14:39:56.4695210Z [36;1m    for entry in entries.splitlines():[0m
+2026-12-12T14:39:56.4695690Z [36;1m        metadata, path = entry.split("\t", 1)[0m
+2026-12-12T14:39:56.4696120Z [36;1m        mode, kind, object_id = metadata.split()[0m
+2026-12-12T14:39:56.4696430Z [36;1m        assert kind == "blob" and mode in ("100644", "100755"), entry[0m
+2026-12-12T14:39:56.4696830Z [36;1m        data = (ROOT / path).read_bytes()[0m
+2026-12-12T14:39:56.4697250Z [36;1m        assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == object_id, path[0m
+2026-12-12T14:39:56.4697880Z [36;1m    return {"head": os.environ["GITHUB_SHA"], "parent": CONTROL_PARENT, "originalSource": BASE, "changedPaths": changed,[0m
+2026-12-12T14:39:56.4698530Z [36;1m            "packageEntries": len(entries.splitlines()), "gitManifestSHA256": hashlib.sha256(entries.encode()).hexdigest()}[0m
+2026-12-12T14:39:56.4699010Z [36;1m[0m
+2026-12-12T14:39:56.4699150Z [36;1mdef checkouts(pins, label):[0m
+2026-12-12T14:39:56.4699440Z [36;1m    state_path = SCRATCH / "workspace-state.json"[0m
+2026-12-12T14:39:56.4699800Z [36;1m    state_bytes = state_path.read_bytes()[0m
+2026-12-12T14:39:56.4700150Z [36;1m    state = json.loads(state_bytes)[0m
+2026-12-12T14:39:56.4700420Z [36;1m    rows = [row for row in state["object"]["dependencies"][0m
+2026-12-12T14:39:56.4700740Z [36;1m            if row["state"]["name"] == "sourceControlCheckout"][0m
+2026-12-12T14:39:56.4701050Z [36;1m    expected = {pin["identity"]: pin for pin in pins}[0m
+2026-12-12T14:39:56.4701350Z [36;1m    assert len(expected) == len(pins) == len(rows)[0m
+2026-12-12T14:39:56.4701760Z [36;1m    assert {row["packageRef"]["identity"] for row in rows} == set(expected)[0m
+2026-12-12T14:39:56.4702100Z [36;1m    checked = [][0m
+2026-12-12T14:39:56.4702400Z [36;1m    checkout_root = (SCRATCH / "checkouts").resolve(strict=True)[0m
+2026-12-12T14:39:56.4702780Z [36;1m    for row in rows:[0m
+2026-12-12T14:39:56.4703020Z [36;1m        ref = row["packageRef"][0m
+2026-12-12T14:39:56.4703230Z [36;1m        pin = expected[ref["identity"]][0m
+2026-12-12T14:39:56.4703500Z [36;1m        assert ref["kind"] == "remoteSourceControl"[0m
+2026-12-12T14:39:56.4703830Z [36;1m        assert ref["location"] == pin["location"][0m
+2026-12-12T14:39:56.4704240Z [36;1m        assert row["state"]["checkoutState"]["revision"] == pin["state"]["revision"][0m
+2026-12-12T14:39:56.4704740Z [36;1m        path = (checkout_root / row["subpath"]).resolve(strict=True)[0m
+2026-12-12T14:39:56.4705270Z [36;1m        assert path.parent == checkout_root, "Checkout escaped the original scratch directory"[0m
+2026-12-12T14:39:56.4705810Z [36;1m        actual = read(["git", "-C", str(path), "rev-parse", "HEAD"]).strip()[0m
+2026-12-12T14:39:56.4706340Z [36;1m        clean = read(["git", "-C", str(path), "status", "--porcelain=v1", "--untracked-files=all"])[0m
+2026-12-12T14:39:56.4706940Z [36;1m        assert actual == pin["state"]["revision"] and not clean, (ref["identity"], actual, clean)[0m
+2026-12-12T14:39:56.4707420Z [36;1m        checked.append({"identity": ref["identity"], "location": ref["location"],[0m
+2026-12-12T14:39:56.4708610Z [36;1m                        "subpath": row["subpath"], "head": actual, "status": clean})[0m
+2026-12-12T14:39:56.4709050Z [36;1m    assert {p.name for p in checkout_root.iterdir()} == {row["subpath"] for row in rows}[0m
+2026-12-12T14:39:56.4709510Z [36;1m    report(label, {"workspaceStateSHA256": hashlib.sha256(state_bytes).hexdigest(),[0m
+2026-12-12T14:39:56.4710280Z [36;1m                   "workspaceStateVersion": state["version"], "checkouts": checked})[0m
+2026-12-12T14:39:56.4710600Z [36;1m[0m
+2026-12-12T14:39:56.4710740Z [36;1mdef capacity(label):[0m
+2026-12-12T14:39:56.4710970Z [36;1m    raw = {name: read(command) for name, command in ([0m
+2026-12-12T14:39:56.4711320Z [36;1m        ("memory", ["/usr/sbin/sysctl", "-n", "hw.memsize"]),[0m
+2026-12-12T14:39:56.4711690Z [36;1m        ("vm_stat", ["/usr/bin/vm_stat"]),[0m
+2026-12-12T14:39:56.4711980Z [36;1m        ("pressure", ["/usr/bin/memory_pressure", "-Q"]),[0m
+2026-12-12T14:39:56.4712440Z [36;1m        ("pressureLevel", ["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"]),[0m
+2026-12-12T14:39:56.4712820Z [36;1m    )}[0m
+2026-12-12T14:39:56.4713110Z [36;1m    raw["freeDiskBytes"] = shutil.disk_usage(OUT).free[0m
+2026-12-12T14:39:56.4713530Z [36;1m    page = int(re.search(r"page size of (\d+) bytes", raw["vm_stat"]).group(1))[0m
+2026-12-12T14:39:56.4714060Z [36;1m    counts = {k: int(v) for k, v in re.findall(r"^([^:\n]+):\s+(\d+)\.", raw["vm_stat"], re.M)}[0m
+2026-12-12T14:39:56.4714710Z [36;1m    raw["availableEstimateBytes"] = page * sum(counts[k] for k in ("Pages free", "Pages inactive", "Pages speculative"))[0m
+2026-12-12T14:39:56.4715240Z [36;1m    raw["policy"] = {"isolatedPublicVM": True, "workAllowanceBytes": 2 * 1024**3,[0m
+2026-12-12T14:39:56.4715670Z [36;1m                     "additionalMemoryReserveBytes": 512 * 1024**2,[0m
+2026-12-12T14:39:56.4716020Z [36;1m                     "coldDiskWorkAndReserveBytes": 6 * 1024**3, "jobs": 1,[0m
+2026-12-12T14:39:56.4716380Z [36;1m                     "hardMemoryCap": False, "measuredPeakClaim": False}[0m
+2026-12-12T14:39:56.4716710Z [36;1m    report(label, raw)[0m
+2026-12-12T14:39:56.4717060Z [36;1m    assert raw["availableEstimateBytes"] >= 2560 * 1024**2, "Isolated VM memory admission refused"[0m
+2026-12-12T14:39:56.4717550Z [36;1m    assert raw["freeDiskBytes"] >= 6 * 1024**3, "Cold package disk admission refused"[0m
+2026-12-12T14:39:56.4717980Z [36;1m    assert raw["pressureLevel"].strip() == "1", "Memory pressure is not normal"[0m
+2026-12-12T14:39:56.4718650Z [36;1m    assert re.search(r"System-wide memory free percentage:\s*(\d+)%", raw["pressure"]), "Unrecognized memory-pressure output"[0m
+2026-12-12T14:39:56.4719210Z [36;1m[0m
+2026-12-12T14:39:56.4719400Z [36;1mdef close_owned(process, record):[0m
+2026-12-12T14:39:56.4719640Z [36;1m    live = group(process.pid)[0m
+2026-12-12T14:39:56.4720360Z [36;1m    if live:[0m
+2026-12-12T14:39:56.4721310Z [36;1m        known = {birth(p) for p in record["witnesses"]}[0m
+2026-12-12T14:39:56.4722220Z [36;1m        if not any(birth(p) in known for p in live):[0m
+2026-12-12T14:39:56.4723220Z [36;1m            raise RuntimeError("No matching original process birth; no signal sent")[0m
+2026-12-12T14:39:56.4724170Z [36;1m        record["witnesses"] += live[0m
+2026-12-12T14:39:56.4724870Z [36;1m        report(record["name"] + "-before-TERM", live)[0m
+2026-12-12T14:39:56.4725640Z [36;1m        os.killpg(process.pid, signal.SIGTERM)[0m
+2026-12-12T14:39:56.4726350Z [36;1m        try:[0m
+2026-12-12T14:39:56.4726840Z [36;1m            process.wait(timeout=10)[0m
+2026-12-12T14:39:56.4727500Z [36;1m        except subprocess.TimeoutExpired:[0m
+2026-12-12T14:39:56.4728150Z [36;1m            pass[0m
+2026-12-12T14:39:56.4728660Z [36;1m        live = group(process.pid)[0m
+2026-12-12T14:39:56.4729310Z [36;1m        if live:[0m
+2026-12-12T14:39:56.4730000Z [36;1m            known = {birth(p) for p in record["witnesses"]}[0m
+2026-12-12T14:39:56.4731150Z [36;1m            assert any(birth(p) in known for p in live), "Original group identity lost before KILL"[0m
+2026-12-12T14:39:56.4733690Z [36;1m            report(record["name"] + "-before-KILL", live)[0m
+2026-12-12T14:39:56.4734470Z [36;1m            os.killpg(process.pid, signal.SIGKILL)[0m
+2026-12-12T14:39:56.4735150Z [36;1m    process.wait(timeout=10)[0m
+2026-12-12T14:39:56.4736750Z [36;1m    samples = [][0m
+2026-12-12T14:39:56.4737060Z [36;1m    for _ in range(2):[0m
+2026-12-12T14:39:56.4737350Z [36;1m        samples.append(group(process.pid))[0m
+2026-12-12T14:39:56.4737660Z [36;1m        time.sleep(0.2)[0m
+2026-12-12T14:39:56.4738090Z [36;1m    record.update(exitCode=process.returncode, reaped=True, absenceSamples=samples,[0m
+2026-12-12T14:39:56.4738570Z [36;1m                  physicallyClosed=all(not sample for sample in samples))[0m
+2026-12-12T14:39:56.4739050Z [36;1m    report(record["name"] + "-return", record)[0m
+2026-12-12T14:39:56.4739480Z [36;1m    assert record["physicallyClosed"], "Original private process group remains"[0m
+2026-12-12T14:39:56.4739850Z [36;1m[0m
+2026-12-12T14:39:56.4740010Z [36;1mdef run(name, arguments, seconds):[0m
+2026-12-12T14:39:56.4740440Z [36;1m    assert time.time() + seconds + 120 < DEADLINE, "Insufficient original phase and return budget"[0m
+2026-12-12T14:39:56.4741160Z [36;1m    record = {"name": name, "arguments": arguments, "timeoutSeconds": seconds, "witnesses": []}[0m
+2026-12-12T14:39:56.4741640Z [36;1m    records.append(record)[0m
+2026-12-12T14:39:56.4741960Z [36;1m    output = ""[0m
+2026-12-12T14:39:56.4742220Z [36;1m    with (OUT / (name + ".log")).open("w") as log:[0m
+2026-12-12T14:39:56.4742800Z [36;1m        process = subprocess.Popen(arguments, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,[0m
+2026-12-12T14:39:56.4743300Z [36;1m                                   text=True, start_new_session=True)[0m
+2026-12-12T14:39:56.4743690Z [36;1m        record["pid"] = record["pgid"] = process.pid[0m
+2026-12-12T14:39:56.4743970Z [36;1m        try:[0m
+2026-12-12T14:39:56.4744310Z [36;1m            record["witnesses"] = group(process.pid)[0m
+2026-12-12T14:39:56.4744720Z [36;1m            report(name + "-started", record)[0m
+2026-12-12T14:39:56.4745080Z [36;1m            process.wait(timeout=seconds)[0m
+2026-12-12T14:39:56.4745360Z [36;1m        finally:[0m
+2026-12-12T14:39:56.4745530Z [36;1m            try:[0m
+2026-12-12T14:39:56.4745810Z [36;1m                close_owned(process, record)[0m
+2026-12-12T14:39:56.4746030Z [36;1m            finally:[0m
+2026-12-12T14:39:56.4746290Z [36;1m                log.flush()[0m
+2026-12-12T14:39:56.4746600Z [36;1m                output = (OUT / (name + ".log")).read_text(errors="replace")[0m
+2026-12-12T14:39:56.4747340Z [36;1m                print("BEGIN ORIGINAL " + name + " LOG\n" + output + "END ORIGINAL " + name + " LOG", flush=True)[0m
+2026-12-12T14:39:56.4747960Z [36;1m    assert process.returncode == 0, name + " exited " + str(process.returncode)[0m
+2026-12-12T14:39:56.4748300Z [36;1m    return output[0m
+2026-12-12T14:39:56.4748490Z [36;1m[0m
+2026-12-12T14:39:56.4748630Z [36;1mdef cancelled(signum, frame):[0m
+2026-12-12T14:39:56.4748930Z [36;1m    raise KeyboardInterrupt("Workflow cancellation " + str(signum))[0m
+2026-12-12T14:39:56.4749230Z [36;1m[0m
+2026-12-12T14:39:56.4749400Z [36;1msignal.signal(signal.SIGTERM, cancelled)[0m
+2026-12-12T14:39:56.4749680Z [36;1msignal.signal(signal.SIGINT, cancelled)[0m
+2026-12-12T14:39:56.4749900Z [36;1mtry:[0m
+2026-12-12T14:39:56.4750140Z [36;1m    assert os.environ["GITHUB_REPOSITORY"] == "davidpovarsky/hanlin-ai"[0m
+2026-12-12T14:39:56.4750700Z [36;1m    assert os.environ["RUNNER_ENVIRONMENT"] == "github-hosted"[0m
+2026-12-12T14:39:56.4751280Z [36;1m    assert os.environ["RUNNER_OS"] == "macOS" and os.environ["RUNNER_ARCH"] == "ARM64"[0m
+2026-12-12T14:39:56.4751730Z [36;1m    assert read(["/usr/bin/uname", "-m"]).strip() == "arm64"[0m
+2026-12-12T14:39:56.4752060Z [36;1m    assert os.environ["GITHUB_EVENT_NAME"] == "push"[0m
+2026-12-12T14:39:56.4753080Z [36;1m    assert os.environ["GITHUB_REF"] == "refs/heads/ci/torah-declaration-two-20261212-5d1c1ec6"[0m
+2026-12-12T14:39:56.4753770Z [36;1m    assert not os.environ.get("TORAH_INSPECTOR_KIT_PATH"), "Original remote Kit requirement must remain active"[0m
+2026-12-12T14:39:56.4754300Z [36;1m    report("source-before", source())[0m
+2026-12-12T14:39:56.4754890Z [36;1m    toolchain = {name: read(command) for name, command in ([0m
+2026-12-12T14:39:56.4755360Z [36;1m        ("xcode", ["/usr/bin/xcodebuild", "-version"]), ("swift", ["/usr/bin/xcrun", "swift", "--version"]),[0m
+2026-12-12T14:39:56.4755830Z [36;1m        ("macOS", ["/usr/bin/sw_vers"]), ("architecture", ["/usr/bin/uname", "-m"]),[0m
+2026-12-12T14:39:56.4756150Z [36;1m    )}[0m
+2026-12-12T14:39:56.4756360Z [36;1m    report("toolchain", toolchain)[0m
+2026-12-12T14:39:56.4756760Z [36;1m    assert toolchain["xcode"].splitlines() == ["Xcode 27.0", "Build version 27A266a"][0m
+2026-12-12T14:39:56.4757410Z [36;1m    assert tuple(map(int, re.search(r"Apple Swift version (\d+)\.(\d+)", toolchain["swift"]).groups())) >= (6, 2)[0m
+2026-12-12T14:39:56.4759250Z [36;1m    assert int(re.search(r"ProductVersion:\s*(\d+)", toolchain["macOS"]).group(1)) >= 26[0m
+2026-12-12T14:39:56.4760060Z [36;1m    capacity("capacity-before-resolve")[0m
+2026-12-12T14:39:56.4760390Z [36;1m    swift = ["/usr/bin/xcrun", "swift"][0m
+2026-12-12T14:39:56.4760890Z [36;1m    common = ["--package-path", PACKAGE, "--scratch-path", str(SCRATCH), "--cache-path", str(OUT / "dependency-cache")][0m
+2026-12-12T14:39:56.4761430Z [36;1m    run("resolve", swift + ["package"] + common + ["resolve"], 240)[0m
+2026-12-12T14:39:56.4761750Z [36;1m    lock = ROOT / PACKAGE / "Package.resolved"[0m
+2026-12-12T14:39:56.4762030Z [36;1m    pins_before = lock.read_bytes()[0m
+2026-12-12T14:39:56.4762350Z [36;1m    pins = json.loads(pins_before)["pins"][0m
+2026-12-12T14:39:56.4762660Z [36;1m    pinned = {pin["identity"]: pin for pin in pins}[0m
+2026-12-12T14:39:56.4764260Z [36;1m    assert pinned["torahinspectorkit"]["state"]["revision"] == "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"[0m
+2026-12-12T14:39:56.4765770Z [36;1m    assert pinned["swift-ai-sdk"]["state"]["revision"] == "abf0921c6e89e6521cc2b510ff11016b45a0ef08"[0m
+2026-12-12T14:39:56.4767450Z [36;1m    report("resolved-original-pins", {"sha256": hashlib.sha256(pins_before).hexdigest(), "lock": json.loads(pins_before)})[0m
+2026-12-12T14:39:56.4774120Z [36;1m    checkouts(pins, "checkouts-before-build")[0m
+2026-12-12T14:39:56.4774850Z [36;1m    capacity("capacity-before-build")[0m
+2026-12-12T14:39:56.4775700Z [36;1m    frozen = common + ["--disable-automatic-resolution", "--skip-update"][0m
+2026-12-12T14:39:56.4776790Z [36;1m    run("build", swift + ["build"] + frozen + ["--jobs", "1", "--build-tests"], 900)[0m
+2026-12-12T14:39:56.4777890Z [36;1m    listing = run("list", swift + ["test"] + frozen + ["list", "--skip-build"], 60)[0m
+2026-12-12T14:39:56.4778940Z [36;1m    selected = [line.strip() for line in listing.splitlines()[0m
+2026-12-12T14:39:56.4780630Z [36;1m                if re.fullmatch(r"[A-Za-z0-9_.]*HanlinTorahToolDeclarationTests/(" + "|".join(EXPECTED) + r")\(\)", line.strip())][0m
+2026-12-12T14:39:56.4782350Z [36;1m    assert len(selected) == 2 and len(set(selected)) == 2, selected[0m
+2026-12-12T14:39:56.4784060Z [36;1m    assert {line.split("/")[-1][:-2] for line in selected} == set(EXPECTED)[0m
+2026-12-12T14:39:56.4785130Z [36;1m    report("selected-original-two", selected)[0m
+2026-12-12T14:39:56.4786450Z [36;1m    pattern = "^(" + "|".join(re.escape(test) for test in selected) + r")(/|$)"[0m
+2026-12-12T14:39:56.4786940Z [36;1m    result["status"] = "ENTERED"[0m
+2026-12-12T14:39:56.4849220Z [36;1m    report("test-entry", result)[0m
+2026-12-12T14:39:56.4850480Z [36;1m    tested = run("test", swift + ["test"] + frozen + ["--skip-build", "--filter", pattern], 120)[0m
+2026-12-12T14:39:56.4851840Z [36;1m    assert lock.read_bytes() == pins_before, "Dependency lock changed after original resolve"[0m
+2026-12-12T14:39:56.4854490Z [36;1m    checkouts(pins, "checkouts-after-test")[0m
+2026-12-12T14:39:56.4855180Z [36;1m    report("source-after", source())[0m
+2026-12-12T14:39:56.4856100Z [36;1m    passed = re.findall(r"^✔ Test ([A-Za-z0-9_]+)\(\) passed after .+$", tested, re.M)[0m
+2026-12-12T14:39:56.4858180Z [36;1m    assert len(passed) == 2 and set(passed) == set(EXPECTED), passed[0m
+2026-12-12T14:39:56.4859400Z [36;1m    assert re.search(r"^✔ Test run with 2 tests in 1 suite passed after .+$", tested, re.M)[0m
+2026-12-12T14:39:56.4860760Z [36;1m    assert not re.search(r"^[✘↷]|^.*(?:Test|test run).* (?:failed|skipped|cancelled)(?: |$)", tested, re.M)[0m
+2026-12-12T14:39:56.4862070Z [36;1m    result.update(status="PASS", passed=passed, failed=0, skipped=0, extra=0)[0m
+2026-12-12T14:39:56.4862970Z [36;1mexcept BaseException as error:[0m
+2026-12-12T14:39:56.4863670Z [36;1m    result.update(status="FAILED", error=repr(error))[0m
+2026-12-12T14:39:56.4864380Z [36;1mfinally:[0m
+2026-12-12T14:39:56.4864840Z [36;1m    result["phases"] = records[0m
+2026-12-12T14:39:56.4865830Z [36;1m    result["physicalReturn"] = bool(records) and all(r.get("physicallyClosed") for r in records)[0m
+2026-12-12T14:39:56.4866840Z [36;1m    report("RESULT", result)[0m
+2026-12-12T14:39:56.4867390Z [36;1m    try:[0m
+2026-12-12T14:39:56.4867890Z [36;1m        capacity("capacity-at-return")[0m
+2026-12-12T14:39:56.4868530Z [36;1m    except BaseException as error:[0m
+2026-12-12T14:39:56.4869340Z [36;1m        report("return-capacity-observation", {"error": repr(error)})[0m
+2026-12-12T14:39:56.4870350Z [36;1mif result["status"] != "PASS" or not result["physicalReturn"]:[0m
+2026-12-12T14:39:56.4871140Z [36;1m    raise SystemExit(1)[0m
+2026-12-12T14:39:56.4893950Z shell: /opt/homebrew/bin/python3 {0}
+2026-12-12T14:39:56.4894210Z env:
+2026-12-12T14:39:56.4894440Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-12T14:39:56.4894740Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T14:39:56.4894930Z   LANG: en_US.UTF-8
+2026-12-12T14:39:56.4895120Z   TORAH_DEADLINE_UNIX: 1797088191
+2026-12-12T14:39:56.4895330Z ##[endgroup]
+2026-12-12T14:39:57.1919630Z source-before: {"changedPaths": [".github/workflows/verify-torah-declaration-two.yml"], "gitManifestSHA256": "6364af6741ef09db2027044a8ef15580b3b249ce30a01f5cfbf54d2ebfe11bcd", "head": "1cb64ccd4804aa8d035cb5608eef9608459adf6c", "originalSource": "aa02dbe54abc369325ab98cf17238bf4b09d2b44", "packageEntries": 951, "parent": "3a337ef47d66ee42f551d6a4337191699a159564"}
+2026-12-12T14:40:05.2104690Z toolchain: {"architecture": "arm64\n", "macOS": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434\n", "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n", "xcode": "Xcode 27.0\nBuild version 27A266a\n"}
+2026-12-12T14:40:05.2392530Z capacity-before-resolve: {"availableEstimateBytes": 2945581056, "freeDiskBytes": 48809725952, "memory": "7516192768\n", "policy": {"additionalMemoryReserveBytes": 536870912, "coldDiskWorkAndReserveBytes": 6442450944, "hardMemoryCap": false, "isolatedPublicVM": true, "jobs": 1, "measuredPeakClaim": false, "workAllowanceBytes": 2147483648}, "pressure": "The system has 7516192768 (458752 pages with a page size of 16384).\nSystem-wide memory free percentage: 77%\n", "pressureLevel": "1\n", "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4503.\nPages active:                                 175402.\nPages inactive:                               172950.\nPages speculative:                              2331.\nPages throttled:                                   0.\nPages wired down:                              65798.\nPages purgeable:                                 487.\n\"Translation faults\":                        8680346.\nPages copy-on-write:                         1117408.\nPages zero filled:                           2107346.\nPages reactivated:                            161372.\nPages purged:                                   7869.\nFile-backed pages:                            222404.\nAnonymous pages:                              128279.\nPages stored in compressor:                   118510.\nPages occupied by compressor:                  37078.\nDecompressions:                                55707.\nCompressions:                                 197668.\nPageins:                                      531458.\nPageouts:                                        309.\nSwapins:                                           0.\nSwapouts:                                          0.\n"}
+2026-12-12T14:40:05.3384420Z resolve-started: {"arguments": ["/usr/bin/xcrun", "swift", "package", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "resolve"], "name": "resolve", "pgid": 10746, "pid": 10746, "timeoutSeconds": 240, "witnesses": [{"command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package", "pgid": 10746, "pid": 10746, "start": "Sat Dec 12 14:40:05 2026", "uid": 501}]}
+2026-12-12T14:40:43.4358610Z resolve-return: {"absenceSamples": [[], []], "arguments": ["/usr/bin/xcrun", "swift", "package", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "resolve"], "exitCode": 0, "name": "resolve", "pgid": 10746, "physicallyClosed": true, "pid": 10746, "reaped": true, "timeoutSeconds": 240, "witnesses": [{"command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package", "pgid": 10746, "pid": 10746, "start": "Sat Dec 12 14:40:05 2026", "uid": 501}]}
+2026-12-12T14:40:43.4367320Z BEGIN ORIGINAL resolve LOG
+2026-12-12T14:40:43.4369020Z Fetching https://github.com/davidpovarsky/TorahInspectorKit.git
+2026-12-12T14:40:43.4385620Z [1/1847] Fetching torahinspectorkit
+2026-12-12T14:40:43.4434640Z Fetched https://github.com/davidpovarsky/TorahInspectorKit.git (2.28s)
+2026-12-12T14:40:43.4449540Z Fetching https://github.com/davidpovarsky/swift-ai-sdk.git
+2026-12-12T14:40:43.4453870Z [1/13492] Fetching swift-ai-sdk
+2026-12-12T14:40:43.4456670Z Fetched https://github.com/davidpovarsky/swift-ai-sdk.git (1.08s)
+2026-12-12T14:40:43.4459560Z Fetching https://github.com/weichsel/ZIPFoundation.git
+2026-12-12T14:40:43.4463700Z Fetching https://github.com/apple/swift-argument-parser
+2026-12-12T14:40:43.4472590Z [1/7728] Fetching zipfoundation
+2026-12-12T14:40:43.4474100Z [1933/27217] Fetching zipfoundation, swift-argument-parser
+2026-12-12T14:40:43.4475380Z Fetched https://github.com/weichsel/ZIPFoundation.git (1.24s)
+2026-12-12T14:40:43.4476810Z Fetched https://github.com/apple/swift-argument-parser (1.24s)
+2026-12-12T14:40:43.4478450Z Fetching https://github.com/open-telemetry/opentelemetry-swift-core.git
+2026-12-12T14:40:43.4479730Z Fetching https://github.com/SwiftyJSON/SwiftyJSON.git
+2026-12-12T14:40:43.4480910Z [1/15241] Fetching opentelemetry-swift-core
+2026-12-12T14:40:43.4482370Z [306/21570] Fetching opentelemetry-swift-core, swiftyjson
+2026-12-12T14:40:43.4489670Z Fetched https://github.com/SwiftyJSON/SwiftyJSON.git (0.87s)
+2026-12-12T14:40:43.4491310Z Fetched https://github.com/open-telemetry/opentelemetry-swift-core.git (1.04s)
+2026-12-12T14:40:43.4493360Z Computing version for https://github.com/open-telemetry/opentelemetry-swift-core.git
+2026-12-12T14:40:43.4495630Z warning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T14:40:43.4497490Z 11 |     .iOS(.v12),
+2026-12-12T14:40:43.4498250Z 12 |     .tvOS(.v12),
+2026-12-12T14:40:43.4499120Z 13 |     .watchOS(.v4),
+2026-12-12T14:40:43.4501580Z    |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T14:40:43.4506400Z 14 |     .visionOS(.v1),
+2026-12-12T14:40:43.4532070Z 15 |   ],
+2026-12-12T14:40:43.4532570Z 
+2026-12-12T14:40:43.4534390Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-12T14:40:43.4538240Z Computed https://github.com/open-telemetry/opentelemetry-swift-core.git at 2.6.0 (3.47s)
+2026-12-12T14:40:43.4539410Z Fetching https://github.com/apple/swift-atomics.git
+2026-12-12T14:40:43.4543060Z [1/1937] Fetching swift-atomics
+2026-12-12T14:40:43.4544080Z Fetched https://github.com/apple/swift-atomics.git (0.58s)
+2026-12-12T14:40:43.4545030Z Computing version for https://github.com/SwiftyJSON/SwiftyJSON.git
+2026-12-12T14:40:43.4545580Z Computed https://github.com/SwiftyJSON/SwiftyJSON.git at 5.0.1 (4.44s)
+2026-12-12T14:40:43.4546310Z Computing version for https://github.com/apple/swift-atomics.git
+2026-12-12T14:40:43.4547120Z Computed https://github.com/apple/swift-atomics.git at 1.3.1 (0.50s)
+2026-12-12T14:40:43.4547780Z Computing version for https://github.com/weichsel/ZIPFoundation.git
+2026-12-12T14:40:43.4548470Z Computed https://github.com/weichsel/ZIPFoundation.git at 0.9.21 (0.46s)
+2026-12-12T14:40:43.4549170Z Computing version for https://github.com/apple/swift-argument-parser
+2026-12-12T14:40:43.4549820Z Computed https://github.com/apple/swift-argument-parser at 1.8.2 (0.39s)
+2026-12-12T14:40:43.4550660Z Creating working copy for https://github.com/apple/swift-atomics.git
+2026-12-12T14:40:43.4551200Z Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+2026-12-12T14:40:43.4551900Z Creating working copy for https://github.com/weichsel/ZIPFoundation.git
+2026-12-12T14:40:43.4552780Z Working copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.21
+2026-12-12T14:40:43.4554200Z Creating working copy for https://github.com/apple/swift-argument-parser
+2026-12-12T14:40:43.4555230Z Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+2026-12-12T14:40:43.4556650Z Creating working copy for https://github.com/SwiftyJSON/SwiftyJSON.git
+2026-12-12T14:40:43.4557880Z Working copy of https://github.com/SwiftyJSON/SwiftyJSON.git resolved at 5.0.1
+2026-12-12T14:40:43.4559390Z Creating working copy for https://github.com/open-telemetry/opentelemetry-swift-core.git
+2026-12-12T14:40:43.4561020Z Working copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0
+2026-12-12T14:40:43.4562410Z Creating working copy for https://github.com/davidpovarsky/TorahInspectorKit.git
+2026-12-12T14:40:43.4563930Z Working copy of https://github.com/davidpovarsky/TorahInspectorKit.git resolved at fc4b0aca347e6ad9f9172231b3f06d0fba184fea
+2026-12-12T14:40:43.4566520Z Creating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git
+2026-12-12T14:40:43.4568510Z Working copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+2026-12-12T14:40:43.4572160Z warning: 'opentelemetry-swift-core': /Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T14:40:43.4575500Z 11 |     .iOS(.v12),
+2026-12-12T14:40:43.4576550Z 12 |     .tvOS(.v12),
+2026-12-12T14:40:43.4577310Z 13 |     .watchOS(.v4),
+2026-12-12T14:40:43.4578700Z    |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-12T14:40:43.4580080Z 14 |     .visionOS(.v1),
+2026-12-12T14:40:43.4581080Z 15 |   ],
+2026-12-12T14:40:43.4581720Z 
+2026-12-12T14:40:43.4583110Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-12T14:40:43.4584630Z END ORIGINAL resolve LOG
+2026-12-12T14:40:43.4600000Z resolved-original-pins: {"lock": {"originHash": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a", "pins": [{"identity": "opentelemetry-swift-core", "kind": "remoteSourceControl", "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git", "state": {"revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605", "version": "2.6.0"}}, {"identity": "swift-ai-sdk", "kind": "remoteSourceControl", "location": "https://github.com/davidpovarsky/swift-ai-sdk.git", "state": {"revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"}}, {"identity": "swift-argument-parser", "kind": "remoteSourceControl", "location": "https://github.com/apple/swift-argument-parser", "state": {"revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382", "version": "1.8.2"}}, {"identity": "swift-atomics", "kind": "remoteSourceControl", "location": "https://github.com/apple/swift-atomics.git", "state": {"revision": "0442cb5a3f98ab802acb777929fdb446bda11a34", "version": "1.3.1"}}, {"identity": "swiftyjson", "kind": "remoteSourceControl", "location": "https://github.com/SwiftyJSON/SwiftyJSON.git", "state": {"revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07", "version": "5.0.1"}}, {"identity": "torahinspectorkit", "kind": "remoteSourceControl", "location": "https://github.com/davidpovarsky/TorahInspectorKit.git", "state": {"revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"}}, {"identity": "zipfoundation", "kind": "remoteSourceControl", "location": "https://github.com/weichsel/ZIPFoundation.git", "state": {"revision": "e7048f0569f0ba37df26f8357f560b9d25e9a284", "version": "0.9.21"}}], "version": 3}, "sha256": "74965f14c89822c4224c893ed663778ef8a76a1d7e747f94ee1994593564a68a"}
+2026-12-12T14:40:43.6926500Z checkouts-before-build: {"checkouts": [{"head": "c6fcee77cfc21ba400366f12475217c7b6e1d605", "identity": "opentelemetry-swift-core", "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git", "status": "", "subpath": "opentelemetry-swift-core"}, {"head": "abf0921c6e89e6521cc2b510ff11016b45a0ef08", "identity": "swift-ai-sdk", "location": "https://github.com/davidpovarsky/swift-ai-sdk.git", "status": "", "subpath": "swift-ai-sdk"}, {"head": "6a52f3251125d74daf04fcbd5e6f08a75d074382", "identity": "swift-argument-parser", "location": "https://github.com/apple/swift-argument-parser", "status": "", "subpath": "swift-argument-parser"}, {"head": "0442cb5a3f98ab802acb777929fdb446bda11a34", "identity": "swift-atomics", "location": "https://github.com/apple/swift-atomics.git", "status": "", "subpath": "swift-atomics"}, {"head": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07", "identity": "swiftyjson", "location": "https://github.com/SwiftyJSON/SwiftyJSON.git", "status": "", "subpath": "SwiftyJSON"}, {"head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea", "identity": "torahinspectorkit", "location": "https://github.com/davidpovarsky/TorahInspectorKit.git", "status": "", "subpath": "TorahInspectorKit"}, {"head": "e7048f0569f0ba37df26f8357f560b9d25e9a284", "identity": "zipfoundation", "location": "https://github.com/weichsel/ZIPFoundation.git", "status": "", "subpath": "ZIPFoundation"}], "workspaceStateSHA256": "04662455f40a85ede6066fde02dadbd198e6b1ca3f798821cc76dbc7466cad20", "workspaceStateVersion": 7}
+2026-12-12T14:40:43.7211240Z capacity-before-build: {"availableEstimateBytes": 2688172032, "freeDiskBytes": 47826083840, "memory": "7516192768\n", "policy": {"additionalMemoryReserveBytes": 536870912, "coldDiskWorkAndReserveBytes": 6442450944, "hardMemoryCap": false, "isolatedPublicVM": true, "jobs": 1, "measuredPeakClaim": false, "workAllowanceBytes": 2147483648}, "pressure": "The system has 7516192768 (458752 pages with a page size of 16384).\nSystem-wide memory free percentage: 67%\n", "pressureLevel": "1\n", "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    16596.\nPages active:                                 146014.\nPages inactive:                               146807.\nPages speculative:                               670.\nPages throttled:                                   0.\nPages wired down:                              92284.\nPages purgeable:                                  44.\n\"Translation faults\":                        9947496.\nPages copy-on-write:                         1282860.\nPages zero filled:                           2403174.\nPages reactivated:                            203797.\nPages purged:                                   8800.\nFile-backed pages:                            234570.\nAnonymous pages:                               58921.\nPages stored in compressor:                   175301.\nPages occupied by compressor:                  55691.\nDecompressions:                                68913.\nCompressions:                                 271884.\nPageins:                                      582960.\nPageouts:                                        310.\nSwapins:                                           0.\nSwapouts:                                          0.\n"}
+2026-12-12T14:40:43.7825360Z build-started: {"arguments": ["/usr/bin/xcrun", "swift", "build", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "--disable-automatic-resolution", "--skip-update", "--jobs", "1", "--build-tests"], "name": "build", "pgid": 12946, "pid": 12946, "timeoutSeconds": 900, "witnesses": [{"command": "/usr/bin/xcrun", "pgid": 12946, "pid": 12946, "start": "Sat Dec 12 14:40:43 2026", "uid": 501}]}
+2026-12-12T14:46:19.9065110Z build-return: {"absenceSamples": [[], []], "arguments": ["/usr/bin/xcrun", "swift", "build", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "--disable-automatic-resolution", "--skip-update", "--jobs", "1", "--build-tests"], "exitCode": 0, "name": "build", "pgid": 12946, "physicallyClosed": true, "pid": 12946, "reaped": true, "timeoutSeconds": 900, "witnesses": [{"command": "/usr/bin/xcrun", "pgid": 12946, "pid": 12946, "start": "Sat Dec 12 14:40:43 2026", "uid": 501}]}
+2026-12-12T14:46:19.9073490Z BEGIN ORIGINAL build LOG
+2026-12-12T14:46:19.9073930Z warning: '--skip-update' option is deprecated and will be removed in a future release
+2026-12-12T14:46:19.9074450Z Building for debugging...
+2026-12-12T14:46:19.9074940Z [Computing dependencies]
+2026-12-12T14:46:19.9075200Z [Constructing description]
+2026-12-12T14:46:19.9087890Z [Pre-planning 1 / 805]
+2026-12-12T14:46:19.9088250Z [Planning 351 / 805]
+2026-12-12T14:46:19.9088620Z [Planning deferred tasks]
+2026-12-12T14:46:19.9088940Z [Constructing 894 / 1857]
+2026-12-12T14:46:19.9097400Z [7 / 389]
+2026-12-12T14:46:19.9097700Z [30 / 389] OpenTelemetrySdk
+2026-12-12T14:46:19.9106470Z [81 / 389] HanlinPlatform_HanlinPlatformContracts
+2026-12-12T14:46:19.9108150Z [145 / 389] AnthropicProvider
+2026-12-12T14:46:19.9108680Z [178 / 390]
+2026-12-12T14:46:19.9110720Z [180 / 433]
+2026-12-12T14:46:19.9111000Z [182 / 433]
+2026-12-12T14:46:19.9111830Z [183 / 433]
+2026-12-12T14:46:19.9112490Z [185 / 433]
+2026-12-12T14:46:19.9113510Z [186 / 433]
+2026-12-12T14:46:19.9115100Z [187 / 433]
+2026-12-12T14:46:19.9117050Z [188 / 433]
+2026-12-12T14:46:19.9120710Z [190 / 433]
+2026-12-12T14:46:19.9122180Z [192 / 434] OpenTelemetryApi
+2026-12-12T14:46:19.9122740Z [195 / 465]
+2026-12-12T14:46:19.9123610Z [196 / 465]
+2026-12-12T14:46:19.9124460Z [198 / 465]
+2026-12-12T14:46:19.9127270Z [200 / 465]
+2026-12-12T14:46:19.9128740Z [203 / 465]
+2026-12-12T14:46:19.9129170Z [204 / 465]
+2026-12-12T14:46:19.9130290Z [205 / 465]
+2026-12-12T14:46:19.9135140Z [206 / 465]
+2026-12-12T14:46:19.9136420Z [208 / 465]
+2026-12-12T14:46:19.9142710Z [210 / 465]
+2026-12-12T14:46:19.9143380Z [212 / 465]
+2026-12-12T14:46:19.9143960Z [213 / 465]
+2026-12-12T14:46:19.9144350Z [214 / 465]
+2026-12-12T14:46:19.9145050Z [216 / 465]
+2026-12-12T14:46:19.9145490Z [218 / 465]
+2026-12-12T14:46:19.9145820Z [219 / 465]
+2026-12-12T14:46:19.9162130Z [220 / 465]
+2026-12-12T14:46:19.9164000Z [221 / 465]
+2026-12-12T14:46:19.9164430Z [222 / 465]
+2026-12-12T14:46:19.9164800Z [223 / 465]
+2026-12-12T14:46:19.9165010Z [224 / 465]
+2026-12-12T14:46:19.9166910Z [226 / 465]
+2026-12-12T14:46:19.9183570Z [227 / 465]
+2026-12-12T14:46:19.9183900Z [228 / 465]
+2026-12-12T14:46:19.9184160Z [229 / 465]
+2026-12-12T14:46:19.9184360Z [231 / 465]
+2026-12-12T14:46:19.9194650Z [234 / 465]
+2026-12-12T14:46:19.9195010Z [235 / 465]
+2026-12-12T14:46:19.9195510Z [236 / 465]
+2026-12-12T14:46:19.9195720Z [238 / 465]
+2026-12-12T14:46:19.9196000Z [240 / 465] OpenTelemetryApi
+2026-12-12T14:46:19.9196240Z [241 / 465]
+2026-12-12T14:46:19.9200220Z [243 / 465]
+2026-12-12T14:46:19.9203470Z [246 / 465] OpenTelemetryApi
+2026-12-12T14:46:19.9206970Z [257 / 465] TorahInspectorCore
+2026-12-12T14:46:19.9207420Z [258 / 465] TorahInspectorCore
+2026-12-12T14:46:19.9207740Z [259 / 465] TorahInspectorCore-product
+2026-12-12T14:46:19.9208130Z [261 / 465] TorahInspectorCore-product
+2026-12-12T14:46:19.9211010Z [262 / 465] TorahInspectorCore-product
+2026-12-12T14:46:19.9218390Z [263 / 465] OpenTelemetrySdk
+2026-12-12T14:46:19.9218710Z [264 / 465] OpenTelemetryApi-product
+2026-12-12T14:46:19.9219070Z [266 / 465] OpenTelemetryApi
+2026-12-12T14:46:19.9219320Z [266 / 465]
+2026-12-12T14:46:19.9219610Z [269 / 465] OpenTelemetryApi
+2026-12-12T14:46:19.9219900Z [271 / 467] OpenTelemetrySdk
+2026-12-12T14:46:19.9220310Z [272 / 467] JSON
+2026-12-12T14:46:19.9220640Z [273 / 474] OpenTelemetrySdk
+2026-12-12T14:46:19.9220940Z [274 / 478] JSON
+2026-12-12T14:46:19.9223860Z [275 / 478] OpenTelemetrySdk
+2026-12-12T14:46:19.9224200Z [287 / 478] OpenTelemetrySdk
+2026-12-12T14:46:19.9224530Z [289 / 478] OpenTelemetrySdk
+2026-12-12T14:46:19.9225110Z [290 / 478] OpenTelemetrySdk-product
+2026-12-12T14:46:19.9227100Z [291 / 478] OpenTelemetrySdk-product
+2026-12-12T14:46:19.9227410Z [292 / 478] OpenTelemetrySdk-product
+2026-12-12T14:46:19.9227690Z [293 / 478] JSON
+2026-12-12T14:46:19.9227950Z [295 / 478] JSONRegexRuntime
+2026-12-12T14:46:19.9228280Z [297 / 478] HanlinPlatform_HanlinPlatformContracts
+2026-12-12T14:46:19.9231140Z [299 / 479] HanlinPlatformContracts
+2026-12-12T14:46:19.9231530Z [301 / 483] HanlinPlatformContracts
+2026-12-12T14:46:19.9231830Z [303 / 483] HanlinPlatformContracts
+2026-12-12T14:46:19.9232150Z [309 / 483] HanlinPlatformContracts
+2026-12-12T14:46:19.9232440Z [310 / 483] HanlinPlatformContracts-product
+2026-12-12T14:46:19.9235790Z [314 / 486] JSONRegexRuntime
+2026-12-12T14:46:19.9236140Z [316 / 490] JSONRegexRuntime
+2026-12-12T14:46:19.9236440Z [317 / 490] EventSourceParser
+2026-12-12T14:46:19.9236740Z [319 / 494] AISDKProvider
+2026-12-12T14:46:19.9237060Z [325 / 502] EventSourceParser
+2026-12-12T14:46:19.9241410Z [326 / 502]
+2026-12-12T14:46:19.9241760Z [328 / 502] AISDKProvider
+2026-12-12T14:46:19.9242080Z [335 / 502] JSONRegexRuntime
+2026-12-12T14:46:19.9245500Z [341 / 502] JSONRegexRuntime
+2026-12-12T14:46:19.9246770Z [342 / 502] JSONRegexRuntime
+2026-12-12T14:46:19.9247090Z [344 / 502] JSONRegexRuntime
+2026-12-12T14:46:19.9247450Z [346 / 502] EventSourceParser
+2026-12-12T14:46:19.9247770Z [347 / 502] AISDKProvider
+2026-12-12T14:46:19.9251040Z [350 / 502] AISDKProvider
+2026-12-12T14:46:19.9251320Z [351 / 502] AISDKZodAdapter
+2026-12-12T14:46:19.9251610Z [352 / 502] AISDKProvider
+2026-12-12T14:46:19.9251850Z [353 / 502] AISDKProvider-product
+2026-12-12T14:46:19.9252150Z [356 / 502] AISDKProvider
+2026-12-12T14:46:19.9252400Z [358 / 502] JSONRegexRuntime
+2026-12-12T14:46:19.9253540Z [360 / 503] OpenTelemetrySdk-product
+2026-12-12T14:46:19.9253910Z [362 / 508] HanlinExactJSONSchema
+2026-12-12T14:46:19.9254250Z [371 / 512] HanlinHostContracts
+2026-12-12T14:46:19.9254510Z [373 / 512] HanlinHostContracts
+2026-12-12T14:46:19.9254840Z [379 / 512] HanlinHostContracts-product
+2026-12-12T14:46:19.9255170Z [380 / 512] HanlinExactJSONSchema
+2026-12-12T14:46:19.9256350Z [382 / 512] HanlinExactJSONSchema
+2026-12-12T14:46:19.9256620Z [383 / 512] HanlinSchemaValidation
+2026-12-12T14:46:19.9256920Z [385 / 513] JSONRegexRuntime
+2026-12-12T14:46:19.9257780Z [386 / 517] JSONRegexRuntime
+2026-12-12T14:46:19.9261770Z [389 / 517] HanlinPlatformContracts
+2026-12-12T14:46:19.9262090Z [395 / 517] AISDKZodAdapter
+2026-12-12T14:46:19.9262380Z [396 / 517] AISDKZodAdapter
+2026-12-12T14:46:19.9263630Z [397 / 517] AISDKProviderUtils
+2026-12-12T14:46:19.9263970Z [400 / 518] JSONRegexRuntime
+2026-12-12T14:46:19.9264580Z [402 / 520] HanlinSchemaValidation
+2026-12-12T14:46:19.9264910Z [411 / 520]
+2026-12-12T14:46:19.9268930Z [413 / 521] HanlinExactJSONSchema
+2026-12-12T14:46:19.9269350Z [414 / 526] AISDKProviderUtils
+2026-12-12T14:46:19.9269720Z [417 / 526] AISDKProviderUtils
+2026-12-12T14:46:19.9271120Z [423 / 526] AISDKProviderUtils
+2026-12-12T14:46:19.9271590Z [424 / 526] AISDKProviderUtils
+2026-12-12T14:46:19.9271900Z [425 / 526] OpenAIProvider
+2026-12-12T14:46:19.9272340Z [428 / 528] OpenAICompatibleProvider
+2026-12-12T14:46:19.9275420Z [429 / 532] OpenAIProvider
+2026-12-12T14:46:19.9275740Z [430 / 536] OpenAICompatibleProvider
+2026-12-12T14:46:19.9276020Z [431 / 536] OpenAIProvider
+2026-12-12T14:46:19.9276410Z [443 / 536] OpenAIProvider
+2026-12-12T14:46:19.9276760Z [444 / 536] OpenAIProvider
+2026-12-12T14:46:19.9277020Z [445 / 536] OpenAIProvider
+2026-12-12T14:46:19.9280260Z [446 / 536] OpenAIProvider-product
+2026-12-12T14:46:19.9284850Z [448 / 536] OpenAICompatibleProvider
+2026-12-12T14:46:19.9285330Z [449 / 536] OpenAICompatibleProvider-product
+2026-12-12T14:46:19.9285670Z [451 / 537] HanlinExactJSONSchema
+2026-12-12T14:46:19.9288600Z [453 / 543] GatewayProvider
+2026-12-12T14:46:19.9288940Z [454 / 543] GoogleProvider
+2026-12-12T14:46:19.9289280Z [455 / 547] AnthropicProvider
+2026-12-12T14:46:19.9289550Z [462 / 551] AnthropicProvider
+2026-12-12T14:46:19.9289950Z [476 / 551] HanlinSchemaValidation
+2026-12-12T14:46:19.9290660Z [477 / 551] HanlinSchemaValidation
+2026-12-12T14:46:19.9291000Z [478 / 551] GoogleProvider-product
+2026-12-12T14:46:19.9291310Z [479 / 551] GatewayProvider
+2026-12-12T14:46:19.9291580Z [481 / 551] GatewayProvider
+2026-12-12T14:46:19.9291910Z [483 / 551] AnthropicProvider
+2026-12-12T14:46:19.9292150Z [485 / 551] AnthropicProvider
+2026-12-12T14:46:19.9292540Z [486 / 551] AnthropicProvider-product
+2026-12-12T14:46:19.9292830Z [488 / 552] AnthropicProvider-product
+2026-12-12T14:46:19.9293190Z [490 / 556] AISDKJSONSchema
+2026-12-12T14:46:19.9293590Z [492 / 556] AISDKJSONSchema
+2026-12-12T14:46:19.9293900Z [498 / 556] AISDKJSONSchema
+2026-12-12T14:46:19.9294230Z [501 / 557]
+2026-12-12T14:46:19.9294430Z [503 / 568] SwiftAISDK
+2026-12-12T14:46:19.9294710Z [504 / 568] SwiftAISDK
+2026-12-12T14:46:19.9296030Z [506 / 568] SwiftAISDK
+2026-12-12T14:46:19.9298080Z [512 / 568] SwiftAISDK
+2026-12-12T14:46:19.9311060Z [513 / 568] SwiftAISDK
+2026-12-12T14:46:19.9313650Z [514 / 568] SwiftAISDK
+2026-12-12T14:46:19.9314280Z [515 / 568] SwiftAISDK-product
+2026-12-12T14:46:19.9315920Z [516 / 568] SwiftAISDK-product
+2026-12-12T14:46:19.9316300Z [518 / 568] SwiftAISDK
+2026-12-12T14:46:19.9317930Z [520 / 569]
+2026-12-12T14:46:19.9318430Z [521 / 574]
+2026-12-12T14:46:19.9326230Z [523 / 574] HanlinChatCore
+2026-12-12T14:46:19.9327910Z [525 / 574] HanlinChatCore
+2026-12-12T14:46:19.9328450Z [531 / 574] HanlinChatCore
+2026-12-12T14:46:19.9331640Z [533 / 574] OpenAIProvider
+2026-12-12T14:46:19.9332050Z [535 / 574] GoogleProvider
+2026-12-12T14:46:19.9335680Z [537 / 574] AISDKProviderUtils-product
+2026-12-12T14:46:19.9339420Z [539 / 575] GoogleProvider
+2026-12-12T14:46:19.9339830Z [541 / 585]
+2026-12-12T14:46:19.9340080Z [541 / 585] GoogleProvider
+2026-12-12T14:46:19.9340820Z [543 / 585]
+2026-12-12T14:46:19.9344330Z [543 / 585] GatewayProvider
+2026-12-12T14:46:19.9345330Z [544 / 585] GatewayProvider
+2026-12-12T14:46:19.9346180Z [545 / 585]
+2026-12-12T14:46:19.9346470Z [547 / 585] HanlinAgentCore
+2026-12-12T14:46:19.9346800Z [549 / 585] HanlinAgentCore
+2026-12-12T14:46:19.9347050Z [555 / 585] HanlinAgentCore
+2026-12-12T14:46:19.9347360Z [557 / 586]
+2026-12-12T14:46:19.9347590Z [559 / 590] HanlinTorahTools
+2026-12-12T14:46:19.9347960Z [561 / 590] HanlinTorahTools
+2026-12-12T14:46:19.9349060Z [567 / 590] HanlinTorahTools
+2026-12-12T14:46:19.9349370Z [571 / 590]
+2026-12-12T14:46:19.9349670Z [574 / 590] HanlinTorahTools
+2026-12-12T14:46:19.9349960Z [575 / 590] HanlinTorahTools-product
+2026-12-12T14:46:19.9350310Z [579 / 591] HanlinTorahToolsTests-product
+2026-12-12T14:46:19.9350610Z [581 / 597] HanlinTorahToolsTests-product
+2026-12-12T14:46:19.9360530Z [582 / 597]
+2026-12-12T14:46:19.9361360Z [584 / 597] HanlinTorahToolsTests-product
+2026-12-12T14:46:19.9361710Z [586 / 597] HanlinTorahToolsTests-product
+2026-12-12T14:46:19.9362060Z [591 / 597] HanlinTorahToolsTests-product
+2026-12-12T14:46:19.9362380Z [593 / 597] AllIncludingTests
+2026-12-12T14:46:19.9362720Z [594 / 597]
+2026-12-12T14:46:19.9362960Z [595 / 597] HanlinTorahToolsTests-product
+2026-12-12T14:46:19.9370820Z Build complete! (307.56 sec)
+2026-12-12T14:46:19.9371140Z END ORIGINAL build LOG
+2026-12-12T14:46:19.9680880Z list-started: {"arguments": ["/usr/bin/xcrun", "swift", "test", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "--disable-automatic-resolution", "--skip-update", "list", "--skip-build"], "name": "list", "pgid": 24653, "pid": 24653, "timeoutSeconds": 60, "witnesses": [{"command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift", "pgid": 24653, "pid": 24653, "start": "Sat Dec 12 14:46:19 2026", "uid": 501}]}
+2026-12-12T14:46:23.9553310Z list-return: {"absenceSamples": [[], []], "arguments": ["/usr/bin/xcrun", "swift", "test", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "--disable-automatic-resolution", "--skip-update", "list", "--skip-build"], "exitCode": 0, "name": "list", "pgid": 24653, "physicallyClosed": true, "pid": 24653, "reaped": true, "timeoutSeconds": 60, "witnesses": [{"command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift", "pgid": 24653, "pid": 24653, "start": "Sat Dec 12 14:46:19 2026", "uid": 501}]}
+2026-12-12T14:46:23.9565540Z BEGIN ORIGINAL list LOG
+2026-12-12T14:46:23.9567730Z warning: '--skip-update' option is deprecated and will be removed in a future release
+2026-12-12T14:46:23.9571460Z HanlinTorahToolsTests.HanlinTorahToolDeclarationTests/declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority()
+2026-12-12T14:46:23.9576330Z HanlinTorahToolsTests.HanlinTorahToolDeclarationTests/declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork()
+2026-12-12T14:46:23.9580660Z HanlinTorahToolsTests.HanlinTorahToolsTests/alreadyCancelledInvocationNeverReadsOrMutates()
+2026-12-12T14:46:23.9584620Z HanlinTorahToolsTests.HanlinTorahToolsTests/dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload()
+2026-12-12T14:46:23.9589620Z HanlinTorahToolsTests.HanlinTorahToolsTests/dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery()
+2026-12-12T14:46:23.9594660Z HanlinTorahToolsTests.HanlinTorahToolsTests/exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt()
+2026-12-12T14:46:23.9599380Z HanlinTorahToolsTests.HanlinTorahToolsTests/exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead()
+2026-12-12T14:46:23.9604150Z HanlinTorahToolsTests.HanlinTorahToolsTests/missingWriterOrExpectedRevisionNeverFetchesOrMutates()
+2026-12-12T14:46:23.9607770Z HanlinTorahToolsTests.HanlinTorahToolsTests/offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine()
+2026-12-12T14:46:23.9611200Z HanlinTorahToolsTests.HanlinTorahToolsTests/originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority()
+2026-12-12T14:46:23.9615300Z HanlinTorahToolsTests.HanlinTorahToolsTests/originalHostConsentDenialPreventsBothSourceReadAndMutation()
+2026-12-12T14:46:23.9618400Z HanlinTorahToolsTests.HanlinTorahToolsTests/revokingOriginalHostWhileReadSuspendsRejectsPublication()
+2026-12-12T14:46:23.9623720Z HanlinTorahToolsTests.HanlinTorahToolsTests/staleSourceEditionCannotEnterOriginalEditor()
+2026-12-12T14:46:23.9626870Z HanlinTorahToolsTests.HanlinTorahToolsTests/successWithoutAnOriginalReceiptIsNotReportedAsCommitted()
+2026-12-12T14:46:23.9631380Z HanlinTorahToolsTests.HanlinTorahToolsTests/uncertainNativeEffectUsesOriginalDispatcherReplayProtection()
+2026-12-12T14:46:23.9793820Z END ORIGINAL list LOG
+2026-12-12T14:46:23.9795050Z selected-original-two: ["HanlinTorahToolsTests.HanlinTorahToolDeclarationTests/declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority()", "HanlinTorahToolsTests.HanlinTorahToolDeclarationTests/declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork()"]
+2026-12-12T14:46:23.9797250Z test-entry: {"originalSource": "aa02dbe54abc369325ab98cf17238bf4b09d2b44", "source": "1cb64ccd4804aa8d035cb5608eef9608459adf6c", "status": "ENTERED", "tests": ["declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork", "declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority"]}
+2026-12-12T14:46:24.0142560Z test-started: {"arguments": ["/usr/bin/xcrun", "swift", "test", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "--disable-automatic-resolution", "--skip-update", "--skip-build", "--filter", "^(HanlinTorahToolsTests\\.HanlinTorahToolDeclarationTests/declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority\\(\\)|HanlinTorahToolsTests\\.HanlinTorahToolDeclarationTests/declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork\\(\\))(/|$)"], "name": "test", "pgid": 24751, "pid": 24751, "timeoutSeconds": 120, "witnesses": [{"command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift", "pgid": 24751, "pid": 24751, "start": "Sat Dec 12 14:46:23 2026", "uid": 501}]}
+2026-12-12T14:46:30.1284390Z test-return: {"absenceSamples": [[], []], "arguments": ["/usr/bin/xcrun", "swift", "test", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "--disable-automatic-resolution", "--skip-update", "--skip-build", "--filter", "^(HanlinTorahToolsTests\\.HanlinTorahToolDeclarationTests/declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority\\(\\)|HanlinTorahToolsTests\\.HanlinTorahToolDeclarationTests/declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork\\(\\))(/|$)"], "exitCode": 0, "name": "test", "pgid": 24751, "physicallyClosed": true, "pid": 24751, "reaped": true, "timeoutSeconds": 120, "witnesses": [{"command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift", "pgid": 24751, "pid": 24751, "start": "Sat Dec 12 14:46:23 2026", "uid": 501}]}
+2026-12-12T14:46:30.1293300Z BEGIN ORIGINAL test LOG
+2026-12-12T14:46:30.1294230Z warning: '--skip-update' option is deprecated and will be removed in a future release
+2026-12-12T14:46:30.1297210Z ◇ Test run started.
+2026-12-12T14:46:30.1297860Z ↳ Testing Library Version: 2084
+2026-12-12T14:46:30.1298840Z ↳ Target Platform: arm64e-apple-macos14.0
+2026-12-12T14:46:30.1299960Z ◇ Suite "Original Torah declaration metadata before Host preparation" started.
+2026-12-12T14:46:30.1301440Z ◇ Test declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority() started.
+2026-12-12T14:46:30.1303190Z ◇ Test declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork() started.
+2026-12-12T14:46:30.1305400Z ✔ Test declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork() passed after 3.231 seconds.
+2026-12-12T14:46:30.1307360Z ✔ Test declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority() passed after 4.059 seconds.
+2026-12-12T14:46:30.1310220Z ✔ Suite "Original Torah declaration metadata before Host preparation" passed after 4.059 seconds.
+2026-12-12T14:46:30.1327440Z ✔ Test run with 2 tests in 1 suite passed after 4.059 seconds.
+2026-12-12T14:46:30.1330020Z END ORIGINAL test LOG
+2026-12-12T14:46:30.6356590Z checkouts-after-test: {"checkouts": [{"head": "c6fcee77cfc21ba400366f12475217c7b6e1d605", "identity": "opentelemetry-swift-core", "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git", "status": "", "subpath": "opentelemetry-swift-core"}, {"head": "abf0921c6e89e6521cc2b510ff11016b45a0ef08", "identity": "swift-ai-sdk", "location": "https://github.com/davidpovarsky/swift-ai-sdk.git", "status": "", "subpath": "swift-ai-sdk"}, {"head": "6a52f3251125d74daf04fcbd5e6f08a75d074382", "identity": "swift-argument-parser", "location": "https://github.com/apple/swift-argument-parser", "status": "", "subpath": "swift-argument-parser"}, {"head": "0442cb5a3f98ab802acb777929fdb446bda11a34", "identity": "swift-atomics", "location": "https://github.com/apple/swift-atomics.git", "status": "", "subpath": "swift-atomics"}, {"head": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07", "identity": "swiftyjson", "location": "https://github.com/SwiftyJSON/SwiftyJSON.git", "status": "", "subpath": "SwiftyJSON"}, {"head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea", "identity": "torahinspectorkit", "location": "https://github.com/davidpovarsky/TorahInspectorKit.git", "status": "", "subpath": "TorahInspectorKit"}, {"head": "e7048f0569f0ba37df26f8357f560b9d25e9a284", "identity": "zipfoundation", "location": "https://github.com/weichsel/ZIPFoundation.git", "status": "", "subpath": "ZIPFoundation"}], "workspaceStateSHA256": "04662455f40a85ede6066fde02dadbd198e6b1ca3f798821cc76dbc7466cad20", "workspaceStateVersion": 7}
+2026-12-12T14:46:31.1956370Z source-after: {"changedPaths": [".github/workflows/verify-torah-declaration-two.yml"], "gitManifestSHA256": "6364af6741ef09db2027044a8ef15580b3b249ce30a01f5cfbf54d2ebfe11bcd", "head": "1cb64ccd4804aa8d035cb5608eef9608459adf6c", "originalSource": "aa02dbe54abc369325ab98cf17238bf4b09d2b44", "packageEntries": 951, "parent": "3a337ef47d66ee42f551d6a4337191699a159564"}
+2026-12-12T14:46:31.1977730Z RESULT: {"extra": 0, "failed": 0, "originalSource": "aa02dbe54abc369325ab98cf17238bf4b09d2b44", "passed": ["declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork", "declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority"], "phases": [{"absenceSamples": [[], []], "arguments": ["/usr/bin/xcrun", "swift", "package", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "resolve"], "exitCode": 0, "name": "resolve", "pgid": 10746, "physicallyClosed": true, "pid": 10746, "reaped": true, "timeoutSeconds": 240, "witnesses": [{"command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package", "pgid": 10746, "pid": 10746, "start": "Sat Dec 12 14:40:05 2026", "uid": 501}]}, {"absenceSamples": [[], []], "arguments": ["/usr/bin/xcrun", "swift", "build", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "--disable-automatic-resolution", "--skip-update", "--jobs", "1", "--build-tests"], "exitCode": 0, "name": "build", "pgid": 12946, "physicallyClosed": true, "pid": 12946, "reaped": true, "timeoutSeconds": 900, "witnesses": [{"command": "/usr/bin/xcrun", "pgid": 12946, "pid": 12946, "start": "Sat Dec 12 14:40:43 2026", "uid": 501}]}, {"absenceSamples": [[], []], "arguments": ["/usr/bin/xcrun", "swift", "test", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "--disable-automatic-resolution", "--skip-update", "list", "--skip-build"], "exitCode": 0, "name": "list", "pgid": 24653, "physicallyClosed": true, "pid": 24653, "reaped": true, "timeoutSeconds": 60, "witnesses": [{"command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift", "pgid": 24653, "pid": 24653, "start": "Sat Dec 12 14:46:19 2026", "uid": 501}]}, {"absenceSamples": [[], []], "arguments": ["/usr/bin/xcrun", "swift", "test", "--package-path", "Packages/HanlinTorahTools", "--scratch-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/swiftpm", "--cache-path", "/Users/runner/work/_temp/torah-declaration-two-48986705469-1/dependency-cache", "--disable-automatic-resolution", "--skip-update", "--skip-build", "--filter", "^(HanlinTorahToolsTests\\.HanlinTorahToolDeclarationTests/declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority\\(\\)|HanlinTorahToolsTests\\.HanlinTorahToolDeclarationTests/declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork\\(\\))(/|$)"], "exitCode": 0, "name": "test", "pgid": 24751, "physicallyClosed": true, "pid": 24751, "reaped": true, "timeoutSeconds": 120, "witnesses": [{"command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift", "pgid": 24751, "pid": 24751, "start": "Sat Dec 12 14:46:23 2026", "uid": 501}]}], "physicalReturn": true, "skipped": 0, "source": "1cb64ccd4804aa8d035cb5608eef9608459adf6c", "status": "PASS", "tests": ["declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork", "declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority"]}
+2026-12-12T14:46:31.2252390Z capacity-at-return: {"availableEstimateBytes": 2989522944, "freeDiskBytes": 47782510592, "memory": "7516192768\n", "policy": {"additionalMemoryReserveBytes": 536870912, "coldDiskWorkAndReserveBytes": 6442450944, "hardMemoryCap": false, "isolatedPublicVM": true, "jobs": 1, "measuredPeakClaim": false, "workAllowanceBytes": 2147483648}, "pressure": "The system has 7516192768 (458752 pages with a page size of 16384).\nSystem-wide memory free percentage: 68%\n", "pressureLevel": "1\n", "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    26267.\nPages active:                                 131552.\nPages inactive:                               146785.\nPages speculative:                              9414.\nPages throttled:                                   0.\nPages wired down:                              87154.\nPages purgeable:                                  76.\n\"Translation faults\":                       18738659.\nPages copy-on-write:                         2551851.\nPages zero filled:                           4662684.\nPages reactivated:                            245939.\nPages purged:                                  10130.\nFile-backed pages:                            224597.\nAnonymous pages:                               63154.\nPages stored in compressor:                   176677.\nPages occupied by compressor:                  56890.\nDecompressions:                               100871.\nCompressions:                                 308667.\nPageins:                                      725248.\nPageouts:                                        318.\nSwapins:                                           0.\nSwapouts:                                          0.\n"}
+2026-12-12T14:46:31.2906890Z Post job cleanup.
+2026-12-12T14:46:31.8621180Z [command]/opt/homebrew/bin/git version
+2026-12-12T14:46:31.8705520Z git version 2.56.1
+2026-12-12T14:46:31.8736750Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/381358c2-555e-4302-802c-8ba12953b1a1/.gitconfig'
+2026-12-12T14:46:31.8750510Z Temporarily overriding HOME='/Users/runner/work/_temp/381358c2-555e-4302-802c-8ba12953b1a1' before making global git config changes
+2026-12-12T14:46:31.8751470Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T14:46:31.8754020Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-12T14:46:31.8832870Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T14:46:31.9141660Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T14:46:32.1022540Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T14:46:32.1100890Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T14:46:32.2281890Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T14:46:32.2382280Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T14:46:32.3464790Z Cleaning up orphan processes

@@ -1,0 +1,148 @@
+{
+  "artifacts": [
+    {
+      "bytes": 83832,
+      "path": "github-job.log",
+      "sha256": "2ea61217b34801e264e614035127db67df913221975d6c36e5d18551f98e8bbf"
+    },
+    {
+      "bytes": 353,
+      "path": "source-before.json",
+      "sha256": "e70f985f5d984a043c71116e5ea0de1d84a8640d5a820f1eb78178030482c8f5"
+    },
+    {
+      "bytes": 307,
+      "path": "toolchain.json",
+      "sha256": "d43cda79612e733d095f6da3b8fe4535ddd427f7963f7eb9b69db502e4e2ff3f"
+    },
+    {
+      "bytes": 1753,
+      "path": "capacity-before-resolve.json",
+      "sha256": "314b7e965c09db40f2fdb1f51b51023dd5fd18bb0dd59793a973fef682f9f604"
+    },
+    {
+      "bytes": 583,
+      "path": "resolve-started.json",
+      "sha256": "7783a1bfc93f8c60d11aa7d16338f325e3552b7fa31d41af6f50a7357f750fc5"
+    },
+    {
+      "bytes": 668,
+      "path": "resolve-return.json",
+      "sha256": "1aab6c0bb8ddaf6fbbe93bce7bd128f030f3f9861647a5e7345149a7b8c9b40d"
+    },
+    {
+      "bytes": 1672,
+      "path": "resolved-original-pins.json",
+      "sha256": "1683c4ba35511ee679da217134dd610862b588220389ce7ec21b7c1c1b91cdfd"
+    },
+    {
+      "bytes": 1503,
+      "path": "checkouts-before-build.json",
+      "sha256": "8a615c4c92bb2afff50b371e0fd15a080287e931d8299874936cedc3357e6db9"
+    },
+    {
+      "bytes": 1753,
+      "path": "capacity-before-build.json",
+      "sha256": "04649db5edc5d4be1bdc271ba1689f23ee96f93d6dc57c26bcf8efed3c8d9299"
+    },
+    {
+      "bytes": 562,
+      "path": "build-started.json",
+      "sha256": "4351980f828634d0533a82442b94334f64bbdd3bcaea2c40f14e6a3793cf5c59"
+    },
+    {
+      "bytes": 647,
+      "path": "build-return.json",
+      "sha256": "98109bb9e722ab785d6a83fb2cc0d3c0ce437a3583525cab2d503bf043d24083"
+    },
+    {
+      "bytes": 632,
+      "path": "list-started.json",
+      "sha256": "553c394170940d1e37efe548c46bfea26f4f7564c3d5eedcda0f7b11ce530b44"
+    },
+    {
+      "bytes": 717,
+      "path": "list-return.json",
+      "sha256": "7613d033179104683b3024bb7428198fdc663e14f01aff21e5c72dce3f8f6923"
+    },
+    {
+      "bytes": 244,
+      "path": "selected-original-two.json",
+      "sha256": "89e9ee720dda49b25d1934b2da605596217fd264fe1d4949d65f863a1dd1b0e3"
+    },
+    {
+      "bytes": 280,
+      "path": "test-entry.json",
+      "sha256": "43c51bde0611756d93565e9017c67650c4676c80f8fedafe149c9c5a37edf168"
+    },
+    {
+      "bytes": 897,
+      "path": "test-started.json",
+      "sha256": "5fb83e33b57b9dddf3ac29a6f2ba8a40e604fe907c64c2a8a2692915ddf1dd21"
+    },
+    {
+      "bytes": 982,
+      "path": "test-return.json",
+      "sha256": "ab369bbb386ebc2019e34b8023164cd4e7851eac8df5e7367b4b54e9058474fa"
+    },
+    {
+      "bytes": 1503,
+      "path": "checkouts-after-test.json",
+      "sha256": "8a615c4c92bb2afff50b371e0fd15a080287e931d8299874936cedc3357e6db9"
+    },
+    {
+      "bytes": 353,
+      "path": "source-after.json",
+      "sha256": "e70f985f5d984a043c71116e5ea0de1d84a8640d5a820f1eb78178030482c8f5"
+    },
+    {
+      "bytes": 3513,
+      "path": "RESULT.json",
+      "sha256": "acc3b815af50fd0eaf240fd7c8d984d461d134ff0f336ef45f1f80147678d248"
+    },
+    {
+      "bytes": 1753,
+      "path": "capacity-at-return.json",
+      "sha256": "1513d34139d909cb95f352b8032a24e70a132761279314e446eb31b71391ab12"
+    },
+    {
+      "bytes": 4165,
+      "path": "resolve.log",
+      "sha256": "75f86f50cd7ca8f0728a61db688d05a3aa5b048ee31594310dcc560cc49db137"
+    },
+    {
+      "bytes": 5889,
+      "path": "build.log",
+      "sha256": "f49b9d30011899df142b285823d19b4a78c77641113952c285c06e1881d0cbdf"
+    },
+    {
+      "bytes": 1688,
+      "path": "list.log",
+      "sha256": "598225953746865e33fedbb9c6fc97650a292f6230287c8541ebb8c2a7ed8e13"
+    },
+    {
+      "bytes": 800,
+      "path": "test.log",
+      "sha256": "19e63415c61dbf28eb12201629234e54ebea40a8179683264dbe0f23e8a3447b"
+    },
+    {
+      "bytes": 1287,
+      "path": "GITHUB-JOBS.json",
+      "sha256": "1a3b62e4c9eb4ce7c2b789471c6e3a4818d37a454b9f44507e28cd087e756620"
+    },
+    {
+      "bytes": 2388,
+      "path": "ACCEPTANCE.json",
+      "sha256": "c88bb9daaa0eb866e2798c6ce8d8b8cd7b2540c63b978dbed7701466403764c3"
+    },
+    {
+      "bytes": 1318,
+      "path": "README.md",
+      "sha256": "d02530f10485e32278e1d15ac4de81249451aafec7354cc0c47b262171734c55"
+    }
+  ],
+  "files": 28,
+  "run": 48986705469,
+  "schema": 1,
+  "totalBytes": 122042
+}
