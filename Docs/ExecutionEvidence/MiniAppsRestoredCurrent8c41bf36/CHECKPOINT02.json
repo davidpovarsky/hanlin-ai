@@ -1,0 +1,63 @@
+{
+  "status": "UNREVIEWED_SOURCE_ONLY_INTERMEDIATE_CHECKPOINT",
+  "parent": "dc58ba802ec2fe0a3658de192e953317b3f24491",
+  "runtime": "NOT_RUN",
+  "sourcePacketComplete": false,
+  "preparationRecipeComplete": false,
+  "reviewFixes": [
+    "Allow empty stderr only with the exact empty digest; JSON authorities remain nonempty.",
+    "Name the original five-field identity prefix explicitly. Only parent/source inode may be replaced in that prefix; the new ten-field tuple must remain stable within each guarded operation.",
+    "Keep external restore capture in a separate closure directory so the producer runtime can be exclusively created."
+  ],
+  "files": [
+    {
+      "file": "restored_current_products_boundary.py",
+      "bytes": 14035,
+      "sha256": "f7cfea7f7f57a181aa1c402ed1ee07065c0e23b866af06927a7efb8eb0078a8c",
+      "gitBlob": "c3476e1436aff06b018b25da5fc1799ef4d0b19b"
+    },
+    {
+      "file": "successor_packet.py",
+      "bytes": 10010,
+      "sha256": "e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52",
+      "gitBlob": "b52200046294a668844383cc4bb683f5d7fb864f"
+    },
+    {
+      "file": "restore-products-current.py",
+      "bytes": 46658,
+      "sha256": "164dc9b0ac3b75eb3a40e580366c1b495a7b83ca2d66a2cbeb7fdc3b1c753813",
+      "gitBlob": "4466ded97b11e5faf73d0bb8908136ca86a5e354"
+    },
+    {
+      "file": "verify-products-restored-current.py",
+      "bytes": 39677,
+      "sha256": "b8190a601835c11c03df2519741f505d67912e4aa9014f56b0791987a022687b",
+      "gitBlob": "e05c4013e75e463e084a0e18322f4e883467c478"
+    },
+    {
+      "file": "restored_products_gate_receipts.py",
+      "bytes": 25234,
+      "sha256": "84453f31ee5f4a4fce2e0e20fa89ae2a768500042b7e129738a71ea4ebb956ae",
+      "gitBlob": "f18396c8b00088631726d7d3790f67a96925b694"
+    },
+    {
+      "file": "run-original-mini8403-ui-restored-current.template.py",
+      "bytes": 27291,
+      "sha256": "05e9e82c946a365bc9218a80f5b802f76265da7006f7cab9edaa9528eef5dd61",
+      "gitBlob": "2b621ca745686ec02714ed98fd7814f1d6fd0f1d"
+    },
+    {
+      "file": "admit-original-mini8403-ui-restored-current.py",
+      "bytes": 29951,
+      "sha256": "900b83efbb1d40393b20c940f135be40a401021f4c3ca11d19be21e0d42c257b",
+      "gitBlob": "14b4f994daf9e914998a8c3bd4d76f3717d2648e"
+    },
+    {
+      "file": "manage-original-mini8403-fixtures-restored-current.py",
+      "bytes": 22335,
+      "sha256": "0b247c8d7f213c21dbc252bc77c72b5d880539fb6dbab6102792a5f878735243",
+      "gitBlob": "c91be8fb892c3ee6f313f7f0c53a8e8010e3ee6d"
+    }
+  ],
+  "limits": "No host operation, payload read/hash/copy, compilation, native execution or actual resource admission. The current original UI46 remains exclusive."
+}

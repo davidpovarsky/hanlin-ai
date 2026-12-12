@@ -35,15 +35,18 @@ def _require(condition, message):
         raise ValueError(message)
 
 
-def _ref(row, path):
+def _ref(row, path, allow_empty=False):
     _require(isinstance(row, dict) and set(row) == {"path", "sha256", "bytes"},
              "Exact complete receipt reference required")
     _require(row["path"] == str(path), "Unexpected receipt path")
-    _require(type(row["bytes"]) is int and 0 < row["bytes"] <= 20 * 1024**2,
+    _require(type(row["bytes"]) is int and (0 if allow_empty else 1) <= row["bytes"] <= 20 * 1024**2,
              "Receipt size outside the original saved-reader cap")
     digest = row["sha256"]
     _require(isinstance(digest, str) and len(digest) == 64
              and all(c in "0123456789abcdef" for c in digest), "Invalid receipt digest")
+    if row["bytes"] == 0:
+        _require(allow_empty and digest == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                 "An empty stream requires the exact empty digest")
     return row
 
 
@@ -86,8 +89,10 @@ def authenticate_restored_current(authority_row, fresh_context, expected, deadli
              "New authority must retain the original source")
     _require(expected["runtimeRoot"] == str(RUNTIME)
              and expected["workspaceLock"] == LOCK, "Wrong recovery scope")
-    _require(expected["permittedIdentityChanges"] == ["parent.inode", "source.inode"],
-             "This draft permits only replacement directory inodes")
+    _require(expected["historicalIdentityPrefix"] == ["device", "inode", "mode", "uid", "gid"]
+             and expected["replacementPrefixFields"] == ["parent.inode", "source.inode"]
+             and expected["liveNativeTupleRule"] == "ALL_10_FIELDS_STABLE_WITHIN_EACH_GUARDED_OPERATION",
+             "Physical identity policy was widened")
     _require(isinstance(expected["executorOwner"], str) and expected["executorOwner"],
              "An explicit original-owner admission is required")
 
@@ -129,7 +134,7 @@ def authenticate_restored_current(authority_row, fresh_context, expected, deadli
              and closed["writerReleased"] is True
              and closed["pending"] == 0 and closed["unknownEffects"] == 0,
              "Restoration process or writer remains unsettled")
-    capture = saved_object(_ref(closed["capture"], RUNTIME / "restore.process.json"), deadline)
+    capture = saved_object(_ref(closed["capture"], CLOSURE_ROOT / "restore.process.json"), deadline)
     _require(capture["argv"] == expected["restoreArgv"]
              and capture["exit_code"] == 0 and capture["timed_out"] is False
              and capture.get("interrupted", False) is False
@@ -143,13 +148,13 @@ def authenticate_restored_current(authority_row, fresh_context, expected, deadli
              and ack["writerReleased"] is True and ack["pending"] == 0,
              "Separate observed caller completion missing")
 
-    stdout_row = _ref(closed["captureStdout"], RUNTIME / "restore.stdout.log")
-    stderr_row = _ref(closed["captureStderr"], RUNTIME / "restore.stderr.log")
+    stdout_row = _ref(closed["captureStdout"], CLOSURE_ROOT / "restore.stdout.log")
+    stderr_row = _ref(closed["captureStderr"], CLOSURE_ROOT / "restore.stderr.log", allow_empty=True)
     _require(stdout_row["sha256"] == capture["stdout_sha256"]
              and stderr_row["sha256"] == capture["stderr_sha256"], "Capture stream pins diverge")
     for kind, row in (("stdout", stdout_row), ("stderr", stderr_row)):
         recorded = Path(capture[kind])
-        recorded = recorded if recorded.is_absolute() else RUNTIME / recorded
+        recorded = recorded if recorded.is_absolute() else CLOSURE_ROOT / recorded
         _require(str(recorded) == row["path"], "Unexpected capture stream")
     _require(json.loads(saved_bytes(stdout_row, deadline)) == state,
              "Saved state is not the actual captured restoration result")
@@ -200,6 +205,8 @@ def authenticate_restored_current(authority_row, fresh_context, expected, deadli
     _require(restored == state["currentPhysicalBeforeVerification"]
              == state["currentPhysicalAfterVerification"]
              == closed["restoredCurrentPhysicalBoundary"], "Restored boundary is not closed")
+    # Fields 6-10 (nlink, size, mtime, ctime, flags) are newly recorded observations.
+    # They are stable within each held-FD operation, not equated to old directories.
     for label in ("parent", "source"):
         before = historical["nativeRows"][label]
         after = restored["nativeRows"][label]
