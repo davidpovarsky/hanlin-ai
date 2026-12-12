@@ -12,6 +12,11 @@ import SwiftData
 
 struct KnowledgeWritingView: View {
     private typealias KnowledgeSnapshot = HanlinKnowledgeEmbeddingSnapshot
+
+    private struct OCRImageAcquisition {
+        let id: UUID
+        let binding: KnowledgeSnapshot.Binding
+    }
     @Environment(\.modelContext) private var modelContext
     var knowledgeRecord: KnowledgeRecords
     var fromSheet: Bool = false
@@ -41,6 +46,10 @@ struct KnowledgeWritingView: View {
     @State private var isOCR: Bool = false
     @State private var activeOCRRequestID: UUID? = nil
     @State private var ocrImage: UIImage? = nil
+    @State private var activeOCRImageAcquisitionID: UUID? = nil
+    @State private var cameraOCRImageAcquisition: OCRImageAcquisition? = nil
+    @State private var libraryOCRImageAcquisition: OCRImageAcquisition? = nil
+    @State private var ocrImageDelivery: (id: UUID, acquisition: OCRImageAcquisition)? = nil
     @State private var showPhotoSourceOptions = false // 控制 ActionSheet
     @State private var isSourceOptionsVisible = false // 控制 ActionSheet
     @State private var showImagePicker = false // 控制相册
@@ -207,6 +216,7 @@ struct KnowledgeWritingView: View {
                 importsArePresented = false
                 retireKnowledgeImports()
                 retireOCRRequest()
+                retireOCRImageAcquisition()
                 retireTextTransformation()
             }
             _ = saveVisibleDraft(showFailure: false)
@@ -570,10 +580,11 @@ struct KnowledgeWritingView: View {
         }
         .disabled(isOptimizing || isTranslating)
         .frame(width: size_30, height: size_30)
-        .onChange(of: ocrImage) {
-            if ocrImage != nil {
-                processOCR() // 进行 OCR 处理
-            }
+        .onChange(of: ocrImageDelivery?.id) { _, deliveryID in
+            guard let deliveryID, let delivery = ocrImageDelivery,
+                  delivery.id == deliveryID,
+                  isCurrentOCRImageAcquisition(delivery.acquisition) else { return }
+            processOCR(binding: delivery.acquisition.binding) // 进行 OCR 处理
         }
     }
     
@@ -956,8 +967,7 @@ struct KnowledgeWritingView: View {
     }
     
     // MARK: OCR 扫描
-    private func processOCR() {
-        let binding = knowledgeBinding
+    private func processOCR(binding: KnowledgeSnapshot.Binding) {
         guard isCurrentImportPresentation(binding: binding) else { return }
         guard let image = ocrImage else {
             retireOCRRequest()
@@ -1001,11 +1011,44 @@ struct KnowledgeWritingView: View {
         activeOCRRequestID = nil
         isOCR = false
     }
+
+    private func beginOCRImageAcquisition() -> OCRImageAcquisition? {
+        let binding = knowledgeBinding
+        guard !showCameraPicker, !showImagePicker,
+              isCurrentImportPresentation(binding: binding) else { return nil }
+        let acquisition = OCRImageAcquisition(id: UUID(), binding: binding)
+        activeOCRImageAcquisitionID = acquisition.id
+        ocrImageDelivery = nil
+        return acquisition
+    }
+
+    private func isCurrentOCRImageAcquisition(_ acquisition: OCRImageAcquisition) -> Bool {
+        activeOCRImageAcquisitionID == acquisition.id &&
+            isCurrentImportPresentation(binding: acquisition.binding)
+    }
+
+    private func ocrImageBinding(for acquisition: OCRImageAcquisition) -> Binding<UIImage?> {
+        Binding(
+            get: { isCurrentOCRImageAcquisition(acquisition) ? ocrImage : nil },
+            set: { image in
+                guard isCurrentOCRImageAcquisition(acquisition) else { return }
+                ocrImage = image
+                ocrImageDelivery = image.map { _ in (id: UUID(), acquisition: acquisition) }
+            }
+        )
+    }
+
+    private func retireOCRImageAcquisition() {
+        activeOCRImageAcquisitionID = nil
+        ocrImageDelivery = nil
+    }
     
     // MARK: 资源选择区域
     private var sourceSelector: some View {
         HStack(spacing: 6) {
             Button(action: {
+                guard let acquisition = beginOCRImageAcquisition() else { return }
+                cameraOCRImageAcquisition = acquisition
                 isFeedBack.toggle()
                 showCameraPicker = true
             }) {
@@ -1031,11 +1074,15 @@ struct KnowledgeWritingView: View {
             .animation(.spring(response: 0.5, dampingFraction: 0.7), value: showPhotoSourceOptions)
             // 打开相机
             .sheet(isPresented: $showCameraPicker) {
-                OCRImagePicker(ocrImage: $ocrImage, sourceType: .camera)
-                    .background(.black)
+                if let acquisition = cameraOCRImageAcquisition {
+                    OCRImagePicker(ocrImage: ocrImageBinding(for: acquisition), sourceType: .camera)
+                        .background(.black)
+                }
             }
             
             Button(action: {
+                guard let acquisition = beginOCRImageAcquisition() else { return }
+                libraryOCRImageAcquisition = acquisition
                 isFeedBack.toggle()
                 showImagePicker = true
             }) {
@@ -1061,8 +1108,10 @@ struct KnowledgeWritingView: View {
             .animation(.spring(response: 0.5, dampingFraction: 0.7), value: showPhotoSourceOptions)
             // 打开相册
             .sheet(isPresented: $showImagePicker) {
-                OCRImagePicker(ocrImage: $ocrImage, sourceType: .photoLibrary)
-                    .ignoresSafeArea()
+                if let acquisition = libraryOCRImageAcquisition {
+                    OCRImagePicker(ocrImage: ocrImageBinding(for: acquisition), sourceType: .photoLibrary)
+                        .ignoresSafeArea()
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .center)
@@ -1146,6 +1195,7 @@ struct KnowledgeWritingView: View {
         clearEmbeddingRun()
         retireKnowledgeImports()
         retireOCRRequest()
+        retireOCRImageAcquisition()
         retireTextTransformation()
         presentedBinding = binding
     }
