@@ -408,3 +408,16 @@ Both builds completed before test execution (39.09 s / 55.74 s). Baseline failur
 Root acceptance `388b4d16f4fd04402a7ce1f706e5445bad4913cd` joins full consoles, provider metadata, original reader and all six raw artifact members (8,496 bytes). Five members are exact contiguous console spans after timestamps; the baseline Node log is the documented ordered projection that removes only one interleaved swift-driver line. No PID/process-group closure is asserted because this original reader did not record them. [Full Bridge evidence](../miniapp-sdk/evidence/bridge-insert-anchor01/README.md).
 
 This intake changes no SDK version or dependency lock and performs no Main merge, signing or distribution. Installed native Host, physical devices, real Shortcuts/Share/Snippet interaction and returning data to the next Shortcut action remain their separate pending acceptance gates.
+
+
+## TaskWorkspace mounted UI prerequisite failure — 2026-12-12
+
+Actual original run48948741841/job150550670334/attempt1 used exact integration3657b16492ab3309b52c689d56a984369c449c11. Project generation succeeded, then package resolution exited74 because the pinned private task-visualization-kit c26ea9b07345e0950d2849830bb6e8883016d626 could not authenticate its HTTPS clone. Compilation and XCTest were not reached; the six selected original methods remain NOT_RUN. All28 unrelated jobs were actually skipped.
+
+Actual tools: Xcode27.2/27B52, Swift6.4.2, XcodeGen2.48.0. This generated UI project has no iTorahShortcutsKit dependency. Original performance phase measurements were preflight24s, preparation2s, resolution63s and diagnostics6s; estimated savings are not measurements or test acceptance.
+
+One bounded artifact read naturally returned0 in0.79s. All23 members were read/CRC/hash checked;18 complete path bodies totaling10,826B are retained and five larger environment/proof bodies are hash-only. The156,556B ZIP has SHA256 2a7542973b66c50ec8d3833d48f152113b815cc0b38bab5b51aa0a6afd3463ea. No ZIP publication, full prepared inventory custody or independent process/simulator closure is claimed.
+
+Root957381ceecb7e6dc3680a3c222f574f025c00f0b independently read all25 unique evidence objects/164,455B and joined the actual provider, logs, source, artifact and all retained bodies. See docs/miniapp-sdk/evidence/taskworkspace-ui-20261212. Final source-integration peer e0b8025b84837eb9f74fe56dbd4f4c759ea76350 is also anchored under installed-action-capabilities01.
+
+The next prerequisite is the existing owner's authorized read route for TaskVisualizationKit. No unchanged redispatch, source workaround, credential/secret creation, new Main merge or release occurred. Product/workflow/lock trees remain exact3657; no execution on this evidence-only descendant is inferred.
