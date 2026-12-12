@@ -1,0 +1,59 @@
+{
+  "status": "EXACT_ORIGINAL_HELPERS_REUSED_NO_EXECUTION",
+  "originalSource": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "sourceCustody": "Complete exact returned original bodies retained by M; providers retained in functions memory. Only relevant API/import/closure declarations are semantically reviewed for this supplement.",
+  "capture": {
+    "status": "QUALIFIED_EXACT_ORIGINAL_SOURCE",
+    "request": {
+      "repository_full_name": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/CI/SimulatorAcceptance/scaleway_release.py",
+      "ref": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+      "encoding": "utf-8"
+    },
+    "source": {
+      "bytes": 48490,
+      "sha256": "b5f114648483c8651e25733632204f0f652176cf0ae5cc11234583174ccf708a",
+      "gitBlob": "9ab6904821d09502fa2220e8a382396ccf355941"
+    },
+    "serverSHA": "9ab6904821d09502fa2220e8a382396ccf355941",
+    "displayURL": "https://github.com/davidpovarsky/hanlin-ai/blob/22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3/Scripts/CI/SimulatorAcceptance/scaleway_release.py",
+    "provider": {
+      "bytes": 51466,
+      "sha256": "4d4c37992262f94cb2e5998245002feefcc7349efe4001d3e9f4bbe545059eea",
+      "gitBlob": "006ce7c7b09a9a58d26af9de426f99be79f7fbc5"
+    },
+    "api": 1,
+    "retries": 0,
+    "pending": 0
+  },
+  "execution": {
+    "status": "QUALIFIED_EXACT_ORIGINAL_SOURCE",
+    "request": {
+      "repository_full_name": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/CI/SimulatorAcceptance/execution.py",
+      "ref": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+      "encoding": "utf-8"
+    },
+    "source": {
+      "bytes": 16944,
+      "sha256": "5f3f616d9a468a97f3b1dcc74f124b4d33abe8ade23ab705b82ac6eebee7d146",
+      "gitBlob": "f8f2e0c523fdb7e0a7165255ce935d3c1f888124"
+    },
+    "serverSHA": "f8f2e0c523fdb7e0a7165255ce935d3c1f888124",
+    "displayURL": "https://github.com/davidpovarsky/hanlin-ai/blob/22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3/Scripts/CI/SimulatorAcceptance/execution.py",
+    "provider": {
+      "bytes": 18068,
+      "sha256": "195723e41f137e444bdef054bf6715fd0d6b9b952a3dd70383a0d3f03dd1521e",
+      "gitBlob": "4ec1a8470fb25c0feebaaeafb2cdbafea712ded2"
+    },
+    "api": 1,
+    "retries": 0,
+    "pending": 0
+  },
+  "APIs": {
+    "capture_process": "capture_process(argv, output, label, env=None, timeout=RELEASE_WINDOW_SECONDS)",
+    "finish_owned": "finish_owned(process, first_signal=signal.SIGTERM, grace=10)",
+    "scope": "finish_owned closes only the actual owned group; nested separate sessions and enclosing controller require their own actual closure evidence."
+  },
+  "nativeCalls": 0
+}

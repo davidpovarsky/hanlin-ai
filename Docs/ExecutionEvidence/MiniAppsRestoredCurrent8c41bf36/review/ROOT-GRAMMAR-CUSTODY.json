@@ -1,0 +1,26 @@
+{
+  "status": "DIRECT_ROOT_SUPPLIED_RESULT_CONTENT_RETAINED",
+  "sourceCommit": "8abe8c6cc403a2f8f54aafc48d4f87aa74643d03",
+  "result": {
+    "bytes": 3528,
+    "sha256": "7a60bd4c71c0d20dfab8e606eaed149c660fbac5e83b742138eb6052b29e188f",
+    "gitBlob": "3c1ec442733ec3eee2508c22ae737a735fc49ddc"
+  },
+  "serialization": "JSON.stringify supplied object, two-space indentation plus LF; not the original raw provider serialization",
+  "fullProviderCustody": "Root-held; not transported to M",
+  "actualReturn": {
+    "returncode": 0,
+    "durationSeconds": 0.46,
+    "attribution": "Root message"
+  },
+  "priorDriverRefusal": {
+    "error": "SyntaxError from else1 typo in the small driver",
+    "packetSourcesParsed": 0,
+    "modulesExecuted": 0,
+    "correction": "Driver spacing only; frozen packet unchanged",
+    "attribution": "Root message"
+  },
+  "MGrammarInvocations": 0,
+  "native": 0,
+  "doesNotGrantExecution": true
+}

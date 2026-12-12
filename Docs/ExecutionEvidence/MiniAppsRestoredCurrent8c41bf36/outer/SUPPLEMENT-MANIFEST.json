@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "status": "REVIEWED_SOURCE_ONLY_OUTER_SUPPLEMENT_NO_NATIVE_GRANT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourcePacketCommit": "8abe8c6cc403a2f8f54aafc48d4f87aa74643d03",
+  "frozenNineSourceFilesChanged": 0,
+  "frozenSourceManifest": {
+    "bytes": 1915,
+    "sha256": "1e29d47a7c723a4e38e07dd6a0b3bc215cb217296fc550ff2bac038563b2f06f",
+    "gitBlob": "5ce961c0cac2aed33561c5f22b61873929ce4f32"
+  },
+  "frozenSourcePlan": {
+    "bytes": 17703,
+    "sha256": "1bbff6949041b94bfb45ba09a936897722d3a815b0564f25353ee2d08fa3558a",
+    "gitBlob": "2e249ea4a605f937812a47bf74b6be48861d0aa4"
+  },
+  "files": [
+    {
+      "path": "draft/REVIEW.json",
+      "bytes": 6383,
+      "sha256": "c2ad2a9481d0c70d9494bb28ddcc00ea69b3d9beaa1ebf970c53ee2f1993c64c",
+      "gitBlob": "4ff3e52847626b4145c2835f15840d5236fa36f9"
+    },
+    {
+      "path": "review/ROOT-GRAMMAR-RECEIPT.json",
+      "bytes": 3528,
+      "sha256": "7a60bd4c71c0d20dfab8e606eaed149c660fbac5e83b742138eb6052b29e188f",
+      "gitBlob": "3c1ec442733ec3eee2508c22ae737a735fc49ddc"
+    },
+    {
+      "path": "review/ROOT-GRAMMAR-CUSTODY.json",
+      "bytes": 928,
+      "sha256": "078b62de75493704ed06cadc0e3e408fd8a504fd64fcb7284b0896e18f159cc8",
+      "gitBlob": "0908b68342dbc9ac34e0b21cf781f124f1e0316c"
+    },
+    {
+      "path": "review/ROOT-OUTER-GRAMMAR-RECEIPT.json",
+      "bytes": 1292,
+      "sha256": "b90c821366291d868f41ccf89a80e750011b8b350b978b5295ef8f64601f77eb",
+      "gitBlob": "173b81c8a4de3c072d0d09f2b0ee7381c6e625fa"
+    },
+    {
+      "path": "review/ROOT-OUTER-GRAMMAR-CUSTODY.json",
+      "bytes": 641,
+      "sha256": "3b34e3f0b199d0158a6f7c666c71bb1a54614e6368f1ecbd2dede51091001e3c",
+      "gitBlob": "1ce9a100838ad1a1e2bfc697a86bdba1e94be638"
+    },
+    {
+      "path": "outer/capture-restoration-once.py",
+      "bytes": 3876,
+      "sha256": "94e0e016368c9e1b8cb9f955b0b9685a62f79f61444a388eecf45212a7d800e1",
+      "gitBlob": "158fba39c8e587d50c5475d0234e0058be7a856e"
+    },
+    {
+      "path": "outer/capture-ui-once.py",
+      "bytes": 4579,
+      "sha256": "202dfcbe5b0bfa8178a47776cdc40967dfcab08e8900a5e9d96294e8718e6d95",
+      "gitBlob": "5720b27954cc0de4e035f53805bae66ba4feef50"
+    },
+    {
+      "path": "outer/restore-outer-capture.sh",
+      "bytes": 4018,
+      "sha256": "d1e11180bca43d5c6e5d5e3e513fb8df386f24ab654b64acb89ae479bd51d6a4",
+      "gitBlob": "4bf757865bcd08e097c788a3b5adacf2dff5c22a"
+    },
+    {
+      "path": "outer/ui-outer-capture.sh",
+      "bytes": 4721,
+      "sha256": "847d747b3b064fa7973b10d15768a37aef140385250d0e12f13edc8ea3a0f786",
+      "gitBlob": "14691d6052a7882787ccc4117dd2b5f907b71a56"
+    },
+    {
+      "path": "outer/RESTORE-SENTINEL-REQUEST-TEMPLATE.json",
+      "bytes": 4872,
+      "sha256": "ad78b558e808f397261f68f8bde0ec0654eba60279b3c79204ac9ea801c1b5de",
+      "gitBlob": "4399d7abc75e3afec65e62c8b86a89359a34f3c5"
+    },
+    {
+      "path": "outer/UI-SENTINEL-REQUEST-TEMPLATE.json",
+      "bytes": 5630,
+      "sha256": "f091467696c949f1f20cee95fbbca58bc16f3c5290f3dc166fbd6736e96cf78d",
+      "gitBlob": "7005ba499f71cb4fd859aa6ef4a2880b71d98aca"
+    },
+    {
+      "path": "outer/OUTER-QUALIFICATION-PROTOCOL.md",
+      "bytes": 14076,
+      "sha256": "d70ef1bc2624fc7ab402131cfb03f63c668d925a1401b85a9a0d398ed7d4a343",
+      "gitBlob": "0c98bb9070481c5419bf95498af0612553de893a"
+    },
+    {
+      "path": "outer/RESTORE-READY-REQUEST.json",
+      "bytes": 5416,
+      "sha256": "e3786476eaaffe7e866567b4ceeb66589ae264a28567df6cc06bb805080f56df",
+      "gitBlob": "f57671ce6f0ddff9f81de95eff1a7b23976a6898"
+    },
+    {
+      "path": "outer/ORIGINAL-CAPTURE-SOURCE.json",
+      "bytes": 2610,
+      "sha256": "6a85f030315c8326b698089f14a74edda19e527b75b97638437fa8a8319ade1e",
+      "gitBlob": "b73573c908ca3627d0f9bec413dbeeb5cfcc4ed5"
+    },
+    {
+      "path": "outer/original-inputs/scaleway_release.py",
+      "bytes": 48490,
+      "sha256": "b5f114648483c8651e25733632204f0f652176cf0ae5cc11234583174ccf708a",
+      "gitBlob": "9ab6904821d09502fa2220e8a382396ccf355941"
+    },
+    {
+      "path": "outer/original-inputs/execution.py",
+      "bytes": 16944,
+      "sha256": "5f3f616d9a468a97f3b1dcc74f124b4d33abe8ade23ab705b82ac6eebee7d146",
+      "gitBlob": "f8f2e0c523fdb7e0a7165255ce935d3c1f888124"
+    },
+    {
+      "path": "review/H-OUTER-REVIEW.json",
+      "bytes": 2017,
+      "sha256": "7f4d4c37c86dd3a130249e216e293bd53eee9e45fcbae2dfbb73c182059885d7",
+      "gitBlob": "36d0b34a52714b1757d9257623970b25ae49847a"
+    },
+    {
+      "path": "outer/README.md",
+      "bytes": 3026,
+      "sha256": "ee00948436d2ca66c662748314b5c1b0291810705afb28001f23e6835e220f1b",
+      "gitBlob": "142db0898f07a804b87ec17cbb0d1caa477da007"
+    }
+  ],
+  "nativeInvocations": 0,
+  "productTests": 0,
+  "MGrammarInvocations": 0,
+  "remainingRequirement": "Actual original owner/resource/phase grant and whole physical qualification; source/grammar review alone grants no runtime entry."
+}

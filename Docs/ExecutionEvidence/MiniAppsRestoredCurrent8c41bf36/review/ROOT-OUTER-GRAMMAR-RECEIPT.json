@@ -1,0 +1,35 @@
+{
+  "status": "DATA_ONLY_GRAMMAR_PASS",
+  "sourcePacketCommit": "8abe8c6cc403a2f8f54aafc48d4f87aa74643d03",
+  "startedAtUTC": "2026-12-12T00:51:30.411341+00:00",
+  "endedAtUTC": "2026-12-12T00:51:30.417122+00:00",
+  "elapsedSeconds": 0.005772136966697872,
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "executable": "/usr/bin/python3",
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "pid": 1509298,
+  "files": [
+    {
+      "file": "restore-outer-caller.py",
+      "bytes": 3876,
+      "sha256": "94e0e016368c9e1b8cb9f955b0b9685a62f79f61444a388eecf45212a7d800e1",
+      "gitBlob": "158fba39c8e587d50c5475d0234e0058be7a856e",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    },
+    {
+      "file": "ui-outer-caller.py",
+      "bytes": 4579,
+      "sha256": "202dfcbe5b0bfa8178a47776cdc40967dfcab08e8900a5e9d96294e8718e6d95",
+      "gitBlob": "5720b27954cc0de4e035f53805bae66ba4feef50",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    }
+  ],
+  "modulesExecuted": 0,
+  "productTestsExecuted": 0,
+  "nativeOrPayloadActions": 0,
+  "sourceFilesWritten": 0,
+  "macActions": 0,
+  "priorAttempt": "H route returned Unknown tool before any host result; this is the first actual host grammar invocation for these two frozen callers."
+}

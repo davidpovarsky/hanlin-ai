@@ -1,0 +1,125 @@
+{
+  "schema": "HANLIN_MINI_RESTORED_CURRENT_SOURCE_PEER_V1",
+  "status": "SOURCE_PROCEDURE_PEER_PASS",
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+  "reviewer": "/root",
+  "reviewerAgent": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+  "contributorPeer": "/root/hanlin_release",
+  "reviewedSourceCommit": "8abe8c6cc403a2f8f54aafc48d4f87aa74643d03",
+  "sourceManifest": {
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-restored-current-source01/MANIFEST.json",
+    "bytes": 1915,
+    "sha256": "1e29d47a7c723a4e38e07dd6a0b3bc215cb217296fc550ff2bac038563b2f06f"
+  },
+  "sourcePlan": {
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-restored-current-source01/PLAN.json",
+    "bytes": 17703,
+    "sha256": "1bbff6949041b94bfb45ba09a936897722d3a815b0564f25353ee2d08fa3558a"
+  },
+  "reviewedEntrypoints": {
+    "restore": "restore-products-current.py",
+    "verify": "verify-products-restored-current.py",
+    "gate": "restored_products_gate_receipts.py",
+    "admission": "admit-original-mini8403-ui-restored-current.py",
+    "fixtures": "manage-original-mini8403-fixtures-restored-current.py",
+    "runtime-template": "run-original-mini8403-ui-restored-current.template.py"
+  },
+  "sourceFiles": [
+    {
+      "file": "restored_current_products_boundary.py",
+      "bytes": 14380,
+      "sha256": "844f40dcecb602fac09b68978979675ebab4a4d49a7b34638767549b0f7d4e03"
+    },
+    {
+      "file": "successor_packet.py",
+      "bytes": 10010,
+      "sha256": "e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52"
+    },
+    {
+      "file": "restore-products-current.py",
+      "bytes": 47295,
+      "sha256": "64637a550d8447af5ff07e15764e4de81995107b346483ba7f8ec53b4b247035"
+    },
+    {
+      "file": "verify-products-restored-current.py",
+      "bytes": 39953,
+      "sha256": "f1604c1c861cf18dde8a5404a39cfcb812a65268fb24871366cc7459f6acdba9"
+    },
+    {
+      "file": "restored_products_gate_receipts.py",
+      "bytes": 25325,
+      "sha256": "5b337f27439aba5195829d6ad7aa6cc03800c9b330c6dadfd3056657f903691d"
+    },
+    {
+      "file": "run-original-mini8403-ui-restored-current.template.py",
+      "bytes": 27339,
+      "sha256": "71a108678f2b73731e6993581fa655ca75da6769de388ebef4a35b1925aa8a3d"
+    },
+    {
+      "file": "admit-original-mini8403-ui-restored-current.py",
+      "bytes": 30608,
+      "sha256": "2ef8823f424ea7be900f99e1e4816e8d2f14bf078f51312c13f30128673a8d21"
+    },
+    {
+      "file": "manage-original-mini8403-fixtures-restored-current.py",
+      "bytes": 22335,
+      "sha256": "0b247c8d7f213c21dbc252bc77c72b5d880539fb6dbab6102792a5f878735243"
+    },
+    {
+      "file": "prepare_restored_consumer.py",
+      "bytes": 11905,
+      "sha256": "2f553761d9fb8037d44d61cf0f209bb011c34746ec7a60a2f687d8579972a1a6"
+    }
+  ],
+  "reviewPartitions": {
+    "/root": [
+      "restored_current_products_boundary.py",
+      "successor_packet.py",
+      "restore-products-current.py",
+      "verify-products-restored-current.py",
+      "manage-original-mini8403-fixtures-restored-current.py",
+      "prepare_restored_consumer.py"
+    ],
+    "/root/hanlin_release": [
+      "restored_products_gate_receipts.py",
+      "run-original-mini8403-ui-restored-current.template.py",
+      "admit-original-mini8403-ui-restored-current.py"
+    ]
+  },
+  "sourceFindings": [
+    "All nine complete source bodies were reviewed across the named independent partitions; the full source identities and final corrections match the frozen manifest.",
+    "The new physical boundary is distinct from the retained historical boundary. The original fixed ad0f manifest, source, tree, build, custody, source/cache guards, original clone function and full equality checks remain required.",
+    "The verifier producer arguments, restored root, producer identity, success status, saved manifests, STATE-minus-stages stdout and final source-after-verification stage match the separately reviewed consumer gate.",
+    "The original twelve UI selectors and twenty-three fixtures are retained. Fixture staging remains exclusive and final provider/physical inventory verification is required.",
+    "Own RSS is added once, peer allocations are OTHER_OWNERS_ONLY, and original disk, 30-percent memory, measured-growth and swap checks remain required.",
+    "The requested work/cleanup/outer budget relationships are source declarations; actual complete outer enforcement and physical closure are separate pre-entry requirements."
+  ],
+  "grammarObservation": {
+    "status": "DATA_ONLY_GRAMMAR_PASS",
+    "sourceCommit": "8abe8c6cc403a2f8f54aafc48d4f87aa74643d03",
+    "host": "host_d9371d7904a92eba",
+    "python": "3.12.3",
+    "pid": 1500580,
+    "startedAtUTC": "2026-12-12T00:30:05.754532+00:00",
+    "endedAtUTC": "2026-12-12T00:30:05.855910+00:00",
+    "filesPassed": 9,
+    "modulesExecuted": 0,
+    "productTestsExecuted": 0,
+    "macActions": 0
+  },
+  "beforeAnyNativeEntry": [
+    "Qualify the actual supplemental outer caller, finite work and cleanup enforcement, original owner join and fresh current resource admission.",
+    "Issue a distinct hash-bound once phase grant only after its actual prerequisites are met; this source review is not a grant.",
+    "Establish actual closure for the outer controller, early authenticated helper work and all nested process sessions. Internal allOwnedGroupsClosed/allOwnGroupsClosed cover recorded commands only.",
+    "Retain complete saved success or failure streams and process receipts, independently observe real physical closure and create a separate caller ACK only after actual outer return.",
+    "UI stdout is only the status/error/summary/evidence projection; restoration stdout is full STATE; verifier stdout is STATE minus stages. Qualify each against its actual contract.",
+    "The consumer requires a separately qualified actual restoration authority and its own fresh grant, current coordination and runtime phase binding."
+  ],
+  "sourceOnly": true,
+  "nativeEntryAuthorized": false,
+  "runtimeAcceptance": "NOT_RUN",
+  "unresolvedSourceCorrections": [],
+  "preservedManifestAnnotation": "The frozen manifest's UNREVIEWED_SOURCE_ONLY status is historical; this separate record reports the completed source peer without rewriting its bytes.",
+  "reviewedAtUTC": "2026-12-12 00:46:28 UTC"
+}

@@ -1,0 +1,93 @@
+{
+  "status": "DATA_ONLY_GRAMMAR_PASS",
+  "sourceCommit": "8abe8c6cc403a2f8f54aafc48d4f87aa74643d03",
+  "manifestSHA256": "1e29d47a7c723a4e38e07dd6a0b3bc215cb217296fc550ff2bac038563b2f06f",
+  "planSHA256": "1bbff6949041b94bfb45ba09a936897722d3a815b0564f25353ee2d08fa3558a",
+  "startedAtUTC": "2026-12-12T00:30:05.754532+00:00",
+  "endedAtUTC": "2026-12-12T00:30:05.855910+00:00",
+  "elapsedSeconds": 0.10137353499885648,
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "executable": "/usr/bin/python3",
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "pid": 1500580,
+  "files": [
+    {
+      "file": "restored_current_products_boundary.py",
+      "bytes": 14380,
+      "sha256": "844f40dcecb602fac09b68978979675ebab4a4d49a7b34638767549b0f7d4e03",
+      "gitBlob": "68d7a176f710052a0194b65933022f23815fd8f7",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    },
+    {
+      "file": "successor_packet.py",
+      "bytes": 10010,
+      "sha256": "e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52",
+      "gitBlob": "b52200046294a668844383cc4bb683f5d7fb864f",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    },
+    {
+      "file": "restore-products-current.py",
+      "bytes": 47295,
+      "sha256": "64637a550d8447af5ff07e15764e4de81995107b346483ba7f8ec53b4b247035",
+      "gitBlob": "81b37c64b5f93c27a5cbf8d615d03ec6744419a6",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    },
+    {
+      "file": "verify-products-restored-current.py",
+      "bytes": 39953,
+      "sha256": "f1604c1c861cf18dde8a5404a39cfcb812a65268fb24871366cc7459f6acdba9",
+      "gitBlob": "9ac71d04a1255d1dd76180be20699137c12e369c",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    },
+    {
+      "file": "restored_products_gate_receipts.py",
+      "bytes": 25325,
+      "sha256": "5b337f27439aba5195829d6ad7aa6cc03800c9b330c6dadfd3056657f903691d",
+      "gitBlob": "c624f6e735327774f04e04481753bfeaf03b0d22",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    },
+    {
+      "file": "run-original-mini8403-ui-restored-current.template.py",
+      "bytes": 27339,
+      "sha256": "71a108678f2b73731e6993581fa655ca75da6769de388ebef4a35b1925aa8a3d",
+      "gitBlob": "8685c382780dd490b564956e8041791cd20962a4",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    },
+    {
+      "file": "admit-original-mini8403-ui-restored-current.py",
+      "bytes": 30608,
+      "sha256": "2ef8823f424ea7be900f99e1e4816e8d2f14bf078f51312c13f30128673a8d21",
+      "gitBlob": "76f22cf66283425f82fcb9adb91e5bd57c447a84",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    },
+    {
+      "file": "manage-original-mini8403-fixtures-restored-current.py",
+      "bytes": 22335,
+      "sha256": "0b247c8d7f213c21dbc252bc77c72b5d880539fb6dbab6102792a5f878735243",
+      "gitBlob": "c91be8fb892c3ee6f313f7f0c53a8e8010e3ee6d",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    },
+    {
+      "file": "prepare_restored_consumer.py",
+      "bytes": 11905,
+      "sha256": "2f553761d9fb8037d44d61cf0f209bb011c34746ec7a60a2f687d8579972a1a6",
+      "gitBlob": "04775bb423f8db18c482f15e81b4c9be2dbdbeb6",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    }
+  ],
+  "modulesExecuted": 0,
+  "productTestsExecuted": 0,
+  "nativeOrPayloadActions": 0,
+  "sourceFilesWritten": 0,
+  "macActions": 0,
+  "targetInterpreterNotExecuted": "Mac Python3.12 entrypoints were compiled as strings only; no import or module execution."
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "HANLIN_MINI_RESTORED_CURRENT_RESTORE_ONLY_READY_REQUEST_V1",
+  "status": "SOURCE_PREPARED_FRESH_ORIGINAL_OWNER_ADMISSION_REQUIRED",
+  "phase": "restore",
+  "sourcePacketCommit": "8abe8c6cc403a2f8f54aafc48d4f87aa74643d03",
+  "sourceReview": {
+    "bytes": 6383,
+    "sha256": "c2ad2a9481d0c70d9494bb28ddcc00ea69b3d9beaa1ebf970c53ee2f1993c64c",
+    "gitBlob": "4ff3e52847626b4145c2835f15840d5236fa36f9"
+  },
+  "sourceGrammar": {
+    "bytes": 3528,
+    "sha256": "7a60bd4c71c0d20dfab8e606eaed149c660fbac5e83b742138eb6052b29e188f",
+    "gitBlob": "3c1ec442733ec3eee2508c22ae737a735fc49ddc"
+  },
+  "callerGrammar": {
+    "bytes": 1292,
+    "sha256": "b90c821366291d868f41ccf89a80e750011b8b350b978b5295ef8f64601f77eb",
+    "gitBlob": "173b81c8a4de3c072d0d09f2b0ee7381c6e625fa"
+  },
+  "caller": {
+    "bytes": 3876,
+    "sha256": "94e0e016368c9e1b8cb9f955b0b9685a62f79f61444a388eecf45212a7d800e1",
+    "gitBlob": "158fba39c8e587d50c5475d0234e0058be7a856e"
+  },
+  "requestTemplate": {
+    "bytes": 4872,
+    "sha256": "ad78b558e808f397261f68f8bde0ec0654eba60279b3c79204ac9ea801c1b5de",
+    "gitBlob": "4399d7abc75e3afec65e62c8b86a89359a34f3c5"
+  },
+  "qualification": {
+    "bytes": 14076,
+    "sha256": "d70ef1bc2624fc7ab402131cfb03f63c668d925a1401b85a9a0d398ed7d4a343",
+    "gitBlob": "0c98bb9070481c5419bf95498af0612553de893a"
+  },
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+  "buildReceiptSHA256": "d785f7ca85759335da08f81dd3031cd9f53031f4b4ee6c167499c432dab5ff92",
+  "custodySHA256": "6f3efb68c4a9354676c5fc0804e6f260d1778130abbadc534494078c3aa8e73a",
+  "fixedManifestSHA256": "ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450",
+  "requestedResourceDelta": {
+    "newBytes": 536870912,
+    "rssBytes": 1073741824,
+    "workSeconds": 600,
+    "cleanupSeconds": 60,
+    "outerSeconds": 660,
+    "evidenceBytesWithinNew": 33554432,
+    "cloneMetadataBoundBytesWithinNew": 378044416,
+    "cloneDataCopyFallbackAllowed": false
+  },
+  "accounting": {
+    "ownRSS": "Exactly once for outer caller and all restoration children; no additional child allocation.",
+    "otherOwners": "OTHER_OWNERS_ONLY; fresh canonical coordination must include all currently committed work and observed growth/swap.",
+    "freeSpaceAndMemory": "Original OS margin, memory30-percent headroom, measured growth and swap predicates remain; these are not credited as free capacity or counted as returned disk.",
+    "phaseExclusions": "The later consumer's5GiB NEW/4GiB RSS and3300/240/3600 are excluded. Its device boot, fixtures and12 UI cases require separate successful-restoration authority, admission and once grant."
+  },
+  "currentOwnerEvidence": {
+    "attribution": "Root message after canonical mailbox fully read00:49:14UTC",
+    "UI46": "Root reports actual owner returned only future8GiB NEW/6GiB RSS after physical closure; actual retained disk is not reclaimed.",
+    "nextWork": "P2 is being joined. M has no current fit, reservation or admission evidence.",
+    "concurrency": "An express fresh canonical concurrent fit is permitted; no global-idleness assumption."
+  },
+  "workspaceLock": "/Users/m1/.local/state/mac-storage/locks/4ea2051dd05c608a53531aca.workspace.lock",
+  "sourceRoot": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/source",
+  "preservedProducts": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody-runtime01/Products",
+  "currentProducts": "/Users/m1/caches/managed/derived/2161a5230c399ca602d47aa6/Build/Products",
+  "originalDevice": {
+    "udid": "8E443079-9A78-4C1D-A6CA-4BF51401E4F5",
+    "name": "Hanlin-MiniApps-8c41bf36-8403-Recovery12-iPhone",
+    "runtime": "iOS27.2",
+    "restoreDeviceActions": 0,
+    "ownership": "Retain original device owner; restoration does not borrow future UI/device authority."
+  },
+  "entryNeeds": [
+    "Actual source/cache/device ownership join and original exclusive workspace-lock availability.",
+    "Fresh finite RESTORE-COORDINATION using actual current peers/physical capacity/growth/swap, not historic rounded availability.",
+    "Distinct actual RESTORE grant and hash-bound RESTORE-BINDING; exact installed packet/REVIEW and original capture helper pins; actual exclusive output/runtime absence.",
+    "Actual original-controller enforcement and whole-scope physical qualification, including nested or early-helper uncertainty. Exact request only after real inputs are frozen."
+  ],
+  "minimalActualPhase": [
+    "Authenticate original source/build/custody/cache and both historical/new physical-boundary contracts.",
+    "Within the granted interval, verify the full preserved manifest, invoke the unchanged original clone once without data-copy fallback, verify full current and preserved manifests against fixedad0f, and retain all actual process/state/effect receipts.",
+    "Observe actual terminal job, complete physical closure, truthful writer release and later separate caller ACK; issue restored authority only from actual qualified evidence."
+  ],
+  "failure": "Preserve actual failure/partial Products/unknown closure and stop; no automatic delete, retry, rebuild, new consumer, timestamp repair or source/manifest repinning.",
+  "MCurrentMacAllocation": {
+    "newBytes": 0,
+    "rssBytes": 0
+  },
+  "macInvocations": 0,
+  "payloadActions": 0,
+  "nativeEntryAuthorized": false,
+  "reservation": false
+}
