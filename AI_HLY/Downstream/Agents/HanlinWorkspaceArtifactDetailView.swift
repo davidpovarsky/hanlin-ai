@@ -330,6 +330,12 @@ struct HanlinWorkspaceArtifactReadView: View {
     @State private var limit = 65_536
     @State private var base64 = false
     @State private var slice: HanlinAgentArtifactDataSlice?
+    @State private var sliceID: UUID?
+    @State private var formattedContent: (request: FormattingRequest, text: String?)?
+    private struct FormattingRequest: Hashable {
+        let sliceID: UUID
+        let asBase64: Bool
+    }
     @State private var requestID: UUID?
     @State private var task: Task<Void, Never>?
     @State private var error: String?
@@ -360,17 +366,24 @@ struct HanlinWorkspaceArtifactReadView: View {
                     }
                 }
             } footer: { Text(text("workspace.readFooter")) }
-            if let slice {
+            if let slice, let sourceID = sliceID {
+                let formatting = FormattingRequest(sliceID: sourceID, asBase64: base64)
                 Section(text("workspace.content")) {
                     LabeledContent(text("workspace.returnedOffset"), value: slice.offset.formatted())
                     LabeledContent(text("workspace.returnedBytes"), value: slice.data.count.formatted())
                     LabeledContent(text("workspace.totalBytes"), value: slice.totalBytes.formatted())
-                    if base64 { content(slice.data.base64EncodedString()) }
-                    else if let value = String(data: slice.data, encoding: .utf8) { content(value) }
-                    else { Text(text("workspace.invalidUTF8")).foregroundStyle(.secondary) }
+                    if let formatted = formattedContent, formatted.request == formatting {
+                        if let value = formatted.text { content(value) }
+                        else { Text(text("workspace.invalidUTF8")).foregroundStyle(.secondary) }
+                    } else {
+                        ProgressView(text("workspace.reading"))
+                    }
                     if slice.hasMore {
                         Button(text("workspace.nextRange")) { offset = slice.nextOffset; read() }
                     }
+                }
+                .task(id: formatting) {
+                    await format(slice.data, for: formatting)
                 }
             }
             if let error { Section { Text(error).foregroundStyle(.red).textSelection(.enabled) } }
@@ -385,17 +398,44 @@ struct HanlinWorkspaceArtifactReadView: View {
             .environment(\.layoutDirection, base64 ? .leftToRight : layoutDirection)
     }
 
+    private func format(_ data: Data, for requested: FormattingRequest) async {
+        guard !Task.isCancelled, sliceID == requested.sliceID,
+              base64 == requested.asBase64 else { return }
+        if formattedContent?.request == requested { return }
+        formattedContent = nil
+        let asBase64 = requested.asBase64
+        // Format the original returned bytes outside the UI actor. Cancellation
+        // retires this result; it does not interrupt an in-progress conversion.
+        let worker = Task.detached(priority: .userInitiated) { () -> String? in
+            guard !Task.isCancelled else { return nil }
+            let value: String? = asBase64
+                ? data.base64EncodedString()
+                : String(data: data, encoding: .utf8)
+            return Task.isCancelled ? nil : value
+        }
+        let value = await withTaskCancellationHandler {
+            await worker.value
+        } onCancel: {
+            worker.cancel()
+        }
+        guard !Task.isCancelled, sliceID == requested.sliceID,
+              base64 == requested.asBase64 else { return }
+        formattedContent = (requested, value)
+    }
+
     private func cancel() { requestID = nil; task?.cancel(); task = nil }
     private func read() {
         cancel()
         let id = UUID(), requestedOffset = offset, requestedLimit = limit
         requestID = id; error = nil; slice = nil
+        sliceID = nil; formattedContent = nil
         task = Task { @MainActor in
             defer { if requestID == id { requestID = nil; task = nil } }
             do {
                 let actual = try await center.read(artifact, offset: requestedOffset, limit: requestedLimit)
                 try Task.checkCancellation()
                 guard requestID == id else { return }
+                sliceID = id
                 slice = actual
             } catch is CancellationError { }
             catch { if requestID == id { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) } }
