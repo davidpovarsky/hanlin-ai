@@ -10,6 +10,8 @@ struct MCPServerDetailView: View {
     @State private var environment: [MCPEnvironmentDraft]
     @State private var replacingPackage = false
     @State private var replacementError: String?
+    @State private var isUninstalling = false
+    @State private var uninstallError: String?
     @State private var isSaving = false
     @State private var saveError: String?
 
@@ -102,7 +104,8 @@ struct MCPServerDetailView: View {
                 if replacingPackage { MCPInstallProgressView(state: provider.installState) }
                 if case .failed = provider.installState {
                     EmptyView()
-                } else if let error = provider.lastError, error != saveError, error != replacementError {
+                } else if let error = provider.lastError, error != saveError,
+                          error != replacementError, error != uninstallError {
                     Text(error).foregroundStyle(.red)
                 }
                 if let replacementError {
@@ -116,23 +119,28 @@ struct MCPServerDetailView: View {
                 LabeledContent(MCPL10n.string("Runtime probe"), value: draft.compatibility.runtimeProbePassed ? MCPL10n.string("Passed") : MCPL10n.string("Pending"))
             }
             Section {
-                Button(MCPL10n.string("Uninstall"), role: .destructive) { Task { await provider.uninstall(draft) } }
+                Button(MCPL10n.string("Uninstall"), role: .destructive, action: uninstall)
+                    .disabled(replacingPackage || provider.isPerformingAdministration)
+                if let uninstallError {
+                    Text(uninstallError).foregroundStyle(.red)
+                }
+                if isUninstalling { ProgressView() }
             }
             if let saveError {
                 Section { Text(saveError).foregroundStyle(.red) }
             }
             if isSaving { ProgressView() }
         }
-        .disabled(isSaving)
+        .disabled(isSaving || isUninstalling)
         .navigationTitle(draft.displayName)
         .toolbar {
             Button(MCPL10n.string("Save"), action: save)
-                .disabled(isSaving || replacingPackage || provider.isPerformingAdministration)
+                .disabled(isSaving || replacingPackage || isUninstalling || provider.isPerformingAdministration)
         }
     }
 
     private func save() {
-        guard !isSaving, !replacingPackage, !provider.isPerformingAdministration else { return }
+        guard !isSaving, !replacingPackage, !isUninstalling, !provider.isPerformingAdministration else { return }
         let capturedServer = draft
         let capturedEnvironment = environment
         isSaving = true
@@ -161,7 +169,7 @@ struct MCPServerDetailView: View {
     }
 
     private func replacePackage(latestCompatible: Bool) {
-        guard !replacingPackage, !isSaving, !provider.isPerformingAdministration else { return }
+        guard !replacingPackage, !isSaving, !isUninstalling, !provider.isPerformingAdministration else { return }
         let capturedServer = draft
         replacingPackage = true
         replacementError = nil
@@ -174,6 +182,22 @@ struct MCPServerDetailView: View {
                 dismiss()
             } catch {
                 replacementError = error.localizedDescription
+            }
+        }
+    }
+
+    private func uninstall() {
+        guard !isUninstalling, !isSaving, !replacingPackage, !provider.isPerformingAdministration else { return }
+        let capturedServer = draft
+        isUninstalling = true
+        uninstallError = nil
+        Task { @MainActor in
+            defer { isUninstalling = false }
+            do {
+                try await provider.uninstallReporting(capturedServer)
+                dismiss()
+            } catch {
+                uninstallError = error.localizedDescription
             }
         }
     }
