@@ -1,0 +1,105 @@
+{
+  "MacActions": 0,
+  "atUTC": "2026-12-12T06:28:36.691496+00:00",
+  "candidate": 2,
+  "controllerContextSHA256": "612d5c35c642f4b9a7c9250e4580206e6bc4639c23dafd127c5a653045e74db2",
+  "disposition": "SOURCE_CLEAR_FOR_EXACT_CLOSER_AND_SEQUENTIAL_TRANSPORT_PENDING_REAL_ADMISSION_AND_CLOSURE",
+  "limitsAndPending": [
+    "Current peer/start-by binding is intentionally unbound. This review is neither admission nor a forecast of current free resources.",
+    "Root owns the separate controller review and the actual Mac1 operation. Native helpers/collector/paths and exact current metadata, ownership, signatures, locks and capacity must satisfy the real original guards.",
+    "If timeout or cleanup consumes the remaining lifecycle, physical return remains unqualified; neither a deadline nor this source review releases an allocation.",
+    "No current20-checkout acceptance, build, native test, archive upload/download or exclusive disk-reclamation claim is made."
+  ],
+  "priorFindings": [
+    {
+      "finding": "The old controller/sequence left only20 seconds while unchanged phase itself reserves20, leaving no usable closer source-check time at the bound.",
+      "resolution": "The same transport120-second clock begins before staging. After staging, actual remaining must exceed90. Controller timeout is min(60, remaining-60); controller's own work deadline retains the original20-second child cleanup reserve. Closer uses only actual remaining, capped60; no clock reset. This is a bounded allocation, not a measured guarantee that all metadata work fits."
+    },
+    {
+      "finding": "Candidate01 enumerated PROCESS records only and could omit an original run_owned child whose identity/receipt stage failed before PROCESS was saved but whose EXIT recorded a started PID.",
+      "resolution": "Candidate02 reconciles the union of PROCESS and OWNED-PHASE-EXIT in the operation and independent source directories. Every started PID needs qualified original PID=privatePG identity, matching owner PPID, reaped/groupClosed/leaderAbsent evidence, and both absence samples. Qualified EXIT-only children are included; unqualified started identities refuse FULL. A true pid=None unstarted spawn refusal stays explicit."
+    }
+  ],
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "schema": "NotebookOriginal35bcRetirementCloserTransportReview.v2",
+  "scope": "Independent GCP source read of closer and sequential transport only. Root reviews the deletion controller separately.",
+  "sourceBindingSHA256": "28d3dc6422439e6a8ba8cc0d6072905521505a91ac59c7f66b025cd4c0e73418",
+  "sourceCodeEditsByReviewer": 0,
+  "sourceComparisons": {
+    "MacActions": 0,
+    "bindingSHA256": "28d3dc6422439e6a8ba8cc0d6072905521505a91ac59c7f66b025cd4c0e73418",
+    "checks": [
+      {
+        "candidate01SHA256": "953a9fd2d96a4d6e06d815c52edf5d5f2c50e5fcab7d385ba4257aa526beb84a",
+        "candidate02SHA256": "a0437f585bb93bb8e7b7909c802a234b0bd1684bc47ded0db7493f2f00ba28ca",
+        "changedTopLevelFunctions": [],
+        "file": "PHYSICAL-CLOSURE-TEMPLATE.py",
+        "incrementalDiffSHA256": "ceacebb5b3f32a86c2437bf0b248a01490876383bc8606e12c5587adb141d15c",
+        "unchangedTopLevelFunctions": [
+          "sha",
+          "utc",
+          "timeout"
+        ],
+        "wholeIncrementalDiffExact": true
+      },
+      {
+        "candidate01SHA256": "b653d9040200d7804720092b79a28eb1899b730bd45b626d38a537ac1e114c95",
+        "candidate02SHA256": "cae3eb1438ac2d8bb9c3422cafa02e74f39c2a4a566c7c145a4b4398dfda2f3b",
+        "changedTopLevelFunctions": [],
+        "file": "RUN-RETIREMENT-AND-CLOSURE-TEMPLATE.py",
+        "incrementalDiffSHA256": "cae24ee42e39700f6b9bdb71d10a292d8065cfed1c39f63738d7d64c34250576",
+        "unchangedTopLevelFunctions": [
+          "sha",
+          "utc",
+          "call",
+          "ssh"
+        ],
+        "wholeIncrementalDiffExact": true
+      },
+      {
+        "fullDiff": "ORIGINAL-22BC-CLOSURE-ADAPTATION.diff",
+        "fullOriginalDiffExact": true,
+        "sha256": "fcd0d8aadf8f184fe0f026d43378d3e79acc7312284e5b73eb11be7fe12b9179"
+      },
+      {
+        "fullDiff": "ORIGINAL-2165-TRANSPORT-ADAPTATION.diff",
+        "fullOriginalDiffExact": true,
+        "sha256": "5d172672a9f2d47c4c0fb2b6120d354ef205fd6699f8fe61d653468a5fe2c0d2"
+      }
+    ],
+    "embeddedSequenceSourceSHA256": "7a1e067a367683268f95d9a1e143606d0e73ccc3a1055f74960f2cb05d12ad07",
+    "importsOrExecutions": 0,
+    "inputSHA256": "bce13854c540a57f30864ee5a05bc3745c8229fe37f216594406150edce58459",
+    "original9370Bytes": 30326,
+    "original9370IncludedByteExact": true,
+    "status": "SOURCE_COMPARISONS_MATCH",
+    "testsRun": 0
+  },
+  "testsRun": 0,
+  "timingLimits": {
+    "absenceSampleSeparationSeconds": 1,
+    "actualFitGuaranteed": false,
+    "clockStartsBeforeStaging": true,
+    "closerUpperFormula": "min(60, actualRemainingAtCloserEntry)",
+    "controllerInternalOwnedCleanupReserveSeconds": 20,
+    "controllerUpperFormula": "min(60, actualRemaining-60)",
+    "freshClockReset": false,
+    "minimumActualPostStagingRemainingExclusive": 90,
+    "originalActiveUpperSeconds": 90,
+    "originalWholeUpperSeconds": 120,
+    "phaseInternalReserveSeconds": 20,
+    "psReadSecondsEach": 8
+  },
+  "verifiedProperties": [
+    "Full original22bc-to-a043 and original2165-to-cae3 diffs reproduce byte-exact; both retained candidate01-to02 diffs reproduce byte-exact.",
+    "All three closer and four transport top-level function bodies are byte-identical to candidate01. The original9370 helper is supplied as an authenticated30,326-byte input and has no __file__-relative bindings.",
+    "Original9370 verify_source, phase and run_owned are unchanged; phase's20-second reserve and run_owned's10+10-second cleanup mechanism remain. Actual scheduling or timeout failure still requires real closure and cannot be relabeled as success.",
+    "Closer pins only the exact Debug and Debug-iphonesimulator roots, preserves sibling294e descriptor, checks the original source,20pins, workspace state, original raw comparison when captured, current finished lease and bound inputs under all five original normal locks.",
+    "All five existing normal locks are opened without creating them, acquired nonblocking, compared to recorded identities when present, and released before the physical receipt.",
+    "Remaining target metadata is reported on failed/partial operation without requiring an archive-equality success merely to return resources. Retirement success requires the actual success status, both named targets reported retired and absent, and all required successful-operation preservation/metadata facts.",
+    "Physical source failure or missing/unqualified child closure cannot reach the hardcoded source-exact/full-return receipt. No malformed/missing/late proof or failed operation is converted into deletion success.",
+    "One sequential SSH phase runs and reaps the actual controller, binds the actual RESULT hash, then immediately runs the independent closer, including after an operation failure with a real RESULT. The original outer run_owned must close the closer's actual private group before transport returns qualified.",
+    "Synchronous collector ACL readers inherit the enclosing private group. Its metadata semantics remain the reconstructed original contract, not a claim of historical collector byte equality.",
+    "No source/template import, controller execution, rehearsal, unit test, Mac probe, mutation of target Products or independent deletion occurred during review."
+  ]
+}
