@@ -197,7 +197,8 @@ struct HanlinDraftPersistence: View {
         @discardableResult
         func flushLatest(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
                          origin: ChatTurnStateOperations.MutationOrigin, sceneAdmitted: Bool,
-                         temporary: Bool, preview: String? = nil) throws -> Bool {
+                         temporary: Bool, preview: String? = nil,
+                         commitPendingConversationChanges: Bool = false) throws -> Bool {
             pendingID = nil
             do {
                 try requireBinding(draft: draft, record: record, context: context,
@@ -205,6 +206,12 @@ struct HanlinDraftPersistence: View {
                 let changed = try HanlinDraftPersistence.persistOriginalDraft(
                     text: draft.snapshot.text, attachments: draft.capabilitySnapshot,
                     record: record, in: context, scope: scope, temporary: temporary, preview: preview)
+                // An initialized rich MESSAGE can be dirty while the draft/RECORD
+                // is byte-identical. Terminal callers join the original queue,
+                // then commit through this SAME captured writer authority.
+                if commitPendingConversationChanges, record.modelContext != nil {
+                    try scope.perform(on: record, in: context) { save in try save() }
+                }
                 failure = nil
                 return changed
             } catch { throw remember(error) }
@@ -225,7 +232,9 @@ struct HanlinDraftPersistence: View {
         }
     }
 
-    private static func capabilityData(for attachments: [HanlinCapabilityAttachment]) throws -> Data? {
+    // The terminal displayed owner compares this SAME canonical byte contract
+    // before asking the captured writer to commit its final snapshot.
+    static func capabilityData(for attachments: [HanlinCapabilityAttachment]) throws -> Data? {
         guard !attachments.isEmpty else { return nil }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]

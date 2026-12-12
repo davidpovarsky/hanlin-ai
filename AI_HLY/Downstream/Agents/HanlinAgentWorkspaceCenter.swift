@@ -37,6 +37,7 @@ struct HanlinWorkspaceConversationOrigin {
 final class HanlinWorkspaceBrowserCenter {
     let recordedRun: HanlinWorkspaceRecordedRun?
     private let validateApplication: @MainActor () throws -> Void
+    private let displayedLifetime: HanlinWorkspaceLifetimeBinding
     private let discoverEntries: @MainActor () throws -> (entries: [HanlinWorkspaceRunEntry], warnings: [String])
     private let openEntry: @MainActor (HanlinWorkspaceRunEntry) throws -> HanlinAgentWorkspaceAccess
     // Retain the same UI objects for this browser's lifetime, including operations
@@ -49,14 +50,20 @@ final class HanlinWorkspaceBrowserCenter {
 
     init(application: HanlinApplicationContext, profileID: UUID? = nil,
          original: HanlinWorkspaceConversationOrigin? = nil,
-         recordedRun: HanlinWorkspaceRecordedRun? = nil) {
+         recordedRun: HanlinWorkspaceRecordedRun? = nil,
+         lifetime: HanlinConversationLifetime? = nil) {
         self.recordedRun = recordedRun
+        let displayedLifetime = HanlinWorkspaceLifetimeBinding(lifetime)
+        self.displayedLifetime = displayedLifetime
         validateApplication = {
             guard HanlinApplicationContextRegistry.context(for: application.modelContainer) === application else {
                 throw HanlinHostError.staleContext
             }
         }
         discoverEntries = {
+            _ = try displayedLifetime.requireCurrent(application: application,
+                conversationID: original?.conversationID,
+                owner: original?.owner)
             var found: [HanlinWorkspaceRunEntry] = [], failures: [String] = []
             if let original {
                 guard original.modelContext.container === application.modelContainer else { throw HanlinHostError.staleContext }
@@ -79,16 +86,19 @@ final class HanlinWorkspaceBrowserCenter {
             return (found, failures)
         }
         openEntry = { entry in
+            let lifetime = try displayedLifetime.requireCurrent(application: application,
+                conversationID: original?.conversationID, owner: original?.owner)
             if let original {
                 guard entry.rootConversationID == original.conversationID, entry.temporary == original.temporary else {
                     throw HanlinHostError.staleContext
                 }
                 return try original.owner.agentWorkspace(conversation: original.conversation,
                     conversationID: original.conversationID, modelContext: original.modelContext,
-                    temporary: original.temporary, runID: entry.run.id)
+                    temporary: original.temporary, runID: entry.run.id, lifetime: lifetime)
             }
             guard !entry.temporary else { throw HanlinHostError.staleContext }
-            return try application.agentWorkspace(conversationID: entry.rootConversationID, runID: entry.run.id)
+            return try application.agentWorkspace(conversationID: entry.rootConversationID, runID: entry.run.id,
+                lifetime: lifetime)
         }
     }
 
@@ -97,15 +107,25 @@ final class HanlinWorkspaceBrowserCenter {
     init(validatingApplication: @escaping @MainActor () throws -> Void,
          discoveringEntries: @escaping @MainActor () throws -> (entries: [HanlinWorkspaceRunEntry], warnings: [String]),
          openingEntry: @escaping @MainActor (HanlinWorkspaceRunEntry) throws -> HanlinAgentWorkspaceAccess,
-         recordedRun: HanlinWorkspaceRecordedRun? = nil) {
+         recordedRun: HanlinWorkspaceRecordedRun? = nil,
+         lifetime: HanlinConversationLifetime? = nil) {
         self.recordedRun = recordedRun
+        let displayedLifetime = HanlinWorkspaceLifetimeBinding(lifetime)
+        self.displayedLifetime = displayedLifetime
         validateApplication = validatingApplication
         discoverEntries = discoveringEntries
         openEntry = openingEntry
     }
 
+    func matches(lifetime: HanlinConversationLifetime?) -> Bool {
+        displayedLifetime.matches(.init(lifetime))
+    }
+
     var publicationWarnings: [HanlinWorkspacePublicationWarning] {
-        let available = Dictionary(uniqueKeysWithValues: shelves.filter { $0.center.error == nil }
+        let admitsActions: Bool
+        do { _ = try displayedLifetime.requireCurrent(); admitsActions = true }
+        catch { admitsActions = false }
+        let available = Dictionary(uniqueKeysWithValues: shelves.filter { admitsActions && $0.center.error == nil }
             .map { ($0.id, $0.center.handle) })
         return centers.keys.sorted().flatMap { key in
             guard let center = centers[key] else { return [HanlinWorkspacePublicationWarning]() }
@@ -126,6 +146,9 @@ final class HanlinWorkspaceBrowserCenter {
             return
         }
         do {
+            // A retired displayed source closes actions but preserves completed
+            // publication receipts in the existing centers.
+            _ = try displayedLifetime.requireCurrent()
             let discovery = try discoverEntries()
             let found = discovery.entries.filter { recordedRun?.contains($0) ?? true }
             if recordedRun != nil, found.isEmpty { throw HanlinHostError.invalidRecord }
@@ -177,8 +200,11 @@ final class HanlinWorkspaceBrowserCenter {
 
     func open(_ entry: HanlinWorkspaceRunEntry) throws -> HanlinAgentWorkspaceAccess {
         try validateApplication()
+        _ = try displayedLifetime.requireCurrent()
         guard entries.contains(entry) else { throw HanlinHostError.staleContext }
-        return try openEntry(entry)
+        let handle = try openEntry(entry)
+        guard displayedLifetime.matches(handle.displayedLifetime) else { throw HanlinHostError.staleContext }
+        return handle
     }
 }
 
@@ -307,6 +333,7 @@ struct HanlinWorkspaceExportReceipt: Identifiable {
 @MainActor @Observable
 final class HanlinWorkspaceArtifactCenter {
     private(set) var handle: HanlinAgentWorkspaceAccess
+    private let displayedLifetime: HanlinWorkspaceLifetimeBinding
     private(set) var artifacts: [HanlinAgentArtifactDescriptor] = []
     private(set) var exports: [HanlinWorkspaceExportReceipt] = []
     private(set) var restores: [HanlinWorkspaceExportReceipt] = []
@@ -318,11 +345,16 @@ final class HanlinWorkspaceArtifactCenter {
     private(set) var lastCleanedReferences: [String]?
     var error: String?
 
-    init(handle: HanlinAgentWorkspaceAccess) { self.handle = handle }
+    init(handle: HanlinAgentWorkspaceAccess) {
+        self.handle = handle
+        displayedLifetime = handle.displayedLifetime
+    }
 
     func reissue(_ issued: HanlinAgentWorkspaceAccess) throws {
         // The lookup hash is only an index; opaque workspace identity remains exact.
-        guard handle.identity.isSameWorkspace(as: issued.identity) else { throw HanlinHostError.staleContext }
+        guard handle.identity.isSameWorkspace(as: issued.identity),
+              displayedLifetime.matches(issued.displayedLifetime) else { throw HanlinHostError.staleContext }
+        _ = try displayedLifetime.requireCurrent()
         handle = issued
     }
 
@@ -347,61 +379,76 @@ final class HanlinWorkspaceArtifactCenter {
 
     func read(_ reviewed: HanlinAgentArtifactDescriptor, offset: Int, limit: Int) async throws -> HanlinAgentArtifactDataSlice {
         let issued = handle
-        _ = try active(reviewed, using: issued)
-        let slice = try await issued.read(reference: reviewed.referenceID, offset: offset, limit: limit)
-        _ = try active(reviewed, using: issued)
-        return slice
+        return try await HanlinConversationLifetime.withOriginalOperation(
+            lifetime: try displayedLifetime.requireCurrent()) {
+            _ = try active(reviewed, using: issued)
+            let slice = try await issued.read(reference: reviewed.referenceID, offset: offset, limit: limit)
+            _ = try active(reviewed, using: issued)
+            return slice
+        }
     }
 
     func previewCopy(_ reviewed: HanlinAgentArtifactDescriptor) async throws -> HanlinWorkspacePreviewCopy {
         let issued = handle
-        let current = try active(reviewed, using: issued)
-        let stream = try await issued.stream(reference: current.referenceID)
-        let copy = try await HanlinWorkspacePreviewCopy.write(stream,
-            name: HanlinWorkspaceArtifactPresentation.suggestedFileName(current))
-        _ = try active(reviewed, using: issued)
-        return copy
+        return try await HanlinConversationLifetime.withOriginalOperation(
+            lifetime: try displayedLifetime.requireCurrent()) {
+            let current = try active(reviewed, using: issued)
+            let stream = try await issued.stream(reference: current.referenceID)
+            let copy = try await HanlinWorkspacePreviewCopy.write(stream,
+                name: HanlinWorkspaceArtifactPresentation.suggestedFileName(current))
+            _ = try active(reviewed, using: issued)
+            return copy
+        }
     }
 
     @discardableResult
     func export(_ reviewed: HanlinAgentArtifactDescriptor, fileName: String) async throws -> HanlinAgentArtifactExport {
         let issued = handle
-        guard pendingExports.insert(reviewed.referenceID).inserted else { throw HanlinHostError.duplicateInvocation }
-        defer { pendingExports.remove(reviewed.referenceID); refresh() }
-        _ = try active(reviewed, using: issued)
-        let receipt = try await issued.export(reference: reviewed.referenceID, fileName: fileName)
-        // A completed file write with a later index error remains a completed
-        // export. Preserve that original receipt and do not retry it implicitly.
-        exports.append(.init(originalReference: reviewed.referenceID, receipt: receipt))
-        return receipt
+        return try await HanlinConversationLifetime.withOriginalOperation(
+            lifetime: try displayedLifetime.requireCurrent()) {
+            guard pendingExports.insert(reviewed.referenceID).inserted else { throw HanlinHostError.duplicateInvocation }
+            defer { pendingExports.remove(reviewed.referenceID); refresh() }
+            _ = try active(reviewed, using: issued)
+            let receipt = try await issued.export(reference: reviewed.referenceID, fileName: fileName)
+            // A completed file write with a later index error remains a completed
+            // export. Preserve that original receipt and do not retry it implicitly.
+            exports.append(.init(originalReference: reviewed.referenceID, receipt: receipt))
+            return receipt
+        }
     }
 
     @discardableResult
     func restore(_ reviewed: HanlinAgentArtifactDescriptor,
                  expectedLatestVersion: UInt64) async throws -> HanlinAgentArtifactFileReceipt {
         let issued = handle
-        guard pendingRestores.insert(reviewed.id).inserted else { throw HanlinHostError.duplicateInvocation }
-        defer { pendingRestores.remove(reviewed.id); refresh() }
-        let current = try active(reviewed, using: issued)
-        let receipt = try await issued.restore(reference: current.referenceID,
-            expectedLatestVersion: expectedLatestVersion,
-            fileName: HanlinWorkspaceArtifactPresentation.suggestedFileName(current))
-        // Keep the published file even when the version CAS or authority expires
-        // afterwards. A metadata failure must never implicitly repeat the write.
-        restores.append(.init(originalReference: reviewed.referenceID, receipt: receipt))
-        if let artifact = receipt.artifact { lastCreated = artifact }
-        return receipt
+        return try await HanlinConversationLifetime.withOriginalOperation(
+            lifetime: try displayedLifetime.requireCurrent()) {
+            guard pendingRestores.insert(reviewed.id).inserted else { throw HanlinHostError.duplicateInvocation }
+            defer { pendingRestores.remove(reviewed.id); refresh() }
+            let current = try active(reviewed, using: issued)
+            let receipt = try await issued.restore(reference: current.referenceID,
+                expectedLatestVersion: expectedLatestVersion,
+                fileName: HanlinWorkspaceArtifactPresentation.suggestedFileName(current))
+            // Keep the published file even when the version CAS or authority expires
+            // afterwards. A metadata failure must never implicitly repeat the write.
+            restores.append(.init(originalReference: reviewed.referenceID, receipt: receipt))
+            if let artifact = receipt.artifact { lastCreated = artifact }
+            return receipt
+        }
     }
 
     func create(_ data: Data, title: String, mimeType: String,
                 versionOf: HanlinAgentArtifactDescriptor?, expectedLatestVersion: UInt64?,
                 retention: HanlinAgentArtifactDescriptor.Retention) async throws {
         let issued = handle
-        let result = try await issued.create(data, title: title, mimeType: mimeType,
-            artifactID: versionOf?.id, expectedLatestVersion: expectedLatestVersion,
-            retention: retention, dependencies: versionOf.map { [$0.versionReference] } ?? [])
-        lastCreated = result
-        refresh()
+        return try await HanlinConversationLifetime.withOriginalOperation(
+            lifetime: try displayedLifetime.requireCurrent()) {
+            let result = try await issued.create(data, title: title, mimeType: mimeType,
+                artifactID: versionOf?.id, expectedLatestVersion: expectedLatestVersion,
+                retention: retention, dependencies: versionOf.map { [$0.versionReference] } ?? [])
+            lastCreated = result
+            refresh()
+        }
     }
 
     @discardableResult
@@ -409,15 +456,18 @@ final class HanlinWorkspaceArtifactCenter {
                     versionOf: HanlinAgentArtifactDescriptor?, expectedLatestVersion: UInt64?,
                     retention: HanlinAgentArtifactDescriptor.Retention) async throws -> HanlinAgentArtifactFileReceipt {
         let issued = handle
-        let receipt = try await issued.importFile(selected.url, title: title, mimeType: mimeType,
-            artifactID: versionOf?.id, expectedLatestVersion: expectedLatestVersion,
-            retention: retention, dependencies: versionOf.map { [$0.versionReference] } ?? [])
-        // Publication is an effect receipt even when the index CAS fails afterwards.
-        // Keep the actual file/ACK, never retry the copy or pretend a version was saved.
-        imports.append(receipt)
-        if let artifact = receipt.artifact { lastCreated = artifact }
-        refresh()
-        return receipt
+        return try await HanlinConversationLifetime.withOriginalOperation(
+            lifetime: try displayedLifetime.requireCurrent()) {
+            let receipt = try await issued.importFile(selected.url, title: title, mimeType: mimeType,
+                artifactID: versionOf?.id, expectedLatestVersion: expectedLatestVersion,
+                retention: retention, dependencies: versionOf.map { [$0.versionReference] } ?? [])
+            // Publication is an effect receipt even when the index CAS fails afterwards.
+            // Keep the actual file/ACK, never retry the copy or pretend a version was saved.
+            imports.append(receipt)
+            if let artifact = receipt.artifact { lastCreated = artifact }
+            refresh()
+            return receipt
+        }
     }
 
     func update(_ reviewed: HanlinAgentArtifactDescriptor, title: String,

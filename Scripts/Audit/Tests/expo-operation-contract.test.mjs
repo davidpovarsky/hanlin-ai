@@ -138,3 +138,56 @@ test('unconnected or dead helper validation cannot qualify the Shortcuts operati
   assert.throws(() => auditExpoOperationRoutes({...input,
     shortcutSession: {...input.shortcutSession, text}}), /Shortcuts progress callback linkage changed/);
 });
+
+
+test('external operations retain the actual load, request and callback connection', async () => {
+  const input = await fixture();
+  for (const [before, after] of [
+    ['let origin: LoadOrigin = (generation, requestID)', 'let origin: LoadOrigin = (UUID(), requestID)'],
+    ['let origin: LoadOrigin = (generation, requestID)', 'let origin: LoadOrigin = (generation, UUID())'],
+    ['self.perform(operation, payload: payload, origin: origin)', 'self.perform(operation, payload: payload, origin: nil)'],
+    ['self.complete(value, origin: origin)', 'self.complete(value)'],
+    ['guard let generation = beginLoad() else { return }', 'let generation = UUID()'],
+    ['HanlinScriptingPlatform.shared.makeMiniAppSession()', 'HanlinScriptingPlatform.shared'],
+    ['self.loadGeneration == generation && self.result == nil', 'true && self.result == nil'],
+    ['self.request?.id == self.requestID', 'true'],
+    ['makeLoadCallbacks(for: generation)', 'makeLoadCallbacks(for: UUID())'],
+    ['platform.externalMiniAppOperation = callbacks.operation', 'platform.externalMiniAppOperation = nil'],
+    ['platform.externalMiniAppOperation = callbacks.operation', 'platform.externalMiniAppOperation = anotherCallbacks.operation'],
+    ['completeSharedRequest: callbacks.complete', 'completeSharedRequest: anotherCallbacks.complete'],
+    ['loadGeneration == origin.generation,', 'true,'],
+    ['requestID == origin.requestID,', 'true,'],
+    ['request?.id == origin.requestID else', 'true else'],
+    ['try Task.checkCancellation()\n    }\n\n    func load()', '\n    }\n\n    func load()'],
+    ['try requireCurrentLoad(origin)\n        guard let request', 'guard let request'],
+  ]) {
+    const text = input.externalSession.text.replace(before, after);
+    assert.notEqual(text, input.externalSession.text, before);
+    assert.throws(() => auditExpoOperationRoutes({...input,
+      externalSession: {...input.externalSession, text}}), /callback linkage changed/, before);
+  }
+});
+
+test('dead external callback helpers do not replace the connected scoped declarations', async () => {
+  const input = await fixture();
+  for (const [before, after] of [
+    ['final class HanlinExternalMiniAppSession {', 'final class UnusedExternalMiniAppSession {'],
+    ['func makeLoadCallbacks(for generation:', 'func unusedMakeLoadCallbacks(for generation:'],
+    ['private func requireCurrentLoad(_ origin:', 'private func unusedRequireCurrentLoad(_ origin:'],
+    ['private func perform(_ operation:', 'private func unusedPerform(_ operation:'],
+  ]) {
+    const text = input.externalSession.text.replace(before, after);
+    assert.notEqual(text, input.externalSession.text, before);
+    assert.throws(() => auditExpoOperationRoutes({...input,
+      externalSession: {...input.externalSession, text}}), /dispatch boundaries changed/, before);
+  }
+  const text = input.externalSession.text.replace(
+    'platform.externalMiniAppOperation = callbacks.operation', 'platform.externalMiniAppOperation = nil')
+    + '\nprivate func unusedBinding() { platform.externalMiniAppOperation = callbacks.operation }\n';
+  assert.throws(() => auditExpoOperationRoutes({...input,
+    externalSession: {...input.externalSession, text}}), /callback linkage changed/);
+  const spaced = input.externalSession.text.replace(
+    'makeLoadCallbacks(for: generation)', 'makeLoadCallbacks(for:\n                generation)');
+  assert.deepEqual(auditExpoOperationRoutes({...input,
+    externalSession: {...input.externalSession, text: spaced}}), auditExpoOperationRoutes(input));
+});

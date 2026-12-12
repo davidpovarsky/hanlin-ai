@@ -1,5 +1,6 @@
 import HanlinLocalization
 import Foundation
+import HanlinHostContracts
 import SwiftData
 import SwiftUI
 
@@ -34,21 +35,60 @@ public struct HanlinConversationDestination: Identifiable {
 public struct HanlinConversationView: View {
     private let context: HanlinApplicationContext
     private let destination: HanlinConversationDestination
+    private let lifetime: HanlinConversationLifetime?
+    private let presentation: HanlinConversationPresentation?
 
     public init(context: HanlinApplicationContext, conversationID: UUID,
                 matchedMessageID: UUID? = nil) {
         self.context = context
         self.destination = .init(conversationID: conversationID, messageID: matchedMessageID)
+        self.lifetime = nil
+        self.presentation = nil
     }
 
     public init(context: HanlinApplicationContext, destination: HanlinConversationDestination) {
         self.context = context
         self.destination = destination
+        self.lifetime = nil
+        self.presentation = nil
+    }
+
+    /// Embeds the original UI with an explicit owner retirement boundary.
+    /// The caller supplies its actual scene/source and retains this handle across
+    /// transient presentations. No headless controller or second Session is made.
+    public init(lifetime: HanlinConversationLifetime, matchedMessageID: UUID? = nil) {
+        self.context = lifetime.context
+        self.destination = .init(conversationID: lifetime.conversationID, messageID: matchedMessageID)
+        self.lifetime = lifetime
+        self.presentation = nil
+    }
+
+    /// Exposes the same full ChatView's original Composer through a presentation.
+    /// The host retains both handles; this creates no second draft or controller.
+    public init(lifetime: HanlinConversationLifetime,
+                presentation: HanlinConversationPresentation,
+                matchedMessageID: UUID? = nil) throws {
+        guard presentation.context === lifetime.context,
+              presentation.conversationID == lifetime.conversationID else {
+            throw HanlinHostError.staleContext
+        }
+        try lifetime.validateSource()
+        self.context = lifetime.context
+        self.destination = .init(conversationID: lifetime.conversationID, messageID: matchedMessageID)
+        self.lifetime = lifetime
+        self.presentation = presentation
     }
 
     public var body: some View {
-        HanlinResolvedConversationView(destination: destination)
-            .hanlinApplicationContext(context)
+        Group {
+            if let presentation {
+                HanlinResolvedConversationView(destination: destination, lifetime: lifetime)
+                    .environment(\.hanlinComposerSessionBridge, presentation.bridge)
+            } else {
+                HanlinResolvedConversationView(destination: destination, lifetime: lifetime)
+            }
+        }
+        .hanlinApplicationContext(context)
     }
 }
 
@@ -59,10 +99,13 @@ struct HanlinResolvedConversationView: View {
     let surface: HanlinConversationSurface
     let externalComposerBottomInset: CGFloat?
     let availableComposerWorkspaceSize: CGSize?
+    let lifetime: HanlinConversationLifetime?
     @Query private var records: [ChatRecords]
 
     init(destination: HanlinConversationDestination, surface: HanlinConversationSurface = .full,
-         externalComposerBottomInset: CGFloat? = nil, availableComposerWorkspaceSize: CGSize? = nil) {
+         externalComposerBottomInset: CGFloat? = nil, availableComposerWorkspaceSize: CGSize? = nil,
+         lifetime: HanlinConversationLifetime? = nil) {
+        self.lifetime = lifetime
         self.destination = destination
         self.surface = surface
         self.externalComposerBottomInset = externalComposerBottomInset
@@ -75,9 +118,9 @@ struct HanlinResolvedConversationView: View {
         if records.count == 1, let record = records.first {
             ChatView(chatRecord: record, surface: surface, externalComposerBottomInset: externalComposerBottomInset,
                 availableComposerWorkspaceSize: availableComposerWorkspaceSize, matchedMessageID: destination.messageID,
-                executionSceneID: executionSceneID)
+                executionSceneID: executionSceneID ?? lifetime?.executionSceneID, lifetime: lifetime)
                 .environment(\.chatSourceDestination, destination.source)
-                .id(destination.conversationID)
+                .id(lifetime.map { AnyHashable(ObjectIdentifier($0)) } ?? AnyHashable(destination.conversationID))
         } else {
             ContentUnavailableView(hanlin: "Conversation unavailable", systemImage: "bubble.left",
                 description: Text(records.isEmpty

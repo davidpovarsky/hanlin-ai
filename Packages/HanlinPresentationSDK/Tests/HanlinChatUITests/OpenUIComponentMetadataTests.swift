@@ -134,6 +134,26 @@ struct OpenUIComponentMetadataTests {
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(original))
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(successor))
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(tabsSuccessor))
+            // Bind the currently shipped original build as one tuple, then
+            // reject mixing it with independently authentic earlier files.
+            let current = [
+                "catalog-manifest.json": SHA256.hash(data: try Data(contentsOf:
+                    directory.appending(path: "catalog-manifest.json")))
+                    .map { String(format: "%02x", $0) }.joined(),
+                prompt: promptDigest,
+                "bridge.js": SHA256.hash(data: try Data(contentsOf:
+                    directory.appending(path: "bridge.js")))
+                    .map { String(format: "%02x", $0) }.joined()
+            ]
+            #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(current))
+            for earlier in [original, successor, tabsSuccessor] {
+                var mixedCurrent = current
+                mixedCurrent["bridge.js"] = earlier["bridge.js"]
+                #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixedCurrent))
+                mixedCurrent = earlier
+                mixedCurrent["bridge.js"] = current["bridge.js"]
+                #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixedCurrent))
+            }
             // Each file is authentic, but neither cross-build pair is an
             // authenticated renderer/manifest combination.
             var mixed = original

@@ -18,6 +18,8 @@ public struct HanlinApplicationHostServices: Sendable {
     public let onHostProgress: (@MainActor @Sendable (HanlinHostProgressEvent) -> Void)?
     public let onRunCompletion: (@MainActor @Sendable (HanlinAgentRunCompletion) -> Void)?
     public let onSessionInvalidated: (@MainActor @Sendable (HanlinHostSession) -> Void)?
+    private var originalDisplayedSource: HanlinWorkspaceLifetimeBinding?
+    private var originalDisplayedSession: HanlinHostSession?
 
     public init(host: any HanlinHostIntegration,
                 capabilities: (any HanlinHostCapabilitySource)? = nil,
@@ -33,6 +35,27 @@ public struct HanlinApplicationHostServices: Sendable {
         self.host = host
         self.capabilities = capabilities
         self.interactions = interactions
+    }
+
+    /// The authenticated displayed source of this exact original Session. An
+    /// omitted source returns nil; a supplied source that retired or was released
+    /// throws. Its conversation and scene may differ from a workflow's target.
+    @MainActor
+    public func originalDisplayedLifetime(for session: HanlinHostSession) throws -> HanlinConversationLifetime? {
+        guard let originalDisplayedSource else { return nil }
+        guard originalDisplayedSession == session else { throw HanlinHostError.staleContext }
+        return try originalDisplayedSource.requireCurrent()
+    }
+
+    /// Only the original producer attaches provenance after issuing its Session.
+    /// Copying the ports and observers preserves the embedding host's contract.
+    @MainActor
+    func bindingOriginalDisplayedSource(_ source: HanlinWorkspaceLifetimeBinding,
+                                        for session: HanlinHostSession) -> Self {
+        var services = self
+        services.originalDisplayedSource = source
+        services.originalDisplayedSession = session
+        return services
     }
 }
 

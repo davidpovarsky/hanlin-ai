@@ -214,11 +214,60 @@ public final class HanlinConversationController {
     /// Original begin identity survives completion. Late host cleanup can
     /// distinguish a newer request even before that request reaches admission.
     @ObservationIgnored private(set) var lastRequestID: UUID?
+    /// The exact weak source survives normal EOF with this original begin token.
+    /// Removing a drained DisplayedRequest must not turn supplied provenance into nil.
+    @ObservationIgnored private var lastRequestSource:
+        (beginToken: UUID, binding: HanlinWorkspaceLifetimeBinding)?
     @ObservationIgnored private var activeLease: HanlinConversationRunLease?
     @ObservationIgnored private var activeTask: Task<Void, Never>?
     @ObservationIgnored private var continuation: AsyncThrowingStream<HanlinConversationUpdate, Error>.Continuation?
     @ObservationIgnored private var apiManager: APIManager?
     @ObservationIgnored var projection: HanlinConversationStreamProjection?
+
+    /// References to one actual request, never a second controller or producer.
+    /// A later request may use this controller while this predecessor's tails drain.
+    @MainActor
+    private final class DisplayedRequest {
+        let token: UUID
+        weak var lifetime: HanlinConversationLifetime?
+        let displayedSource: HanlinWorkspaceLifetimeBinding
+        var task: Task<Void, Never>?
+        var manager: APIManager?
+        var projection: HanlinConversationStreamProjection?
+        var invalidation: Task<Void, Error>?
+        var producer: Task<Void, Never>?
+        var diagnostics: [Task<Void, Never>] = []
+        var metadata: [Task<Void, Never>] = []
+        var snapshotDrains: [HanlinConversationLifetime.TerminalDrain] = []
+        var failure: (any Error)?
+        var finished = false
+
+        init(token: UUID, lifetime: HanlinConversationLifetime) {
+            self.token = token
+            self.lifetime = lifetime
+            displayedSource = HanlinWorkspaceLifetimeBinding(lifetime)
+        }
+
+        func requireSource(in application: HanlinApplicationContext) throws {
+            guard let lifetime, lifetime.context === application else {
+                throw HanlinHostError.staleContext
+            }
+            try lifetime.validateMountedSource()
+        }
+
+        func rememberFailure(_ error: any Error) {
+            failure = failure ?? error
+        }
+
+        func join() async throws {
+            let original = task
+            if let original { await original.value }
+            guard finished else { throw HanlinHostError.unresolvedWrite }
+            if let failure { throw failure }
+        }
+    }
+
+    @ObservationIgnored private var displayedRequests: [UUID: DisplayedRequest] = [:]
 
     init(application: HanlinApplicationContext, conversationID: UUID,
          temporaryOwner: HanlinTemporaryConversationOwner? = nil,
@@ -274,10 +323,11 @@ public final class HanlinConversationController {
     /// A deterministic workflow does not need a provider/model request.
     public func sendWorkflow(_ command: HanlinAgentWorkflowCommand, profileID: UUID,
                              userInitiated: Bool = true,
+                             lifetime: HanlinConversationLifetime? = nil,
                              onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)? = nil) throws
         -> AsyncThrowingStream<HanlinConversationUpdate, Error> {
         try begin(.init(text: "", modelRecordID: profileID, observation: true, userInitiated: userInitiated),
-                  hostOperation: .workflow(command), onAdmission: onAdmission)
+                  hostOperation: .workflow(command), onAdmission: onAdmission, lifetime: lifetime)
     }
 
     /// Starts the user's selected saved team through the existing Host tool. The
@@ -295,15 +345,36 @@ public final class HanlinConversationController {
     }
 
     private func begin(_ request: HanlinConversationRequest, hostOperation: HanlinStandaloneAgentHostCommand?,
-                       onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)?) throws
+                       onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)?,
+                       lifetime: HanlinConversationLifetime? = nil) throws
         -> AsyncThrowingStream<HanlinConversationUpdate, Error> {
+        if let lifetime {
+            guard lifetime.context === application else { throw HanlinHostError.staleContext }
+            try lifetime.validateMountedSource()
+        }
         guard !conversationWasDeleted else { throw HanlinApplicationError.conversationNotFound(conversationID) }
         guard activeToken == nil else { throw HanlinHostError.duplicateInvocation }
         _ = try currentRecord()
-        activeLease = try .acquire(container: application.modelContainer, conversationID: conversationID)
+        let lease = try HanlinConversationRunLease.acquire(container: application.modelContainer,
+            conversationID: conversationID)
         let token = UUID()
+        let displayed = lifetime.map { DisplayedRequest(token: token, lifetime: $0) }
+        if let lifetime, let displayed {
+            do {
+                try lifetime.retainOriginalRetirement(id: token) { [weak self, displayed] in
+                    self?.retireDisplayedRequest(displayed)
+                    return { try await displayed.join() }
+                }
+            } catch {
+                lease.release()
+                throw error
+            }
+            displayedRequests[token] = displayed
+        }
+        activeLease = lease
         activeToken = token
         lastRequestID = token
+        lastRequestSource = (token, displayed?.displayedSource ?? HanlinWorkspaceLifetimeBinding(nil))
         temporaryOwner?.recordRequest(token)
         activeLease?.onRevoke { [weak self] in self?.stop(ifCurrent: token) }
         state = .preparing
@@ -316,9 +387,15 @@ public final class HanlinConversationController {
                     Task { @MainActor in self?.stop(ifCurrent: token) }
                 }
             }
-            activeTask = Task { [self] in
-                await perform(request, hostOperation: hostOperation, onAdmission: onAdmission, token: token, continuation: continuation)
+            let original = Task { [self] in
+                await HanlinConversationLifetime.withOriginalExecution(lifetime: lifetime) {
+                    await perform(request, hostOperation: hostOperation, onAdmission: onAdmission,
+                        token: token, continuation: continuation)
+                    if let displayed { await finishDisplayedRequest(displayed) }
+                }
             }
+            activeTask = original
+            displayed?.task = original
         }
     }
 
@@ -331,6 +408,7 @@ public final class HanlinConversationController {
     /// semantics and its original deadline/current-session checks.
     public func answerApproval(id: UUID, allowed: Bool) throws {
         try temporaryOwner?.requireCurrent(in: application)
+        if let token = activeToken { try displayedRequests[token]?.requireSource(in: application) }
         guard activeToken != nil, sessionOwner.consent.pending?.id == id else {
             throw HanlinHostError.staleContext
         }
@@ -372,13 +450,15 @@ public final class HanlinConversationController {
         -> (request: HanlinAppAgentSessionOwner.Request, beginToken: UUID) {
         try Task.checkCancellation()
         guard !conversationWasDeleted, let admission = lastAdmission, let beginToken = lastRequestID,
+              let source = lastRequestSource, source.beginToken == beginToken,
               admission.conversationID == conversationID else { throw HanlinHostError.staleContext }
+        _ = try source.binding.requireCurrent(application: application)
         let record = try currentRecord()
         // The controller's begin token and the coordinator's UI run are distinct
         // original identities. Capture both; neither can stand in for the other.
         return (.init(conversation: record, conversationID: conversationID, sceneID: sceneID,
                       rowID: admission.responseRowID, uiRunID: admission.uiRunID,
-                      temporary: isTemporary, interaction: nil), beginToken)
+                      temporary: isTemporary, interaction: nil, displayedSource: source.binding), beginToken)
     }
 
     private func requireInterventionRequest(
@@ -387,7 +467,8 @@ public final class HanlinConversationController {
         guard current.beginToken == captured.beginToken,
               current.request.conversation === request.conversation,
               current.request.uiRunID == request.uiRunID, current.request.rowID == request.rowID,
-              current.request.sceneID == request.sceneID, current.request.temporary == request.temporary else {
+              current.request.sceneID == request.sceneID, current.request.temporary == request.temporary,
+              current.request.displayedSource.matches(request.displayedSource) else {
             throw HanlinHostError.staleContext
         }
     }
@@ -423,14 +504,22 @@ public final class HanlinConversationController {
         }
     }
 
-    private func stop(ifCurrent token: UUID) {
+    /// Internal callers retain the original begin token; never select a new send.
+    func stop(ifCurrent token: UUID) {
         guard activeToken == token else { return }
+        let displayed = displayedRequests[token]
+        displayed?.manager = apiManager
+        displayed?.projection = projection
         activeToken = nil
         activeLease?.release()
         activeLease = nil
         sessionOwner.cancel()
         let manager = apiManager
         manager?.cancelCurrentRequest()
+        // Capture this exact tail NOW, after synchronous cancellation. A later
+        // invalidateAndDrain on the shared owner could cancel a newer request.
+        displayed?.invalidation = sessionOwner.retainedInvalidationTail
+        displayed?.producer = manager?.retainedAgentProducerTail
         retainTemporaryProducerTail(manager)
         activeTask?.cancel()
         if let activeTask { temporaryOwner?.trackRetirement(activeTask) }
@@ -444,12 +533,66 @@ public final class HanlinConversationController {
         continuation?.yield(.approval(nil))
         continuation?.yield(.state(.cancelled))
         continuation?.finish(throwing: CancellationError())
+        if let displayed {
+            // Include the original synchronous cancellation/projection updates,
+            // before this controller can admit a successor request.
+            captureSnapshotWrites(for: displayed)
+        }
         continuation = nil
         activeTask = nil
         apiManager = nil
         projection = nil
         let diagnostics = Task { _ = await manager?.completeAgentDiagnostics(status: "cancelled") }
         temporaryOwner?.trackRetirement(diagnostics)
+        displayed?.diagnostics.append(diagnostics)
+    }
+
+    private func captureSnapshotWrites(for original: DisplayedRequest) {
+        guard let projection = original.projection else { return }
+        // state(for:) is called for this exact original group-begin message.
+        // assistantMessage can advance; it is not the initialization's identity.
+        original.snapshotDrains.append(richPresentation.captureSnapshotWritesForDrain(
+            for: projection.groupBeginMessage, conversation: projection.chatRecord))
+    }
+
+    private func retireDisplayedRequest(_ original: DisplayedRequest) {
+        // Only this token may synchronously close the controller's current owner.
+        // Completed predecessors keep their captured tails, never a new selection.
+        stop(ifCurrent: original.token)
+        original.task?.cancel()
+        original.producer?.cancel()
+        for task in original.metadata { task.cancel() }
+    }
+
+    private func finishDisplayedRequest(_ original: DisplayedRequest) async {
+        if let invalidation = original.invalidation {
+            do { try await invalidation.value }
+            catch { original.rememberFailure(error) }
+        }
+        let producer = original.producer ?? original.manager?.retainedAgentProducerTail
+        if let producer { await producer.value }
+        for task in original.diagnostics { await task.value }
+        for task in original.metadata { await task.value }
+        for drain in original.snapshotDrains {
+            do { try await drain() }
+            catch { original.rememberFailure(error) }
+        }
+        do { try original.projection?.requireNoPersistenceFailure() }
+        catch { original.rememberFailure(error) }
+        original.finished = true
+        if let failure = original.failure { original.lifetime?.rememberWriteFailure(failure) }
+        original.lifetime?.originalRetirementFinished(original.token)
+        if displayedRequests[original.token] === original {
+            displayedRequests.removeValue(forKey: original.token)
+        }
+        original.task = nil
+        original.manager = nil
+        original.projection = nil
+        original.invalidation = nil
+        original.producer = nil
+        original.diagnostics.removeAll()
+        original.metadata.removeAll()
+        original.snapshotDrains.removeAll()
     }
 
     private func perform(_ request: HanlinConversationRequest, hostOperation: HanlinStandaloneAgentHostCommand?,
@@ -457,6 +600,13 @@ public final class HanlinConversationController {
                          continuation: AsyncThrowingStream<HanlinConversationUpdate, Error>.Continuation) async {
         defer {
             if activeToken == token {
+                if let displayed = displayedRequests[token] {
+                    displayed.manager = apiManager
+                    displayed.projection = projection
+                    displayed.invalidation = sessionOwner.retainedInvalidationTail
+                    displayed.producer = apiManager?.retainedAgentProducerTail
+                    captureSnapshotWrites(for: displayed)
+                }
                 activeLease?.release()
                 activeLease = nil
                 activeToken = nil
@@ -468,6 +618,7 @@ public final class HanlinConversationController {
             }
         }
         do {
+            if displayedRequests[token] != nil { try requireCurrent(token) }
             await application.prepareApplication()
             try requireCurrent(token)
             let context = application.modelContainer.mainContext
@@ -534,17 +685,24 @@ public final class HanlinConversationController {
                 messages: rows, assistant: assistant, coordinator: coordinator, lease: activeLease,
                 temporaryOwner: temporaryOwner)
             self.projection = projection
+            displayedRequests[token]?.projection = projection
             let manager = APIManager(context: context, chatEngineFactory: chatEngineFactory, agentSessionOwner: sessionOwner,
                 runLifecycle: runLifecycle, userInitiated: request.userInitiated, expectedAgentProfile: admittedProfile)
             manager.presentationInstructions = richPresentation.instructions(
                 conversation: record, conversationID: conversationID)
             _ = richPresentation.state(for: assistant, conversation: record,
                 conversationID: conversationID, context: context, temporary: isTemporary)
+            if let displayed = displayedRequests[token] {
+                // Capture the exact initial queue object before its dispatch can
+                // finish; later global presentation failures belong to other turns.
+                captureSnapshotWrites(for: displayed)
+            }
             apiManager = manager
+            displayedRequests[token]?.manager = manager
             let originalRequest = HanlinAppAgentSessionOwner.Request(
                 conversation: record, conversationID: conversationID, sceneID: sceneID,
                 rowID: assistant.id, uiRunID: coordinator.runID, temporary: isTemporary,
-                interaction: request.interaction)
+                interaction: request.interaction, displayedSource: displayedRequests[token]?.displayedSource)
             var originalToolScope = await MCPRuntimeProvider.shared.requestScope(chatID: conversationID, temporary: isTemporary)
             originalToolScope.capabilityRestriction = request.capabilityRestriction
             let toolScope = try HanlinComposerCapabilities.scope(originalToolScope,
@@ -565,9 +723,16 @@ public final class HanlinConversationController {
                     responseRowID: assistant.id, uiRunID: coordinator.runID,
                     profileID: model.identity == "agent" ? model.id : nil)
                 // A host queue can persist these real IDs atomically before dispatch.
-                if let temporaryOwner { try temporaryOwner.replaceProjection(rows) }
-                else { try context.save() }
+                do {
+                    if let temporaryOwner { try temporaryOwner.replaceProjection(rows) }
+                    else { try context.save() }
+                } catch {
+                    displayedRequests[token]?.rememberFailure(error)
+                    throw error
+                }
                 try onAdmission?(admission)
+                // The original host callback can synchronously retire its source.
+                if displayedRequests[token] != nil { try requireCurrent(token) }
                 lastAdmission = admission
                 continuation.yield(.admitted(admission))
                 if let hostOperation {
@@ -626,6 +791,8 @@ public final class HanlinConversationController {
                 retainTemporaryProducerTail(manager)
                 let diagnostics = Task { await manager.completeAgentDiagnostics(status: projection.completionStatus) }
                 temporaryOwner?.trackRetirement(diagnostics)
+                displayedRequests[token]?.diagnostics.append(diagnostics)
+                displayedRequests[token]?.rememberFailure(error)
                 continuation.finish(throwing: error)
                 return
             }
@@ -637,17 +804,23 @@ public final class HanlinConversationController {
             retainTemporaryProducerTail(manager)
             let diagnostics = Task { await manager.completeAgentDiagnostics(status: projection.completionStatus) }
             temporaryOwner?.trackRetirement(diagnostics)
+            displayedRequests[token]?.diagnostics.append(diagnostics)
             if projection.completionStatus == "completed" {
                 activeLease?.release()
                 activeLease = nil
                 if !request.observation && !isTemporary {
-                    HanlinConversationAutoMetadata.schedule(for: record, messages: projection.messages,
-                        in: context, fallbackModelID: model.id)
+                    let displayed = displayedRequests[token]
+                    let metadata = HanlinConversationAutoMetadata.schedule(for: record, messages: projection.messages,
+                        in: context, fallbackModelID: model.id, lifetime: displayed?.lifetime)
+                    displayed?.metadata.append(metadata) // Original optional failure policy is unchanged.
                 }
                 continuation.finish()
             }
             else { continuation.finish(throwing: HanlinConversationControllerError.emptyResponse) }
         } catch {
+            if Self.retainsDisplayedOperationFailure(error) {
+                displayedRequests[token]?.rememberFailure(error)
+            }
             guard activeToken == token else { return }
             if error is CancellationError || Task.isCancelled {
                 stop(ifCurrent: token)
@@ -664,13 +837,34 @@ public final class HanlinConversationController {
             retainTemporaryProducerTail(manager)
             let diagnostics = Task { _ = await manager?.completeAgentDiagnostics(status: "failed", error: error) }
             temporaryOwner?.trackRetirement(diagnostics)
+            displayedRequests[token]?.diagnostics.append(diagnostics)
             continuation.finish(throwing: error)
         }
+    }
+
+    /// Called only for the original operation's error, never to erase a captured
+    /// writer failure. Projection, snapshot and exact save/drain errors are retained
+    /// separately, even when their concrete error is staleContext or cancellation.
+    static func retainsDisplayedOperationFailure(_ error: any Error) -> Bool {
+        if let failure = error as? HanlinAgentHostOperationFailure {
+            return failure.effectState == .uncertain || failure.effectState == .confirmedCommitted
+        }
+        if error is CancellationError || error is HanlinAgentProfileError ||
+            error is HanlinConversationControllerError { return false }
+        if let original = error as? HanlinHostError {
+            switch original {
+            case .unresolvedWrite, .storeConflict, .invalidRecord, .storageLimitExceeded: return true
+            default: return false // Original admission/refusal/cancellation, no write-failure waiver.
+            }
+        }
+        // An unknown original operation error is not evidence of no effect.
+        return true
     }
 
     private func requireCurrent(_ token: UUID) throws {
         try Task.checkCancellation()
         guard activeToken == token else { throw HanlinHostError.staleContext }
+        try displayedRequests[token]?.requireSource(in: application)
         try temporaryOwner?.requireCurrent(in: application)
     }
 

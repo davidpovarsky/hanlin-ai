@@ -235,17 +235,26 @@ enum HanlinConversationAutoMetadata {
         inFlight.removeValue(forKey: Key(container: ObjectIdentifier(context.container), conversationID: id))
     }
 
+    @discardableResult
     static func schedule(for record: ChatRecords, messages: [ChatMessages],
                          in context: ModelContext, temporary: Bool = false,
-                         fallbackModelID: UUID? = nil) {
+                         fallbackModelID: UUID? = nil,
+                         lifetime: HanlinConversationLifetime? = nil,
+                         completion: @escaping @MainActor () -> Void = {}) -> Task<Void, Never> {
+        // Return the SAME original optional metadata task. Its caller may join it;
+        // the original nonfatal metadata policy does not change.
         Task { @MainActor in
-            do {
-                _ = try await generateIfNeeded(for: record, messages: messages,
-                    in: context, temporary: temporary, fallbackModelID: fallbackModelID)
-            } catch {
-                // Metadata must not fail or replay the chat request. Do not log
-                // provider bodies, conversation content or credentials here.
-                print("[Hanlin] Conversation metadata unavailable; will retry on the next eligible turn.")
+            defer { completion() }
+            await HanlinConversationLifetime.withOriginalExecution(lifetime: lifetime) {
+                do {
+                    try Task.checkCancellation()
+                    _ = try await generateIfNeeded(for: record, messages: messages,
+                        in: context, temporary: temporary, fallbackModelID: fallbackModelID)
+                } catch {
+                    // Metadata must not fail or replay the chat request. Do not log
+                    // provider bodies, conversation content or credentials here.
+                    print("[Hanlin] Conversation metadata unavailable; will retry on the next eligible turn.")
+                }
             }
         }
     }

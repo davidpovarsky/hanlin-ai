@@ -7,6 +7,8 @@ import Testing
 import UIKit
 import WebKit
 import HanlinPresentationKit
+@testable import HanlinChatUI
+import SwiftStreamingMarkdown
 @testable import HanlinRichUI
 
 /// Mounts the shipping public block and its actual WK bridge in the original
@@ -573,6 +575,246 @@ struct OpenUILocalPreviewTests {
         return find(view)
     }
 
+    // Original live media-boundary regression cases. The renderer, interpreter,
+    // controller, input ACK and network acquisition paths are the shipping ones.
+    @Test(arguments: ["Image", "ImageBlock", "ImageGallery", "ListBlock"])
+    func bundledLiveNativeImagesDoNotAcquireUnlistedURLs(_ type: String) async throws {
+        let images = try OpenUIPreviewImageServer()
+        defer {
+            #expect(images.stop())
+            #expect(images.failures.isEmpty)
+        }
+        let liveURL = try images.observe("positive.png"), deniedURL = try images.observe("denied.png")
+        try await withHost(NativeOpenUINode(value: imageTree(type, url: liveURL),
+            runtime: OpenUIBridgeModel(), configuration: .bundled)) { _ in
+            try await eventually { images.count(liveURL) > 0 }
+        }
+        let baseline = images.connections, recorder = Recorder()
+        // Reviewed Main has no legacy image-resolver callback. Its restricted
+        // default has only an empty exact-value image map, never a URL resolver.
+        let configuration = OpenUIRendererConfiguration(mediaPolicy: .bundledOnly)
+        #expect(configuration.bundledImages.isEmpty)
+        #expect(configuration.policy == .live)
+        try await withHost(NativeOpenUINode(value: imageTree(type, url: deniedURL),
+            runtime: OpenUIBridgeModel(), configuration: configuration)
+            .onAppear { recorder.appeared = true }) { _ in
+            try await eventually { recorder.appeared }
+            try await Task.sleep(for: .milliseconds(300))
+            #expect(images.count(deniedURL) == 0 && images.connections == baseline)
+        }
+    }
+
+    @MainActor private final class MediaDocumentOutput {
+        var document: HanlinRichDocument
+        var changes = 0
+        var actions = 0
+        init(_ document: HanlinRichDocument) { self.document = document }
+    }
+
+    @Test(arguments: [false, true])
+    func bundledOriginalDocumentAndEditorKeepNativeInputACK(_ useEditor: Bool) async throws {
+        let images = try OpenUIPreviewImageServer()
+        defer { #expect(images.stop()); #expect(images.failures.isEmpty) }
+        let deniedURL = try images.observe("document.png")
+        let fence = String(repeating: "\u{60}", count: 3)
+        let input = """
+        $draft = "Initial"
+        root = Input("documentDraft", "Draft", "text", null, $draft)
+        """
+        let source = fence + "openui-lang renderTarget=swiftui\n" + input + "\n" + fence + "\n\n" +
+            fence + "openui-lang renderTarget=swiftui\n" +
+            (try galleryProgram([(deniedURL, "Denied automatic media")])) + "\n" + fence
+        let document = try OpenUICatalogs.richDocument(appID: "original-media-policy-tests",
+            containerID: UUID(), documentID: UUID(), source: source, plainText: "Original input and media")
+        let controller = HanlinRichDocumentController(), output = MediaDocumentOutput(document)
+        let configuration = OpenUIRendererConfiguration(mediaPolicy: .bundledOnly)
+        let perform: @MainActor (PresentationAction) async throws -> PresentationValue = { _ in
+            output.actions += 1
+            Issue.record("Input commit must not perform a host action")
+            return .null
+        }
+        let content: AnyView
+        if useEditor {
+            content = AnyView(HanlinRichDocumentEditor(
+                document: Binding(get: { output.document }, set: { output.document = $0; output.changes += 1 }),
+                controller: controller, configuration: configuration, perform: perform))
+        } else {
+            content = AnyView(HanlinRichDocumentView(document: document, controller: controller,
+                configuration: configuration, onChange: { output.document = $0; output.changes += 1 },
+                perform: perform))
+        }
+        try await withHost(content) { host in
+            try await eventually { mediaWebViews(in: host.view).count == 2 && mediaTextField(in: host.view) != nil }
+            for web in mediaWebViews(in: host.view) {
+                try await waitForGeneration(1, in: web)
+                #expect(web.url?.lastPathComponent == "index-bundled-media.html")
+            }
+            let field = try #require(mediaTextField(in: host.view))
+            try #require(field.becomeFirstResponder())
+            field.selectAll(nil)
+            let text = "Original live input שלום"
+            field.setMarkedText(text, selectedRange: NSRange(location: (text as NSString).length, length: 0))
+            try #require(field.isFirstResponder && field.markedTextRange != nil && field.text == text)
+            try await controller.commitPendingChanges()
+            #expect(output.document.snapshot.values["$draft"] == .string(text))
+            #expect(!field.isFirstResponder && field.markedTextRange == nil)
+            #expect(output.changes > 0 && output.actions == 0 && !controller.hasPendingChanges)
+            try recordMediaSurface(useEditor ? "original-editor-input" : "original-view-input", in: host.view)
+            try await Task.sleep(for: .milliseconds(300))
+            #expect(images.count(deniedURL) == 0 && images.connections == 0)
+        }
+    }
+
+    @Test func bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh() async throws {
+        let images = try OpenUIPreviewImageServer()
+        defer { #expect(images.stop()); #expect(images.failures.isEmpty) }
+        let positiveURL = try images.observe("positive.png")
+        try await withHost(NativeOpenUINode(value: imageTree("Image", url: positiveURL),
+            runtime: OpenUIBridgeModel(), configuration: .bundled)) { _ in
+            try await eventually { images.count(positiveURL) > 0 }
+        }
+        let baseline = images.connections
+        let httpProbe = try images.observe("denied-tls.png")
+        var remote = try #require(URLComponents(url: httpProbe, resolvingAgainstBaseURL: false))
+        remote.scheme = "https"
+        let deniedURL = try #require(remote.url)
+        let directory = try #require(OpenUICatalogs.resourceDirectory)
+        let bundled = directory.appending(path: "image-placeholder.svg")
+        try #require(try Data(contentsOf: bundled).count > 0, "The positive asset must exist in the original shipped bundle")
+        let temporary = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: temporary, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: temporary) }
+        let foreignFile = temporary.appending(path: "foreign.svg")
+        try Data("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"72\"><rect width=\"72\" height=\"72\" fill=\"red\"/></svg>".utf8).write(to: foreignFile)
+        let fixture = try fixture("""
+        $photo = "image-placeholder.svg"
+        root = ImageGallery([{src: $photo, alt: "Original bundled image"}])
+        """, target: .react)
+        let recorder = Recorder()
+        try await withHost(block(fixture, configuration: .init(mediaPolicy: .bundledOnly), recorder: recorder)) { host in
+            let web = try await readyWebView(in: host.view)
+            #expect(web.url?.lastPathComponent == "index-bundled-media.html")
+            try await eventuallyJavaScript(in: web, """
+                const image = document.querySelector('img[src="image-placeholder.svg"]');
+                return image && image.complete && image.naturalWidth === 32;
+                """)
+            try recordMediaSurface("original-react-bundled-image", in: host.view)
+            _ = try await web.callAsyncJavaScript("""
+                window.__mediaViolations = [];
+                document.addEventListener('securitypolicyviolation', e => {
+                    window.__mediaViolations.push({directive:e.effectiveDirective, uri:e.blockedURI});
+                });
+                """, arguments: [:], in: nil, contentWorld: .page)
+            fixture.state.set(.string(deniedURL.absoluteString), for: "$photo")
+            try await eventuallyJavaScript(in: web, """
+                return window.__mediaViolations.some(v =>
+                    v.directive === 'img-src' && v.uri.startsWith('https://localhost:'));
+                """)
+            #expect(images.connections == baseline,
+                "Even a failed TLS acquisition is forbidden; count actual accepted sockets, not only valid HTTP requests")
+            fixture.state.set(.string(foreignFile.absoluteString), for: "$photo")
+            try await eventuallyJavaScript(in: web, """
+                const image = Array.from(document.images).find(i => i.getAttribute('src') === \(String(reflecting: foreignFile.absoluteString)));
+                return image && image.complete && image.naturalWidth === 0;
+                """)
+            fixture.state.set(.string("image-placeholder.svg"), for: "$photo")
+            try await eventuallyJavaScript(in: web, """
+                const image = document.querySelector('img[src="image-placeholder.svg"]');
+                return image && image.complete && image.naturalWidth === 32;
+                """)
+            // The original Refresh button must retain the restricted entry point.
+            let delegate = try #require(web.navigationDelegate)
+            delegate.webViewWebContentProcessDidTerminate?(web)
+            try await eventually {
+                findGalleryElement(identifier: "hanlin-openui-document-refresh", button: true, in: host.view) != nil
+            }
+            let refresh = try #require(findGalleryElement(identifier: "hanlin-openui-document-refresh", button: true, in: host.view))
+            try #require(refresh.accessibilityActivate())
+            try await eventuallyJavaScript(in: web, """
+                const image = document.querySelector('img[src="image-placeholder.svg"]');
+                return location.pathname.endsWith('/index-bundled-media.html') &&
+                    image && image.complete && image.naturalWidth === 32;
+                """)
+            _ = web.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory)
+            try await Task.sleep(for: .milliseconds(300))
+            #expect(web.url?.lastPathComponent == "index-bundled-media.html",
+                "A file navigation may not downgrade the original media policy")
+            #expect(images.connections == baseline && recorder.production.isEmpty)
+        }
+    }
+
+    @Test func bundledNativeImageUsesOnlyExplicitTrustedValue() async throws {
+        let trusted = try #require(UIImage(data: galleryPNG(.blue)))
+        let key = try #require(URL(string: "asset://trusted"))
+        let recorder = Recorder()
+        let configuration = OpenUIRendererConfiguration(mediaPolicy: .bundledOnly,
+            bundledImages: [key.absoluteString: Image(uiImage: trusted)])
+        try await withHost(NativeOpenUINode(value: imageTree("Image", url: key),
+            runtime: OpenUIBridgeModel(), configuration: configuration)
+            .onAppear { recorder.appeared = true }) { host in
+            try await eventually { recorder.appeared }
+            let rendered = try #require(findGalleryElement(identifier: "hanlin-editorial-photo", in: host.view))
+            #expect(rendered.accessibilityTraits.contains(.image))
+        }
+        // A URL-shaped key confers no file permission when absent from the exact map.
+        let denied = URL(fileURLWithPath: "/private/unlisted-native-image.png")
+        try await withHost(NativeOpenUINode(value: imageTree("Image", url: denied),
+            runtime: OpenUIBridgeModel(), configuration: configuration)) { host in
+            try await Task.sleep(for: .milliseconds(150))
+            #expect(findGalleryElement(identifier: "hanlin-editorial-photo", in: host.view) == nil)
+        }
+    }
+
+    @Test func bundledMediaCannotUseCustomRuntimeAssetsOrNativeMappings() {
+        let foreign = OpenUIRendererConfiguration(resourceDirectory: URL(fileURLWithPath: "/tmp/unapproved-openui"),
+            mediaPolicy: .bundledOnly)
+        #expect(!foreign.supports(.swiftui) && !foreign.supports(.react))
+        let custom = OpenUIRendererConfiguration(nativeComponent: { _, _ in AnyView(Text("Unapproved mapping")) },
+            mediaPolicy: .bundledOnly)
+        #expect(!custom.supports(.swiftui) && !custom.supports(.react))
+        let original = OpenUIRendererConfiguration(mediaPolicy: .bundledOnly)
+        #expect(original.supports(.swiftui) && original.supports(.react) && original.policy == .live)
+    }
+
+    @Test func restrictedMarkdownRetainsOriginalBundledResolversButRemovesRemoteGrants() {
+        let requested = ImageConfig(enabled: true,
+            allowedImageTypes: [.remote(allowedDomains: []), .assetCatalog, .bundledResource],
+            fullscreenViewerEnabled: false)
+        #expect(HanlinMarkdownView.permittedImageConfiguration(requested, policy: .inherited) == requested)
+        let bounded = HanlinMarkdownView.permittedImageConfiguration(requested, policy: .bundledOnly)
+        #expect(bounded.enabled && !bounded.fullscreenViewerEnabled)
+        #expect(bounded.allowedImageTypes == [.assetCatalog, .bundledResource])
+        #expect(HanlinMarkdownView.permittedImageConfiguration(.disabled, policy: .bundledOnly) == .disabled)
+    }
+
+    private func recordMediaSurface(_ name: String, in view: UIView) throws {
+        let window = try #require(view.window)
+        try #require(window.isKeyWindow && !window.isHidden && window.alpha > 0)
+        try #require(window.windowScene?.activationState == .foregroundActive)
+        try #require(window.bounds.width > 0 && window.bounds.height > 0)
+        var complete = false
+        let data = UIGraphicsImageRenderer(bounds: window.bounds).pngData { _ in
+            complete = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        try #require(complete, "Native evidence requires the actual mounted original surface")
+        let directory = FileManager.default.temporaryDirectory.appending(path: "HanlinMediaPolicyEvidence", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let file = directory.appending(path: name + ".png")
+        try data.write(to: file, options: .atomic)
+        print("HANLIN_MEDIA_POLICY_SCREENSHOT " + file.lastPathComponent)
+    }
+
+    private func mediaWebViews(in view: UIView) -> [WKWebView] {
+        if let web = view as? WKWebView { return [web] }
+        return view.subviews.flatMap { mediaWebViews(in: $0) }
+    }
+
+    private func mediaTextField(in view: UIView) -> UITextField? {
+        if let field = view as? UITextField { return field }
+        for child in view.subviews { if let field = mediaTextField(in: child) { return field } }
+        return nil
+    }
+
     private func fixture(_ program: String, target: OpenUIRenderTarget = .swiftui) throws -> Fixture {
         let host = try OpenUICatalogs.host(appID: "openui-preview-tests", capabilities: ["original-host-actions"])
         let identity = PresentationMessageIdentity(appID: host.appID, conversationID: UUID(), messageID: UUID())
@@ -701,6 +943,7 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
     }
     private struct Values: Sendable {
         var requests: [String: Observation] = [:]
+        var connections = 0
         var failures: [String] = []
         var stopped = false
         var closed = false
@@ -731,6 +974,10 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         }
         guard bound == 0 else { throw Self.error("bind", errno) }
         guard Darwin.listen(fd, 8) == 0 else { throw Self.error("listen", errno) }
+        let flags = Darwin.fcntl(fd, F_GETFL)
+        guard flags >= 0, Darwin.fcntl(fd, F_SETFL, flags | O_NONBLOCK) == 0 else {
+            throw Self.error("nonblocking listener", errno)
+        }
         var length = socklen_t(MemoryLayout<sockaddr_in>.size)
         let named = withUnsafeMutablePointer(to: &address) {
             $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
@@ -745,14 +992,38 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         Thread.detachNewThread {
             defer { completion.leave() }
             while !storage.values.withLock({ $0.stopped }) {
-                let client = Darwin.accept(fd, nil, nil)
-                if client < 0 {
-                    if errno == EINTR { continue }
+                // Darwin shutdown on a listening socket returns ENOTCONN and
+                // does not wake a blocked accept. Polling keeps cancellation
+                // bounded without closing a descriptor the worker still owns.
+                var readiness = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
+                let ready = Darwin.poll(&readiness, 1, 100)
+                if ready < 0 {
+                    let code = errno
+                    if code == EINTR { continue }
                     if !storage.values.withLock({ $0.stopped }) {
-                        storage.values.withLock { $0.failures.append("accept: \(errno)") }
+                        storage.values.withLock { $0.failures.append("listener poll: \(code)") }
                     }
                     break
                 }
+                if storage.values.withLock({ $0.stopped }) { break }
+                if ready == 0 { continue }
+                guard readiness.revents & Int16(POLLIN) != 0 else {
+                    let events = readiness.revents
+                    storage.values.withLock {
+                        $0.failures.append("listener poll events: \(events)")
+                    }
+                    break
+                }
+                let client = Darwin.accept(fd, nil, nil)
+                if client < 0 {
+                    let code = errno
+                    if code == EINTR || code == EAGAIN || code == EWOULDBLOCK { continue }
+                    if !storage.values.withLock({ $0.stopped }) {
+                        storage.values.withLock { $0.failures.append("accept: \(code)") }
+                    }
+                    break
+                }
+                storage.values.withLock { $0.connections += 1 }
                 Self.respond(to: client, storage: storage)
                 Darwin.shutdown(client, SHUT_RDWR)
                 Darwin.close(client)
@@ -777,24 +1048,24 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
     }
 
     var failures: [String] { shared.values.withLock { $0.failures } }
+    var connections: Int { shared.values.withLock { $0.connections } }
 
-    /// Wake accept without releasing its descriptor for reuse until the worker
-    /// exits. Each accepted socket has bounded I/O, so cleanup also joins it.
+    /// Join the bounded listener/client worker before releasing its descriptor
+    /// for reuse. The original three-second cleanup requirement is unchanged.
     @discardableResult
     func stop() -> Bool {
-        let shouldStop = shared.values.withLock {
-            if $0.stopped { return false }
-            $0.stopped = true
-            return true
-        }
-        if shouldStop { Darwin.shutdown(listenFD, SHUT_RDWR) }
+        shared.values.withLock { $0.stopped = true }
         guard finished.wait(timeout: .now() + 3) == .success else { return false }
         let shouldClose = shared.values.withLock {
             if $0.closed { return false }
             $0.closed = true
             return true
         }
-        if shouldClose { Darwin.close(listenFD) }
+        if shouldClose, Darwin.close(listenFD) != 0 {
+            let code = errno
+            shared.values.withLock { $0.failures.append("close listener: \(code)") }
+            return false
+        }
         return true
     }
 
@@ -804,7 +1075,11 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         let deadline = ContinuousClock.now.advanced(by: .seconds(2))
         var timeout = timeval(tv_sec: 0, tv_usec: 250_000)
         var noSignal: Int32 = 1
-        guard Darwin.setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout,
+        // Accepted-socket flag inheritance differs across platforms. Preserve
+        // the original bounded blocking HTTP I/O after nonblocking accept.
+        let flags = Darwin.fcntl(client, F_GETFL)
+        guard flags >= 0, Darwin.fcntl(client, F_SETFL, flags & ~O_NONBLOCK) == 0,
+              Darwin.setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout,
                                 socklen_t(MemoryLayout<timeval>.size)) == 0,
               Darwin.setsockopt(client, SOL_SOCKET, SO_SNDTIMEO, &timeout,
                                 socklen_t(MemoryLayout<timeval>.size)) == 0,

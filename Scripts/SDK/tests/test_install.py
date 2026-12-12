@@ -341,5 +341,48 @@ class SDKInstallTests(unittest.TestCase):
             installer.verify_owned_changes(sdk, receipt)
 
 
+    def test_sparse_bootstrap_keeps_nativescript_manifest_without_payload(self):
+        canonical_root = SCRIPT.parents[2]
+        manifest_paths = (
+            "Packages/HanlinNativeScriptRuntime/Package.swift",
+            "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+        )
+        expected = {}
+        for relative in manifest_paths:
+            expected[relative] = (canonical_root / relative).read_bytes()
+            destination = self.repository / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(expected[relative])
+        payload_paths = (
+            "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Unselected.mm",
+            "Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework/unselected.dat",
+            "Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework/unselected.dat",
+        )
+        for relative in payload_paths:
+            destination = self.repository / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(b"unselected native payload\n")
+        self.git("add", ".")
+        self.git("commit", "-m", "Pinned nested NativeScript bootstrap manifest")
+        self.revision = self.git("rev-parse", "HEAD")
+        self.lock_products(["HanlinAgentCore"])
+
+        sdk, receipt = installer.prepare_checkout(
+            self.host, installer.read_lock(self.lock), "Vendor/HanlinSDK",
+            repository=str(self.repository))
+        self.assertIsNone(receipt)
+        self.assertEqual(installer.git(sdk, "rev-parse", "HEAD"), self.revision)
+        for relative, original in expected.items():
+            self.assertTrue((sdk / relative).is_file(), relative)
+            self.assertEqual((sdk / relative).read_bytes(), original)
+        for relative in payload_paths:
+            self.assertFalse((sdk / relative).exists())
+            self.assertEqual(installer.git(sdk, "ls-files", "-t", "--", relative),
+                             "S " + relative)
+        self.assertFalse((sdk / "Sources/CanonicalCore/Value.swift").exists())
+        self.assertFalse((sdk / ".hanlin-sdk/installation.json").exists())
+        self.assertFalse((sdk / ".hanlin-sdk/native-attempted").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

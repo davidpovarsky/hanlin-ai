@@ -28,6 +28,8 @@ class ChatRecords {
     var agentCreationDraftData: Data? = nil
     /// Conversation-specific versioned presentation. Nil keeps the original default.
     var presentationAssignmentData: Data? = nil
+    /// Opaque host navigation metadata on this original row; never execution authority.
+    var hostSourceAssociationData: Data? = nil
     var id: UUID? = UUID()
     @Attribute(.spotlight)
     var name: String?

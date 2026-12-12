@@ -1,4 +1,5 @@
 #if canImport(SwiftUI) && canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
+import Foundation
 import SwiftUI
 import Observation
 import HanlinPresentationKit
@@ -82,6 +83,65 @@ public final class HanlinRichDocumentController {
         }
         try Task.checkCancellation()
         try validate(current)
+    }
+
+    /// Authoring first crosses the host's existing binding. A synchronous native
+    /// reject, Undo/reload or retirement cannot then be overwritten by this
+    /// editor's old value, even when the new owner has identical document bytes.
+    func applyAuthoredDocument(_ next: HanlinRichDocument,
+                               to binding: Binding<HanlinRichDocument>,
+                               validateBinding: @MainActor () throws -> Void,
+                               applyDocument: (@MainActor (HanlinRichDocument) throws -> Void)? = nil) throws {
+        let revision = replacementRevision
+        let current = sessions.values.compactMap(\.session)
+        let sessionRevisions = current.map { ($0.id, $0.replacementRevision) }
+        try validateBinding()
+        let proposedBytes = try Self.authoringReadbackBytes(next)
+        if let applyDocument { try applyDocument(next) }
+        else { binding.wrappedValue = next }
+        let accepted = binding.wrappedValue
+        try validateBinding()
+        guard revision == replacementRevision,
+              current.count == sessions.values.compactMap(\.session).count,
+              sessionRevisions.allSatisfy({ id, value in sessions[id]?.session?.replacementRevision == value }),
+              accepted == next,
+              try Self.authoringReadbackBytes(accepted) == proposedBytes else { throw OpenUICommitError.replaced }
+        try replaceDocument(next)
+    }
+
+    /// The original Codable contract contains these Sets. Only their iteration
+    /// order is irrelevant; user arrays, keys and Unicode bytes stay exact.
+    private static let authoringSetPaths: Set<String> = [
+        "snapshot.expandedActivityIDs",
+        "snapshot.profile.capabilities", "snapshot.profile.renderTargets",
+        "snapshot.profile.profile.capabilities", "snapshot.profile.profile.renderTargets",
+        "snapshot.profile.catalogs.*.renderTargets",
+        "snapshot.profile.catalogs.*.componentDefinitions.*.requirements.platforms",
+        "snapshot.profile.catalogs.*.componentDefinitions.*.requirements.renderTargets",
+        "snapshot.profile.catalogs.*.componentDefinitions.*.requirements.requiredHostCapabilities",
+        "snapshot.profile.catalogs.*.componentDefinitions.*.requirements.accessibility.requiredBehaviors",
+    ]
+
+    private static func authoringReadbackBytes(_ document: HanlinRichDocument) throws -> Data {
+        func orderedSets(_ value: Any, path: [String] = []) -> Any {
+            if let object = value as? [String: Any] {
+                return object.reduce(into: [String: Any]()) { result, item in
+                    result[item.key] = orderedSets(item.value, path: path + [item.key])
+                }
+            }
+            if let array = value as? [Any] {
+                if authoringSetPaths.contains(path.joined(separator: ".")),
+                   let strings = array as? [String] {
+                    return strings.sorted { $0.utf8.lexicographicallyPrecedes($1.utf8) }
+                }
+                return array.map { orderedSets($0, path: path + ["*"]) }
+            }
+            return value
+        }
+        let original = Data(try document.encodedJSON().utf8)
+        let object = try JSONSerialization.jsonObject(with: original)
+        return try JSONSerialization.data(withJSONObject: orderedSets(object),
+            options: [.sortedKeys, .withoutEscapingSlashes])
     }
 
     /// Explicit Undo/Redo/reset or an authoritative replacement may intentionally

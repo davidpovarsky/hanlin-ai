@@ -9,6 +9,7 @@ public struct HanlinMiniAppsLibrary: View {
     private let services: HanlinMiniAppsServices
     private let transferView: () -> AnyView
     private let isTransferringProductData: () -> Bool
+    private let onSelect: (@MainActor (HanlinMiniAppCatalogItem) async throws -> Void)?
     @Environment(\.locale) private var locale
     @State private var items: [HanlinMiniAppCatalogItem] = []
     @State private var selection: HanlinAppID?
@@ -18,6 +19,7 @@ public struct HanlinMiniAppsLibrary: View {
     @State private var error: String?
     @State private var presentation: PresentedContent?
     @State private var showsTransfer = false
+    @State private var isOpening = false
 
     private struct PresentedContent: Identifiable {
         nonisolated let id = UUID()
@@ -42,6 +44,19 @@ public struct HanlinMiniAppsLibrary: View {
         self.services = services
         self.transferView = transferView
         self.isTransferringProductData = isTransferringProductData
+        self.onSelect = nil
+    }
+
+    /// The native owner handles selection/insertion when onSelect is supplied.
+    /// The library awaits it and retains the original error presentation.
+    public init(services: HanlinMiniAppsServices,
+                transferView: @escaping () -> AnyView,
+                isTransferringProductData: @escaping () -> Bool,
+                onSelect: (@MainActor (HanlinMiniAppCatalogItem) async throws -> Void)?) {
+        self.services = services
+        self.transferView = transferView
+        self.isTransferringProductData = isTransferringProductData
+        self.onSelect = onSelect
     }
 
     public var body: some View {
@@ -94,14 +109,22 @@ public struct HanlinMiniAppsLibrary: View {
                         LabeledContent(hanlin: "Runtime", value: item.engine.displayName)
                         LabeledContent(hanlin: "App identity", value: item.id.rawValue)
                         Button(hanlin: "Open app", systemImage: "arrow.up.forward.app") {
-                            Task {
+                            guard !isOpening else { return }
+                            isOpening = true
+                            Task { @MainActor in
+                                defer { isOpening = false }
                                 do {
-                                    presentation = PresentedContent(view: try await services.launch(item),
-                                                                    ownsNavigation: true)
+                                    if let onSelect {
+                                        try await onSelect(item)
+                                    } else {
+                                        presentation = PresentedContent(view: try await services.launch(item),
+                                                                        ownsNavigation: true)
+                                    }
                                 }
                                 catch { self.error = error.localizedDescription }
                             }
                         }
+                        .disabled(isOpening)
                         .accessibilityIdentifier("hanlin-miniapps-open")
                     }
                 }

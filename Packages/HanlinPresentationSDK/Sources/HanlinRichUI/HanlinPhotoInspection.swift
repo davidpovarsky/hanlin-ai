@@ -119,7 +119,11 @@ struct HanlinPhotoInspectionRequest: Identifiable {
         .frame(idealWidth:720,idealHeight:560)
     }
     @ViewBuilder private func loaded(_ entry: HanlinPhotoInspectionEntry) -> some View {
-        if let image = entry.loaded ?? configuration.bundledPreviewImage?(entry.url) {
+        if configuration.mediaPolicy == .bundledOnly {
+            if let image = configuration.bundledImages[entry.url] {
+                HanlinImageViewerSurface(image:image)
+            } else { Text(entry.alt).foregroundStyle(.secondary) }
+        } else if let image = entry.loaded ?? configuration.bundledPreviewImage?(entry.url) {
             HanlinImageViewerSurface(image:image)
         } else if configuration.policy == .live,
                   let url=URL(string:entry.url),url.scheme?.lowercased()=="https",url.host != nil,

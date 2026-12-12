@@ -196,6 +196,15 @@ window.hanlinOpenUI = {
   dispose() { native?.dispose(); native = undefined; nativeChannel = undefined; reactChannel = undefined; current = undefined; mounted?.unmount(); },
 };
 new ResizeObserver(() => {
-  if (current?.target !== 'swiftui') post({ kind: 'height', height: Math.ceil(document.getElementById('root').getBoundingClientRect().height) }).catch(report);
+  // Initial layout can arrive before document admission or after disposal. Only
+  // an active original React renderer owns a height message or its late reply.
+  const channel = reactChannel;
+  if (!channel || !sequence(channel.generation) || current?.target !== 'react' ||
+      current.generation !== channel.generation) return;
+  post({ kind: 'height', generation: channel.generation,
+    height: Math.ceil(document.getElementById('root').getBoundingClientRect().height) }).catch(error => {
+    if (reactChannel !== channel || current?.target !== 'react' || current.generation !== channel.generation) return;
+    post({ kind: 'error', generation: channel.generation, message: String(error) }).catch(() => {});
+  });
 }).observe(document.getElementById('root'));
 post({ kind: 'ready' }).catch(report);

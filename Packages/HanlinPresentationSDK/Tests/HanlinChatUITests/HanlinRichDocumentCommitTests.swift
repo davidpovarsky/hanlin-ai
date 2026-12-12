@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import SwiftUI
 import HanlinPresentationKit
 import HanlinRichUI
 @testable import HanlinChatUI
@@ -367,6 +368,172 @@ struct HanlinRichDocumentCommitTests {
         scope.refresh()
         try await scope.commitPendingChanges()
         #expect(participant.committed)
+    }
+
+    @Test func authoredBindingIsAcceptedBeforeTheOriginalControllerChanges() throws {
+        for roundTrip in [false, true] {
+            let controller = HanlinRichDocumentController(), session = try makeSession()
+            controller.attach(session)
+            let original = session.document
+            var bound = original
+            var next = try HanlinRichDocumentAuthoring.appending(.text,
+                input: .init(content: "Additional Hebrew text — טקסט"), to: original)
+            next.snapshot.expandedActivityIDs = Set((0..<12).map { "activity-\($0)" })
+            next.snapshot.values["ordered"] = .array([.string("z"), .string("a"), .string("z")])
+            var writes = 0, validations = 0
+            let binding = Binding(get: { bound }, set: {
+                #expect(session.document == original)
+                writes += 1
+                if roundTrip {
+                    do { bound = try HanlinRichDocument.decodeJSON($0.encodedJSON()) }
+                    catch { Issue.record("Original document round trip failed: \(error)") }
+                } else { bound = $0 }
+            })
+            try controller.applyAuthoredDocument(next, to: binding, validateBinding: { validations += 1 })
+            #expect(writes == 1 && validations == 2)
+            #expect(bound == next && session.document == next)
+            #expect(session.document.identity == original.identity)
+            #expect(session.document.snapshot.values["ordered"] == .array([.string("z"), .string("a"), .string("z")]))
+        }
+    }
+
+    @Test func rejectedAuthoredBindingNeverReplacesTheOriginalController() throws {
+        for rejection in ["ignored", "source", "plainText", "state", "ordered-array"] {
+            let controller = HanlinRichDocumentController(), session = try makeSession()
+            controller.attach(session)
+            let original = session.document
+            var next = original
+            next.source = "Cafe\u{301}"
+            next.plainText = "Cafe\u{301}"
+            next.snapshot.values["name"] = .string("Cafe\u{301}")
+            next.snapshot.values["ordered"] = .array([.string("z"), .string("a"), .string("z")])
+            var bound = original
+            var attempts = 0
+            let binding = Binding(get: { bound }, set: { proposed in
+                attempts += 1
+                guard rejection != "ignored" else { return }
+                bound = proposed
+                switch rejection {
+                case "source": bound.source = "Caf\u{e9}"
+                case "plainText": bound.plainText = "Caf\u{e9}"
+                case "state": bound.snapshot.values["name"] = .string("Caf\u{e9}")
+                default: bound.snapshot.values["ordered"] = .array([.string("a"), .string("z"), .string("z")])
+                }
+                if rejection != "ordered-array" {
+                    #expect(bound == proposed, "Semantic equality must not hide changed Unicode bytes")
+                }
+            })
+            var rejected = false
+            do { try controller.applyAuthoredDocument(next, to: binding, validateBinding: {}) }
+            catch OpenUICommitError.replaced { rejected = true }
+            #expect(rejected && attempts == 1)
+            #expect(session.document == original)
+        }
+    }
+
+    @Test func synchronousUndoAndSameValueReplacementRetireTheAuthoredWrite() throws {
+        for replacement in ["undo", "same-value-controller", "same-value-session"] {
+            let controller = HanlinRichDocumentController(), session = try makeSession()
+            controller.attach(session)
+            let original = session.document
+            let next = try HanlinRichDocumentAuthoring.appending(.text,
+                input: .init(content: "Captured authoring"), to: original)
+            let authoritative = replacement == "undo" ? original : next
+            var bound = original
+            let binding = Binding(get: { bound }, set: { _ in
+                bound = authoritative
+                if replacement == "same-value-session" {
+                    session.receive(authoritative, replacing: true)
+                } else {
+                    do { try controller.replaceDocument(authoritative) }
+                    catch { Issue.record("Original authoritative replacement failed: \(error)") }
+                }
+            })
+            var rejected = false
+            do { try controller.applyAuthoredDocument(next, to: binding, validateBinding: {}) }
+            catch OpenUICommitError.replaced { rejected = true }
+            #expect(rejected)
+            #expect(bound == authoritative && session.document == authoritative)
+        }
+    }
+
+    @Test func synchronousHostRetirementRejectsEvenAnIdenticalAcceptedValue() throws {
+        let controller = HanlinRichDocumentController(), session = try makeSession()
+        controller.attach(session)
+        let original = session.document
+        let next = try HanlinRichDocumentAuthoring.appending(.text,
+            input: .init(content: "Retired authoring"), to: original)
+        let capturedOwner = UUID()
+        var owner = capturedOwner
+        var bound = original
+        let binding = Binding(get: { bound }, set: {
+            bound = $0
+            owner = UUID()
+        })
+        var rejected = false
+        do {
+            try controller.applyAuthoredDocument(next, to: binding, validateBinding: {
+                guard owner == capturedOwner else { throw OpenUICommitError.closed }
+            })
+        } catch OpenUICommitError.closed { rejected = true }
+        #expect(rejected)
+        #expect(bound == next)
+        #expect(session.document == original)
+    }
+
+    @Test func authoringRechecksItsHostAfterTheOriginalInputFrontier() async throws {
+        let controller = HanlinRichDocumentController(), session = try makeSession(), gate = Gate()
+        controller.attach(session)
+        let original = session.document
+        var bound = original
+        var current = true
+        let participant = Participant { await gate.pause() }
+        controller.inputScope.attach(participant)
+        let editor = HanlinRichDocumentEditor(document: Binding(get: { bound }, set: { bound = $0 }),
+            controller: controller, validateBinding: {
+                guard current else { throw OpenUICommitError.closed }
+            }, perform: { _ in .null })
+        let pending = Task { @MainActor in try await editor.commitAuthoringInput() }
+        await gate.entered()
+        current = false
+        gate.release()
+        var rejected = false
+        do { try await pending.value } catch OpenUICommitError.closed { rejected = true }
+        #expect(rejected && participant.committed)
+        #expect(bound == original && session.document == original)
+    }
+
+    @Test func authoredSameValueNativeFailureDoesNotAcknowledgeOrBlockRetry() throws {
+        let controller = HanlinRichDocumentController(), session = try makeSession()
+        controller.attach(session)
+        let original = session.document
+        let revision = session.replacementRevision
+        var bound = original
+        var held = true
+        var attempts = 0, writes = 0
+        let binding = Binding(get: { bound }, set: { bound = $0 })
+        let apply: @MainActor (HanlinRichDocument) throws -> Void = { next in
+            attempts += 1
+            if held { throw OpenUICommitError.invalidState("Held native stage") }
+            writes += 1
+            bound = next
+        }
+        var rejected = false
+        do {
+            try controller.applyAuthoredDocument(original, to: binding,
+                validateBinding: {}, applyDocument: apply)
+        } catch OpenUICommitError.invalidState(let message) {
+            rejected = message == "Held native stage"
+        }
+        #expect(rejected && attempts == 1 && writes == 0)
+        #expect(session.replacementRevision == revision)
+        #expect(bound == original && session.document == original)
+        held = false
+        try controller.applyAuthoredDocument(original, to: binding,
+            validateBinding: {}, applyDocument: apply)
+        #expect(attempts == 2 && writes == 1)
+        #expect(session.replacementRevision == revision + 1)
+        #expect(bound == original && session.document == original)
     }
 
 }

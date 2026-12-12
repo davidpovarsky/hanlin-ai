@@ -85,6 +85,7 @@ enum HanlinWorkflowRunUIError: LocalizedError {
 final class HanlinWorkflowRunCenter {
     let profileID: UUID
     let application: HanlinApplicationContext
+    @ObservationIgnored let lifetime: HanlinConversationLifetime?
     private(set) var profile: HanlinAgentProfile?
     private(set) var storedRuns: [HanlinWorkflowRunEntry] = []
     private(set) var historyWarnings: [String] = []
@@ -101,12 +102,34 @@ final class HanlinWorkflowRunCenter {
 
     init(profileID: UUID, application: HanlinApplicationContext,
          liveOwner: HanlinAppAgentSessionOwner? = nil,
-         conversationID: UUID? = nil, temporary: Bool = false) {
+         conversationID: UUID? = nil, temporary: Bool = false,
+         lifetime: HanlinConversationLifetime? = nil) {
         self.profileID = profileID; self.application = application
         self.liveOwner = liveOwner; liveConversationID = conversationID; liveTemporary = temporary
+        self.lifetime = lifetime
+    }
+
+    /// The displayed source qualifies this panel; the original workflow keeps
+    /// its own target conversation, profile and canonical execution authority.
+    func requireSource() throws {
+        guard let lifetime else { return }
+        guard lifetime.context === application else { throw HanlinHostError.staleContext }
+        try lifetime.validateMountedSource()
+        if let liveOwner {
+            guard liveConversationID == lifetime.conversationID,
+                  lifetime.admits(owner: liveOwner, sourceID: lifetime.executionSceneID) else {
+                throw HanlinHostError.staleContext
+            }
+        }
+    }
+
+    private var sourceIsCurrent: Bool {
+        do { try requireSource(); return true }
+        catch { return false }
     }
 
     private func savedRow() throws -> AllModels {
+        try requireSource()
         let id = profileID
         let rows = try application.modelContainer.mainContext.fetch(FetchDescriptor<AllModels>(
             predicate: #Predicate { $0.id == id }))
@@ -127,6 +150,8 @@ final class HanlinWorkflowRunCenter {
     }
 
     func refreshHistory() {
+        do { try requireSource() }
+        catch { historyWarnings = [error.localizedDescription]; return }
         let context = application.modelContainer.mainContext
         var entries: [HanlinWorkflowRunEntry] = []
         var warnings: [String] = []
@@ -171,6 +196,7 @@ final class HanlinWorkflowRunCenter {
     }
 
     var runs: [HanlinWorkflowRunEntry] {
+        guard sourceIsCurrent else { return storedRuns }
         var observed: [HanlinWorkflowRunEntry] = []
         if let liveOwner, let id = liveConversationID {
             let title = conversationTitles[id] ?? ""
@@ -188,6 +214,7 @@ final class HanlinWorkflowRunCenter {
     func entry(_ id: String) -> HanlinWorkflowRunEntry? { runs.first { $0.id == id } }
 
     func recordedCopy(of original: HanlinWorkflowRunEntry) throws -> HanlinWorkflowRecordedCopy {
+        try requireSource()
         refreshHistory()
         guard let current = entry(original.id), current.run.profile.id == profileID else {
             throw HanlinHostError.staleContext
@@ -199,6 +226,7 @@ final class HanlinWorkflowRunCenter {
     }
 
     func saveRecordedCopy(_ definition: HanlinAgentWorkflowDefinition, from review: HanlinWorkflowRecordedCopy) throws {
+        try requireSource()
         refreshHistory()
         guard let current = entry(review.source.id), current.run.profile.id == profileID,
               current.run.definition == review.source.run.definition,
@@ -206,13 +234,22 @@ final class HanlinWorkflowRunCenter {
               current.run.parentSession == review.source.run.parentSession,
               review.profile.id == profileID else { throw HanlinHostError.staleContext }
         if !current.temporary { _ = try application.conversation(current.conversationID) }
-        try HanlinWorkflowEditing.saveRecordedCopy(definition, copyID: review.id,
-            source: current.run, profile: review.profile, row: savedRow(),
-            context: application.modelContainer.mainContext)
+        let row = try savedRow()
+        do {
+            try HanlinWorkflowEditing.saveRecordedCopy(definition, copyID: review.id,
+                source: current.run, profile: review.profile, row: row,
+                context: application.modelContainer.mainContext)
+        } catch {
+            if HanlinConversationController.retainsDisplayedOperationFailure(error) {
+                lifetime?.rememberWriteFailure(error)
+            }
+            throw error
+        }
         refresh()
     }
 
     func workspaceRuns(for original: HanlinWorkflowRunEntry) throws -> [HanlinAgentWorkspaceRun] {
+        try requireSource()
         guard let current = entry(original.id), current.run.profile.id == profileID else {
             throw HanlinHostError.staleContext
         }
@@ -222,6 +259,7 @@ final class HanlinWorkflowRunCenter {
     }
 
     private func owner(for entry: HanlinWorkflowRunEntry) -> HanlinAppAgentSessionOwner? {
+        guard sourceIsCurrent else { return nil }
         if entry.conversationID == liveConversationID, entry.temporary == liveTemporary,
            let liveOwner, let uiRunID = liveOwner.workflowControlRunID,
            liveOwner.workflowRunSnapshots[entry.run.id]?.profile.id == profileID,
@@ -242,12 +280,14 @@ final class HanlinWorkflowRunCenter {
     }
 
     var liveAdmissionIDs: [UUID] {
+        guard sourceIsCurrent else { return [] }
         var ids = controllers.values.compactMap { $0.sessionOwner.workflowControlRunID }
         if let id = liveOwner?.workflowControlRunID { ids.append(id) }
         return ids.sorted { $0.uuidString < $1.uuidString }
     }
 
     var approvals: [HanlinWorkflowRunApproval] {
+        guard sourceIsCurrent else { return [] }
         var owners = controllers.values.map(\.sessionOwner)
         if let liveOwner { owners.append(liveOwner) }
         var seen: Set<UUID> = []
@@ -257,9 +297,28 @@ final class HanlinWorkflowRunCenter {
         }
     }
 
+    func answerApproval(_ approval: HanlinWorkflowRunApproval, allowed: Bool) throws {
+        try requireSource()
+        guard approvals.contains(where: { $0.id == approval.id && $0.owner === approval.owner }),
+              approval.owner.consent.pending?.id == approval.id else {
+            throw HanlinHostError.staleContext
+        }
+        // Keep the original consent's identity, deadline and remembered policy.
+        approval.owner.consent.answer(id: approval.id, allowed: allowed)
+    }
+
+    func exportReceipt(for original: HanlinWorkflowRunEntry) throws -> String {
+        try requireSource()
+        guard let current = entry(original.id), current.run.profile.id == profileID else {
+            throw HanlinHostError.staleContext
+        }
+        return try HanlinWorkflowJSON.display(current.run)
+    }
+
     /// Start only the definition and profile the user actually reviewed.
     func start(_ definition: HanlinAgentWorkflowDefinition, profile expectedProfile: HanlinAgentProfile,
                inputs: HanlinJSONValue) throws {
+        try requireSource()
         guard case .object = inputs else { throw HanlinWorkflowRunUIError.invalidInputs }
         let current = try savedProfile()
         guard current == expectedProfile, current.workflows.contains(definition) else {
@@ -273,9 +332,31 @@ final class HanlinWorkflowRunCenter {
         let command = HanlinAgentWorkflowCommand(operation: .run, workflowID: definition.id, inputs: inputs,
             expectedRevision: definition.revision)
         let (requestID, stream) = try begin(command, on: controller)
+        let originalControllerToken = controller.lastRequestID
+        if let lifetime {
+            do {
+                try lifetime.retainOriginalRetirement(id: requestID) { [weak self] in
+                    let original = self?.tasks[requestID]
+                    original?.cancel()
+                    return { if let original { await original.value } }
+                }
+            } catch {
+                if let token = originalControllerToken { controller.stop(ifCurrent: token) }
+                preparingRequests.remove(requestID)
+                throw error
+            }
+        }
         tasks[requestID] = Task { @MainActor [self, controller] in
-            do { _ = try await consume(stream, command: command, controller: controller, requestID: requestID) }
-            catch is CancellationError {} // The persisted workflow records its actual effect state.
+            defer {
+                tasks.removeValue(forKey: requestID)
+                preparingRequests.remove(requestID)
+                lifetime?.originalRetirementFinished(requestID)
+            }
+            do {
+                _ = try await HanlinConversationLifetime.withOriginalOperation(lifetime: lifetime) {
+                    try await consume(stream, command: command, controller: controller, requestID: requestID)
+                }
+            } catch is CancellationError {} // The persisted workflow records its actual effect state.
             catch { self.error = error.localizedDescription }
         }
     }
@@ -283,33 +364,43 @@ final class HanlinWorkflowRunCenter {
     func control(_ operation: HanlinAgentWorkflowCommand.Operation, entry original: HanlinWorkflowRunEntry,
                  variables: [String: HanlinJSONValue]? = nil, inputs: HanlinJSONValue? = nil,
                  checkpointPath: String? = nil) async throws {
-        guard let current = entry(original.id), current.run.profile.id == profileID else {
-            throw HanlinHostError.staleContext
+        try await HanlinConversationLifetime.withOriginalOperation(lifetime: lifetime) {
+            try requireSource()
+            guard let current = entry(original.id), current.run.profile.id == profileID else {
+                throw HanlinHostError.staleContext
+            }
+            if operation == .intervene, current.run.state == .completed { throw HanlinHostError.staleContext }
+            let command = HanlinAgentWorkflowCommand(operation: operation, runID: current.run.id,
+                inputs: inputs, variables: variables, checkpointPath: checkpointPath)
+            if let owner = owner(for: current), let uiRunID = owner.workflowControlRunID {
+                // Capture the actual admission identity before awaiting. The owner
+                // rejects a callback after cancellation or a newer request.
+                let value: HanlinJSONValue
+                do { value = try await owner.controlWorkflow(command, uiRunID: uiRunID) }
+                catch {
+                    if HanlinConversationController.retainsDisplayedOperationFailure(error) {
+                        lifetime?.rememberWriteFailure(error)
+                    }
+                    throw error
+                }
+                lastResults[current.id] = value
+                if operation == .cancel { cancellationRequests.insert(current.id) }
+                refreshHistory()
+                return
+            }
+            guard !current.temporary else { throw HanlinWorkflowRunUIError.temporaryStandaloneUnavailable }
+            // Restoring history never creates a fabricated parent. The original
+            // controller admits a fresh host operation against this same original row.
+            let controller = try application.conversationController(current.conversationID)
+            controllers[current.conversationID] = controller
+            let (requestID, stream) = try begin(command, on: controller)
+            _ = try await consume(stream, command: command, controller: controller, requestID: requestID)
         }
-        if operation == .intervene, current.run.state == .completed { throw HanlinHostError.staleContext }
-        let command = HanlinAgentWorkflowCommand(operation: operation, runID: current.run.id,
-            inputs: inputs, variables: variables, checkpointPath: checkpointPath)
-        if let owner = owner(for: current), let uiRunID = owner.workflowControlRunID {
-            // Capture the actual admission identity before awaiting. The owner
-            // rejects a callback after cancellation or a newer request.
-            let value = try await owner.controlWorkflow(command, uiRunID: uiRunID)
-            lastResults[current.id] = value
-            if operation == .cancel { cancellationRequests.insert(current.id) }
-            refreshHistory()
-            return
-        }
-        guard !current.temporary else { throw HanlinWorkflowRunUIError.temporaryStandaloneUnavailable }
-        // Restoring history never creates a fabricated parent. The original
-        // controller admits a fresh host operation against this same original row.
-        let controller = try application.conversationController(current.conversationID)
-        controllers[current.conversationID] = controller
-        let (requestID, stream) = try begin(command, on: controller)
-        _ = try await consume(stream, command: command, controller: controller, requestID: requestID)
     }
 
     private func begin(_ command: HanlinAgentWorkflowCommand, on controller: HanlinConversationController) throws
         -> (UUID, AsyncThrowingStream<HanlinConversationUpdate, Error>) {
-        let stream = try controller.sendWorkflow(command, profileID: profileID)
+        let stream = try controller.sendWorkflow(command, profileID: profileID, lifetime: lifetime)
         let requestID = UUID() // UI request identity only; never a workflow/run receipt.
         preparingRequests.insert(requestID)
         return (requestID, stream)

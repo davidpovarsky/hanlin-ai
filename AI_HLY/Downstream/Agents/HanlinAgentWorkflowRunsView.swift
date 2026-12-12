@@ -23,15 +23,29 @@ struct HanlinAgentWorkflowRunsView: View {
     var conversationID: UUID? = nil
     var liveOwner: HanlinAppAgentSessionOwner? = nil
     var temporary = false
+    var lifetime: HanlinConversationLifetime? = nil
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @State private var center: HanlinWorkflowRunCenter?
     @State private var initializationError: String?
     private func text(_ key: String) -> String { HanlinWorkflowRunText.value(key) }
 
+    private struct SourceIdentity: Hashable {
+        let profileID: UUID
+        let lifetime: ObjectIdentifier?
+        let isInvalidated: Bool
+    }
+    private var sourceIdentity: SourceIdentity {
+        .init(profileID: profileID, lifetime: lifetime.map(ObjectIdentifier.init),
+              isInvalidated: lifetime?.isInvalidated ?? false)
+    }
+    private var hasCurrentCenter: Bool {
+        center?.profileID == profileID && center?.lifetime === lifetime
+    }
+
     var body: some View {
         Group {
-            if let center { HanlinWorkflowRunsContent(center: center) }
+            if let center, hasCurrentCenter { HanlinWorkflowRunsContent(center: center) }
             else if let initializationError {
                 ContentUnavailableView(text("workflow.run.unavailable"), systemImage: "exclamationmark.circle",
                     description: Text(initializationError))
@@ -39,18 +53,24 @@ struct HanlinAgentWorkflowRunsView: View {
         }
         .navigationTitle(text("workflow.run.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .task {
-            guard center == nil else { return }
+        .task(id: sourceIdentity) {
+            if hasCurrentCenter {
+                center?.refresh()
+                return
+            }
+            initializationError = nil
             guard let application = HanlinApplicationContextRegistry.context(for: modelContext.container) else {
                 initializationError = HanlinWorkflowRunUIError.contextUnavailable.localizedDescription
                 return
             }
             let value = HanlinWorkflowRunCenter(profileID: profileID, application: application,
-                liveOwner: liveOwner, conversationID: conversationID, temporary: temporary)
+                liveOwner: liveOwner, conversationID: conversationID, temporary: temporary, lifetime: lifetime)
             center = value
             value.refresh()
         }
-        .onChange(of: scenePhase) { _, phase in if phase == .active { center?.refresh() } }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active, hasCurrentCenter { center?.refresh() }
+        }
     }
 }
 
@@ -96,7 +116,10 @@ private struct HanlinWorkflowRunsContent: View {
             if !center.approvals.isEmpty {
                 Section(text("workflow.run.pendingRequests")) {
                     ForEach(center.approvals) { approval in
-                        HanlinWorkflowOriginalApprovalView(owner: approval.owner, requestID: approval.id)
+                        HanlinWorkflowOriginalApprovalView(owner: approval.owner, requestID: approval.id) { allowed in
+                            do { try center.answerApproval(approval, allowed: allowed) }
+                            catch { center.error = error.localizedDescription }
+                        }
                     }
                 }
             }
@@ -222,11 +245,13 @@ private struct HanlinWorkflowStartView: View {
 struct HanlinWorkflowOriginalApprovalView: View {
     let owner: HanlinAppAgentSessionOwner
     let requestID: UUID
+    var answer: (@MainActor (Bool) -> Void)? = nil
     var body: some View {
         if let request = owner.consent.pending, request.id == requestID {
             let presentation = ChatToolApprovalPresentation.original(request) { allowed in
                 guard owner.consent.pending?.id == request.id else { return }
-                owner.consent.answer(id: request.id, allowed: allowed)
+                if let answer { answer(allowed) }
+                else { owner.consent.answer(id: request.id, allowed: allowed) }
             }
             HanlinInlineToolApproval(requestID: presentation.requestID,
                 toolName: presentation.toolName, reviewText: presentation.reviewText,
@@ -309,7 +334,10 @@ private struct HanlinWorkflowRunDetailView: View {
                     }
                 }
                 if entry.run.state != .completed {
-                    Button { intervening = true } label: {
+                    Button {
+                        do { try center.requireSource(); intervening = true }
+                        catch { self.error = error.localizedDescription }
+                    } label: {
                         Label(text("workflow.run.intervene"), systemImage: "slider.horizontal.3")
                     }
                 }
@@ -326,7 +354,10 @@ private struct HanlinWorkflowRunDetailView: View {
             if !center.approvals.isEmpty {
                 Section(text("workflow.run.pendingRequests")) {
                     ForEach(center.approvals) { approval in
-                        HanlinWorkflowOriginalApprovalView(owner: approval.owner, requestID: approval.id)
+                        HanlinWorkflowOriginalApprovalView(owner: approval.owner, requestID: approval.id) { allowed in
+                            do { try center.answerApproval(approval, allowed: allowed) }
+                            catch { center.error = error.localizedDescription }
+                        }
                     }
                 }
             }
@@ -347,7 +378,8 @@ private struct HanlinWorkflowRunDetailView: View {
                 } else {
                     ForEach(workspaces) { workspace in
                         NavigationLink {
-                            HanlinAgentWorkspaceBrowserView(rootConversationID: entry.conversationID, runID: workspace.id)
+                            HanlinAgentWorkspaceBrowserView(rootConversationID: entry.conversationID,
+                                runID: workspace.id, lifetime: center.lifetime)
                         } label: {
                             Label {
                                 VStack(alignment: .leading, spacing: 4) {
@@ -378,7 +410,7 @@ private struct HanlinWorkflowRunDetailView: View {
                 .disabled(center.profile == nil)
                 .accessibilityIdentifier("hanlin-workflow-copy-recorded-definition")
                 Button {
-                    do { document = .init(text: try HanlinWorkflowJSON.display(entry.run)); exporting = true }
+                    do { document = .init(text: try center.exportReceipt(for: entry)); exporting = true }
                     catch { self.error = error.localizedDescription }
                 } label: { Label(text("workflow.run.exportReceipt"), systemImage: "square.and.arrow.up") }
                 LabeledContent(text("workflow.run.runID"), value: entry.run.id.uuidString).font(.caption).textSelection(.enabled)
