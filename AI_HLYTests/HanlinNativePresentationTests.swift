@@ -236,6 +236,7 @@ final class HanlinNativePresentationTests: XCTestCase {
             let request = HanlinNativePresentationRequest(identity: identity, kind: .snippet,
                 actionName: "search", requiresConfirmation: true)
 
+            @MainActor
             func commands(_ execution: HanlinNativePresentationExecution) -> [HanlinWidgetActionCommand] {
                 var captured: [HanlinWidgetActionCommand] = []
                 let view = HanlinNativePresentationView(prepared: execution.prepared) { command, role, label in
