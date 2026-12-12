@@ -280,6 +280,14 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "F99657AB9B8FB8BAE81DD275";
 		};
+		F9331CA5D419FB61CB768B49 /* HanlinScriptingPlatform+PackageBundles.swift */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F9428A89E5DE8CC26664E552";
+		};
+		F9A2C8471A31B5A667AE3D35 /* HanlinScriptingPlatform+SystemOperations.swift */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F9DD117250369FB5F324D3D1";
+		};
 		F922B22F23B0A6225B65497E /* W1-007 */ = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "F9D282FD3FA832B7C20A6C34";
@@ -1956,6 +1964,18 @@
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
 			"path" = "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		F9428A89E5DE8CC26664E552 /* HanlinScriptingPlatform+PackageBundles.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform+PackageBundles.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		F9DD117250369FB5F324D3D1 /* HanlinScriptingPlatform+SystemOperations.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform+SystemOperations.swift";
 			"sourceTree" = "SOURCE_ROOT";
 		};
 		F9D282FD3FA832B7C20A6C34 /* W1-007 */ = {
@@ -3794,6 +3814,8 @@
 				"Downstream/ScriptingPlatform/HanlinScriptingApplicationRuntimeBridge.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingAssistantProviderAdapter.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift" ,
+				"Downstream/ScriptingPlatform/HanlinScriptingPlatform+PackageBundles.swift" ,
+				"Downstream/ScriptingPlatform/HanlinScriptingPlatform+SystemOperations.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingSystemUI.swift" ,
 				"Downstream/ScriptingPlatform/MiniAppImportDiagnosticsView.swift" ,
@@ -4541,6 +4563,8 @@
 				"F941675901BB82DB8BF84659" ,
 				"F99900BD4709971816C29FD8" ,
 				"F99657AB9B8FB8BAE81DD275" ,
+				"F9428A89E5DE8CC26664E552" ,
+				"F9DD117250369FB5F324D3D1" ,
 				"F9D282FD3FA832B7C20A6C34" ,
 				"F9BB20C2A2B42D250EE7C619" ,
 				"F9363FB7EB6D146290FAA257" ,
@@ -5707,6 +5731,8 @@
 				"F9F64CADDE7E75DEDCB05CFB" ,
 				"F9756D2C1FF0ECE8B74A8AB0" ,
 				"F9177D0AF8E6DED4A308A0DB" ,
+				"F9331CA5D419FB61CB768B49" ,
+				"F9A2C8471A31B5A667AE3D35" ,
 				"F922B22F23B0A6225B65497E" ,
 				"F92551E2D7B5EE512BC1A77D" ,
 				"F94C943A8C4DA36C05990D69" ,
