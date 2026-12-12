@@ -214,6 +214,53 @@ final class HanlinMiniAppHost {
     }
 
 
+    /// Explicit instance adoption on the original registered compiled app. This
+    /// never falls back to its ordinary app-global root view.
+    func compiledInstanceDestination(
+        for item: HanlinMiniAppCatalogItem,
+        instance: HanlinMiniAppInstanceContext,
+        snapshot: HanlinMiniAppInstanceSnapshot
+    ) throws -> HanlinMiniAppInstancePresentation {
+        try instance.requireSnapshot(snapshot)
+        guard instance.identity.appID == item.id else { throw HanlinMiniAppInstanceError.foreignInstance }
+        guard !HanlinScriptingPlatform.shared.isTransferringProductData else {
+            throw HanlinProductTransferError.busy
+        }
+        let plan = try HanlinMiniAppLaunchPlan(descriptor: item.descriptor)
+        guard plan.engine == .swift else { throw HanlinMiniAppInstanceError.unsupportedRuntime }
+        BuiltinCanonicalRegistrations.ensureRegistered()
+        guard let provider = HanlinCompiledMiniAppRegistry.shared.provider(for: item.id)
+                as? any HanlinCompiledInstanceMiniAppProvider else {
+            throw HanlinMiniAppInstanceError.unsupportedRuntime
+        }
+        // Reuse the original canonical app principal, store and request broker.
+        // App-scoped storage is not the document instance's state/commit authority.
+        let context = HanlinMiniAppHostContext(
+            appID: item.id,
+            storage: HanlinMiniAppStorageContext(appID: item.id, store: dataStore),
+            requestBroker: requestBroker,
+            network: Self.fetchStatus,
+            dismiss: {},
+            requestWidgetRefresh: {
+                Task { @MainActor in
+                    try? await HanlinScriptingPlatform.shared.refreshExtensionSnapshot()
+                }
+            }
+        )
+        HanlinScriptingPlatform.shared.recordCompiledMiniAppStorageUse()
+        let presentation = try provider.makeInstancePresentation(
+            context: context, instance: instance, snapshot: snapshot)
+        do {
+            // The original synchronous factory may itself replace/retire the note.
+            try instance.requireSnapshot(snapshot)
+        } catch {
+            instance.invalidate()
+            presentation.revoke()
+            throw error
+        }
+        return presentation
+    }
+
     func swiftDestination(for item: HanlinMiniAppCatalogItem,
                           sharedInput: HanlinValue? = nil,
                           completeSharedRequest: (@MainActor @Sendable (HanlinValue) async throws -> Void)? = nil) throws -> SwiftDestination {

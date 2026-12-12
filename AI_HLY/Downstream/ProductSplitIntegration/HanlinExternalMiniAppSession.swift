@@ -106,9 +106,9 @@ final class HanlinExternalMiniAppSession {
         do {
             let request = try restoreRequest()
             if result != nil { return }
-            // Each scene owns its foreground model/controllers. The installed
-            // package registry and canonical discovery remain shared.
-            let platform = HanlinScriptingPlatform()
+            // Each scene owns its foreground model/controllers while retaining
+            // the original configured services, store and foreground queue owner.
+            let platform = HanlinScriptingPlatform.shared.makeMiniAppSession()
             ownedPlatform = platform
             platform.externalMiniAppCanLaunch = { [weak self] in
                 guard let self else { return false }
