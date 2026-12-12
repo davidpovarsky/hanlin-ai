@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-12T04:59:26.159950+00:00",
+  "reviewer": "/root/editor_ud_recovery",
+  "status": "SOURCE_CLEAR; ACTUAL_GENERATION_AND_PHYSICAL_CLOSURE_PENDING",
+  "template": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/displayed-lifetime-manifest-01/MAC-GENERATE-TEMPLATE.py",
+    "bytes": 6711,
+    "sha256": "9b86f79991557723acb33680a0bf504eb8fad264cd01f8c1cd1d364db8f031ed"
+  },
+  "archive": {
+    "bytes": 2709471,
+    "sha256": "ae8a2c866eaf5e8adf23a735bd1410e7c7ef996c85faad4bc4f8f89585759bda",
+    "independentlyVerifiedFiles": 831,
+    "logicalBytes": 10704011
+  },
+  "inputVector": {
+    "sha256": "bf759ccea93af70a829193bb20507d21e0467a3878537dc718f836948dd7fec3",
+    "source": "64eb4b41c3b5053e41da5d40246324d592e084d4"
+  },
+  "originalCustodyHelper": {
+    "sha256": "b06485698cf0274ebe5705e14379e099e972cc08f2a169b04c5785132746f5fa",
+    "readFunctions": [
+      "run_owned",
+      "process_identity",
+      "original_environment",
+      "save",
+      "utc"
+    ],
+    "unchanged": true
+  },
+  "reviewedProperties": [
+    "New exclusively created own destination; no foreign source or compiler cache overwrite.",
+    "Archive must consist of all and only 831 regular, unique, relative, exact-size/hash members; no symlinks/path traversal/extra/missing entry.",
+    "Original generator and original --check use unchanged original run_owned with private child group identity, reaping, group closure and per-command receipts.",
+    "Both original commands share absolute 180-second work interval; 240-second whole operation remains external operator boundary, not restarted by command2.",
+    "Original environment is preserved; Python bytecode and own Swift module caches are scoped explicitly.",
+    "Success requires exact full Package.swift equality to the old manifest with precisely the sole lifetime source inserted, and complete receipt equality except count759 to760.",
+    "All other829 declared input bytes/hashes are verified unchanged before copying generated evidence.",
+    "Result labels compilation/test absence correctly and leaves independent physical closure pending."
+  ],
+  "currentAdmissionBinding": {
+    "ownerGrant": "P2 msg-1b10944289e24520a7b7784efbf727b9 at2026-12-12T04:57:36Z",
+    "enterBy": "2026-12-12T05:02:00Z",
+    "ownRAMGiB": 1,
+    "ownNEWMiB": 512,
+    "workSeconds": 180,
+    "wholeSeconds": 240,
+    "peerToJoinUnlessActuallyReturned": "P2 ef97 read0.25GiB RAM/16MiB NEW",
+    "freshActualAdmissionStillRequired": true
+  },
+  "manifestEnvironmentReferencesObserved": [
+    {
+      "path": "Packages/HanlinTorahTools/Package.swift",
+      "lines": [
+        "if let local = ProcessInfo.processInfo.environment[\"TORAH_INSPECTOR_KIT_PATH\"], !local.isEmpty {"
+      ]
+    }
+  ],
+  "limitations": [
+    "Source-only review is not a successful original generator run or proof of full native dependency hydration.",
+    "No application build/typecheck/native test or UIKit acceptance is established.",
+    "Actual result and independent physical return remain operator responsibilities."
+  ],
+  "reviewerActions": {
+    "tests": 0,
+    "MacReads": 0,
+    "MacWrites": 0,
+    "sourceChanges": 0
+  }
+}

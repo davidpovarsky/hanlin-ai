@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-12T05:03:47.846501+00:00",
+  "status": "AUTHENTIC_ORIGINAL_INTERPRETER_SOURCE_BINDING_RECOVERED; NO_MAC_PROBE",
+  "controllers": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-full-application-route-file-api-01/original_28_current_product.py",
+      "sha256": "cc6c122d4cc7f3a5da9a07f740ca08ca842226b001da40d520663da6658af81d",
+      "constants": {
+        "SOURCE": "7c03877bdde8d2f77f9c1a54535579bf3e1b7f4f",
+        "DEVELOPER": "/Applications/Xcode_27.2.app/Contents/Developer",
+        "PYTHON": "/opt/homebrew/bin/python3.12",
+        "NODE_DIRECTORY": "/Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/tools/node-v24.5.0-darwin-arm64/bin"
+      },
+      "environmentDefinition": "def environment(run_id, attempt, source):\n    require(not any(k in os.environ for k in (\"GITHUB_RUN_ID\", \"GITHUB_RUN_ATTEMPT\"))\n            and os.environ.get(\"GITHUB_ACTIONS\", \"\").lower() != \"true\",\n            \"Local controller cannot relabel a GitHub Actions identity\")\n    env = dict(os.environ)\n    env.update(\n        DEVELOPER_DIR=DEVELOPER, PYTHONDONTWRITEBYTECODE=\"1\", GIT_OPTIONAL_LOCKS=\"0\",\n        HANLIN_LOCAL_RUN_ID=run_id, HANLIN_LOCAL_RUN_ATTEMPT=str(attempt),\n        HANLIN_LOCAL_SOURCE_SHA=source,\n        PATH=NODE_DIRECTORY + \":/opt/homebrew/opt/python@3.12/libexec/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin\",\n    )\n    return env",
+      "originalGeneratorCallsites": [
+        {
+          "line": 826,
+          "source": "self.run(\"original-manifest-check\", [PYTHON, \"-B\", \"Scripts/SDK/generate_manifest.py\", \"--check\"])"
+        },
+        {
+          "line": 827,
+          "source": "self.run(\"original-project-check\", [PYTHON, \"-B\", \"Scripts/SDK/update_project.py\", \"--check\"])"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-full-application-route-file-api-01/original_selected_composer.py",
+      "sha256": "bf0dfa802ffdb2afe5b51129fc7a71c3fca55011a1af0283cb5f7f09b7e8297e",
+      "constants": {
+        "SOURCE": "740b351a2ba0941b23f55c77d3ed1c2812ed752a",
+        "DEVELOPER": "/Applications/Xcode_27.2.app/Contents/Developer",
+        "PYTHON": "/opt/homebrew/bin/python3.12",
+        "NODE_DIRECTORY": "/Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/tools/node-v24.5.0-darwin-arm64/bin"
+      },
+      "environmentDefinition": "def environment(run_id, attempt, source):\n    require(not any(k in os.environ for k in (\"GITHUB_RUN_ID\", \"GITHUB_RUN_ATTEMPT\"))\n            and os.environ.get(\"GITHUB_ACTIONS\", \"\").lower() != \"true\",\n            \"Local controller cannot relabel a GitHub Actions identity\")\n    env = dict(os.environ)\n    env.update(\n        DEVELOPER_DIR=DEVELOPER, PYTHONDONTWRITEBYTECODE=\"1\", GIT_OPTIONAL_LOCKS=\"0\",\n        HANLIN_LOCAL_RUN_ID=run_id, HANLIN_LOCAL_RUN_ATTEMPT=str(attempt),\n        HANLIN_LOCAL_SOURCE_SHA=source,\n        PATH=NODE_DIRECTORY + \":/opt/homebrew/opt/python@3.12/libexec/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin\",\n    )\n    return env",
+      "originalGeneratorCallsites": [
+        {
+          "line": 858,
+          "source": "self.run(\"original-manifest-check\", [PYTHON, \"-B\", \"Scripts/SDK/generate_manifest.py\", \"--check\"])"
+        },
+        {
+          "line": 859,
+          "source": "self.run(\"original-project-check\", [PYTHON, \"-B\", \"Scripts/SDK/update_project.py\", \"--check\"])"
+        }
+      ]
+    }
+  ],
+  "contractSHA256": "09987696479c780b4415b0938fef5b4f3624a0352d431dc7479fc4d0f7275bcf",
+  "contractToolReferences": [
+    {
+      "path": "/originalImporterSettingsForUnitWorkspace/1",
+      "value": "FRAMEWORK_SEARCH_PATHS=/Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks /Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/source/Artifacts/ModularFrameworks $(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks $(SRCROOT)/Artifacts/ModularFrameworks $(inherited)"
+    },
+    {
+      "path": "/originalImporterSettingsForUnitWorkspace/2",
+      "value": "HEADER_SEARCH_PATHS=/Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders /Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/source/Artifacts/ReactModularHeaders /Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers /Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/source/Artifacts/ReactNativeDependencies.xcframework/Headers /Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers /Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react $(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders $(SRCROOT)/Artifacts/ReactModularHeaders $(inherited) $(BUILT_PRODUCTS_DIR)/React.framework/Headers $(BUILT_PRODUCTS_DIR)/react.framework/Headers $(BUILT_PRODUCTS_DIR)/ExpoModulesCore.framework/Headers $(BUILT_PRODUCTS_DIR)/Python.framework/Headers"
+    }
+  ],
+  "runtimeCompatibility": "Python3.12 supports PEP604 unions; the original generator source remains unchanged. Current actual Mac1 executable availability/version must be verified by the authorized operator.",
+  "reviewCorrection": "The reviewed utility used sys.executable; original source commands use the explicit PYTHON constant. Prior SOURCE_CLEAR did not establish that launching interpreter compatibility. Preserve actual failed generation and full closure.",
+  "failedActualGenerationFull": "d35f178f007b7eed01d46d14fb2515374a5ae58a7585043aba6753f8bc2fcb6f",
+  "actions": {
+    "MacReads": 0,
+    "MacWrites": 0,
+    "GeneratorEdits": 0,
+    "GeneratorRuns": 0
+  }
+}
