@@ -1,0 +1,1135 @@
+{
+  "schema": 1,
+  "kind": "BRIDGE_LOCALE_CORRECTED_FIXTURE_ACTUAL_DISPATCH",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "originalFailedRuns": [
+    48929206047,
+    48929208447
+  ],
+  "originalFailureReceipt": "dca93ea334ec7ce136826434165235151cafe97b",
+  "qaIntake": {
+    "git": "244792fb29a70e59338a238f4ddaa7445ff80eed",
+    "bytes": 14132,
+    "sha256": "ab23945b64b83181cddb0655f198f99c6dcd9e5a348971e5213ff24ea9acc47e"
+  },
+  "dispatcher": {
+    "git": "d6517d2d7fe4127290890f857d0d8b1b8b763385",
+    "bytes": 1404,
+    "sha256": "5131a6935688bd51b34b1deb20a22607cfaa9e32b9b56e6acc89de55ee832ca6",
+    "originalGit": "d3dba93a70063f5c7162872144c3d0cf730ab4b3",
+    "groups": [
+      {
+        "role": "baseline",
+        "offset": 243,
+        "before": "876ee907ec14455088314f87cf5fb57f99beba46",
+        "after": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+        "preGit": "d3dba93a70063f5c7162872144c3d0cf730ab4b3",
+        "postGit": "05588fd881d2b51f7c970ebff87142c792de845e"
+      },
+      {
+        "role": "candidate",
+        "offset": 394,
+        "before": "234980f87b764bc800878c82f8d0009799a9cc04",
+        "after": "454832f1b8bab96d47abae82519f784a397955c2",
+        "preGit": "05588fd881d2b51f7c970ebff87142c792de845e",
+        "postGit": "d6517d2d7fe4127290890f857d0d8b1b8b763385"
+      }
+    ],
+    "fullReadbackExact": true
+  },
+  "actualDispatchProvider": {
+    "git": "248550a6443a574291a3d52eed5cdd5f0aeb82dd",
+    "bytes": 3901,
+    "sha256": "6b8052feadb320a630677aca93bfb3ae67b99d526b838de3729082966df00691"
+  },
+  "actualDispatch": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_715ad39cd7754b08b8fca69801c29d92/bridge-locale-normalization-dispatch.py",
+      "[{\"arm\":\"baseline\",\"branch\":\"qa/bridge-locale-baseline-20261212-3be487f3\",\"sha\":\"9ffa1ff7f8378c897d0d243e91a9004ec4121148\"},{\"arm\":\"candidate\",\"branch\":\"qa/bridge-locale-candidate-20261212-3be487f3\",\"sha\":\"454832f1b8bab96d47abae82519f784a397955c2\"}]"
+    ],
+    "output": "{\"arm\": \"baseline\", \"branch\": \"qa/bridge-locale-baseline-20261212-3be487f3\", \"exactHeadReadBefore\": \"9ffa1ff7f8378c897d0d243e91a9004ec4121148\", \"workflow\": 360824688, \"inputs\": {\"validation_scope\": \"bridge-package\", \"package_test_filter\": \"MiniAppCatalogLocaleIdentifierTests\", \"simulator_suite\": \"all\", \"simulator_tests\": \"\"}, \"startedUTC\": \"2026-12-12T04:29:57.891051+00:00\", \"finishedUTC\": \"2026-12-12T04:29:59.078457+00:00\", \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"\", \"dispatchAccepted\": true, \"resultPassed\": false}\n{\"arm\": \"candidate\", \"branch\": \"qa/bridge-locale-candidate-20261212-3be487f3\", \"exactHeadReadBefore\": \"454832f1b8bab96d47abae82519f784a397955c2\", \"workflow\": 360824688, \"inputs\": {\"validation_scope\": \"bridge-package\", \"package_test_filter\": \"MiniAppCatalogLocaleIdentifierTests\", \"simulator_suite\": \"all\", \"simulator_tests\": \"\"}, \"startedUTC\": \"2026-12-12T04:29:59.078550+00:00\", \"finishedUTC\": \"2026-12-12T04:30:00.339440+00:00\", \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"\", \"dispatchAccepted\": true, \"resultPassed\": false}",
+    "duration": 2.51,
+    "returncode": 0
+  },
+  "actualCapacityAndIdentity": {
+    "uid": 999,
+    "host": "development-server",
+    "utc": "2026-12-12T04:29:37.459813+00:00",
+    "disk": {
+      "/tmp": {
+        "free": 118411264,
+        "total": 258906374144
+      },
+      "/mnt/development/projects": {
+        "free": 118411264,
+        "total": 258906374144
+      },
+      "/dev/shm": {
+        "free": 753418240,
+        "total": 8381046784
+      }
+    },
+    "MemAvailable": 3576725504,
+    "payloadFilesWritten": 0
+  },
+  "currentRoute": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_d9371d7904a92eba"
+  },
+  "newRuns": [
+    {
+      "role": "baseline",
+      "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+      "run": 48931041235,
+      "fullRun": {
+        "id": 48931041235,
+        "name": "Validate Expo Runtime Spike",
+        "node_id": "WFR_kwLOTTRem88AAAALZIRv0w",
+        "head_branch": "qa/bridge-locale-baseline-20261212-3be487f3",
+        "head_sha": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+        "path": ".github/workflows/validate-expo-runtime-spike.yml",
+        "display_title": "Validate Expo Runtime Spike",
+        "run_number": 194,
+        "event": "workflow_dispatch",
+        "status": "in_progress",
+        "conclusion": null,
+        "workflow_id": 360824688,
+        "check_suite_id": 132281072540,
+        "check_suite_node_id": "CS_kwDOTTRem88AAAAezJD7nA",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931041235",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931041235",
+        "pull_requests": [],
+        "created_at": "2026-12-12T04:29:58Z",
+        "updated_at": "2026-12-12T04:30:03Z",
+        "actor": {
+          "login": "davidpovarsky",
+          "id": 202663769,
+          "node_id": "U_kgDODBRnWQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/davidpovarsky",
+          "html_url": "https://github.com/davidpovarsky",
+          "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+          "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+          "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+          "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+          "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+          "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "run_attempt": 1,
+        "referenced_workflows": [],
+        "run_started_at": "2026-12-12T04:29:58Z",
+        "triggering_actor": {
+          "login": "davidpovarsky",
+          "id": 202663769,
+          "node_id": "U_kgDODBRnWQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/davidpovarsky",
+          "html_url": "https://github.com/davidpovarsky",
+          "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+          "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+          "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+          "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+          "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+          "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "jobs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931041235/jobs",
+        "logs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931041235/logs",
+        "check_suite_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/check-suites/132281072540",
+        "artifacts_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931041235/artifacts",
+        "cancel_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931041235/cancel",
+        "rerun_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931041235/rerun",
+        "previous_attempt_url": null,
+        "workflow_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/workflows/360824688",
+        "head_commit": {
+          "id": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+          "tree_id": "2c4002b389701694248df4c24be623749547bb27",
+          "message": "test(bridge): account for Foundation locale identifier normalization",
+          "timestamp": "2026-12-12T04:26:26Z",
+          "author": {
+            "name": "davidpovarsky",
+            "email": "davidpovarski1@gmail.com"
+          },
+          "committer": {
+            "name": "davidpovarsky",
+            "email": "davidpovarski1@gmail.com"
+          }
+        },
+        "repository": {
+          "id": 1295277723,
+          "node_id": "R_kgDOTTRemw",
+          "name": "hanlin-ai",
+          "full_name": "davidpovarsky/hanlin-ai",
+          "private": false,
+          "owner": {
+            "login": "davidpovarsky",
+            "id": 202663769,
+            "node_id": "U_kgDODBRnWQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/davidpovarsky",
+            "html_url": "https://github.com/davidpovarsky",
+            "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+            "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+            "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+            "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+            "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+            "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/davidpovarsky/hanlin-ai",
+          "description": "A SwiftUI-based Chat App for LLMs on iOS",
+          "fork": true,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai",
+          "forks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/forks",
+          "keys_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/teams",
+          "hooks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/hooks",
+          "issue_events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/events",
+          "assignees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/tags",
+          "blobs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/languages",
+          "stargazers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/stargazers",
+          "contributors_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contributors",
+          "subscribers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscribers",
+          "subscription_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscription",
+          "commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/merges",
+          "archive_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/downloads",
+          "issues_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/labels{/name}",
+          "releases_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/deployments"
+        },
+        "head_repository": {
+          "id": 1295277723,
+          "node_id": "R_kgDOTTRemw",
+          "name": "hanlin-ai",
+          "full_name": "davidpovarsky/hanlin-ai",
+          "private": false,
+          "owner": {
+            "login": "davidpovarsky",
+            "id": 202663769,
+            "node_id": "U_kgDODBRnWQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/davidpovarsky",
+            "html_url": "https://github.com/davidpovarsky",
+            "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+            "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+            "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+            "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+            "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+            "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/davidpovarsky/hanlin-ai",
+          "description": "A SwiftUI-based Chat App for LLMs on iOS",
+          "fork": true,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai",
+          "forks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/forks",
+          "keys_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/teams",
+          "hooks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/hooks",
+          "issue_events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/events",
+          "assignees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/tags",
+          "blobs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/languages",
+          "stargazers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/stargazers",
+          "contributors_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contributors",
+          "subscribers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscribers",
+          "subscription_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscription",
+          "commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/merges",
+          "archive_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/downloads",
+          "issues_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/labels{/name}",
+          "releases_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/deployments"
+        }
+      }
+    },
+    {
+      "role": "candidate",
+      "head": "454832f1b8bab96d47abae82519f784a397955c2",
+      "run": 48931043256,
+      "fullRun": {
+        "id": 48931043256,
+        "name": "Validate Expo Runtime Spike",
+        "node_id": "WFR_kwLOTTRem88AAAALZIR3uA",
+        "head_branch": "qa/bridge-locale-candidate-20261212-3be487f3",
+        "head_sha": "454832f1b8bab96d47abae82519f784a397955c2",
+        "path": ".github/workflows/validate-expo-runtime-spike.yml",
+        "display_title": "Validate Expo Runtime Spike",
+        "run_number": 195,
+        "event": "workflow_dispatch",
+        "status": "in_progress",
+        "conclusion": null,
+        "workflow_id": 360824688,
+        "check_suite_id": 132281077954,
+        "check_suite_node_id": "CS_kwDOTTRem88AAAAezJEQwg",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931043256",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931043256",
+        "pull_requests": [],
+        "created_at": "2026-12-12T04:30:00Z",
+        "updated_at": "2026-12-12T04:30:05Z",
+        "actor": {
+          "login": "davidpovarsky",
+          "id": 202663769,
+          "node_id": "U_kgDODBRnWQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/davidpovarsky",
+          "html_url": "https://github.com/davidpovarsky",
+          "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+          "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+          "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+          "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+          "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+          "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "run_attempt": 1,
+        "referenced_workflows": [],
+        "run_started_at": "2026-12-12T04:30:00Z",
+        "triggering_actor": {
+          "login": "davidpovarsky",
+          "id": 202663769,
+          "node_id": "U_kgDODBRnWQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/davidpovarsky",
+          "html_url": "https://github.com/davidpovarsky",
+          "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+          "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+          "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+          "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+          "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+          "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "jobs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931043256/jobs",
+        "logs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931043256/logs",
+        "check_suite_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/check-suites/132281077954",
+        "artifacts_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931043256/artifacts",
+        "cancel_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931043256/cancel",
+        "rerun_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48931043256/rerun",
+        "previous_attempt_url": null,
+        "workflow_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/workflows/360824688",
+        "head_commit": {
+          "id": "454832f1b8bab96d47abae82519f784a397955c2",
+          "tree_id": "b59720a139eb41e58afca447a5fc5ece7ed7d620",
+          "message": "test(bridge): account for Foundation locale identifier normalization",
+          "timestamp": "2026-12-12T04:26:27Z",
+          "author": {
+            "name": "davidpovarsky",
+            "email": "davidpovarski1@gmail.com"
+          },
+          "committer": {
+            "name": "davidpovarsky",
+            "email": "davidpovarski1@gmail.com"
+          }
+        },
+        "repository": {
+          "id": 1295277723,
+          "node_id": "R_kgDOTTRemw",
+          "name": "hanlin-ai",
+          "full_name": "davidpovarsky/hanlin-ai",
+          "private": false,
+          "owner": {
+            "login": "davidpovarsky",
+            "id": 202663769,
+            "node_id": "U_kgDODBRnWQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/davidpovarsky",
+            "html_url": "https://github.com/davidpovarsky",
+            "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+            "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+            "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+            "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+            "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+            "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/davidpovarsky/hanlin-ai",
+          "description": "A SwiftUI-based Chat App for LLMs on iOS",
+          "fork": true,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai",
+          "forks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/forks",
+          "keys_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/teams",
+          "hooks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/hooks",
+          "issue_events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/events",
+          "assignees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/tags",
+          "blobs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/languages",
+          "stargazers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/stargazers",
+          "contributors_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contributors",
+          "subscribers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscribers",
+          "subscription_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscription",
+          "commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/merges",
+          "archive_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/downloads",
+          "issues_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/labels{/name}",
+          "releases_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/deployments"
+        },
+        "head_repository": {
+          "id": 1295277723,
+          "node_id": "R_kgDOTTRemw",
+          "name": "hanlin-ai",
+          "full_name": "davidpovarsky/hanlin-ai",
+          "private": false,
+          "owner": {
+            "login": "davidpovarsky",
+            "id": 202663769,
+            "node_id": "U_kgDODBRnWQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/davidpovarsky",
+            "html_url": "https://github.com/davidpovarsky",
+            "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+            "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+            "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+            "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+            "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+            "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/davidpovarsky/hanlin-ai",
+          "description": "A SwiftUI-based Chat App for LLMs on iOS",
+          "fork": true,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai",
+          "forks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/forks",
+          "keys_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/teams",
+          "hooks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/hooks",
+          "issue_events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/events",
+          "assignees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/tags",
+          "blobs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/languages",
+          "stargazers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/stargazers",
+          "contributors_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contributors",
+          "subscribers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscribers",
+          "subscription_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscription",
+          "commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/merges",
+          "archive_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/downloads",
+          "issues_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/labels{/name}",
+          "releases_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/deployments"
+        }
+      }
+    }
+  ],
+  "pairSourceProof": {
+    "pairs": [
+      {
+        "path": "",
+        "baseline": "2c4002b389701694248df4c24be623749547bb27",
+        "candidate": "b59720a139eb41e58afca447a5fc5ece7ed7d620",
+        "baselineEntries": 56,
+        "candidateEntries": 56
+      },
+      {
+        "path": "Packages",
+        "baseline": "fe79c25940cc5a5f9ce22286192884aa804babef",
+        "candidate": "1da7e6012d3cfd4d6ce09eaa0eea98daacc2c9fa",
+        "baselineEntries": 25,
+        "candidateEntries": 25
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge",
+        "baseline": "28435abe7b810170519d5041d0d7860d47e78c81",
+        "candidate": "b1fc85dd20e09d4444202c397ad31c2e2eca5e24",
+        "baselineEntries": 5,
+        "candidateEntries": 5
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources",
+        "baseline": "d55bcb6f977b3d5b1318688b1a09208c93d6742a",
+        "candidate": "6a101eefb3717162409a5dada40d14edfe945206",
+        "baselineEntries": 2,
+        "candidateEntries": 2
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge",
+        "baseline": "99f31a7b5613d3ef5ecdf613cb6ca2f2616f9735",
+        "candidate": "3dda64dcf8abb5d3636f04a673360163d0612e72",
+        "baselineEntries": 3,
+        "candidateEntries": 3
+      }
+    ],
+    "equalEntries": [
+      {
+        "path": ".agents",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+      },
+      {
+        "path": ".codex",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+      },
+      {
+        "path": ".gitattributes",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+      },
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2fd7aa5c7b633d9c04643a9416871c092acbd59e"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+      },
+      {
+        "path": ".renovaterc.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+      },
+      {
+        "path": "AI-HLY-Info.plist",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+      },
+      {
+        "path": "AI_HLY.xcodeproj",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f688f9cc70c6fbac2925ab57e1b333eded88143c"
+      },
+      {
+        "path": "AI_HLY",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c35806829987cc75ce4502513c04b6913f2be649"
+      },
+      {
+        "path": "AI_HLYTests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "78bf33253031b27bda7ed97e60177ede9fe56e07"
+      },
+      {
+        "path": "AI_HLYUITests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bdd618e89350b96318067f787c5eb2fee6f5bb98"
+      },
+      {
+        "path": "CLAUDE (2).md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+      },
+      {
+        "path": "ChavrusaChatNotificationService",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+      },
+      {
+        "path": "ChavrusaChatShare",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+      },
+      {
+        "path": "ChavrusaChatTranslationProvider",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+      },
+      {
+        "path": "Config.xcconfig.template",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+      },
+      {
+        "path": "DemoMiniApps",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+      },
+      {
+        "path": "Docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "69021f298000f2175a87e04c4c0c315d8d99e30c"
+      },
+      {
+        "path": "Evidence",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a561a1294bf8780adf296f9b0c1990c2a9dc9c63"
+      },
+      {
+        "path": "Examples",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ebb30c1f30cc4aea7d88fa3f680b2d1c4f7ddf6d"
+      },
+      {
+        "path": "Fixtures",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1c6b40de85d01cdb86bbce01828719bce9d18d06"
+      },
+      {
+        "path": "GEMINI.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+      },
+      {
+        "path": "Generated",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6173142e9c0fae2ab8fd067747dc5d20cdf5d0c6"
+      },
+      {
+        "path": "HanlinMiniAppsApp",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c7e1e143967a946185917f58ce50621a3a987257"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "70d1dda838a2f63637bca3709931777cf98e2f15"
+      },
+      {
+        "path": "HanlinMiniAppsTests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "05112702d2fab461922426c523942f3ddb8df89e"
+      },
+      {
+        "path": "HanlinMiniAppsUITests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "01d6b0acd46572a5d66effdfb9eb1aee18de0ce5"
+      },
+      {
+        "path": "HanlinScriptingWidgets",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+      },
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+      },
+      {
+        "path": "PROJECT_AGENT_GUIDANCE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+      },
+      {
+        "path": "PROJECT_BOARD.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+      },
+      {
+        "path": "Package.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc366432493d261f81fec5e35cfabc90b06b2615"
+      },
+      {
+        "path": "Packages/HanlinAgentSDK",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "521a869ba5b4bfc47d241d58dfa5e64e891ee8c8"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2313d2a377c50a220b572d77c3590ffed529dfdd"
+      },
+      {
+        "path": "Packages/HanlinCoreAI",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "37383c2dffd472402f7e847f25e8eea73dfd95c0"
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7e57950bdfbd218506b12754df5b50bb193037b3"
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPIJS",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "14f292d8507d02d9fd2c7743b466d28f8b490084"
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8e0bc9ff6dc85a51c526278a28c7a2d46d7f1757"
+      },
+      {
+        "path": "Packages/HanlinExpoUI",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9151f2336d6cf2c0220f8a41d8fbe9f95db2d809"
+      },
+      {
+        "path": "Packages/HanlinExpoWidgetSubset",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "fc93855b928d82feed59819077aae3fb698709b0"
+      },
+      {
+        "path": "Packages/HanlinExternalBridge",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "314f8f96b0f1f8e2091b078c6b1747395b8518c5"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "927b2801029268b21f42b663452ee4a9f6f2876b"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "208727b410c28337b07d81b1830ccf4ee7f73b13"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "978373738af860d57132de7a98c1b6ab850b8053"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0432ce9d7c48d253b82f348a71f845f2cd6d827e"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c02335615488bcadb128b2b9881bd4dce3ff02c5"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "fde0ca9aa680327eb8be5007fecdf4852e320201"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Verification",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "83852a8bbf9452f64772a61008b9e9589bdc7bcd"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d60bdb5b151e141bc4ad06019b86cac5a1287deb"
+      },
+      {
+        "path": "Packages/HanlinParityMiniApp",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "fa31005a3cab1ef6963639a7a216313e3526e3e0"
+      },
+      {
+        "path": "Packages/HanlinPlatform",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8298fd328557f87211293023bd3f49b79951efe3"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "66f7d2b2d1e872a3eaa10baa930b54f2038d6823"
+      },
+      {
+        "path": "Packages/HanlinProductSplit",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "721cada7ec3a4203943284f92c0b75af353592b6"
+      },
+      {
+        "path": "Packages/HanlinQuickJS",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "59e8e7f0864411289fdd11686f952adc5fdf3da9"
+      },
+      {
+        "path": "Packages/HanlinSefariaMiniApp",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ff003deca57aa695e1fa7bc002943b75989fb29f"
+      },
+      {
+        "path": "Packages/HanlinSkillFormat",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "759b45157743f1c9a3f4870993fc550397ff683e"
+      },
+      {
+        "path": "Packages/HanlinSwiftUIBridgeGenerator",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "addd6727cb61ffc3be84c704e3c4e2c70188ab09"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "aaf138cf9ccf07586295777eac9797ddb891c47e"
+      },
+      {
+        "path": "Packages/HanlinTorahTools",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3ee00923a41919f5a04f6f4c69fc4d67a297aac5"
+      },
+      {
+        "path": "Packages/HanlinWidgetSDK",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b0327bc0f5117004c2aa6f02042c704c00e986e2"
+      },
+      {
+        "path": "Packages/HanlinWikipediaMiniApp",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f7d7cee7185d2edea5512c40bd81b024a841f65a"
+      },
+      {
+        "path": "Packages/IOSSystemLite",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9e092669b300a5ec88a22ce01012f4f0dbc3462c"
+      },
+      {
+        "path": "Packages/TorahLibraryKit",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6bc59633263ce1eed5bdd9dd1f20e0d4d5a77d6b"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5ed2f67ebe3935703f072b221c1ad8a3e94bb60b"
+      },
+      {
+        "path": "README_CN.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+      },
+      {
+        "path": "Reference",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+      },
+      {
+        "path": "RuntimeDependencies.lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+      },
+      {
+        "path": "Scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "34d34e62e6af384dd025b248c41833a44540b822"
+      },
+      {
+        "path": "Services",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+      },
+      {
+        "path": "Skills",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+      },
+      {
+        "path": "Tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+      },
+      {
+        "path": "Tools",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "04dd7d0451b3e6103e9ff2516b4ed5c46e70fe64"
+      },
+      {
+        "path": "Vendor",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+      },
+      {
+        "path": "capability-invariants.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+      },
+      {
+        "path": "capability-invariants.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+      },
+      {
+        "path": "cherry_icon.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6b0050c9439ad53f0fe2b1ca556046634f7f3425"
+      },
+      {
+        "path": "logo_3_0.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+      },
+      {
+        "path": "package-lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+      },
+      {
+        "path": "provider-conformance-summary.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+      },
+      {
+        "path": "recovery-state-before.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+      },
+      {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7c1c4d6e9e6025ef745e0390cebcbb9ddd534be5"
+      },
+      {
+        "path": "test-results.jsonl",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+      },
+      {
+        "path": "tools",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "279ef4a16d37d9a5519f42b10e17447350fff5ad"
+      }
+    ],
+    "changes": [
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "baseline": {
+          "path": "MiniAppContracts.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+          "size": 9297,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b9ecd557d14a1248faa1be84d2fe0ac842c1b972"
+        },
+        "candidate": {
+          "path": "MiniAppContracts.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3012590cafa556107fe7ad830e39043b323d14cc",
+          "size": 9475,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3012590cafa556107fe7ad830e39043b323d14cc"
+        }
+      }
+    ]
+  },
+  "preDispatchManualRunsEmpty": true,
+  "dispatchCallsPerArm": 1,
+  "nonForcedExpectedHeadUpdates": true,
+  "resultAtCreation": "IN_PROGRESS_NOT_ACCEPTED",
+  "physicalLimits": {
+    "hostUse": "Tiny original 1404-byte dispatcher only; cleanup=true; no local build, checkout, clone, or artifact download.",
+    "parentOrChildPidCaptured": false,
+    "independentProcessGroupAbsenceClaimed": false,
+    "originalSubprocessCallsReturnedZero": true
+  },
+  "scope": "The only baseline/candidate source difference is the original two catalog fallback lines in MiniAppContracts.swift. The same corrected fixture, package manifest, workflow, and all other Git tree entries are identical."
+}

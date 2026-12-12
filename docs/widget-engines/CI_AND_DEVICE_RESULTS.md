@@ -344,3 +344,14 @@ The actual generator produced10 outputs,9 changed. Beyond their original four-so
 Independent physical closure `f55abf1a1f6be8709a2c3b90dfef92a64c3ee8e1` joins58 source/output files,18 logs,19 event lines and10 known PID/PG pairs absent twice at03:50:41.544/.804UTC. Complete89,749-byte RESULT SHA256 `1904291c80b7bef68c67141e2f9b972c5eac4c203dc1fe383dfbc36838c2db59` was recovered exactly; first observer inventory error and later transport truncation remain documented, with no execution replay. Peak sampledRSS644,231,168B was below its separately admitted1.5GiB bound; earlier128MiB qualification remains RESOURCE_FAIL.
 
 [Full source, actual evidence and scope](../miniapp-sdk/evidence/live-activity-native-discriminator01/README.md). No Apple/Expo/full Host/physical Shortcuts acceptance, new integration-head CI, SDK repin, workflow change, main merge, signing or distribution is inferred.
+
+
+## 2026-12-12 — Bridge locale identifier aliases: selected original package acceptance
+
+Integrated source: exact released `MiniAppContracts.swift` blob `3012590cafa556107fe7ad830e39043b323d14cc` (+178 bytes), corrected real Foundation fixture `e8808ca06e6da94fb8608edc32f38f2e8c5eebf7`, and the existing workflow's `bridge-package` selection `9467c6d1a1d01cb4faa5da5372f3398f8355e803` (+505 bytes). This reuses the original catalog and focused job; no engine, store, catalog or workflow was added.
+
+[Baseline run 48931041235](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931041235), exact head `9ffa1ff7f8378c897d0d243e91a9004ec4121148`, compiled and failed only the four intended en_GB/sr_Latn_RS title/subtitle lookups. [Candidate run 48931043256](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931043256), exact head `454832f1b8bab96d47abae82519f784a397955c2`, compiled and passed both selected Swift methods: three parameterized cases plus the ordinary exact-key precedence case. Both original Node prerequisites: 9 PASS, 0 failures/skips/cancellations/todos. Xcode 27.2/27B52, Swift 6.4.2, Node 24.5.0.
+
+Initial runs 48929206047 and48929208447 remain FAILED with six/two issues. The corrected fixture changes only an invalid Foundation input-spelling assumption; actual catalog assertions remain intact. Full first and corrected logs, provider metadata, all six raw artifact members, independent peer and Root acceptance are [retained together](../miniapp-sdk/evidence/bridge-locale-identifier01/README.md). Root independently reconstructed both production additions and all six workflow groups, and verified all raw artifact identities/whole-console joins.
+
+Scope: selected locale suite only. Exact Bridge package source is carried into the integration by tree identity; no new CI execution on the integration commit is asserted. Full Bridge/app Host/Share/Snippet/Shortcuts/physical-device/signing/distribution gates remain separate. Core capability-set QA and execution are outside this commit.
