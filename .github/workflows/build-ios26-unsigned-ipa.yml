@@ -290,6 +290,11 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Configure read-only access to pinned TaskVisualizationKit
+        uses: ./.github/actions/itorah-shortcuts-sdk-read-access
+        with:
+          target: task-visualization-kit
+          read_key: ${{ secrets.TASK_VISUALIZATION_KIT_READ_KEY }}
       - name: Execute selected original media replay controls
         env:
           A2UI_MEDIA_UI_TESTS: ${{ inputs.exact_test_selector }}
@@ -2520,6 +2525,11 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
+
+      - name: Configure read-only access to the pinned Shortcuts SDK
+        uses: ./.github/actions/itorah-shortcuts-sdk-read-access
+        with:
+          read_key: ${{ secrets.ITORAH_SHORTCUTS_SDK_READ_KEY }}
 
       - name: Resolve Swift Package dependencies
         run: |

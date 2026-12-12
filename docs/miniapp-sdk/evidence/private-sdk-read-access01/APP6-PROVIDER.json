@@ -1,0 +1,1271 @@
+{
+  "schemaVersion": 1,
+  "kind": "GITHUB_ACTIONS_APP6_RESOLUTION_FAILURE_PROVIDER_CUSTODY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "runID": 48766231204,
+  "jobID": 149918737878,
+  "rawLog": {
+    "gitBlob": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f",
+    "bytes": 5105144,
+    "sha256": "28c3dfb088cdb72f5da621119e32b7ad476632e76bcbd4cc57bf4c25e969f7d3",
+    "fullCreateAndFetchExact": true,
+    "source": "GitHub fetch_workflow_job_logs",
+    "logicalLines": 31982
+  },
+  "runResponse": {
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48766231204",
+    "raw": "{\"id\":48766231204,\"name\":\"Build iOS 26 Unsigned IPA\",\"node_id\":\"WFR_kwLOTTRem88AAAALWrGipA\",\"head_branch\":\"fix/coherent-widget-runtime-20261211-3be487f3\",\"head_sha\":\"e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"path\":\".github/workflows/build-ios26-unsigned-ipa.yml\",\"display_title\":\"Build iOS 26 Unsigned IPA\",\"run_number\":1623,\"event\":\"workflow_dispatch\",\"status\":\"completed\",\"conclusion\":\"failure\",\"workflow_id\":310046367,\"check_suite_id\":131829678438,\"check_suite_node_id\":\"CS_kwDOTTRem88AAAAesalBZg\",\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48766231204\",\"html_url\":\"https://github.com/davidpovarsky/hanlin-ai/actions/runs/48766231204\",\"pull_requests\":[{\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls/60\",\"id\":5770027241,\"number\":60,\"head\":{\"ref\":\"fix/coherent-widget-runtime-20261211-3be487f3\",\"sha\":\"e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"repo\":{\"id\":1295277723,\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai\",\"name\":\"hanlin-ai\"}},\"base\":{\"ref\":\"fix/share-sdk-profiles-20261211-3be487f3\",\"sha\":\"82bb6f366f8782c6fe747dc0a677dc2fce1bdefd\",\"repo\":{\"id\":1295277723,\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai\",\"name\":\"hanlin-ai\"}}}],\"created_at\":\"2026-12-11T10:42:39Z\",\"updated_at\":\"2026-12-11T11:10:51Z\",\"actor\":{\"login\":\"davidpovarsky\",\"id\":202663769,\"node_id\":\"U_kgDODBRnWQ\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/202663769?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/davidpovarsky\",\"html_url\":\"https://github.com/davidpovarsky\",\"followers_url\":\"https://api.github.com/users/davidpovarsky/followers\",\"following_url\":\"https://api.github.com/users/davidpovarsky/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/davidpovarsky/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/davidpovarsky/subscriptions\",\"organizations_url\":\"https://api.github.com/users/davidpovarsky/orgs\",\"repos_url\":\"https://api.github.com/users/davidpovarsky/repos\",\"events_url\":\"https://api.github.com/users/davidpovarsky/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/davidpovarsky/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"run_attempt\":1,\"referenced_workflows\":[{\"path\":\"davidpovarsky/hanlin-ai/.github/workflows/validate-chat-diagnostics.yml@e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"sha\":\"e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"ref\":\"refs/heads/fix/coherent-widget-runtime-20261211-3be487f3\"},{\"path\":\"davidpovarsky/hanlin-ai/.github/workflows/validate-scripting-runtime.yml@e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"sha\":\"e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"ref\":\"refs/heads/fix/coherent-widget-runtime-20261211-3be487f3\"},{\"path\":\"davidpovarsky/hanlin-ai/.github/workflows/testflight.yml@e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"sha\":\"e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"ref\":\"refs/heads/fix/coherent-widget-runtime-20261211-3be487f3\"},{\"path\":\"davidpovarsky/hanlin-ai/.github/workflows/build-runtime-bundle.yml@e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"sha\":\"e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"ref\":\"refs/heads/fix/coherent-widget-runtime-20261211-3be487f3\"},{\"path\":\"davidpovarsky/hanlin-ai/.github/workflows/validate-chat-code-fences.yml@e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"sha\":\"e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"ref\":\"refs/heads/fix/coherent-widget-runtime-20261211-3be487f3\"},{\"path\":\"davidpovarsky/hanlin-ai/.github/workflows/validate-chat-markdown.yml@e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"sha\":\"e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"ref\":\"refs/heads/fix/coherent-widget-runtime-20261211-3be487f3\"}],\"run_started_at\":\"2026-12-11T10:42:39Z\",\"triggering_actor\":{\"login\":\"davidpovarsky\",\"id\":202663769,\"node_id\":\"U_kgDODBRnWQ\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/202663769?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/davidpovarsky\",\"html_url\":\"https://github.com/davidpovarsky\",\"followers_url\":\"https://api.github.com/users/davidpovarsky/followers\",\"following_url\":\"https://api.github.com/users/davidpovarsky/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/davidpovarsky/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/davidpovarsky/subscriptions\",\"organizations_url\":\"https://api.github.com/users/davidpovarsky/orgs\",\"repos_url\":\"https://api.github.com/users/davidpovarsky/repos\",\"events_url\":\"https://api.github.com/users/davidpovarsky/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/davidpovarsky/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"jobs_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48766231204/jobs\",\"logs_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48766231204/logs\",\"check_suite_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/check-suites/131829678438\",\"artifacts_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48766231204/artifacts\",\"cancel_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48766231204/cancel\",\"rerun_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48766231204/rerun\",\"previous_attempt_url\":null,\"workflow_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/workflows/310046367\",\"head_commit\":{\"id\":\"e862548ab0e918f0d4de1b195255af0ecb51adcc\",\"tree_id\":\"6313db0dcb39c3d7fee911d66ebb888a197ae3bb\",\"message\":\"test(runtime): observe restored snapshots through canonical file identity\\n\\nResolve the existing fixture filename before querying the original\\nlanguage-service host. Preserve all 14 tests, exact assertions and the\\naccepted, failed and cancelled proposal paths. Production is unchanged.\\nRetain the actual App6 Host-suite failure and independent source review;\\nnew original prerequisite and native acceptance remain pending.\",\"timestamp\":\"2026-12-11T10:37:18Z\",\"author\":{\"name\":\"davidpovarsky\",\"email\":\"davidpovarski1@gmail.com\"},\"committer\":{\"name\":\"davidpovarsky\",\"email\":\"davidpovarski1@gmail.com\"}},\"repository\":{\"id\":1295277723,\"node_id\":\"R_kgDOTTRemw\",\"name\":\"hanlin-ai\",\"full_name\":\"davidpovarsky/hanlin-ai\",\"private\":false,\"owner\":{\"login\":\"davidpovarsky\",\"id\":202663769,\"node_id\":\"U_kgDODBRnWQ\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/202663769?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/davidpovarsky\",\"html_url\":\"https://github.com/davidpovarsky\",\"followers_url\":\"https://api.github.com/users/davidpovarsky/followers\",\"following_url\":\"https://api.github.com/users/davidpovarsky/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/davidpovarsky/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/davidpovarsky/subscriptions\",\"organizations_url\":\"https://api.github.com/users/davidpovarsky/orgs\",\"repos_url\":\"https://api.github.com/users/davidpovarsky/repos\",\"events_url\":\"https://api.github.com/users/davidpovarsky/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/davidpovarsky/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"html_url\":\"https://github.com/davidpovarsky/hanlin-ai\",\"description\":\"A SwiftUI-based Chat App for LLMs on iOS\",\"fork\":true,\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai\",\"forks_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/forks\",\"keys_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/keys{/key_id}\",\"collaborators_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/collaborators{/collaborator}\",\"teams_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/teams\",\"hooks_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/hooks\",\"issue_events_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/events{/number}\",\"events_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/events\",\"assignees_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/assignees{/user}\",\"branches_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/branches{/branch}\",\"tags_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/tags\",\"blobs_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs{/sha}\",\"git_tags_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/tags{/sha}\",\"git_refs_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs{/sha}\",\"trees_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees{/sha}\",\"statuses_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/{sha}\",\"languages_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/languages\",\"stargazers_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/stargazers\",\"contributors_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/contributors\",\"subscribers_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/subscribers\",\"subscription_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/subscription\",\"commits_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/commits{/sha}\",\"git_commits_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits{/sha}\",\"comments_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/comments{/number}\",\"issue_comment_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/comments{/number}\",\"contents_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/{+path}\",\"compare_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/{base}...{head}\",\"merges_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/merges\",\"archive_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/{archive_format}{/ref}\",\"downloads_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/downloads\",\"issues_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/issues{/number}\",\"pulls_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls{/number}\",\"milestones_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/milestones{/number}\",\"notifications_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/notifications{?since,all,participating}\",\"labels_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/labels{/name}\",\"releases_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/releases{/id}\",\"deployments_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/deployments\"},\"head_repository\":{\"id\":1295277723,\"node_id\":\"R_kgDOTTRemw\",\"name\":\"hanlin-ai\",\"full_name\":\"davidpovarsky/hanlin-ai\",\"private\":false,\"owner\":{\"login\":\"davidpovarsky\",\"id\":202663769,\"node_id\":\"U_kgDODBRnWQ\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/202663769?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/davidpovarsky\",\"html_url\":\"https://github.com/davidpovarsky\",\"followers_url\":\"https://api.github.com/users/davidpovarsky/followers\",\"following_url\":\"https://api.github.com/users/davidpovarsky/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/davidpovarsky/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/davidpovarsky/subscriptions\",\"organizations_url\":\"https://api.github.com/users/davidpovarsky/orgs\",\"repos_url\":\"https://api.github.com/users/davidpovarsky/repos\",\"events_url\":\"https://api.github.com/users/davidpovarsky/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/davidpovarsky/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"html_url\":\"https://github.com/davidpovarsky/hanlin-ai\",\"description\":\"A SwiftUI-based Chat App for LLMs on iOS\",\"fork\":true,\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai\",\"forks_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/forks\",\"keys_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/keys{/key_id}\",\"collaborators_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/collaborators{/collaborator}\",\"teams_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/teams\",\"hooks_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/hooks\",\"issue_events_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/events{/number}\",\"events_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/events\",\"assignees_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/assignees{/user}\",\"branches_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/branches{/branch}\",\"tags_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/tags\",\"blobs_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs{/sha}\",\"git_tags_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/tags{/sha}\",\"git_refs_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs{/sha}\",\"trees_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees{/sha}\",\"statuses_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/{sha}\",\"languages_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/languages\",\"stargazers_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/stargazers\",\"contributors_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/contributors\",\"subscribers_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/subscribers\",\"subscription_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/subscription\",\"commits_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/commits{/sha}\",\"git_commits_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits{/sha}\",\"comments_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/comments{/number}\",\"issue_comment_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/comments{/number}\",\"contents_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/{+path}\",\"compare_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/{base}...{head}\",\"merges_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/merges\",\"archive_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/{archive_format}{/ref}\",\"downloads_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/downloads\",\"issues_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/issues{/number}\",\"pulls_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls{/number}\",\"milestones_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/milestones{/number}\",\"notifications_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/notifications{?since,all,participating}\",\"labels_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/labels{/name}\",\"releases_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/releases{/id}\",\"deployments_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/deployments\"}}"
+  },
+  "jobStepsResponse": {
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Live Activity Ã‚Â· refresh",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 2
+      },
+      {
+        "name": "Checkout repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Set up pinned RuntimeCore host Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Verify original OpenClaw source closure and parity",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 5
+      },
+      {
+        "name": "Prepare simulator logs and select stable Xcode",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Read the installed FoundationModels tool continuation interface",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Retain FoundationModels declarations before the application build",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Resolve current original MiniApp sources and exact build graph",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Preserve current original MiniApp build inputs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Prepare declaration-only metadata tool",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Prepare resolved original MiniApp native dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Restore simulator cloned Swift package dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Restore compatible simulator compiler state",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Report simulator cache mode",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Discard simulator compiler state for forced clean build",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 16
+      },
+      {
+        "name": "Create CI Config.xcconfig",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Prepare verified embedded RuntimeCore",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Package current RuntimeCore host resources",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Run RuntimeCore preflight",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Export original prepared Hanlin SDK native artifacts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      },
+      {
+        "name": "Retain prepared Hanlin SDK native artifacts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Resolve Swift Package dependencies",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 23
+      },
+      {
+        "name": "Record resolved diagnostics build provenance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 24
+      },
+      {
+        "name": "Save validated simulator Swift package dependencies",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 25
+      },
+      {
+        "name": "Record simulator SourcePackages save status",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26
+      },
+      {
+        "name": "Restore unchanged simulator build input metadata",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 27
+      },
+      {
+        "name": "Capture simulator build input metadata",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 28
+      },
+      {
+        "name": "Stage modular headers into simulator Swift Package checkouts",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 29
+      },
+      {
+        "name": "Stage exact original A2UI plugin schemas for the combined app graph",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 30
+      },
+      {
+        "name": "Retain prior unit manifests before the current test build",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 31
+      },
+      {
+        "name": "Build full arm64 simulator app",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 32
+      },
+      {
+        "name": "Measure same-run simulator no-op rebuild",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 33
+      },
+      {
+        "name": "Validate the current build-for-testing unit products",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 34
+      },
+      {
+        "name": "Save successful simulator compiler state",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 35
+      },
+      {
+        "name": "Record simulator DerivedData save status",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 36
+      },
+      {
+        "name": "Locate and scan simulator app",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 37
+      },
+      {
+        "name": "Live Activity Ã‚Â· refresh",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 38
+      },
+      {
+        "name": "Boot iPad Simulator and stage fixtures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 39
+      },
+      {
+        "name": "Live Activity Ã‚Â· refresh",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 40
+      },
+      {
+        "name": "Stage the existing live provider account privately",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 41
+      },
+      {
+        "name": "Run simulator test suite",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 42
+      },
+      {
+        "name": "Verify bounded live evidence and remove the owned private account",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 43
+      },
+      {
+        "name": "Upload sanitized original live-provider acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 44
+      },
+      {
+        "name": "Verify affected Motion on the prepared app simulator",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 45
+      },
+      {
+        "name": "Analyze performance benchmark results",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 46
+      },
+      {
+        "name": "Run full Runtime Tooling acceptance and collect every group",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 47
+      },
+      {
+        "name": "Launch full app and verify runtime acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 48
+      },
+      {
+        "name": "Live Activity Ã‚Â· refresh",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 49
+      },
+      {
+        "name": "Collect simulator diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 50
+      },
+      {
+        "name": "Clean up the owned compact UI simulator",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 51
+      },
+      {
+        "name": "Upload simulator smoke evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 52
+      },
+      {
+        "name": "Post Set up pinned RuntimeCore host Node",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 103
+      },
+      {
+        "name": "Post Checkout repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 104
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 105
+      }
+    ]
+  },
+  "runJobsResponse": {
+    "jobs": [
+      {
+        "id": 149918546388,
+        "name": "Plan affected validation and tests",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Live Activity Ã‚Â· refresh",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 2
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Validate locked SDK producer selection",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5
+          },
+          {
+            "name": "Run affected validation planner",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Test simulator acceptance runner boundaries",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7
+          },
+          {
+            "name": "Set up pinned Node for Expo operation contract tests",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8
+          },
+          {
+            "name": "Test Expo operation audit contracts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 9
+          },
+          {
+            "name": "Upload validation plan artifact",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Set up Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          }
+        ]
+      },
+      {
+        "id": 149918548102,
+        "name": "Verify original media lifecycle controls on current native sources",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548345,
+        "name": "inputs.exact_test_selector == 'MotionUITests/testDRapidInputDiagnosticOnly' && 'Original Motion input diagnostic (D)' || inputs.exact_test_selector == 'MotionUITests/testAAllFivePresetsTwentyCompleteCyclesEach' && 'Original Motion preset cycles (A)' || inputs.exact_test_selector == 'MotionUITests/testCReadableLongContentRTLTypeOrientationAndCompletion' && 'Original Motion visual capture (C)' || inputs.exact_test_selector == 'MotionUITests/testBRapidReversalPresetSwitchAndPersistence' && 'Original Motion reversal acceptance (B)' || 'Original Motion interaction acceptance (B and C)'",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548351,
+        "name": "upload-chavrusachat-to-testflight",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548370,
+        "name": "focused-code-fence-webkit-tests",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548460,
+        "name": "focused-scripting-package-tests",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548493,
+        "name": "focused-markdown-renderer-tests",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548531,
+        "name": "Two frozen Composer metadata queries only",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548605,
+        "name": "inputs.target_validation_group != 'product_split_integration' && 'Verify exact-pin A2UI on macOS 27' || 'Verify MiniApps provider and focused tests on iOS 27'",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548654,
+        "name": "Actual compiled Swift Mini App UI on iPhone and iPad 27",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548670,
+        "name": "Resolve exact SDK producer in all six existing Apple package graphs",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548676,
+        "name": "Verify whole Composer and UIKit components on iOS 27",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548777,
+        "name": "Probe pinned NativeScript SDK metadata",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918548787,
+        "name": "One guarded native hosted Composer component diagnostic",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918549262,
+        "name": "Compile reusable presentation on iOS 27 and test isolated state",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918593852,
+        "name": "Inspect existing native failure evidence only",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918600429,
+        "name": "Native chat regression before and after sources",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918603019,
+        "name": "Resolve original Yams in the actual app graph only",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918603408,
+        "name": "Read installed stable simulator environment only",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918610050,
+        "name": "One SDK-explicit eligibility-gated frozen Composer diagnostic",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918611834,
+        "name": "Original package ${{ matrix.lane }}",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918612037,
+        "name": "focused-diagnostics-capture-tests",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918617404,
+        "name": "Exact-source Agent SDK Apple tests",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918624829,
+        "name": "Verify original Scaleway release provenance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918737878,
+        "name": "Launch full app on iPad Simulator",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Live Activity Ã‚Â· refresh",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 2
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up pinned RuntimeCore host Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Verify original OpenClaw source closure and parity",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5
+          },
+          {
+            "name": "Prepare simulator logs and select stable Xcode",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Read the installed FoundationModels tool continuation interface",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Retain FoundationModels declarations before the application build",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Resolve current original MiniApp sources and exact build graph",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Preserve current original MiniApp build inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Prepare declaration-only metadata tool",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Prepare resolved original MiniApp native dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Restore simulator cloned Swift package dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Restore compatible simulator compiler state",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Report simulator cache mode",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Discard simulator compiler state for forced clean build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 16
+          },
+          {
+            "name": "Create CI Config.xcconfig",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Prepare verified embedded RuntimeCore",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Package current RuntimeCore host resources",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Run RuntimeCore preflight",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Export original prepared Hanlin SDK native artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          },
+          {
+            "name": "Retain prepared Hanlin SDK native artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Resolve Swift Package dependencies",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 23
+          },
+          {
+            "name": "Record resolved diagnostics build provenance",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 24
+          },
+          {
+            "name": "Save validated simulator Swift package dependencies",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 25
+          },
+          {
+            "name": "Record simulator SourcePackages save status",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Restore unchanged simulator build input metadata",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 27
+          },
+          {
+            "name": "Capture simulator build input metadata",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 28
+          },
+          {
+            "name": "Stage modular headers into simulator Swift Package checkouts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 29
+          },
+          {
+            "name": "Stage exact original A2UI plugin schemas for the combined app graph",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 30
+          },
+          {
+            "name": "Retain prior unit manifests before the current test build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 31
+          },
+          {
+            "name": "Build full arm64 simulator app",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 32
+          },
+          {
+            "name": "Measure same-run simulator no-op rebuild",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 33
+          },
+          {
+            "name": "Validate the current build-for-testing unit products",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 34
+          },
+          {
+            "name": "Save successful simulator compiler state",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 35
+          },
+          {
+            "name": "Record simulator DerivedData save status",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 36
+          },
+          {
+            "name": "Locate and scan simulator app",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 37
+          },
+          {
+            "name": "Live Activity Ã‚Â· refresh",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 38
+          },
+          {
+            "name": "Boot iPad Simulator and stage fixtures",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 39
+          },
+          {
+            "name": "Live Activity Ã‚Â· refresh",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 40
+          },
+          {
+            "name": "Stage the existing live provider account privately",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 41
+          },
+          {
+            "name": "Run simulator test suite",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 42
+          },
+          {
+            "name": "Verify bounded live evidence and remove the owned private account",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 43
+          },
+          {
+            "name": "Upload sanitized original live-provider acceptance",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 44
+          },
+          {
+            "name": "Verify affected Motion on the prepared app simulator",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 45
+          },
+          {
+            "name": "Analyze performance benchmark results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 46
+          },
+          {
+            "name": "Run full Runtime Tooling acceptance and collect every group",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 47
+          },
+          {
+            "name": "Launch full app and verify runtime acceptance",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 48
+          },
+          {
+            "name": "Live Activity Ã‚Â· refresh",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 49
+          },
+          {
+            "name": "Collect simulator diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 50
+          },
+          {
+            "name": "Clean up the owned compact UI simulator",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 51
+          },
+          {
+            "name": "Upload simulator smoke evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 52
+          },
+          {
+            "name": "Post Set up pinned RuntimeCore host Node",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 103
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 104
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 105
+          }
+        ]
+      },
+      {
+        "id": 149918740763,
+        "name": "Validate baseline, contracts, tests, and iOS compilation",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918741026,
+        "name": "Run split RuntimeCore bundle pipeline",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149918741443,
+        "name": "Build unsigned IPA with Xcode 26",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 149933392617,
+        "name": "Verify provider conformance test summary",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48766231204,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Live Activity Ã‚Â· refresh",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 2
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Download Phase 1 validation logs",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5
+          },
+          {
+            "name": "Download simulator test logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Generate provider conformance summary",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Live Activity Ã‚Â· refresh",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8
+          },
+          {
+            "name": "Upload provider conformance summary artifact",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Download validation plan",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Generate CI performance report",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Upload CI performance report artifact",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Post Set up Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          }
+        ]
+      }
+    ]
+  },
+  "artifactListResponse": {
+    "artifacts": [
+      {
+        "id": 16517035567,
+        "name": "AI_Hanlin-iOS26-simulator-smoke-logs",
+        "size_in_bytes": 1630805,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16517035567",
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16517035567/zip",
+        "expired": false,
+        "created_at": "2026-12-11T11:10:18Z",
+        "expires_at": "2026-12-25T11:10:17Z",
+        "updated_at": "2026-12-11T11:10:18Z",
+        "digest": "sha256:d26fad68d1c6ee2f82bda6abfd2d27e0c9c440baa2e127483fa4c49f5b10f47f",
+        "workflow_run": {
+          "id": 48766231204,
+          "repository_id": 1295277723,
+          "head_repository_id": 1295277723,
+          "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+          "head_sha": "e862548ab0e918f0d4de1b195255af0ecb51adcc"
+        }
+      },
+      {
+        "id": 16516790465,
+        "name": "ci-performance-report",
+        "size_in_bytes": 1555,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16516790465",
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16516790465/zip",
+        "expired": false,
+        "created_at": "2026-12-11T11:10:49Z",
+        "expires_at": "2027-01-10T11:10:48Z",
+        "updated_at": "2026-12-11T11:10:49Z",
+        "digest": "sha256:764f98c9c358a398c735861775ee64256fba0ad72b65fbb5e91691c977fee828",
+        "workflow_run": {
+          "id": 48766231204,
+          "repository_id": 1295277723,
+          "head_repository_id": 1295277723,
+          "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+          "head_sha": "e862548ab0e918f0d4de1b195255af0ecb51adcc"
+        }
+      },
+      {
+        "id": 16516495462,
+        "name": "hanlin-sdk-native-prepared",
+        "size_in_bytes": 291571303,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16516495462",
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16516495462/zip",
+        "expired": false,
+        "created_at": "2026-12-11T11:08:56Z",
+        "expires_at": "2027-01-10T11:08:51Z",
+        "updated_at": "2026-12-11T11:08:56Z",
+        "digest": "sha256:b5ed504335511c647a4e02edbcaa1541a339c11bfe81e5725eb17eb12dd6a086",
+        "workflow_run": {
+          "id": 48766231204,
+          "repository_id": 1295277723,
+          "head_repository_id": 1295277723,
+          "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+          "head_sha": "e862548ab0e918f0d4de1b195255af0ecb51adcc"
+        }
+      },
+      {
+        "id": 16516031487,
+        "name": "provider-conformance-summary",
+        "size_in_bytes": 2231,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16516031487",
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16516031487/zip",
+        "expired": false,
+        "created_at": "2026-12-11T11:10:48Z",
+        "expires_at": "2027-01-10T11:10:47Z",
+        "updated_at": "2026-12-11T11:10:48Z",
+        "digest": "sha256:c124909e0dae84eaceb21d042014517609a4129e0cba4d9b96447839319243bc",
+        "workflow_run": {
+          "id": 48766231204,
+          "repository_id": 1295277723,
+          "head_repository_id": 1295277723,
+          "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+          "head_sha": "e862548ab0e918f0d4de1b195255af0ecb51adcc"
+        }
+      },
+      {
+        "id": 16513537798,
+        "name": "hanlin-foundation-models-interface",
+        "size_in_bytes": 29952,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16513537798",
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16513537798/zip",
+        "expired": false,
+        "created_at": "2026-12-11T10:44:07Z",
+        "expires_at": "2026-12-25T10:44:06Z",
+        "updated_at": "2026-12-11T10:44:07Z",
+        "digest": "sha256:b2d2f5277e2d064cb3d6082747f3ab2a734c439bd0481e9977ff741b58cb05ff",
+        "workflow_run": {
+          "id": 48766231204,
+          "repository_id": 1295277723,
+          "head_repository_id": 1295277723,
+          "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+          "head_sha": "e862548ab0e918f0d4de1b195255af0ecb51adcc"
+        }
+      },
+      {
+        "id": 16512542483,
+        "name": "ci-validation-plan",
+        "size_in_bytes": 6127,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16512542483",
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16512542483/zip",
+        "expired": false,
+        "created_at": "2026-12-11T10:43:00Z",
+        "expires_at": "2026-12-25T10:42:59Z",
+        "updated_at": "2026-12-11T10:43:00Z",
+        "digest": "sha256:05598cf7e29e05cfb46d846413832d5567e08f2e9628367b5f503d9e1de6f35e",
+        "workflow_run": {
+          "id": 48766231204,
+          "repository_id": 1295277723,
+          "head_repository_id": 1295277723,
+          "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+          "head_sha": "e862548ab0e918f0d4de1b195255af0ecb51adcc"
+        }
+      },
+      {
+        "id": 16511898628,
+        "name": "miniapp-upstream-inputs-full-app-simulator-smoke-48766231204",
+        "size_in_bytes": 1562340,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16511898628",
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16511898628/zip",
+        "expired": false,
+        "created_at": "2026-12-11T10:45:46Z",
+        "expires_at": "2027-01-10T10:45:44Z",
+        "updated_at": "2026-12-11T10:45:46Z",
+        "digest": "sha256:0421719e43596a9a56e2a70a3dbe2074b91366c862e4bd18a24d950dbe1e24e8",
+        "workflow_run": {
+          "id": 48766231204,
+          "repository_id": 1295277723,
+          "head_repository_id": 1295277723,
+          "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+          "head_sha": "e862548ab0e918f0d4de1b195255af0ecb51adcc"
+        }
+      }
+    ]
+  },
+  "repositoryVisibilityObservation": {
+    "full_name": "davidpovarsky/iTorahShortcutsKit",
+    "private": true,
+    "visibility": "private",
+    "sourceURL": "https://api.github.com/repos/davidpovarsky/iTorahShortcutsKit"
+  },
+  "custodyLimits": {
+    "jobLogFullBodyReadAndSaved": true,
+    "metadataFromOriginalGitHubTools": true,
+    "artifactZipBodiesDownloaded": false,
+    "noIndependentKnownPIDClosure": true,
+    "noHostOrCIAction": true,
+    "noSecretValueRead": true
+  }
+}

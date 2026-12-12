@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "PR61_COHERENT_REFRESH_AUTHOR_FULL_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "ALL_FIVE_PAYLOADS_EXACT_SOURCE_ONLY",
+  "author": "/root/miniapps_share",
+  "payloads": [
+    {
+      "role": "EXACT_PATH_MAP",
+      "gitBlob": "d0fa7f2b360895844a5a8140efbb812bfd4f94c9",
+      "bytes": 24751,
+      "sha256": "54ba58eb62761a633a3481bbd4547933ab7636d90a51f85aea19ac4ec44e13dc",
+      "fullBodyEquality": true,
+      "gitBlobSHA1Exact": true,
+      "bytesExact": true,
+      "sha256Exact": true
+    },
+    {
+      "role": "ROOT_BASE_PATCH",
+      "gitBlob": "c2c9ef1fdad83449a5c2783ce702b5e58681c833",
+      "bytes": 39572,
+      "sha256": "acc5492dc17acbc3d6d0b1f493d1570a1c4f30a95f5aca0565786c2a5db5dc5c",
+      "fullBodyEquality": true,
+      "gitBlobSHA1Exact": true,
+      "bytesExact": true,
+      "sha256Exact": true
+    },
+    {
+      "role": "COMPLETE_INVERSES",
+      "gitBlob": "434724d85c9000f14809dfdd3f65f01fef06e5a1",
+      "bytes": 55129,
+      "sha256": "715fa72f458f16e49833dcfc9f0eb56304a5b4cd87e254960de058c0611b2296",
+      "fullBodyEquality": true,
+      "gitBlobSHA1Exact": true,
+      "bytesExact": true,
+      "sha256Exact": true
+    },
+    {
+      "role": "LIVE_OBSERVATION",
+      "gitBlob": "f2d415438deff9c9e008e61b8eaed96c1743886c",
+      "bytes": 46970,
+      "sha256": "2dc1771269b4b51497c5f018e877f23e6ebb6f57a702e6f6e775b08bdf382d37",
+      "fullBodyEquality": true,
+      "gitBlobSHA1Exact": true,
+      "bytesExact": true,
+      "sha256Exact": true
+    },
+    {
+      "role": "SOURCE_RECEIPT",
+      "gitBlob": "56256431b2fb6f25985a11fba3144c8b6a569b98",
+      "bytes": 30464,
+      "sha256": "011eb873138db5c50c832c8937c6a99c4723355de407aeb437871c9b981c56de",
+      "fullBodyEquality": true,
+      "gitBlobSHA1Exact": true,
+      "bytesExact": true,
+      "sha256Exact": true
+    }
+  ],
+  "totalPayloadBytes": 196886,
+  "sourceOnly": true,
+  "operativeTreeBase": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+  "actualTargetCommit": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+  "originalPR61Commit": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+  "proposedParents": [
+    "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+    "11d4778d203e714c67e3e0de3c890fd9768e5416"
+  ],
+  "verifiedCounts": {
+    "treeOverlayPaths": 14,
+    "sourcePaths": 6,
+    "originalEvidencePaths": 8,
+    "strictSourceHunks": 7,
+    "completeSourceGroups": 7,
+    "objectMapTransitions": 14
+  },
+  "testsNotReplayed": true,
+  "rootNode12ActualRetained": "4ac1891b9e367c6e217ede1274ba0ff56e2155c9",
+  "noTreeOrCommitCreated": true,
+  "noRefPRHostOrCredentialOperation": true,
+  "independentPeerForThisRefresh": "PENDING_ROOT_SEQUENCE"
+}

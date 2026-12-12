@@ -1,0 +1,637 @@
+{
+  "schemaVersion": 1,
+  "kind": "PR61_COHERENT_REFRESH_EXACT_TREE_OVERLAY_SOURCE_ONLY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "originalPR61": {
+    "number": 61,
+    "head": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+    "tree": "ee3a58e2180495a485da26f1c947609204e14fdb",
+    "branch": "fix/ci-shortcuts-sdk-read-access-20261211-3be487f3"
+  },
+  "target": {
+    "commit": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "reviewedTree": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "actualFreshDirectRefExact": true,
+    "priorUnpublishedCommit": "f3054d83a1a1a0c2bf9bea2d6d53d707542cc79b",
+    "originalF305PublicationFailureRetained": true,
+    "rebindPeer": {
+      "gitBlob": "c9dd188c850559de3527bb06118da812f33ccbfa",
+      "bytes": 6049,
+      "sha256": "d68c7c5df51146a96f62c8cd78e31adb2336f6cc323836067bdad028cb5a01da"
+    },
+    "expectedLaterFreshLease": "Before any publication Root must again compare target to11d4778 and original PR61 head to11e895; stop on any unjoined movement."
+  },
+  "counts": {
+    "overlayLeaves": 14,
+    "modifiedOnTarget": 2,
+    "createdOnTarget": 12,
+    "deletions": 0,
+    "sourceOrWorkflow": 6,
+    "unchangedOriginalEvidence": 8,
+    "sourceChangesFromOriginalPR61": 4,
+    "unchangedOriginalSourcePaths": 2,
+    "strictSourceHunks": 7
+  },
+  "allEntriesMode": "100644",
+  "entries": [
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "79f58e91d2194de45a97949f8bd8a839e610b954",
+        "bytes": 346,
+        "sha256": "9771e45bc0c3a8969bd94716553028407d4ded9993e22206b8fa25b8d6435df5"
+      },
+      "after": {
+        "gitBlob": "20c78dc55d1fdb73e1cff8f5a9f4ca112a10d1ad",
+        "bytes": 528,
+        "sha256": "181724b135094ffbb172b17420ef44bae72a4f87bfee2da154f3e7d050b35b18"
+      },
+      "currentTargetPathProof": {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "absent": true,
+        "parentTree": "bf66e1206899660f43a17e4e4a4a2527328dfe99",
+        "missingComponent": ".github/actions/itorah-shortcuts-sdk-read-access",
+        "parentEntryCount": 1
+      },
+      "originalPR61PathProof": {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "79f58e91d2194de45a97949f8bd8a839e610b954",
+        "bytes": 346,
+        "parentTree": "e22fa5455eb0932e9c49aac3a75da362f7625a2c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "extend",
+      "sourcePatch": true,
+      "bodyVerification": "full source bodies and complete strict forward/reverse"
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+        "bytes": 11716,
+        "sha256": "ddb7bdaf13c2ee1a358b67779760e2f5f51703cd0483ba7e3d57a84139f20f54"
+      },
+      "after": {
+        "gitBlob": "b3ea7560c930f7051fe42e4bbf384fb5790c464f",
+        "bytes": 13847,
+        "sha256": "c59054d9a05ecdae5e372e4ef4aafca377c188112816b5e395277228371ef1c6"
+      },
+      "currentTargetPathProof": {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "absent": true,
+        "parentTree": "bf66e1206899660f43a17e4e4a4a2527328dfe99",
+        "missingComponent": ".github/actions/itorah-shortcuts-sdk-read-access",
+        "parentEntryCount": 1
+      },
+      "originalPR61PathProof": {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+        "bytes": 11716,
+        "parentTree": "e22fa5455eb0932e9c49aac3a75da362f7625a2c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "extend",
+      "sourcePatch": true,
+      "bodyVerification": "full source bodies and complete strict forward/reverse"
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+        "bytes": 124,
+        "sha256": "7242b49089dc7ecc460ee1ca1d5c484ed70b498635f29d46a3ea4abdd26eb4ee"
+      },
+      "after": {
+        "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+        "bytes": 124,
+        "sha256": "7242b49089dc7ecc460ee1ca1d5c484ed70b498635f29d46a3ea4abdd26eb4ee"
+      },
+      "currentTargetPathProof": {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+        "absent": true,
+        "parentTree": "bf66e1206899660f43a17e4e4a4a2527328dfe99",
+        "missingComponent": ".github/actions/itorah-shortcuts-sdk-read-access",
+        "parentEntryCount": 1
+      },
+      "originalPR61PathProof": {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+        "bytes": 124,
+        "parentTree": "e22fa5455eb0932e9c49aac3a75da362f7625a2c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "preserve",
+      "sourcePatch": true,
+      "bodyVerification": "full source bodies and complete strict forward/reverse"
+    },
+    {
+      "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+        "bytes": 13469,
+        "sha256": "dc6847ad3ab551f13223ca07c97b67103de6666398009fdd5bfe60ac8ad931a8"
+      },
+      "after": {
+        "gitBlob": "9296129902058a36bfd5c731c7fc58187909d3c8",
+        "bytes": 21588,
+        "sha256": "f9e7f54cbfa5317d88dfa961d7599469baaa053b0f098ab680e6b919cc601e80"
+      },
+      "currentTargetPathProof": {
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "absent": true,
+        "parentTree": "7c7b6d73223bca8fa7c9950708adb0c9e3d93144",
+        "missingComponent": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "parentEntryCount": 72
+      },
+      "originalPR61PathProof": {
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+        "bytes": 13469,
+        "parentTree": "a400399489c552d754a766f08742ab7b84cf49c2"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "extend",
+      "sourcePatch": true,
+      "bodyVerification": "full source bodies and complete strict forward/reverse"
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": {
+        "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "bytes": 229248,
+        "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+      },
+      "beforeOnOriginalPR61": {
+        "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+        "bytes": 229462,
+        "sha256": "41989e791d026eab391624499430dd58ccc89f430313662859196de87aebcf99"
+      },
+      "after": {
+        "gitBlob": "d8219045454638fffa2d3afc892c78fc689f8b38",
+        "bytes": 229721,
+        "sha256": "3679d758112039b5fb0b65b3458e6f22b79258544c777ad1f342c9206c5b9cb2"
+      },
+      "currentTargetPathProof": {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "bytes": 229248,
+        "parentTree": "a790350a03f8594b63736b855e4c704c39339a41"
+      },
+      "originalPR61PathProof": {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+        "bytes": 229462,
+        "parentTree": "b207824d507135f6cac4e00e81028bdb411f4b16"
+      },
+      "disposition": "modify",
+      "originalPR61Disposition": "extend",
+      "sourcePatch": true,
+      "bodyVerification": "full source bodies and complete strict forward/reverse"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": {
+        "gitBlob": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+        "bytes": 39762,
+        "sha256": "2a1385a5cecaadd87c214ce556526514613faa571653eed8d8d61227c3c0dab4"
+      },
+      "beforeOnOriginalPR61": {
+        "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+        "bytes": 40026,
+        "sha256": "5d101f8468308474334b5b86648ad54f46cc05d934431c64894cb181bb6a620d"
+      },
+      "after": {
+        "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+        "bytes": 40026,
+        "sha256": "5d101f8468308474334b5b86648ad54f46cc05d934431c64894cb181bb6a620d"
+      },
+      "currentTargetPathProof": {
+        "path": ".github/workflows/validate-app-split.yml",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+        "bytes": 39762,
+        "parentTree": "a790350a03f8594b63736b855e4c704c39339a41"
+      },
+      "originalPR61PathProof": {
+        "path": ".github/workflows/validate-app-split.yml",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+        "bytes": 40026,
+        "parentTree": "b207824d507135f6cac4e00e81028bdb411f4b16"
+      },
+      "disposition": "modify",
+      "originalPR61Disposition": "preserve",
+      "sourcePatch": true,
+      "bodyVerification": "full source bodies and complete strict forward/reverse"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60",
+        "bytes": 17639
+      },
+      "after": {
+        "gitBlob": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60",
+        "bytes": 17639
+      },
+      "currentTargetPathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+        "absent": true,
+        "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+        "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+        "parentEntryCount": 331
+      },
+      "originalPR61PathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60",
+        "bytes": 17639,
+        "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "preserve",
+      "sourcePatch": false,
+      "bodyVerification": "exact original Git blob/mode/length preservation; historical full acceptance not rerun or re-read here"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "ef56e527255970f061cd46b0c031932d34b6fe0e",
+        "bytes": 55592
+      },
+      "after": {
+        "gitBlob": "ef56e527255970f061cd46b0c031932d34b6fe0e",
+        "bytes": 55592
+      },
+      "currentTargetPathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+        "absent": true,
+        "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+        "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+        "parentEntryCount": 331
+      },
+      "originalPR61PathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "ef56e527255970f061cd46b0c031932d34b6fe0e",
+        "bytes": 55592,
+        "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "preserve",
+      "sourcePatch": false,
+      "bodyVerification": "exact original Git blob/mode/length preservation; historical full acceptance not rerun or re-read here"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f",
+        "bytes": 5105144
+      },
+      "after": {
+        "gitBlob": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f",
+        "bytes": 5105144
+      },
+      "currentTargetPathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+        "absent": true,
+        "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+        "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+        "parentEntryCount": 331
+      },
+      "originalPR61PathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f",
+        "bytes": 5105144,
+        "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "preserve",
+      "sourcePatch": false,
+      "bodyVerification": "exact original Git blob/mode/length preservation; historical full acceptance not rerun or re-read here"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "bf6a8c7aadbec502011159804019e510da7d8351",
+        "bytes": 3805
+      },
+      "after": {
+        "gitBlob": "bf6a8c7aadbec502011159804019e510da7d8351",
+        "bytes": 3805
+      },
+      "currentTargetPathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+        "absent": true,
+        "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+        "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+        "parentEntryCount": 331
+      },
+      "originalPR61PathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "bf6a8c7aadbec502011159804019e510da7d8351",
+        "bytes": 3805,
+        "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "preserve",
+      "sourcePatch": false,
+      "bodyVerification": "exact original Git blob/mode/length preservation; historical full acceptance not rerun or re-read here"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "21b73c6d0ee29152c3f97c513a90891d361b816f",
+        "bytes": 4041,
+        "sha256": "3a0a2a157f9784d2e1c8eb39ff61772e379454963c0550218769352dafaac4b2"
+      },
+      "after": {
+        "gitBlob": "21b73c6d0ee29152c3f97c513a90891d361b816f",
+        "bytes": 4041,
+        "sha256": "3a0a2a157f9784d2e1c8eb39ff61772e379454963c0550218769352dafaac4b2"
+      },
+      "currentTargetPathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+        "absent": true,
+        "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+        "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+        "parentEntryCount": 331
+      },
+      "originalPR61PathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "21b73c6d0ee29152c3f97c513a90891d361b816f",
+        "bytes": 4041,
+        "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "preserve",
+      "sourcePatch": false,
+      "bodyVerification": "fresh full body/hash readback"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "46369db23986ea0eb966add45aeb01a559bb5ed0",
+        "bytes": 19634
+      },
+      "after": {
+        "gitBlob": "46369db23986ea0eb966add45aeb01a559bb5ed0",
+        "bytes": 19634
+      },
+      "currentTargetPathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+        "absent": true,
+        "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+        "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+        "parentEntryCount": 331
+      },
+      "originalPR61PathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "46369db23986ea0eb966add45aeb01a559bb5ed0",
+        "bytes": 19634,
+        "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "preserve",
+      "sourcePatch": false,
+      "bodyVerification": "exact original Git blob/mode/length preservation; historical full acceptance not rerun or re-read here"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+        "bytes": 26280
+      },
+      "after": {
+        "gitBlob": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+        "bytes": 26280
+      },
+      "currentTargetPathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+        "absent": true,
+        "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+        "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+        "parentEntryCount": 331
+      },
+      "originalPR61PathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+        "bytes": 26280,
+        "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "preserve",
+      "sourcePatch": false,
+      "bodyVerification": "exact original Git blob/mode/length preservation; historical full acceptance not rerun or re-read here"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+      "type": "blob",
+      "mode": "100644",
+      "beforeOnTarget": null,
+      "beforeOnOriginalPR61": {
+        "gitBlob": "a752f3426fa2d7d5f3fc705add98d50471f5f01f",
+        "bytes": 29306
+      },
+      "after": {
+        "gitBlob": "a752f3426fa2d7d5f3fc705add98d50471f5f01f",
+        "bytes": 29306
+      },
+      "currentTargetPathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+        "absent": true,
+        "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+        "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+        "parentEntryCount": 331
+      },
+      "originalPR61PathProof": {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "a752f3426fa2d7d5f3fc705add98d50471f5f01f",
+        "bytes": 29306,
+        "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+      },
+      "disposition": "create",
+      "originalPR61Disposition": "preserve",
+      "sourcePatch": false,
+      "bodyVerification": "exact original Git blob/mode/length preservation; historical full acceptance not rerun or re-read here"
+    }
+  ],
+  "requiredTreeConstruction": {
+    "baseTree": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+    "tree": [
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20c78dc55d1fdb73e1cff8f5a9f4ca112a10d1ad"
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3ea7560c930f7051fe42e4bbf384fb5790c464f"
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "35bfb98515f6e33348a1a6c046dee3a1b350e922"
+      },
+      {
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9296129902058a36bfd5c731c7fc58187909d3c8"
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d8219045454638fffa2d3afc892c78fc689f8b38"
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ef56e527255970f061cd46b0c031932d34b6fe0e"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bf6a8c7aadbec502011159804019e510da7d8351"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21b73c6d0ee29152c3f97c513a90891d361b816f"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "46369db23986ea0eb966add45aeb01a559bb5ed0"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd323840e6cce7f74d200efed0b0acc933a941fc"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a752f3426fa2d7d5f3fc705add98d50471f5f01f"
+      }
+    ],
+    "allUnlistedLeavesAndModes": "inherit exactly from base tree",
+    "doNotUseStalePR61AsWholeBase": true,
+    "doNotUseTaskVizOnlyWorkflow": "64d271f11ea0cdc57eaf8b427397f6e4f61cf2da",
+    "createTreeNotPerformed": true
+  },
+  "evidencePreservation": {
+    "originalDirectoryTree": "793950eb007fb69c7d736ecca4f486f36550062c",
+    "allEightOriginalBlobsAndModesExact": true,
+    "READMERewritten": false,
+    "largeHistoricalRawLogReRead": false,
+    "historicalClaimsNotUpgraded": true,
+    "newEvidenceOrREADMEPathsAddedByThisMap": 0
+  },
+  "requiredCommitPlan": {
+    "parents": [
+      "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "11d4778d203e714c67e3e0de3c890fd9768e5416"
+    ],
+    "firstParentPurpose": "Preserve original PR61 ancestry and allow a normal fast-forward of its existing branch.",
+    "secondParentPurpose": "Record the exact currently published coherent PR60 base.",
+    "commitNotCreated": true,
+    "noForceHistoryRewrite": true,
+    "doNotChangePRBaseBranch": true
+  }
+}

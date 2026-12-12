@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "kind": "PR61_EXACT_39_LEAF_INTAKE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+  "baseTree": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+  "orderedParents": [
+    "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+    "11d4778d203e714c67e3e0de3c890fd9768e5416"
+  ],
+  "branch": "fix/ci-shortcuts-sdk-read-access-20261211-3be487f3",
+  "expectedBranchHead": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+  "prNumber": 61,
+  "counts": {
+    "includingThisManifest": 39,
+    "modified": 2,
+    "added": 37,
+    "deleted": 0,
+    "sourceOrWorkflow": 6,
+    "preservedOriginalEvidence": 8,
+    "newEvidence": 25
+  },
+  "sourceMap": "d0fa7f2b360895844a5a8140efbb812bfd4f94c9",
+  "rootReview": "3771b3d5bdbdd273afd1db0f213d65458a00e6e3",
+  "entries": [
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20c78dc55d1fdb73e1cff8f5a9f4ca112a10d1ad",
+      "bytes": 528,
+      "sha256": "181724b135094ffbb172b17420ef44bae72a4f87bfee2da154f3e7d050b35b18",
+      "before": null,
+      "role": "source-or-workflow"
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3ea7560c930f7051fe42e4bbf384fb5790c464f",
+      "bytes": 13847,
+      "sha256": "c59054d9a05ecdae5e372e4ef4aafca377c188112816b5e395277228371ef1c6",
+      "before": null,
+      "role": "source-or-workflow"
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+      "bytes": 124,
+      "sha256": "7242b49089dc7ecc460ee1ca1d5c484ed70b498635f29d46a3ea4abdd26eb4ee",
+      "before": null,
+      "role": "source-or-workflow"
+    },
+    {
+      "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9296129902058a36bfd5c731c7fc58187909d3c8",
+      "bytes": 21588,
+      "sha256": "f9e7f54cbfa5317d88dfa961d7599469baaa053b0f098ab680e6b919cc601e80",
+      "before": null,
+      "role": "source-or-workflow"
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8219045454638fffa2d3afc892c78fc689f8b38",
+      "bytes": 229721,
+      "sha256": "3679d758112039b5fb0b65b3458e6f22b79258544c777ad1f342c9206c5b9cb2",
+      "before": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "role": "source-or-workflow"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+      "bytes": 40026,
+      "sha256": "5d101f8468308474334b5b86648ad54f46cc05d934431c64894cb181bb6a620d",
+      "before": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+      "role": "source-or-workflow"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60",
+      "bytes": 17639,
+      "sha256": null,
+      "before": null,
+      "role": "preserved-original-evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef56e527255970f061cd46b0c031932d34b6fe0e",
+      "bytes": 55592,
+      "sha256": null,
+      "before": null,
+      "role": "preserved-original-evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f",
+      "bytes": 5105144,
+      "sha256": null,
+      "before": null,
+      "role": "preserved-original-evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf6a8c7aadbec502011159804019e510da7d8351",
+      "bytes": 3805,
+      "sha256": null,
+      "before": null,
+      "role": "preserved-original-evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21b73c6d0ee29152c3f97c513a90891d361b816f",
+      "bytes": 4041,
+      "sha256": "3a0a2a157f9784d2e1c8eb39ff61772e379454963c0550218769352dafaac4b2",
+      "before": null,
+      "role": "preserved-original-evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46369db23986ea0eb966add45aeb01a559bb5ed0",
+      "bytes": 19634,
+      "sha256": null,
+      "before": null,
+      "role": "preserved-original-evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+      "bytes": 26280,
+      "sha256": null,
+      "before": null,
+      "role": "preserved-original-evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a752f3426fa2d7d5f3fc705add98d50471f5f01f",
+      "bytes": 29306,
+      "sha256": null,
+      "before": null,
+      "role": "preserved-original-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/REFRESH-SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56256431b2fb6f25985a11fba3144c8b6a569b98",
+      "bytes": 30464,
+      "sha256": "011eb873138db5c50c832c8937c6a99c4723355de407aeb437871c9b981c56de",
+      "bodySource": "root_pr61_refresh_raw_0",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/REFRESH-SOURCE-MAP.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0fa7f2b360895844a5a8140efbb812bfd4f94c9",
+      "bytes": 24751,
+      "sha256": "54ba58eb62761a633a3481bbd4547933ab7636d90a51f85aea19ac4ec44e13dc",
+      "bodySource": "root_pr61_refresh_raw_1",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/REFRESH-SOURCE.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2c9ef1fdad83449a5c2783ce702b5e58681c833",
+      "bytes": 39572,
+      "sha256": "acc5492dc17acbc3d6d0b1f493d1570a1c4f30a95f5aca0565786c2a5db5dc5c",
+      "bodySource": "root_pr61_refresh_raw_2",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/REFRESH-WHOLE-INVERSES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "434724d85c9000f14809dfdd3f65f01fef06e5a1",
+      "bytes": 55129,
+      "sha256": "715fa72f458f16e49833dcfc9f0eb56304a5b4cd87e254960de058c0611b2296",
+      "bodySource": "root_pr61_refresh_raw_3",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/REFRESH-BASE-METADATA.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2d415438deff9c9e008e61b8eaed96c1743886c",
+      "bytes": 46970,
+      "sha256": "2dc1771269b4b51497c5f018e877f23e6ebb6f57a702e6f6e775b08bdf382d37",
+      "bodySource": "root_pr61_refresh_raw_4",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/REFRESH-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f968978cb6af4c1ab5b7b529f78eb628befebd3",
+      "bytes": 2694,
+      "sha256": "f9ea8031a58c91152fa0786ec46d920c7d2c813fb999de87f6c809040592481d",
+      "bodySource": "root_pr61_refresh_raw_5",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/TARGET-EXTENSION-SOURCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0945bb1d59ccc2376bb4ed474673c2dd34b52e29",
+      "bytes": 38210,
+      "sha256": "160fb928eca21d6d9c6625b8befbd1abde4f6ba3c50aa2edd3ff8f327fb568e1",
+      "bodySource": "root_pr61_persisted_evidence_raw_0",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/TARGET-EXTENSION-INDEPENDENT-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6427caf7d3426f84e7eba143015cf232f31a698a",
+      "bytes": 46447,
+      "sha256": "6973a4cbf014336fb69a36222c3a20d889b237dc351d690d99a4184cdd67bb07",
+      "bodySource": "root_pr61_persisted_evidence_raw_1",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/NODE12-ROOT-ACCEPTANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ac1891b9e367c6e217ede1274ba0ff56e2155c9",
+      "bytes": 3215,
+      "sha256": "ef8e011185ff4acab78a9ee894baaffd49cc5165336b432339de6e5f903f1307",
+      "bodySource": "root_pr61_review_raw_3",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/NODE12-PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "076136e1611d98a4297b6af85634ded76d3199ff",
+      "bytes": 14310,
+      "sha256": "64afeaf5a85f6fab6ec513e9180e565a1f36d7a7cd9ffe79d43ef69037c52869",
+      "bodySource": "root_pr61_persisted_evidence_raw_2",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/NODE12-PHYSICAL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89315bdeb2e1cfb70d4f508255e006779df17683",
+      "bytes": 7314,
+      "sha256": "cae3318f2189e744f785877d695caac73827c3ee8d4b87929f224d23e40ac653",
+      "bodySource": "root_pr61_persisted_evidence_raw_3",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/NODE12-CLOSURE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "532b7a2a303fab4915e2384754e1ec71898d085b",
+      "bytes": 30843,
+      "sha256": "fd799cb1cfcf3350a275882960394f5fb068ca5e421a54177ddb04b2e4f54b93",
+      "bodySource": "root_pr61_persisted_evidence_raw_4",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/NODE12-ATTEMPT01-REFUSAL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10d7a44bbe335e2968333ebebb1802184b73423e",
+      "bytes": 22044,
+      "sha256": "05b5cc740aa77c781b3b93912e5ade0e76cb1224b5ff2b3563e3b5ae2ec5d28c",
+      "bodySource": "root_pr61_persisted_evidence_raw_5",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/REFRESH-INTEGRATION-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "243770de97828e44f4ade9254561ba416c5ed03c",
+      "bytes": 30870,
+      "sha256": "409ca3d1c7f101712a10a953b502cbf738a0ac356d33a49a46e7cdd255ff3a02",
+      "bodySource": "root_1140_peer_raw_1",
+      "before": null,
+      "role": "refresh-evidence"
+    },
+    {
+      "path": "Evidence/MiniAppInstance-20261212-3be487f3/Core-48967267567/CORE-JOB.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf7000310363dc8556541f7b6ba947ef1cafe123",
+      "bytes": 94085,
+      "sha256": "252de7bb699287670a673ef76ac5207fa02d5fc85d60cdd893b71f9537d6da0d",
+      "bodySource": "root_1140_peer_raw_2",
+      "before": null,
+      "role": "actual-Core-evidence"
+    },
+    {
+      "path": "Evidence/MiniAppInstance-20261212-3be487f3/Core-48967267567/RUN.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02f2a49f13b3a74f862e93c2cf3e726f813d6a31",
+      "bytes": 13634,
+      "sha256": "ddcd9f6ae4d751850a061f96e63b11ab956f212cf3f18b454f03f78d92c486e1",
+      "bodySource": "root_1140_peer_raw_3",
+      "before": null,
+      "role": "actual-Core-evidence"
+    },
+    {
+      "path": "Evidence/MiniAppInstance-20261212-3be487f3/Core-48967267567/JOBS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5bbd0a781fb4a8856bdacb70e20b1e3b0d9915e",
+      "bytes": 5002,
+      "sha256": "93dd3bbc525d8699238dbf466d6ce4da440119eb38624a9b7314da0111f09b62",
+      "bodySource": "root_1140_peer_raw_4",
+      "before": null,
+      "role": "actual-Core-evidence"
+    },
+    {
+      "path": "Evidence/MiniAppInstance-20261212-3be487f3/Core-48967267567/ARTIFACTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "213fa58d5f19b9186d28783087eae1b83f2d74e5",
+      "bytes": 780,
+      "sha256": "42c185352440ef17ea88bfc5ac6b6a23b3e16d50ea341d5394dbefe4d714dcaf",
+      "bodySource": "root_1140_peer_raw_5",
+      "before": null,
+      "role": "actual-Core-evidence"
+    },
+    {
+      "path": "Evidence/MiniAppInstance-20261212-3be487f3/Core-48967267567/WATCHER-PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0841a6da8ff2a9cf9e8ea706a1bd84c0b72b0c02",
+      "bytes": 6820,
+      "sha256": "aaaeaf9f2dd57426c60928cd8859bfa046b05df3968f2b03d8040402638bf18f",
+      "bodySource": "root_1140_peer_raw_6",
+      "before": null,
+      "role": "actual-Core-evidence"
+    },
+    {
+      "path": "Evidence/MiniAppInstance-20261212-3be487f3/Core-48967267567/EXPECTED-INVENTORY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97f350c480e528ede43ae4bd5a4367e272fa3876",
+      "bytes": 17938,
+      "sha256": "0d3ab9f20fcf91e08397f5b13aa7c94de99730bfcda6182483b6671df718b70a",
+      "bodySource": "root_pr61_review_raw_4",
+      "before": null,
+      "role": "actual-Core-evidence"
+    },
+    {
+      "path": "Evidence/MiniAppInstance-20261212-3be487f3/Core-48967267567/INDEPENDENT-ACTUAL-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c2b8a55e64b668fef807a34c58c7cb16af1e8f0",
+      "bytes": 50323,
+      "sha256": "ff6210e21589c9582a7cbff0970a7d4951434de94992733a51627bacc67bfe1b",
+      "bodySource": "root_1140_peer_raw_0",
+      "before": null,
+      "role": "actual-Core-evidence"
+    },
+    {
+      "path": "Evidence/MiniAppInstance-20261212-3be487f3/Core-48967267567/ROOT-ACCEPTANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "909841a972aefa6bae1f90479dc6e3014819b1f4",
+      "bytes": 36977,
+      "sha256": "9535d9694965f4b06e64661cbd4b3ab4e2a137004ef7f3e1f27dc35367ceb967",
+      "bodySource": "root_core6_acceptance_raw",
+      "before": null,
+      "role": "actual-Core-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/ROOT-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3771b3d5bdbdd273afd1db0f213d65458a00e6e3",
+      "bytes": 21305,
+      "sha256": "4c222edcf8a7a0b41ad5cc83abf0859dc1dceee7dff503cebfb1fd38bd0ce35d",
+      "before": null,
+      "role": "root-evidence"
+    },
+    {
+      "path": "Evidence/CIReadAccess-20261212-3be487f3/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "508d8484e1e724678e2b3e9c28fd0dc26b2d1a97",
+      "bytes": 3480,
+      "sha256": "0612b8727bd16a26e0d30368a8f028162c2f8b8e4685addbe4dc565a5acd9805",
+      "before": null,
+      "role": "root-evidence"
+    }
+  ],
+  "self": {
+    "path": "Evidence/CIReadAccess-20261212-3be487f3/INTAKE.json",
+    "mode": "100644",
+    "type": "blob",
+    "before": null,
+    "identity": "The manifest omits its own hash to avoid self-reference; the later tree/commit and independent actual tree peer must bind it."
+  },
+  "allUnlistedPathsAndModes": "Inherit exactly from base tree 1d503; no deletion or whole stale-branch replacement.",
+  "sourceSubtreesExpected": {
+    ".github": "b0e0c9fa8aa4d5efa3459f148e59d325e7b327a9",
+    "Scripts": "bdf1cfe642d92a799ac0c76f244324ff9e6fe7ec"
+  },
+  "originalEvidenceTreeExpected": "793950eb007fb69c7d736ecca4f486f36550062c",
+  "actualCore": {
+    "producer": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "run": 48967267567,
+    "job": 150609795700,
+    "rootAcceptance": "909841a972aefa6bae1f90479dc6e3014819b1f4",
+    "successorNotRetested": true
+  },
+  "authorization": "Source/tree/commit publication only; no new keys/secrets/access/native run/release. SDK prior approval request remains pending and TaskVisualizationKit remains separately UNGRANTED.",
+  "publicationGate": "Root must obtain independent final tree/ordered-parent review, re-read both branch heads, and use expected11e895 normal force=false update of the original PR61 branch. Stop on any unjoined movement."
+}
