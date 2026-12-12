@@ -343,21 +343,11 @@ struct ModelsView: View {
     private func priceText(for price: Int16) -> String {
         if price < 0 { return String(localized: "Price unknown", bundle: HanlinLocalization.bundle) }
         if price == 4 { return String(localized: "Paid", bundle: HanlinLocalization.bundle) }
-        let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
-        if currentLanguage.hasPrefix("zh") {
-            switch price {
-            case 0: return "免费"
-            case 1: return "廉价"
-            case 2: return "适中"
-            default: return "昂贵"
-            }
-        } else {
-            switch price {
-            case 0: return "Free"
-            case 1: return "Cheap"
-            case 2: return "Moderate"
-            default: return "Expensive"
-            }
+        switch price {
+        case 0: return String(localized: "Free", bundle: HanlinLocalization.bundle)
+        case 1: return String(localized: "Cheap", table: "ModelPriceTiers", bundle: HanlinLocalization.bundle)
+        case 2: return String(localized: "Moderate", table: "ModelPriceTiers", bundle: HanlinLocalization.bundle)
+        default: return String(localized: "Expensive", table: "ModelPriceTiers", bundle: HanlinLocalization.bundle)
         }
     }
     
