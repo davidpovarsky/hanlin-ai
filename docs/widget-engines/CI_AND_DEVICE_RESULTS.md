@@ -294,3 +294,12 @@ The original `widget-package` workflow selected only `preCancelledPublicGetPrese
 
 [Focused evidence and independent acceptance](../miniapp-sdk/evidence/get-result-pre-cancel01/README.md) retain the complete provider/logs, both artifact identities and all six raw members, original source/gate snapshots and the separate in-memory artifact-reader terminal. Acceptance covers the public pre-cancelled call and malformed-ID precedence in the real unconfigured package host. Configured-app operation, real Shortcuts/Share/Snippet next-action behavior, simulator/device UI and physical acceptance remain open. The original workflow and all dependency locks are unchanged.
 
+
+
+## 2026-12-12 — public Cancel pre-cancellation boundary
+
+The original public Cancel entry now checks task cancellation after UUID validation and before resolving the default store. The 37-byte production addition preserves the existing request-cancellation helper, background execution policy, invocation identity and all 25 older queue-test methods. The candidate source/test blobs are `45d525c33b6c5c6fbf4ef60ee3016d122d331981` and `e0a25d58fce3be8e11dd915a4998b1e2f7b52116`.
+
+Original workflow `360824688` compared baseline `88e2c51a9f7ece13df38eade48fa900c719556c6` ([run 48902933029](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48902933029), job150398342190) with candidate `969d93057328f15753cac9a5711f87c965962302` ([run 48902935824](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48902935824), job150398351550). Both are direct children of `b197251cf171040b7e308cccb5a678b1409d67eb` and use the same final test. Both compiled; the single selected baseline test failed as intended with `.notConfigured`, and the candidate's single selected test passed. Each original Node prerequisite passed9/fail0/skip0. Two other workflow jobs were skipped in each run. Xcode27.2/27B52, Swift6.4.2; GitHub Actions runner, not Scaleway.
+
+Full native comparison and exact ZIP/member custody are in [the Cancel evidence record](../miniapp-sdk/evidence/cancel-public-pre-cancel01/README.md). Source counts26methods/30expandedcases are not executed totals. No configuredhost, realShortcuts/Share/Snippet/device result is inferred. Integration preserves the exact tested Packages tree; its docs/evidence update is not a new CI run or new acceptance for historical results.

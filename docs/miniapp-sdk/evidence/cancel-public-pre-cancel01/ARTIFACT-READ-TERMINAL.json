@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only exact two original workflow evidence ZIPs; no rerun/extraction/files",
+  "readerGitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+  "rows": [
+    {
+      "id": 16584218813,
+      "bytes": 9349,
+      "sha256": "16ccffdf728c465388a7cff10c5f892171c256d6ada52023b1638662cf87a9d1",
+      "run": 48902933029,
+      "head": "88e2c51a9f7ece13df38eade48fa900c719556c6"
+    },
+    {
+      "id": 16585047432,
+      "bytes": 9584,
+      "sha256": "52846ca79d27c559b1dcc84a5892004642b8a3431845cc51e760334e99d5783d",
+      "run": 48902935824,
+      "head": "969d93057328f15753cac9a5711f87c965962302"
+    }
+  ],
+  "sentinel": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_485abe05cfdf47be9443908bebba15ef/cancel_public_exact_two_artifacts0017.py",
+      "[{\"id\":16584218813,\"bytes\":9349,\"sha256\":\"16ccffdf728c465388a7cff10c5f892171c256d6ada52023b1638662cf87a9d1\",\"run\":48902933029,\"head\":\"88e2c51a9f7ece13df38eade48fa900c719556c6\"},{\"id\":16585047432,\"bytes\":9584,\"sha256\":\"52846ca79d27c559b1dcc84a5892004642b8a3431845cc51e760334e99d5783d\",\"run\":48902935824,\"head\":\"969d93057328f15753cac9a5711f87c965962302\"}]"
+    ],
+    "duration": 1.36,
+    "returncode": 0
+  }
+}
