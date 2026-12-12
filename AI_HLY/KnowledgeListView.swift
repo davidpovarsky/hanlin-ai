@@ -258,11 +258,9 @@ struct KnowledgeListView: View {
     private func handleOnAppear() {
         loadHistoryMessages = true
         Task {
-            let records: [KnowledgeRecords] = knowledgeRecords
-            let sortedRecords = sortKnowledgeRecords(records)
             await MainActor.run {
                 loadHistoryMessages = false
-                recordTemp = sortedRecords
+                searchRecords()
             }
         }
     }
@@ -275,7 +273,7 @@ struct KnowledgeListView: View {
     
     private func searchRecords() {
         if searchText.isEmpty {
-            recordTemp = knowledgeRecords.sorted { $0.lastEdited > $1.lastEdited }
+            recordTemp = sortKnowledgeRecords(knowledgeRecords)
         } else {
             let lowerSearch = searchText.lowercased()
             let filtered = knowledgeRecords.filter { record in
