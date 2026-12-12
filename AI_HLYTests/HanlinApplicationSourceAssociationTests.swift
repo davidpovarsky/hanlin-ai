@@ -255,8 +255,11 @@ struct HanlinApplicationSourceAssociationTests {
     @Test
     func sourceAssociationDoesNotBypassOriginalProviderReadiness() throws {
         let container = try database(), context = container.mainContext
-        #expect(throws: HanlinApplicationError.noChatModelReady) {
-            try HanlinConversationCreation.create(in: context, sourceAssociation: Data([1]))
+        do {
+            _ = try HanlinConversationCreation.create(in: context, sourceAssociation: Data([1]))
+            Issue.record("Association bypassed original provider readiness")
+        } catch HanlinApplicationError.noChatModelReady {
+            // Match the original non-Equatable error case; all other errors propagate.
         }
         #expect(try context.fetchCount(FetchDescriptor<ChatRecords>()) == 0)
         #expect(!context.hasChanges)
