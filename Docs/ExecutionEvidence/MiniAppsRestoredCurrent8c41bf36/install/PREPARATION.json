@@ -1,0 +1,156 @@
+{
+  "schema": "HANLIN_MINI_RESTORED_CURRENT_SOURCE_INSTALL_PREPARATION_V1",
+  "status": "UNREVIEWED_SOURCE_ONLY_PREPARATION_NO_EXECUTION_AUTHORITY",
+  "author": "/root/miniapps_release",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseEvidenceCommit": "431717ae9352b518cc234919906f53c6ab961025",
+  "frozenSourceCommit": "8abe8c6cc403a2f8f54aafc48d4f87aa74643d03",
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+  "target": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-restored-current-source01",
+  "sourceInstallation": {
+    "files": 12,
+    "totalBytes": 255151,
+    "members": [
+      {
+        "file": "restored_current_products_boundary.py",
+        "bytes": 14380,
+        "sha256": "844f40dcecb602fac09b68978979675ebab4a4d49a7b34638767549b0f7d4e03",
+        "gitBlob": "68d7a176f710052a0194b65933022f23815fd8f7"
+      },
+      {
+        "file": "successor_packet.py",
+        "bytes": 10010,
+        "sha256": "e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52",
+        "gitBlob": "b52200046294a668844383cc4bb683f5d7fb864f"
+      },
+      {
+        "file": "restore-products-current.py",
+        "bytes": 47295,
+        "sha256": "64637a550d8447af5ff07e15764e4de81995107b346483ba7f8ec53b4b247035",
+        "gitBlob": "81b37c64b5f93c27a5cbf8d615d03ec6744419a6"
+      },
+      {
+        "file": "verify-products-restored-current.py",
+        "bytes": 39953,
+        "sha256": "f1604c1c861cf18dde8a5404a39cfcb812a65268fb24871366cc7459f6acdba9",
+        "gitBlob": "9ac71d04a1255d1dd76180be20699137c12e369c"
+      },
+      {
+        "file": "restored_products_gate_receipts.py",
+        "bytes": 25325,
+        "sha256": "5b337f27439aba5195829d6ad7aa6cc03800c9b330c6dadfd3056657f903691d",
+        "gitBlob": "c624f6e735327774f04e04481753bfeaf03b0d22"
+      },
+      {
+        "file": "run-original-mini8403-ui-restored-current.template.py",
+        "bytes": 27339,
+        "sha256": "71a108678f2b73731e6993581fa655ca75da6769de388ebef4a35b1925aa8a3d",
+        "gitBlob": "8685c382780dd490b564956e8041791cd20962a4"
+      },
+      {
+        "file": "admit-original-mini8403-ui-restored-current.py",
+        "bytes": 30608,
+        "sha256": "2ef8823f424ea7be900f99e1e4816e8d2f14bf078f51312c13f30128673a8d21",
+        "gitBlob": "76f22cf66283425f82fcb9adb91e5bd57c447a84"
+      },
+      {
+        "file": "manage-original-mini8403-fixtures-restored-current.py",
+        "bytes": 22335,
+        "sha256": "0b247c8d7f213c21dbc252bc77c72b5d880539fb6dbab6102792a5f878735243",
+        "gitBlob": "c91be8fb892c3ee6f313f7f0c53a8e8010e3ee6d"
+      },
+      {
+        "file": "prepare_restored_consumer.py",
+        "bytes": 11905,
+        "sha256": "2f553761d9fb8037d44d61cf0f209bb011c34746ec7a60a2f687d8579972a1a6",
+        "gitBlob": "04775bb423f8db18c482f15e81b4c9be2dbdbeb6"
+      },
+      {
+        "file": "MANIFEST.json",
+        "bytes": 1915,
+        "sha256": "1e29d47a7c723a4e38e07dd6a0b3bc215cb217296fc550ff2bac038563b2f06f",
+        "gitBlob": "5ce961c0cac2aed33561c5f22b61873929ce4f32"
+      },
+      {
+        "file": "PLAN.json",
+        "bytes": 17703,
+        "sha256": "1bbff6949041b94bfb45ba09a936897722d3a815b0564f25353ee2d08fa3558a",
+        "gitBlob": "2e249ea4a605f937812a47bf74b6be48861d0aa4"
+      },
+      {
+        "file": "REVIEW.json",
+        "bytes": 6383,
+        "sha256": "c2ad2a9481d0c70d9494bb28ddcc00ea69b3d9beaa1ebf970c53ee2f1993c64c",
+        "gitBlob": "4ff3e52847626b4145c2835f15840d5236fa36f9"
+      }
+    ],
+    "exclusiveDirectoryMode": "0700",
+    "exclusiveFileMode": "0600",
+    "uid": 501,
+    "allowedMutations": "Create the absent private directory and its twelve fixed members; no other Mac file writes by the installer.",
+    "partialFailure": "Retain partial files and report failure; no retry, overwrite, repair or cleanup.",
+    "liveReads": "Only interpreter/path identity, actual granted inputs and the newly installed source readback. No Products, payload, capacity or device probe.",
+    "requestTemplate": {
+      "bytes": 365555,
+      "sha256": "fdc96c8693d4eb9f31b842464c6d7c5bef223477190c57ec415848ea4e4bfb97",
+      "gitBlob": "33bf6f65de6278940194821c0dcc0319d1b84f67"
+    },
+    "separateRequestedTinyPhase": {
+      "newBytes": 2097152,
+      "rssBytes": 134217728,
+      "workSeconds": 20,
+      "cleanupSeconds": 10,
+      "outerSeconds": 30,
+      "maxResultBytes": 32768
+    },
+    "accounting": "This requested tiny phase is separate from restoration. It requires an actual current owner/resource admission; neither the restore request nor a returned historical allocation is borrowed.",
+    "resultQualification": "Require actual terminal return0, exact EXCLUSIVE_SOURCE_PACKET_INSTALLED result, all 12 exact readbacks, no errors, actual controller completion and a later caller ACK. Submission-only background job return is insufficient."
+  },
+  "inputPreparation": {
+    "fullOriginalSource08Plan": {
+      "bytes": 59548,
+      "sha256": "1ef85436d22019e33c72dd4328e1fbbac1089138ec9b5eea13f485d2ac654539",
+      "gitBlob": "93834de922a123d126b9ac016f96cc110aab7a91"
+    },
+    "originalRequiredRows": 94,
+    "mergedUniquePaths": 100,
+    "all 94LiteralRowsPreserved": true,
+    "additionalUniqueRows": "Source08 MANIFEST/REVIEW/PLAN and successor MANIFEST/REVIEW/PLAN; current-cache and fresh-custody authorities already appear in the 94.",
+    "zeroByteHistoricalStreams": 1,
+    "sizeUnspecifiedHistoricalRows": 6,
+    "originalEvidenceBudgetBytes": 67108864,
+    "newRestoreEvidenceBudgetBytes": 33554432,
+    "currentInputsUnfilled": [
+      "Actual coordinator owner/lock join",
+      "Actual current resource admission",
+      "Other owners' remaining future disk/RSS allocations",
+      "Actual UTC coordination observation",
+      "Actual Root executor owner and once grant",
+      "Actual issued/entry-deadline times"
+    ],
+    "grantHandling": "build_restore_binding validates and returns the exact supplied actual Root grant bytes; it does not synthesize or rewrite a grant.",
+    "acyclicBinding": "Actual coordination bytes -> Root grant referencing that hash -> exact grant bytes -> request argument hashes. The request template hash is grant-bound; actual request bytes are preserved externally after substitution.",
+    "preparedInputInstallation": "RESTORE-COORDINATION.json and RESTORE-BINDING.json are returned as data. They are excluded from the 12-file source installation and must be installed exclusively under the subsequent explicit current phase scope.",
+    "source08Custody": "Root recovered the three original source08 metadata bodies; M received the complete original PLAN through one separately authorized Git blob read. Root retains full MANIFEST/REVIEW bodies; their exact pins are reused."
+  },
+  "remainingReview": "New installer and pure builder require independent source review and their own grammar qualification. Earlier nine-source/two-caller grammar observations do not cover these new files.",
+  "futureRestore": {
+    "newBytes": 536870912,
+    "rssBytes": 1073741824,
+    "workSeconds": 600,
+    "cleanupSeconds": 60,
+    "outerSeconds": 660,
+    "evidenceBytes": 33554432,
+    "consumerAllocationIncluded": false
+  },
+  "sourceEditsToNineFrozenFiles": 0,
+  "macCalls": 0,
+  "capacityProbes": 0,
+  "allocations": 0,
+  "sourceInstallInvocations": 0,
+  "productsActions": 0,
+  "nativeActions": 0,
+  "nativeGrant": null,
+  "sourceInstallGrant": null
+}

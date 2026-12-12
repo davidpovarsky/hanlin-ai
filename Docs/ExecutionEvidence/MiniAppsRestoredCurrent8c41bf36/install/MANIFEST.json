@@ -1,0 +1,95 @@
+{
+  "schema": "HANLIN_MINI_SOURCE_INSTALL_PREPARATION_MANIFEST_V1",
+  "status": "UNREVIEWED_SOURCE_ONLY_NOT_EXECUTED",
+  "baseEvidenceCommit": "431717ae9352b518cc234919906f53c6ab961025",
+  "entries": [
+    {
+      "path": "install/README.md",
+      "bytes": 8650,
+      "sha256": "964cf5b02fc79f44b175b84fb37124702bc5802626c3f094dfa7deccdc5dc449",
+      "gitBlob": "62b368a9b97e630cc82a60124aee2908a0678102"
+    },
+    {
+      "path": "install/install-source-packet.template.py",
+      "bytes": 12714,
+      "sha256": "895c5bc2d78178624fcdd0a080d4e453943de8309fd2f5dae04adbd0d90ed7fd",
+      "gitBlob": "bd28a86d94669814aff7d46647e7549efad4d9de"
+    },
+    {
+      "path": "install/SOURCE-INSTALL-BUNDLE.json",
+      "bytes": 263642,
+      "sha256": "cf22f5dcfd560842b18ad2a32e54d8c6bf271678ee8434c8d00126463f0abbcc",
+      "gitBlob": "4666992c72225c5f98179d91ffb64c1712afd44a"
+    },
+    {
+      "path": "install/SOURCE-INSTALL-SENTINEL-REQUEST-TEMPLATE.json",
+      "bytes": 365555,
+      "sha256": "fdc96c8693d4eb9f31b842464c6d7c5bef223477190c57ec415848ea4e4bfb97",
+      "gitBlob": "33bf6f65de6278940194821c0dcc0319d1b84f67"
+    },
+    {
+      "path": "install/prepare_restore_inputs.py",
+      "bytes": 14701,
+      "sha256": "85cb3ad34b31e1a65b907101358208a6490c9b8eb7aae4e47fae1746f06a82f5",
+      "gitBlob": "615022d60f2e34d5ef45d129207d82ec5e5bc1b7"
+    },
+    {
+      "path": "install/SOURCE-INSTALL-BINDING.template.json",
+      "bytes": 974,
+      "sha256": "58588bb2b1e5059094873a614be460a32422876ab13fc68e7f9c1a7f9521351e",
+      "gitBlob": "d6721c6a05c6eb2d23e2b47ab581ba8b0d4ae34b"
+    },
+    {
+      "path": "install/CURRENT-COORDINATOR-DECISION.template.json",
+      "bytes": 968,
+      "sha256": "a764a6aaaad3b70e7e440e5a2aa3ba54b14627c403326c1420f2efc84f353624",
+      "gitBlob": "54f04cdd5d465766f062bbc0ec66632c58dda923"
+    },
+    {
+      "path": "install/RESTORE-COORDINATION.template.json",
+      "bytes": 27205,
+      "sha256": "d4ee54825464053b0ff5d086b4e88ac5d88d2e6c1d855be6c0e507136668f0a8",
+      "gitBlob": "de06602f38f11f5ba531051a3fc57366f415d25d"
+    },
+    {
+      "path": "install/RESTORE-BINDING.template.json",
+      "bytes": 1856,
+      "sha256": "4fa7e2a12874c598fe8463278a7fa72c5c665866931a20876a348b92f903ad93",
+      "gitBlob": "69979a61b72c37735774feffed04c7da6b2a2c2d"
+    },
+    {
+      "path": "install/RESTORE-AUTHORITY-BINDINGS.json",
+      "bytes": 24987,
+      "sha256": "af6820eeeb548d37e6c478caef29e9f5b904ae654fe9a1039dae9ccfcce0d231",
+      "gitBlob": "6bc8f5569fcdcf4ccf1072b3538d0bac01266669"
+    },
+    {
+      "path": "install/EXPANSION.json",
+      "bytes": 1383,
+      "sha256": "704041e1179127f5d422cc35afac74b25c1c6608d4e710c10759ffeec3882baf",
+      "gitBlob": "588f9bf3adc0acc16d88788f36e954746bc21188"
+    },
+    {
+      "path": "install/PREPARATION.json",
+      "bytes": 7470,
+      "sha256": "57fb8a82f9381bf6d7e3b9759670c6522946bc627ddd1f1bc29da9025e0ed6ac",
+      "gitBlob": "a4c33156711fd221abc529d72504772bd8f7a2a3"
+    },
+    {
+      "path": "inputs/ui17-source08-PLAN.json",
+      "bytes": 59548,
+      "sha256": "1ef85436d22019e33c72dd4328e1fbbac1089138ec9b5eea13f485d2ac654539",
+      "gitBlob": "93834de922a123d126b9ac016f96cc110aab7a91"
+    }
+  ],
+  "totalArtifactBytes": 789653,
+  "newExecutableSource": [
+    "install/install-source-packet.template.py",
+    "install/prepare_restore_inputs.py"
+  ],
+  "completeExpandedInstaller": "Contained exactly in SOURCE-INSTALL-SENTINEL-REQUEST-TEMPLATE.json; EXPANSION.json binds its standalone bytes.",
+  "frozenNineSourceEdits": 0,
+  "macCalls": 0,
+  "nativeActions": 0,
+  "grantsIssued": 0
+}

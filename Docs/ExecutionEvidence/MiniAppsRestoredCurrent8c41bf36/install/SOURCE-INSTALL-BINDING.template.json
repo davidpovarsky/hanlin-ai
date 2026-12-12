@@ -1,0 +1,33 @@
+{
+  "schema": "HANLIN_MINI_SOURCE_INSTALL_BINDING_V1",
+  "status": "UNISSUED_TEMPLATE",
+  "issuer": "/root",
+  "phase": "restored-current-source-install",
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+  "target": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-restored-current-source01",
+  "bundle": {
+    "bytes": 263642,
+    "sha256": "cf22f5dcfd560842b18ad2a32e54d8c6bf271678ee8434c8d00126463f0abbcc"
+  },
+  "limits": {
+    "newBytes": 2097152,
+    "rssBytes": 134217728,
+    "workSeconds": 20,
+    "cleanupSeconds": 10,
+    "outerSeconds": 30,
+    "sourceBytes": 255151,
+    "files": 12,
+    "maxResultBytes": 32768
+  },
+  "executorOwner": null,
+  "admission": {
+    "originalOwnerJoined": null,
+    "freshTinyMetadataPhase": null,
+    "borrowedFromRestore": false,
+    "coordinationEvidence": null
+  },
+  "issuedAtUTC": null,
+  "entryDeadlineUTC": null,
+  "callsAlreadyInvoked": 0
+}

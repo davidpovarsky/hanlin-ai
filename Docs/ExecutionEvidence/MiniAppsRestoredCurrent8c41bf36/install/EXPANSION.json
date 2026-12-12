@@ -1,0 +1,36 @@
+{
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "template": {
+    "bytes": 12714,
+    "sha256": "895c5bc2d78178624fcdd0a080d4e453943de8309fd2f5dae04adbd0d90ed7fd",
+    "gitBlob": "bd28a86d94669814aff7d46647e7549efad4d9de"
+  },
+  "bundle": {
+    "bytes": 263642,
+    "sha256": "cf22f5dcfd560842b18ad2a32e54d8c6bf271678ee8434c8d00126463f0abbcc",
+    "gitBlob": "4666992c72225c5f98179d91ffb64c1712afd44a"
+  },
+  "encoding": "Base64 of the exact UTF-8 bundle bytes; no newline in the base64 string.",
+  "replacement": {
+    "find": "\"__BUNDLE_BASE64__\"",
+    "count": 1,
+    "replace": "The JSON string literal containing the complete canonical bundle base64."
+  },
+  "expandedSource": {
+    "bytes": 364221,
+    "sha256": "22b02a21dc82858d6d4a243783cc44bf825d17f9e96a7cdf3dd53e8663160748",
+    "gitBlob": "acfd0442f06fda62d7eb45b1779babedd9f4362e"
+  },
+  "shellWrapper": {
+    "bytes": 364365,
+    "sha256": "acf5a787a7947442c208a44eb416372224c5546d878f638302805480b4665d1c",
+    "gitBlob": "097af082f130dd63b45f00be8ee0db5bd27b7982"
+  },
+  "request": {
+    "bytes": 365555,
+    "sha256": "fdc96c8693d4eb9f31b842464c6d7c5bef223477190c57ec415848ea4e4bfb97",
+    "gitBlob": "33bf6f65de6278940194821c0dcc0319d1b84f67"
+  },
+  "requestProjection": "The request content is the exact shell wrapper; only two args are substituted from the separately issued tiny-phase grant.",
+  "execution": 0
+}

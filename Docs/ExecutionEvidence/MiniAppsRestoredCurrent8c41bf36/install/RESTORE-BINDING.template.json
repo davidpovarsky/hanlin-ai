@@ -1,0 +1,52 @@
+{
+  "schema": "HANLIN_MINI_RESTORED_CURRENT_PHASE_BINDING_V1",
+  "status": "UNISSUED_TEMPLATE",
+  "issuer": "/root",
+  "phase": "restore",
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+  "workspaceLock": "/Users/m1/.local/state/mac-storage/locks/4ea2051dd05c608a53531aca.workspace.lock",
+  "executorOwner": null,
+  "sourceManifest": {
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-restored-current-source01/MANIFEST.json",
+    "bytes": 1915,
+    "sha256": "1e29d47a7c723a4e38e07dd6a0b3bc215cb217296fc550ff2bac038563b2f06f"
+  },
+  "sourcePeer": {
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-restored-current-source01/REVIEW.json",
+    "bytes": 6383,
+    "sha256": "c2ad2a9481d0c70d9494bb28ddcc00ea69b3d9beaa1ebf970c53ee2f1993c64c"
+  },
+  "sourcePlan": {
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-restored-current-source01/PLAN.json",
+    "bytes": 17703,
+    "sha256": "1bbff6949041b94bfb45ba09a936897722d3a815b0564f25353ee2d08fa3558a"
+  },
+  "limits": {
+    "workSeconds": 600,
+    "cleanupSeconds": 60,
+    "outerSeconds": 660,
+    "newBytes": 536870912,
+    "rssBytes": 1073741824,
+    "evidenceBytes": 33554432,
+    "cloneSeconds": 110
+  },
+  "admission": {
+    "originalOwnerJoined": null,
+    "currentResourceAdmissionRequired": true,
+    "historicalBudgetsReused": false,
+    "coordinationInputs": null
+  },
+  "issuedAtUTC": null,
+  "entryDeadlineUTC": null,
+  "callsAlreadyInvoked": 0,
+  "outerCaller": {
+    "bytes": 3876,
+    "sha256": "94e0e016368c9e1b8cb9f955b0b9685a62f79f61444a388eecf45212a7d800e1"
+  },
+  "outerRequestTemplate": {
+    "bytes": 4872,
+    "sha256": "ad78b558e808f397261f68f8bde0ec0654eba60279b3c79204ac9ea801c1b5de"
+  },
+  "noConsumerAdmission": true
+}
