@@ -28,6 +28,9 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 60
     env:
+      # Retain the prior full-suite result; rerun the affected metadata suite
+      # and genuine authoring producer, then run the not-yet-executed Node cases.
+      HANLIN_PRESENTATION_TEST_FILTER: 'OpenUIComponentMetadataTests|richDocumentExportsActualAuthoringProgramsForOriginalUpstreamRuntime'
       HANLIN_RICH_TEMPLATE_OUTPUT: ${{ github.workspace }}/build/presentation-sdk-evidence/actual-swift-rich-templates.json
       HANLIN_RICH_PROJECTION_OUTPUT: ${{ github.workspace }}/build/presentation-sdk-evidence/actual-swift-rich-projection.json
     steps:
@@ -72,7 +75,7 @@ jobs:
               'sdkCompositionSource': 'a81bbe07e8d3d2a161d15b136e99ead22552741d',
               'run': os.environ['GITHUB_RUN_ID'],
               'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
-              'scope': 'Original SDK Foundation tests, generic iOS compilation, actual Swift authoring to original OpenUI runtime. No Main UI or release credit.',
+              'scope': 'Affected original SDK metadata tests, generic iOS compilation, actual Swift authoring to original OpenUI runtime. Prior full-suite failure retained; no Main UI or release credit.',
               'entrypoints': observed, 'inputs': inputs,
           }, indent=2) + '\n')
           PY

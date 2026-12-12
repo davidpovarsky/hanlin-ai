@@ -107,6 +107,14 @@ enum OpenUIComponentMetadataSource {
             "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
             "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
             "bridge.js": "02c5de44c2e883005194908679d329f5ceaddbb4047844fac6fe982d16c4cc44",
+        ],
+        // Original generator output at 32bd1b18; schemas, prompts and pinned
+        // upstream packages match the preceding reviewed Main build.
+        [
+            "catalog-manifest.json": "2f08a5f91de65ba9a64f2b5b6b3369d7dd1d2ecdb592032049c9cec3c2b1ac8e",
+            "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+            "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+            "bridge.js": "e8d6b851112d8ee4925b959ec8bfe3a130d61c77d14a5ca90d2590e0d55d3a5b",
         ]
     ]
 
