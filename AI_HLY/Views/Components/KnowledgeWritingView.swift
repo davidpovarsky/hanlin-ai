@@ -668,17 +668,19 @@ struct KnowledgeWritingView: View {
     
     // MARK: 网页解析
     private func processWeb() {
+        guard !isWeb else { return }
+        let input = webInput
         isWeb = true
         Task {
-            guard !webInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            defer { isWeb = false }
+            guard !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 errorMessage = "请输入有效的网页 URL"
                 showErrorAlert = true
-                isWeb = false
                 return
             }
             original = message
             // 支持多 URL 输入：按空格或换行分隔
-            let urls = webInput.components(separatedBy: CharacterSet.whitespacesAndNewlines).filter { !$0.isEmpty }
+            let urls = input.components(separatedBy: CharacterSet.whitespacesAndNewlines).filter { !$0.isEmpty }
             let webPages = await fetchWebPageContent(from: urls)
             var webContentCombined = ""
             for webPage in webPages {
@@ -689,11 +691,12 @@ struct KnowledgeWritingView: View {
             
             webInput = ""
         }
-        isWeb = false
     }
     
     // MARK: 文档解析
     private func processDocument() {
+        guard !isDocument else { return }
+        let selectedURL = selectedDocumentURL
         isDocument = true
         Task {
             defer {
@@ -702,7 +705,7 @@ struct KnowledgeWritingView: View {
                 }
             }
 
-            guard let fileURL = selectedDocumentURL else {
+            guard let fileURL = selectedURL else {
                 await MainActor.run {
                     errorMessage = "请先选择文件"
                     showErrorAlert = true
