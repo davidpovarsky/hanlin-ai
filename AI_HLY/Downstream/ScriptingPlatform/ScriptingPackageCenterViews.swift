@@ -354,12 +354,24 @@ private struct ScriptingImportPreviewSections: View {
 
     private func runtimeReason(_ profile: HanlinRuntimeProfile) -> String {
         switch profile {
-        case .scriptingJSC: return "Original Scripting JavaScript and TypeScript use the compatibility runtime."
-        case .hanlinQuickJS: return "Hanlin manifest selected constrained JavaScript."
-        case .hanlinNode: return "Hanlin manifest selected a trusted Node worker."
-        case .hanlinPython: return "Python entrypoint requires trusted local execution."
-        case .hanlinNativeScript: return "NativeScript provides original native iOS APIs and Core UI."
-        case .hanlinExpo: return "Expo renders React Native and original Expo UI components."
+        case .scriptingJSC:
+            return String(localized: "Original Scripting JavaScript and TypeScript use the compatibility runtime.",
+                table: "MiniAppRuntimeDescriptions", bundle: HanlinLocalization.bundle)
+        case .hanlinQuickJS:
+            return String(localized: "Hanlin manifest selected constrained JavaScript.",
+                table: "MiniAppRuntimeDescriptions", bundle: HanlinLocalization.bundle)
+        case .hanlinNode:
+            return String(localized: "Hanlin manifest selected a trusted Node worker.",
+                table: "MiniAppRuntimeDescriptions", bundle: HanlinLocalization.bundle)
+        case .hanlinPython:
+            return String(localized: "Python entrypoint requires trusted local execution.",
+                table: "MiniAppRuntimeDescriptions", bundle: HanlinLocalization.bundle)
+        case .hanlinNativeScript:
+            return String(localized: "NativeScript provides original native iOS APIs and Core UI.",
+                table: "MiniAppRuntimeDescriptions", bundle: HanlinLocalization.bundle)
+        case .hanlinExpo:
+            return String(localized: "Expo renders React Native and original Expo UI components.",
+                table: "MiniAppRuntimeDescriptions", bundle: HanlinLocalization.bundle)
         }
     }
 }
