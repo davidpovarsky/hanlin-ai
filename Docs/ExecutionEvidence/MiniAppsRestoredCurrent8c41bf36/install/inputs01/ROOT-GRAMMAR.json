@@ -1,0 +1,35 @@
+{
+  "sourcePin": {
+    "bytes": 15719,
+    "sha256": "24dcf70abf5b682e7d2866532ae760247ea95fa1c1758c863b238a4bae9a698e",
+    "gitBlob": "9ae51b943d54371cc69d97c803bba1a0b780f94a"
+  },
+  "sharedHelperNames": [
+    "require",
+    "tick",
+    "digest",
+    "identity",
+    "reference",
+    "unique_object",
+    "parse",
+    "open_directory_chain",
+    "unchanged_chain",
+    "bounded_readback"
+  ],
+  "sharedHelpersByteUnchanged": true,
+  "directoryIdentityMatchesActualResult": true,
+  "grammar": {
+    "status": "PYTHON_GRAMMAR_PASS_TEMPLATE_ONLY",
+    "startedAtUTC": "2026-12-12T02:50:34.925169+00:00",
+    "endedAtUTC": "2026-12-12T02:50:34.936653+00:00",
+    "elapsedSeconds": 0.011479008011519909,
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "pid": 1539902,
+    "warnings": [],
+    "packetExecution": 0,
+    "MacCalls": 0,
+    "testsRun": 0,
+    "oldGrammarReplay": 0
+  },
+  "status": "SOURCE_ONLY_UNISSUED_NO_ACTUAL_INPUT_BUNDLE_OR_GRANTS"
+}

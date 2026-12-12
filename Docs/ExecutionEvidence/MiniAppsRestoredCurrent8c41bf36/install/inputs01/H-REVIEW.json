@@ -1,0 +1,89 @@
+{
+  "status": "SOURCE_ONLY_PREPARATION_REVIEW_CLEAR",
+  "originalSourceReview": {
+    "pin": {
+      "bytes": 5260,
+      "sha256": "f1a12eb931e0ebcc2533e4d02b3f854c9dfbf60b9320e8f0931a7c2cc48729f5",
+      "gitBlob": "0cd66c43d3689164a5c8797f7456bc67289aefbf"
+    },
+    "body": "{\n  \"status\": \"CLEAR_NARROW_TEMPLATE_SOURCE_NO_EXECUTION\",\n  \"reviewer\": \"/root/hanlin_release\",\n  \"author\": \"/root\",\n  \"source\": {\n    \"bytes\": 15719,\n    \"sha256\": \"24dcf70abf5b682e7d2866532ae760247ea95fa1c1758c863b238a4bae9a698e\",\n    \"gitBlob\": \"9ae51b943d54371cc69d97c803bba1a0b780f94a\"\n  },\n  \"sourceRead\": {\n    \"calls\": 1,\n    \"returned\": 1,\n    \"qualified\": 1,\n    \"retries\": 0,\n    \"pending\": 0,\n    \"linesRead\": 314,\n    \"provider\": {\n      \"bytes\": 16713,\n      \"sha256\": \"7a8677547e36b9f97407425426b6fb0fed03c8c5ad69a818dd86f9cec5e4d05d\",\n      \"gitBlob\": \"d865befab6f37db654b533f4fc1baf704331c458\"\n    }\n  },\n  \"verdict\": \"No source correction requested for the exact two-input installer template.\",\n  \"scope\": \"Review of the complete new template only. The placeholder remains unfilled; no actual bundle, metadata grant, expanded request or successful install is manufactured by this review.\",\n  \"findings\": {\n    \"actualDirectory\": \"The fixed device/inode/mode/uid/gid identity exactly matches H's already-held successful 12-file installation result. The existing target is opened through the original no-follow FD chain, checked before/open/after, and added to ongoing ancestor checks. Initial membership must be exactly the original twelve names.\",\n    \"grantAndInputs\": \"The separate metadata grant binds the actual bundle, both ordered file references, owner, source/tree, target, original installation evidence commit, directory identity and exact 2 MiB NEW/128 MiB RSS/20+10/30 limits. Its entry interval is aware, current and at most 900 seconds; callsAlreadyInvoked must be integer zero. Duplicate JSON keys are rejected. Bundle bytes are capped at 128 KiB and each of the two bodies at 64 KiB.\",\n    \"phaseJoin\": \"The two bodies are checked against their pins and exact names. Coordination must match the restoration schema/status/source/tree/owner/workspace lock/runtime root and 600+60/660, 512 MiB NEW/1 GiB RSS limits, with age at most 600 seconds. The restore binding must be current, original-source-reference exact, tied to that single coordination reference, and explicitly exclude consumer admission. These are byte/scope/time joins; genuine issuance remains external.\",\n    \"orderingAndWrite\": \"INPUT_NAMES fixes RESTORE-COORDINATION.json before RESTORE-BINDING.json. Each file uses FD-relative O_CREAT|O_EXCL|O_NOFOLLOW, mode 0600. The code writes and fsyncs before reopening the same name, checks regular-file ownership/mode/link count/size, exact full bytes and stable identity/size/timestamps during readback, and joins the pathname identity. Directory fsync and final exact fourteen-name membership precede success.\",\n    \"failure\": \"Ordinary caught errors produce FAILED_PRESERVED and nonzero exit, retain created or partial inputs, and never remove or overwrite either file. Descriptor-close errors force failure and explicit uncertainty. The output is capped at 32 KiB. Abrupt termination or a missing/partial result cannot establish an absence of side effects or physical closure.\",\n    \"existingSourceBoundary\": \"The template reads original entry names and directory metadata, not old source bodies. It does not independently revalidate the twelve original contents; the existing pinned source loader retains that later responsibility. There is no packet import/exec, subprocess, Products access, restoration, deletion, or automatic next-phase entry in this template.\",\n    \"finiteTiming\": \"The 20-second work deadline is cooperative at bounded loop/check points, matching the already reviewed helper contract. It does not make blocking filesystem calls preemptible. The actual 30-second enclosing request and real terminal/process closure remain separate required evidence.\"\n  },\n  \"callerAndAuthorityLimits\": [\n    \"Root must separately join genuine current owner/resource evidence before issuing the metadata grant; truthy structured coordination evidence is not independently authenticated by this program.\",\n    \"The current separate observer remains UNKNOWN under A's larger 4 MiB NEW/0.25 GiB RSS envelope. The new 2 MiB/128 MiB metadata phase requires its own actual admission; this source review allocates nothing.\",\n    \"The eventual caller must bind the final expanded template, actual inputs and grant. Root's source-only request/scope objects were still being prepared at this review.\",\n    \"Successful installation does not authorize restoration. The original outer loader must check the actual phase binding and freshness again at its own later entry, after actual installation return/readback and closure qualification.\"\n  ],\n  \"attribution\": {\n    \"unchangedHelpers\": \"Root reports actual AST extraction proved ten original helper definitions byte-identical. H read their complete current definitions here but did not reread or rerun the old installer.\",\n    \"grammar\": \"Root reports only this new template passed compile-string grammar on GCP at 02:50:34, PID1539902. H did not repeat that check.\"\n  },\n  \"counts\": {\n    \"sourceGETs\": 1,\n    \"otherAPIs\": 0,\n    \"GitWrites\": 0,\n    \"host\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"custody\": \"Complete new source/provider and this source finding are H-held. Source blob is already durable; no new evidence write is claimed.\"\n}\n"
+  },
+  "originalSourceHandoff": {
+    "pin": {
+      "bytes": 1517,
+      "sha256": "c85890a6c0bc35f8b3cc90f4afd8782cf23684136fd0a3cf34b647cf8d3fd35f",
+      "gitBlob": "a6ee2c844d71aa899d2c420e9f428dbf87a626fb"
+    },
+    "body": "{\n  \"status\": \"CLEAR_NARROW_TEMPLATE_SOURCE_NO_EXECUTION\",\n  \"reviewer\": \"/root/hanlin_release\",\n  \"source\": {\n    \"bytes\": 15719,\n    \"sha256\": \"24dcf70abf5b682e7d2866532ae760247ea95fa1c1758c863b238a4bae9a698e\",\n    \"gitBlob\": \"9ae51b943d54371cc69d97c803bba1a0b780f94a\"\n  },\n  \"findings\": {\n    \"bytes\": 5260,\n    \"sha256\": \"f1a12eb931e0ebcc2533e4d02b3f854c9dfbf60b9320e8f0931a7c2cc48729f5\",\n    \"gitBlob\": \"0cd66c43d3689164a5c8797f7456bc67289aefbf\"\n  },\n  \"correctionRequested\": false,\n  \"actualDirectoryJoin\": \"Matched held successful installation identity dev16777233/inode63966756/mode16832/uid501/gid20\",\n  \"files\": [\n    \"RESTORE-COORDINATION.json\",\n    \"RESTORE-BINDING.json\"\n  ],\n  \"contract\": \"Exactly two new exclusive 0600 files in the existing authenticated private directory; coordination first, binding second, exact readback, failure preserves partial inputs. Original twelve body bytes are not read or modified.\",\n  \"limits\": \"Separate current metadata grant 2 MiB NEW/128 MiB RSS/20 work+10 cleanup/30 outer. Root issuance authenticates actual owner/resource admission; this code adds exact bytes/scope/time joins.\",\n  \"caller\": \"Actual expanded request, grant, input bundle, terminal return and physical closure remain future. Original loader rechecks freshness before any distinct restoration entry.\",\n  \"runtime\": \"SOURCE_ONLY; H compiler/tests/host/native/install/restore actions 0\",\n  \"calls\": {\n    \"entered\": 1,\n    \"returned\": 1,\n    \"qualified\": 1,\n    \"retries\": 0,\n    \"pending\": 0\n  }\n}\n"
+  },
+  "callerReview": {
+    "status": "CLEAR_EXACT_SOURCE_ONLY_CALLER_AND_UNISSUED_SCOPE",
+    "reviewer": "/root/hanlin_release",
+    "reviewedAtUTC": "2026-12-12T03:02:31.735Z",
+    "packet": {
+      "bytes": 170071,
+      "sha256": "aa44e9d4b2e431d955e6c88f35cbfedde6088b6fe1a78af104da00a644d3a6f6",
+      "gitBlob": "f07cc375c6b4954a920bda819f7f803ec3c7e6b7"
+    },
+    "members": {
+      "source": {
+        "bytes": 15719,
+        "sha256": "24dcf70abf5b682e7d2866532ae760247ea95fa1c1758c863b238a4bae9a698e",
+        "gitBlob": "9ae51b943d54371cc69d97c803bba1a0b780f94a"
+      },
+      "requestTemplate": {
+        "bytes": 17232,
+        "sha256": "0df5fbf9d925e15598e44f893ff72071ce2d9de87ffb87d7443b2a475535eee4",
+        "gitBlob": "bebf3aaca900edbfa5e39b4fc23cae0e360cb879"
+      },
+      "scopeTemplate": {
+        "bytes": 1185,
+        "sha256": "e16a28285a1cbcb36009f5e477f4dbec58dded7eb6c3ec410df48ee396ca643b",
+        "gitBlob": "6dc88a7d908d36c0f6bf1b412d7261082ab5ce17"
+      },
+      "readme": {
+        "bytes": 4924,
+        "sha256": "219055fb7a477f6abb2f56c07d95df8e66d59f2f4cada484979a5871cbe7869e",
+        "gitBlob": "05bc9496e01748d51b9d165876bc4e235b96d65e"
+      },
+      "grammarReceipt": {
+        "bytes": 974,
+        "sha256": "2f79683baa6b215bdc8381638c08ee02f2b5dfa1689db1212fece9bde6ddd0be",
+        "gitBlob": "eb09801dcd83e8cf1b8d7ff1c2c83fceafa8a2f6"
+      },
+      "rootActualGrammarProvider": {
+        "bytes": 105003,
+        "sha256": "fcf0738e36c830d1fa1d59ce2f802b56bc275b4b48a24d4ff283c962f77e4673",
+        "gitBlob": "26fd78220a4894891e93eeb5b1c91dd047256b52"
+      }
+    },
+    "wrapper": "Exact fixed Python3.12 -B stdin invocation inside a quoted heredoc. The complete accepted source occurs exactly once; its sole data placeholder is unfilled. Quoted \"$@\" forwards exactly the two future metadata-grant arguments. No new helper import or alternate shell operation appears.",
+    "toolFields": {
+      "link_id": "link_6b11909bc164819188351f827bd80d81",
+      "host_id": "host_a7a5c99a2800101b",
+      "interpreter": "bash",
+      "cwd": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36",
+      "filename": "install-mini-restoration-inputs-source01.sh",
+      "timeout": 30,
+      "background": true,
+      "cleanup": false,
+      "sudo": false,
+      "notify_resend": false,
+      "notify_telegram": false
+    },
+    "scope": "All fixed source/tree/owner/target/actual-directory/installation-evidence and 2 MiB/128 MiB/20+10/30 fields agree with the accepted template. Actual bundle, two input refs, current admissions and entry dates remain null under UNISSUED_TEMPLATE; source entry requires a different actual GRANTED_ONCE status.",
+    "readme": "Preserves current larger 4 MiB NEW/256 MiB RSS unknown-observer allocation; requires independent metadata admission, exact data-only expansion, actual terminal/readback/process closure, no overwrite/retry of partial or expired inputs, and separate original restoration entry.",
+    "correctionRequested": false,
+    "reusedAcceptance": "The original 5260-byte source review is preserved verbatim. The old source and accepted grammar were not re-reviewed or executed. Grammar files are preserved as exact Root-provided evidence, not H runtime credit.",
+    "calls": {
+      "packetGETs": 1,
+      "retries": 0,
+      "host": 0,
+      "compiler": 0,
+      "tests": 0,
+      "native": 0
+    },
+    "future": "No current input bundle, issued metadata grant, actual expanded request, installation or restoration success is asserted."
+  },
+  "scope": "Evidence-only preparation publication. This review issues no metadata/restore/UI/native grant."
+}
