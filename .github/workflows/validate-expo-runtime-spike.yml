@@ -4,17 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       validation_scope:
-        description: Focused widget package verification or the existing app/simulator validation
+        description: Focused package verification or the existing app/simulator validation
         type: choice
         default: full
-        options: [full, widget-package, widget-native-subset, bridge-package]
+        options: [full, widget-package, widget-native-subset, bridge-package, textstudio-package]
       simulator_suite:
         description: Restrict a full simulator run after inspecting dependency impact
         type: choice
         default: all
         options: [all, native-widgets]
       package_test_filter:
-        description: Swift test filter for widget-package scope; narrow this only after checking dependency impact
+        description: Swift test filter for the selected package; textstudio-package requires TextStudioInstanceInputTests
         type: string
         default: 'HanlinDualWidgetEnginesTests|HanlinOriginalScriptWidgetRenderingTests|HanlinScriptExtensionStoreTests|HanlinScriptAnalyzerTests'
       simulator_tests:
@@ -69,17 +69,18 @@ jobs:
             build/widget-native-subset
           retention-days: 14
   validate-widget-package:
-    if: inputs.validation_scope == 'widget-package' || inputs.validation_scope == 'bridge-package'
+    if: inputs.validation_scope == 'widget-package' || inputs.validation_scope == 'bridge-package' || inputs.validation_scope == 'textstudio-package'
     name: Compile widget source and execute package regression tests
     runs-on: xcode-27
     timeout-minutes: 30
     env:
       HANLIN_WIDGET_EVIDENCE_DIR: ${{ github.workspace }}/build-logs/widgets/rendered
       WIDGET_PACKAGE_TEST_FILTER: ${{ inputs.package_test_filter }}
-      WIDGET_PACKAGE_TEST_PATH: ${{ inputs.validation_scope == 'bridge-package' && 'Packages/HanlinMiniAppsBridge' || 'Packages/HanlinPlatform' }}
+      WIDGET_PACKAGE_TEST_PATH: ${{ inputs.validation_scope == 'bridge-package' && 'Packages/HanlinMiniAppsBridge' || inputs.validation_scope == 'textstudio-package' && 'Packages/HanlinTextStudioMiniApp' || 'Packages/HanlinPlatform' }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
+        if: inputs.validation_scope != 'textstudio-package'
         with:
           node-version: 24.5.0
       - name: Select stable SDK without changing the runner default
@@ -105,15 +106,39 @@ jobs:
           mkdir -p build-logs/widgets
           xcodebuild -version | tee build-logs/widgets/toolchain.log
           swift --version | tee -a build-logs/widgets/toolchain.log
-          node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log
+          if [[ "$WIDGET_PACKAGE_TEST_PATH" == 'Packages/HanlinTextStudioMiniApp' ]]; then
+            git rev-parse HEAD | tee build-logs/widgets/checkout-head.log
+            sw_vers | tee -a build-logs/widgets/toolchain.log
+            uname -m | tee -a build-logs/widgets/toolchain.log
+            test "$(uname -s)" = Darwin
+            macos_version="$(sw_vers -productVersion)"
+            macos_major="${macos_version%%.*}"
+            [[ "$macos_major" =~ ^[0-9]+$ ]]
+            test "$macos_major" -ge 26
+          else
+            node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log
+          fi
       - name: Focused widget and affected importer regressions
         shell: bash
         run: |
           set -euo pipefail
           if [[ "$WIDGET_PACKAGE_TEST_PATH" == 'Packages/HanlinMiniAppsBridge' ]]; then
             test "$WIDGET_PACKAGE_TEST_FILTER" = 'MiniAppCatalogLocaleIdentifierTests' || test "$WIDGET_PACKAGE_TEST_FILTER" = 'MiniAppBridgeExactPayloadTests'
+          elif [[ "$WIDGET_PACKAGE_TEST_PATH" == 'Packages/HanlinTextStudioMiniApp' ]]; then
+            test "$WIDGET_PACKAGE_TEST_FILTER" = 'TextStudioInstanceInputTests'
           fi
           swift test --package-path "$WIDGET_PACKAGE_TEST_PATH" --filter "$WIDGET_PACKAGE_TEST_FILTER" 2>&1 | tee build-logs/widgets/package-tests.log
+          if [[ "$WIDGET_PACKAGE_TEST_PATH" == 'Packages/HanlinTextStudioMiniApp' ]]; then
+            expected_methods=(
+              programmaticDraftSurvivesImmediateNativeDrain
+              failedNativeSynchronizationRetainsTheLocalDraftAndStopsEntry
+              nativeSummaryLimitsDoNotRewriteTheOpaqueDraft
+            )
+            for method in "${expected_methods[@]}"; do
+              test "$(grep -Fc "✔ Test ${method}() passed after " build-logs/widgets/package-tests.log)" -eq 1
+            done
+            test "$(grep -Ec '✔ Test run with 3 tests( in 1 suite)? passed after ' build-logs/widgets/package-tests.log)" -eq 1
+          fi
       - uses: actions/cache/save@v6.1.0
         if: success() && inputs.validation_scope == 'widget-package' && steps.widget-spm-cache.outputs.cache-hit != 'true'
         with:
