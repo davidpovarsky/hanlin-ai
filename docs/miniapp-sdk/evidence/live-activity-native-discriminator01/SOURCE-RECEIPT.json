@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_NATIVESCRIPT_LIVE_ACTIVITY_PAIRED_RUNNER_SOURCE_REVIEW",
+  "status": "SOURCE_ONLY_EXECUTION_NOT_RUN_ROOT_ADMISSION_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBase": "a2244476f5633f3972fe569c6705160839985d19",
+  "productProposal": {
+    "receipt": "e14d262050ccc4ed844661988f0679bdb08af851",
+    "manifest": "461478237fa5d8bd80792ac83bb92cbc01270fac",
+    "patch": "03ef3c4351057e2f20541ae3f1c41723c6f3a34a",
+    "authorReadback": "400eafd098483efad525d1ef2261fc73f351850a",
+    "canonical": "f38d26366a54e19b0a03bffdf5fe42a628373dd5",
+    "sourceFixture": "d96bb5a708906c57d31788cbd189a6f3c123be9b",
+    "packagedFixture": "bd95ff77c75d859a8bfd5f192e80ad2ee97b1f53",
+    "nativeImplementationUnchanged": true,
+    "generatedOutputsHandEdited": false
+  },
+  "payloads": [
+    {
+      "name": "SOURCE-BUNDLE.json",
+      "git": "04146f8fbb38acc47cfd7a76b10e6f798c68fa89",
+      "bytes": 256827,
+      "sha256": "8b102f04eae0a0859b425673554586bfaa653490bfa3c529581ea1e0491ce49b",
+      "fullReadback": true
+    },
+    {
+      "name": "INPUTS.json",
+      "git": "249322404df86bd76c82fa8c51ac95e4ee60c87c",
+      "bytes": 45552,
+      "sha256": "75cfae580667290264c76a834030a69afee90daf2fdc54c14360bebd8f31b58e",
+      "fullReadback": true
+    },
+    {
+      "name": "RUN.py",
+      "git": "531ddd0733614aef7d71fb4539ac4b9876437874",
+      "bytes": 21379,
+      "sha256": "fab867dcc4f70f2af6edfbf9744b7ee482111bc643238618a2af93d8711cdec2",
+      "fullReadback": true
+    },
+    {
+      "name": "RUNNER-INVERSE.json",
+      "git": "6a19e02a8e31ff16255c85316b40633a403f30b0",
+      "bytes": 75460,
+      "sha256": "7aa1e4edae2f8bb7e90afc7d0de7572ae7d5875ac74db1838666fb4503c1a47e",
+      "fullReadback": true
+    },
+    {
+      "name": "RUNNER.patch",
+      "git": "0d31164810bf4d8ad01e1a92eca203b13e28118d",
+      "bytes": 68477,
+      "sha256": "ab268dc973ab3d19c5765ac85e8ff320c1670860732a9d78409aaf6b64f41e29",
+      "fullReadback": true
+    },
+    {
+      "name": "MATERIALIZE-PREFIX.py",
+      "git": "c194f7718c3c2b9249212a06704d8d61a61c850f",
+      "bytes": 395122,
+      "sha256": "cbc366aa5845d83fb0e72f91e80fb0c714798ed8c74c59e571df01425d4690ab",
+      "fullReadback": true,
+      "combinedScriptBytes": 416501,
+      "combinedScriptSHA256": "a26a36a5e3237e7fd07b28d2f4fee14fb0a7d381991b7bd6663546c68afb9f7b",
+      "combinedScriptComputedGit": "3a69ca35d1219d161beba672e2f9bc5bd3b619a7",
+      "combinedBodySuffixExact": true
+    }
+  ],
+  "adaptation": {
+    "parent": "5fb69f0c8587ef9f782dad9ac0f938311d9adb61",
+    "parentRole": "Accepted original Expo02 bounded portable wrapper; only its process/resource/custody mechanics are reused.",
+    "groups": 16,
+    "strictHunks": 11,
+    "wholeForwardAndReverseExact": true,
+    "functions": {
+      "parentCount": 26,
+      "candidateCount": 25,
+      "wholeExact": [
+        {
+          "name": "remaining",
+          "bytes": 153,
+          "sha256": "0ee5c6798b4d09fc938195f122856a9179b98ba839dc9481e909725106a8544b"
+        },
+        {
+          "name": "check",
+          "bytes": 96,
+          "sha256": "29e4b2bd6945fc99639b628ca18b46e1bfde1e335553d57a0fbb4525b5a60ac9"
+        },
+        {
+          "name": "now",
+          "bytes": 74,
+          "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9"
+        },
+        {
+          "name": "canonical",
+          "bytes": 214,
+          "sha256": "18d6b396ea292dd373a28f626b053f76822ed4597d82c745d38f4f5d785f94b6"
+        },
+        {
+          "name": "memory",
+          "bytes": 171,
+          "sha256": "4e9a1417a75a4df475e0cdaf36d3d88831da6e1b0af813d4a8f17b1b21750d4d"
+        },
+        {
+          "name": "identity",
+          "bytes": 168,
+          "sha256": "740d2f2006f23196c2738eb297f9ed61d8ebb1b939a3db86619c23e2ea56e09c"
+        },
+        {
+          "name": "allocated",
+          "bytes": 272,
+          "sha256": "ec7a1bab118d4e82e4e1048e521c6f140c2443968a2490f0196dbb024a90b602"
+        },
+        {
+          "name": "owned_rss",
+          "bytes": 419,
+          "sha256": "da88dba925576ed10760fcc0882d55313ba76d91141eaafe494a28ef5558316f"
+        },
+        {
+          "name": "budgets",
+          "bytes": 784,
+          "sha256": "4af5f09672f97994b3a4c261aef5a7a053cafc08c349644cef559f09ef17c34a"
+        },
+        {
+          "name": "emit",
+          "bytes": 239,
+          "sha256": "5762e2c52ac69d9fa03e12f30476e69bb94195bee2c4102f4e41de44d32afc5c"
+        },
+        {
+          "name": "interrupted",
+          "bytes": 97,
+          "sha256": "b25663b6c001077eb40819189f2e437c90686f776a51e37c7b1723b76c1c44ce"
+        },
+        {
+          "name": "group_exists",
+          "bytes": 99,
+          "sha256": "a02c8feab27123eb048673d73d37de7b5686962ffe01754a3c7499933c920b70"
+        },
+        {
+          "name": "stop_group",
+          "bytes": 684,
+          "sha256": "d5a93649c30a2bae7f17fb008e843035f87b4b0b11358b33b20677670917ac38"
+        },
+        {
+          "name": "file_bytes",
+          "bytes": 744,
+          "sha256": "ee0c8e6839f23c271a6768994c078bb4f8f91651f789c0c54bf359e2001c25a1"
+        },
+        {
+          "name": "log_row",
+          "bytes": 193,
+          "sha256": "aa1a88378aff81db6b4dc38f3ea680e82df2f6b81a4bc806b54a5866ec098768"
+        },
+        {
+          "name": "child_limits",
+          "bytes": 228,
+          "sha256": "7cb6f4381e4034db4bf889e642959e9e948741ce00befb7af930e50d1b6cc2fe"
+        },
+        {
+          "name": "invoke",
+          "bytes": 2316,
+          "sha256": "a0c9a8a9a7043821ef5d11c35ef6731339c315b048ebd73adbcc9ecf6ae40c89"
+        },
+        {
+          "name": "verify_tree",
+          "bytes": 908,
+          "sha256": "15fbc620c5b0410ec7c03739e05739a92fc0383014f3996380d7df31f9003aff"
+        },
+        {
+          "name": "hard_budget_snapshot",
+          "bytes": 248,
+          "sha256": "07775668ab052d401357c64d159dfe55c2de9cb5070aadddc1d749f163cb0060"
+        }
+      ],
+      "changed": [
+        "work_alarm",
+        "hard_alarm",
+        "verify_external",
+        "runtime_inputs",
+        "phase_inputs"
+      ],
+      "removed": [
+        "zip_members",
+        "sdk_contract"
+      ],
+      "added": [
+        "output_records"
+      ]
+    },
+    "removedFunctionsReason": "No archive extraction, SDK descriptor discovery, Expo graph or payload staging occurs in this NativeScript-only route.",
+    "changedFunctions": {
+      "work_alarm": "Truthful480/470 labels for the explicit new overall/window data.",
+      "hard_alarm": "NativeScript-specific retained-log diagnostic only; same original owned-group signal condition.",
+      "verify_external": "Read/hash one immutable complete32-object source bundle instead of old source files and nested ZIP/index; retain canonical path, UID, regular file and identity checks.",
+      "runtime_inputs": "Same original Node identity/version checks plus exact130-file TypeScript5.9.3 tree, replacing the unrelated146-file TypeScript6 alias path.",
+      "phase_inputs": "Retain exact29-file path/directory membership;19 immutable source inputs and generated package.json remain exact, while only the original10 output paths may be supplied by the real generator."
+    },
+    "addedFunction": {
+      "output_records": "Reads and records the ten actual generator outputs with stable regular-file identity, SHA256/Git bytes and UTF-8 bodies. No output is synthesized."
+    },
+    "scope": "Data/source staging and the original producer argv only; no replacement compiler, renderer, runtime, package installer or CI workflow."
+  },
+  "bundle": {
+    "meta": {
+      "gitBlob": "04146f8fbb38acc47cfd7a76b10e6f798c68fa89",
+      "bytes": 256827,
+      "sha256": "8b102f04eae0a0859b425673554586bfaa653490bfa3c529581ea1e0491ce49b"
+    },
+    "objectCount": 32,
+    "objectExpandedBytes": 236013,
+    "armFileCount": 29,
+    "baselineBytes": 228802,
+    "candidateBytes": 228866,
+    "baseline": "Original canonical surface plus BOTH final fixtures.",
+    "candidate": "Candidate canonical surface plus the SAME final fixtures.",
+    "threeAuthenticProductInversesRevalidatedAtEntry": true,
+    "offsetUnit": "Python Unicode code points, verified against full UTF-8 preimages/postimages; one old fixture contains non-ASCII characters.",
+    "allSourceBodiesAlreadyFetchedAndGitSHA256Verified": true,
+    "sourceMode": "100644",
+    "generatedOutputPaths": [
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs"
+    ],
+    "immutableSourceRowsPerArm": 19,
+    "generatedPackageMustRemainOldBytes": true
+  },
+  "imports": {
+    "generator": {
+      "path": "Scripts/NativeScript/build-host-services.mjs",
+      "git": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+      "packagesBeyondBorrowedTypeScript": [],
+      "nodeBuiltins": [
+        "node:fs/promises",
+        "node:path",
+        "node:module",
+        "node:url",
+        "node:crypto",
+        "node:child_process"
+      ]
+    },
+    "canonicalImports": [
+      "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "Packages/HanlinExpoUI/src/apple-services.ts"
+    ],
+    "originalNodeSuites": [
+      {
+        "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+        "git": "587e63d4678865be8b61c5eb1353972e702065d7",
+        "topLevelDeclarations": 8,
+        "nestedCaseRows": 6,
+        "imports": "node:test,node:assert/strict and the generated @hanlin/host-services/index.mjs"
+      },
+      {
+        "path": "Scripts/NativeScript/host-service-files.test.mjs",
+        "git": "92d52ec3230b14860f5caf2849b3c7e720488a3e",
+        "topLevelDeclarations": 5,
+        "imports": "node:test,node:assert/strict,node:url and the generated index.mjs"
+      }
+    ],
+    "sourceDerivedTotalTopLevel": 13,
+    "sourceDerivedExpandedCases": 19,
+    "environment": "Explicit PATH/LANG/LC_ALL/PYTHONDONTWRITEBYTECODE/TMPDIR whitelist. No HANLIN_NATIVE_FACADE_UNDER_TEST, NODE_OPTIONS or NODE_PATH is inherited. Thus the original files suite uses its genuine default generated-facade path.",
+    "compiler": "Only the pinned complete TypeScript5.9.3 package including standard lib declarations; no npm or unrelated Node package is required."
+  },
+  "commands": [
+    {
+      "label": "baseline-write",
+      "role": "baseline",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--write",
+        "--typescript-module",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+      ],
+      "expected": "Natural exit1 with the original public-source-valid gate error; all29 baseline bytes unchanged.",
+      "limitations": "Original generator emits a generic error, not detailed unused-ts-expect-error diagnostics. The baseline stops before original negative fixtures, generation and packaged assertions; no downstream baseline acceptance is inferred."
+    },
+    {
+      "label": "candidate-write",
+      "role": "candidate",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--write",
+        "--typescript-module",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+      ],
+      "expected": "Natural0 and exact original TypeScript5.9.3 generated PASS banner after valid, original negative, emit and packaged gates; capture ten real outputs."
+    },
+    {
+      "label": "candidate-check",
+      "role": "candidate",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--check",
+        "--typescript-module",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+      ],
+      "expected": "Natural0, unchanged complete post-write membership, exact original unchanged PASS banner, both original Node suites. Root separately reviews all13/19 actual names/counts and raw output; no native claim."
+    }
+  ],
+  "originalFixtureContract": {
+    "valid": [
+      "valid",
+      "live-activities",
+      "assistant",
+      "workspace",
+      "files"
+    ],
+    "negative": {
+      "invalid": [
+        2322,
+        2345,
+        2353,
+        7006
+      ],
+      "workspace-invalid": [
+        2322,
+        2322,
+        2322,
+        2339,
+        2345,
+        2345,
+        2345,
+        2353,
+        2353
+      ],
+      "files-invalid": [
+        2345,
+        2345,
+        2345
+      ]
+    },
+    "packaged": [
+      "packaged",
+      "files-packaged"
+    ],
+    "nodeSuites": [
+      "Scripts/NativeScript/host-service-actions.test.mjs",
+      "Scripts/NativeScript/host-service-files.test.mjs"
+    ],
+    "sourceDerivedTopLevelTests": 13,
+    "sourceDerivedExpandedTests": 19
+  },
+  "qualification": {
+    "published": [
+      {
+        "name": "RAW-STDOUT.json",
+        "git": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+        "bytes": 30691,
+        "sha256": "26df95e07ade7aa92b8a30e62e00355ac0443aae3cc40235c67bd5f73116813f",
+        "fullReadback": true
+      },
+      {
+        "name": "PROVIDER.json",
+        "git": "0a6de1653d49230fde62ebc34854a31c69c14964",
+        "bytes": 33512,
+        "sha256": "ffacd59dde5c9803ba73445bd157b79a9361053dc43099b4295ea7d1220c9a9e",
+        "fullReadback": true
+      },
+      {
+        "name": "READONLY-QUALIFICATION.py",
+        "git": "0b614d17b7c2d3be468407e215c8810d340a3b6c",
+        "bytes": 40483,
+        "sha256": "59f0e1989d06be79f5d4a9f91094f00fcbb0d70c72965c08f7e07fe82330e33a",
+        "fullReadback": true
+      },
+      {
+        "name": "HANDOFF.json",
+        "git": "fb2d6d3cc641463c2631ad0774968f1e48eafa39",
+        "bytes": 7956,
+        "sha256": "658bb015695b7df3add842be04d3bb75ad3ba91ea51110722534a1fff11e0a1c",
+        "fullReadback": true
+      }
+    ],
+    "actualReturncode": 1,
+    "rawStatus": "READONLY_QUALIFICATION_COMPLETED",
+    "rawResourceGate": "rssWithin128MiB=false",
+    "maxSelfRSSBytes": 162226176,
+    "maxChildRSSBytes": 19767296,
+    "nodeAnd130CompilerFileIdentitiesMatched": true,
+    "scope": "File/read observations are preserved. No whole qualification PASS or successful128MiB resource result is inherited.",
+    "borrowedRoot": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+    "borrowedFiles": 130,
+    "borrowedBytes": 23624971,
+    "borrowedBeforeAfter": "Complete hash/set checks and Node hash/version are repeated around each of the three original commands by the original runtime-input mechanism.",
+    "noInstalledGraphOrFullSDKAcceptanceInferred": true
+  },
+  "budgets": {
+    "wholeSeconds": 480,
+    "workSeconds": 470,
+    "generatorSeconds": 120,
+    "ownedBytes": 33554432,
+    "availableRAMFloor": 1073741824,
+    "tmpfsFreeFloor": 536870912,
+    "entryAvailableRAM": 2684354560,
+    "entryTmpfsFree": 570425344,
+    "forecastNewRAM": 1610612736,
+    "singleFileBytes": 1048576,
+    "logBytesPerStream": 262144,
+    "receiptBytes": 1048576,
+    "cleanupTermSeconds": 2,
+    "cleanupKillSeconds": 2,
+    "classification": "NEW PROPOSED EXPLICIT LIMITS; not measured NativeScript timing or a resource grant.",
+    "extraScriptAndControlBudgetBytes": 2097152,
+    "aggregateProposedDiskEnvelopeBytes": 35651584,
+    "rootBudgetScope": "Execution root only; script/control carrier is accounted separately.",
+    "parentPreserved": "post-walk0.5s sample cooldown, owned PG aggregation, entry/final shared free/RAM floors, immediate childPID/PG event, original TERM2/KILL2, inherited stricter RLIMIT_FSIZE clamp, retained raw logs/events/result.",
+    "rssLimitKind": "Sampled live controller+owned process-group RSS, not RLIMIT_RSS or a guaranteed instantaneous kernel cap; transient sampling gaps remain.",
+    "diskLimitKind": "Sampled owned allocation plus final reservation checks; child files are additionally limited to the minimum of1MiB and inherited finite FSIZE limits.",
+    "evidence": [
+      {
+        "git": "15b1cb2dac0a9b939e295219303a5381b18d10c9",
+        "role": "Historical original Expo declaration/graph check, not this NativeScript generator",
+        "seconds": 25.288761174073443,
+        "peakAggregateOwnRSSBytes": 405749760
+      },
+      {
+        "git": "6b7bfef7271a54354ecb8939efbc99ab44fd4965",
+        "role": "Historical Expo02 TS/Metro comparison in parent wrapper, not NativeScript timing",
+        "totalSeconds": 94.05197178898379,
+        "sampledPeakOwnedRSSBytes": 741519360
+      }
+    ],
+    "reasoning": "These actual observations rule out blindly reusing128MiB. Sequential120s command ceilings within470s work/480s whole and1.5GiB sampled own RSS give finite headroom without promising completion. Root must independently admit fresh shared capacity."
+  },
+  "binding": {
+    "immutableInputCanonicalSHA256": "9d3a69ef8fa0fd16de99b2b52e3d33bc0de9745cccb379e0d985c55a41d5eea5",
+    "onlyRootBoundLeaves": [
+      "root",
+      "sourceBundlePath"
+    ],
+    "unboundInputValues": {
+      "root": null,
+      "sourceBundlePath": null
+    },
+    "rootBoundByTransport": "/dev/shm/shortcuts-live-activity-types-3be487f3-01",
+    "sourceBundleBoundByTransport": "<actual canonical Sentinel script workdir>/live-activity-source-control01/SOURCE-BUNDLE.json",
+    "readOnlySourceBundleParentMode": "0700",
+    "readOnlySourceBundleMode": "0600",
+    "transportPrefix": {
+      "name": "MATERIALIZE-PREFIX.py",
+      "git": "c194f7718c3c2b9249212a06704d8d61a61c850f",
+      "bytes": 395122,
+      "sha256": "cbc366aa5845d83fb0e72f91e80fb0c714798ed8c74c59e571df01425d4690ab",
+      "fullReadback": true,
+      "combinedScriptBytes": 416501,
+      "combinedScriptSHA256": "a26a36a5e3237e7fd07b28d2f4fee14fb0a7d381991b7bd6663546c68afb9f7b",
+      "combinedScriptComputedGit": "3a69ca35d1219d161beba672e2f9bc5bd3b619a7",
+      "combinedBodySuffixExact": true,
+      "classification": "New literal/data transport prefix using the original stdlib exclusive-write pattern; not an old recovered executable or a second process/dispatcher.",
+      "materialization": "Only one absent child directory and one O_EXCL/O_NOFOLLOW file; exact byte/hash/Git checks and full readback; no replace or cleanup.",
+      "sameProcess": true,
+      "appendRequirement": "Append the exact531ddd runner bytes without alteration; set original sys.argv to the two-leaf bound input JSON.",
+      "invocation": {
+        "tool": "sentinel_script_run",
+        "interpreter": "python3",
+        "sudo": false,
+        "cleanup": false,
+        "content": "MATERIALIZE-PREFIX.py bytes immediately followed by RUN.py bytes",
+        "timeout": "Root must bind a finite outer timeout covering prefix plus480s runner; no invocation has occurred."
+      }
+    }
+  },
+  "terminalAndCustody": {
+    "maximumGeneratorCommands": 3,
+    "retryCount": 0,
+    "failuresRetained": true,
+    "automaticCleanup": false,
+    "sourceAndCompilerChecksAfterCompletedCommands": true,
+    "timeoutCaveat": "A timeout/signal can stop later source checks; raw logs/events and all existing files remain, receipt does not upgrade incomplete checks.",
+    "physicalClosure": "Immediate identity records and original owned-PG absence checks are included. Independent Root terminal/physical closure still required for actual acceptance.",
+    "currentActualRuns": [],
+    "actualGeneratedOutputs": null
+  },
+  "validation": {
+    "fullGitReadbacks": true,
+    "sourceBundleObjectHashes": true,
+    "unicodeAwareWholeProductInverses": true,
+    "wholeRunnerInverses": true,
+    "strictPatchForwardReverse": true,
+    "all19OriginalFunctionBodiesExact": true,
+    "pythonSyntaxExecution": false,
+    "nodeExecution": false,
+    "testsExecuted": false,
+    "hostCall": false,
+    "resourceGrant": false,
+    "refMutation": false,
+    "expoInstall": false,
+    "authorityCreated": false,
+    "native49Replay": false
+  }
+}

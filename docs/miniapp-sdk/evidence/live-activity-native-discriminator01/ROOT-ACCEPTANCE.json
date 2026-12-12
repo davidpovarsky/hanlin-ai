@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_ORIGINAL_NATIVESCRIPT_LIVE_ACTIVITY_TYPES_INTAKE",
+  "owner": "/root",
+  "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "repository": "davidpovarsky/hanlin-ai",
+  "acceptedAtUTC": "2026-12-12 04:01:59 UTC",
+  "parent": "a2244476f5633f3972fe569c6705160839985d19",
+  "parentTree": "c9031faa45b9759f9ef1581fb50c13ee28262ac3",
+  "status": "ACCEPTED_ORIGINAL_TYPES_GENERATION_AND_19_NODE_CASES_FOR_EXACT_PRODUCT_COHORT",
+  "problem": "A structural variable with a native root, a ScriptWidget selector and scalar state could pass the public union through the native-surface branch despite the existing runtime selecting the object-state ScriptWidget path.",
+  "change": "Exclude both ScriptWidget selector properties from the existing NativeSurfaceLiveActivityOptions branch with optional never fields. Retain both existing public branches, original runtime behavior and the original generator.",
+  "authoredFiles": [
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "oldGitBlob": "389c4fe3d2c0ba6eaa987f60cf3c3b9b72ea3b8d",
+      "gitBlob": "f38d26366a54e19b0a03bffdf5fe42a628373dd5",
+      "bytes": 3555,
+      "sha256": "bb06fc8a54ede28f13c226ac9d67ee5a9cf12bc998ee45d2073c4e234f4a20c5"
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/live-activities.ts",
+      "oldGitBlob": "6534ee6cd0761637774f3704ff66718eb9fde40f",
+      "gitBlob": "d96bb5a708906c57d31788cbd189a6f3c123be9b",
+      "bytes": 2478,
+      "sha256": "0686a3423aa5ca7ced279c3a19a1b48b6b746231d2f2203a3f9896b1ca363239"
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+      "oldGitBlob": "af657c0b1c939c1172a3c3a25655ee017d8c93fd",
+      "gitBlob": "bd95ff77c75d859a8bfd5f192e80ad2ee97b1f53",
+      "bytes": 3234,
+      "sha256": "37c51e36e74ad0f87f8276fe093f70e89313d095e36639192d7bb8a0673b4366"
+    }
+  ],
+  "generatedFiles": [
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "gitBlob": "7d9578eea81435400c9a8a20721b66c0a275c03f",
+      "bytes": 6566,
+      "sha256": "cc88f8aab092fd45cfe2c602e759286f73789998229aed4677f6960afb8096b4",
+      "oldGitBlob": "ef08535df374026a60e01fdf6c78c75affb2eb6d"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "gitBlob": "a56760abdf3b6753d2bb54f4e52843e3521138da",
+      "bytes": 2934,
+      "sha256": "06a8c26eff9efe39190c811fccf9faa0cb38627b3e69f4b6399313b2aa1bc0d7",
+      "oldGitBlob": "d7b52df3704aa409f4a9fbd7e7c90fa299a3ffea"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "gitBlob": "bdb203f589657b7f7b3a2fae6b20908328a254e6",
+      "bytes": 8118,
+      "sha256": "3ea0d9218fd204b3849fbe9bdbecf417946ac98b7314f900569b9612852e5882",
+      "oldGitBlob": "6a12561637dbdf2491127c405adfb15d0bdf377c"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "gitBlob": "a2e0499d785c93f2f279bd9f7626d1d1b022498e",
+      "bytes": 11433,
+      "sha256": "3360f2f12400cc912730c6fc0cb8720bbe0204668a6f9d87173ab3b7041e20b3",
+      "oldGitBlob": "bc45a3a8a532738edeab079db3050537e29d4ce1"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "gitBlob": "5e98a25b4848b746e6baeaab08df217383a81bc0",
+      "bytes": 3578,
+      "sha256": "fce65888752ec5fa6fedc2911c71ff11ac8ef551a4e342936a348e28fe823628",
+      "oldGitBlob": "c16393938cc3f20bfb134997540a6ce0683a6698"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "gitBlob": "90f45a6d657fb60cf8aa6c31a3d138d0fd5e3491",
+      "bytes": 4566,
+      "sha256": "d8e10e2fd479c75a75d693de3bcfe5a7ad772ae8a2ba09c9ed34fd2cb3f305cb",
+      "oldGitBlob": "fc3e2b4055a16b8540f76a4b5b5402cb567d6869"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "gitBlob": "86de47921a8957ba273e120d8f59e519cc0a60c9",
+      "bytes": 3856,
+      "sha256": "471196a77d3b5e1eb925cd5d5aca4edee05ac338f865a9044a113c34cc85165c",
+      "oldGitBlob": "ca149c6d118fef36031c33e7cb5be6dc2c0742a5"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "gitBlob": "ff5041511143e7d3108360ac9dbb9bf41f30ba03",
+      "bytes": 159,
+      "sha256": "25a98c852b70053a8dfff563ef305cec2d5d1f4ba959924880b24bc7faffff9e",
+      "oldGitBlob": "0685a3ac395a58910fbd400fd3969ad865bf548f"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "gitBlob": "737a02139250a4e1c8e3abc795e401bedea26639",
+      "bytes": 5106,
+      "sha256": "8921295c2ef6b9262ad2c38b095a2679f9a5996d455750b851be305296f87cde",
+      "oldGitBlob": "1362293fed156d7def177b1032ee51c50baee513"
+    }
+  ],
+  "unchangedGeneratedPackage": "67c1071c58c9e62984720f225a3ada3d2f147fd1",
+  "generatedSemantics": "Only the emitted 68-byte optional-never declaration insertion changes beyond the original four-source hash banners. All JavaScript bodies and other generated declaration bodies are unchanged.",
+  "baselineComposition": "Old production type body plus the identical final regression fixtures used by the candidate. The original 29-file producer cohort is otherwise frozen.",
+  "actualJob": "job_2ef49f51ff5f",
+  "provider": {
+    "gitBlob": "7ca59abb1999dad822bfecbb328eaf5f931b1cdd",
+    "bytes": 1470,
+    "sha256": "b9ee19a0231a09b15cba536e46d935f32fbcd818613cc6274ea01bd710d85e10",
+    "fullReadback": true
+  },
+  "rawStdout": {
+    "sha": "66cba8af3130ebd8d054daf77cd2c7aaafa2379c",
+    "bytes": 88296,
+    "sha256": "bef13de5434e7c9da2a85ce054c8ace43b6b14aecbf6bad8014c2fe3b22d86c8"
+  },
+  "physicalResult": {
+    "gitBlob": "ab2ffcb4755ae79e95a77355c4387bf050c540d3",
+    "bytes": 89749,
+    "sha256": "1904291c80b7bef68c67141e2f9b972c5eac4c203dc1fe383dfbc36838c2db59",
+    "fullReadback": true
+  },
+  "physicalClosure": {
+    "gitBlob": "f55abf1a1f6be8709a2c3b90dfef92a64c3ee8e1",
+    "bytes": 34028,
+    "sha256": "c0cb042da7d36fc203b1154300536eed7df4bd2720ca8b5fa58aea1434a9857c",
+    "fullReadback": true
+  },
+  "actualPeer": {
+    "gitBlob": "43eb3357b708e64cdcc70179db1384b100dd76ff",
+    "bytes": 44595,
+    "sha256": "cf2709a6f6210635ededd708075330c93824c2fcad4a29a165d1624308e433b4"
+  },
+  "sourcePeer": {
+    "gitBlob": "3db7097957f846011fb18552450572f9349f41cb",
+    "bytes": 28193,
+    "sha256": "d419c957d459b9b2330b88d97660896dec27a3118b5b527add9377bc73e1aec7"
+  },
+  "runs": [
+    {
+      "label": "baseline-write",
+      "returncode": 1,
+      "durationSeconds": 4.523617635946721,
+      "pid": 1554348,
+      "pgid": 1554348,
+      "timedOut": false
+    },
+    {
+      "label": "candidate-write",
+      "returncode": 0,
+      "durationSeconds": 10.567970982985571,
+      "pid": 1554359,
+      "pgid": 1554359,
+      "timedOut": false
+    },
+    {
+      "label": "candidate-check",
+      "returncode": 0,
+      "durationSeconds": 9.54079971194733,
+      "pid": 1554488,
+      "pgid": 1554488,
+      "timedOut": false
+    }
+  ],
+  "counts": {
+    "nodeTopLevel": 13,
+    "nodeNestedCases": 6,
+    "nodeExpanded": 19,
+    "nodePass": 19,
+    "nodeFail": 0,
+    "nodeCancelled": 0,
+    "nodeSkipped": 0,
+    "nodeTodo": 0,
+    "compilerFixturesAreSeparateFromNodeCount": true
+  },
+  "compiler": {
+    "typescript": "5.9.3",
+    "node": "v24.22.0",
+    "originalGenerator": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+    "compilerBorrowedReadOnly": true,
+    "prior128MiBQualification": "RESOURCE_FAIL_RETAINED",
+    "sampledActualPeakOwnedRSSBytes": 644231168,
+    "admittedSampledCeilingBytes": 1610612736
+  },
+  "custody": {
+    "physicalFiles": 58,
+    "logStreams": 18,
+    "originalEventsLines": 19,
+    "generatedBodies": 10,
+    "knownPIDs": 10,
+    "knownPGIDs": 10,
+    "knownScopeAbsentTwice": true,
+    "observerOwnClosureClaim": false,
+    "arbitraryDescendantsClaim": false,
+    "recovery": {
+      "gitBlob": "411e0cbb7209c55675e1b9288cbbb7877130013a",
+      "bytes": 4011,
+      "sha256": "3e752262190ab8db41af7fc038dd5334354fbb7929e3a14182b605a274fe6576",
+      "fullReadback": true
+    },
+    "firstObserverFailure": {
+      "gitBlob": "4ea6c071fe5e2826e8a1cc2d58d31339cbae5a3c",
+      "bytes": 830,
+      "sha256": "edf458fe454ad66917d7712415c14cb0644c2e6df5381d2f6fc9d8ddefb88b25"
+    }
+  },
+  "baseJoin": {
+    "head": "a2244476f5633f3972fe569c6705160839985d19",
+    "files": [
+      {
+        "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+        "sha": "389c4fe3d2c0ba6eaa987f60cf3c3b9b72ea3b8d"
+      },
+      {
+        "path": "Scripts/NativeScript/Fixtures/HostServices/live-activities.ts",
+        "sha": "6534ee6cd0761637774f3704ff66718eb9fde40f"
+      },
+      {
+        "path": "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+        "sha": "af657c0b1c939c1172a3c3a25655ee017d8c93fd"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+        "sha": "ef08535df374026a60e01fdf6c78c75affb2eb6d"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+        "sha": "d7b52df3704aa409f4a9fbd7e7c90fa299a3ffea"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+        "sha": "6a12561637dbdf2491127c405adfb15d0bdf377c"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+        "sha": "bc45a3a8a532738edeab079db3050537e29d4ce1"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+        "sha": "c16393938cc3f20bfb134997540a6ce0683a6698"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+        "sha": "fc3e2b4055a16b8540f76a4b5b5402cb567d6869"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+        "sha": "ca149c6d118fef36031c33e7cb5be6dc2c0742a5"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+        "sha": "0685a3ac395a58910fbd400fd3969ad865bf548f"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "sha": "1362293fed156d7def177b1032ee51c50baee513"
+      }
+    ],
+    "all12Exact": true
+  },
+  "sourceOwnership": "Previously authenticated bounded Main and Core-owner no-writer joins for the three authored paths and generated outputs; current PR60 head checked again before lease update.",
+  "limits": {
+    "newHeadCIRun": false,
+    "appleNativeRuntimeAcceptance": false,
+    "expoGraphAcceptance": false,
+    "fullHostAcceptance": false,
+    "realShortcutsShareSnippetAcceptance": false,
+    "physicalDeviceAcceptance": false,
+    "SDKPinChanged": false,
+    "locksChanged": false,
+    "workflowChanged": false,
+    "mainMerge": false,
+    "signing": false,
+    "distribution": false
+  }
+}

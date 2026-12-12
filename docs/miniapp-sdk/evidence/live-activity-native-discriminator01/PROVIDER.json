@@ -1,0 +1,45 @@
+{
+  "kind": "SENTINEL_EXISTING_JOB_TERMINAL_METADATA_AND_EXACT_STDOUT_BINDING",
+  "provider": "SentinelX notifications_get",
+  "job": {
+    "id": "job_2ef49f51ff5f",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797046639.9839559,
+    "started_at": "2026-12-12T03:37:20.025115+00:00",
+    "finished_at": "2026-12-12T03:37:50.820593+00:00",
+    "duration_s": 30.8,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 500,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {}
+  },
+  "stdout": {
+    "sha": "66cba8af3130ebd8d054daf77cd2c7aaafa2379c",
+    "bytes": 88296,
+    "sha256": "bef13de5434e7c9da2a85ce054c8ace43b6b14aecbf6bad8014c2fe3b22d86c8"
+  },
+  "physicalReceipt": {
+    "gitBlob": "ab2ffcb4755ae79e95a77355c4387bf050c540d3",
+    "bytes": 89749,
+    "sha256": "1904291c80b7bef68c67141e2f9b972c5eac4c203dc1fe383dfbc36838c2db59",
+    "fullReadback": true
+  },
+  "independentClosure": {
+    "gitBlob": "f55abf1a1f6be8709a2c3b90dfef92a64c3ee8e1",
+    "bytes": 34028,
+    "sha256": "c0cb042da7d36fc203b1154300536eed7df4bd2720ca8b5fa58aea1434a9857c",
+    "fullReadback": true
+  },
+  "scope": "Provider metadata preserved. stdout is the exact full provider output, separately published. No execution replay."
+}

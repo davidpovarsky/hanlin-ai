@@ -331,3 +331,16 @@ Swift Testing reports **49 tests in 3 suites passed**. The complete log joins ev
 [Complete source qualification, provider records, logs, coverage mapping, original artifact custody and independent review](../miniapp-sdk/evidence/combined-native-three-suite01/README.md) are retained together. The 10,413-byte original artifact has SHA-256 `c40ce936d7efcda1e6a6fac9804b0a6438e0b0459aee006292bf67fe7caab2d2`. After transient context restoration, a second read-only retrieval recovered the same immutable three log members; no native execution was repeated.
 
 This is actual combined macOS package acceptance for the exact integrated source. Real Shortcuts/Share/Snippet interaction, physical iPhone/iPad, current standalone SDK iOS-host builds, signing and distribution remain separate open gates. A later documentation-only successor preserves the entire tested non-doc source; it is not represented as another native run.
+
+
+## Live Activity native-branch TypeScript discrimination — 2026-12-12
+
+The existing `NativeSurfaceLiveActivityOptions` now excludes `scriptWidgetEntrypointID` and `widgetInstanceID` with optional-never properties. The existing source and packaged facade fixtures retain their prior assertions and cover structural mixed-selector values. The original native selector/object-state behavior remains unchanged; object-state values may still match the ScriptWidget branch.
+
+Actual original producer job `job_2ef49f51ff5f` completed naturally in30.8s. With identical final fixtures, the old production type failed the original source-valid gate (exit1); candidate `--write` and `--check` both passed. The candidate passed19 original Node cases (13 top-level+6 nested), zero failures/cancellations/skips/todo. Compiler fixture gates are separate and are not counted as extra Node tests. No detailed baseline diagnostic vector or downstream baseline acceptance is claimed.
+
+The actual generator produced10 outputs,9 changed. Beyond their original four-source digest banners, only the68-byte optional-never declaration insertion differs; package.json and all JavaScript bodies are unchanged. All12 product-path preimages were read at a224 and the nine outputs were published from actual captured bytes. Independent peer `43eb3357b708e64cdcc70179db1384b100dd76ff` accepts this exact source/actual scope.
+
+Independent physical closure `f55abf1a1f6be8709a2c3b90dfef92a64c3ee8e1` joins58 source/output files,18 logs,19 event lines and10 known PID/PG pairs absent twice at03:50:41.544/.804UTC. Complete89,749-byte RESULT SHA256 `1904291c80b7bef68c67141e2f9b972c5eac4c203dc1fe383dfbc36838c2db59` was recovered exactly; first observer inventory error and later transport truncation remain documented, with no execution replay. Peak sampledRSS644,231,168B was below its separately admitted1.5GiB bound; earlier128MiB qualification remains RESOURCE_FAIL.
+
+[Full source, actual evidence and scope](../miniapp-sdk/evidence/live-activity-native-discriminator01/README.md). No Apple/Expo/full Host/physical Shortcuts acceptance, new integration-head CI, SDK repin, workflow change, main merge, signing or distribution is inferred.

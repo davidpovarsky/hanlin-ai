@@ -1,0 +1,1093 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ACTUAL_ORIGINAL_NATIVESCRIPT_LIVE_ACTIVITY_TYPE_REVIEW",
+  "status": "CLEAR_ACTUAL_ORIGINAL_NATIVESCRIPT_TYPES_GENERATION_AND_19_NODE_CASES",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBase": "a2244476f5633f3972fe569c6705160839985d19",
+  "raw": {
+    "gitBlob": "66cba8af3130ebd8d054daf77cd2c7aaafa2379c",
+    "bytes": 88296,
+    "sha256": "bef13de5434e7c9da2a85ce054c8ace43b6b14aecbf6bad8014c2fe3b22d86c8",
+    "fullReadbackVerified": true,
+    "format": "Complete UTF-8 JSONL; 22 records; final receipt has all actual generated bodies. Original physical receipt must be joined as its own raw bytes, not as a JSON reserialization."
+  },
+  "sourceBindings": [
+    {
+      "role": "runner",
+      "gitBlob": "531ddd0733614aef7d71fb4539ac4b9876437874",
+      "bytes": 21379,
+      "sha256": "fab867dcc4f70f2af6edfbf9744b7ee482111bc643238618a2af93d8711cdec2"
+    },
+    {
+      "role": "input",
+      "gitBlob": "249322404df86bd76c82fa8c51ac95e4ee60c87c",
+      "bytes": 45552,
+      "sha256": "75cfae580667290264c76a834030a69afee90daf2fdc54c14360bebd8f31b58e"
+    },
+    {
+      "role": "sourceBundle",
+      "gitBlob": "04146f8fbb38acc47cfd7a76b10e6f798c68fa89",
+      "bytes": 256827,
+      "sha256": "8b102f04eae0a0859b425673554586bfaa653490bfa3c529581ea1e0491ce49b"
+    },
+    {
+      "role": "transportPrefix",
+      "gitBlob": "c194f7718c3c2b9249212a06704d8d61a61c850f",
+      "bytes": 395122,
+      "sha256": "cbc366aa5845d83fb0e72f91e80fb0c714798ed8c74c59e571df01425d4690ab"
+    },
+    {
+      "role": "runnerSourceReceipt",
+      "gitBlob": "4356344df7e7b90f91f035375c6ef06042eb991c",
+      "bytes": 21407,
+      "sha256": "150f5d6dbe618a4f7486849bdfc4c3b3c6b7c37ad157b14f8601f2b424a12bb0"
+    },
+    {
+      "role": "soleRunnerSourcePeer",
+      "gitBlob": "3db7097957f846011fb18552450572f9349f41cb",
+      "bytes": 28193,
+      "sha256": "d419c957d459b9b2330b88d97660896dec27a3118b5b527add9377bc73e1aec7"
+    },
+    {
+      "role": "originalGenerator",
+      "gitBlob": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+      "bytes": 7189,
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08"
+    }
+  ],
+  "execution": {
+    "controller": 1554346,
+    "processGroup": 1554346,
+    "startedAt": "2026-12-12T03:37:20.119821+00:00",
+    "finishedAt": "2026-12-12T03:37:50.795526+00:00",
+    "runnerDurationSeconds": 30.675773608963937,
+    "status": "THREE_ORIGINAL_COMMANDS_COMPLETED_RAW_AND_GENERATED_REVIEW_REQUIRED",
+    "operations": [
+      {
+        "label": "baseline-write-before-node-version",
+        "pid": 1554347,
+        "pgid": 1554347,
+        "returncode": 0,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "durationSeconds": 0.10410578595474362,
+        "startedAt": "2026-12-12T03:37:21.360475+00:00",
+        "finishedAt": "2026-12-12T03:37:21.464608+00:00",
+        "command": "/usr/local/bin/node --version",
+        "stdout": "v24.22.0\n"
+      },
+      {
+        "label": "baseline-write",
+        "pid": 1554348,
+        "pgid": 1554348,
+        "returncode": 1,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "durationSeconds": 4.523617635946721,
+        "startedAt": "2026-12-12T03:37:21.625691+00:00",
+        "finishedAt": "2026-12-12T03:37:26.149348+00:00",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/NativeScript/build-host-services.mjs",
+          "--write",
+          "--typescript-module",
+          "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+        ],
+        "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline"
+      },
+      {
+        "label": "baseline-write-after-node-version",
+        "pid": 1554357,
+        "pgid": 1554357,
+        "returncode": 0,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "durationSeconds": 0.10370909993071109,
+        "startedAt": "2026-12-12T03:37:26.773819+00:00",
+        "finishedAt": "2026-12-12T03:37:26.877555+00:00",
+        "command": "/usr/local/bin/node --version",
+        "stdout": "v24.22.0\n"
+      },
+      {
+        "label": "candidate-write-before-node-version",
+        "pid": 1554358,
+        "pgid": 1554358,
+        "returncode": 0,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "durationSeconds": 0.104062583995983,
+        "startedAt": "2026-12-12T03:37:27.649597+00:00",
+        "finishedAt": "2026-12-12T03:37:27.753698+00:00",
+        "command": "/usr/local/bin/node --version",
+        "stdout": "v24.22.0\n"
+      },
+      {
+        "label": "candidate-write",
+        "pid": 1554359,
+        "pgid": 1554359,
+        "returncode": 0,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "durationSeconds": 10.567970982985571,
+        "startedAt": "2026-12-12T03:37:27.917351+00:00",
+        "finishedAt": "2026-12-12T03:37:38.485349+00:00",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/NativeScript/build-host-services.mjs",
+          "--write",
+          "--typescript-module",
+          "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+        ],
+        "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate"
+      },
+      {
+        "label": "candidate-write-after-node-version",
+        "pid": 1554486,
+        "pgid": 1554486,
+        "returncode": 0,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "durationSeconds": 0.10501522896811366,
+        "startedAt": "2026-12-12T03:37:39.131442+00:00",
+        "finishedAt": "2026-12-12T03:37:39.236484+00:00",
+        "command": "/usr/local/bin/node --version",
+        "stdout": "v24.22.0\n"
+      },
+      {
+        "label": "candidate-check-before-node-version",
+        "pid": 1554487,
+        "pgid": 1554487,
+        "returncode": 0,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "durationSeconds": 0.10450886399485171,
+        "startedAt": "2026-12-12T03:37:40.029878+00:00",
+        "finishedAt": "2026-12-12T03:37:40.134416+00:00",
+        "command": "/usr/local/bin/node --version",
+        "stdout": "v24.22.0\n"
+      },
+      {
+        "label": "candidate-check",
+        "pid": 1554488,
+        "pgid": 1554488,
+        "returncode": 0,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "durationSeconds": 9.54079971194733,
+        "startedAt": "2026-12-12T03:37:40.313537+00:00",
+        "finishedAt": "2026-12-12T03:37:49.854368+00:00",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/NativeScript/build-host-services.mjs",
+          "--check",
+          "--typescript-module",
+          "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+        ],
+        "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate"
+      },
+      {
+        "label": "candidate-check-after-node-version",
+        "pid": 1554548,
+        "pgid": 1554548,
+        "returncode": 0,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "durationSeconds": 0.10429619497153908,
+        "startedAt": "2026-12-12T03:37:50.499352+00:00",
+        "finishedAt": "2026-12-12T03:37:50.603677+00:00",
+        "command": "/usr/local/bin/node --version",
+        "stdout": "v24.22.0\n"
+      }
+    ],
+    "provider": {
+      "jobID": "job_2ef49f51ff5f",
+      "status": "succeeded",
+      "naturalExit": 0,
+      "startedAt": "2026-12-12T03:37:20.025115+00:00",
+      "finishedAt": "2026-12-12T03:37:50.820593+00:00",
+      "durationSeconds": 30.8,
+      "outputTruncated": false,
+      "outerTimeoutSeconds": 500
+    }
+  },
+  "originalGateReview": {
+    "baseline": {
+      "naturalExit": 1,
+      "sourceValidGateObserved": true,
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/baseline-write.stderr",
+        "bytes": 464,
+        "sha256": "a2370d9cb0552872c29c8fcebf839b2cc07f03aaca8c1c4a32cf2cc0719c0241",
+        "text": "file:///dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline/Scripts/NativeScript/build-host-services.mjs:24\nif (valid.length) throw new Error('The public NativeScript runtime facade example does not typecheck.');\n                        ^\n\nError: The public NativeScript runtime facade example does not typecheck.\n    at file:///dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline/Scripts/NativeScript/build-host-services.mjs:24:25\n\nNode.js v24.22.0\n",
+        "textIsComplete": true
+      },
+      "scope": "The original compiler reached its source-valid fixture check and produced its original generic error. It did not emit a complete diagnostic vector; do not attribute TS2578 or individual negative cases as actually printed. No downstream baseline emission, packaged fixture, or Node-suite acceptance."
+    },
+    "candidateWrite": {
+      "naturalExit": 0,
+      "allSourceAndExpectedNegativeCodeGatesReached": true,
+      "generated10": true,
+      "packagedGatesReached": true,
+      "banner": "PASS: TypeScript5.9.3 strict native facade, declarations and JS generated; native execution is a separate gate.\n"
+    },
+    "candidateCheck": {
+      "naturalExit": 0,
+      "allOriginalStrictGatesReached": true,
+      "all10OutputsUnchangedAgainstFreshEmit": true,
+      "packagedGatesReached": true,
+      "nodeSuitesExecuted": true,
+      "banner": "PASS: TypeScript5.9.3 strict native facade, declarations and JS unchanged; native execution is a separate gate."
+    },
+    "fixtures": {
+      "valid": [
+        "valid",
+        "live-activities",
+        "assistant",
+        "workspace",
+        "files"
+      ],
+      "negative": {
+        "invalid": [
+          2322,
+          2345,
+          2353,
+          7006
+        ],
+        "workspace-invalid": [
+          2322,
+          2322,
+          2322,
+          2339,
+          2345,
+          2345,
+          2345,
+          2353,
+          2353
+        ],
+        "files-invalid": [
+          2345,
+          2345,
+          2345
+        ]
+      },
+      "packaged": [
+        "packaged",
+        "files-packaged"
+      ],
+      "nodeSuites": [
+        "Scripts/NativeScript/host-service-actions.test.mjs",
+        "Scripts/NativeScript/host-service-files.test.mjs"
+      ],
+      "sourceDerivedTopLevelTests": 13,
+      "sourceDerivedExpandedTests": 19
+    },
+    "sameFinalFixturesBothArms": true,
+    "newTypeRegression": "Two new expected errors in the source facade fixture and two in the packaged facade fixture reject nonfresh root+ScriptWidget-selector+scalar-state requests. Positive root+scalar and ScriptWidget+object routes remain covered; these compiler assertions are not Node test count entries.",
+    "originalSourceLineAttribution": {
+      "canonicalFacadeDiagnosticGate": 20,
+      "sourceValidDiagnosticGate": 24,
+      "negativeFixturesAfterSourceValidGate": true,
+      "packagedAfterEmission": true,
+      "nodeSuitesOnlyWithinCheck": true
+    }
+  },
+  "nodeTests": {
+    "suites": [
+      {
+        "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+        "gitBlob": "587e63d4678865be8b61c5eb1353972e702065d7",
+        "bytes": 9611,
+        "topLevelNames": [
+          "workspace facade retains its native provider and does not retry an acknowledged publication",
+          "bound action handlers retain their provider across overlapping async results",
+          "malformed input and synchronous or asynchronous handler failures return one owned error",
+          "untyped invalid output is rejected at the existing native JSON boundary",
+          "non-string handler error messages fail once and retain the provider for the next request",
+          "unprintable handler rejections fail once while ordinary strings and later requests remain usable",
+          "non-finite action results fail once and the same provider services the next request",
+          "finite numeric action results and explicit null retain their JSON value"
+        ]
+      },
+      {
+        "path": "Scripts/NativeScript/host-service-files.test.mjs",
+        "gitBlob": "92d52ec3230b14860f5caf2849b3c7e720488a3e",
+        "bytes": 5349,
+        "topLevelNames": [
+          "files transport retains original wire operations, areas and missing versus empty bytes",
+          "files transport captures independent providers across reverse-order completion",
+          "files transport propagates actual native errors without retry or a fallback route",
+          "files transport rejects missing, malformed or false read/write/delete/list receipts",
+          "files transport reports a write only after the original operation acknowledges it"
+        ]
+      }
+    ],
+    "sourceTopLevel": 13,
+    "actualTopLevel": 13,
+    "actualNested": 6,
+    "actualExpanded": 19,
+    "topNamesExact": true,
+    "nestedNames": [
+      "root NaN",
+      "root positive Infinity",
+      "root negative Infinity",
+      "nested object NaN",
+      "nested array positive Infinity",
+      "nested object-array negative Infinity"
+    ],
+    "stats": {
+      "tests": 19,
+      "suites": 0,
+      "pass": 19,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "checkSourcePassCountStandaloneFromStrictFixtureGates": true,
+    "strictFixtureCountsNotAddedToNodeTestCount": true
+  },
+  "generated": {
+    "expectedOutputSetExact": true,
+    "totalFiles": 10,
+    "totalBytes": 46463,
+    "changedFiles": 9,
+    "wholeUnchangedPackage": true,
+    "digestAlgorithm": "SHA256 of the concatenated original UTF-8 bytes of the four source paths in generator order.",
+    "bannerInputs": [
+      "Scripts/NativeScript/host-services.ts",
+      "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "Packages/HanlinExpoUI/src/apple-services.ts"
+    ],
+    "sourceHashes": {
+      "baseline": "09ccd631f9ec753729817d939728dcf5078c2d46f5a39fed389ed7e336046a77",
+      "candidate": "0b65ce4d13e5817363b3bc193f4845d3edc28cce099f20df5b5636938fc5e582"
+    },
+    "all9NewBannerDigestsExact": true,
+    "exactOnlyNonBannerDifference": {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "offsetWithoutBanner": 1953,
+      "beforeText": "",
+      "afterText": "    scriptWidgetEntrypointID?: never;\n    widgetInstanceID?: never;\n",
+      "insertedBytes": 68,
+      "uniqueInsertion": true,
+      "wholeReverseExact": true
+    },
+    "allOtherGeneratedBodiesIdenticalAfterRemovingOneOriginalBannerLine": true,
+    "rows": [
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+        "before": {
+          "gitBlob": "ef08535df374026a60e01fdf6c78c75affb2eb6d",
+          "bytes": 6566,
+          "sha256": "cd6c637bdf64650da42e02138008c22b74aaeeb01d7141adcc92c4f0df7cbdd3"
+        },
+        "after": {
+          "gitBlob": "7d9578eea81435400c9a8a20721b66c0a275c03f",
+          "bytes": 6566,
+          "sha256": "cc88f8aab092fd45cfe2c602e759286f73789998229aed4677f6960afb8096b4"
+        },
+        "verified": true,
+        "wholeExact": false,
+        "bodyAfterBannerExact": true,
+        "oldBannerMatches": true,
+        "newBannerMatches": true,
+        "deltaBytes": 0
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+        "before": {
+          "gitBlob": "d7b52df3704aa409f4a9fbd7e7c90fa299a3ffea",
+          "bytes": 2934,
+          "sha256": "eda7fd2ad019c5e20bd2373305fcb5e53169a02e0f95f4c673b8a244bffd9b88"
+        },
+        "after": {
+          "gitBlob": "a56760abdf3b6753d2bb54f4e52843e3521138da",
+          "bytes": 2934,
+          "sha256": "06a8c26eff9efe39190c811fccf9faa0cb38627b3e69f4b6399313b2aa1bc0d7"
+        },
+        "verified": true,
+        "wholeExact": false,
+        "bodyAfterBannerExact": true,
+        "oldBannerMatches": true,
+        "newBannerMatches": true,
+        "deltaBytes": 0
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+        "before": {
+          "gitBlob": "6a12561637dbdf2491127c405adfb15d0bdf377c",
+          "bytes": 8118,
+          "sha256": "21521b61e9497e0f85394c938e7232035f913f577e8393c805de24a04b573b7b"
+        },
+        "after": {
+          "gitBlob": "bdb203f589657b7f7b3a2fae6b20908328a254e6",
+          "bytes": 8118,
+          "sha256": "3ea0d9218fd204b3849fbe9bdbecf417946ac98b7314f900569b9612852e5882"
+        },
+        "verified": true,
+        "wholeExact": false,
+        "bodyAfterBannerExact": true,
+        "oldBannerMatches": true,
+        "newBannerMatches": true,
+        "deltaBytes": 0
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+        "before": {
+          "gitBlob": "bc45a3a8a532738edeab079db3050537e29d4ce1",
+          "bytes": 11433,
+          "sha256": "5f6c50bc664c6c3c97694c79849218b9d4dd81e8f3416b59aa9d34bc23cef801"
+        },
+        "after": {
+          "gitBlob": "a2e0499d785c93f2f279bd9f7626d1d1b022498e",
+          "bytes": 11433,
+          "sha256": "3360f2f12400cc912730c6fc0cb8720bbe0204668a6f9d87173ab3b7041e20b3"
+        },
+        "verified": true,
+        "wholeExact": false,
+        "bodyAfterBannerExact": true,
+        "oldBannerMatches": true,
+        "newBannerMatches": true,
+        "deltaBytes": 0
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+        "before": {
+          "gitBlob": "c16393938cc3f20bfb134997540a6ce0683a6698",
+          "bytes": 3578,
+          "sha256": "ed9c93408afc607dc1cbaee4247c90959c0dcd9911063a6c9876d6cba012c0df"
+        },
+        "after": {
+          "gitBlob": "5e98a25b4848b746e6baeaab08df217383a81bc0",
+          "bytes": 3578,
+          "sha256": "fce65888752ec5fa6fedc2911c71ff11ac8ef551a4e342936a348e28fe823628"
+        },
+        "verified": true,
+        "wholeExact": false,
+        "bodyAfterBannerExact": true,
+        "oldBannerMatches": true,
+        "newBannerMatches": true,
+        "deltaBytes": 0
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+        "before": {
+          "gitBlob": "fc3e2b4055a16b8540f76a4b5b5402cb567d6869",
+          "bytes": 4566,
+          "sha256": "3f424112649c438199398caab40d9eed12dff3f58d73441c9e87783f268f98a9"
+        },
+        "after": {
+          "gitBlob": "90f45a6d657fb60cf8aa6c31a3d138d0fd5e3491",
+          "bytes": 4566,
+          "sha256": "d8e10e2fd479c75a75d693de3bcfe5a7ad772ae8a2ba09c9ed34fd2cb3f305cb"
+        },
+        "verified": true,
+        "wholeExact": false,
+        "bodyAfterBannerExact": true,
+        "oldBannerMatches": true,
+        "newBannerMatches": true,
+        "deltaBytes": 0
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
+        "before": {
+          "gitBlob": "67c1071c58c9e62984720f225a3ada3d2f147fd1",
+          "bytes": 147,
+          "sha256": "c42e3fe3eb38b7289ba3cf49ca0b56bcbd7ac2d27d68955f27e3d5e33e642a7e"
+        },
+        "after": {
+          "gitBlob": "67c1071c58c9e62984720f225a3ada3d2f147fd1",
+          "bytes": 147,
+          "sha256": "c42e3fe3eb38b7289ba3cf49ca0b56bcbd7ac2d27d68955f27e3d5e33e642a7e"
+        },
+        "verified": true,
+        "wholeExact": true,
+        "bodyAfterBannerExact": true,
+        "oldBannerMatches": false,
+        "newBannerMatches": false,
+        "deltaBytes": 0
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+        "before": {
+          "gitBlob": "ca149c6d118fef36031c33e7cb5be6dc2c0742a5",
+          "bytes": 3788,
+          "sha256": "94e1a1f06d0bb475dbf176483f601b4d48ae811d1b4a8148a4ffcac3999ef811"
+        },
+        "after": {
+          "gitBlob": "86de47921a8957ba273e120d8f59e519cc0a60c9",
+          "bytes": 3856,
+          "sha256": "471196a77d3b5e1eb925cd5d5aca4edee05ac338f865a9044a113c34cc85165c"
+        },
+        "verified": true,
+        "wholeExact": false,
+        "bodyAfterBannerExact": false,
+        "oldBannerMatches": true,
+        "newBannerMatches": true,
+        "deltaBytes": 68
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+        "before": {
+          "gitBlob": "0685a3ac395a58910fbd400fd3969ad865bf548f",
+          "bytes": 159,
+          "sha256": "c7714008a3c83de26732ba2cad8614f4e065023c233e15df1a665016e3bde60c"
+        },
+        "after": {
+          "gitBlob": "ff5041511143e7d3108360ac9dbb9bf41f30ba03",
+          "bytes": 159,
+          "sha256": "25a98c852b70053a8dfff563ef305cec2d5d1f4ba959924880b24bc7faffff9e"
+        },
+        "verified": true,
+        "wholeExact": false,
+        "bodyAfterBannerExact": true,
+        "oldBannerMatches": true,
+        "newBannerMatches": true,
+        "deltaBytes": 0
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "before": {
+          "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+          "bytes": 5106,
+          "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e"
+        },
+        "after": {
+          "gitBlob": "737a02139250a4e1c8e3abc795e401bedea26639",
+          "bytes": 5106,
+          "sha256": "8921295c2ef6b9262ad2c38b095a2679f9a5996d455750b851be305296f87cde"
+        },
+        "verified": true,
+        "wholeExact": false,
+        "bodyAfterBannerExact": true,
+        "oldBannerMatches": true,
+        "newBannerMatches": true,
+        "deltaBytes": 0
+      }
+    ],
+    "immutableOutputIdentities": "These Git identities were independently computed from the ten complete actual output bodies embedded in the original receipt and matched the physical observer. A separate generated-body publication is not assumed.",
+    "unchangedRuntimeSemantics": "All JavaScript module bodies and the workspace type projection are identical after removing their single generated banner. system-surfaces.d.ts is identical except the exact 68-byte two-field insertion."
+  },
+  "sourceAndRuntime": {
+    "all32BundleObjectsFullRehashed": true,
+    "all29RowsBothRolesJoined": true,
+    "sourceFailures": [],
+    "exactSourceRoleTotals": {
+      "baseline": 228802,
+      "candidate": 228866
+    },
+    "operationNamesExact": true,
+    "naturalExpectedCodesExact": true,
+    "runRecordsAreExactOperationCopies": true,
+    "eventsCount": {
+      "starts": 9,
+      "finishes": 9
+    },
+    "eventsHaveAll9PIDs": true,
+    "allNoTimeout": true,
+    "reportedOwnedGroupAbsence": true,
+    "sourceStates": {
+      "baselineUnchanged": true,
+      "candidateAfterWritePlus68": true,
+      "all29FinalRowsExact": true
+    },
+    "runtimeCheckCount": 6,
+    "beforeAfterNodeVersions": 6,
+    "compilerVersion": "5.9.3",
+    "compilerFiles": 130,
+    "compilerBytes": 23624971,
+    "compilerBeforeAfterAllTrue": true,
+    "limitsExactlyBound": true,
+    "postReceiptPass": true,
+    "externalBundleUnchangedWithinOriginalRun": true,
+    "independentObserverRepeatedCompilerHash": false
+  },
+  "rawLogBodies": {
+    "count": 18,
+    "allFullSHAAndSizeExact": true,
+    "rows": [
+      {
+        "operation": "baseline-write-before-node-version",
+        "stream": "stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "gitBlob": "cdd6de7dffec39144b207e3f1cb2423382dfdc7d",
+        "exact": true
+      },
+      {
+        "operation": "baseline-write-before-node-version",
+        "stream": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "exact": true
+      },
+      {
+        "operation": "baseline-write",
+        "stream": "stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "exact": true
+      },
+      {
+        "operation": "baseline-write",
+        "stream": "stderr",
+        "bytes": 464,
+        "sha256": "a2370d9cb0552872c29c8fcebf839b2cc07f03aaca8c1c4a32cf2cc0719c0241",
+        "gitBlob": "918deb2af789752eaab6479a5e6c328f41545864",
+        "exact": true
+      },
+      {
+        "operation": "baseline-write-after-node-version",
+        "stream": "stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "gitBlob": "cdd6de7dffec39144b207e3f1cb2423382dfdc7d",
+        "exact": true
+      },
+      {
+        "operation": "baseline-write-after-node-version",
+        "stream": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "exact": true
+      },
+      {
+        "operation": "candidate-write-before-node-version",
+        "stream": "stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "gitBlob": "cdd6de7dffec39144b207e3f1cb2423382dfdc7d",
+        "exact": true
+      },
+      {
+        "operation": "candidate-write-before-node-version",
+        "stream": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "exact": true
+      },
+      {
+        "operation": "candidate-write",
+        "stream": "stdout",
+        "bytes": 112,
+        "sha256": "7f655f532fc99ed42bc980f3062eea39147697d1bf6d6a3cfd8aeaeabf55e6d3",
+        "gitBlob": "d520d7a09a3927d107ff8ca5d9a048ad1cd4065d",
+        "exact": true
+      },
+      {
+        "operation": "candidate-write",
+        "stream": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "exact": true
+      },
+      {
+        "operation": "candidate-write-after-node-version",
+        "stream": "stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "gitBlob": "cdd6de7dffec39144b207e3f1cb2423382dfdc7d",
+        "exact": true
+      },
+      {
+        "operation": "candidate-write-after-node-version",
+        "stream": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "exact": true
+      },
+      {
+        "operation": "candidate-check-before-node-version",
+        "stream": "stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "gitBlob": "cdd6de7dffec39144b207e3f1cb2423382dfdc7d",
+        "exact": true
+      },
+      {
+        "operation": "candidate-check-before-node-version",
+        "stream": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "exact": true
+      },
+      {
+        "operation": "candidate-check",
+        "stream": "stdout",
+        "bytes": 1876,
+        "sha256": "279b949220693e7363a8d3b8d77e695ebbda34ff7cb499483577877124c6b331",
+        "gitBlob": "04cf4ab18740a7129d1ed249bf460d74400b56d4",
+        "exact": true
+      },
+      {
+        "operation": "candidate-check",
+        "stream": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "exact": true
+      },
+      {
+        "operation": "candidate-check-after-node-version",
+        "stream": "stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "gitBlob": "cdd6de7dffec39144b207e3f1cb2423382dfdc7d",
+        "exact": true
+      },
+      {
+        "operation": "candidate-check-after-node-version",
+        "stream": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "exact": true
+      }
+    ]
+  },
+  "resources": {
+    "limits": {
+      "wholeSeconds": 480,
+      "workSeconds": 470,
+      "generatorSeconds": 120,
+      "ownedBytes": 33554432,
+      "availableRAMFloor": 1073741824,
+      "tmpfsFreeFloor": 536870912,
+      "entryAvailableRAM": 2684354560,
+      "entryTmpfsFree": 570425344,
+      "forecastNewRAM": 1610612736,
+      "singleFileBytes": 1048576,
+      "logBytesPerStream": 262144,
+      "receiptBytes": 1048576,
+      "cleanupTermSeconds": 2,
+      "cleanupKillSeconds": 2
+    },
+    "entry": {
+      "tmpfsFreeBytes": 921264128,
+      "availableRAM": 3735007232,
+      "ownedAllocatedBytes": 0,
+      "sampledOwnedRSSBytes": 20488192
+    },
+    "preCreation": {
+      "tmpfsFreeBytes": 921264128,
+      "availableRAM": 3735007232,
+      "ownedAllocatedBytes": 0,
+      "sampledOwnedRSSBytes": 22126592
+    },
+    "inheritedFileSizeLimit": [
+      -1,
+      -1
+    ],
+    "effectiveChildFileSizeCeiling": 1048576,
+    "beforeReceipt": {
+      "ownedAllocatedBytes": 634880,
+      "tmpfsFreeBytes": 920629248,
+      "availableRAM": 3610427392,
+      "sampledPeakOwnedRSSBytes": 644231168,
+      "sampledPeakOwnedAllocatedBytes": 634880
+    },
+    "afterReceipt": {
+      "ownedAllocatedBytes": 724992,
+      "tmpfsFreeBytes": 920539136,
+      "availableRAM": 3610427392,
+      "sampledPeakOwnedRSSBytes": 644231168,
+      "sampledPeakOwnedAllocatedBytes": 634880
+    },
+    "postReceiptResourceChecksPassed": true,
+    "semantics": "The 1.5 GiB RSS ceiling was sampled for the controller and owned process groups; this is not an instantaneous kernel memory cap. The separately owned Sentinel script/control allocation was 679936 B against 2097152 B. Prior read-only qualification exceeded 128 MiB and remains a failure."
+  },
+  "independentClosure": {
+    "physicalResultRawHash": {
+      "gitBlob": "ab2ffcb4755ae79e95a77355c4387bf050c540d3",
+      "bytes": 89749,
+      "sha256": "1904291c80b7bef68c67141e2f9b972c5eac4c203dc1fe383dfbc36838c2db59"
+    },
+    "terminalExpectedPhysicalHashExact": true,
+    "parsedPhysicalResultExactlySameAsOriginalJSONLReceipt": true,
+    "sourcejoins": [
+      {
+        "role": "baseline",
+        "files": 29,
+        "bytes": 228802,
+        "exactSet": true,
+        "allModes644": true,
+        "uid999SingleLink": true,
+        "rawNanosecondStringsPreserved": true
+      },
+      {
+        "role": "candidate",
+        "files": 29,
+        "bytes": 228934,
+        "exactSet": true,
+        "allModes644": true,
+        "uid999SingleLink": true,
+        "rawNanosecondStringsPreserved": true
+      }
+    ],
+    "all58SourceIdentitiesExact": true,
+    "logRows": 18,
+    "all18RawLogsExact": true,
+    "events": {
+      "lines": 19,
+      "computedGitBlob": "493311de2e04dc0cbd57f89de00ed6401fa9b5b8",
+      "bytes": 4228,
+      "sha256": "778b9dbfa4e9ba163f85ea64e7bf339e3490c10e05aa843bcc335b1a16db6394",
+      "physicalExact": true
+    },
+    "knownProcessProof": {
+      "knownCount": 10,
+      "observations": [
+        {
+          "atUTC": "2026-12-12T03:50:41.544140+00:00",
+          "pidsExact": true,
+          "pgidsExact": true,
+          "found": [],
+          "unreadableOwnUID": [],
+          "knownScopeAbsent": true,
+          "arbitraryDescendantsClaim": false
+        },
+        {
+          "atUTC": "2026-12-12T03:50:41.804459+00:00",
+          "pidsExact": true,
+          "pgidsExact": true,
+          "found": [],
+          "unreadableOwnUID": [],
+          "knownScopeAbsent": true,
+          "arbitraryDescendantsClaim": false
+        }
+      ],
+      "observerOwnIndependentClosureClaim": false
+    },
+    "tmpEmpty": true,
+    "resultStable": true,
+    "generatedBytesMatch": true,
+    "errors": [],
+    "schema": "ORIGINAL_NATIVESCRIPT_ACTUAL_READ_ONLY_KNOWN_SCOPE_CLOSURE",
+    "status": "KNOWN_SCOPE_CLOSED_AND_ACTUAL_FILES_VERIFIED",
+    "observerUID": 999,
+    "observerPID": 1558429,
+    "hostname": "development-server",
+    "evidenceScope": "A separate read-only observer verified the 58 source/output files, 18 log files, EVENTS.jsonl, and the original physical RESULT; it took two known-PID/PG observations. It did not rerun the compiler/Node suites or repeat the external 130-file compiler-tree qualification.",
+    "readOnlyActions": {
+      "writesPerformed": 0,
+      "signalsSent": 0,
+      "testExecutionRepeated": false
+    },
+    "noGlobalOrArbitraryDescendantClaim": true,
+    "observerOwnIndependentClosureClaim": false,
+    "originalReceiptNanoseconds": "Raw source/evidence strings are retained unchanged. All physical mtimeNS/ctimeNS source-row fields are strings; no decimal reconstruction or replacement was used."
+  },
+  "boundaries": {
+    "originalNativeScriptProducerExecuted": true,
+    "genuineTypeScriptVersion": "5.9.3",
+    "originalNodeFacadeTransportCasesPassed": 19,
+    "nativeRuntimeExecutionAccepted": false,
+    "appleSwiftTestsAccepted": false,
+    "expoInstallCheckerOrGraphAccepted": false,
+    "fullHostDocsOrCurrentBranchIntegrationAccepted": false,
+    "rootRefOrCIChangePerformedByReviewer": false,
+    "noReplay": true,
+    "prior128MiBQualificationPassed": false,
+    "knownProcessClosureAccepted": true,
+    "physicalSourceAndOutputReadbackAccepted": true,
+    "arbitraryDescendantsOrObserverOwnProcessClosureAccepted": false
+  },
+  "evidence": [
+    {
+      "role": "completeProviderJSONL",
+      "gitBlob": "66cba8af3130ebd8d054daf77cd2c7aaafa2379c",
+      "bytes": 88296,
+      "sha256": "bef13de5434e7c9da2a85ce054c8ace43b6b14aecbf6bad8014c2fe3b22d86c8",
+      "fullFetchAndGitHashVerified": true
+    },
+    {
+      "role": "physicalOriginalRESULT",
+      "gitBlob": "ab2ffcb4755ae79e95a77355c4387bf050c540d3",
+      "bytes": 89749,
+      "sha256": "1904291c80b7bef68c67141e2f9b972c5eac4c203dc1fe383dfbc36838c2db59",
+      "fullFetchAndGitHashVerified": true
+    },
+    {
+      "role": "independentKnownScopePhysicalClosure",
+      "gitBlob": "f55abf1a1f6be8709a2c3b90dfef92a64c3ee8e1",
+      "bytes": 34028,
+      "sha256": "c0cb042da7d36fc203b1154300536eed7df4bd2720ca8b5fa58aea1434a9857c",
+      "fullFetchAndGitHashVerified": true
+    },
+    {
+      "role": "providerTerminal",
+      "gitBlob": "7ca59abb1999dad822bfecbb328eaf5f931b1cdd",
+      "bytes": 1470,
+      "sha256": "b9ee19a0231a09b15cba536e46d935f32fbcd818613cc6274ea01bd710d85e10",
+      "fullFetchAndGitHashVerified": true
+    },
+    {
+      "role": "preservedFirstReadOnlyObserverFailure",
+      "gitBlob": "4ea6c071fe5e2826e8a1cc2d58d31339cbae5a3c",
+      "bytes": 830,
+      "sha256": "edf458fe454ad66917d7712415c14cb0644c2e6df5381d2f6fc9d8ddefb88b25",
+      "fullFetchAndGitHashVerified": true
+    },
+    {
+      "role": "correctedObserverSource",
+      "gitBlob": "d7d6916156f6a8611f5df3aa677c4dd1c161d915",
+      "bytes": 6790,
+      "sha256": "5b220d928e71f9a3aeab04ed5de1a1ec1883500af61640cf057693cc2155a793",
+      "fullFetchAndGitHashVerified": true
+    },
+    {
+      "role": "stableChunkRecoveryCustody",
+      "gitBlob": "411e0cbb7209c55675e1b9288cbbb7877130013a",
+      "bytes": 4011,
+      "sha256": "3e752262190ab8db41af7fc038dd5334354fbb7929e3a14182b605a274fe6576",
+      "fullFetchAndGitHashVerified": true
+    },
+    {
+      "role": "firstObserverSource",
+      "gitBlob": "d6dbe09a875dc1f30cbf261064bcc634ec05c2fd",
+      "bytes": 6400,
+      "sha256": "99999958ec07d9aaea85f4784146580f8aa2fe66bb1bb266338ce0889e3c2bf8",
+      "fullFetchAndGitHashVerified": true
+    }
+  ],
+  "observerRecovery": {
+    "firstAttempt": {
+      "source": {
+        "gitBlob": "d6dbe09a875dc1f30cbf261064bcc634ec05c2fd",
+        "bytes": 6400,
+        "sha256": "99999958ec07d9aaea85f4784146580f8aa2fe66bb1bb266338ce0889e3c2bf8"
+      },
+      "ok": false,
+      "returncode": 1,
+      "duration": 0.5,
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0d1513164fab4146adacef071bafc403/script.py\", line 91, in <module>\n    assert set(os.listdir(ROOT))=={\"baseline\",\"candidate\",\"logs\",\"tmp\",\"RESULT.json\"}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+      "scope": "Read-only observer failed because ROOT inventory omitted original EVENTS.jsonl. Original runner531ddd explicitly creates EVENTS.jsonl. No tests replayed, no files modified; no FULL receipt claimed."
+    },
+    "correctedObserver": {
+      "gitBlob": "d7d6916156f6a8611f5df3aa677c4dd1c161d915",
+      "bytes": 6790,
+      "sha256": "5b220d928e71f9a3aeab04ed5de1a1ec1883500af61640cf057693cc2155a793",
+      "sourceReadCompletely": true,
+      "change": "The successor adds exact 4228-byte/19-line original EVENTS verification, the missing EVENTS.jsonl root-inventory entry, the nine-changed-output assertion, and the event identity in the closure. The four original reader/time/process functions and all other source lines remain exact.",
+      "fullLineChanges": [
+        {
+          "addLine": 91,
+          "text": "event_raw,event_id=read_exact(ROOT/\"EVENTS.jsonl\",4228,\"778b9dbfa4e9ba163f85ea64e7bf339e3490c10e05aa843bcc335b1a16db6394\")"
+        },
+        {
+          "addLine": 92,
+          "text": "assert len(event_raw.splitlines())==19"
+        },
+        {
+          "addLine": 93,
+          "text": "changed=sum(1 for row in inputs[\"rows\"] if row[\"path\"] in generated and generated[row[\"path\"]][\"gitBlob\"]!=row[\"candidate\"][\"gitBlob\"])"
+        },
+        {
+          "addLine": 94,
+          "text": "assert changed==9"
+        },
+        {
+          "addLine": 95,
+          "text": "assert set(os.listdir(ROOT))=={\"baseline\",\"candidate\",\"logs\",\"tmp\",\"RESULT.json\",\"EVENTS.jsonl\"}"
+        },
+        {
+          "removeLine": 91,
+          "text": "assert set(os.listdir(ROOT))=={\"baseline\",\"candidate\",\"logs\",\"tmp\",\"RESULT.json\"}"
+        },
+        {
+          "addLine": 100,
+          "text": "closure={\"schemaVersion\":1,\"kind\":\"ORIGINAL_NATIVESCRIPT_ACTUAL_READ_ONLY_KNOWN_SCOPE_CLOSURE\",\"status\":\"KNOWN_SCOPE_CLOSED_AND_ACTUAL_FILES_VERIFIED\",\"sourceCommit\":inputs[\"fixedBase\"],\"jobID\":\"job_2ef49f51ff5f\",\"observerPID\":os.getpid(),\"observerUID\":os.getuid(),\"hostname\":socket.gethostname(),\"resultIdentity\":receipt_id,\"knownPIDAndPGObservations\":[first,second],\"knownScopeClosed\":True,\"logFiles\":logs,\"originalEventsIdentity\":event_id,\"originalEventsLines\":19,\"sourceArms\":arms,\"generatedOutputFiles\":10,\"generatedChangedFiles\":9,\"unchangedGeneratedPackage\":inputs[\"unchangedGeneratedPackage\"],\"generatedContentsMatchedEmbeddedReceipt\":True,\"tmpDirectoriesEmpty\":True,\"resultStableBeforeAfter\":True,\"testExecutionRepeated\":False,\"nativeAcceptance\":False,\"writesPerformed\":0,\"signalsSent\":0,\"arbitraryDescendantsClaim\":False,\"observerOwnIndependentClosureClaim\":False,\"elapsedSeconds\":time.monotonic()-started,\"finishedAtUTC\":now()}"
+        },
+        {
+          "removeLine": 96,
+          "text": "closure={\"schemaVersion\":1,\"kind\":\"ORIGINAL_NATIVESCRIPT_ACTUAL_READ_ONLY_KNOWN_SCOPE_CLOSURE\",\"status\":\"KNOWN_SCOPE_CLOSED_AND_ACTUAL_FILES_VERIFIED\",\"sourceCommit\":inputs[\"fixedBase\"],\"jobID\":\"job_2ef49f51ff5f\",\"observerPID\":os.getpid(),\"observerUID\":os.getuid(),\"hostname\":socket.gethostname(),\"resultIdentity\":receipt_id,\"knownPIDAndPGObservations\":[first,second],\"knownScopeClosed\":True,\"logFiles\":logs,\"sourceArms\":arms,\"generatedOutputFiles\":10,\"generatedChangedFiles\":9,\"unchangedGeneratedPackage\":inputs[\"unchangedGeneratedPackage\"],\"generatedContentsMatchedEmbeddedReceipt\":True,\"tmpDirectoriesEmpty\":True,\"resultStableBeforeAfter\":True,\"testExecutionRepeated\":False,\"nativeAcceptance\":False,\"writesPerformed\":0,\"signalsSent\":0,\"arbitraryDescendantsClaim\":False,\"observerOwnIndependentClosureClaim\":False,\"elapsedSeconds\":time.monotonic()-started,\"finishedAtUTC\":now()}"
+        }
+      ]
+    },
+    "completeClosureWasPublished": true,
+    "transportLimit": "The original execution provider stdout was complete. Only the later read-only observer's transport truncated its appended rawResultUTF8 after the complete closure prefix. Three subsequent stable read-only chunks cover exactly 89749 bytes; their digests were independently recomputed from the complete published original RESULT, and every identity field matches its physical receipt. The resulting raw SHA/Git match and its parsed content exactly equals the original complete execution JSONL receipt. No test execution was repeated.",
+    "chunkRecoveryCustody": {
+      "gitBlob": "411e0cbb7209c55675e1b9288cbbb7877130013a",
+      "bytes": 4011,
+      "sha256": "3e752262190ab8db41af7fc038dd5334354fbb7929e3a14182b605a274fe6576",
+      "physicalObserverResult": {
+        "ok": true,
+        "returncode": 0,
+        "duration": 0.39,
+        "truncation": {
+          "response_truncated": true,
+          "original_bytes": 189720,
+          "delivered_bytes": 130187,
+          "continuation_available": false,
+          "execution_status": "completed"
+        },
+        "completeClosurePrefix": {
+          "gitBlob": "f55abf1a1f6be8709a2c3b90dfef92a64c3ee8e1",
+          "bytes": 34028,
+          "sha256": "c0cb042da7d36fc203b1154300536eed7df4bd2720ca8b5fa58aea1434a9857c",
+          "fullReadback": true
+        },
+        "truncatedField": "rawResultUTF8; the complete earlier closure object was extracted before this field"
+      },
+      "chunkRows": [
+        {
+          "offset": 0,
+          "bytes": 30000,
+          "sha256": "81ce7cfd6417100641c57ddf01c0e3ea68991bc59f6f1384eae2797600cb588e",
+          "digestMatchesFullPublishedRaw": true,
+          "allIdentityFieldsMatchPhysicalReceipt": true,
+          "ok": true,
+          "returncode": 0,
+          "truncated": false
+        },
+        {
+          "offset": 30000,
+          "bytes": 30000,
+          "sha256": "2d667e21778dec258b1ec9716ae28f602356559f7455a39667eeffac12d9a8d3",
+          "digestMatchesFullPublishedRaw": true,
+          "allIdentityFieldsMatchPhysicalReceipt": true,
+          "ok": true,
+          "returncode": 0,
+          "truncated": false
+        },
+        {
+          "offset": 60000,
+          "bytes": 29749,
+          "sha256": "1775ced9927574b88bcaea4fe6078be7b56daa47395687821bf32ae20d07b903",
+          "digestMatchesFullPublishedRaw": true,
+          "allIdentityFieldsMatchPhysicalReceipt": true,
+          "ok": true,
+          "returncode": 0,
+          "truncated": false
+        }
+      ],
+      "allOffsetsContiguousAndCoverFull89749Bytes": true,
+      "assembledResult": {
+        "gitBlob": "ab2ffcb4755ae79e95a77355c4387bf050c540d3",
+        "bytes": 89749,
+        "sha256": "1904291c80b7bef68c67141e2f9b972c5eac4c203dc1fe383dfbc36838c2db59",
+        "fullReadback": true
+      }
+    }
+  },
+  "validation": {
+    "actualHostOrTestRunByReviewer": false,
+    "newSourceChanges": false,
+    "refWrites": false,
+    "wholeOriginalStringsRehashed": true,
+    "all32SourceObjectsAnd58PhysicalRowsJoined": true,
+    "all18LogsAnd19OriginalEventsJoined": true,
+    "all10GeneratedBodiesAndExact68ByteDeclarationInsertionJoined": true,
+    "originalGeneratorOrderAndSourceHashRecipeChecked": true,
+    "providerNatural0AndIndependentKnownProcessClosureJoined": true,
+    "noDiscrepancyRemaining": true
+  }
+}
