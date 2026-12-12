@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-12T05:38:40.863522+00:00",
+  "status": "ORIGINAL_NATURAL_FULL_APP_RESOLVER_IDENTIFIED_SOURCE_ONLY",
+  "sourceSHA": "1a380afd7f9e78bf5630af0043dad2e219da8c6a",
+  "sourceOwner": "Root owns isolated coherent SwiftSoup2.14.4 composition; Main frozen bba cohort unchanged.",
+  "files": [
+    {
+      "path": "Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh",
+      "sha256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561",
+      "bytes": 4843
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+      "bytes": 228084
+    },
+    {
+      "path": ".github/actions/prepare-nativescript-metadata-tool/action.yml",
+      "sha256": "c02a5ef45e1ee1de883aedbd1d8a8bbfb5b508b3f41530868600d6158bab99af",
+      "bytes": 1366
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "bytes": 55791
+    },
+    {
+      "path": "Scripts/MiniApps/install-tooling.mjs",
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+      "bytes": 10914
+    },
+    {
+      "path": "Scripts/NativeScript/package.json",
+      "sha256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b",
+      "bytes": 851
+    },
+    {
+      "path": "Scripts/Expo/package.json",
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "bytes": 1759
+    },
+    {
+      "path": "Package.swift",
+      "sha256": "70c9a1da28559d237a9faadfb2848d682c824334a90c20b569c466c0b725c9aa",
+      "bytes": 103267
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "sha256": "492c5833f1afefdbdab3dd40e15c90887238877f4d9b68953102cde325e3bbf7",
+      "bytes": 7353
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "sha256": "a843add2917d329a12ffd8d6038eaefcb4fe9b14fa442fad5c0e5cf7899f44f9",
+      "bytes": 291274
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+      "bytes": 5513
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "bytes": 11500
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "sha256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c",
+      "bytes": 6427
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/resolve_agent_sdk_locks.sh",
+      "sha256": "db417137f50de61d1f8e037fe7345f2413b9682ebe8d734127df5f96bc01a994",
+      "bytes": 6967
+    }
+  ],
+  "primaryRoute": {
+    "script": "Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh",
+    "sha256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561",
+    "entry": [
+      "bash",
+      "Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh"
+    ],
+    "originalCommand": [
+      "xcodebuild",
+      "-resolvePackageDependencies",
+      "-project",
+      "AI_HLY.xcodeproj",
+      "-scheme",
+      "AI_HLY",
+      "-clonedSourcePackagesDirPath",
+      "$RUNNER_TEMP/skill-format-app-sourcepackages"
+    ],
+    "originalCommandSeconds": 900,
+    "strictResolvedVersionsOnlyFlagPresent": false,
+    "automaticResolutionDisabled": false,
+    "lockDeletedOrHandPatched": false,
+    "workingDirectory": "Actual isolated Git repository root at sourceSHA",
+    "evidenceDirectory": "build/skill-format-app-resolution",
+    "cacheDirectory": "$RUNNER_TEMP/skill-format-app-sourcepackages",
+    "cacheNeedsExistingWarmClaim": false,
+    "separateRAMAndNEWForecast": "Not specified by this source; requires genuine original host admission, prepared inputs and measured phase forecast. UIKit3/3 and SDK20 budgets do not transfer."
+  },
+  "sourceAndLockGuards": {
+    "schemeRequiresBlueprintName": "HanlinApp",
+    "beforeLockCopied": true,
+    "rawResolverOutputCopied": true,
+    "allAddedPinsRecorded": true,
+    "allExistingPinDifferencesRecorded": true,
+    "unrelatedPinReviewRequiredOnAnyExistingChange": true,
+    "fixedYamsPin": {
+      "identity": "yams",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/jpsim/Yams.git",
+      "state": {
+        "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+        "version": "6.2.2"
+      }
+    },
+    "inputHashScope": "Tracked AI_HLY.xcodeproj files; all Package.swift/Package.resolved within Packages; Scripts/NativeScript and Scripts/Expo files; this resolver and build-ios26 workflow.",
+    "onlyPermittedTrackedInputMutation": "Resolver-owned AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "currentBeforeLockSHA256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+    "currentBeforePinCount": 44,
+    "currentBeforeSwiftSoup": {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup",
+      "state": {
+        "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+      }
+    },
+    "expectedNotebookSwiftSoupCohort": {
+      "version": "2.14.4",
+      "historicallyActuallyResolvedRevision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "futureFullAppActualResult": "NOT_RUN; inspect actual natural row and every graph delta, not SDK20 acceptance transfer."
+    }
+  },
+  "currentGraphCompatibility": {
+    "pbxLocalPackageReference": ".",
+    "applicationProduct": "HanlinApplication",
+    "pbxSwiftSoupRequirement": {
+      "kind": "upToNextMajorVersion",
+      "minimumVersion": "2.8.7",
+      "exact2_14_4Compatible": true
+    },
+    "rootManifestSHA256": "70c9a1da28559d237a9faadfb2848d682c824334a90c20b569c466c0b725c9aa",
+    "rootReceiptSHA256": "492c5833f1afefdbdab3dd40e15c90887238877f4d9b68953102cde325e3bbf7",
+    "historicalScriptEvidenceGap": "The historical git archive/input-hash list omits root Package.swift and docs/agent-sdk/unified-package-manifest.json, now consumed via the project local '.' package. Retain the existing full-source outer guards for current1a380 root760 source/receipt/project/prepared inputs. Its old archive alone does not bind the complete changed cohort."
+  },
+  "originalWorkflowPreparation": {
+    "workflow": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "job": "skill-format-app-resolution",
+    "dispatchGroup": "skill_format_app_resolve",
+    "runner": "xcode-27",
+    "outerMinutes": 50,
+    "nodeVersion": "24.22.1",
+    "steps": [
+      [
+        "bash",
+        "Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh",
+        "preflight"
+      ],
+      [
+        "node",
+        "Scripts/MiniApps/install-tooling.mjs",
+        "--engine=nativescript",
+        "--ignore-scripts"
+      ],
+      [
+        "original composite action",
+        ".github/actions/prepare-nativescript-metadata-tool"
+      ],
+      [
+        "npm",
+        "run",
+        "prepare:ios-dependencies",
+        "--prefix",
+        "Scripts/NativeScript"
+      ],
+      [
+        "node",
+        "Scripts/MiniApps/install-tooling.mjs",
+        "--engine=expo"
+      ],
+      [
+        "node",
+        "Scripts/Expo/prepare-ios-dependencies.mjs"
+      ],
+      [
+        "bash",
+        "Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh"
+      ]
+    ],
+    "metadataToolCache": "build/nativescript-metadata-tool/{bin,provenance.json}; original cache key includes xcodebuild-version digest and exact build-metadata-tool.py/package-lock inputs.",
+    "reusingPreparedInputs": "Only genuine existing native-artifact/source-input verification can justify reuse; this source read does not establish current host presence or new native artifact compatibility. Do not blindly repeat preparation or add unrelated build/signing actions.",
+    "excerptFormatting": "Original selected job text; trailing blank job-separator lines omitted. The full original workflow SHA256 remains bound above."
+  },
+  "declaredRootManifestNativeInputs": {
+    "literalLocalBinaryTargets": [
+      {
+        "name": "ReactNativeHeaders",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework"
+      },
+      {
+        "name": "React",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/React.xcframework"
+      },
+      {
+        "name": "ReactNativeDependencies",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework"
+      },
+      {
+        "name": "hermesvm",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework"
+      },
+      {
+        "name": "ExpoModulesJSI",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework"
+      },
+      {
+        "name": "ExpoModulesCore",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework"
+      },
+      {
+        "name": "ExpoModulesWorklets",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework"
+      },
+      {
+        "name": "ExpoUI",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework"
+      },
+      {
+        "name": "ExpoAsset",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework"
+      },
+      {
+        "name": "ExpoBrownfield",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework"
+      },
+      {
+        "name": "Python",
+        "path": "Vendor/Python/Python.xcframework"
+      }
+    ],
+    "literalRemoteBinaryTargets": [
+      {
+        "name": "ios_system",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/ios_system.xcframework.zip",
+        "checksum": "d429e68102926f58bedd8e8b7105dcd169478cd6da1cef494a5f468482d1c8f5"
+      },
+      {
+        "name": "files",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/files.xcframework.zip",
+        "checksum": "b0ee1f58c65ba306f178cd559fd6bce79ec8f275280526908c2a992bfcafedd5"
+      },
+      {
+        "name": "text",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/text.xcframework.zip",
+        "checksum": "6fed763c6e941817b2a2af2051871bdfb8a1af4177fad1ab7837f72023dffb79"
+      },
+      {
+        "name": "tar",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/tar.xcframework.zip",
+        "checksum": "207ab260f8dfb3101938c9e2a949cfd7b76f0e90a000637bbfd6aff47b014a68"
+      },
+      {
+        "name": "curl_ios",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/curl_ios.xcframework.zip",
+        "checksum": "d7e2f05c9f2689d103db32f83ab045bfb6ab28ce84e3017e0c23e4b4db7ab169"
+      },
+      {
+        "name": "libssh2",
+        "url": "https://github.com/holzschu/libssh2-apple/releases/download/v1.11.0/libssh2-dynamic.xcframework.zip",
+        "checksum": "cacfe1789b197b727119f7e32f561eaf9acc27bf38cd19975b74fce107f868a6"
+      },
+      {
+        "name": "openssl",
+        "url": "https://github.com/holzschu/openssl-apple/releases/download/v1.1.1w/openssl-dynamic.xcframework.zip",
+        "checksum": "329e8317cf9bee8e138da5d032330a7a1bd2473cf44c9c083cb2f0636abb8b80"
+      },
+      {
+        "name": "awk",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/awk.xcframework.zip",
+        "checksum": "283f368df6c44ed9d49d15651ca4281706cdd86eb2b6ddb81808c8a3b18a4f7d"
+      }
+    ],
+    "limit": "These are literal binary declarations in current unified root manifest, not a claim that remote package/native support closures are complete.",
+    "originalCatalog": "Scripts/SDK/native_artifacts.py; TARGETS plus SUPPORT_GROUPS and original source-input checks bind broader NativeScript/Libffi/Node/Python/header/widget/runtime support when that prepared route is reused.",
+    "requiredSource": "Materialize genuine current project, root manifest/receipt and all original declared local target/source/resource paths. The prior831 generator-only closure is not full app-resolution/native hydration proof."
+  },
+  "toolchains": {
+    "naturalResolver": "Unconditionally selects highest numerically named /Applications/Xcode_27*.app or Xcode-27*.app; bare Xcode.app is excluded by its regex. Records xcodebuild, swift, iOS SDK, OS and architecture.",
+    "fullApplicationControllers": {
+      "app28SHA256": "cc6c122d4cc7f3a5da9a07f740ca08ca842226b001da40d520663da6658af81d",
+      "composerSHA256": "bf0dfa802ffdb2afe5b51129fc7a71c3fca55011a1af0283cb5f7f09b7e8297e",
+      "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "requiredVersionPrefix": "Xcode 27.2\n",
+      "python": "/opt/homebrew/bin/python3.12"
+    },
+    "uikitOriginal": {
+      "driverSHA256": "b06485698cf0274ebe5705e14379e099e972cc08f2a169b04c5785132746f5fa",
+      "developerDir": "/Applications/Xcode.app/Contents/Developer",
+      "acceptedToolchainContract": "27.0 / 27A266a"
+    },
+    "conclusion": "Different explicit app installations/contracts, not interchangeable toolchain evidence. No Mac probe was performed. A future original full-App run must freshly match its27.2 prepared-input identity; UIKit27.0 proof does not qualify it."
+  },
+  "excludedAlternatives": {
+    "originalSelectedComposerStrictResolve": "Uses onlyUsePackageVersionsFromResolvedFile and old-lock equality, so cannot generate this new cohort.",
+    "resolveAgentSdkLocks": "Resolves six leaf SDK graphs in scratch and checks canonical app cache pins; not the complete AI_HLY application graph.",
+    "prepareSignedProducts": "Contains a natural resolver but also unrelated certificate/profile/device archive machinery; not the minimal resolver-only route."
+  },
+  "actualExecution": {
+    "macOperations": 0,
+    "resolutions": 0,
+    "builds": 0,
+    "nativeTests": 0,
+    "sourceChanges": 0,
+    "lockChanges": 0,
+    "newControllerOrHarness": false
+  },
+  "UIKitCurrentBoundary": {
+    "stagedSource": "eb82569db542cf09a3d13f8a9c8bb273481dc12d",
+    "stageFull": "47a2f12f53a87405ea3126d451995917033458bc0c6aa00cbb8f92e2bb743ab1",
+    "currentOwnMacAllocation": 0,
+    "latestMac1ObservedFree": 6362128384,
+    "unchangedBaseColdBFTDiskFloor": 8053063680,
+    "observedDeficitBeforePeers": 1690935296,
+    "P2ObjectRetirement": "b030/FULLaaba05:16:48 refused before unlink; no reclaim.",
+    "MainReply": "msg-afd92d092d9d470c98c59faed68f11c0: actual MainFULL60de/C312FULLd37c, current next409 cleanup unentered and NO UIKit donor/Mac2 heavy grant."
+  }
+}
