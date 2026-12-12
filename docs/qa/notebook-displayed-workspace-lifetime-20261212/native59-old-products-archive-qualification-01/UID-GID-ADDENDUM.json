@@ -1,0 +1,45 @@
+{
+  "status": "ARCHIVED_NUMERIC_OWNERS_RESTORED_AND_RECHECKED_NO_NATIVE_OBSERVATION",
+  "startedAtUTC": "2026-12-12T05:58:52.156836+00:00",
+  "finishedAtUTC": "2026-12-12T05:58:54.873561+00:00",
+  "originalQualification": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/QUALIFICATION.json",
+    "sha256": "c303d33b51bfc27e710eace15a69cc38902aff14f5ebe4706bc7d863cea19a78",
+    "unchanged": true
+  },
+  "archive": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-transfer-01/ORIGINAL-B318-NATIVE59-MAC1-PRODUCTS.tar.gz",
+    "sha256": "cd0f3a71de8936d8336548617cc1be46ce81449e5cc5922681697587426776db",
+    "unchanged": true
+  },
+  "restorePath": "/dev/shm/notebook-native59-old-products-restore-5d1c1ec6",
+  "selectedEntries": 747,
+  "selectedFiles": 590,
+  "selectedDirectories": 157,
+  "logicalFileBytes": 185129727,
+  "allocatedBytesIncludingContainment": 186793984,
+  "originalNumericOwners": {
+    "501:20": 747
+  },
+  "preExtensionNumericOwners": {
+    "0:0": 747
+  },
+  "everySelectedKindModeUIDGIDSizeSHA256Rechecked": true,
+  "noMissingExtraSelectedPaths": true,
+  "uidGidMap": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/ORIGINAL-TAR-UID-GID-MAP.json",
+    "sha256": "14534d0f2e4e2d75c33e501c58860f03baef852b6e5aa97897c36b91cacebaf0",
+    "bytes": 442881
+  },
+  "nativeExpected": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/NATIVE-EXPECTED-METADATA.json",
+    "sha256": "ef06a02ddaae7b4513e505409a9ed9081247e519f78b64a1e4d16f3f4f8c6aaa",
+    "bytes": 283017
+  },
+  "limits": [
+    "Only the exact selected 747 temporary Linux restore members were chowned to the numeric UID/GID retained in the immutable tar. Synthetic containment directories were not changed.",
+    "Original c303 qualification is unchanged; this extends rather than relabels its original mode/content proof.",
+    "Current Darwin flags=0, acl=[], xattrs={} are required native comparison gates, not facts recovered from the tar or portable proof established here.",
+    "No native signature rerun, current Mac metadata/holder/lock assessment, Mac read or deletion occurred. Root remains sole current Mac qualification/retirement operator."
+  ]
+}
