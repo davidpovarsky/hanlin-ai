@@ -189,6 +189,7 @@ import HanlinLocalization
                     HStack(alignment: .top, spacing: 16) {
                         Text(verbatim: cord.label).font(HanlinTypography.body)
                             .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityHidden(true)
                         PullCord(isOn: Binding(get: {
                             // Keep rapid original taps/pulls on the existing
                             // pending Boolean owner, never a second local value.

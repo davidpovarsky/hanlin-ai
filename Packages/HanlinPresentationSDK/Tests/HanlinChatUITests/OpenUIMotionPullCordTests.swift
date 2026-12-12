@@ -217,10 +217,13 @@ struct OpenUIMotionPullCordTests {
     }
 
     private func button(in view: UIView, label: String) -> NSObject? {
+        // A duplicate label-only caption is also an accessibility stop.
+        // Require one actual element for the label before checking its action.
         let matches = accessibilityObjects(in: view).filter {
-            $0.accessibilityLabel == label && $0.accessibilityTraits.contains(.button)
+            $0.isAccessibilityElement && $0.accessibilityLabel == label
         }
-        return matches.count == 1 ? matches[0] : nil
+        guard matches.count == 1, matches[0].accessibilityTraits.contains(.button) else { return nil }
+        return matches[0]
     }
 
     private func eventually(_ condition: @MainActor () -> Bool) async throws {
