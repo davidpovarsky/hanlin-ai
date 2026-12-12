@@ -2,13 +2,14 @@ name: Validate original Presentation SDK and rich documents
 
 on:
   push:
-    branches: ['integration/hanlin-main-sdk-lifetime-next-20261212-f0c3921f']
+    branches: ['integration/hanlin-main-sdk-lifetime-next-20261212-f0c3921f', 'qualification/hanlin-original-media-native-20261212-f0c3921f']
     paths:
       - '.github/workflows/validate-rich-document-sdk.yml'
       - 'Packages/HanlinPresentationSDK/**'
       - 'Packages/HanlinPlatform/**'
       - 'Packages/HanlinAgentSDK/**'
       - 'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh'
+      - 'Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved'
       - 'Scripts/CI/select_stable_xcode.py'
       - 'Scripts/OpenUI/rich-document.test.mjs'
       - 'Scripts/OpenUI/native-runtime.mjs'
@@ -24,7 +25,7 @@ concurrency:
 
 jobs:
   original-sdk:
-    if: github.repository == 'davidpovarsky/hanlin-ai'
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref == 'refs/heads/integration/hanlin-main-sdk-lifetime-next-20261212-f0c3921f'
     runs-on: xcode-27
     timeout-minutes: 60
     env:
@@ -53,7 +54,7 @@ jobs:
           evidence = root / 'build/presentation-sdk-evidence'
           evidence.mkdir(parents=True, exist_ok=True)
           pinned = {
-              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '7310fb21d32445c5116f6f5e2fd0dfb06583c3cfdd2fe7d498243dfd4407e4f9',
+              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '43047fbf1723ffc66f186eb8961337aadd8d2d44bd830b031011c140ecd591e6',
               'Scripts/CI/select_stable_xcode.py': 'cd75030ec922df607480cc3490e41b2630df683adf4032cff2e93046a97e5258',
               'Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HanlinRichDocumentTests.swift': '9721c1383a7811c152e67038cd944a52b1b1ac05e99d769abb2d6e8e270c3cf1',
               'Scripts/OpenUI/rich-document.test.mjs': '1133428e993d9214ee30079ed394f4201d8b67de7f866302e496b192a44a694d',
@@ -148,5 +149,407 @@ jobs:
         with:
           name: original-presentation-rich-document-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/presentation-sdk-evidence
+          if-no-files-found: error
+          retention-days: 14
+
+  original-package-native-build:
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref == 'refs/heads/qualification/hanlin-original-media-native-20261212-f0c3921f'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      # Prospective isolated CI planning, not a measured package build peak.
+      HANLIN_PRESENTATION_NATIVE_NEW_BYTES: '8589934592'
+      HANLIN_PRESENTATION_NATIVE_HEADROOM_BYTES: '1073741824'
+      HANLIN_PRESENTATION_NATIVE_RAM_BYTES: '6442450944'
+      HANLIN_PRESENTATION_NATIVE_ARCHIVE_MAX_BYTES: '2147483648'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Authenticate original package-native source, lock and actual runner resources
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,platform,re,shutil,stat,subprocess,sys
+          root=Path.cwd().resolve(strict=True)
+          evidence=root/"build/presentation-native-build-evidence"
+          if os.path.lexists(evidence):
+              raise SystemExit("A fresh original package-build evidence directory is required")
+          evidence.mkdir(parents=True)
+          def need(value,message):
+              if not value: raise RuntimeError(message)
+          def digest(path):
+              with path.open("rb") as stream: return hashlib.file_digest(stream,"sha256").hexdigest()
+          def git(*args):
+              return subprocess.check_output(["git",*args],text=True,timeout=20).strip()
+          need(platform.system()=="Darwin" and os.environ.get("RUNNER_OS")=="macOS",
+               "The original standard Apple CI runner is required")
+          need(os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("GITHUB_REPOSITORY")=="davidpovarsky/hanlin-ai"
+               and os.environ.get("GITHUB_REF")=="refs/heads/qualification/hanlin-original-media-native-20261212-f0c3921f",
+               "This optional job belongs only to the reviewed isolated qualification branch")
+          source=git("rev-parse","HEAD")
+          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="d048acdf816adc716eae1604cd382518b80c5f81",
+               "Actual original source and reviewed parent differ")
+          expected_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift","Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
+          changed=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^","HEAD"],text=True,timeout=20).split("\0")))
+          need(changed==expected_changes and not git("status","--porcelain","--untracked-files=no"),
+               "Only the four reviewed optional-entry/fixture/lock/workflow files may differ")
+          pins={
+              "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "43047fbf1723ffc66f186eb8961337aadd8d2d44bd830b031011c140ecd591e6",
+              "Scripts/CI/SimulatorAcceptance/execution.py": "ad83da07639d77cf67f1669d43a05fa6f38c86ce04093481d1b42b415d551bdf",
+              "Scripts/CI/SimulatorAcceptance/run_app.py": "0fcdb7b819de67ecc21305bd9a74765e346881ec370e7b8f8ca4a015e86acb66",
+              "Scripts/CI/SimulatorAcceptance/gate.py": "e26c78c8def3fc27ccf256e8e3f8413649391c89677c3f8703804293f313ae7c",
+              "Scripts/CI/select_stable_xcode.py": "cd75030ec922df607480cc3490e41b2630df683adf4032cff2e93046a97e5258",
+              "Packages/HanlinPresentationSDK/Package.swift": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
+              "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift": "9ef862a0aaeed77caca88fac99032ed512ee0594dc1a8d73de10d0cce3dafe3a",
+              "Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved": "322ad4c7429c7e285b08562380f538408f1c0d302b91e0711652e105f7c8b455"
+          }
+          observed={}
+          for relative,expected in pins.items():
+              path=root/relative
+              need(stat.S_ISREG(path.lstat().st_mode) and path.resolve(strict=True)==path,
+                   "A pinned original public input is not canonical regular data")
+              observed[relative]=digest(path)
+          need(observed==pins,"Reviewed original package-native input changed")
+          inputs={}
+          for directory in ["Packages/HanlinPresentationSDK","Packages/HanlinPlatform","Packages/HanlinAgentSDK",
+                            "Scripts/OpenUI","Scripts/CI/SimulatorAcceptance","Scripts/CI/IntegrationValidation"]:
+              names=subprocess.check_output(["git","ls-files","-z",directory],text=True,timeout=20).split("\0")
+              for name in filter(None,names):
+                  path=root/name
+                  if stat.S_ISREG(path.lstat().st_mode):
+                      inputs[name]=digest(path)
+                  elif path.is_symlink():
+                      inputs[name]={"symlink":os.readlink(path)}
+                  else:
+                      raise RuntimeError("Unsupported tracked source input")
+          inputs[".github/workflows/validate-rich-document-sdk.yml"]=digest(root/".github/workflows/validate-rich-document-sdk.yml")
+          free=shutil.disk_usage(root).free
+          physical=int(subprocess.check_output(["/usr/sbin/sysctl","-n","hw.memsize"],text=True,timeout=10))
+          vm=subprocess.check_output(["/usr/bin/vm_stat"],text=True,timeout=10)
+          match=re.search(r"page size of (\d+) bytes",vm)
+          need(match is not None,"Actual runner VM page size is required")
+          pages={m.group(1):int(m.group(2)) for m in re.finditer(r"^([^:\n]+):\s+(\d+)\.",vm,re.M)}
+          page_size=int(match.group(1))
+          available=(pages["Pages free"]+pages["Pages inactive"]+pages["Pages speculative"])*page_size
+          future_new=int(os.environ["HANLIN_PRESENTATION_NATIVE_NEW_BYTES"])
+          headroom=int(os.environ["HANLIN_PRESENTATION_NATIVE_HEADROOM_BYTES"])
+          ram=int(os.environ["HANLIN_PRESENTATION_NATIVE_RAM_BYTES"])
+          resources={"diskFreeBytes":free,"physicalRAMBytes":physical,
+              "availableRAMPlanningBytes":available,"availableRAMMethod":"free+inactive+speculative pages",
+              "futureNEWForecastBytes":future_new,"diskHeadroomBytes":headroom,"RAMForecastBytes":ram,
+              "forecastIsProspectiveEstimate":True,"observedPackageBuildPeak":None,
+              "forecastBasis":"3 GiB source/dependency/cache growth + 2 GiB build products and intermediates + 2 GiB mode-preserving transfer + 1 GiB logs/results/metadata; one GiB separate CI disk headroom",
+              "mainMacResourcePolicyApplied":False,"privateMacLeaseAcquired":False}
+          (evidence/"runner-vm-stat.txt").write_text(vm)
+          (evidence/"runner-resource-plan.json").write_text(json.dumps(resources,indent=2,sort_keys=True)+"\n")
+          need(free>=future_new+headroom and available>=ram,
+               "The actual standard runner cannot fit the declared package-build forecast and modest headroom")
+          record={"status":"SOURCE_AUTHENTICATED_DIRECT_ORIGINAL_XCODE27_BUILD_JOB",
+              "sourceSHA":source,"treeSHA":git("rev-parse","HEAD^{tree}"),
+              "parentSHA":"d048acdf816adc716eae1604cd382518b80c5f81","changedPaths":changed,
+              "github":{key:os.environ.get(key) for key in
+                  ["GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT","GITHUB_JOB","GITHUB_WORKFLOW_REF","GITHUB_SHA","GITHUB_REF",
+                   "RUNNER_OS","RUNNER_ARCH","RUNNER_ENVIRONMENT"]},
+              "runnerLabel":"xcode-27","paidRunnerRequested":False,
+              "entrypoints":observed,"inputs":inputs,"resourcePlan":resources,
+              "nativeTestsInvoked":False,"simulatorCreated":False,"privateSupervisorInvoked":False}
+          (evidence/"workflow-inputs.json").write_text(json.dumps(record,indent=2,sort_keys=True)+"\n")
+          print(json.dumps({"status":record["status"],"sourceSHA":source,"trackedInputs":len(inputs),"resourcePlan":resources}))
+          PY
+
+      - name: Build actual package-native Products through the original public entrypoint
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path as P
+          import hashlib,json,os,plistlib,shutil,stat,subprocess,sys,time,traceback
+          root=P.cwd().resolve(strict=True)
+          evidence=root/"build/presentation-native-build-evidence"
+          source_inputs=json.loads((evidence/"workflow-inputs.json").read_text())
+          source=source_inputs["sourceSHA"]
+          fixture_relative="Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift"
+          fixture_sha="9ef862a0aaeed77caca88fac99032ed512ee0594dc1a8d73de10d0cce3dafe3a"
+          selected=[["originalNativeImageMappingsAcquireOnlyInLiveMode",["Image","ImageBlock","ImageGallery","ListBlock"]],["nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally",[None]],["nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange",["source","policy","navigation"]],["nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved",[None]],["bundledLiveNativeImagesDoNotAcquireUnlistedURLs",["Image","ImageBlock","ImageGallery","ListBlock"]],["bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh",[None]],["bundledNativeAcquisitionSitesUseExactValuesWithoutLegacyResolution",["plain-image","editorial-image","parallax","layered","inspector"]],["existingInspectorRechecksMediaPolicyBeforeItsRetainedLoadedPixels",[None]],["changingOnlyMediaPolicyRetiresTheActualOriginalPhotoSheet",["Image","ImageGallery","parallax","layered"]]]
+          selectors=["HanlinChatUITests/OpenUILocalPreviewTests/"+name for name,_ in selected]
+          def need(value,message):
+              if not value: raise RuntimeError(message)
+          def digest(path):
+              with P(path).open("rb") as stream:return hashlib.file_digest(stream,"sha256").hexdigest()
+          def regular(path):
+              path=P(path);st=path.lstat()
+              need(stat.S_ISREG(st.st_mode) and path.resolve(strict=True)==path,"Canonical regular evidence required")
+              return st
+          def check_row(row):
+              path=P(row["path"]);st=regular(path)
+              need(digest(path)==row["sha256"] and st.st_size==row["bytes"],"Authenticated artifact changed")
+              return row
+          def reference(path):
+              st=regular(path)
+              return {"path":str(path),"sha256":digest(path),"bytes":st.st_size}
+          def write_artifact(path,value,limit=16777216):
+              raw=(json.dumps(value,indent=2,sort_keys=True)+"\n").encode()
+              need(len(raw)<=limit and not os.path.lexists(path),"Fresh bounded metadata required")
+              path.write_bytes(raw)
+              return reference(path)
+          def descriptor_target(document):
+              """Recognize only actual original v1/v2 xctestrun dictionaries."""
+              need(isinstance(document,dict),"Original xctestrun dictionary required")
+              candidates=[]
+              if "TestConfigurations" in document:
+                  configurations=document["TestConfigurations"]
+                  need(isinstance(configurations,list) and configurations,"Original test configurations required")
+                  for ci,configuration in enumerate(configurations):
+                      need(isinstance(configuration,dict) and isinstance(configuration.get("TestTargets"),list),
+                           "Original test-target array required")
+                      for ti,target in enumerate(configuration["TestTargets"]):
+                          need(isinstance(target,dict),"Original target must be a dictionary")
+                          if target.get("BlueprintName")=="HanlinChatUITests":
+                              candidates.append((["TestConfigurations",ci,"TestTargets",ti],target))
+              else:
+                  target=document.get("HanlinChatUITests")
+                  if isinstance(target,dict):candidates.append((["HanlinChatUITests"],target))
+              need(len(candidates)==1,"Exactly one actual HanlinChatUITests target required")
+              route,target=candidates[0]
+              need(isinstance(target.get("TestBundlePath"),str)
+                   and target["TestBundlePath"].endswith("/HanlinChatUITests.xctest")
+                   and target.get("IsUITestBundle",False) is False,
+                   "Actual package unit-test bundle required, not app UI tests")
+              return route,target
+          
+          def package_products_tar(products, manifest, metadata_refs, destination, maximum_bytes):
+              """A transport container for the actual sealed Products, never a new build proof.
+              The original run_app.file_manifest remains the byte/mode/link authority.
+              """
+              import tarfile
+              need(not os.path.lexists(destination),"Products transport must be new")
+              need(set(metadata_refs)=={"PRODUCTS.json","NATIVE-TARGET.json"},
+                   "Retain the complete original manifest and generated descriptor review input")
+              paths=[products]+sorted(products.rglob("*"))
+              need(len(paths)<=250000 and len(manifest)<=250000,"Bounded actual package Products required")
+              class BoundedWriter:
+                  def __init__(self,stream):self.stream=stream;self.bytes=0
+                  def write(self,data):
+                      need(self.bytes+len(data)<=maximum_bytes,"Original native transport evidence bound exceeded")
+                      count=self.stream.write(data);self.bytes+=count;return count
+                  def flush(self):return self.stream.flush()
+              with destination.open("xb") as stream:
+                  bounded=BoundedWriter(stream)
+                  with tarfile.open(fileobj=bounded,mode="w|",format=tarfile.PAX_FORMAT) as archive:
+                      for path in paths:
+                          relative="Products" if path==products else "Products/"+path.relative_to(products).as_posix()
+                          st=path.lstat();info=tarfile.TarInfo(relative)
+                          info.mode=stat.S_IMODE(st.st_mode);info.mtime=st.st_mtime_ns/1000000000
+                          info.uid=st.st_uid;info.gid=st.st_gid
+                          if stat.S_ISDIR(st.st_mode):
+                              info.type=tarfile.DIRTYPE;archive.addfile(info)
+                          elif stat.S_ISLNK(st.st_mode):
+                              row=manifest[path.relative_to(products).as_posix()]
+                              need(row=={"symlink":os.readlink(path)},"Transport link differs from original manifest")
+                              info.type=tarfile.SYMTYPE;info.linkname=row["symlink"];archive.addfile(info)
+                          else:
+                              need(stat.S_ISREG(st.st_mode),"Unsupported native Products transport member")
+                              row=manifest[path.relative_to(products).as_posix()]
+                              need(row["bytes"]==st.st_size and row["mode"]==info.mode,
+                                   "Transport member differs from original byte/mode manifest")
+                              info.type=tarfile.REGTYPE;info.size=st.st_size
+                              with path.open("rb") as content:archive.addfile(info,content)
+                      for name,ref in metadata_refs.items():
+                          check_row(ref);path=P(ref["path"]);st=regular(path)
+                          info=tarfile.TarInfo(name);info.mode=stat.S_IMODE(st.st_mode)
+                          info.mtime=st.st_mtime_ns/1000000000;info.size=st.st_size
+                          with path.open("rb") as content:archive.addfile(info,content)
+                  stream.flush();os.fsync(stream.fileno())
+              need(destination.stat().st_size<=maximum_bytes,"Bounded Products tar required")
+              return {"path":str(destination),"sha256":digest(destination),"bytes":destination.stat().st_size,
+                      "format":"pax-tar","productsPrefix":"Products","preservesModesAndLinkTargets":True,
+                      "containsOriginalManifest":True,"containsOriginalGeneratedDescriptor":True,
+                      "notACrossHostInodeOrTimestampProof":True}
+          
+          sys.path.insert(0,str(root/"Scripts/CI/SimulatorAcceptance"))
+          import run_app as app
+          record={"schemaVersion":1,"status":"DIRECT_ORIGINAL_CI_PACKAGE_BUILD_RUNNING",
+              "provenanceKind":"direct-original-public-entry-on-standard-xcode-27",
+              "sourceSHA":source,"treeSHA":source_inputs["treeSHA"],"github":source_inputs["github"],
+              "runnerLabel":"xcode-27","privateSupervisorInvoked":False,"macWorkspaceLockClaimed":False,
+              "simulatorCreated":False,"nativeTestsInvoked":False,"nativeAccepted":False,
+              "nativeAcceptance":"NOT_RUN","expectedInvocationCount":24,
+              "originalPositiveInvocationCount":14,"focusedPolicyInvocationCount":10,
+              "selectors":selectors,"fixtureSHA256":fixture_sha,"actualDescriptorReview":"PENDING_REAL_BUILD",
+              "startedMonotonic":time.monotonic(),"productsArchive":None}
+          rc=1
+          try:
+              need(len(selectors)==9 and sum(len(values) for _,values in selected)==24,
+                   "Original authored method/invocation contract changed")
+              env=dict(os.environ)
+              env.update(HANLIN_PRESENTATION_PHASE="package-native-build",
+                  HANLIN_PRESENTATION_NATIVE_EVIDENCE=str(evidence),
+                  HANLIN_PRESENTATION_NATIVE_RESOLVED_PATH=str(root/"Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved"),
+                  HANLIN_PRESENTATION_NATIVE_RESOLVED_SHA256="322ad4c7429c7e285b08562380f538408f1c0d302b91e0711652e105f7c8b455")
+              started=time.monotonic()
+              with (evidence/"original-package-entry.log").open("x") as stream:
+                  result=subprocess.run(["bash","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"],
+                      cwd=root,env=env,stdout=stream,stderr=subprocess.STDOUT,check=False)
+              record.update(originalEntryExitCode=result.returncode,originalEntrySeconds=time.monotonic()-started)
+              status_path=evidence/"process-status.json"
+              status=json.loads(status_path.read_text()) if status_path.is_file() else {}
+              record["originalProcessStatus"]=status
+              process_path=evidence/"native-build.log.process.json"
+              if process_path.is_file():
+                  record["originalBFTProcess"]=reference(process_path)
+              layout_path=evidence/"native-layout.json"
+              layout=json.loads(layout_path.read_text()) if layout_path.is_file() else None
+              candidates=[]
+              raw_descriptors=[]
+              products=None
+              if layout is not None:
+                  scratch=P(layout["scratch"])
+                  derived=P(layout["derived"])
+                  package=P(layout["package"])
+                  runner_temp=P(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+                  need(scratch.resolve(strict=True)==scratch and scratch.parent==runner_temp
+                       and package==scratch/"Packages/HanlinPresentationSDK"
+                       and derived==scratch/"IOSNativeDerivedData",
+                       "Actual original fresh archive and DerivedData identity differ")
+                  products=derived/"Build/Products"
+                  if products.is_dir() and not products.is_symlink():
+                      raw_directory=evidence/"raw-xctestrun"
+                      raw_directory.mkdir()
+                      paths=sorted(products.glob("*.xctestrun"))
+                      need(len(paths)<=32,"Bounded actual descriptor candidates required")
+                      for index,path in enumerate(paths):
+                          st=regular(path);need(st.st_size<=1048576,"Actual descriptor size exceeds reviewed bound")
+                          raw=path.read_bytes()
+                          retained=raw_directory/(str(index)+"-"+path.name)
+                          retained.write_bytes(raw)
+                          row={"original":reference(path),"retained":reference(retained),"targetRecognized":False}
+                          try:
+                              document=plistlib.loads(raw)
+                              route,target=descriptor_target(document)
+                              candidates.append((path,document,route,target,retained))
+                              row["targetRecognized"]=True
+                          except Exception as error:
+                              row["recognitionError"]=repr(error)
+                          raw_descriptors.append(row)
+                      write_artifact(evidence/"RAW-DESCRIPTORS.json",raw_descriptors)
+              record["rawDescriptors"]=raw_descriptors
+              need(result.returncode==0,"Original optional package BFT or actual resolution validation failed")
+              need(status=={"phase":"package-native-build","native_build_exit":0,"native_resolution_exit":0,
+                   "foundation_tests_executed":False,"generic_build_executed":False,
+                   "simulator_created":False,"native_tests_executed":False},
+                   "Only the original package-build optional phase may execute")
+              process=json.loads(process_path.read_text())
+              app.require_closed_native_process(process,successful=True)
+              need(process["deadline_seconds"]==1800
+                   and process["argv"][:2]==["xcodebuild","build-for-testing"]
+                   and [arg for arg in process["argv"] if arg.startswith("-only-testing:")]==["-only-testing:"+s for s in selectors]
+                   and all(flag in process["argv"] for flag in
+                       ["-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates"]),
+                   "Actual original BFT bounds, selectors or locked resolution flags differ")
+              record["originalBFTGroupsClosed"]=True
+              need(layout is not None and products is not None,
+                   "Actual original native layout is missing")
+              need((evidence/"tested-source-commit.txt").read_text().strip()==source
+                   and (evidence/"native-selected-methods.txt").read_text().splitlines()==selectors,
+                   "Actual archived source or selected methods differ")
+              need(digest(package/"Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift")==fixture_sha,
+                   "Actual package archive omitted the reviewed native fixture")
+              need(digest(P(layout["sourceArchive"]))==layout["sourceArchiveSHA256"],
+                   "Original tested source archive changed")
+              need(digest(package/"Package.resolved")=="322ad4c7429c7e285b08562380f538408f1c0d302b91e0711652e105f7c8b455",
+                   "Actual original package lock differs")
+              resolution_path=evidence/"native-resolution-proof.json"
+              resolution=json.loads(resolution_path.read_text())
+              need(resolution["status"]=="ACTUAL_XCODE_DEPENDENCIES_EQUAL_ORIGINAL_RESOLVED_PINS"
+                   and resolution["rootLockSHA256"]=="322ad4c7429c7e285b08562380f538408f1c0d302b91e0711652e105f7c8b455"
+                   and resolution["remotePinCount"]==20 and resolution["resolverUpdatesAllowed"] is False,
+                   "Actual Xcode twenty-pin dependency proof is mandatory")
+              # Retain genuine successful Products even if the actual generated target
+              # shape needs review. An ephemeral CI runner must not discard that build.
+              manifest=app.file_manifest(products)
+              manifest_ref=write_artifact(evidence/"PRODUCTS.json",manifest,33554432)
+              target_document={"status":"REVIEW_REQUIRED","descriptor":None,"route":None,"target":None,
+                  "rawCandidates":raw_descriptors,"sourceSHA":source,"fixtureSHA256":fixture_sha,
+                  "selectors":selectors,"expectedInvocationCount":24,"originalPositiveInvocationCount":14,
+                  "focusedPolicyInvocationCount":10,"nativeExecuted":False,"usableTarget":False,
+                  "rootReviewRequiredBeforeTest":True,"crossHostDescriptorPortability":"REQUIRES_ACTUAL_REVIEW"}
+              recognized=None
+              try:
+                  need(len(candidates)==1,
+                       "The actual HanlinChatUI scheme did not produce exactly one recognized HanlinChatUITests descriptor")
+                  descriptor,document,route,target,retained_descriptor=candidates[0]
+                  bundle=P(target["TestBundlePath"].replace("__TESTROOT__",str(descriptor.parent)))
+                  need(bundle.resolve(strict=True)==bundle and bundle.is_dir()
+                       and bundle.is_relative_to(products) and bundle.name=="HanlinChatUITests.xctest",
+                       "Actual test bundle is not contained in these freshly generated package Products")
+                  recognized=(descriptor,route,target,retained_descriptor)
+                  target_document.update(status="ACTUAL_TARGET_IDENTIFIED_ROOT_REVIEW_REQUIRED",
+                      descriptor=reference(descriptor),retainedRawDescriptor=reference(retained_descriptor),
+                      route=route,target=target,usableTarget=True)
+              except Exception as error:
+                  target_document["recognitionError"]=repr(error)
+              target_ref=write_artifact(evidence/"NATIVE-TARGET.json",target_document,2097152)
+              archive_limit=int(os.environ["HANLIN_PRESENTATION_NATIVE_ARCHIVE_MAX_BYTES"])
+              archive_ref=package_products_tar(products,manifest,
+                  {"PRODUCTS.json":manifest_ref,"NATIVE-TARGET.json":target_ref},
+                  evidence/"native-products.pax.tar",archive_limit)
+              need(app.file_manifest(products)==manifest,
+                   "Original byte/mode/link Products manifest changed during transport capture")
+              record.update(productsPath=str(products),productsManifest=manifest_ref,
+                  productsArchive=archive_ref,nativeTarget=target_ref,
+                  testedSourceArchive=reference(P(layout["sourceArchive"])),
+                  actualResolutionProof=reference(resolution_path),
+                  actualDescriptorReview="PENDING_ROOT_REVIEW",
+                  descriptorRecognition=target_document["status"],
+                  nativeAcceptance="NOT_RUN",originalProductsManifestUnchanged=True)
+              need(recognized is not None,
+                   "Genuine BFT Products and all raw descriptors are retained, but exact native target recognition requires review")
+              descriptor,route,target,retained_descriptor=recognized
+              record.update(status="DIRECT_ORIGINAL_CI_PACKAGE_NATIVE_PRODUCTS_RETAINED",
+                  generatedDescriptor=reference(descriptor),retainedRawDescriptor=reference(retained_descriptor),
+                  descriptorRelativePath=descriptor.relative_to(products).as_posix())
+              rc=0
+          except BaseException as error:
+              record.update(status="DIRECT_ORIGINAL_CI_PACKAGE_BUILD_FAILED_OR_PARTIAL",
+                            error=repr(error),traceback=traceback.format_exc())
+          finally:
+              changed=[]
+              for name,expected in source_inputs["inputs"].items():
+                  path=root/name
+                  try:
+                      actual={"symlink":os.readlink(path)} if isinstance(expected,dict) else digest(path)
+                      if actual!=expected: changed.append(name)
+                  except Exception:
+                      changed.append(name)
+              record["trackedSourceInputsUnchanged"]=not changed
+              record["changedTrackedInputs"]=changed
+              if changed:
+                  rc=1;record["status"]="DIRECT_ORIGINAL_CI_PACKAGE_BUILD_FAILED_OR_PARTIAL"
+              record.update(exitCode=rc,finishedMonotonic=time.monotonic(),
+                            elapsedSeconds=time.monotonic()-record["startedMonotonic"],
+                            freeDiskAfterBytes=shutil.disk_usage(root).free,
+                            completedCIJobReview="PENDING_JOB_TERMINAL_AND_ARTIFACT_READBACK")
+              destination=evidence/"DIRECT-CI-BUILD.json"
+              destination.write_text(json.dumps(record,indent=2,sort_keys=True)+"\n")
+              print(json.dumps({"status":record["status"],"exitCode":rc,
+                  "originalEntryExitCode":record.get("originalEntryExitCode"),
+                  "rawDescriptorCount":len(record.get("rawDescriptors",[])),
+                  "nativeAccepted":False,"nativeTestsInvoked":False}))
+              if rc:
+                  log=evidence/"original-package-entry.log"
+                  if log.is_file():
+                      with log.open("rb") as stream:
+                          stream.seek(max(0,log.stat().st_size-32768))
+                          print(stream.read(32768).decode(errors="replace"))
+          raise SystemExit(rc)
+          PY
+
+      - name: Retain actual build, raw descriptors and original mode-preserving Products
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: original-presentation-native-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/presentation-native-build-evidence
           if-no-files-found: error
           retention-days: 14

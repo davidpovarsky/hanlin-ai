@@ -2,7 +2,19 @@
 set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
-evidence="$root/build/presentation-sdk-evidence"
+presentation_phase="${HANLIN_PRESENTATION_PHASE:-foundation-generic}"
+case "$presentation_phase" in
+  foundation-generic)
+    evidence="$root/build/presentation-sdk-evidence"
+    ;;
+  package-native-build)
+    evidence="${HANLIN_PRESENTATION_NATIVE_EVIDENCE:?Original finite native-build admission is required}"
+    ;;
+  *)
+    printf '%s\n' "Unknown original presentation-validation phase" >&2
+    exit 2
+    ;;
+esac
 mkdir -p "$evidence"
 git rev-parse HEAD > "$evidence/tested-source-commit.txt"
 selected_xcode="$(python3 Scripts/CI/select_stable_xcode.py)"
@@ -20,6 +32,221 @@ import hashlib,json,sys
 p=Path(sys.argv[1])
 print(json.dumps({str(f.relative_to(p)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(p.rglob('*')) if f.is_file()},indent=2))
 PY
+# Optional package-native build phase of this same original entrypoint. It
+# performs no Foundation test replay, generic build, simulator or test execution.
+# The existing workflow or finite supervisor authenticates source, lock and fresh paths.
+# Selecting this optional source phase does not by itself create an admission.
+if [[ "$presentation_phase" == "package-native-build" ]]; then
+  python3 - "$package" "$evidence" "$scratch" \
+    "${HANLIN_PRESENTATION_NATIVE_RESOLVED_PATH:?}" \
+    "${HANLIN_PRESENTATION_NATIVE_RESOLVED_SHA256:?}" <<'PY'
+from pathlib import Path
+import hashlib,json,os,re,stat,sys
+package,evidence,scratch,retained=map(Path,sys.argv[1:5])
+expected=sys.argv[5]
+if not re.fullmatch(r"[0-9a-f]{64}",expected):
+    raise RuntimeError("Exact original Package.resolved digest required")
+st=retained.lstat()
+if not stat.S_ISREG(st.st_mode) or retained.resolve(strict=True)!=retained or st.st_size>1048576:
+    raise RuntimeError("Retained package lock is not a bounded canonical regular file")
+raw=retained.read_bytes()
+after=retained.lstat()
+if (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns) or hashlib.sha256(raw).hexdigest()!=expected:
+    raise RuntimeError("Retained package lock changed")
+value=json.loads(raw)
+if not isinstance(value,dict) or value.get("version") not in (1,2,3):
+    raise RuntimeError("Unsupported actual Package.resolved schema")
+if value.get("version") not in (2,3) or not isinstance(value.get("pins"),list) or len(value["pins"])!=20:
+    raise RuntimeError("The actual original twenty remote pins are required")
+identities=set()
+for pin in value["pins"]:
+    if (not isinstance(pin,dict) or pin.get("kind")!="remoteSourceControl"
+        or not isinstance(pin.get("identity"),str) or pin["identity"] in identities
+        or not isinstance(pin.get("location"),str)
+        or not re.fullmatch(r"[0-9a-f]{40}",pin.get("state",{}).get("revision",""))):
+        raise RuntimeError("Malformed actual original remote pin")
+    identities.add(pin["identity"])
+destinations=[package/"Package.resolved",package/".swiftpm/configuration/Package.resolved"]
+for destination in destinations:
+    parent=package
+    for part in destination.parent.relative_to(package).parts:
+        parent=parent/part
+        if os.path.lexists(parent):
+            if not stat.S_ISDIR(parent.lstat().st_mode) or parent.resolve(strict=True)!=parent:
+                raise RuntimeError("Archive lock parent is not an owned canonical directory")
+        else:
+            parent.mkdir()
+    if os.path.lexists(destination):
+        if destination.is_symlink() or not destination.is_file() or destination.read_bytes()!=raw:
+            raise RuntimeError("Archived package lock differs from the reviewed original resolution")
+    else:
+        with destination.open("xb") as stream:
+            stream.write(raw)
+(evidence/"native-input-resolution.json").write_text(json.dumps({
+    "source":str(retained),"sha256":expected,"bytes":len(raw),
+    "archivedPackageLock":str(destinations[0]),"xcodeConfigurationLock":str(destinations[1]),
+    "bothKnownStandaloneLocationsContainExactSameBytes":True,
+    "actualXcodeWorkspaceStateValidation":"REQUIRED_AFTER_REAL_BUILD",
+    "onlyOriginalReviewedResolution":True,"resolverUpdatesAuthorized":False
+},indent=2,sort_keys=True)+"\n")
+(evidence/"native-layout.json").write_text(json.dumps({
+    "package":str(package),"scratch":str(scratch),
+    "derived":str(scratch/"IOSNativeDerivedData"),
+    "sourcePackages":str(scratch/"NativeSourcePackages"),
+    "packageCache":str(scratch/"NativePackageCache"),
+    "sourceArchive":str(evidence/"tested-source.tar"),
+    "sourceArchiveSHA256":None
+},indent=2,sort_keys=True)+"\n")
+layout=json.loads((evidence/"native-layout.json").read_text())
+with (evidence/"tested-source.tar").open("rb") as stream:
+    layout["sourceArchiveSHA256"]=hashlib.file_digest(stream,"sha256").hexdigest()
+layout["developerDirectory"]=os.environ["DEVELOPER_DIR"]
+(evidence/"native-layout.json").write_text(json.dumps(layout,indent=2,sort_keys=True)+"\n")
+PY
+  native_selectors=(
+    "HanlinChatUITests/OpenUILocalPreviewTests/originalNativeImageMappingsAcquireOnlyInLiveMode"
+    "HanlinChatUITests/OpenUILocalPreviewTests/nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally"
+    "HanlinChatUITests/OpenUILocalPreviewTests/nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange"
+    "HanlinChatUITests/OpenUILocalPreviewTests/nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved"
+    "HanlinChatUITests/OpenUILocalPreviewTests/bundledLiveNativeImagesDoNotAcquireUnlistedURLs"
+    "HanlinChatUITests/OpenUILocalPreviewTests/bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh"
+    "HanlinChatUITests/OpenUILocalPreviewTests/bundledNativeAcquisitionSitesUseExactValuesWithoutLegacyResolution"
+    "HanlinChatUITests/OpenUILocalPreviewTests/existingInspectorRechecksMediaPolicyBeforeItsRetainedLoadedPixels"
+    "HanlinChatUITests/OpenUILocalPreviewTests/changingOnlyMediaPolicyRetiresTheActualOriginalPhotoSheet"
+  )
+  native_flags=()
+  for selector in "${native_selectors[@]}"; do
+    native_flags+=("-only-testing:$selector")
+  done
+  printf '%s\n' "${native_selectors[@]}" > "$evidence/native-selected-methods.txt"
+  set +e
+  python3 - "$root" "$package" "$scratch" "$evidence" "${native_selectors[@]}" <<'PY'
+from pathlib import Path
+import os,signal,sys
+root,package,scratch,evidence=map(Path,sys.argv[1:5])
+selectors=sys.argv[5:]
+sys.path.insert(0,str(root/"Scripts/CI/SimulatorAcceptance"))
+import execution
+# The original public capture owns this BFT and its original 1800s deadline.
+# This path creates no simulator and imports no private Mac admission module.
+def cancelled(number,_frame):
+    raise KeyboardInterrupt("Original package BFT cancelled: "+str(number))
+previous={number:signal.signal(number,cancelled) for number in (signal.SIGINT,signal.SIGTERM)}
+try:
+    os.chdir(package)
+    argv=["xcodebuild","build-for-testing","-scheme","HanlinChatUI",
+        "-destination","generic/platform=iOS Simulator",
+        "-derivedDataPath",str(scratch/"IOSNativeDerivedData"),
+        "-clonedSourcePackagesDirPath",str(scratch/"NativeSourcePackages"),
+        "-packageCachePath",str(scratch/"NativePackageCache"),
+        "-resultBundlePath",str(evidence/"NativeBuild.xcresult"),
+        "-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates",
+        "-skipPackagePluginValidation","-skipMacroValidation","-jobs","2",
+        *["-only-testing:"+selector for selector in selectors],"CODE_SIGNING_ALLOWED=NO"]
+    if execution.deadline(argv)!=1800:
+        raise RuntimeError("Original BFT deadline changed")
+    result=execution.logged(argv,evidence/"native-build.log")
+finally:
+    for number,handler in previous.items():
+        signal.signal(number,handler)
+raise SystemExit(result)
+PY
+  native_status=$?
+  native_resolution_status=1
+  if [[ "$native_status" == 0 ]]; then
+    python3 - "$package" "$evidence" "$scratch" \
+      "$HANLIN_PRESENTATION_NATIVE_RESOLVED_PATH" \
+      "$HANLIN_PRESENTATION_NATIVE_RESOLVED_SHA256" <<'PY' > "$evidence/native-resolution-validation.log" 2>&1
+from pathlib import Path
+import hashlib,json,os,re,stat,sys
+package,evidence,scratch,retained=map(Path,sys.argv[1:5])
+expected=sys.argv[5]
+raw=retained.read_bytes()
+if hashlib.sha256(raw).hexdigest()!=expected:
+    raise RuntimeError("Original retained package lock changed during BFT")
+resolved=json.loads(raw)
+pins={p["identity"]:{"location":p["location"],"state":p["state"]} for p in resolved["pins"]}
+if len(pins)!=20:
+    raise RuntimeError("Original twenty-pin lock differs")
+observations={}
+known=[package/"Package.resolved",package/".swiftpm/configuration/Package.resolved",
+       package/".swiftpm/xcode/package.xcworkspace/xcshareddata/swiftpm/Package.resolved"]
+for index,path in enumerate(known):
+    exists=os.path.lexists(path)
+    row={"path":str(path),"exists":exists}
+    if index<2 and not exists:
+        raise RuntimeError("A seeded original lock disappeared")
+    if exists:
+        before=path.lstat()
+        if not stat.S_ISREG(before.st_mode) or path.resolve(strict=True)!=path or before.st_size>1048576:
+            raise RuntimeError("Native lock is not bounded canonical regular data")
+        current=path.read_bytes()
+        after=path.lstat()
+        if (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns):
+            raise RuntimeError("Xcode lock changed during its observation")
+        (evidence/("native-lock-observation-"+str(index)+".json")).write_bytes(current)
+        row.update(sha256=hashlib.sha256(current).hexdigest(),bytes=len(current))
+        if current!=raw:
+            raise RuntimeError("Xcode used or produced a different Package.resolved; no resolver fallback")
+    observations[str(index)]=row
+workspace=scratch/"NativeSourcePackages/workspace-state.json"
+before=workspace.lstat()
+if not stat.S_ISREG(before.st_mode) or workspace.resolve(strict=True)!=workspace or before.st_size>8388608:
+    raise RuntimeError("Actual Xcode dependency state is required within its original clone directory")
+workspace_raw=workspace.read_bytes()
+after=workspace.lstat()
+if (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns):
+    raise RuntimeError("Actual Xcode dependency state changed during observation")
+workspace_copy=evidence/"native-xcode-workspace-state.json"
+workspace_copy.write_bytes(workspace_raw)
+workspace_state=json.loads(workspace_raw)
+if not isinstance(workspace_state,dict) or workspace_state.get("version")!=7:
+    raise RuntimeError("Unreviewed actual Xcode workspace-state schema; raw data retained")
+value=workspace_state.get("object",{})
+dependencies=value.get("dependencies")
+if not isinstance(dependencies,list):
+    raise RuntimeError("Actual Xcode dependencies are missing")
+remote={}
+local=[]
+for dependency in dependencies:
+    ref=dependency["packageRef"]
+    state=dependency["state"]
+    if dependency.get("basedOn") is not None:
+        raise RuntimeError("An edited or based-on dependency is not the original graph")
+    if ref["kind"]=="remoteSourceControl":
+        identity=ref["identity"]
+        if identity in remote or state.get("name")!="sourceControlCheckout":
+            raise RuntimeError("Repeated or non-checkout original package dependency")
+        remote[identity]={"location":ref["location"],"state":state["checkoutState"]}
+    elif ref["kind"]=="fileSystem":
+        path=Path(state.get("path",""))
+        if state.get("name")!="fileSystem" or path.resolve(strict=True)!=path or ref["location"]!=str(path):
+            raise RuntimeError("Actual local original sibling identity differs")
+        local.append(str(path))
+    else:
+        raise RuntimeError("Unexpected dependency kind in the actual original package graph")
+expected_local=sorted(str(scratch/"Packages"/name) for name in ("HanlinAgentSDK","HanlinPlatform"))
+if remote!=pins or sorted(local)!=expected_local or len(local)!=2:
+    raise RuntimeError("Actual Xcode twenty remote revisions/two local siblings differ from the original lock")
+proof={
+    "status":"ACTUAL_XCODE_DEPENDENCIES_EQUAL_ORIGINAL_RESOLVED_PINS",
+    "rootLockSHA256":expected,"lockObservations":observations,
+    "actualWorkspaceState":{"path":str(workspace_copy),"sha256":hashlib.sha256(workspace_raw).hexdigest(),"bytes":len(workspace_raw)},
+    "remotePinCount":20,"actualRemoteDependencies":remote,"actualLocalSiblingPaths":sorted(local),
+    "localFoundationArchivePathsReused":False,"resolverUpdatesAllowed":False,
+    "workspaceArtifacts":value.get("artifacts"),"workspacePrebuilts":value.get("prebuilts")}
+(evidence/"native-resolution-proof.json").write_text(json.dumps(proof,indent=2,sort_keys=True)+"\n")
+PY
+    native_resolution_status=$?
+  fi
+  set -e
+  printf '{"phase":"package-native-build","native_build_exit":%s,"native_resolution_exit":%s,"foundation_tests_executed":false,"generic_build_executed":false,"simulator_created":false,"native_tests_executed":false}\n' "$native_status" "$native_resolution_status" > "$evidence/process-status.json"
+  cat "$evidence/process-status.json"
+  if [[ "$native_status" != 0 ]]; then tail -120 "$evidence/native-build.log"; exit "$native_status"; fi
+  if [[ "$native_resolution_status" != 0 ]]; then tail -120 "$evidence/native-resolution-validation.log"; exit "$native_resolution_status"; fi
+  exit 0
+fi
+
 test_filter="${HANLIN_PRESENTATION_TEST_FILTER:-}"
 swift_test_args=(--package-path "$package")
 if [[ -n "$test_filter" ]]; then

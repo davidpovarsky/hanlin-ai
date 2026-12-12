@@ -1,6 +1,9 @@
 #if canImport(SwiftUI) && canImport(UIKit) && canImport(WebKit)
 import Darwin
 import Foundation
+import CryptoKit
+import Network
+import Security
 import SwiftUI
 import Synchronization
 import Testing
@@ -445,15 +448,21 @@ struct OpenUILocalPreviewTests {
     }
 
     private func expectGalleryPixels<Content: View>(_ expected: GalleryPixel,
-        in host: UIHostingController<Content>) async throws {
-        let sheet = try #require(host.presentedViewController)
-        try await eventually { !sheet.isBeingPresented && !sheet.isBeingDismissed && sheet.transitionCoordinator == nil }
-        let window = try #require(sheet.view.window)
+        in host: UIHostingController<Content>, inlineImageIdentifier: String? = nil) async throws {
+        let imageRoot: UIView
+        if inlineImageIdentifier != nil {
+            imageRoot = host.view
+        } else {
+            let sheet = try #require(host.presentedViewController)
+            try await eventually { !sheet.isBeingPresented && !sheet.isBeingDismissed && sheet.transitionCoordinator == nil }
+            imageRoot = sheet.view
+        }
+        let window = try #require(imageRoot.window)
         try #require(window === host.view.window && window.isKeyWindow && !window.isHidden && window.alpha > 0)
         let scene = try #require(window.windowScene)
         try #require(scene.activationState == .foregroundActive,
             "Pixel evidence requires the actual original foreground native window")
-        let image = try #require(findGalleryElement(identifier: "openui-native-gallery-preview-image", in: sheet.view))
+        let image = try #require(findGalleryElement(identifier: inlineImageIdentifier ?? "openui-native-gallery-preview-image", in: imageRoot))
         let imageRect = window.convert(image.accessibilityFrame, from: scene.screen.coordinateSpace)
         try #require(imageRect.minX.isFinite && imageRect.minY.isFinite &&
             imageRect.width.isFinite && imageRect.height.isFinite &&
@@ -765,6 +774,245 @@ struct OpenUILocalPreviewTests {
         }
     }
 
+
+    // Main's image, depth and fullscreen paths all use the same bounded media
+    // policy. These native cases reuse the existing host, pixels and listener.
+    // Zero connections alone do not prove successful TLS/image loading. The
+    // original positive acquisition and pixel assertions remain unchanged.
+    @Test(arguments: ["plain-image", "editorial-image", "parallax", "layered", "inspector"])
+    func bundledNativeAcquisitionSitesUseExactValuesWithoutLegacyResolution(_ site: String) async throws {
+        let images = try OpenUIPreviewImageServer()
+        defer {
+            #expect(images.stop(), "The original listener and request worker must close")
+            #expect(images.failures.isEmpty)
+        }
+        let trusted = try #require(URL(string: "asset://trusted/" + site))
+        let httpProbe = try images.observe("unlisted-" + site + ".png")
+        var remote = try #require(URLComponents(url: httpProbe, resolvingAgainstBaseURL: false))
+        remote.scheme = "https"
+        let denied = try #require(remote.url)
+        let red = Image(uiImage: try #require(UIImage(data: galleryPNG(.red))))
+        let blue = Image(uiImage: try #require(UIImage(data: galleryPNG(.blue))))
+        let runtime = OpenUIBridgeModel()
+        var legacyRequests: [String] = []
+        let resolver: (String) -> Image? = { value in
+            legacyRequests.append(value)
+            return value == trusted.absoluteString ? red : nil
+        }
+        func content(_ url: URL, listed: Bool, retained: Image?) -> AnyView {
+            let exact: [String: Image] = listed ? [trusted.absoluteString: blue] : [:]
+            let configuration = OpenUIRendererConfiguration(
+                editorialStyle: site == "editorial-image", bundledPreviewImage: resolver,
+                mediaPolicy: .bundledOnly, bundledImages: exact)
+            if site == "inspector" {
+                let request = HanlinPhotoInspectionRequest(entries: [
+                    .init(id: "first", url: url.absoluteString, alt: "Original alt", loaded: retained),
+                ], initialID: "first")
+                return AnyView(HanlinPhotoInspection(request: request, configuration: configuration, close: {}))
+            }
+            return AnyView(NativeOpenUINode(value: mediaPolicyTree(site, url: url),
+                runtime: runtime, configuration: configuration))
+        }
+
+        try await withHost(content(trusted, listed: true, retained: red)) { host in
+            if site == "parallax" || site == "layered" {
+                let button = try await mediaPolicyPhotoButton(site, in: host.view)
+                #expect(button.accessibilityActivate())
+                try await expectGalleryPreview("Original alt", in: host)
+                try await expectGalleryPixels(.blue, in: host)
+                try await closeGalleryPreview(in: host)
+            } else if site == "inspector" {
+                try await eventually {
+                    findGalleryElement(identifier: "hanlin-photo-zoom-surface", in: host.view) != nil
+                }
+                try await expectGalleryPixels(.blue, in: host,
+                    inlineImageIdentifier: "openui-native-gallery-preview-image")
+            } else {
+                try await eventually {
+                    findGalleryElement(identifier: "hanlin-editorial-photo", in: host.view) != nil
+                }
+                let photo = try #require(findGalleryElement(identifier: "hanlin-editorial-photo", in: host.view))
+                #expect(photo.accessibilityTraits.contains(.image))
+                #expect(!photo.accessibilityTraits.contains(.button),
+                    "The original restricted Image branch is noninteractive")
+                try await expectGalleryPixels(.blue, in: host, inlineImageIdentifier: "hanlin-editorial-photo")
+                #expect(host.presentedViewController == nil)
+            }
+            #expect(legacyRequests.isEmpty,
+                "Exact bounded images must win without calling the legacy resolver")
+
+            // Removing the exact dictionary entry must also reject any retained
+            // image in the original inspection request and any legacy resolver.
+            host.rootView = content(trusted, listed: false, retained: red)
+            host.view.layoutIfNeeded()
+            try await eventually { mediaPolicyFallbackIsVisible(site, in: host.view) }
+            #expect(legacyRequests.isEmpty)
+
+            // This HTTPS URL reaches the normal admitted native URL branches
+            // when media is inherited. The existing listener counts accepts
+            // before parsing, so forbidden TLS connection attempts are visible.
+            let baseline = images.connections
+            host.rootView = content(denied, listed: false, retained: nil)
+            host.view.layoutIfNeeded()
+            try await eventually { mediaPolicyFallbackIsVisible(site, in: host.view) }
+            try await Task.sleep(for: .milliseconds(300))
+            #expect(images.connections == baseline && images.count(denied) == 0,
+                "No accepted HTTPS connection is allowed for unlisted bounded media")
+            #expect(legacyRequests.isEmpty)
+            #expect(host.presentedViewController == nil)
+        }
+    }
+
+    @Test func existingInspectorRechecksMediaPolicyBeforeItsRetainedLoadedPixels() async throws {
+        let key = try #require(URL(string: "asset://retained-inspector"))
+        let red = Image(uiImage: try #require(UIImage(data: galleryPNG(.red))))
+        let blue = Image(uiImage: try #require(UIImage(data: galleryPNG(.blue))))
+        let request = HanlinPhotoInspectionRequest(entries: [
+            .init(id: "first", url: key.absoluteString, alt: "Original alt", loaded: red),
+        ], initialID: "first")
+        var legacyRequests: [String] = []
+        let resolver: (String) -> Image? = { value in legacyRequests.append(value); return red }
+        func configuration(_ policy: OpenUIMediaPolicy, listed: Bool) -> OpenUIRendererConfiguration {
+            .init(bundledPreviewImage: resolver, mediaPolicy: policy,
+                  bundledImages: listed ? [key.absoluteString: blue] : [:])
+        }
+        try await withHost(HanlinPhotoInspection(request: request,
+            configuration: configuration(.inherited, listed: true), close: {})) { host in
+            try await eventually {
+                findGalleryElement(identifier: "hanlin-photo-zoom-surface", in: host.view) != nil
+            }
+            try await expectGalleryPixels(.red, in: host,
+                inlineImageIdentifier: "openui-native-gallery-preview-image")
+
+            // Preserve the same actual request and viewer. Only media policy
+            // changes; the pre-existing loaded red pixels are no longer authority.
+            host.rootView = HanlinPhotoInspection(request: request,
+                configuration: configuration(.bundledOnly, listed: true), close: {})
+            host.view.layoutIfNeeded()
+            try await expectGalleryPixels(.blue, in: host,
+                inlineImageIdentifier: "openui-native-gallery-preview-image")
+            #expect(legacyRequests.isEmpty)
+
+            host.rootView = HanlinPhotoInspection(request: request,
+                configuration: configuration(.bundledOnly, listed: false), close: {})
+            host.view.layoutIfNeeded()
+            try await eventually { mediaPolicyFallbackIsVisible("inspector", in: host.view) }
+            #expect(legacyRequests.isEmpty)
+        }
+    }
+
+    @Test(arguments: ["Image", "ImageGallery", "parallax", "layered"])
+    func changingOnlyMediaPolicyRetiresTheActualOriginalPhotoSheet(_ kind: String) async throws {
+        let key = try #require(URL(string: "https://example.invalid/original-trusted-photo.png"))
+        let red = Image(uiImage: try #require(UIImage(data: galleryPNG(.red))))
+        let blue = Image(uiImage: try #require(UIImage(data: galleryPNG(.blue))))
+        let recorder = Recorder(), runtime = OpenUIBridgeModel()
+        var legacyRequests: [String] = []
+        let resolver: (String) -> Image? = { value in
+            legacyRequests.append(value)
+            return value == key.absoluteString ? red : nil
+        }
+        let original: Fixture?
+        if kind == "Image" {
+            // Existing direct-native fixture route for the original Image node.
+            original = nil
+        } else if kind == "ImageGallery" {
+            original = try fixture(galleryProgram([(key, "Original alt")]))
+        } else {
+            let supplied = [["id": "first", "src": key.absoluteString, "alt": "Original alt"]]
+            let photos = String(decoding: try JSONSerialization.data(withJSONObject: supplied,
+                options: [.sortedKeys]), as: UTF8.self)
+            let style = String(decoding: try JSONSerialization.data(withJSONObject: kind,
+                options: [.fragmentsAllowed]), as: UTF8.self)
+            original = try fixture("root = MotionParallaxPhotos(" + photos + ",220," + style + ")", motionV2: true)
+        }
+        func content(_ restricted: Bool) -> AnyView {
+            let configuration = OpenUIRendererConfiguration(policy: .localPreview,
+                onPreviewAction: { recorder.preview.append($0) },
+                bundledPreviewImage: resolver,
+                mediaPolicy: restricted ? .bundledOnly : .inherited,
+                bundledImages: restricted ? [key.absoluteString: blue] : [:])
+            if let original {
+                return AnyView(block(original, configuration: configuration, recorder: recorder))
+            }
+            return AnyView(NativeOpenUINode(value: imageTree("Image", url: key),
+                runtime: runtime, configuration: configuration))
+        }
+
+        try await withHost(content(false)) { host in
+            let initial = try await mediaPolicyPhotoButton(kind, in: host.view)
+            #expect(initial.accessibilityActivate())
+            try await expectGalleryPreview("Original alt", in: host)
+            try await expectGalleryPixels(.red, in: host)
+            try #require(!legacyRequests.isEmpty,
+                "The initial inherited pixels must come from the real trusted host resolver")
+            let oldRequests = legacyRequests
+            let oldValues = original?.state.values
+
+            // Renderer policy, source, state owner and native host are unchanged.
+            // The media-policy transition must retire the existing sheet itself.
+            host.rootView = content(true)
+            host.view.layoutIfNeeded()
+            try await eventually { host.presentedViewController == nil }
+            if kind == "parallax" || kind == "layered" {
+                // This is the newly acquired CURRENT control. A retained AX
+                // object could be recycled and is not a stale-source oracle.
+                let current = try await mediaPolicyPhotoButton(kind, in: host.view)
+                #expect(current.accessibilityActivate())
+                try await expectGalleryPreview("Original alt", in: host)
+                try await expectGalleryPixels(.blue, in: host)
+                try await closeGalleryPreview(in: host)
+            } else {
+                try await eventually {
+                    findGalleryElement(identifier: "hanlin-editorial-photo", in: host.view)?
+                        .accessibilityTraits.contains(.image) == true
+                }
+                #expect(findGalleryElement(label: "Original alt", button: true, in: host.view) == nil)
+                try await expectGalleryPixels(.blue, in: host, inlineImageIdentifier: "hanlin-editorial-photo")
+            }
+            #expect(legacyRequests == oldRequests,
+                "The restricted replacement and its current inspection must not resolve legacy images")
+            if let original { #expect(original.state.values == oldValues) }
+            #expect(host.presentedViewController == nil)
+            #expect(recorder.production.isEmpty && recorder.preview.isEmpty,
+                "Local image inspection must not dispatch a Host action")
+        }
+    }
+
+    private func mediaPolicyTree(_ site: String, url: URL) -> PresentationValue {
+        if site != "parallax" && site != "layered" { return imageTree("Image", url: url) }
+        return .object([
+            "id": .string("media-policy-depth"), "typeName": .string("MotionParallaxPhotos"),
+            "enabled": .bool(true),
+            "props": .object([
+                "items": .array([.object(["id": .string("first"), "src": .string(url.absoluteString),
+                                          "alt": .string("Original alt")])]),
+                "height": .number(220), "style": .string(site),
+            ]),
+        ])
+    }
+
+    private func mediaPolicyFallbackIsVisible(_ site: String, in view: UIView) -> Bool {
+        guard findGalleryElement(label: "Original alt", in: view) != nil else { return false }
+        if site == "inspector" {
+            return findGalleryElement(identifier: "hanlin-photo-zoom-surface", in: view) == nil
+        }
+        if site == "parallax" || site == "layered" {
+            return findGalleryElement(identifier: "hanlin-depth-photo-first", button: true, in: view) == nil
+        }
+        return findGalleryElement(identifier: "hanlin-editorial-photo", in: view) == nil
+    }
+
+    private func mediaPolicyPhotoButton(_ kind: String, in view: UIView) async throws -> NSObject {
+        if kind != "parallax" && kind != "layered" { return try await galleryButton(label: "Original alt", in: view) }
+        try await eventually {
+            guard let button = findGalleryElement(identifier: "hanlin-depth-photo-first", button: true, in: view)
+                else { return false }
+            return !button.accessibilityTraits.contains(.notEnabled)
+        }
+        return try #require(findGalleryElement(identifier: "hanlin-depth-photo-first", button: true, in: view))
+    }
+
     @Test func bundledMediaCannotUseCustomRuntimeAssetsOrNativeMappings() {
         let foreign = OpenUIRendererConfiguration(resourceDirectory: URL(fileURLWithPath: "/tmp/unapproved-openui"),
             mediaPolicy: .bundledOnly)
@@ -815,8 +1063,10 @@ struct OpenUILocalPreviewTests {
         return nil
     }
 
-    private func fixture(_ program: String, target: OpenUIRenderTarget = .swiftui) throws -> Fixture {
-        let host = try OpenUICatalogs.host(appID: "openui-preview-tests", capabilities: ["original-host-actions"])
+    private func fixture(_ program: String, target: OpenUIRenderTarget = .swiftui,
+                         motionV2: Bool = false) throws -> Fixture {
+        let host = try OpenUICatalogs.host(appID: "openui-preview-tests",
+            capabilities: ["original-host-actions"], motionV2: motionV2)
         let identity = PresentationMessageIdentity(appID: host.appID, conversationID: UUID(), messageID: UUID())
         let profile = try ProfileResolver.resolve(host: host, conversationID: identity.conversationID,
             assignment: .init(conversationID: identity.conversationID, profile: host.defaultProfile))
@@ -931,11 +1181,13 @@ struct OpenUILocalPreviewTests {
     }
 }
 
-/// Actual loopback HTTP fixture, using the original Darwin listener mechanism
-/// in MasterScenarioSemanticAcceptanceTests and HanlinCompactResponsesTests.
-/// AsyncImage keeps its shipping URL-loading pipeline. The unqualified localhost
-/// name avoids public DNS and raw-IP ATS exceptions; the socket binds only to
-/// 127.0.0.1. Each invocation owns its port, paths, payloads and request counts.
+/// Actual loopback HTTPS fixture for the shipping AsyncImage, inspection and
+/// WK loaders. The original test methods, PNGs, per-path counts and three-second
+/// cleanup contract remain unchanged. A controller-created localhost identity
+/// and root trusted only by this exact fresh owned simulator are mandatory.
+/// No URLProtocol, custom client trust callback or shipping media-policy change
+/// is used. Network.framework supplies the supported TLS transport in this same
+/// existing fixture; all connection state stays on its private serial queue.
 private final class OpenUIPreviewImageServer: @unchecked Sendable {
     private struct Observation: Sendable {
         var count = 0
@@ -946,95 +1198,241 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         var connections = 0
         var failures: [String] = []
         var stopped = false
-        var closed = false
+        var readyPort: UInt16?
     }
-    private final class Shared: Sendable {
+
+    /// clients and listenerEnded are confined to queue. Only values crosses
+    /// that queue boundary, through its original Mutex.
+    private final class Shared: @unchecked Sendable {
         let values = Mutex(Values())
+        let queue = DispatchQueue(label: "Hanlin.OpenUIPreviewImageServer.TLS")
+        let ready = DispatchSemaphore(value: 0)
+        let finished = DispatchGroup()
+        var clients: [UUID: Client] = [:]
+        var listenerEnded = false
+
+        func accept(_ connection: NWConnection) {
+            values.withLock { $0.connections += 1 }
+            guard !values.withLock({ $0.stopped }) else {
+                connection.cancel()
+                return
+            }
+            guard clients.count < 8 else {
+                values.withLock { $0.failures.append("fixture connection bound exceeded") }
+                connection.cancel()
+                return
+            }
+            let client = Client(connection: connection, storage: self)
+            clients[client.id] = client
+            finished.enter()
+            client.start()
+        }
+
+        func endClient(_ id: UUID) {
+            if clients.removeValue(forKey: id) != nil { finished.leave() }
+        }
+
+        func endListener() {
+            guard !listenerEnded else { return }
+            listenerEnded = true
+            finished.leave()
+        }
     }
-    private let shared = Shared()
-    private let finished = DispatchGroup()
-    private let listenFD: Int32
+
+    /// The listener gives every callback this same serial queue. No request,
+    /// timeout or completion flag is accessed from the main actor.
+    private final class Client: @unchecked Sendable {
+        let id = UUID()
+        let connection: NWConnection
+        let storage: Shared
+        let deadline = ContinuousClock.now.advanced(by: .seconds(2))
+        var request = Data()
+        var receiving = false
+        var delivered = false
+        var ended = false
+        var closing = false
+        var timeout: DispatchWorkItem?
+
+        init(connection: NWConnection, storage: Shared) {
+            self.connection = connection
+            self.storage = storage
+        }
+
+        func start() {
+            let timeout = DispatchWorkItem { [weak self] in
+                guard let self, !self.ended, !self.closing else { return }
+                self.fail("TLS/request/response deadline exceeded")
+            }
+            self.timeout = timeout
+            storage.queue.asyncAfter(deadline: .now() + 2, execute: timeout)
+            connection.stateUpdateHandler = { [weak self] state in
+                guard let self, !self.ended else { return }
+                switch state {
+                case .ready:
+                    guard !self.receiving, !self.closing else { return }
+                    self.receiving = true
+                    self.receiveNext()
+                case .failed(let error):
+                    if !self.delivered && !self.closing {
+                        self.storage.values.withLock {
+                            $0.failures.append("TLS connection failed: \(error)")
+                        }
+                    }
+                    self.close()
+                case .cancelled:
+                    self.ended = true
+                    self.timeout?.cancel()
+                    self.timeout = nil
+                    self.connection.stateUpdateHandler = nil
+                    self.storage.endClient(self.id)
+                default:
+                    break
+                }
+            }
+            connection.start(queue: storage.queue)
+        }
+
+        func receiveNext() {
+            guard !ended, !closing else { return }
+            guard ContinuousClock.now < deadline, request.count < 16_384 else {
+                fail("incomplete or oversized HTTPS request")
+                return
+            }
+            connection.receive(minimumIncompleteLength: 1,
+                               maximumLength: min(2_048, 16_384 - request.count)) { [weak self] data, _, complete, error in
+                guard let self, !self.ended, !self.closing else { return }
+                if let error {
+                    self.fail("HTTPS request failed: \(error)")
+                    return
+                }
+                if let data { self.request.append(data) }
+                guard ContinuousClock.now < self.deadline else {
+                    self.fail("HTTPS request deadline exceeded")
+                    return
+                }
+                if self.request.range(of: Data("\r\n\r\n".utf8)) != nil {
+                    self.respond()
+                } else if complete || data?.isEmpty != false {
+                    self.fail("incomplete HTTPS request")
+                } else {
+                    self.receiveNext()
+                }
+            }
+        }
+
+        func respond() {
+            guard request.range(of: Data("\r\n\r\n".utf8)) != nil,
+                  let line = String(data: request, encoding: .utf8)?.components(separatedBy: "\r\n").first else {
+                fail("invalid request header")
+                return
+            }
+            let fields = line.split(separator: " ")
+            guard fields.count == 3, fields[0] == "GET" else {
+                fail("unexpected request line")
+                return
+            }
+            let path = String(fields[1])
+            let image = storage.values.withLock { $0.requests[path]?.image }
+            guard let image else {
+                fail("unregistered fixture path: \(path)")
+                return
+            }
+            let header = "HTTP/1.1 200 OK\r\nContent-Type: image/png\r\nContent-Length: \(image.count)\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n"
+            let response = Data(header.utf8) + image
+            connection.send(content: response, contentContext: .finalMessage,
+                            isComplete: true, completion: .contentProcessed { [weak self] error in
+                guard let self, !self.ended, !self.closing else { return }
+                if let error {
+                    self.fail("incomplete HTTPS response: \(error)")
+                    return
+                }
+                guard ContinuousClock.now < self.deadline else {
+                    self.fail("HTTPS response deadline exceeded")
+                    return
+                }
+                // Count only after the complete original header and PNG have
+                // entered the real TLS transport. Original pixel/loader
+                // assertions separately prove successful client decoding.
+                self.delivered = true
+                self.storage.values.withLock { $0.requests[path]?.count += 1 }
+                self.close()
+            })
+        }
+
+        func fail(_ message: String) {
+            guard !ended, !closing else { return }
+            storage.values.withLock { $0.failures.append(message) }
+            close()
+        }
+
+        func close() {
+            guard !ended, !closing else { return }
+            closing = true
+            timeout?.cancel()
+            timeout = nil
+            // The group is left only by the real .cancelled callback.
+            connection.cancel()
+        }
+    }
+
+    private let shared: Shared
+    private let listener: NWListener
     private let port: UInt16
     private let namespace = UUID().uuidString.lowercased()
 
     init() throws {
-        let fd = Darwin.socket(AF_INET, SOCK_STREAM, 0)
-        guard fd >= 0 else { throw Self.error("socket", errno) }
-        var started = false
-        defer { if !started { Darwin.close(fd) } }
-        var address = sockaddr_in()
-        address.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
-        address.sin_family = sa_family_t(AF_INET)
-        address.sin_port = 0
-        address.sin_addr.s_addr = inet_addr("127.0.0.1")
-        let bound = withUnsafePointer(to: &address) {
-            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                Darwin.bind(fd, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+        let identity = try Self.ownedSimulatorIdentity()
+        let tls = NWProtocolTLS.Options()
+        sec_protocol_options_set_min_tls_protocol_version(tls.securityProtocolOptions, .TLSv12)
+        sec_protocol_options_set_local_identity(tls.securityProtocolOptions, identity)
+        let parameters = NWParameters(tls: tls, tcp: .init())
+        parameters.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
+        let listener = try NWListener(using: parameters, on: .any)
+        let storage = Shared()
+        self.shared = storage
+        self.listener = listener
+        storage.finished.enter()
+        listener.newConnectionHandler = { connection in storage.accept(connection) }
+        listener.stateUpdateHandler = { state in
+            switch state {
+            case .ready:
+                guard let port = listener.port?.rawValue, port > 0 else {
+                    storage.values.withLock { $0.failures.append("listener ready without a port") }
+                    storage.ready.signal()
+                    listener.cancel()
+                    return
+                }
+                storage.values.withLock { $0.readyPort = port }
+                storage.ready.signal()
+            case .failed(let error):
+                storage.values.withLock { $0.failures.append("listener failed: \(error)") }
+                storage.ready.signal()
+                listener.cancel()
+            case .cancelled:
+                listener.newConnectionHandler = nil
+                listener.stateUpdateHandler = nil
+                storage.endListener()
+                storage.ready.signal()
+            default:
+                break
             }
         }
-        guard bound == 0 else { throw Self.error("bind", errno) }
-        guard Darwin.listen(fd, 8) == 0 else { throw Self.error("listen", errno) }
-        let flags = Darwin.fcntl(fd, F_GETFL)
-        guard flags >= 0, Darwin.fcntl(fd, F_SETFL, flags | O_NONBLOCK) == 0 else {
-            throw Self.error("nonblocking listener", errno)
+        listener.start(queue: storage.queue)
+        guard storage.ready.wait(timeout: .now() + 2) == .success,
+              let port = storage.values.withLock({ $0.readyPort }),
+              storage.values.withLock({ $0.failures.isEmpty }) else {
+            storage.values.withLock { $0.stopped = true }
+            listener.cancel()
+            let closed = storage.finished.wait(timeout: .now() + 3) == .success
+            throw Self.error(closed ? "bounded TLS listener did not become ready" :
+                             "TLS listener cleanup did not finish", ETIMEDOUT)
         }
-        var length = socklen_t(MemoryLayout<sockaddr_in>.size)
-        let named = withUnsafeMutablePointer(to: &address) {
-            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                Darwin.getsockname(fd, $0, &length)
-            }
-        }
-        guard named == 0 else { throw Self.error("getsockname", errno) }
-        listenFD = fd
-        port = UInt16(bigEndian: address.sin_port)
-        let storage = shared, completion = finished
-        completion.enter()
-        Thread.detachNewThread {
-            defer { completion.leave() }
-            while !storage.values.withLock({ $0.stopped }) {
-                // Darwin shutdown on a listening socket returns ENOTCONN and
-                // does not wake a blocked accept. Polling keeps cancellation
-                // bounded without closing a descriptor the worker still owns.
-                var readiness = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
-                let ready = Darwin.poll(&readiness, 1, 100)
-                if ready < 0 {
-                    let code = errno
-                    if code == EINTR { continue }
-                    if !storage.values.withLock({ $0.stopped }) {
-                        storage.values.withLock { $0.failures.append("listener poll: \(code)") }
-                    }
-                    break
-                }
-                if storage.values.withLock({ $0.stopped }) { break }
-                if ready == 0 { continue }
-                guard readiness.revents & Int16(POLLIN) != 0 else {
-                    let events = readiness.revents
-                    storage.values.withLock {
-                        $0.failures.append("listener poll events: \(events)")
-                    }
-                    break
-                }
-                let client = Darwin.accept(fd, nil, nil)
-                if client < 0 {
-                    let code = errno
-                    if code == EINTR || code == EAGAIN || code == EWOULDBLOCK { continue }
-                    if !storage.values.withLock({ $0.stopped }) {
-                        storage.values.withLock { $0.failures.append("accept: \(code)") }
-                    }
-                    break
-                }
-                storage.values.withLock { $0.connections += 1 }
-                Self.respond(to: client, storage: storage)
-                Darwin.shutdown(client, SHUT_RDWR)
-                Darwin.close(client)
-            }
-        }
-        started = true
+        self.port = port
     }
 
     func observe(_ filename: String, image: Data? = nil) throws -> URL {
         let path = "/" + namespace + "/" + filename
-        guard let url = URL(string: "http://localhost:\(port)" + path),
+        guard let url = URL(string: "https://localhost:\(port)" + path),
               let payload = image ?? Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=") else {
             throw Self.error("fixture URL or PNG", EINVAL)
         }
@@ -1043,99 +1441,83 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
     }
 
     func count(_ url: URL) -> Int {
-        guard url.host == "localhost", url.port == Int(port) else { return 0 }
+        guard url.scheme == "https", url.host == "localhost", url.port == Int(port) else { return 0 }
         return shared.values.withLock { $0.requests[url.path]?.count ?? 0 }
     }
 
     var failures: [String] { shared.values.withLock { $0.failures } }
     var connections: Int { shared.values.withLock { $0.connections } }
 
-    /// Join the bounded listener/client worker before releasing its descriptor
-    /// for reuse. The original three-second cleanup requirement is unchanged.
+    /// Stop new accepts, then join the real cancellation of the listener and
+    /// every accepted TLS connection. Existing requests retain their original
+    /// two-second deadline; stop does not mask a failed or partial response.
     @discardableResult
     func stop() -> Bool {
         shared.values.withLock { $0.stopped = true }
-        guard finished.wait(timeout: .now() + 3) == .success else { return false }
-        let shouldClose = shared.values.withLock {
-            if $0.closed { return false }
-            $0.closed = true
-            return true
-        }
-        if shouldClose, Darwin.close(listenFD) != 0 {
-            let code = errno
-            shared.values.withLock { $0.failures.append("close listener: \(code)") }
-            return false
-        }
-        return true
+        listener.cancel()
+        return shared.finished.wait(timeout: .now() + 3) == .success
     }
 
     deinit { stop() }
 
-    private static func respond(to client: Int32, storage: Shared) {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(2))
-        var timeout = timeval(tv_sec: 0, tv_usec: 250_000)
-        var noSignal: Int32 = 1
-        // Accepted-socket flag inheritance differs across platforms. Preserve
-        // the original bounded blocking HTTP I/O after nonblocking accept.
-        let flags = Darwin.fcntl(client, F_GETFL)
-        guard flags >= 0, Darwin.fcntl(client, F_SETFL, flags & ~O_NONBLOCK) == 0,
-              Darwin.setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout,
-                                socklen_t(MemoryLayout<timeval>.size)) == 0,
-              Darwin.setsockopt(client, SOL_SOCKET, SO_SNDTIMEO, &timeout,
-                                socklen_t(MemoryLayout<timeval>.size)) == 0,
-              Darwin.setsockopt(client, SOL_SOCKET, SO_NOSIGPIPE, &noSignal,
-                                socklen_t(MemoryLayout<Int32>.size)) == 0 else {
-            storage.values.withLock { $0.failures.append("socket options: \(errno)") }
-            return
+    private static func ownedSimulatorIdentity() throws -> sec_identity_t {
+        #if targetEnvironment(simulator)
+        let environment = ProcessInfo.processInfo.environment
+        guard let simulator = environment["SIMULATOR_UDID"],
+              let expectedSimulator = environment["HANLIN_OPENUI_TLS_OWNED_SIMULATOR"],
+              let actual = UUID(uuidString: simulator),
+              let expected = UUID(uuidString: expectedSimulator), actual == expected,
+              let encoded = environment["HANLIN_OPENUI_TLS_IDENTITY_BASE64"],
+              !encoded.isEmpty, encoded.utf8.count <= 65_536,
+              let data = Data(base64Encoded: encoded), !data.isEmpty, data.count <= 32_768,
+              let password = environment["HANLIN_OPENUI_TLS_IDENTITY_PASSWORD"],
+              !password.isEmpty, password.utf8.count <= 256,
+              let leafHash = environment["HANLIN_OPENUI_TLS_LEAF_SHA256"],
+              let rootHash = environment["HANLIN_OPENUI_TLS_ROOT_SHA256"],
+              validHash(leafHash), validHash(rootHash), leafHash != rootHash else {
+            throw error("Exact controller-bound owned-simulator TLS fixture is required", EINVAL)
         }
-        var request = Data()
-        let delimiter = Data("\r\n\r\n".utf8)
-        while request.range(of: delimiter) == nil && request.count < 16_384 && ContinuousClock.now < deadline {
-            var bytes = [UInt8](repeating: 0, count: 2048)
-            let count = Darwin.recv(client, &bytes, bytes.count, 0)
-            if count < 0, errno == EINTR { continue }
-            guard count > 0 else {
-                storage.values.withLock { $0.failures.append("incomplete request: \(errno)") }
-                return
-            }
-            request.append(contentsOf: bytes.prefix(count))
+        var imported: CFArray?
+        let options = [kSecImportExportPassphrase as String: password] as CFDictionary
+        let status = SecPKCS12Import(data as CFData, options, &imported)
+        guard status == errSecSuccess,
+              let items = imported as? [[String: Any]], items.count == 1,
+              let rawIdentity = items[0][kSecImportItemIdentity as String] as AnyObject?,
+              CFGetTypeID(rawIdentity) == SecIdentityGetTypeID(),
+              let rawChain = items[0][kSecImportItemCertChain as String] as? [AnyObject],
+              rawChain.count == 2,
+              rawChain.allSatisfy({ CFGetTypeID($0) == SecCertificateGetTypeID() }) else {
+            throw error("Test identity import or certificate chain differs", EINVAL)
         }
-        guard request.range(of: delimiter) != nil,
-              let line = String(data: request, encoding: .utf8)?.components(separatedBy: "\r\n").first else {
-            storage.values.withLock { $0.failures.append("invalid request header") }
-            return
+        let identity = rawIdentity as! SecIdentity
+        let chain = rawChain.map { $0 as! SecCertificate }
+        var certificate: SecCertificate?
+        guard SecIdentityCopyCertificate(identity, &certificate) == errSecSuccess,
+              let certificate,
+              digest(SecCertificateCopyData(certificate) as Data) == leafHash,
+              digest(SecCertificateCopyData(chain[0]) as Data) == leafHash,
+              digest(SecCertificateCopyData(chain[1]) as Data) == rootHash,
+              let wrapped = sec_identity_create(identity) else {
+            throw error("Controller-bound localhost identity fingerprint differs", EINVAL)
         }
-        let fields = line.split(separator: " ")
-        guard fields.count == 3, fields[0] == "GET" else {
-            storage.values.withLock { $0.failures.append("unexpected request line") }
-            return
+        // The original controller installs only this root on this fresh owned
+        // simulator. Shipping clients still perform their normal certificate,
+        // hostname and TLS validation. Missing trust fails the unchanged real
+        // positive acquisition/pixel assertions; it is never accepted as a skip.
+        return wrapped
+        #else
+        throw error("This TLS fixture requires its exact fresh owned simulator", EINVAL)
+        #endif
+    }
+
+    private static func validHash(_ value: String) -> Bool {
+        value.utf8.count == 64 && value.utf8.allSatisfy {
+            (48...57).contains($0) || (97...102).contains($0)
         }
-        let path = String(fields[1])
-        let image = storage.values.withLock { $0.requests[path]?.image }
-        guard let image else {
-            storage.values.withLock { $0.failures.append("unregistered fixture path: \(path)") }
-            return
-        }
-        let header = "HTTP/1.1 200 OK\r\nContent-Type: image/png\r\nContent-Length: \(image.count)\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n"
-        let response = Data(header.utf8) + image
-        let delivered = response.withUnsafeBytes { bytes -> Bool in
-            guard let start = bytes.baseAddress else { return false }
-            var sent = 0
-            while sent < bytes.count && ContinuousClock.now < deadline {
-                let count = Darwin.send(client, start.advanced(by: sent), bytes.count - sent, 0)
-                if count < 0, errno == EINTR { continue }
-                guard count > 0 else { return false }
-                sent += count
-            }
-            return sent == bytes.count
-        }
-        if delivered {
-            // The live positive control cannot retire its host before the real
-            // socket has received the complete payload.
-            storage.values.withLock { $0.requests[path]?.count += 1 }
-        } else {
-            storage.values.withLock { $0.failures.append("incomplete response: \(errno)") }
-        }
+    }
+
+    private static func digest(_ value: Data) -> String {
+        SHA256.hash(data: value).map { String(format: "%02x", $0) }.joined()
     }
 
     private static func error(_ operation: String, _ code: Int32) -> NSError {
