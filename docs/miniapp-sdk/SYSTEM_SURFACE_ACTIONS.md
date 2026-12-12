@@ -320,7 +320,14 @@ For example, merge the following metadata into a NativeScript package's existing
 }
 ```
 
-The two presentation files must exist and use their declared original renderer. Add their declared local callbacks to each presentation's `actions` array. An original Expo presentation uses `engine: "expo"` with its actual Expo layout/program; the public `NativePresentationDefinition` declares the supported formats. Metadata does not supply a missing renderer or JavaScript handler.
+The two presentation files must exist and use their declared original renderer. Add their declared local callbacks to each presentation's `actions` array. Choose `sourceFormat` for that renderer:
+
+| Presentation `engine` | Supported `sourceFormat` values |
+| --- | --- |
+| `expo` | `jsx`, `tsx`, `javascript`, `expo-layout` |
+| `scriptwidget` | `jsx`, `tsx`, `javascript` |
+
+The existing `NativePresentationDefinition` interface keeps `engine` and `sourceFormat` as separate unions for compatibility. A value satisfying that interface does not prove that the renderer/format pair is supported. In particular, `expo-layout` must use `engine: "expo"`. Run the original `validate_miniapp` and `build_miniapp` paths; an unsupported pair produces `MINIAPP_NATIVE_PRESENTATION_INVALID` before packaging. Metadata does not supply a missing renderer or JavaScript handler.
 
 ### Keyboard context and editing
 
