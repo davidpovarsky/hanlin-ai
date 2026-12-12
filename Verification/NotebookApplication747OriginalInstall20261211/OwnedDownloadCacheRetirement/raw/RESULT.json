@@ -1,0 +1,51 @@
+{
+  "state": "PASS_EXACT20_CACHE_RETIRED",
+  "at": "2026-12-12T00:03:38.410907+00:00",
+  "pid": 65620,
+  "pgid": 65620,
+  "originalInstallResult": "3c9d301860111e892cb3465ff485c94e3e2418d9a67b34f9b6acf482d5d923ae",
+  "originalInstallFULL": "99171a6bac898f3ef88d912cdf83b25bce216628492d240759b3fa0f3d06ef86",
+  "qualificationSHA256": "fbdc3a58f527e32eb0a6f5f83cf18e83468d825db31f061d7f9ea0f439b88e5b",
+  "removed": [
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/321ed09d85545befaae4190cec8daf54d45b9d4661079902ce07f8ab6ae29b19-Python.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/90b3af259a3347adffb021f56e66ff82e926ea1e8668d5774b1d384650394c45-HanlinExpoHeaderSupport.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/9a69b3ab8a633dfa68df54bc94a780593372eec8305ca6df6962d4ff0aae89a8-HanlinPythonHostSupport.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/0b82b51c5c39382929f04c6aed2b654fe413582340a6e3205d66b6a2534bb73f-ReactNativeDependencies.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/861178adca25cb37cbc9372566da3ab7bbb09ee81a552a667c78025b257f214e-TNSWidgets.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/6a50e1bc7fb52c15372278b54e721e4f22887a50ba7bdd9bf93bb6c3507795cf-Libffi.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/c6dde7ba7e0d3432a1545d177898e87da77b3dc661e6b11310c6e99f655d0e2b-ExpoAsset.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/2316360d7e13c9a1f8f8d2ed967ebbbda5df218620a959b593c8b6f073b7b184-ExpoBrownfield.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/43f8a28dca1c974f41d54c1441486866453e391d126272d10bfa845dbd5bcd05-ExpoModulesWorklets.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/25ae8d65ac2592fac374aa0f510c25dc5321b99d70c6f3601fad50e7ab66dce1-hermesvm.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/2d9914f46f58016e2277dcf00621c188761e1978ec535b5563f39fe36ed5d2e9-HanlinNativeScriptHostSupport.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/52846bd599ddacc6b58108cb77e8558dfe4527d8cb9a5a8bbc80ebd91b84705a-ExpoModulesCore.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/f24fac31bb99844bd5cc55399ef5eeef11f31f4113c21c230ffd5b3abc16212c-React.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597-NodeMobile.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/2399fcd150e44cf6fff99beb2d3ddc483c6c527830d176293852f44378e83190-NSCWinterTC.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/6abbb4d1d4eecfc33eb61eddc790fcdd9be75388e5f2b3797b86751290e03f16-ExpoUI.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/5040002c60f31431345cdad2b3efd506d1fac57e73522876c3288ca0fdaf1a2a-ExpoModulesJSI.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/f1bb87e4727f8033142c7f32e07b92dfa3c7b9c38246ea8dfd9d123ea6700cbc-HanlinNodeHostSupport.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/dfd2057562839ae20bfa0deac8efbc5b4b6d13734faebf9d84be37413791000f-ReactNativeHeaders.xcframework.zip",
+    "/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/native-cache/38cb9a54ef21b4d488650072820a21a0ea8313fc7fdabcba0aa819b6573bdfa9-HanlinExpoWidgetRuntimeSupport.zip"
+  ],
+  "logicalBytes": 289208662,
+  "allocatedBytes": 289251328,
+  "freeBeforeBytes": 5848334336,
+  "scope": {
+    "RAMGiB": 0.25,
+    "NEWBytes": 16777216
+  },
+  "retained": {
+    ".hanlin-sdk/installation.json": "061e3107df8f9a91504dafbed11492599df9d57fbba4b984f190386f4a1b8472",
+    ".hanlin-sdk/native-artifacts-installed.json": "5371179d9ca9e100e03f9e4dc1941264d47856eb3b25484e15a0862ed7fd055c",
+    "docs/native-artifacts.json": "15ff8c858f54139eae467910cb2b55380048716cdc87849f34f79d2ae1a66f14"
+  },
+  "onlyRegenerablePublishedDownloadCache": true,
+  "sourceFrameworksRawCredentialsProtected": true,
+  "finishedAt": "2026-12-12T00:03:38.471918+00:00",
+  "seconds": 0.488448833,
+  "installedNative26PathsPreserved": 26,
+  "freeAfterBytes": 6137696256,
+  "futureAllocation": null,
+  "observedGlobalFreeDeltaBytes": 289361920
+}

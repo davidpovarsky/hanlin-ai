@@ -1,0 +1,24 @@
+{
+  "state": "ENTERED",
+  "at": "2026-12-12T00:03:38.410907+00:00",
+  "pid": 65620,
+  "pgid": 65620,
+  "originalInstallResult": "3c9d301860111e892cb3465ff485c94e3e2418d9a67b34f9b6acf482d5d923ae",
+  "originalInstallFULL": "99171a6bac898f3ef88d912cdf83b25bce216628492d240759b3fa0f3d06ef86",
+  "qualificationSHA256": "fbdc3a58f527e32eb0a6f5f83cf18e83468d825db31f061d7f9ea0f439b88e5b",
+  "removed": [],
+  "logicalBytes": 289208662,
+  "allocatedBytes": 289251328,
+  "freeBeforeBytes": 5848334336,
+  "scope": {
+    "RAMGiB": 0.25,
+    "NEWBytes": 16777216
+  },
+  "retained": {
+    ".hanlin-sdk/installation.json": "061e3107df8f9a91504dafbed11492599df9d57fbba4b984f190386f4a1b8472",
+    ".hanlin-sdk/native-artifacts-installed.json": "5371179d9ca9e100e03f9e4dc1941264d47856eb3b25484e15a0862ed7fd055c",
+    "docs/native-artifacts.json": "15ff8c858f54139eae467910cb2b55380048716cdc87849f34f79d2ae1a66f14"
+  },
+  "onlyRegenerablePublishedDownloadCache": true,
+  "sourceFrameworksRawCredentialsProtected": true
+}

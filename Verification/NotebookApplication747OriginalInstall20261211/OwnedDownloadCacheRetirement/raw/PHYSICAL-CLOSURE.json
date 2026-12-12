@@ -1,0 +1,31 @@
+{
+  "state": "PHYSICALLY_CLOSED",
+  "at": "2026-12-12T00:04:05.575666+00:00",
+  "resultSHA256": "ba3edd28c899fb020d6cb9141b3f2f13894ba6e62ff182e90f45f2021c53f784",
+  "knownPIDs": [
+    65275,
+    65620
+  ],
+  "knownPrivateGroups": [
+    65275,
+    65620
+  ],
+  "samples": [
+    {
+      "at": "2026-12-12T00:04:05.196097+00:00",
+      "knownPIDsAndPrivateGroupsAbsent": true
+    },
+    {
+      "at": "2026-12-12T00:04:05.574911+00:00",
+      "knownPIDsAndPrivateGroupsAbsent": true
+    }
+  ],
+  "ownOriginalLockAcquiredReleasedNormally": true,
+  "only20QualifiedCompressedDownloadArchivesRemoved": true,
+  "retainedInstalledFrameworksSourceRawAndReceipts": true,
+  "all26InstalledPathsExist": true,
+  "freeBytes": 6133460992,
+  "returnedRAMGiB": 0.25,
+  "returnedNEWBytes": 16777216,
+  "currentAllocation": 0
+}
