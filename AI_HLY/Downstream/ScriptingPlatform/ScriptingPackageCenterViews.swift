@@ -377,6 +377,8 @@ struct ScriptingInstalledPackageDetailView: View {
     @State private var didAttemptAutoRepublish = false
     @State private var showsWidgetStatus = false
     @State private var widgetStatusText = ""
+    @State private var isUninstalling = false
+    @State private var uninstallWasNotAcknowledged = false
 
     var body: some View {
         Group {
@@ -387,6 +389,20 @@ struct ScriptingInstalledPackageDetailView: View {
             }
         }
         .navigationTitle(package?.manifest?.name ?? "Script Package")
+        .safeAreaInset(edge: .bottom) {
+            if uninstallWasNotAcknowledged {
+                Label(String(localized:
+                    "Uninstall did not finish. The package may already have been removed. Check its current state before trying again.",
+                    table: "MiniAppPackageLifecycle", bundle: HanlinLocalization.bundle),
+                    systemImage: "exclamationmark.triangle")
+                    .font(HanlinTypography.footnote)
+                    .foregroundStyle(.red)
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(.background)
+                    .accessibilityIdentifier("hanlin-package-uninstall-error")
+            }
+        }
         .task(id: packageID) {
             loadWidgetInstances()
             if let package,
@@ -568,11 +584,19 @@ struct ScriptingInstalledPackageDetailView: View {
             }
             Section {
                 Button(hanlin: "Uninstall", role: .destructive) {
+                    guard !isUninstalling else { return }
+                    isUninstalling = true
+                    uninstallWasNotAcknowledged = false
                     Task {
-                        await platform.uninstall(packageID)
-                        dismiss()
+                        defer { isUninstalling = false }
+                        if await platform.uninstallWithAcknowledgement(packageID) {
+                            dismiss()
+                        } else {
+                            uninstallWasNotAcknowledged = true
+                        }
                     }
                 }
+                .disabled(isUninstalling)
                 .accessibilityIdentifier("hanlin-package-uninstall")
             }
         }

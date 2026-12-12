@@ -1,6 +1,7 @@
 import Foundation
 import HanlinScriptExtensions
 import HanlinPlatformContracts
+import HanlinScriptContracts
 import HanlinScriptingApplicationRuntime
 import Testing
 @testable import AI_Hanlin
@@ -8,6 +9,35 @@ import Testing
 @MainActor
 @Suite("Scripting Platform application services", .serialized)
 struct HanlinScriptingPlatformCompositionTests {
+    @Test func unavailableBootstrapDoesNotAcknowledgeUninstall() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(
+            path: "uninstall-acknowledgement-\(UUID().uuidString)", directoryHint: .isDirectory
+        )
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let blockedPlatformRoot = root.appending(path: "Platform")
+        let retainedBytes = Data("An existing file must not be removed by unavailable uninstall.".utf8)
+        try retainedBytes.write(to: blockedPlatformRoot)
+        let platform = HanlinScriptingPlatform(rootOverride: blockedPlatformRoot, initialization: .init(
+            registerExpoDefines: {},
+            makeExtensionStore: {
+                HanlinScriptExtensionStore(root: root.appending(path: "Extensions", directoryHint: .isDirectory))
+            },
+            enqueuePublication: { _ in }
+        ), actionPresentationAllowed: false, registersForegroundContinuation: false)
+        try #require(platform.bootstrapError != nil,
+            "The real initializer must reject a file where its storage directory is required")
+        let id = try HanlinInstalledPackageID(validating: "install-unavailable-acknowledgement")
+
+        let acknowledged = await platform.uninstallWithAcknowledgement(id)
+
+        #expect(!acknowledged)
+        #expect(platform.installedPackages.isEmpty)
+        #expect(try Data(contentsOf: blockedPlatformRoot) == retainedBytes)
+        #expect(!FileManager.default.fileExists(
+            atPath: blockedPlatformRoot.appending(path: "Installed", directoryHint: .isDirectory).path))
+    }
+
     @Test func unconfiguredAssistantIsExplicitlyUnavailable() async throws {
         let (root, platform, _) = makePlatform()
         defer { try? FileManager.default.removeItem(at: root) }

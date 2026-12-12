@@ -1236,10 +1236,16 @@ final class HanlinScriptingPlatform {
     }
 
     func uninstall(_ id: HanlinInstalledPackageID) async {
-        guard !isTransferringProductData else { return }
+        _ = await uninstallWithAcknowledgement(id)
+    }
+
+    /// True acknowledges the complete uninstall and refresh sequence.
+    /// False may follow a committed removal; it does not imply rollback.
+    func uninstallWithAcknowledgement(_ id: HanlinInstalledPackageID) async -> Bool {
+        guard !isTransferringProductData else { return false }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
-        guard let store else { return }
+        guard let store else { return false }
         do {
             try invalidateExtensionWidgets(for: id)
             if activeApplicationID == id { dismissActiveApplication() }
@@ -1247,8 +1253,10 @@ final class HanlinScriptingPlatform {
             widgetPublicationDiagnostics[id] = nil
             installedPackages = try await store.snapshots()
             try await refreshExtensionSnapshot()
+            return true
         } catch {
             activity = .failed(Self.safeMessage(error))
+            return false
         }
     }
 
