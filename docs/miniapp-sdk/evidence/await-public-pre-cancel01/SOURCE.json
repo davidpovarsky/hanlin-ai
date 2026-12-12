@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_PUBLIC_AWAIT_CANCELLATION_PROPOSAL",
+  "status": "SOURCE_PROPOSAL_PENDING_PATH_OWNERSHIP_REPLY_AND_PEER_NATIVE_NOT_RUN",
+  "author": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceBase": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+  "sourceBaseTree": "c1ab9a307fe98791e035c11e51105a11f216d0d0",
+  "ownershipQuery": "msg-6c3525a18cf24d70bfe7b5457f820d6b",
+  "ownershipReply": null,
+  "scope": "One cancellation check in existing HanlinAwaitInvocationResultIntent.perform after exact UUID validation and before default host/store lookup; one appended real public-path regression in its existing Get/legacyWait suite.",
+  "finding": "The existing public entry resolves the default host before the original wait helper reaches its loop cancellation check. A valid already-cancelled public call in the genuine package host therefore throws notConfigured first. No replacement wait loop or Snippet renderer is proposed.",
+  "products": [
+    {
+      "role": "production",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "preimage": {
+        "gitBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+        "bytes": 8951,
+        "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097"
+      },
+      "candidate": {
+        "gitBlob": "7d52f9b129327304369a2ecc20f31664e7602b68",
+        "bytes": 8988,
+        "sha256": "a78229dc9ecf332396cb7449d688fe09eddb99f57069760670d88eee1d503c2e"
+      }
+    },
+    {
+      "role": "tests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "preimage": {
+        "gitBlob": "7d35f2a754726053ce8a478786d52af6a7c8a6df",
+        "bytes": 19713,
+        "sha256": "f4359eea6ba00fcd0d6325211bf14b49861ecc87aa5a9f14e957a34cc1608dce"
+      },
+      "candidate": {
+        "gitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "bytes": 21127,
+        "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e"
+      }
+    }
+  ],
+  "inverses": [
+    {
+      "role": "production",
+      "offsetUTF16": 6815,
+      "offsetUTF8": 6815,
+      "before": "",
+      "after": "        try Task.checkCancellation()\n",
+      "input": {
+        "gitBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+        "bytes": 8951,
+        "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097"
+      },
+      "output": {
+        "gitBlob": "7d52f9b129327304369a2ecc20f31664e7602b68",
+        "bytes": 8988,
+        "sha256": "a78229dc9ecf332396cb7449d688fe09eddb99f57069760670d88eee1d503c2e"
+      }
+    },
+    {
+      "role": "tests",
+      "offsetUTF16": 19671,
+      "offsetUTF8": 19713,
+      "before": "",
+      "after": "\nextension HanlinGetInvocationResultTests {\n    @Test func preCancelledPublicWaitStopsBeforeHostResolution() async throws {\n        try #require(!Task.isCancelled)\n        #expect(HanlinAwaitInvocationResultIntent.openAppWhenRun)\n        // The original package test process has no app-owned host configuration.\n        try #require(Bundle.main.object(\n            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)\n        let id = UUID().uuidString\n        var ordinary = HanlinAwaitInvocationResultIntent()\n        ordinary.invocationID = id\n        do {\n            _ = try await ordinary.perform()\n            Issue.record(\"An unconfigured package test host unexpectedly returned a public wait result.\")\n            return\n        } catch HanlinExtensionConfigurationError.notConfigured {}\n\n        let request = Task<Void, Error> {\n            var intent = HanlinAwaitInvocationResultIntent()\n            intent.invocationID = id\n            // Cancel before the public perform await; no scheduling race or host injection.\n            withUnsafeCurrentTask { $0?.cancel() }\n            try #require(Task.isCancelled)\n            _ = try await intent.perform()\n        }\n        do {\n            try await request.value\n            Issue.record(\"A pre-cancelled public wait returned a result.\")\n        } catch is CancellationError {}\n        #expect(!Task.isCancelled)\n    }\n}\n",
+      "input": {
+        "gitBlob": "7d35f2a754726053ce8a478786d52af6a7c8a6df",
+        "bytes": 19713,
+        "sha256": "f4359eea6ba00fcd0d6325211bf14b49861ecc87aa5a9f14e957a34cc1608dce"
+      },
+      "output": {
+        "gitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "bytes": 21127,
+        "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e"
+      }
+    }
+  ],
+  "preservation": {
+    "UUIDValidationPrefix": {
+      "gitBlob": "a0c189b98e586780910a657afddc18b3beb0f7ca",
+      "bytes": 6815,
+      "sha256": "455b53e309740d7051839302d8cc381348d677794b6f3b2d96af0fb02035297c"
+    },
+    "suffix": {
+      "gitBlob": "62af8eb81304356b9d84aae6b4f75978a768a4e7",
+      "bytes": 2136,
+      "sha256": "ed1ffc3992649c5262cb28e8cf3464fdbddc6a4cd5dbd472af7b487956040ee9"
+    },
+    "wholeWaitHelperAndPrivateResultError": {
+      "gitBlob": "ea021aa454a81e1b3030b6fcc163c577d3e5c2d9",
+      "bytes": 1907,
+      "sha256": "5ac682ee0702ba66b74adb62825cd00eb64c66e412dfcc87a7d7c71bde3fe0c4"
+    },
+    "wholeOriginalTests": {
+      "gitBlob": "7d35f2a754726053ce8a478786d52af6a7c8a6df",
+      "bytes": 19713,
+      "sha256": "f4359eea6ba00fcd0d6325211bf14b49861ecc87aa5a9f14e957a34cc1608dce"
+    },
+    "allOriginalBytesRetained": true,
+    "originalImportsAndHelpersUnchanged": true,
+    "openAppWhenRunTrue": true,
+    "existingSnippetAndRefreshTypesUnchanged": true,
+    "storeQueueExecutorMetadataUnchanged": true,
+    "GetPublicTestAndRetainedWarningUnchanged": true
+  },
+  "regression": {
+    "name": "preCancelledPublicWaitStopsBeforeHostResolution",
+    "newMethods": 1,
+    "expandedNewCases": 1,
+    "ordinaryControl": "Real Bundle.main host configuration is nil; ordinary valid call must throw HanlinExtensionConfigurationError.notConfigured.",
+    "cancelledControl": "Child self-cancels synchronously before first public perform await; selected valid ID is unchanged; must throw CancellationError; parent remains uncancelled.",
+    "UUIDErrorTest": "No new private UUID-error assertion is made; its complete original prefix is byte-exact.",
+    "notInjected": true,
+    "sleeps": 0,
+    "replacementHarness": false
+  },
+  "expectedComparison": {
+    "sameFinalTest": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+    "baselineProduction": "f516861e34fcbb97124d83fde4e811df006c8113",
+    "sourceExpectedBaseline": "One selected notConfigured failure after package compilation; not executed.",
+    "sourceExpectedCandidate": "One selected pass; not executed.",
+    "workflow": 360824688,
+    "workflowBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+    "filter": "preCancelledPublicWaitStopsBeforeHostResolution",
+    "originalNodePrerequisitePreserved": true
+  },
+  "limits": [
+    "Already-cancelled task admission only; not transactional cancellation after store access.",
+    "Existing openAppWhenRun=true remains; this is not a background or no-foreground system-path claim.",
+    "No change to expiry, cancelled receipt mapping, successful terminal value mapping or exact-ID wait helper.",
+    "No native/configured-host/system Shortcuts/physical-device outcome inferred."
+  ],
+  "operations": {
+    "host": false,
+    "store": false,
+    "CI": false,
+    "ref": false,
+    "merge": false,
+    "sourceBlobProposalOnly": true
+  }
+}
