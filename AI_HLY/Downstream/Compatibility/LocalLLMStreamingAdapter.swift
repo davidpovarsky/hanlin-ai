@@ -99,7 +99,7 @@ struct HanlinLocalOutputProjection {
         } else {
             if !prefixStripped {
                 let deltaContent = delta.trimmingCharacters(in: .whitespacesAndNewlines)
-                if buffer.isEmpty && !deltaContent.contains("<") && !deltaContent.isEmpty {
+                if buffer.isEmpty && !deltaContent.hasPrefix("<") && !deltaContent.isEmpty {
                     prefixStripped = true
                     onText(delta)
                 } else if !buffer.isEmpty || !deltaContent.isEmpty {

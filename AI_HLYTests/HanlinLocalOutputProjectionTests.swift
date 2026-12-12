@@ -118,4 +118,41 @@ struct HanlinLocalOutputProjectionTests {
             }
         }
     }
+
+    @Test
+    func plainAnswerKeepsLaterAngleBracketsAcrossChunkBoundaries() {
+        let inputs = [
+            "2 < 3",
+            "Plain answer <visible text>",
+            "Plain <tag/> answer",
+            "תשובה <טקסט> e\u{301}\n"
+        ]
+
+        for input in inputs {
+            let splitInputs = input.indices.dropFirst().map { boundary in
+                [String(input[..<boundary]), String(input[boundary...])]
+            }
+            let partitions = [[input]] + splitInputs + [
+                input.map { String($0) },
+                input.unicodeScalars.map { String($0) }
+            ]
+
+            for chunks in partitions {
+                var projection = HanlinLocalOutputProjection(supportsReasoning: false)
+                var text = ""
+                var reasoning = ""
+                for chunk in chunks {
+                    let continuing = projection.consume(
+                        chunk,
+                        onText: { text += $0 },
+                        onReasoning: { reasoning += $0 }
+                    )
+                    #expect(continuing)
+                }
+                #expect(text.utf8.elementsEqual(input.utf8))
+                #expect(reasoning.isEmpty)
+                #expect(projection.accumulatedOutput.utf8.elementsEqual(input.utf8))
+            }
+        }
+    }
 }
