@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR_COMPILATION_AND_NATIVE_NOT_RUN",
+  "reviewer": "editor_ud_recovery",
+  "scope": "Independent review of the exact five changed mounted-composer paths at6c187 against6c493; unchanged lifetime API read as necessary to verify the actual owner witness. No Main-owned file edit.",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+  "head": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+  "provenance": {
+    "method": "Exact GitHub fetch_commit, compare_commits and complete fetch_file reads at both immutable pins; no clone, fetch into a Git repository or broad scan.",
+    "comparisonSHA256": "9f258830a9b0198ead60ea20d4bdd344d81c1983b96308f760e450cdca0b9730",
+    "diffSHA256": "687e5c200273159f087c833a5469e916db964f92724693a5ffce54b541a112f8",
+    "gitBlobVerification": "All twelve complete input contents rehashed as Git blobs and matched the API's immutable blob IDs.",
+    "oneCommitAhead": true,
+    "changedPaths": 5,
+    "files": [
+      {
+        "label": "6c493",
+        "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+        "path": "AI_HLY/ChatView.swift",
+        "gitBlob": "0db6ccd3f9e91c0f42641bf8856feadd0648b0f4",
+        "sha256": "decb4a62a60e53f82f384eeaa94e3b5e40b4e90dd36436d909b0d7b59278ad18",
+        "bytes": 196153,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLY/ChatView.swift"
+      },
+      {
+        "label": "6c493",
+        "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+        "path": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift",
+        "gitBlob": "fe235830fabfd16837a74232ceebe2e09c17076e",
+        "sha256": "ac1640847fef57e235058012d8aec8b19c381cecc91159d615dedac9e47da36b",
+        "bytes": 56809,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift"
+      },
+      {
+        "label": "6c493",
+        "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+        "gitBlob": "68fdda9d5887f61fba8f517465d6e76b8506806d",
+        "sha256": "721db790fa09c70588048c9e5032071b5cbf76afebd279b865c17e525ef270ae",
+        "bytes": 8603,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift"
+      },
+      {
+        "label": "6c493",
+        "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+        "gitBlob": "21fb52b015f2313204ac7af0d4352dc763460771",
+        "sha256": "9f5c5f11aea4458ceb2a7f5ddbb65e83643537280e061d72a5d7f225a330170e",
+        "bytes": 4789,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLY/Downstream/SDK/HanlinConversationView.swift"
+      },
+      {
+        "label": "6c493",
+        "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+        "path": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "gitBlob": "e5bbf3c7ce94f6e637edc7a4463f810269c4d892",
+        "sha256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "bytes": 30174,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLYTests/HanlinConversationLifetimeTests.swift"
+      },
+      {
+        "label": "6c493",
+        "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+        "gitBlob": "e821b3d4e89816707010e9b35de5c6e59db75663",
+        "sha256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798",
+        "bytes": 14452,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift"
+      },
+      {
+        "label": "6c187",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLY/ChatView.swift",
+        "gitBlob": "645a505318aa9d732da0edd077d881efd47db47b",
+        "sha256": "fad77722975e2ea20187d115875b111e27d537ee446d9ad9a36f5eed4ddb7226",
+        "bytes": 196873,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/ChatView.swift"
+      },
+      {
+        "label": "6c187",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift",
+        "gitBlob": "c846bd2b997ece3d4de71f8a0d4241303831c0ef",
+        "sha256": "113e66aedeb8102cfeda1ba792c09b851a2870b5bbaf3d49a12001ac474d4640",
+        "bytes": 57055,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift"
+      },
+      {
+        "label": "6c187",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+        "gitBlob": "c3a15446fd2c069042ffb768bdd528a0ee70d5d7",
+        "sha256": "5f8aef47218d8bbdd3f14ab89ce220ad5b140b50fc195239351e1ec1b5c0b177",
+        "bytes": 11315,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift"
+      },
+      {
+        "label": "6c187",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+        "gitBlob": "f5fb5f9b976d147d656eb3a27fd3271b37197710",
+        "sha256": "ebaeb583b4aa005e21a4c4c150d719a9c3b8472e34fa54195195a841aae60d97",
+        "bytes": 6041,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinConversationView.swift"
+      },
+      {
+        "label": "6c187",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "gitBlob": "8418d8526dd90505c7c9c13abc41db9b2a455618",
+        "sha256": "1a9a4c1fc910c5fa096c74f3115c8faaa4e4dc33d748215f4db2bf317c943694",
+        "bytes": 49163,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLYTests/HanlinConversationLifetimeTests.swift"
+      },
+      {
+        "label": "6c187",
+        "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+        "gitBlob": "e821b3d4e89816707010e9b35de5c6e59db75663",
+        "sha256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798",
+        "bytes": 14452,
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift"
+      }
+    ]
+  },
+  "publicAPI": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+      "signature": "public init(lifetime: HanlinConversationLifetime, presentation: HanlinConversationPresentation, matchedMessageID: UUID? = nil) throws",
+      "behavior": "Requires the same original context object and conversationID, validates supplied lifetime source, and injects only that presentation's existing bridge into the original full HanlinResolvedConversationView/ChatView."
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+      "signature": "public func seedDraftIfEmpty(_ text: String, for lifetime: HanlinConversationLifetime) throws -> Bool",
+      "behavior": "Synchronous MainActor operation; refuses pre-mount/stale identity, throws busy for current response/inline work, returnsfalse for nonempty current draft or empty seed, and writes only the original current message binding on success."
+    }
+  ],
+  "findings": [
+    {
+      "area": "Actual mounted authority",
+      "status": "CLEAR",
+      "detail": "ChatView's new optional witness captures weak references to its actual lifetime and original @State owner, plus live owner/scene/registration/admission bindings. It requires candidate object identity, unchanged current owner and scene, unchanged original registration, nonretired admission and the existing pure lifetime.admits(owner:sourceID:). Another lifetime with the same row UUID cannot satisfy it."
+    },
+    {
+      "area": "Context, row and lifetime",
+      "status": "CLEAR",
+      "detail": "seedDraftIfEmpty first checks the same Application context and conversation UUID, validateMountedSource, and the exact fetched original ChatRecords object. It requires expected route/session, exact row and actual mounted witness. The original lifetime validates registered context, original row/modelContext, source callback and bound owner; its source27acd is byte-identical to parent."
+    },
+    {
+      "area": "Reentrant source/input validation",
+      "status": "CLEAR",
+      "detail": "The optional original input-owner validator and lifetime validation can call host validation. The seed operation rereads the active endpoint, exact expected route, session, registration token, row and mounted-owner witness afterward; it does not continue with only an earlier snapshot."
+    },
+    {
+      "area": "Native/busy getters and final mutation",
+      "status": "CLEAR",
+      "detail": "It reads original busy state (response or inline tool) and currentMessage, whose existing getter uses the native draft snapshot before a rendered Binding fallback. It then rereads the endpoint/token/route/row/modelContext and pure mounted witness. No await or host validator intervenes between the final original witness and the original draft assignment."
+    },
+    {
+      "area": "Existing text and effects",
+      "status": "CLEAR",
+      "detail": "String.isEmpty is exact emptiness, so whitespace and Unicode drafts are preserved. A nonempty native draft wins over a stale rendered empty Binding. There is no send, cancellation, queued replay, row selection change, new conversation/controller/Session or persistence store in this new API."
+    },
+    {
+      "area": "Legacy/Home behavior",
+      "status": "CLEAR_SOURCE_COMPARISON",
+      "detail": "All three preexisting HanlinConversationView initializers set presentationnil. Their body keeps the inherited composer environment rather than injecting a new empty bridge. Existing standalone/composer/transcript APIs and bridge/Home send/navigation/cached-draft code are unchanged. The added endpoint property defaults nil and is consumed only by the opt-in seeding API. Actual Home/UI behavior is not newly executed."
+    },
+    {
+      "area": "Original lifetime and tests",
+      "status": "CLEAR_SOURCE_COMPARISON",
+      "detail": "Lifetime source27acd and its final-write/retirement/operation-drain rules are byte-identical. All seventeen original test method bodies are byte-identical to parent. The Application fixture/setup/cleanup prefix is exact; the legacy mount helper delegates to the new overload with nil presentation and retains the actual window/owner validation, with an added postvalidation mounted check."
+    },
+    {
+      "area": "New test reality and scope",
+      "status": "CLEAR_PENDING_NATIVE",
+      "detail": "Eight new methods declare twelve invocations. They use the sole registered original Application context and genuine mounted ChatViews/UIWindow/UITextView. Two-owner negatives use two real mounted original endpoints and retain their actual owner predicates. Counter closures observe requests and keep the original draft setter/native getter. Registration/getter reentrancy is armed after original bridge installation so it occurs inside the tested API."
+    }
+  ],
+  "newTests": [
+    {
+      "name": "sourceSeedBeforeMountDoesNotQueueAReplay",
+      "invocations": 1,
+      "coverage": "Pre-mount stale refusal, no later automatic seed replay, explicit mounted retry only."
+    },
+    {
+      "name": "mountedSourceSeedWritesTheOriginalDraftOnceWithoutSending",
+      "invocations": 1,
+      "coverage": "One original draft write, second seed refused, exact UTF-8 content reaches native UITextView, no send/cancel/model request."
+    },
+    {
+      "name": "mountedSourceSeedPreservesExistingOriginalDraft",
+      "invocations": 3,
+      "coverage": "Nonempty ordinary, whitespace/newline, and decomposed-Unicode text preserved with zero writes."
+    },
+    {
+      "name": "mountedSourceSeedPreservesNativeTextAheadOfTheRenderedBinding",
+      "invocations": 1,
+      "coverage": "Actual UITextView.insertText and original native getter preserve current text despite an intentionally stale rendered Binding."
+    },
+    {
+      "name": "sameRowDifferentMountedLifetimeCannotSeedTheDisplayedOwner",
+      "invocations": 1,
+      "coverage": "Same actual row and conversation ID with a different real mounted lifetime/owner refuses."
+    },
+    {
+      "name": "revokedMountedLifetimeCannotSeedTheOriginalDraft",
+      "invocations": 1,
+      "coverage": "Actual lifetime invalidation refuses and leaves draft untouched."
+    },
+    {
+      "name": "inputValidationChangingTheEndpointOrRouteRefusesSourceSeed",
+      "invocations": 2,
+      "coverage": "Original input validator unregisters endpoint or changes selected route; final seed refuses."
+    },
+    {
+      "name": "draftOrBusyGetterReplacingTheActualMountedGenerationRefusesSeed",
+      "invocations": 2,
+      "coverage": "Native draft or busy getter replaces actual registration with another real mounted endpoint; final seed refuses."
+    }
+  ],
+  "displayedSourceBoundary": {
+    "presentInThisPin": false,
+    "occurrencesAcrossFiveChangedAndLifetimeFiles": 0,
+    "exactOverload": "lifetime:presentation:matchedMessageID:",
+    "unchangedLifetimeInitializer": "context:conversationID:executionSceneID:validateFinalWriteAuthority:validateSource:",
+    "dependentFollowup": "The requested H displayedSource argument is not supplied by6c187. The commit changes only the five reviewed paths; it introduces no H source/context/model file delta. Its inherited6c493 association APIs remain their original source scope.",
+    "notEquivalent": "Existing HanlinConversationDestination.source/ChatSourceDestination is the original citation/navigation provenance. It is not a new H displayedSource argument or a public native-note source capability."
+  },
+  "hostIntegrationLimits": [
+    "Retain the same presentation and lifetime for the actual displayed surface; the API creates no replacement owner.",
+    "Pre-mount calls throw and are not queued. A host must handle that refusal and make a later explicit call after the genuine mounted endpoint exists.",
+    "The preexisting public isReady remains endpoint.isReadyToSend and includes original model/send readiness; this pin does not add a separate public mounted-source readiness receipt.",
+    "Source clearance does not supply H displayedSource or accept Notebook's eventual native-source adapter.",
+    "No syntax parsing, semantic compilation, native12 invocation, visual/Home acceptance or Main740b adoption is claimed."
+  ],
+  "operations": {
+    "MainOwnedSourceEdits": 0,
+    "MacOperations": 0,
+    "parserInvocations": 0,
+    "compilerInvocations": 0,
+    "nativeTestInvocations": 0,
+    "liveProviderRequests": 0,
+    "newHarnesses": 0
+  },
+  "conclusion": "No concrete blocker found in the bounded mounted-composer source change. Original ownership/scene/lifetime/token fences and existing-text preservation are coherent; H displayedSource remains a separately pinned dependent follow-up.",
+  "createdUTC": "2026-12-12T08:18:58.913191+00:00"
+}

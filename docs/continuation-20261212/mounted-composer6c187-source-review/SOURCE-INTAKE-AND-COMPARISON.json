@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "status": "EXACT_SOURCE_ONLY_NO_COMPILER_OR_TEST_EXECUTION",
+  "atUTC": "2026-12-12T08:16:48.166989+00:00",
+  "base": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+  "head": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+  "compare": {
+    "repository_full_name": "davidpovarsky/hanlin-ai",
+    "base": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+    "head": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/6c49390196cda636b3f14498ab6e059b1b9566ce"
+    },
+    "merge_base_commit": {
+      "sha": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/6c49390196cda636b3f14498ab6e059b1b9566ce"
+    },
+    "files": [
+      {
+        "filename": "AI_HLY/ChatView.swift",
+        "status": "modified",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 0,
+        "changes": 3,
+        "previous_filename": null
+      },
+      {
+        "filename": "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+        "status": "modified",
+        "additions": 52,
+        "deletions": 0,
+        "changes": 52,
+        "previous_filename": null
+      },
+      {
+        "filename": "AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+        "status": "modified",
+        "additions": 30,
+        "deletions": 2,
+        "changes": 32,
+        "previous_filename": null
+      },
+      {
+        "filename": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "status": "modified",
+        "additions": 357,
+        "deletions": 6,
+        "changes": 363,
+        "previous_filename": null
+      }
+    ]
+  },
+  "files": [
+    {
+      "label": "6c493",
+      "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "path": "AI_HLY/ChatView.swift",
+      "gitBlob": "0db6ccd3f9e91c0f42641bf8856feadd0648b0f4",
+      "sha256": "decb4a62a60e53f82f384eeaa94e3b5e40b4e90dd36436d909b0d7b59278ad18",
+      "bytes": 196153,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLY/ChatView.swift"
+    },
+    {
+      "label": "6c493",
+      "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "path": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift",
+      "gitBlob": "fe235830fabfd16837a74232ceebe2e09c17076e",
+      "sha256": "ac1640847fef57e235058012d8aec8b19c381cecc91159d615dedac9e47da36b",
+      "bytes": 56809,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift"
+    },
+    {
+      "label": "6c493",
+      "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+      "gitBlob": "68fdda9d5887f61fba8f517465d6e76b8506806d",
+      "sha256": "721db790fa09c70588048c9e5032071b5cbf76afebd279b865c17e525ef270ae",
+      "bytes": 8603,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift"
+    },
+    {
+      "label": "6c493",
+      "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+      "gitBlob": "21fb52b015f2313204ac7af0d4352dc763460771",
+      "sha256": "9f5c5f11aea4458ceb2a7f5ddbb65e83643537280e061d72a5d7f225a330170e",
+      "bytes": 4789,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLY/Downstream/SDK/HanlinConversationView.swift"
+    },
+    {
+      "label": "6c493",
+      "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "path": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+      "gitBlob": "e5bbf3c7ce94f6e637edc7a4463f810269c4d892",
+      "sha256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+      "bytes": 30174,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLYTests/HanlinConversationLifetimeTests.swift"
+    },
+    {
+      "label": "6c493",
+      "ref": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+      "gitBlob": "e821b3d4e89816707010e9b35de5c6e59db75663",
+      "sha256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798",
+      "bytes": 14452,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c49390196cda636b3f14498ab6e059b1b9566ce/AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift"
+    },
+    {
+      "label": "6c187",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "AI_HLY/ChatView.swift",
+      "gitBlob": "645a505318aa9d732da0edd077d881efd47db47b",
+      "sha256": "fad77722975e2ea20187d115875b111e27d537ee446d9ad9a36f5eed4ddb7226",
+      "bytes": 196873,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/ChatView.swift"
+    },
+    {
+      "label": "6c187",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift",
+      "gitBlob": "c846bd2b997ece3d4de71f8a0d4241303831c0ef",
+      "sha256": "113e66aedeb8102cfeda1ba792c09b851a2870b5bbaf3d49a12001ac474d4640",
+      "bytes": 57055,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift"
+    },
+    {
+      "label": "6c187",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+      "gitBlob": "c3a15446fd2c069042ffb768bdd528a0ee70d5d7",
+      "sha256": "5f8aef47218d8bbdd3f14ab89ce220ad5b140b50fc195239351e1ec1b5c0b177",
+      "bytes": 11315,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift"
+    },
+    {
+      "label": "6c187",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+      "gitBlob": "f5fb5f9b976d147d656eb3a27fd3271b37197710",
+      "sha256": "ebaeb583b4aa005e21a4c4c150d719a9c3b8472e34fa54195195a841aae60d97",
+      "bytes": 6041,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinConversationView.swift"
+    },
+    {
+      "label": "6c187",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+      "gitBlob": "8418d8526dd90505c7c9c13abc41db9b2a455618",
+      "sha256": "1a9a4c1fc910c5fa096c74f3115c8faaa4e4dc33d748215f4db2bf317c943694",
+      "bytes": 49163,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLYTests/HanlinConversationLifetimeTests.swift"
+    },
+    {
+      "label": "6c187",
+      "ref": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+      "gitBlob": "e821b3d4e89816707010e9b35de5c6e59db75663",
+      "sha256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798",
+      "bytes": 14452,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/6c1877b452b9a33775413ae4a57df789ebe4d53a/AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift"
+    }
+  ],
+  "allTwelveGitBlobsVerified": true,
+  "unchangedLifetime": true,
+  "originalTestMethods": [
+    {
+      "name": "realConversationRetirementUsesTheStillValidCanonicalFinalWriter",
+      "sha256": "9e2b90bccad949271721f198d44cc36a72f272e76afce1e039212f6b824d3360",
+      "bytes": 777,
+      "exactParent": true
+    },
+    {
+      "name": "realConversationRetirementRetainsARevokedCanonicalWriterFailure",
+      "sha256": "fa702b00ea89cc50c3a54d715f30b2456767efef54b99cc76afbe5a3dffc32b5",
+      "bytes": 1036,
+      "exactParent": true
+    },
+    {
+      "name": "realConversationWithoutSeparateAuthorityPreservesStrictSourceRetirement",
+      "sha256": "9536d2d5f87eba2bb229a4f6dbd1b08f3d99752cfb417835edc6461ff724943e",
+      "bytes": 635,
+      "exactParent": true
+    },
+    {
+      "name": "configuredSourceIsNotAMountedOwnerAndCannotBeAdoptedByAnotherOwner",
+      "sha256": "a37de7aebed6c9701c73e260490771ec7a53f10a1cd220f49ff698304cb9586c",
+      "bytes": 1123,
+      "exactParent": true
+    },
+    {
+      "name": "cancellationDoesNotReportDrainBeforeTheOriginalTaskActuallyFinishes",
+      "sha256": "87c0b6a743dc59d2c81a93a2c3c9e547c366659afad5aab6339deb9ee63ffede",
+      "bytes": 1366,
+      "exactParent": true
+    },
+    {
+      "name": "reentrantOriginalTaskClosesAdmissionWithoutCachingASelfJoinFailure",
+      "sha256": "05401e284edf814f44d8688824b1815df79abb96f867bb1484cf40033c41fddc",
+      "bytes": 1130,
+      "exactParent": true
+    },
+    {
+      "name": "unboundDraftObserverJoinsBothActualEntriesOfTheSameActivation",
+      "sha256": "0534c702a597ab6c5da6404e852ca818c0f9ea92d55297d1e55861c863b443c1",
+      "bytes": 1099,
+      "exactParent": true
+    },
+    {
+      "name": "rejectedLateRegistrationCancelsItsExactTaskAndCannotReuseCachedSuccess",
+      "sha256": "e729121ac34911e2188548907f71172850ea5da3ac85cd4aa0c7ad6de6c5b06e",
+      "bytes": 903,
+      "exactParent": true
+    },
+    {
+      "name": "terminalBoundaryJoinsAnExistingOperationAndPreservesItsCompletedReceipt",
+      "sha256": "21bc2b9c49caba2d85cf0beeb7aa383df6f41f51ed9cf62cea7d8d0a597fe085",
+      "bytes": 1469,
+      "exactParent": true
+    },
+    {
+      "name": "capturedRequestRevokersRunOnceAndAllRealDrainsFinishAfterFailure",
+      "sha256": "68ac3bfaf4e3e38c2d2dab175282d2168b87146d23b7b2ab311252cb367dfb22",
+      "bytes": 1223,
+      "exactParent": true
+    },
+    {
+      "name": "realConversationViewBindsTheDisplayedOwnerAndTerminallyClosesItsCallbacks",
+      "sha256": "7fe3db9daefb4abc91a896e36f298c1b88c805d2529756c55b96f3fd0a2efcc3",
+      "bytes": 1660,
+      "exactParent": true
+    },
+    {
+      "name": "terminalSnapshotCannotBeReplacedByALateRetainedStoreOrCallback",
+      "sha256": "7a5016fc9abefd3cf2738e701af98ae3d55bbfc2f66602706cb72f069ec811f6",
+      "bytes": 1614,
+      "exactParent": true
+    },
+    {
+      "name": "originalFinalWriterCommitsMessageOnlyInitializationWithoutANewPermit",
+      "sha256": "556c973f2288455ebfd997ffac842cefef198e68dba8e04c8bf0bf44d330c63d",
+      "bytes": 1614,
+      "exactParent": true
+    },
+    {
+      "name": "replacedAuthorityCannotBeRefreshedByTerminalSnapshotRetirement",
+      "sha256": "23c4975e143f9d89b655079f4333b56580b54c164e0f85496893504f3a22a2bc",
+      "bytes": 852,
+      "exactParent": true
+    },
+    {
+      "name": "capturedSnapshotJoinDoesNotAdoptASuccessorWriteFailure",
+      "sha256": "aec0be27e27acbb0ea7a169746589fe5bcc609192499b0aa5f5c4567f827aa23",
+      "bytes": 949,
+      "exactParent": true
+    },
+    {
+      "name": "capturedSnapshotJoinRetainsTheOriginalFailureAfterAValidSuccessor",
+      "sha256": "ee24d9796c4b9336eae5f9c00bbaa189d3e4766aa293fb5fdc4af3bac9d32fc3",
+      "bytes": 1385,
+      "exactParent": true
+    },
+    {
+      "name": "exactMessageSnapshotJoinDoesNotAdoptAPredecessorsStickyFailure",
+      "sha256": "6803a0105aa90361f620f307bc3f248160d52e63216b7753ada8a96d73941245",
+      "bytes": 2100,
+      "exactParent": true
+    }
+  ],
+  "oldMethodCount": 17,
+  "newMethodCount": 25,
+  "addedMethodNames": [
+    "draftOrBusyGetterReplacingTheActualMountedGenerationRefusesSeed",
+    "inputValidationChangingTheEndpointOrRouteRefusesSourceSeed",
+    "mountedSourceSeedPreservesExistingOriginalDraft",
+    "mountedSourceSeedPreservesNativeTextAheadOfTheRenderedBinding",
+    "mountedSourceSeedWritesTheOriginalDraftOnceWithoutSending",
+    "revokedMountedLifetimeCannotSeedTheOriginalDraft",
+    "sameRowDifferentMountedLifetimeCannotSeedTheDisplayedOwner",
+    "sourceSeedBeforeMountDoesNotQueueAReplay"
+  ],
+  "addedInvocationCount": 12,
+  "fixturePrefixBeforeMountHelperExact": true,
+  "displayedSourceOccurrences": {
+    "AI_HLY/ChatView.swift": 0,
+    "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift": 0,
+    "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift": 0,
+    "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift": 0,
+    "AI_HLY/Downstream/SDK/HanlinConversationView.swift": 0,
+    "AI_HLYTests/HanlinConversationLifetimeTests.swift": 0
+  },
+  "operations": {
+    "Mac": 0,
+    "parser": 0,
+    "compiler": 0,
+    "nativeTests": 0,
+    "productionEdits": 0,
+    "cloneOrFetch": 0
+  }
+}

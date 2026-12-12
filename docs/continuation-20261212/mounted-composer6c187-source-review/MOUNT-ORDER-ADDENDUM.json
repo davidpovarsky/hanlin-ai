@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "EXACT_SOURCE_ORDER_NO_NATIVE_TIMING_CLAIM",
+  "source": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+  "reviewSHA256": "429eb085d2dd7ffe9addd3594025e916094738b09e62c660a817722582b3064e",
+  "files": {
+    "ChatViewSHA256": "fad77722975e2ea20187d115875b111e27d537ee446d9ad9a36f5eed4ddb7226",
+    "ComposerViewSHA256": "5f8aef47218d8bbdd3f14ab89ce220ad5b140b50fc195239351e1ec1b5c0b177",
+    "LifetimeSHA256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798"
+  },
+  "endpointReadyExpression": "admitsCurrentExecutionScene && !loadHistoryMessages && !modelTemp.isEmpty",
+  "presentationReadyExpression": "bridge.activeEndpoint?.isReadyToSend == true",
+  "readinessLimits": "The expression does not inspect draft emptiness or selectedModelID directly. Empty modelTemp leaves isReady false even when an actual mounted endpoint exists. Seeding checks its own original lifetime/row/owner/token/route/busy/empty-draft conditions and does not require isReady.",
+  "synchronousOnAppearOrder": [
+    "bindDisplayedConversationLifetime()",
+    "if admitsCurrentExecutionScene",
+    "composerRegistrationToken = UUID()",
+    "handleOnAppear()",
+    "prepareDraftPersistence()",
+    "sessionBridge?.register(endpoint: makeExternalComposerEndpoint())"
+  ],
+  "lifetimeBindOrder": "After source/row/context/scene validation, bind stores the actual owner Binding then sets isBound=true. An already-bound matching owner/source returns without changing isBound.",
+  "handleOnAppear": "Synchronously fetches original models, hydrates original draft only if no draftWriter, sets loadHistoryMessages=false, and selects/synchronizes the original model before returning. The existing0.3s scheduled block only posts the model-scroll notification.",
+  "updatePath": "Original onChange(composerBridgeSyncState) calls syncComposerEndpointWithBridge, which calls the original bridge.update with a current endpoint.",
+  "disappearance": "Original onDisappear unregisters the exact session/token and rotates composerRegistrationToken. It does not reset lifetime.isBound.",
+  "consumerImplication": [
+    "A fresh valid isBound transition can trigger an explicit later MainActor seed attempt after this synchronous onAppear body has installed the endpoint, including empty modelTemp with isReady stillfalse.",
+    "Do not treat either Boolean as authority or an endpoint-existence receipt; the throwing seed API remains decisive.",
+    "A callback synchronous with isBound mutation would run before registration. This source review makes no new guarantee about SwiftUI observer delivery timing.",
+    "Changes of isBound and isReady alone do not cover every same-lifetime remount: bind may return without an isBound transition and no-model readiness may stayfalse.",
+    "An actual host appearance event may also explicitly attempt the same throwing API. Preserve native typing/refusals; do not add a stored seed replay, polling loop, direct ChatRecords.input write or substitute owner."
+  ],
+  "operations": {
+    "Mac": 0,
+    "parser": 0,
+    "compiler": 0,
+    "native": 0,
+    "sourceEdits": 0
+  },
+  "createdUTC": "2026-12-12T08:22:15.295713+00:00"
+}
