@@ -39,3 +39,11 @@ The file-service race uses the original tests' real destination-publication trig
 `SOURCE-CHECKS.json` records exact input hashes and comparisons. All sixteen operation wrappers invert to the original body bytes. Twenty other original definitions, including publication receipt processing, are byte-identical. All 387 prior test and fixture blobs and modes remain unchanged.
 
 These are source checks. The eight new invocations are **NOT_RUN**. No Swift typecheck, Apple compilation, generated test discovery, native test execution, or component acceptance is claimed. The independent source review and the original Apple build/native route remain separate evidence.
+
+## Direct-pull follow-up
+
+The candidate01 review identified a gap in public streaming: construction was tracked, but a later direct iterator read was outside that operation. The follow-up retains one original iterator for opt-in streams and tracks each actual pull through the same operation helper. It creates no producer task, buffer, store, or replacement reader. Concurrent pulls retain the original programmer-error contract. End, failure, cancellation, or a rejected source releases the adapter's iterator. An omitted lifetime returns the original stream directly.
+
+Three added methods declare four further cases. They cover a real FileService read held at its original authority callback during retirement, original consumer cancellation and handle closure, plus public Access.stream with both retired and released supplied lifetimes. The first six methods/eight invocations and their fixture bytes are unchanged. The new total is nine methods/twelve declared invocations, all **NOT_RUN**.
+
+DIRECT-PULL-SOURCE-CHECKS.json records the minimal inverse comparison to candidate01, unchanged original FileService/ToolResultStore/common lifetime, and original test-input preservation. Candidate01's SOURCE-CHECKS.json remains historical: its sixteen-body inverse describes candidate01. In this follow-up, only stream adds the forwarding return; all other original body-preservation claims remain unchanged. There is no installed Swift compiler on the GCP source host, and no Apple compilation or native execution is claimed.

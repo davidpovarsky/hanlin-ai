@@ -1,0 +1,114 @@
+{
+  "schema": "notebook.workspace-direct-pull-source-checks.v1",
+  "recordedAtUTC": "2026-12-12T03:45:56.759322+00:00",
+  "base": "8f1a87b73abe2fb700b4926447b3481a5b6b834d",
+  "candidate01": "f5c6c8fef613c84536158d0000340a8c42534fc7",
+  "branch": "fix/notebook-lifetime-workspace-20261212-5d1c1ec6",
+  "worktree": "/mnt/development/projects/hanlin-lifetime-workspace-5d1c1ec6",
+  "authorization": "Root independent f5c6 review requested this exact direct-pull lifetime correction in owned Access and a meaningful original-reader regression; no Mac action.",
+  "source": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "bytes": 39495,
+      "sha256": "9a47e805f1f6b251b7da28add2effd3d33285c5909ca98b2b5818c53fa891f71"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+      "bytes": 23659,
+      "sha256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816"
+    }
+  ],
+  "diff": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/displayed-workspace-direct-pull-02/DIRECT-PULL.diff",
+    "bytes": 12169,
+    "sha256": "ce80c4fd8f70128cdfa53e50ab747c6b51d39dbbda9c3ddc8fe05b1a90bd17fd"
+  },
+  "checks": {
+    "accessAfterRemovingOnlyForwarderAndRestoringOriginalStreamReturnEqualsF5c6": true,
+    "originalSixMethodsEightInvocationsAndAllOriginalTestFixtureBytesRestoredExactly": true,
+    "oneOriginalIteratorAndOneOriginalNextCallInForwarder": true,
+    "omittedLifetimeReturnsOriginalStreamDirectly": true,
+    "noProducerTaskStoreOrFileHandleConstructedByForwarder": true,
+    "originalOldTestFilesUnchanged": 387,
+    "oldTestLedgerSHA256": "168b6a979039c0ab5f1761b2db44ac8c1a85489634a1a9245130212eea8bd65f",
+    "gitDiffCheck": "PASS"
+  },
+  "unchangedOriginalPaths": [
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift",
+      "gitBlob": "d5b1c06b7cf3ea61734cd1fcea5d7f24ca3825ac",
+      "sha256": "58ccd4eee15efc0af5e0bcc9ac4e6cb918a2932d9b5dacc0965d8383879d442c",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "gitBlob": "0ec1e8cc5515205301d87f3f759a56e3e02ada3f",
+      "sha256": "82cfa06f098c813a0e2e1e68299789cc73fecde9532f2fa36c569636d860429c",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+      "gitBlob": "eb5b93b9dd9b95250c7f8b1605840222c7831419",
+      "sha256": "8139715f13878992c8c78689c17c5ea72508427361914f2b01013d573067704f",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/ToolResultStore.swift",
+      "gitBlob": "21825a188242bf2e11cc40061a6bfeffa3b7c6d6",
+      "sha256": "f65cd8879936158e50269ab124440db7795f6cebc9f4304c55e3ae7c43910d20",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Data/HanlinFileService.swift",
+      "gitBlob": "33213874f751079f7b68ef6e3162b15e6fe2b604",
+      "sha256": "2eae61ea41688f033ec5b3e84602facdca1c7470f6bdd8b188cdbcab3f58781a",
+      "unchanged": true
+    }
+  ],
+  "addedTests": [
+    {
+      "method": "directPullRetirementJoinsTheOriginalFileReaderBeforeCompleting",
+      "invocations": 1,
+      "path": "Original HanlinFileService.readStream with a real FileHandle; first chunk and offset verified, second original authority callback held; original-pull self-join refuses, external drain waits, original close and unchanged bytes asserted."
+    },
+    {
+      "method": "directPullCancellationKeepsTheOriginalReaderCancellationAndClosesItsHandle",
+      "invocations": 1,
+      "path": "Same real reader and held authority callback; original caller task is cancelled; CancellationError, operation completion, original file close and source bytes asserted."
+    },
+    {
+      "method": "issuedStreamKeepsSerialBytesAndNeverDowngradesItsSuppliedLifetime",
+      "invocations": 2,
+      "arguments": [
+        "retired",
+        "released"
+      ],
+      "path": "Actual Access.stream/ToolResultStore produces ordered chunks; terminal or missing supplied lifetime refuses later pull; a separately authorized nil-lifetime handle reads the original full bytes."
+    }
+  ],
+  "allNewFileTests": {
+    "methods": 9,
+    "declaredInvocations": 12,
+    "status": "NOT_RUN"
+  },
+  "testsExecuted": 0,
+  "swiftCompilerInvocations": 0,
+  "macOperations": 0,
+  "compilerAvailability": "No swiftc is installed on this GCP host; no compiler or native result is claimed.",
+  "primaryContracts": [
+    {
+      "url": "https://developer.apple.com/documentation/swift/asyncthrowingstream/iterator/next(isolation:).md",
+      "finding": "Isolated mutating next overload available from iOS18/macOS15; concurrent contending next is a programmer error; cancellation terminates the stream."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/swiftlang/swift/swift-6.2-RELEASE/stdlib/public/Concurrency/AsyncThrowingStream.swift",
+      "finding": "Original unfolding invokes its closure in the consumer task under a cancellation handler. Iterator next(isolation:) forwards to the same context; no producer is created by this adapter."
+    }
+  ],
+  "targetAvailability": "Original Package.swift iOS27/macOS26 and original Xcode iOS27 targets unchanged.",
+  "limitations": [
+    "Source-only evidence; new cases have not been executed or compiler/typechecked.",
+    "The existing source/task authority and original file/index/receipt rules remain authoritative.",
+    "Root integration and original Apple compiler/native acceptance remain separate."
+  ]
+}

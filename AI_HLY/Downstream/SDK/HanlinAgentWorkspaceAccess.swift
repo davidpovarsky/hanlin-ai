@@ -64,6 +64,45 @@ struct HanlinWorkspaceLifetimeBinding {
     }
 }
 
+/// Retains one original pull iterator only when a displayed lifetime was supplied.
+/// No producer task or buffer is introduced; the original reader owns its handle.
+@MainActor
+final class HanlinWorkspaceLifetimeStream {
+    private let displayedLifetime: HanlinWorkspaceLifetimeBinding
+    private var iterator: AsyncThrowingStream<Data, Error>.Iterator?
+    private var isPulling = false
+
+    private init(_ original: AsyncThrowingStream<Data, Error>,
+                 lifetime: HanlinWorkspaceLifetimeBinding) {
+        displayedLifetime = lifetime
+        iterator = original.makeAsyncIterator()
+    }
+
+    static func following(_ original: AsyncThrowingStream<Data, Error>,
+                          lifetime: HanlinWorkspaceLifetimeBinding) throws -> AsyncThrowingStream<Data, Error> {
+        guard try lifetime.requireCurrent() != nil else { return original }
+        let pull = HanlinWorkspaceLifetimeStream(original, lifetime: lifetime)
+        return AsyncThrowingStream(unfolding: { try await pull.next() })
+    }
+
+    private func next() async throws -> Data? {
+        // AsyncThrowingStream also forbids concurrent calls to the same iterator.
+        precondition(!isPulling, "Concurrent workspace stream pulls are not supported.")
+        guard var original = iterator else { return nil }
+        iterator = nil
+        isPulling = true
+        defer { isPulling = false }
+        return try await HanlinConversationLifetime.withOriginalOperation(
+            lifetime: try displayedLifetime.requireCurrent()) {
+            let value = try await original.next(isolation: MainActor.shared)
+            // End, failure, cancellation or a rejected source releases this iterator;
+            // the unchanged original reader performs its own close/error handling.
+            if value != nil && !Task.isCancelled { self.iterator = original }
+            return value
+        }
+    }
+}
+
 /// An issued view of the original store, not another workspace engine or registry.
 /// The retained authority closure rechecks its original host/row before every operation.
 @MainActor
@@ -131,8 +170,9 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
         return try await HanlinConversationLifetime.withOriginalOperation(
             lifetime: try displayedLifetime.requireCurrent()) {
             let context = try requireContext()
-            return try await store.streamArtifact(reference: reference, chunkSize: chunkSize, context: context,
+            let original = try await store.streamArtifact(reference: reference, chunkSize: chunkSize, context: context,
                 validateAuthority: validateAuthority)
+            return try HanlinWorkspaceLifetimeStream.following(original, lifetime: displayedLifetime)
         }
     }
 
