@@ -330,7 +330,13 @@ import HanlinLocalization
             case "MotionStudyCard":
                 if let front=text("front",maxLength:500), let back=text("back",maxLength:1000), text("name",maxLength:80) != nil {
                     let flipped = actions.value(fallback:p["currentValue"])?.bool ?? false
-                    Button { if element.isEnabled { actions.setValue(.bool(!flipped)) } } label: {
+                    Button {
+                        guard element.isEnabled else { return }
+                        // Multiple activations can precede the next evaluated
+                        // view. Read the original synchronous pending owner now.
+                        let current = actions.value(fallback:p["currentValue"])?.bool ?? false
+                        actions.setValue(.bool(!current))
+                    } label: {
                         FlipCard(isFlipped:flipped) {
                             Text(front).font(HanlinTypography.body.weight(.medium)).padding(16)
                                 .frame(maxWidth:.infinity,minHeight:120)
