@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-12T04:17:02.838941+00:00",
+  "reviewer": "editor_ud_recovery",
+  "status": "SOURCE_CLEAR_NATIVE_NOT_RUN",
+  "scope": "Independent source/API/fixture review of the seven new consumer tests only; production reviewed separately by root. No compiler, test, Mac operation, or shared-source mutation.",
+  "test": {
+    "path": "/mnt/development/projects/notebook-hanlin-lifetime-intake-5d1c1ec6/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+    "sha256": "dceaf022bebe8a11ba5ebc6d8a3c300c34a12fc664a94d2ef7315a6ee4ac50e0",
+    "bytes": 21228,
+    "methods": [
+      "testOneSuppliedLifetimeCannotBeClaimedByTwoInstallationsBeforeMount",
+      "testRealConversationChildCoverPreservesOwnerUntilKitRetires",
+      "testFactoryReplacementWaitsForExactDisplayedOwnerAndHostServices",
+      "testTerminalJoinRetainsOriginalFailureAndStillDrainsTaskAndServices",
+      "testLateFactoryCompletionAfterKitRetirementDrainsWithoutMounting",
+      "testRetiredNativeBindingRemainsDeniedBySuppliedLifetimeAndInstallation",
+      "testDeletedCanonicalConversationCannotBeReplacedByItsIdentifier"
+    ]
+  },
+  "interfaces": {
+    "rendererCurrentSha256": "6ffff9df49a2103ac4fcac0f2ddf18dd1db12f562b027a63423afdb63707bd0d",
+    "rendererReviewedExecutableSha256": "df923afe5109f0a6436e1aa268c0fd3d282dab7427ef1cf1ce7f6e4ef4106c65",
+    "currentDelta": "Exactly four initializer documentation lines; removal independently reproduces the full reviewed df923 source bytes.",
+    "packageSha256": "6bb1bce70cfb97a088f9947f864021640003696efd3c3ba95201cd889c30f9b3",
+    "producerCommit": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+    "producerLifetimeSha256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798",
+    "originalKitCommit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "originalKitCapabilityPath": "Sources/TorahInspectorUI/TorahInspectorAICapability.swift",
+    "originalKitCapabilitySha256": "21c26c035b2c9fc10c95a6251f2b375f31c0ec4e10bb6790f5034d57f09754ff",
+    "nativeBindingSha256": "99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c"
+  },
+  "findings": [
+    "No concrete source/API/type/fixture-lifecycle blocker found in the bounded read; compilation remains unperformed.",
+    "Kit internal focus/repository/lifetime and sourceIsCurrent/onRetired labels, capability.content(context:) and retirement callback match the authentic original source; @testable import explicitly supplies their module visibility.",
+    "Fixture requires the actual registered Application context and nonnil original hostServices. It creates only its own conversation row, note, Workspace and native windows, not a replacement context/runtime/principal.",
+    "Active source validation retains both original native selection and Kit source scope. Terminal final-write validation retains native authority while producer retains exact canonical record/context and captured writer/CAS checks.",
+    "Real fullScreenCover observations require content disappearance and reappearance while the same supplied lifetime remains mounted; the fixture expressly excludes Kit AISurface onDisappear-is-terminal policy from this consumer-only claim.",
+    "Factory replacement, late factory completion, duplicate lifetime claim, direct original task completion/service drain ordering, sticky first error, retired native binding, and same-UUID replacement-row refusal have concrete assertions.",
+    "Original native binding requires retained window/scene attachment and foreground source, not continuing key-window status after the consumer window is mounted.",
+    "Cleanup releases original signal gates, retires and joins actual host/installation work, closes only owned note/windows, awaits original writes, removes owned rows/source, and restores the prior valid key window."
+  ],
+  "limitations": [
+    "Seven cases remain NOT_RUN. No source review is semantic/native acceptance.",
+    "The old macOS Session15 and standalone Workspace11/14 hosts do not satisfy these tests' original Application context/host-services contract.",
+    "An installed profile without HanlinApplication cannot count conditional compilation/exclusion as a pass.",
+    "No provider/model/shared-writer or Kit fullscreen acceptance is inferred."
+  ]
+}

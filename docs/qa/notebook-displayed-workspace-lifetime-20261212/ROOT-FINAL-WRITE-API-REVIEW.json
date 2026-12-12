@@ -1,0 +1,36 @@
+{
+  "status": "SOURCE_CLEAR_NATIVE_TESTS_NOT_RUN",
+  "atUTC": "2026-12-12T04:12:14.636462+00:00",
+  "reviewer": "editor_ud_recovery",
+  "base": "5671a474a58ae86152ceee5ffc4f200044f3e443",
+  "source": {
+    "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+    "sha256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798"
+  },
+  "tests": {
+    "path": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+    "sha256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+    "old14BodiesByteIdentical": true,
+    "newMethods": [
+      "realConversationRetirementUsesTheStillValidCanonicalFinalWriter",
+      "realConversationRetirementRetainsARevokedCanonicalWriterFailure",
+      "realConversationWithoutSeparateAuthorityPreservesStrictSourceRetirement"
+    ],
+    "totalMethods": 17,
+    "executed": 0
+  },
+  "findings": [],
+  "reviewedContract": [
+    "Optional MainActor final-authority closure appears before the required validateSource parameter and is stored as the supplied closure or the exact original validateSource fallback.",
+    "Only validateOriginalSourceForFinalWrite invokes the new closure, at the existing terminal check. Active source/mounted-source guards, exact original record/context identity and final captured writer/permit/CAS path remain unchanged.",
+    "The new validator is an additional composing-host responsibility. It does not grant a fresh permit, replace the store, admit new work or recover a failed cached terminal drain.",
+    "Three new cases mount the original HanlinConversationView in an actual foreground owned UIWindow and verify still-valid canonical authority, permanent captured failure after authority revocation, and strict nil/default behavior.",
+    "Original ChatView onAppear binds the lifetime and creates/resumes its original draft writer in one synchronous MainActor turn before a waiting native test can resume. The new tests require actual mount/window/key evidence and retain original ten-second waits.",
+    "Test helpers preserve default-nil behavior of all14 prior cases; all14 complete method bodies independently compared byte-for-byte. Window cleanup and previous key-window restoration remain explicit."
+  ],
+  "limitations": [
+    "No Swift compiler, XCTest, UI automation or Mac operation was run in this review.",
+    "All17 root test methods and the combined current source vector require original semantic build/native execution; source clearance is not runtime acceptance.",
+    "No consumer adapter/source policy is inferred from this producer-only review; its canonical final-authority closure must be bound independently."
+  ]
+}
