@@ -15,7 +15,11 @@ import UIKit
 @MainActor
 @Suite("Original displayed conversation terminal lifetime", .serialized)
 struct HanlinConversationLifetimeTests {
-    @MainActor private final class Source { var current = true }
+    @MainActor private final class Source {
+        var current = true
+        var finalWriteAuthorityIsCurrent = true
+        var finalWriteChecks = 0
+    }
     @MainActor private final class Signal {
         private var fired = false
         private var waiters: [CheckedContinuation<Void, Never>] = []
@@ -39,15 +43,23 @@ struct HanlinConversationLifetimeTests {
         let source = Source()
         let lifetime: HanlinConversationLifetime
 
-        init() throws {
+        init(separateFinalWriteAuthority: Bool = false) throws {
             application = try #require(HanlinApplicationContextRegistry.soleContext())
             record = ChatRecords(id: UUID(), name: "Owned lifetime fixture", type: "chat")
             let context = application.modelContainer.mainContext
             context.insert(record)
             try context.save()
             let source = source
+            let finalWriteAuthority: (@MainActor () throws -> Void)?
+            if separateFinalWriteAuthority {
+                finalWriteAuthority = {
+                    source.finalWriteChecks += 1
+                    guard source.finalWriteAuthorityIsCurrent else { throw HanlinHostError.staleContext }
+                }
+            } else { finalWriteAuthority = nil }
             lifetime = try .init(context: application, conversationID: #require(record.id),
-                executionSceneID: sceneID, validateSource: {
+                executionSceneID: sceneID, validateFinalWriteAuthority: finalWriteAuthority,
+                validateSource: {
                     guard source.current else { throw HanlinHostError.staleContext }
                 })
         }
@@ -66,8 +78,9 @@ struct HanlinConversationLifetimeTests {
         }
     }
 
-    private func withApp(_ operation: (AppFixture) async throws -> Void) async throws {
-        let fixture = try AppFixture()
+    private func withApp(separateFinalWriteAuthority: Bool = false,
+        _ operation: (AppFixture) async throws -> Void) async throws {
+        let fixture = try AppFixture(separateFinalWriteAuthority: separateFinalWriteAuthority)
         defer { fixture.removeOwnedRow() }
         do { try await operation(fixture) }
         catch {
@@ -77,6 +90,87 @@ struct HanlinConversationLifetimeTests {
         }
         // Tests that assert a retained failure still drain their original work.
         try? await fixture.lifetime.invalidateAndDrain()
+    }
+
+    /// Uses the original Application registry and the actual ChatView @State
+    /// owner; these cases cannot pass through a standalone lifetime-only binding.
+    private func withMountedConversation(_ f: AppFixture,
+        operation: () async throws -> Void) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        let previous = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene)
+        window.frame = scene.coordinateSpace.bounds
+        let host = UIHostingController(rootView: HanlinConversationView(lifetime: f.lifetime))
+        window.rootViewController = host
+        host.loadViewIfNeeded()
+        window.makeKeyAndVisible()
+        window.layoutIfNeeded()
+        defer {
+            window.isHidden = true
+            window.rootViewController = nil
+            previous?.makeKey()
+        }
+        let deadline = Date().addingTimeInterval(10)
+        while !f.lifetime.isBound, Date() < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        try #require(f.lifetime.isBound && host.view.window === window && window.isKeyWindow)
+        try f.lifetime.validateMountedSource()
+        #expect(!f.lifetime.admits(owner: f.owner, sourceID: f.sceneID))
+        try await operation()
+    }
+
+    @Test
+    func realConversationRetirementUsesTheStillValidCanonicalFinalWriter() async throws {
+        try await withApp(separateFinalWriteAuthority: true) { f in
+            try await withMountedConversation(f) {
+                // The original Kit/surface closes BEFORE it invokes its retirement callback.
+                f.source.current = false
+                #expect(throws: HanlinHostError.staleContext) { try f.lifetime.validateMountedSource() }
+                try await f.lifetime.invalidateAndDrain()
+                try await f.lifetime.invalidateAndDrain()
+                #expect(f.lifetime.isInvalidated && f.source.finalWriteChecks == 1)
+                #expect(throws: HanlinHostError.staleContext) { try f.lifetime.validateSource() }
+            }
+        }
+    }
+
+    @Test
+    func realConversationRetirementRetainsARevokedCanonicalWriterFailure() async throws {
+        try await withApp(separateFinalWriteAuthority: true) { f in
+            try await withMountedConversation(f) {
+                f.source.current = false
+                f.source.finalWriteAuthorityIsCurrent = false
+                do {
+                    try await f.lifetime.invalidateAndDrain()
+                    Issue.record("A retired view committed with revoked canonical authority")
+                } catch { #expect(error as? HanlinHostError == .staleContext) }
+                #expect(f.source.finalWriteChecks == 1)
+                f.source.finalWriteAuthorityIsCurrent = true
+                do {
+                    try await f.lifetime.invalidateAndDrain()
+                    Issue.record("A failed captured writer was replaced by a later valid authority")
+                } catch { #expect(error as? HanlinHostError == .staleContext) }
+                #expect(f.source.finalWriteChecks == 1)
+            }
+        }
+    }
+
+    @Test
+    func realConversationWithoutSeparateAuthorityPreservesStrictSourceRetirement() async throws {
+        try await withApp { f in
+            try await withMountedConversation(f) {
+                f.source.current = false
+                for _ in 0..<2 {
+                    do {
+                        try await f.lifetime.invalidateAndDrain()
+                        Issue.record("The default final writer ignored a retired embedding source")
+                    } catch { #expect(error as? HanlinHostError == .staleContext) }
+                }
+                #expect(f.source.finalWriteChecks == 0)
+            }
+        }
     }
 
     @Test

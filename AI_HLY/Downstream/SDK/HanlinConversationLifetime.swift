@@ -35,6 +35,7 @@ public final class HanlinConversationLifetime {
     @TaskLocal private static var executions: [Execution] = []
     @ObservationIgnored private let record: ChatRecords
     @ObservationIgnored private let validateEmbeddingSource: @MainActor () throws -> Void
+    @ObservationIgnored private let validateEmbeddingFinalWriteAuthority: @MainActor () throws -> Void
     @ObservationIgnored private var binding: Binding?
     @ObservationIgnored private var terminalDrain: TerminalDrain?
     @ObservationIgnored private var retirement: Task<Void, any Error>?
@@ -47,8 +48,13 @@ public final class HanlinConversationLifetime {
     @ObservationIgnored private var draftWaiters: [CheckedContinuation<Void, Never>] = []
     @ObservationIgnored private var trackingFailure: (any Error)?
 
+    /// An embedding surface may retire before its canonical writer loses authority.
+    /// Supply the ORIGINAL account/record/writer validator for that final commit;
+    /// omitting it retains the exact, stricter active-source validation contract.
+    /// This callback never replaces the captured writer's own permit and CAS checks.
     public init(context: HanlinApplicationContext, conversationID: UUID,
                 executionSceneID: UUID,
+                validateFinalWriteAuthority: (@MainActor () throws -> Void)? = nil,
                 validateSource: @escaping @MainActor () throws -> Void) throws {
         try validateSource()
         let record = try context.record(conversationID)
@@ -60,6 +66,7 @@ public final class HanlinConversationLifetime {
         self.executionSceneID = executionSceneID
         self.record = record
         self.validateEmbeddingSource = validateSource
+        self.validateEmbeddingFinalWriteAuthority = validateFinalWriteAuthority ?? validateSource
         try validateIdentity()
     }
 
@@ -83,11 +90,11 @@ public final class HanlinConversationLifetime {
         }
     }
 
-    /// Terminal closure closes UI admission; it does not waive the embedding
+    /// Terminal closure closes UI admission; it does not waive the canonical
     /// source's original authority at the final captured-writer commit.
     func validateOriginalSourceForFinalWrite() throws {
         guard isInvalidated else { throw HanlinHostError.staleContext }
-        try validateEmbeddingSource()
+        try validateEmbeddingFinalWriteAuthority()
         try validateIdentity()
     }
 

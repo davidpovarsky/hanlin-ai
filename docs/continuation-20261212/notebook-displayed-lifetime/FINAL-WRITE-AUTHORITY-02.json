@@ -1,0 +1,33 @@
+{
+  "schema": "notebook-original-displayed-lifetime-final-write-v2",
+  "created_utc": "2026-12-12T04:11:39.299440+00:00",
+  "base": "5671a474a58ae86152ceee5ffc4f200044f3e443",
+  "source_sha256": {
+    "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798",
+    "AI_HLYTests/HanlinConversationLifetimeTests.swift": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e"
+  },
+  "problem": "Original TorahInspectorAIContextLifetime.retire clears active source before onContextRetired. Reusing that UI-source guard for the final canonical writer rejects a still-authorized final original commit.",
+  "change": "Optional validateFinalWriteAuthority callback before required validateSource. Omitted callback reuses the exact existing strict source validator. Only existing final-write check uses it. Active admission, source identity, original record/context, captured MutationScope/permit, revision and CAS barriers are unchanged.",
+  "supplier_contract": "Explicit callback must validate original canonical account/record/native-writer authority, not an empty or synthetic grant. Final source identity and original captured-writer checks remain mandatory. A Kit retirement alone is distinct from canonical writer authority revocation.",
+  "tests": {
+    "added_methods": 3,
+    "added_invocations": 3,
+    "original_prior_test_input_count": 448,
+    "root_total_methods": 17,
+    "combined_total_methods": 35,
+    "combined_total_declared_invocations": 38,
+    "native_status": "NOT_RUN",
+    "cases": [
+      "actual original ChatView permits the final canonical writer after embedding source retirement",
+      "actual original ChatView retains revoked canonical writer failure despite later validity",
+      "actual original ChatView preserves strict default source-retirement refusal"
+    ]
+  },
+  "independent_review": {
+    "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+    "status": "SOURCE_CLEAR",
+    "receipt": "Exact source/test hashes reviewed; original onAppear synchronously prepares writer before test continuation. Sealed original14-body comparison receipt follows separately."
+  },
+  "acceptance": "Source-only; no compiler/typecheck/native or product acceptance",
+  "ownership": "Root common lifetime only; Inspector Notebook consumer; PRO02 final merge/release"
+}
