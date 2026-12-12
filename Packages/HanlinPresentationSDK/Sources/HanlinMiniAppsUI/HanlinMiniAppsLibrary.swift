@@ -15,6 +15,7 @@ public struct HanlinMiniAppsLibrary: View {
     @State private var selection: HanlinAppID?
     @State private var search = ""
     @State private var loading = false
+    @State private var catalogRequestID: UUID?
     @State private var catalogError: String?
     @State private var error: String?
     @State private var presentation: PresentedContent?
@@ -166,12 +167,20 @@ public struct HanlinMiniAppsLibrary: View {
     }
 
     private func reload() async {
+        guard !Task.isCancelled else { return }
+        let requestID = UUID()
+        catalogRequestID = requestID
         loading = true
-        defer { loading = false }
+        defer {
+            if catalogRequestID == requestID { loading = false }
+        }
         do {
-            items = try await services.catalog()
+            let refreshedItems = try await services.catalog()
+            guard catalogRequestID == requestID, !Task.isCancelled else { return }
+            items = refreshedItems
             catalogError = nil
         } catch {
+            guard catalogRequestID == requestID, !Task.isCancelled else { return }
             catalogError = error.localizedDescription
         }
     }
