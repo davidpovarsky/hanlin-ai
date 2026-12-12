@@ -1,0 +1,96 @@
+{
+  "schema": "notebook.original59.metadata-failure-diagnosis.v1",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "disposition": "NATIVE_METADATA_INEQUALITY_PROVEN_DIFFERING_FIELD_NOT_RETAINED",
+  "actual": {
+    "resultSHA256": "84ae061afb24e485f9bf458459bc68b57819b1113ad1185edae800f0ac77101c",
+    "physicalSHA256": "e063680ed0832e6ef68ed5c8edd4b39e25db7c6b2fbf2c25f28cc5a154eeb932",
+    "status": "FAILED",
+    "deletionInvoked": false,
+    "retirementSucceeded": false,
+    "physicalClosed": true,
+    "remainingEntryCounts": {
+      "Debug": 3,
+      "Debug-iphonesimulator": 744
+    },
+    "bothMetadataEqualityResults": false
+  },
+  "source": {
+    "controllerSHA256": "612d5c35c642f4b9a7c9250e4580206e6bc4639c23dafd127c5a653045e74db2",
+    "closerSHA256": "a0437f585bb93bb8e7b7909c802a234b0bd1684bc47ded0db7493f2f00ba28ca",
+    "collectorSHA256": "aa8fdf782bff43f51951d39bf5d23b57435e36639f21739e6c2e84109dcf0995",
+    "collectorProvenance": "Retained reconstructed reader of the original metadata contract; not claimed byte-identical to the historical collector.",
+    "expectedSHA256": "ef06a02ddaae7b4513e505409a9ed9081247e519f78b64a1e4d16f3f4f8c6aaa",
+    "schemaResult": "No demonstrated mismatch: same numeric kind/mode/uid/gid/flags fields, file bytes/sha256, per-entry xattrs hashes and ACL arrays, '.' selected-root key, and rootXattrs array.",
+    "evidenceLoss": "Controller line180 compares before saving line181. Closer lines79-80 records only remaining count and equality, discarding actual metadata values."
+  },
+  "archive": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-transfer-01/ORIGINAL-B318-NATIVE59-MAC1-PRODUCTS.tar.gz",
+    "sha256": "cd0f3a71de8936d8336548617cc1be46ce81449e5cc5922681697587426776db",
+    "rehashedDuringReview": true,
+    "entries": 1587,
+    "globalPAX": {},
+    "paxKeyCounts": {
+      "mtime": 1587,
+      "path": 1260
+    },
+    "noArchiveFlagsACLOrXattrFields": true,
+    "handoffSHA256": "105b07064e890fe4343959e500ebf4d2a7e4b4b3302c4da08939d67345d7cfa9",
+    "handoffRowKeys": [
+      "kind",
+      "mode",
+      "path",
+      "bytes (files only)",
+      "sha256 (files only)"
+    ],
+    "signedAppManifestSHA256": "e4e353674224574b40c3474e0e808c5c00fc73f3aee0e7153d06cef3cb832a97",
+    "numericOwnerMapSHA256": "14534d0f2e4e2d75c33e501c58860f03baef852b6e5aa97897c36b91cacebaf0",
+    "debugRows": [
+      {
+        "path": ".",
+        "kind": "directory",
+        "mode": 493,
+        "uid": 501,
+        "gid": 20
+      },
+      {
+        "path": "EquatableMacros",
+        "kind": "file",
+        "mode": 493,
+        "uid": 501,
+        "gid": 20,
+        "bytes": 17083088,
+        "sha256": "badf795649497e642c0b79e1f31ddd3fd3c460899e23b4f8178894c7badbe6e5"
+      },
+      {
+        "path": "PackageFrameworks",
+        "kind": "directory",
+        "mode": 493,
+        "uid": 501,
+        "gid": 20
+      }
+    ],
+    "flagsACLXattrsLimit": "Expected flags0/ACL[]/xattrs{} are explicitly future native constraints, not historical metadata or portable Linux observations."
+  },
+  "conclusion": [
+    "Actual comparison refused before deletion; source does not determine whether the differing native value is content, mode, owner, flags, ACL, xattrs or entry identity.",
+    "Same entry counts do not prove same path sets or field equality.",
+    "Successful app/test signatures do not prove every archived field or the separate Debug EquatableMacros binary matches.",
+    "No normalization, expected-value change, retry or relaxation is justified by the retained evidence."
+  ],
+  "minimumAdditionalEvidence": {
+    "operation": "One read-only call of unchanged aa8f collect on the exact Debug root; persist its complete entries and rootXattrs before comparison.",
+    "path": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug",
+    "expectedEntryCount": 3,
+    "limits": "No retirement, deletion, codesign/source-qualification/test rerun or Debug-iphonesimulator traversal; root must coordinate fresh native read admission.",
+    "performed": false
+  },
+  "reviewerActions": {
+    "MacOperations": 0,
+    "tests": 0,
+    "controllerExecutions": 0,
+    "productMutations": 0,
+    "archiveMutations": 0
+  },
+  "sealedAtUTC": "2026-12-12T06:40:28.875149+00:00"
+}
