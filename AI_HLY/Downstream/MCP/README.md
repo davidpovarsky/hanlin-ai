@@ -42,7 +42,7 @@ advertised subscription or list-change flags do not imply that this facade
 implements subscriptions or live content updates. Those APIs are outside this
 bounded content unit. Registry `load()` remains passive.
 
-See [the public SDK contract](../../../Docs/SDK/HanlinMCPAdministration20261123.md)
+See [the public SDK contract](../../../docs/SDK/HanlinMCPAdministration20261123.md)
 for declarations, paging and acceptance boundaries.
 
 ## Persistence and recovery

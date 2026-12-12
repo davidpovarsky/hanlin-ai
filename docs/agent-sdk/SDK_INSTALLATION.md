@@ -172,11 +172,11 @@ The shared SDK also exposes `HanlinExtensionContracts`, `HanlinShareExtensionUI`
 `HanlinNotificationExtension`, `HanlinTranslationUI` and `HanlinWidgetUI`.
 Each participating executable declares its own immutable extension policy;
 selecting a chat-only profile does not initialize or add extension ownership.
-See [Original extension integration](../../Docs/SDK/HanlinExtensionSourceOwnership.md)
+See [Original extension integration](../../docs/SDK/HanlinExtensionSourceOwnership.md)
 for the real host targets, App Intents registration and saved type identities.
 
 For per-view colors, original activity motion presets and the original Markdown
-renderer configuration, see [Host presentation customization](../../Docs/SDK/HanlinHostPresentationCustomization.md).
+renderer configuration, see [Host presentation customization](../../docs/SDK/HanlinHostPresentationCustomization.md).
 These modifiers apply to the full original conversation or individual components.
 Defaults keep the original Hanlin design, and siblings can select different settings.
 
@@ -209,7 +209,7 @@ or changed translations belong in the original localization catalog, followed
 by regeneration. Chat/Agent-only profiles do not fetch or validate unrelated
 host resources.
 
-See [the original AppIntents bundle repair](../../Docs/SDK/HanlinAppIntentsLocalization.md).
+See [the original AppIntents bundle repair](../../docs/SDK/HanlinAppIntentsLocalization.md).
 The focused installer proof covers real Git/sparse checkout, both selected
 public products, immutable revision updates, source-only exclusion, stale
 projection rejection and deleted-source rejection. It is not an Apple build,
