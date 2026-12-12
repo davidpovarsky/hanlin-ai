@@ -1,4 +1,5 @@
 import Foundation
+import HanlinHostContracts
 import OSLog
 import HanlinLocalization
 import HanlinMiniAppCore
@@ -132,6 +133,53 @@ final class HanlinMiniAppsProvider {
         }
     }
 
+    /// Opens one native-document-owned instance. The consumer keeps the returned
+    /// handle across inline/fullscreen presentation and owns native flush/cancel.
+    func openInstance(_ selected: HanlinMiniAppCatalogItem,
+                      access: any HanlinMiniAppInstanceAccess) async throws -> HanlinMiniAppMountedInstance {
+        let instance = try HanlinMiniAppInstanceContext(access: access)
+        guard instance.identity.appID == selected.id else { throw HanlinMiniAppInstanceError.foreignInstance }
+
+        // Use the actual configured owner's original session factory, never a
+        // new live initializer, registry, principal, data store or durable queue.
+        let session = platform.makeMiniAppSession()
+        session.externalMiniAppCanLaunch = { [weak instance] in
+            guard let instance else { return false }
+            do { try instance.requireCurrent(); return true } catch { return false }
+        }
+        let instanceProvider = HanlinMiniAppsProvider(host: host, platform: session)
+        var presentation: HanlinMiniAppInstancePresentation?
+        do {
+            try await instanceProvider.refreshCatalog()
+            try instance.requireCurrent()
+            try session.requireLaunchAdmission()
+            guard let item = host.items.first(where: { $0 == selected }) else { throw Failure.staleSelection }
+            // Scripted inbound operations alone do not supply an original input
+            // frontier or snapshot-replacement contract. Never invent a no-op one.
+            guard item.engine == .swift else { throw HanlinMiniAppInstanceError.unsupportedRuntime }
+            let snapshot = try await instance.readState()
+            try instance.requireSnapshot(snapshot)
+            try session.requireLaunchAdmission()
+            guard host.items.contains(where: { $0 == item }) else { throw Failure.staleSelection }
+            let opened = try host.compiledInstanceDestination(
+                for: item, instance: instance, snapshot: snapshot)
+            presentation = opened
+            try instance.requireCurrent()
+            return HanlinMiniAppMountedInstance(instance: instance, presentation: opened) {
+                session.externalMiniAppCanLaunch = { false }
+                session.externalMiniAppOperation = nil
+                session.dismissActiveApplication()
+            }
+        } catch {
+            instance.invalidate()
+            presentation?.revoke()
+            session.externalMiniAppCanLaunch = { false }
+            session.externalMiniAppOperation = nil
+            session.dismissActiveApplication()
+            throw error
+        }
+    }
+
     func launch(packageID: HanlinInstalledPackageID) async throws -> AnyView {
         guard !launching else { throw Failure.launchInProgress }
         launching = true
@@ -200,7 +248,8 @@ extension HanlinMiniAppsServices {
     static func connected(to provider: HanlinMiniAppsProvider) -> Self {
         Self(catalog: { try await provider.catalog() },
              launch: { try await provider.launch($0) },
-             packageManagement: { try provider.packageManagement() })
+             packageManagement: { try provider.packageManagement() },
+             openInstance: { try await provider.openInstance($0, access: $1) })
     }
 
 }
@@ -215,6 +264,61 @@ public extension HanlinMiniAppsServices {
     }
 }
 
+public extension HanlinApplicationContext {
+    /// Acquires services from this exact configured application. The native
+    /// document owns every successfully returned instance and its later flush.
+    /// No conversation or displayed AI sheet is required to acquire an instance.
+    @MainActor
+    func miniAppsServices() throws -> HanlinMiniAppsServices {
+        let requireApplication: @MainActor () throws -> Void = { [weak self] in
+            try Task.checkCancellation()
+            guard let self,
+                  HanlinApplicationContextRegistry.context(for: self.modelContainer) === self,
+                  HanlinApplicationProcessRuntime.shared.configuration == self.configuration.runtime,
+                  HanlinApplicationProcessRuntime.shared.systemIntegrations == self.configuration.systemIntegrations
+            else { throw HanlinHostError.staleContext }
+        }
+        try requireApplication()
+        let provider = HanlinMiniAppsProvider(
+            platform: HanlinScriptingPlatform.shared.makeMiniAppSession())
+        return HanlinMiniAppsServices(
+            catalog: {
+                try requireApplication()
+                let items = try await provider.catalog()
+                try requireApplication()
+                return items
+            },
+            launch: { item in
+                try requireApplication()
+                let view = try await provider.launch(item)
+                do {
+                    try requireApplication()
+                    return view
+                } catch {
+                    provider.platform.dismissActiveApplication()
+                    throw error
+                }
+            },
+            packageManagement: {
+                try requireApplication()
+                return try provider.packageManagement()
+            },
+            openInstance: { item, access in
+                try requireApplication()
+                let mounted = try await provider.openInstance(item, access: access)
+                do {
+                    try requireApplication()
+                    return mounted
+                } catch {
+                    // Acquisition has not returned this handle to its native owner.
+                    // Revoke only this unreturned handle; no save is acknowledged.
+                    mounted.revoke()
+                    throw error
+                }
+            })
+    }
+}
+
 public extension HanlinMiniAppsLibrary {
     /// Compose the original library with Hanlin's existing transfer screen and
     /// live transfer lock. Runtime preparation stays with the composition root.
@@ -223,5 +327,15 @@ public extension HanlinMiniAppsLibrary {
         self.init(services: services,
                   transferView: { AnyView(HanlinMiniAppTransferView(mode: .receive)) },
                   isTransferringProductData: { HanlinScriptingPlatform.shared.isTransferringProductData })
+    }
+
+    /// Uses the original transfer screen and live lock for a native selection flow.
+    @MainActor
+    init(services: HanlinMiniAppsServices,
+         onSelect: (@MainActor (HanlinMiniAppCatalogItem) async throws -> Void)?) {
+        self.init(services: services,
+                  transferView: { AnyView(HanlinMiniAppTransferView(mode: .receive)) },
+                  isTransferringProductData: { HanlinScriptingPlatform.shared.isTransferringProductData },
+                  onSelect: onSelect)
     }
 }
