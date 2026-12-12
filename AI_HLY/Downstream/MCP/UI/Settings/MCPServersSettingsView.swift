@@ -44,13 +44,16 @@ struct MCPServersSettingsView: View {
                 .accessibilityIdentifier("hanlin-mcp-add-remote-server-link")
             }
             Section(MCPL10n.string("Servers")) {
-                if provider.servers.isEmpty {
+                if provider.servers.isEmpty, provider.persistentLoadState == .loaded {
                     ContentUnavailableView(
                         MCPL10n.string("No MCP servers configured"),
                         systemImage: "server.rack",
                         description: Text(MCPL10n.string("Add a trusted HTTPS MCP service or install a JavaScript MCP package."))
                     )
                     .accessibilityIdentifier("hanlin-mcp-empty-state")
+                } else if provider.servers.isEmpty,
+                          provider.persistentLoadState == .notLoaded || provider.persistentLoadState == .loading {
+                    ProgressView()
                 }
                 ForEach(provider.servers) { server in
                     NavigationLink {
