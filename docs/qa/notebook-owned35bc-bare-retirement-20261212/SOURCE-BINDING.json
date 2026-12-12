@@ -1,0 +1,112 @@
+{
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "script": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control/retire_owned35bc_bares.py",
+  "scriptSHA256": "451b369f33bf417ab343688601e5a99315809ab495188c1920bfb45575aca932",
+  "bytes": 41439,
+  "originalQualifier": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/qualify_original_inputs.py",
+    "sha256": "f9a3e08a9374f2f42b3ff317101a10caaf846aa085527d3f6dc5d061ea2b342f"
+  },
+  "actualCurrentRead": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/owned35bc-capacity-inventory-01-control/read_owned35bc.py",
+    "sha256": "c70f33b5ed0cf63b3776e8c104ad91751c03c81c7e3c0aef52861e185221feeb",
+    "resultSHA256": "570ba62ba3006fbc8a2cfa4a2af6f1a1ff98d67b604879bf5c9ea3618e713b5c",
+    "FULL": "5adc26bb68d18a1403b6827cf7d961e323eaff6d136d3c66741421e5047396f8"
+  },
+  "byteIdenticalFunctions": {
+    "now": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+    "sha": "3d415f5c23ee20731523765aba65f1d77a460587ac662338198c5a95315b86c4",
+    "save": "9818f1703d0557803366a2ffd1f171ea66697f4ea57caaf9ed431db19c24882f",
+    "metadata": "98d05f7a4b71f59d29530ceaf9f7ff8ee730a13d690e89ccfd55de504ee00832",
+    "acquire": "aa32430026fec2275ec71a176a44c3449bd4491e6783004d21b80455b587a31d",
+    "run_read": "f50cf036f765a2e0495ef126d3b2b4c1e0103ac1a7903ec15886c203993808b7"
+  },
+  "originalCloserDelta": {
+    "originalBodySHA256": "869d3d296afa51e7cd800d9015f4ba8fd809ba25c54ce20d01830982d301285f",
+    "currentBodySHA256": "1dba2778e67f1e91bd38f6e85227190d2168ca8d83abf0ae30c3909608cb5c53",
+    "exactInsertedLine": "record[\"retainedCacheAndCheckoutMetadataUnchanged\"] = verify_retention(result)",
+    "inverseByteExact": true
+  },
+  "diffSHA256": "a2d3375480eea0d9e72d445bda2bcf555263cbcfed8f0e780afd2bdf0388e7f3",
+  "syntax": "AST_PARSE_ONLY_NO_IMPORT_NO_EXECUTION",
+  "interval": {
+    "totalSeconds": 180,
+    "cleanupReserveSeconds": 35,
+    "workDeadline": "same_absolute_outer_deadline_minus_35",
+    "RAMGiB": 0.5,
+    "NEWBytes": 16777216,
+    "OSDiskGiB": 4,
+    "ordinaryDiskGiB": 0.5,
+    "minimumAvailableRAMGiB": 3.5,
+    "actualPeers": "Fresh root operator/P2 joined receipt required"
+  },
+  "scope": {
+    "onlyDelete": "Exact seven known source35bc/repositories child bare repos; all other paths preserved",
+    "retainedCanonical": "packages384e/repositories counterpart, full stream-hashed source file subset including unreachable objects",
+    "unknownFilesOrAlternatesOrWorktrees": "REFUSE",
+    "borrowers": "Require real canonical .git/objects and info directories. Enumerate only the two existing owned source35bc/package384 bare namespaces (<=20 each), authenticate every origin/basename against original APP20, and inspect only their alternate/object-directory metadata. Follow the complete <=60-node original bare/canonical/checkout graph in memory. Any reverse/transitive borrower makes that candidate ineligible. Unknown links/origins/worktrees/external stores/cycles refuse. No foreign filesystem scan or deletion of other13 stores.",
+    "byteProof": "Every source regular file, including complete pack/idx/rev and every loose object, must have equal size/SHA256/mode/UID/GID in canonical counterpart. Source refs/HEAD/pin are additionally validated with original Git; canonical connectivity must pass.",
+    "metadataProof": "Source/canonical real directories, matching types/modes/UID/GID, no symlinks/nonregular types, no xattrs/ACLs/flags or multiply-linked files; source/canonical identities distinct. All qualified tree identities rechecked before deletion and retained canonical tree rechecked after.",
+    "bounds": "8192 total bare entries; all source proof artifacts <=8 MiB aggregate; streamed reads use 1 MiB buffer; no full pack read_bytes.",
+    "partialFailure": "Any deletion error records actual source presence. Observed complete absence is retained even if interruption occurred before retired.append; it is not postcheck or native success. Partial/uncertain removal stops later deletions. Physical closure and actual retirement status remain separate.",
+    "notTouched": [
+      "all checkouts",
+      "workspace-state cbad",
+      "Products/xctestrun",
+      "raw evidence",
+      "17 host/736 SDK code",
+      "all original20 pins",
+      "canonical384",
+      "other repositories"
+    ]
+  },
+  "knownCapacity": {
+    "MaktabahAllocatedFileBytes": 740102144,
+    "latestRequiredGapBytes": 813899776,
+    "enoughEligibleBytes": "UNKNOWN_UNTIL_ACTUAL_CURRENT_PROOF",
+    "freeSpaceCredit": 0,
+    "exclusiveAttributionClaimed": false
+  },
+  "operator": "root only; this source preparation performed no Mac action",
+  "nativeAcceptance": "NOT_RUN_NOT_CLAIMED",
+  "candidate01SHA256": "80651c293b66ac9829268ba9df369e21ee2d4dbc20d0d4d74247f84645abd2de",
+  "correctionSHA256": "6c31a3524d7218218699a064208a07ba10bef08a49f90aa087ab898561116bf7",
+  "correctionProof": {
+    "unchangedFunctionsFromCandidate01": [
+      "now",
+      "sha",
+      "save",
+      "metadata",
+      "acquire",
+      "run_read",
+      "budget",
+      "save_proof",
+      "real_directory",
+      "retained_metadata",
+      "hash_stream",
+      "allowed_git_path",
+      "inventory_bare",
+      "assert_inventory_unchanged",
+      "git_read",
+      "bare_contract",
+      "no_open_holders",
+      "protected_unchanged",
+      "retire_qualified",
+      "close_worker"
+    ],
+    "changedFunctions": [
+      "checkouts_and_borrowers",
+      "verify_checkouts",
+      "verify_retention"
+    ],
+    "sixOriginalFunctionsByteExact": true,
+    "originalCloseWorkerDeltaUnchanged": true,
+    "otherChanges": [
+      "standard configparser/urlsplit imports",
+      "pass actual retired paths to before/after borrower validation",
+      "always record actual presence in deletion error path"
+    ],
+    "noTimingResourceLockOrTargetChange": true,
+    "runtimeOrMacExecution": false
+  }
+}

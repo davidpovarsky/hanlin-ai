@@ -1,0 +1,46 @@
+{
+  "status": "SOURCE_REVIEW_CLEAR_ACTUAL_RETIREMENT_NOT_RUN",
+  "sourceSHA256": "451b369f33bf417ab343688601e5a99315809ab495188c1920bfb45575aca932",
+  "independentReviewSHA256": "d65510868d8de7e8235b3fb5dc487814df345357c03f64dd355d78a3dd45c38d",
+  "originalReadResult": "570ba62ba3006fbc8a2cfa4a2af6f1a1ff98d67b604879bf5c9ea3618e713b5c",
+  "originalReadFULL": "5adc26bb68d18a1403b6827cf7d961e323eaff6d136d3c66741421e5047396f8",
+  "onlyOperator": "root agent0e80 after current admission",
+  "MacActionsByThisPublication": 0,
+  "files": [
+    {
+      "path": "retire_owned35bc_bares.py",
+      "bytes": 41439,
+      "sha256": "451b369f33bf417ab343688601e5a99315809ab495188c1920bfb45575aca932"
+    },
+    {
+      "path": "SOURCE-BINDING.json",
+      "bytes": 6057,
+      "sha256": "d7588b7041668bdb057efe908410b3ad5f004cfb9b01d231b4b47a892a5abe92"
+    },
+    {
+      "path": "BORROWER-AND-DISPOSITION-CORRECTION.diff",
+      "bytes": 15145,
+      "sha256": "6c31a3524d7218218699a064208a07ba10bef08a49f90aa087ab898561116bf7"
+    },
+    {
+      "path": "ORIGINAL-C70-TO-CONDITIONAL.diff",
+      "bytes": 49368,
+      "sha256": "a2d3375480eea0d9e72d445bda2bcf555263cbcfed8f0e780afd2bdf0388e7f3"
+    },
+    {
+      "path": "retire_owned35bc_bares.CANDIDATE01.py",
+      "bytes": 37063,
+      "sha256": "80651c293b66ac9829268ba9df369e21ee2d4dbc20d0d4d74247f84645abd2de"
+    },
+    {
+      "path": "SOURCE-BINDING.CANDIDATE01.json",
+      "bytes": 4448,
+      "sha256": "2ec0c71db2cec4bfe94f862c004794c9e239c80c01fc93ac9f0364814b95d5d5"
+    },
+    {
+      "path": "INDEPENDENT-EDITOR-REVIEW02.json",
+      "bytes": 7507,
+      "sha256": "d65510868d8de7e8235b3fb5dc487814df345357c03f64dd355d78a3dd45c38d"
+    }
+  ]
+}

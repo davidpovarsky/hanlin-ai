@@ -1,0 +1,300 @@
+--- candidate01-80651c.py
++++ corrected-candidate02.py
+@@ -7,7 +7,8 @@
+ Invoke --close with that same deadline only after this worker naturally returns.
+ """
+ from pathlib import Path
+-import base64, datetime, fcntl, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, time
++from urllib.parse import urlsplit
++import base64, configparser, datetime, fcntl, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, time
+ 
+ ROOT = Path("/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6")
+ E = ROOT / "owned35bc-source-bare-retirement-01"
+@@ -292,6 +293,8 @@
+ 
+ def checkouts_and_borrowers(state, pins):
+     by_identity = {p["identity"]:p for p in pins}
++    by_url = {p["location"]:p for p in pins}
++    assert len(by_url) == 20
+     dependencies = state["object"]["dependencies"]
+     assert state["version"] == 7 and isinstance(dependencies,list)
+     declared = {}
+@@ -307,6 +310,81 @@
+         assert name == Path(name).name and name not in (".","..") and name
+         declared[ident] = name
+     assert set(declared) == set(by_identity) and len(declared) == 20
++    files, roots, namespaces, nodes = {}, {}, {}, {}
++    borrowed = {target[0]:[] for target in TARGETS}
++    unknown = []
++    source_objects = {str(SOURCE/"repositories"/t[1]/"objects"):t[0] for t in TARGETS}
++
++    def keep_directory(path):
++        real_directory(path)
++        roots[str(path)] = {"exists":True,"metadata":retained_metadata(path)}
++
++    def keep_file(path, maximum=128*1024):
++        if not os.path.lexists(path):
++            files[str(path)] = {"exists":False}
++            return None
++        info = retained_metadata(path)
++        assert info["kind"] == "file" and info["bytes"] <= maximum
++        files[str(path)] = {"exists":True,"metadata":info,"sha256":hash_stream(path,info)}
++        return path.read_bytes()
++
++    def add_object_store(gitdir, label):
++        # An objects symlink itself is a borrower even without an alternates
++        # file. Require actual canonical object/info directories before reads.
++        objects = gitdir/"objects"
++        keep_directory(objects)
++        info = objects/"info"
++        if os.path.lexists(info):
++            keep_directory(info)
++        else:
++            roots[str(info)] = {"exists":False}
++        for special in ("commondir","worktrees"):
++            if os.path.lexists(gitdir/special):
++                unknown.append({"owner":label,"reason":"Common directory or registered worktree requires separate borrower proof"})
++        alternate = objects/"info/alternates"
++        data = keep_file(alternate,64*1024)
++        http_data = keep_file(objects/"info/http-alternates",64*1024)
++        if http_data:
++            unknown.append({"owner":label,"reason":"External HTTP alternate is outside these authenticated stores"})
++        nodes[str(objects)] = {"owner":label,"alternates":[] if data is None else data.decode("utf-8").splitlines()}
++        assert len(nodes) <= 60, "Original20 source/canonical/checkout graph bound"
++
++    # Flat namespace enumeration is only to identify reverse borrowers from
++    # the other original13 stores. No other objects are hashed or deleted.
++    # Every name and public origin must join the authentic APP20; unknown
++    # entries refuse the operation rather than expand its deletion scope.
++    for base in (SOURCE,CANONICAL):
++        folder = base/"repositories"
++        real_directory(folder)
++        names = []
++        with os.scandir(folder) as entries:
++            for entry in entries:
++                budget()
++                assert len(names) < 20, "Additional bare namespace member lacks original APP20 authority"
++                names.append(entry.name)
++        namespaces[str(folder)] = sorted(names)
++        seen = set()
++        for name in sorted(names):
++            budget()
++            repo = folder/name
++            keep_directory(repo)
++            config_bytes = keep_file(repo/"config")
++            assert config_bytes is not None
++            config = configparser.RawConfigParser(strict=True)
++            config.read_string(config_bytes.decode("utf-8"))
++            assert config.get("core","bare",fallback="").strip().lower() == "true"
++            origin = config.get('remote "origin"',"url",fallback="").strip()
++            assert origin in by_url, "Unrecognized bare origin is not a known APP20 borrower"
++            pin = by_url[origin]
++            ident = pin["identity"]
++            assert ident not in seen, "Duplicate original identity in owned namespace"
++            seen.add(ident)
++            prefix = Path(urlsplit(origin).path).name
++            if prefix.endswith(".git"):
++                prefix = prefix[:-4]
++            assert re.fullmatch(re.escape(prefix)+r"-[0-9a-f]{8}",name), "Bare basename/origin mismatch"
++            add_object_store(repo,str(base.name)+":"+ident)
++
+     checkout_root = SOURCE/"checkouts"
+     real_directory(checkout_root)
+     actual_names = set()
+@@ -316,83 +394,91 @@
+             assert len(actual_names) < 20
+             actual_names.add(item.name)
+     assert actual_names <= set(declared.values()), "Unrecorded checkout borrower"
+-    files = {}
+-    roots = {}
+-    borrowed = {target[0]:[] for target in TARGETS}
+-    unknown = []
+-    canonical_objects = {str(CANONICAL/"repositories"/t[1]/"objects"):t[0] for t in TARGETS}
+-    source_objects = {str(SOURCE/"repositories"/t[1]/"objects"):t[0] for t in TARGETS}
+     for ident,name in sorted(declared.items()):
+         root = checkout_root/name
+-        if not root.exists():
++        if not os.path.lexists(root):
+             roots[str(root)] = {"exists":False}
+             continue
+-        real_directory(root)
+-        roots[str(root)] = {"exists":True,"metadata":retained_metadata(root)}
++        keep_directory(root)
+         gitdir = root/".git"
+-        if not gitdir.is_dir() or gitdir.is_symlink() or gitdir.resolve()!=gitdir:
+-            unknown.append({"checkout":ident,"reason":"Nonstandard .git directory or linked worktree"})
+-            continue
+-        real_directory(gitdir)
+-        roots[str(gitdir)] = {"exists":True,"metadata":retained_metadata(gitdir)}
+-        for rel in ("HEAD","config","index","packed-refs","commondir","objects/info/alternates"):
+-            path = gitdir/rel
+-            if not path.exists():
+-                files[str(path)] = {"exists":False}
++        keep_directory(gitdir)
++        for rel in ("HEAD","config","index","packed-refs","commondir"):
++            keep_file(gitdir/rel,32*1024*1024)
++        add_object_store(gitdir,"checkout:"+ident)
++
++    graph = {}
++    for node,row in nodes.items():
++        graph[node] = []
++        for line in row["alternates"]:
++            budget()
++            if not line:
+                 continue
+-            info = retained_metadata(path)
+-            assert info["kind"] == "file" and info["bytes"] <= 32*1024*1024
+-            files[str(path)] = {"exists":True,"metadata":info,"sha256":hash_stream(path,info)}
+-        if (gitdir/"commondir").exists() or (gitdir/"worktrees").exists():
+-            unknown.append({"checkout":ident,"reason":"Registered common/worktree borrower"})
+-        alternate = gitdir/"objects/info/alternates"
+-        if alternate.exists():
+-            assert alternate.stat().st_size <= 64*1024
+-            for line in alternate.read_text().splitlines():
+-                budget()
+-                if not line:
+-                    continue
+-                target = Path(line)
+-                target = target if target.is_absolute() else gitdir/"objects"/target
+-                target = target.resolve()
+-                key = str(target)
+-                if key in source_objects:
+-                    borrowed[source_objects[key]].append(ident)
+-                elif key in canonical_objects:
+-                    # Only this same retained canonical namespace is admitted.
+-                    # No transitive alternate is assumed harmless.
+-                    real_directory(target)
+-                    next_alt = target/"info/alternates"
+-                    if next_alt.exists():
+-                        info = retained_metadata(next_alt)
+-                        files[str(next_alt)] = {"exists":True,"metadata":info,"sha256":hash_stream(next_alt,info)}
+-                        if info["bytes"] != 0:
+-                            unknown.append({"checkout":ident,"reason":"Transitive canonical alternate"})
+-                    else:
+-                        files[str(next_alt)] = {"exists":False}
+-                else:
+-                    unknown.append({"checkout":ident,"reason":"Alternate points beyond the seven proved retained object stores"})
+-    return {"declaredCheckouts":declared,"roots":roots,"files":files,"borrowers":borrowed,"unknown":unknown}
+-
+-def verify_checkouts(proof, work_budget=True):
++            target = Path(line)
++            target = target if target.is_absolute() else Path(node)/target
++            normalized = Path(os.path.normpath(str(target)))
++            resolved = target.resolve()
++            if normalized != resolved or str(resolved) not in nodes:
++                unknown.append({"owner":row["owner"],"reason":"Alternate leaves authenticated real original20 stores or uses a symlink"})
++            else:
++                graph[node].append(str(resolved))
++    # Reverse/transitive reachability: any other retained object store or
++    # checkout reaching a candidate makes that candidate ineligible. We never
++    # assume another candidate will also be deleted to make a dependency safe.
++    for origin in graph:
++        pending = list(graph[origin])
++        visited = set()
++        while pending:
++            budget()
++            target = pending.pop()
++            if target in visited:
++                continue
++            visited.add(target)
++            assert len(visited) <= 60
++            if target == origin:
++                unknown.append({"owner":nodes[origin]["owner"],"reason":"Alternate cycle"})
++                continue
++            if target in source_objects:
++                ident = source_objects[target]
++                if nodes[origin]["owner"] not in borrowed[ident]:
++                    borrowed[ident].append(nodes[origin]["owner"])
++            pending.extend(graph[target])
++    return {"declaredCheckouts":declared,"namespaces":namespaces,"roots":roots,"files":files,
++            "objectGraph":graph,"objectOwners":{p:r["owner"] for p,r in nodes.items()},
++            "borrowers":borrowed,"unknown":unknown}
++
++def verify_checkouts(proof, work_budget=True, retired=()):
++    permitted = {str(SOURCE/"repositories"/t[1]) for t in TARGETS}
++    assert set(retired) <= permitted
++    def removed(path):
++        return any(path == target or path.startswith(target+"/") for target in retired)
++    def check_time():
++        assert time.monotonic()+3 < (active_deadline if work_budget else deadline), "Borrower recheck deadline"
++    for folder,expected_names in proof["namespaces"].items():
++        check_time()
++        names = set()
++        with os.scandir(folder) as entries:
++            for entry in entries:
++                check_time()
++                assert len(names) < 20
++                names.add(entry.name)
++        expected = {name for name in expected_names if str(Path(folder)/name) not in retired}
++        assert names == expected, "Bare borrower namespace changed"
+     for path,row in proof["roots"].items():
+-        if work_budget:
+-            budget()
++        check_time()
+         p = Path(path)
+-        if not row["exists"]:
+-            assert not os.path.lexists(p), "Previously absent checkout appeared"
++        if removed(path) or not row["exists"]:
++            assert not os.path.lexists(p), "Previously absent or retired borrower path appeared"
+         else:
+-            assert retained_metadata(p) == row["metadata"], "Checkout identity/metadata changed"
++            assert retained_metadata(p) == row["metadata"], "Checkout/bare borrower identity changed"
+     for path,row in proof["files"].items():
+-        if work_budget:
+-            budget()
++        check_time()
+         p = Path(path)
+-        if not row["exists"]:
+-            assert not os.path.lexists(p), "Previously absent Git metadata appeared"
++        if removed(path) or not row["exists"]:
++            assert not os.path.lexists(p), "Previously absent or retired Git metadata appeared"
+         else:
+-            assert retained_metadata(p) == row["metadata"], "Checkout Git metadata changed"
++            assert retained_metadata(p) == row["metadata"], "Checkout/bare borrower Git metadata changed"
+             if work_budget:
+-                assert hash_stream(p,row["metadata"]) == row["sha256"], "Checkout Git bytes changed"
++                assert hash_stream(p,row["metadata"]) == row["sha256"], "Checkout/bare borrower bytes changed"
+ 
+ def verify_retention(record):
+     # Worker already authenticated every source byte against canonical bytes.
+@@ -406,7 +492,7 @@
+     proof_path = E/proof_name
+     assert sha(proof_path) == record["retentionProofSHA256"]
+     proof = json.loads(proof_path.read_bytes())
+-    verify_checkouts(proof["checkouts"],work_budget=False)
++    verify_checkouts(proof["checkouts"],work_budget=False,retired=record.get("retired",[]))
+     for item in proof["canonical"]:
+         root = Path(item["root"])
+         assert_inventory_unchanged(root,item["entries"],closing=True)
+@@ -626,7 +712,7 @@
+         try:
+             budget(20)
+             protected_unchanged()
+-            verify_checkouts(checkout_proof)
++            verify_checkouts(checkout_proof,retired=result["retired"])
+             source,canonical = Path(item["source"]),Path(item["canonical"])
+             assert_inventory_unchanged(canonical,canonical_rows)
+             assert_inventory_unchanged(source,source_rows)
+@@ -642,12 +728,20 @@
+                  "canonicalMetadataUnchanged":True,"bytesFreedClaimed":0})
+         except BaseException as error:
+             item["retirementError"] = repr(error)
+-            if os.path.lexists(item["source"]):
++            present = os.path.lexists(item["source"])
++            item["sourcePresentAfterError"] = present
++            if present:
+                 item["status"] = "PRESERVED_OR_PARTIALLY_REMOVED_SEE_ORIGINAL_TREE"
++            else:
++                item["status"] = "REMOVAL_OBSERVED_COMPLETE_POSTCHECK_FAILED"
++                if item["source"] not in result["retired"]:
++                    result["retired"].append(item["source"])
++            # Actual absence is recorded even if interruption happened between
++            # rmtree returning and retired.append. It is not a success claim.
+             # Any mutation error stops subsequent deletions; no automatic retry.
+             raise
+     protected_unchanged()
+-    verify_checkouts(checkout_proof)
++    verify_checkouts(checkout_proof,retired=result["retired"])
+     for item,_,canonical_rows in qualified:
+         assert_inventory_unchanged(Path(item["canonical"]),canonical_rows)
+     result["status"] = "RETIRED_ELIGIBLE_SUBSET" if result["retired"] else "NO_ELIGIBLE_REPOSITORY"

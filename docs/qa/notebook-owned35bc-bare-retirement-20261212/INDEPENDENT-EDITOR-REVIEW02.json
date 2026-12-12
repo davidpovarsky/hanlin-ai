@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR",
+  "at": "2026-12-12T10:26:36.735571+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "operator": "root only; reviewer performed no Mac operation",
+  "scope": "Independent complete source review of one conditional seven-candidate owned35bc bare-cache retirement utility, including all candidate02 changes. This is a new source-bound utility with explicitly reused original custody functions, not a byte-identical historical executable.",
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control/retire_owned35bc_bares.py",
+      "sha256": "451b369f33bf417ab343688601e5a99315809ab495188c1920bfb45575aca932",
+      "bytes": 41439
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control/retire_owned35bc_bares.CANDIDATE01.py",
+      "sha256": "80651c293b66ac9829268ba9df369e21ee2d4dbc20d0d4d74247f84645abd2de",
+      "bytes": 37063
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control/BORROWER-AND-DISPOSITION-CORRECTION.diff",
+      "sha256": "6c31a3524d7218218699a064208a07ba10bef08a49f90aa087ab898561116bf7",
+      "bytes": 15145
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control/ORIGINAL-C70-TO-CONDITIONAL.diff",
+      "sha256": "a2d3375480eea0d9e72d445bda2bcf555263cbcfed8f0e780afd2bdf0388e7f3",
+      "bytes": 49368
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control/SOURCE-BINDING.json",
+      "sha256": "d7588b7041668bdb057efe908410b3ad5f004cfb9b01d231b4b47a892a5abe92",
+      "bytes": 6057
+    }
+  ],
+  "originalCustodyProof": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/qualify_original_inputs.py",
+      "sha256": "f9a3e08a9374f2f42b3ff317101a10caaf846aa085527d3f6dc5d061ea2b342f",
+      "byteIdenticalFunctions": [
+        "now",
+        "sha",
+        "save",
+        "metadata",
+        "acquire",
+        "run_read"
+      ],
+      "originalCloserRestoredByRemovingOneRetentionCheck": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/owned35bc-capacity-inventory-01-control/read_owned35bc.py",
+      "sha256": "c70f33b5ed0cf63b3776e8c104ad91751c03c81c7e3c0aef52861e185221feeb",
+      "byteIdenticalFunctions": [
+        "now",
+        "sha",
+        "save",
+        "metadata",
+        "acquire",
+        "run_read"
+      ],
+      "originalCloserRestoredByRemovingOneRetentionCheck": true
+    }
+  ],
+  "completeIncrementalDiffExact": true,
+  "completeOriginalC70DiffExact": true,
+  "findingsClosed": [
+    {
+      "candidate01": "The checkout .git directory was checked, but an objects symlink without an alternates file could remain an unrecorded borrower.",
+      "candidate02": "Every actual checkout and discovered owned bare object directory must be a real canonical path with original UID/GID. Existing objects/info must also be canonical; missing info is recorded and rechecked."
+    },
+    {
+      "candidate01": "Other13 original owned bare repositories could carry reverse or transitive alternates to a deletion candidate without being visited.",
+      "candidate02": "Only the two original source35bc/package384 flat namespaces are enumerated, each capped20. Public origin plus basename joins the exact APP20 set; object/alternate metadata forms a bounded60-node graph. Unknown paths, symlink traversal, HTTP alternates, common worktrees and cycles refuse. Any other known object store reaching a candidate makes that candidate ineligible. No foreign cache or full object scan outside the seven candidates is introduced."
+    },
+    {
+      "candidate01": "A late exception after completed removal but before retired.append could retain QUALIFIED_NOT_RETIRED despite source absence.",
+      "candidate02": "The exception branch records actual source presence. Observed completed removal is added to the factual retired list with REMOVAL_OBSERVED_COMPLETE_POSTCHECK_FAILED; it remains distinct from successful postcheck or overall success. A present source is explicitly reported preserved-or-partially-removed and no later deletion is attempted."
+    }
+  ],
+  "reviewedInvariants": [
+    {
+      "area": "Exact eligibility",
+      "finding": "Only the seven literal candidate children of original source35bc/repositories can be removed. Both source and canonical inventories must use supported regular/directory Git entries with exact ownership/modes, no flags/xattrs/ACLs/symlinks or multiply-linked files. Every source file, including loose objects and complete packed files, must have an identical full-byte counterpart in canonical384; source HEAD/ref/pin/config checks and canonical connectivity are additional guards."
+    },
+    {
+      "area": "Retained custody",
+      "finding": "Existing five original normal locks, exact finished lease/state/plan/descriptor/APP20 hashes, current root-owned peer receipt and original OS/ordinary resource floors remain required. Source files, Products, original state, other repositories and canonical files are not deletion targets."
+    },
+    {
+      "area": "Borrower stability",
+      "finding": "The known retained namespace member sets, directories, configs, alternate files and checkout metadata are rechecked before mutation and by the independent closer. Only explicitly observed retired exact candidates may be absent. The scope does not claim a fleet-wide borrower scan or authorize foreign paths."
+    },
+    {
+      "area": "Mutation and failure",
+      "finding": "Small proof files are persisted before the first unlink. Only fd-safe shutil.rmtree on an exact qualified root is used; no chmod/chflags, wildcard deletion, hardlink conversion, COW claim or automatic retry. A mutation error stops further deletion. Partial retention mismatch cannot yield a false FULL; physical return and retirement status remain distinct."
+    },
+    {
+      "area": "Bounds and return",
+      "finding": "The new operation declares180 total seconds and retains35 seconds for original cleanup/closure, .5GiB RAM and16MiB NEW with original4GiB OS disk/.5GiB ordinary disk and2.5GiB OS RAM/.5GiB ordinary RAM. Proof files are capped8MiB, bare entries8192 and streaming uses1MiB buffers. Original child receipt/reap checks, two PID/PG absence samples and exact five-lock return are preserved; the closer additionally verifies retained canonical/borrower metadata."
+    }
+  ],
+  "remaining": [
+    "Root must bind actual current peer/custody/deadline data and pass fresh same-script disk/RAM admission before any operation.",
+    "Actual inventory equality, eligible subset, storage gain, workload peak and successful physical return are not established by source review.",
+    "No native test, source/runtime acceptance or compiler warmth is claimed.",
+    "Unknown metadata or borrowers preserve candidates; conservative refusal is valid and does not justify a broader scan or relaxed guard."
+  ],
+  "reviewerMacAllocation": 0,
+  "tests": "NOT_RUN",
+  "codeExecutedByReviewer": "None; static Python AST/function/diff inspection only"
+}
