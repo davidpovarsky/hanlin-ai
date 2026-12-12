@@ -924,61 +924,113 @@ struct NativeOpenUINode: View {
         }
     }
     @ViewBuilder private var parallaxPhotos: some View {
-        let entries=parallaxEntries
-        if !entries.isEmpty && entries.count==array("items").count {
-            VStack(spacing:6) {
+        let entries = parallaxEntries
+        let source = GallerySource(value: value, runtime: ObjectIdentifier(runtime), policy: configuration.policy,
+                                   renderer: runtime.rendererGeneration, isReady: runtime.isReady)
+        let mount = galleryMount
+        let currentMount = $galleryMount
+        let interactionAllowed = admitsParallaxInteraction(mount: mount, source: source, currentMount: currentMount)
+        if !entries.isEmpty && entries.count == array("items").count {
+            VStack(spacing: 6) {
                 if text("style") == "layered" {
-                    HanlinDepthPhotoCarousel(photos:entries.map{.init(id:$0.id,title:$0.alt)},cardWidth:220,
-                        cardHeight:min(360,max(140,number("height",fallback:220))),presentation:depthPresentation,
-                        animateEntrance:false) { item in
-                        if let entry=entries.first(where:{$0.id==item.id}) {
-                            depthImage(entry,entries:entries)
+                    HanlinDepthPhotoCarousel(photos: entries.map { .init(id: $0.id, title: $0.alt) }, cardWidth: 220,
+                        cardHeight: min(360, max(140, number("height", fallback: 220))), presentation: depthPresentation,
+                        animateEntrance: false) { item in
+                        if let entry = entries.first(where: { $0.id == item.id }) {
+                            depthImage(entry, entries: entries, canOpen: {
+                                admitsParallaxInteraction(mount: mount, source: source, currentMount: currentMount)
+                            })
                         }
                     }
-                    .onChange(of:depthPresentation.selectedID) { _, id in centeredPhotoID=id }
-                    .onChange(of:centeredPhotoID) { _, id in if depthPresentation.selectedID != id {depthPresentation.selectedID=id} }
+                    .onChange(of: depthPresentation.selectedID) { _, id in centeredPhotoID = id }
+                    .onChange(of: centeredPhotoID) { _, id in
+                        if depthPresentation.selectedID != id { depthPresentation.selectedID = id }
+                    }
                 } else {
-                    ParallaxCarousel(entries,selection:$centeredPhotoID,cardWidth:0.78,spacing:14,cornerRadius:14,parallax:0.35) { entry in
-                        depthImage(entry,entries:entries)
-                    }.frame(height:min(360,max(140,number("height",fallback:220))))
+                    ParallaxCarousel(entries, selection: $centeredPhotoID, cardWidth: 0.78,
+                                     spacing: 14, cornerRadius: 14, parallax: 0.35) { entry in
+                        depthImage(entry, entries: entries, canOpen: {
+                            admitsParallaxInteraction(mount: mount, source: source, currentMount: currentMount)
+                        })
+                    }.frame(height: min(360, max(140, number("height", fallback: 220))))
                 }
-                if let current=entries.first(where:{$0.id==centeredPhotoID}) ?? entries.first {
+                if let current = entries.first(where: { $0.id == centeredPhotoID }) ?? entries.first {
                     Text(current.alt).font(HanlinTypography.caption).foregroundStyle(.secondary)
-                    HStack(spacing:10) {
+                    HStack(spacing: 10) {
                         ForEach(entries) { entry in
-                            Button { withAnimation(reduceMotion ? nil : .snappy) { centeredPhotoID=entry.id } } label: {
-                                Circle().fill(current.id==entry.id ? Color.accentColor : .secondary.opacity(0.4)).frame(width:7,height:7)
-                                    .frame(minWidth:44,minHeight:44).contentShape(Rectangle())
-                            }.buttonStyle(.plain).accessibilityLabel(Text(verbatim:entry.alt))
-                              .accessibilityAddTraits(current.id == entry.id ? .isSelected : [])
-                              .accessibilityIdentifier("hanlin-depth-select-"+entry.id)
+                            Button {
+                                guard admitsParallaxInteraction(mount: mount, source: source,
+                                                                currentMount: currentMount) else { return }
+                                withAnimation(reduceMotion ? nil : .snappy) { centeredPhotoID = entry.id }
+                            } label: {
+                                Circle().fill(current.id == entry.id ? Color.accentColor : .secondary.opacity(0.4))
+                                    .frame(width: 7, height: 7)
+                                    .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                            }.buttonStyle(.plain).accessibilityLabel(Text(verbatim: entry.alt))
+                                .accessibilityAddTraits(current.id == entry.id ? .isSelected : [])
+                                .accessibilityIdentifier("hanlin-depth-select-" + entry.id)
                         }
                     }
                 }
             }
+            .allowsHitTesting(interactionAllowed)
+            .disabled(!interactionAllowed)
+            .scrollDisabled(!interactionAllowed)
             .accessibilityElement(children: .contain)
-            .sheet(item:$photoInspection) { request in
-                HanlinPhotoInspection(request:request,configuration:configuration){photoInspection=nil}
+            .sheet(item: $photoInspection) { request in
+                HanlinPhotoInspection(request: request, configuration: configuration) { photoInspection = nil }
             }
-            .onChange(of:entries.map(\.url)) { _,_ in photoInspection=nil }
-        } else { Text("Preview unavailable",bundle:HanlinLocalization.bundle).foregroundStyle(.secondary) }
+            .onAppear {
+                photoInspection = nil
+                currentMount.wrappedValue = GalleryMount(source: source)
+            }
+            .onChange(of: source) { _, next in
+                // A request contains immutable IDs, captions and loaded images.
+                // Any source/renderer/policy change retires that prior request.
+                photoInspection = nil
+                if currentMount.wrappedValue != nil {
+                    currentMount.wrappedValue = GalleryMount(source: next)
+                }
+            }
+            .onDisappear {
+                currentMount.wrappedValue = nil
+                photoInspection = nil
+            }
+        } else {
+            Text("Preview unavailable", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary)
+        }
     }
 
-    @ViewBuilder private func depthImage(_ entry:HanlinPhotoInspectionEntry,entries:[HanlinPhotoInspectionEntry]) -> some View {
+    private func admitsParallaxInteraction(mount: GalleryMount?, source: GallerySource,
+                                           currentMount: Binding<GalleryMount?>) -> Bool {
+        // Retained buttons belong to this data and this actual appearance.
+        // Equal-source remounts receive a new original gallery-mount identity.
+        guard enabled, let mount, mount.source == source,
+              currentMount.wrappedValue == mount else { return false }
+        if source.policy == .live {
+            guard source.isReady, let renderer = source.renderer, runtime.isReady,
+                  runtime.rendererGeneration == renderer else { return false }
+        }
+        return true
+    }
+
+    @ViewBuilder private func depthImage(_ entry:HanlinPhotoInspectionEntry,entries:[HanlinPhotoInspectionEntry],
+                                       canOpen: @escaping () -> Bool = { true }) -> some View {
         if let loaded=entry.loaded {
-            depthButton(loaded,entry:entry,entries:entries)
+            depthButton(loaded,entry:entry,entries:entries,canOpen:canOpen)
         } else if configuration.policy == .live,let url=URL(string:entry.url),
                   url.scheme?.lowercased()=="https",url.host != nil,url.user == nil,url.password == nil {
             AsyncImage(url:url) { phase in
-                if let loaded=phase.image { depthButton(loaded,entry:entry,entries:entries) }
+                if let loaded=phase.image { depthButton(loaded,entry:entry,entries:entries,canOpen:canOpen) }
                 else if phase.error != nil {Text(entry.alt).foregroundStyle(.secondary)}
                 else {ProgressView()}
             }
         } else { Text(entry.alt).foregroundStyle(.secondary) }
     }
-    private func depthButton(_ loaded:Image,entry:HanlinPhotoInspectionEntry,entries:[HanlinPhotoInspectionEntry])->some View {
+    private func depthButton(_ loaded:Image,entry:HanlinPhotoInspectionEntry,entries:[HanlinPhotoInspectionEntry],
+                             canOpen: @escaping () -> Bool = { true })->some View {
         Button {
-            guard type != "MotionLoopGallery" || enabled else { return }
+            guard (type != "MotionLoopGallery" || enabled), canOpen() else { return }
             let pages=entries.map{current in
                 HanlinPhotoInspectionEntry(id:current.id,url:current.url,alt:current.alt,loaded:current.id==entry.id ? loaded:current.loaded)
             }
