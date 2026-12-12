@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "status": "SOURCE_LINEAGE_CLEAR_ACTUAL_INSTALLED_PAYLOAD_NOT_CHECKED",
+  "selectedCommit": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+  "catalogSourceCommit": "62c072b605fa9a5c6ebf41f5a9a6a72818633dc9",
+  "sourceFiles": {
+    "Scripts/SDK/native_artifacts.py": {
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "gitBlob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+      "bytes": 55791
+    },
+    "Scripts/Runtime/prepare-runtime-host.sh": {
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+      "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "bytes": 5553
+    },
+    "Scripts/Runtime/runtime_host_archive.py": {
+      "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a",
+      "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+      "bytes": 13467
+    },
+    "docs/native-artifacts.json": {
+      "sha256": "15ff8c858f54139eae467910cb2b55380048716cdc87849f34f79d2ae1a66f14",
+      "gitBlob": "53de8e31c691e8d862cfcc2764ecf79424bd7f50",
+      "bytes": 29918
+    }
+  },
+  "stageSDK": {
+    "path": "Scripts/MiniApps/stage-sdk.mjs",
+    "bytes": 27535,
+    "sha256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c"
+  },
+  "catalog": {
+    "state": "published",
+    "releaseTag": "sdk-native-v1-734db0c0e6fd70700fcace1297beef2482c1d14180d60d087c1bbd5ddfdbda31",
+    "contentSHA256": "734db0c0e6fd70700fcace1297beef2482c1d14180d60d087c1bbd5ddfdbda31",
+    "scope": "full",
+    "nodeHostSupport": {
+      "archive": "HanlinNodeHostSupport.zip",
+      "bytes": 76457130,
+      "checksum": "f1bb87e4727f8033142c7f32e07b92dfa3c7b9c38246ea8dfd9d123ea6700cbc",
+      "installPaths": [
+        "AI_HLY/RuntimeHostResources.zip"
+      ],
+      "kind": "host-support",
+      "metadataTool": null,
+      "requiredBy": [
+        "NodeMobile"
+      ],
+      "root": "HanlinNodeHostSupport",
+      "target": "HanlinNodeHostSupport",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-734db0c0e6fd70700fcace1297beef2482c1d14180d60d087c1bbd5ddfdbda31/HanlinNodeHostSupport.zip"
+    }
+  },
+  "nativePreparationInputs": [
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "catalogSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/babel.config.cjs",
+      "sha256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+      "catalogSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/build-original-expo-source.mjs",
+      "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+      "catalogSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+      "sha256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+      "catalogSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/dependency-lock.json",
+      "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+      "catalogSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "catalogSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+      "sha256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+      "catalogSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+      "matches": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "sha256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+      "catalogSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+      "matches": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "sha256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "catalogSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "matches": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "sha256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+      "catalogSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+      "matches": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "catalogSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "matches": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "sha256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+      "catalogSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+      "matches": true
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "catalogSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "matches": true
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "sha256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+      "catalogSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+      "matches": true
+    },
+    {
+      "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+      "catalogSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "catalogSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "matches": true
+    }
+  ],
+  "sourceLineage": {
+    "fixedInputCount": 44,
+    "treeOrFileRootsCount": 14,
+    "fixedInputs": [
+      "Scripts/CI/IntegrationValidation/project_graph.py",
+      "Scripts/ProductSplit/extension_inventory.py",
+      "Scripts/Expo/package.json",
+      "Scripts/Expo/package-lock.json",
+      "Scripts/Expo/dependency-lock.json",
+      "Scripts/Expo/babel.config.cjs",
+      "Scripts/Expo/metro.config.cjs",
+      "Scripts/Expo/prepare-types.mjs",
+      "Scripts/Expo/build-original-widget-runtime.mjs",
+      "Scripts/Expo/sync-original-ui-exports.mjs",
+      "Scripts/NativeScript/package.json",
+      "Scripts/NativeScript/package-lock.json",
+      "Scripts/NativeScript/dependency-lock.json",
+      "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "Tools/SwiftUIBridge/configuration.json",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIManager.swift",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+      "Packages/HanlinPlatform/Package.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+      "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+      "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "docs/miniapp-sdk/source-inventory.json",
+      "docs/miniapp-sdk/extension-reachability.json"
+    ],
+    "recursiveInputs": [
+      "Scripts/MiniApps",
+      "Packages/HanlinExpoUI",
+      "Packages/HanlinExpoNativeAPIJS",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/window-factory",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "Packages/HanlinAppExtensionsSDK/Sources",
+      "AI_HLY/Downstream/ScriptingPlatform",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "docs/miniapp-sdk",
+      "docs/hanlin-nativescript-guide.md",
+      "docs/hanlin-expo-runtime.md"
+    ],
+    "changed": [],
+    "hostRuntimeAndStageDifference": "M\tdocs/native-artifacts.json\n",
+    "validatorFunctions": {
+      "Scripts/SDK/native_artifacts.py": {
+        "node_sdk_source_files": {
+          "same": true,
+          "sha256": "f4bf87739d9579850c96dc057b923d2696198302a8f23e9287c65fb665e2dd94"
+        },
+        "pinned_files": {
+          "same": true,
+          "sha256": "d9ea695ec74052e38aaf0467d3a52afa034da0fb92a5b2c830d464cde602ee3f"
+        },
+        "selected_records": {
+          "same": true,
+          "sha256": "838a7dfbe94326fdd49222f00e90410419d87ff06891deba8088f983b6126d3e"
+        },
+        "validate_node_support": {
+          "same": true,
+          "sha256": "493ec7afe241563bebeb99946e11b74f9c66ceee10b4021a1f77fb560e9262fd"
+        },
+        "verify_installed_source": {
+          "same": true,
+          "sha256": "32fe1367ffe9c646731038be8f4bb3b7d8043edab250f22d4aca31ba074b5a85"
+        },
+        "verify_source_inputs": {
+          "same": true,
+          "sha256": "2a0bf26ad8a806d08f6c5b5223da0e49ff1b7d136241cbf1e2a5594ce0c3afcb"
+        }
+      }
+    }
+  },
+  "interfaces": [
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "function": "install",
+      "line": 778,
+      "fact": "Published catalog only; verify_source_inputs; support records selected in dependency order. Cached Node support is still validated. New Node support is extracted by original verified extractor, validated before rename, and ownership receipt is written after each completed replacement."
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "function": "selected_records",
+      "line": 687,
+      "fact": "NodeMobile selects the Node binary plus original prepared Widget support and HanlinNodeHostSupport. Widget support precedes Node support; --without-host-support disables the two support records and is not a complete Node Host validation."
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "function": "verify_installed_source",
+      "line": 706,
+      "fact": "Checks all16 declared preparation inputs at the current pinned Git revision, selected framework identities, and original Node Host source validation; returns sourceCommit, declaredPreparationInputs, nodeHostSourceValidated and selectedRecords."
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "function": "validate_node_support",
+      "line": 374,
+      "fact": "Uses pinned original runtime_host_archive.py and Host, projects original SDK fingerprint source roots, verifies four prepared documents and five prepared Widget files, invokes original validate on actual AI_HLY/RuntimeHostResources.zip. No npm, native builder or dependency extraction."
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "function": "node_sdk_source_files",
+      "line": 304,
+      "fact": "Authenticates MiniAppSDK source inventory digest from the actual archive, reads complete pinned original roots, allows only original/published prepared docs, validates prepared Widget hashes, rejects missing/stale/unmanaged inputs."
+    },
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "function": "validate_archive",
+      "fact": "Original dependency/lock/license/patch digest checks, SDK engine/source/file inventories and, in validate mode, exact top-level Host module inventory and bytes."
+    },
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "function": "synchronize_archive",
+      "fact": "Existing actual validated dependencies/modules return unchanged; module-only drift updates only top-level original mjs after full revalidation. Dependency/SDK validation failure calls original prepare-runtime-host builder; no bespoke packer is required or proposed."
+    },
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "function": "synchronize_required_prepared_archive",
+      "fact": "HANLIN_REQUIRE_PREPARED_HOST_REUSE=1 requires original build/runtime-host metadata, actual archive hash, current source/current Node fingerprint, passed Host tests and jitless smoke, validates and atomically copies the authenticated prepared archive. Missing/invalid proof refuses rebuild."
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "fact": "Original preparation refreshes tooling/doc/audit inputs before checking original reuse. A miss runs original npm/patch/Host tests and packed validator/jitless smoke, writes original archive/hash/metadata; this path has not been run by this review."
+    }
+  ],
+  "originalExecutableReadbackRoute": {
+    "tool": "Scripts/SDK/native_artifacts.py",
+    "arguments": [
+      "verify-source",
+      "--root",
+      "<actual pinned installed SDK checkout>",
+      "--catalog",
+      "<exact published docs/native-artifacts.json>",
+      "--targets",
+      "NodeMobile"
+    ],
+    "interpreter": "Use the already-qualified original Python interpreter; validator delegates through sys.executable and uses original Node fingerprint tooling.",
+    "prerequisites": [
+      "Current pinned source and actual installed NodeMobile framework",
+      "Original prepared Widget support present and unmodified",
+      "Actual installed AI_HLY/RuntimeHostResources.zip",
+      "Actual resource admission for original temporary source materialization"
+    ],
+    "noNeedForNewPreparationFromSourceLineage": true
+  },
+  "conclusions": [
+    "All16 catalog preparation hashes match f91.",
+    "The entire original Host directory, Scripts/Runtime and stage-sdk are byte-identical from catalog source62c to f91.",
+    "All44 fixed SDK fingerprint inputs and14 original recursive/file roots have zero Git changes from62c to f91.",
+    "The six original projection/validation/selection functions are byte-identical from62c to f91.",
+    "The published f1bb87 archive is the outer HanlinNodeHostSupport zip; AI_HLY/RuntimeHostResources.zip is the installed inner resource and must not be equated to the outer digest.",
+    "An untracked generated archive is expected after original install; Git status alone is not proof that the installed resource is absent.",
+    "Current actual installed bytes, ownership receipt, prepared overlays and Node/current-source reuse metadata were not read or validated here. No compile/native/runtime acceptance is claimed."
+  ],
+  "operations": {
+    "gitReadOnly": true,
+    "archiveRead": false,
+    "download": false,
+    "pack": false,
+    "install": false,
+    "validatorExecution": false,
+    "tests": false,
+    "mac": false
+  },
+  "at": "2026-12-12T09:31:51.716296+00:00"
+}
