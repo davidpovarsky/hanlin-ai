@@ -427,15 +427,619 @@ class Run:
                     raise RuntimeError("Owned simulator shutdown failed; see its retained log")
 
 
+
+# Optional exact Main qualification within this original application entrypoint.
+# The three CI-only files define a new candidate Q; no result is relabeled 1b039.
+FROZEN_MAIN_BASIS = "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+FROZEN_MAIN_BASIS_TREE = "bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b"
+FROZEN_MAIN_LOCK = "f1acadd0a380a09a02a37397e03778d0008a17ce256621e81fdc8b229d7f07dd"
+FROZEN_MAIN_BRANCH = "refs/heads/qualification/hanlin-main1b039-original86-20261212-f0c3921f"
+FROZEN_MAIN_CI_PATHS = [
+    ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "Scripts/CI/IntegrationValidation/run_cache_app_native.py",
+    "Scripts/CI/verify_selected_tests.py"
+]
+FROZEN_MAIN_BASIS_CI_HASHES = {
+    ".github/workflows/build-ios26-unsigned-ipa.yml": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1",
+    "Scripts/CI/IntegrationValidation/run_cache_app_native.py": "7986c794b56be33097dac333505c609ce3891bb8c480e386708d941c521503d5",
+    "Scripts/CI/verify_selected_tests.py": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+}
+FROZEN_MAIN_SOURCE_GUARDS = {
+    "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+    "AI_HLY/Views/Components/ChatViewBottom.swift": "a7855ffab86417e3dc8d03c39c7bbdcb60adcebcb8039ce9b8d9c24d35db50e5",
+    "AI_HLYTests/AgentRuntimeConversationAcceptanceTests.swift": "91cffc3e493fca5ad07eadc98827bab5835b68658b4e59991de6c028858db96f",
+    "AI_HLYTests/ChatMarkdownViewLifetimeTests.swift": "5692a24773046d44d4c8e898a422be7b062c2b4e896c4fdb413715048f9ac498",
+    "AI_HLYTests/HanlinA2UIAppCatalogActivationTests.swift": "97776262168b2c756aa7a9211cd172961a0be7854d3c8c6b4b2569f1e8b01fc5",
+    "AI_HLYTests/HanlinComposerCapabilityIntegrationTests.swift": "eec71a4d46cf0a7c8b2261f4b1b8d2a1b16adf5aa203cbe02ee20b2d8febe5eb",
+    "AI_HLYTests/HanlinConversationLiveInterventionTests.swift": "59340e1f4d2760f3ec850f950a10c86485154d2360cb9cbc1dfd4bd130a97224",
+    "AI_HLYTests/HanlinModelHostingEnvironmentTests.swift": "588ffda23a7315676757108bfabc8eeec645df3231293830de53e02fd31c8e9a",
+    "AI_HLYTests/HanlinMorphComposerTests.swift": "d7cdfc80c95ed0948fb8089e03bc277f87205e3663ea382e3bd15c09abc158b3",
+    "AI_HLYTests/HanlinPresentationSnapshotWriteAuthorityTests.swift": "261a5e1e93b0feb902658fa00ffe4b44bc685737cea74b0999bc4e6719b2fbe0",
+    "AI_HLYTests/HanlinThinkingLevelPickerTests.swift": "db555314a9e2c3d130b5662600d5d64c9632abe4d18ffa8807a618033c2bd9ed",
+    "AI_HLYTests/NativeComposerLineSizingTests.swift": "5f99b17c97d142daa2f4bd2238583bb8854cf585872d849a2f10a0cf036715b1",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinMorphComposer.swift": "d5156df95f2501d235cc3cc0c44597ba6d3acd94d599cf4253ebe8288a72c4cc",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/NativeMultilineTextEditor.swift": "9c88e66f89802b8561b92aab4cd8fa6bfe25ddad683df1621593e245543c393e",
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinDesignCatalog.swift": "ac31083f3c3736dc375ceb0cc9377baef24efac264e4fcc2ea235a4d70dad5ad",
+    "Scripts/CI/current_unit_xctestrun.py": "271a7dedf2a7026f49efdbf7d5e7f0492d88d6ee90aee36d859a33f2221147a6",
+    "Scripts/CI/IntegrationValidation/native_metadata_tooling.py": "d31881e250249d1345c0503a9d9b359eac06aca4f58ff6f7591b949dcecac0dc",
+    "Scripts/CI/IntegrationValidation/verify_cache_app_tests.py": "01edc92789d141e29ad88d4826809b648bd4c95357973f97699944e8c8d8a90c",
+    "Scripts/CI/owned_simulator_receipts.py": "3491c9c855aefd6e2bb5f5640eee8559d63f03cf0cbd68ab5cb79cd986a246fd",
+    "Scripts/CI/prepare_calendar_acceptance.py": "e449975b61ec027b7ce54d66f77bb376c8af6f3df2df8fbe170852b3f1e6094b",
+    "Scripts/CI/select_installed_simulator.py": "96c84db083361488c3feb79dfbc45a898fa48b6aed4cec9a76f90bf0ed8267d1",
+    "Scripts/CI/simulator_test_allowance.py": "f2ce6df6635099b9b71f64ded12617a67b62f267f1e5502eecd0de8d49afc857",
+    "Scripts/CI/SimulatorAcceptance/execution.py": "ad83da07639d77cf67f1669d43a05fa6f38c86ce04093481d1b42b415d551bdf",
+    "Scripts/CI/stage_a2ui_schemas.py": "dbd8d4f9ec21c113ba2dbb23c05959d10d0ded75ce7bfa302221a711d2bae8b1",
+    "Scripts/CI/stage_modular_headers.py": "38db2478392490569bebf363c1cb87198d2c87b753bbf65a8951a50b89139199",
+    "Scripts/CI/stage_simulator_fixtures.py": "7b34752357bc8ad0f1d3cf5f64de3140967a15159748c9046bc11aac3c6ebb72",
+    "Scripts/CI/write_diagnostics_build_provenance.py": "089a7b6755eee4a679355c5c2204cb7e6a9902c1c41736e2bd99d5d973fb3c61",
+    "Scripts/Runtime/runtime_host_archive.py": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a",
+    "Scripts/SDK/generate_manifest.py": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+    "Scripts/SDK/update_project.py": "dbb4d931f3e9609e1c35e333efe7bc765316c6f5db4a5b7b075a62b48e964d10",
+    "AI_HLYTests/HanlinRenderedCopyNativeHostTests.swift": "891ffea00362c84d87a522458d53e44bdaac03cd99d37ffacec398829206da4d",
+    "AI_HLYTests/HanlinOrganizerDockParityTests.swift": "24bc101d9591e71e6d4500536f5f7f0a05b63fa031f97580de2a4e134a790fe7"
+}
+FROZEN_MAIN_IMPORTER_TEMPLATES = [
+    "CLANG_CXX_LANGUAGE_STANDARD=gnu++20",
+    "FRAMEWORK_SEARCH_PATHS=__WORKSPACE__/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks __WORKSPACE__/Artifacts/ModularFrameworks $(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks $(SRCROOT)/Artifacts/ModularFrameworks $(inherited)",
+    "HEADER_SEARCH_PATHS=__WORKSPACE__/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders __WORKSPACE__/Artifacts/ReactModularHeaders __WORKSPACE__/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers __WORKSPACE__/Artifacts/ReactNativeDependencies.xcframework/Headers __WORKSPACE__/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers __WORKSPACE__/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react $(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders $(SRCROOT)/Artifacts/ReactModularHeaders $(inherited) $(BUILT_PRODUCTS_DIR)/React.framework/Headers $(BUILT_PRODUCTS_DIR)/react.framework/Headers $(BUILT_PRODUCTS_DIR)/ExpoModulesCore.framework/Headers $(BUILT_PRODUCTS_DIR)/Python.framework/Headers",
+    "CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES=YES",
+    "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER=NO",
+    "WARNING_CFLAGS=$(inherited) -Wno-quoted-include-in-framework-header -Wno-non-modular-include-in-framework-module",
+    "OTHER_CFLAGS=$(inherited) -Wno-quoted-include-in-framework-header -Wno-non-modular-include-in-framework-module",
+    "OTHER_SWIFT_FLAGS=-Xcc -F__WORKSPACE__/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -Xcc -F__WORKSPACE__/Artifacts/ModularFrameworks -Xcc -I__WORKSPACE__/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I__WORKSPACE__/Artifacts/ReactModularHeaders -Xcc -I__WORKSPACE__/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I__WORKSPACE__/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I__WORKSPACE__/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I__WORKSPACE__/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -F$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -Xcc -F$(SRCROOT)/Artifacts/ModularFrameworks $(inherited) -Xcc -Wno-quoted-include-in-framework-header -Xcc -Wno-non-modular-include-in-framework-module -Xcc -I$(BUILT_PRODUCTS_DIR)/React.framework/Headers -Xcc -I$(BUILT_PRODUCTS_DIR)/react.framework/Headers -Xcc -I$(BUILT_PRODUCTS_DIR)/React.framework/Headers/react -Xcc -I$(BUILT_PRODUCTS_DIR)/ExpoModulesCore.framework/Headers",
+    "ENABLE_TESTABILITY=YES"
+]
+FROZEN_MAIN_GENERATED_PROVENANCE = "AI_HLY/Downstream/AgentDiagnostics/HanlinDiagnosticsBuildProvenance.json"
+FROZEN_MAIN_PHASES = ("frozen-main-check", "frozen-main-resolve", "frozen-main-build", "frozen-main55", "frozen-main31")
+
+
+def frozen_main_qualification(args):
+    """Use original owned capture, original unit products and original leaf rules.
+
+    This optional hosted path does not import the private local-Mac controller,
+    claim a Mac lease/FULL, change a descriptor, or rebuild accepted Products.
+    """
+    import math
+    import platform
+    import time
+    import xml.etree.ElementTree as ET
+    sys.path[:0] = [str(ROOT / "Scripts/CI"),
+                   str(ROOT / "Scripts/CI/SimulatorAcceptance")]
+    import execution
+    import current_unit_xctestrun as unit
+    import owned_simulator_receipts as ownership
+    import simulator_test_allowance
+    import run_app
+    from verify_selected_tests import OriginalNativeCollector, missing_selectors
+
+    def need(condition, message):
+        if not condition:
+            raise RuntimeError(message)
+
+    need(args.profile == "default" and args.profile_receipt is None and args.source_sha is None,
+         "Frozen CI qualification cannot impersonate a local application profile")
+    need(args.evidence is not None and args.derived is not None,
+         "Original evidence and checkout-local DerivedData are required")
+    log, derived = args.evidence.resolve(), args.derived.resolve()
+    need(ROOT == ROOT.resolve(strict=True) and ROOT == Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+         and log.is_relative_to(ROOT) and derived.is_relative_to(ROOT / "build")
+         and log != derived and not log.is_relative_to(derived),
+         "Original CI workspace/output containment differs")
+    need(log.is_dir(), "Original workflow must create its evidence directory")
+    action = args.phase
+    stage = args.frozen_stage or action
+    need(stage in ("entry", "upstream", "prepared") if action == "frozen-main-check"
+         else args.frozen_stage is None, "Exact optional qualification stage required")
+    folder = log / ("frozen-" + stage if action == "frozen-main-check" else action)
+    folder.mkdir(mode=0o700, exist_ok=False)
+    receipt_path = folder / "RESULT.json"
+    started = time.monotonic()
+    state = {"schemaVersion": 1, "status": "RUNNING", "phase": action, "stage": stage,
+             "basisSourceSHA": FROZEN_MAIN_BASIS, "basisSourceTree": FROZEN_MAIN_BASIS_TREE,
+             "sourceSHA": None, "commands": [], "startedAtUTC": utc(),
+             "originalWorkSeconds": 3300, "originalCleanupReserveSeconds": 120,
+             "outerWorkflowTimeoutSeconds": 3600, "nativeInvoked": False,
+             "sourceIsNewQualificationCandidate": True,
+             "prior1bPreparedSnapshotReused": False, "localMacAuthorityClaimed": False}
+    blocked = False
+    device = None
+    device_log = None
+    old_handlers = {sig: signal.getsignal(sig) for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGALRM)}
+
+    def save():
+        write_json(receipt_path, state)
+
+    def ref(path):
+        path = Path(path)
+        return {"path": str(path), "sha256": sha(path), "bytes": path.stat().st_size}
+
+    def read_ref(row):
+        path = Path(row["path"])
+        need(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path
+             and path.stat().st_size == row["bytes"] and sha(path) == row["sha256"],
+             "An original completed phase input changed")
+        return json.loads(path.read_bytes())
+
+    def closed_phase(value, expected_status):
+        need(value["status"] == expected_status and value["sourceSHA"] == state["sourceSHA"]
+             and value["originalCommandGroupsClosed"] is True and value.get("error") is None
+             and value["commands"], "Actual same-candidate closed CI phase is required")
+        for row in value["commands"]:
+            proof = read_ref(row["processReceipt"])
+            ended = proof.get("termination", {})
+            need(row["status"] == "CLOSED" and row["originalGroupClosureProved"] is True
+                 and proof["argv"] == row["argv"] and proof["process_exit_code"] == row["exitCode"]
+                 and not proof.get("timed_out")
+                 and ended.get("owned_group_status") == "CONFIRMED_EMPTY"
+                 and ended.get("owned_process_group_empty") is True,
+                 "A prior original process receipt does not prove its actual phase closure")
+
+    def remaining():
+        value = 3300 - (time.monotonic() - started)
+        need(value > 30, "Original finite phase deadline reached")
+        return value
+
+    def command(name, argv, *, stream=False, allow_failure=False, cleanup=False, output=None):
+        nonlocal blocked
+        need(not blocked, "Unresolved original child group blocks further commands")
+        argv = [str(v) for v in argv]
+        limit = execution.deadline(argv)
+        available = 120 if cleanup else remaining()
+        need(available >= min(limit, 30) + 30, "Insufficient original remaining time")
+        out = Path(output) if output else folder / (name + ".stdout.log")
+        err = folder / (name + ".stderr.log")
+        process = out.with_suffix(out.suffix + ".process.json")
+        need(not any(p.exists() for p in (out, err, process)), "Refusing to overwrite command evidence")
+        row = {"name": name, "argv": argv, "startedAtUTC": utc(), "status": "DISPATCHING",
+               "stdout": str(out), "stderr": str(err)}
+        state["commands"].append(row)
+        save()
+        try:
+            if stream:
+                need(available >= limit + 30, "The full original native deadline cannot fit")
+                code = execution.logged(argv, out, env=os.environ.copy())
+                proof = json.loads(process.read_bytes())
+                result = subprocess.CompletedProcess(argv, code, "", "")
+            else:
+                result, proof = execution.captured(argv, timeout_seconds=min(limit, available - 30))
+                out.write_text(result.stdout, encoding="utf-8")
+                err.write_text(result.stderr, encoding="utf-8")
+                write_json(process, proof)
+        except BaseException as error:
+            termination = getattr(error, "termination", None)
+            if process.is_file():
+                try:
+                    termination = json.loads(process.read_bytes()).get("termination")
+                except (OSError, ValueError):
+                    pass
+            closed = (isinstance(termination, dict)
+                      and termination.get("owned_group_status") == "CONFIRMED_EMPTY"
+                      and termination.get("owned_process_group_empty") is True)
+            blocked = not closed
+            row.update(status="INTERRUPTED_CLOSED" if closed else "CLOSURE_UNPROVED",
+                       error=repr(error), termination=termination)
+            save()
+            raise
+        termination = proof.get("termination", {})
+        closed = (termination.get("owned_group_status") == "CONFIRMED_EMPTY"
+                  and termination.get("owned_process_group_empty") is True)
+        blocked = not closed
+        row.update(status="CLOSED" if closed else "CLOSURE_UNPROVED", exitCode=result.returncode,
+                   processReceipt=ref(process), originalGroupClosureProved=closed,
+                   timedOut=proof.get("timed_out"), finishedAtUTC=utc())
+        save()
+        need(closed and not proof.get("timed_out"), "Original command timeout/group closure failed")
+        need(allow_failure or result.returncode == 0, "Original command failed: " + name)
+        return result
+
+    def git_text(name, *arguments):
+        return command(name, ["git", "-C", ROOT, *arguments]).stdout.strip()
+
+    def source_guard(label):
+        current = git_text(label + "-head", "rev-parse", "HEAD")
+        need(current == os.environ.get("GITHUB_SHA") and re.fullmatch(r"[a-f0-9]{40}", current),
+             "Actual checkout must equal this workflow candidate, never relabeled 1b039")
+        parents = git_text(label + "-parents", "rev-list", "--parents", "-n", "1", "HEAD").split()
+        need(parents == [current, FROZEN_MAIN_BASIS], "Qualification must have the exact original Main parent")
+        basis_tree = git_text(label + "-basis-tree", "rev-parse", FROZEN_MAIN_BASIS + "^{tree}")
+        need(basis_tree == FROZEN_MAIN_BASIS_TREE, "Original Main basis tree differs")
+        changes = git_text(label + "-candidate-delta", "diff", "--name-status", FROZEN_MAIN_BASIS, "HEAD").splitlines()
+        need(sorted(changes) == sorted("M\t" + p for p in FROZEN_MAIN_CI_PATHS),
+             "Only the three reviewed existing CI paths may differ from Main")
+        dirty = git_text(label + "-working-delta", "diff", "--name-only", "HEAD", "--", ".").splitlines()
+        need(set(dirty) <= {FROZEN_MAIN_GENERATED_PROVENANCE},
+             "Preparation changed original source, tests or locks; publish/review that graph separately")
+        for path, expected in FROZEN_MAIN_SOURCE_GUARDS.items():
+            need((ROOT / path).is_file() and sha(ROOT / path) == expected,
+                 "Original current-source guard differs: " + path)
+        lock = ROOT / "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+        need(sha(lock) == FROZEN_MAIN_LOCK and len(json.loads(lock.read_bytes())["pins"]) == 44,
+             "Exact reviewed 44-pin Main lock changed")
+        state["actualCIPathPostimages"] = {p: {"sha256": sha(ROOT / p),
+            "bytes": (ROOT / p).stat().st_size} for p in FROZEN_MAIN_CI_PATHS}
+        state["originalBasisCIHashes"] = FROZEN_MAIN_BASIS_CI_HASHES
+        state["actualCandidateDelta"] = changes
+        state["productTestAndDependencyInputsByteIdenticalToBasis"] = True
+        return current
+
+    def prepared_guard():
+        need((log / "frozen-prepared/RESULT.json").is_file(), "Original current prepared check is absent")
+        prior = json.loads((log / "frozen-prepared/RESULT.json").read_bytes())
+        need(prior["status"] == "FROZEN_ORIGINAL_MAIN_PREPARED"
+             and prior["sourceSHA"] == state["sourceSHA"], "Prepared inputs belong to another actual candidate")
+        need(run_app.snapshot(ROOT) == prior["preparedInputs"],
+             "Actual original prepared source/artifacts changed")
+        return ref(log / "frozen-prepared/RESULT.json")
+
+    def parent_products(expected=None):
+        products = derived / "Build/Products"
+        context = unit.build_context(ROOT, products, log, "Debug", ",".join(composer.SELECTORS))
+        seal = unit.read_receipt(log, context, "SEALED")
+        actual = unit.inspect_manifest(products, "Debug")
+        need(actual == seal["products"] and (expected is None or actual == expected),
+             "Original sealed descriptor/app/test Products changed")
+        return context, actual, seal
+
+    def phase_context(selectors, expected_context, expected_products):
+        context, products, _ = parent_products(expected_products)
+        need(context == expected_context, "Original55 source/toolchain/provenance context changed")
+        extra = unit.build_context(ROOT, derived / "Build/Products", log, "Debug", ",".join(selectors))
+        need({k:v for k,v in extra.items() if k != "selectors"} ==
+             {k:v for k,v in context.items() if k != "selectors"},
+             "Original remaining context differs beyond selectors")
+        owner = ownership.verify_owned_simulator(device_log, os.environ["GITHUB_RUN_ID"],
+                  os.environ["GITHUB_RUN_ATTEMPT"], run_provider="github")
+        need(owner["simulator"] == device, "Actual owned simulator changed")
+        selected = json.loads((device_log / "verified-simulator-environment.json").read_bytes())
+        need(selected["runtime"]["version"] == "27.2", "Actual iOS27.2 runtime is required")
+        state["actualRuntimeEvidence"] = ref(device_log / "verified-simulator-environment.json")
+        return extra, owner
+
+    def collect(bundle, collector, prefix, ordinary=False):
+        actual = command(prefix + "-actual-tests",
+                         ["xcrun", "xcresulttool", "get", "test-results", "tests", "--path", bundle])
+        raw_path = folder / (prefix + "-actual-tests.stdout.log")
+        results = json.loads(actual.stdout)
+        command(prefix + "-original-completeness",
+                [sys.executable, "-B", ROOT / "Scripts/CI/verify_selected_tests.py",
+                 "--results", raw_path, "--selectors", ",".join(collector.SELECTORS)])
+        details = []
+        if ordinary:
+            cases = [n for n in collector.nodes(results.get("testNodes", [])) if n.get("nodeType") == "Test Case"]
+            need(len(cases) == len(collector.SELECTORS), "Exact ordinary Test Case count differs")
+            requests = []
+            for selector in collector.SELECTORS:
+                matches = [n for n in cases if collector.full_selector_matches(n.get("nodeIdentifierURL"), selector)]
+                need(len(matches) == 1, "Original ordinary case absent or duplicated")
+                requests.append(matches[0]["nodeIdentifierURL"])
+        else:
+            requests = collector.detail_requests(results)
+        for number, actual_id in enumerate(requests, 1):
+            name = prefix + "-detail-" + str(number).zfill(2)
+            result = command(name, ["xcrun", "xcresulttool", "get", "test-results", "test-details",
+                       "--path", bundle, "--test-id", actual_id], allow_failure=True)
+            path = folder / (name + ".stdout.log")
+            document = None
+            if result.returncode == 0:
+                try:
+                    document = json.loads(result.stdout)
+                except json.JSONDecodeError:
+                    pass
+            details.append({"requestedActualIdentifier": actual_id, "exitCode": result.returncode,
+                            "path": str(path), "sha256": sha(path), "document": document})
+        if ordinary:
+            observations = []
+            for selector, detail in zip(collector.SELECTORS, details):
+                observed = collector.ordinary_configuration_leaf(results, detail, selector, device)
+                need(observed is not None, "Actual ordinary case/device/configuration is unproved")
+                observations.append({"selector": selector, "observation": observed})
+            observation = {"status": "ORIGINAL_ORDINARY_OBLIGATIONS_OBSERVED_PASS",
+                           "passedObligationCount": len(observations), "missing": [], "observations": observations}
+        else:
+            observation = collector.selected_pass_observations(results, details, expected_device=device)
+        output = folder / (prefix + "-obligations.json")
+        write_json(output, observation)
+        need(observation["missing"] == [] and observation["passedObligationCount"] == collector.EXPECTED_INVOCATIONS,
+             "Every original invocation must be proved from actual typed leaves")
+        return ref(output), observation
+
+    def native_phase(kind, manifest, context, products):
+        collector = OriginalNativeCollector(kind)
+        phase_context(collector.SELECTORS, context, products)
+        prefix = {"composer55":"08-composer55", "app28":"08-app28",
+                  "clipboard2":"10-rendered-copy", "zoom1":"11-sdk-model-host"}[kind]
+        phase = {"id": kind, "status": "RUNNING", "selectors": list(collector.SELECTORS),
+                 "expectedInvocations": collector.EXPECTED_INVOCATIONS,
+                 "nativeDeadlineSeconds": 1200, "sourceSHA": state["sourceSHA"]}
+        state.setdefault("nativePhases", []).append(phase)
+        save()
+        comma = ",".join(collector.SELECTORS)
+        allowance = simulator_test_allowance.unit_allowance(comma)
+        need(allowance == 300, "Original per-test allowance changed")
+        common = ["xcodebuild", "test-without-building", "-xctestrun", manifest,
+                  "-destination", "platform=iOS Simulator,id=" + device,
+                  "-parallel-testing-enabled", "NO"]
+        selectors = ["-only-testing:" + v for v in collector.SELECTORS]
+        if kind in ("clipboard2", "zoom1"):
+            enumeration = folder / (prefix + "-compiled-enumeration.txt")
+            need(not enumeration.exists(), "Enumeration evidence exists")
+            command(prefix + "-enumerate", [*common, *selectors, "-enumerate-tests",
+                    "-test-enumeration-style", "flat", "-test-enumeration-format", "text",
+                    "-test-enumeration-output-path", enumeration])
+            need(enumeration.is_file() and not enumeration.is_symlink()
+                 and enumeration.stat().st_size <= 65536, "Actual bounded enumeration is required")
+            identifiers = [l.strip() for l in enumeration.read_text().splitlines() if l.strip()]
+            normalized = [v.removesuffix("()") for v in identifiers]
+            expected = [v.removesuffix("()") for v in collector.SELECTORS]
+            need(len(normalized) == len(expected) and len(set(normalized)) == len(expected)
+                 and set(normalized) == set(expected), "Actual compiled supplement differs")
+            phase["actualCompiledEnumeration"] = {**ref(enumeration), "actualIdentifiers": identifiers}
+            phase_context(collector.SELECTORS, context, products)
+        else:
+            command(prefix + "-calendar", [sys.executable, "-B", ROOT / "Scripts/CI/prepare_calendar_acceptance.py",
+                    "--selectors", comma, "--xctestrun", manifest, "--derived-data", derived, "--log-dir", device_log])
+        bundle = folder / (prefix + ".xcresult")
+        state["nativeInvoked"] = True
+        save()
+        native = command(prefix + "-native", [*common, "-resultBundlePath", bundle,
+                 "-test-timeouts-enabled", "YES", "-maximum-test-execution-time-allowance", str(allowance),
+                 *selectors], stream=True, allow_failure=True)
+        phase["actualXcodeTestExitCode"] = native.returncode
+        save()
+        need(bundle.is_dir(), "Original native phase produced no xcresult")
+        observed_ref, observation = collect(bundle, collector, prefix, ordinary=kind in ("clipboard2", "zoom1"))
+        phase.update(observation=observed_ref, passedInvocationCount=observation["passedObligationCount"])
+        need(native.returncode == 0, "Original native test phase failed")
+        phase_context(collector.SELECTORS, context, products)
+        phase["status"] = "EXECUTED_PASS"
+        save()
+
+    def stop(signum, _frame):
+        raise KeyboardInterrupt("Original bounded qualification stop: " + str(signum))
+
+    for sig in old_handlers:
+        signal.signal(sig, stop)
+    signal.alarm(3300)
+    save()
+    error = None
+    try:
+        need(sys.platform == "darwin" and platform.machine() == "arm64"
+             and os.environ.get("GITHUB_ACTIONS") == "true"
+             and os.environ.get("GITHUB_REPOSITORY") == "davidpovarsky/hanlin-ai"
+             and os.environ.get("RUNNER_OS") == "macOS"
+             and os.environ.get("RUNNER_ARCH") == "ARM64"
+             and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
+             and os.environ.get("GITHUB_REF") == FROZEN_MAIN_BRANCH
+             and os.environ.get("HANLIN_FROZEN_MAIN_QUALIFICATION") == "1",
+             "Exact isolated standard Apple CI qualification route required")
+        identity = ownership.simulator_run_from_environment()
+        need(identity["run_provider"] == "github", "Do not impersonate a local Mac run")
+        state["github"] = {k:os.environ[k] for k in ("GITHUB_SHA","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT",
+                            "GITHUB_JOB","GITHUB_WORKFLOW_REF","RUNNER_ARCH","RUNNER_OS","RUNNER_ENVIRONMENT")}
+        composer = OriginalNativeCollector("composer55")
+        need(os.environ.get("SIMULATOR_UNIT_FILTER") == ",".join(composer.SELECTORS)
+             and os.environ.get("CONFIGURATION") == "Debug"
+             and os.environ.get("RUN_FULL_VALIDATION") == "false",
+             "The original exact 43-method/55-invocation selector request is required")
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+        inputs = event.get("inputs", {})
+        need(inputs.get("target_validation_group") == "exact_test_selector"
+             and inputs.get("exact_test_selector") == ",".join(composer.SELECTORS)
+             and inputs.get("compare_base_sha") == FROZEN_MAIN_BASIS,
+             "Actual dispatch must request only the frozen original native selection")
+        for name in ("composer_validation_only", "nativescript_metadata_validation_only",
+                     "runtime_job_foundation_only", "markdown_renderer_validation_only",
+                     "code_fence_webkit_validation_only", "diagnostics_capture_validation_only",
+                     "testflight_upload", "runtime_bundle_only", "runtime_publish_release",
+                     "phase1_validation_only", "fast_validation_only", "nativescript_poc_only",
+                     "force_clean_build", "measure_warm_rebuild", "simulator_e2e_only", "full_validation"):
+            need(inputs.get(name, False) in (False, "false"),
+                 "Unrelated dispatch mode is not part of frozen qualification: " + name)
+        for name in ("composer_expected_sha", "scripting_package_test_filter",
+                     "testflight_existing_build_number", "testflight_audience_source_build",
+                     "runtime_bundle_artifact_run_id", "runtime_reuse_artifacts_run_id"):
+            need(inputs.get(name, "") == "", "Unrelated dispatch input must remain empty: " + name)
+        state["actualDispatchInputs"] = inputs
+        state["sourceSHA"] = source_guard("entry")
+        state["toolchain"] = unit.current_xcode_identity(ROOT)
+        need(state["toolchain"]["xcode_version"] == "Xcode 27.2\nBuild version 27B52",
+             "Actual stable Xcode27.2/27B52 is required")
+        node = command("node-version", ["node", "--version"])
+        need(node.stdout.strip() == "v24.5.0", "Original prepared Node version differs")
+        ram = command("physical-memory", ["/usr/sbin/sysctl","-n","hw.memsize"])
+        pressure = command("memory-pressure", ["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"])
+        vm = command("vm-before", ["/usr/bin/vm_stat"])
+        page_match = re.search(r"page size of (\d+) bytes", vm.stdout)
+        need(page_match is not None, "Actual VM page-size observation is missing")
+        pages = {m.group(1):int(m.group(2))
+                 for m in re.finditer(r"^([^:\n]+):\s+(\d+)\.", vm.stdout, re.M)}
+        page_size = int(page_match.group(1))
+        need(page_size > 0, "Actual VM page size must be positive")
+        available_ram = (pages["Pages free"] + pages["Pages inactive"]
+                         + pages["Pages speculative"]) * page_size
+        physical = int(ram.stdout.strip())
+        free = shutil.disk_usage(ROOT).free
+        state["resources"] = {"diskFreeBytes":free,"physicalRAMBytes":physical,
+            "availableRAMSnapshotBytes":available_ram, "pageSizeBytes":page_size, "pages":pages,
+            "availableRAMMethod":"free+inactive+speculative pages",
+            "memoryPressure":int(pressure.stdout.strip()),"newDiskForecastGiB":12,
+            "diskMarginGiB":6,"RAMForecastGiB":6,"ordinaryGiB":0.5,
+            "planningKind":"isolated-standard-runner-engineering-attempt",
+            "aggregateWorkingSetPeakMeasured":False}
+        need(free >= int(18.5 * 1024**3) and available_ram >= int(6.5 * 1024**3)
+             and available_ram <= physical and state["resources"]["memoryPressure"] == 1,
+             "Original disk forecast/margin or actual available-RAM allowance does not fit")
+        if action == "frozen-main-check":
+            if stage == "prepared":
+                required = ("Config.xcconfig","AI_HLY/RuntimeHostResources.zip",
+                    "build/nativescript-metadata-tool/provenance.json",
+                    "build/nativescript-metadata-tool/bin/objc-metadata-generator",
+                    "Scripts/NativeScript/node_modules/@nativescript/ios/package.json",
+                    "Vendor/NodeMobile/NodeMobile.xcframework/Info.plist",
+                    "Vendor/Python/Python.xcframework/Info.plist",
+                    "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/Info.plist",
+                    "Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework/Info.plist",
+                    "Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework/Info.plist",
+                    "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/Info.plist")
+                need(all((ROOT/p).is_file() for p in required), "Complete original prepared inputs are required")
+                command("host-validate", [sys.executable,"-B",ROOT/"Scripts/Runtime/runtime_host_archive.py",
+                                         "validate",ROOT/"AI_HLY/RuntimeHostResources.zip"])
+                state["nativeMetadata"] = inspect_tooling(ROOT)
+                command("manifest-check", [sys.executable,"-B",ROOT/"Scripts/SDK/generate_manifest.py","--check"])
+                command("project-check", [sys.executable,"-B",ROOT/"Scripts/SDK/update_project.py","--check"])
+                state["preparedInputs"] = run_app.snapshot(ROOT)
+                state["status"] = "FROZEN_ORIGINAL_MAIN_PREPARED"
+            else:
+                state["status"] = "FROZEN_ORIGINAL_MAIN_SOURCE_CHECKED"
+        elif action == "frozen-main-resolve":
+            lock = ROOT / "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+            before_lock = sha(lock)
+            command("original-strict-resolve", ["xcodebuild","-project","AI_HLY.xcodeproj","-scheme","AI_HLY",
+                    "-resolvePackageDependencies","-clonedSourcePackagesDirPath",ROOT/"build/SourcePackages",
+                    "-onlyUsePackageVersionsFromResolvedFile","-skipPackagePluginValidation","-skipMacroValidation"])
+            need(sha(lock) == before_lock == FROZEN_MAIN_LOCK,
+                 "Original resolver changed the reviewed lock; review/publish before another native attempt")
+            state["status"] = "ORIGINAL_MAIN_LOCKED_RESOLUTION_COMPLETED"
+        elif action == "frozen-main-build":
+            state["preparedInputs"] = prepared_guard()
+            settings = original_import_settings()
+            need(settings == [v.replace("__WORKSPACE__", str(ROOT)) for v in FROZEN_MAIN_IMPORTER_TEMPLATES],
+                 "Original importer/testability settings changed")
+            context = unit.build_context(ROOT, derived/"Build/Products", log, "Debug", ",".join(composer.SELECTORS))
+            unit.read_receipt(log, context, "PREPARED")
+            arguments = ["xcodebuild","-project","AI_HLY.xcodeproj","-scheme","AI_HLY",
+                "-configuration","Debug","-destination","generic/platform=iOS Simulator",
+                "-derivedDataPath",derived,"-clonedSourcePackagesDirPath",ROOT/"build/SourcePackages",
+                "-resultBundlePath",log/"SimulatorBuildResult.xcresult","-jobs","2","-showBuildTimingSummary",
+                "-skipPackagePluginValidation","-skipMacroValidation","-onlyUsePackageVersionsFromResolvedFile",
+                *settings,"IPHONEOS_DEPLOYMENT_TARGET=27.0","ARCHS=arm64","ONLY_ACTIVE_ARCH=YES",
+                "SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) HANLIN_TESTING",
+                *("-only-testing:"+v for v in composer.SELECTORS),"build-for-testing"]
+            command("original-build-for-testing", arguments, stream=True,
+                    output=log/"06-xcodebuild-simulator.log")
+            prepared_guard()
+            state["status"] = "ORIGINAL_CI_BUILD_FINISHED_SEAL_REQUIRED"
+        else:
+            state["preparedInputs"] = prepared_guard()
+            build = json.loads((log/"frozen-main-build/RESULT.json").read_bytes())
+            need(build["status"] == "ORIGINAL_CI_BUILD_FINISHED_SEAL_REQUIRED"
+                 and build["sourceSHA"] == state["sourceSHA"] and build["originalCommandGroupsClosed"] is True,
+                 "Original successful/drained same-candidate build is required")
+            closed_phase(build, "ORIGINAL_CI_BUILD_FINISHED_SEAL_REQUIRED")
+            state["originalBuild"] = ref(log/"frozen-main-build/RESULT.json")
+            context, products, seal = parent_products()
+            manifest = (derived/"Build/Products"/products["manifest"]).resolve(strict=True)
+            need(manifest.is_relative_to((derived/"Build/Products").resolve(strict=True)),
+                 "Original descriptor escaped sealed Products")
+            _, target = unit.original_unit_target(plistlib.loads(manifest.read_bytes()))
+            need(target.get("EnvironmentVariables",{}).get("HANLIN_UNIT_TEST_HOST") == "1",
+                 "Original actual Debug test host is required")
+            state["originalSeal"] = ref(log/unit.RECEIPT)
+            state["originalContext"] = context
+            state["originalProducts"] = products
+            if action == "frozen-main55":
+                device_log = log
+                owner = ownership.verify_owned_simulator(log, os.environ["GITHUB_RUN_ID"],
+                         os.environ["GITHUB_RUN_ATTEMPT"], run_provider="github")
+                device = owner["simulator"]
+                admitted = command("original-admit", [sys.executable,"-B",ROOT/"Scripts/CI/current_unit_xctestrun.py",
+                    "admit","--repository",ROOT,"--derived-data",derived,"--log-dir",log,
+                    "--configuration","Debug","--selectors",",".join(composer.SELECTORS),"--simulator-udid",device])
+                need(Path(admitted.stdout.strip()).resolve(strict=True) == manifest,
+                     "Original admission selected another manifest")
+                state["actualOwnedSimulator"] = owner
+                native_phase("composer55", manifest, context, products)
+                state["status"] = "FIFTY_FIVE_SELECTED_COMPOSER_UNIT_OBLIGATIONS_EXECUTED_PASS"
+            else:
+                previous_path = log/"frozen-main55/RESULT.json"
+                previous = json.loads(previous_path.read_bytes())
+                need(previous["status"] == "FIFTY_FIVE_SELECTED_COMPOSER_UNIT_OBLIGATIONS_EXECUTED_PASS"
+                     and previous["sourceSHA"] == state["sourceSHA"]
+                     and previous["originalCommandGroupsClosed"] is True
+                     and previous["ownedSimulatorShutdown"] is True
+                     and previous["originalContext"] == context and previous["originalProducts"] == products,
+                     "The actual current55 phase must pass and close before remaining31")
+                closed_phase(previous, "FIFTY_FIVE_SELECTED_COMPOSER_UNIT_OBLIGATIONS_EXECUTED_PASS")
+                need(read_ref(previous["originalSeal"]) == seal, "Original55 sealed inputs changed")
+                for phase in previous["nativePhases"]:
+                    observation = read_ref(phase["observation"])
+                    need(phase["id"] == "composer55" and phase["status"] == "EXECUTED_PASS"
+                         and observation["passedObligationCount"] == 55 and observation["missing"] == [],
+                         "Actual original55 typed observation required")
+                state["parent55"] = ref(previous_path)
+                state["parent55NotReplayed"] = True
+                device_log = folder
+                remaining_selectors = [v for kind in ("app28","clipboard2","zoom1")
+                                       for v in OriginalNativeCollector(kind).SELECTORS]
+                selected = command("31-original-create-owned", [sys.executable,"-B",ROOT/"Scripts/CI/select_installed_simulator.py",
+                    "--output",folder/"verified-simulator-environment.json",
+                    "--selectors",",".join(remaining_selectors),"--create-owned",identity["name"],"--tsv"])
+                device = selected.stdout.strip().split("\t")[0].upper()
+                (folder/"simulator-udid.txt").write_text(device+"\n")
+                owner = ownership.verify_owned_simulator_creation(folder, os.environ["GITHUB_RUN_ID"],
+                         os.environ["GITHUB_RUN_ATTEMPT"], run_provider="github")
+                need(owner["simulator"] == device and device != previous["actualOwnedSimulator"]["simulator"],
+                     "Remaining31 must own a fresh destination")
+                state["actualOwnedSimulator"] = owner
+                command("31-original-boot",["xcrun","simctl","boot",device])
+                boot = command("31-original-bootstatus",["xcrun","simctl","bootstatus",device,"-b"])
+                ownership.record_owned_boot(folder,device,boot)
+                for kind in ("app28","clipboard2","zoom1"):
+                    native_phase(kind,manifest,context,products)
+                need([p["passedInvocationCount"] for p in state["nativePhases"]] == [28,2,1],
+                     "All three separate original native phases must pass")
+                state.update(status="THIRTY_ONE_ORIGINAL_REMAINING_UNIT_OBLIGATIONS_EXECUTED_PASS",
+                             sourceUnionInvocations=86,sourceUnionDistinctMethods=59,
+                             actualNativeExecutions=3,separateEnumerationOnlyCommands=2,
+                             sharedHostingCaseNotReplayed=True)
+            parent_products(products)
+            prepared_guard()
+        source_guard("exit")
+    except BaseException as caught:
+        error = repr(caught)
+        state.update(status="FAILED_OR_PARTIAL", error=error)
+    finally:
+        signal.alarm(0)
+        if device is not None:
+            try:
+                owner = ownership.verify_owned_simulator_creation(device_log,os.environ["GITHUB_RUN_ID"],
+                          os.environ["GITHUB_RUN_ATTEMPT"],run_provider="github")
+                need(owner["simulator"] == device,"Do not act on an unproved simulator")
+                command("09-original-owned-shutdown",["xcrun","simctl","shutdown",device],cleanup=True)
+                state.update(ownedSimulatorShutdown=True,simulatorDeleted=False)
+            except BaseException as caught:
+                error = error or repr(caught)
+                state.update(status="FAILED_OR_PARTIAL",cleanupError=repr(caught))
+        state["originalCommandGroupsClosed"] = not blocked and all(
+            row.get("originalGroupClosureProved") is True for row in state["commands"])
+        if not state["originalCommandGroupsClosed"]:
+            error = error or "Original command closure remains unproved"
+            state["status"] = "FAILED_OR_PARTIAL"
+        state["finishedAtUTC"] = utc()
+        state["elapsedSeconds"] = time.monotonic()-started
+        save()
+        for sig, handler in old_handlers.items():
+            signal.signal(sig,handler)
+    print(json.dumps({"status":state["status"],"sourceSHA":state["sourceSHA"],
+                      "basisSourceSHA":FROZEN_MAIN_BASIS,"receipt":str(receipt_path),
+                      "error":error}),flush=True)
+    return 1 if error else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", choices=("configure-simulator", "prepare", "test"), required=True)
+    parser.add_argument("--phase", choices=("configure-simulator", "prepare", "test", *FROZEN_MAIN_PHASES), required=True)
+    parser.add_argument("--frozen-stage", choices=("entry", "upstream", "prepared"))
     parser.add_argument("--derived", type=Path)
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--profile", choices=("default", "application-coreai27"), default="default")
     parser.add_argument("--profile-receipt", type=Path)
     parser.add_argument("--source-sha", help="Required immutable source identity for the optional application profile")
     args = parser.parse_args()
+    if args.phase in FROZEN_MAIN_PHASES:
+        return frozen_main_qualification(args)
+    if args.frozen_stage is not None:
+        parser.error("--frozen-stage applies only to the explicit original Main qualification")
     if args.phase == "configure-simulator":
         if args.profile != "default" or args.profile_receipt is not None or args.source_sha is not None:
             parser.error("Optional application profile arguments apply only to prepare/test")
