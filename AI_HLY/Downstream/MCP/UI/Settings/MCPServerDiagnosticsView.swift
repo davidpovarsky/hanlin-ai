@@ -45,6 +45,8 @@ struct MCPServerDiagnosticsView: View {
     @State private var provider = MCPRuntimeProvider.shared
     @State private var isSavingPreload = false
     @State private var preloadFailure: (serverID: UUID, message: String)?
+    @State private var isPerformingRuntimeAction = false
+    @State private var runtimeFailure: (serverID: UUID, message: String)?
 
     let server: MCPServerDescriptor
 
@@ -67,17 +69,27 @@ struct MCPServerDiagnosticsView: View {
                     )
                 }
                 HStack {
-                    Button(MCPL10n.string("Start")) { Task { await provider.start(server) } }
-                        .disabled(!canStart)
-                    Button(MCPL10n.string("Stop")) { Task { await provider.stop(server) } }
-                        .disabled(!canStop)
-                    Button(MCPL10n.string("Restart")) { Task { await provider.restart(server) } }
-                        .disabled(!canRestart)
+                    Button(MCPL10n.string("Start")) {
+                        performRuntimeAction { try await provider.startReporting($0) }
+                    }
+                    .disabled(!canStart || runtimeControlsBlocked)
+                    Button(MCPL10n.string("Stop")) {
+                        performRuntimeAction { try await provider.stopReporting($0) }
+                    }
+                    .disabled(!canStop || runtimeControlsBlocked)
+                    Button(MCPL10n.string("Restart")) {
+                        performRuntimeAction { try await provider.restartReporting($0) }
+                    }
+                    .disabled(!canRestart || runtimeControlsBlocked)
                 }
                 Button(MCPL10n.string("Refresh tools")) {
-                    Task { await provider.refreshTools(server) }
+                    performRuntimeAction { try await provider.refreshToolsReporting($0) }
                 }
-                .disabled(status.state != .running)
+                .disabled(status.state != .running || runtimeControlsBlocked)
+                if isPerformingRuntimeAction { ProgressView() }
+                if let runtimeFailure, runtimeFailure.serverID == server.id {
+                    Text(runtimeFailure.message).foregroundStyle(.red)
+                }
                 NavigationLink(MCPL10n.string("View tools")) {
                     MCPServerToolsView(server: server)
                 }
@@ -130,7 +142,7 @@ struct MCPServerDiagnosticsView: View {
                         get: { current.preloadOnLaunch },
                         set: savePreload
                     ))
-                    .disabled(isSavingPreload || provider.isPerformingAdministration
+                    .disabled(isSavingPreload || isPerformingRuntimeAction || provider.isPerformingAdministration
                         || provider.persistentLoadState != .loaded)
                     Text(MCPL10n.string("Preloading shortens the first-use wait. It is not required to use the server in a chat."))
                         .font(HanlinTypography.caption)
@@ -144,8 +156,33 @@ struct MCPServerDiagnosticsView: View {
         .navigationTitle(server.displayName)
     }
 
+    private var runtimeControlsBlocked: Bool {
+        isPerformingRuntimeAction || isSavingPreload
+            || provider.isPerformingAdministration || provider.persistentLoadState != .loaded
+    }
+
+    private func performRuntimeAction(
+        _ action: @escaping @MainActor (MCPServerDescriptor) async throws -> Void
+    ) {
+        guard !runtimeControlsBlocked else { return }
+        let selectedServerID = server.id
+        isPerformingRuntimeAction = true
+        runtimeFailure = nil
+        Task { @MainActor in
+            defer { isPerformingRuntimeAction = false }
+            do {
+                guard let current = provider.servers.first(where: { $0.id == selectedServerID }) else {
+                    throw MCPError.serverNotFound
+                }
+                try await action(current)
+            } catch {
+                runtimeFailure = (selectedServerID, error.localizedDescription)
+            }
+        }
+    }
+
     private func savePreload(_ value: Bool) {
-        guard !isSavingPreload, !provider.isPerformingAdministration,
+        guard !isSavingPreload, !isPerformingRuntimeAction, !provider.isPerformingAdministration,
               provider.persistentLoadState == .loaded else { return }
         let selectedServerID = server.id
         isSavingPreload = true
