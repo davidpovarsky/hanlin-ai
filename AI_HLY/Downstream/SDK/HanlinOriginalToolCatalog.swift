@@ -43,6 +43,20 @@ enum HanlinOriginalToolCatalog {
                 originalInputSchemaJSON: definition.inputSchemaData)
         }
         tools.append(contentsOf: additionalTools)
+        let definitions = Dictionary(uniqueKeysWithValues: available.map { ($0.name, $0) })
+        return (try makeCatalog(tools: tools, context: context), definitions)
+    }
+
+    /// Add to the original projection before issuing its one canonical revision.
+    /// Existing routes, schema bytes and their relative order are preserved.
+    static func appending(_ additionalTools: [HanlinHostTool], to original: HanlinHostCatalog) throws -> HanlinHostCatalog {
+        try original.validate()
+        guard !additionalTools.isEmpty else { return original }
+        return try makeCatalog(tools: original.tools + additionalTools.sorted { $0.route.alias < $1.route.alias },
+            context: original.context)
+    }
+
+    private static func makeCatalog(tools: [HanlinHostTool], context: HanlinHostContext) throws -> HanlinHostCatalog {
         guard Set(tools.map { $0.route.alias }).count == tools.count else { throw HanlinHostError.duplicateAlias }
         // JSON dictionaries must be canonical before hashing or unchanged schemas spuriously
         // change the catalog generation. No process-random Hasher is used for public revision.
@@ -57,9 +71,8 @@ enum HanlinOriginalToolCatalog {
         ]) }
         let digestInput = try HanlinJSONValue.array(canonicalTools).canonicalJSONData()
         let value = SHA256.hash(data: digestInput).prefix(8).reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
-        let definitions = Dictionary(uniqueKeysWithValues: available.map { ($0.name, $0) })
         let catalog = HanlinHostCatalog(apiVersion: .init(major: 1, minor: 1), revision: .init(value), context: context, tools: tools)
         try catalog.validate()
-        return (catalog, definitions)
+        return catalog
     }
 }

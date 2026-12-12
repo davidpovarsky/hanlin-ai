@@ -5,13 +5,51 @@ import HanlinChatCore
 import HanlinHostContracts
 import HanlinPlatformContracts
 
-/// Projects existing application tool authority into the SDK. Every effect still passes through
-/// the original adapter, NativeToolBridge/MCP policies, OS permission and original result callbacks.
+/// A finite contribution to this application's original Host. A domain adapter
+/// keeps its existing catalog and execution implementation; it owns no dispatcher
+/// or replacement permission store.
+public protocol HanlinApplicationToolContributor: Sendable {
+    @MainActor func tools(for context: HanlinHostContext,
+                          alongside original: [HanlinHostTool]) async throws -> [HanlinHostTool]
+    @MainActor func recognizes(_ invocation: HanlinHostInvocation) -> Bool
+
+    /// Call validateCurrent inside the domain authority before and after its
+    /// awaited work, and before native dispatch. It checks the original issued
+    /// route, cancellation and effective consent without opening another dialog.
+    /// A native mutation must return its correlated durable effect receipt.
+    @MainActor func execute(_ invocation: HanlinHostInvocation,
+                            progress: @escaping HanlinHostProgressHandler,
+                            validateCurrent: @escaping @MainActor @Sendable () async throws -> Void)
+        async throws -> HanlinHostExecutionResult
+}
+
+extension HanlinApplicationHostServices {
+    /// Installs once into the concrete original Host and returns these same
+    /// services, including their private provenance, optional ports and observers.
+    /// This does not register composer selections or bypass their original
+    /// validation. Restricted requests never gain additional routes.
+    @MainActor
+    public func installingToolContribution(_ contribution: any HanlinApplicationToolContributor,
+                                          for session: HanlinHostSession) async throws -> Self {
+        guard let original = host as? HanlinAppHostIntegration,
+              let profileSource = capabilities as? HanlinAppHostIntegration,
+              profileSource === original else { throw HanlinHostError.unsupportedProviderCapability }
+        try await original.installToolContribution(contribution, for: session) {
+            _ = try originalDisplayedLifetime(for: session)
+        }
+        return self
+    }
+}
+
+/// Projects original application authority and a finite contribution into one Host catalog.
+/// Original tools retain their adapter and native policies; contributions keep this Host's
+/// admission and consent boundary plus their original domain authority and effect receipts.
 @MainActor
 final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProfileSource, HanlinHostInteractionSource {
     nonisolated let apiVersion = HanlinAPIVersion(major: 1, minor: 1)
     let identity: HanlinHostSession
     var splitCoordinator = HanlinAppSplitOriginCoordinator.shared
+    // The actual original Session also proves contributed invocation reservations.
     weak var splitSession: HanlinAgentSession?
     var splitRowReference: (@MainActor @Sendable () -> HanlinAppAgentRowReference?)?
     var toolAdapter: HanlinAISDKToolAdapter?
@@ -26,6 +64,24 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
         let catalog: HanlinHostCatalog
     }
     private var catalogCache: CatalogCache?
+    private struct CatalogSource: Equatable {
+        let adapterID: ObjectIdentifier?
+        let generation: UUID?
+        let includesSplit: Bool
+    }
+    private struct ToolContribution {
+        let id = UUID()
+        let source: any HanlinApplicationToolContributor
+    }
+    private var toolContribution: ToolContribution?
+    private var isInstallingContribution = false
+    private var catalogSource: CatalogSource {
+        .init(adapterID: toolAdapter.map(ObjectIdentifier.init),
+              generation: toolAdapter?.catalogGeneration, includesSplit: supportsSplit)
+    }
+    private var selectedProfile: HanlinAgentProfile? {
+        toolAdapter?.session.agentProfile ?? HanlinAgentProfileContext.current
+    }
     private lazy var originalExecution = HanlinOriginalToolExecution(
         source: { [weak self] in self?.toolAdapter },
         context: { [weak self] session in
@@ -60,6 +116,74 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
     }
 
     func catalog(for context: HanlinHostContext) async throws -> HanlinHostCatalog {
+        try await catalogProjection(for: context).catalog
+    }
+
+    fileprivate func installToolContribution(_ contribution: any HanlinApplicationToolContributor,
+                                             for session: HanlinHostSession,
+                                             validateOrigin: @MainActor () throws -> Void) async throws {
+        guard toolContribution == nil, !isInstallingContribution else { throw HanlinHostError.duplicateAlias }
+        isInstallingContribution = true
+        defer { isInstallingContribution = false }
+        try Task.checkCancellation()
+        try validateOrigin()
+        _ = try await context(for: session)
+        let original = try await originalCatalog(for: session.context)
+        let source = catalogSource
+        let additional = try await contribution.tools(for: session.context, alongside: original.tools)
+        try Task.checkCancellation()
+        _ = try await context(for: session)
+        try validateOrigin()
+        guard catalogSource == source, toolContribution == nil else { throw HanlinHostError.staleContext }
+        try requireContributionReservations(additional)
+        _ = try HanlinOriginalToolCatalog.appending(additional, to: original)
+        toolContribution = .init(source: contribution)
+    }
+
+    private func catalogProjection(for context: HanlinHostContext) async throws
+        -> (catalog: HanlinHostCatalog, additional: [HanlinHostTool]) {
+        let original = try await originalCatalog(for: context)
+        guard let contribution = toolContribution,
+              toolAdapter?.session.capabilityRestriction == nil else { return (original, []) }
+        let source = catalogSource
+        let additional = try await contribution.source.tools(for: context, alongside: original.tools)
+        try Task.checkCancellation()
+        _ = try await self.context(for: identity)
+        guard toolContribution?.id == contribution.id, catalogSource == source,
+              toolAdapter?.session.capabilityRestriction == nil else { throw HanlinHostError.staleContext }
+        try requireContributionReservations(additional)
+        let combined = try HanlinOriginalToolCatalog.appending(additional, to: original)
+        return (combined, additional)
+    }
+
+    private func requireContributionReservations(_ tools: [HanlinHostTool]) throws {
+        var aliases: Set<String> = [Self.splitAlias, LoadSkillTool.toolName, ReadSkillResourceTool.toolName,
+            ToolSearchTool.toolName, ReadToolResultTool.toolName, ToolSchemaDecorator.reportProgressName]
+        var identities: Set<HanlinLogicalToolID> = [try Self.splitTool().route.logicalToolID]
+        if let toolAdapter {
+            // Profile visibility cannot transfer an original native/provider route
+            // to a contribution. The already prepared authority retains its names.
+            aliases.formUnion(toolAdapter.preparedTools.authority.schemasByAlias.keys)
+            identities.formUnion(toolAdapter.preparedTools.authority.backendRoutes.map(\.route.logicalToolID))
+        }
+        guard !tools.contains(where: {
+            aliases.contains($0.route.alias) || identities.contains($0.route.logicalToolID)
+        }) else { throw HanlinHostError.duplicateAlias }
+    }
+
+    private static func capabilityReference(for tool: HanlinHostTool) -> HanlinCapabilityReference {
+        let id = tool.route.logicalToolID
+        return HanlinCapabilityReference(
+            kind: UUID(uuidString: id.providerInstanceID.rawValue) == nil ? .tool : .mcp,
+            sourceID: id.providerInstanceID.rawValue, capabilityID: id.localToolID.rawValue)
+    }
+
+    private func directContributionAliases(_ tools: [HanlinHostTool]) -> [String] {
+        guard let profile = selectedProfile else { return tools.map(\.route.alias) }
+        return tools.filter { profile.exposure(for: Self.capabilityReference(for: $0)) == .direct }.map(\.route.alias)
+    }
+
+    private func originalCatalog(for context: HanlinHostContext) async throws -> HanlinHostCatalog {
         guard context == identity.context else { throw HanlinHostError.staleContext }
         _ = try await self.context(for: identity)
         let adapterID = toolAdapter.map(ObjectIdentifier.init)
@@ -90,21 +214,50 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
         guard toolAdapter.session.agentProfile == profile else { throw HanlinHostError.staleContext }
         try await toolAdapter.session.prepareExplicitSelections(using: toolAdapter.preparedTools,
             catalog: toolAdapter.catalog, store: toolAdapter.skillStore)
-        let current = try await catalog(for: session.context)
-        return try .init(allowedToolIDs: Set(current.tools.map(\.route.logicalToolID)),
-            directToolIDs: Set(current.tools.filter {
-                toolAdapter.session.profileDirectToolAliases.contains($0.route.alias)
+        let projection = try await catalogProjection(for: session.context)
+        let contributed = Set(projection.additional.map(\.route.logicalToolID))
+        let allowed = projection.catalog.tools.filter {
+            !contributed.contains($0.route.logicalToolID) || profile.exposure(for: Self.capabilityReference(for: $0)) != .disabled
+        }
+        return try .init(allowedToolIDs: Set(allowed.map(\.route.logicalToolID)),
+            directToolIDs: Set(allowed.filter {
+                contributed.contains($0.route.logicalToolID)
+                    ? profile.exposure(for: Self.capabilityReference(for: $0)) == .direct
+                    : toolAdapter.session.profileDirectToolAliases.contains($0.route.alias)
             }.map(\.route.logicalToolID)))
     }
 
     func prepareStep(_ step: Int, session: HanlinHostSession) async throws -> HanlinHostStepPreparation {
         _ = try await context(for: session)
-        guard let toolAdapter else { return .init(activeAliases: []) }
+        guard let toolAdapter else {
+            guard toolContribution != nil else { return .init(activeAliases: []) }
+            let projection = try await catalogProjection(for: session.context)
+            return .init(activeAliases: directContributionAliases(projection.additional))
+        }
         try await toolAdapter.session.prepareExplicitSelections(using: toolAdapter.preparedTools,
             catalog: toolAdapter.catalog, store: toolAdapter.skillStore)
         let prepared = await toolAdapter.prepareStep(stepNumber: step)
         _ = try await context(for: session)
-        return .init(activeAliases: prepared.activeToolAliases + (!supportsSplit || prepared.activeToolAliases.contains(Self.splitAlias) ? [] : [Self.splitAlias]), skillIDs: prepared.loadedSkillIDs,
+        let originalAliases = prepared.activeToolAliases
+            + (!supportsSplit || prepared.activeToolAliases.contains(Self.splitAlias) ? [] : [Self.splitAlias])
+        guard toolContribution != nil else {
+            return .init(activeAliases: originalAliases, skillIDs: prepared.loadedSkillIDs,
+                instructions: prepared.loadedSkillInstructions)
+        }
+        let projection = try await catalogProjection(for: session.context)
+        let aliases = Array(Set(originalAliases + directContributionAliases(projection.additional))).sorted()
+        guard Set(aliases).isSubset(of: Set(projection.catalog.tools.map(\.route.alias))) else {
+            throw HanlinHostError.unknownTool
+        }
+        if let budget = toolAdapter.maxActiveStepSchemaBytes {
+            let bytes = try projection.catalog.tools.filter { aliases.contains($0.route.alias) }.reduce(0) {
+                try $0 + ($1.originalInputSchemaJSON?.count ?? $1.descriptor.inputSchema.canonicalJSONData().count)
+            }
+            guard bytes <= budget else {
+                throw HanlinComposerCapabilityError.invalid("The selected direct tools exceed this model's schema budget. Change the tool selection or model; direct tools were not silently deferred.")
+            }
+        }
+        return .init(activeAliases: aliases, skillIDs: prepared.loadedSkillIDs,
             instructions: prepared.loadedSkillInstructions)
     }
 
@@ -131,6 +284,43 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
                       try HanlinToolApprovalScopeFactory.scope(for: invocation, tool: entry, adapter: toolAdapter) == approvalScope,
                       HanlinToolApprovalStore.shared.allows(approvalScope) else { throw HanlinHostError.staleContext }
                 return try await splitCoordinator.execute(invocation, host: self, session: splitSession, row: row)
+            } catch { return noDispatch(invocation, error: error) }
+        }
+        if let contribution = toolContribution, contribution.source.recognizes(invocation) {
+            do {
+                try Task.checkCancellation()
+                _ = try await context(for: invocation.session)
+                let source = catalogSource
+                let profile = selectedProfile
+                let projection = try await catalogProjection(for: invocation.session.context)
+                guard let entry = projection.additional.first(where: {
+                    $0.route.alias == invocation.request.aliasUsed
+                        && $0.route.logicalToolID == invocation.request.logicalToolID
+                        && $0.route.descriptorRevision == invocation.request.descriptorRevision
+                }) else { throw HanlinHostError.unknownTool }
+                let contributionID = contribution.id
+                let validateSource: @MainActor @Sendable () async throws -> Void = { [weak self, weak session = splitSession] in
+                    guard let self, let session, self.splitSession === session, !session.isInvalidated,
+                          session.identity == invocation.session, self.toolContribution?.id == contributionID,
+                          self.catalogSource == source, self.selectedProfile == profile,
+                          self.toolAdapter?.session.capabilityRestriction == nil else {
+                        throw HanlinHostError.staleContext
+                    }
+                    if let profile, profile.exposure(for: Self.capabilityReference(for: entry)) == .disabled {
+                        throw HanlinHostError.denied
+                    }
+                    guard await session.dispatcher.isReserved(invocation) else { throw HanlinHostError.resultMismatch }
+                    guard self.splitSession === session, !session.isInvalidated,
+                          self.toolContribution?.id == contributionID, self.catalogSource == source,
+                          self.selectedProfile == profile, self.toolAdapter?.session.capabilityRestriction == nil else {
+                        throw HanlinHostError.staleContext
+                    }
+                }
+                return await originalExecution.executeContribution(invocation, tool: entry,
+                    validateSource: validateSource) { validateCurrent in
+                    try await contribution.source.execute(invocation, progress: progress,
+                        validateCurrent: validateCurrent)
+                }
             } catch { return noDispatch(invocation, error: error) }
         }
         return try await originalExecution.execute(invocation, progress: progress)
