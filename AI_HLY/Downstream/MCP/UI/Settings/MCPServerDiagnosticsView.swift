@@ -2,6 +2,9 @@ import SwiftUI
 
 struct MCPDiagnosticsView: View {
     @State private var provider = MCPRuntimeProvider.shared
+    @State private var isRestartingWorkers = false
+    @State private var restartTargets: [MCPServerDescriptor] = []
+    @State private var restartFailures: [UUID: String] = [:]
 
     var body: some View {
         List {
@@ -19,11 +22,14 @@ struct MCPDiagnosticsView: View {
                 }
             }
             Section {
-                Button(MCPL10n.string("Restart workers")) {
-                    Task {
-                        for server in provider.servers
-                        where provider.statuses[server.id]?.state == .running {
-                            await provider.restart(server)
+                Button(MCPL10n.string("Restart workers"), action: restartWorkers)
+                    .disabled(restartWorkersBlocked)
+                if isRestartingWorkers { ProgressView() }
+                ForEach(restartTargets) { target in
+                    if let message = restartFailures[target.id] {
+                        VStack(alignment: .leading) {
+                            Text(target.displayName).font(HanlinTypography.caption)
+                            Text(message).foregroundStyle(.red)
                         }
                     }
                 }
@@ -38,6 +44,35 @@ struct MCPDiagnosticsView: View {
         }
         .navigationTitle(MCPL10n.string("Advanced & Diagnostics"))
         .task { await provider.loadIfNeeded(startHost: false) }
+    }
+
+    private var restartWorkersBlocked: Bool {
+        isRestartingWorkers || provider.isPerformingAdministration
+            || provider.persistentLoadState != .loaded
+    }
+
+    private func restartWorkers() {
+        guard !restartWorkersBlocked else { return }
+        let selectedServers = provider.servers.filter {
+            provider.statuses[$0.id]?.state == .running
+        }
+        isRestartingWorkers = true
+        restartTargets = selectedServers
+        restartFailures = [:]
+        Task { @MainActor in
+            defer { isRestartingWorkers = false }
+            for selected in selectedServers {
+                do {
+                    guard let current = provider.servers.first(where: { $0.id == selected.id }) else {
+                        throw MCPError.serverNotFound
+                    }
+                    guard provider.statuses[current.id]?.state == .running else { continue }
+                    try await provider.restartReporting(current)
+                } catch {
+                    restartFailures[selected.id] = error.localizedDescription
+                }
+            }
+        }
     }
 }
 
