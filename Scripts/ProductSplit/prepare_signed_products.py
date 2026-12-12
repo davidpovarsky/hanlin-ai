@@ -7,6 +7,7 @@ or backed up. Secrets stay in a temporary private directory/keychain; retained l
 redact credential identifiers and tokens.
 """
 from __future__ import annotations
+import argparse
 import base64
 from datetime import datetime, timezone
 import hashlib
@@ -60,13 +61,38 @@ def exported_bundle_targets(app: Path, expected: set[str]) -> dict[str, Path]:
     return observed
 
 
-def main():
+def selected_product_archives(product: str = "all") -> tuple[tuple[str, str, str], ...]:
+    """Select existing archive targets; the default retains the paired workflow."""
+    products = (
+        ("miniapps", "HanlinMiniApps", "com.itorah.hanlinminiapps"),
+        ("ai", "AI_HLY", "com.itorah.chavrusachat"),
+    )
+    if product == "all":
+        return products
+    if product == "miniapps":
+        return products[:1]
+    raise ValueError("Unknown archive/export product: " + repr(product))
+
+
+def selected_products_succeeded(products: list[dict], product: str = "all") -> bool:
+    """Require every selected original product once, with full entitlement checks."""
+    expected = {role for role, _, _ in selected_product_archives(product)}
+    observed = [item["role"] for item in products]
+    return (len(observed) == len(expected) and set(observed) == expected
+            and all(item["entitlements"] == "EXECUTED_PASS" for item in products))
+
+
+def main(product_selection: str = "all"):
+    requested_products = selected_product_archives(product_selection)
     OUT = Path(os.environ["SPLIT_EVIDENCE"]) / "signed-products"
     OUT.mkdir(parents=True, exist_ok=False)
     state = {"sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
              "status": "NOT_RUN", "products": [], "physical_device": "NOT_RUN",
              "publication": "NOT_REQUESTED", "release_decision": "NO_GO",
-             "scope": "Actual original iOS device archives and local App Store export only; separate product/device acceptance gates still apply."}
+             "scope": "Actual original iOS device archives and local App Store export only; separate product/device acceptance gates still apply.",
+             "product_selection": product_selection,
+             "requested_products": [role for role, _, _ in requested_products],
+             "profile_scope": "all-original-products"}
     private_values = [os.environ.get(k, "") for k in
         ["ASC_KEY_P8", "ASC_KEY_ID", "ASC_ISSUER_ID", "APPLE_TEAM_ID",
          "APPLE_CERTIFICATE_P12_B64", "APPLE_CERTIFICATE_PASSWORD"]]
@@ -197,7 +223,8 @@ def main():
                       "-clonedSourcePackagesDirPath", packages,
                       "-skipPackagePluginValidation", "-skipMacroValidation"]
             if not preflight_only:
-                run(common + ["-scheme", "AI_HLY", "-resolvePackageDependencies"], "resolve-original-packages", 600)
+                dependency_scheme = "AI_HLY" if product_selection == "all" else requested_products[0][1]
+                run(common + ["-scheme", dependency_scheme, "-resolvePackageDependencies"], "resolve-original-packages", 600)
                 run([sys.executable, "Scripts/CI/stage_a2ui_schemas.py", "--source-packages-path", packages,
                      "--derived-data-path", derived, "--evidence", OUT / "original-a2ui-schemas"],
                      "original-schema-generator", 360)
@@ -208,9 +235,7 @@ def main():
                 "signingCertificate": distribution_identity, "uploadSymbols": False,
                 "manageAppVersionAndBuildNumber": False, "stripSwiftSymbols": True
             }
-            product_archives = [] if preflight_only else [
-                ("miniapps", "HanlinMiniApps", "com.itorah.hanlinminiapps"),
-                ("ai", "AI_HLY", "com.itorah.chavrusachat")]
+            product_archives = [] if preflight_only else requested_products
             for role, scheme, bundle in product_archives:
                 product = {"role": role, "bundle_id": bundle, "archive": "NOT_RUN", "export": "NOT_RUN",
                            "entitlements": "NOT_RUN"}
@@ -299,8 +324,8 @@ def main():
                 state["status"] = "PROVISIONING_PREFLIGHT_PASS"
                 state["scope"] = "Original identity and entitlement provisioning preflight only; original product archives were not run."
             else:
-                state["status"] = "EXECUTED_PASS" if len(state["products"]) == 2 and all(
-                    p["entitlements"] == "EXECUTED_PASS" for p in state["products"]) else "SIGNING_OR_BUILD_FAILED"
+                state["status"] = "EXECUTED_PASS" if selected_products_succeeded(
+                    state["products"], product_selection) else "SIGNING_OR_BUILD_FAILED"
         except Exception as error:
             state["error"] = sanitize(str(error))
             if state["status"] == "NOT_RUN":
@@ -329,4 +354,8 @@ def main():
     return 0 if state["status"] in {"EXECUTED_PASS", "PROVISIONING_PREFLIGHT_PASS"} and state["cleanup"] == "PASS" else 1
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--product", choices=("all", "miniapps"), default="all",
+                        help="Archive/export the paired original products (default) or MiniApps only. "
+                             "Original profile preparation and validation still cover both products.")
+    sys.exit(main(parser.parse_args().product))

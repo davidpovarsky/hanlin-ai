@@ -1,10 +1,14 @@
 """Original IPA bundle topology and exact signing coverage regressions."""
+import os
 from pathlib import Path
 import plistlib
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from prepare_signed_products import exported_bundle_targets
+from prepare_signed_products import (
+    exported_bundle_targets, main, selected_product_archives, selected_products_succeeded,
+)
 from audit_release_resources import product_roles
 
 
@@ -84,6 +88,37 @@ class ExportedBundleTargetsTests(unittest.TestCase):
         ):
             self.bundle(app / container / (name + ".appex"), identity + "." + suffix)
         self.assertEqual(set(exported_bundle_targets(app, required)), expected)
+
+    def test_archive_selection_keeps_paired_default_and_exact_mini_coverage(self):
+        self.assertEqual(selected_product_archives(), (
+            ("miniapps", "HanlinMiniApps", "com.itorah.hanlinminiapps"),
+            ("ai", "AI_HLY", MAIN),
+        ))
+        selected = selected_product_archives("miniapps")
+        self.assertEqual(selected, (("miniapps", "HanlinMiniApps", "com.itorah.hanlinminiapps"),))
+        required = {row[1] for role, _, _ in selected for row in product_roles(role)}
+        self.assertEqual(len(required), 8)
+        self.assertTrue(all(identity.startswith("com.itorah.hanlinminiapps") for identity in required))
+        with self.assertRaisesRegex(RuntimeError, "missing="):
+            exported_bundle_targets(self.app, required)
+
+    def test_success_requires_exact_selected_product_coverage(self):
+        mini = {"role": "miniapps", "entitlements": "EXECUTED_PASS"}
+        ai = {"role": "ai", "entitlements": "EXECUTED_PASS"}
+        self.assertTrue(selected_products_succeeded([mini, ai]))
+        self.assertFalse(selected_products_succeeded([mini]))
+        self.assertTrue(selected_products_succeeded([mini], "miniapps"))
+        self.assertFalse(selected_products_succeeded([ai], "miniapps"))
+        self.assertFalse(selected_products_succeeded([], "miniapps"))
+        self.assertFalse(selected_products_succeeded([mini, mini]))
+        self.assertFalse(selected_products_succeeded([mini, ai], "miniapps"))
+        self.assertFalse(selected_products_succeeded(
+            [{"role": "miniapps", "entitlements": "NOT_RUN"}], "miniapps"))
+
+    def test_unknown_product_is_rejected_before_evidence_or_signing_setup(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, "Unknown archive/export product"):
+                main("AI_HLY")
 
     def test_profile_selection_retains_both_disjoint_original_app_families(self):
         ai = {row[1] for row in product_roles("ai")}
