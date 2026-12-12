@@ -62,7 +62,7 @@ if (rejectedImports.length > 0) {
 
 const swift = fs.readFileSync(path.join(
   repositoryRoot,
-  "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingApplicationSession.swift"
+  "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingApplicationScript.swift"
 ), "utf8");
 const quotes = '"'.repeat(3);
 const marker = `static let bootstrap = #${quotes}`;
