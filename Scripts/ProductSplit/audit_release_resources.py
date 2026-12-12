@@ -107,6 +107,14 @@ def _distribution_certificate_facts(cert, team, now, identity_checks):
     """Apply the same public distribution-certificate policy to either identity source."""
     from cryptography.hazmat.primitives import serialization
     from cryptography.x509.oid import NameOID
+    missing_apis = [name for name in ("not_valid_before_utc", "not_valid_after_utc")
+                    if not hasattr(cert, name)]
+    if missing_apis:
+        # This is the dependency's API minimum, not a project version pin.
+        # Never substitute naive certificate dates for these required UTC APIs.
+        return {"status": "BLOCKED", "error_kind": "DEPENDENCY_API_UNAVAILABLE",
+                "dependency": "cryptography", "api_minimum_version": "42.0.0",
+                "missing_certificate_apis": missing_apis}, None
     teams = [a.value for a in cert.subject.get_attributes_for_oid(NameOID.ORGANIZATIONAL_UNIT_NAME)]
     names = [a.value for a in cert.subject.get_attributes_for_oid(NameOID.COMMON_NAME)]
     before, after = cert.not_valid_before_utc, cert.not_valid_after_utc

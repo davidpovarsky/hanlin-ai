@@ -259,6 +259,91 @@ class InstalledSigningIdentityTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             self.assertEqual(certificate(), ({"status": "MISSING", "secret_name": "APPLE_CERTIFICATE_P12_B64"}, None))
 
+    def test_missing_utc_certificate_apis_block_preparation_with_dependency_diagnostic(self):
+        from contextlib import redirect_stdout
+        from cryptography import x509
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.serialization.pkcs12 import (
+            load_key_and_certificates, serialize_key_and_certificates,
+        )
+        from types import SimpleNamespace
+        import base64
+        import io
+        import json
+
+        legacy_date_reads = []
+
+        class LegacyCertificate:
+            def __init__(self, original):
+                self.original = original
+
+            def __getattr__(self, name):
+                if name in {"not_valid_before_utc", "not_valid_after_utc"}:
+                    raise AttributeError(name)
+                if name in {"not_valid_before", "not_valid_after"}:
+                    legacy_date_reads.append(name)
+                    raise AssertionError("Naive certificate dates must not be used")
+                return getattr(self.original, name)
+
+        original_pem_loader = x509.load_pem_x509_certificates
+
+        def legacy_pem(data):
+            return [LegacyCertificate(cert) for cert in original_pem_loader(data)]
+
+        def legacy_p12(data, password):
+            key, cert, extras = load_key_and_certificates(data, password)
+            return key, LegacyCertificate(cert), extras
+
+        password = b"unit-password"
+        encoded = base64.b64encode(serialize_key_and_certificates(
+            b"unit-test", self.key, self.cert, None,
+            serialization.BestAvailableEncryption(password))).decode()
+        for mode in ("p12", "installed"):
+            with self.subTest(mode=mode):
+                identity, read, commands = self.reader()
+                evidence = self.directory / ("missing-utc-" + mode)
+                environment = {
+                    "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai", "GITHUB_SHA": "0" * 40,
+                    "GITHUB_RUN_ID": "", "SPLIT_EVIDENCE": str(evidence),
+                    "RUNNER_TEMP": str(self.directory), "APPLE_TEAM_ID": self.team,
+                    "APPLE_CERTIFICATE_P12_B64": encoded,
+                    "APPLE_CERTIFICATE_PASSWORD": password.decode(),
+                    "ASC_KEY_P8": "unit-key", "ASC_KEY_ID": "unit-id", "ASC_ISSUER_ID": "unit-issuer",
+                }
+
+                def native_response(argv, **kwargs):
+                    return SimpleNamespace(returncode=0, stdout=read(argv).encode(), stderr=b"")
+
+                options = ({"identity_mode": "installed", "installed_keychain": str(self.keychain),
+                            "installed_identity": identity} if mode == "installed" else {})
+                before = self.keychain.read_bytes()
+                with patch.dict(os.environ, environment, clear=True), redirect_stdout(io.StringIO()), \
+                        patch.object(x509, "load_pem_x509_certificates", side_effect=legacy_pem), \
+                        patch("cryptography.hazmat.primitives.serialization.pkcs12.load_key_and_certificates",
+                              side_effect=legacy_p12), \
+                        patch("prepare_signed_products.subprocess.run", side_effect=native_response), \
+                        patch("prepare_signed_products.resolve_original_profiles",
+                              side_effect=AssertionError("Profiles must not be resolved")) as resolver:
+                    code = main("miniapps", **options)
+                receipt = json.loads((evidence / "signed-products/acceptance.json").read_text())
+                facts = receipt["existing_distribution_identity"]
+                self.assertEqual(code, 1)
+                self.assertEqual(receipt["status"], "PREPARATION_FAILED")
+                self.assertEqual(receipt["cleanup"], "PASS")
+                self.assertEqual(facts["status"], "BLOCKED")
+                self.assertEqual(facts["error_kind"], "DEPENDENCY_API_UNAVAILABLE")
+                self.assertEqual(facts["dependency"], "cryptography")
+                self.assertEqual(facts["api_minimum_version"], "42.0.0")
+                self.assertEqual(facts["missing_certificate_apis"],
+                                 ["not_valid_before_utc", "not_valid_after_utc"])
+                self.assertNotIn("public_certificate_sha256", facts)
+                resolver.assert_not_called()
+                self.assertEqual([command[1] for command in commands],
+                                 ["list-keychains", "find-identity", "find-certificate"]
+                                 if mode == "installed" else [])
+                self.assertEqual(self.keychain.read_bytes(), before)
+        self.assertEqual(legacy_date_reads, [])
+
     def test_installed_mode_refuses_implicit_selection_without_replacing_run_context(self):
         identity, _, _ = self.reader()
         for context in ({}, {"GITHUB_RUN_ID": "123456"}):
