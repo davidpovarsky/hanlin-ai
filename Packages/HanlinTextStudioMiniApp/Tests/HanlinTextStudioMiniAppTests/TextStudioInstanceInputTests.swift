@@ -179,12 +179,17 @@ struct TextStudioInstanceInputTests {
         host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         container.view.addSubview(host.view)
         host.didMove(toParent: container)
+        let window = UIWindow(frame: container.view.bounds)
+        window.rootViewController = container
         defer {
             session.revoke()
+            window.isHidden = true
+            window.rootViewController = nil
             host.willMove(toParent: nil)
             host.view.removeFromSuperview()
             host.removeFromParent()
         }
+        window.isHidden = false
 
         func originalEditor(in root: UIView) -> NativeAppTextStudioInstanceTextView? {
             if let editor = root as? NativeAppTextStudioInstanceTextView { return editor }
@@ -228,6 +233,10 @@ struct TextStudioInstanceInputTests {
             editor.traitCollection.preferredContentSizeCategory == .large
                 && (editor.font?.pointSize ?? 0) > 0
         }
+        #expect(window.rootViewController === container)
+        #expect(container.view.window === window)
+        #expect(host.view.window === window)
+        #expect(editor.window === window)
         #expect(host.parent === container)
         #expect(host.view.superview === container.view)
         #expect(editor.isDescendant(of: host.view))
