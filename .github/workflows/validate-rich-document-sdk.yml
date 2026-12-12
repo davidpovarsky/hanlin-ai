@@ -54,7 +54,7 @@ jobs:
           evidence = root / 'build/presentation-sdk-evidence'
           evidence.mkdir(parents=True, exist_ok=True)
           pinned = {
-              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '48a936478b36717146e21b3794534f88308b1e33f21f69d2e8de97d7f21d81f1',
+              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '7f274596548e57cf9a56c04c919204d9501cee87574107f5550593cedf2354f8',
               'Scripts/CI/select_stable_xcode.py': 'cd75030ec922df607480cc3490e41b2630df683adf4032cff2e93046a97e5258',
               'Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HanlinRichDocumentTests.swift': '9721c1383a7811c152e67038cd944a52b1b1ac05e99d769abb2d6e8e270c3cf1',
               'Scripts/OpenUI/rich-document.test.mjs': '1133428e993d9214ee30079ed394f4201d8b67de7f866302e496b192a44a694d',
@@ -165,7 +165,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 4
+          fetch-depth: 5
           persist-credentials: false
 
       - name: Authenticate original package-native source, lock and actual runner resources
@@ -190,19 +190,20 @@ jobs:
                and os.environ.get("GITHUB_REF")=="refs/heads/qualification/hanlin-original-media-native-20261212-f0c3921f",
                "This optional job belongs only to the reviewed isolated qualification branch")
           source=git("rev-parse","HEAD")
-          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="e7da8707f39d252c7912f087cba93c6c65a2da96"
-               and git("rev-parse","HEAD^^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
-               and git("rev-parse","HEAD^^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
-               "Actual scheme correction, both retained failed parents and original SDK base differ")
+          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="d46320c816684a488af3c2cce17964e6dbeb19d8"
+               and git("rev-parse","HEAD^^")=="e7da8707f39d252c7912f087cba93c6c65a2da96"
+               and git("rev-parse","HEAD^^^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
+               and git("rev-parse","HEAD^^^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
+               "Actual listing-budget correction, all retained failed parents and original SDK base differ")
           expected_changes=[".github/workflows/validate-rich-document-sdk.yml","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
           changed=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^","HEAD"],text=True,timeout=20).split("\0")))
           expected_original_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift","Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
-          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^^","HEAD"],text=True,timeout=20).split("\0")))
+          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^^^","HEAD"],text=True,timeout=20).split("\0")))
           need(changed==expected_changes and original_changes==expected_original_changes
                and not git("status","--porcelain","--untracked-files=no"),
                "Only the reviewed optional entry/scheme correction may differ from the failed parent")
           pins={
-              "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "48a936478b36717146e21b3794534f88308b1e33f21f69d2e8de97d7f21d81f1",
+              "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "7f274596548e57cf9a56c04c919204d9501cee87574107f5550593cedf2354f8",
               "Scripts/CI/SimulatorAcceptance/execution.py": "ad83da07639d77cf67f1669d43a05fa6f38c86ce04093481d1b42b415d551bdf",
               "Scripts/CI/SimulatorAcceptance/run_app.py": "0fcdb7b819de67ecc21305bd9a74765e346881ec370e7b8f8ca4a015e86acb66",
               "Scripts/CI/SimulatorAcceptance/gate.py": "e26c78c8def3fc27ccf256e8e3f8413649391c89677c3f8703804293f313ae7c",
@@ -264,9 +265,20 @@ jobs:
                "The bounded original attempt requires a standard hosted 7GiB ARM64 VM at normal memory pressure")
           record={"status":"SOURCE_AUTHENTICATED_DIRECT_ORIGINAL_XCODE27_BUILD_JOB",
               "sourceSHA":source,"treeSHA":git("rev-parse","HEAD^{tree}"),
-              "parentSHA":"e7da8707f39d252c7912f087cba93c6c65a2da96",
+              "parentSHA":"d46320c816684a488af3c2cce17964e6dbeb19d8",
               "originalSDKBaseSHA":"d048acdf816adc716eae1604cd382518b80c5f81",
               "changedPaths":changed,"originalBaseChangedPaths":original_changes,
+              "retainedPriorSchemeListTimeout":{"run":48978751550,"job":150646254349,
+                  "artifact":16619005902,"artifactBytes":22187950,
+                  "artifactSHA256":"3862890956f64768b6e8a893da26f0030b617c3a392fcf3d8fbe7c75176f4cdd",
+                  "processSHA256":"588e5b7d176c90037ada5f60e91eb51d6e76d95baea564ac5d71c5c451ebb4a5",
+                  "deadlineSeconds":120,"timedOut":True,"originalBFTInvoked":False,
+                  "nativeAcceptance":"NOT_RUN"},
+              "schemeObservationBudget":{"deadlineSeconds":600,"prospectiveAllowance":True,
+                  "observedUpperBound":False,"priorColdBFTSeconds":378.531190542,
+                  "priorColdBFTProcessSHA256":"b0fac381e31f3915d645595d3f0f4af89997cd73a74fb3b94778e1d16815cde8",
+                  "reason":"A 120s cold scheme listing timed out; retain finite cold graph observation allowance without inferring its unlogged internal phase",
+                  "BFTDeadlineSecondsUnchanged":1800,"combinedSubprocessDeadlinesSeconds":2400},
               "retainedPriorEmptyTestDescriptor":{"run":48975810734,"job":150636881268,
                   "artifact":16618070637,"artifactSHA256":"8e4fe7d5062054e5a6224acfdf5178653497d938693aab496b074f214e3a1863",
                   "rawDescriptorSHA256":"9a41b8c8c442d3fbc2e58001a66a9cc12ea653bcbd589b3c66d07957d25d6ffc",
@@ -479,7 +491,7 @@ jobs:
                    and selection["stderr"]==reference(evidence/"native-scheme-list.stderr.txt")
                    and selection["packageManifest"]==reference(package/"Package.swift")
                    and selection["packageManifest"]["sha256"]=="0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
-                   and list_process["deadline_seconds"]==120
+                   and list_process["deadline_seconds"]==600
                    and list_process["argv"][:3]==["xcodebuild","-list","-json"],
                    "Actual bounded original package-scheme observation differs")
               record["originalSchemeListGroupsClosed"]=True

@@ -150,7 +150,9 @@ try:
         "-skipPackagePluginValidation","-skipMacroValidation"]
     scheme_proof=None
     try:
-        listed,scheme_proof=execution.captured(scheme_argv,timeout_seconds=120)
+        # Prior original cold BFT took 378.531s; the first 120s listing timed out.
+        # This 600s cold-observation allowance is prospective, not a measured upper bound.
+        listed,scheme_proof=execution.captured(scheme_argv,timeout_seconds=600)
     except BaseException as error:
         # Preserve the one original captured frame; do not create a replacement
         # process owner or infer closure when construction/cancellation failed.
@@ -223,6 +225,7 @@ finally:
         "controllerPID":os.getpid(),"buildReturnCode":result,
         "originalBFTInvoked":build_invoked,"schemeListReturnCode":scheme_return,
         "observationIncludesOriginalSchemeListing":True,
+        "originalSchemeListCaptureDeadlineSeconds":600,
         "elapsedSeconds":time.monotonic()-started,"originalCaptureDeadlineSeconds":1800,
         "xcodeBuildJobs":1,"resourceUnits":"Darwin getrusage ru_maxrss bytes",
         "self":{"maxRSSBytes":own.ru_maxrss,"userCPUSeconds":own.ru_utime,"systemCPUSeconds":own.ru_stime},
