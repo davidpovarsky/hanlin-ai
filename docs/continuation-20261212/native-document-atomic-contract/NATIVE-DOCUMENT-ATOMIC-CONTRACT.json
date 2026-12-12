@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "reviewer": "/root/editor_ud_recovery",
+  "status": "EXISTING_NATIVE_CONTRACT_SOURCE_INTAKE",
+  "repository": "davidpovarsky/notebook-hebrew",
+  "commit": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+  "question": "Whether per-instance MiniApp rich state/assets are already jointly owned by the native NoteDocument transaction or by a separate mutable MiniAppDataStore commit.",
+  "conclusion": "The existing native editor owns the opaque per-instance payload embedded in the note and the note-file CAS/durability receipt. It does not establish a joint transaction with mutable external MiniAppDataStore state or separately written asset files.",
+  "sourceFiles": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent.swift",
+      "sha256": "360474af4877099d682e19ceffa1655f341f0e81ecf3c9bd0e4efdf4105750b2",
+      "bytes": 18594
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "sha256": "5a0c6005811c7659989d236b1646af7f0420a9af258511ecff7504855a728508",
+      "bytes": 32693
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "sha256": "81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419",
+      "bytes": 68635
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+      "sha256": "9d0a118a3e33c0b951055888fcd99842ac290276affcbb60c65e279a1c5b3953",
+      "bytes": 21166
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "sha256": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/FileOperations.swift",
+      "sha256": "08f70e2e9a6b3ca9fe5a23568ed2052cedf4ec7c7e93a3fcb4db2bc6e8c8a1de"
+    }
+  ],
+  "identities": {
+    "documentID": "UUID",
+    "instanceID": "UUID",
+    "appID": "Original canonical String; never manufacture app IDs per instance to borrow app-scoped storage.",
+    "revision": "UInt64",
+    "payloadDigest": "Digest of the exact opaque payload",
+    "operationID": "UUID for idempotent native operation replay",
+    "payload": "Data embedded in the native note envelope, labeled hanlin.rich-document; Notebook does not rewrite the original producer payload.",
+    "maximumPayloadBytes": 131072
+  },
+  "originalAPIs": [
+    {
+      "signature": "NotebookEmbeddedContentFormat.replacing(in: String, expected: NotebookEmbeddedContentReference, payload: Data, fallbackSummary: String, operationID: UUID, syntax: NoteSyntax = .markdown) throws -> (text: String, commit: NotebookEmbeddedContentCommit)",
+      "role": "Checks original document/instance/current reference, exact revision/digest and idempotent operation. Produces the next native note source and receipt; not a second external-store CAS."
+    },
+    {
+      "signature": "NotebookEmbeddedContentChangeHandler = @MainActor (Data, String) throws -> Void",
+      "role": "Original renderer proposes an opaque payload/summary. Its synchronous return means native draft staging, not durable persistence."
+    },
+    {
+      "signature": "NotebookEmbeddedContentFactory = @MainActor (NotebookEmbeddedContent, @escaping NotebookEmbeddedContentChangeHandler) throws -> NotebookEmbeddedContentPresentation",
+      "role": "Supplies original renderer UI and lifecycle operations without file/credential/other-note/network authority."
+    },
+    {
+      "signature": "NotebookEmbeddedContentPresentation.init(view: AnyView, commitPendingChanges: @escaping @MainActor () async throws -> Void, replaceDocument: @escaping @MainActor (Data) throws -> Void, revoke: @escaping @MainActor () -> Void, hasPendingChanges: @escaping @MainActor () -> Bool = { false })",
+      "role": "Original pending-input frontier, authoritative snapshot replacement, revocation and pending-input query. Frontier completion is not a durable native note ACK."
+    },
+    {
+      "signature": "EditorController.flushEmbeddedContent() async throws",
+      "role": "Joins original input; captures staged receipts; awaits the real NoteDocument persistence; rechecks document/load identity and newly pending input before clearing only the matching receipts."
+    },
+    {
+      "signature": "NoteDocument.persistEmbeddedContent(_ receipts: [NotebookEmbeddedContentCommit], from editor: EditorController, generation: Int) async throws",
+      "role": "Uses original typed(in:), saveNow(), saved(); rechecks current open/conflict/move/deletion/identity and exact receipt presence in savedText. This is the native durability authority, with the original recovery queue intact."
+    },
+    {
+      "signature": "Workspace.saveAllWithEmbeddedContent(quitting: Bool = false) async throws",
+      "role": "Original lifecycle queue joins all live embedded editors before ordinary save/quit. A refused drain does not mark the workspace quit."
+    },
+    {
+      "signature": "FileOperations.replace(_ url: URL, with data: Data) throws",
+      "role": "Original note-file replacement via temporary sibling/replaceItemAt or existing Data.write(.atomic) fallback. It is not a multi-file asset/state transaction."
+    }
+  ],
+  "undoRedo": "Native staging uses EditorController.restore(text:actionName:) for the original Undo item. Authoritative Undo/Redo payload replacement calls the original presentation.replaceDocument, rotates the renderer callback generation, revokes/remounts the old presentation and retains the matching native receipt. Removal discards the removed instance's staged receipt without deleting assets.",
+  "producerPortRecommendation": {
+    "classification": "Recommendation constrained by the existing contract; not an already implemented or accepted MiniApp API.",
+    "rules": [
+      "Restore and replace the exact note-owned per-instance snapshot in the original runtime.",
+      "Expose the original pending-input drain and propose serialized changes through the existing native change callback.",
+      "Treat successful native flush/receipt as commit authority. Do not claim an independent mutable app-scoped DataStore CAS atomically committed with the note.",
+      "Do not manufacture a canonical appID per instance.",
+      "If large assets require external references, any immutable-object durability and Undo/Redo retention protocol needs an explicit producer contract; no such publication guarantee is established by the current native save APIs. Referenced mutable state is not equivalent to note-owned atomic state."
+    ]
+  },
+  "acceptanceBoundary": "This is a bounded current source-contract intake. It creates no new runtime/adapter, qualifies no new MiniApp live acceptance and transfers no historic research/bridge acceptance.",
+  "macAllocation": 0,
+  "sealedAt": "2026-12-12T09:01:13.531900+00:00"
+}

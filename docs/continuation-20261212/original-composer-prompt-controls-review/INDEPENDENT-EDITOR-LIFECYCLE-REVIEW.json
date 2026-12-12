@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "verdict": "SOURCE_CLEAR",
+  "reviewer": "/root/editor_ud_recovery",
+  "scope": "Independent source review of the four actual uncommitted consumer files on Notebook HEAD 5c08; no root or producer source mutation, parser, compiler, native test or Mac operation.",
+  "repository": "davidpovarsky/notebook-hebrew",
+  "base": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+  "sourceWorktree": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6",
+  "inputs": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+      "sha256": "31c28687a9fe53727a847750d6e84746db38d582fe623d9800ffb1a68ff151a7",
+      "bytes": 20141
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinPromptControls.swift",
+      "sha256": "98e88380a0c0adffe7902551737d396ff6ecb6007f6e7ca152293237a54eb490",
+      "bytes": 6482
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/en.lproj/Localizable.strings",
+      "sha256": "8943acb7075dcc10414fb0d0e50968e3fb084152bbe955eac2c65ed177eebf08",
+      "bytes": 1276
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/he.lproj/Localizable.strings",
+      "sha256": "89ba6676d166af9a2145dbe59cf30f32ca5c8862f48ebbfec4659718e0572dea",
+      "bytes": 1540
+    }
+  ],
+  "producer": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+    "apiFiles": [
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+        "sha256": "ebaeb583b4aa005e21a4c4c150d719a9c3b8472e34fa54195195a841aae60d97",
+        "gitBlob": "f5fb5f9b976d147d656eb3a27fd3271b37197710",
+        "bytes": 6041
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+        "sha256": "5f8aef47218d8bbdd3f14ab89ce220ad5b140b50fc195239351e1ec1b5c0b177",
+        "gitBlob": "c3a15446fd2c069042ffb768bdd528a0ee70d5d7",
+        "bytes": 11315
+      },
+      {
+        "path": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift",
+        "sha256": "113e66aedeb8102cfeda1ba792c09b851a2870b5bbaf3d49a12001ac474d4640",
+        "gitBlob": "c846bd2b997ece3d4de71f8a0d4241303831c0ef",
+        "bytes": 57055
+      }
+    ]
+  },
+  "findings": [
+    {
+      "area": "One original presentation and full view",
+      "finding": "Each installation retains one genuine HanlinConversationPresentation for its actual context and conversation. Rendering uses the published throwing HanlinConversationView(lifetime:presentation:) initializer, with the same actual execution scene environment. No second Session, controller, renderer, record or runtime is introduced."
+    },
+    {
+      "area": "Explicit intent admission",
+      "finding": "Only a Menu Button action creates an immutable UUID/action/source intention and passes the captured original scope and renderer generation. prepare(), appearance, focus change and source reactivation never call useText. One task per inspector ID is admitted; there is no retry queue or replay when a source later becomes valid."
+    },
+    {
+      "area": "Captured native source",
+      "finding": "The note source is the immutable selection from original NotebookWorkspaceEditBinding99c. Its existing validator checks actual owner/window/editor epoch/range/source/saved text/file identity. Kit passage reads capture the actual focus, use its existing text or repository.document(for: focus.selection), preserve the original selection overload, then validate again after await."
+    },
+    {
+      "area": "Async boundary",
+      "finding": "The task validates original scope/generation and installation, requires a mounted original lifetime before beginning a source read, and rechecks scope, exact installation and intent identity after the read. Retired source, changed selection/focus, factory replacement or changed scene cannot adopt a late result."
+    },
+    {
+      "area": "Native draft precedence",
+      "finding": "The sole write is the original presentation.seedDraftIfEmpty(text, for: lifetime). The producer rechecks exact context/record/registration/lifetime and reads the latest native message getter before its final write. Existing text, including unrendered native edits, wins; busy or unmounted owners refuse. No direct draft/ChatRecords.input assignment, send() or automatic turn exists in the consumer."
+    },
+    {
+      "area": "Readiness",
+      "finding": "Menu availability uses bound/noninvalidated lifetime and current running state. It does not confuse selected-model/send readiness with draft authority. A transient early click with no original endpoint still reaches the genuine throwing refusal and is not queued."
+    },
+    {
+      "area": "Retirement and failures",
+      "finding": "Terminal retirement marks the ID retired, cancels/removes the exact seed task, clears its intent/UI state, retains a join on that task and pending preparation, and joins the original lifetime/services drain. Original synchronous revocation is still invoked immediately through original.retire(); a cancelled or late seed cannot write. Read failures affect only that current intent's UI and are not promoted into original write failures."
+    },
+    {
+      "area": "Transient cover and remount",
+      "finding": "Transient disappearance does not retire the original installation or recreate its retained Presentation. An already explicit pending intention may complete only if its same source/installation is still valid and a real current original endpoint accepts the final seed. Absence/refusal completes the task without replay; later appearance does not retry it."
+    },
+    {
+      "area": "Scene preflight",
+      "finding": "The extracted sourceScope helper retains the original `sourceScenes[id].map { $0 == executionSceneID } ?? true` pre-prepare witness. It does not deny initial preparation merely because the original scene map is not populated yet; actual prepare installs and checks that map."
+    },
+    {
+      "area": "SwiftUI and localization",
+      "finding": "The separate file review found no concrete Menu, alert Binding, observation, getter or selection-call mismatch. All 18 distinct localized keys are present in English and Hebrew. The 32,768-byte bound applies to captured source text; no invented whole-prompt limit was attributed to the original seed port."
+    }
+  ],
+  "preserved": {
+    "preservedRendererBodies": [
+      {
+        "declaration": "func claim() throws {",
+        "byteEqual": true,
+        "sha256": "750cf9d0e4f661cf06c5de7b5669623f31194cc95a05c0a0f4ffaabbdbdf319f",
+        "bytes": 581
+      },
+      {
+        "declaration": "func retire() -> Task<Void, any Error> {",
+        "byteEqual": true,
+        "sha256": "ae93d88fc190619c7d68553063b6f13d6bbd467d000642fb0ad58d7174566119",
+        "bytes": 660
+      },
+      {
+        "declaration": "public func validate() throws {",
+        "byteEqual": true,
+        "sha256": "526ac158d1fab3bb8aea5bc360ae2cd72bf7172127b5bc28dd9dc647d1a1e8b8",
+        "bytes": 179
+      },
+      {
+        "declaration": "private func validate(_ scope: NotebookHanlinSourceScope, generation ticket: UUID) throws {",
+        "byteEqual": true,
+        "sha256": "ff7a9179b891d6db9c224ff2b7a69d48ad9235fcc46537113ac06d03336601a8",
+        "bytes": 483
+      },
+      {
+        "declaration": "fileprivate func prepare(_ scope: NotebookHanlinSourceScope, generation ticket: UUID) async {",
+        "byteEqual": true,
+        "sha256": "c3c9a7318b1af8023b1011218969b0763b25ec061dabb6a1d7aa78a3cd56532d",
+        "bytes": 2774
+      },
+      {
+        "declaration": "private func drainRetired(",
+        "byteEqual": true,
+        "sha256": "da918b1514f757c76ea8285bc486a641d7f7c20bc7b059e54c5633c6b88737a2",
+        "bytes": 868
+      }
+    ],
+    "oldTests": [
+      {
+        "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+        "sha256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0",
+        "worktreeMaterialized": true,
+        "worktreeExact": true,
+        "indexMatchesBase": true
+      },
+      {
+        "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeSourceAssociationTests.swift",
+        "sha256": "09773a2a013e497f27517de6ee87c841fa6c5647c49ed9871c0b0d6cfb5e03ef",
+        "worktreeMaterialized": true,
+        "worktreeExact": true,
+        "indexMatchesBase": true
+      }
+    ],
+    "payloadValidation": "73:     private static func validate(appID: String, title: String, summary: String, payload: Data) throws {\n74:         guard !payload.isEmpty, payload.count <= maximumPayloadBytes else {\n75:             throw NotebookEmbeddedContentError.payloadTooLarge\n76:         }\n77:         // Canonical app IDs are never manufactured per instance to borrow app-scoped storage.\n78:         guard !appID.isEmpty, appID.utf8.count <= 200,\n79:               appID.utf8.allSatisfy({ (48...57).contains($0) || (65...90).contains($0)\n80:                   || (97...122).contains($0) || $0 == 45 || $0 == 46 || $0 == 95 }),\n81:               !title.isEmpty, title.utf8.count <= 256, summary.utf8.count <= 4096,\n82:               !title.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }),\n83:               !summary.unicodeScalars.contains(where: {\n84:                   CharacterSet.controlCharacters.contains($0) && !CharacterSet.whitespacesAndNewlines.contains($0)\n85:               })\n86:         else { throw NotebookEmbeddedContentError.invalidMetadata }\n87:     }\n88: \n89:     private struct Envelope: Codable {\n90:         let formatVersion: Int\n91:         let payloadFormat: String\n92:         let reference: NotebookEmbeddedContentReference\n93:         let payload: Data\n94:         let operationID: UUID?\n95:         let parentDigest: String?\n96:     }\n97: \n98:     func encodedEnvelope() throws -> Data {\n99:         let encoder = JSONEncoder()\n100:         encoder.outputFormatting = [.sortedKeys]\n101:         return try encoder.encode(Envelope(formatVersion: 1, payloadFormat: \"hanlin.rich-document\",\n102:                                            reference: reference, payload: payload,\n103:                                            operationID: operationID, parentDigest: parentDigest))\n104:     }\n105: \n106:     static func decodeEnvelope(_ data: Data) throws -> Self {\n107:         guard data.count <= maximumEncodedBlockBytes else { throw NotebookEmbeddedContentError.payloadTooLarge }\n108:         // Unknown native envelope fields fail closed and remain byte-for-byte in the source.\n109:         // Future original Hanlin fields remain opaque in payload and are never touched here.\n110:         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],\n111:               Set(object.keys).isSubset(of: [\"formatVersion\", \"payloadFormat\", \"reference\", \"payload\", \"operationID\", \"parentDigest\"]),\n112:               let identity = object[\"reference\"] as? [String: Any],\n113:               Set(identity.keys) == Set([\"documentID\", \"instanceID\", \"appID\", \"revision\", \"payloadDigest\", \"title\", \"fallbackSummary\"])\n114:         else { throw NotebookEmbeddedContentError.unsupportedFormat }\n115:         let value = try JSONDecoder().decode(Envelope.self, from: data)\n116:         guard value.formatVersion == 1, value.payloadFormat == \"hanlin.rich-document\" else {\n117:             throw NotebookEmbeddedContentError.unsupportedFormat\n118:         }\n119:         try validate(appID: value.reference.appID, title: value.reference.title,\n120:                      summary: value.reference.fallbackSummary, payload: value.payload)\n121:         guard value.reference.payloadDigest == digest(value.payload),\n122:               (value.reference.revision == 0 && value.operationID == nil && value.parentDigest == nil)\n123:                 || (value.reference.revision > 0 && value.operationID != nil\n124:                     && value.parentDigest?.utf8.count == 64\n125:                     && value.parentDigest?.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) == true)\n126:         else { throw NotebookEmbeddedContentError.invalidMetadata }\n127:         return Self(reference: value.reference, payload: value.payload,\n128:                     operationID: value.operationID, parentDigest: value.parentDigest)"
+  },
+  "independentPromptFileReview": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-production-bootstrap-5d1c1ec6/prompt-controls-review-01/INDEPENDENT-UI-SOURCE-REVIEW.json",
+    "sha256": "b31833ce4dab642512db3ac883cf9c0ff99694c92a404541c39020fa3f149026",
+    "bytes": 6930
+  },
+  "acceptanceGaps": {
+    "status": "PROPOSED_ONLY_NOT_IMPLEMENTED_OR_RUN",
+    "fixture": "Existing NotebookHanlinDisplayedLifetimeTests.swift8273863d: genuine registered Hanlin Application context, actual host-services configuration, native Workspace/NoteDocument/window, actual installation and mounted full conversation. Preserve all 15 existing method bodies and the separate seven association methods09773.",
+    "accessBoundary": "Existing private Fixture/mountConversation helpers are inside the original test file. Reuse that original fixture or its authorized in-file extension; do not invent issued IDs, parse capability IDs for private generation tokens, introduce a replacement runtime, or add a callback proxy. Actual Menu interaction requires the supported original UI route; invoking a helper alone cannot prove the Menu was tapped.",
+    "scenarios": [
+      {
+        "name": "Explicit note action on the original full composer",
+        "obligation": "Mount/activate/cover alone leaves the draft untouched. An explicit note-selection action fills the same empty native composer, including when no model is selected, without sending or creating a request. After a completed intent, clearing the draft and remounting does not replay it."
+      },
+      {
+        "name": "Original Kit passage provenance",
+        "obligation": "Use the actual original selection/repository path to verify section versus exact-one segment text and original edition/provider provenance. The resulting draft contains the captured original passage/reference and preserves the repository's original policy; selection/focus must not silently switch during the read."
+      },
+      {
+        "name": "Native typing during the actual asynchronous passage read",
+        "obligation": "Hold the original provider/repository read at an existing transport boundary, type into the real original native composer before completing it, then prove the native text remains unchanged, the original empty-draft refusal is surfaced, and no send or later replay occurs."
+      },
+      {
+        "name": "Retirement with an actual pending source read",
+        "obligation": "Retire or replace the original source/scene/factory while its real read is pending. The terminal join must wait for that actual task and the original drains, and the eventual completion must not write into a successor. A separate real window remains independent under the original scene-scoped lifecycle."
+      }
+    ]
+  },
+  "remaining": {
+    "semanticCompilation": "NOT_RUN",
+    "nativeMenuAndGetterAcceptance": "NOT_RUN",
+    "newCasesImplemented": 0,
+    "existingTestsChanged": 0,
+    "macAllocation": 0
+  },
+  "sealedAt": "2026-12-12T09:01:13.531900+00:00"
+}

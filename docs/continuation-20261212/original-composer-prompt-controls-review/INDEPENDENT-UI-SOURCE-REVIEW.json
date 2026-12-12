@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "agent": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+    "role": "independent source reviewer",
+    "writer": "root",
+    "scope": "Only NEW NotebookHanlinPromptControls.swift and its direct original getter/request APIs; RendererHost intention/remount/retirement is Editor's separate review"
+  },
+  "disposition": "SOURCE_CLEAR",
+  "acceptance": {
+    "build": "NOT_RUN",
+    "native": "NOT_RUN",
+    "visual": "NOT_RUN",
+    "tests": "NOT_RUN"
+  },
+  "source": {
+    "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinPromptControls.swift",
+    "sha256": "98e88380a0c0adffe7902551737d396ff6ecb6007f6e7ca152293237a54eb490",
+    "bytes": 6482
+  },
+  "primaryInputs": [
+    {
+      "repository": "Notebook",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift",
+      "sha256": "99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c",
+      "scope": "Immutable native selection and original validate()"
+    },
+    {
+      "repository": "Notebook",
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+      "sha256": "31c28687a9fe53727a847750d6e84746db38d582fe623d9800ffb1a68ff151a7",
+      "scope": "SourceScope declaration/validate() and PromptControls property/callback shapes only; no duplicate lifecycle review"
+    },
+    {
+      "repository": "TorahInspectorKit",
+      "commit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "path": "Sources/TorahInspectorCore/Models.swift",
+      "sha256": "33270744a32c2de375c4a40cd9d446fd1ba99b06e598985ac77f01cdd6ee2bae"
+    },
+    {
+      "repository": "TorahInspectorKit",
+      "commit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "path": "Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+      "sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6"
+    },
+    {
+      "repository": "Hanlin",
+      "commit": "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+      "sha256": "5f8aef47218d8bbdd3f14ab89ce220ad5b140b50fc195239351e1ec1b5c0b177",
+      "scope": "Original seedDraftIfEmpty declaration/body and original input size behavior; not whole producer re-review"
+    },
+    {
+      "repository": "Notebook",
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/en.lproj/Localizable.strings",
+      "sha256": "8943acb7075dcc10414fb0d0e50968e3fb084152bbe955eac2c65ed177eebf08"
+    },
+    {
+      "repository": "Notebook",
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/he.lproj/Localizable.strings",
+      "sha256": "89ba6676d166af9a2145dbe59cf30f32ca5c8862f48ebbfec4659718e0572dea"
+    }
+  ],
+  "findings": [
+    {
+      "area": "Native selection",
+      "result": "No blocker",
+      "detail": "Original public selection.selectedText is an immutable captured native string, not a new live selection query. prompt(for:) calls full SourceScope.validate before read and at return; original binding validates current native owner, window, epoch, range, source bytes, file access and retirement. No native writer is exposed or invoked."
+    },
+    {
+      "area": "Torah provenance",
+      "result": "No blocker",
+      "detail": "The fallback calls original repository.document(for: focus.selection), retaining expectedSource/sourceContext and the original registry/network policy. It revalidates cancellation and source after await. Original scopes are exactly section and segment. Section joins the returned original segment text with newlines; segment requires exactly one canonical reference match. A missing or ambiguous segment fails instead of substituting another source."
+    },
+    {
+      "area": "Explicit intention",
+      "result": "No blocker",
+      "detail": "The menu creates a new intention UUID only from the Button action and passes it to the provided callback. View construction, opening the Menu, preparing progress, source activation and alert display do not construct or replay a prompt intent in this file. There is no direct model send, standalone runtime/store, draft copy, native replacement or task creation here."
+    },
+    {
+      "area": "SwiftUI and observation",
+      "result": "No concrete source blocker",
+      "detail": "The View is MainActor isolated; Section/Menu/ForEach identity and Button callback shapes are coherent. All incoming values are derived props, not another observation owner. The alert binding reflects the supplied failure and delegates dismissal to its existing owner. Repeated cancellation/dismissal only requests the same clear action; this file retains no independent presentation state."
+    },
+    {
+      "area": "Validation and size",
+      "result": "No blocker",
+      "detail": "Cancellation/current source are checked before and after the original async request and before returning the composed string. Empty text and text above32768UTF8 bytes fail without truncation. The prefix/label is added after that source-text cap; the original producer seed endpoint has no smaller or equal total-input cap, so this is not misrepresented as a32768-byte whole-prompt contract."
+    },
+    {
+      "area": "Producer call boundary",
+      "result": "No blocker in reviewed call shapes",
+      "detail": "The original seedDraftIfEmpty(String,for: lifetime) is synchronous MainActor/throws/Bool, does not send, and rechecks real mounted lifetime, native current getter, registration, ownership, busy state and empty draft immediately before assigning original message. RendererHost retention, awaiting, cancellation and remount behavior are delegated to Editor's independent review."
+    },
+    {
+      "area": "Localization",
+      "result": "Complete source keys",
+      "detail": "All18 distinct String(localized:) keys in this file exist in both exact English and Hebrew resource files. Native components and logical spacing preserve system layout mechanisms; actual RTL/LTR, appearance, Dynamic Type and accessibility behavior are not verified by source inspection."
+    }
+  ],
+  "requiredFixes": [],
+  "limits": [
+    "No Swift compiler, simulator, native test, UI action or additional runtime probe was executed.",
+    "This bounded file review does not accept the whole Notebook/Hanlin integration or replace Editor's RendererHost lifecycle review.",
+    "Original output is an explicit user's draft seed, not a citation/quote-transfer receipt or tool execution result.",
+    "Locale-based display-reference selection was inspected as written; language/visual acceptance remains pending."
+  ],
+  "execution": {
+    "Mac1Allocation": 0,
+    "Mac2Allocation": 0,
+    "sourceEdited": false,
+    "testsAddedOrChanged": false
+  },
+  "reviewedAt": "2026-12-12T08:57:59.793487+00:00"
+}
