@@ -1,0 +1,67 @@
+{
+  "schema": "ROOT_M_TEXTSTUDIO_UIKIT_CANDIDATE_SOURCE_ROUTE_PEER_V1",
+  "reviewer": "/root",
+  "result": "CLEAR_FOR_FINITE_SOURCE_PUBLICATION_AND_ORIGINAL_SINGLE_CASE_ROUTE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "gitBlob": "47ea7c3494eeb2ef65348e664f5ea881c06e3b73",
+    "bytes": 509505,
+    "sha256": "723bc706943fb756469f108850081b81b4dc65bd0a9a0b7a9342023f9d070722"
+  },
+  "mechanical": [
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Tests/HanlinTextStudioMiniAppTests/TextStudioInstanceInputTests.swift",
+      "forward": true,
+      "inverse": true,
+      "hunks": 2,
+      "adds": 109,
+      "dels": 0
+    },
+    {
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "forward": true,
+      "inverse": true,
+      "hunks": 4,
+      "adds": 78,
+      "dels": 5
+    }
+  ],
+  "fullEntries": {
+    "count": 31,
+    "aggregateBytes": 475099,
+    "complete": true
+  },
+  "preservation": {
+    "originalFixtureOutsideImportAndMethodExact": true,
+    "unchangedJobs": [
+      "validate-widget-native-subset",
+      "validate-expo-runtime"
+    ]
+  },
+  "findings": [
+    "Read the full proposed new method, complete workflow delta and package/toolchain/job context, original root/editor/native endpoint and original fixture Owner. The test mounts the actual NativeAppTextStudioRootView in real UIViewController/UIHostingController containment, reaches the private representable-created UITextView and uses actual parent trait overrides and layout. It neither assigns the font nor manufactures a native render/delegate callback.",
+    "The original endpoint must remain identical, admitted to the same store/frontier/epoch, editable/selectable and monospaced. Actual font size must grow for accessibility, shrink for small, return to measured large baseline; text UTF8, Hebrew selection, snapshot/ref/payload and zero owner mutations are checked at each step. There is no scene/keyboard/native document persistence claim.",
+    "Waiting is bounded and cancellation aware, and the actual original session is revoked before owned child removal; the existing idempotent revoke makes early/late cleanup safe. Runtime mounting and propagation are observations that the one run must establish, not source-proven successes.",
+    "The existing workflow gains one explicit textstudio-uikit choice in the same package job and original xcode-27 selection. Original native-subset/full jobs are exact. The macOS step, Node/Core unrelated work and cache entry are excluded for this choice. The one original iOS27 iPad selector, positive SDK and generated package-scheme checks precede a single xcodebuild test command with exact target/suite/method filter.",
+    "The same original always-upload artifact route preserves complete log and xcresult. pipefail and exact positive one-method/one-test gates reject zero-case or broader execution. Source format eligibility is clear; actual xcodebuild Swift Testing output compatibility, discovery, compile and simulator result remain unqualified until execution."
+  ],
+  "ownership": {
+    "Main": "msg-31273c9286c8406e9bcc3d410e2c8fe8",
+    "SDK": "msg-928191ed6734477c8cf3a4224bd1c3f2",
+    "PRO": "msg-1d7e5cb7c3af4ce699d2fea2e8985106",
+    "sameCaseOverlap": "all three current owner groups explicitly report no active/pending/unpublished/equivalent writer or operator",
+    "sourceAuthor": "/root/miniapps_release",
+    "dispatcher": "/root",
+    "watcher": "/root/miniapps_release",
+    "successorRecord": "Actual owner replies and fixed publication plan supersede the candidate plan's historical null join fields; do not rewrite the frozen evidence."
+  },
+  "next": {
+    "source": "Execute the prepared c83-leased two-file source publication, actual tree e70e0e340264db8faad58d7155c4ce8fe8d6fa5a, 3writes/7reads with full immutable verification. No force or unrelated ref.",
+    "run": "Root alone may dispatch the exact original workflow360824688/textstudio-uikit once after actual source publication/ref and source-qualified run baseline. M alone watches the correlated run. No unknown mutation retry or shared Mac allocation."
+  },
+  "limits": [
+    "One new UIKit component case authored; no compiled/discovered/executed PASS yet.",
+    "Original AppKit3@342d remains accepted and must not replay. No Main0f2 adoption or full-app validation is granted.",
+    "A route, format or compiler failure must retain its real classification. Do not silently broaden selectors, lower targets or label a skip/zero-case as pass."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "ROOT_B_KNOWLEDGE_TITLE_SOURCE_PEER_V1",
+  "reviewer": "/root",
+  "result": "CLEAR_FOR_FROZEN_ISOLATED_SOURCE_PUBLICATION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "gitBlob": "59d5636ce3af98fe258444e3cf55fe699b10fec4",
+    "bytes": 263448,
+    "sha256": "34b5e3fe33bcdc54f83a9355753ed21cb72e8a84dba2546fe127ed5ca9bb568e"
+  },
+  "mechanical": {
+    "forward": true,
+    "inverse": true,
+    "hunks": 2,
+    "adds": 34,
+    "dels": 29
+  },
+  "fullEntries": {
+    "count": 18,
+    "aggregateBytes": 243167,
+    "complete": true
+  },
+  "source": {
+    "path": "AI_HLY/Views/Components/KnowledgeWritingView.swift",
+    "base": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+    "before": "844889cf73feed25b2c55062883a1b992091401a",
+    "after": "8a87196ee81bdd922832ab36a668e3589c745e95"
+  },
+  "findings": [
+    "Read both complete changed declarations, the original error alert/reload state and title-opening/edit lifecycle from the authenticated full body. The existing one caller closes title editing only after true; every true follows the original synchronous modelContext.save(). Catch retains the pending model/draft, sets the existing localized error and disables unrelated content reload.",
+    "The complete original predicate, swallowed-fetch-error fallback, current-record exclusion, suffix calculation and title assignments retain their eligibility and naming policy. There is no new task, transaction, retry, context rollback or global model change.",
+    "The equality case now actually retries persistence after a failed pending rename. Empty and unchanged explicit commits also call save without renaming; this intentional no-op submission behavior change is recorded, not concealed. The existing shared ModelContext may persist other pending edits, and failure does not establish an operation-isolated rollback.",
+    "Full whole-file forward/inverse qualification demonstrates only the two declared hunks. Document text, embedding, delayed save/lifetime and all other view content remain exact."
+  ],
+  "ownership": {
+    "complete": true,
+    "Main": "msg-31273c9286c8406e9bcc3d410e2c8fe8",
+    "SDK": "msg-928191ed6734477c8cf3a4224bd1c3f2",
+    "PRO": "msg-1d7e5cb7c3af4ce699d2fea2e8985106",
+    "author": "/root/backlog_product"
+  },
+  "limitations": [
+    "Static source review, not Swift compilation, native UI or SwiftData fault injection.",
+    "Failed save/retry, unchanged and empty commits remain unobserved runtime cases; do not close the original product task or credit Main adoption.",
+    "Use the already-frozen actual-parent/new-branch publication plan, with actual immutable postimage and final ref qualification. No further owner approval round is needed."
+  ]
+}

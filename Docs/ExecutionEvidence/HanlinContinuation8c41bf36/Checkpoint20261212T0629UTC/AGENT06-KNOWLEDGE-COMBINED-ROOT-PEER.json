@@ -1,0 +1,48 @@
+{
+  "schema": "ROOT_B_KNOWLEDGE_COMBINED_SOURCE_PEER_V1",
+  "reviewer": "/root",
+  "result": "SOURCE_CLEAR_NEW_REFRESH_OWNERSHIP_JOIN_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "gitBlob": "352b02da60f3c3080d4803efba77220ad542dbf6",
+    "bytes": 150316,
+    "sha256": "c10596fb3b89faab866387503bb13db8ec2c6e4bbcdb2bf1c5d0002ed71bd195"
+  },
+  "mechanical": {
+    "forward": true,
+    "inverse": true,
+    "hunks": 2,
+    "adds": 2,
+    "dels": 4
+  },
+  "fullEntries": {
+    "count": 21,
+    "aggregateBytes": 131283,
+    "complete": true
+  },
+  "source": {
+    "path": "AI_HLY/KnowledgeListView.swift",
+    "base": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+    "before": "b4ae667b8b4c1c0320bce78e64a86db1a54996a3",
+    "after": "e754bbdefb7f33bbf701e60966dde60aba59d999"
+  },
+  "findings": [
+    "Reused complete M source peer for the existing empty-query pinned-sort hunk; it is included unchanged in the received capsule. No duplicate native/test qualification was performed.",
+    "Independently read the original searchable binding, onChange, refreshable, onAppear reset, full refresh handler and existing search/sort helpers. Refresh retains searchText; the former handler overwrote the filtered display with all records. The new completion calls the existing searchRecords() using current query/records.",
+    "The same Task/MainActor and loading-state boundary is retained. Empty query uses original pinned-first helper; nonempty query preserves original name/content/pinyin filtering and edited-date order. No new async work, fetch policy, cancellation/lifetime mechanism or duplicate helper is introduced.",
+    "Initial onAppear still explicitly clears searchText; this is not a navigation-return-query preservation claim. Both hunks form one actual f91 child; the former separate publication plan remained unentered."
+  ],
+  "ownership": {
+    "firstHunkComplete": true,
+    "newRefreshRequests": [
+      "msg-e9f4cf38f7c94a70b86b4aacdb28f659",
+      "msg-95e8e1ddfa9d415491ca6a456caba466",
+      "msg-7039a26cd67a4648929b7d1875b4062a"
+    ],
+    "author": "/root/backlog_product"
+  },
+  "limitations": [
+    "No compiler, UI execution or performance measurement. Actual native refresh/query/pinning interactions are not credited.",
+    "Publish under the frozen combined plan only after actual new refresh-hunk joins return clear. Do not reopen the first-hunk joins, M peer or already-completed unrelated scopes."
+  ]
+}

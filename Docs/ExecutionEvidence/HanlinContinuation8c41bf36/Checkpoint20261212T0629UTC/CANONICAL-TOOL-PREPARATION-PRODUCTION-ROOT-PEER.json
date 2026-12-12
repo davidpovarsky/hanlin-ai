@@ -1,0 +1,180 @@
+{
+  "schema": "ROOT_CANONICAL_TOOL_PREPARATION_SOURCE_PEER_V1",
+  "reviewedAtUTC": "2026-12-12 14:13:27 UTC",
+  "reviewer": "/root",
+  "decision": "SOURCE_CLEAR_WITH_EXPLICIT_COMPOSITION_AND_EXECUTION_LIMITS",
+  "candidate": {
+    "blob": "185969aaae53f501010ff19893b530f36359e8fa",
+    "bytes": 1825528,
+    "sha256": "7260e4b0257319c7cf9d45861eacc5f59430878aa04fa35254ca6ff8af3a8707",
+    "base": "53b1c4d4f8ef155fa7553cf06a0471e94ba2e0aa",
+    "patch": {
+      "bytes": 61077,
+      "sha256": "37611701cf6498badcf6adc2b0b99c3d54266f3faf7dce6fa125a57917094f43",
+      "gitBlob": "a9d0b677979b3503efe50ad1eb2f32e1e42fe2aa"
+    }
+  },
+  "authentication": {
+    "capsule": {
+      "bytes": 1825528,
+      "sha256": "7260e4b0257319c7cf9d45861eacc5f59430878aa04fa35254ca6ff8af3a8707"
+    },
+    "entryCount": 53,
+    "allEntryBytesAndSha256": true,
+    "invalid": []
+  },
+  "mechanical": {
+    "at": "2026-12-12 14:03:46 UTC",
+    "capsule": "185969aaae53f501010ff19893b530f36359e8fa",
+    "all53EntriesAuthenticated": true,
+    "files": [
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+        "hunks": 4,
+        "adds": 99,
+        "dels": 1,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolRequestScope.swift",
+        "hunks": 2,
+        "adds": 9,
+        "dels": 0,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+        "hunks": 6,
+        "adds": 23,
+        "dels": 8,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolBridge.swift",
+        "hunks": 12,
+        "adds": 36,
+        "dels": 11,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/CanonicalTools/HanlinCanonicalToolAuthority.swift",
+        "hunks": 9,
+        "adds": 47,
+        "dels": 0,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+        "hunks": 1,
+        "adds": 14,
+        "dels": 0,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/AgentSkills/AssistantCapabilitySession+AgentProfile.swift",
+        "hunks": 1,
+        "adds": 8,
+        "dels": 0,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift",
+        "hunks": 8,
+        "adds": 81,
+        "dels": 25,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+        "hunks": 10,
+        "adds": 99,
+        "dels": 14,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolCatalog.swift",
+        "hunks": 1,
+        "adds": 3,
+        "dels": 2,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+        "hunks": 4,
+        "adds": 6,
+        "dels": 4,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/AgentSkills/AssistantCapabilitySession.swift",
+        "hunks": 1,
+        "adds": 1,
+        "dels": 1,
+        "forward": true,
+        "inverse": true
+      }
+    ],
+    "totals": {
+      "files": 12,
+      "hunks": 59,
+      "adds": 426,
+      "dels": 66
+    },
+    "compiler": 0,
+    "tests": 0
+  },
+  "reviewedBehavior": [
+    "Read all twelve full deltas and the complete resulting Host integration; independently authenticated all53 entry sizes/SHA256 and forward/inversed every whole source file. No compiler or semantic test was executed by this review.",
+    "Configuration uses value-only declaration metadata. Identity includes alias bytes, encoded original descriptor, effect guarantee and optional original schema bytes. Declaration ordering is deterministic; duplicate aliases/logical identities and inconsistent route/descriptor pairs refuse. The original catalog revision remains owned by its canonical producer.",
+    "An explicit replacement only removes the selected native logical IDs from request-local preparation. The original global registry/picker catalog is unchanged. The declared backend refuses ordinary adapter execution and exact alias collisions; executable contribution authority remains with the real original Host.",
+    "The public selector API uses the original descriptor.makeAttachment contract. Original descriptor validation compares the entire reference, including revision. Declaration/schema/effect changes therefore do not silently satisfy an old selected reference.",
+    "Selected metadata is carried through API initial paths, request scope, the two original Host constructors, child scope and MCP refresh. Mismatched existing selection and failed selected refresh refuse; restricted refresh preserves prior identity/skill ceilings and no fallback is introduced.",
+    "Original contribution availability is queried from the weakly linked real Host before synchronous ToolSearch activation. Preparation intersects current offered aliases, preserves profile/restriction filters, checks direct selections are available, and rechecks aggregate catalog revision after awaited preparation.",
+    "Original empty capability restrictions continue to deny. The twelfth change supplies the same bound preparation only to the existing restriction catalog validator; cancellation, parent validation, revocation, actual resolved routes and recursive ceilings remain unchanged.",
+    "Contribution reservation checks continue to reserve all original non-declared aliases and logical identities, including meta/split aliases. Current offered subset must exactly match declared metadata. A missing selected contributor refuses rather than falling back to native execution.",
+    "The actual original executeContribution and requireContribution bodies were read. Their invocation reservation, source/context/revision/deadline/cancellation checks, schema verification, consent revalidation, original native authority and receipt-before-late-delivery behavior are unmodified. The new path does not provide permission merely from a declaration.",
+    "Original explicit selections, profile exposure resolver and per-step exposure planner were reviewed alongside the changed callers. Skill eligibility and tool-discovery state remain in their original owners. No second registry, Session, permission store or dispatcher is added."
+  ],
+  "targetEvidence": {
+    "qualifiedByAuthor": "Original root Package.swift target AI_Hanlin, package HanlinSDK/public HanlinApplication, includes Scope and Configuration and HostContracts. Original Scripts/SDK/generate_manifest.py at H53 collects the original AI_HLY Swift sources and emits A2UI/SkillAnalysis flags, not HANLIN_ASSISTANT_CAPABILITIES_SDK. The reviewed Platform and AgentSDK manifests likewise declare no such extraction target.",
+    "rootBoundary": "This review qualifies the supplied production source and the author's positively identified original root target. It does not claim an independently invoked legacy extraction target or repository-wide exhaustive-switch discovery. Compilation of the actual composed graph is still required; no speculative replacement metadata type or conditional fallback is requested."
+  },
+  "composition": {
+    "state": "NOT_YET_PUBLISHED_OR_COMPILED",
+    "originalContribution": "H53 is sole f91 successor for the original HostContribution paths and fixture. Current Main integration is independently owned and must retain its current owner/lifetime/drain code.",
+    "permittedDirection": "An isolated H53-based source successor can adopt the original aa02 declaration producer after qualifying its actual complete path vector/preimages, then apply this reviewed migration plus the separately reviewed focused fixture. It must not claim aa02/6f1/Main already contained H53.",
+    "parentQualificationRequired": true
+  },
+  "ownership": {
+    "prior11": "Complete",
+    "newValidatorAndFixture": {
+      "main": "msg-f960fe25cc0647939bb17b719b18bdce",
+      "sdk": "msg-df259677a3d240d29ca4b549dc2ac8fb",
+      "pro": "msg-20db5310fad9451a81d8051a4d374a36",
+      "status": "All actual lane clears consumed; no further permission round for these exact scopes"
+    }
+  },
+  "remainingVerification": [
+    "Complete and independently review the meaningful new migration behavior fixture and its actual target membership/discovery.",
+    "Qualify the real isolated composition parent and exact before/after source, preserving Main-owned work.",
+    "Compile and execute the finite new cases through an actual compatible original operator/route. Do not replay accepted old suites merely for count."
+  ],
+  "nonClaims": [
+    "No compiler/test/native/runtime performance or TestFlight result.",
+    "No UI caller adoption or whole application integration.",
+    "No native quote-insertion authority or effect receipt is fabricated.",
+    "No complete legacy extraction or repository-wide absence claim."
+  ],
+  "privacy": "Only source facts, authored review and original operational message IDs; no private task notes, email bodies or credentials."
+}

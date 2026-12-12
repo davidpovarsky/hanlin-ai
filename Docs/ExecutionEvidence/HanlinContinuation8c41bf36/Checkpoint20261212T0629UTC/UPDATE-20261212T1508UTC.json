@@ -1,0 +1,762 @@
+{
+  "schema": "HANLIN_CONTINUATION_EVIDENCE_UPDATE_V1",
+  "preparedUTC": "2026-12-12T15:08:30Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "previousCommit": "97eecd57500bb391302300c640d68762b33da049",
+  "previousTree": "9522300e5c6a20714c33c4765457518a6db1485d",
+  "purpose": "Preserve complete actual source publications, source peers and finite UIKit dispatch while authorized continuous product/build/signing work continues.",
+  "priorFiles": [
+    {
+      "name": "AGENT06-EDITOR-SAVE-ADMISSION-PROPOSAL.json",
+      "sha": "14b005c510a553145c10793444b740f0e5b2f62e",
+      "bytes": 241163
+    },
+    {
+      "name": "AGENT06-EDITOR-SAVE-H-FULL-PEER.json",
+      "sha": "3e4e9cc995559294a290313e00d5c76c7f1b3d34",
+      "bytes": 385984
+    },
+    {
+      "name": "AGENT06-EXPORT-ADMISSION-PROPOSAL.json",
+      "sha": "6c88e7be4c8bb76e13269ca6bac89f42300fb478",
+      "bytes": 137914
+    },
+    {
+      "name": "AGENT06-EXPORT-ADMISSION-ROOT-PEER.json",
+      "sha": "d8323a706c4e296b4aba975956545883bdf2c036",
+      "bytes": 6805
+    },
+    {
+      "name": "AGENT06-FILE-TEXT-PUBLICATION-AND-CONSUMER-COVERAGE.json",
+      "sha": "0e939c8edf185a7646a8e30bb789f890cd597426",
+      "bytes": 191572
+    },
+    {
+      "name": "AGENT06-SAVE-PUBLICATION-AND-FILE-TEXT-PROPOSAL.json",
+      "sha": "13875bd9b4e62d351704357c334a256a9f5c0cf5",
+      "bytes": 225246
+    },
+    {
+      "name": "APPLE02-TABULAR-FILTER-PUBLICATION.json",
+      "sha": "25545b8625a61658a39be861d5ae4ceedbd6368c",
+      "bytes": 334579
+    },
+    {
+      "name": "APPLE02-TABULAR-FILTER-SOURCE-PROPOSAL.json",
+      "sha": "14d33976932287a16e7ebaeaad3a13082ec7961b",
+      "bytes": 461778
+    },
+    {
+      "name": "CANONICAL-SUPPLIER-COMPOSITION03.txt",
+      "sha": "135022cdc7194d401acba5e57b26fe8a1011730f",
+      "bytes": 10772
+    },
+    {
+      "name": "CANONICAL-TOOL-ORIGINAL-TEN-PATH-INTAKE.json",
+      "sha": "6f89068de741762aae72be0b6944359bcbbfb24a",
+      "bytes": 704948
+    },
+    {
+      "name": "CANONICAL-TORAH-PREPARATION-ORIGINAL-INTAKE.json",
+      "sha": "fc7455ee4aa8036e6758a010183b7745fa9a684c",
+      "bytes": 300111
+    },
+    {
+      "name": "CONFIGURED-MINIAPPS-ACQUISITION-PROPOSAL.json",
+      "sha": "62499df36a0342def84ad0e4802284df465f1c14",
+      "bytes": 154989
+    },
+    {
+      "name": "CONFIGURED-MINIAPPS-ACQUISITION-PUBLICATION.json",
+      "sha": "a6545f6fd6c47014fc26147ae36184402502f8fd",
+      "bytes": 2416276
+    },
+    {
+      "name": "F91-WORKFLOW-PEER-AND-PLUGIN03-REPLACEMENT-PROPOSAL.json",
+      "sha": "17aef306fe8cbbbe99dabd666a349568ac271100",
+      "bytes": 863683
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-ACTUAL-PUBLICATION.json",
+      "sha": "6c5add47d733a155cdcb76281e96ff073ec440e1",
+      "bytes": 722056
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-FINAL-C3-AND-PEERS.json",
+      "sha": "5cd371c03300c795425a220dbb788459cb27759e",
+      "bytes": 194026
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-ORIGINALS-AND-C2-SOURCE.json",
+      "sha": "7e7cd9239d50f1a736d8c0a366cff9467a57be6d",
+      "bytes": 2885245
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-ROOT-PRODUCTION-PEER.json",
+      "sha": "caee17c57d16e0241a6ea60ca40849fe9b5b3566",
+      "bytes": 8925
+    },
+    {
+      "name": "INDEX.json",
+      "sha": "05168846e531d3c68bad3f2b1c5184abbf8ddcaf",
+      "bytes": 7204
+    },
+    {
+      "name": "MINI-ARCHIVE-ACTUAL-FULL.json",
+      "sha": "7b5eac829392f128e48bd03dd2e447234c96b5ec",
+      "bytes": 267938
+    },
+    {
+      "name": "MINI-ARCHIVE-PREACTION.json",
+      "sha": "f559bd9f7979b99ffb3bba6d40a913c08bb92212",
+      "bytes": 50432
+    },
+    {
+      "name": "MINI-ARCHIVE-SOURCE-REVIEW.json",
+      "sha": "433ce0676fe1cae2728047c38ec98d42c6858746",
+      "bytes": 117057
+    },
+    {
+      "name": "MINI-MANUAL-CALLER-AND-DIAGNOSTIC-RUNTIME.json",
+      "sha": "5fb16cc609749259a20bf92fe85474a6144ae225",
+      "bytes": 757985
+    },
+    {
+      "name": "MINI-RELEASE-INPUT-OWNER-PROVENANCE.json",
+      "sha": "420ecf3b73adf9c76cf464ef1e14bc0df365ae30",
+      "bytes": 349671
+    },
+    {
+      "name": "MINI-SOURCE02-INSTALLER-AND-SYNTAX.json",
+      "sha": "50253285479f9826f6fce739726e348bb4fa1e46",
+      "bytes": 838502
+    },
+    {
+      "name": "MINIAPP-CURRENT-TRANSPORT-FACTORY-AND-SDK-PEER.json",
+      "sha": "6a21037ec4b898e5cc2b67b2476e66c270ead866",
+      "bytes": 572827
+    },
+    {
+      "name": "MINIAPP-INSTANCE-PORT-FULL-SOURCE-PROPOSAL.json",
+      "sha": "cb6b73a8e91bc06993b96777e3e3138b975af4e4",
+      "bytes": 2167858
+    },
+    {
+      "name": "MINIAPP-INSTANCE-PORT-ROOT-PRODUCTION-PEER.json",
+      "sha": "6b02ea301608b1e4490a2c44cd866b6c917a60cc",
+      "bytes": 7019
+    },
+    {
+      "name": "MINIAPP-INSTANCE-PRODUCER-INTAKE.json",
+      "sha": "3d3ed59455acd4b7a8447246145fbcf3e1133ece",
+      "bytes": 853978
+    },
+    {
+      "name": "MINIAPP-ORIGINAL-FACTORY-DEPENDENCY-AND-PEERS.json",
+      "sha": "264ae850152bed7d5313d6b174afdbc2825e1c19",
+      "bytes": 1248790
+    },
+    {
+      "name": "MINIAPPS-ORIGINAL-INSTANCE-FOUNDATION-FULL-HANDOFF.json",
+      "sha": "7458f26a57e14436e3773b0953dbce9ee8210995",
+      "bytes": 1997305
+    },
+    {
+      "name": "NOTEBOOK-NATIVE-CONSUMER-COMPLETE-SOURCE.json",
+      "sha": "f50e08175149fdeff83bde8faa179181698c1803",
+      "bytes": 158584
+    },
+    {
+      "name": "NOTEBOOK-TEXTSTUDIO-FORMAT-ACTUAL-SOURCE.json",
+      "sha": "f596585b2650f33d2e61d3520919a3a8b69bea5c",
+      "bytes": 154046
+    },
+    {
+      "name": "NOTIFICATION-TRIGGER-SOURCE-COMPATIBILITY.json",
+      "sha": "b8e8f250020d86d227782add05ee88398efc111d",
+      "bytes": 2904503
+    },
+    {
+      "name": "NOTIFICATION-TRIGGER-SOURCE-INITIAL.json",
+      "sha": "92a9c24b739b0006b96efcbf73c5b0e216707494",
+      "bytes": 2292490
+    },
+    {
+      "name": "PLUGIN-SKILL-ACCEPTED-REUSE-LEDGER.json",
+      "sha": "995963080b6c76c39bce3a0e6c7413a2a1cf7aef",
+      "bytes": 8409
+    },
+    {
+      "name": "PLUGIN02-ENABLED-AFTER-ROLLBACK.json",
+      "sha": "cceb67b69026f8ad89cad604d80066f5d62b425e",
+      "bytes": 3369922
+    },
+    {
+      "name": "PLUGIN02-ROLLBACK-DRAFT02.json",
+      "sha": "8aadefc9bbcfb7b8dc22b4a8cbbdd92a111ca1c4",
+      "bytes": 1418152
+    },
+    {
+      "name": "PLUGIN02-THREE-COMMITS-PUBLICATION.json",
+      "sha": "3d03f43c3fed2563f5642fb9c9cd25642be57410",
+      "bytes": 2367225
+    },
+    {
+      "name": "PLUGIN02-WIDGET-RETRY-PUBLICATION.json",
+      "sha": "e538e9a923c00557b92532ac359d9cc3234ba77c",
+      "bytes": 287737
+    },
+    {
+      "name": "PLUGIN03-BULK-RESTART-ACTUAL-PUBLICATION.json",
+      "sha": "7d8c387a799c112c1703e58db83e38eb26d1d171",
+      "bytes": 154561
+    },
+    {
+      "name": "PLUGIN03-BULK-RESTART-ROOT-SOURCE-PEER.json",
+      "sha": "7e58339958546ed9af191d2589b4f5bf55cdee47",
+      "bytes": 4727
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-AND-REDACTOR-PROPOSAL.json",
+      "sha": "b535a9e8884aba42fc36ea6f43295958677bfddc",
+      "bytes": 1030376
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-PUBLICATION-AND-BULK-PROPOSAL.json",
+      "sha": "0b06a4ee54550150987c83cf8195439d12cac75a",
+      "bytes": 228769
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-ROOT-SOURCE-PEER.json",
+      "sha": "8bd9bb0be2abbbb55963f4fa80bcd84021b3e2a5",
+      "bytes": 4567
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-RUNTIME-CONTROLS-PROPOSAL.json",
+      "sha": "910bb6ef9cfa9f4145e2fc1095075a5526a4c9db",
+      "bytes": 48043
+    },
+    {
+      "name": "PLUGIN03-GLOBAL-PUBLICATION-AND-PRELOAD-PROPOSAL.json",
+      "sha": "735ca955ad2ad79572cc3bebbf1856a9fc7a2e65",
+      "bytes": 311356
+    },
+    {
+      "name": "PLUGIN03-GLOBAL-TOGGLE-SOURCE-PROPOSAL.json",
+      "sha": "359d086f82004118c145fbaaaa0fc9b863000fed",
+      "bytes": 1382600
+    },
+    {
+      "name": "PLUGIN03-INSTALL-FORM-PROPOSAL.json",
+      "sha": "eb93f535211b3f502268cc589d0d5f51f03a13da",
+      "bytes": 96142
+    },
+    {
+      "name": "PLUGIN03-LOGS-VIEW-ACTUAL-PUBLICATION.json",
+      "sha": "75b3479d0404d24c8d234c2a6e954e842e71a403",
+      "bytes": 128475
+    },
+    {
+      "name": "PLUGIN03-LOGS-VIEW-PROPOSAL.json",
+      "sha": "9695b9671229e2499b15eb8a45b5167e82b159ae",
+      "bytes": 41183
+    },
+    {
+      "name": "PLUGIN03-LOGS-VIEW-ROOT-PEER.json",
+      "sha": "51e0a8bb848f1a733f6fd404becad51926ec6f99",
+      "bytes": 4202
+    },
+    {
+      "name": "PLUGIN03-REDACTOR-PUBLICATION.json",
+      "sha": "45d27cf799d68165cf1527c64ea4bad3461a6db9",
+      "bytes": 116570
+    },
+    {
+      "name": "PLUGIN03-REPLACEMENT-INSTALL-ACTUAL-PUBLICATIONS.json",
+      "sha": "d5cf50d94a38905da00818a562ea5640f0341e20",
+      "bytes": 294409
+    },
+    {
+      "name": "PLUGIN03-TOOLS-VIEW-ACTUAL-PUBLICATION.json",
+      "sha": "181e56ebaaab60f0c758f9332679d1644530feea",
+      "bytes": 137063
+    },
+    {
+      "name": "PLUGIN03-TOOLS-VIEW-PROPOSAL.json",
+      "sha": "84abf937ae46c2945def2497faafdc34968f9fb0",
+      "bytes": 200091
+    },
+    {
+      "name": "PLUGIN03-TOOLS-VIEW-ROOT-PEER.json",
+      "sha": "fe99df26d0ac1b6a646772bd772d46b0fa21296e",
+      "bytes": 5759
+    },
+    {
+      "name": "PLUGIN03-UNINSTALL-PUBLICATION-AND-REMOTE-ERROR-TRACE.json",
+      "sha": "da388a16ce762fd0520d01c120a38a10968c8220",
+      "bytes": 415259
+    },
+    {
+      "name": "PLUGIN03-UNINSTALL-ROOT-SOURCE-PEER.json",
+      "sha": "d3772e6a0a7970c9f130104817552ae4016765c9",
+      "bytes": 4597
+    },
+    {
+      "name": "PLUGIN03-UNINSTALL-SOURCE-PROPOSAL.json",
+      "sha": "eadaeaabf3d38172966871e86ba82a70f9a1c9dc",
+      "bytes": 120485
+    },
+    {
+      "name": "PLUGIN06-IMPORT-FLOW-PROPOSAL.json",
+      "sha": "401c3daa72148ed2fe2d13a9b1711dc42a7b0254",
+      "bytes": 128464
+    },
+    {
+      "name": "PLUGIN06-IMPORT-FLOW-ROOT-PEER.json",
+      "sha": "263af9a1d4e1fb33efac3f5ee6f18e23bac95eb0",
+      "bytes": 4137
+    },
+    {
+      "name": "PLUGIN06-IMPORTED-LABEL-PROPOSAL.json",
+      "sha": "78f77d8a8ce950492bad6d74dd022ab7ed9923cd",
+      "bytes": 1388588
+    },
+    {
+      "name": "PLUGIN06-IMPORTED-LABEL-ROOT-PEER.json",
+      "sha": "f43cd22f73104dbe0db9ead77815520bdca815f8",
+      "bytes": 4613
+    },
+    {
+      "name": "PLUGIN06-LOCALIZATION-ACTUAL-PUBLICATIONS.json",
+      "sha": "37d5bcf0e38c42bd81d957223907005181904479",
+      "bytes": 413907
+    },
+    {
+      "name": "PLUGIN06-RESOURCE-PREVIEW-PROPOSAL.json",
+      "sha": "82da334dd15ddf3b62e09ad88269e00360456f13",
+      "bytes": 267649
+    },
+    {
+      "name": "PLUGIN06-RESOURCE-PREVIEW-PUBLICATION.json",
+      "sha": "0193ff7c662c3b8ae184339a2c210722c4f15214",
+      "bytes": 237037
+    },
+    {
+      "name": "PLUGIN06-SKILL-METADATA-SEARCH-PROPOSAL.json",
+      "sha": "1bac5ba933d21e1cf68f66f25d55944a874a4629",
+      "bytes": 420955
+    },
+    {
+      "name": "PLUGIN06-SKILL-METADATA-SEARCH-PUBLICATION.json",
+      "sha": "cd1b2c9bd6969fbe623f1f4a03d466975a3a0bf0",
+      "bytes": 291789
+    },
+    {
+      "name": "PLUGIN06-SKILL-METADATA-SEARCH-ROOT-PEER.json",
+      "sha": "7f6961ed7bcb6b821b06fcb064796677fc2b1554",
+      "bytes": 7441
+    },
+    {
+      "name": "README.md",
+      "sha": "e2f2bcd6259c7b9846c64ffae8a7a63f1643a719",
+      "bytes": 2383
+    },
+    {
+      "name": "SIGNING-ACTUAL-PASS-AND-PUBLICATION.json",
+      "sha": "5dfa2095f69b2210f2dc649979111fff20811f15",
+      "bytes": 1404905
+    },
+    {
+      "name": "SIGNING-DIAGNOSTIC-PUBLICATION-AND-CALLER-PEER.json",
+      "sha": "94214eb3837cdced82a9d15f1f49e3a039dc9772",
+      "bytes": 257522
+    },
+    {
+      "name": "SIGNING-INSTALLED-IDENTITY-SOURCE.json",
+      "sha": "c73fb40a84a8343000727f6030907fd05141d6c3",
+      "bytes": 190139
+    },
+    {
+      "name": "SIGNING-SIX-TESTS-FAILED-AND-ENVIRONMENT.json",
+      "sha": "33ff4ad9f12c9aa3a1efd5ceb10f04773d655eb1",
+      "bytes": 530228
+    },
+    {
+      "name": "TEXTSTUDIO-C3-H-FULL-PEER.json",
+      "sha": "fd159b69c53c37109b166cbb91c9f4a132ef9052",
+      "bytes": 76899
+    },
+    {
+      "name": "TEXTSTUDIO-COMPILE-FAILURE-AND-MACOS-FIX.json",
+      "sha": "147418d8595bfbfa5cfe54652bb5c335265eb636",
+      "bytes": 488180
+    },
+    {
+      "name": "TEXTSTUDIO-FIRST-COMPILE-FAILURE-ARTIFACT.json",
+      "sha": "3b17e33e486571aa49223c7aeb7a42e92114e161",
+      "bytes": 23063
+    },
+    {
+      "name": "TEXTSTUDIO-INSTANCE-ACTUAL-PUBLICATION.json",
+      "sha": "dd5782e45b3f01a5ccb8c42aed7733bb2357b42b",
+      "bytes": 1184839
+    },
+    {
+      "name": "TEXTSTUDIO-INSTANCE-C1-CORRECTION-REQUIRED.json",
+      "sha": "67a5d99bff9f36e86c4f7d9d698cdae19216c9bd",
+      "bytes": 1311187
+    },
+    {
+      "name": "TEXTSTUDIO-INSTANCE-C2-CORRECTION.json",
+      "sha": "261522ff3dfb334c917e39652e9b2ffe6bc5a5eb",
+      "bytes": 265455
+    },
+    {
+      "name": "TEXTSTUDIO-INSTANCE-H-C1-C2-FULL-PEER.json",
+      "sha": "9901c5717573f6aab4b668efe2ce1492749703c3",
+      "bytes": 1969881
+    },
+    {
+      "name": "TEXTSTUDIO-NATIVE3-ACTUAL-THREE-PASS.json",
+      "sha": "cefc1023d20c7d3c4e6b607c10ae7983b1084375",
+      "bytes": 257553
+    },
+    {
+      "name": "TEXTSTUDIO-NATIVE3-PASS-ARTIFACT-COURIER.json",
+      "sha": "53d1984219f9bb43f6fcd94114467e47972dc836",
+      "bytes": 13338
+    },
+    {
+      "name": "TEXTSTUDIO-NATIVE3-WORKFLOW-H-PEER.json",
+      "sha": "234cb55d72f9cdff68759d8525a7ff6cdfab88e4",
+      "bytes": 393277
+    },
+    {
+      "name": "TEXTSTUDIO-NATIVE3-WORKFLOW-PROPOSAL.json",
+      "sha": "a460005f2306c6ff4d15697640e8148cc6c43770",
+      "bytes": 293711
+    },
+    {
+      "name": "TEXTSTUDIO-NATIVE3-WORKFLOW-PUBLICATION.json",
+      "sha": "787a29aad5e1b11f761a7970160c651fc573e5af",
+      "bytes": 311519
+    },
+    {
+      "name": "UPDATE-20261212T0659UTC.json",
+      "sha": "540f0c30962b4944d8cfe705b88e85efd1dbecf2",
+      "bytes": 7006
+    },
+    {
+      "name": "UPDATE-20261212T0726UTC.json",
+      "sha": "2b7c435e15251e62a2d01c8103ff713509c51857",
+      "bytes": 9643
+    },
+    {
+      "name": "UPDATE-20261212T0805UTC.json",
+      "sha": "2c794f6c5a95ee3bcf88c573478051e4fb311de5",
+      "bytes": 8787
+    },
+    {
+      "name": "UPDATE-20261212T0904UTC.json",
+      "sha": "73e713e8ee58710e02ad3fe1ff558328beb2eb58",
+      "bytes": 11611
+    },
+    {
+      "name": "UPDATE-20261212T0950UTC.json",
+      "sha": "e8e139e933744cd27de9dea3e4e847db45df9617",
+      "bytes": 12655
+    },
+    {
+      "name": "UPDATE-20261212T1036UTC.json",
+      "sha": "0bfc770d57c52036c9cc3902c303c286910cb48b",
+      "bytes": 19427
+    },
+    {
+      "name": "UPDATE-20261212T1130UTC.json",
+      "sha": "c2429b92ab526493a136e981cd2d8c38718400d1",
+      "bytes": 30396
+    },
+    {
+      "name": "UPDATE-20261212T1324UTC.json",
+      "sha": "69e9944f30f287a91bef592761421db88ae64b78",
+      "bytes": 23046
+    },
+    {
+      "name": "WORKFLOW-DISPLAYED-SOURCE-CANDIDATE02.json",
+      "sha": "2e8dc0cc24f6676563b9a4ddb6fad324a2e8ab97",
+      "bytes": 528337
+    },
+    {
+      "name": "WORKFLOW-DISPLAYED-SOURCE-PROPOSAL01-CORRECTION-REQUIRED.json",
+      "sha": "1b97b2948625a295e7ab3ef392defaad2e8cb687",
+      "bytes": 2651145
+    },
+    {
+      "name": "WORKFLOW-DISPLAYED-SOURCE-PUBLICATION.json",
+      "sha": "677f991e0a9b7aa7db863c4491ff7073dbc711f9",
+      "bytes": 572531
+    }
+  ],
+  "newCapsules": [
+    {
+      "name": "AGENT06-READVIEW-PROPOSAL.json",
+      "sha": "eee877217181483d9920b570e892f324158fc05e",
+      "bytes": 213233,
+      "sha256": "722e83c417f6b4f9a5c6bb9237398379659919c82d42457feefa478ad77afbcd",
+      "scope": "Complete actual source proposal and original input evidence."
+    },
+    {
+      "name": "AGENT06-EXPORT-PUBLICATION.json",
+      "sha": "bfad3e642d55ca1b4e97a50d6a8ee4dfa7057b86",
+      "bytes": 191147,
+      "sha256": "de2adb4feb4549ee9da6a4e8cc7b16e79c61e79b071ded742df00680d8fb3f16",
+      "scope": "Actual842e publication and M ReadView peer."
+    },
+    {
+      "name": "AGENT06-READVIEW-PUBLICATION.json",
+      "sha": "096628dc9964643f04f58f6a439e7f50c73b590b",
+      "bytes": 166446,
+      "sha256": "988fb2bf52ed312bb763abe37412c389a984c948cd1c26a0b1dae489256b02c7",
+      "scope": "Actualb0b756 publication, complete providers and closure."
+    },
+    {
+      "name": "AGENT06-PROVENANCE-HANDOFF-NO-EDIT.json",
+      "sha": "3bac58b6e0ae67ed5f2b310ceef149ce8a53d844",
+      "bytes": 477679,
+      "sha256": "5384efaada7dd00fcdbac2cea2ed4139e84809dfbd7290440d7720222d349bb7",
+      "scope": "Full original bounded source investigation; scopedNO_EDIT, not whole-task completion."
+    },
+    {
+      "name": "TEXTSTUDIO-UIKIT-FONT-PROPOSAL.json",
+      "sha": "7fc1716f0a0cb9bb153e0abd46f3179a558237ee",
+      "bytes": 84932,
+      "sha256": "238dd19bc3a0e129279a531a712232dbf740ae96e5a1ec95ad581683a9a41e73",
+      "scope": "Original UIKit font correction."
+    },
+    {
+      "name": "TEXTSTUDIO-UIKIT-FONT-ROOT-PEER.json",
+      "sha": "c529d3b19a956ce77f1c421d00cd232155826ff8",
+      "bytes": 5270,
+      "sha256": "34798d48484020c68afbf604ececa3955d8d9d62b1f235c0da8c5de8a1661333",
+      "scope": "Independent production font peer."
+    },
+    {
+      "name": "TEXTSTUDIO-UIKIT-FONT-PUBLICATION-AND-MAIN-INTAKE.json",
+      "sha": "e0e110d541d7f4fba5a291c363d1aa03cafc5d56",
+      "bytes": 532874,
+      "sha256": "3f48eacf4da516d4dce6bdeaa7877ad0d2c6499ddd2889e2d72aed2af7d36383",
+      "scope": "Actualc83 publication and four-file coherent Main intake; old AppKit3 unchanged."
+    },
+    {
+      "name": "AGENT06-KNOWLEDGE-FIRST-SORT-PROPOSAL.json",
+      "sha": "13fe79da6062bca17caedb6f68c98408b3554fe4",
+      "bytes": 73385,
+      "sha256": "2b4ee99053efd14e78033f2f26623de82c452f90a7f2b61562f7f14dd4a320c9",
+      "scope": "Original first-hunk proposal; separate publication remained unentered."
+    },
+    {
+      "name": "AGENT06-KNOWLEDGE-COMBINED-PROPOSAL.json",
+      "sha": "352b02da60f3c3080d4803efba77220ad542dbf6",
+      "bytes": 150316,
+      "sha256": "c10596fb3b89faab866387503bb13db8ec2c6e4bbcdb2bf1c5d0002ed71bd195",
+      "scope": "Exact combined empty-query sort and refresh/current-query candidate, M first-hunk peer preserved."
+    },
+    {
+      "name": "AGENT06-KNOWLEDGE-COMBINED-ROOT-PEER.json",
+      "sha": "a6bef52bbc25351951ba9cbd7861b82a467041e2",
+      "bytes": 2463,
+      "sha256": "0bc5453ed06edea8f8ea89a0e9517130ede130abe6ff1db24eb42d780bdf7967",
+      "scope": "Root source peer; subsequent actual new refresh joins complete."
+    },
+    {
+      "name": "AGENT06-MEMORY-SAVE-PROPOSAL.json",
+      "sha": "0da568474d7a63e693366ecda40552e20799910e",
+      "bytes": 89105,
+      "sha256": "f7dffa3512e447caad1518b9f5ad8c76039adbc0ac8c3eab4f4952bf449d1a90",
+      "scope": "Original MemoryArchive save feedback and same pending object retry."
+    },
+    {
+      "name": "AGENT06-MEMORY-SAVE-ROOT-PEER.json",
+      "sha": "d29c509b31fb03d780565cd784f2ddd65088986c",
+      "bytes": 2471,
+      "sha256": "48d5c21d2912340463e6161a18563fbc18615246a477af3419f1786e435344b5",
+      "scope": "Root source peer, no native failure injection."
+    },
+    {
+      "name": "AGENT06-MEMORY-SAVE-PUBLICATION.json",
+      "sha": "e7194ea3aa0c8691e6ed8d195db7409d12b841df",
+      "bytes": 196186,
+      "sha256": "3966ea90fe5e931feaea030d9104ba66437cc02462e584b98f0fd76f3cce4a4b",
+      "scope": "Actuale962 publication, compare alignment refusal plus complete qualification, all9 providers/closure."
+    },
+    {
+      "name": "AGENT06-KNOWLEDGE-TITLE-PROPOSAL.json",
+      "sha": "59d5636ce3af98fe258444e3cf55fe699b10fec4",
+      "bytes": 263448,
+      "sha256": "34b5e3fe33bcdc54f83a9355753ed21cb72e8a84dba2546fe127ed5ca9bb568e",
+      "scope": "Original title-save feedback with explicit equality/empty commit persistence behavior."
+    },
+    {
+      "name": "AGENT06-KNOWLEDGE-TITLE-ROOT-PEER.json",
+      "sha": "8a53cf627f55ef53680d1dce27de288df864252e",
+      "bytes": 2731,
+      "sha256": "d6461ab8cf04ba9b08ad72f8845ba6467f233825842418fba60cbb2fd7a6fb6c",
+      "scope": "Independent title source/whole-file peer."
+    },
+    {
+      "name": "AGENT06-KNOWLEDGE-TITLE-PUBLICATION.json",
+      "sha": "07b0f5b05e945fb37f314fd0a0f3e7cfe427e629",
+      "bytes": 235628,
+      "sha256": "1e56794eecfe39a7b9108f565963ade9e9c4c290c9a5049d80ab59708f73a38a",
+      "scope": "Actual16eec title publication, full9 providers/peer/closure and authored task update."
+    },
+    {
+      "name": "CANONICAL-TOOL-PREPARATION-PRODUCTION-PROPOSAL.json",
+      "sha": "185969aaae53f501010ff19893b530f36359e8fa",
+      "bytes": 1825528,
+      "sha256": "7260e4b0257319c7cf9d45861eacc5f59430878aa04fa35254ca6ff8af3a8707",
+      "scope": "All53 source artifacts and twelve complete production pairs/patch."
+    },
+    {
+      "name": "CANONICAL-TOOL-PREPARATION-PRODUCTION-ROOT-PEER.json",
+      "sha": "f58935ee5014dfb2f75a6060b0bac716d0fe1d14",
+      "bytes": 9409,
+      "sha256": "3503b83ae2ad21f6338ae6430dacc1124f1ee5d974d6bd6a69d35da50bbd1e53",
+      "scope": "Root complete production/authentication/source authority peer."
+    },
+    {
+      "name": "CANONICAL-TOOL-PREPARATION-FIXTURE-PROPOSAL.json",
+      "sha": "9353ad6604496a77444afffb6dcdd41e03894cd0",
+      "bytes": 948430,
+      "sha256": "12583a58fd68459d144a1155ab9dec7f68977c39874c8c731ff7d80268e2f5ec",
+      "scope": "Actual six-method/seven-invocation fixture through original Session/Host/dispatcher, NOT_RUN."
+    },
+    {
+      "name": "CANONICAL-TOOL-PREPARATION-FIXTURE-ROOT-PEER.json",
+      "sha": "32d23b02d6d6fa9480be529835692692e4c47bc1",
+      "bytes": 4590,
+      "sha256": "a9e99081af0ae1c8a9814991a4376f250f6de2536449b6f539bdca5eeafb998d",
+      "scope": "Independent complete42-artifact fixture source peer."
+    },
+    {
+      "name": "CANONICAL-TOOL-PREPARATION-PUBLICATION.json",
+      "sha": "62119bb8ad5cb744d14a4b112277effa943ce448",
+      "bytes": 2936718,
+      "sha256": "18782be1800a5c228b008c1fccd0d242f9a635a3b131b7c850a1065163c7e045",
+      "scope": "Actual6c224 publication,20full immutable postimages/26providers, genuine project/scheme route and Main intake."
+    },
+    {
+      "name": "CANONICAL-PUBLIC-CALLER-SOURCE-FINDINGS.json",
+      "sha": "edcfcd6c52d028b76d1f184a98dcb47c5c6ea611",
+      "bytes": 190283,
+      "sha256": "b92f902e83e98d65225a613425bc96cc42bd2df530d13904f44841a60efd864d",
+      "scope": "Original public getter/Controller configured-catalog gaps; read-only, Main owns current integration."
+    },
+    {
+      "name": "TEXTSTUDIO-UIKIT-COMPONENT-PROPOSAL.json",
+      "sha": "47ea7c3494eeb2ef65348e664f5ea881c06e3b73",
+      "bytes": 509505,
+      "sha256": "723bc706943fb756469f108850081b81b4dc65bd0a9a0b7a9342023f9d070722",
+      "scope": "One mounted UIKit method and original workflow route; all31 complete artifacts."
+    },
+    {
+      "name": "TEXTSTUDIO-UIKIT-COMPONENT-ROOT-PEER.json",
+      "sha": "dd45dc3936ed6edfb8ec07e796ff8dfd26792f9f",
+      "bytes": 4521,
+      "sha256": "98036db181772ae17a414bf845297a5620b383e245912f4588c36917606a8597",
+      "scope": "Source/route peer with full old-fixture and unrelated-job preservation."
+    },
+    {
+      "name": "TEXTSTUDIO-UIKIT-COMPONENT-PUBLICATION.json",
+      "sha": "887ba770a1d113eb98b2204445b63d8bbe24d232",
+      "bytes": 630995,
+      "sha256": "ad4ec08bee966c8b23e39e921983c0d5f6bbbbda7497124f164f44eb9c3b5bdd",
+      "scope": "Actual9a12 two-file publication, all3W7R providers and original source/manifest equivalence."
+    },
+    {
+      "name": "TEXTSTUDIO-UIKIT-ONE-DISPATCH.json",
+      "sha": "2672d547deccc3aaecc3832ac8e0142bfe871c9f",
+      "bytes": 49474,
+      "sha256": "5e4eb014c10af1ba398c01ddc473c613840b5688297e0a989575ccb8d8f60bc9",
+      "scope": "Root single204 dispatch, exact source baseline/ref and actualrun48988139428 correlation; M sole watcher, result pending."
+    },
+    {
+      "name": "AGENT06-RETAINED-FILE-ORIGINAL-CONTRACT-INTAKE.json",
+      "sha": "2655370778ae944375a9c80e7ae998a535429f74",
+      "bytes": 229973,
+      "sha256": "e0bdafb4bd3c8d1212b903deb8a3d352513e9b73954c16762ca7cdbdf2d6ff36",
+      "scope": "Five complete original files/providers; physical delete primitive distinct from issued read/metadata/Forget authority; no destructive action."
+    }
+  ],
+  "current": {
+    "canonical": {
+      "commit": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+      "tree": "31d236e27acf080b41004d8ef3f33945310694a7",
+      "soleParent": "53b1c4d4f8ef155fa7553cf06a0471e94ba2e0aa",
+      "files": 20,
+      "sourceOnly": true,
+      "newFixture": "6 methods / 7 planned invocations, AUTHORED_NOT_RUN",
+      "originalRelevantUnrun": "Including previous contribution fixture:13methods/15planned, not discovered/executed",
+      "currentPublicCallerFollowups": "Two positive configured-catalog caller findings delivered to sole Main composer; H does not write its active getter or Controller."
+    },
+    "product": {
+      "Memory": "e9628d9f59fbb944767faf10a3785fe30e9cb051",
+      "KnowledgeTitle": "16eec69e13797e376eca7cf240ae055522d66fa8",
+      "ReadView": "b0b7565361d76e18aaf3fa37c678c8daf49c2b28",
+      "Export": "842e636859522460588da0dc885f9f5523e2f1b0",
+      "status": "Actual isolated source publication only; original tasks open/native acceptance not inferred",
+      "KnowledgeCombined": "ACTUAL1bfcd732b9b17b4cff6dd37c95c7c8cb77b63583/tree464edb58259cf23347f98561eaceca76e32dee4e/solef91,newhanlin/agent06-knowledge-search-consistency-8c41bf36.1file2hunks2+/4−,full17539/e754postimage,9calls3W6Rclosed15:07:49.658/laterACK15:08:07.246;terminalcourierforthcoming. Firstproposalremainedunentered;allrefreshjoinscomplete.",
+      "NextTransforms": "Original editable-input/late Optimize/Translate result bug, B minimal input/binding/request ownership scope; new joins pending."
+    },
+    "TextStudio": {
+      "fontSource": "c83ef74705d8574bdd6a5a955073d2318fe57f47",
+      "UIKitFixtureSource": "9a12fa5e3d078ae195d8d8d9cef17d8cd7e28976",
+      "UIKitRun": {
+        "id": 48988139428,
+        "head_sha": "9a12fa5e3d078ae195d8d8d9cef17d8cd7e28976",
+        "head_branch": "hanlin/textstudio-native-tests-8c41bf36",
+        "event": "workflow_dispatch",
+        "workflow_id": 360824688,
+        "run_attempt": 1,
+        "created_at": "2026-12-12T14:54:16Z",
+        "run_started_at": "2026-12-12T14:54:16Z",
+        "status": "in_progress",
+        "path": ".github/workflows/validate-expo-runtime-spike.yml",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48988139428"
+      },
+      "UIKitStatus": "Active original package UIKit step; no result yet; M sole watcher/Root single dispatch",
+      "acceptedPrior": "Original342d run48977907259 three AppKit passes retained unchanged, not replayed",
+      "MainIntake": "Main actual0f2cd3984258b20abd5f9aa1861a47e3ad4c8f42 four-file source intake, not Mac-adopted/native accepted"
+    },
+    "Main": {
+      "ownerReportedSource": "703d57ad9b847bee05b4a68c24f62dd089974510",
+      "job": "job_45b43a214449",
+      "actual": "Focused Dynamic Type PASS/BFT0/TWB0, visual80pt atAX5 versus77.248 threshold; physicalFULLaeced3b3/981870 returned69identities/6GiBRAM5GiBNEW",
+      "fullUI46": "NOT fully accepted; previous11PASS1FAIL34NOT_RUN remains separately attributed",
+      "next": "Sole original Main composer handles source0f2 adoption, genuine tracked lock and later canonical integration",
+      "resource": "No Root shared-Mac entry granted. Original Mini30/FULL/660 ready0, unresolved Mini and SDK metadata scopes remain charged/unknown as recorded."
+    },
+    "acceptedOriginalDomainTests": {
+      "source": "aa02dbe54abc369325ab98cf17238bf4b09d2b44",
+      "CI": "1cb64ccd4804aa8d035cb5608eef9608459adf6c",
+      "run": 48986705469,
+      "job": 150671752076,
+      "evidenceCommit": "d54290528efd75ebc8edf006c5e04237aed0488b",
+      "result": "2PASS/0FAIL/0SKIP/0EXTRA, full original postchecks and physical return; prior selector/summary failures preserved; count remains two",
+      "scope": "Declaration metadata and missing/revoked authority only; not whole Application/provider/Notebook UI."
+    },
+    "communications": {
+      "manualHebrewMailUTC": "2026-12-12T15:01:47Z",
+      "nextManualDueUTC": "2026-12-12T15:31:47Z",
+      "automation": false,
+      "rootAsanaStory": "1221439380952472",
+      "context": "sentinelx_context_sxc_26T2NE9M",
+      "actualContextRevision": 107,
+      "threeChildren": "All active, no overlapping writers; reuse accepted evidence."
+    },
+    "release": "No new verified TestFlight. Main149204 sole dispatcher identified, still unsigned/unuploaded. Mini8403 current signing/reservation/ASC owner inputs unresolved; no canceled login restart or credential extraction."
+  },
+  "privacy": "The27 newly referenced capsules and this authored index contain repository source, exact operational providers and authored source findings; no new raw private task corpus, email body or secret export. Existing98 files remain byte-identical.",
+  "continuation": "Continue after build, release, or compaction. Do not treat evidence publication as task completion."
+}

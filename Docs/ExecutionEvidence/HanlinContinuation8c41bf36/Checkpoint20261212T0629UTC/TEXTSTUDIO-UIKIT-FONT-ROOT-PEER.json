@@ -1,0 +1,95 @@
+{
+  "schema": "ROOT_TEXTSTUDIO_UIKIT_DYNAMIC_TYPE_INDEPENDENT_SOURCE_PEER_V1",
+  "decision": "SOURCE_CLEAR_NOT_COMPILED_NOT_RUN",
+  "reviewer": "/root",
+  "reviewedAtUTC": "2026-12-12T13:34:07.063Z",
+  "proposal": {
+    "gitBlob": "7fc1716f0a0cb9bb153e0abd46f3179a558237ee",
+    "bytes": 84932,
+    "sha256": "238dd19bc3a0e129279a531a712232dbf740ae96e5a1ec95ad581683a9a41e73"
+  },
+  "base": "342d1e69c2b943a6748a01eeccead1bc074fac3a",
+  "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+  "fullArtifactPins": [
+    {
+      "name": "source/BEFORE.swift",
+      "bytes": 36771,
+      "sha256": "c7021cfa172a2568c69e50e0ba12418ba5bc4a742bfd9883f75dfdda7113173d",
+      "gitBlob": "270fd3f05807f5dff19e6679b20ddda4c4aeb4d3"
+    },
+    {
+      "name": "source/AFTER.swift",
+      "bytes": 36963,
+      "sha256": "03c6f8009ef717263b08fa499cc245c6f8aa1bccef21e266e7219620827d3e5f",
+      "gitBlob": "24b87eb9761bd8aed65007d999834c9b79dcc33d"
+    },
+    {
+      "name": "source/SOURCE.patch",
+      "bytes": 1261,
+      "sha256": "be764272c26c2ad3f5b8caa69b91645d8ae467a4c8b43e9225fc11721fc096a6",
+      "gitBlob": "0fd5171c95320a834e71e22aa9446a9d9f482309"
+    },
+    {
+      "name": "FINDING-AND-PLAN.json",
+      "bytes": 3579,
+      "sha256": "f275ecad31bf9f2a5c4d21b814a90f2f9d52b92060f9ddd16272b94072727682",
+      "gitBlob": "c4c7e69ad40d31e2f032c05c13d6659a6a4697ec"
+    },
+    {
+      "name": "MECHANICAL.json",
+      "bytes": 969,
+      "sha256": "cca313b096476c65296bac7f459ed20d7edd0f1c56fb03a9f5b90fcd1df6c02a",
+      "gitBlob": "d414e5a6165533599dc423312a3c3ac5a2c949f6"
+    }
+  ],
+  "proof": {
+    "wholeForward": true,
+    "wholeInverse": true,
+    "hunks": 1,
+    "additions": 5,
+    "deletions": 2,
+    "exactSingleFontBlockReplacement": true,
+    "entireAppKitSuffixExact": true,
+    "AppKitSuffixBytes": 7043
+  },
+  "findings": [
+    "The actual existing makeUIView constructs a plain regular monospaced UIFont using only the numeric pointSize of a preferred body font, then enables automatic content-size-category adjustment. The complete held UIKit branch has no later font assignment or trait observer; updateUIView only refreshes the store text. This establishes a source contract mismatch, not a reproduced device failure.",
+    "The replacement obtains the body point size for the standard large content-size category, creates the same regular monospaced base font, and assigns the result of UIFontMetrics(forTextStyle: .body).scaledFont(for:). It retains the existing automatic-adjustment flag. The assigned object now uses UIKit's documented scaling path, and the base size avoids scaling an already category-adjusted numeric size again.",
+    "Only the original font creation block changes. The whole-file forward/inverse proof and exact replacement show unchanged store/frontier/epoch bindings, delegate, text/background/alignment/accessibility identifier, admission/retirement/dismantle/error and CAS/receipt code. The entire original AppKit suffix is byte-identical. No new native helper, observer, schema, global state or replacement UI is introduced.",
+    "This source review does not certify initial or subsequent UIKit rendering at every content-size trait, accessibility/RTL/VoiceOver behavior, or full application acceptance. Actual existing-editor validation must change the real UIKit content-size category and check the resulting font while retaining the draft and operation semantics."
+  ],
+  "primarySources": [
+    {
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategoryadjusting/adjustsfontforcontentsizecategory.md",
+      "retrieval": "Root direct primary Markdown read, turn513171179view0",
+      "paraphrase": "Automatic category updates require an assigned font produced by a preferred-font API or a UIFontMetrics scaling method. The text control replaces its font when the category changes."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/uikit/scaling-fonts-automatically.md",
+      "retrieval": "Root direct primary Markdown read, turn513171179view1",
+      "paraphrase": "A custom base font should have a size suited to the standard large category before metrics scaling; the text control's automatic adjustment remains enabled."
+    }
+  ],
+  "acceptedPriorResult": {
+    "source": "342d1e69c2b943a6748a01eeccead1bc074fac3a",
+    "run": 48977907259,
+    "cases": 3,
+    "status": "PASS",
+    "terminal": "cefc1023d20c7d3c4e6b607c10ae7983b1084375",
+    "scope": "Original AppKit fixture result only. This later UIKit proposal is not in that checkout and has not run; no AppKit test replay is requested."
+  },
+  "counts": {
+    "immutableCapsuleReads": 1,
+    "productSourceReads": 0,
+    "sourceWrites": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "sharedMacAllocation": 0
+  },
+  "sourcePublicationConditions": [
+    "Actual exact new UIKit-font-block no-overlap replies requested through root2808 from Main/SDK/PRO.",
+    "Qualify current owned branch342d and original complete Views preimage before the single isolated source publication."
+  ],
+  "privacy": "Source-derived analysis, primary documentation URLs and short paraphrases only. No raw private Asana notes or raw copied documentation."
+}
