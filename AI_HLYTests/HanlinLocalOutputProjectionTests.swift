@@ -55,4 +55,67 @@ struct HanlinLocalOutputProjectionTests {
             #expect(reasoning.isEmpty)
         }
     }
+
+    @Test
+    func reasoningCompletionKeepsAnswerSeparateAcrossChunkBoundaries() {
+        let cases: [(reasoning: String, answer: String)] = [
+            ("thought</think>", "answer"),
+            ("<think>מחשבה e\u{301}</think>", " \nשלום <tag>תשובה</tag>\te\u{301} "),
+            ("thought</think>", "answer</think>tail"),
+            ("thought</think>", "")
+        ]
+
+        for item in cases {
+            let input = item.reasoning + item.answer
+            let splitInputs = input.indices.dropFirst().map { boundary in
+                [String(input[..<boundary]), String(input[boundary...])]
+            }
+            let partitions = [[input]] + splitInputs + [
+                input.map { String($0) },
+                input.unicodeScalars.map { String($0) }
+            ]
+
+            for chunks in partitions {
+                var projection = HanlinLocalOutputProjection(supportsReasoning: true)
+                var text = ""
+                var reasoning = ""
+                for chunk in chunks {
+                    let continuing = projection.consume(
+                        chunk,
+                        onText: { text += $0 },
+                        onReasoning: { reasoning += $0 }
+                    )
+                    #expect(continuing)
+                }
+                #expect(text.utf8.elementsEqual(item.answer.utf8))
+                #expect(reasoning.utf8.elementsEqual(item.reasoning.utf8))
+                #expect(projection.accumulatedOutput.utf8.elementsEqual(input.utf8))
+            }
+        }
+    }
+
+    @Test
+    func unfinishedReasoningPreservesEverySuppliedByte() {
+        let inputs = ["", "thought", "thought<", "thought</", "thought</thi", "מחשבה e\u{301}</think"]
+
+        for input in inputs {
+            let partitions = [[input], input.map { String($0) }, input.unicodeScalars.map { String($0) }]
+            for chunks in partitions {
+                var projection = HanlinLocalOutputProjection(supportsReasoning: true)
+                var text = ""
+                var reasoning = ""
+                for chunk in chunks {
+                    let continuing = projection.consume(
+                        chunk,
+                        onText: { text += $0 },
+                        onReasoning: { reasoning += $0 }
+                    )
+                    #expect(continuing)
+                }
+                #expect(text.isEmpty)
+                #expect(reasoning.utf8.elementsEqual(input.utf8))
+                #expect(projection.accumulatedOutput.utf8.elementsEqual(input.utf8))
+            }
+        }
+    }
 }

@@ -85,11 +85,16 @@ struct HanlinLocalOutputProjection {
         accumulatedOutput += delta
         
         if isReasoning {
-            onReasoning(delta)
-            if accumulatedOutput.contains(reasoningFlag) {
+            if let closing = accumulatedOutput.range(of: reasoningFlag) {
                 isReasoning = false
-                let afterClose = accumulatedOutput.components(separatedBy: "</think>").last ?? ""
+                prefixStripped = true
+                let afterClose = String(accumulatedOutput[closing.upperBound...])
+                // The completed marker's suffix belongs only to the answer.
+                let reasoningBytes = delta.utf8.dropLast(afterClose.utf8.count)
+                onReasoning(String(decoding: reasoningBytes, as: UTF8.self))
                 onText(afterClose)
+            } else {
+                onReasoning(delta)
             }
         } else {
             if !prefixStripped {
