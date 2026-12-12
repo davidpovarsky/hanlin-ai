@@ -1,0 +1,102 @@
+{
+  "schema": "HANLIN_ROOT_PLUGIN06_IMPORTED_BADGE_PEER_V1",
+  "status": "SOURCE_CLEAR",
+  "reviewer": "/root",
+  "task": "1221194203688852",
+  "candidate": {
+    "gitBlob": "78f77d8a8ce950492bad6d74dd022ab7ed9923cd",
+    "bytes": 1388588,
+    "sha256": "24ce6202cd249ee24564fd54737e452563651dea46a075ced1834e9d8d51ae7d",
+    "entryCount": 18,
+    "aggregateEntryBytes": 1216138,
+    "allPinsExact": true
+  },
+  "sourceBase": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+  "scope": {
+    "view": "AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift",
+    "newResource": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillSourceLabels.xcstrings",
+    "before": {
+      "bytes": 32181,
+      "sha256": "7e181465ecf18bb7dc6e18b4cd389cb72d420950c36245620b518d4557057a3a",
+      "gitBlob": "d3bede45743b10f3cef89de57a0edf9023fcafc7"
+    },
+    "after": {
+      "bytes": 32263,
+      "sha256": "aafdd79c39bbb6ed0c75a94563b047ab810c9cd2ae261dc831d1b1047e55d57d",
+      "gitBlob": "b55b071d1c4479ba5d28eaeeb5dd98dd4faf7d1b"
+    },
+    "table": {
+      "bytes": 632,
+      "sha256": "7b2ecefccb28646ecf9077bc9edfeb1f382233b0f6769dae99319b5cf33afa7b",
+      "gitBlob": "5e2163fab5d845ffef3080d6b4b5a0d9462f5159"
+    },
+    "patch": {
+      "bytes": 1843,
+      "sha256": "6a4998f8a51fb10f9c7097fd5db028f913f2ad4cc0dbe81e1dd818d77be7148e",
+      "gitBlob": "f76223c346e057e7853d44288a15b39c127d65c5"
+    }
+  },
+  "actualOriginalJoins": [
+    {
+      "id": "R01-DETAIL-VIEW",
+      "fullBodyMatches": true,
+      "actualGit": "d3bede45743b10f3cef89de57a0edf9023fcafc7",
+      "pin": {
+        "bytes": 32181,
+        "sha256": "7e181465ecf18bb7dc6e18b4cd389cb72d420950c36245620b518d4557057a3a"
+      }
+    },
+    {
+      "id": "R04-SDK-SKILL-L10N",
+      "fullBodyMatches": true,
+      "actualGit": "8cc7f1e44734cc8f2530ad0f34f1c7ab3616a44b",
+      "pin": {
+        "bytes": 11195,
+        "sha256": "4d8297e207962347b52b84d10fd7c65b42d308e91cf54c42a8de43649bb8a059"
+      }
+    },
+    {
+      "id": "R09-PRESENTATION-PACKAGE",
+      "fullBodyMatches": true,
+      "actualGit": "fdfc08d37be529f2b61eba11a7f348bacfacac8a",
+      "pin": {
+        "bytes": 6427,
+        "sha256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c"
+      }
+    }
+  ],
+  "findings": [
+    "Actual original SkillStore produces imported records from a real originURL; original DetailView .imported badge uses a literal English String. This is a supported reachable source case, with no claim for the separate Package badge.",
+    "The complete original view already imports HanlinLocalization. Its public bundle is the original Bundle.module. Both full actual f91 root and nested package manifests process this target's Resources directory; the new explicit table therefore uses the original resource owner and not Bundle.main.",
+    "Original SkillL10n matches Hebrew/Chinese preferred languages then falls back to its named table. Complete original dictionary/table/resource evidence lacks this Imported key. The separate Imported package key has different semantics and is not substituted.",
+    "Independent strict whole forward and inverse prove exactly one view replacement. The full new-file diff reconstructs the exact 632-byte JSON table. Only Imported exists, with unchanged English and explicit Hebrew/zh-Hans translations. The actual original69-row resource tree is complete and proves the new filename absent.",
+    "All other source badges/colors, imported identity, management actions, errors, persistence, instruction/resource operations and the global catalog/helper remain byte-identical. No new helper, workflow, runtime or mirror test is introduced."
+  ],
+  "mechanical": {
+    "viewWholeForwardInverse": true,
+    "hunks": 1,
+    "additions": 1,
+    "deletions": 1,
+    "newResourceDiffExact": true,
+    "newResourceJSONParsed": true,
+    "totalFiles": 2,
+    "totalAdditions": 31,
+    "totalDeletions": 1
+  },
+  "publication": {
+    "author": "/root/backlog_product",
+    "nextParent": "c9f1d91ad9de20068a78a2d3145e4ac7ff2c3779",
+    "nextTree": "5eb33b2fda2b13628af990165ba89747e0c662e5",
+    "planBytes": 7954,
+    "planSHA256": "6c9cae7916b528e47f27e39ff3c4ef7c4ab27c3ee441f30fb9a5c623a96fec95",
+    "scope": "B's current actual two-path owner joins and exact postimage/tree verification remain required; original proposal null future parent remains history."
+  },
+  "limits": {
+    "compiler": "NOT_RUN",
+    "native": "NOT_RUN",
+    "renderedLocaleAccessibility": "NOT_RUN",
+    "newTests": 0,
+    "sourceMutationByRoot": 0,
+    "wholePluginCenterAcceptance": "NOT_CLAIMED"
+  }
+}

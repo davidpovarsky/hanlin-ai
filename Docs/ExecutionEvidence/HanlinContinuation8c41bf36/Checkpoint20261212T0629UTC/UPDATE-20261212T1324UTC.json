@@ -1,0 +1,621 @@
+{
+  "schema": "HANLIN_CONTINUATION_APPEND_ONLY_EVIDENCE_UPDATE_V1",
+  "createdUTC": "2026-12-12T13:24:05.873Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "previousAnchor": "0bd39501abc0eafcd7bfd8736573d9953dcb691b",
+  "previousTree": "f4b87a3aa2c7824cd4e5f268cdb0f72b3bbe86ea",
+  "preservation": "All prior 69 files remain byte-for-byte at their original Git blobs. This commit adds immutable existing source/peer/publication/test evidence and this index only; no product source or private Asana task-note export.",
+  "counts": {
+    "priorFiles": 69,
+    "newPayloads": 28,
+    "newIndex": 1,
+    "expectedTotal": 98,
+    "productPathsChanged": 0
+  },
+  "added": [
+    {
+      "name": "TEXTSTUDIO-C3-H-FULL-PEER.json",
+      "sha": "fd159b69c53c37109b166cbb91c9f4a132ef9052",
+      "bytes": 76899,
+      "sha256": "0bfc692b2fd1f9735aba97b174892641bee8151296bb0d9aed9969a989227641"
+    },
+    {
+      "name": "TEXTSTUDIO-INSTANCE-ACTUAL-PUBLICATION.json",
+      "sha": "dd5782e45b3f01a5ccb8c42aed7733bb2357b42b",
+      "bytes": 1184839,
+      "sha256": "96ccba3772503f4409564bcbb2338721082cd213f326bd16e6deef8a280ae4f3"
+    },
+    {
+      "name": "PLUGIN06-SKILL-METADATA-SEARCH-PUBLICATION.json",
+      "sha": "cd1b2c9bd6969fbe623f1f4a03d466975a3a0bf0",
+      "bytes": 291789,
+      "sha256": "522805928b9b3fc2daec1b680c629b1bdb2d5a0df2434e2821bd101f8a116507"
+    },
+    {
+      "name": "PLUGIN06-IMPORTED-LABEL-PROPOSAL.json",
+      "sha": "78f77d8a8ce950492bad6d74dd022ab7ed9923cd",
+      "bytes": 1388588,
+      "sha256": "24ce6202cd249ee24564fd54737e452563651dea46a075ced1834e9d8d51ae7d"
+    },
+    {
+      "name": "PLUGIN06-IMPORTED-LABEL-ROOT-PEER.json",
+      "sha": "f43cd22f73104dbe0db9ead77815520bdca815f8",
+      "bytes": 4613,
+      "sha256": "a795d709fda67594278a1bb2653748c63c150e3a0331b0635c27ba10567a4a19"
+    },
+    {
+      "name": "PLUGIN06-IMPORT-FLOW-PROPOSAL.json",
+      "sha": "401c3daa72148ed2fe2d13a9b1711dc42a7b0254",
+      "bytes": 128464,
+      "sha256": "edbff6789186c4a77f02128736e8fe1f881f4d2987c00401bc87a1b90dce7cd1"
+    },
+    {
+      "name": "PLUGIN06-IMPORT-FLOW-ROOT-PEER.json",
+      "sha": "263af9a1d4e1fb33efac3f5ee6f18e23bac95eb0",
+      "bytes": 4137,
+      "sha256": "99cf96eaff405a3d3189e1788a6222a257e5457efa564510d2a5a4da8f75c7df"
+    },
+    {
+      "name": "PLUGIN06-LOCALIZATION-ACTUAL-PUBLICATIONS.json",
+      "sha": "37d5bcf0e38c42bd81d957223907005181904479",
+      "bytes": 413907,
+      "sha256": "162a979cde07397db0b9a9f134cddaf9874becc0bcabc166f9658395f9f16067"
+    },
+    {
+      "name": "PLUGIN06-RESOURCE-PREVIEW-PROPOSAL.json",
+      "sha": "82da334dd15ddf3b62e09ad88269e00360456f13",
+      "bytes": 267649,
+      "sha256": "adad4249c18c0275be09d208e77265e3759e694c17908d1f457a21746b64b73a"
+    },
+    {
+      "name": "PLUGIN06-RESOURCE-PREVIEW-PUBLICATION.json",
+      "sha": "0193ff7c662c3b8ae184339a2c210722c4f15214",
+      "bytes": 237037,
+      "sha256": "32e73be5bbe45dc33a390b50b0c67a23b9f942c948d14f4c1eb65f245715db52"
+    },
+    {
+      "name": "CONFIGURED-MINIAPPS-ACQUISITION-PROPOSAL.json",
+      "sha": "62499df36a0342def84ad0e4802284df465f1c14",
+      "bytes": 154989,
+      "sha256": "38b0634b2cfbf461fde15c2018828e1ede1878a085572b0a407b918ee1c2eb5e"
+    },
+    {
+      "name": "CONFIGURED-MINIAPPS-ACQUISITION-PUBLICATION.json",
+      "sha": "a6545f6fd6c47014fc26147ae36184402502f8fd",
+      "bytes": 2416276,
+      "sha256": "c593f15b4559c4c17618b96ee959636a745650039e6f43f3a055754d9636d5f6"
+    },
+    {
+      "name": "CANONICAL-TOOL-ORIGINAL-TEN-PATH-INTAKE.json",
+      "sha": "6f89068de741762aae72be0b6944359bcbbfb24a",
+      "bytes": 704948,
+      "sha256": "a3d5110fffa32b9d4b0facb52c2402a77700ac13cd872cad3d2447808dde58e9"
+    },
+    {
+      "name": "PLUGIN-SKILL-ACCEPTED-REUSE-LEDGER.json",
+      "sha": "995963080b6c76c39bce3a0e6c7413a2a1cf7aef",
+      "bytes": 8409,
+      "sha256": "7f072ca78e3b40c56953f0528678cd28a1550432977651c9f680f446f6852ba9"
+    },
+    {
+      "name": "AGENT06-EDITOR-SAVE-ADMISSION-PROPOSAL.json",
+      "sha": "14b005c510a553145c10793444b740f0e5b2f62e",
+      "bytes": 241163,
+      "sha256": "5fb96d7718d0a967b20864ff88e281bf6770531c3a42ff4af755e346bf58fdb8"
+    },
+    {
+      "name": "AGENT06-EDITOR-SAVE-H-FULL-PEER.json",
+      "sha": "3e4e9cc995559294a290313e00d5c76c7f1b3d34",
+      "bytes": 385984,
+      "sha256": "a854295d7f4bbc7eca947d23ad2321e3e59147ae293d8bcbf1122a3464ff4e45"
+    },
+    {
+      "name": "AGENT06-SAVE-PUBLICATION-AND-FILE-TEXT-PROPOSAL.json",
+      "sha": "13875bd9b4e62d351704357c334a256a9f5c0cf5",
+      "bytes": 225246,
+      "sha256": "d5c04cd6be9dd0b8a36fea5a1550db2513cbdfc1e4e9c9b9ee0cd1e3c61671f9"
+    },
+    {
+      "name": "AGENT06-EXPORT-ADMISSION-PROPOSAL.json",
+      "sha": "6c88e7be4c8bb76e13269ca6bac89f42300fb478",
+      "bytes": 137914,
+      "sha256": "40135c0500222c53cdae3b26b177bf3a878d2f0e6f2b4629af10a2aa5c058c71"
+    },
+    {
+      "name": "AGENT06-EXPORT-ADMISSION-ROOT-PEER.json",
+      "sha": "d8323a706c4e296b4aba975956545883bdf2c036",
+      "bytes": 6805,
+      "sha256": "ccbe66a9cdc779694e32ac0838d720b277e8a61ecc02aedfb3fbc3970cb20a81"
+    },
+    {
+      "name": "TEXTSTUDIO-NATIVE3-WORKFLOW-PROPOSAL.json",
+      "sha": "a460005f2306c6ff4d15697640e8148cc6c43770",
+      "bytes": 293711,
+      "sha256": "446ece2881525c55e72f69f5fcc0c7ac07273f5a7b7019ccf1e5e0dda144d7ab"
+    },
+    {
+      "name": "TEXTSTUDIO-NATIVE3-WORKFLOW-H-PEER.json",
+      "sha": "234cb55d72f9cdff68759d8525a7ff6cdfab88e4",
+      "bytes": 393277,
+      "sha256": "cf8f38c05dbc2b6b296e5e9ec427e296d1f4f37630a0c814ee64a14426eb1510"
+    },
+    {
+      "name": "TEXTSTUDIO-NATIVE3-WORKFLOW-PUBLICATION.json",
+      "sha": "787a29aad5e1b11f761a7970160c651fc573e5af",
+      "bytes": 311519,
+      "sha256": "5ccbcb6ff34f7ddf6b971ca997abf17edb29406cf09472bdcd2d5b90795416d5"
+    },
+    {
+      "name": "TEXTSTUDIO-FIRST-COMPILE-FAILURE-ARTIFACT.json",
+      "sha": "3b17e33e486571aa49223c7aeb7a42e92114e161",
+      "bytes": 23063,
+      "sha256": "505ada7b6af0be5b70d9a0e45026db8d56e9dfe21515d587149aebdc76a0456d"
+    },
+    {
+      "name": "TEXTSTUDIO-COMPILE-FAILURE-AND-MACOS-FIX.json",
+      "sha": "147418d8595bfbfa5cfe54652bb5c335265eb636",
+      "bytes": 488180,
+      "sha256": "483480d410de9dbde10cb072e357a2bc51fd8c6465ff98061010ce848008e5d0"
+    },
+    {
+      "name": "TEXTSTUDIO-NATIVE3-PASS-ARTIFACT-COURIER.json",
+      "sha": "53d1984219f9bb43f6fcd94114467e47972dc836",
+      "bytes": 13338,
+      "sha256": "e64afdce04a52349d65af229f3cb416014b3faf7c41cb478b612ad0cca71c45c"
+    },
+    {
+      "name": "TEXTSTUDIO-NATIVE3-ACTUAL-THREE-PASS.json",
+      "sha": "cefc1023d20c7d3c4e6b607c10ae7983b1084375",
+      "bytes": 257553,
+      "sha256": "1df83a3de3c72c7d48bde8008586a9ff3ccbe01fcf1a414201cc73f05725d43f"
+    },
+    {
+      "name": "MINIAPPS-ORIGINAL-INSTANCE-FOUNDATION-FULL-HANDOFF.json",
+      "sha": "7458f26a57e14436e3773b0953dbce9ee8210995",
+      "bytes": 1997305,
+      "sha256": "9d7b3819292a6b5aaf0bbbacc441f2a631e8e6bd7204fc7def3a98fa8e60140f"
+    },
+    {
+      "name": "AGENT06-FILE-TEXT-PUBLICATION-AND-CONSUMER-COVERAGE.json",
+      "sha": "0e939c8edf185a7646a8e30bb789f890cd597426",
+      "bytes": 191572,
+      "sha256": "60b0ceb3c7fd1e13d5e6a75af81fd0a074bf76a56b9dd09bb924c2aed2dc8584"
+    }
+  ],
+  "prior": [
+    {
+      "name": "APPLE02-TABULAR-FILTER-PUBLICATION.json",
+      "sha": "25545b8625a61658a39be861d5ae4ceedbd6368c",
+      "bytes": 334579
+    },
+    {
+      "name": "APPLE02-TABULAR-FILTER-SOURCE-PROPOSAL.json",
+      "sha": "14d33976932287a16e7ebaeaad3a13082ec7961b",
+      "bytes": 461778
+    },
+    {
+      "name": "CANONICAL-SUPPLIER-COMPOSITION03.txt",
+      "sha": "135022cdc7194d401acba5e57b26fe8a1011730f",
+      "bytes": 10772
+    },
+    {
+      "name": "CANONICAL-TORAH-PREPARATION-ORIGINAL-INTAKE.json",
+      "sha": "fc7455ee4aa8036e6758a010183b7745fa9a684c",
+      "bytes": 300111
+    },
+    {
+      "name": "F91-WORKFLOW-PEER-AND-PLUGIN03-REPLACEMENT-PROPOSAL.json",
+      "sha": "17aef306fe8cbbbe99dabd666a349568ac271100",
+      "bytes": 863683
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-ACTUAL-PUBLICATION.json",
+      "sha": "6c5add47d733a155cdcb76281e96ff073ec440e1",
+      "bytes": 722056
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-FINAL-C3-AND-PEERS.json",
+      "sha": "5cd371c03300c795425a220dbb788459cb27759e",
+      "bytes": 194026
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-ORIGINALS-AND-C2-SOURCE.json",
+      "sha": "7e7cd9239d50f1a736d8c0a366cff9467a57be6d",
+      "bytes": 2885245
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-ROOT-PRODUCTION-PEER.json",
+      "sha": "caee17c57d16e0241a6ea60ca40849fe9b5b3566",
+      "bytes": 8925
+    },
+    {
+      "name": "INDEX.json",
+      "sha": "05168846e531d3c68bad3f2b1c5184abbf8ddcaf",
+      "bytes": 7204
+    },
+    {
+      "name": "MINI-ARCHIVE-ACTUAL-FULL.json",
+      "sha": "7b5eac829392f128e48bd03dd2e447234c96b5ec",
+      "bytes": 267938
+    },
+    {
+      "name": "MINI-ARCHIVE-PREACTION.json",
+      "sha": "f559bd9f7979b99ffb3bba6d40a913c08bb92212",
+      "bytes": 50432
+    },
+    {
+      "name": "MINI-ARCHIVE-SOURCE-REVIEW.json",
+      "sha": "433ce0676fe1cae2728047c38ec98d42c6858746",
+      "bytes": 117057
+    },
+    {
+      "name": "MINI-MANUAL-CALLER-AND-DIAGNOSTIC-RUNTIME.json",
+      "sha": "5fb16cc609749259a20bf92fe85474a6144ae225",
+      "bytes": 757985
+    },
+    {
+      "name": "MINI-RELEASE-INPUT-OWNER-PROVENANCE.json",
+      "sha": "420ecf3b73adf9c76cf464ef1e14bc0df365ae30",
+      "bytes": 349671
+    },
+    {
+      "name": "MINI-SOURCE02-INSTALLER-AND-SYNTAX.json",
+      "sha": "50253285479f9826f6fce739726e348bb4fa1e46",
+      "bytes": 838502
+    },
+    {
+      "name": "MINIAPP-CURRENT-TRANSPORT-FACTORY-AND-SDK-PEER.json",
+      "sha": "6a21037ec4b898e5cc2b67b2476e66c270ead866",
+      "bytes": 572827
+    },
+    {
+      "name": "MINIAPP-INSTANCE-PORT-FULL-SOURCE-PROPOSAL.json",
+      "sha": "cb6b73a8e91bc06993b96777e3e3138b975af4e4",
+      "bytes": 2167858
+    },
+    {
+      "name": "MINIAPP-INSTANCE-PORT-ROOT-PRODUCTION-PEER.json",
+      "sha": "6b02ea301608b1e4490a2c44cd866b6c917a60cc",
+      "bytes": 7019
+    },
+    {
+      "name": "MINIAPP-INSTANCE-PRODUCER-INTAKE.json",
+      "sha": "3d3ed59455acd4b7a8447246145fbcf3e1133ece",
+      "bytes": 853978
+    },
+    {
+      "name": "MINIAPP-ORIGINAL-FACTORY-DEPENDENCY-AND-PEERS.json",
+      "sha": "264ae850152bed7d5313d6b174afdbc2825e1c19",
+      "bytes": 1248790
+    },
+    {
+      "name": "NOTEBOOK-NATIVE-CONSUMER-COMPLETE-SOURCE.json",
+      "sha": "f50e08175149fdeff83bde8faa179181698c1803",
+      "bytes": 158584
+    },
+    {
+      "name": "NOTEBOOK-TEXTSTUDIO-FORMAT-ACTUAL-SOURCE.json",
+      "sha": "f596585b2650f33d2e61d3520919a3a8b69bea5c",
+      "bytes": 154046
+    },
+    {
+      "name": "NOTIFICATION-TRIGGER-SOURCE-COMPATIBILITY.json",
+      "sha": "b8e8f250020d86d227782add05ee88398efc111d",
+      "bytes": 2904503
+    },
+    {
+      "name": "NOTIFICATION-TRIGGER-SOURCE-INITIAL.json",
+      "sha": "92a9c24b739b0006b96efcbf73c5b0e216707494",
+      "bytes": 2292490
+    },
+    {
+      "name": "PLUGIN02-ENABLED-AFTER-ROLLBACK.json",
+      "sha": "cceb67b69026f8ad89cad604d80066f5d62b425e",
+      "bytes": 3369922
+    },
+    {
+      "name": "PLUGIN02-ROLLBACK-DRAFT02.json",
+      "sha": "8aadefc9bbcfb7b8dc22b4a8cbbdd92a111ca1c4",
+      "bytes": 1418152
+    },
+    {
+      "name": "PLUGIN02-THREE-COMMITS-PUBLICATION.json",
+      "sha": "3d03f43c3fed2563f5642fb9c9cd25642be57410",
+      "bytes": 2367225
+    },
+    {
+      "name": "PLUGIN02-WIDGET-RETRY-PUBLICATION.json",
+      "sha": "e538e9a923c00557b92532ac359d9cc3234ba77c",
+      "bytes": 287737
+    },
+    {
+      "name": "PLUGIN03-BULK-RESTART-ACTUAL-PUBLICATION.json",
+      "sha": "7d8c387a799c112c1703e58db83e38eb26d1d171",
+      "bytes": 154561
+    },
+    {
+      "name": "PLUGIN03-BULK-RESTART-ROOT-SOURCE-PEER.json",
+      "sha": "7e58339958546ed9af191d2589b4f5bf55cdee47",
+      "bytes": 4727
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-AND-REDACTOR-PROPOSAL.json",
+      "sha": "b535a9e8884aba42fc36ea6f43295958677bfddc",
+      "bytes": 1030376
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-PUBLICATION-AND-BULK-PROPOSAL.json",
+      "sha": "0b06a4ee54550150987c83cf8195439d12cac75a",
+      "bytes": 228769
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-ROOT-SOURCE-PEER.json",
+      "sha": "8bd9bb0be2abbbb55963f4fa80bcd84021b3e2a5",
+      "bytes": 4567
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-RUNTIME-CONTROLS-PROPOSAL.json",
+      "sha": "910bb6ef9cfa9f4145e2fc1095075a5526a4c9db",
+      "bytes": 48043
+    },
+    {
+      "name": "PLUGIN03-GLOBAL-PUBLICATION-AND-PRELOAD-PROPOSAL.json",
+      "sha": "735ca955ad2ad79572cc3bebbf1856a9fc7a2e65",
+      "bytes": 311356
+    },
+    {
+      "name": "PLUGIN03-GLOBAL-TOGGLE-SOURCE-PROPOSAL.json",
+      "sha": "359d086f82004118c145fbaaaa0fc9b863000fed",
+      "bytes": 1382600
+    },
+    {
+      "name": "PLUGIN03-INSTALL-FORM-PROPOSAL.json",
+      "sha": "eb93f535211b3f502268cc589d0d5f51f03a13da",
+      "bytes": 96142
+    },
+    {
+      "name": "PLUGIN03-LOGS-VIEW-ACTUAL-PUBLICATION.json",
+      "sha": "75b3479d0404d24c8d234c2a6e954e842e71a403",
+      "bytes": 128475
+    },
+    {
+      "name": "PLUGIN03-LOGS-VIEW-PROPOSAL.json",
+      "sha": "9695b9671229e2499b15eb8a45b5167e82b159ae",
+      "bytes": 41183
+    },
+    {
+      "name": "PLUGIN03-LOGS-VIEW-ROOT-PEER.json",
+      "sha": "51e0a8bb848f1a733f6fd404becad51926ec6f99",
+      "bytes": 4202
+    },
+    {
+      "name": "PLUGIN03-REDACTOR-PUBLICATION.json",
+      "sha": "45d27cf799d68165cf1527c64ea4bad3461a6db9",
+      "bytes": 116570
+    },
+    {
+      "name": "PLUGIN03-REPLACEMENT-INSTALL-ACTUAL-PUBLICATIONS.json",
+      "sha": "d5cf50d94a38905da00818a562ea5640f0341e20",
+      "bytes": 294409
+    },
+    {
+      "name": "PLUGIN03-TOOLS-VIEW-ACTUAL-PUBLICATION.json",
+      "sha": "181e56ebaaab60f0c758f9332679d1644530feea",
+      "bytes": 137063
+    },
+    {
+      "name": "PLUGIN03-TOOLS-VIEW-PROPOSAL.json",
+      "sha": "84abf937ae46c2945def2497faafdc34968f9fb0",
+      "bytes": 200091
+    },
+    {
+      "name": "PLUGIN03-TOOLS-VIEW-ROOT-PEER.json",
+      "sha": "fe99df26d0ac1b6a646772bd772d46b0fa21296e",
+      "bytes": 5759
+    },
+    {
+      "name": "PLUGIN03-UNINSTALL-PUBLICATION-AND-REMOTE-ERROR-TRACE.json",
+      "sha": "da388a16ce762fd0520d01c120a38a10968c8220",
+      "bytes": 415259
+    },
+    {
+      "name": "PLUGIN03-UNINSTALL-ROOT-SOURCE-PEER.json",
+      "sha": "d3772e6a0a7970c9f130104817552ae4016765c9",
+      "bytes": 4597
+    },
+    {
+      "name": "PLUGIN03-UNINSTALL-SOURCE-PROPOSAL.json",
+      "sha": "eadaeaabf3d38172966871e86ba82a70f9a1c9dc",
+      "bytes": 120485
+    },
+    {
+      "name": "PLUGIN06-SKILL-METADATA-SEARCH-PROPOSAL.json",
+      "sha": "1bac5ba933d21e1cf68f66f25d55944a874a4629",
+      "bytes": 420955
+    },
+    {
+      "name": "PLUGIN06-SKILL-METADATA-SEARCH-ROOT-PEER.json",
+      "sha": "7f6961ed7bcb6b821b06fcb064796677fc2b1554",
+      "bytes": 7441
+    },
+    {
+      "name": "README.md",
+      "sha": "e2f2bcd6259c7b9846c64ffae8a7a63f1643a719",
+      "bytes": 2383
+    },
+    {
+      "name": "SIGNING-ACTUAL-PASS-AND-PUBLICATION.json",
+      "sha": "5dfa2095f69b2210f2dc649979111fff20811f15",
+      "bytes": 1404905
+    },
+    {
+      "name": "SIGNING-DIAGNOSTIC-PUBLICATION-AND-CALLER-PEER.json",
+      "sha": "94214eb3837cdced82a9d15f1f49e3a039dc9772",
+      "bytes": 257522
+    },
+    {
+      "name": "SIGNING-INSTALLED-IDENTITY-SOURCE.json",
+      "sha": "c73fb40a84a8343000727f6030907fd05141d6c3",
+      "bytes": 190139
+    },
+    {
+      "name": "SIGNING-SIX-TESTS-FAILED-AND-ENVIRONMENT.json",
+      "sha": "33ff4ad9f12c9aa3a1efd5ceb10f04773d655eb1",
+      "bytes": 530228
+    },
+    {
+      "name": "TEXTSTUDIO-INSTANCE-C1-CORRECTION-REQUIRED.json",
+      "sha": "67a5d99bff9f36e86c4f7d9d698cdae19216c9bd",
+      "bytes": 1311187
+    },
+    {
+      "name": "TEXTSTUDIO-INSTANCE-C2-CORRECTION.json",
+      "sha": "261522ff3dfb334c917e39652e9b2ffe6bc5a5eb",
+      "bytes": 265455
+    },
+    {
+      "name": "TEXTSTUDIO-INSTANCE-H-C1-C2-FULL-PEER.json",
+      "sha": "9901c5717573f6aab4b668efe2ce1492749703c3",
+      "bytes": 1969881
+    },
+    {
+      "name": "UPDATE-20261212T0659UTC.json",
+      "sha": "540f0c30962b4944d8cfe705b88e85efd1dbecf2",
+      "bytes": 7006
+    },
+    {
+      "name": "UPDATE-20261212T0726UTC.json",
+      "sha": "2b7c435e15251e62a2d01c8103ff713509c51857",
+      "bytes": 9643
+    },
+    {
+      "name": "UPDATE-20261212T0805UTC.json",
+      "sha": "2c794f6c5a95ee3bcf88c573478051e4fb311de5",
+      "bytes": 8787
+    },
+    {
+      "name": "UPDATE-20261212T0904UTC.json",
+      "sha": "73e713e8ee58710e02ad3fe1ff558328beb2eb58",
+      "bytes": 11611
+    },
+    {
+      "name": "UPDATE-20261212T0950UTC.json",
+      "sha": "e8e139e933744cd27de9dea3e4e847db45df9617",
+      "bytes": 12655
+    },
+    {
+      "name": "UPDATE-20261212T1036UTC.json",
+      "sha": "0bfc770d57c52036c9cc3902c303c286910cb48b",
+      "bytes": 19427
+    },
+    {
+      "name": "UPDATE-20261212T1130UTC.json",
+      "sha": "c2429b92ab526493a136e981cd2d8c38718400d1",
+      "bytes": 30396
+    },
+    {
+      "name": "WORKFLOW-DISPLAYED-SOURCE-CANDIDATE02.json",
+      "sha": "2e8dc0cc24f6676563b9a4ddb6fad324a2e8ab97",
+      "bytes": 528337
+    },
+    {
+      "name": "WORKFLOW-DISPLAYED-SOURCE-PROPOSAL01-CORRECTION-REQUIRED.json",
+      "sha": "1b97b2948625a295e7ab3ef392defaad2e8cb687",
+      "bytes": 2651145
+    },
+    {
+      "name": "WORKFLOW-DISPLAYED-SOURCE-PUBLICATION.json",
+      "sha": "677f991e0a9b7aa7db863c4491ff7073dbc711f9",
+      "bytes": 572531
+    }
+  ],
+  "current": {
+    "textStudio": {
+      "source": "342d1e69c2b943a6748a01eeccead1bc074fac3a",
+      "run": 48977907259,
+      "job": 150643558660,
+      "status": "ACTUAL_THREE_APPKIT_PACKAGE_TESTS_PASS",
+      "methods": [
+        "programmaticDraftSurvivesImmediateNativeDrain",
+        "failedNativeSynchronizationRetainsTheLocalDraftAndStopsEntry",
+        "nativeSummaryLimitsDoNotRewriteTheOpaqueDraft"
+      ],
+      "summary": "Exactly 3 tests in 1 suite passed after 0.674 seconds.",
+      "checkoutAndArtifactQualified": true,
+      "toolchain": "Xcode 27.2/27B52; Swift 6.4.2; arm64; macOS27.0.1",
+      "firstRun": {
+        "id": 48976356970,
+        "source": "399413f869da70ba1d8962fa3480f1e86e127ce1",
+        "status": "FAILED_COMPILE; three tests NOT_RUN",
+        "reason": "navigationBarTitleDisplayMode unavailable on macOS"
+      },
+      "fix": "Two iOS conditional lines around only the unsupported modifier; AppKit path, three fixtures and manifest unchanged.",
+      "limits": "No full iPhone UI, native Notebook, signing or TestFlight acceptance inferred; no repeated Core or Node tests in this scope."
+    },
+    "productPublications": {
+      "configuredMiniApps": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "skillSearch": "c9f1d91ad9de20068a78a2d3145e4ac7ff2c3779",
+      "importedLabel": "0c95c37636e30175b48ac520dc0108eebf3aaa20",
+      "importFlow": "6f579bb333860966fd5b5d06b762f0ee73887980",
+      "skillResourcePreview": "9374b3ccd9497a70d16ac798d4a220f18c627b14",
+      "artifactSaveAdmission": "00468585968b3cbb9fd6334e5703041840cd39c6",
+      "artifactFileTextOwnership": "ac6bbb31f8059d0f4e1a3a3f5e0366e0b2eeb670",
+      "status": "Published source with full source/peer receipts; no UI/native/compiler result asserted for these separate product leaves."
+    },
+    "exportProposal": {
+      "sourceDecision": "SOURCE_CLEAR",
+      "peer": "d8323a706c4e296b4aba975956545883bdf2c036",
+      "scope": "One local Export action guard, original Center already protects backend entry.",
+      "current": "Main and SDK exact new hunk no-overlap received; PRO actual reply pending at this index cut. No publication claimed.",
+      "supersededDraftPeer": "25e2da57ae08139a12ec49241a900da453d17c4d had an approximate drafting-time marker; final d832 records actual review time and unchanged decision."
+    },
+    "canonical": {
+      "originalDeclarationProducer": "aa02dbe54abc369325ab98cf17238bf4b09d2b44",
+      "owner": "Original HanlinTorahTools domain author",
+      "api": "HanlinTorahToolSchema.declaration(for: HanlinTorahOperation) throws -> HanlinHostTool",
+      "preserved": "Original definition, alias, schema, revision and effect metadata; declarations confer no execution authority.",
+      "migration": "H sole original preparation/refresh consumer; original ten-path joins complete, two additional Host-constructor callsites awaiting final PRO join. Genuine initial/refresh metadata and permissions still required."
+    },
+    "main": {
+      "isolatedFoundation": "2eb1dd9ec8ee02c20d4fb54b746ba8f084ba09ae",
+      "parent": "d048acdf816adc716eae1604cd382518b80c5f81",
+      "owner": "Original Main integrator",
+      "run": 48978238482,
+      "scope": "Six original instance tests plus mandatory nine Node cases, current coherent Main integration candidate; terminal not claimed in this index.",
+      "originalEvidence": "Earlier original SDK11d run48967267567 six Core and nine Node checks passed; original evidence retained, not relabeled as current Main or full native acceptance.",
+      "nativeJob": "job_a76e67c6b03c",
+      "nativeState": "Actual Main Mac2 original focused entry reported12:55:20; new terminal/full closure pending at this cut. Earlier UI remains11PASS/1FAIL/34NOT_RUN."
+    },
+    "release": {
+      "newTestFlight": "NOT_PROVEN",
+      "currentSigningBuilds": [
+        "149204",
+        "8403"
+      ],
+      "historicalOnly": [
+        "149202",
+        "8402"
+      ],
+      "miniRestore": "Original 30-input and 660-restore remain unentered; actual owner/resource qualification needed, old unknown allocation remains charged.",
+      "uiLab": "Separate experimental branches remain isolated."
+    },
+    "requirements": {
+      "scope": "Coverage metadata only. Private full task notes are not included.",
+      "nodes": 413,
+      "open": 337,
+      "closed": 76,
+      "openProjectMembers": 250,
+      "parents": 47,
+      "edges": 326,
+      "allOpenDescriptionsRetrieved": true,
+      "allParentChildCountsChecked": true,
+      "notClaimed": "Completion of all tasks, all comment histories, or all closed standalone project members."
+    },
+    "privacy": {
+      "H": "Held inventories of62499/a654/6f890 have no raw private Asana task-note/intake providers.",
+      "B": "Eight complete held capsules,155 entry pins qualified; only our authorized implementation comments/returns, Git sources/providers and authored requirement summaries. No full private task-note providers.",
+      "M": "All seven held objects fd159/dd578/a460/234cb/787a/147418/cefc checked directly by owning M/H lanes; source/Git/test/peer evidence only, no raw private Asana task-note/story/provider bodies."
+    },
+    "next": "Continue real product implementation, native acceptance, original signing/release work and all independent Asana requirements. Source publication or three-test success does not end the work."
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "ROOT_AGENT06_EXPORT_LOCAL_ADMISSION_INDEPENDENT_SOURCE_PEER_V1",
+  "decision": "SOURCE_CLEAR_NOT_COMPILED_NOT_RUN",
+  "reviewer": "/root",
+  "reviewedAtUTC": "2026-12-12T13:10:16.335Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "taskID": "1221038457230171",
+  "path": "AI_HLY/Downstream/Agents/HanlinWorkspaceArtifactDetailView.swift",
+  "proposal": {
+    "gitBlob": "6c88e7be4c8bb76e13269ca6bac89f42300fb478",
+    "bytes": 137914,
+    "sha256": "40135c0500222c53cdae3b26b177bf3a878d2f0e6f2b4629af10a2aa5c058c71"
+  },
+  "sourceOrigin": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+  "qualifiedInheritedParent": "00468585968b3cbb9fd6334e5703041840cd39c6",
+  "publicationParentMustBeQualified": true,
+  "authenticatedEntries": [
+    {
+      "name": "candidate/BEFORE.swift",
+      "bytes": 20337,
+      "sha256": "55e93645c221464986a8677598a0fe9cbd389059db0f178c313316f402411149"
+    },
+    {
+      "name": "candidate/AFTER.swift",
+      "bytes": 20390,
+      "sha256": "878b806787be3cd1b35747423913edc1de01c28602da851b899c200adc1315dc"
+    },
+    {
+      "name": "candidate/SOURCE.diff",
+      "bytes": 836,
+      "sha256": "340a6720cf53cb679e22f39afdae8e1b0473e4e6986213e7b9847ca25c161f88"
+    },
+    {
+      "name": "candidate/ORIGINAL-EXPORT-VIEW.swift",
+      "bytes": 2469,
+      "sha256": "81fb2af65ce13b4c79b66b4396f3c761aabac33d6199d01b907095e964e1a913"
+    },
+    {
+      "name": "candidate/NEW-EXPORT-VIEW.swift",
+      "bytes": 2522,
+      "sha256": "b96de200ed26ee3f6a9508932be459e0a701ba08daa3c722a0a572928c77f994"
+    },
+    {
+      "name": "candidate/ORIGINAL-CENTER-EXPORT.swift",
+      "bytes": 948,
+      "sha256": "4120a07ab6773a25cb7575b2d78ead435f984893eed00d6bdf305605e52e6b8e"
+    },
+    {
+      "name": "candidate/SCOPE.json",
+      "bytes": 1673,
+      "sha256": "566c14fef3c57131e2689176423539a7c855496b10c55e515594d6af2f6b3dcc"
+    },
+    {
+      "name": "candidate/MECHANICAL.json",
+      "bytes": 1506,
+      "sha256": "50803e06ef70e60771da863bef34f9db256325448ddeb682cca3fe3a326cd0ad"
+    },
+    {
+      "name": "candidate/FINDINGS.json",
+      "bytes": 5703,
+      "sha256": "a6f89818e8c2ea3e4fc7ed350b9c132e3479158f188a39d3967f80d0a280a1d6"
+    },
+    {
+      "name": "candidate/HANDOFF.json",
+      "bytes": 1515,
+      "sha256": "1d076f2f3a5eef080dac9cbda241d7f6b460e6b70df3fb29bde2fb1436becdab"
+    },
+    {
+      "name": "candidate/BASE-MODE.json",
+      "bytes": 1293,
+      "sha256": "c876e8c3816ee38aa46c503c53d7bfdf37a56c64d07c658504018ebe82c4c161"
+    },
+    {
+      "name": "candidate/AUTHORING-ERROR01.json",
+      "bytes": 351,
+      "sha256": "3b1e4b50ccb759831d0543ce2f28ea1b4adf28adf81c6c1a80019cae907382ca"
+    },
+    {
+      "name": "candidate/AUTHORING-CORRECTION01.json",
+      "bytes": 389,
+      "sha256": "cddb8fc37f4ceeaa93cdc25c7fe264ef5554a40e2eec9499c5e76ba0b2c40daa"
+    },
+    {
+      "name": "actual-source/SOURCE-READ.json",
+      "bytes": 23277,
+      "sha256": "c95f5c52254defa147ec8b94cc0b157cd30e9a5f7eee8af03f05da7d4826e63c"
+    },
+    {
+      "name": "actual-mode/AGENTS-TREE-PROVIDER.json",
+      "bytes": 34333,
+      "sha256": "7e118b6d8c6d795aa07b61efb47a5d66b141cd2f91815a1b4b63d0b57c802c7b"
+    },
+    {
+      "name": "intake/SCOPE.json",
+      "bytes": 604,
+      "sha256": "f60958a7e0af3fa7fcb6cc0ff047dbb453246dd8fb619075bd4629d39ecc67b8"
+    },
+    {
+      "name": "actual-parent/SAVE-RESULT.json",
+      "bytes": 1577,
+      "sha256": "8d2d165e1e8e1dcf4a1b7406cb83efad103b698d936d20338d381f18234c614c"
+    }
+  ],
+  "checks": {
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "hunks": 1,
+    "additions": 1,
+    "deletions": 0,
+    "onlyOne53ByteGuardInsertion": true,
+    "wholeOutsideExportViewExact": true,
+    "originalExportView": {
+      "bytes": 2469,
+      "sha256": "81fb2af65ce13b4c79b66b4396f3c761aabac33d6199d01b907095e964e1a913",
+      "gitBlob": "4971e8ee1106c24e2a6c017c8a4471827ec53604"
+    },
+    "newExportView": {
+      "bytes": 2522,
+      "sha256": "b96de200ed26ee3f6a9508932be459e0a701ba08daa3c722a0a572928c77f994",
+      "gitBlob": "175554ae43236111254a4db6dca16a3c5705b646"
+    },
+    "originalCenterExport": {
+      "bytes": 948,
+      "sha256": "4120a07ab6773a25cb7575b2d78ead435f984893eed00d6bdf305605e52e6b8e",
+      "gitBlob": "bd5c9c447643a1e87b9159ad481fc844996bb6fb"
+    }
+  },
+  "findings": [
+    "The actual original Export form is @MainActor. Its action sets exporting synchronously before creating the existing MainActor Task. The new guard immediately before this assignment makes repeated local action entry return before a second capture, Task or defer is created.",
+    "The held original Center already rejects a duplicate reference through pendingExports. It is correct unchanged context. Without local admission, a second allowed UI invocation can receive this refusal and run its original presentation-bound defer, clearing local exporting while the first actual operation is still pending. This is a source-level interleaving; no UI reproduction or duplicate durable export is claimed.",
+    "The whole one-hunk forward and inverse comparisons establish exact preservation of selected filename and presentation capture, original Center call/effect receipt, presentation-bound defer/dismiss/error, validation/disabled predicate and Close/onDisappear.",
+    "Every byte outside the original ExportView remains exact, including previews, restore, provenance and range controls. The full Detail before/after and original source/provider are held in the authenticated proposal; neither Editor candidate nor Center/store/schema/permission code is changed.",
+    "This correction is local admission only. It does not add global serialization, suppress a completed original receipt, physically cancel persistence or grant new authority."
+  ],
+  "execution": {
+    "sourceReads": 1,
+    "capsuleReadOnly": true,
+    "productSourceReads": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "sharedMacAllocation": 0
+  },
+  "publicationConditions": [
+    "Current exact Detail/export-hunk no-overlap replies from existing Main/SDK/PRO owners, request root2787.",
+    "Fresh actual intended branch/parent and unchanged original Detail blob before one isolated source publication."
+  ],
+  "limits": [
+    "No compiler/native/UI/export execution result.",
+    "No acceptance of all AGENT06 requirements or Main adoption.",
+    "No mirrored unit test introduced for a one-line reversible guard."
+  ],
+  "sourceProviderBodyEqualsCompleteBefore": true,
+  "timestampCorrection": {
+    "supersedesBlob": "25e2da57ae08139a12ec49241a900da453d17c4d",
+    "reason": "Prior review-time field used a rounded drafting marker; this successor records actual code-runtime completion time. The source decision, candidate and all mechanical findings are unchanged."
+  }
+}

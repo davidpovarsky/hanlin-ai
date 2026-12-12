@@ -1,0 +1,149 @@
+{
+  "schema": "B_COMPLETED_SKILL_PLUGIN_REUSE_LEDGER_V1",
+  "author": "/root/backlog_product",
+  "asOf": "2026-12-12T12:19:04.931Z",
+  "purpose": "Compact existing-result links for Root's whole-project requirements index; preserve exact source/native/remaining acceptance boundaries and prevent duplicate intakes.",
+  "coverage": "Named B/M/H retained completed source and no-edit Skill/Plugin scopes only; not an exhaustive all-project requirement or acceptance census.",
+  "rows": [
+    {
+      "task": "1221194198449115",
+      "scope": "Plugin02 package lifecycle",
+      "disposition": "PUBLISHED_SOURCE_REUSE",
+      "source": {
+        "uninstall": "f639d314b3c2de2eee31f1f17ef32621cef32298",
+        "rollback": "af4c901dcbdf041a3ccd8a135133fc891ecc9cf9",
+        "enabled": "61a43d1d53a5cc3728146d59f82212dfc7f36fa4",
+        "runtimeLabels": "9927a04ed49c3df23abb149234c041c1300ebf86"
+      },
+      "evidence": [
+        "3d03f43c3fed2563f5642fb9c9cd25642be57410",
+        "8aadefc9bbcfb7b8dc22b4a8cbbdd92a111ca1c4"
+      ],
+      "meaning": "Real partial-effect acknowledgement, local duplicate-click admission, package-bound errors and six runtime labels are existing source outcomes; do not reimplement them.",
+      "limits": "Source review/publication is not compilation, rollback/store execution or native acceptance. Later widget-republish closure is retained by Root separately; its full commit is not guessed here."
+    },
+    {
+      "task": "1221194469175870",
+      "scope": "Plugin03 MCP settings and diagnostics",
+      "disposition": "PUBLISHED_SOURCE_REUSE",
+      "qualifiedCurrentBranchHead": "936328989c4c1bcb8acff13550f1f5dced520f99",
+      "branch": "hanlin/plugin03-global-enable-feedback-8c41bf36",
+      "evidence": [
+        "181e56ebaaab60f0c758f9332679d1644530feea",
+        "75b3479d0404d24c8d234c2a6e954e842e71a403"
+      ],
+      "rootEvidenceAnchor": "dd3a07765e80a78a248bdbc122313c9a1b1415b5",
+      "meaning": "Existing chain includes Save, global enable, Preload, Bearer redaction ordering, replacement, install, uninstall, per-server runtime, bulk restart, Tools error ownership and Logs request ownership corrections. Current Tools and Logs outcomes are fully closed.",
+      "limits": "No general MCP completion, native/UI PASS, combined transaction guarantee or broad redaction-format coverage. Genuine redactor regression remains AUTHORED_NOT_RUN."
+    },
+    {
+      "task": "1221194203688852",
+      "scope": "Plugin06 management metadata search",
+      "disposition": "PUBLISHED_SOURCE_REUSE",
+      "commit": "c9f1d91ad9de20068a78a2d3145e4ac7ff2c3779",
+      "branch": "hanlin/plugin06-skill-metadata-search-8c41bf36",
+      "evidence": [
+        "1bac5ba933d21e1cf68f66f25d55944a874a4629",
+        "cd1b2c9bd6969fbe623f1f4a03d466975a3a0bf0"
+      ],
+      "peer": "7f6961ed7bcb6b821b06fcb064796677fc2b1554",
+      "story": "1221438296611400",
+      "meaning": "Six actual preferredToolIDs/triggerHints/keywords search clauses, preserving original title/ID/summary and all management/enable/runtime filters.",
+      "limits": "Source-only NOT_COMPILED_NOT_RUN; central Plugin Center whole-task acceptance remains open."
+    },
+    {
+      "task": "1221194203688852",
+      "scope": "Skill management and Overrides hypotheses",
+      "disposition": "CURRENT_SOURCE_NO_EDIT",
+      "evidence": [
+        "1bac5ba933d21e1cf68f66f25d55944a874a4629",
+        "78f77d8a8ce950492bad6d74dd022ab7ed9923cd"
+      ],
+      "meaning": "Original Store enable/reset/delete are synchronous throwing operations with observable persistence failure; delete dismisses only after success. Overrides hypotheses lacked a reachable actual producer and were closed without source changes.",
+      "limits": "No whole-task completion or universal navigation/mount correctness claim."
+    },
+    {
+      "task": "1221194203688852",
+      "scope": "Skill import and compatibility request ownership",
+      "disposition": "CURRENT_SOURCE_NO_EDIT",
+      "evidence": [
+        "401c3daa72148ed2fe2d13a9b1711dc42a7b0254",
+        "1bac5ba933d21e1cf68f66f25d55944a874a4629"
+      ],
+      "meaning": "Actual import attempt/phase guards preserve the coherent staged preview and request-specific completion; compatibility uses existing request identity and cancellation guards. Those control flows are retained unchanged.",
+      "limits": "Import-flow display translations are a separate pending candidate; this NO_EDIT does not claim native importer acceptance."
+    },
+    {
+      "task": "1221194469175939",
+      "scope": "Plugin05 tool search/profile selection",
+      "disposition": "REUSE_CURRENT_TASK_ACCEPTED_SOURCE",
+      "reportedCommit": "5bbc5b1a43bc4a28a4645818b1903f838960f4ad",
+      "evidence": [
+        "1bac5ba933d21e1cf68f66f25d55944a874a4629"
+      ],
+      "exactEntry": "intake/TASK-READ-JOURNAL.json",
+      "meaning": "Current actual task/comments record the accepted search/profile predicate correction; LoadSkill was NO_EDIT.",
+      "limits": "Accepted source attribution, with its new regression NOT_RUN and eleven old methods preserved; no replay or independent new source equivalence."
+    },
+    {
+      "task": "1221194275595846",
+      "scope": "Plugin08 scoped identity and parameter UI",
+      "disposition": "RETAINED_CURRENT_SOURCE_NO_EDIT",
+      "evidenceKind": "Root/B accepted intake exclusion ledger; no immutable artifact locator positively retained in this compact row.",
+      "meaning": "Earlier actual producer/consumer review found scoped provider identity and revision feedback already correct. Do not infer a fresh defect from the open task.",
+      "limits": "No claim that all Plugin08 acceptance is complete."
+    },
+    {
+      "task": "1221097413052362",
+      "scope": "SkillFormat large Unicode body/getter/no-op/header-edit performance",
+      "disposition": "REUSE_CURRENT_TASK_ACCEPTED_SOURCE",
+      "reportedSource": "02f209f6d2c59388ffcee24a2b1c2bac05f99194",
+      "reportedCanonicalAdoption": "d02febb3d1321e33a8e4edab650698ae1928c906",
+      "acceptedStory": "1221142460836138",
+      "adoptionStory": "1221201525760696",
+      "meaning": "The actual previously read current comments report the original performance correction and canonical adoption.",
+      "limits": "25 native tests /18 samples /72 identities are attributed accepted evidence, not B execution. Original Quality Lab App/UI latency acceptance remains separate."
+    },
+    {
+      "task": "1220546608350406",
+      "scope": "SKILL-AST-04 original parser/passive helper integration",
+      "disposition": "H_CURRENT_INTAKE_NO_NEW_FREE_SOURCE_CRITERION",
+      "evidenceKind": "H's actual one-call current task intake, retained Root/B exclusion record.",
+      "meaning": "Original Bash parser/passive helpers and later Runtime05/AST integration are accepted; no separate free implementation was established.",
+      "limits": "Original Shell/Python/native/product acceptance owners remain; no new source GET or test replay."
+    },
+    {
+      "scope": "MiniApps Plugin07 UI/tool entry separation",
+      "disposition": "RETAINED_SOURCE_NO_EDIT",
+      "evidenceKind": "M bounded current task/runtime review plus B-authenticated actual launch excerpts; Root retained complete no-edit handoff.",
+      "meaning": "Existing assistantTool entry isolation and actual UI launch selection were joined without finding a source gap.",
+      "limits": "Bounded original entrypoints only, not every MiniApp/UI/Skill route or runtime acceptance."
+    }
+  ],
+  "pending": [
+    {
+      "scope": "Imported badge",
+      "task": "1221194203688852",
+      "capsule": "78f77d8a8ce950492bad6d74dd022ab7ed9923cd",
+      "peer": "f43cd22f73104dbe0db9ead77815520bdca815f8",
+      "state": "FROZEN_SOURCE_CLEAR_CURRENT_MAIN_TWO_PATH_JOIN_PENDING",
+      "sourcePublished": false
+    },
+    {
+      "scope": "Import-flow five strings",
+      "task": "1221194203688852",
+      "capsule": "401c3daa72148ed2fe2d13a9b1711dc42a7b0254",
+      "state": "FROZEN_ROOT_PEER_FINISHING_CURRENT_MAIN_JOIN_PENDING",
+      "sourcePublished": false
+    },
+    {
+      "scope": "Resource preview asynchronous loading",
+      "task": "1221194203688852",
+      "capsule": "82da334dd15ddf3b62e09ad88269e00360456f13",
+      "state": "FROZEN_NEW_VIEW_HUNKS_PEER_AND_OWNER_JOIN_PENDING",
+      "sourcePublished": false
+    }
+  ],
+  "noNewTaskOrSourceReads": true,
+  "noCompletionChanges": true
+}

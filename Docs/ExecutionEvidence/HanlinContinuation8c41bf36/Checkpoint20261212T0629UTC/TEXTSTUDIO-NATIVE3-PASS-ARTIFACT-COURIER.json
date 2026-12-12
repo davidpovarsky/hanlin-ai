@@ -1,0 +1,86 @@
+{
+  "schema": "ROOT_TEXTSTUDIO_SOURCE_CORRECTED_RUN_FULL_ARTIFACT_COURIER_V1",
+  "status": "ACTUAL_ZIP_AND_THREE_SWIFT_TESTING_CASES_QUALIFIED",
+  "repository": "davidpovarsky/hanlin-ai",
+  "run": 48977907259,
+  "job": 150643558660,
+  "source": "342d1e69c2b943a6748a01eeccead1bc074fac3a",
+  "previousFailedRun": 48976356970,
+  "dispatch": {
+    "scope": "ONE_SOURCE_CORRECTED_TEXTSTUDIO3_WORKFLOW_DISPATCH",
+    "sourceCommit": "342d1e69c2b943a6748a01eeccead1bc074fac3a",
+    "startedUTC": "2026-12-12T13:07:42.706762+00:00",
+    "returnedUTC": "2026-12-12T13:07:44.064847+00:00",
+    "requestSHA256": "1baf0b7836df83f65e24b9eaaeb404d59d0335ce31d729127852999c28f8eb14",
+    "returncode": 0,
+    "stdout": "HTTP/2.0 204 No Content\nAccess-Control-Allow-Origin: *\nAccess-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\nContent-Security-Policy: default-src 'none'\nDate: Sat, 12 Dec 2026 13:07:44 GMT\nDeprecation: Tue, 10 Mar 2026 00:00:00 GMT\nLink: <https://docs.github.com/en/rest/about-the-rest-api/api-versions>; rel=\"deprecation\"; type=\"text/html\"\nReferrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin\nServer: github.com\nStrict-Transport-Security: max-age=31536000; includeSubdomains; preload\nSunset: Fri, 10 Mar 2028 00:00:00 GMT\nVary: Accept-Encoding, Accept, X-Requested-With\nX-Accepted-Oauth-Scopes: \nX-Content-Type-Options: nosniff\nX-Frame-Options: deny\nX-Github-Api-Version-Selected: 2022-11-28\nX-Github-Edge-Region: iad\nX-Github-Media-Type: github.v3; format=json\nX-Github-Request-Id: CF1A:27D7FA:5E3523:1099526:6B1D471E\nX-Oauth-Client-Id: 178c6fc778ccc68e1d6a\nX-Oauth-Scopes: gist, read:org, repo, workflow\nX-Ratelimit-Limit: 5000\nX-Ratelimit-Remaining: 4786\nX-Ratelimit-Reset: 1797082409\nX-Ratelimit-Resource: core\nX-Ratelimit-Used: 214\nX-Xss-Protection: 0\n\n",
+    "stderr": "",
+    "childrenReturned": true,
+    "dispatchAttempts": 1
+  },
+  "correlatedActualRun": {
+    "id": 48977907259,
+    "workflow_id": 360824688,
+    "head_sha": "342d1e69c2b943a6748a01eeccead1bc074fac3a",
+    "head_branch": "hanlin/textstudio-native-tests-8c41bf36",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "created_at": "2026-12-12T13:07:43Z",
+    "run_started_at": "2026-12-12T13:07:43Z",
+    "updated_at": "2026-12-12T13:07:49Z",
+    "status": "in_progress",
+    "conclusion": null
+  },
+  "cases": [
+    {
+      "method": "programmaticDraftSurvivesImmediateNativeDrain",
+      "actualLine": "✔ Test programmaticDraftSurvivesImmediateNativeDrain() passed after 0.673 seconds."
+    },
+    {
+      "method": "failedNativeSynchronizationRetainsTheLocalDraftAndStopsEntry",
+      "actualLine": "✔ Test failedNativeSynchronizationRetainsTheLocalDraftAndStopsEntry() passed after 0.548 seconds."
+    },
+    {
+      "method": "nativeSummaryLimitsDoNotRewriteTheOpaqueDraft",
+      "actualLine": "✔ Test nativeSummaryLimitsDoNotRewriteTheOpaqueDraft() passed after 0.668 seconds."
+    }
+  ],
+  "artifact": {
+    "kind": "EXACT_EXISTING_ARTIFACT_MEMORY_READ_ONLY",
+    "artifact": 16618525295,
+    "startedUTC": "2026-12-12T13:16:03.810111+00:00",
+    "returnedUTC": "2026-12-12T13:16:04.403099+00:00",
+    "returncode": 0,
+    "zipBytes": 1976,
+    "zipSHA256": "f5bb065bd9e96802d79af1e1a10c1fa3f066aa3955cc4ce44bc0fd0296a9e432",
+    "stderr": "",
+    "childrenReturned": true,
+    "diskWrites": 0,
+    "zipBase64": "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",
+    "entries": [
+      {
+        "path": "checkout-head.log",
+        "bytes": 41,
+        "sha256": "58bda218d4e9b2a4271e8b47608a8e677f1501da7b53e8c1fcf29ce22c94642c",
+        "content": "342d1e69c2b943a6748a01eeccead1bc074fac3a\n"
+      },
+      {
+        "path": "package-tests.log",
+        "bytes": 5529,
+        "sha256": "eb3b27d2ba1c5815188264a6b308ff18eec25e42f167ccb084235593c174c3da",
+        "content": "Fetching https://github.com/SwiftyJSON/SwiftyJSON.git\nFetching https://github.com/apple/swift-atomics.git\n[1/1937] Fetching swift-atomics\n[1609/8266] Fetching swift-atomics, swiftyjson\nFetched https://github.com/apple/swift-atomics.git (0.83s)\nFetched https://github.com/SwiftyJSON/SwiftyJSON.git (0.83s)\nFetching https://github.com/open-telemetry/opentelemetry-swift-core.git\nFetching https://github.com/weichsel/ZIPFoundation.git\n[1/15241] Fetching opentelemetry-swift-core\n[1373/22960] Fetching opentelemetry-swift-core, zipfoundation\nFetched https://github.com/open-telemetry/opentelemetry-swift-core.git (0.94s)\nFetching https://github.com/apple/swift-argument-parser\nFetched https://github.com/weichsel/ZIPFoundation.git (0.99s)\n[1/19489] Fetching swift-argument-parser\nFetching https://github.com/davidpovarsky/swift-ai-sdk.git\nFetched https://github.com/apple/swift-argument-parser (1.12s)\n[1/13492] Fetching swift-ai-sdk\nFetched https://github.com/davidpovarsky/swift-ai-sdk.git (1.46s)\nCreating working copy for https://github.com/open-telemetry/opentelemetry-swift-core.git\nCreating working copy for https://github.com/SwiftyJSON/SwiftyJSON.git\nCreating working copy for https://github.com/weichsel/ZIPFoundation.git\nWorking copy of https://github.com/SwiftyJSON/SwiftyJSON.git resolved at 5.0.1\nCreating working copy for https://github.com/apple/swift-argument-parser\nWorking copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0\nWorking copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.19\nCreating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git\nCreating working copy for https://github.com/apple/swift-atomics.git\nWorking copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2\nWorking copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1\nWorking copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08\nwarning: 'opentelemetry-swift-core': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinTextStudioMiniApp/.build/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]\n11 |     .iOS(.v12),\n12 |     .tvOS(.v12),\n13 |     .watchOS(.v4),\n   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]\n14 |     .visionOS(.v1),\n15 |   ],\n\n[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>\nwarning: 'zipfoundation': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinTextStudioMiniApp/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]\n21 |     name: \"ZIPFoundation\",\n22 |     platforms: [\n23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)\n   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]\n24 |     ],\n25 |     products: [\n\n[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>\nBuilding for debugging...\n[Computing dependencies]\n[Provisioning 2 / 9]\n[Pre-planning 1 / 184]\n[Planning deferred tasks]\n[51 / 95] HanlinPlatform_HanlinPlatformContracts\n[54 / 95]\n[55 / 96] HanlinPlatformContracts\n[59 / 137]\n[62 / 137]\n[64 / 137]\n[65 / 137]\n[67 / 137]\n[73 / 137]\n[74 / 137]\n[75 / 137]\n[78 / 137]\n[79 / 137]\n[81 / 137]\n[84 / 137]\n[88 / 137]\n[89 / 137]\n[90 / 137]\n[91 / 137]\n[92 / 137]\n[96 / 137] HanlinPlatformContracts\n[97 / 137] HanlinPlatformContracts\n[103 / 138] HanlinPlatformContracts\n[105 / 138] HanlinPlatformContracts\n[105 / 138] HanlinMiniAppCore\n[109 / 173]\n[112 / 173]\n[116 / 173]\n[118 / 173]\n[121 / 173]\n[124 / 173]\n[127 / 173]\n[129 / 173]\n[131 / 173]\n[134 / 173]\n[135 / 173]\n[136 / 173]\n[140 / 173] HanlinMiniAppCore\n[147 / 174]\n[149 / 178] HanlinTextStudioMiniApp\n[150 / 178] HanlinTextStudioMiniApp\n[152 / 178] HanlinTextStudioMiniApp\n[159 / 178]\n[161 / 178] HanlinTextStudioMiniApp\n[167 / 179]\n[168 / 179] HanlinTextStudioMiniAppTests-product\n[169 / 187]\n[171 / 187]\n[172 / 187]\n[176 / 187] HanlinTextStudioMiniAppTests-product\n[181 / 187] HanlinTextStudioMiniAppTests-product\n[183 / 187] HanlinTextStudioMiniAppTests-product\n[184 / 187] HanlinTextStudioMiniAppTests-product\nBuild complete! (51.70 sec)\n◇ Test run started.\n↳ Testing Library Version: 2403\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite \"Text Studio programmatic native input\" started.\n◇ Test failedNativeSynchronizationRetainsTheLocalDraftAndStopsEntry() started.\n◇ Test nativeSummaryLimitsDoNotRewriteTheOpaqueDraft() started.\n◇ Test programmaticDraftSurvivesImmediateNativeDrain() started.\n✔ Test failedNativeSynchronizationRetainsTheLocalDraftAndStopsEntry() passed after 0.548 seconds.\n✔ Test nativeSummaryLimitsDoNotRewriteTheOpaqueDraft() passed after 0.668 seconds.\n✔ Test programmaticDraftSurvivesImmediateNativeDrain() passed after 0.673 seconds.\n✔ Suite \"Text Studio programmatic native input\" passed after 0.674 seconds.\n✔ Test run with 3 tests in 1 suite passed after 0.674 seconds.\n"
+      },
+      {
+        "path": "toolchain.log",
+        "bytes": 201,
+        "sha256": "6af329ec3800bf231f2dbda582847c80b4d450ac05eee07d8d8866895b180822",
+        "content": "Xcode 27.2\nBuild version 27B52\nApple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\nProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434\narm64\n"
+      }
+    ]
+  },
+  "limits": [
+    "This is the exact three-method native AppKit package fixture result, not full iPhone UI/product/signing/TestFlight acceptance.",
+    "The retained early run read was in_progress. M independently owns final run metadata and full raw job log; this courier does not invent or replace that terminal read.",
+    "No test dispatch or source mutation was performed to retrieve this artifact; original dedicated download yielded a file URI and local unzip environment was unavailable, so the existing authorized normal gh read was used once in memory."
+  ]
+}
