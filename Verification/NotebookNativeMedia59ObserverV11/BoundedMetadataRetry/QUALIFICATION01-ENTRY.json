@@ -1,0 +1,26 @@
+{
+  "atUTC": "2026-12-12T03:23:46.681893+00:00",
+  "pid": 1549601,
+  "privatePGID": 1549601,
+  "command": [
+    "runuser",
+    "-u",
+    "sentinelx",
+    "--",
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_bounded_metadata_retry",
+    "test_warm_snapshot_worker.WarmSnapshotTests",
+    "test_operational_snapshot_profile",
+    "test_terminal_reap_retry.TerminalReapRetryTests",
+    "test_snapshot_timeout.SnapshotTimeoutTests",
+    "test_snapshot_retry_trace.SnapshotRetryDiagnosticTest",
+    "test_socket_deadline_classification"
+  ],
+  "cwd": "/mnt/development/projects/hanlin-native59-bounded-retry-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+  "sourceImpactSHA256": "722d39a31c6eda356850082d8c9ad5517f79091242c3383259a5e6a05a53e8d5"
+}

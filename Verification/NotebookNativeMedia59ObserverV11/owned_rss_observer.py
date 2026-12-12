@@ -332,9 +332,17 @@ def sanitized_parent_request_diagnostics(value):
     if not isinstance(value, dict):
         return {}
     stage_names = {"prior_drain", "worker_start", "send", "receive", "validate", "cleanup"}
+    budget = value.get("requestDeadlineSeconds")
+    capped = value.get("absoluteDeadlineCap", False)
+    if capped is True:
+        if (type(value.get("requestProfileSeconds")) is not int
+                or value["requestProfileSeconds"] != 5
+                or type(budget) not in (int, float) or not 0 <= budget <= 5):
+            return {}
+    elif ("absoluteDeadlineCap" in value or "requestProfileSeconds" in value
+          or type(budget) is not int or budget not in (3, 5)):
+        return {}
     if (value.get("schema") != 1
-            or type(value.get("requestDeadlineSeconds")) is not int
-            or value.get("requestDeadlineSeconds") not in (3, 5)
             or value.get("failureStage") not in stage_names
             or value.get("custody") not in {"CLOSED", "UNCLOSED"}
             or value.get("outcome") not in {"DEADLINE", "ERROR"}
@@ -343,6 +351,8 @@ def sanitized_parent_request_diagnostics(value):
     result = {key: value[key] for key in
               ("schema", "requestDeadlineSeconds", "failureStage", "custody",
                "outcome", "diagnosticCaptureMayBeIncomplete")}
+    if capped:
+        result.update(absoluteDeadlineCap=True, requestProfileSeconds=5)
     for key in ("requestStartedEpoch", "requestSequence", "failureAfterSeconds",
                 "requestElapsedSeconds", "diagnosticDrainSeconds",
                 "diagnosticReadCalls", "diagnosticDeadlineExits"):
@@ -1209,7 +1219,7 @@ def completed_snapshot_transport_from_error(error):
     # This transport dictionary is authored by the parent after strict response
     # identity/deadline validation, not by the child collector's semantic result.
     fields = ("mode", "workerPID", "requestSequence", "requestSeconds", "deadlineSeconds",
-              "reusedSnapshot", "receiveFacts", "sendFacts", "diagnosticDrainSeconds",
+              "absoluteDeadlineCap", "requestProfileSeconds", "reusedSnapshot", "receiveFacts", "sendFacts", "diagnosticDrainSeconds",
               "diagnosticReadCalls", "diagnosticCaptureMayBeIncomplete")
     seen = set()
     for _ in range(8):
@@ -1223,7 +1233,12 @@ def completed_snapshot_transport_from_error(error):
     return {}
 
 
-def public_snapshot_request(request):
+def public_snapshot_request(request, *, absolute_deadline=None):
+    if absolute_deadline is not None and (
+            _WARM_SNAPSHOT_WORKER is None
+            or _WARM_SNAPSHOT_WORKER.request_seconds != 5
+            or request.get("mode") != "snapshot"):
+        raise ObservationError("bounded metadata retry requires the operational-five warm snapshot worker")
     if _WARM_SNAPSHOT_WORKER is None:
         text = command([sys.executable, str(Path(__file__).resolve()),
                         "--public-libproc-snapshot", json.dumps(request, separators=(",", ":"))],
@@ -1232,7 +1247,10 @@ def public_snapshot_request(request):
     else:
         from warm_snapshot_worker import WorkerDeadline, WorkerError
         try:
-            result = _WARM_SNAPSHOT_WORKER.request(request)
+            if absolute_deadline is None:
+                result = _WARM_SNAPSHOT_WORKER.request(request)
+            else:
+                result = _WARM_SNAPSHOT_WORKER.request(request, absolute_deadline=absolute_deadline)
         except WorkerError as error:
             kind = (SnapshotChildTimeout if isinstance(error, WorkerDeadline)
                     and request.get("mode") == "snapshot" else ObservationError)
@@ -1244,6 +1262,9 @@ def public_snapshot_request(request):
             raise failure from error
     if result.get("state") == "RETRY":
         failure = MetadataTransition(result["error"])
+        # The warm request returned only after complete frame/identity/deadline
+        # validation and releasing its serial guard. No partial graph is accepted.
+        failure.completed_warm_metadata_retry = _WARM_SNAPSHOT_WORKER is not None
         failure.completed_snapshot_transport = result.get("snapshotTransport", {})
         failure.public_metadata_failure = sanitized_public_metadata_failure(result.get("publicMetadataFailure"))
         failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
@@ -1561,7 +1582,10 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch, reque
     first_timeout_child_stages = []
     first_timeout_parent_diagnostics = {}
     metadata_transitions = []
+    pending_metadata_cap = False
     for metadata_attempt in range(4):
+        use_metadata_cap = pending_metadata_cap
+        pending_metadata_cap = False
         attempt_snapshot = None
         try:
             require_sample_deadline(deadline)
@@ -1580,11 +1604,17 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch, reque
                     resourceStartAbsoluteTime=identity[2][1])
                     for pid, identity in sorted(scope.previous.items())
                     if identity[2] is not None])
-            # The separately selected operational profile cannot begin a whole
-            # request unless it fits inside this unchanged absolute LIVE deadline.
-            if request_seconds == 5 and time.monotonic() + request_seconds > deadline:
-                raise ObservationError("no complete operational 5s child budget remains before dispatch")
-            snapshot = public_snapshot_request(request)
+            # First requests and timeout retries keep their whole profile budget.
+            # Only a complete semantic RETRY may consume a shorter positive
+            # remainder after the original backoff and fresh request construction.
+            if use_metadata_cap:
+                if time.monotonic() >= deadline:
+                    raise ObservationError("no positive bounded metadata retry budget remains before dispatch")
+                snapshot = public_snapshot_request(request, absolute_deadline=deadline)
+            else:
+                if request_seconds == 5 and time.monotonic() + request_seconds > deadline:
+                    raise ObservationError("no complete operational 5s child budget remains before dispatch")
+                snapshot = public_snapshot_request(request)
             attempt_snapshot = snapshot
             require_sample_deadline(deadline)
             rows, births, arguments = snapshot["rows"], snapshot["births"], snapshot["arguments"]
@@ -1632,10 +1662,17 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch, reque
                 publicMetadataFailure=public_metadata_failure_from_error(error),
                 completedRequestTransport=completed_snapshot_transport_from_error(error),
                 remainingOriginalMetadataSeconds=remaining))
-            # Same bounded parent-reap opportunity as the accepted b482 app
-            # observer. Preserve four attempts and the original 8s freshness
-            # deadline; reserve the next complete explicitly selected request.
-            if metadata_attempt == 3 or remaining < 1 + request_seconds:
+            # Preserve the original parent-reap opportunity, four attempts and
+            # absolute freshness. A complete warm semantic RETRY can use the
+            # positive remainder; all other transitions retain the whole budget.
+            pending_metadata_cap = (request_seconds == 5 and
+                getattr(error, "completed_warm_metadata_retry", False) is True)
+            if metadata_attempt == 3:
+                raise
+            if pending_metadata_cap:
+                if remaining <= 1:
+                    raise
+            elif remaining < 1 + request_seconds:
                 raise
             time.sleep(1)
         except BaseException as error:

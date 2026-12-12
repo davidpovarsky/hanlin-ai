@@ -1,0 +1,40 @@
+{
+  "atUTC": "2026-12-12T03:19:58.490995+00:00",
+  "base": "2ccad0d38fd707fc474890d96c2d0663c74f2099",
+  "implementationOwner": "/root/ui_upstream_recovery",
+  "scope": "Only optional absolute cap for subsequent complete semantic RETRY in explicit5 profile; immutable original11/raw preserved",
+  "baseline": {
+    "method": "test_bounded_metadata_retry.BoundedRetryTransportTests.test_real_completed_retry_recollects_full_second_sequence_inside_short_remaining_budget",
+    "reason": "Reproduce full5 reservation refusal after a complete real worker RETRY even with positive original outer8 time left"
+  },
+  "requestedNewObligations": [
+    "real complete second sequence within shortened remaining deadline and unchanged1s backoff",
+    "real cap timeout exact owned reap and unrelated child survival",
+    "future cap cannot extend original5",
+    "persistent unknown PID never skipped or accepted;4attempt cap",
+    "stale/foreign/token/partial frame denials under cap",
+    "nonfinite/expired deadline refusal and serial guard release",
+    "unclosed child fatal and nonretryable",
+    "phase construction/backoff charges original outer8",
+    "original post-machine deadline prevents LIVE renewal",
+    "cold path cannot ignore cap"
+  ],
+  "affectedOriginalGroups": [
+    "test_warm_snapshot_worker.WarmSnapshotTests",
+    "test_operational_snapshot_profile",
+    "test_terminal_reap_retry.TerminalReapRetryTests",
+    "test_snapshot_timeout.SnapshotTimeoutTests",
+    "test_snapshot_retry_trace.SnapshotRetryDiagnosticTest",
+    "test_socket_deadline_classification"
+  ],
+  "unaffectedCollectorObligations": "Collector/API/absence/terminal graph functions will be byte-identical and their accepted original evidence retained, not rerun",
+  "nativeStatus": "NOT_RUN; no12 grant",
+  "runner": "GCP Python3 original unittest, exact owned subprocess/socket fixtures only",
+  "originalNativeGuards": [
+    "all59 invocations and assertions",
+    "900whole/300case",
+    "8sample/10firstLIVE",
+    "5GiB physical/3GiB NEW/8GiB entrydisk",
+    "default3 and bootstrap3 unchanged"
+  ]
+}

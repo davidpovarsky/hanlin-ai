@@ -1,0 +1,58 @@
+{
+  "atUTC": "2026-12-12T03:26:19.661848+00:00",
+  "native11Result": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-11-actual/fresh-restore/original59-native-mac2-11/RESULT.json",
+    "sha256": "20716bf0192de70633c85d4ad99c77386aa165cdaf839c6fc603e5e5176065ed",
+    "state": "RESOURCE_ABORT",
+    "nativeStatus": "NOT_RUN",
+    "observedCaseStarts": 0
+  },
+  "physicalClosure": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-11-actual/fresh-restore/original59-native-mac2-11/PHYSICAL-INDEPENDENT-01.json",
+    "sha256": "58b46af89ab71994f7d7d855fff035c56641e938ce27da4f085dfb44c37db590",
+    "scopeReturned": "all5GiB physical/3GiB NEW; no current Mac allocation"
+  },
+  "rawRestore": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-11-actual/GCP-FRESH-RESTORE.json",
+    "sha256": "5c82b31d893258e275ba89e990ea9d7be5e2ac5886ee5ce1c08401617b062ba4",
+    "fileCount": 82,
+    "bytes": 1686343
+  },
+  "pid4919": {
+    "known": "Exact proc_pidinfo TASKALLINFO flavor2 size0/ESRCH within original owned candidate-detail path",
+    "acceptedSamplesWithPID": 0,
+    "acceptedSamples": 30,
+    "preciseBirthOrResourceIdentityRetained": false,
+    "currentFailureCensusRowRetained": false,
+    "freshAbsenceCensusesAfterFailure": 0,
+    "reasonNoAbsenceChecks": "verify_absent_remembered_child rethrows unremembered PID before any absence verification",
+    "notProven": [
+      "ordinary exited owned descendant",
+      "precise reused identity",
+      "permissions failure",
+      "product memory defect"
+    ],
+    "rawReadSHA256": "2a1c6ffbd59f406b09697b98a80b43ef4236180cb247fd512d8d537808d9e12f"
+  },
+  "actualTiming": {
+    "workerPID": 4465,
+    "requestSequence": 32,
+    "completedRequestSeconds": 4.234688083999998,
+    "remainingOuterSeconds": 3.6886864579999994,
+    "originalBackoffSeconds": 1,
+    "maximumRemainingAfterBackoffBeforeConstructionSeconds": 2.6886864579999994,
+    "peakPhysicalBytes": 1991432192,
+    "physicalCapBytes": 5368709120
+  },
+  "sourceDiagnosis": {
+    "observerSHA256": "8fe591d436749c4193f74654163e71f3ffb55bd32cc7e28bbed438c6da65bd2c",
+    "workerSHA256": "bef859e4f80558bfa30ce38f7cc72a1512ecf616c561ad942118c674cd681feb",
+    "full5Reservation": "snapshot_for_tick1585 and1638 prevented retry; no later sample was attempted",
+    "transportExistingCapability": "Every send/receive/decode/identity operation already consumes an absolute parent deadline, but request217 accepted no per-call cap and always used start+configured3/5",
+    "custody": "Complete semantic RETRY returns only after child sequential compute/send and parent full-frame/token/sequence/childPID/deadline checks plus serial guard release. Timeout closes/reaps only the exact Popen child; UNCLOSED is fatal.",
+    "candidateIdentityLimit": "In-memory short census establishes scalar graph membership only; failed full detail never supplied precise birth/resourceStart identity, and no exact row survived the error. Do not broaden missing-child exception or silently omit unknown PID."
+  },
+  "correctionScope": "Root authorized isolated bounded retry implementation; unchanged full collector and original1s backoff/four attempts/default3/bootstrap/outer8/firstLIVE10. Only subsequent complete warm semantic RETRY in explicit5 may use a shorter positive remaining absolute budget. Current source candidate and53 portable controls do not establish native59 acceptance.",
+  "nextNativeRun": "No12 authorization or dispatch",
+  "ownSimulator": "7D8EB9A0-7297-4818-B9F2-F552AEDCB98C Shutdown and retained"
+}

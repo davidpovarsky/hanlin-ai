@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_72b00f8d95f64f36a5ff8c2c69b21446/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_72b00f8d95f64f36a5ff8c2c69b21446/script.py\", line 3, in <module>\n    failure={\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_43ca01a7932742fca779ffa8842c77fe/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_43ca01a7932742fca779ffa8842c77fe/script.py\\\", line 29, in <module>\\n    out={'startedAtUTC':started,'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'archive':str(archive),'archiveSHA256':sha(blob),'archiveBytes':len(blob),'freshRestore':str(root),'manifestSHA256':sha(mb),'fileCount':82,'rawBytes':1686343,'allBytesHashesModesExact':True,'allMacOriginalsRetained':True,'MacStreamSourceUnchangedAfter':True,'originalRawMirrorSourceSHA256':'2069b52b6f9366d588349451a9d2f2d5244a8f9224a1581469e2ff22f063cd75','boundRawMirrorSourceSHA256':sha(source.encode()),'transportExitCode':p.returncode,'GCPFreeBeforeBytes':free,'GCPFreeAfterBytes':shutil.disk_usage(b).free,'elapsedSeconds':time.monotonic()-before,'noNewNativeExecution':True,'nativeStatus':'NOT_RUN','observedCaseStarts':0}\\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^\\nAttributeError: 'PosixPath' object has no attribute 'returncode'\",\"duration\":2.39,\"returncode\":1,\"hub_request_id\":\"hreq_634f6b4d22ed47e6\"}\n                  ^^^^^\nNameError: name 'false' is not defined. Did you mean: 'False'?",
+  "duration": 0.22,
+  "returncode": 1,
+  "hub_request_id": "hreq_0dd27f595a0a4771"
+}

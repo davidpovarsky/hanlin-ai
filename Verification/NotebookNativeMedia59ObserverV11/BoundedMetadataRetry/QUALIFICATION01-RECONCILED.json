@@ -1,0 +1,240 @@
+{
+  "atUTC": "2026-12-12T03:26:19.658628+00:00",
+  "status": "EXECUTED_PASS",
+  "distinctCases": 53,
+  "newCases": 10,
+  "originalAffectedCases": 43,
+  "executedPass": 53,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "qualificationInvocations": 1,
+  "priorExpectedBaselineFailureInvocations": 1,
+  "priorBaselineCaseRepeatedAfterSourceCorrection": true,
+  "noPassedCaseRepeats": true,
+  "rawLogPath": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-bounded-retry-01/QUALIFICATION01.log",
+  "rawLogSHA256": "4ca60bf18781eef334cafd23310fdeee075d876e5415174ed156c7c053f8a775",
+  "initialReceiptSHA256": "69609d5d6f715d70efd60577b970b9fcba7c7508ac09c0fab414373758a38ee5",
+  "caseReconciliation": "53 explicit unittest case headers, each paired with terminal ok, exact requested IDs, final Ran53/OK and natural exit0. Initial passLines48 counts only single-line statuses; five controls printed diagnostics before standalone ok.",
+  "cases": [
+    {
+      "caseID": "test_bounded_metadata_retry.BoundedControllerTests.test_capped_retry_cannot_renew_live_after_late_machine_completion",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_bounded_metadata_retry.BoundedControllerTests.test_cold_path_cannot_ignore_an_absolute_retry_cap",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_bounded_metadata_retry.BoundedControllerTests.test_phase_cost_after_original_backoff_cannot_dispatch_past_outer_deadline",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_bounded_metadata_retry.BoundedControllerTests.test_uncompleted_transition_keeps_original_full_budget_requirement",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_bounded_metadata_retry.BoundedFrameTests.test_capped_request_keeps_all_original_frame_and_identity_denials",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_bounded_metadata_retry.BoundedRetryTransportTests.test_invalid_and_expired_caps_do_not_launch_or_leave_serial_guard_locked",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_bounded_metadata_retry.BoundedRetryTransportTests.test_real_capped_timeout_reaps_owned_child_and_never_extends_five_seconds",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_bounded_metadata_retry.BoundedRetryTransportTests.test_real_completed_retry_recollects_full_second_sequence_inside_short_remaining_budget",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_bounded_metadata_retry.BoundedRetryTransportTests.test_repeated_unknown_candidate_is_never_skipped_or_accepted",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_bounded_metadata_retry.BoundedRetryTransportTests.test_unclosed_capped_worker_remains_fatal_and_is_not_a_retryable_timeout",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_warm_snapshot_worker.WarmSnapshotTests.test_actual_three_second_timeout_reaps_only_owned_child_before_retry",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_warm_snapshot_worker.WarmSnapshotTests.test_observer_routes_real_fresh_worker_values_and_types_only_actual_snapshot_timeout",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_warm_snapshot_worker.WarmSnapshotTests.test_same_real_worker_recollects_changed_graph_and_owned_memory",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_warm_snapshot_worker.WarmSnapshotTests.test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalBudgetTests.test_actual_reap_wait_cost_is_rechecked_before_next_dispatch",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalBudgetTests.test_late_complete_snapshot_still_fails_before_scope_selection",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalBudgetTests.test_metadata_transition_wait_requires_full_one_plus_five_budget",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalBudgetTests.test_original_four_metadata_attempts_are_never_extended",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalBudgetTests.test_original_one_typed_timeout_retry_is_never_extended",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalBudgetTests.test_phase_read_cost_is_charged_before_first_whole_request",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalBudgetTests.test_real_budget_sized_timeout_cannot_start_second_five_second_request",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalMainTests.test_birth_bootstrap_remains_three_then_closed_before_first_five_second_sample",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalMainTests.test_birth_failure_never_promotes_five_second_profile_or_publishes_live",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalMainTests.test_five_second_profile_does_not_renew_live_after_original_last_good_eight_seconds",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalTransportTests.test_only_explicit_supported_profiles_and_production_child_arguments",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalTransportTests.test_real_five_second_timeout_reaps_only_owned_child_and_preserves_declared_diagnostics",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_operational_snapshot_profile.OperationalTransportTests.test_real_large_frame_completes_after_three_seconds_with_same_five_second_child",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_terminal_reap_retry.TerminalReapRetryTests.test_no_reap_wait_without_full_next_three_second_budget",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_terminal_reap_retry.TerminalReapRetryTests.test_persistent_transition_keeps_four_attempts_and_fails_without_live",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_terminal_reap_retry.TerminalReapRetryTests.test_real_parent_reap_opportunity_precedes_fresh_complete_census",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_dispatch_group_must_match_actual_public_process_identity",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_dispatch_is_exact_aware_and_raw_digest_pinned",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_late_complete_snapshot_is_rejected_before_scope_selection",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_later_observer_pid_reuse_cannot_inherit_group_custody",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_main_does_not_renew_live_when_retry_finishes_after_last_good_deadline",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_main_initial_birth_timeout_never_reaches_snapshot_retry",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_main_machine_timeout_is_fatal_without_retry_or_live",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_main_publishes_only_complete_fresh_retry_sample_then_original_stop",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_missing_or_incomplete_dispatch_exhausts_existing_metadata_budget_without_launch",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_no_retry_without_remaining_full_three_second_budget",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_observer_must_already_have_its_original_dedicated_process_group",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_one_timeout_budget_is_shared_across_metadata_retries",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_one_timeout_rereads_phases_and_recollects_full_owned_group_without_scope_mutation",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_only_actual_full_snapshot_timeout_is_typed_and_both_children_keep_three_seconds",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_oserror_and_command_nonzero_are_never_typed_as_snapshot_timeout",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_ownership_failure_does_not_retry_or_mutate_previous",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_protocol_abort_and_malformed_response_do_not_retry",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_second_timeout_aborts_with_no_third_child_or_scope_history",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_timeout_on_fourth_original_attempt_does_not_add_a_fifth",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_timeout.SnapshotTimeoutTests.test_wrong_dispatch_owner_pid_group_or_timestamp_fails_closed_before_snapshot",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_snapshot_retry_trace.SnapshotRetryDiagnosticTest.test_first_timeout_tail_survives_original_retry_and_terminal_failure",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_socket_deadline_classification.SocketDeadlineClassificationTests.test_distinct_socket_timeout_is_deadline_and_exact_child_is_closed",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "caseID": "test_socket_deadline_classification.SocketDeadlineClassificationTests.test_nontimeout_os_errors_remain_fatal_with_closed_custody",
+      "status": "EXECUTED_PASS"
+    }
+  ],
+  "sourceImpactSHA256": "722d39a31c6eda356850082d8c9ad5517f79091242c3383259a5e6a05a53e8d5",
+  "baselineSHA256": "2312223c0687bdfd54a947238db263e4db6016ba962afb18eab6ea0f99346122",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "nativeAcceptance": false,
+  "native12": "NOT_RUN, ungranted",
+  "MacScope": 0
+}

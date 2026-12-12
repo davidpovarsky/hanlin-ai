@@ -1,0 +1,30 @@
+{
+  "startedAtUTC": "2026-12-12T03:20:14.174768+00:00",
+  "endedAtUTC": "2026-12-12T03:20:18.894641+00:00",
+  "elapsedSeconds": 4.719909906969406,
+  "command": [
+    "runuser",
+    "-u",
+    "sentinelx",
+    "--",
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_bounded_metadata_retry.BoundedRetryTransportTests.test_real_completed_retry_recollects_full_second_sequence_inside_short_remaining_budget"
+  ],
+  "cwd": "/mnt/development/projects/hanlin-native59-bounded-retry-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+  "exitCode": 1,
+  "status": "EXPECTED_BASELINE_FAILURE",
+  "method": "test_bounded_metadata_retry.BoundedRetryTransportTests.test_real_completed_retry_recollects_full_second_sequence_inside_short_remaining_budget",
+  "cause": "Original explicit5 full-budget requirement refuses the completed first RETRY; PID707 remains unknown and is not skipped",
+  "log": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-bounded-retry-01/BASELINE.log",
+  "logSHA256": "c99f7adfd01aae697d0e2e47ca1ffe589fa495ff2f1a574a9920194330bc415d",
+  "observerSHA256": "8fe591d436749c4193f74654163e71f3ffb55bd32cc7e28bbed438c6da65bd2c",
+  "workerSHA256": "bef859e4f80558bfa30ce38f7cc72a1512ecf616c561ad942118c674cd681feb",
+  "testSHA256": "2a4444c4664d52c15bb16ce1f7dff9f6f1e0bc034baa4e57716194d597403401",
+  "nativeAcceptance": false,
+  "MacScope": 0
+}

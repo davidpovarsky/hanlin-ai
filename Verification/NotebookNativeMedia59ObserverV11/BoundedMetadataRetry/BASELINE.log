@@ -1,0 +1,20 @@
+test_real_completed_retry_recollects_full_second_sequence_inside_short_remaining_budget (test_bounded_metadata_retry.BoundedRetryTransportTests.test_real_completed_retry_recollects_full_second_sequence_inside_short_remaining_budget) ... ERROR
+
+======================================================================
+ERROR: test_real_completed_retry_recollects_full_second_sequence_inside_short_remaining_budget (test_bounded_metadata_retry.BoundedRetryTransportTests.test_real_completed_retry_recollects_full_second_sequence_inside_short_remaining_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-bounded-retry-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_bounded_metadata_retry.py", line 140, in test_real_completed_retry_recollects_full_second_sequence_inside_short_remaining_budget
+    snapshot, owned, timeouts = observer.snapshot_for_tick(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/hanlin-native59-bounded-retry-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py", line 1587, in snapshot_for_tick
+    snapshot = public_snapshot_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/hanlin-native59-bounded-retry-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py", line 1253, in public_snapshot_request
+    raise failure
+owned_rss_observer.MetadataTransition: process disappeared during public metadata sample: 707 flavor=2
+
+----------------------------------------------------------------------
+Ran 1 test in 4.384s
+
+FAILED (errors=1)

@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ad5eeccbd26a45659164df788f39e5d0/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ad5eeccbd26a45659164df788f39e5d0/script.py\", line 6, in <module>\n    assert s.count(old)==1,(name,old,s.count(old));s=s.replace(old,new)\n           ^^^^^^^^^^^^^^^\nAssertionError: ('owned_rss_observer.py', '                \"outcome\", \"diagnosticCaptureMayBeIncomplete\")}\\n    for key in (\"requestStartedEpoch\"', 0)",
+  "duration": 0.23,
+  "returncode": 1,
+  "hub_request_id": "hreq_f2bceb197f1a42de"
+}

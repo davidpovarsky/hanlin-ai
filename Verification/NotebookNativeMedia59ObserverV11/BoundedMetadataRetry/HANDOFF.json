@@ -1,0 +1,133 @@
+{
+  "atUTC": "2026-12-12T03:28:14.403873+00:00",
+  "base": "2ccad0d38fd707fc474890d96c2d0663c74f2099",
+  "branch": "fix/notebook-native59-bounded-retry-20261212-5d1c1ec6",
+  "ownerAgent": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "ownerTask": "/root/ui_upstream_recovery",
+  "mode": "SUBAGENT",
+  "reviewer": "/root",
+  "reviewStatus": "PENDING",
+  "qualification": "53 distinct EXECUTED_PASS,0FAIL/0SKIP,10new+43original",
+  "qualificationSHA256": "5e97c3234930320e34f40395f4884eb92b8f7fa33c1b1acad2a4ccaa3d684fea",
+  "baselineExpectedFailureSHA256": "2312223c0687bdfd54a947238db263e4db6016ba962afb18eab6ea0f99346122",
+  "sourceFiles": [
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py",
+      "sha256": "5ae3ed02f4871490d85a793fd27d4d00c6f2ee68ed7f0e02fad5bd19094d2847"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/warm_snapshot_worker.py",
+      "sha256": "515ca12d034f8be5be81cbda03840c1c90f681512d93945bfe943af028dd0602"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_bounded_metadata_retry.py",
+      "sha256": "2a4444c4664d52c15bb16ce1f7dff9f6f1e0bc034baa4e57716194d597403401"
+    }
+  ],
+  "rawNative11ArchiveSHA256": "2a3119c57c8abb2afa94f025658e6aef774d00dc502ade07b0ddc8e8f0e698ed",
+  "native59Acceptance": "OPEN; attempt11 RESOURCE_ABORT0, no12 grant/run",
+  "mounted14": "NOT_RUN; awaits genuine native59 acceptance and fresh admission",
+  "MacAllocation": 0,
+  "files": [
+    {
+      "path": "BASELINE.json",
+      "sha256": "2312223c0687bdfd54a947238db263e4db6016ba962afb18eab6ea0f99346122",
+      "bytes": 1451
+    },
+    {
+      "path": "BASELINE.log",
+      "sha256": "c99f7adfd01aae697d0e2e47ca1ffe589fa495ff2f1a574a9920194330bc415d",
+      "bytes": 1719
+    },
+    {
+      "path": "IMPACT-AND-BASELINE-PLAN.json",
+      "sha256": "69365032dcd763dc59e1d1b88a9ea638ffe0fb1411a9ad9bef7ca8ca2a913c59",
+      "bytes": 2087
+    },
+    {
+      "path": "NATIVE11-CLOSED-RAW.tar.gz",
+      "sha256": "2a3119c57c8abb2afa94f025658e6aef774d00dc502ade07b0ddc8e8f0e698ed",
+      "bytes": 328950
+    },
+    {
+      "path": "NATIVE11-FULL.json",
+      "sha256": "58b46af89ab71994f7d7d855fff035c56641e938ce27da4f085dfb44c37db590",
+      "bytes": 9462
+    },
+    {
+      "path": "NATIVE11-GCP-FRESH-RESTORE.json",
+      "sha256": "5c82b31d893258e275ba89e990ea9d7be5e2ac5886ee5ce1c08401617b062ba4",
+      "bytes": 1632
+    },
+    {
+      "path": "NATIVE11-MIRROR-WRAPPER-ERROR.json",
+      "sha256": "75d6f8496c4a1780347dfc68ec37444ca610c53372eb9c2e6dbd2a034e5a7eff",
+      "bytes": 1849
+    },
+    {
+      "path": "NATIVE11-PID4919-EXISTING-RAW-READ.json",
+      "sha256": "2a1c6ffbd59f406b09697b98a80b43ef4236180cb247fd512d8d537808d9e12f",
+      "bytes": 14035
+    },
+    {
+      "path": "NATIVE11-PID4919-RETRY-DIAGNOSIS.json",
+      "sha256": "04b84f729343e84800842f52c7b73a32ad17a02becfebba35ccf492c08801e35",
+      "bytes": 3698
+    },
+    {
+      "path": "NATIVE11-RAW-MANIFEST.json",
+      "sha256": "f0b0554873b49031a9d4e77af950f88db5a0946c18b1aa2154d159d1730fbd8d",
+      "bytes": 15066
+    },
+    {
+      "path": "NATIVE11-RAW-MIRROR-CONTROL.py",
+      "sha256": "7246c32253c19cf4e373d642979b1391a0d285433f769d3ab4f71c70a913bd04",
+      "bytes": 2205
+    },
+    {
+      "path": "NATIVE11-RECEIPT-PREEXECUTION-ERROR.json",
+      "sha256": "d79f81897b979bca29dfe77126d986276f39dba7abe80ebc4bbdab86166e8d4d",
+      "bytes": 2448
+    },
+    {
+      "path": "NATIVE11-RESULT.json",
+      "sha256": "20716bf0192de70633c85d4ad99c77386aa165cdaf839c6fc603e5e5176065ed",
+      "bytes": 19894
+    },
+    {
+      "path": "QUALIFICATION01-ENTRY.json",
+      "sha256": "f9d2b6e09b7b5aac7cb97e797dcd771fce67e9c369064b2ad86e4a47b1c04611",
+      "bytes": 811
+    },
+    {
+      "path": "QUALIFICATION01-RECONCILED.json",
+      "sha256": "5e97c3234930320e34f40395f4884eb92b8f7fa33c1b1acad2a4ccaa3d684fea",
+      "bytes": 11006
+    },
+    {
+      "path": "QUALIFICATION01.json",
+      "sha256": "69609d5d6f715d70efd60577b970b9fcba7c7508ac09c0fab414373758a38ee5",
+      "bytes": 1446
+    },
+    {
+      "path": "QUALIFICATION01.log",
+      "sha256": "4ca60bf18781eef334cafd23310fdeee075d876e5415174ed156c7c053f8a775",
+      "bytes": 11631
+    },
+    {
+      "path": "SOURCE-BINDING-ERROR01.json",
+      "sha256": "5713ad7a43732948f2869a435d3d8cf8a02be675cdb38a29ca3bef7826cf65bb",
+      "bytes": 776
+    },
+    {
+      "path": "SOURCE-CANDIDATE01.diff",
+      "sha256": "3848e2355346a9df2fad99d01c8798dcabc1774e8f2ab34df0ad8a109e46950b",
+      "bytes": 13469
+    },
+    {
+      "path": "SOURCE-IMPACT01.json",
+      "sha256": "722d39a31c6eda356850082d8c9ad5517f79091242c3383259a5e6a05a53e8d5",
+      "bytes": 10848
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "state": "RESOURCE_ABORT",
+  "nativeStatus": "NOT_RUN",
+  "startedAt": "2026-12-12T02:57:45.405779+00:00",
+  "expectedMethodCount": 36,
+  "expectedInvocationCount": 59,
+  "buildOriginHost": "Mac1",
+  "executionHost": "Mac2",
+  "originalBuildDescriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "executionDescriptorSHA256": "a0f10bcae1bc02c0c30f54b0401bfac339be5d840b281e04acebf0e03260554a",
+  "descriptorRelocation": "Exactly one Apple MainThreadChecker mount path, original retained and reverse-byte/parsed equality proven; identical Apple dylib SHA/signature",
+  "artifactIntakeSHA256": "b687316f63e9904b52a04b9b730709ccaa0ed0f1f2cfcd8bf977a0053bde8b91",
+  "observedTestCaseStartCount": 0,
+  "testProcessExitCode": -9,
+  "testTimedOut": false,
+  "nativeExecutionStateBeforeResourceAbort": "NOT_RUN_LAUNCH_FAILED",
+  "error": "RuntimeError('RESOURCE_ABORT: observer requested abort')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-native-mac2-11/runner.py\", line 282, in <module>\n    require_resource()\n  File \"/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-native-mac2-11/runner.py\", line 68, in require_resource\n    if resource_abort is not None:raise RuntimeError('RESOURCE_ABORT: '+resource_abort['reason'])\nRuntimeError: RESOURCE_ABORT: observer requested abort\n",
+  "ownedSimulatorFinalState": [
+    {
+      "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/7D8EB9A0-7297-4818-B9F2-F552AEDCB98C/data",
+      "dataPathSize": 1514029056,
+      "logPath": "/Users/m1/Library/Logs/CoreSimulator/7D8EB9A0-7297-4818-B9F2-F552AEDCB98C",
+      "udid": "7D8EB9A0-7297-4818-B9F2-F552AEDCB98C",
+      "lastUsedAt": "2026-12-12T02:57:47Z",
+      "isAvailable": true,
+      "logPathSize": 98304,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+      "state": "Shutdown",
+      "name": "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac2-11"
+    }
+  ],
+  "finishedAt": "2026-12-12T02:59:07.197839+00:00",
+  "phases": [
+    {
+      "name": "signature-apple-checker",
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=3",
+        "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.2aItPV/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib"
+      ],
+      "startedAt": "2026-12-12T02:57:45.695975+00:00",
+      "timeoutSeconds": 30,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-12T02:57:45.727475+00:00",
+      "elapsedSeconds": 0.032,
+      "logBytes": 533,
+      "logSHA256": "4fc90a6b0805adaac69c03048be05dace0df1fcc6361a4faf766ffad3d8a702c"
+    },
+    {
+      "name": "signature-host",
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app"
+      ],
+      "startedAt": "2026-12-12T02:57:46.197231+00:00",
+      "timeoutSeconds": 30,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-12T02:57:46.245861+00:00",
+      "elapsedSeconds": 0.049,
+      "logBytes": 323,
+      "logSHA256": "1aa68c8fe5f93d790fbe1ad55bb216c3dad6ab95fca0ff3e5025a67697034b81"
+    },
+    {
+      "name": "signature-tests",
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app/PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest"
+      ],
+      "startedAt": "2026-12-12T02:57:46.246265+00:00",
+      "timeoutSeconds": 30,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-12T02:57:46.354080+00:00",
+      "elapsedSeconds": 0.108,
+      "logBytes": 427,
+      "logSHA256": "1b3fb989c6cf7e0933ea80e70f5168de4e9744ac4d7d3873b51ccffdb724002e"
+    },
+    {
+      "name": "create-simulator",
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "create",
+        "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac2-11",
+        "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+        "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+      ],
+      "startedAt": "2026-12-12T02:57:46.722220+00:00",
+      "timeoutSeconds": 60,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-12T02:57:47.043805+00:00",
+      "elapsedSeconds": 0.322,
+      "logBytes": 37,
+      "logSHA256": "17388aafb4f222fb87c7c50983e7e08b204d92357a98e332483150fc85b0a1a1"
+    },
+    {
+      "name": "boot-simulator",
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "boot",
+        "7D8EB9A0-7297-4818-B9F2-F552AEDCB98C"
+      ],
+      "startedAt": "2026-12-12T02:57:47.340382+00:00",
+      "timeoutSeconds": 60,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-12T02:57:48.097879+00:00",
+      "elapsedSeconds": 0.758,
+      "logBytes": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "bootstatus",
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "bootstatus",
+        "7D8EB9A0-7297-4818-B9F2-F552AEDCB98C",
+        "-b"
+      ],
+      "startedAt": "2026-12-12T02:57:48.098869+00:00",
+      "timeoutSeconds": 180,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-12T02:58:17.501575+00:00",
+      "elapsedSeconds": 29.403,
+      "logBytes": 5803,
+      "logSHA256": "068e8d6a6a72b96dc6f59a07057697dd3ea063a2da1f20d6716ff1a2ac96aae6"
+    },
+    {
+      "name": "test-without-building",
+      "command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6",
+        "--project",
+        "HanlinPresentationSDK",
+        "--profile",
+        "notebook-reviewedb318-union10-27.0-5d1c1ec6",
+        "--dependency-file",
+        "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "--need-gib",
+        "3",
+        "--margin-gib",
+        "3",
+        "--",
+        "test-without-building",
+        "-xctestrun",
+        "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/HanlinReviewedMediaPolicyNativeHost_Mac2_runtime24A434.xctestrun",
+        "-destination",
+        "platform=iOS Simulator,id=7D8EB9A0-7297-4818-B9F2-F552AEDCB98C",
+        "-resultBundlePath",
+        "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-native-mac2-11/Tests.xcresult",
+        "-parallel-testing-enabled",
+        "NO",
+        "-test-timeouts-enabled",
+        "YES",
+        "-maximum-test-execution-time-allowance",
+        "300",
+        "-only-testing:HanlinReviewedMediaPolicyNativeTests"
+      ],
+      "startedAt": "2026-12-12T02:58:17.504152+00:00",
+      "timeoutSeconds": 900,
+      "terminationReason": "RESOURCE_ABORT",
+      "exitCode": -9,
+      "timedOut": false,
+      "finishedAt": "2026-12-12T02:58:57.462442+00:00",
+      "elapsedSeconds": 39.958,
+      "logBytes": 578,
+      "logSHA256": "a3365f0d279e7793f7a0c0d6a4351ee636c834168563fdb38eeeb2b73de9cfc2"
+    },
+    {
+      "name": "shutdown-owned-simulator",
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "shutdown",
+        "7D8EB9A0-7297-4818-B9F2-F552AEDCB98C"
+      ],
+      "startedAt": "2026-12-12T02:58:57.496417+00:00",
+      "timeoutSeconds": 60,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-12T02:59:04.855230+00:00",
+      "elapsedSeconds": 7.359,
+      "logBytes": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "verify-owned-simulator-closed",
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "devices",
+        "-j"
+      ],
+      "startedAt": "2026-12-12T02:59:04.909806+00:00",
+      "timeoutSeconds": 30,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-12T02:59:05.536348+00:00",
+      "elapsedSeconds": 0.627,
+      "logBytes": 20573,
+      "logSHA256": "6f731e61fc442a37cdf95b09b7c997fc89364613f118f74078cba69f9905824a"
+    }
+  ],
+  "changedInputs": [],
+  "inputFiles": 761,
+  "lockAfterSHA256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+  "freeAfterBytes": 7595728896,
+  "executionStateBeforePostflight": "RESOURCE_ABORT",
+  "postflightIntegrityAndClosure": true,
+  "postflightErrors": [],
+  "ownedProcessGroups": [
+    4463,
+    4469,
+    4526,
+    4454,
+    5043,
+    4424,
+    4432,
+    4434,
+    4821,
+    5087
+  ],
+  "physicalClosureSamples": [
+    {
+      "at": "2026-12-12T02:59:05.641482+00:00",
+      "matchingOwnedProcesses": []
+    },
+    {
+      "at": "2026-12-12T02:59:07.013509+00:00",
+      "matchingOwnedProcesses": []
+    }
+  ],
+  "resourceAbort": {
+    "state": "RESOURCE_ABORT",
+    "at": "2026-12-12T02:58:37.413039+00:00",
+    "reason": "observer requested abort",
+    "detail": {
+      "at": "2026-12-12T02:58:36.312637+00:00",
+      "cleanupPerformedByObserver": false,
+      "error": "MetadataTransition('process disappeared during public metadata sample: 4919 flavor=2')",
+      "firstSnapshotTimeoutAPITraceTail": [],
+      "firstSnapshotTimeoutAPITraceTransport": {
+        "attempted": null,
+        "dropped": null,
+        "lastCapturedRecordProvesLastAPICall": false,
+        "maximumRecordBytes": 512,
+        "mode": "best-effort-nonblocking-pipe",
+        "stderrMayHaveGaps": true
+      },
+      "firstSnapshotTimeoutChildStageTransport": {
+        "attempted": null,
+        "dropped": null,
+        "lastCapturedRecordProvesLastAPICall": false,
+        "maximumRecordBytes": 512,
+        "mode": "best-effort-nonblocking-pipe",
+        "stderrMayHaveGaps": true
+      },
+      "firstSnapshotTimeoutChildStages": [],
+      "firstSnapshotTimeoutRequestFailure": {},
+      "memoryMetric": "physical-footprint",
+      "nativeAcceptanceClaim": false,
+      "observedPeakPhysicalFootprintBytes": 1991432192,
+      "observedPeakRSSBytes": 24194564096,
+      "originalRunnerOwnsStopAndShutdown": true,
+      "publicAPITraceTail": [
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 48.381177833,
+          "pid": 4902,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 48.381182375,
+          "pid": 4902,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 48.381187791,
+          "pid": 4902,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 48.381191916,
+          "pid": 4902,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 48.381197333,
+          "pid": 4904,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 48.381199875,
+          "pid": 4904,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 48.381204875,
+          "pid": 4904,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 48.381210875,
+          "pid": 4904,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 48.381213666,
+          "pid": 4904,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 48.381217666,
+          "pid": 4904,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 48.381222208,
+          "pid": 4904,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 48.381225958,
+          "pid": 4904,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 48.381230958,
+          "pid": 4908,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 48.381233583,
+          "pid": 4908,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 48.381278416,
+          "pid": 4908,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 48.381285041,
+          "pid": 4908,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 48.381287833,
+          "pid": 4908,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 48.381291541,
+          "pid": 4908,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 48.38129625,
+          "pid": 4908,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 48.381300083,
+          "pid": 4908,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 48.38130525,
+          "pid": 4910,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 48.381307833,
+          "pid": 4910,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 48.381312666,
+          "pid": 4910,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 48.381318708,
+          "pid": 4910,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 48.381321583,
+          "pid": 4910,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 48.381325416,
+          "pid": 4910,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 48.381330083,
+          "pid": 4910,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 48.381333708,
+          "pid": 4910,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 48.381338791,
+          "pid": 4919,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 48.381341333,
+          "pid": 4919,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 48.381351375,
+          "pid": 4919,
+          "stage": "error"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 48.381368375,
+          "pid": 4919,
+          "stage": "error"
+        }
+      ],
+      "publicAPITraceTransport": {
+        "attempted": 5536,
+        "dropped": 5490,
+        "lastCapturedRecordProvesLastAPICall": false,
+        "maximumRecordBytes": 512,
+        "mode": "best-effort-nonblocking-pipe",
+        "originalErrorRecordsForced": true,
+        "rateLimited": 5490,
+        "samplingAppliesOnlyToWire": true,
+        "stderrMayHaveGaps": true,
+        "wireMinimumIntervalSeconds": 0.05
+      },
+      "publicMetadataFailure": {},
+      "publicSnapshotChildStageTransport": {
+        "attempted": 2,
+        "dropped": 0,
+        "lastCapturedRecordProvesLastAPICall": false,
+        "maximumRecordBytes": 512,
+        "mode": "best-effort-nonblocking-pipe",
+        "stderrMayHaveGaps": true
+      },
+      "publicSnapshotChildStages": [
+        {
+          "monotonic": 44.159475666,
+          "pid": 4465,
+          "stage": "imports-ready"
+        },
+        {
+          "monotonic": 44.163508,
+          "pid": 4465,
+          "stage": "collector-entry"
+        }
+      ],
+      "samples": 30,
+      "snapshotMetadataTransitions": [
+        {
+          "at": "2026-12-12T02:58:35.663419+00:00",
+          "attempt": 1,
+          "completedRequestTransport": {
+            "deadlineSeconds": 5,
+            "diagnosticCaptureMayBeIncomplete": false,
+            "diagnosticDrainSeconds": 0.01317758099998656,
+            "diagnosticReadCalls": 31,
+            "mode": "warm-serial",
+            "receiveFacts": {
+              "diagnosticReadBudgetExhausted": false,
+              "jsonDecodeSeconds": 5.704099999803702e-05,
+              "responseBytesReceived": 3608,
+              "responseExpectedBytes": 3604,
+              "responseFullyReceived": true,
+              "selectorCalls": 32,
+              "selectorWaitSeconds": 4.213340874000004,
+              "socketReadCalls": 1
+            },
+            "requestSeconds": 4.234688083999998,
+            "requestSequence": 32,
+            "reusedSnapshot": false,
+            "sendFacts": {
+              "frameBytes": 34802,
+              "jsonEncodeSeconds": 0.0009310000000013474,
+              "payloadBytes": 34798,
+              "payloadEncoded": true,
+              "sendAttempted": true,
+              "sendCompleted": true,
+              "socketSendSeconds": 0.006122500000003583
+            },
+            "workerPID": 4465
+          },
+          "error": "process disappeared during public metadata sample: 4919 flavor=2",
+          "publicMetadataFailure": {},
+          "remainingOriginalMetadataSeconds": 3.6886864579999994
+        }
+      ],
+      "state": "ABORT_REQUIRED",
+      "warmSnapshotCompletedRequest": {
+        "deadlineSeconds": 5,
+        "diagnosticCaptureMayBeIncomplete": false,
+        "diagnosticDrainSeconds": 0.01317758099998656,
+        "diagnosticReadCalls": 31,
+        "mode": "warm-serial",
+        "receiveFacts": {
+          "diagnosticReadBudgetExhausted": false,
+          "jsonDecodeSeconds": 5.704099999803702e-05,
+          "responseBytesReceived": 3608,
+          "responseExpectedBytes": 3604,
+          "responseFullyReceived": true,
+          "selectorCalls": 32,
+          "selectorWaitSeconds": 4.213340874000004,
+          "socketReadCalls": 1
+        },
+        "requestSeconds": 4.234688083999998,
+        "requestSequence": 32,
+        "reusedSnapshot": false,
+        "sendFacts": {
+          "frameBytes": 34802,
+          "jsonEncodeSeconds": 0.0009310000000013474,
+          "payloadBytes": 34798,
+          "payloadEncoded": true,
+          "sendAttempted": true,
+          "sendCompleted": true,
+          "socketSendSeconds": 0.006122500000003583
+        },
+        "workerPID": 4465
+      },
+      "warmSnapshotRequestFailure": {},
+      "warmWorkerClosureError": null
+    },
+    "originalRunnerOwnsCleanup": true,
+    "nativeAcceptanceClaim": false
+  },
+  "resourceObservation": "RESOURCE_ABORT"
+}

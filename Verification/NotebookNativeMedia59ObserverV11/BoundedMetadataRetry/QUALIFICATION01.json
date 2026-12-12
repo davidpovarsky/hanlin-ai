@@ -1,0 +1,41 @@
+{
+  "startedAtUTC": "2026-12-12T03:23:46.681893+00:00",
+  "endedAtUTC": "2026-12-12T03:24:16.609860+00:00",
+  "elapsedSeconds": 29.927989403018728,
+  "exitCode": 0,
+  "timedOut": false,
+  "pid": 1549601,
+  "privatePGID": 1549601,
+  "processNaturallyReturned": true,
+  "expectedDistinctMethods": 53,
+  "passLines": 48,
+  "failLines": 0,
+  "skipLines": 0,
+  "logPath": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-bounded-retry-01/QUALIFICATION01.log",
+  "logSHA256": "4ca60bf18781eef334cafd23310fdeee075d876e5415174ed156c7c053f8a775",
+  "sourceImpactSHA256": "722d39a31c6eda356850082d8c9ad5517f79091242c3383259a5e6a05a53e8d5",
+  "sourceFiles": [
+    {
+      "path": "owned_rss_observer.py",
+      "sha256": "5ae3ed02f4871490d85a793fd27d4d00c6f2ee68ed7f0e02fad5bd19094d2847",
+      "changedDefinitions": [
+        "completed_snapshot_transport_from_error",
+        "public_snapshot_request",
+        "sanitized_parent_request_diagnostics",
+        "snapshot_for_tick"
+      ],
+      "unchangedDefinitionCount": 69
+    },
+    {
+      "path": "warm_snapshot_worker.py",
+      "sha256": "515ca12d034f8be5be81cbda03840c1c90f681512d93945bfe943af028dd0602",
+      "changedDefinitions": [
+        "WarmSnapshotWorker.request"
+      ],
+      "unchangedDefinitionCount": 12
+    }
+  ],
+  "testSHA256": "2a4444c4664d52c15bb16ce1f7dff9f6f1e0bc034baa4e57716194d597403401",
+  "nativeAcceptance": false,
+  "MacScope": 0
+}

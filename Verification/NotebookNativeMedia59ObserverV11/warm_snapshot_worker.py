@@ -214,12 +214,14 @@ class WarmSnapshotWorker:
                         remaining(deadline)
                         return result
 
-    def request(self, request):
+    def request(self, request, *, absolute_deadline=None):
         if os.getpid() != self.owner_pid or not self.guard.acquire(False):
             raise WorkerError("snapshot worker requires its original serial caller")
         started = time.monotonic()
         started_epoch = time.time()
         deadline = started + self.request_seconds
+        effective_seconds = self.request_seconds
+        deadline_capped = False
         child_pid = None
         stages = []
         stage_name = "prior_drain"
@@ -244,6 +246,17 @@ class WarmSnapshotWorker:
             stage_name, stage_started = name, now
 
         try:
+            if absolute_deadline is not None:
+                if (self.request_seconds != 5
+                        or type(absolute_deadline) not in (int, float)
+                        or not 0 < absolute_deadline < float("inf")):
+                    raise WorkerError("absolute retry cap requires a finite operational-five deadline")
+                # The caller supplies its existing absolute LIVE deadline. It can
+                # only shorten this request, including startup and frame work.
+                deadline = min(deadline, absolute_deadline)
+                effective_seconds = max(0, deadline - started)
+                deadline_capped = True
+                remaining(deadline)
             # A previous completed response was sent after all of its trace writes.
             # Its optional residual diagnostics share this request's existing clock.
             if self.process is not None:
@@ -278,21 +291,26 @@ class WarmSnapshotWorker:
             result["snapshotTransport"] = dict(
                 mode="warm-serial", workerPID=child_pid, requestSequence=sequence,
                 requestSeconds=time.monotonic() - started,
-                deadlineSeconds=self.request_seconds, reusedSnapshot=False,
+                deadlineSeconds=effective_seconds, reusedSnapshot=False,
                 receiveFacts=dict(self.receive_facts), sendFacts=dict(self.send_facts),
                 diagnosticDrainSeconds=self.diagnostic_drain_seconds,
                 diagnosticReadCalls=self.diagnostic_read_calls,
                 diagnosticCaptureMayBeIncomplete=self.diagnostic_capture_may_be_incomplete)
+            if deadline_capped:
+                result["snapshotTransport"].update(
+                    absoluteDeadlineCap=True, requestProfileSeconds=self.request_seconds)
             return result
         except BaseException as error:
             failed = time.monotonic()
             failure_stage = stage_name
             timed_out = isinstance(error, (TimeoutError, socket.timeout))
-            if (timed_out and self.request_seconds == 5
-                    and str(error) == "original three-second snapshot request expired"):
-                # Preserve the typed cause and original 3s diagnostics while
-                # describing the explicitly selected operational budget honestly.
-                error.args = ("operational five-second snapshot request expired",)
+            if (timed_out and str(error) == "original three-second snapshot request expired"):
+                # Keep the typed cause and default-three text. A shortened
+                # caller deadline must not be described as a whole five seconds.
+                if deadline_capped:
+                    error.args = ("caller-capped snapshot request expired",)
+                elif self.request_seconds == 5:
+                    error.args = ("operational five-second snapshot request expired",)
             stage("cleanup")
             custody_closed = False
             try:
@@ -310,7 +328,7 @@ class WarmSnapshotWorker:
             failure.worker_pid = child_pid
             failure.sequence = self.sequence
             diagnostics = dict(
-                schema=1, requestDeadlineSeconds=self.request_seconds,
+                schema=1, requestDeadlineSeconds=effective_seconds,
                 requestStartedEpoch=started_epoch, requestSequence=self.sequence,
                 failureStage=failure_stage,
                 failureAfterSeconds=failed - started,
@@ -323,6 +341,9 @@ class WarmSnapshotWorker:
                 outcome="DEADLINE" if timed_out else "ERROR",
                 stages=stages, receiveFacts=dict(self.receive_facts),
                 sendFacts=dict(self.send_facts))
+            if deadline_capped:
+                diagnostics.update(absoluteDeadlineCap=True,
+                                   requestProfileSeconds=self.request_seconds)
             if child_pid is not None:
                 diagnostics["workerPID"] = child_pid
             failure.parent_request_diagnostics = diagnostics

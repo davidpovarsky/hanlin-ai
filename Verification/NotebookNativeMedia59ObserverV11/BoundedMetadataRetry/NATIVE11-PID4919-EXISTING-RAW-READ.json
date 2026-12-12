@@ -1,0 +1,81 @@
+{
+  "atUTC": "2026-12-12T03:11:30.935145+00:00",
+  "scope": "Exact complete native11 raw only; no new process sampling, probe or test",
+  "root": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-11-actual/fresh-restore/original59-native-mac2-11",
+  "fileCount": 82,
+  "pid4919TextHits": [
+    {
+      "path": "RESOURCE-OBSERVER-CLOSURE.json",
+      "sha256": "b0fd35f642c235b1827f479d480c6bcc8650a4dddcc45f3e2f515c52b7ea34c2",
+      "hits": [
+        "leanupPerformedByObserver\": false,\n    \"error\": \"MetadataTransition('process disappeared during public metadata sample: 4919 flavor=2')\",\n    \"firstSnapshotTimeoutAPITraceTail\": [],\n    \"firstSnapshotTimeoutAPITraceTransport\": {\n      \"attempted\": null,\n      \"dropped\": null,\n      \"lastCapturedRecordPr",
+        " \"end\"\n      },\n      {\n        \"api\": \"owned_detail_pidinfo_rusage\",\n        \"monotonic\": 48.381338791,\n        \"pid\": 4919,\n        \"stage\": \"begin\"\n      },\n      {\n        \"api\": \"proc_pidinfo\",\n        \"flavor\": 2,\n        \"monotonic\": 48.381341333,\n        \"pid\": 4919,\n        \"stage\": \"begin\"\n   ",
+        "\n      },\n      {\n        \"api\": \"proc_pidinfo\",\n        \"flavor\": 2,\n        \"monotonic\": 48.381341333,\n        \"pid\": 4919,\n        \"stage\": \"begin\"\n      },\n      {\n        \"api\": \"proc_pidinfo\",\n        \"flavor\": 2,\n        \"monotonic\": 48.381351375,\n        \"pid\": 4919,\n        \"stage\": \"error\"\n   ",
+        "\n      },\n      {\n        \"api\": \"proc_pidinfo\",\n        \"flavor\": 2,\n        \"monotonic\": 48.381351375,\n        \"pid\": 4919,\n        \"stage\": \"error\"\n      },\n      {\n        \"api\": \"owned_detail_pidinfo_rusage\",\n        \"monotonic\": 48.381368375,\n        \"pid\": 4919,\n        \"stage\": \"error\"\n      }\n ",
+        "error\"\n      },\n      {\n        \"api\": \"owned_detail_pidinfo_rusage\",\n        \"monotonic\": 48.381368375,\n        \"pid\": 4919,\n        \"stage\": \"error\"\n      }\n    ],\n    \"publicAPITraceTransport\": {\n      \"attempted\": 5536,\n      \"dropped\": 5490,\n      \"lastCapturedRecordProvesLastAPICall\": false,\n     ",
+        "         },\n          \"workerPID\": 4465\n        },\n        \"error\": \"process disappeared during public metadata sample: 4919 flavor=2\",\n        \"publicMetadataFailure\": {},\n        \"remainingOriginalMetadataSeconds\": 3.6886864579999994\n      }\n    ],\n    \"state\": \"ABORT_REQUIRED\",\n    \"warmSnapshotCompl",
+        "anupPerformedByObserver\": false,\n      \"error\": \"MetadataTransition('process disappeared during public metadata sample: 4919 flavor=2')\",\n      \"firstSnapshotTimeoutAPITraceTail\": [],\n      \"firstSnapshotTimeoutAPITraceTransport\": {\n        \"attempted\": null,\n        \"dropped\": null,\n        \"lastCaptur",
+        "     },\n        {\n          \"api\": \"owned_detail_pidinfo_rusage\",\n          \"monotonic\": 48.381338791,\n          \"pid\": 4919,\n          \"stage\": \"begin\"\n        },\n        {\n          \"api\": \"proc_pidinfo\",\n          \"flavor\": 2,\n          \"monotonic\": 48.381341333,\n          \"pid\": 4919,\n          \"sta",
+        "        {\n          \"api\": \"proc_pidinfo\",\n          \"flavor\": 2,\n          \"monotonic\": 48.381341333,\n          \"pid\": 4919,\n          \"stage\": \"begin\"\n        },\n        {\n          \"api\": \"proc_pidinfo\",\n          \"flavor\": 2,\n          \"monotonic\": 48.381351375,\n          \"pid\": 4919,\n          \"sta",
+        "        {\n          \"api\": \"proc_pidinfo\",\n          \"flavor\": 2,\n          \"monotonic\": 48.381351375,\n          \"pid\": 4919,\n          \"stage\": \"error\"\n        },\n        {\n          \"api\": \"owned_detail_pidinfo_rusage\",\n          \"monotonic\": 48.381368375,\n          \"pid\": 4919,\n          \"stage\": \"er",
+        "     },\n        {\n          \"api\": \"owned_detail_pidinfo_rusage\",\n          \"monotonic\": 48.381368375,\n          \"pid\": 4919,\n          \"stage\": \"error\"\n        }\n      ],\n      \"publicAPITraceTransport\": {\n        \"attempted\": 5536,\n        \"dropped\": 5490,\n        \"lastCapturedRecordProvesLastAPICall\"",
+        "   },\n            \"workerPID\": 4465\n          },\n          \"error\": \"process disappeared during public metadata sample: 4919 flavor=2\",\n          \"publicMetadataFailure\": {},\n          \"remainingOriginalMetadataSeconds\": 3.6886864579999994\n        }\n      ],\n      \"state\": \"ABORT_REQUIRED\",\n      \"warmS"
+      ],
+      "hitCount": 12
+    },
+    {
+      "path": "RESULT.json",
+      "sha256": "20716bf0192de70633c85d4ad99c77386aa165cdaf839c6fc603e5e5176065ed",
+      "hits": [
+        "anupPerformedByObserver\": false,\n      \"error\": \"MetadataTransition('process disappeared during public metadata sample: 4919 flavor=2')\",\n      \"firstSnapshotTimeoutAPITraceTail\": [],\n      \"firstSnapshotTimeoutAPITraceTransport\": {\n        \"attempted\": null,\n        \"dropped\": null,\n        \"lastCaptur",
+        "     },\n        {\n          \"api\": \"owned_detail_pidinfo_rusage\",\n          \"monotonic\": 48.381338791,\n          \"pid\": 4919,\n          \"stage\": \"begin\"\n        },\n        {\n          \"api\": \"proc_pidinfo\",\n          \"flavor\": 2,\n          \"monotonic\": 48.381341333,\n          \"pid\": 4919,\n          \"sta",
+        "        {\n          \"api\": \"proc_pidinfo\",\n          \"flavor\": 2,\n          \"monotonic\": 48.381341333,\n          \"pid\": 4919,\n          \"stage\": \"begin\"\n        },\n        {\n          \"api\": \"proc_pidinfo\",\n          \"flavor\": 2,\n          \"monotonic\": 48.381351375,\n          \"pid\": 4919,\n          \"sta",
+        "        {\n          \"api\": \"proc_pidinfo\",\n          \"flavor\": 2,\n          \"monotonic\": 48.381351375,\n          \"pid\": 4919,\n          \"stage\": \"error\"\n        },\n        {\n          \"api\": \"owned_detail_pidinfo_rusage\",\n          \"monotonic\": 48.381368375,\n          \"pid\": 4919,\n          \"stage\": \"er",
+        "     },\n        {\n          \"api\": \"owned_detail_pidinfo_rusage\",\n          \"monotonic\": 48.381368375,\n          \"pid\": 4919,\n          \"stage\": \"error\"\n        }\n      ],\n      \"publicAPITraceTransport\": {\n        \"attempted\": 5536,\n        \"dropped\": 5490,\n        \"lastCapturedRecordProvesLastAPICall\"",
+        "   },\n            \"workerPID\": 4465\n          },\n          \"error\": \"process disappeared during public metadata sample: 4919 flavor=2\",\n          \"publicMetadataFailure\": {},\n          \"remainingOriginalMetadataSeconds\": 3.6886864579999994\n        }\n      ],\n      \"state\": \"ABORT_REQUIRED\",\n      \"warmS"
+      ],
+      "hitCount": 6
+    },
+    {
+      "path": "RESOURCE-ABORT-RECEIPT.json",
+      "sha256": "a85efc4fb26f4a3671aa8175547f62b295d8c878e84b73279cebdca75d282dbe",
+      "hits": [
+        "leanupPerformedByObserver\": false,\n    \"error\": \"MetadataTransition('process disappeared during public metadata sample: 4919 flavor=2')\",\n    \"firstSnapshotTimeoutAPITraceTail\": [],\n    \"firstSnapshotTimeoutAPITraceTransport\": {\n      \"attempted\": null,\n      \"dropped\": null,\n      \"lastCapturedRecordPr",
+        " \"end\"\n      },\n      {\n        \"api\": \"owned_detail_pidinfo_rusage\",\n        \"monotonic\": 48.381338791,\n        \"pid\": 4919,\n        \"stage\": \"begin\"\n      },\n      {\n        \"api\": \"proc_pidinfo\",\n        \"flavor\": 2,\n        \"monotonic\": 48.381341333,\n        \"pid\": 4919,\n        \"stage\": \"begin\"\n   ",
+        "\n      },\n      {\n        \"api\": \"proc_pidinfo\",\n        \"flavor\": 2,\n        \"monotonic\": 48.381341333,\n        \"pid\": 4919,\n        \"stage\": \"begin\"\n      },\n      {\n        \"api\": \"proc_pidinfo\",\n        \"flavor\": 2,\n        \"monotonic\": 48.381351375,\n        \"pid\": 4919,\n        \"stage\": \"error\"\n   ",
+        "\n      },\n      {\n        \"api\": \"proc_pidinfo\",\n        \"flavor\": 2,\n        \"monotonic\": 48.381351375,\n        \"pid\": 4919,\n        \"stage\": \"error\"\n      },\n      {\n        \"api\": \"owned_detail_pidinfo_rusage\",\n        \"monotonic\": 48.381368375,\n        \"pid\": 4919,\n        \"stage\": \"error\"\n      }\n ",
+        "error\"\n      },\n      {\n        \"api\": \"owned_detail_pidinfo_rusage\",\n        \"monotonic\": 48.381368375,\n        \"pid\": 4919,\n        \"stage\": \"error\"\n      }\n    ],\n    \"publicAPITraceTransport\": {\n      \"attempted\": 5536,\n      \"dropped\": 5490,\n      \"lastCapturedRecordProvesLastAPICall\": false,\n     ",
+        "         },\n          \"workerPID\": 4465\n        },\n        \"error\": \"process disappeared during public metadata sample: 4919 flavor=2\",\n        \"publicMetadataFailure\": {},\n        \"remainingOriginalMetadataSeconds\": 3.6886864579999994\n      }\n    ],\n    \"state\": \"ABORT_REQUIRED\",\n    \"warmSnapshotCompl"
+      ],
+      "hitCount": 6
+    },
+    {
+      "path": "resource-observer/RESULT.json",
+      "sha256": "faa1fe2c5dd098712d09eced5f59490dde25a8773c5f41f487d600392850167c",
+      "hits": [
+        ", \"cleanupPerformedByObserver\": false, \"error\": \"MetadataTransition('process disappeared during public metadata sample: 4919 flavor=2')\", \"firstSnapshotTimeoutAPITraceTail\": [], \"firstSnapshotTimeoutAPITraceTransport\": {\"attempted\": null, \"dropped\": null, \"lastCapturedRecordProvesLastAPICall\": false, \"m",
+        "\": 48.381333708, \"pid\": 4910, \"stage\": \"end\"}, {\"api\": \"owned_detail_pidinfo_rusage\", \"monotonic\": 48.381338791, \"pid\": 4919, \"stage\": \"begin\"}, {\"api\": \"proc_pidinfo\", \"flavor\": 2, \"monotonic\": 48.381341333, \"pid\": 4919, \"stage\": \"begin\"}, {\"api\": \"proc_pidinfo\", \"flavor\": 2, \"monotonic\": 48.381351375,",
+        "\": 48.381338791, \"pid\": 4919, \"stage\": \"begin\"}, {\"api\": \"proc_pidinfo\", \"flavor\": 2, \"monotonic\": 48.381341333, \"pid\": 4919, \"stage\": \"begin\"}, {\"api\": \"proc_pidinfo\", \"flavor\": 2, \"monotonic\": 48.381351375, \"pid\": 4919, \"stage\": \"error\"}, {\"api\": \"owned_detail_pidinfo_rusage\", \"monotonic\": 48.38136837",
+        "\": 48.381341333, \"pid\": 4919, \"stage\": \"begin\"}, {\"api\": \"proc_pidinfo\", \"flavor\": 2, \"monotonic\": 48.381351375, \"pid\": 4919, \"stage\": \"error\"}, {\"api\": \"owned_detail_pidinfo_rusage\", \"monotonic\": 48.381368375, \"pid\": 4919, \"stage\": \"error\"}], \"publicAPITraceTransport\": {\"attempted\": 5536, \"dropped\": 54",
+        " 48.381351375, \"pid\": 4919, \"stage\": \"error\"}, {\"api\": \"owned_detail_pidinfo_rusage\", \"monotonic\": 48.381368375, \"pid\": 4919, \"stage\": \"error\"}], \"publicAPITraceTransport\": {\"attempted\": 5536, \"dropped\": 5490, \"lastCapturedRecordProvesLastAPICall\": false, \"maximumRecordBytes\": 512, \"mode\": \"best-effort-",
+        "etSendSeconds\": 0.006122500000003583}, \"workerPID\": 4465}, \"error\": \"process disappeared during public metadata sample: 4919 flavor=2\", \"publicMetadataFailure\": {}, \"remainingOriginalMetadataSeconds\": 3.6886864579999994}], \"state\": \"ABORT_REQUIRED\", \"warmSnapshotCompletedRequest\": {\"deadlineSeconds\": 5,"
+      ],
+      "hitCount": 6
+    },
+    {
+      "path": "resource-observer/RESOURCE-ABORT.json",
+      "sha256": "faa1fe2c5dd098712d09eced5f59490dde25a8773c5f41f487d600392850167c",
+      "hits": [
+        ", \"cleanupPerformedByObserver\": false, \"error\": \"MetadataTransition('process disappeared during public metadata sample: 4919 flavor=2')\", \"firstSnapshotTimeoutAPITraceTail\": [], \"firstSnapshotTimeoutAPITraceTransport\": {\"attempted\": null, \"dropped\": null, \"lastCapturedRecordProvesLastAPICall\": false, \"m",
+        "\": 48.381333708, \"pid\": 4910, \"stage\": \"end\"}, {\"api\": \"owned_detail_pidinfo_rusage\", \"monotonic\": 48.381338791, \"pid\": 4919, \"stage\": \"begin\"}, {\"api\": \"proc_pidinfo\", \"flavor\": 2, \"monotonic\": 48.381341333, \"pid\": 4919, \"stage\": \"begin\"}, {\"api\": \"proc_pidinfo\", \"flavor\": 2, \"monotonic\": 48.381351375,",
+        "\": 48.381338791, \"pid\": 4919, \"stage\": \"begin\"}, {\"api\": \"proc_pidinfo\", \"flavor\": 2, \"monotonic\": 48.381341333, \"pid\": 4919, \"stage\": \"begin\"}, {\"api\": \"proc_pidinfo\", \"flavor\": 2, \"monotonic\": 48.381351375, \"pid\": 4919, \"stage\": \"error\"}, {\"api\": \"owned_detail_pidinfo_rusage\", \"monotonic\": 48.38136837",
+        "\": 48.381341333, \"pid\": 4919, \"stage\": \"begin\"}, {\"api\": \"proc_pidinfo\", \"flavor\": 2, \"monotonic\": 48.381351375, \"pid\": 4919, \"stage\": \"error\"}, {\"api\": \"owned_detail_pidinfo_rusage\", \"monotonic\": 48.381368375, \"pid\": 4919, \"stage\": \"error\"}], \"publicAPITraceTransport\": {\"attempted\": 5536, \"dropped\": 54",
+        " 48.381351375, \"pid\": 4919, \"stage\": \"error\"}, {\"api\": \"owned_detail_pidinfo_rusage\", \"monotonic\": 48.381368375, \"pid\": 4919, \"stage\": \"error\"}], \"publicAPITraceTransport\": {\"attempted\": 5536, \"dropped\": 5490, \"lastCapturedRecordProvesLastAPICall\": false, \"maximumRecordBytes\": 512, \"mode\": \"best-effort-",
+        "etSendSeconds\": 0.006122500000003583}, \"workerPID\": 4465}, \"error\": \"process disappeared during public metadata sample: 4919 flavor=2\", \"publicMetadataFailure\": {}, \"remainingOriginalMetadataSeconds\": 3.6886864579999994}], \"state\": \"ABORT_REQUIRED\", \"warmSnapshotCompletedRequest\": {\"deadlineSeconds\": 5,"
+      ],
+      "hitCount": 6
+    }
+  ],
+  "acceptedSamplePID4919Count": 0,
+  "interpretation": "No precise birth/resourceStart identity for4919 was present in accepted owned samples; matching strings are recorded without treating unrelated numeric timestamps as PID evidence."
+}
