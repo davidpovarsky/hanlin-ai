@@ -196,7 +196,7 @@ struct TextStudioInstanceInputTests {
 
         // Wait only for actual UIKit/SwiftUI work. No font is assigned by the
         // test, no endpoint is manufactured, and no render callback is invoked.
-        func settleUntil(_ condition: () -> Bool) async throws {
+        func settleUntil(_ phase: String, _ condition: () -> Bool) async throws {
             for _ in 0..<300 {
                 try Task.checkCancellation()
                 container.updateTraitsIfNeeded()
@@ -207,13 +207,24 @@ struct TextStudioInstanceInputTests {
                 if condition() { return }
                 try await Task.sleep(for: .milliseconds(10))
             }
+            let observed = originalEditor(in: host.view)
+            let editorCategory = observed?.traitCollection.preferredContentSizeCategory.rawValue ?? "absent"
+            let fontPointSize = observed?.font?.pointSize.description ?? "absent"
+            let state = """
+                phase=\(phase); containerCategory=\(container.traitCollection.preferredContentSizeCategory.rawValue); \
+                hostCategory=\(host.traitCollection.preferredContentSizeCategory.rawValue); \
+                editorCategory=\(editorCategory); fontPointSize=\(fontPointSize); \
+                editorFound=\(observed != nil); editorInHierarchy=\(observed?.isDescendant(of: host.view) ?? false); \
+                containerWindow=\(container.view.window != nil); hostWindow=\(host.view.window != nil); \
+                editorWindow=\(observed?.window != nil)
+                """
             try #require(condition(),
-                "The mounted original editor did not reach its requested trait/font state")
+                "The mounted original editor did not reach its requested trait/font state. \(state)")
         }
 
-        try await settleUntil { originalEditor(in: host.view) != nil }
+        try await settleUntil("mount original editor") { originalEditor(in: host.view) != nil }
         let editor = try #require(originalEditor(in: host.view))
-        try await settleUntil {
+        try await settleUntil("initial large category and positive font") {
             editor.traitCollection.preferredContentSizeCategory == .large
                 && (editor.font?.pointSize ?? 0) > 0
         }
@@ -237,7 +248,7 @@ struct TextStudioInstanceInputTests {
 
         for category in [UIContentSizeCategory.accessibilityExtraExtraExtraLarge, .small, .large] {
             container.traitOverrides.preferredContentSizeCategory = category
-            try await settleUntil {
+            try await settleUntil("category \(category.rawValue), baseline \(baseline)") {
                 guard editor.traitCollection.preferredContentSizeCategory == category,
                       let size = editor.font?.pointSize else { return false }
                 if category == .accessibilityExtraExtraExtraLarge { return size > baseline }
