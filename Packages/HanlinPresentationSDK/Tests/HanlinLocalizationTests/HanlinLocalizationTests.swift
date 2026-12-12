@@ -20,6 +20,22 @@ struct HanlinLocalizationTests {
         #expect(String(localized: resource) == "התגובה נעצרה")
     }
 
+
+    @Test(arguments: ["en", "he", "zh-Hans"])
+    func filteredPartialWarningUsesOriginalLocalizableTable(locale: String) throws {
+        let languageURL = try #require(HanlinLocalization.bundle.url(forResource: locale, withExtension: "lproj"))
+        let language = try #require(Bundle(url: languageURL))
+        let key = "The provider stopped this response because of its content filtering policy. The partial answer is saved."
+        let expected: [String: String] = [
+            "en": "The provider stopped this response because of its content filtering policy. The partial answer is saved.",
+            "he": "הספק עצר את התשובה בהתאם למדיניות סינון התוכן שלו. התשובה החלקית נשמרה.",
+            "zh-Hans": "服务提供方根据其内容过滤政策停止了本次回答。部分回答已保存。"
+        ]
+        let translation = try #require(expected[locale])
+        #expect(language.localizedString(forKey: key,
+            value: "__missing_filtered_completion_translation__", table: "Localizable") == translation)
+    }
+
     @Test(arguments: ["en", "he", "zh-Hans"])
     func originalTranslationTablesRemainAvailable(locale: String) throws {
         let languageURL = try #require(HanlinLocalization.bundle.url(forResource: locale, withExtension: "lproj"))

@@ -604,7 +604,7 @@ private final class ObservationState {
         case .stepFinished: events.append(.stepFinished)
         case .finished(_, let usage): events.append(.finished); self.usage = usage; finished = true
         case .cancelled: events.append(.cancelled); cancelled = true
-        case .structuredResponseStarted, .reasoningDelta, .toolCallArgumentsStarted, .toolCallArgumentsDelta: break
+        case .responseFiltered, .structuredResponseStarted, .reasoningDelta, .toolCallArgumentsStarted, .toolCallArgumentsDelta: break
         }
     }
 

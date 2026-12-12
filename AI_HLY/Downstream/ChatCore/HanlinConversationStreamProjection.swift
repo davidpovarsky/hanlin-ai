@@ -346,10 +346,12 @@ final class HanlinConversationStreamProjection {
 
         // 异常提醒
         if let error = data.errorInfo, !error.isEmpty, warningKinds.insert(error).inserted {
-            if error == "length" { assistantMessage.modelFinishReason = "length" }
+            if error == "length" || error == "content-filter" { assistantMessage.modelFinishReason = error }
             var errorMessage = ""
             if error == "length" {
                 errorMessage = String(localized: "The answer reached the configured output limit. The partial answer is saved. Choose Continue to keep going.", bundle: HanlinLocalization.bundle)
+            } else if error == "content-filter" {
+                errorMessage = String(localized: "The provider stopped this response because of its content filtering policy. The partial answer is saved.", bundle: HanlinLocalization.bundle)
             } else if error == "sensitive" {
                 errorMessage = currentLanguage.hasPrefix("zh") ? "⚠️ 包含敏感内容！" : "⚠️ Contains sensitive content!"
             } else {

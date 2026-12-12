@@ -233,6 +233,9 @@ public enum HanlinAISDKStreamEvent: Sendable {
     case toolApprovalResolved(HanlinAISDKToolApprovalRequest, allowed: Bool)
     case toolOutputDenied(toolCallID: String, toolName: String)
     case stepFinished(index: Int, finishReason: String, usage: HanlinChatTokenUsage, meaningfulEventCount: Int)
+    /// The original provider classified this final response as filtered.
+    /// The following finished event retains its raw reason; this is not a retry grant.
+    case responseFiltered
     case finished(reason: String, usage: HanlinChatTokenUsage)
     case cancelled
 }

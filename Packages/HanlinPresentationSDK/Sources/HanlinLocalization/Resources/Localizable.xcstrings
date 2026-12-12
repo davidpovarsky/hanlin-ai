@@ -14336,6 +14336,29 @@
         }
       }
     },
+    "The provider stopped this response because of its content filtering policy. The partial answer is saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider stopped this response because of its content filtering policy. The partial answer is saved."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הספק עצר את התשובה בהתאם למדיניות סינון התוכן שלו. התשובה החלקית נשמרה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务提供方根据其内容过滤政策停止了本次回答。部分回答已保存。"
+          }
+        }
+      }
+    },
     "The answer reached the configured output limit. The partial answer is saved. Choose Continue to keep going.": {
       "extractionState": "manual",
       "localizations": {

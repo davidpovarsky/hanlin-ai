@@ -1,5 +1,6 @@
 import Foundation
 import HanlinHostContracts
+import HanlinLocalization
 import HanlinPersistenceAdapters
 import SwiftData
 import Testing
@@ -28,6 +29,7 @@ struct HanlinLegacyStreamProjectionAuthorityTests {
             let text: String?
             let reasoning: String?
             let showCanvas: Bool?
+            let modelFinishReason: String?
         }
         let title: String?
         let canvasID: UUID?
@@ -113,7 +115,8 @@ struct HanlinLegacyStreamProjectionAuthorityTests {
                 Stored(title: row.name, canvasID: row.canvas?.id, canvasContent: row.canvas?.content,
                     canvasHistory: row.canvas?.history,
                     messages: (row.messages ?? []).sorted { $0.id.uuidString < $1.id.uuidString }.map {
-                        .init(id: $0.id, role: $0.role, text: $0.text, reasoning: $0.reasoning, showCanvas: $0.showCanvas)
+                        .init(id: $0.id, role: $0.role, text: $0.text, reasoning: $0.reasoning,
+                            showCanvas: $0.showCanvas, modelFinishReason: $0.modelFinishReason)
                     })
             }
         }
@@ -138,6 +141,47 @@ struct HanlinLegacyStreamProjectionAuthorityTests {
     private func rejects(_ expected: HanlinHostError, _ operation: () throws -> Void) {
         do { try operation(); Issue.record("Original writer unexpectedly accepted a denied operation") }
         catch { #expect((originalError(error) as? HanlinHostError) == expected) }
+    }
+
+    @Test(arguments: [true, false])
+    func terminalWarningPreservesPartialTextAndFilteredPriority(_ filtered: Bool) async throws {
+        try await withFixture { fixture in
+            try await fixture.admit()
+            let foreignBefore = try fixture.stored(fixture.foreign)
+            let projection = fixture.projection()
+            let expectedText = "Original answer plus preserved partial שלום🙂"
+            projection.consume(StreamData(content: " plus preserved partial שלום🙂"))
+            let warning = try #require(APIManager.completedSDKWarning(
+                reason: "length", wasContentFiltered: filtered))
+            let expectedMarker = filtered ? "content-filter" : "length"
+            #expect(!APIManager.rejectsSDKTerminalReason("length", wasContentFiltered: filtered))
+            #expect(warning.errorInfo == expectedMarker)
+            projection.consume(warning)
+            projection.consume(warning)
+            try projection.finish()
+
+            let notices = projection.messages.filter { $0.role == "information" }
+            #expect(notices.count == 1)
+            let notice = try #require(notices.first)
+            let expectedNotice = filtered
+                ? String(localized: "The provider stopped this response because of its content filtering policy. The partial answer is saved.", bundle: HanlinLocalization.bundle)
+                : String(localized: "The answer reached the configured output limit. The partial answer is saved. Choose Continue to keep going.", bundle: HanlinLocalization.bundle)
+            #expect(notice.text == expectedNotice)
+            #expect(fixture.assistant.modelFinishReason == expectedMarker)
+            #expect(fixture.assistant.text == expectedText)
+            #expect(fixture.assistant.reasoning == "Original reasoning")
+            let stored = try fixture.stored(fixture.original)
+            #expect(stored.messages.first { $0.id == fixture.assistant.id }?.text == expectedText)
+            #expect(stored.messages.first { $0.id == fixture.assistant.id }?.modelFinishReason == expectedMarker)
+            #expect(try fixture.stored(fixture.foreign) == foreignBefore)
+            #expect(projection.completionStatus == "completed" && !fixture.context.hasChanges)
+        }
+    }
+
+    @Test(arguments: ["other", "error", "failed", "unknown", ""])
+    func filteredTerminalAdmissionKeepsUnfilteredRejections(_ reason: String) {
+        #expect(!APIManager.rejectsSDKTerminalReason(reason, wasContentFiltered: true))
+        #expect(APIManager.rejectsSDKTerminalReason(reason, wasContentFiltered: false))
     }
 
     enum Write: CaseIterable, Sendable, Equatable {

@@ -735,6 +735,9 @@ public actor HanlinAISDKAgentEngine {
                                     throw HanlinAISDKError.incompleteProviderResponse(reason: rawReason ?? reason.rawValue)
                                 }
                                 if observesAcquisition { _ = try await result.waitForFinish() }
+                                if reason == .contentFilter {
+                                    continuation.yield(.responseFiltered)
+                                }
                                 continuation.yield(.finished(
                                     reason: rawReason ?? reason.rawValue,
                                     usage: Self.usage(from: accumulatedUsage)

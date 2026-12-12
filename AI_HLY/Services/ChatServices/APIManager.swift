@@ -5296,6 +5296,18 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         return child
     }
 
+    /// Typed filtering is a terminal classification; provider diagnostics stay raw.
+    static func rejectsSDKTerminalReason(_ reason: String, wasContentFiltered: Bool) -> Bool {
+        !wasContentFiltered && (reason == "other" || reason == "error" || reason == "failed" || reason == "unknown" || reason.isEmpty)
+    }
+
+    /// Presentation only; the caller first joins original terminal admission and producer drain.
+    /// Typed filtering takes precedence over a conflicting raw provider reason.
+    static func completedSDKWarning(reason: String, wasContentFiltered: Bool) -> StreamData? {
+        if wasContentFiltered { return StreamData(errorInfo: "content-filter") }
+        return reason == "length" ? StreamData(errorInfo: "length") : nil
+    }
+
     private func processSDKAgentEngine(
         runID: UUID,
         formattedMessages: [[String: Any]],
@@ -5466,6 +5478,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         var hasCompletedToolAction = false
         var hasStructuredContent = false
         var terminalReason: String?
+        var responseWasFiltered = false
 
         do {
         for try await agentEvent in sdkStream {
@@ -5745,13 +5758,16 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     currentStepID = nil
                 }
 
+            case .responseFiltered:
+                responseWasFiltered = true
+
             case .finished(let reason, let usage):
                 guard visibleFinalCharacters > 0 || hasCompletedToolAction || hasStructuredContent else {
                     let error = HanlinAISDKError.incompleteProviderResponse(reason: reason)
                     await self.agentDiagnosticsRecorder?.complete(status: "failed", error: error.localizedDescription, waitForJournal: false)
                     throw error
                 }
-                if reason == "other" || reason == "error" || reason == "failed" || reason == "unknown" || reason.isEmpty {
+                if Self.rejectsSDKTerminalReason(reason, wasContentFiltered: responseWasFiltered) {
                     await self.agentDiagnosticsRecorder?.complete(status: "failed", error: "Stream ended unexpectedly without terminal event: \(reason)", waitForJournal: false)
                     let error = HanlinChatError.networkFailure("Stream ended unexpectedly without terminal event")
                     throw error
@@ -5771,7 +5787,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             try RuntimeUserOperation.current?.markSucceeded()
             // A validated terminal response can finish while the ordered diagnostic journal drains.
             await self.agentDiagnosticsRecorder?.complete(status: "completed", waitForJournal: false)
-            if terminalReason == "length" { continuation.yield(StreamData(errorInfo: "length")) }
+            if let warning = Self.completedSDKWarning(reason: terminalReason, wasContentFiltered: responseWasFiltered) {
+                continuation.yield(warning)
+            }
             RuntimeUserOperation.finishStream(continuation)
             return
         }
