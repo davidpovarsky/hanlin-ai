@@ -1,0 +1,130 @@
+{
+  "schema": "HANLIN_CONTINUATION_EVIDENCE_CHECKPOINT_V1",
+  "createdAtUTC": "2026-12-12T22:15:00Z",
+  "author": "conv-8c41bf36fbf9486abf72060e38d617e3",
+  "priorCommit": "efb9e66acd1f596fc0b229984c44f3e9cd890e06",
+  "priorTree": "82c0539db2e2deeafab9222bf30b3126d997e36c",
+  "priorEntryCount": 256,
+  "entries": [
+    {
+      "name": "MCP-REGISTRY-LOADING-PUBLICATION.json",
+      "bytes": 117204,
+      "sha256": "5ac3e570abab42e27cf9e543fe8ad15e50f85061601abb45f7954936f53b61bf",
+      "gitBlob": "8fadb69fe7a670389d377ae273a0546107facdb1"
+    },
+    {
+      "name": "MCP-REGISTRY-LOADING-TERMINAL.json",
+      "bytes": 18330,
+      "sha256": "c8f076545e5d8cd0761379568bbaf7128da418e8e49c1ce882bd9f1fc4d1af2b",
+      "gitBlob": "1cfe56581b0a109b07fc7f1e78d45c06bac8188b"
+    },
+    {
+      "name": "MINIAPPS-LIBRARY-SEARCH-EMPTY-PUBLICATION.json",
+      "bytes": 200741,
+      "sha256": "e526ffe13fccefa821cda9a4bc8dec802828a64030ad566148f75768cd328c0c",
+      "gitBlob": "e22a89e8aff37c3ae6f6407c2924aaef38c5e511"
+    },
+    {
+      "name": "SIGNING-AUTH-INPUT-TESTS-PUBLICATION.json",
+      "bytes": 311212,
+      "sha256": "62b57fb20a63d3c913744c1f897f5d306851abac98a2534f3842fa88e9f90977",
+      "gitBlob": "69ea3670228d60fe2e052b606360b96f78e5e763"
+    },
+    {
+      "name": "ENGINE-FINAL-AGGREGATION-PROPOSAL.json",
+      "bytes": 1571306,
+      "sha256": "0dfbeb34ba23dccbeab872143938ccf91451863a8dd68ce1a0f26e52ce2eb59b",
+      "gitBlob": "b089f612c9c2f7c4dbf2aad4af31f1d0bd98f09f"
+    },
+    {
+      "name": "ENGINE-FINAL-AGGREGATION-M-PEER.json",
+      "bytes": 89307,
+      "sha256": "86fce460b4f6be304ce4f5bcfbc6b0aed4d286cf1596d66f5bd3589df1ad3cd1",
+      "gitBlob": "003efcfebec6511eb38ff3b11681a0ff83915785"
+    },
+    {
+      "name": "SKILL-RECHECK-ADMISSION-PROPOSAL-V2.json",
+      "bytes": 404490,
+      "sha256": "99fe20b09d3b02d29c004645e679cebf67c919ed701e4aa219b0af9750475a6a",
+      "gitBlob": "8a9521736f1b27188a0e637e0f1fa32bee77cb16"
+    },
+    {
+      "name": "SKILL-RECHECK-ADMISSION-H-PEER.json",
+      "bytes": 54054,
+      "sha256": "28b2bc2cf8c006dbd324e68af1611280bc9a48fb075606c6d14e16fc0e46c70f",
+      "gitBlob": "03788d1dec4129c227104d853f4e1bbb17509671"
+    },
+    {
+      "name": "TRIGGER-TEST-EVENT-ADMISSION-PROPOSAL.json",
+      "bytes": 439481,
+      "sha256": "6fd73281b41281ab7bb670ba6272f2074b71f85737b25dd509680f8aa274f956",
+      "gitBlob": "5a7e9b01446f5122ed68f2742354152c773af5ad"
+    },
+    {
+      "name": "TRIGGER-TEST-EVENT-ADMISSION-ROOT-PEER.json",
+      "bytes": 29179,
+      "sha256": "33c3a8bcbee012dae8bfdc3683aecd047c065f474cf28d3b8e8303279813b5d4",
+      "gitBlob": "7e3fc59375b518cece4c1c6c08f7f91d6f3696d8"
+    },
+    {
+      "name": "TRIGGER-CALENDAR-SEED-ZONE-PROPOSAL.json",
+      "bytes": 415103,
+      "sha256": "8cc1ddff94d26e1de6ee93fd2475d05cfbad8b42986745a8762e9347dddc76aa",
+      "gitBlob": "0a7e4359849477cc18864cb52bfbc38a0cdbccf7"
+    },
+    {
+      "name": "TRIGGER-CALENDAR-SEED-ZONE-ROOT-PEER.json",
+      "bytes": 26928,
+      "sha256": "0db776973fe64ec020ae021e733f5e43f7a091e6a829a3b6c15ad6bc77a01aff",
+      "gitBlob": "80c45d03e6c3bcc14164fbf078c4d28fa081a55f"
+    },
+    {
+      "name": "NATIVE-CATALOG-COMBINED-STATUS-PROPOSAL.json",
+      "bytes": 947594,
+      "sha256": "476db19cb22c7ea8b766b253e03065a61264f1bae14c14833912e6c2fb8bd696",
+      "gitBlob": "4b0f592306b76836074cbe52769ee6eb54d3cfbb"
+    },
+    {
+      "name": "NATIVE-CATALOG-COMBINED-STATUS-H-PEER.json",
+      "bytes": 74837,
+      "sha256": "3898bd8d29ab4d62a8a7d1b457472f10e02b769120117b10933dc880ce253277",
+      "gitBlob": "02c0e404e735920ce5803179739446706271ca36"
+    },
+    {
+      "name": "B-FROZEN-SOURCE-READINESS-POST-RECOVERY.json",
+      "bytes": 8565,
+      "sha256": "ebae9f887ce1822e2db27369dea539dfaafb19efc555c2e40b20f53821a4b4d6",
+      "gitBlob": "7be97cf9f620bb744601ae038f16559bf4f94ab9"
+    },
+    {
+      "name": "PACKAGE-RESTORE-R01-METADATA-CORRECTION.json",
+      "bytes": 11644,
+      "sha256": "6d7299430262fa98b647ac37e0cb72711e10d115d6087ca1c2f5828fa2da3eaf",
+      "gitBlob": "5e71035ebb2b34478872dbb99cdd86476b535895"
+    },
+    {
+      "name": "PLUGIN02-INSTALLED-DETAIL-BOUNDED-INTAKE.json",
+      "bytes": 148276,
+      "sha256": "3542e3c195b3353895677dd607d280a90cbd89f2e5b23ce71f6a2b4371ddc1e9",
+      "gitBlob": "8c7fe56ffba8683c3db4ddecb5775ba3f5e68227"
+    }
+  ],
+  "alreadyAnchored": [],
+  "claims": [
+    "Three actual isolated source publications fully qualified: MCP e59068151c8d0411829ef42d872a6c05d75b4f11; MiniApps Library aba8aa096d0c2d09a3e892be6413b4c2b952e922; signing-input tests6d68a65a8f4536d2509b51661a4114b60adad18a. All finite source calls closed, no replay.",
+    "Auth publication preserves original8 PASS by exact7-source fixture equality; no new test run. Original16 preserved methods not re-run.",
+    "Engine final aggregate, Skill recheck, Trigger action admission, Trigger calendar seed time-zone, combined native Catalog source peers are complete CLEAR. Full peer custody is preserved without repeating semantic reviews.",
+    "SDK current exact original16 NO_OVERLAP received22:00 after its actual3 children; Main/PRO joins remain pending. New B7/M6 require separate exact joins, delivered22:11:42. All18 source-publication plans remain unentered.",
+    "Original combined native Catalog supersedes37bd/H49f while preserving them as historical unentered proposals, never a source parent.",
+    "Package restore readiness R01 metadata literal undefined was corrected from the unchanged frozen plan; original source/patch/peer/plan remain unchanged and no R01 execution is claimed.",
+    "Installed package Detail bounded intake established no additional defect after preserving five accepted history scopes. This is not closure of Plugin02.",
+    "Main source1b039c61 remains frozen. SDK native24 attempt02 ended before all24 on test certificate CN length; final6b3de supersedes interim52fb. Original owner prepares narrow CN label correction; physical closeout still pending in last observed report.",
+    "Main ordinary preparation job05f7 e8be/b995 closed. No new149204 signing/upload/TestFlight and Mini75 remains unentered. Original native7/SDK73 and previously accepted tests are not repeated.",
+    "Root evidence-only create_blob during prior runtime reset has UNKNOWN outcome and was not replayed; recheck V2 is a distinct later full custody object."
+  ],
+  "limits": [
+    "Evidence anchor only; no product ref, Main adoption, compiler, test, native, resource, signing or release action.",
+    "Existing256 evidence files remain unchanged. No private mail, raw private task history, credential, full host-provider envelope or signing context is copied here.",
+    "Source-only and authored-not-run distinctions remain explicit. No project-wide task completion or exact current full census is asserted."
+  ]
+}
