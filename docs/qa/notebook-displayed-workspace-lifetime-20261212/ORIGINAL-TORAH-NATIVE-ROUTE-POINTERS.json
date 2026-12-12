@@ -1,0 +1,180 @@
+{
+  "status": "RECOVERED_ORIGINAL_ACCEPTANCE_POINTERS_NO_EXECUTION",
+  "atUTC": "2026-12-12T04:07:51.889663+00:00",
+  "reviewer": "editor_ud_recovery",
+  "session15": {
+    "source": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+    "platform": "macOS arm64",
+    "accepted": [
+      15,
+      0,
+      0
+    ],
+    "originalMacRoot": "/Users/m1/builds/notebook-torah-final-010da439/native-session15-01",
+    "packagePath": "source/Packages/NotebookTorahIntegration",
+    "testFilter": "NotebookTorahSessionTests",
+    "testIdentityPrefix": "NotebookTorahIntegrationTests.NotebookTorahSessionTests/",
+    "phases": [
+      "Original SwiftPM swift build --build-tests",
+      "Original swift test list --skip-build",
+      "Original swift test --skip-build --filter NotebookTorahSessionTests"
+    ],
+    "evidence": {
+      "ACCEPTANCE.json": {
+        "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/ACCEPTANCE.json",
+        "sha256": "f31854d4c5636349c536dcb1a2ffba360802f1ca1d43b8d4385de581f6c3cdd3",
+        "bytes": 3720
+      },
+      "raw/native-session15-01/run_session15_v2.py": {
+        "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/run_session15_v2.py",
+        "sha256": "a288d1d0ec58719c300ce918ef663cc50208da0781230a3da04c71a2bb36436c",
+        "bytes": 10827
+      },
+      "raw/native-session15-01/root_dispatch.py": {
+        "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/root_dispatch.py",
+        "sha256": "d6b4d22242380a42fc48e014149ced7a3acaa4c7fc4246c367cdf4b03563d596",
+        "bytes": 1300
+      },
+      "raw/native-session15-01/RUNNER-V2-INTAKE.json": {
+        "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/RUNNER-V2-INTAKE.json",
+        "sha256": "08cac928a913909457d9effabf266e67d4ab5b70d7b62b4d1c031a3e5835281d",
+        "bytes": 506
+      },
+      "raw/native-session15-01/SELECTED-TESTS.json": {
+        "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/SELECTED-TESTS.json",
+        "sha256": "870d67209c6e474de3d32a931dcc7d31f58551071a7ab6a174ed2e9304f2bcfb",
+        "bytes": 1787
+      },
+      "raw/native-session15-01/RESULT.json": {
+        "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/RESULT.json",
+        "sha256": "23ed98ca1d752a837ac4b055490586d79f45feffc38607056599651cc3a8e003",
+        "bytes": 12174
+      },
+      "raw/native-session15-01/ROOT-INDEPENDENT-CLOSURE-5d1c1ec6.json": {
+        "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/ROOT-INDEPENDENT-CLOSURE-5d1c1ec6.json",
+        "sha256": "aebdbcaee190cac77f0349828872930fa436e2e8414339f3c9af20fe67acd5b4",
+        "bytes": 2650
+      },
+      "raw/native-session15-01/build.log": {
+        "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/build.log",
+        "sha256": "2d5c96610f84972044af76034d50a555897cc5c869528b276e6dd241c9a56ee6",
+        "bytes": 39549
+      },
+      "raw/native-session15-01/test-list.log": {
+        "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/test-list.log",
+        "sha256": "6483f58f0ff17fc586fda4cfdc4682b4f36844d7f45d9604c2d13dd44e3d3639",
+        "bytes": 3268
+      },
+      "raw/native-session15-01/native.log": {
+        "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/native.log",
+        "sha256": "d71856a1f530ead782e7327e6a397d8e011aa61df08a02b27509ca7ffe7c1ef7",
+        "bytes": 5127
+      }
+    }
+  },
+  "workspace11": {
+    "source": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+    "platform": "iOS27 Simulator UIKit app host",
+    "accepted": [
+      11,
+      0,
+      0
+    ],
+    "runner": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace11-5d1c1ec6/raw/native-workspace11/run_workspace11.py",
+      "sha256": "174fe3e1a33a55dc0d9e11e3f8591eff5a86e7ffdadd03e2d525841595502466",
+      "bytes": 41848
+    },
+    "selectors": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace11-5d1c1ec6/raw/native-workspace11/EXPECTED-WORKSPACE11.json",
+      "sha256": "8c0e5cb7ff929b5f2ca40c74e6ba7a86f95614dd531c38f0c61e98757f8635c8",
+      "bytes": 3900
+    },
+    "result": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace11-5d1c1ec6/raw/native-workspace11-test-02/RESULT.json",
+      "sha256": "714e033daecc3102cd77545b94f3d79a73009a6d04e73392e8006598b0180864",
+      "bytes": 9637
+    },
+    "physical": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace11-5d1c1ec6/raw/native-workspace11-test-02/PHYSICAL-CLOSURE.json",
+      "sha256": "734a7a7c0218d2cd4345b73f0dd0ca6f5239e20879353532f3b3135253f5a3c4",
+      "bytes": 1828
+    },
+    "exactCaseReconciliation": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace11-5d1c1ec6/raw/native-workspace11-test-02/EXACT11-QUALIFICATION.json",
+      "sha256": "322a6b598a57ac4c44b377e8ea1a1b0682ac06cd465f4df9f03ac3040e67ad7a",
+      "bytes": 6611
+    },
+    "log": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace11-5d1c1ec6/raw/native-workspace11-test-02/test.log",
+      "sha256": "75558c6f70e0374810cefdd651bbce249784dd796c9096e1a9da24ea2999bf50",
+      "bytes": 101118
+    }
+  },
+  "workspace14": {
+    "source": "b0f404cc318483f82bdd37d5e1dde0b2c30464f8",
+    "platform": "same original iOS27 UIKit app host",
+    "accepted": [
+      14,
+      0,
+      0
+    ],
+    "runner": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace14-5d1c1ec6/fixture-b0f404c-control-01/run_workspace14.py",
+      "sha256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+      "bytes": 43799
+    },
+    "selectors": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace14-5d1c1ec6/fixture-b0f404c-control-01/EXPECTED-WORKSPACE14.json",
+      "sha256": "bb9a5e83637c7a01bcc4efe592cd4c2db9c5edcb5f9d0180875f1486492c0894",
+      "bytes": 3370
+    },
+    "acceptanceScope": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace14-5d1c1ec6/actual-b0f404c-acceptance-01/WORKSPACE14-ACCEPTANCE-SCOPE.json",
+      "sha256": "ecea0fb997c8bc38079213c75d54da595f212fc118c705754dfd8eb356c6d8dd",
+      "bytes": 4742
+    },
+    "result": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace14-5d1c1ec6/actual-b0f404c-acceptance-01/raw/native-workspace14-b0f404c-test-01/RESULT.json",
+      "sha256": "ec09d31644976d9729947d9311f228d713750b2dba4a1419efe001c6b2088ddb",
+      "bytes": 11377
+    },
+    "physical": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace14-5d1c1ec6/actual-b0f404c-acceptance-01/raw/native-workspace14-b0f404c-test-01/PHYSICAL-CLOSURE.json",
+      "sha256": "4bf9b380f55e51ba6e400b615b50bf23165fbb79916256790cf7e8d40363d91b",
+      "bytes": 5092
+    },
+    "log": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace14-5d1c1ec6/actual-b0f404c-acceptance-01/raw/native-workspace14-b0f404c-test-01/test.log",
+      "sha256": "1c5f81b62ad681b95c7763c74f8b66613149f0878f79bf54151aa4206f6d255c",
+      "bytes": 138011
+    }
+  },
+  "sharedWorkspaceHost": {
+    "project": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj",
+    "scheme": "NotebookTorahNativeHost",
+    "testTarget": "NotebookTorahNativeTests",
+    "testClass": "NotebookWorkspaceTorahOwnershipTests",
+    "selectorFormat": "-only-testing:NotebookTorahNativeTests/NotebookWorkspaceTorahOwnershipTests/<original method>",
+    "pbxSHA256": "e41038f6584bac3241943c63a3dbffd1d93ed559558db860fc562e80a1460a5e",
+    "byteIdenticalFrom0e9ToB0f": true,
+    "declaredPackageProducts": [
+      "NotebookKit",
+      "NotebookTorahIntegration",
+      "TorahInspectorCore"
+    ]
+  },
+  "scopeLimits": [
+    "Session15 is the ACTUAL native component acceptance; resolve-only9980 is not substituted for it.",
+    "Session15 macOS SwiftPM execution is not iOS AI_Hanlin app compilation.",
+    "The unchanged Workspace11/14 host project declares the listed Notebook/Torah products, no AI_Hanlin target or product. Its old acceptance does not compile or accept current19c/5671 AI_Hanlin renderer.",
+    "The 11 original cases overlap the14 successor cases; counts must not be added.",
+    "Current producer/renderer integration needs its actual reviewed source and original full-app/compatible declared host route, fresh BFT and native execution. These pointers do not authorize any Mac operation."
+  ],
+  "operations": {
+    "MacRead": false,
+    "compiler": false,
+    "tests": false,
+    "sourceMutation": false
+  }
+}
