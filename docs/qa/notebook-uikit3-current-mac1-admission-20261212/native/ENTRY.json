@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-12T14:27:58.775657+00:00",
+  "startedEpoch": 1797085678.764332,
+  "wholeDeadlineEpoch": 1797085738.764332,
+  "identity": {
+    "pid": 90163,
+    "ppid": 90162,
+    "pgid": 90163,
+    "birth": [
+      1797085678,
+      614801
+    ]
+  },
+  "phase": "uikit3-current-capacity-read01",
+  "rootAgentID": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "ownRAMBytes": 268435456,
+  "ownNEWReservationBytes": 33554432,
+  "workCeilingSeconds": 20,
+  "originalCleanupReserveSeconds": 20,
+  "coordinationNotice": "msg-fc89f78ec7f24eb8be2ace05baf56d3b",
+  "lastReportedP2Full": "d6275f85",
+  "lastReportedP2FullIsNotCurrentAllocationOrPermissionProof": true,
+  "scope": "one read-only observation; no lease/lock/source/cache/permission mutation"
+}

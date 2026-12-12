@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-12T14:28:00.794668+00:00",
+  "status": "FULL",
+  "readOutcome": "READ_COMPLETED",
+  "nativeResultSHA256": "85b464c42e450558ffec5f0a71741c7ec7222be941b517f3428fd34d4a113a35",
+  "samples": [
+    {
+      "at": "2026-12-12T14:28:00.633756+00:00",
+      "rows": [
+        {
+          "expectedIdentity": {
+            "pid": 90163,
+            "ppid": 90162,
+            "pgid": 90163,
+            "birth": [
+              1797085678,
+              614801
+            ]
+          },
+          "actualIdentity": null,
+          "groupExists": false
+        },
+        {
+          "expectedIdentity": {
+            "pid": 90170,
+            "ppid": 90163,
+            "pgid": 90170,
+            "birth": [
+              1797085678,
+              776549
+            ]
+          },
+          "actualIdentity": null,
+          "groupExists": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-12T14:28:00.794633+00:00",
+      "rows": [
+        {
+          "expectedIdentity": {
+            "pid": 90163,
+            "ppid": 90162,
+            "pgid": 90163,
+            "birth": [
+              1797085678,
+              614801
+            ]
+          },
+          "actualIdentity": null,
+          "groupExists": false
+        },
+        {
+          "expectedIdentity": {
+            "pid": 90170,
+            "ppid": 90163,
+            "pgid": 90170,
+            "birth": [
+              1797085678,
+              776549
+            ]
+          },
+          "actualIdentity": null,
+          "groupExists": false
+        }
+      ]
+    }
+  ],
+  "helperSHA256": "b06485698cf0274ebe5705e14379e099e972cc08f2a169b04c5785132746f5fa",
+  "returnedRAMBytes": 268435456,
+  "returnedNEWReservationBytes": 33554432,
+  "currentAllocationRAMBytes": 0,
+  "currentAllocationNEWBytes": 0,
+  "noSignalsByCloser": true,
+  "locksOrLeasesAcquired": false,
+  "guiJobSubmitted": false,
+  "buildOrNativeEntered": false,
+  "wholeElapsedSeconds": 2.0312068462371826,
+  "originalWholeCeilingSeconds": 60,
+  "withinWholeCeiling": true
+}

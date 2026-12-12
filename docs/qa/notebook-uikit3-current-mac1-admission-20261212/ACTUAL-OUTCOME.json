@@ -1,0 +1,77 @@
+{
+  "status": "CURRENT_ORIGINAL_BFT_DISK_REFUSAL",
+  "observedAt": "2026-12-12T14:27:58.954578+00:00",
+  "repository": "https://github.com/davidpovarsky/hanlin-ai",
+  "notebookSourceSHA": "eb82569db542cf09a3d13f8a9c8bb273481dc12d",
+  "nativeRoot": "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6",
+  "actualRead": {
+    "source": "unchanged original b064 run_owned, process_identity, metadata and original_environment; bounded one-shot original read mechanism",
+    "pid": 90163,
+    "childPID": 90170,
+    "readExit": 0,
+    "providerJob": "script_job_ef29ec53e3ea4741af56689c0fc1e277",
+    "providerExit": 0,
+    "providerSeconds": 3.83
+  },
+  "resourceObservation": {
+    "availableRAMBytes": 7559142440,
+    "originalBFTRequiredRAMBytes": 6442450944,
+    "freeDiskBytes": 7074598912,
+    "originalBFTRequiredDiskBytes": 8053063680,
+    "diskShortfallBytes": 978464768,
+    "memoryPressureLevel": 1,
+    "noCompilerOrTestProcessObserved": true,
+    "peerHeadroomNotInferred": true,
+    "noWarmCacheCredit": true
+  },
+  "originalControls": {
+    "runnerSHA256": "b06485698cf0274ebe5705e14379e099e972cc08f2a169b04c5785132746f5fa",
+    "sourceManifestSHA256": "0e565b4159339c565f9db78282c13876e002328afca71a963945c66f0ce9a49e",
+    "sourceManifestMemberCount": 440,
+    "knownAnchorsRead": 6,
+    "allKnownAnchorHashesMatched": true,
+    "all440SourceFilesRechecked": false,
+    "lockfilesExistButFreedomNotClaimed": true,
+    "firstUIBuildNamespaceAbsent": true
+  },
+  "uiAuthorization": {
+    "observedReaderContext": {
+      "managername": "Background",
+      "manageruid": "501",
+      "consoleUID": 501,
+      "consoleGID": 20,
+      "readerAXIsProcessTrusted": false,
+      "scope": "Read-only current reader/session facts; not XCTest UI Automation authorization. No prompt, permission mutation or GUI action."
+    },
+    "actualXCTestUIAutomationAuthorization": "UNQUALIFIED; reader trust is not the test runner's permission"
+  },
+  "resultSHA256": "85b464c42e450558ffec5f0a71741c7ec7222be941b517f3428fd34d4a113a35",
+  "physicalClosureSHA256": "e0a211c2bc9b30741a1e7e88b136d554f97410e9892064c92f9a39ea47dbb30a",
+  "physicalReturn": {
+    "at": "2026-12-12T14:28:00.794668+00:00",
+    "closedIdentityCount": 2,
+    "twoAbsenceSamples": true,
+    "signals": 0,
+    "returnedRAMBytes": 268435456,
+    "returnedNEWReservationBytes": 33554432,
+    "currentAllocationRAMBytes": 0,
+    "currentAllocationNEWBytes": 0,
+    "wholeSeconds": 2.0312068462371826
+  },
+  "boundaries": {
+    "BFT": "NOT_ENTERED",
+    "native3": "NOT_RUN",
+    "sourceCacheSimulatorPermissionMutation": false,
+    "locksLeasesAcquired": false,
+    "repeatedProbe": false,
+    "loweredFloor": false,
+    "priorAcceptedNative16AndPreservation10Unchanged": true
+  },
+  "coordination": {
+    "request": "msg-fc89f78ec7f24eb8be2ace05baf56d3b",
+    "actualFullNotice": "msg-ad4917011dca406fa41eaae89ae625d4",
+    "P2LatestReportedPhysicalReturn": "msg-f5bad814ab5348cd8aeac3ae3e6ac15a; d6275f85/4302a425",
+    "latestReportedReturnNotPermissionOrFutureAllocation": true
+  },
+  "nextCondition": "An actual changed Mac1 storage/peer boundary meeting the unchanged original floor, plus original custody and legitimate UI authorization; no automatic retry."
+}
