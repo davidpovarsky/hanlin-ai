@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-12T14:23:50.455630+00:00",
+  "parent": "d9fff005e1bb3ba95f7d5a353c1db65579d9d391",
+  "originalSource": "aa02dbe54abc369325ab98cf17238bf4b09d2b44",
+  "workflow": "/mnt/development/projects/hanlin-torah-declaration-api-5d1c1ec6/.github/workflows/verify-torah-declaration-two.yml",
+  "workflowSHA256": "92e933d82059e95bc5539177b791d146edaf2bb01154302a5ed5e3cb50275f2a",
+  "bytes": 16016,
+  "deltaSHA256": "03b9ddf1a7006907f5c2a3c3ee092aa82f5658ef0aabea555134fd6d237580d9",
+  "changes": [
+    "same exact discovered test IDs, runtime source-location boundary (/|$)",
+    "honest direct-run01 control ancestry and fetch depth3"
+  ],
+  "assertionsAndProductInputs": "unchanged",
+  "sourceLocationCause": "Default nonverbose list omits unambiguous source location; runtime regex matches full Test.ID.description including optional source-location component. Module separator and regex escaping were already correct.",
+  "primaryReferences": [
+    {
+      "label": "TestFilter",
+      "path": "Sources/Testing/Running/Configuration.TestFilter.swift",
+      "gitBlob": "d3715068ac90ff9dc02f232ee21e36e217746280",
+      "url": "https://api.github.com/repos/swiftlang/swift-testing/git/blobs/d3715068ac90ff9dc02f232ee21e36e217746280"
+    },
+    {
+      "label": "TestID",
+      "path": "Sources/Testing/Test.ID.swift",
+      "gitBlob": "058f3c81210600154a3bfc12a06f014f9ff48c43",
+      "url": "https://api.github.com/repos/swiftlang/swift-testing/git/blobs/058f3c81210600154a3bfc12a06f014f9ff48c43"
+    },
+    {
+      "label": "EntryPoint",
+      "path": "Sources/Testing/ABI/EntryPoints/EntryPoint.swift",
+      "gitBlob": "e29601b55ac5b0d14effe59b175331d596d32f8c",
+      "url": "https://api.github.com/repos/swiftlang/swift-testing/git/blobs/e29601b55ac5b0d14effe59b175331d596d32f8c"
+    }
+  ],
+  "staticProof": {
+    "knownListedIDs": [
+      "HanlinTorahToolsTests.HanlinTorahToolDeclarationTests/declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority()",
+      "HanlinTorahToolsTests.HanlinTorahToolDeclarationTests/declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork()"
+    ],
+    "oldMatchesShortIDs": true,
+    "oldRejectsLocationSuffixedIDs": true,
+    "newMatchesShortAndLocationSuffixedIDs": true,
+    "newRejectsOtherMethod": true,
+    "newRejectsMethodNameSuffix": true,
+    "scope": "static regex semantics only; no test execution or invented native source location"
+  },
+  "execution": "NOT_RUN"
+}

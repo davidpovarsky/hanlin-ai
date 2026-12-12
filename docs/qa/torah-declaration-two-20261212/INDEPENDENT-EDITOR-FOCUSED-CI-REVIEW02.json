@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR_NATIVE_NOT_RUN",
+  "reviewer": "/root/editor_ud_recovery",
+  "scope": "Independent complete source read of original Torah declaration2 workflow candidates01/02; no edit, commit, push, workflow/controller execution, Swift build/test, resolver or Mac action.",
+  "candidate": {
+    "path": "/mnt/development/projects/hanlin-torah-declaration-api-5d1c1ec6/.github/workflows/verify-torah-declaration-two.yml",
+    "sha256": "6a47ec3a51f0595af439b4576614fb8fa0a4ad3f9c3553812ebc074633177bc3",
+    "bytes": 15811,
+    "sourceParent": "aa02dbe54abc369325ab98cf17238bf4b09d2b44",
+    "branch": "ci/torah-declaration-two-20261212-5d1c1ec6",
+    "soleStagedPath": ".github/workflows/verify-torah-declaration-two.yml"
+  },
+  "originalCandidateSHA256": "849158fd75d4c22e0524b89f8a0b715a6174048f3e0123be8fd2b7d2a170ce4b",
+  "binding": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-torah-declaration-api-01/FOCUSED-CI-SOURCE-CHECK02.json",
+    "sha256": "04d88d7a09931b1a7ef55bce33a417b9656dcb4a653b3c57820aaf2db0c1f85c",
+    "fullDiffSHA256": "50c873244b5bacc20908d157bd88d2353d958fea6052dedcfcdc018e5162a977",
+    "incrementSHA256": "5fda1a37760728269d1b749e6585ffd322d10f817db07821ee9f2ca55cf7f554"
+  },
+  "sourceQualification": {
+    "entryCount": 951,
+    "gitManifestSHA256": "8ea93d18c56dbcf7eab2ecaee7cd7df5029b1dbb8baf34c0950b68f72cc13d33",
+    "trackedPackageCodeUnchanged": true,
+    "stagedWorkflowMatchesWorkingFile": true,
+    "originalInputChecks": [
+      {
+        "path": "Packages/HanlinTorahTools/Package.swift",
+        "sha256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+        "gitBlob": "1388ecd98e8bf29d26543b1a85b8d8d60074197c",
+        "bytes": 1727
+      },
+      {
+        "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift",
+        "sha256": "92fd387ceb81fb3d42fae9117ca3cc12bd4c34d65642f492eae86abe391951f9",
+        "gitBlob": "c44caa31c97249b41bfb4ad038ae7d220ad54b00",
+        "bytes": 6468
+      },
+      {
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolDeclarationTests.swift",
+        "sha256": "ffe62acb69d9b4130bad41c04e0687db0f5a412d31e6a3f532403a5f2b05a661",
+        "gitBlob": "f7ff8586426ef39a0ac9eaefc53ad7a57a581a7d",
+        "bytes": 4317
+      },
+      {
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "sha256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c",
+        "gitBlob": "d6003c3bbe110673615dd4a5caf769ade0774a7f",
+        "bytes": 11573
+      },
+      {
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/TorahToolsFixtures.swift",
+        "sha256": "9da72f07d5ecd16ee2d4e1dd770d6d0d7f4ecdddede761cf6a73f962e55ba53b",
+        "gitBlob": "44f79fa98af1805c202df32f6fe7ecc86815cbfb",
+        "bytes": 9989
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+        "gitBlob": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+        "bytes": 3867
+      },
+      {
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+        "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "bytes": 11187
+      }
+    ],
+    "meaning": "The three original package trees and their original manifests are retained. Seven specifically bound files were independently read from exact Git blobs and SHA256 verified. Runtime source() still checks all951 content blobs before and after execution."
+  },
+  "originalGraph": {
+    "rootPackage": "Packages/HanlinTorahTools",
+    "localDependencies": [
+      "Packages/HanlinAgentSDK",
+      "Packages/HanlinPlatform"
+    ],
+    "requiredRemotePins": {
+      "torahinspectorkit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "swiftAISDK": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+    },
+    "scope": "Original nested macOS domain package route. No unified Application manifest, React/managed-artifact override or UI application host is introduced. The existing domain fixtures remain their original explicitly synthetic fixtures; this does not qualify Notebook Application or mounted native UI."
+  },
+  "rootCorrectionsVerified": [
+    "Official checkout fixed to immutable fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09; persist-credentials:false.",
+    "Public canonical repository job guard plus actual github-hosted/macOS/ARM64 and uname arm64 assertions precede isolated-runner admission.",
+    "One original natural resolve. Its exact Kit and Swift-AI revisions are checked; actual workspace-state remote rows, checkout locations/revisions/clean status and complete checkout directory names are checked before build and after tests. Build/list/test retain --disable-automatic-resolution and --skip-update; final lock bytes must match.",
+    "Per-phase entry retains the actual absolute deadline and now reserves120s for bounded process return; phase command caps are unchanged."
+  ],
+  "preservation": {
+    "unchangedDefinitions": [
+      "report",
+      "read",
+      "processes",
+      "birth",
+      "group",
+      "source",
+      "capacity",
+      "close_owned",
+      "cancelled"
+    ],
+    "changedDefinition": [
+      "run"
+    ],
+    "runChangeOnly45To120": true,
+    "newDefinitions": [
+      "checkouts"
+    ],
+    "pythonSyntax": "AST parse only"
+  },
+  "resourceAndTiming": {
+    "runner": "standard public xcode-27",
+    "xcode": "27.0/27A266a",
+    "architecture": "arm64",
+    "jobMinutes": 35,
+    "intervalSeconds": 1800,
+    "resolveSeconds": 240,
+    "buildSeconds": 900,
+    "listSeconds": 60,
+    "testSeconds": 120,
+    "phaseReturnReserveSeconds": 120,
+    "jobs": 1,
+    "workAllowanceBytes": 2147483648,
+    "additionalRAMReserveBytes": 536870912,
+    "admissionRAMBytes": 2684354560,
+    "coldDiskWorkAndReserveBytes": 6442450944,
+    "pressure": "normal level1",
+    "rawMeasurements": [
+      "hw.memsize",
+      "vm_stat",
+      "memory_pressure -Q",
+      "pressure-level sysctl",
+      "free disk"
+    ],
+    "hardMemoryCap": false,
+    "measuredPeakClaim": false,
+    "semantics": "Disclosed isolated disposable-VM policy; not a lower measured footprint or a shared-Mac guard change. Admission refusal remains failure, not skipped acceptance."
+  },
+  "custody": {
+    "privateSwiftPhaseGroups": true,
+    "startedIdentity": "Recorded PID/PGID/UID/lstart witnesses before signals; signal only while a live member matches an original witness.",
+    "cleanup": "Every entered Swift phase attempts close_owned in finally. TERM/KILL remain scoped to its private process group; direct child is waited/reaped and two empty group samples are required. Unknown live group birth refuses a signal and cannot produce physicalReturn=true.",
+    "result": "PASS additionally requires all recorded Swift phase groups physicallyClosed. Failure and refused/failed closure remain FAILED/physicalReturn false. This review does not claim global host closure or an actual completed run.",
+    "logs": "Original command output, resolved lock, checkout status, capacity observations, phase receipts and final result are emitted in the actual job log; no cache/upload-artifact or paid storage dependency."
+  },
+  "oracle": {
+    "exactMethods": [
+      "declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork",
+      "declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority"
+    ],
+    "discovery": "Two distinct actual list identifiers from the original declaration suite; their method set must equal EXPECTED. Execution filter is an anchored escaped alternation of these actual identifiers.",
+    "execution": "Command must exit0; exactly two named Swift Testing PASS lines with the expected method set; exact2 passed summary; no failed/skipped/cancelled markers or extra PASS.",
+    "oldThirteen": "Original old test file hash retained. It may be compiled/discovered but is not selected for execution.",
+    "nativeStatus": "NOT_RUN"
+  },
+  "findings": [],
+  "remainingActualGates": [
+    "Inspector/root alone owns single commit/push and actual run observation.",
+    "Runtime dependency resolution, exact checkout schema, resource admission, compiler success, actual two test results and process return still require the real execution.",
+    "No native59, Notebook native15, Application, gallery or mounted runtime acceptance is implied."
+  ],
+  "coordination": {
+    "coreNoOverlapEvidence": "Root actual Core msg-bac6ad3221fe4a3dba82917833e8553b at14:01: No original Inspector declaration or CI ownership is being duplicated.",
+    "reviewOnly": true,
+    "ownMac": 0,
+    "ownCI": 0
+  },
+  "sealedAtUTC": "2026-12-12T14:09:48.414683+00:00"
+}

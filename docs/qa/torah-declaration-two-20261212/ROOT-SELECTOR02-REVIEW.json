@@ -1,0 +1,19 @@
+{
+  "status": "SOURCE_CLEAR_EXECUTION_REQUIRED",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "at": "2026-12-12T14:25:18.691860+00:00",
+  "workflowSHA256": "92e933d82059e95bc5539177b791d146edaf2bb01154302a5ed5e3cb50275f2a",
+  "parent": "d9fff005e1bb3ba95f7d5a353c1db65579d9d391",
+  "originalProduct": "aa02dbe54abc369325ab98cf17238bf4b09d2b44",
+  "deltaSHA256": "03b9ddf1a7006907f5c2a3c3ee092aa82f5658ef0aabea555134fd6d237580d9",
+  "verified": "Exact five-hunk control delta against actual parent; only workflow staged and no unstaged edits; fetch3/honest parent->original lineage/receipt and exact two names with (/|$) runtime source-location boundary. Original production/test inputs and all oracle, dependencies, ownership and budget checks untouched.",
+  "priorActualRun": {
+    "id": 48983876722,
+    "job": 150662757477,
+    "result": "FAILED_ZERO_CASE_SELECTOR",
+    "actualTestsExecuted": 0,
+    "resolveBuildListExit": 0,
+    "allFourGroupsPhysicallyReturned": true
+  },
+  "permission": "Existing authorization supports one corrected push/run; no extra approval required. No product acceptance claimed by source review."
+}

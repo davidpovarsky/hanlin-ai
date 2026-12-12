@@ -1,0 +1,219 @@
+{
+  "recordedAt": "2026-12-12T14:24:50.763924+00:00",
+  "repository": "davidpovarsky/hanlin-ai",
+  "testedCommit": "d9fff005e1bb3ba95f7d5a353c1db65579d9d391",
+  "originalProductCommit": "aa02dbe54abc369325ab98cf17238bf4b09d2b44",
+  "runID": 48983876722,
+  "jobID": 150662757477,
+  "jobStartedAt": "2026-12-12T14:10:56Z",
+  "jobCompletedAt": "2026-12-12T14:18:12Z",
+  "githubConclusion": "failure",
+  "controllerStatus": "FAILED",
+  "disposition": "NOT_RUN_SELECTOR_MISMATCH",
+  "productAssertionsFailed": false,
+  "requestedTestBodiesExecuted": 0,
+  "resolveExitCode": 0,
+  "buildExitCode": 0,
+  "listExitCode": 0,
+  "testProcessExitCode": 0,
+  "discoveredExactTwo": [
+    "HanlinTorahToolsTests.HanlinTorahToolDeclarationTests/declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority()",
+    "HanlinTorahToolsTests.HanlinTorahToolDeclarationTests/declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork()"
+  ],
+  "testProcessWarning": "No matching test cases were run",
+  "oracleError": "AssertionError([])",
+  "physicalReturn": true,
+  "phaseCustody": [
+    {
+      "absenceSamples": [
+        [],
+        []
+      ],
+      "arguments": [
+        "/usr/bin/xcrun",
+        "swift",
+        "package",
+        "--package-path",
+        "Packages/HanlinTorahTools",
+        "--scratch-path",
+        "/Users/runner/work/_temp/torah-declaration-two-48983876722-1/swiftpm",
+        "--cache-path",
+        "/Users/runner/work/_temp/torah-declaration-two-48983876722-1/dependency-cache",
+        "resolve"
+      ],
+      "exitCode": 0,
+      "name": "resolve",
+      "pgid": 1732,
+      "physicallyClosed": true,
+      "pid": 1732,
+      "reaped": true,
+      "timeoutSeconds": 240,
+      "witnesses": [
+        {
+          "command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "pgid": 1732,
+          "pid": 1732,
+          "start": "Sat Dec 12 14:11:07 2026",
+          "uid": 501
+        }
+      ]
+    },
+    {
+      "absenceSamples": [
+        [],
+        []
+      ],
+      "arguments": [
+        "/usr/bin/xcrun",
+        "swift",
+        "build",
+        "--package-path",
+        "Packages/HanlinTorahTools",
+        "--scratch-path",
+        "/Users/runner/work/_temp/torah-declaration-two-48983876722-1/swiftpm",
+        "--cache-path",
+        "/Users/runner/work/_temp/torah-declaration-two-48983876722-1/dependency-cache",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--jobs",
+        "1",
+        "--build-tests"
+      ],
+      "exitCode": 0,
+      "name": "build",
+      "pgid": 3000,
+      "physicallyClosed": true,
+      "pid": 3000,
+      "reaped": true,
+      "timeoutSeconds": 900,
+      "witnesses": [
+        {
+          "command": "/usr/bin/xcrun",
+          "pgid": 3000,
+          "pid": 3000,
+          "start": "Sat Dec 12 14:11:38 2026",
+          "uid": 501
+        }
+      ]
+    },
+    {
+      "absenceSamples": [
+        [],
+        []
+      ],
+      "arguments": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "Packages/HanlinTorahTools",
+        "--scratch-path",
+        "/Users/runner/work/_temp/torah-declaration-two-48983876722-1/swiftpm",
+        "--cache-path",
+        "/Users/runner/work/_temp/torah-declaration-two-48983876722-1/dependency-cache",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "exitCode": 0,
+      "name": "list",
+      "pgid": 14106,
+      "physicallyClosed": true,
+      "pid": 14106,
+      "reaped": true,
+      "timeoutSeconds": 60,
+      "witnesses": [
+        {
+          "command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "pgid": 14106,
+          "pid": 14106,
+          "start": "Sat Dec 12 14:17:52 2026",
+          "uid": 501
+        }
+      ]
+    },
+    {
+      "absenceSamples": [
+        [],
+        []
+      ],
+      "arguments": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "Packages/HanlinTorahTools",
+        "--scratch-path",
+        "/Users/runner/work/_temp/torah-declaration-two-48983876722-1/swiftpm",
+        "--cache-path",
+        "/Users/runner/work/_temp/torah-declaration-two-48983876722-1/dependency-cache",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "^(HanlinTorahToolsTests\\.HanlinTorahToolDeclarationTests/declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority\\(\\)|HanlinTorahToolsTests\\.HanlinTorahToolDeclarationTests/declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork\\(\\))$"
+      ],
+      "exitCode": 0,
+      "name": "test",
+      "pgid": 14624,
+      "physicallyClosed": true,
+      "pid": 14624,
+      "reaped": true,
+      "timeoutSeconds": 120,
+      "witnesses": [
+        {
+          "command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "pgid": 14624,
+          "pid": 14624,
+          "start": "Sat Dec 12 14:17:59 2026",
+          "uid": 501
+        }
+      ]
+    }
+  ],
+  "sourceBefore": {
+    "changedPaths": [
+      ".github/workflows/verify-torah-declaration-two.yml"
+    ],
+    "gitManifestSHA256": "6364af6741ef09db2027044a8ef15580b3b249ce30a01f5cfbf54d2ebfe11bcd",
+    "head": "d9fff005e1bb3ba95f7d5a353c1db65579d9d391",
+    "packageEntries": 951,
+    "parent": "aa02dbe54abc369325ab98cf17238bf4b09d2b44"
+  },
+  "toolchain": {
+    "architecture": "arm64\n",
+    "macOS": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434\n",
+    "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n"
+  },
+  "postTestSourceAndCheckoutValidation": "NOT_REACHED: strict zero-case oracle failed before these checks",
+  "currentSharedMacAllocation": 0,
+  "correctiveScope": "Operational runtime-ID boundary only; no product, test-body, manifest, dependency, resource, deadline or successful-test replay change. Successor separately bound.",
+  "primarySourceDiagnosis": [
+    {
+      "label": "TestFilter",
+      "path": "Sources/Testing/Running/Configuration.TestFilter.swift",
+      "gitBlob": "d3715068ac90ff9dc02f232ee21e36e217746280",
+      "url": "https://api.github.com/repos/swiftlang/swift-testing/git/blobs/d3715068ac90ff9dc02f232ee21e36e217746280"
+    },
+    {
+      "label": "TestID",
+      "path": "Sources/Testing/Test.ID.swift",
+      "gitBlob": "058f3c81210600154a3bfc12a06f014f9ff48c43",
+      "url": "https://api.github.com/repos/swiftlang/swift-testing/git/blobs/058f3c81210600154a3bfc12a06f014f9ff48c43"
+    },
+    {
+      "label": "EntryPoint",
+      "path": "Sources/Testing/ABI/EntryPoints/EntryPoint.swift",
+      "gitBlob": "e29601b55ac5b0d14effe59b175331d596d32f8c",
+      "url": "https://api.github.com/repos/swiftlang/swift-testing/git/blobs/e29601b55ac5b0d14effe59b175331d596d32f8c"
+    }
+  ],
+  "rawLog": {
+    "path": "JOB-150662757477.log",
+    "bytes": 78809,
+    "sha256": "d79c483afed5bb0e38f04f86777bfdb6c8110bebad8849cc380e5a91af331ee1"
+  },
+  "extraction": "Raw job log is retained unchanged. Extracted JSON preserves the emitted JSON payload plus LF; extracted phase text strips GitHub per-line timestamps and is not labeled an original native file byte hash."
+}

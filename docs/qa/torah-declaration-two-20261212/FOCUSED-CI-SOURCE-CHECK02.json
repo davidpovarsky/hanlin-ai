@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "SOURCE_REVIEW_PENDING_NOT_RUN",
+  "sourceParent": "aa02dbe54abc369325ab98cf17238bf4b09d2b44",
+  "branch": "ci/torah-declaration-two-20261212-5d1c1ec6",
+  "changedPaths": [
+    ".github/workflows/verify-torah-declaration-two.yml"
+  ],
+  "workflowSHA256": "6a47ec3a51f0595af439b4576614fb8fa0a4ad3f9c3553812ebc074633177bc3",
+  "workflowBytes": 15811,
+  "diffSHA256": "50c873244b5bacc20908d157bd88d2353d958fea6052dedcfcdc018e5162a977",
+  "inputSource": [
+    {
+      "path": "Packages/HanlinTorahTools/Package.swift",
+      "gitBlob": "1388ecd98e8bf29d26543b1a85b8d8d60074197c",
+      "sha256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+      "bytes": 1727
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift",
+      "gitBlob": "c44caa31c97249b41bfb4ad038ae7d220ad54b00",
+      "sha256": "92fd387ceb81fb3d42fae9117ca3cc12bd4c34d65642f492eae86abe391951f9",
+      "bytes": 6468
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolDeclarationTests.swift",
+      "gitBlob": "f7ff8586426ef39a0ac9eaefc53ad7a57a581a7d",
+      "sha256": "ffe62acb69d9b4130bad41c04e0687db0f5a412d31e6a3f532403a5f2b05a661",
+      "bytes": 4317
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+      "gitBlob": "d6003c3bbe110673615dd4a5caf769ade0774a7f",
+      "sha256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c",
+      "bytes": 11573
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/TorahToolsFixtures.swift",
+      "gitBlob": "44f79fa98af1805c202df32f6fe7ecc86815cbfb",
+      "sha256": "9da72f07d5ecd16ee2d4e1dd770d6d0d7f4ecdddede761cf6a73f962e55ba53b",
+      "bytes": 9989
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "gitBlob": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+      "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+      "bytes": 3867
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "bytes": 11187
+    }
+  ],
+  "exactTwoMethods": [
+    "declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork",
+    "declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority"
+  ],
+  "onePushTrigger": true,
+  "githubSettingsChanged": false,
+  "testOrManifestChanges": false,
+  "sourceQualification": "951 original Git entries, all normal files, runtime before/after content verification; no compiled acceptance yet",
+  "nativeRun": null,
+  "peerCoordination": [
+    "msg-87dc348fdc3d4b59a5b9a92d06c23cc9",
+    "msg-dd47e8ca708a43eeb9233d940d116dde"
+  ],
+  "coreNoOverlapPending": false,
+  "reviewNotes": "Original nested graph does not traverse the unified Application/React artifacts; H preparation/refresh paths remain exclusively H-owned.",
+  "incrementSHA256": "5fda1a37760728269d1b749e6585ffd322d10f817db07821ee9f2ca55cf7f554",
+  "coreNoOverlapEvidence": "Root actual Core msg-bac6ad3221fe4a3dba82917833e8553b at14:01: No original Inspector declaration or CI ownership is being duplicated.",
+  "corrections": [
+    "Immutable official checkout fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09; actual repository enabled/all-actions policy checked read-only",
+    "Public repository job guard and actual github-hosted/macOS/ARM64/uname checks",
+    "Actual workspace-state + checkouts HEAD/cleanliness matched to natural lock before build and after tests; freeze build/list/test automatic resolution/update",
+    "120-second bounded private-phase return reserve; original phase caps unchanged"
+  ]
+}
