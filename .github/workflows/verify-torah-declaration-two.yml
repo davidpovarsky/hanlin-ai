@@ -30,7 +30,7 @@ jobs:
         timeout-minutes: 5
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           filter: blob:none
           persist-credentials: false
           sparse-checkout: |
@@ -46,6 +46,7 @@ jobs:
           from pathlib import Path
 
           BASE = "aa02dbe54abc369325ab98cf17238bf4b09d2b44"
+          CONTROL_PARENT = "d9fff005e1bb3ba95f7d5a353c1db65579d9d391"
           WORKFLOW = ".github/workflows/verify-torah-declaration-two.yml"
           PACKAGE = "Packages/HanlinTorahTools"
           EXPECTED = (
@@ -84,7 +85,8 @@ jobs:
 
           def source():
               assert read(["git", "rev-parse", "HEAD"]).strip() == os.environ["GITHUB_SHA"]
-              assert read(["git", "rev-parse", "HEAD^"]).strip() == BASE
+              assert read(["git", "rev-parse", "HEAD^"]).strip() == CONTROL_PARENT
+              assert read(["git", "rev-parse", CONTROL_PARENT + "^"]).strip() == BASE
               changed = read(["git", "diff", "--name-only", BASE, "HEAD"]).splitlines()
               assert changed == [WORKFLOW], changed
               paths = ["Packages/HanlinTorahTools", "Packages/HanlinAgentSDK", "Packages/HanlinPlatform"]
@@ -96,7 +98,7 @@ jobs:
                   assert kind == "blob" and mode in ("100644", "100755"), entry
                   data = (ROOT / path).read_bytes()
                   assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == object_id, path
-              return {"head": os.environ["GITHUB_SHA"], "parent": BASE, "changedPaths": changed,
+              return {"head": os.environ["GITHUB_SHA"], "parent": CONTROL_PARENT, "originalSource": BASE, "changedPaths": changed,
                       "packageEntries": len(entries.splitlines()), "gitManifestSHA256": hashlib.sha256(entries.encode()).hexdigest()}
 
           def checkouts(pins, label):
@@ -243,7 +245,7 @@ jobs:
               assert len(selected) == 2 and len(set(selected)) == 2, selected
               assert {line.split("/")[-1][:-2] for line in selected} == set(EXPECTED)
               report("selected-original-two", selected)
-              pattern = "^(" + "|".join(re.escape(test) for test in selected) + ")$"
+              pattern = "^(" + "|".join(re.escape(test) for test in selected) + r")(/|$)"
               result["status"] = "ENTERED"
               report("test-entry", result)
               tested = run("test", swift + ["test"] + frozen + ["--skip-build", "--filter", pattern], 120)
