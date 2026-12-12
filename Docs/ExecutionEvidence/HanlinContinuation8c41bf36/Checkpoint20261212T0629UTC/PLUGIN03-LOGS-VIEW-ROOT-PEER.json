@@ -1,0 +1,72 @@
+{
+  "schema": "ROOT_PLUGIN03_LOG_SOURCE_LABEL_PEER_V1",
+  "status": "SOURCE_CLEAR_NOT_COMPILED_NOT_RUN",
+  "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift",
+  "taskID": "1221194469175870",
+  "proposal": {
+    "gitBlob": "9695b9671229e2499b15eb8a45b5167e82b159ae",
+    "bytes": 41183,
+    "sha256": "4b54c723d88731c704627a8070d75a746c064c84ef8108def91faf359703273e"
+  },
+  "before": {
+    "bytes": 1210,
+    "sha256": "e312cbe4ab997d3c2bb07979c217fbbfd2378e6147d5f2d0d9a0903549f8454a",
+    "gitBlob": "e6f1b80d224da02591cd60a61214b3237f9fdad2"
+  },
+  "after": {
+    "bytes": 2212,
+    "sha256": "5a0be356ecfb24c1343c987ce44d459f5928cd86d4c6509fa79586ff74bfbe87",
+    "gitBlob": "fecb83eaf3265fdf33b75f35d8e7ae34891ed312"
+  },
+  "patch": {
+    "bytes": 2846,
+    "sha256": "ce1b5215ed2cbf40beb5fa7ee7439683776845005a83d3ec860fc8418224e666",
+    "gitBlob": "989ca44ca9b371ef583ed42c8643ee7c1b00a276"
+  },
+  "mechanical": {
+    "entries": 16,
+    "aggregate": 29970,
+    "pin": {
+      "bytes": 41183,
+      "sha256": "4b54c723d88731c704627a8070d75a746c064c84ef8108def91faf359703273e"
+    },
+    "forwardExact": true,
+    "inverseExact": true,
+    "hunks": 2,
+    "adds": 28,
+    "dels": 5,
+    "scrollEmptySelectionRendererExact": true
+  },
+  "findings": [
+    {
+      "subject": "Source label matches actual data",
+      "conclusion": "The real existing selected-server path intentionally falls back to global MCPTraceLogger.contents when connection/read/JSON/lines resolution fails, but its title remains the server name. The proposed completed value stores selected target identity, actual text and whether the original fallback was used together. A runtime fallback is now titled with the existing Runtime logs string; an actual server-log success retains the current selected server title."
+    },
+    {
+      "subject": "Original fallback and disclosure boundary",
+      "conclusion": "The same currentConnection/data request/JSON/lines try? chain and the same MCPLogRedactor.redact and MCPTraceLogger.contents calls remain. No new raw transport error, log source, credential, debug-logging configuration or redactor behavior is introduced. A same-target refresh retains its earlier coherent text/title until the new coherent result returns."
+    },
+    {
+      "subject": "Local request and result ownership",
+      "conclusion": "The MainActor method captures the selected optional server ID, refuses an active same-target duplicate including nil/global, and sets its token before awaiting. A different target gets a new token; only that matching request can publish the tuple or release the busy state in defer. The view also suppresses a result whose selected target no longer matches the current optional server. An old completion that arrives before a replacement task starts cannot be rendered under the new server identity."
+    },
+    {
+      "subject": "Preservation and verified source",
+      "conclusion": "All16complete entries authenticate to29970aggregate bytes. Strict whole-file forward/inverse match,2hunks28additions5deletions. Original ScrollView, No logs text, typography, text-selection and padding are byte-identical. The immutable939 Settings provider retains the original100644/e6f1b80 row. No future source parent is inferred while ToolsView remains unpublished."
+    }
+  ],
+  "limits": [
+    "Source review only; no compiler, native log read, SwiftUI interaction or test executed.",
+    "The change corrects provenance labeling while preserving existing fallback policy; it does not turn a fallback into a successful selected-server read.",
+    "The busy token controls only this view's loads, not global server operations or a cross-process lease.",
+    "Publication follows the actual prior ToolsView child and exact-current-owner no-writer replies; no predicted parent or source call has been made."
+  ],
+  "ownership": {
+    "rootHM": "Clear; B sole proposed LogsView author",
+    "mainSDK": "Exact new LogsView join requested root2696 MainRoot1a78def8/SDKda2af279@10:53:37",
+    "PRO": "Exact LogsView join being routed; previous ToolsView-only reply does not cover LogsView"
+  },
+  "sourcePublicationAtPeer": false,
+  "tests": 0,
+  "native": 0
+}

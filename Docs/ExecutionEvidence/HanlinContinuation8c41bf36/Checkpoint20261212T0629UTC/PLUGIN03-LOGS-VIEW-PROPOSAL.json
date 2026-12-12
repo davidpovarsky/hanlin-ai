@@ -1,0 +1,234 @@
+{
+  "schema": "B_PLUGIN03_LOGS_SOURCE_LABEL_COMPLETE_PROPOSAL_CUSTODY_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/backlog_product",
+  "createdAt": "2026-12-12T10:48:54.696Z",
+  "candidate": "b_plugin03_logs_source_label_candidate01",
+  "status": "FROZEN_SEPARATE_SOURCE_PROPOSAL_NOT_RUN",
+  "source": {
+    "status": "IN_MEMORY_DISTINCT_SOURCE_LABEL_PROPOSAL_PEER_AND_OWNER_JOIN_PENDING",
+    "taskID": "1221194469175870",
+    "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift",
+    "currentPublishedBase": "939e02fcabc19495adf95c955397729fc000f404",
+    "currentTree": "a1807519e8be2af8326700caea6e26a8db776aae",
+    "futureSequentialParent": null,
+    "composition": "ToolsView is a separately frozen unpublished one-path proposal; Logs source stays disjoint. Only after actual ToolsView closure may its actual commit become this source publication parent.",
+    "mode": "100644",
+    "actualModeTree": "ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4",
+    "actualModeRow": {
+      "path": "MCPServerLogsView.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6f1b80d224da02591cd60a61214b3237f9fdad2",
+      "size": 1210,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e6f1b80d224da02591cd60a61214b3237f9fdad2"
+    },
+    "before": {
+      "bytes": 1210,
+      "sha256": "e312cbe4ab997d3c2bb07979c217fbbfd2378e6147d5f2d0d9a0903549f8454a",
+      "gitBlob": "e6f1b80d224da02591cd60a61214b3237f9fdad2"
+    },
+    "after": {
+      "bytes": 2212,
+      "sha256": "5a0be356ecfb24c1343c987ce44d459f5928cd86d4c6509fa79586ff74bfbe87",
+      "gitBlob": "fecb83eaf3265fdf33b75f35d8e7ae34891ed312"
+    },
+    "patch": {
+      "bytes": 2846,
+      "sha256": "ce1b5215ed2cbf40beb5fa7ee7439683776845005a83d3ec860fc8418224e666",
+      "gitBlob": "989ca44ca9b371ef583ed42c8643ee7c1b00a276"
+    },
+    "files": 1,
+    "hunks": 2,
+    "additions": 28,
+    "deletions": 5,
+    "sourceGETs": 1,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "sourcePublication": false
+  },
+  "entryCount": 16,
+  "aggregateEntryBytes": 29970,
+  "entries": [
+    {
+      "name": "candidate/BEFORE.swift",
+      "provenance": "Complete frozen distinct Logs source-label proposal; no source ref or runtime.",
+      "pin": {
+        "bytes": 1210,
+        "sha256": "e312cbe4ab997d3c2bb07979c217fbbfd2378e6147d5f2d0d9a0903549f8454a",
+        "gitBlob": "e6f1b80d224da02591cd60a61214b3237f9fdad2"
+      },
+      "content": "import SwiftUI\n\nstruct MCPServerLogsView: View {\n    let server: MCPServerDescriptor?\n    @State private var text = \"\"\n\n    var body: some View {\n        ScrollView {\n            Text(text.isEmpty ? MCPL10n.string(\"No logs\") : text)\n                .font(HanlinTypography.caption.monospaced())\n                .textSelection(.enabled)\n                .frame(maxWidth: .infinity, alignment: .leading)\n                .padding()\n        }\n        .navigationTitle(server?.displayName ?? MCPL10n.string(\"Runtime logs\"))\n        .task { await load() }\n        .toolbar { Button(MCPL10n.string(\"Refresh\")) { Task { await load() } } }\n    }\n\n    private func load() async {\n        if let server,\n           let connection = try? await MCPRuntimeProvider.shared.nodeRuntime.currentConnection(),\n           let data = try? await connection.data(path: \"/v1/servers/\\(server.id.uuidString.lowercased())/logs\"),\n           let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],\n           let lines = object[\"lines\"] as? [String] {\n            text = MCPLogRedactor.redact(lines.joined(separator: \"\\n\"))\n        } else {\n            text = await MCPTraceLogger.shared.contents()\n        }\n    }\n}\n"
+    },
+    {
+      "name": "candidate/AFTER.swift",
+      "provenance": "Complete frozen distinct Logs source-label proposal; no source ref or runtime.",
+      "pin": {
+        "bytes": 2212,
+        "sha256": "5a0be356ecfb24c1343c987ce44d459f5928cd86d4c6509fa79586ff74bfbe87",
+        "gitBlob": "fecb83eaf3265fdf33b75f35d8e7ae34891ed312"
+      },
+      "content": "import SwiftUI\n\nstruct MCPServerLogsView: View {\n    let server: MCPServerDescriptor?\n    @State private var loadedLogs: (serverID: UUID?, text: String, isRuntime: Bool)?\n    @State private var activeLoad: (requestID: UUID, serverID: UUID?)?\n\n    var body: some View {\n        let currentLogs = loadedLogs?.serverID == server?.id ? loadedLogs : nil\n        let text = currentLogs?.text ?? \"\"\n        ScrollView {\n            Text(text.isEmpty ? MCPL10n.string(\"No logs\") : text)\n                .font(HanlinTypography.caption.monospaced())\n                .textSelection(.enabled)\n                .frame(maxWidth: .infinity, alignment: .leading)\n                .padding()\n        }\n        .navigationTitle(currentLogs?.isRuntime == true\n            ? MCPL10n.string(\"Runtime logs\")\n            : server?.displayName ?? MCPL10n.string(\"Runtime logs\"))\n        .task(id: server?.id) { await load() }\n        .toolbar {\n            Button(MCPL10n.string(\"Refresh\")) { Task { await load() } }\n                .disabled(activeLoad != nil)\n        }\n    }\n\n    @MainActor\n    private func load() async {\n        let selectedServer = server\n        let selectedID = selectedServer?.id\n        if let activeLoad, activeLoad.serverID == selectedID { return }\n        let requestID = UUID()\n        activeLoad = (requestID, selectedID)\n        defer {\n            if activeLoad?.requestID == requestID { activeLoad = nil }\n        }\n        let text: String\n        let isRuntime: Bool\n        if let server = selectedServer,\n           let connection = try? await MCPRuntimeProvider.shared.nodeRuntime.currentConnection(),\n           let data = try? await connection.data(path: \"/v1/servers/\\(server.id.uuidString.lowercased())/logs\"),\n           let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],\n           let lines = object[\"lines\"] as? [String] {\n            text = MCPLogRedactor.redact(lines.joined(separator: \"\\n\"))\n            isRuntime = false\n        } else {\n            text = await MCPTraceLogger.shared.contents()\n            isRuntime = true\n        }\n        guard activeLoad?.requestID == requestID else { return }\n        loadedLogs = (selectedID, text, isRuntime)\n    }\n}\n"
+    },
+    {
+      "name": "candidate/SOURCE.diff",
+      "provenance": "Complete frozen distinct Logs source-label proposal; no source ref or runtime.",
+      "pin": {
+        "bytes": 2846,
+        "sha256": "ce1b5215ed2cbf40beb5fa7ee7439683776845005a83d3ec860fc8418224e666",
+        "gitBlob": "989ca44ca9b371ef583ed42c8643ee7c1b00a276"
+      },
+      "content": "diff --git a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\nindex e6f1b80d224da02591cd60a61214b3237f9fdad2..fecb83eaf3265fdf33b75f35d8e7ae34891ed312\n--- a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\n+++ b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\n@@ -2,9 +2,12 @@\n \n struct MCPServerLogsView: View {\n     let server: MCPServerDescriptor?\n-    @State private var text = \"\"\n+    @State private var loadedLogs: (serverID: UUID?, text: String, isRuntime: Bool)?\n+    @State private var activeLoad: (requestID: UUID, serverID: UUID?)?\n \n     var body: some View {\n+        let currentLogs = loadedLogs?.serverID == server?.id ? loadedLogs : nil\n+        let text = currentLogs?.text ?? \"\"\n         ScrollView {\n             Text(text.isEmpty ? MCPL10n.string(\"No logs\") : text)\n                 .font(HanlinTypography.caption.monospaced())\n@@ -12,20 +15,40 @@\n                 .frame(maxWidth: .infinity, alignment: .leading)\n                 .padding()\n         }\n-        .navigationTitle(server?.displayName ?? MCPL10n.string(\"Runtime logs\"))\n-        .task { await load() }\n-        .toolbar { Button(MCPL10n.string(\"Refresh\")) { Task { await load() } } }\n+        .navigationTitle(currentLogs?.isRuntime == true\n+            ? MCPL10n.string(\"Runtime logs\")\n+            : server?.displayName ?? MCPL10n.string(\"Runtime logs\"))\n+        .task(id: server?.id) { await load() }\n+        .toolbar {\n+            Button(MCPL10n.string(\"Refresh\")) { Task { await load() } }\n+                .disabled(activeLoad != nil)\n+        }\n     }\n \n+    @MainActor\n     private func load() async {\n-        if let server,\n+        let selectedServer = server\n+        let selectedID = selectedServer?.id\n+        if let activeLoad, activeLoad.serverID == selectedID { return }\n+        let requestID = UUID()\n+        activeLoad = (requestID, selectedID)\n+        defer {\n+            if activeLoad?.requestID == requestID { activeLoad = nil }\n+        }\n+        let text: String\n+        let isRuntime: Bool\n+        if let server = selectedServer,\n            let connection = try? await MCPRuntimeProvider.shared.nodeRuntime.currentConnection(),\n            let data = try? await connection.data(path: \"/v1/servers/\\(server.id.uuidString.lowercased())/logs\"),\n            let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],\n            let lines = object[\"lines\"] as? [String] {\n             text = MCPLogRedactor.redact(lines.joined(separator: \"\\n\"))\n+            isRuntime = false\n         } else {\n             text = await MCPTraceLogger.shared.contents()\n+            isRuntime = true\n         }\n+        guard activeLoad?.requestID == requestID else { return }\n+        loadedLogs = (selectedID, text, isRuntime)\n     }\n }\n"
+    },
+    {
+      "name": "candidate/SCOPE.json",
+      "provenance": "Complete frozen distinct Logs source-label proposal; no source ref or runtime.",
+      "pin": {
+        "bytes": 1637,
+        "sha256": "359d0996670725fefcdc86db59b41d76f11fe0bf09607d65d432f7b93005a61f",
+        "gitBlob": "9b849af71bfed8de14712a57ba2da55c69617ae3"
+      },
+      "content": "{\n  \"status\": \"IN_MEMORY_DISTINCT_SOURCE_LABEL_PROPOSAL_PEER_AND_OWNER_JOIN_PENDING\",\n  \"taskID\": \"1221194469175870\",\n  \"path\": \"AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\",\n  \"currentPublishedBase\": \"939e02fcabc19495adf95c955397729fc000f404\",\n  \"currentTree\": \"a1807519e8be2af8326700caea6e26a8db776aae\",\n  \"futureSequentialParent\": null,\n  \"composition\": \"ToolsView is a separately frozen unpublished one-path proposal; Logs source stays disjoint. Only after actual ToolsView closure may its actual commit become this source publication parent.\",\n  \"mode\": \"100644\",\n  \"actualModeTree\": \"ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\",\n  \"actualModeRow\": {\n    \"path\": \"MCPServerLogsView.swift\",\n    \"mode\": \"100644\",\n    \"type\": \"blob\",\n    \"sha\": \"e6f1b80d224da02591cd60a61214b3237f9fdad2\",\n    \"size\": 1210,\n    \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e6f1b80d224da02591cd60a61214b3237f9fdad2\"\n  },\n  \"before\": {\n    \"bytes\": 1210,\n    \"sha256\": \"e312cbe4ab997d3c2bb07979c217fbbfd2378e6147d5f2d0d9a0903549f8454a\",\n    \"gitBlob\": \"e6f1b80d224da02591cd60a61214b3237f9fdad2\"\n  },\n  \"after\": {\n    \"bytes\": 2212,\n    \"sha256\": \"5a0be356ecfb24c1343c987ce44d459f5928cd86d4c6509fa79586ff74bfbe87\",\n    \"gitBlob\": \"fecb83eaf3265fdf33b75f35d8e7ae34891ed312\"\n  },\n  \"patch\": {\n    \"bytes\": 2846,\n    \"sha256\": \"ce1b5215ed2cbf40beb5fa7ee7439683776845005a83d3ec860fc8418224e666\",\n    \"gitBlob\": \"989ca44ca9b371ef583ed42c8643ee7c1b00a276\"\n  },\n  \"files\": 1,\n  \"hunks\": 2,\n  \"additions\": 28,\n  \"deletions\": 5,\n  \"sourceGETs\": 1,\n  \"compiler\": 0,\n  \"tests\": 0,\n  \"native\": 0,\n  \"sourcePublication\": false\n}\n"
+    },
+    {
+      "name": "candidate/MECHANICAL.json",
+      "provenance": "Complete frozen distinct Logs source-label proposal; no source ref or runtime.",
+      "pin": {
+        "bytes": 1256,
+        "sha256": "28c1da86e3e1a46c126f1b173650df0a6ba5a2242ee69bf0912189c5d4c29482",
+        "gitBlob": "cbc024ab254bbc7ede012b175410287551267172"
+      },
+      "content": "{\n  \"status\": \"PURE_SOURCE_DATA_PROOF_NOT_EXECUTION\",\n  \"before\": {\n    \"bytes\": 1210,\n    \"sha256\": \"e312cbe4ab997d3c2bb07979c217fbbfd2378e6147d5f2d0d9a0903549f8454a\",\n    \"gitBlob\": \"e6f1b80d224da02591cd60a61214b3237f9fdad2\"\n  },\n  \"after\": {\n    \"bytes\": 2212,\n    \"sha256\": \"5a0be356ecfb24c1343c987ce44d459f5928cd86d4c6509fa79586ff74bfbe87\",\n    \"gitBlob\": \"fecb83eaf3265fdf33b75f35d8e7ae34891ed312\"\n  },\n  \"patch\": {\n    \"bytes\": 2846,\n    \"sha256\": \"ce1b5215ed2cbf40beb5fa7ee7439683776845005a83d3ec860fc8418224e666\",\n    \"gitBlob\": \"989ca44ca9b371ef583ed42c8643ee7c1b00a276\"\n  },\n  \"wholeForwardExact\": true,\n  \"wholeInverseExact\": true,\n  \"originalScrollRenderer\": {\n    \"bytes\": 291,\n    \"sha256\": \"ca960e11a309572eeb847051784e37a35219b32163a0f6454cff79cb3d69009b\",\n    \"gitBlob\": \"3421bab4b74c62b0b8ba1c52afbbb250052de2f4\"\n  },\n  \"originalConnectionAndParsingChain\": {\n    \"bytes\": 354,\n    \"sha256\": \"a02b1759d641f6b8c0ab53186b5fd9e818432829198484fa9d48b2a7de17d098\",\n    \"gitBlob\": \"ead8ea03428943ce95cb3cb2955a746a0158cb5d\"\n  },\n  \"rendererAndChainBytePreserved\": true,\n  \"originalServerRedactorCallPreserved\": true,\n  \"originalRuntimeContentsCallPreserved\": true,\n  \"sourceCallsForCandidate\": 0,\n  \"compiler\": 0,\n  \"tests\": 0,\n  \"native\": 0\n}\n"
+    },
+    {
+      "name": "candidate/FINDINGS.json",
+      "provenance": "Complete frozen distinct Logs source-label proposal; no source ref or runtime.",
+      "pin": {
+        "bytes": 4603,
+        "sha256": "772990f12c2742815f13629e44e9e10ded32d9315ce71e36d9ad02598bebc6c3",
+        "gitBlob": "f9b30e73e4d04a315de7c11979e1b58790cc66a2"
+      },
+      "content": "{\n  \"schema\": \"B_PLUGIN03_LOGS_ACTUAL_SOURCE_LABEL_FINDINGS_V1\",\n  \"status\": \"FROZEN_DISTINCT_VIEW_SOURCE_PROPOSAL_NOT_RUN\",\n  \"candidate\": \"b_plugin03_logs_source_label_candidate01\",\n  \"taskID\": \"1221194469175870\",\n  \"path\": \"AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\",\n  \"currentPublishedBase\": \"939e02fcabc19495adf95c955397729fc000f404\",\n  \"futureSequentialParent\": null,\n  \"before\": {\n    \"bytes\": 1210,\n    \"sha256\": \"e312cbe4ab997d3c2bb07979c217fbbfd2378e6147d5f2d0d9a0903549f8454a\",\n    \"gitBlob\": \"e6f1b80d224da02591cd60a61214b3237f9fdad2\"\n  },\n  \"after\": {\n    \"bytes\": 2212,\n    \"sha256\": \"5a0be356ecfb24c1343c987ce44d459f5928cd86d4c6509fa79586ff74bfbe87\",\n    \"gitBlob\": \"fecb83eaf3265fdf33b75f35d8e7ae34891ed312\"\n  },\n  \"patch\": {\n    \"bytes\": 2846,\n    \"sha256\": \"ce1b5215ed2cbf40beb5fa7ee7439683776845005a83d3ec860fc8418224e666\",\n    \"gitBlob\": \"989ca44ca9b371ef583ed42c8643ee7c1b00a276\"\n  },\n  \"files\": 1,\n  \"hunks\": 2,\n  \"additions\": 28,\n  \"deletions\": 5,\n  \"originalFinding\": \"For an explicitly selected server, any nil/failed connection/data/JSON/lines branch selects MCPTraceLogger.shared.contents(), yet the original title still uses that server's name. This is a real source-label mismatch, not a claim of unauthorized log access, secret leakage or a defect in the deliberate global fallback.\",\n  \"findings\": [\n    {\n      \"subject\": \"Original fallback preserved\",\n      \"conclusion\": \"The original optional connection/data/JSON/lines chain, selected-server endpoint, MCPLogRedactor call and global MCPTraceLogger.contents call retain their exact source. Success with an empty server lines array remains an empty server-log result. Every original fallback condition still selects runtime trace.\"\n    },\n    {\n      \"subject\": \"One actual source projection\",\n      \"conclusion\": \"After its own branch returns, the active request publishes one tuple containing the selected optional server ID, returned text and actual isRuntime source flag. Runtime trace uses the existing Runtime logs title; real server-log success retains the server title. The body only displays a tuple whose selected target matches its current optional server ID.\"\n    },\n    {\n      \"subject\": \"Same-target admission and nil case\",\n      \"conclusion\": \"The MainActor load captures the optional descriptor and ID. It first unwraps activeLoad before testing ID equality, so an initial nil/global request is admitted while a second active nil/global request is excluded. The fresh token is installed before the first await; the toolbar also disables while a local load is active.\"\n    },\n    {\n      \"subject\": \"New target and stale completion\",\n      \"conclusion\": \"The task is keyed to the optional server ID. A different target receives a new request token. Final publication and defer both check that exact token, so an older target cannot publish text/source or release a newer load. There is no cancellation, retry or backend lifecycle API added.\"\n    },\n    {\n      \"subject\": \"Existing display preservation\",\n      \"conclusion\": \"The entire ScrollView Text/No logs/font/selection/frame/padding block is byte-identical. Runtime logs is an existing key already used by the original file; no localization file or new user-facing message is added. Previously displayed results for the same target remain during refresh, matching the old behavior.\"\n    },\n    {\n      \"subject\": \"Scope limits\",\n      \"conclusion\": \"The change identifies the actual log source; it does not convert the intentional fallback into an error, expose raw Node/HTTP errors, change logging/debug/credential policy, alter redaction or assert that global trace retrieval distinguishes empty data from its own read failure.\"\n    }\n  ],\n  \"mechanical\": {\n    \"wholeForwardExact\": true,\n    \"wholeInverseExact\": true,\n    \"rendererBytePreserved\": true,\n    \"connectionParsingChainBytePreserved\": true,\n    \"sourceCallsPreserved\": true,\n    \"actualMode\": \"100644\",\n    \"actualModeTree\": \"ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\"\n  },\n  \"validation\": {\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0,\n    \"host\": 0,\n    \"newSourceGETsAfterIntake\": 0,\n    \"newTestsAuthored\": 0\n  },\n  \"composition\": \"Exact ToolsView proposal remains separate and first. This source is still the actual939 original; a later source plan may name only the actually closed ToolsView child, not a predicted commit.\",\n  \"authority\": \"Continuing Root-assigned concrete original Plugin03 product work and in-memory source preparation. Current external exact Logs-path owner join and independent source peer remain separate before publication.\"\n}\n"
+    },
+    {
+      "name": "candidate/TASK.json",
+      "provenance": "Complete frozen distinct Logs source-label proposal; no source ref or runtime.",
+      "pin": {
+        "bytes": 1756,
+        "sha256": "9dbdf99da964d175983db87a635ac67e693889b07396d216e15a2d35c965bc00",
+        "gitBlob": "1303a3cb32b65da71d2e8036b507a15219bcfa7f"
+      },
+      "content": "{\n  \"gid\": \"1221194469175870\",\n  \"assignee\": null,\n  \"completed\": false,\n  \"modified_at\": \"2026-12-05T17:03:23.163Z\",\n  \"name\": \"[PLUGIN-03][P0] חשבונות, הרשאות ואבטחת Plugins\",\n  \"notes\": \"חלק מתוכנית האב https://app.asana.com/0/0/1221194198355812 . סטטוס: תכנון מתועד; אין להתחיל ביצוע מכוח יצירת המשימה בלבד. נדרשת הוראה נפרדת ותיאום בעלות. שימור המנועים הקיימים; אין duplicate work.\\n\\nהשתמש במדיניות ההרשאות, OAuth ו-Keychain/credential storage המקוריים. הפרד חבילה מחשבון וחיבור: multiple accounts, disconnected/reconnect, expiry/revocation; לא לכלול סודות ב-manifest, export, telemetry, logs או prompt. הפרד installed/available/connected/authorized/selected/exposed/invoked. Host/OS/account permissions -> agent/conversation scope -> explicit selection -> invocation guard. בחירת Plugin/Skill לא מרחיבה סמכויות או מפעילה פעולה; הוראות Skill אינן grant. תלויות בין Plugins דורשות יכולת מותרת ומקור מאומת; sandbox/bridge ל-UI, checksum/provenance, validate before activation, טיפול ב-zip traversal ובשדות/URLs לא אמינים; ללא הרצת install scripts/hooks באופן אוטומטי, ללא אישורים מלאכותיים מיותרים. קבלה: negative tests של disabled, unauthorized cross-plugin, revoked credentials, malicious manifest, UI bridge access, export redaction ו-no double mutation. תלוי 01; תיאום 02,04,05,07.\",\n  \"num_subtasks\": 0,\n  \"parent\": {\n    \"gid\": \"1221194198355812\"\n  },\n  \"subtasks\": [],\n  \"comments\": []\n}\n"
+    },
+    {
+      "name": "candidate/AUTHORITY.txt",
+      "provenance": "Complete frozen distinct Logs source-label proposal; no source ref or runtime.",
+      "pin": {
+        "bytes": 453,
+        "sha256": "cd6176892ccdd80ca9fa3d4ebe5e01ed8d40c95e801dc3766a3b8479dea1bc9c",
+        "gitBlob": "d1539b542af44554f688d20de9279dc9115ec0e6"
+      },
+      "content": "Root directed continued retained-positive product work while ToolsView source joins are pending. B reported the concrete source-label mismatch and exact Logs path before authoring this distinct in-memory proposal. Original fallback/redactor/runtime policy remains; no shared source write/ref/test/native call. Current exact owner join and Root source peer are required before source publication; ToolsView remains the first separately frozen successor.\n"
+    },
+    {
+      "name": "actual-original-read/REQUEST.json",
+      "provenance": "Complete actual once-only939 original body read, matching the current100644 Settings row.",
+      "pin": {
+        "bytes": 185,
+        "sha256": "8e06eacf5d9f31157b91f214bfa95e55b6122695c3e0f3e7770cf05e291a3770",
+        "gitBlob": "edf9034ab79e0b9da19293a4f7996b557dae9294"
+      },
+      "content": "{\"repository_full_name\":\"davidpovarsky/hanlin-ai\",\"path\":\"AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\",\"ref\":\"939e02fcabc19495adf95c955397729fc000f404\",\"encoding\":\"utf-8\"}"
+    },
+    {
+      "name": "actual-original-read/ONCE.json",
+      "provenance": "Complete actual once-only939 original body read, matching the current100644 Settings row.",
+      "pin": {
+        "bytes": 290,
+        "sha256": "391d0d5e26dc7a9737ea364fa4b2e5fd57e1845f813c4c028b958cc2bd378d4e",
+        "gitBlob": "755b6a1295df1d1e8b9424a2fab6710371741a4a"
+      },
+      "content": "{\n  \"status\": \"ENTERED_ONCE\",\n  \"at\": \"2026-12-12T10:43:12.034Z\",\n  \"request\": {\n    \"bytes\": 185,\n    \"sha256\": \"8e06eacf5d9f31157b91f214bfa95e55b6122695c3e0f3e7770cf05e291a3770\",\n    \"gitBlob\": \"edf9034ab79e0b9da19293a4f7996b557dae9294\"\n  },\n  \"kind\": \"source\",\n  \"retryAllowed\": false\n}\n"
+    },
+    {
+      "name": "actual-original-read/PROVIDER.json",
+      "provenance": "Complete actual once-only939 original body read, matching the current100644 Settings row.",
+      "pin": {
+        "bytes": 1637,
+        "sha256": "0ddd71625e6e0e2765ac82afe565916f8b9e7109a46454a34b457acbb3beaf89",
+        "gitBlob": "4d791876b4977b4167f0ccc03f83b9991759a6fb"
+      },
+      "content": "{\"content\":[{\"type\":\"text\",\"text\":\"Action completed.\"}],\"structuredContent\":{\"content\":\"import SwiftUI\\n\\nstruct MCPServerLogsView: View {\\n    let server: MCPServerDescriptor?\\n    @State private var text = \\\"\\\"\\n\\n    var body: some View {\\n        ScrollView {\\n            Text(text.isEmpty ? MCPL10n.string(\\\"No logs\\\") : text)\\n                .font(HanlinTypography.caption.monospaced())\\n                .textSelection(.enabled)\\n                .frame(maxWidth: .infinity, alignment: .leading)\\n                .padding()\\n        }\\n        .navigationTitle(server?.displayName ?? MCPL10n.string(\\\"Runtime logs\\\"))\\n        .task { await load() }\\n        .toolbar { Button(MCPL10n.string(\\\"Refresh\\\")) { Task { await load() } } }\\n    }\\n\\n    private func load() async {\\n        if let server,\\n           let connection = try? await MCPRuntimeProvider.shared.nodeRuntime.currentConnection(),\\n           let data = try? await connection.data(path: \\\"/v1/servers/\\\\(server.id.uuidString.lowercased())/logs\\\"),\\n           let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],\\n           let lines = object[\\\"lines\\\"] as? [String] {\\n            text = MCPLogRedactor.redact(lines.joined(separator: \\\"\\\\n\\\"))\\n        } else {\\n            text = await MCPTraceLogger.shared.contents()\\n        }\\n    }\\n}\\n\",\"encoding\":\"utf-8\",\"sha\":\"e6f1b80d224da02591cd60a61214b3237f9fdad2\",\"display_url\":\"https://github.com/davidpovarsky/hanlin-ai/blob/939e02fcabc19495adf95c955397729fc000f404/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\",\"display_title\":\"MCPServerLogsView.swift\"},\"isError\":false}"
+    },
+    {
+      "name": "actual-original-read/RETURN.json",
+      "provenance": "Complete actual once-only939 original body read, matching the current100644 Settings row.",
+      "pin": {
+        "bytes": 219,
+        "sha256": "524b34698d4219eb87a72f7aea39e5bbe7e70ade093e957188fbb2d4853a7c61",
+        "gitBlob": "8cf4c0252df724e20ac0d95af87ad9a16f917aa3"
+      },
+      "content": "{\n  \"at\": \"2026-12-12T10:43:12.707Z\",\n  \"provider\": {\n    \"bytes\": 1637,\n    \"sha256\": \"0ddd71625e6e0e2765ac82afe565916f8b9e7109a46454a34b457acbb3beaf89\",\n    \"gitBlob\": \"4d791876b4977b4167f0ccc03f83b9991759a6fb\"\n  }\n}\n"
+    },
+    {
+      "name": "actual-original-read/QUALIFICATION.json",
+      "provenance": "Complete actual once-only939 original body read, matching the current100644 Settings row.",
+      "pin": {
+        "bytes": 265,
+        "sha256": "34ea2fb25010bf4eb377b5b929ab01a1e140a9e8580daefbbadcca9d580869d9",
+        "gitBlob": "c36b5ca6b9b190e827a070ba198146412fdffd4f"
+      },
+      "content": "{\n  \"status\": \"QUALIFIED\",\n  \"actual\": {\n    \"bytes\": 1210,\n    \"sha256\": \"e312cbe4ab997d3c2bb07979c217fbbfd2378e6147d5f2d0d9a0903549f8454a\",\n    \"gitBlob\": \"e6f1b80d224da02591cd60a61214b3237f9fdad2\"\n  },\n  \"serverSHA\": \"e6f1b80d224da02591cd60a61214b3237f9fdad2\"\n}\n"
+    },
+    {
+      "name": "intake/FINDINGS.json",
+      "provenance": "Original no-debug-control finding and separate actual source-label mismatch; no forced defect.",
+      "pin": {
+        "bytes": 1260,
+        "sha256": "b82e7b25066023d8b054db45f78cce5566ac777acfe99edd641f907f190e8416",
+        "gitBlob": "c30d2ecf3764ad84077f662b6d8b4e16e3744a3f"
+      },
+      "content": "{\n  \"status\": \"DEBUG_CONTROL_HYPOTHESIS_NO_EDIT_DISTINCT_SOURCE_LABEL_FINDING\",\n  \"path\": \"AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\",\n  \"actualBase\": \"939e02fcabc19495adf95c955397729fc000f404\",\n  \"source\": {\n    \"bytes\": 1210,\n    \"sha256\": \"e312cbe4ab997d3c2bb07979c217fbbfd2378e6147d5f2d0d9a0903549f8454a\",\n    \"gitBlob\": \"e6f1b80d224da02591cd60a61214b3237f9fdad2\"\n  },\n  \"mode\": \"100644\",\n  \"modeSource\": \"Actual939 Settings leaf ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\",\n  \"debugControl\": \"No debugLogging control in the complete original view; no defect/change claimed for that hypothesis.\",\n  \"concreteFinding\": \"For a selected server, any failed connection/data/JSON/lines branch falls back to global MCPTraceLogger.contents(). The title still uses that selected server's displayName, so fallback text is presented under a server-specific source label.\",\n  \"proposedBoundary\": \"Retain the existing fallback and redaction policy. If authorized as the next concrete display correction, identify the actual published log source and keep source/text request ownership coherent. No raw error-text or backend change is needed for that display boundary.\",\n  \"sourceEdits\": 0,\n  \"compiler\": 0,\n  \"tests\": 0,\n  \"native\": 0,\n  \"sourceAPIs\": 1\n}\n"
+    },
+    {
+      "name": "mode/CURRENT-MODE-QUALIFICATION.json",
+      "provenance": "Complete actual939 parent chain to Settings; includes Tools row as target and actual Settings tree locator.",
+      "pin": {
+        "bytes": 3235,
+        "sha256": "3a955a3bfbf94f07da2a94e00886ca6844fb516b42e8ffd1648ba5efb94abaeb",
+        "gitBlob": "837eaf634592d4de87e990309744c7d2cd1e6dd0"
+      },
+      "content": "{\n  \"status\": \"QUALIFIED_ACTUAL_CURRENT_GIT_MODE_AND_SOURCE_IDENTITY\",\n  \"baseCommit\": \"939e02fcabc19495adf95c955397729fc000f404\",\n  \"baseTree\": \"a1807519e8be2af8326700caea6e26a8db776aae\",\n  \"path\": \"AI_HLY/Downstream/MCP/UI/Settings/MCPServerToolsView.swift\",\n  \"mode\": \"100644\",\n  \"gitBlob\": \"e4cab6f9c7a77e174a91eaf8f43fc8572014643a\",\n  \"bytes\": 1648,\n  \"sourceReadAt\": \"502ba2e480f6ab19f2ad9a4dc16b63c2f631d0e1\",\n  \"currentSourceMatchesEarlierExactBody\": true,\n  \"chain\": [\n    {\n      \"id\": \"R03-MODE-TREE\",\n      \"tree\": \"a1807519e8be2af8326700caea6e26a8db776aae\",\n      \"pathPrefix\": \"\",\n      \"rowCount\": 55,\n      \"row\": {\n        \"path\": \"AI_HLY\",\n        \"mode\": \"040000\",\n        \"type\": \"tree\",\n        \"sha\": \"0dfb26bcf6bd15e7d2e1808b8eeb73b7a174c36a\",\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0dfb26bcf6bd15e7d2e1808b8eeb73b7a174c36a\"\n      }\n    },\n    {\n      \"id\": \"R04-MODE-TREE\",\n      \"tree\": \"0dfb26bcf6bd15e7d2e1808b8eeb73b7a174c36a\",\n      \"pathPrefix\": \"AI_HLY\",\n      \"rowCount\": 23,\n      \"row\": {\n        \"path\": \"Downstream\",\n        \"mode\": \"040000\",\n        \"type\": \"tree\",\n        \"sha\": \"afea9b5129cfd44a9c1f462578a4d9bb649ec3f1\",\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/afea9b5129cfd44a9c1f462578a4d9bb649ec3f1\"\n      }\n    },\n    {\n      \"id\": \"R05-MODE-TREE\",\n      \"tree\": \"afea9b5129cfd44a9c1f462578a4d9bb649ec3f1\",\n      \"pathPrefix\": \"AI_HLY/Downstream\",\n      \"rowCount\": 25,\n      \"row\": {\n        \"path\": \"MCP\",\n        \"mode\": \"040000\",\n        \"type\": \"tree\",\n        \"sha\": \"26833ba91e2484c7ebdd817187a4f9dd117eeeb0\",\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/26833ba91e2484c7ebdd817187a4f9dd117eeeb0\"\n      }\n    },\n    {\n      \"id\": \"R06-MODE-TREE\",\n      \"tree\": \"26833ba91e2484c7ebdd817187a4f9dd117eeeb0\",\n      \"pathPrefix\": \"AI_HLY/Downstream/MCP\",\n      \"rowCount\": 8,\n      \"row\": {\n        \"path\": \"UI\",\n        \"mode\": \"040000\",\n        \"type\": \"tree\",\n        \"sha\": \"e840b78b17078748f0d76e7d3373ff524e6747ae\",\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e840b78b17078748f0d76e7d3373ff524e6747ae\"\n      }\n    },\n    {\n      \"id\": \"R07-MODE-TREE\",\n      \"tree\": \"e840b78b17078748f0d76e7d3373ff524e6747ae\",\n      \"pathPrefix\": \"AI_HLY/Downstream/MCP/UI\",\n      \"rowCount\": 3,\n      \"row\": {\n        \"path\": \"Settings\",\n        \"mode\": \"040000\",\n        \"type\": \"tree\",\n        \"sha\": \"ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\",\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\"\n      }\n    },\n    {\n      \"id\": \"R08-MODE-TREE\",\n      \"tree\": \"ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\",\n      \"pathPrefix\": \"AI_HLY/Downstream/MCP/UI/Settings\",\n      \"rowCount\": 11,\n      \"row\": {\n        \"path\": \"MCPServerToolsView.swift\",\n        \"mode\": \"100644\",\n        \"type\": \"blob\",\n        \"sha\": \"e4cab6f9c7a77e174a91eaf8f43fc8572014643a\",\n        \"size\": 1648,\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e4cab6f9c7a77e174a91eaf8f43fc8572014643a\"\n      }\n    }\n  ],\n  \"metadataCalls\": 6,\n  \"sourceCalls\": 0,\n  \"recursive\": false\n}\n"
+    },
+    {
+      "name": "mode/SETTINGS-TREE-PROVIDER.json",
+      "provenance": "Complete actual11-row Git tree also contains exact original Logs100644/e6f1b80/1210 row.",
+      "pin": {
+        "bytes": 6906,
+        "sha256": "a8c2897e25de8788c767d2959563bb4d94b870d0981ff9e6ae33046be3d4d96c",
+        "gitBlob": "90446d50283fc8034cee009c0fa30d6b5ec8c35a"
+      },
+      "content": "{\"content\":[{\"type\":\"text\",\"text\":\"Action completed.\"}],\"structuredContent\":{\"content\":\"{\\\"sha\\\":\\\"ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\\\",\\\"tree\\\":[{\\\"path\\\":\\\"HanlinMCPWebAuthentication.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"46671d5285cbd26bba16304989c531fad9fa6d60\\\",\\\"size\\\":1762,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/46671d5285cbd26bba16304989c531fad9fa6d60\\\"},{\\\"path\\\":\\\"MCPInstallProgressView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"ac5084bad5773e9bc186556bd24117eab85d9a87\\\",\\\"size\\\":1942,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ac5084bad5773e9bc186556bd24117eab85d9a87\\\"},{\\\"path\\\":\\\"MCPRemoteServerSettingsView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"a046a5a38829e59d9e81f345e2cc474d3136763f\\\",\\\"size\\\":9831,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a046a5a38829e59d9e81f345e2cc474d3136763f\\\"},{\\\"path\\\":\\\"MCPRuntimeStatusView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"be05b9267b57517d5f3d878f767daf7b87590232\\\",\\\"size\\\":1562,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/be05b9267b57517d5f3d878f767daf7b87590232\\\"},{\\\"path\\\":\\\"MCPServerDetailView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"b44d3733f7977bab50149c684463711e589b217e\\\",\\\"size\\\":10219,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b44d3733f7977bab50149c684463711e589b217e\\\"},{\\\"path\\\":\\\"MCPServerDiagnosticsView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"e0783b848c657835476891d60191b4ec70810387\\\",\\\"size\\\":11901,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e0783b848c657835476891d60191b4ec70810387\\\"},{\\\"path\\\":\\\"MCPServerEnvironmentView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"ee757db824e3c53373346870e46b40a3a10303cf\\\",\\\"size\\\":1141,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ee757db824e3c53373346870e46b40a3a10303cf\\\"},{\\\"path\\\":\\\"MCPServerInstallView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"417984708db0b5aca94bfafcf0612c72d5f79e6a\\\",\\\"size\\\":7518,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/417984708db0b5aca94bfafcf0612c72d5f79e6a\\\"},{\\\"path\\\":\\\"MCPServerLogsView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"e6f1b80d224da02591cd60a61214b3237f9fdad2\\\",\\\"size\\\":1210,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e6f1b80d224da02591cd60a61214b3237f9fdad2\\\"},{\\\"path\\\":\\\"MCPServerToolsView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"e4cab6f9c7a77e174a91eaf8f43fc8572014643a\\\",\\\"size\\\":1648,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e4cab6f9c7a77e174a91eaf8f43fc8572014643a\\\"},{\\\"path\\\":\\\"MCPServersSettingsView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"21a8fdf20824aa7d7ff02127378e9837fa8abf77\\\",\\\"size\\\":7063,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/21a8fdf20824aa7d7ff02127378e9837fa8abf77\\\"}],\\\"truncated\\\":false}\",\"title\":\"ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\",\"modified_date\":null,\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\",\"display_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\",\"display_title\":\"ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\",\"structuredContent\":{\"title\":\"ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\",\"content\":\"{\\\"sha\\\":\\\"ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\\\",\\\"tree\\\":[{\\\"path\\\":\\\"HanlinMCPWebAuthentication.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"46671d5285cbd26bba16304989c531fad9fa6d60\\\",\\\"size\\\":1762,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/46671d5285cbd26bba16304989c531fad9fa6d60\\\"},{\\\"path\\\":\\\"MCPInstallProgressView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"ac5084bad5773e9bc186556bd24117eab85d9a87\\\",\\\"size\\\":1942,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ac5084bad5773e9bc186556bd24117eab85d9a87\\\"},{\\\"path\\\":\\\"MCPRemoteServerSettingsView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"a046a5a38829e59d9e81f345e2cc474d3136763f\\\",\\\"size\\\":9831,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a046a5a38829e59d9e81f345e2cc474d3136763f\\\"},{\\\"path\\\":\\\"MCPRuntimeStatusView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"be05b9267b57517d5f3d878f767daf7b87590232\\\",\\\"size\\\":1562,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/be05b9267b57517d5f3d878f767daf7b87590232\\\"},{\\\"path\\\":\\\"MCPServerDetailView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"b44d3733f7977bab50149c684463711e589b217e\\\",\\\"size\\\":10219,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b44d3733f7977bab50149c684463711e589b217e\\\"},{\\\"path\\\":\\\"MCPServerDiagnosticsView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"e0783b848c657835476891d60191b4ec70810387\\\",\\\"size\\\":11901,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e0783b848c657835476891d60191b4ec70810387\\\"},{\\\"path\\\":\\\"MCPServerEnvironmentView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"ee757db824e3c53373346870e46b40a3a10303cf\\\",\\\"size\\\":1141,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ee757db824e3c53373346870e46b40a3a10303cf\\\"},{\\\"path\\\":\\\"MCPServerInstallView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"417984708db0b5aca94bfafcf0612c72d5f79e6a\\\",\\\"size\\\":7518,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/417984708db0b5aca94bfafcf0612c72d5f79e6a\\\"},{\\\"path\\\":\\\"MCPServerLogsView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"e6f1b80d224da02591cd60a61214b3237f9fdad2\\\",\\\"size\\\":1210,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e6f1b80d224da02591cd60a61214b3237f9fdad2\\\"},{\\\"path\\\":\\\"MCPServerToolsView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"e4cab6f9c7a77e174a91eaf8f43fc8572014643a\\\",\\\"size\\\":1648,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e4cab6f9c7a77e174a91eaf8f43fc8572014643a\\\"},{\\\"path\\\":\\\"MCPServersSettingsView.swift\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"21a8fdf20824aa7d7ff02127378e9837fa8abf77\\\",\\\"size\\\":7063,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/21a8fdf20824aa7d7ff02127378e9837fa8abf77\\\"}],\\\"truncated\\\":false}\",\"display_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ca92eb9b50ebe17fac3d2bbd9588d1519b4330e4\"}},\"isError\":false}"
+    }
+  ],
+  "priorEvidence": [
+    {
+      "gitBlob": "84abf937ae46c2945def2497faafdc34968f9fb0",
+      "scope": "Separate unchanged first ToolsView proposal and complete current939 mode chain."
+    },
+    {
+      "gitBlob": "7d8c387a799c112c1703e58db83e38eb26d1d171",
+      "scope": "Actual current939 branch publication terminal."
+    }
+  ],
+  "limits": {
+    "sourcePublication": false,
+    "futureParent": null,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "redactorChange": false,
+    "globalFallbackRemoved": false
+  }
+}

@@ -1,0 +1,571 @@
+{
+  "schema": "HANLIN_CONTINUATION_EVIDENCE_APPEND_V8",
+  "asOfActualUTC": "2026-12-12T11:27:58.056Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "soleExpectedParent": "dd3a07765e80a78a248bdbc122313c9a1b1415b5",
+  "baseTree": "46505fb69076054ae1ac33c6014b9244c7148dba",
+  "directory": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "meaning": "Evidence append only. Complete immutable source, peer, provider and terminal artifacts are anchored; no product-source mutation or native/compiler/test acceptance is implied.",
+  "addedPayloads": [
+    {
+      "file": "PLUGIN03-TOOLS-VIEW-PROPOSAL.json",
+      "gitBlob": "84abf937ae46c2945def2497faafdc34968f9fb0",
+      "bytes": 200091,
+      "sha256": "4f06570123f70032a9eac7c914a5849186fc40294f245efb7acda52a85bfc653",
+      "scope": "Full ToolsView proposal,59 entries; original error-vs-empty and request identity source correction."
+    },
+    {
+      "file": "PLUGIN03-TOOLS-VIEW-ROOT-PEER.json",
+      "gitBlob": "fe99df26d0ac1b6a646772bd772d46b0fa21296e",
+      "bytes": 5759,
+      "sha256": "06b818eed7079f87149e3aa32ac2facc35f4be4a57ad32c8dbd47a0594d2a310",
+      "scope": "Independent Root full-source and strict forward/inverse peer; SOURCE_CLEAR, native NOT_RUN."
+    },
+    {
+      "file": "PLUGIN03-TOOLS-VIEW-ACTUAL-PUBLICATION.json",
+      "gitBlob": "181e56ebaaab60f0c758f9332679d1644530feea",
+      "bytes": 137063,
+      "sha256": "5f43752ba8fbf8dbe1be0b3f376ceddef2cabf0297d0b43022f3f02ddddc7d29",
+      "scope": "Actual9cf8/tree3a3947/sole939, one source file30+/4-, nine actual provider calls plus release/ACK/Asana;20 full entries."
+    },
+    {
+      "file": "PLUGIN03-LOGS-VIEW-PROPOSAL.json",
+      "gitBlob": "9695b9671229e2499b15eb8a45b5167e82b159ae",
+      "bytes": 41183,
+      "sha256": "4b54c723d88731c704627a8070d75a746c064c84ef8108def91faf359703273e",
+      "scope": "Original runtime fallback source-label and request identity correction,16 complete entries."
+    },
+    {
+      "file": "PLUGIN03-LOGS-VIEW-ROOT-PEER.json",
+      "gitBlob": "51e0a8bb848f1a733f6fd404becad51926ec6f99",
+      "bytes": 4202,
+      "sha256": "d530eabf1cb84d36791820c5884e91cece57a46dc4a4f02dbd61750abf305402",
+      "scope": "Independent Root SOURCE_CLEAR; original fallback/redactor/renderer byte preservation and exact full inverse."
+    },
+    {
+      "file": "PLUGIN03-LOGS-VIEW-ACTUAL-PUBLICATION.json",
+      "gitBlob": "75b3479d0404d24c8d234c2a6e954e842e71a403",
+      "bytes": 128475,
+      "sha256": "6b6a561c71949339c4dcd9641732315e6751bcf13e26cb7107f96e295cb3bac2",
+      "scope": "Actual936328/tree38f529/sole9cf8, one source file28+/5-,20 complete terminal artifacts; NOT_COMPILED_NOT_RUN."
+    },
+    {
+      "file": "TEXTSTUDIO-INSTANCE-C1-CORRECTION-REQUIRED.json",
+      "gitBlob": "67a5d99bff9f36e86c4f7d9d698cdae19216c9bd",
+      "bytes": 1311187,
+      "sha256": "c5c28f238331d573bbe9840ea61af54b571762127526162dda365554af53fddf",
+      "scope": "Original76 complete artifacts and original programmatic-action/native-buffer defect; preserved historical C1, not final accepted source."
+    },
+    {
+      "file": "TEXTSTUDIO-INSTANCE-C2-CORRECTION.json",
+      "gitBlob": "261522ff3dfb334c917e39652e9b2ffe6bc5a5eb",
+      "bytes": 265455,
+      "sha256": "bfa204e6bd605ca91757b2fae7bde10461e44b7fef7cf81423a2f6ee8e264b18",
+      "scope": "C2 native endpoint reconcile/freeze correction,22 artifacts and two real UIKit/AppKit regression methods AUTHORED_NOT_RUN. Separate native731 summary edge is C3 work, not retroactive C2 acceptance."
+    },
+    {
+      "file": "TEXTSTUDIO-INSTANCE-H-C1-C2-FULL-PEER.json",
+      "gitBlob": "9901c5717573f6aab4b668efe2ce1492749703c3",
+      "bytes": 1969881,
+      "sha256": "f25543e02e86cc487b8ca676754653b293c8c24ec059de7d117288695600f9d4",
+      "scope": "Twenty-one complete independent peer artifacts, both actual C1/C2 read providers, immutable C1 finding, C2 sourceCLEAR against original f50, no compiler/native test result."
+    },
+    {
+      "file": "CANONICAL-TORAH-PREPARATION-ORIGINAL-INTAKE.json",
+      "gitBlob": "fc7455ee4aa8036e6758a010183b7745fa9a684c",
+      "bytes": 300111,
+      "sha256": "6cd84981eb9a4859080a9b0b6d31c73452c996f104c0cbe91363b4b6d088ba72",
+      "scope": "Four complete original canonical preparation/native Torah sources and providers; actual default pre-freeze and refresh migration requirement, no new source edit."
+    },
+    {
+      "file": "NOTEBOOK-TEXTSTUDIO-FORMAT-ACTUAL-SOURCE.json",
+      "gitBlob": "f596585b2650f33d2e61d3520919a3a8b69bea5c",
+      "bytes": 154046,
+      "sha256": "f98305fc620967fe386316c269f2afdecb96c13d38ead80bbff2772347bccf41",
+      "scope": "Actual Notebook731a/sole302291/tree0fb5, full two changed production members and original providers/commit; explicit TextStudio format and opaque payload/commit handling. Six new native fixtures NOT_RUN."
+    },
+    {
+      "file": "PLUGIN06-SKILL-METADATA-SEARCH-PROPOSAL.json",
+      "gitBlob": "1bac5ba933d21e1cf68f66f25d55944a874a4629",
+      "bytes": 420955,
+      "sha256": "16349b647fae771535b64e27d932bfb024100920238406fa7a47752931522dbb",
+      "scope": "Seventeen complete artifacts, four original sources and providers, actual Plugin06 task, exact six-clause search correction; rejected Overrides hypothesis kept NO_EDIT."
+    },
+    {
+      "file": "PLUGIN06-SKILL-METADATA-SEARCH-ROOT-PEER.json",
+      "gitBlob": "7f6961ed7bcb6b821b06fcb064796677fc2b1554",
+      "bytes": 7441,
+      "sha256": "f5acab2ce3b103d56bc80fdbbfffec979038f121f56c2cb0445b52da36d4014b",
+      "scope": "Independent Root17-entry authentication, four full original provider/source joins and exact strict whole forward/inverse, SOURCE_CLEAR; current path joins pending, no source publication yet."
+    }
+  ],
+  "priorPreservation": [
+    {
+      "name": "APPLE02-TABULAR-FILTER-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/APPLE02-TABULAR-FILTER-PUBLICATION.json",
+      "gitBlob": "25545b8625a61658a39be861d5ae4ceedbd6368c",
+      "bytes": 334579
+    },
+    {
+      "name": "APPLE02-TABULAR-FILTER-SOURCE-PROPOSAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/APPLE02-TABULAR-FILTER-SOURCE-PROPOSAL.json",
+      "gitBlob": "14d33976932287a16e7ebaeaad3a13082ec7961b",
+      "bytes": 461778
+    },
+    {
+      "name": "CANONICAL-SUPPLIER-COMPOSITION03.txt",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/CANONICAL-SUPPLIER-COMPOSITION03.txt",
+      "gitBlob": "135022cdc7194d401acba5e57b26fe8a1011730f",
+      "bytes": 10772
+    },
+    {
+      "name": "F91-WORKFLOW-PEER-AND-PLUGIN03-REPLACEMENT-PROPOSAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/F91-WORKFLOW-PEER-AND-PLUGIN03-REPLACEMENT-PROPOSAL.json",
+      "gitBlob": "17aef306fe8cbbbe99dabd666a349568ac271100",
+      "bytes": 863683
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-ACTUAL-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/HOST-TOOL-CONTRIBUTION-ACTUAL-PUBLICATION.json",
+      "gitBlob": "6c5add47d733a155cdcb76281e96ff073ec440e1",
+      "bytes": 722056
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-FINAL-C3-AND-PEERS.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/HOST-TOOL-CONTRIBUTION-FINAL-C3-AND-PEERS.json",
+      "gitBlob": "5cd371c03300c795425a220dbb788459cb27759e",
+      "bytes": 194026
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-ORIGINALS-AND-C2-SOURCE.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/HOST-TOOL-CONTRIBUTION-ORIGINALS-AND-C2-SOURCE.json",
+      "gitBlob": "7e7cd9239d50f1a736d8c0a366cff9467a57be6d",
+      "bytes": 2885245
+    },
+    {
+      "name": "HOST-TOOL-CONTRIBUTION-ROOT-PRODUCTION-PEER.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/HOST-TOOL-CONTRIBUTION-ROOT-PRODUCTION-PEER.json",
+      "gitBlob": "caee17c57d16e0241a6ea60ca40849fe9b5b3566",
+      "bytes": 8925
+    },
+    {
+      "name": "INDEX.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/INDEX.json",
+      "gitBlob": "05168846e531d3c68bad3f2b1c5184abbf8ddcaf",
+      "bytes": 7204
+    },
+    {
+      "name": "MINI-ARCHIVE-ACTUAL-FULL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINI-ARCHIVE-ACTUAL-FULL.json",
+      "gitBlob": "7b5eac829392f128e48bd03dd2e447234c96b5ec",
+      "bytes": 267938
+    },
+    {
+      "name": "MINI-ARCHIVE-PREACTION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINI-ARCHIVE-PREACTION.json",
+      "gitBlob": "f559bd9f7979b99ffb3bba6d40a913c08bb92212",
+      "bytes": 50432
+    },
+    {
+      "name": "MINI-ARCHIVE-SOURCE-REVIEW.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINI-ARCHIVE-SOURCE-REVIEW.json",
+      "gitBlob": "433ce0676fe1cae2728047c38ec98d42c6858746",
+      "bytes": 117057
+    },
+    {
+      "name": "MINI-MANUAL-CALLER-AND-DIAGNOSTIC-RUNTIME.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINI-MANUAL-CALLER-AND-DIAGNOSTIC-RUNTIME.json",
+      "gitBlob": "5fb16cc609749259a20bf92fe85474a6144ae225",
+      "bytes": 757985
+    },
+    {
+      "name": "MINI-RELEASE-INPUT-OWNER-PROVENANCE.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINI-RELEASE-INPUT-OWNER-PROVENANCE.json",
+      "gitBlob": "420ecf3b73adf9c76cf464ef1e14bc0df365ae30",
+      "bytes": 349671
+    },
+    {
+      "name": "MINI-SOURCE02-INSTALLER-AND-SYNTAX.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINI-SOURCE02-INSTALLER-AND-SYNTAX.json",
+      "gitBlob": "50253285479f9826f6fce739726e348bb4fa1e46",
+      "bytes": 838502
+    },
+    {
+      "name": "MINIAPP-CURRENT-TRANSPORT-FACTORY-AND-SDK-PEER.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINIAPP-CURRENT-TRANSPORT-FACTORY-AND-SDK-PEER.json",
+      "gitBlob": "6a21037ec4b898e5cc2b67b2476e66c270ead866",
+      "bytes": 572827
+    },
+    {
+      "name": "MINIAPP-INSTANCE-PORT-FULL-SOURCE-PROPOSAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINIAPP-INSTANCE-PORT-FULL-SOURCE-PROPOSAL.json",
+      "gitBlob": "cb6b73a8e91bc06993b96777e3e3138b975af4e4",
+      "bytes": 2167858
+    },
+    {
+      "name": "MINIAPP-INSTANCE-PORT-ROOT-PRODUCTION-PEER.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINIAPP-INSTANCE-PORT-ROOT-PRODUCTION-PEER.json",
+      "gitBlob": "6b02ea301608b1e4490a2c44cd866b6c917a60cc",
+      "bytes": 7019
+    },
+    {
+      "name": "MINIAPP-INSTANCE-PRODUCER-INTAKE.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINIAPP-INSTANCE-PRODUCER-INTAKE.json",
+      "gitBlob": "3d3ed59455acd4b7a8447246145fbcf3e1133ece",
+      "bytes": 853978
+    },
+    {
+      "name": "MINIAPP-ORIGINAL-FACTORY-DEPENDENCY-AND-PEERS.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINIAPP-ORIGINAL-FACTORY-DEPENDENCY-AND-PEERS.json",
+      "gitBlob": "264ae850152bed7d5313d6b174afdbc2825e1c19",
+      "bytes": 1248790
+    },
+    {
+      "name": "NOTEBOOK-NATIVE-CONSUMER-COMPLETE-SOURCE.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/NOTEBOOK-NATIVE-CONSUMER-COMPLETE-SOURCE.json",
+      "gitBlob": "f50e08175149fdeff83bde8faa179181698c1803",
+      "bytes": 158584
+    },
+    {
+      "name": "NOTIFICATION-TRIGGER-SOURCE-COMPATIBILITY.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/NOTIFICATION-TRIGGER-SOURCE-COMPATIBILITY.json",
+      "gitBlob": "b8e8f250020d86d227782add05ee88398efc111d",
+      "bytes": 2904503
+    },
+    {
+      "name": "NOTIFICATION-TRIGGER-SOURCE-INITIAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/NOTIFICATION-TRIGGER-SOURCE-INITIAL.json",
+      "gitBlob": "92a9c24b739b0006b96efcbf73c5b0e216707494",
+      "bytes": 2292490
+    },
+    {
+      "name": "PLUGIN02-ENABLED-AFTER-ROLLBACK.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN02-ENABLED-AFTER-ROLLBACK.json",
+      "gitBlob": "cceb67b69026f8ad89cad604d80066f5d62b425e",
+      "bytes": 3369922
+    },
+    {
+      "name": "PLUGIN02-ROLLBACK-DRAFT02.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN02-ROLLBACK-DRAFT02.json",
+      "gitBlob": "8aadefc9bbcfb7b8dc22b4a8cbbdd92a111ca1c4",
+      "bytes": 1418152
+    },
+    {
+      "name": "PLUGIN02-THREE-COMMITS-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN02-THREE-COMMITS-PUBLICATION.json",
+      "gitBlob": "3d03f43c3fed2563f5642fb9c9cd25642be57410",
+      "bytes": 2367225
+    },
+    {
+      "name": "PLUGIN02-WIDGET-RETRY-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN02-WIDGET-RETRY-PUBLICATION.json",
+      "gitBlob": "e538e9a923c00557b92532ac359d9cc3234ba77c",
+      "bytes": 287737
+    },
+    {
+      "name": "PLUGIN03-BULK-RESTART-ACTUAL-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-BULK-RESTART-ACTUAL-PUBLICATION.json",
+      "gitBlob": "7d8c387a799c112c1703e58db83e38eb26d1d171",
+      "bytes": 154561
+    },
+    {
+      "name": "PLUGIN03-BULK-RESTART-ROOT-SOURCE-PEER.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-BULK-RESTART-ROOT-SOURCE-PEER.json",
+      "gitBlob": "7e58339958546ed9af191d2589b4f5bf55cdee47",
+      "bytes": 4727
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-AND-REDACTOR-PROPOSAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-DIAGNOSTICS-AND-REDACTOR-PROPOSAL.json",
+      "gitBlob": "b535a9e8884aba42fc36ea6f43295958677bfddc",
+      "bytes": 1030376
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-PUBLICATION-AND-BULK-PROPOSAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-DIAGNOSTICS-PUBLICATION-AND-BULK-PROPOSAL.json",
+      "gitBlob": "0b06a4ee54550150987c83cf8195439d12cac75a",
+      "bytes": 228769
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-ROOT-SOURCE-PEER.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-DIAGNOSTICS-ROOT-SOURCE-PEER.json",
+      "gitBlob": "8bd9bb0be2abbbb55963f4fa80bcd84021b3e2a5",
+      "bytes": 4567
+    },
+    {
+      "name": "PLUGIN03-DIAGNOSTICS-RUNTIME-CONTROLS-PROPOSAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-DIAGNOSTICS-RUNTIME-CONTROLS-PROPOSAL.json",
+      "gitBlob": "910bb6ef9cfa9f4145e2fc1095075a5526a4c9db",
+      "bytes": 48043
+    },
+    {
+      "name": "PLUGIN03-GLOBAL-PUBLICATION-AND-PRELOAD-PROPOSAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-GLOBAL-PUBLICATION-AND-PRELOAD-PROPOSAL.json",
+      "gitBlob": "735ca955ad2ad79572cc3bebbf1856a9fc7a2e65",
+      "bytes": 311356
+    },
+    {
+      "name": "PLUGIN03-GLOBAL-TOGGLE-SOURCE-PROPOSAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-GLOBAL-TOGGLE-SOURCE-PROPOSAL.json",
+      "gitBlob": "359d086f82004118c145fbaaaa0fc9b863000fed",
+      "bytes": 1382600
+    },
+    {
+      "name": "PLUGIN03-INSTALL-FORM-PROPOSAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-INSTALL-FORM-PROPOSAL.json",
+      "gitBlob": "eb93f535211b3f502268cc589d0d5f51f03a13da",
+      "bytes": 96142
+    },
+    {
+      "name": "PLUGIN03-REDACTOR-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-REDACTOR-PUBLICATION.json",
+      "gitBlob": "45d27cf799d68165cf1527c64ea4bad3461a6db9",
+      "bytes": 116570
+    },
+    {
+      "name": "PLUGIN03-REPLACEMENT-INSTALL-ACTUAL-PUBLICATIONS.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-REPLACEMENT-INSTALL-ACTUAL-PUBLICATIONS.json",
+      "gitBlob": "d5cf50d94a38905da00818a562ea5640f0341e20",
+      "bytes": 294409
+    },
+    {
+      "name": "PLUGIN03-UNINSTALL-PUBLICATION-AND-REMOTE-ERROR-TRACE.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-UNINSTALL-PUBLICATION-AND-REMOTE-ERROR-TRACE.json",
+      "gitBlob": "da388a16ce762fd0520d01c120a38a10968c8220",
+      "bytes": 415259
+    },
+    {
+      "name": "PLUGIN03-UNINSTALL-ROOT-SOURCE-PEER.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-UNINSTALL-ROOT-SOURCE-PEER.json",
+      "gitBlob": "d3772e6a0a7970c9f130104817552ae4016765c9",
+      "bytes": 4597
+    },
+    {
+      "name": "PLUGIN03-UNINSTALL-SOURCE-PROPOSAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-UNINSTALL-SOURCE-PROPOSAL.json",
+      "gitBlob": "eadaeaabf3d38172966871e86ba82a70f9a1c9dc",
+      "bytes": 120485
+    },
+    {
+      "name": "README.md",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/README.md",
+      "gitBlob": "e2f2bcd6259c7b9846c64ffae8a7a63f1643a719",
+      "bytes": 2383
+    },
+    {
+      "name": "SIGNING-ACTUAL-PASS-AND-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/SIGNING-ACTUAL-PASS-AND-PUBLICATION.json",
+      "gitBlob": "5dfa2095f69b2210f2dc649979111fff20811f15",
+      "bytes": 1404905
+    },
+    {
+      "name": "SIGNING-DIAGNOSTIC-PUBLICATION-AND-CALLER-PEER.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/SIGNING-DIAGNOSTIC-PUBLICATION-AND-CALLER-PEER.json",
+      "gitBlob": "94214eb3837cdced82a9d15f1f49e3a039dc9772",
+      "bytes": 257522
+    },
+    {
+      "name": "SIGNING-INSTALLED-IDENTITY-SOURCE.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/SIGNING-INSTALLED-IDENTITY-SOURCE.json",
+      "gitBlob": "c73fb40a84a8343000727f6030907fd05141d6c3",
+      "bytes": 190139
+    },
+    {
+      "name": "SIGNING-SIX-TESTS-FAILED-AND-ENVIRONMENT.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/SIGNING-SIX-TESTS-FAILED-AND-ENVIRONMENT.json",
+      "gitBlob": "33ff4ad9f12c9aa3a1efd5ceb10f04773d655eb1",
+      "bytes": 530228
+    },
+    {
+      "name": "UPDATE-20261212T0659UTC.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/UPDATE-20261212T0659UTC.json",
+      "gitBlob": "540f0c30962b4944d8cfe705b88e85efd1dbecf2",
+      "bytes": 7006
+    },
+    {
+      "name": "UPDATE-20261212T0726UTC.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/UPDATE-20261212T0726UTC.json",
+      "gitBlob": "2b7c435e15251e62a2d01c8103ff713509c51857",
+      "bytes": 9643
+    },
+    {
+      "name": "UPDATE-20261212T0805UTC.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/UPDATE-20261212T0805UTC.json",
+      "gitBlob": "2c794f6c5a95ee3bcf88c573478051e4fb311de5",
+      "bytes": 8787
+    },
+    {
+      "name": "UPDATE-20261212T0904UTC.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/UPDATE-20261212T0904UTC.json",
+      "gitBlob": "73e713e8ee58710e02ad3fe1ff558328beb2eb58",
+      "bytes": 11611
+    },
+    {
+      "name": "UPDATE-20261212T0950UTC.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/UPDATE-20261212T0950UTC.json",
+      "gitBlob": "e8e139e933744cd27de9dea3e4e847db45df9617",
+      "bytes": 12655
+    },
+    {
+      "name": "UPDATE-20261212T1036UTC.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/UPDATE-20261212T1036UTC.json",
+      "gitBlob": "0bfc770d57c52036c9cc3902c303c286910cb48b",
+      "bytes": 19427
+    },
+    {
+      "name": "WORKFLOW-DISPLAYED-SOURCE-CANDIDATE02.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/WORKFLOW-DISPLAYED-SOURCE-CANDIDATE02.json",
+      "gitBlob": "2e8dc0cc24f6676563b9a4ddb6fad324a2e8ab97",
+      "bytes": 528337
+    },
+    {
+      "name": "WORKFLOW-DISPLAYED-SOURCE-PROPOSAL01-CORRECTION-REQUIRED.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/WORKFLOW-DISPLAYED-SOURCE-PROPOSAL01-CORRECTION-REQUIRED.json",
+      "gitBlob": "1b97b2948625a295e7ab3ef392defaad2e8cb687",
+      "bytes": 2651145
+    },
+    {
+      "name": "WORKFLOW-DISPLAYED-SOURCE-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/WORKFLOW-DISPLAYED-SOURCE-PUBLICATION.json",
+      "gitBlob": "677f991e0a9b7aa7db863c4491ff7073dbc711f9",
+      "bytes": 572531
+    }
+  ],
+  "counts": {
+    "priorFiles": 55,
+    "newPayloads": 13,
+    "newIndex": 1,
+    "expectedTotal": 69,
+    "productFilesChanged": 0
+  },
+  "current": {
+    "instruction": "Continue actual authorized Hanlin AI/MiniApps development, UI/build/sign/TestFlight then remaining Asana work; do not stop for isolated blockers or deployment. Preserve prior evidence, no duplicate tests, no other writer overlap. UI Lab remains separate.",
+    "agents": {
+      "maximum": 3,
+      "checkedAllRunning": true,
+      "B": "Actual Tools9cf and Logs9363 source publication closed; Plugin06 six-line search peer CLEAR, exact current owner joins pending; next original SkillDetail consumer inspection.",
+      "M": "C3 native731 fallbackSummary UTF8/control compatibility authored with focused real store/session/mutation fixture. C2 immutable source CLEAR against f50; new C3 peer pending. Compose on actual SDK11d after exact preimages/modes. Three native fixture methods authored NOT_RUN.",
+      "H": "Actual C1/C2 full peer9901 closed. Peer C3, then original configured MiniApps accessor and canonical preparation migration; mapped existing Provider/gallery, no guessed mounted-document lifetime."
+    },
+    "publications": {
+      "Tools": {
+        "commit": "9cf8a648b54ca94008f8c1163603f313cfdc2b72",
+        "tree": "3a3947db2bf69051cc6ace93fa55018349c026da",
+        "parent": "939e02fcabc19495adf95c955397729fc000f404",
+        "release": "2026-12-12T11:08:44.050Z",
+        "laterACK": "2026-12-12T11:08:48.026Z",
+        "files": 1,
+        "additions": 30,
+        "deletions": 4,
+        "native": "NOT_RUN"
+      },
+      "Logs": {
+        "commit": "936328989c4c1bcb8acff13550f1f5dced520f99",
+        "tree": "38f529de9f34ed157d391588327b33c43618b2f4",
+        "parent": "9cf8a648b54ca94008f8c1163603f313cfdc2b72",
+        "release": "2026-12-12T11:24:20.840Z",
+        "laterACK": "2026-12-12T11:24:23.572Z",
+        "files": 1,
+        "additions": 28,
+        "deletions": 5,
+        "compiler": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "HostTools": {
+        "commit": "53b1c4d4f8ef155fa7553cf06a0471e94ba2e0aa",
+        "tree": "0eab448c0bff527451a6ad0537789fb165d06476",
+        "parent": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+        "newMethods": 7,
+        "newInvocations": 8,
+        "tests": "AUTHORED_NOT_RUN",
+        "alreadyAnchored": true
+      }
+    },
+    "sdk": {
+      "source": "Original owner actual msg-d97ed4ffffcb4b98b3a61b052457df7c at11:14:21UTC, retained full Root inbox2711",
+      "commit": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+      "tree": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+      "soleParentPrefix": "7004",
+      "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+      "originalRefOutcome": "f305 ref rejected422; actual11d replacement has same reviewed tree, not same commit",
+      "scope": "8 source plus11 evidence files, exact original factory and instance port",
+      "workflow": 360824688,
+      "run": 48967267567,
+      "dispatched": "11:12:00UTC",
+      "filter": "HanlinMiniAppInstancePortTests",
+      "pending": "Six Core plus mandatory nine Node checks, original SDK sole watcher; no duplicate dispatch, no native UIKit/AppKit acceptance"
+    },
+    "native": {
+      "format": {
+        "commit": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+        "parent": "30229108fc95b3adac9bf4ca97a899dd2da5f873",
+        "tree": "0fb5bbe65fa9a0f5db6ab5f498d0ececf50297ea",
+        "newFixtures": 6,
+        "status": "AUTHORED_NOT_RUN",
+        "old116InputsUnchanged": true
+      },
+      "Torah": {
+        "commit": "36405af5e0294f74e2ac2fc946572ffdb799bcc6",
+        "parent": "30229108fc95b3adac9bf4ca97a899dd2da5f873",
+        "reportedBy": "Inspector msg-8fbb14a9f1394e968b532e97525345c6",
+        "newFixtures": 7,
+        "status": "AUTHORED_NOT_RUN; NOT_RELEASE_ELIGIBLE until original pre-freeze/refresh migration"
+      },
+      "export": "PRO actual3810: original NotebookEmbeddedContentFormat.source(content,syntax:.markdown) and documentMetadata(actualDocumentID,syntax:.markdown), after genuine access.readContent/requireCurrent; original byte-identical731/302. Full UInt64 reference/commit and staged result preserved, no recursive flush.",
+      "open": "Original async services.openInstance vs synchronous native BoundFactory requires native-owned nonblocking mount/retire/drain. Root a353f332 asks actual acquisition-only chat provenance versus already-mounted document lifetime. No fresh runtime or fabricated session."
+    },
+    "ownership": {
+      "newFixtureAndLogs": {
+        "Main": "a41d4cd5f0264c5e83092758030ebcdf",
+        "PRO": "3810ba3cde2343e6a7cd13de967553ee",
+        "SDK": "6380781b873c423c91f9e93460c5f0ac",
+        "meaning": "All respective original four lanes explicitly no active/unpublished/equivalent writer; source only, no native grant."
+      },
+      "Plugin06": "Exact six-clause SkillCenterView join requests A98cf1c/SDK044b71/PROedcaee at11:16:38-39; Root/H/M no overlapping writer; current responses pending.",
+      "accessor": "SDK5d8b20bdaa3241e499a2559c44d8b691 and PROa353f332b31e49158d7145ed28688a71 at11:24:05 for existing ProductSplitIntegration/HanlinMiniAppsProvider.swift and optional original HanlinMiniAppsLibrary selection callback; no Configuration/SessionOwner edit proposed."
+    },
+    "main": {
+      "originalUI": "job86eb: iPhone-en12=11PASS/1FAIL editor height38<77.248;34NOT_RUN; historical55native+14negative controls preserved",
+      "source": "ec26PASS/de264FULL; older1624 failure aftersourceadvance preserved",
+      "resource": "A currenta41/e043 messages: corrected63215 qualifier94ab PASS/59615 FULL; original exact .5GiBRAM8MiBNEW300s retirement entered once job_f99c61deddd3 under64aa, original B sole physical closeout. No projected credit. Earlier7baa threshold failure and b1eb FULL remain historical.",
+      "nextNative": "50165 ready/resource-dependent, no new root/native entry",
+      "signing": "Current Main149204 and Mini8403 complete reservation/keychainidentity/all13profiles/ASC tuple still not delivered;149202 and8402 VALID historical only; no new TestFlight"
+    },
+    "mac1": "PRO actual e2e1ac cleanup02 exited0 at10:57:49.701735; RESULT47f53d66 NO_ELIGIBLE_REPOSITORY, FULLad9030ad8identities/5locks, retired[]/credit0. P2 reported correctedcleanup03 conditional join, actual entry unknown; no foreign simulator shutdown.",
+    "mini": "Original30 input+FULL+660 restoration remainUNENTERED. All original source12 pins, argv, floors and once markers preserved in SXC102 base snapshot. Wait actual finite A compatibility grant; do not add prep/review gates or lower floors. Historical hreq_d6d1b8bd810d4289 stillUNKNOWN .25GiBRAM4MiBNEW: retained old9006620 has no PID/completion; unrelated installer/observer closures do not release it.",
+    "communications": {
+      "mail": {
+        "id": "1a269fe0a7089f39",
+        "to": "davidpovarski1@gmail.com",
+        "subject": "עדכון התקדמות Hanlin — תיקון הכלים פורסם; שילוב Text Studio ותיקוני Plugin Center נמשכים",
+        "sameBody": true,
+        "sent": true,
+        "internal_date": "1797074586000",
+        "actualUTC": "2026-12-12T11:23:06.000Z",
+        "nextDueUTC": "2026-12-12T11:53:06.000Z",
+        "bodyPin": {
+          "bytes": 6708,
+          "sha256": "a11b700447021bd3ff600b830e45c98862feabc45022f11f71eb35770948a122"
+        }
+      },
+      "heartbeatAt": "11:24:40UTC",
+      "rootAsana": "1221438005269606",
+      "ToolsComment": "1221438045706099",
+      "LogsComment": "1221438094821657",
+      "latestInbox": {
+        "observedAt": "2026-12-12T11:23:15.242303+00:00",
+        "key": "root2711-inbox-data",
+        "uncapped": true
+      },
+      "context": "sentinelx_context_sxc_26T2NE9M revision102; next update will preserve original root2603 summary verbatim"
+    },
+    "next": [
+      "Complete C3 source peer and actual11d-based source publication, with original newfixture joins already complete.",
+      "Implement original configured-services accessor only against exact current Provider owner and native lifetime contract; canonical pre-freeze/refresh Torah migration remains a genuine separate requirement.",
+      "Publish Plugin06 after actual current scope joins; continue next independent original management gap.",
+      "Retain sole owners for CoreCI, Main native/resources and signing; original Mini30/660 only actual finite grant.",
+      "Continue manual Hebrew mail around every30minutes; next actual11:53:06UTC, no scheduled automation."
+    ]
+  }
+}

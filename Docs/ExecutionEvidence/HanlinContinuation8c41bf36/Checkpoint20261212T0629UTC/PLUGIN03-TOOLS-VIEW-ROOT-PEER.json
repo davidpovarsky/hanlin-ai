@@ -1,0 +1,89 @@
+{
+  "schema": "ROOT_PLUGIN03_TOOLS_VIEW_RESULT_PEER_V1",
+  "status": "SOURCE_CLEAR_NOT_COMPILED_NOT_RUN",
+  "candidate": "b_plugin03_tools_view_feedback_candidate01",
+  "taskID": "1221194469175870",
+  "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServerToolsView.swift",
+  "base": {
+    "commit": "939e02fcabc19495adf95c955397729fc000f404",
+    "tree": "a1807519e8be2af8326700caea6e26a8db776aae",
+    "mode": "100644",
+    "before": {
+      "bytes": 1648,
+      "sha256": "dfa08468cb0115f3509888b31bd3f08b7eb0849a8bcf7e08daf26de650e415a9",
+      "gitBlob": "e4cab6f9c7a77e174a91eaf8f43fc8572014643a"
+    }
+  },
+  "after": {
+    "bytes": 2715,
+    "sha256": "2311cec9f4b71bbe1d602adee28359ed7bfc2e66f6214838a32cd798d0d63350",
+    "gitBlob": "9da6a1591fb6cc1d49e27fd67fa1dc0d9df6a2e7"
+  },
+  "patch": {
+    "bytes": 2364,
+    "sha256": "d1b7312ad772d7cdc5868a145eb38bc8cafb4a3f00ccd93d68161e0321756b3b",
+    "gitBlob": "48987c637a71e1efe75406acf21de93e20809e26"
+  },
+  "proposal": {
+    "gitBlob": "84abf937ae46c2945def2497faafdc34968f9fb0",
+    "bytes": 200091,
+    "sha256": "4f06570123f70032a9eac7c914a5849186fc40294f245efb7acda52a85bfc653"
+  },
+  "mechanical": {
+    "pin": {
+      "bytes": 200091,
+      "sha256": "4f06570123f70032a9eac7c914a5849186fc40294f245efb7acda52a85bfc653"
+    },
+    "entries": 59,
+    "aggregate": 156395,
+    "forwardExact": true,
+    "inverseExact": true,
+    "hunks": 2,
+    "adds": 30,
+    "dels": 4,
+    "emptyAndSuccessRendererExact": true
+  },
+  "actualSixTreeRowsQualified": true,
+  "findings": [
+    {
+      "subject": "Actual error-versus-empty defect",
+      "conclusion": "The retained original tools(for:) catches the original throwing toolsReporting error and returns an empty array. The original view does not display provider.lastError, so it renders No tools for real failure. The proposed view calls the unchanged throwing API and records the actual error separately. Only a successful empty array reaches the unchanged empty renderer."
+    },
+    {
+      "subject": "One accepted same-server load",
+      "conclusion": "The MainActor method captures the selected descriptor and sets its fresh request token and loading state before its first await. Another currently active load for the same server returns without creating a duplicate provider operation. This is local UI admission only; the original provider administration gate remains authoritative."
+    },
+    {
+      "subject": "Replacement and late completion",
+      "conclusion": "The task is keyed by server UUID. A different-server request replaces the active token. Both successful and failed completions check that exact request UUID, and defer clears loading only for its own matching token. A superseded completion cannot publish data or release the newer load. Visible resultServerID must match the current server before either tool rows or error text can be rendered, so a completion arriving before a new keyed task starts cannot display an old array under a new tool-identity key."
+    },
+    {
+      "subject": "Existing provider and controller",
+      "conclusion": "The complete held original toolsReporting enforces persistent storage, original reportOperation administration and feature enablement, then asks the original controller for the selected real server ID. The controller loads the original registry, applies global/scoped-consent checks around awaited work, resolves its current server and propagates its real resolution failure. No view-reconstructed catalog, permission state or caller-owned runtime is introduced."
+    },
+    {
+      "subject": "Existing error boundary",
+      "conclusion": "Actual original resolutionFailure passes per-server remote errors through unchanged safeRemoteError before classification. Existing closed remote/server/transport errors retain their qualified messages, while unexpected remote content becomes the original fixed operationFailed error. Registry/storage failures retain their original local error boundary. The review makes no general sanitization or credential-audit claim."
+    },
+    {
+      "subject": "Preservation",
+      "conclusion": "All 59 full entries authenticate to 156395 aggregate bytes. Whole-file strict forward and reverse application match exactly, 2 hunks30 additions4 deletions. Original successful tool row/title formatting/identity editor/icon inputs, genuine empty-state renderer, title and refresh callback remain byte-identical. Six actual nonrecursive current-tree providers prove the 100644/e4cab source row on the genuine939 parent. No new model/provider/helper/string/test is added."
+    }
+  ],
+  "limits": [
+    "No compiler, SwiftUI lifecycle, actual tool resolution, native or product test executed.",
+    "A different-server request can receive the existing administration-in-progress refusal while its predecessor still owns the backend gate. This is reported honestly; no automatic retry, global cancellation, rollback or replacement backend policy is introduced.",
+    "The original resolver can start its existing server runtime; that policy is unchanged and was not exercised here.",
+    "A failed refresh retains the old array in storage but hides it behind the actual failed result; no successful refresh receipt is implied."
+  ],
+  "ownership": {
+    "rootHM": "No competing writer in this exact view; B sole proposed author",
+    "requests": "MainA bf9214fc/SDKb39e7c5d/PRO960b03d4@10:35:13UTC exact one-view path",
+    "currentOriginalOwnerReplies": "PENDING_AT_PEER_CREATION; join actual current replies before source publication",
+    "permission": "Existing authorized source work; no new user permission round or native allocation is requested."
+  },
+  "sourcePublicationAtPeer": false,
+  "compiler": 0,
+  "native": 0,
+  "tests": 0
+}
