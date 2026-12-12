@@ -66,6 +66,7 @@ public enum MiniAppTextEditing {
             let position: String.Index
             if let selection {
                 let range = try range(for: selection, in: text)
+                guard text[range].utf8.elementsEqual(selection.text.utf8) else { throw MiniAppBridgeError.selectionChanged }
                 position = range.upperBound
             } else { position = text.endIndex }
             var edited = text
