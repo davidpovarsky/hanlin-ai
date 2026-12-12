@@ -1,0 +1,13 @@
+diff --git a/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentTestRunner.swift b/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentTestRunner.swift
+index a46e7421ace10f213b520f064133e98c35f62d27..1c9a3e2f179ffe0036124e45040754525d653ecc
+--- a/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentTestRunner.swift
++++ b/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentTestRunner.swift
+@@ -604,7 +604,7 @@
+         case .stepFinished: events.append(.stepFinished)
+         case .finished(_, let usage): events.append(.finished); self.usage = usage; finished = true
+         case .cancelled: events.append(.cancelled); cancelled = true
+-        case .structuredResponseStarted, .reasoningDelta, .toolCallArgumentsStarted, .toolCallArgumentsDelta: break
++        case .responseFiltered, .structuredResponseStarted, .reasoningDelta, .toolCallArgumentsStarted, .toolCallArgumentsDelta: break
+         }
+     }
+ 
