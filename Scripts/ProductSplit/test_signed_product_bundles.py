@@ -130,5 +130,214 @@ class ExportedBundleTargetsTests(unittest.TestCase):
             product_roles("unregistered-product")
 
 
+class InstalledSigningIdentityTests(unittest.TestCase):
+    """Synthetic public certificates and command responses; no Apple/keychain calls."""
+
+    @classmethod
+    def setUpClass(cls):
+        from cryptography.hazmat.primitives.asymmetric import rsa
+        cls.key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name).resolve()
+        self.keychain = self.directory / "existing shared.keychain-db"
+        self.keychain.write_bytes(b"existing shared keychain fixture")
+        self.team = "UNITTEAM00"
+        self.cert = self.public_certificate()
+
+    def public_certificate(self, *, common_name="Apple Distribution: Unit Test", expired=False):
+        from datetime import datetime, timedelta, timezone
+        from cryptography import x509
+        from cryptography.hazmat.primitives import hashes
+        from cryptography.x509.oid import NameOID
+        now = datetime.now(timezone.utc)
+        name = x509.Name([x509.NameAttribute(NameOID.ORGANIZATIONAL_UNIT_NAME, self.team),
+                          x509.NameAttribute(NameOID.COMMON_NAME, common_name)])
+        return (x509.CertificateBuilder().subject_name(name).issuer_name(name)
+                .public_key(self.key.public_key()).serial_number(x509.random_serial_number())
+                .not_valid_before(now - timedelta(days=2))
+                .not_valid_after(now + timedelta(days=-1 if expired else 1))
+                .sign(self.key, hashes.SHA256()))
+
+    def reader(self, cert=None, *, listed=True, trusted=True, duplicate=False):
+        from cryptography.hazmat.primitives import hashes, serialization
+        import json
+        cert = self.cert if cert is None else cert
+        identity = cert.fingerprint(hashes.SHA1()).hex().upper()
+        pem = cert.public_bytes(serialization.Encoding.PEM).decode()
+        commands = []
+
+        def read(argv):
+            arguments = [str(value) for value in argv]
+            commands.append(arguments)
+            if arguments == ["security", "list-keychains", "-d", "user"]:
+                return json.dumps(str(self.keychain)) if listed else ""
+            if arguments == ["security", "find-identity", "-v", "-p", "codesigning", str(self.keychain)]:
+                return '  1) ' + identity + ' "Apple Distribution: Unit Test"' if trusted else ""
+            if arguments == ["security", "find-certificate", "-a", "-p", str(self.keychain)]:
+                return pem + pem if duplicate else pem
+            raise AssertionError("Unexpected native command: " + repr(arguments))
+        return identity, read, commands
+
+    def test_installed_selection_reads_only_the_explicit_public_identity(self):
+        from audit_release_resources import installed_certificate
+        from cryptography.hazmat.primitives import serialization
+        import hashlib
+        identity, read, commands = self.reader()
+        before = self.keychain.read_bytes()
+        with patch.dict(os.environ, {"APPLE_TEAM_ID": self.team}, clear=True):
+            facts, digest = installed_certificate(str(self.keychain), identity, read)
+        self.assertEqual(facts["status"], "READY_RESOURCE")
+        self.assertEqual(digest, hashlib.sha256(self.cert.public_bytes(serialization.Encoding.DER)).hexdigest())
+        self.assertEqual(facts["public_certificate_sha1"], identity)
+        self.assertEqual(facts["keychain"], str(self.keychain))
+        self.assertTrue(facts["checks"]["installed_codesigning_identity_valid"])
+        self.assertNotIn("private_key_matches", facts["checks"])
+        self.assertFalse(facts["private_key_exported"])
+        self.assertEqual(commands, [
+            ["security", "list-keychains", "-d", "user"],
+            ["security", "find-identity", "-v", "-p", "codesigning", str(self.keychain)],
+            ["security", "find-certificate", "-a", "-p", str(self.keychain)],
+        ])
+        self.assertEqual(self.keychain.read_bytes(), before)
+
+    def test_installed_selection_rejects_untrusted_ambiguous_and_invalid_certificates(self):
+        from audit_release_resources import installed_certificate
+        for options in ({"listed": False}, {"trusted": False}, {"duplicate": True}):
+            with self.subTest(options=options):
+                identity, read, _ = self.reader(**options)
+                with patch.dict(os.environ, {"APPLE_TEAM_ID": self.team}, clear=True):
+                    facts, digest = installed_certificate(str(self.keychain), identity, read)
+                self.assertEqual(facts["status"], "UNREADABLE")
+                self.assertIsNone(digest)
+        identity, read, _ = self.reader()
+        _, other_read, _ = self.reader(self.public_certificate())
+
+        def mismatched_certificate(argv):
+            return other_read(argv) if argv[1] == "find-certificate" else read(argv)
+
+        with patch.dict(os.environ, {"APPLE_TEAM_ID": self.team}, clear=True):
+            facts, digest = installed_certificate(str(self.keychain), identity, mismatched_certificate)
+        self.assertEqual(facts["status"], "UNREADABLE")
+        self.assertIsNone(digest)
+        for cert, team, failed_check in (
+            (self.cert, "OTHERTEAM0", "team_matches"),
+            (self.public_certificate(expired=True), self.team, "valid_dates"),
+            (self.public_certificate(common_name="Apple Development: Unit Test"),
+             self.team, "distribution_identity"),
+        ):
+            with self.subTest(failed_check=failed_check):
+                identity, read, _ = self.reader(cert)
+                with patch.dict(os.environ, {"APPLE_TEAM_ID": team}, clear=True):
+                    facts, _ = installed_certificate(str(self.keychain), identity, read)
+                self.assertEqual(facts["status"], "BLOCKED")
+                self.assertFalse(facts["checks"][failed_check])
+
+    def test_p12_default_retains_original_certificate_checks_and_receipt(self):
+        from audit_release_resources import certificate
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.serialization.pkcs12 import serialize_key_and_certificates
+        import base64
+        import hashlib
+        encoded = base64.b64encode(serialize_key_and_certificates(
+            b"unit-test", self.key, self.cert, None, serialization.NoEncryption())).decode()
+        with patch.dict(os.environ, {
+            "APPLE_TEAM_ID": self.team, "APPLE_CERTIFICATE_P12_B64": encoded,
+            "APPLE_CERTIFICATE_PASSWORD": "",
+        }, clear=True):
+            facts, digest = certificate()
+        self.assertEqual(facts, {
+            "status": "READY_RESOURCE",
+            "checks": {"private_key_matches": True, "valid_dates": True,
+                       "team_matches": True, "distribution_identity": True},
+            "expiration": self.cert.not_valid_after_utc.isoformat(),
+            "public_certificate_sha256": digest,
+        })
+        self.assertEqual(digest, hashlib.sha256(self.cert.public_bytes(serialization.Encoding.DER)).hexdigest())
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(certificate(), ({"status": "MISSING", "secret_name": "APPLE_CERTIFICATE_P12_B64"}, None))
+
+    def test_installed_mode_refuses_implicit_selection_without_replacing_run_context(self):
+        identity, _, _ = self.reader()
+        for context in ({}, {"GITHUB_RUN_ID": "123456"}):
+            with self.subTest(context=context), patch.dict(os.environ, context, clear=True):
+                with self.assertRaisesRegex(ValueError, "explicit empty GITHUB_RUN_ID"):
+                    main("miniapps", identity_mode="installed",
+                         installed_keychain=str(self.keychain), installed_identity=identity)
+                self.assertEqual(dict(os.environ), context)
+        with patch.dict(os.environ, {"GITHUB_RUN_ID": ""}, clear=True):
+            for keychain, selected in ((None, identity), (str(self.keychain), None), ("relative", identity)):
+                with self.subTest(keychain=keychain, selected=selected):
+                    with self.assertRaisesRegex(ValueError, "explicit absolute keychain"):
+                        main("miniapps", identity_mode="installed",
+                             installed_keychain=keychain, installed_identity=selected)
+            with self.assertRaisesRegex(ValueError, "require installed identity mode"):
+                main("miniapps", installed_keychain=str(self.keychain), installed_identity=identity)
+            self.assertEqual(os.environ["GITHUB_RUN_ID"], "")
+
+    def test_installed_main_failure_never_cleans_or_mutates_the_shared_keychain(self):
+        from contextlib import redirect_stdout
+        from types import SimpleNamespace
+        import io
+        import json
+        identity, read, commands = self.reader()
+        environment = {
+            "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai", "GITHUB_SHA": "0" * 40,
+            "GITHUB_RUN_ID": "", "SPLIT_EVIDENCE": str(self.directory / "evidence"),
+            "RUNNER_TEMP": str(self.directory), "APPLE_TEAM_ID": self.team,
+            "ASC_KEY_P8": "unit-key", "ASC_KEY_ID": "unit-id", "ASC_ISSUER_ID": "unit-issuer",
+        }
+
+        def native_response(argv, **kwargs):
+            return SimpleNamespace(returncode=0, stdout=read(argv).encode(), stderr=b"")
+
+        before = self.keychain.read_bytes()
+        with patch.dict(os.environ, environment, clear=True), redirect_stdout(io.StringIO()), \
+                patch("prepare_signed_products.subprocess.run", side_effect=native_response), \
+                patch("prepare_signed_products.resolve_original_profiles",
+                      side_effect=RuntimeError("fixture stops before profile I/O")) as resolver:
+            code = main("miniapps", identity_mode="installed",
+                        installed_keychain=str(self.keychain), installed_identity=identity)
+        facts = json.loads((self.directory / "evidence/signed-products/acceptance.json").read_text())
+        self.assertEqual(code, 1)
+        self.assertEqual(facts["existing_distribution_identity"]["status"], "READY_RESOURCE")
+        self.assertEqual(facts["cleanup"], "PASS")
+        self.assertEqual(facts["profile_policy"], "EXISTING_COMPATIBLE_PROFILES_ONLY")
+        self.assertEqual(facts["run_id"], "")
+        self.assertFalse(facts["github_run_claim"])
+        resolver.assert_called_once()
+        self.assertEqual(resolver.call_args.args[0], facts["existing_distribution_identity"]["public_certificate_sha256"])
+        self.assertEqual([command[1] for command in commands],
+                         ["list-keychains", "find-identity", "find-certificate"])
+        self.assertEqual(commands[0], ["security", "list-keychains", "-d", "user"])
+        self.assertEqual(self.keychain.read_bytes(), before)
+        self.assertFalse(list(self.directory.glob("hanlin-authorized-signing-*")))
+
+    def test_empty_manual_context_refuses_missing_profile_before_creation(self):
+        from resolve_signing_profiles import resolve_profile
+        from unittest.mock import Mock
+        role, bundle, _, _ = product_roles("miniapps")[0]
+        calls = []
+
+        def get(path, parameters):
+            calls.append(path)
+            if path == "/v1/bundleIds":
+                return {"data": [{"id": "unit-bundle", "attributes": {"identifier": bundle, "platform": "IOS"}}]}
+            if path == "/v1/bundleIds/unit-bundle/profiles":
+                return {"data": []}
+            raise AssertionError("Unexpected external read")
+
+        create = Mock(side_effect=AssertionError("Profile creation is forbidden"))
+        with patch.dict(os.environ, {"GITHUB_RUN_ID": ""}, clear=True):
+            with self.assertRaisesRegex(ValueError, "concrete original GitHub run"):
+                resolve_profile(role, bundle, {}, "0" * 64, "unit-certificate", self.team,
+                                self.directory, get=get, create=create)
+            self.assertEqual(os.environ["GITHUB_RUN_ID"], "")
+        create.assert_not_called()
+        self.assertEqual(calls, ["/v1/bundleIds", "/v1/bundleIds/unit-bundle/profiles"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,8 +3,9 @@
 No upload, tester invitation, notification, profile revocation or device registration.
 Build unsigned device archives, then export using only the existing distribution
 certificate. No development identity is created, and no private key is exported
-or backed up. Secrets stay in a temporary private directory/keychain; retained logs
-redact credential identifiers and tokens.
+or backed up. P12 secrets stay in a temporary private directory/keychain. Explicit
+installed mode reads the selected existing public identity without keychain mutation;
+retained logs redact credential identifiers and tokens.
 """
 from __future__ import annotations
 import argparse
@@ -25,7 +26,9 @@ import tempfile
 import time
 import zipfile
 
-from audit_release_resources import ROLES, certificate, decode, evaluate_profile, product_roles
+from audit_release_resources import (
+    ROLES, certificate, decode, evaluate_profile, installed_certificate, product_roles,
+)
 from resolve_signing_profiles import (
     resolve_original_profiles, install_profile, remove_installed_profiles,
 )
@@ -82,8 +85,19 @@ def selected_products_succeeded(products: list[dict], product: str = "all") -> b
             and all(item["entitlements"] == "EXECUTED_PASS" for item in products))
 
 
-def main(product_selection: str = "all"):
+def main(product_selection: str = "all", *, identity_mode: str = "p12",
+         installed_keychain: str | None = None, installed_identity: str | None = None):
     requested_products = selected_product_archives(product_selection)
+    if identity_mode not in {"p12", "installed"}:
+        raise ValueError("Unknown signing identity mode")
+    if identity_mode == "installed":
+        if os.environ.get("GITHUB_RUN_ID") != "":
+            raise ValueError("Installed identity mode requires an explicit empty GITHUB_RUN_ID; no run is replaced")
+        if (not installed_keychain or not Path(installed_keychain).is_absolute()
+                or not re.fullmatch(r"[0-9A-F]{40}", installed_identity or "")):
+            raise ValueError("Installed identity mode requires an explicit absolute keychain and uppercase SHA-1")
+    elif installed_keychain is not None or installed_identity is not None:
+        raise ValueError("Installed identity arguments require installed identity mode")
     OUT = Path(os.environ["SPLIT_EVIDENCE"]) / "signed-products"
     OUT.mkdir(parents=True, exist_ok=False)
     state = {"sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
@@ -93,6 +107,10 @@ def main(product_selection: str = "all"):
              "product_selection": product_selection,
              "requested_products": [role for role, _, _ in requested_products],
              "profile_scope": "all-original-products"}
+    if identity_mode == "installed":
+        state.update(signing_identity_mode="installed",
+                     profile_policy="EXISTING_COMPATIBLE_PROFILES_ONLY",
+                     github_run_claim=False)
     private_values = [os.environ.get(k, "") for k in
         ["ASC_KEY_P8", "ASC_KEY_ID", "ASC_ISSUER_ID", "APPLE_TEAM_ID",
          "APPLE_CERTIFICATE_P12_B64", "APPLE_CERTIFICATE_PASSWORD"]]
@@ -157,45 +175,58 @@ def main(product_selection: str = "all"):
         try:
             required = ["APPLE_TEAM_ID", "APPLE_CERTIFICATE_P12_B64", "APPLE_CERTIFICATE_PASSWORD",
                         "ASC_KEY_P8", "ASC_KEY_ID", "ASC_ISSUER_ID"]
+            if identity_mode == "installed":
+                required = ["APPLE_TEAM_ID", "ASC_KEY_P8", "ASC_KEY_ID", "ASC_ISSUER_ID"]
             missing = [key for key in required if not os.environ.get(key)]
             if missing:
                 raise RuntimeError("Missing secret names: " + ", ".join(missing))
             if os.environ.get("GITHUB_REPOSITORY") != "davidpovarsky/hanlin-ai":
                 raise RuntimeError("Signing is scoped to the owner's existing repository")
-            cert, cert_sha = certificate()
+            cert, cert_sha = (installed_certificate(installed_keychain, installed_identity, quiet)
+                              if identity_mode == "installed" else certificate())
             state["existing_distribution_identity"] = cert
             if cert["status"] != "READY_RESOURCE":
                 raise RuntimeError("Existing distribution identity failed the resource checks")
-            from cryptography.hazmat.primitives import hashes
-            from cryptography.hazmat.primitives.serialization.pkcs12 import load_key_and_certificates
-            _, distribution_cert, _ = load_key_and_certificates(
-                decode(os.environ["APPLE_CERTIFICATE_P12_B64"]),
-                os.environ["APPLE_CERTIFICATE_PASSWORD"].encode())
-            # Export must use this already-existing identity, never request a new one.
-            distribution_identity = distribution_cert.fingerprint(hashes.SHA1()).hex().upper()
-            cert_path = folder / "distribution.p12"
-            cert_path.write_bytes(decode(os.environ["APPLE_CERTIFICATE_P12_B64"]))
-            cert_path.chmod(0o600)
-            password = secrets.token_hex(24)
-            private_values.append(password)
-            old_default = shlex.split(quiet(["security", "default-keychain", "-d", "user"]))[0]
-            old_search = shlex.split(quiet(["security", "list-keychains", "-d", "user"]))
-            quiet(["security", "create-keychain", "-p", password, keychain])
-            quiet(["security", "set-keychain-settings", "-lut", "10800", keychain])
-            quiet(["security", "unlock-keychain", "-p", password, keychain])
-            quiet(["security", "import", cert_path, "-P", os.environ["APPLE_CERTIFICATE_PASSWORD"],
-                   "-T", "/usr/bin/codesign", "-f", "pkcs12", "-k", keychain])
-            quiet(["security", "set-key-partition-list", "-S", "apple-tool:,apple:,codesign:",
-                   "-s", "-k", password, keychain])
-            quiet(["security", "list-keychains", "-d", "user", "-s", keychain, *old_search])
-            quiet(["security", "default-keychain", "-d", "user", "-s", keychain])
-            cert_path.unlink()
-            identities = quiet(["security", "find-identity", "-v", "-p", "codesigning", keychain])
-            if not re.search(r'(?m)^\s*\d+\)\s+' + distribution_identity + r'\s+"', identities):
-                raise RuntimeError("The existing distribution identity is not trusted for local code signing")
+            if identity_mode == "installed":
+                # The shared keychain never enters the owned temporary cleanup variables.
+                distribution_identity = installed_identity
+            else:
+                from cryptography.hazmat.primitives import hashes
+                from cryptography.hazmat.primitives.serialization.pkcs12 import load_key_and_certificates
+                _, distribution_cert, _ = load_key_and_certificates(
+                    decode(os.environ["APPLE_CERTIFICATE_P12_B64"]),
+                    os.environ["APPLE_CERTIFICATE_PASSWORD"].encode())
+                # Export must use this already-existing identity, never request a new one.
+                distribution_identity = distribution_cert.fingerprint(hashes.SHA1()).hex().upper()
+                cert_path = folder / "distribution.p12"
+                cert_path.write_bytes(decode(os.environ["APPLE_CERTIFICATE_P12_B64"]))
+                cert_path.chmod(0o600)
+                password = secrets.token_hex(24)
+                private_values.append(password)
+                old_default = shlex.split(quiet(["security", "default-keychain", "-d", "user"]))[0]
+                old_search = shlex.split(quiet(["security", "list-keychains", "-d", "user"]))
+                quiet(["security", "create-keychain", "-p", password, keychain])
+                quiet(["security", "set-keychain-settings", "-lut", "10800", keychain])
+                quiet(["security", "unlock-keychain", "-p", password, keychain])
+                quiet(["security", "import", cert_path, "-P", os.environ["APPLE_CERTIFICATE_PASSWORD"],
+                       "-T", "/usr/bin/codesign", "-f", "pkcs12", "-k", keychain])
+                quiet(["security", "set-key-partition-list", "-S", "apple-tool:,apple:,codesign:",
+                       "-s", "-k", password, keychain])
+                quiet(["security", "list-keychains", "-d", "user", "-s", keychain, *old_search])
+                quiet(["security", "default-keychain", "-d", "user", "-s", keychain])
+                cert_path.unlink()
+                identities = quiet(["security", "find-identity", "-v", "-p", "codesigning", keychain])
+                if not re.search(r'(?m)^\s*\d+\)\s+' + distribution_identity + r'\s+"', identities):
+                    raise RuntimeError("The existing distribution identity is not trusted for local code signing")
             state["existing_distribution_identity"]["os_codesigning_trust"] = "VERIFIED"
             state["provisioning_profiles"] = []
             profiles = resolve_original_profiles(cert_sha, folder, state["provisioning_profiles"])
+            if identity_mode == "installed":
+                facts = state["provisioning_profiles"]
+                if (len(facts) != len(ROLES)
+                        or any(item.get("source") != "REUSED_COMPATIBLE_APPLE_PROFILE"
+                               or item.get("status") != "READY_RESOURCE" for item in facts)):
+                    raise RuntimeError("Installed identity mode requires every original compatible profile to be reused")
             # Xcode's current cache and the established legacy cache both receive
             # the same verified bytes. Cleanup removes only this job's own files.
             profile_directories = [
@@ -358,4 +389,11 @@ if __name__ == "__main__":
     parser.add_argument("--product", choices=("all", "miniapps"), default="all",
                         help="Archive/export the paired original products (default) or MiniApps only. "
                              "Original profile preparation and validation still cover both products.")
-    sys.exit(main(parser.parse_args().product))
+    parser.add_argument("--identity-mode", choices=("p12", "installed"), default="p12",
+                        help="Use the original temporary P12 identity (default), or an already-installed "
+                             "identity with an explicitly empty GITHUB_RUN_ID and existing profiles only.")
+    parser.add_argument("--installed-keychain", help="Existing absolute keychain path already in the user search list.")
+    parser.add_argument("--installed-identity", help="Exact uppercase SHA-1 of the existing valid codesigning identity.")
+    args = parser.parse_args()
+    sys.exit(main(args.product, identity_mode=args.identity_mode,
+                  installed_keychain=args.installed_keychain, installed_identity=args.installed_identity))

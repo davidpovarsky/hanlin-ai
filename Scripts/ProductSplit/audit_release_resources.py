@@ -12,6 +12,8 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
+import shlex
 import subprocess
 import tempfile
 import time
@@ -101,6 +103,21 @@ def evaluate_profile(profile, required, bundle, team, certificate_sha, now):
             "checks": checks, "expiration": expiry.isoformat(),
             "missing_or_mismatched_entitlement_keys": unsupported}
 
+def _distribution_certificate_facts(cert, team, now, identity_checks):
+    """Apply the same public distribution-certificate policy to either identity source."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.x509.oid import NameOID
+    teams = [a.value for a in cert.subject.get_attributes_for_oid(NameOID.ORGANIZATIONAL_UNIT_NAME)]
+    names = [a.value for a in cert.subject.get_attributes_for_oid(NameOID.COMMON_NAME)]
+    before, after = cert.not_valid_before_utc, cert.not_valid_after_utc
+    digest = hashlib.sha256(cert.public_bytes(serialization.Encoding.DER)).hexdigest()
+    checks = {**identity_checks, "valid_dates": before <= now < after,
+              "team_matches": bool(team) and team in teams,
+              "distribution_identity": any(name.startswith("Apple Distribution:") for name in names)}
+    return {"status": "READY_RESOURCE" if all(checks.values()) else "BLOCKED",
+            "checks": checks, "expiration": after.isoformat(), "public_certificate_sha256": digest}, digest
+
+
 def certificate():
     encoded = os.environ.get("APPLE_CERTIFICATE_P12_B64", "")
     if not encoded:
@@ -108,22 +125,44 @@ def certificate():
     try:
         from cryptography.hazmat.primitives import serialization
         from cryptography.hazmat.primitives.serialization.pkcs12 import load_key_and_certificates
-        from cryptography.x509.oid import NameOID
         key, cert, _ = load_key_and_certificates(decode(encoded), os.environ.get("APPLE_CERTIFICATE_PASSWORD", "").encode())
         if key is None or cert is None:
             raise ValueError("Certificate/private key pair unavailable")
-        team = os.environ.get("APPLE_TEAM_ID", "")
-        teams = [a.value for a in cert.subject.get_attributes_for_oid(NameOID.ORGANIZATIONAL_UNIT_NAME)]
-        names = [a.value for a in cert.subject.get_attributes_for_oid(NameOID.COMMON_NAME)]
         public = lambda value: value.public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
-        now = datetime.now(timezone.utc)
-        before, after = cert.not_valid_before_utc, cert.not_valid_after_utc
-        digest = hashlib.sha256(cert.public_bytes(serialization.Encoding.DER)).hexdigest()
-        checks = {"private_key_matches": public(key.public_key()) == public(cert.public_key()),
-                  "valid_dates": before <= now < after, "team_matches": bool(team) and team in teams,
-                  "distribution_identity": any(name.startswith("Apple Distribution:") for name in names)}
-        return {"status": "READY_RESOURCE" if all(checks.values()) else "BLOCKED",
-                "checks": checks, "expiration": after.isoformat(), "public_certificate_sha256": digest}, digest
+        return _distribution_certificate_facts(
+            cert, os.environ.get("APPLE_TEAM_ID", ""), datetime.now(timezone.utc),
+            {"private_key_matches": public(key.public_key()) == public(cert.public_key())})
+    except Exception as error:
+        return {"status": "UNREADABLE", "error_kind": type(error).__name__}, None
+
+def installed_certificate(keychain, identity, read):
+    """Read a selected existing public identity; never unlock or mutate its keychain."""
+    try:
+        from cryptography import x509
+        from cryptography.hazmat.primitives import hashes
+        selected = Path(keychain)
+        if (not selected.is_absolute() or selected.resolve(strict=True) != selected
+                or not selected.is_file() or not re.fullmatch(r"[0-9A-F]{40}", identity)):
+            raise ValueError("An exact existing keychain and identity are required")
+        search = shlex.split(read(["security", "list-keychains", "-d", "user"]))
+        if str(selected) not in search:
+            raise ValueError("The selected keychain must already be in the user search list")
+        identities = read(["security", "find-identity", "-v", "-p", "codesigning", selected])
+        valid = re.findall(r'(?m)^\s*\d+\)\s+([0-9A-F]{40})\s+"', identities)
+        if valid.count(identity) != 1:
+            raise ValueError("The selected identity is missing, ambiguous or not trusted")
+        certificates = x509.load_pem_x509_certificates(
+            read(["security", "find-certificate", "-a", "-p", selected]).encode())
+        matches = [cert for cert in certificates
+                   if cert.fingerprint(hashes.SHA1()).hex().upper() == identity]
+        if len(matches) != 1:
+            raise ValueError("The selected public certificate is missing or ambiguous")
+        facts, digest = _distribution_certificate_facts(
+            matches[0], os.environ.get("APPLE_TEAM_ID", ""), datetime.now(timezone.utc),
+            {"installed_codesigning_identity_valid": True})
+        facts.update(source="EXISTING_INSTALLED_KEYCHAIN", keychain=str(selected),
+                     public_certificate_sha1=identity, private_key_exported=False)
+        return facts, digest
     except Exception as error:
         return {"status": "UNREADABLE", "error_kind": type(error).__name__}, None
 
