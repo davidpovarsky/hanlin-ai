@@ -9,6 +9,8 @@ struct MCPServerDetailView: View {
     @State private var draft: MCPServerDescriptor
     @State private var environment: [MCPEnvironmentDraft]
     @State private var replacingPackage = false
+    @State private var isSaving = false
+    @State private var saveError: String?
 
     init(server: MCPServerDescriptor) {
         _draft = State(initialValue: server)
@@ -99,7 +101,7 @@ struct MCPServerDetailView: View {
                 if replacingPackage { MCPInstallProgressView(state: provider.installState) }
                 if case .failed = provider.installState {
                     EmptyView()
-                } else if let error = provider.lastError {
+                } else if let error = provider.lastError, error != saveError {
                     Text(error).foregroundStyle(.red)
                 }
             }
@@ -112,14 +114,44 @@ struct MCPServerDetailView: View {
             Section {
                 Button(MCPL10n.string("Uninstall"), role: .destructive) { Task { await provider.uninstall(draft) } }
             }
+            if let saveError {
+                Section { Text(saveError).foregroundStyle(.red) }
+            }
+            if isSaving { ProgressView() }
         }
+        .disabled(isSaving)
         .navigationTitle(draft.displayName)
         .toolbar {
-            Button(MCPL10n.string("Save")) {
-                Task {
-                    await provider.update(draft)
-                    await provider.updateEnvironment(environment, for: draft)
+            Button(MCPL10n.string("Save"), action: save)
+                .disabled(isSaving || replacingPackage || provider.isPerformingAdministration)
+        }
+    }
+
+    private func save() {
+        guard !isSaving, !replacingPackage, !provider.isPerformingAdministration else { return }
+        let capturedServer = draft
+        let capturedEnvironment = environment
+        isSaving = true
+        saveError = nil
+        Task { @MainActor in
+            defer { isSaving = false }
+            do {
+                _ = try await provider.updateSettingsReporting(
+                    MCPServerSettings(server: capturedServer), for: capturedServer.id
+                )
+                // Keep the original environment preimage; the settings result may
+                // include another editor's changes that this form has not observed.
+                let committed = try await provider.updateEnvironmentReporting(
+                    capturedEnvironment, for: capturedServer
+                )
+                draft = committed
+                environment = committed.environment.map {
+                    MCPEnvironmentDraft(name: $0.name, value: $0.value ?? "", isSecret: $0.isSecret)
                 }
+            } catch {
+                // Settings may already be committed. Preserve the pending form
+                // and original environment preimage without an automatic retry.
+                saveError = error.localizedDescription
             }
         }
     }
