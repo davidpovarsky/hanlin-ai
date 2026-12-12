@@ -2056,7 +2056,9 @@ final class HanlinAppAgentSessionOwner {
         Self.homePreparationExecutions.contains { $0.owner == ObjectIdentifier(self) && $0.isExecuting }
     }
 
-    private func requireExternalPreparationDrain() throws {
+    // The original displayed-owner lifetime performs this SAME preflight before
+    // creating its retained join, so a Home builder can never join itself.
+    func requireExternalPreparationDrain() throws {
         guard !isExecutingOwnHomePreparation else { throw HanlinHostError.unresolvedWrite }
     }
 

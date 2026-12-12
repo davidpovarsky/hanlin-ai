@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-12T03:08:22.079298+00:00",
+  "continuousPhysicalLimitClaim": false,
+  "kind": "INDEPENDENT_PHYSICAL_RETURN",
+  "locksTouched": false,
+  "nativeAndTypecheck": "NOT_RUN; original Apple syntax parser only",
+  "originalHelperExact": true,
+  "returnedNEWForecastBytes": 8388608,
+  "returnedRAMForecastBytes": 268435456,
+  "rootCurrentScope": 0,
+  "samples": [
+    {
+      "at": "2026-12-12T03:08:21.813913+00:00",
+      "identities": [
+        {
+          "current": null,
+          "groupExists": false,
+          "original": {
+            "birth": [
+              1797044814,
+              949344
+            ],
+            "pgid": 19353,
+            "pid": 19353,
+            "ppid": 19352
+          }
+        },
+        {
+          "current": null,
+          "groupExists": false,
+          "original": {
+            "birth": [
+              1797044815,
+              556231
+            ],
+            "pgid": 19366,
+            "pid": 19366,
+            "ppid": 19353
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-12T03:08:22.071846+00:00",
+      "identities": [
+        {
+          "current": null,
+          "groupExists": false,
+          "original": {
+            "birth": [
+              1797044814,
+              949344
+            ],
+            "pgid": 19353,
+            "pid": 19353,
+            "ppid": 19352
+          }
+        },
+        {
+          "current": null,
+          "groupExists": false,
+          "original": {
+            "birth": [
+              1797044815,
+              556231
+            ],
+            "pgid": 19366,
+            "pid": 19366,
+            "ppid": 19353
+          }
+        }
+      ]
+    }
+  ],
+  "signals": 0,
+  "sourceFilesExact": 8
+}

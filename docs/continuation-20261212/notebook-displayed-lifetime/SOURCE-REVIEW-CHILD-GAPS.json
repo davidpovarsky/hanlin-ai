@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "status": "DIRECT_PIPELINE_REVIEWED_CHILD_PROPAGATION_REQUIRED",
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "baseSHA": "5eed67a87e2c3cc3cc38794fb1009497dd415ff4",
+  "worktree": "/mnt/development/projects/hanlin-displayed-conversation-lifetime-5d1c1ec6",
+  "sourceReviewed": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+      "sha256": "df5239d3c05ef6e343277bddb5abc6bf793eba4c4bfcc5a52ef37d008c199d45",
+      "bytes": 10244,
+      "newFile": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatInput/HanlinDraftPersistence.swift",
+      "sha256": "c1adc317c4301caf73ce44a821290fddad60acb1ed0130dadc1a1fa2e7805d3f",
+      "bytes": 14477,
+      "newFile": false,
+      "diffSHA256": "900c2c0f49c495bea7c2bae21d19dc06837293f1c44864a8f0a46f5a2dbffa25"
+    },
+    {
+      "path": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+      "sha256": "a89ddf023bfdc82007a886fe74fe56babf17ce7bb8f369b902dd0450a01848cf",
+      "bytes": 18429,
+      "newFile": true
+    },
+    {
+      "path": "AI_HLY/ChatView.swift",
+      "sha256": "52987be0474c35ce05188534a8e308713c0b214d2e1c040f9a255a80d609db02",
+      "bytes": 195452,
+      "newFile": false,
+      "diffSHA256": "b8aef60261e19c5ea6058b5a11d11d4c774a8f3a4d09283d58d4110856e58e5d"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+      "sha256": "9f5c5f11aea4458ceb2a7f5ddbb65e83643537280e061d72a5d7f225a330170e",
+      "bytes": 4789,
+      "newFile": false,
+      "diffSHA256": "201bae79628a17d43fb518a4ebaea788858491c737836b09a64891c9cd4aade2"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/HanlinOpenUIPresentation.swift",
+      "sha256": "fbd08107dff2fae1a16b14a6768dc3c843c64fe44cdd5a0cbecb39ec2c5ae04b",
+      "bytes": 28253,
+      "newFile": false,
+      "diffSHA256": "2f4e9264d69151e4d066411ab6107e52c84af14c2512f2b9ee5269c774a4b6b5"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinConversationMutation.swift",
+      "sha256": "691fb16a3679b470ad20e6b846cd6b3052dc17d63e84a960a98f0fbb94c09822",
+      "bytes": 17380,
+      "newFile": false,
+      "diffSHA256": "42461c47990dc0180a630151a4e9936baeccceb9f123f86051542f0bddb64f42"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "sha256": "501ab1651e4716ad6f01265b5b4285491d89282e75b0f35921b2602e3d232ff3",
+      "bytes": 135315,
+      "newFile": false,
+      "diffSHA256": "a4d75cc9debb654735af8b5aee744e3df1d297f1f4f364ca1689bd69750a6066"
+    }
+  ],
+  "currentDirectPipelineFindings": [
+    "The df5239 successor releases binding/terminalDrain closures after all real joins on both success and failure; public terminal flags and cached task/failure remain. This resolves the d876 retained lifetime/view/owner cycle.",
+    "Source validation and exact record/context/scene/actual State-owner binding remain original. Configured source and actually mounted owner are distinct.",
+    "Self-execution TaskLocal and original Home preparation preflight precede memoizing or awaiting a retained terminal join; reentrant unresolvedWrite is not automatically cached as final completion.",
+    "The real original outer response and optional metadata tasks are retained; cancellation is not treated as completion. Original projection persistence failure and owner invalidation errors remain available.",
+    "Paused draft delayed tasks are counted by actual entry/completion multiplicity, and final flush uses the original CapturedWriter. New capabilityData comparison preserves exact bytes beyond Swift String semantic equality.",
+    "The final original-source validation precedes the same captured writer commit; commitPendingConversationChanges defaults false, never creates a new scope, and explicitly covers message-only save:false initialization after the original rich queue.",
+    "fbd081 freezes existing queued snapshot values on terminal closure and nils original store callbacks. Late retained-store/callback mutations cannot replace the frozen value or enqueue a new write; the first original queue error remains sticky.",
+    "History task IDs now include actual owner binding, avoiding a pre-onAppear false admission permanently suppressing original history restoration. Legacy no-lifetime constructors and ordinary onDisappear remain available.",
+    "Nine new source-only test methods were read, including actual ChatView mount, real-task join, self-join refusal, overlapping draft entries, late task registration, frozen snapshot and original final writer authority. None was compiled or executed by this review."
+  ],
+  "concreteChildGap": {
+    "workflow": "ChatView gives an already-open HanlinAgentWorkflowRunsView only liveOwner. HanlinWorkflowRunCenter.start creates the original application controller and retained Task; control lines301–307 falls back to an original application.conversationController when the live owner has been cancelled. The current lifetime does not guard or join that separately retained original work.",
+    "workspace": "HanlinWorkspaceBrowserCenter retains issued workspace access handles and original artifact centers. Original access revalidates canonical application/row/workspace identity, not this displayed source. A handle can therefore remain a valid application capability after the displayed source retires.",
+    "decision": "Root explicitly requires opt-in propagation for these original child operations; do not reduce the lifetime acceptance claim to omit the real bypass.",
+    "noRuntimeReproduction": "These findings are from exact original call paths, not a claimed new native execution."
+  },
+  "originalChildSources": [
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkflowRunsView.swift",
+      "sha256": "94e62d91a599bc8cd902c0c60236f2db22213f6bf11635e91082cf481dda50e2"
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift",
+      "sha256": "27a3610ab21ce6d2ea06bfeed479d53c85dafd2997deab130e70b449cf8b1e1c"
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "sha256": "19159d430e0898fabde89c15348db6328e098e50961ce1256da7a72ed7fe6569"
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowRunCenter.swift",
+      "sha256": "dd688d42253e31afa076047aa20ef87b210a930f0bc5274bdf519e5f07a3cb29"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "sha256": "1699a2f1586f2a60a1514f0fa92f7893555727a2e6a7ca0e6c6e4275bc4a7171"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "sha256": "b8dcd4e946de1da9b6702f24a46203a2e24dceff7f5ce50ccde2e79b1a7f4d4f"
+    }
+  ],
+  "minimumCallSites": [
+    {
+      "path": "AI_HLY/ChatView.swift",
+      "change": "Pass the exact optional conversationLifetime into the two original workflow/workspace sheet constructors. Keep existing State owner, real record/context, scene and temporary values."
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkflowRunsView.swift",
+      "change": "Retain optional lifetime with default nil and pass it into the original center. Propagate it to recorded-run workspace navigation and original approval/action children; do not create another controller to represent the displayed owner."
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowRunCenter.swift",
+      "change": "Validate the opt-in source before start, fallback begin, profile mutation and user control; keep nil behavior unchanged. Track/join the same existing start Task and actual async control operation. Preserve original receipts/error handling and exclude unrelated application-owned controllers from global cancellation."
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift",
+      "change": "Forward the same optional lifetime into the existing browser center for original-conversation and recorded-run routes. Standalone application browsing keeps default nil."
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "change": "Pass the source validator into every original issued/reissued handle; retain actual entered artifact operation bodies through completion. Synchronous update/forget/cleanup use the existing handle checks. Do not discard effect receipts or pending centers merely because the UI retires."
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "change": "Compose an optional original displayed-source validator into the SAME existing resolveContext closure at owner/application issuance. This automatically reaches the existing ToolResultStore/HanlinFileService validateAuthority precommit seam; a center-only post-await check is insufficient."
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "change": "Expose/bind exact original sendWorkflow begin token, existing activeTask and same-request producer/diagnostics/invalidation tails to the opt-in lifetime. Synchronous terminal revoke must call only original stop(ifCurrent: capturedToken), not public stop() on an arbitrary newer run. Do not introduce a replacement Session/store/controller."
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+      "change": "Register exact existing child-task/operation references and token-qualified terminal callbacks as part of this handle. No generic lifecycle service or new work producer. Drain all admitted original bodies before releasing closures; retain original write failures and published receipts."
+    }
+  ],
+  "workspacePatchSketch": [
+    "Append an optional @MainActor @Sendable validateDisplayedSource closure (default nil) to the original owner/application agentWorkspace issuance path.",
+    "Invoke it before issuing the original handle, then capture and invoke it inside that handle's existing resolveContext closure before the existing canonical original-context/appSession/workspace equality checks.",
+    "Construct the opt-in closure using a weak reference to the exact lifetime; a supplied lifetime disappearing must throw staleContext, not silently become the nil/unmanaged path.",
+    "For async artifact center operations, begin a counted original-operation reference synchronously before the first await and finish it only after the existing receipt/error processing. Reuse the lifetime TaskLocal guard for self-join safety; do not wrap the work in a replacement Task.",
+    "Retain publication receipts from import/export/restore even if later index registration fails; registrationError and publicationDurable describe an already-completed effect. Never retry or replace that acknowledgment with a post-await source error."
+  ],
+  "workflowOriginalSeams": {
+    "controller": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+    "sameToken": "lastRequestID is the actual begin token retained after completion (lines214–216); activeToken is private and distinct from admitted uiRunID/responseRowID.",
+    "synchronousBegin": "begin lines297–322 allocates the original lease/token, installs onTermination and creates activeTask without an actor suspension. Register the optional source/token/task custody before returning this original stream.",
+    "currentCancellation": "onTermination lines314–317 schedules stop in a new Task. Cancelling only the outer UI consumer cannot attest synchronous closure.",
+    "exactRevoke": "stop(ifCurrent:) lines426–453 verifies the exact token, cancels the real session owner/API/task and then clears their view references. Capture original references before this clear. A late revoker for an older token must leave a newer request untouched.",
+    "drainHole": "For a saved controller, producer/diagnostic retirement is not generally retained: retainTemporaryProducerTail only acts for temporaryOwner (689–692), and diagnostic Tasks625/636/663 are otherwise fire-and-forget. The opt-in path must join the same existing task/tail and retain projection.requireNoPersistenceFailure, not infer drain from stream completion.",
+    "sourceGuard": "onAdmission is after MCP await and record preparation (547–568), and runs only once. It is not an adequate terminal source guard. Preserve requireCurrent/token checks and compose the lifetime into the exact opt-in request admission/dispatch path, plus immediate token-qualified cancellation.",
+    "laterOwnerWarning": "Do not await by calling sessionOwner.invalidateAndDrain after another request may have begun on the shared original controller: that can cancel the newer request. Join the original pendingInvalidation tail captured immediately after the exact old cancellation, with the original Home self-join preflight.",
+    "presentationWarning": "Do not globally retire a reused headless controller's richPresentation on behalf of an older request. The captured old original queue/writers must be joined without revoking a newer unrelated controller request.",
+    "errors": "Task<Void,Never> and UI error strings do not prove persistence success. Preserve the original projection failure and throwing invalidation/persistence tails. Ordinary optional metadata failure retains its original nonfatal policy."
+  },
+  "meaningfulAffectedCoverage": [
+    "An already-open workflow panel rejects start/fallback/control after parent terminal closure and does not create a new conversation/controller as a fallback.",
+    "A child workflow actually admitted before closure is synchronously revoked through its exact original begin token; drain waits its real producer/diagnostic/writer completion.",
+    "An old child cleanup cannot stop a later request on the same original application controller.",
+    "An already-issued workspace handle fails the retained source validator at the original file/index precommit boundary after closure.",
+    "A workspace publication completed before closure retains its real receipt even if registration subsequently reports an error; no retry or duplicate effect.",
+    "Child/self/Home reentrancy refuses self-join without poisoning the later external actual drain.",
+    "Default no-lifetime workflow/browser behavior and original source/profile/capability checks remain unchanged."
+  ],
+  "limits": [
+    "No production or test source edits were made by this reviewer.",
+    "No test, compiler, simulator, Mac resource allocation or GUI action occurred.",
+    "Current consumer24 source/stage/natural23/A2UI remain unchanged; BFT/native24 NOT_RUN.",
+    "Root is sole implementation owner and coordinates new original paths with Main/d14 before edits."
+  ],
+  "reviewedAtUTC": "2026-12-12T03:09:50.542880+00:00"
+}

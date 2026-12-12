@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-12T03:06:55.557993+00:00",
+  "phase": "displayed-lifetime-frontend-parse01",
+  "identity": {
+    "pid": 19366,
+    "ppid": 19353,
+    "pgid": 19366,
+    "birth": [
+      1797044815,
+      556231
+    ]
+  },
+  "runnerPID": 19353,
+  "command": [
+    "/usr/bin/xcrun",
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "-module-name",
+    "AI_Hanlin",
+    "-module-cache-path",
+    "/Users/m1/builds/hanlin-displayed-conversation-lifetime-5d1c1ec6-parse01/module-cache",
+    "/Users/m1/builds/hanlin-displayed-conversation-lifetime-5d1c1ec6-parse01/source/AI_HLY/ChatView.swift",
+    "/Users/m1/builds/hanlin-displayed-conversation-lifetime-5d1c1ec6-parse01/source/AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+    "/Users/m1/builds/hanlin-displayed-conversation-lifetime-5d1c1ec6-parse01/source/AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+    "/Users/m1/builds/hanlin-displayed-conversation-lifetime-5d1c1ec6-parse01/source/AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+    "/Users/m1/builds/hanlin-displayed-conversation-lifetime-5d1c1ec6-parse01/source/AI_HLY/Downstream/ChatCore/HanlinConversationMutation.swift",
+    "/Users/m1/builds/hanlin-displayed-conversation-lifetime-5d1c1ec6-parse01/source/AI_HLY/Downstream/ChatInput/HanlinDraftPersistence.swift",
+    "/Users/m1/builds/hanlin-displayed-conversation-lifetime-5d1c1ec6-parse01/source/AI_HLY/Downstream/ChatPresentation/HanlinOpenUIPresentation.swift",
+    "/Users/m1/builds/hanlin-displayed-conversation-lifetime-5d1c1ec6-parse01/source/AI_HLYTests/HanlinConversationLifetimeTests.swift"
+  ],
+  "timeoutSeconds": 30
+}

@@ -26,6 +26,8 @@ struct ChatView: View {
     var externalComposerBottomInset: CGFloat? = nil
     var availableComposerWorkspaceSize: CGSize? = nil
     private let executionSceneID: UUID?
+    private let conversationLifetime: HanlinConversationLifetime?
+    @Environment(\.hanlinDraftPersistenceTaskObserver) private var externalDraftTaskObserver
 
     // Preserve the original construction API for ordinary/unmanaged hosts.
     init(chatRecord: ChatRecords, surface: HanlinConversationSurface = .full,
@@ -39,13 +41,15 @@ struct ChatView: View {
 
     init(chatRecord: ChatRecords, surface: HanlinConversationSurface = .full,
          externalComposerBottomInset: CGFloat? = nil, availableComposerWorkspaceSize: CGSize? = nil,
-         matchedMessageID: UUID? = nil, executionSceneID: UUID?) {
+         matchedMessageID: UUID? = nil, executionSceneID: UUID?,
+         lifetime: HanlinConversationLifetime? = nil) {
         self.chatRecord = chatRecord
         self.surface = surface
         self.externalComposerBottomInset = externalComposerBottomInset
         self.availableComposerWorkspaceSize = availableComposerWorkspaceSize
         self.matchedMessageID = matchedMessageID
         self.executionSceneID = executionSceneID
+        self.conversationLifetime = lifetime
         _sessionScopeID = State(initialValue: executionSceneID ?? UUID())
         _executionSceneAdmission = State(initialValue: executionSceneID == nil ? .legacy : .provided)
     }
@@ -64,12 +68,19 @@ struct ChatView: View {
     // compact composer read it before SwiftUI refreshes a retained Binding.
     private var message: String {
         get { composerDraft.text }
-        nonmutating set { composerDraft.text = newValue }
+        nonmutating set {
+            guard conversationLifetime?.isInvalidated != true else { return }
+            composerDraft.text = newValue
+        }
     }
 
     private var messageBinding: Binding<String> {
         let draft = composerDraft
-        return Binding(get: { draft.text }, set: { draft.text = $0 })
+        let lifetime = conversationLifetime
+        return Binding(get: { draft.text }, set: {
+            guard lifetime?.isInvalidated != true else { return }
+            draft.text = $0
+        })
     }
     @State private var isResponding = false                // 是否处于系统响应状态
     @State private var isCancelled = false                 // 是否被打断
@@ -81,6 +92,11 @@ struct ChatView: View {
     @State private var sessionScopeID: UUID
     @State private var executionSceneAdmission: ExecutionSceneAdmission
 
+    private struct DisplayedHistoryScope<History: Equatable & Sendable>: Equatable, Sendable {
+        let history: History
+        let ownerIsBound: Bool
+    }
+
     private enum ExecutionSceneAdmission: Equatable {
         case legacy, provided
         case retired(homeInputID: UUID?)
@@ -88,12 +104,20 @@ struct ChatView: View {
 
     /// One UI admission witness for this mount. A changed host scope cannot
     /// replace the original owner's identity or revive it by changing back.
-    private var admitsCurrentExecutionScene: Bool {
+    private var retainsOriginalExecutionScene: Bool {
         switch executionSceneAdmission {
         case .legacy: executionSceneID == nil
         case .provided: executionSceneID == sessionScopeID
         case .retired: false
         }
+    }
+
+    private var admitsCurrentExecutionScene: Bool {
+        guard retainsOriginalExecutionScene else { return false }
+        guard let conversationLifetime else { return true }
+        guard conversationLifetime.admits(owner: agentSessionOwner, sourceID: sessionScopeID) else { return false }
+        do { try conversationLifetime.validateMountedSource(); return true }
+        catch { return false }
     }
 
     private var executionSceneUnavailableMessage: String {
@@ -103,7 +127,7 @@ struct ChatView: View {
 
     private func retireChangedExecutionScene() {
         if case .retired = executionSceneAdmission { return }
-        guard !admitsCurrentExecutionScene else { return }
+        guard !retainsOriginalExecutionScene else { return }
         let previousRegistration = composerRegistrationToken
         // Only the real mounted Home capability can join its original rowless
         // operation. An active/model producer needs the separate original
@@ -893,7 +917,9 @@ struct ChatView: View {
             }
         }
         #if !HANLIN_A2UI_POC
-        .task(id: NativeUIFileHistoryScope(conversationID: effectiveChatSessionID, temporary: TemporaryRecord)) { @MainActor in
+        .task(id: DisplayedHistoryScope(history: NativeUIFileHistoryScope(
+            conversationID: effectiveChatSessionID, temporary: TemporaryRecord),
+            ownerIsBound: conversationLifetime?.isBound ?? true)) { @MainActor in
             guard admitsCurrentExecutionScene, let originalID = chatRecord.id else { return }
             do {
                 try await agentSessionOwner.restoreHistory(conversation: chatRecord,
@@ -929,8 +955,10 @@ struct ChatView: View {
             }
         }
         #endif
-        .task(id: A2UIHistoryScope(conversationID: chatRecord.id, temporary: TemporaryRecord,
-            model: a2uiModelChoice, session: agentSessionOwner.session?.identity)) { @MainActor in
+        .task(id: DisplayedHistoryScope(history: A2UIHistoryScope(
+            conversationID: chatRecord.id, temporary: TemporaryRecord,
+            model: a2uiModelChoice, session: agentSessionOwner.session?.identity),
+            ownerIsBound: conversationLifetime?.isBound ?? true)) { @MainActor in
             guard admitsCurrentExecutionScene, let originalID = chatRecord.id else { return }
             let originalConversation = chatRecord
             let originalScene = sessionScopeID
@@ -1025,6 +1053,10 @@ struct ChatView: View {
                         String(localized: "chat_save_failed_title", table: "ConversationPersistence",
                                bundle: HanlinLocalization.bundle), error.localizedDescription)
                 })
+                .environment(\.hanlinDraftPersistenceTaskObserver, { [conversationLifetime, externalDraftTaskObserver] event in
+                    conversationLifetime?.observeDraftTask(event)
+                    externalDraftTaskObserver?(event)
+                })
             HanlinModelCatalogObserver(onChange: refreshModelCatalog)
         }
         .onAppear {
@@ -1035,6 +1067,7 @@ struct ChatView: View {
             if sessionBridge?.isTemporaryChat(effectiveChatSessionID) == true {
                 TemporaryRecord = true
             }
+            bindDisplayedConversationLifetime()
             if admitsCurrentExecutionScene {
                 composerRegistrationToken = UUID()
                 handleOnAppear()
@@ -2423,6 +2456,114 @@ struct ChatView: View {
             sceneID: sessionScopeID, suppliedSceneID: executionSceneID, route: sessionBridge)
     }
 
+
+    /// The opt-in host binds to the @State owner that actually renders this view.
+    private func bindDisplayedConversationLifetime() {
+        guard let lifetime = conversationLifetime else { return }
+        let originalOwner = agentSessionOwner
+        let originalRecord = chatRecord
+        let originalContext = context
+        let originalScene = sessionScopeID
+        do {
+            try lifetime.bind(owner: originalOwner, sourceID: originalScene,
+                record: originalRecord, modelContext: originalContext, sceneID: originalScene,
+                validate: {
+                    guard retainsOriginalExecutionScene, agentSessionOwner === originalOwner,
+                          chatRecord === originalRecord, context === originalContext,
+                          sessionScopeID == originalScene else { throw HanlinHostError.staleContext }
+                },
+                retire: { retireDisplayedConversation(lifetime) })
+        } catch {
+            lifetime.rememberWriteFailure(error)
+            lifetime.invalidate()
+            persistenceFailure = (
+                String(localized: "chat_save_failed_title", table: "ConversationPersistence",
+                       bundle: HanlinLocalization.bundle), error.localizedDescription)
+        }
+    }
+
+    /// This replaces the original Task at its call site; it starts no second
+    /// producer. Registration and creation share one MainActor turn.
+    private func startOriginalDisplayedTask(_ operation: @escaping @MainActor () async -> Void) {
+        let lifetime = conversationLifetime
+        let taskID = UUID()
+        var registered = lifetime == nil
+        let task = Task { @MainActor in
+            guard registered else { return }
+            await HanlinConversationLifetime.withOriginalExecution(lifetime: lifetime) {
+                defer { lifetime?.originalTaskFinished(taskID) }
+                await operation()
+            }
+        }
+        if let lifetime {
+            do {
+                try lifetime.retainOriginalTask(task, id: taskID,
+                    owner: agentSessionOwner, sourceID: sessionScopeID)
+                registered = true
+            } catch {
+                task.cancel()
+                lifetime.rememberWriteFailure(error)
+            }
+        }
+    }
+
+    /// Capture the actual original writers before handleCancellation clears
+    /// their view references. No fresh Session or write permit is acquired.
+    private func retireDisplayedConversation(_ lifetime: HanlinConversationLifetime)
+        -> HanlinConversationLifetime.TerminalDrain {
+        let owner = agentSessionOwner
+        let api = apiManager
+        let projection = activeTurnProjection
+        let presentation = richPresentation
+        let writer = draftWriter
+        let originalDraft = composerDraft
+        let originalRecord = chatRecord
+        let originalContext = context
+        let originalOrigin = draftPersistenceOrigin
+        let originalTemporary = TemporaryRecord
+        let draftRevision = originalDraft.snapshot.revision
+        let draftCapabilities = Result { try HanlinDraftPersistence.capabilityData(for: originalDraft.capabilitySnapshot) }
+
+        writer?.pause()
+        presentation.retireSnapshotCallbacks()
+        invalidateChatImport()
+        cancelSourceScroll()
+        sessionBridge?.unregister(sessionID: effectiveChatSessionID, token: composerRegistrationToken)
+        composerRegistrationToken = UUID()
+        handleCancellation()
+        let producerTail = api?.retainedAgentProducerTail
+
+        return {
+            defer { writer?.retire() }
+            var failure: (any Error)?
+            // Continue every original cleanup even when an earlier writer failed.
+            do { try await owner.invalidateAndDrain() } catch { failure = error }
+            await producerTail?.value
+            do { try await lifetime.drainOriginalTasks() } catch { failure = failure ?? error }
+            do { try await lifetime.drainDraftTasks() } catch { failure = failure ?? error }
+            do { try await presentation.drainSnapshotWrites() } catch { failure = failure ?? error }
+            await api?.completeAgentDiagnostics(status: "cancelled")
+            do { try projection?.requireNoPersistenceFailure() } catch { failure = failure ?? error }
+            do {
+                guard let writer,
+                      originalDraft.snapshot.revision == draftRevision,
+                      try HanlinDraftPersistence.capabilityData(for: originalDraft.capabilitySnapshot) == draftCapabilities.get(),
+                      originalRecord === chatRecord, originalContext === context,
+                      originalOrigin == draftPersistenceOrigin,
+                      originalTemporary == TemporaryRecord else { throw HanlinHostError.staleContext }
+                try lifetime.validateOriginalSourceForFinalWrite()
+                // Terminal input admission is closed, but the ORIGINAL scene and
+                // captured writer authority must still validate this final save.
+                _ = try writer.flushLatest(draft: originalDraft, record: originalRecord,
+                    context: originalContext, origin: originalOrigin,
+                    sceneAdmitted: retainsOriginalExecutionScene,
+                    temporary: originalTemporary, preview: historyPreview,
+                    commitPendingConversationChanges: true)
+            } catch { failure = failure ?? error }
+            if let failure { throw failure }
+        }
+    }
+
     private func prepareDraftPersistence() {
         let origin = draftPersistenceOrigin
         if draftWriter == nil {
@@ -2442,10 +2583,7 @@ struct ChatView: View {
         }
     }
 
-    private func openHistory() {
-        // Keep the original preview rules, but publish all draft fields through
-        // the same captured writer before the background/disappearance returns.
-        guard !chatRecord.isDeleted else { return }
+    private var historyPreview: String? {
         let text = message
         var preview: String?
         if !text.isEmpty {
@@ -2470,11 +2608,17 @@ struct ChatView: View {
                 preview = ""
             }
         }
+        return preview
+    }
+
+    private func openHistory() {
+        // Explicit terminal retirement owns its final throwing flush.
+        guard conversationLifetime?.isInvalidated != true, !chatRecord.isDeleted else { return }
         do {
             guard let draftWriter else { throw HanlinHostError.staleContext }
             _ = try draftWriter.flushLatest(draft: composerDraft, record: chatRecord, context: context,
                 origin: draftPersistenceOrigin, sceneAdmitted: admitsCurrentExecutionScene,
-                temporary: TemporaryRecord, preview: preview)
+                temporary: TemporaryRecord, preview: historyPreview)
         } catch {
             persistenceFailure = (
                 String(localized: "chat_save_failed_title", table: "ConversationPersistence",
@@ -2540,8 +2684,22 @@ struct ChatView: View {
 
     // MARK: - Shared automatic conversation metadata
     private func autoGenerateTitleIfNeeded(fallbackModelID: UUID?) {
-        HanlinConversationAutoMetadata.schedule(for: chatRecord, messages: chatTemps,
-            in: context, temporary: TemporaryRecord, fallbackModelID: fallbackModelID)
+        let lifetime = conversationLifetime
+        if lifetime != nil, !admitsCurrentExecutionScene { return }
+        let taskID = UUID()
+        var registered = false
+        let task = HanlinConversationAutoMetadata.schedule(for: chatRecord, messages: chatTemps,
+            in: context, temporary: TemporaryRecord, fallbackModelID: fallbackModelID,
+            lifetime: lifetime, completion: {
+                if registered { lifetime?.originalTaskFinished(taskID) }
+            })
+        if let lifetime {
+            do {
+                try lifetime.retainOriginalTask(task, id: taskID,
+                    owner: agentSessionOwner, sourceID: sessionScopeID)
+                registered = true
+            } catch { task.cancel(); lifetime.rememberWriteFailure(error) }
+        }
     }
 
     // 处理消息发送
@@ -2761,137 +2919,151 @@ struct ChatView: View {
             handleCancellation()
         }
 
-        Task {
+        startOriginalDisplayedTask {
             defer { turnLease.release() }
-            do {
-                let originalToolScope = await MCPRuntimeProvider.shared.requestScope(
-                    chatID: originalConversationID,
-                    temporary: originalTemporary
-                )
-                let assistantToolScope = try HanlinComposerCapabilities.scope(originalToolScope, attachments: capabilityAttachments)
-                guard activeAgentCoordinator === agentCoordinator, !Task.isCancelled else { return }
-                #if HANLIN_A2UI_POC
-                if let originalAction, a2uiPresentation?.isCurrent(originalAction) != true {
-                    throw HanlinHostError.staleContext
-                }
-                #endif
-                let stream: AsyncThrowingStream<StreamData, Swift.Error> = try await requestAPIManager.sendStreamRequest(
-                    messages: messagesToSend,
-                    modelName: requestModelName,
-                    modelRecordID: requestModelID,
-                    groupID: thisGroupID,
-                    runID: agentCoordinator.runID,
-                    ifSearch: requestCapabilities.search && ifSearch,
-                    ifKnowledge: requestCapabilities.search && ifKnowledge,
-                    ifToolUse: requestCapabilities.tools && (ifToolUse || !capabilityAttachments.isEmpty),
-                    assistantToolScope: assistantToolScope,
-                    ifThink: requestCapabilities.reasoning && ifThink,
-                    ifAudio: requestCapabilities.voice && ifAudio,
-                    ifPlanning: !requestCapabilities.reasoning && ifPlanning,
-                    thinkingLength: thinkingLength,
-                    isObservation: ifObservingMode,
-                    temperature: temperature,
-                    topP: topP,
-                    maxTokens: maxTokens,
-                    canvasData: chatRecord.canvas ?? CanvasData(),
-                    selectedURLs: nativeInteraction == nil ? selectedURLs : [],
-                    selectedPromptsContent: nativeInteraction == nil ? selectedPrompts.compactMap { $0.content } : [],
-                    systemMessage: useSystemMessage ? "Default" : systemMessage,
-                    selectedImageSize: selectedImageSize,
-                    imageReversePrompt: imageReversePrompt,
-                    agentSDKRequest: originalSDKRequest
-                )
-                
-                // 接受流式数据
-                let presentationBuffer = HanlinChatStreamBuffer { data in
-                    guard !isCancelled, activeAgentCoordinator === agentCoordinator else { return }
+            var diagnostic: (status: String, error: (any Error)?)?
+            func consumeOriginalResponse() async {
+                do {
+                    let originalToolScope = await MCPRuntimeProvider.shared.requestScope(
+                        chatID: originalConversationID,
+                        temporary: originalTemporary
+                    )
+                    let assistantToolScope = try HanlinComposerCapabilities.scope(originalToolScope, attachments: capabilityAttachments)
+                    guard activeAgentCoordinator === agentCoordinator, !Task.isCancelled else { return }
                     #if HANLIN_A2UI_POC
-                    let canonical = a2uiPresentation?.hasCanonicalParts(
-                        uiRunID: agentCoordinator.runID, rowID: groupBeginMessage.id) == true
-                    #else
-                    let canonical = false
+                    if let originalAction, a2uiPresentation?.isCurrent(originalAction) != true {
+                        throw HanlinHostError.staleContext
+                    }
                     #endif
-                    turnProjection.messages = chatTemps
-                    turnProjection.consume(data, hasCanonicalParts: canonical)
-                    activeAgentRun = agentCoordinator.run
-                    #if HANLIN_A2UI_POC
-                    a2uiPresentation?.synchronizeTools(agentCoordinator.run, isLive: true)
-                    #endif
-                    chatTemps = turnProjection.messages
-                    operationalState = turnProjection.operationalState
-                    operationalDescription = turnProjection.operationalDescription
-                }
-                // Deliver pending text before finalization or an error. A cancelled
-                // or replaced run is rejected by the callback's ownership guard.
-                defer { presentationBuffer.flush(); presentationBuffer.cancel() }
-                for try await data in stream {
-                    try Task.checkCancellation()
-                    presentationBuffer.append(data)
-                }
-                presentationBuffer.flush()
+                    let stream: AsyncThrowingStream<StreamData, Swift.Error> = try await requestAPIManager.sendStreamRequest(
+                        messages: messagesToSend,
+                        modelName: requestModelName,
+                        modelRecordID: requestModelID,
+                        groupID: thisGroupID,
+                        runID: agentCoordinator.runID,
+                        ifSearch: requestCapabilities.search && ifSearch,
+                        ifKnowledge: requestCapabilities.search && ifKnowledge,
+                        ifToolUse: requestCapabilities.tools && (ifToolUse || !capabilityAttachments.isEmpty),
+                        assistantToolScope: assistantToolScope,
+                        ifThink: requestCapabilities.reasoning && ifThink,
+                        ifAudio: requestCapabilities.voice && ifAudio,
+                        ifPlanning: !requestCapabilities.reasoning && ifPlanning,
+                        thinkingLength: thinkingLength,
+                        isObservation: ifObservingMode,
+                        temperature: temperature,
+                        topP: topP,
+                        maxTokens: maxTokens,
+                        canvasData: chatRecord.canvas ?? CanvasData(),
+                        selectedURLs: nativeInteraction == nil ? selectedURLs : [],
+                        selectedPromptsContent: nativeInteraction == nil ? selectedPrompts.compactMap { $0.content } : [],
+                        systemMessage: useSystemMessage ? "Default" : systemMessage,
+                        selectedImageSize: selectedImageSize,
+                        imageReversePrompt: imageReversePrompt,
+                        agentSDKRequest: originalSDKRequest
+                    )
 
-                await MainActor.run {
-                    guard activeAgentCoordinator === agentCoordinator else { return }
-                    isObserving = false
-                    isResponding = false
-                    respondIndex = 0
-                    #if HANLIN_A2UI_POC
-                    let canonical = a2uiPresentation?.hasCanonicalParts(
-                        uiRunID: agentCoordinator.runID, rowID: groupBeginMessage.id) == true
-                    let structured = a2uiPresentation?.hasStructuredContent(
-                        uiRunID: agentCoordinator.runID, rowID: groupBeginMessage.id,
-                        text: (canonical ? groupBeginMessage : turnProjection.assistantMessage).text ?? "") == true
-                    #else
-                    let canonical = false
-                    let structured = false
-                    #endif
-                    do {
+                    // 接受流式数据
+                    let presentationBuffer = HanlinChatStreamBuffer { data in
+                        guard !isCancelled, activeAgentCoordinator === agentCoordinator else { return }
+                        #if HANLIN_A2UI_POC
+                        let canonical = a2uiPresentation?.hasCanonicalParts(
+                            uiRunID: agentCoordinator.runID, rowID: groupBeginMessage.id) == true
+                        #else
+                        let canonical = false
+                        #endif
                         turnProjection.messages = chatTemps
-                        try turnProjection.finish(hasCanonicalParts: canonical, hasStructuredContent: structured)
-                        if turnProjection.completionStatus == "completed", outPutFeedBackEnabled { isOutPut.toggle() }
-                    } catch {
-                        turnProjection.appendPersistenceError(error)
+                        turnProjection.consume(data, hasCanonicalParts: canonical)
+                        activeAgentRun = agentCoordinator.run
+                        #if HANLIN_A2UI_POC
+                        a2uiPresentation?.synchronizeTools(agentCoordinator.run, isLive: true)
+                        #endif
+                        chatTemps = turnProjection.messages
+                        operationalState = turnProjection.operationalState
+                        operationalDescription = turnProjection.operationalDescription
                     }
-                    Task { await requestAPIManager.completeAgentDiagnostics(status: turnProjection.completionStatus) }
-                    #if HANLIN_A2UI_POC
-                    a2uiPresentation?.synchronizeTools(agentCoordinator.run, isLive: true)
-                    #endif
-                    chatTemps = turnProjection.messages
-                    operationalState = turnProjection.operationalState
-                    operationalDescription = turnProjection.operationalDescription
-                    activeAgentRun = agentCoordinator.run
-                    autoFollowController.runEnded()
-                    activeAgentCoordinator = nil
-                    activeAgentMessage = nil
-                    activeTurnProjection = nil
-                    if turnProjection.completionStatus == "completed", !turnLease.isRevoked, !Task.isCancelled {
-                        // Release the primary model before background metadata, especially LOCAL.
-                        turnLease.release()
-                        autoGenerateTitleIfNeeded(fallbackModelID: requestModelID)
+                    // Deliver pending text before finalization or an error. A cancelled
+                    // or replaced run is rejected by the callback's ownership guard.
+                    defer { presentationBuffer.flush(); presentationBuffer.cancel() }
+                    for try await data in stream {
+                        try Task.checkCancellation()
+                        presentationBuffer.append(data)
                     }
-                }
-                
-            } catch {
-                // 响应异常处理
-                await MainActor.run {
-                    guard activeAgentCoordinator === agentCoordinator else { return }
-                    turnProjection.fail(error)
-                    Task { await requestAPIManager.completeAgentDiagnostics(status: "failed", error: error) }
-                    #if HANLIN_A2UI_POC
-                    a2uiPresentation?.synchronizeTools(agentCoordinator.run, isLive: true)
-                    #endif
-                    chatTemps = turnProjection.messages
-                    operationalState = turnProjection.operationalState
-                    operationalDescription = turnProjection.operationalDescription
-                    activeAgentRun = agentCoordinator.run
-                    autoFollowController.runEnded()
-                    activeAgentCoordinator = nil
-                    activeAgentMessage = nil
-                    activeTurnProjection = nil
-                    isResponding = false
-                    respondIndex = 0
+                    presentationBuffer.flush()
+
+                    await MainActor.run {
+                        guard activeAgentCoordinator === agentCoordinator else { return }
+                        isObserving = false
+                        isResponding = false
+                        respondIndex = 0
+                        #if HANLIN_A2UI_POC
+                        let canonical = a2uiPresentation?.hasCanonicalParts(
+                            uiRunID: agentCoordinator.runID, rowID: groupBeginMessage.id) == true
+                        let structured = a2uiPresentation?.hasStructuredContent(
+                            uiRunID: agentCoordinator.runID, rowID: groupBeginMessage.id,
+                            text: (canonical ? groupBeginMessage : turnProjection.assistantMessage).text ?? "") == true
+                        #else
+                        let canonical = false
+                        let structured = false
+                        #endif
+                        do {
+                            turnProjection.messages = chatTemps
+                            try turnProjection.finish(hasCanonicalParts: canonical, hasStructuredContent: structured)
+                            if turnProjection.completionStatus == "completed", outPutFeedBackEnabled { isOutPut.toggle() }
+                        } catch {
+                            turnProjection.appendPersistenceError(error)
+                        }
+                        diagnostic = (turnProjection.completionStatus, nil)
+                        #if HANLIN_A2UI_POC
+                        a2uiPresentation?.synchronizeTools(agentCoordinator.run, isLive: true)
+                        #endif
+                        chatTemps = turnProjection.messages
+                        operationalState = turnProjection.operationalState
+                        operationalDescription = turnProjection.operationalDescription
+                        activeAgentRun = agentCoordinator.run
+                        autoFollowController.runEnded()
+                        activeAgentCoordinator = nil
+                        activeAgentMessage = nil
+                        activeTurnProjection = nil
+                        if turnProjection.completionStatus == "completed", !turnLease.isRevoked, !Task.isCancelled {
+                            // Release the primary model before background metadata, especially LOCAL.
+                            turnLease.release()
+                            autoGenerateTitleIfNeeded(fallbackModelID: requestModelID)
+                        }
+                    }
+
+                } catch {
+                    // 响应异常处理
+                    await MainActor.run {
+                        guard activeAgentCoordinator === agentCoordinator else { return }
+                        turnProjection.fail(error)
+                        diagnostic = ("failed", error)
+                        #if HANLIN_A2UI_POC
+                        a2uiPresentation?.synchronizeTools(agentCoordinator.run, isLive: true)
+                        #endif
+                        chatTemps = turnProjection.messages
+                        operationalState = turnProjection.operationalState
+                        operationalDescription = turnProjection.operationalDescription
+                        activeAgentRun = agentCoordinator.run
+                        autoFollowController.runEnded()
+                        activeAgentCoordinator = nil
+                        activeAgentMessage = nil
+                        activeTurnProjection = nil
+                        isResponding = false
+                        respondIndex = 0
+                    }
                 }
             }
+            await consumeOriginalResponse()
+            // The original outer task remains retained through its actual inner
+            // producer and diagnostics, including a cancelled predecessor.
+            await requestAPIManager.retainedAgentProducerTail?.value
+            if let diagnostic {
+                await requestAPIManager.completeAgentDiagnostics(status: diagnostic.status, error: diagnostic.error)
+            } else if Task.isCancelled {
+                await requestAPIManager.completeAgentDiagnostics(status: "cancelled")
+            }
+            do { try turnProjection.requireNoPersistenceFailure() }
+            catch { conversationLifetime?.rememberWriteFailure(error) }
         }
     }
     
@@ -2904,7 +3076,13 @@ struct ChatView: View {
         
         let cancelledAPIManager = apiManager
         cancelledAPIManager?.cancelCurrentRequest()
-        Task { await cancelledAPIManager?.completeAgentDiagnostics(status: "cancelled") }
+        // The terminal boundary captured this same API before cancellation and
+        // joins its diagnostics itself. Ordinary Stop keeps its original task.
+        if let cancelledAPIManager, conversationLifetime?.isInvalidated != true {
+            startOriginalDisplayedTask {
+                await cancelledAPIManager.completeAgentDiagnostics(status: "cancelled")
+            }
+        }
         // Only the original captured turn may persist an interruption. A call
         // without its projection must not capture a fresh transcript writer.
         if let projection = activeTurnProjection {
