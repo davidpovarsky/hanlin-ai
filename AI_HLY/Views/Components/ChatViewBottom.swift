@@ -1584,6 +1584,32 @@ struct ChatViewBottom: View {
         let editorMinimum = inputExpanded ? layout.editorHeight : HanlinMorphStyle.editorMinimumHeight
         let editorMaximum = inputExpanded ? layout.editorHeight : layout.editorMaximumHeight
         let showsExpansionControl = !message.isEmpty
+        #if targetEnvironment(simulator)
+        let diagnosticLayout: [String: Double]?
+        if HanlinDynamicTypeAcceptanceProbe.isEnabled {
+            // Capture the exact local values used below, before UIKit calls back.
+            // Do not re-enter capability validation or recompute morphLayout.
+            diagnosticLayout = [
+                "availableWidth": Double(availableWorkspaceSize.width),
+                "availableHeight": Double(morphAvailableHeight),
+                "minimumLineHeight": Double(NativeMultilineTextEditor.minimumLineHeight(
+                    surface: hostSurface, dynamicTypeSize: dynamicTypeSize)),
+                "capabilitiesHeight": Double(measuredCapabilitiesHeight),
+                "naturalEditorHeight": Double(compactEditorHeight),
+                "editorHeight": Double(layout.editorHeight),
+                "editorMaximumHeight": Double(layout.editorMaximumHeight),
+                "nativeEditorMinimum": Double(editorMinimum),
+                "nativeEditorMaximum": Double(editorMaximum),
+                "inputHeight": Double(layout.inputHeight),
+                "inputSpacingScale": Double(layout.inputSpacingScale),
+                "hostOverhead": Double(layout.hostOverhead),
+                "accessoryHeight": Double(layout.accessoryHeight),
+                "isEditorExpanded": inputExpanded ? 1 : 0
+            ]
+        } else {
+            diagnosticLayout = nil
+        }
+        #endif
         return VStack(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale) {
             NativeMultilineTextEditor(
                 text: $message,
@@ -1617,6 +1643,11 @@ struct ChatViewBottom: View {
                 onLifecycleEvent: { view, event in
                     promptEditor.observe(view, event: event)
                     onNativeEditorLifecycle?(view, event)
+                    #if targetEnvironment(simulator)
+                    if case .attached = event, let diagnosticLayout {
+                        HanlinDynamicTypeAcceptanceProbe.observeComposerLayout(view, fields: diagnosticLayout)
+                    }
+                    #endif
                 },
                 readCurrentTextState: readCurrentMessageState,
                 onCapabilityQueryChange: { query in

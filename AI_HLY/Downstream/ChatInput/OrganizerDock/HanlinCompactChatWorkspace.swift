@@ -334,7 +334,8 @@ struct HanlinCompactChatWorkspace: View {
             // Protect the controls beside a landscape camera cutout too.
             anchoredComposer(availableSize: CGSize(
                 width: max(0, workspaceSize.width - insets.leading - insets.trailing),
-                height: max(0, workspaceSize.height - max(insets.top, navigationContentTop))))
+                height: max(0, workspaceSize.height - max(insets.top, navigationContentTop))),
+                workspaceInsets: insets)
                 .padding(.leading, insets.leading)
                 .padding(.trailing, insets.trailing)
                 .onPreferenceChange(HanlinComposerFieldFocusPreferenceKey.self) { focused in
@@ -729,8 +730,29 @@ struct HanlinCompactChatWorkspace: View {
         return endpoint
     }
 
-    private func anchoredComposer(availableSize: CGSize) -> some View {
+    private func anchoredComposer(availableSize: CGSize, workspaceInsets: EdgeInsets) -> some View {
         let endpoint = mountedEndpointForActiveRoute
+        #if targetEnvironment(simulator)
+        let diagnosticWorkspace: [String: Double]?
+        if HanlinDynamicTypeAcceptanceProbe.isEnabled {
+            // Observe the existing viewport inputs; do not trigger a geometry update.
+            diagnosticWorkspace = [
+                "workspaceWidth": Double(workspaceSize.width),
+                "workspaceHeight": Double(workspaceSize.height),
+                "navigationContentTop": Double(navigationContentTop),
+                "insetTop": Double(workspaceInsets.top),
+                "insetBottom": Double(workspaceInsets.bottom),
+                "insetLeading": Double(workspaceInsets.leading),
+                "insetTrailing": Double(workspaceInsets.trailing),
+                "keyboardOverlap": Double(keyboardOverlap),
+                "composerAvailableWidth": Double(availableSize.width),
+                "composerAvailableHeight": Double(availableSize.height),
+                "dockHeight": Double(dockHeight)
+            ]
+        } else {
+            diagnosticWorkspace = nil
+        }
+        #endif
         return ChatViewBottom(
             chatRecord: endpoint?.chatRecord ?? sessionBridge.homePlaceholderRecord,
             modelTemp: (endpoint?.modelTemp.isEmpty == false) ? (endpoint?.modelTemp ?? allModels) : allModels,
@@ -802,6 +824,11 @@ struct HanlinCompactChatWorkspace: View {
             isWorkspaceObscured: isCompact && showsHistory,
             onNativeEditorLifecycle: { editor, event in
                 keyboardOwner.observe(editor, event: event)
+                #if targetEnvironment(simulator)
+                if case .attached = event, let diagnosticWorkspace {
+                    HanlinDynamicTypeAcceptanceProbe.observeWorkspaceGeometry(editor, fields: diagnosticWorkspace)
+                }
+                #endif
             },
             onModelPopoverPresentationChange: { id, presented in
                 keyboardOwner.modelPopoverPresentationChanged(id, presented: presented)
