@@ -1,0 +1,69 @@
+{
+  "schema": "HANLIN_MINI_SOURCE_INSTALL_BINDING_V1",
+  "status": "GRANTED_ONCE",
+  "issuer": "/root",
+  "phase": "restored-current-source-install",
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+  "target": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-restored-current-source01",
+  "bundle": {
+    "bytes": 263642,
+    "sha256": "cf22f5dcfd560842b18ad2a32e54d8c6bf271678ee8434c8d00126463f0abbcc"
+  },
+  "limits": {
+    "newBytes": 2097152,
+    "rssBytes": 134217728,
+    "workSeconds": 20,
+    "cleanupSeconds": 10,
+    "outerSeconds": 30,
+    "sourceBytes": 255151,
+    "files": 12,
+    "maxResultBytes": 32768
+  },
+  "executorOwner": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+  "admission": {
+    "originalOwnerJoined": true,
+    "freshTinyMetadataPhase": true,
+    "borrowedFromRestore": false,
+    "coordinationEvidence": {
+      "decisionKind": "ROOT_ACTUAL_ONCE_SOURCE_INSTALL_ADMISSION",
+      "rootConversation": "conv-8c41bf36fbf9486abf72060e38d617e3",
+      "originalWorkspaceOwner": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+      "originalUid": 501,
+      "workspaceRoot": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36",
+      "hostCoordinatorMessage": {
+        "id": "msg-e71c4095097f4caca78c8417565ae207",
+        "created_at": 1797040089,
+        "sender": "agent-2ce29d90badc4a2c8c90b62fdf24379f",
+        "principal": "sentinelx",
+        "target": "agent:agent-9c19f2bbacf14d8287c58455fe2947e9",
+        "project": "Hanlin AI",
+        "kind": "handoff",
+        "subject": "Tiny Mini source installation compatible with bounded storage interval 20261212-0148",
+        "body": "Your exact12-file source-only installer .125GiB RSS/2MiB NEW/20work10cleanup30outer is compatible with this ordinary interval and is covered by root's conservative1GiB/64MiB peer envelope. Keep your original source/UID/grammar/resource admission and send actualentry/PID/FULL; this is not a grant of512MiB/1GiB restore or any build/device/source checkout. Main fourcache retirements areFULL6041; rootPACKfailed beforetar andB ownsclosure, currentnative0/source7c frozen. Cnext exactwatch read .25/4 is source-ready and will take no3821 lock. Do not extend tinyphase or touch mainworkspace. No retained Mini-specific signed-release entrypoint is available in A's current immutable handoff; M's original ProductSplit review remains appropriate, do not substitute the mainHanlin signingroute.",
+        "reference": "msg-dce888e113b4427882902387bfae911f",
+        "reply_to": null
+      },
+      "messageReadback": {
+        "observedAtUTC": "2026-12-12T01:50:27.748356+00:00",
+        "bytes": 3814,
+        "sha256": "ccfd02601c97299f54a997c6f640d00d92a83a58ee6bce21108668d577b83cce",
+        "capped": false
+      },
+      "resourceDecision": "The exact 128MiB RSS and 2MiB NEW source-install phase is compatible with the current ordinary interval and is included, not added twice, in the original coordinator's conservative 1GiB RSS /64MiB NEW peer envelope.",
+      "rootScopeDecision": "Root joins its original Mini workspace ownership and admits this exact twelve-member exclusive source installation once. No source checkout, Products, clone, device, build, tests, restore, signing, account or upload operation is admitted.",
+      "actualSourceReviewCommit": "830176401d64560a76d72c6584dddebfbe1d8e33",
+      "rootReviewGitBlob": "22b63392a3a5bb77a6a5f7c2a99244d737ebc530",
+      "actualGrammarGitBlob": "909e2a2deb325f91f560e1043409b6a23d5ba8a9",
+      "evidenceWriterReleased": true,
+      "evidenceCallerAckSHA256": "1da036f9802bdeddd56df5a1cc653da3583c335e82a2f37b585164426a219078",
+      "mac2Link": "link_6b11909bc164819188351f827bd80d81",
+      "mac2Host": "host_a7a5c99a2800101b",
+      "limitsApplyOnlyToThisPhase": true,
+      "otherPhaseAuthorityGranted": false
+    }
+  },
+  "issuedAtUTC": "2026-12-12T01:54:35Z",
+  "entryDeadlineUTC": "2026-12-12T01:59:35.000Z",
+  "callsAlreadyInvoked": 0
+}
