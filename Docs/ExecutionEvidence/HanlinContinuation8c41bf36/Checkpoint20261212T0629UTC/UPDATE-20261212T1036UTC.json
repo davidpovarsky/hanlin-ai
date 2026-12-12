@@ -1,0 +1,388 @@
+{
+  "schema": "ROOT_HANLIN_CONTINUATION_APPEND_ONLY_EVIDENCE_V1",
+  "status": "FROZEN_ADDITIVE_EVIDENCE_PLAN_NOT_YET_ENTERED",
+  "asOfActualUTC": "2026-12-12 10:36:16 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "soleParent": "fc8f1fc13af5879814eef512d1c5aed5fea88d71",
+  "baseTree": "ebb6e09fced8107f6833872f8c3f51c04f3005e4",
+  "directory": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "newPayloads": [
+    {
+      "file": "MINIAPP-ORIGINAL-FACTORY-DEPENDENCY-AND-PEERS.json",
+      "gitBlob": "264ae850152bed7d5313d6b174afdbc2825e1c19",
+      "bytes": 1248790,
+      "sha256": "92ca274e070f599a8b2e88f4e229a6a3978e95130d3148458be1bbcede5702bf",
+      "scope": "Complete39-artifact original factory dependency, allbefore/after, originalb242/fec lineage and full earlier peer/provider bodies. ActualSDK consumes originalfec focused delta, not whole Platform replacement."
+    },
+    {
+      "file": "MINIAPP-CURRENT-TRANSPORT-FACTORY-AND-SDK-PEER.json",
+      "gitBlob": "6a21037ec4b898e5cc2b67b2476e66c270ead866",
+      "bytes": 572827,
+      "sha256": "134b8763e6321be9d8220e4ccd950e0dcaaf92e19c33709b542fb907fd0fffd8",
+      "scope": "Complete56-artifact lateoriginalfec hunks/current7004 transport/nativeJSconsumer/SDKpeer. CurrentdeliveryID ACK preserves exact caller and remains distinct from native effect receipt and handler drain."
+    },
+    {
+      "file": "PLUGIN03-DIAGNOSTICS-RUNTIME-CONTROLS-PROPOSAL.json",
+      "gitBlob": "910bb6ef9cfa9f4145e2fc1095075a5526a4c9db",
+      "bytes": 48043,
+      "sha256": "2f1c5e015d081aa93ab2863005e859d6756838355c87b7e3c174986c61718da0",
+      "scope": "Complete Diagnostics per-server Start/Stop/Restart/Refresh proposal on actualbe4, 47+/10-. Actual publication502ba2 is separately preserved below; no native test."
+    },
+    {
+      "file": "PLUGIN03-UNINSTALL-PUBLICATION-AND-REMOTE-ERROR-TRACE.json",
+      "gitBlob": "da388a16ce762fd0520d01c120a38a10968c8220",
+      "bytes": 415259,
+      "sha256": "0bd13d9df58b6628f5d5cac2a7afb6c086acf2970f7ce723a5c867d5ca3eec93",
+      "scope": "Complete45entries/373065aggregate: actualbe4 nine-call publication andtaskcomment, originalfullcontroller/provider/remoteclosed-error-type bodies and precise source trace, frozenDiagnostics plan."
+    },
+    {
+      "file": "PLUGIN03-DIAGNOSTICS-ROOT-SOURCE-PEER.json",
+      "gitBlob": "8bd9bb0be2abbbb55963f4fa80bcd84021b3e2a5",
+      "bytes": 4567,
+      "sha256": "b004bc4664c67fbf132c7b848f1e1d4782b9f553eb4e56a7051347afc1ae4d6e",
+      "scope": "Root complete SOURCE_CLEAR peer for exact Diagnostics runtime controls and existing remote-error boundary; sourceonly, no general audit/native test."
+    },
+    {
+      "file": "PLUGIN03-DIAGNOSTICS-PUBLICATION-AND-BULK-PROPOSAL.json",
+      "gitBlob": "0b06a4ee54550150987c83cf8195439d12cac75a",
+      "bytes": 228769,
+      "sha256": "88ec140b4a9dd9e96989a88519445d096fc02d9c879a72cba5ae9dcf9f168a08",
+      "scope": "Complete33entries/196161aggregate authenticated: actual502 nine-call publication, exact originaltaskcomment1221438002861994, Rootpeer8bd full; newouterRestart40+/5- wholebefore/after/diff/reportingblocks and unenteredpublicationplan."
+    },
+    {
+      "file": "PLUGIN03-BULK-RESTART-ROOT-SOURCE-PEER.json",
+      "gitBlob": "7e58339958546ed9af191d2589b4f5bf55cdee47",
+      "bytes": 4727,
+      "sha256": "2cd29fde3a8c2a73bb6529c6ad358ed5a271356fab171528302a0e26a1b56142",
+      "scope": "Root SOURCE_CLEAR outerRestart request-local busy/failure peer. Fullforward/inverse3hunks40+/5-, complete8826B innerview byte-identical; original provider authority, no atomic batch/rollback/runtime PASS."
+    },
+    {
+      "file": "HOST-TOOL-CONTRIBUTION-ORIGINALS-AND-C2-SOURCE.json",
+      "gitBlob": "7e7cd9239d50f1a736d8c0a366cff9467a57be6d",
+      "bytes": 2885245,
+      "sha256": "d4201c70b16a44d96ffb1525d599e425ad725e5007109564ca69b4847a853a66",
+      "scope": "Complete143entries/2680217aggregate: all originalsource/providers, fourproduction plusnewfixture C2. HistoricalC1 strongcapture neverwritten; C2 weakHost/Session fixed beforepublication. FinalC3fixture-only delta separatelybelow."
+    },
+    {
+      "file": "HOST-TOOL-CONTRIBUTION-FINAL-C3-AND-PEERS.json",
+      "gitBlob": "5cd371c03300c795425a220dbb788459cb27759e",
+      "bytes": 194026,
+      "sha256": "59368f49e7e7801fac49faca6f275a81a18d3f86a2bdaec8d99b6e8fec7561df",
+      "scope": "Complete24-entry C3capsule, finalscope-filteredfixture, basepatch/delta, realStorecontract/provider, Rootproductionpeer/Bfixturepeer full. Fourproduction unchanged,7methods8invocationsAUTHORED_NOT_RUN."
+    },
+    {
+      "file": "HOST-TOOL-CONTRIBUTION-ROOT-PRODUCTION-PEER.json",
+      "gitBlob": "caee17c57d16e0241a6ea60ca40849fe9b5b3566",
+      "bytes": 8925,
+      "sha256": "c3ee366dec0a7c1e09a1fe6af340bc25232fdc995d68bcdc6f4f95da3a9c9aee",
+      "scope": "Root fullproduction SOURCE_CLEAR: genuineoriginalHost/services/session/dispatcher reservation, catalog/profile/consent/lifetime preservation, weakcaptures and receipt-before-latedelivery. Originalcontext/cataloghash/ordinaryexecutor byte-identical."
+    },
+    {
+      "file": "HOST-TOOL-CONTRIBUTION-ACTUAL-PUBLICATION.json",
+      "gitBlob": "6c5add47d733a155cdcb76281e96ff073ec440e1",
+      "bytes": 722056,
+      "sha256": "d311e5a7290dfca129017aa328e068cd42e28884e5380818f120219e8808fdee",
+      "scope": "Complete32entries/683229aggregate authenticated: actual53b1c4d4 sourcepublication13calls3W10R, full5immutablepostimages/lineage/tree/finalref and6838Bhandoff/2083BpublicAPI. Sourceonly; Main/Notebook adoption andnative tests separate."
+    },
+    {
+      "file": "NOTEBOOK-NATIVE-CONSUMER-COMPLETE-SOURCE.json",
+      "gitBlob": "f50e08175149fdeff83bde8faa179181698c1803",
+      "bytes": 158584,
+      "sha256": "a605bdd919acfa8911029fc994af317e5e4997ff444b463295a64a9c9e12f9dd",
+      "scope": "OriginalPRO01 complete7-source courier for Notebook302291consumer and614009nativeproducer,10+5methodsNOT_RUN. Fourtransport parts/fullfileSHA checked, Mauthenticatesall7. Originalboundnativeaccessfitsport; currentnotebook/richdoc branch lacksTextStudio format/adopter."
+    },
+    {
+      "file": "PLUGIN03-BULK-RESTART-ACTUAL-PUBLICATION.json",
+      "gitBlob": "7d8c387a799c112c1703e58db83e38eb26d1d171",
+      "bytes": 154561,
+      "sha256": "df98735c2b3d7559ac3b83fe2a6bf66b703d839c81aca0bdadb52496670a3482",
+      "scope": "Complete20entries/129367aggregate authenticated: actual939e02fc nine-call publication, exactrawcompare/parser/source/readbacks/finalref, complete Rootpeer/reception and originaltaskcomment1221437803394301. 40+/5-, samebranch expected-head502 child; no compiler/native."
+    }
+  ],
+  "priorInventory": [
+    {
+      "file": "APPLE02-TABULAR-FILTER-PUBLICATION.json",
+      "gitBlob": "25545b8625a61658a39be861d5ae4ceedbd6368c",
+      "bytes": 334579
+    },
+    {
+      "file": "APPLE02-TABULAR-FILTER-SOURCE-PROPOSAL.json",
+      "gitBlob": "14d33976932287a16e7ebaeaad3a13082ec7961b",
+      "bytes": 461778
+    },
+    {
+      "file": "CANONICAL-SUPPLIER-COMPOSITION03.txt",
+      "gitBlob": "135022cdc7194d401acba5e57b26fe8a1011730f",
+      "bytes": 10772
+    },
+    {
+      "file": "F91-WORKFLOW-PEER-AND-PLUGIN03-REPLACEMENT-PROPOSAL.json",
+      "gitBlob": "17aef306fe8cbbbe99dabd666a349568ac271100",
+      "bytes": 863683
+    },
+    {
+      "file": "INDEX.json",
+      "gitBlob": "05168846e531d3c68bad3f2b1c5184abbf8ddcaf",
+      "bytes": 7204
+    },
+    {
+      "file": "MINI-ARCHIVE-ACTUAL-FULL.json",
+      "gitBlob": "7b5eac829392f128e48bd03dd2e447234c96b5ec",
+      "bytes": 267938
+    },
+    {
+      "file": "MINI-ARCHIVE-PREACTION.json",
+      "gitBlob": "f559bd9f7979b99ffb3bba6d40a913c08bb92212",
+      "bytes": 50432
+    },
+    {
+      "file": "MINI-ARCHIVE-SOURCE-REVIEW.json",
+      "gitBlob": "433ce0676fe1cae2728047c38ec98d42c6858746",
+      "bytes": 117057
+    },
+    {
+      "file": "MINI-MANUAL-CALLER-AND-DIAGNOSTIC-RUNTIME.json",
+      "gitBlob": "5fb16cc609749259a20bf92fe85474a6144ae225",
+      "bytes": 757985
+    },
+    {
+      "file": "MINI-RELEASE-INPUT-OWNER-PROVENANCE.json",
+      "gitBlob": "420ecf3b73adf9c76cf464ef1e14bc0df365ae30",
+      "bytes": 349671
+    },
+    {
+      "file": "MINI-SOURCE02-INSTALLER-AND-SYNTAX.json",
+      "gitBlob": "50253285479f9826f6fce739726e348bb4fa1e46",
+      "bytes": 838502
+    },
+    {
+      "file": "MINIAPP-INSTANCE-PORT-FULL-SOURCE-PROPOSAL.json",
+      "gitBlob": "cb6b73a8e91bc06993b96777e3e3138b975af4e4",
+      "bytes": 2167858
+    },
+    {
+      "file": "MINIAPP-INSTANCE-PORT-ROOT-PRODUCTION-PEER.json",
+      "gitBlob": "6b02ea301608b1e4490a2c44cd866b6c917a60cc",
+      "bytes": 7019
+    },
+    {
+      "file": "MINIAPP-INSTANCE-PRODUCER-INTAKE.json",
+      "gitBlob": "3d3ed59455acd4b7a8447246145fbcf3e1133ece",
+      "bytes": 853978
+    },
+    {
+      "file": "NOTIFICATION-TRIGGER-SOURCE-COMPATIBILITY.json",
+      "gitBlob": "b8e8f250020d86d227782add05ee88398efc111d",
+      "bytes": 2904503
+    },
+    {
+      "file": "NOTIFICATION-TRIGGER-SOURCE-INITIAL.json",
+      "gitBlob": "92a9c24b739b0006b96efcbf73c5b0e216707494",
+      "bytes": 2292490
+    },
+    {
+      "file": "PLUGIN02-ENABLED-AFTER-ROLLBACK.json",
+      "gitBlob": "cceb67b69026f8ad89cad604d80066f5d62b425e",
+      "bytes": 3369922
+    },
+    {
+      "file": "PLUGIN02-ROLLBACK-DRAFT02.json",
+      "gitBlob": "8aadefc9bbcfb7b8dc22b4a8cbbdd92a111ca1c4",
+      "bytes": 1418152
+    },
+    {
+      "file": "PLUGIN02-THREE-COMMITS-PUBLICATION.json",
+      "gitBlob": "3d03f43c3fed2563f5642fb9c9cd25642be57410",
+      "bytes": 2367225
+    },
+    {
+      "file": "PLUGIN02-WIDGET-RETRY-PUBLICATION.json",
+      "gitBlob": "e538e9a923c00557b92532ac359d9cc3234ba77c",
+      "bytes": 287737
+    },
+    {
+      "file": "PLUGIN03-DIAGNOSTICS-AND-REDACTOR-PROPOSAL.json",
+      "gitBlob": "b535a9e8884aba42fc36ea6f43295958677bfddc",
+      "bytes": 1030376
+    },
+    {
+      "file": "PLUGIN03-GLOBAL-PUBLICATION-AND-PRELOAD-PROPOSAL.json",
+      "gitBlob": "735ca955ad2ad79572cc3bebbf1856a9fc7a2e65",
+      "bytes": 311356
+    },
+    {
+      "file": "PLUGIN03-GLOBAL-TOGGLE-SOURCE-PROPOSAL.json",
+      "gitBlob": "359d086f82004118c145fbaaaa0fc9b863000fed",
+      "bytes": 1382600
+    },
+    {
+      "file": "PLUGIN03-INSTALL-FORM-PROPOSAL.json",
+      "gitBlob": "eb93f535211b3f502268cc589d0d5f51f03a13da",
+      "bytes": 96142
+    },
+    {
+      "file": "PLUGIN03-REDACTOR-PUBLICATION.json",
+      "gitBlob": "45d27cf799d68165cf1527c64ea4bad3461a6db9",
+      "bytes": 116570
+    },
+    {
+      "file": "PLUGIN03-REPLACEMENT-INSTALL-ACTUAL-PUBLICATIONS.json",
+      "gitBlob": "d5cf50d94a38905da00818a562ea5640f0341e20",
+      "bytes": 294409
+    },
+    {
+      "file": "PLUGIN03-UNINSTALL-ROOT-SOURCE-PEER.json",
+      "gitBlob": "d3772e6a0a7970c9f130104817552ae4016765c9",
+      "bytes": 4597
+    },
+    {
+      "file": "PLUGIN03-UNINSTALL-SOURCE-PROPOSAL.json",
+      "gitBlob": "eadaeaabf3d38172966871e86ba82a70f9a1c9dc",
+      "bytes": 120485
+    },
+    {
+      "file": "README.md",
+      "gitBlob": "e2f2bcd6259c7b9846c64ffae8a7a63f1643a719",
+      "bytes": 2383
+    },
+    {
+      "file": "SIGNING-ACTUAL-PASS-AND-PUBLICATION.json",
+      "gitBlob": "5dfa2095f69b2210f2dc649979111fff20811f15",
+      "bytes": 1404905
+    },
+    {
+      "file": "SIGNING-DIAGNOSTIC-PUBLICATION-AND-CALLER-PEER.json",
+      "gitBlob": "94214eb3837cdced82a9d15f1f49e3a039dc9772",
+      "bytes": 257522
+    },
+    {
+      "file": "SIGNING-INSTALLED-IDENTITY-SOURCE.json",
+      "gitBlob": "c73fb40a84a8343000727f6030907fd05141d6c3",
+      "bytes": 190139
+    },
+    {
+      "file": "SIGNING-SIX-TESTS-FAILED-AND-ENVIRONMENT.json",
+      "gitBlob": "33ff4ad9f12c9aa3a1efd5ceb10f04773d655eb1",
+      "bytes": 530228
+    },
+    {
+      "file": "UPDATE-20261212T0659UTC.json",
+      "gitBlob": "540f0c30962b4944d8cfe705b88e85efd1dbecf2",
+      "bytes": 7006
+    },
+    {
+      "file": "UPDATE-20261212T0726UTC.json",
+      "gitBlob": "2b7c435e15251e62a2d01c8103ff713509c51857",
+      "bytes": 9643
+    },
+    {
+      "file": "UPDATE-20261212T0805UTC.json",
+      "gitBlob": "2c794f6c5a95ee3bcf88c573478051e4fb311de5",
+      "bytes": 8787
+    },
+    {
+      "file": "UPDATE-20261212T0904UTC.json",
+      "gitBlob": "73e713e8ee58710e02ad3fe1ff558328beb2eb58",
+      "bytes": 11611
+    },
+    {
+      "file": "UPDATE-20261212T0950UTC.json",
+      "gitBlob": "e8e139e933744cd27de9dea3e4e847db45df9617",
+      "bytes": 12655
+    },
+    {
+      "file": "WORKFLOW-DISPLAYED-SOURCE-CANDIDATE02.json",
+      "gitBlob": "2e8dc0cc24f6676563b9a4ddb6fad324a2e8ab97",
+      "bytes": 528337
+    },
+    {
+      "file": "WORKFLOW-DISPLAYED-SOURCE-PROPOSAL01-CORRECTION-REQUIRED.json",
+      "gitBlob": "1b97b2948625a295e7ab3ef392defaad2e8cb687",
+      "bytes": 2651145
+    },
+    {
+      "file": "WORKFLOW-DISPLAYED-SOURCE-PUBLICATION.json",
+      "gitBlob": "677f991e0a9b7aa7db863c4491ff7073dbc711f9",
+      "bytes": 572531
+    }
+  ],
+  "preservation": {
+    "priorFiles": 41,
+    "addedPayloads": 13,
+    "addedIndex": 1,
+    "totalExpectedFiles": 55,
+    "productFilesChanged": 0,
+    "force": false
+  },
+  "currentWork": {
+    "actualSourcePublished": [
+      {
+        "commit": "53b1c4d4f8ef155fa7553cf06a0471e94ba2e0aa",
+        "tree": "0eab448c0bff527451a6ad0537789fb165d06476",
+        "soleParent": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+        "scope": "OriginalHost tool contribution,4production+newfixture,875+/12-",
+        "closure": "13calls3writes10reads,release10:25:18.621/laterACK10:25:23.263UTC; 7methods8invocationsNOT_RUN"
+      },
+      {
+        "commit": "be4c473f3d9d6b6625050e9c2cc7511514ac7af1",
+        "scope": "Original DetailView uninstall reporting,30+/6-",
+        "closure": "9calls3writes6reads,release09:58:31.366/laterACK09:58:41.852UTC; nativeNOT_RUN"
+      },
+      {
+        "commit": "502ba2e480f6ab19f2ad9a4dc16b63c2f631d0e1",
+        "tree": "1343001c0b85237e3ceaf46467685d436aa6d9a3",
+        "soleParent": "be4c473f3d9d6b6625050e9c2cc7511514ac7af1",
+        "scope": "Diagnostics fourper-server runtimecontrols47+/10-",
+        "closure": "9calls3writes6reads,release10:23:13.315/laterACK10:23:20.697UTC; nativeNOT_RUN"
+      },
+      {
+        "commit": "939e02fcabc19495adf95c955397729fc000f404",
+        "tree": "a1807519e8be2af8326700caea6e26a8db776aae",
+        "soleParent": "502ba2e480f6ab19f2ad9a4dc16b63c2f631d0e1",
+        "scope": "OuterRestart batch admission andper-target failurefeedback,40+/5-,completeinner8826Bunchanged",
+        "closure": "9calls3writes6reads,release10:32:17.251/laterACK10:32:29.506UTC; nativeNOT_RUN"
+      }
+    ],
+    "miniFoundation": "Fourproduction+sixcasefixture cb6b73a8 sourcepeerCLEAR, SDKcoherentparent remains originalshortcuts_source owner composition of exact originalfec268delta+cb6, preserve7004deliveryID ACK. SDKactual fdf3dc88@10:15:18 confirms assignment, no current published composition pin or runtime result yet.",
+    "textStudio": "Msoleproducer authored provider/store/views for registerednativeapp.textstudio, preservesstandalone; explicitnativeapp.textstudio.statev1 envelope with retainedunknownmembers andoriginalcanonicalcodec; instanceUIKit/AppKitrealunmark/endfirstresponder/finaltextcapture; requestUUID/nativeCASresultretainedbeforelatedeliverycheck. Hindependentpeer underway; fullsource/freeze/nativeappadopternotyetqualified. ExactMain67de@10:23:21,PRO9b3,SDK414alllanesnofilewriter, Root/H/Bclear. No newpermissionloop/nativegrant.",
+    "notebook": "Original30229108consumer/6140096enativeproducer sourcecourierf50 authenticates7fullfiles. OriginalboundNotebookEmbeddedContentAccess stage yields notApplied/applied(originalcontent+commit)/unresolved with no postapplythrow. ExistingInline branch isnotebook/richdoconly; originalEditor/PROmustimplementexplicitTextStudioformat/admission/nativeadapter. H53fullAPI deliveredInspector29230fb3/Main35637b05/SDK6d12a516@10:31:50,PRO b60d3d1a@10:32:47.",
+    "pluginNext": "Bnextgenuinepositiveconsumerdefect: existingMCPServerToolsView1648B/e4cab6 calls tools()catch-to-empty andrendersNo toolswithoutfailure. Source-onlyoneview request/erroridentity proposal underway. Exactnewpath joinsrequestedMainA bf9214fc/SDKb39e7c5d/PRO960b03d4@10:35:13; Root/H/Mclear. Do notinferotherownerabsence.",
+    "mainRelease": "OriginalUI46job86ebc7d42f40 actuallyfailedexit1@09:50:11.753806; initialiPhoneen12=11PASS1FAILDynamicType height38<77.248 afterrotation. ActualBphysicalFULL7e5035/800663 reportedqualifiedbyoriginalA. OriginalMainsolecomposer/nativeeditorfixowner; latesthelddiagnosticobserver-onlye2ed28b, nofocusednativeentry/resultheld. Prior55native results retainedwithoutreplay;149204notuploaded.",
+    "miniRelease": "Originalinput30/restoration660both0. A67de expresslyholds untilactualMainadoption/FULL/capacityrecovery; nofutureallocation. Fulloriginal12pins/argv/3GCPstages and thresholds inSXC101verbatimpriorcontext, no rerender/reprepare. Historicalhreq_d6d1b8bd810d4289 UNKNOWN.25GiBRAM4MiBNEW remainscharged withoutnewprobe/retry. ExistingoriginalP1Mac1job24abe4753bf6 entered120s/.5GiBRAM64MiBNEW; physicalFULLnotyetheld. OldNode-readMac1natural0/FULL retained; notcache/sourcequalification.",
+    "signing": "No currentauthenticated149204/Mini8403 buildreservation/keychainidentity/all13profiles/ASCtuple. ActualoriginalAsanaDec7metadata remains historicalonly. A67deholdsnone. ExistingFINAL05 cae5cb00/integrator8e969332 requested@10:20:16; noresponseheld,noAppleloginretry/nocredentialsread/noTestFlightclaim.",
+    "uiLab": "Separateexperimentbranches remainpendinguserapplicationapproval.",
+    "agents": "Root+3internalchildren running; Hcompletedpublication andnowindependentMTextStudiopeer, MsoleTextStudioauthor,BnewToolsViewauthor. Originalexternalowners maintainallother scopes."
+  },
+  "reports": {
+    "mail": {
+      "id": "1a269bf9f95f2453",
+      "to": "davidpovarski1@gmail.com",
+      "subject": "עדכון התקדמות Hanlin — כשל הממשק בטיפול, תיקון הסרה פורסם וחיבור MiniApps מתקדם",
+      "sameBody": true,
+      "sent": true,
+      "internal_date": "1797070495000",
+      "actualUTC": "2026-12-12T10:14:55.000Z",
+      "nextDueUTC": "2026-12-12T10:44:55.000Z",
+      "bodyPin": {
+        "bytes": 6051,
+        "sha256": "7684192bcc616a1ee5ae533fb2e8bea074c2b7f4217a71714a8d62a887b86f26"
+      }
+    },
+    "mailKeys": "root2661-mail-request/provider;root2662-mail-read-qualified;actual10:14:55SENT,next10:44:55UTC,noresend",
+    "rootAsana": {
+      "task": "1221434584567021",
+      "gid": "1221437922479867",
+      "created_at": "2026-12-12T10:34:33.420Z",
+      "exactText": true
+    },
+    "pluginComments": [
+      "1221437707015501@09:58:53.766UTC",
+      "1221438002861994@10:23:33.935UTC",
+      "1221437803394301 actual939comment"
+    ],
+    "heartbeat": "Actual10:31:52UTC working root2673-heartbeat-request/provider",
+    "currentContext": "SXC101 before this anchor; successor saves current facts and the unchanged original12-pin restoration contract."
+  },
+  "verificationPlan": "Currentref exactlyfc8 observed. Add13existingpayloadblobs+newindex tobaseTree; createsoleparentcommit. Readimmutable rawcommit/completecompare/directory/index, verify14addedpaths+41unchangedoldblob/sizes/0productchanges, expected-head FF forcefalse, finalref. Neverretryanuncertainwrite."
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "ROOT_HANLIN_ORIGINAL_TOOL_CONTRIBUTION_PRODUCTION_PEER_V1",
+  "status": "SCOPED_SOURCE_CLEAR_WITH_EXPLICIT_UNFINISHED_INTEGRATION",
+  "reviewer": "/root",
+  "producer": "/root/hanlin_release",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+  "baseTree": "4b9d9c508a21a0af314f1affa995002e03445569",
+  "sourceCustody": {
+    "gitBlob": "7e7cd9239d50f1a736d8c0a366cff9467a57be6d",
+    "bytes": 2885245,
+    "sha256": "d4201c70b16a44d96ffb1525d599e425ad725e5007109564ca69b4847a853a66",
+    "completeEntries": 143,
+    "aggregateBytes": 2680217,
+    "read": "One actual complete Git blob read; all143 UTF8 byte counts/SHA256 pins authenticated. Initial local entry-field mismatch(content/text) was corrected from the held data, with no repeated source GET."
+  },
+  "production": [
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+      "before": {
+        "bytes": 9437,
+        "sha256": "029db30179906447fc10e591485d484f9a1b7a462613fada5dccd0a8391ffce3",
+        "gitBlob": "0803fab76cfed42207ab792e3b4e5f366607021a"
+      },
+      "after": {
+        "bytes": 20804,
+        "sha256": "3c5833e438fe58206a0cf1d8d7b15c5e0a0cdf0565963912248bb3806289ee93",
+        "gitBlob": "e49f4f659291a4db4324591690e9948df27802e9"
+      },
+      "hunks": 5,
+      "adds": 198,
+      "dels": 8,
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolCatalog.swift",
+      "before": {
+        "bytes": 4894,
+        "sha256": "d2fa62d9389a97692d74b0c332540310e416a8a5e7a978935880159ec7ac60f0",
+        "gitBlob": "5e47a6b8e3c9f957d8fa856516b4d06d3eced738"
+      },
+      "after": {
+        "bytes": 5625,
+        "sha256": "e554874d6d4355607a007dcd2110b4318159336fc16b0c917bef8a5f7aee20c1",
+        "gitBlob": "6d1e523a6f9c3c70104b409634c35e67460f9448"
+      },
+      "hunks": 2,
+      "adds": 15,
+      "dels": 2,
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+      "before": {
+        "bytes": 19578,
+        "sha256": "2cef8c2799de25db00c0d9316bcb6f281bd8776a02f4987823bd54d42517403b",
+        "gitBlob": "4536af7080356c68d3319fc27686c75631724b14"
+      },
+      "after": {
+        "bytes": 29125,
+        "sha256": "24db64aee5de5f37bf1e471059654ac7791fd952d6ef71ceb0854ab5e4616ed5",
+        "gitBlob": "22a8bacf702dfb567715b635c7075c32ce79da47"
+      },
+      "hunks": 3,
+      "adds": 158,
+      "dels": 2,
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "before": {
+        "bytes": 138258,
+        "sha256": "e200f0a104425ea7c88a520c3632ae66589bc8553b30ca1c156518cdc18df914",
+        "gitBlob": "d4a8d798cc63d2a83460e5523170be2bd90c5f2e"
+      },
+      "after": {
+        "bytes": 138297,
+        "sha256": "36c52c3fae81491287b5e87c47450963e8bbb9564611700d43f7fd5edb1d2b18",
+        "gitBlob": "ee31547866a20087f328e86165b44a214c44a51a"
+      },
+      "hunks": 1,
+      "adds": 1,
+      "dels": 0,
+      "forwardExact": true,
+      "inverseExact": true
+    }
+  ],
+  "preservation": {
+    "originalSessionContextByteIdentical": true,
+    "originalCanonicalCatalogHashByteIdentical": true,
+    "completeOrdinaryExecutorByteIdentical": true,
+    "ownerAllOther138258BytesExact": true,
+    "childBinding": "One39-byte childHost.splitSession = child assignment after actual child Session construction; original !store.isChild split gate remains."
+  },
+  "findings": [
+    "Public installation accepts only the same concrete original Host and capability/profile source, validates the genuine full issued session/displayed lifetime around awaited catalog preflight, installs one finite contributor and returns the unchanged original Services value. It introduces no substitute host, dispatcher, runtime, registry or grant store.",
+    "Original catalog schemas/descriptors and their relative order are retained. Additional declarations pass canonical validation, original alias/logical-identity reservations and aggregate deterministic hashing. The original executor continues to require the exact aggregate routingTableRevision; no invocation revision is rewritten.",
+    "Prepared original native/provider identities remain reserved even when profile visibility hides them. Restricted original capability selections do not gain contribution routes. Default/disabled/direct exposure uses the same stable-reference mapping as the original HanlinAgentToolScope, and original explicit-selection preparation remains in place. Direct schema budget is checked before returning the combined step.",
+    "Both root and child contribution validation refer to their genuine retained original Session. The original dispatcher isReserved verifies unresolved original call/result IDs, full issued session, run, step, provider call, logical route, alias and exact original argument bytes. The executor UUID only owns task cancellation/lifetime; it is not dispatch authority.",
+    "Exact schema validation and portable projection run before domain entry. Current route, context, deadline, original reservation, profile/restriction and effective consent are rechecked across awaits. The provided repeatable validator uses the existing original approval scope/store without opening a second confirmation dialog.",
+    "The C1 strong source-adapter capture was corrected before any C1 write. Current callback captures only the immutable contribution UUID and value data, with weak original Host/Session; the nested execution validator holds the executor weakly. Actual operation lifetime still retains the domain during its in-flight call, as needed.",
+    "Read-only completed results are revalidated before disclosure. A returned confirmed write receipt must match invocation/logical/context and retain its nonempty bounded reconciliation reference. It is not re-admitted after completion, so cancellation or subsequent retirement cannot erase a returned durable effect. Post-entry throws retain honest uncertainty for writes; no automatic retry or fabricated rollback is introduced.",
+    "The original cancellation owner now also cancels contributed tasks. Domain authority still owns native dispatch and receipt truth; the facade does not manufacture document revisions, native selections or worker-drain acknowledgements."
+  ],
+  "fixtureDisposition": {
+    "owner": "/root/backlog_product",
+    "status": "Independent focused C3 source peer reported CLEAR after one exact-scope cleanup correction; complete final B records and C3 small successor are separate from this production peer.",
+    "originalC2": "28336B/9d1ae51cd54bcd47eccdf445579f28ceccae59ca33dc7e92110f42245d7ccba9/Git6810a5445fc8e13cfb3290e1655efd0ce70231a0",
+    "finalC3": "28360B/Git4df330b746fe4b730a1558135a629f43f2569d81, single24-byte grant.scope == scope && insertion; allfour production files unchanged.",
+    "limits": "Seven methods/eight invocations AUTHORED_NOT_RUN. Profile case exercises the real adapterless host branch; populated composer/prepared-adapter integration is not covered. Atomic revision case proves refusal, and confirmed receipt is synthetic at the real dispatcher boundary, not a native document write."
+  },
+  "unfinishedIntegration": [
+    "Compile and execute the new fixture in the real application target graph. This peer is static source review, not compiler, native UI or release acceptance.",
+    "Original Notebook owner must adapt HanlinTorahToolContributor/authority to this callback. Native quote insertion stays unavailable until genuine document/revision/selection authority and correlated durable receipt exist.",
+    "The actual AI_Hanlin graph has no HanlinTorahTools/TorahInspectorCore dependency. This generic port uses existing imports and does not silently alter manifests or claim direct Torah adoption.",
+    "Original torah_get_section/search_text collisions must remain rejected where those prepared routes exist.",
+    "New composer selections and deferred tool_search discovery need original capability metadata/consumer integration; the withdrawn profile/selection helper edits remain absent.",
+    "No automatic Main740b/Notebook adoption or TestFlight credit. Exact source publication must use actual final C3 fixture/metadata and isolated branch."
+  ],
+  "correctionRequestedForReviewedProduction": false,
+  "checks": "Strict whole forward/inverse of all4 existing production files,372 additions/12 deletions in11 hunks; complete143-record custody authentication and separate preservation comparisons. No accepted test replay or runtime operation.",
+  "ownerJoins": "Root lanes plus actual Main591cc74f, PRO259ae5 and SDK98e5b9ba cover exact fourth assignment; prior three production/newfixture joins already complete.",
+  "native": "NOT_COMPILED_NOT_RUN"
+}

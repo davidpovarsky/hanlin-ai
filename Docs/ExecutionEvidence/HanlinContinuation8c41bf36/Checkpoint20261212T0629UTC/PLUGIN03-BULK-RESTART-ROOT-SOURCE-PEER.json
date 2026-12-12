@@ -1,0 +1,79 @@
+{
+  "schema": "ROOT_PLUGIN03_OUTER_RESTART_WORKERS_PEER_V1",
+  "status": "SOURCE_CLEAR_NOT_COMPILED_NOT_RUN",
+  "taskID": "1221194469175870",
+  "candidate": "b_plugin03_bulk_restart_feedback_candidate01",
+  "actualParent": "502ba2e480f6ab19f2ad9a4dc16b63c2f631d0e1",
+  "actualParentTree": "1343001c0b85237e3ceaf46467685d436aa6d9a3",
+  "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServerDiagnosticsView.swift",
+  "proposal": {
+    "gitBlob": "0b06a4ee54550150987c83cf8195439d12cac75a",
+    "bytes": 228769,
+    "sha256": "88ec140b4a9dd9e96989a88519445d096fc02d9c879a72cba5ae9dcf9f168a08"
+  },
+  "mechanical": {
+    "entryCount": 33,
+    "aggregate": 196161,
+    "forwardExact": true,
+    "inverseExact": true,
+    "hunks": 3,
+    "adds": 40,
+    "dels": 5,
+    "before": {
+      "bytes": 10363,
+      "sha256": "b38afb4aab9ecb035acf6ee0776335a284c60eaed30d466a7a771e4f2fcc29a3"
+    },
+    "after": {
+      "bytes": 11901,
+      "sha256": "937ab2df3e78750365cde1f318b4f12a8d947234a202b5c93c59e403f0deb0b1"
+    },
+    "patch": {
+      "bytes": 3031,
+      "sha256": "42e67cd2a955d0588ed5eff32664e2abda587713b11cae497eae0be742a5c1d3"
+    },
+    "innerExact": true,
+    "innerPin": {
+      "bytes": 8826,
+      "sha256": "48e97f652c748f7bf234e219cc1ac648729a66fe2995ec13177f97d378d24fcc"
+    }
+  },
+  "review": [
+    {
+      "subject": "Acceptance and identity",
+      "finding": "The guard and local flag occur synchronously before Task creation. The accepted request captures exactly the currently running descriptors once. Later operations use the current provider descriptor found by selected UUID, and repeat the original running eligibility after earlier awaits. This prevents a queued duplicate request within this view and prevents a stale captured descriptor being passed to the original provider."
+    },
+    {
+      "subject": "Failure visibility",
+      "finding": "The original nonthrowing restart wrapper records a shared lastError that later successful reportOperation clears, while this outer view never renders that shared property. The candidate catches the original throwing restartReporting for each selected target and retains failures by UUID, displaying the captured target name. Later successes leave those failures present, including when a row is renamed or removed. A missing selected row records the existing serverNotFound error."
+    },
+    {
+      "subject": "Attempt and cancellation semantics",
+      "finding": "Each accepted selected target has at most one call in this loop. A thrown failure does not retry that target or prevent the remaining original selected cohort from being considered. The change does not establish an atomic batch, rollback, cancellation frontier or global serialization beyond each existing provider admission."
+    },
+    {
+      "subject": "Actual provider contract",
+      "finding": "The full original provider and remote error lineage were previously reviewed in Root8bd9bb0b and the complete da388a16 custody. The candidate uses unchanged requirePersistentStorage, provider administration admission, configuration-enabled guard and controller.restart; catches use the existing qualified error boundary. Original runtime API and complete reporting blocks in this proposal match that retained interface. No new credential resolution/rendering is introduced."
+    },
+    {
+      "subject": "Preservation",
+      "finding": "Strict full-file forward and reverse application both match. Only the outer view changes in 3 hunks,40 additions and5 deletions. The complete 8826-byte inner MCPServerDiagnosticsView, including published per-server Start/Stop/Restart/Refresh/Preload and status helpers, is byte-identical. Original outer navigation, Node status, logs, loading and retry UI remain."
+    }
+  ],
+  "ownership": {
+    "author": "B backlog_product, existing isolated Plugin03 branch",
+    "currentMain": "591cc74f4a1a4c48830fefc663f13adf whole-path no-writer",
+    "currentPRO": "259ae5e0d97442858f048aeda47fbf16 whole-path no-writer",
+    "currentSDK": "41497bf684774b9b95671c1fdd8a12db Diagnostics no-writer; informational new-hunk handoff remains",
+    "rootHM": "No competing writer in this file",
+    "newPermissionRoundRequired": false
+  },
+  "limits": [
+    "Source review only. No compiler, SwiftUI interaction, runtime restart or native test executed.",
+    "The busy flag is local to this outer view; no whole-batch backend lease or cross-screen exclusion is added.",
+    "Captured names are request-local display evidence, not a claim that a removed server remains configured.",
+    "No success receipt or no-effects guarantee is inferred from an absent local error."
+  ],
+  "testsAuthored": 0,
+  "nativeEntries": 0,
+  "sourcePublicationAtPeer": false
+}

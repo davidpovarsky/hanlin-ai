@@ -1,0 +1,66 @@
+{
+  "schema": "ROOT_PLUGIN03_DIAGNOSTICS_RUNTIME_SCOPED_SOURCE_PEER_V1",
+  "status": "SOURCE_CLEAR_NO_CORRECTION_REQUESTED",
+  "reviewer": "/root",
+  "producer": "/root/backlog_product",
+  "taskID": "1221194469175870",
+  "proposal": {
+    "gitBlob": "910bb6ef9cfa9f4145e2fc1095075a5526a4c9db",
+    "bytes": 48043,
+    "sha256": "2f1c5e015d081aa93ab2863005e859d6756838355c87b7e3c174986c61718da0"
+  },
+  "actualParent": "be4c473f3d9d6b6625050e9c2cc7511514ac7af1",
+  "actualParentTree": "e06be95ba26d4196cef295cb53fa8a7e2ea1f2fd",
+  "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServerDiagnosticsView.swift",
+  "mechanical": {
+    "entries": 10,
+    "aggregateBytes": 41715,
+    "before": {
+      "bytes": 8676,
+      "sha256": "c9f2ee6340e3093c40b473854e634a2775b7e9ca926229f7b94185ac37d6736d"
+    },
+    "after": {
+      "bytes": 10363,
+      "sha256": "b38afb4aab9ecb035acf6ee0776335a284c60eaed30d466a7a771e4f2fcc29a3"
+    },
+    "patch": {
+      "bytes": 4743,
+      "sha256": "b65640ca601f9a45025b744d4c7f18c10f45073f3e29d38c2993f3e86ca89d69"
+    },
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "hunks": 4,
+    "adds": 47,
+    "dels": 10,
+    "native": "NOT_COMPILED_NOT_RUN"
+  },
+  "preserved": {
+    "outerDiagnosticsAndBulkRestartByteIdentical": true,
+    "acceptedPreloadBodyIdenticalAfterOnlyExplicitRuntimeBusyGuard": true,
+    "statusPathCanAndPhaseHelpersByteIdentical": true,
+    "actualFourReportingAPIsMatchCompleteOriginalProvider": true
+  },
+  "findings": [
+    "The original four buttons awaited nonthrowing wrappers and this form did not render provider.lastError. Original feature-disabled, storage or administration refusals need not change the controller status. The new local failure therefore covers a concrete previously silent request outcome.",
+    "One synchronous local flag excludes the four runtime actions and existing Preload within this presentation before Task scheduling. The captured genuine ID resolves the current provider row inside the MainActor Task; missing rows use the existing serverNotFound failure. Original global administration remains authoritative.",
+    "The candidate calls the existing throwing start/stop/restart/refresh APIs. It retains a failure tagged with the captured server ID and renders only for the matching current server. It neither fabricates running/stopped status nor clears the error on unrelated provider refresh. A later admitted request clears only its old local error.",
+    "The original canStart/canStop/canRestart and refresh-running UI conditions remain. The local helper adds no backend mutex, retry, stop guarantee, credential policy or storage transaction.",
+    "Distinct uncovered remote-text risk was traced once by the original producer using retained controller/config/binding and exactly three positive transport/exchange/framing reads. Root authenticated all45 complete successor records, matched the exact closed transport enum to its original full source and checked the actual sanitizer, resolver and retirement branches against that retained trace. No generic redaction change was requested."
+  ],
+  "remoteBoundary": {
+    "capsule": "da388a16ce762fd0520d01c120a38a10968c8220",
+    "bytes": 415259,
+    "sha256": "0bd13d9df58b6628f5d5cac2a7afb6c086acf2970f7ce723a5c867d5ca3eec93",
+    "completeRecords": 45,
+    "aggregateBytes": 373065,
+    "trace": "runtime-contract/FINDINGS.json 7066B/SHA79f61001c719247042fa0ae5c25724e0de65ab3c46ec72f8f025196edf8d2877",
+    "specificResult": "Remote start/restart resolve to existing fixed server errors; refresh preserves only cancellation or closed server/transport errors; transport errorDescription contains fixed enum rawValue only. Remote stop does not rethrow retirement task errors; its reported failed-status text retains the original already-visible/sanitized boundary. No live endpoint, credential or network test."
+  },
+  "limitations": [
+    "NOT_COMPILED_NOT_RUN. No runtime action or accepted-test replay.",
+    "A failed operation may already have effects. No rollback, no-effect, physical shutdown or successful connection claim.",
+    "This is the four settings actions' source boundary, not a general credential/logging audit.",
+    "Source publication still uses actual expected-head parentbe4 and current owner facts; remaining original SDK scope join is separate."
+  ],
+  "publication": "Reviewed concrete7709-byte plan223c7767b4c78acbcf69ba67b18f96a35161dda19b263f579959981991cad521:9calls3W6R,sole1006441bf5b0e5postimage47+/10−,expectedbe4forcefalse. Root performs no source/ref write."
+}
