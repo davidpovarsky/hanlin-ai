@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-12-12T04:27:12.384974+00:00",
+  "base": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "production_change": {
+    "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html",
+    "before_sha256": "2251ca801b97e81abc53f59a1e53334e3e74674669b4ea35c65065c5a198bb33",
+    "after_sha256": "41d7054599229ebd9c7e9a78b98b1eafa4bc8a2b3e445f66e84b4c1a7aaf06ac",
+    "bytes_before": 489,
+    "bytes_after": 487,
+    "directives_changed": [
+      "img-src",
+      "media-src"
+    ],
+    "restriction": "Explicit file scheme only instead of self. No HTTP/HTTPS/data/blob media permission added. Original WK read-access directory remains unchanged."
+  },
+  "evidence": {
+    "native12_result": "027f40ed906da10284c57efd444e7bdea8ddd02411f13c3d4b6381048a60e80c",
+    "full": "2f33a016b8f25a6ded9a2dff69a110468ac7e7b520645844ab00b37e50fbc08b",
+    "actual_first_failure": "Original React bundled-media method at709 waits for the image policy rejection event; exact original failure PCs/dSYM resolved this callsite. Its initial bundled image rendered. Deferred670 captured four incomplete sockets. Five gallery eligibility failures are separate and not claimed fixed.",
+    "symbolication_receipt": "9df1b59d",
+    "installed_resource": "Installed app267 HTML exact489B/SHA2251ca80 equals original b318; stale installed HTML is ruled out."
+  },
+  "primary_source": {
+    "repository": "WebKit/WebKit",
+    "path": "Source/WebCore/page/csp/ContentSecurityPolicySource.cpp",
+    "blob": "aae66461cfa73a2795fc599568297bec1586d62b",
+    "url": "https://github.com/WebKit/WebKit/blob/main/Source/WebCore/page/csp/ContentSecurityPolicySource.cpp",
+    "inference": "Upstream source shows special secure-scheme matching for self and a host-empty scheme-only match. This explains why an explicit file scheme is needed for a local-file media policy; this does not identify the exact installed OS WebKit revision."
+  },
+  "unchanged": {
+    "original59_test_sha256": "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84",
+    "assertions": true,
+    "bridge_js": true,
+    "catalog_manifest": true,
+    "generator": true,
+    "swift_source": true,
+    "pins": true,
+    "runtime": true,
+    "original_allowingReadAccessTo_directory": true
+  },
+  "acceptance": "Source-only. Existing original bundled React native test is the regression oracle; it has not yet been rerun. No native59/mounted14/product acceptance.",
+  "ownership": "Isolated root-owned worktree; no existing producer/product branch modified. Main/A notified for coordination; final product merge/release remains PRO02.",
+  "preparation_incident": "Initial sparse-checkout setup had no index materialization and no HTML file was changed. Original HEAD read-tree materialized the exact scoped file; clean status was required before this single two-token patch."
+}

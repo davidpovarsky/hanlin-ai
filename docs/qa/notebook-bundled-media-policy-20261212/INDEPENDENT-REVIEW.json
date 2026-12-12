@@ -1,0 +1,26 @@
+{
+  "atUTC": "2026-12-12T04:30:38.814588+00:00",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "disposition": "SOURCE_CLEAR_NATIVE_ACCEPTANCE_PENDING",
+  "base": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "candidatePath": "/mnt/development/projects/hanlin-bundled-media-file-policy-5d1c1ec6/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html",
+  "candidateSHA256": "41d7054599229ebd9c7e9a78b98b1eafa4bc8a2b3e445f66e84b4c1a7aaf06ac",
+  "sourceNoteSHA256": "65dea9b41f1740adf8295a6fb6334d4ac636dc3cdd78dd42060ec5e453880d1b",
+  "verified": [
+    "Exactly two token replacements in the only changed tracked source path: img-src/media-src self to explicit file scheme;489 to487 bytes. Reversing both replacements reproduces original2251ca80 exactly.",
+    "Native59 test index blob remains exactc21c4fac. No Swift, JavaScript, generator, Package, project, pin or action changes in tracked source diff.",
+    "OpenUIRendererConfiguration.documentPageName still selects restricted HTML only for bundledOnly. Live index.html is unchanged.",
+    "Both original OpenUIBlock loadFileURL calls retain the exact resource-directory allowingReadAccessTo scope.",
+    "Original positive bundled relative SVG oracle697, CSP event709, no accepted socket713, foreign-file failure716, positive restore721, original public Refresh728-733 and entrypoint740 assertions remain intact.",
+    "Scripts/OpenUI/build.mjs writes only the normal index.html in its original shown source; the distinct restricted sibling remains independently tracked. No generator output was manually installed into Products."
+  ],
+  "assessment": "Explicit file scheme is a narrowly scoped media-source restriction consistent with the intended bundled-file path. It does not by itself enforce filesystem directory confinement; that separate original WK read-access boundary remains unchanged and its original foreign-file oracle must still pass.",
+  "primarySourceQualification": "Root source note cites exact upstream WebKit blobaae66461 as the implementation inference. This review makes no claim about the exact installed OS WebKit revision or an already observed fixed result.",
+  "actualEvidence": "Native12 first failure is exact React caller709, proven by original PCs and app267 dSYM; original installed HTML equals old2251ca80. Five gallery initial eligibility waits and one trusted-native AX lookup are separate.",
+  "remainingNativeRequirements": [
+    "Rebuild/copy/sign the changed source resource through the original producer path, then authenticate installed487B/SHA41d70545 and all original source/product/descriptor/pin invariants.",
+    "Run the unchanged complete original native acceptance under a separately admitted original attempt; no native13 authorization is inferred from this source review.",
+    "Original Refresh AX step728 remains an unreached predicate in native12; this review does not claim it already passes or is repaired by CSP."
+  ],
+  "reviewExecution": "Source reads only. First sparse-worktree file read found test absent on disk; corrected inspection used original Git index blob without expanding the sparse tree. No tests or Mac action for this review."
+}
