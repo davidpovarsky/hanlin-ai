@@ -1285,10 +1285,16 @@ final class HanlinScriptingPlatform {
     }
 
     func setEnabled(_ enabled: Bool, for id: HanlinInstalledPackageID) async {
-        guard !isTransferringProductData else { return }
+        _ = await setEnabledWithAcknowledgement(enabled, for: id)
+    }
+
+    /// True means the original enablement and refresh sequence returned normally.
+    /// False may follow a committed state change; it does not imply restoration.
+    func setEnabledWithAcknowledgement(_ enabled: Bool, for id: HanlinInstalledPackageID) async -> Bool {
+        guard !isTransferringProductData else { return false }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
-        guard let store else { return }
+        guard let store else { return false }
         do {
             try invalidateExtensionWidgets(for: id)
             if !enabled, activeApplicationID == id { dismissActiveApplication() }
@@ -1296,8 +1302,10 @@ final class HanlinScriptingPlatform {
             if !enabled { widgetPublicationDiagnostics[id] = nil }
             installedPackages = try await store.snapshots()
             try await refreshExtensionSnapshot()
+            return true
         } catch {
             activity = .failed(Self.safeMessage(error))
+            return false
         }
     }
 

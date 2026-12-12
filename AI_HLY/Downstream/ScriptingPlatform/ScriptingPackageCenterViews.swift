@@ -381,6 +381,8 @@ struct ScriptingInstalledPackageDetailView: View {
     @State private var uninstallWasNotAcknowledged = false
     @State private var isChangingVersion = false
     @State private var unacknowledgedVersionChangePackageID: HanlinInstalledPackageID?
+    @State private var isChangingEnabledState = false
+    @State private var unacknowledgedEnabledStatePackageID: HanlinInstalledPackageID?
 
     var body: some View {
         Group {
@@ -417,6 +419,20 @@ struct ScriptingInstalledPackageDetailView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(.background)
                     .accessibilityIdentifier("hanlin-package-version-change-error")
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if unacknowledgedEnabledStatePackageID == packageID {
+                Label(String(localized:
+                    "The enabled state change did not finish. The package's state may already have changed. Check its current state before trying again.",
+                    table: "MiniAppPackageLifecycle", bundle: HanlinLocalization.bundle),
+                    systemImage: "exclamationmark.triangle")
+                    .font(HanlinTypography.footnote)
+                    .foregroundStyle(.red)
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(.background)
+                    .accessibilityIdentifier("hanlin-package-enabled-state-error")
             }
         }
         .task(id: packageID) {
@@ -476,6 +492,7 @@ struct ScriptingInstalledPackageDetailView: View {
                 LabeledContent(hanlin: "Version", value: package.record.version.rawValue)
                 LabeledContent(hanlin: "Generation", value: String(package.record.activeGeneration))
                 Toggle(hanlin: "Enabled", isOn: enabledBinding(for: package))
+                    .disabled(isChangingEnabledState || isChangingVersion)
             }
             if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct {
                 HanlinMiniAppCaptureSection(package: package, platform: platform)
@@ -583,7 +600,7 @@ struct ScriptingInstalledPackageDetailView: View {
                 Section(hanlin: "Versions") {
                     ForEach(package.availableGenerations.reversed(), id: \.self) { generation in
                         Button {
-                            guard !isChangingVersion else { return }
+                            guard !isChangingVersion && !isChangingEnabledState else { return }
                             isChangingVersion = true
                             unacknowledgedVersionChangePackageID = nil
                             let selectedPackageID = packageID
@@ -603,7 +620,7 @@ struct ScriptingInstalledPackageDetailView: View {
                                 }
                             }
                         }
-                        .disabled(generation == package.record.activeGeneration || isChangingVersion)
+                        .disabled(generation == package.record.activeGeneration || isChangingVersion || isChangingEnabledState)
                     }
                 }
             }
@@ -631,7 +648,16 @@ struct ScriptingInstalledPackageDetailView: View {
         Binding(
             get: { package.enabled },
             set: { value in
-                Task { await platform.setEnabled(value, for: packageID) }
+                guard !isChangingEnabledState && !isChangingVersion else { return }
+                isChangingEnabledState = true
+                unacknowledgedEnabledStatePackageID = nil
+                let selectedPackageID = packageID
+                Task { @MainActor in
+                    defer { isChangingEnabledState = false }
+                    if !(await platform.setEnabledWithAcknowledgement(value, for: selectedPackageID)) {
+                        unacknowledgedEnabledStatePackageID = selectedPackageID
+                    }
+                }
             }
         )
     }

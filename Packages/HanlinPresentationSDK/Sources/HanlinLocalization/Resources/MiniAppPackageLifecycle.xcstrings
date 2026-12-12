@@ -1,6 +1,28 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "The enabled state change did not finish. The package's state may already have changed. Check its current state before trying again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The enabled state change did not finish. The package's state may already have changed. Check its current state before trying again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי מצב ההפעלה לא הושלם. ייתכן שמצב החבילה כבר השתנה. יש לבדוק את מצבה הנוכחי לפני ניסיון נוסף."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用状态更改未完成。该软件包的状态可能已更改。请先检查其当前状态，再决定是否重试。"
+          }
+        }
+      }
+    },
     "The version change did not finish. The package may already use the selected version. Check its current state before trying again.": {
       "localizations": {
         "en": {
