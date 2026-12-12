@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-12T04:57:37.531857+00:00",
+  "kind": "Source-only consumer graph limitation; no graph or source edits",
+  "producerSource": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+  "consumerSource": "5a4424bcc6974643e8229cdf5fd3268e8f999ea2",
+  "manifest": {
+    "path": "Packages/NotebookHanlinIntegration/Package.swift",
+    "sha256": "6bb1bce70cfb97a088f9947f864021640003696efd3c3ba95201cd889c30f9b3",
+    "bytes": 4413
+  },
+  "binding": {
+    "suppliedRoot": "NOTEBOOK_HANLIN_SDK_ROOT, otherwise NOTEBOOK_UNIFIED_DOCUMENTS_ROOT + /Dependencies/Hanlin",
+    "packageIdentity": "HanlinSDK",
+    "rootGuard": "Absolute existing original Package.swift",
+    "installationGuard": "If .hanlin-sdk/installation.json exists it must be state installed with a valid products array. HanlinApplication is added only when present in that array.",
+    "fullSourceBehavior": "With no installation receipt the original full-source contract includes HanlinApplication.",
+    "platformCondition": "HanlinApplication dependency applies to iOS for both the integration product and its actual test target."
+  },
+  "requiredNativeProof": [
+    "The canonical supplied HanlinSDK root must resolve to the same AI_Hanlin implementation/module owner as the real app host, with no separately linked Application owner.",
+    "The actual installation/full-source graph must include HanlinApplication for the seven consumer cases. A bridge-only installation is insufficient.",
+    "The registered original context must carry genuine configured Notebook hostServices and the canonical Notebook bootstrap; ordinary .hanlin context presence alone is insufficient.",
+    "The original native graph/target/descriptor and separate exact seven-case results still require explicit binding."
+  ],
+  "notEstablishedByThisRead": [
+    "Actual linked module identity",
+    "Actual native target membership",
+    "Configured Notebook app context at runtime",
+    "Native compiler or test success"
+  ],
+  "peer": "Inspector original-contract review 6870f55b plus same-owner follow-up; exact Package.swift independently read by editor",
+  "currentMacAllocations": {
+    "Mac1": 0,
+    "Mac2": 0
+  }
+}
