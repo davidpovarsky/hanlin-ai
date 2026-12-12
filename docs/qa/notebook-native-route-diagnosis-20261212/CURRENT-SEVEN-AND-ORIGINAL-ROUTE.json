@@ -1,0 +1,971 @@
+{
+  "schema": 1,
+  "reviewer": "editor_ud_recovery",
+  "status": "EXISTING_NATIVE_FAILURES_LOCALIZED_ROUTE_AUTHENTICATED",
+  "scope": "Bounded GCP-only read of latest native12 receipts, original source, archived original BFT and existing corrected9ab preparation route. No new native/CI/Mac operation, source change, test rerun, port, install, resolver or admission.",
+  "latestActual": {
+    "testedProduct": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+    "observerSource": "0e74d00fda497e3325f9104ea1b7072392dbdc46",
+    "methods": 36,
+    "invocations": 59,
+    "passed": 52,
+    "failed": 7,
+    "skipped": 0,
+    "reconciliation": "IDENTITY_AND_COMPLETENESS_PASS",
+    "naturalExitCode": 65,
+    "timedOut": false,
+    "resourceAbort": null,
+    "evidence": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-12-actual/FINAL-NATIVE12-HANDOFF.json",
+      "sha256": "4463c80f81066b9bb25203fcefbdb8b62a0bd215d0c3a2333e75cd5c3284452c",
+      "bytes": 2307
+    },
+    "result": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-12-actual/original-reconciliation-inputs/RESULT.json",
+      "sha256": "027f40ed906da10284c57efd444e7bdea8ddd02411f13c3d4b6381048a60e80c",
+      "bytes": 10486
+    },
+    "reconciliationReceipt": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-12-actual/original59-reconciliation/RECONCILIATION.json",
+      "sha256": "f599901a9676d7879adb5ca376afbe343617cba8f6c0ce8d8f8af80e9e64b1b4",
+      "bytes": 1588
+    },
+    "physicalClosure": {
+      "path": "/dev/shm/notebook-native12-closed-raw-5d1c1ec6/original59-native-mac2-12/PHYSICAL-INDEPENDENT-01.json",
+      "sha256": "2f33a016b8f25a6ded9a2dff69a110468ac7e7b520645844ab00b37e50fbc08b",
+      "bytes": 16509
+    },
+    "rawLog": {
+      "path": "/dev/shm/notebook-native12-closed-raw-5d1c1ec6/original59-native-mac2-12/test-without-building.log",
+      "sha256": "b9da5066279f5add8e8f6b580cafc85363daf1608b8fab20abeb5e617c4830b0",
+      "bytes": 380661
+    },
+    "rawArchiveSHA256": "158d1d4c22c4ba6e931c1475db8321e21015fbb8127a96bff05d25725e84f85e",
+    "allResourcesReturned": true
+  },
+  "failures": [
+    {
+      "id": "nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally()",
+      "issueIDs": [
+        2
+      ],
+      "testRunID": 34,
+      "firstCallerLine": 304,
+      "helperLine": 522,
+      "failure": "Initial exact gallery button existence/enablement wait failed.",
+      "unresolved": "No captured AX candidate tree distinguishes absent from matching-but-disabled.",
+      "unreached": "Activation, selected-image reuse, local closing and all subsequent lifecycle assertions.",
+      "publishedCorrection": "9ab public accessibility fixture prerequisite; not natively accepted."
+    },
+    {
+      "id": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+      "argument": "source",
+      "issueIDs": [
+        3
+      ],
+      "testRunID": 35,
+      "firstCallerLine": 343,
+      "helperLine": 522,
+      "failure": "Initial exact gallery button existence/enablement wait failed.",
+      "unresolved": "Absent versus disabled remains unresolved.",
+      "unreached": "Activation, source mutation and retirement assertions.",
+      "publishedCorrection": "9ab public accessibility fixture prerequisite; not natively accepted."
+    },
+    {
+      "id": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+      "argument": "policy",
+      "issueIDs": [
+        4
+      ],
+      "testRunID": 36,
+      "firstCallerLine": 343,
+      "helperLine": 522,
+      "failure": "Initial exact gallery button existence/enablement wait failed.",
+      "unresolved": "Absent versus disabled remains unresolved.",
+      "unreached": "Activation, policy mutation and retirement assertions.",
+      "publishedCorrection": "9ab public accessibility fixture prerequisite; not natively accepted."
+    },
+    {
+      "id": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+      "argument": "navigation",
+      "issueIDs": [
+        5
+      ],
+      "testRunID": 37,
+      "firstCallerLine": 343,
+      "helperLine": 522,
+      "failure": "Initial exact gallery button existence/enablement wait failed.",
+      "unresolved": "Absent versus disabled remains unresolved.",
+      "unreached": "Activation, navigation mutation and retirement assertions.",
+      "publishedCorrection": "9ab public accessibility fixture prerequisite; not natively accepted."
+    },
+    {
+      "id": "nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved()",
+      "issueIDs": [
+        6
+      ],
+      "testRunID": 38,
+      "firstCallerLine": 401,
+      "helperLine": 522,
+      "failure": "Initial exact gallery button existence/enablement wait failed.",
+      "unresolved": "Absent versus disabled remains unresolved.",
+      "unreached": "Activation, parent removal and retirement assertions.",
+      "publishedCorrection": "9ab public accessibility fixture prerequisite; not natively accepted."
+    },
+    {
+      "id": "bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh()",
+      "issueIDs": [
+        7,
+        8
+      ],
+      "testRunID": 45,
+      "firstCallerLine": 709,
+      "helperLine": 896,
+      "failedPredicate": "window.__mediaViolations.some(v => v.directive === 'img-src' && v.uri.startsWith('https://localhost:'))",
+      "priorPositive": "Original bundled-image positive predicate at697 completed before709.",
+      "secondaryIssue": {
+        "line": 670,
+        "description": "Same invocation's deferred images.failures check recorded four 'incomplete request: 35' strings; these are not four extra invocations."
+      },
+      "unreached": "Later socket denial713, foreign file716, restore721, refresh728–733 and entrypoint740 assertions.",
+      "publishedCorrection": "68fdb changes only bundled restricted-page img-src/media-src from self to file:. Source reviewed; runtime acceptance pending."
+    },
+    {
+      "id": "bundledNativeImageUsesOnlyExplicitTrustedValue()",
+      "issueIDs": [
+        9
+      ],
+      "testRunID": 46,
+      "firstCallerLine": 756,
+      "failure": "findGalleryElement(identifier: 'hanlin-editorial-photo', in: host.view) returned nil after original onAppear readiness.",
+      "unresolved": "This is not proof the image was visually absent.",
+      "unreached": "Image trait757 and later explicit foreign-value denial.",
+      "publishedCorrection": "9ab public accessibility fixture prerequisite; not natively accepted."
+    }
+  ],
+  "localizationEvidence": {
+    "firstFailedPredicates": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-12-actual/FIRST-FAILED-PREDICATES.json",
+      "sha256": "9df1b59d8270e70cd17621202a516e46a795ab62ad4b27facb7dac5362eb33ea",
+      "bytes": 65791
+    },
+    "exactIssueStacks": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-12-actual/EXACT-FAILED-ISSUE-STACKS.json",
+      "sha256": "606095f7dddd76ec931955acbfd1b171beb3cc281495409f0c6bf4c20c2024a3",
+      "bytes": 55196
+    },
+    "axQualification": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-12-actual/AX-PREDICATE-SOURCE-QUALIFICATION.json",
+      "sha256": "9bfc25192fd5c7377b0fd3f201b2ce855045c2bc35abd36496fa73b5c171ed85",
+      "bytes": 1116
+    },
+    "issueRecords": [
+      {
+        "issueID": 2,
+        "testRunID": 34,
+        "test": "nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally()",
+        "arguments": [],
+        "reportedIssueLine": 902,
+        "message": "Expectation failed: condition(): The actual mounted original renderer did not reach its expected state"
+      },
+      {
+        "issueID": 3,
+        "testRunID": 35,
+        "test": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+        "arguments": [
+          {
+            "identifier": null,
+            "parameterName": "change",
+            "description": "\"source\"",
+            "debugDescription": "\"source\"",
+            "typeName": "String"
+          }
+        ],
+        "reportedIssueLine": 902,
+        "message": "Expectation failed: condition(): The actual mounted original renderer did not reach its expected state"
+      },
+      {
+        "issueID": 4,
+        "testRunID": 36,
+        "test": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+        "arguments": [
+          {
+            "identifier": null,
+            "parameterName": "change",
+            "description": "\"policy\"",
+            "debugDescription": "\"policy\"",
+            "typeName": "String"
+          }
+        ],
+        "reportedIssueLine": 902,
+        "message": "Expectation failed: condition(): The actual mounted original renderer did not reach its expected state"
+      },
+      {
+        "issueID": 5,
+        "testRunID": 37,
+        "test": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+        "arguments": [
+          {
+            "identifier": null,
+            "parameterName": "change",
+            "description": "\"navigation\"",
+            "debugDescription": "\"navigation\"",
+            "typeName": "String"
+          }
+        ],
+        "reportedIssueLine": 902,
+        "message": "Expectation failed: condition(): The actual mounted original renderer did not reach its expected state"
+      },
+      {
+        "issueID": 6,
+        "testRunID": 38,
+        "test": "nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved()",
+        "arguments": [],
+        "reportedIssueLine": 902,
+        "message": "Expectation failed: condition(): The actual mounted original renderer did not reach its expected state"
+      },
+      {
+        "issueID": 7,
+        "testRunID": 45,
+        "test": "bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh()",
+        "arguments": [],
+        "reportedIssueLine": 896,
+        "message": "Expectation failed: observed: The actual WK page did not observe the expected source update"
+      },
+      {
+        "issueID": 8,
+        "testRunID": 45,
+        "test": "bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh()",
+        "arguments": [],
+        "reportedIssueLine": 670,
+        "message": "Expectation failed: images.failures.isEmpty\nimages.failures → [\"incomplete request: 35\", \"incomplete request: 35\", \"incomplete request: 35\", \"incomplete request: 35\"]\nisEmpty → false"
+      },
+      {
+        "issueID": 9,
+        "testRunID": 46,
+        "test": "bundledNativeImageUsesOnlyExplicitTrustedValue()",
+        "arguments": [],
+        "reportedIssueLine": 756,
+        "message": "Expectation failed: findGalleryElement(identifier: \"hanlin-editorial-photo\", in: host.view)\n\"hanlin-editorial-photo\" → ()\nhost.view → \"hanlin-editorial-photo\""
+      }
+    ],
+    "originalTest": {
+      "commit": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sha256": "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84",
+      "platformGuard": "#if canImport(SwiftUI) && canImport(UIKit) && canImport(WebKit)"
+    },
+    "importantLimits": [
+      "Five gallery failures did not reach the named lifecycle assertions; no lifecycle product defect is established by those failures.",
+      "Traversal already included automationElements; no missing-traversal claim is made.",
+      "React records two issues within one invocation. The secondary deferred error is not assigned a separate causal product diagnosis.",
+      "52 passing invocations remain valid for their actual b318 source; published source fixes do not retroactively convert the seven failures to passes."
+    ]
+  },
+  "publishedCorrections": {
+    "csp": {
+      "commit": "68fdb80c889aca7bdb85dd74dfea6f49b9a27f1a",
+      "parent": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html",
+      "sha256": "41d7054599229ebd9c7e9a78b98b1eafa4bc8a2b3e445f66e84b4c1a7aaf06ac",
+      "change": "Only img-src and media-src self to file:, preserving original read-access scope and all original positive/negative tests.",
+      "review": {
+        "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-12-actual/CSP-TWO-TOKEN-INDEPENDENT-REVIEW.json",
+        "sha256": "d6951e8b916eb45c1c82e19a9c4254fe5a40532c4d26b5f58d71a9d99f47ccf5",
+        "bytes": 3212
+      }
+    },
+    "axFixture": {
+      "commit": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+      "parent": "68fdb80c889aca7bdb85dd74dfea6f49b9a27f1a",
+      "sha256": "c6a745f159813b877fb6ffabc8f9e67818baf12f18d463f0f4d7797c5423f3b4",
+      "change": "Original public accessibility environment plus original public identifier getter behavior; original assertions/Test attributes/timeouts and enabled/button requirements preserved.",
+      "review": {
+        "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-original-ax-fixture-01/ROOT-INDEPENDENT-REVIEW.json",
+        "sha256": "6b435b908370c0ecc2f38c0c47b18ad271f7e243875a2184a1504473896b379f",
+        "bytes": 1492
+      }
+    },
+    "currentOwnerDisposition": "UI owner reports source stage PASS cf182/FULL b474 only; original installer1d2 is NOT_RUN; no corrected BFT/native13 or later native59 acceptance. No extra product mutation is justified from unreached predicates."
+  },
+  "originalExecution": {
+    "kind": "iOS Simulator arm64 app-hosted XCTest; NOT macOS SwiftPM",
+    "host": "HanlinReviewedMediaPolicyNativeHost",
+    "testTarget": "HanlinReviewedMediaPolicyNativeTests",
+    "actualRun": {
+      "evidence": {
+        "path": "/dev/shm/notebook-native12-closed-raw-5d1c1ec6/original59-native-mac2-12/RUN.json",
+        "sha256": "15cf69b63d890a4991921a770c032858600fe1b5f8da6ec822dd210a69926ddf",
+        "bytes": 1385
+      },
+      "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "buildOrigin": "Mac1",
+      "executionHost": "Mac2",
+      "ownedSimulator": {
+        "uuid": "142BF02B-1ADA-4414-A3DC-D6CC51BCDD49",
+        "name": "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac2-12",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+        "runtimeBuild": "24A434",
+        "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+        "createdByThisRun": true,
+        "ownerAgent": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+        "conversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+        "creationReceiptSHA256": "4d67e775dfaba9300096f5809bce37b9aa88c15f7359cc417df1ffdec51e34d8",
+        "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92"
+      }
+    },
+    "actualTestPhase": {
+      "name": "test-without-building",
+      "command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6",
+        "--project",
+        "HanlinPresentationSDK",
+        "--profile",
+        "notebook-reviewedb318-union10-27.0-5d1c1ec6",
+        "--dependency-file",
+        "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "--need-gib",
+        "3",
+        "--margin-gib",
+        "3",
+        "--",
+        "test-without-building",
+        "-xctestrun",
+        "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/HanlinReviewedMediaPolicyNativeHost_Mac2_runtime24A434.xctestrun",
+        "-destination",
+        "platform=iOS Simulator,id=142BF02B-1ADA-4414-A3DC-D6CC51BCDD49",
+        "-resultBundlePath",
+        "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-native-mac2-12/Tests.xcresult",
+        "-parallel-testing-enabled",
+        "NO",
+        "-test-timeouts-enabled",
+        "YES",
+        "-maximum-test-execution-time-allowance",
+        "300",
+        "-only-testing:HanlinReviewedMediaPolicyNativeTests"
+      ],
+      "startedAt": "2026-12-12T03:51:21.278703+00:00",
+      "timeoutSeconds": 900,
+      "terminationReason": null,
+      "exitCode": 65,
+      "timedOut": false,
+      "finishedAt": "2026-12-12T03:55:08.997954+00:00",
+      "elapsedSeconds": 227.719,
+      "logBytes": 380661,
+      "logSHA256": "b9da5066279f5add8e8f6b580cafc85363daf1608b8fab20abeb5e617c4830b0"
+    },
+    "preflight": {
+      "evidence": {
+        "path": "/dev/shm/notebook-native12-closed-raw-5d1c1ec6/original59-native-mac2-12/PREFLIGHT.json",
+        "sha256": "8d9d5127ea18a14e7fea9dae944d9c72f4bdad064c74177ebab54f200b8c52fb",
+        "bytes": 21713
+      },
+      "utc": "2026-12-12T03:50:51.301984+00:00",
+      "uid": 501,
+      "manager": "Aqua",
+      "manageruid": "501",
+      "developerStatus": "Developer mode is currently enabled.\n",
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "SWIFTPM_MIRROR_CONFIG": null
+      },
+      "sourceFiles": 761,
+      "sourceUnchanged": true,
+      "copiedOriginalAppRecordsVerified": 267,
+      "freeBytes": 10899243008,
+      "memoryAvailableEstimateBytes": 9964324126.72,
+      "memoryPressureLevel": 1,
+      "resourceContract": "NEW_OWNED_PHYSICAL_FOOTPRINT_5_GIB_V3"
+    },
+    "runner": {
+      "path": "/dev/shm/notebook-native12-closed-raw-5d1c1ec6/original59-native-mac2-12/runner.py",
+      "sha256": "af08959baae18d5418b9dd8b9fb048094e4728afb44fe618d770346691af0a2a",
+      "bytes": 34951
+    },
+    "entryController": {
+      "path": "/dev/shm/notebook-native12-closed-raw-5d1c1ec6/original59-native-mac2-12/ENTRY-CONTROLLER.py",
+      "sha256": "d8b08c5fe7deffdd23e8e9047d558254e949ff926c64013633097c5c9bbc1ae1",
+      "bytes": 85509
+    },
+    "sourceBinding": {
+      "path": "/dev/shm/notebook-native12-closed-raw-5d1c1ec6/original59-native-mac2-12/SOURCE-BINDING.json",
+      "sha256": "d35f23a131d47fe9d28171f9048d77579a962ce0391256d99a4f1f65e5bc391b",
+      "bytes": 7201
+    },
+    "operationalSourceVersusTestedProduct": "0e74d00 is observer/control source; b318 is the tested product source.",
+    "executable": {
+      "path": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app/PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest/HanlinReviewedMediaPolicyNativeTests",
+      "bytes": 37245088,
+      "sha256": "551e969b2b0cb25330a5765f0f7b54a6d17d308eac1c7ba9d9cd1846228558a9"
+    },
+    "productsManifest": {
+      "path": "/dev/shm/notebook-native12-closed-raw-5d1c1ec6/original59-native-mac2-12/PRODUCTS-FULL-BEFORE.json",
+      "sha256": "e4e353674224574b40c3474e0e808c5c00fc73f3aee0e7153d06cef3cb832a97",
+      "bytes": 114893
+    },
+    "descriptor": {
+      "original": {
+        "path": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/HanlinReviewedMediaPolicyNativeHost_iphonesimulator27.0-arm64.xctestrun",
+        "sha256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+        "bytes": 4753,
+        "archiveReceiptSHA256": "3bf50159214310994d56c8947d1232721f63d702a170c835a4a987f0cc3b40ad",
+        "IsAppHostedTestBundle": true,
+        "TestBundlePath": "__TESTHOST__/PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest"
+      },
+      "executionSHA256": "a0f10bcae1bc02c0c30f54b0401bfac339be5d840b281e04acebf0e03260554a",
+      "relocation": "Exactly one Apple MainThreadChecker mount path, original retained and reverse-byte/parsed equality proven; identical Apple dylib SHA/signature"
+    },
+    "actualAdmission": {
+      "entryAvailableRAMGiB": 8,
+      "ownedPhysicalCeilingBytes": 5368709120,
+      "measuredPeakOwnedPhysicalBytes": 4259754056,
+      "measuredSamples": 212,
+      "liveOSRAMMarginBytes": 2684354560,
+      "ownNEWBytes": 3221225472,
+      "diskPreflightGiB": 8,
+      "diskPostbootGiB": 6,
+      "diskOSGiB": 2,
+      "ordinaryDiskGiB": 0.875,
+      "nativeSeconds": 900,
+      "perCaseSeconds": 300,
+      "resourceAbort": null,
+      "changedOrLowered": false
+    }
+  },
+  "originalBuild": {
+    "archive": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-transfer-01/ORIGINAL-B318-NATIVE59-MAC1-PRODUCTS.tar.gz",
+      "sha256": "cd0f3a71de8936d8336548617cc1be46ce81449e5cc5922681697587426776db",
+      "bytes": 54243952
+    },
+    "result": {
+      "member": "builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/RESULT.json",
+      "sha256": "65728d77057e25a401727ad93ab38cbce40cd5b720a68abdd892178e2db454d6",
+      "bytes": 131680,
+      "data": {
+        "startedAt": "2026-12-11T10:41:07.454296+00:00",
+        "phase": "build",
+        "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+        "state": "BUILT_FOR_TESTING",
+        "nativeTests": "NOT_RUN",
+        "expectedNativeInvocations": 59,
+        "declaredMethods": 36,
+        "wholeDeadlineSeconds": 1440,
+        "descriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+        "simulator": "4D78DE62-3155-45A7-9486-3D5DF8E47D3F",
+        "signatures": "PASS",
+        "finishedAt": "2026-12-11T10:44:46.580431+00:00",
+        "elapsedSeconds": 219.12671550014056,
+        "physicalClosure": "Independent root verification still required; no global closure inferred."
+      }
+    },
+    "command": {
+      "member": "builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/RESULT-build-for-testing.json",
+      "sha256": "cb00575ff1083c0aaf7f5cdf5836a4b89e58afa0d4393604dd2de27b43b9f316",
+      "bytes": 2232,
+      "name": "build-for-testing",
+      "command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6",
+        "--project",
+        "HanlinPresentationSDK",
+        "--profile",
+        "notebook-reviewedb318-union10-27.0-5d1c1ec6",
+        "--dependency-file",
+        "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "--need-gib",
+        "2.5",
+        "--margin-gib",
+        "2.40625",
+        "--",
+        "-project",
+        "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj",
+        "-scheme",
+        "HanlinReviewedMediaPolicyNativeHost",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=iOS Simulator,id=4D78DE62-3155-45A7-9486-3D5DF8E47D3F",
+        "-skipPackageUpdates",
+        "-disableAutomaticPackageResolution",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-jobs",
+        "2",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "-resultBundlePath",
+        "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/Build.xcresult",
+        "-showBuildTimingSummary",
+        "-only-testing:HanlinReviewedMediaPolicyNativeTests",
+        "build-for-testing"
+      ],
+      "startedAt": "2026-12-11T10:41:50.826343+00:00",
+      "finishedAt": "2026-12-11T10:44:23.292773+00:00",
+      "exitCode": 0,
+      "timedOut": false,
+      "timeoutSeconds": 900,
+      "elapsedSeconds": 152.46684754197486,
+      "logSHA256": "f3a8a7d4711883b5a87e8458ce027175b5561870bd3f3a04b49f4d5107b63167"
+    },
+    "plan": {
+      "member": "builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/MANAGED-PLAN.json",
+      "sha256": "7bf5701cbedd4c54e9583e114da54c871710f7270f5944c4826583b2cd75f49b",
+      "data": {
+        "workspace": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6",
+        "workspace_lock_key": "d31d589ce47bdf6e89138469.workspace.lock",
+        "project": "HanlinPresentationSDK",
+        "profile": "notebook-reviewedb318-union10-27.0-5d1c1ec6",
+        "job_key": "35bc46f414164281a2585ee3",
+        "package_key": "384e31e70e439aa2cde56b91",
+        "derived": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3",
+        "sources": "/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3",
+        "packages": "/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91"
+      }
+    },
+    "sourceBefore": {
+      "member": "builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/SOURCE-before.json",
+      "sha256": "a5af8b968a3239f60642e24a94703195d1923b27c8e4ca428ff4aacbfbdedbdf",
+      "data": {
+        "at": "2026-12-11T10:41:08.306410+00:00",
+        "sourceRevision": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+        "hostFiles": 17,
+        "sdkFiles": 736,
+        "metadata": {
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/INPUTS.json": "828fe44d9f8b3099586eb37a8b33ddd29ca7c1bf8fde06ab18d50d8fd7cdc579",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.pbxproj": "9a0c2d676fe3b683505158fcab95cd5a774f19fc750f7b560302e1d665d45e3c",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/xcshareddata/xcschemes/HanlinReviewedMediaPolicyNativeHost.xcscheme": "8f4d413fe96f176d6f6ba6f320a4e2d246fff2cebcfe43948ca3bfd85a76ddcc",
+          "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/Vendor/HanlinSDK/Package.swift": "8e7b2c94dd8d4a32baaba1148bc570f028fffe23a2c866d6eba7fa97b3d6bc52",
+          "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/Vendor/HanlinSDK/docs/agent-sdk/unified-package-manifest.json": "927bedfe188e7b74e41c5ac348dbde584f477c77b58f103d32fc7d33bf7bc64f",
+          "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/Vendor/HanlinSDK/.hanlin-sdk/installation.json": "bcbcd0a26a7acf2a65e1c9df90a853ae3f18b05b3ead7ace5e23b5e60d2fcd99",
+          "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/HanlinSDK.lock.json": "407178ca68c7afaec62d505ce52cdcc0ccad8264ddf3be9fd041f99654d40725",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/inputs/APP20-Package.resolved": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108"
+        },
+        "originalTestDeclarations": 36,
+        "expectedOriginalInvocations": 59,
+        "currentSourceExact": true
+      }
+    },
+    "physicalClosure": {
+      "archive": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-transfer-01/ORIGINAL-B318-NATIVE59-MAC1-PRODUCTS.tar.gz",
+      "member": "builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/PHYSICAL-CLOSURE.json",
+      "sha256": "91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8",
+      "bytes": 12906,
+      "keys": [
+        "at",
+        "state",
+        "resultSHA256",
+        "knownPIDs",
+        "knownGroups",
+        "samples",
+        "locksFree",
+        "originalHost17SDK736SourceExact",
+        "original20PinLockSHA256",
+        "signedProductsMetadataSHA256",
+        "descriptorSHA256",
+        "simulator",
+        "resourcesReturned",
+        "signalsSentByVerifier",
+        "nativeTests",
+        "retainedProductsAndSource"
+      ],
+      "data": {
+        "at": "2026-12-11T10:49:55.754726+00:00",
+        "state": "PHYSICALLY_CLOSED",
+        "resultSHA256": "65728d77057e25a401727ad93ab38cbce40cd5b720a68abdd892178e2db454d6",
+        "locksFree": [
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/operation.lock",
+          "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/operation.lock",
+          "/Users/m1/.local/state/mac-storage/locks/d31d589ce47bdf6e89138469.workspace.lock",
+          "/Users/m1/.local/state/mac-storage/locks/35bc46f414164281a2585ee3.lock",
+          "/Users/m1/.local/state/mac-storage/locks/384e31e70e439aa2cde56b91.packages.lock"
+        ],
+        "originalHost17SDK736SourceExact": true,
+        "original20PinLockSHA256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+        "signedProductsMetadataSHA256": "417c8fce9f296fe8f57aadb38662c990582baf0ebce2557307b9a565a2f9a51f",
+        "descriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+        "simulator": {
+          "udid": "4D78DE62-3155-45A7-9486-3D5DF8E47D3F",
+          "state": "Shutdown",
+          "bootedByBFT": false,
+          "retainedForOriginalNative59": true
+        },
+        "resourcesReturned": {
+          "RAMGiB": 4,
+          "newDiskForecastGiB": 2.5
+        },
+        "signalsSentByVerifier": [],
+        "nativeTests": "NOT_RUN",
+        "retainedProductsAndSource": true
+      }
+    },
+    "originalSourceInputManifest": {
+      "member": "builds/hanlin-reviewed-mediab318-5d1c1ec6/inputs/B318-NATIVE59-SOURCE.json",
+      "sha256": "8ef220bc4ce8d0659a8eb2f3c44f44fb95728175b4a5df3e4ff42c096ab94865",
+      "bytes": 271599,
+      "keys": [
+        "sourceSHA",
+        "hostSourceManifestSHA256",
+        "sdkSourceManifestSHA256",
+        "buildSourceCheckSHA256",
+        "allowedSourceRoots",
+        "files"
+      ],
+      "data": {
+        "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+        "hostSourceManifestSHA256": "04d2579c23ffdf778ec6fee58cdc9aaff6f3deb0e99c2b30d257a8539ef423ef",
+        "sdkSourceManifestSHA256": "e2c3fce2bb8a66abe7b496ff1074c2f3e7cb3172ea76eaba94a90fa6e44f3c5a",
+        "buildSourceCheckSHA256": "ad6e573eefd7d4352706cf91408ab6cf6974576479371444a5aef0f6ac711e67",
+        "allowedSourceRoots": [
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6",
+          "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6"
+        ]
+      },
+      "sourceFileCount": 761
+    },
+    "original20PinLock": {
+      "member": "builds/hanlin-reviewed-mediab318-5d1c1ec6/inputs/APP20-Package.resolved",
+      "sha256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+      "bytes": 5417,
+      "version": 3,
+      "pins": [
+        {
+          "identity": "beautiful-mermaid-swift",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+          "state": {
+            "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+            "version": "1.0.4"
+          }
+        },
+        {
+          "identity": "elk-swift",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/lukilabs/elk-swift",
+          "state": {
+            "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+            "version": "1.0.2"
+          }
+        },
+        {
+          "identity": "equatable",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/ordo-one/equatable",
+          "state": {
+            "revision": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+            "version": "1.4.1"
+          }
+        },
+        {
+          "identity": "hanlin-streaming-markdown",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+          "state": {
+            "revision": "a5b5448cbc375089618cf7d465c456501c759481"
+          }
+        },
+        {
+          "identity": "highlightswift",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/appstefan/highlightswift",
+          "state": {
+            "revision": "99c431b38a1444a5fd6a4978307fbbefe3a7af53"
+          }
+        },
+        {
+          "identity": "iosmath",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/junyan72/iosMath",
+          "state": {
+            "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c"
+          }
+        },
+        {
+          "identity": "itorahshortcutskit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+          "state": {
+            "revision": "927141c25475f99a0f2a5e1b4e2318005bc99fa1"
+          }
+        },
+        {
+          "identity": "maktabah",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/Maktabah.git",
+          "state": {
+            "revision": "a2a44d34d312fa2eb229a6b4e003ed88b068faad"
+          }
+        },
+        {
+          "identity": "opentelemetry-swift-core",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+          "state": {
+            "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+            "version": "2.6.0"
+          }
+        },
+        {
+          "identity": "swift-ai-sdk",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+          "state": {
+            "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+          }
+        },
+        {
+          "identity": "swift-argument-parser",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-argument-parser",
+          "state": {
+            "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+            "version": "1.8.2"
+          }
+        },
+        {
+          "identity": "swift-atomics",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-atomics.git",
+          "state": {
+            "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+            "version": "1.3.1"
+          }
+        },
+        {
+          "identity": "swift-cmark",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-cmark.git",
+          "state": {
+            "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+            "version": "0.9.0"
+          }
+        },
+        {
+          "identity": "swift-markdown",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-markdown.git",
+          "state": {
+            "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+            "version": "0.7.3"
+          }
+        },
+        {
+          "identity": "swift-syntax",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-syntax.git",
+          "state": {
+            "revision": "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+            "version": "603.0.2"
+          }
+        },
+        {
+          "identity": "swiftmath",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/mgriebling/SwiftMath",
+          "state": {
+            "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+            "version": "1.7.3"
+          }
+        },
+        {
+          "identity": "swiftsoup",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/scinfu/SwiftSoup.git",
+          "state": {
+            "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+            "version": "2.14.4"
+          }
+        },
+        {
+          "identity": "swiftui-shimmer",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/markiv/SwiftUI-Shimmer",
+          "state": {
+            "revision": "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
+            "version": "1.5.1"
+          }
+        },
+        {
+          "identity": "torahinspectorkit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+          "state": {
+            "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+          }
+        },
+        {
+          "identity": "zstd",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/facebook/zstd.git",
+          "state": {
+            "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+            "version": "1.5.7"
+          }
+        }
+      ]
+    },
+    "originalWholeSeconds": 1440,
+    "buildSeconds": 900,
+    "buildJobs": 2,
+    "actualBuildSeconds": 152.46684754197486,
+    "originalResourcesReturned": {
+      "RAMGiB": 4,
+      "newDiskForecastGiB": 2.5
+    },
+    "finalControllerSourceLimit": "The retained archive has exact original BFT phase argv, receipts and FULL; its member index does not contain the final BFT controller source. The separately retained9370 helper is not relabeled as that executable."
+  },
+  "corrected9abExistingRoute": {
+    "sourceRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+    "recipeRevision": "1bdfbc8ff3bd9b321c41487fd3e034e34a1805a8",
+    "selectedProducts": [
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinAgentCore",
+      "HanlinHostContracts",
+      "HanlinPlatformContracts"
+    ],
+    "selectedSourceCount": 736,
+    "originalTargetOwnerCount": 15,
+    "sourcePacket": {
+      "path": "/dev/shm/notebook-native59-sdk9ab-source-5d1c1ec6.tar.gz",
+      "bytes": 9580437,
+      "sha256": "c4d6c80e6c6dfafdc8cd58c4bea56a990e15d0fdd8c694349cac49fe0155acd2"
+    },
+    "packetReceipt": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-original-sdk9ab-install-01/SOURCE-PACKET-READY.json",
+      "sha256": "532172d3d62f1bcc296a82459f01c0544b6950f8a432fe8f98773b17bd7537eb",
+      "bytes": 6785
+    },
+    "stagePublication": {
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-original-sdk9ab-install-01/PUBLISHED-STAGE-EVIDENCE.json",
+        "sha256": "6d5757b84695e04899d6c2215df8abaec761b8ef047842c79c62372ba5e6f302",
+        "bytes": 4062
+      },
+      "commit": "9387c79d4cc6303196d2faa074d164768a67bcff",
+      "sourceRevisionUnchanged": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+      "evidenceOnly": true,
+      "remoteReadback": "9387c79d4cc6303196d2faa074d164768a67bcff"
+    },
+    "installer": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-original-sdk9ab-install-01/ORIGINAL-INSTALL-CONTROLLER9AB.py",
+      "sha256": "1d2f12c98ef569679682b0779bec0f775bd119ebd97a39e7b59d968280fb2cf2",
+      "bytes": 11667,
+      "binding": {
+        "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-original-sdk9ab-install-01/ORIGINAL-INSTALL-BINDING.json",
+        "sha256": "b75c57558d83db49e343885b25ab1f70b06e82bf3a9052b5d41570a1efa72adc",
+        "bytes": 1653
+      },
+      "nativeRoot": "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6",
+      "sdk": "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+      "originalInstallerSHA256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "commandTemplate": [
+        "/opt/homebrew/bin/python3.12",
+        "<ROOT>/installer-source-783e/Scripts/SDK/install.py",
+        "--host-root",
+        "<ROOT>",
+        "--lock",
+        "<ROOT>/HanlinSDK.lock.json",
+        "--source-cache",
+        "<ROOT>/canonical-9ab.git"
+      ],
+      "checkTemplate": [
+        "/opt/homebrew/bin/python3.12",
+        "<ROOT>/installer-source-783e/Scripts/SDK/install.py",
+        "--host-root",
+        "<ROOT>",
+        "--lock",
+        "<ROOT>/HanlinSDK.lock.json",
+        "--check"
+      ]
+    },
+    "prepare": {
+      "path": "/mnt/development/projects/hanlin-native59-original-bft-source-5d1c1ec6/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/prepare.py",
+      "sha256": "ab9bb4286e182bd58d3462f4d9b8163a637d3e77fd71530a9234c2324413d794",
+      "bytes": 19591,
+      "review": {
+        "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-original-bft-source-binding-01/INDEPENDENT-EDITOR-B550-TO9AB-REVIEW.json",
+        "sha256": "828e93c11bd3b14dbec856085b2e79c693c558d13272c7973ebe5da6a252d006",
+        "bytes": 6309
+      },
+      "commandShape": [
+        "<original compatible Python>",
+        "<recipe-root>/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/prepare.py",
+        "--sdk-root",
+        "<genuine9ab installedSDK>",
+        "--sdk-lock",
+        "<genuine9ab HanlinSDK.lock.json>",
+        "--output-dir",
+        "<fresh originalhost output>"
+      ],
+      "originalGuards": "Exact installed schema1 receipt/lock at9ab; ten ordered products/fifteen unique owners; no binary/filesystem/managed-native substitution; exact original manifest8e7/graph927/source hashes; fresh output; original TEST_HOST/BUNDLE_LOADER/LLDB/automatic simulator signing and iOS27.0."
+    },
+    "hostSourceInputs": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "sha256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c",
+        "sourceCommit": "1bdfbc8ff3bd9b321c41487fd3e034e34a1805a8",
+        "bytes": 6427
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+        "sha256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b",
+        "sourceCommit": "1bdfbc8ff3bd9b321c41487fd3e034e34a1805a8",
+        "bytes": 11451
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift",
+        "sha256": "2e1872d07b08ca00101fb623d3bec769213ab4df62abc3770617ba63aeaa7287",
+        "sourceCommit": "1bdfbc8ff3bd9b321c41487fd3e034e34a1805a8",
+        "bytes": 12010
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+        "sha256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88",
+        "sourceCommit": "1bdfbc8ff3bd9b321c41487fd3e034e34a1805a8",
+        "bytes": 12172
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+        "sha256": "c6a745f159813b877fb6ffabc8f9e67818baf12f18d463f0f4d7797c5423f3b4",
+        "sourceCommit": "1bdfbc8ff3bd9b321c41487fd3e034e34a1805a8",
+        "bytes": 64151
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+        "sha256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7",
+        "sourceCommit": "1bdfbc8ff3bd9b321c41487fd3e034e34a1805a8",
+        "bytes": 26547
+      }
+    ],
+    "sequence": "Existing source stage -> genuine original9ab installer and --check -> original prepare selected-profile guards -> original exact resolution/checkout/BFT/signature gates -> original full36methods/59invocations execution and independent closure. No step is relabeled complete.",
+    "installationAndCorrectedBFTAndNativeStatus": "NOT_RUN"
+  },
+  "hostedRouteAssessment": {
+    "unchangedMacOSSwiftPMRoute": false,
+    "reason": "Original failed cases are compiled under canImport(SwiftUI)&&canImport(UIKit)&&canImport(WebKit); generated host requires IPHONEOS_DEPLOYMENT_TARGET27.0 and app-hosted XCTest descriptor. Running a macOS package selection would omit or alter this actual corpus.",
+    "fullApplicationRequired": false,
+    "fullApplicationScope": "Exact original ten-product list does not include HanlinApplication. It is a real selected-SDK/UIKit native host route, not the full original Hanlin Application test cohort.",
+    "inherentlyTiedToPhysicalMac2": false,
+    "portabilityLimit": "A macOS CI machine could host an iOS Simulator in principle, but no hosted runtime/build/GUI/source-install/descriptor/resource qualification or controller adaptation is established here. Existing controls include actual Mac roots/UID/managed lease and descriptor runtime path bindings.",
+    "currentFree7GBRunnerOriginalAdmission": "NOT_QUALIFIED: original8GiB available-RAM entry floor exceeds that runner's total7GB; lower macOS16/10 policy and jobs1 are not transferred to native59.",
+    "noPortOrDispatch": true,
+    "currentRootRoutingDisposition": "Root independently reconfirmed its retained official runner evidence: standard public xcode-27 arm64 has7GB; xcode-27-xlarge is paid, and Intel14GB labels cannot substitute for this Xcode27 vector. Root declines lowered native59 admission or paid capacity. UI owns one fresh read-only Mac2 capacity observation after actual returned703d/FULL; this receipt performs no host observation or installer operation."
+  },
+  "protectedAcceptedCohorts": {
+    "native16": "Root reports actual16/0/0 at731a run48977358370; no reread/rerun performed.",
+    "preservation10": "Root reports actual10/0/0 at3cf run48980703567/job150652632260, RESULTf72b8981/FULLf7d82573 and publication463976f2499e8cc64504635b75a1dbbaaf3dac90; separate acceptance, not native59."
+  },
+  "currentOwnMacAllocation": 0,
+  "currentOwnCIAllocation": 0,
+  "sealedAtUTC": "2026-12-12T13:53:11.311283+00:00"
+}

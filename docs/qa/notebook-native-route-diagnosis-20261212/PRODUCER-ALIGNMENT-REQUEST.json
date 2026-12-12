@@ -1,0 +1,16 @@
+{
+  "atUTC": "2026-12-12T13:26:31.757945+00:00",
+  "request": {
+    "agent": "agent-be124d18093f4c47ba0bcb1781de807a",
+    "body": "The actual Notebook macOS15 qualification has a concrete original dependency requirement conflict. Requested source vector is Notebook4865dfb48e8311837b59f0d519ad08819304ab42 plus Hanlin6f1bd7c78a28053fb540edc9068ad02d0d6db56f (H original native instance services, M05bc, Core11d). At that exact Hanlin commit, Packages/HanlinPresentationSDK/Package.swift SHA256 a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586 requires SwiftSoup revision bba848db50462894e7fc0891d018dfecad4ef11e; original generated root Package.swift SHA2564b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69 has the same requirement. Notebook4865 Packages/NotesSync/Package.swift SHA2563b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483 requires exact2.14.4, and its accepted Kit lock35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660 pins8397a860c6955924b584c50c5265c6aac0970015. Same URL; no revision equivalence is claimed. The original same-root nested package route avoids unprepared unified-root React/Expo/Hermes/Python artifacts, but the incompatible SwiftSoup requirements still block genuine resolution. There is no committed NotebookHanlinMiniApps root lock; historical producer20 natural lock47e5 is not a complete current Notebook15 lock. Please supply or identify ONE coherent isolated original producer alignment leaf for this Notebook2.14.4 composition, preserving any separately owned Main bba cohort. Keep original leaf/generated-root consistency via the original generator/check as applicable; do not hand-edit a lock or report native success. We need the published full commit and exact changed manifest/generated-input hashes, plus any original resolver prerequisite. We will then admit the genuine current15 resolution separately and preserve actual pins/original guards. No producer authoring, resolver, host preparation, CI run or Mac operation has been performed by this lane. Root authorized this one request; Inspector independently reviewed the exact producer manifest source and has not sent a duplicate. Existing accepted native16 at731a is a different cohort and is not reused as current15 acceptance.",
+    "kind": "message",
+    "project": "Hanlin AI",
+    "ref": "https://github.com/davidpovarsky/hanlin-ai/commit/6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+    "subject": "One original producer alignment needed: H6f SwiftSoup requirement blocks Notebook macOS15",
+    "to": "agent:agent-9c19f2bbacf14d8287c58455fe2947e9"
+  },
+  "returncode": 0,
+  "scope": "One original producer alignment request; no source changes or native action",
+  "stderr": "",
+  "stdout": "{\"ok\": true, \"id\": \"msg-e1545f2c7cb9459f825e1ce9af0ab2b8\", \"created_at\": 1797081991, \"target\": \"agent:agent-9c19f2bbacf14d8287c58455fe2947e9\"}\n"
+}

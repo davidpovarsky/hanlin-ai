@@ -1,0 +1,183 @@
+{
+  "atUTC": "2026-12-12T13:28:44.661569+00:00",
+  "blocker": {
+    "finding": "The same original dependency identity has incompatible retained requirements. A selected-test filter does not make the combined package requirement conflict disappear. No equivalence is inferred and no pin or manifest was changed.",
+    "hanlinOriginalRequirement": ".package(url: \"https://github.com/scinfu/SwiftSoup\", revision: \"bba848db50462894e7fc0891d018dfecad4ef11e\")",
+    "notebookAcceptedRevision": "8397a860c6955924b584c50c5265c6aac0970015",
+    "notebookOriginalRequirement": ".package(url: \"https://github.com/scinfu/SwiftSoup.git\", exact: \"2.14.4\")"
+  },
+  "compilation": "NOT_RUN",
+  "decision": "CURRENT_ORIGINAL_GRAPH_BLOCKED_BEFORE_RESOLUTION_OR_CI",
+  "hanlinCommit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+  "lockBoundary": {
+    "committedAtNotebookCommit": false,
+    "consumerLockPath": "Packages/NotebookHanlinMiniApps/Package.resolved",
+    "historicalProducer20": {
+      "limitation": "Original natural20-pin receipt, but it lacks the NotebookKit Mermaid/ELK/SwiftMath requirements; it is not a complete authenticated current15 root lock.",
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/original-swiftpm-resolve-04-actual/Package.resolved",
+      "sha256": "47e5c7f4a5bd6277f7abffeaab2f9c60f879f05a3a2d6ec7a6603953a89c3f92"
+    },
+    "manualUnionMade": false,
+    "naturalCurrentResolution": "NOT_RUN; requires the actual coherent producer manifest publication, then original resolution with actual resulting pins reviewed separately."
+  },
+  "macAllocation": 0,
+  "native": "NOT_RUN",
+  "nextControllerBoundary": {
+    "existingProfile": "The reviewed isolated native16 controller/oracle pattern remains the eligible reuse base only after a coherent current15 graph and actual lock exist.",
+    "newCIControllerAuthored": false,
+    "newCIWorktreeCreated": false,
+    "unchangedActualRun": "Root alone operated native16 at9e06; it is a separate source731a cohort. No active16 files or dispatch were touched."
+  },
+  "notebookCommit": "4865dfb48e8311837b59f0d519ad08819304ab42",
+  "notebookInputs": [
+    {
+      "bytes": 2885,
+      "path": "Packages/NotebookKit/Package.swift",
+      "sha256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b"
+    },
+    {
+      "bytes": 1203,
+      "path": "Packages/NotebookKit/Package.resolved",
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
+    },
+    {
+      "bytes": 940,
+      "path": "Packages/NotesSyncKit/Package.swift",
+      "sha256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483"
+    }
+  ],
+  "notebookPackage": {
+    "bytes": 7560,
+    "committedVendorGitlink": "4391d7f2cf0325e3a3aa46482e0bbf9829cb8be0",
+    "explicitPublishedSourceOverrideRequired": true,
+    "originalNestedRoute": [
+      "NOTEBOOK_HANLIN_BRIDGE_PACKAGE=<same authenticated Hanlin root>/Packages/HanlinMiniAppsBridge",
+      "NOTEBOOK_HANLIN_PRESENTATION_PACKAGE=<same authenticated Hanlin root>/Packages/HanlinPresentationSDK"
+    ],
+    "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+    "platform": "macOS27",
+    "sameRootGuardsRetained": true,
+    "sha256": "eb4cc5b9f1e63b8563325e8b24111161accd2a31684c4689876548f02a2648ef",
+    "testTarget": "NotebookInlineMiniAppsTests",
+    "unifiedOverrideNotSelected": "The unprepared unified root has original binary/artifact requirements. Selecting the existing nested route is allowed by the unchanged consumer manifest; it does not rewrite or disable those root guards."
+  },
+  "platformScope": {
+    "mountedSeven": "Uses controlled original Core handle/frontiers to test the real native mounted owner. No full producer runtime/UI acceptance is inferred.",
+    "originalInstanceCoreAndTextStudio": "Declared SwiftUI/AppKit source exists for the original Core, instance access and TextStudio package. Source structure does not itself prove compilation.",
+    "services": "Original HanlinMiniAppsServices/openInstance is UIKit-only. These15 macOS cases cannot qualify full Application services acquisition, native catalog/library, or actual mounted M input UI."
+  },
+  "producerReview": {
+    "bytes": 6759,
+    "decision": "SOURCE_REVIEW_COMPLETE_CURRENT_VECTOR_BLOCKED",
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/native-miniapps-acquisition-01/MACOS-ORIGINAL-PRODUCER-ROUTE-REVIEW.json",
+    "publishedCommit": "919f13314e4adf528d9c2d1b57bd74a1971b862c",
+    "sha256": "1b2bbd7eff03baa0a63acaa4c72f7115841ef4d6e11bb9c6eb793c5964c214ca"
+  },
+  "requestedCount": 15,
+  "requestedSelectors": [
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testReadPreservesTheFullNativeReferenceAndOpaqueOriginalState",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testCurrentOperationReplayUsesTheOriginalOldReferenceWithoutAnotherEdit",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testCompleteReferenceIdentityAndExpectedPayloadSubstitutionsDoNotWrite",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testActualAppliedOutcomeSurvivesSynchronousRetirementAndCancellation",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testOriginalOuterFlushStagesOnceAndHeldSaveRetainsItsUnconfirmedReceipt",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testAuthoritativeNativeRestoreRevokesOldAccessAndIssuesANewGeneration",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testOriginalDuplicateAndInstanceExportKeepOpaqueBytesAndActualNativeIdentity",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testActualAppKitEditRefusalAllowsOnlyTheOriginalNativeRetry",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testOriginalOuterSaveWaitsForAcquisitionAndDrainsSameNativeHandle",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testRetirementReleasesLateHandleWithoutPublicationOrAnotherAcquisition",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testCurrentNativeSnapshotIsAdoptedBeforeTheDelayedHandleIsPublished",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testOriginalInputFailureDoesNotAcknowledgeCloseAndCanRetry",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testMatchingEnvelopeIdentitiesInTwoNativeEditorsDoNotShareAHandleOrWriter",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testFailedAcquisitionRetriesSameAccessOnlyAfterThePreviousAttemptFinished",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testRetiredFailedAcquisitionCannotRetryAgainstTheReplacementNativeOwner"
+  ],
+  "schemaVersion": 1,
+  "scope": "Source-level qualification of the existing macOS instance-access8 and mounted-presentation7 cases against the published original package graph. No new harness, manifest, lock or controller.",
+  "selectorStatus": "Actual source method identities only; discovery and execution NOT_RUN for this15.",
+  "sharedWrites": false,
+  "singleProducerRequest": {
+    "messageID": "msg-e1545f2c7cb9459f825e1ce9af0ab2b8",
+    "owner": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+    "pathOnlyCorrection": {
+      "messageID": "msg-d732d0f3f3bd4596a210ab73cb9f6b3c",
+      "receipt": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/native15-original-package-graph-01/REQUEST-PATH-CORRECTION.json",
+      "sha256": "bc7616da369225986657b702450dfe6b0542e0c5d05f8101bad667850c7c67a6"
+    },
+    "project": "Hanlin AI",
+    "receipt": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/native15-original-package-graph-01/PRODUCER-ALIGNMENT-REQUEST.json",
+    "receiptSHA256": "269a62eb9f2ea222a495c167d36476a9964a183f6ce3dc68fadf54f864f7d9eb",
+    "requestedScope": "One isolated original manifest/generated-root alignment preserving the separately owned Main cohort; no copied/hand-edited lock."
+  },
+  "testSources": [
+    {
+      "bytes": 25370,
+      "data": {
+        "classDeclarations": [
+          "final class NotebookTextStudioInstanceAccessTests: XCTestCase {"
+        ],
+        "conditions": [
+          "#if os(macOS)",
+          "#endif"
+        ],
+        "imports": [
+          "import AppKit",
+          "import Foundation",
+          "import HanlinMiniAppCore",
+          "import HanlinPlatformContracts",
+          "import HanlinTextStudioMiniApp",
+          "import SwiftUI",
+          "import XCTest",
+          "@testable import NotebookInlineMiniApps",
+          "@testable import NotebookKit"
+        ],
+        "testMethods": [
+          "testReadPreservesTheFullNativeReferenceAndOpaqueOriginalState",
+          "testCurrentOperationReplayUsesTheOriginalOldReferenceWithoutAnotherEdit",
+          "testCompleteReferenceIdentityAndExpectedPayloadSubstitutionsDoNotWrite",
+          "testActualAppliedOutcomeSurvivesSynchronousRetirementAndCancellation",
+          "testOriginalOuterFlushStagesOnceAndHeldSaveRetainsItsUnconfirmedReceipt",
+          "testAuthoritativeNativeRestoreRevokesOldAccessAndIssuesANewGeneration",
+          "testOriginalDuplicateAndInstanceExportKeepOpaqueBytesAndActualNativeIdentity",
+          "testActualAppKitEditRefusalAllowsOnlyTheOriginalNativeRetry"
+        ]
+      },
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookTextStudioInstanceAccessTests.swift",
+      "present": true,
+      "sha256": "710d68e80e2f7a030421e10ad2ba457ba0e3d63168659d984ead45109d26884a"
+    },
+    {
+      "bytes": 19718,
+      "data": {
+        "classDeclarations": [
+          "final class NotebookTextStudioMountedPresentationTests: XCTestCase {"
+        ],
+        "conditions": [
+          "#if os(macOS)",
+          "#endif"
+        ],
+        "imports": [
+          "import AppKit",
+          "import Foundation",
+          "import HanlinMiniAppCore",
+          "import SwiftUI",
+          "import XCTest",
+          "@testable import NotebookInlineMiniApps",
+          "@testable import NotebookMiniAppsHost",
+          "@testable import NotebookKit"
+        ],
+        "testMethods": [
+          "testOriginalOuterSaveWaitsForAcquisitionAndDrainsSameNativeHandle",
+          "testRetirementReleasesLateHandleWithoutPublicationOrAnotherAcquisition",
+          "testCurrentNativeSnapshotIsAdoptedBeforeTheDelayedHandleIsPublished",
+          "testOriginalInputFailureDoesNotAcknowledgeCloseAndCanRetry",
+          "testMatchingEnvelopeIdentitiesInTwoNativeEditorsDoNotShareAHandleOrWriter",
+          "testFailedAcquisitionRetriesSameAccessOnlyAfterThePreviousAttemptFinished",
+          "testRetiredFailedAcquisitionCannotRetryAgainstTheReplacementNativeOwner"
+        ]
+      },
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookTextStudioMountedPresentationTests.swift",
+      "present": true,
+      "sha256": "d780f467a2d88830e730609459dec45b9c36897e6152bb6e57c190bf2374caed"
+    }
+  ]
+}
