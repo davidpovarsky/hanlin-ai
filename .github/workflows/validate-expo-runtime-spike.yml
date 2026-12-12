@@ -7,14 +7,14 @@ on:
         description: Focused package verification or the existing app/simulator validation
         type: choice
         default: full
-        options: [full, widget-package, widget-native-subset, bridge-package, textstudio-package]
+        options: [full, widget-package, widget-native-subset, bridge-package, textstudio-package, textstudio-uikit]
       simulator_suite:
         description: Restrict a full simulator run after inspecting dependency impact
         type: choice
         default: all
         options: [all, native-widgets]
       package_test_filter:
-        description: Swift test filter for the selected package; textstudio-package requires TextStudioInstanceInputTests
+        description: Swift test filter; textstudio-package requires TextStudioInstanceInputTests, textstudio-uikit requires TextStudioInstanceInputTests/mountedUIKitEditorScalesWithoutChangingTextOrSelection
         type: string
         default: 'HanlinDualWidgetEnginesTests|HanlinOriginalScriptWidgetRenderingTests|HanlinScriptExtensionStoreTests|HanlinScriptAnalyzerTests'
       simulator_tests:
@@ -69,18 +69,18 @@ jobs:
             build/widget-native-subset
           retention-days: 14
   validate-widget-package:
-    if: inputs.validation_scope == 'widget-package' || inputs.validation_scope == 'bridge-package' || inputs.validation_scope == 'textstudio-package'
+    if: inputs.validation_scope == 'widget-package' || inputs.validation_scope == 'bridge-package' || inputs.validation_scope == 'textstudio-package' || inputs.validation_scope == 'textstudio-uikit'
     name: Compile widget source and execute package regression tests
     runs-on: xcode-27
     timeout-minutes: 30
     env:
       HANLIN_WIDGET_EVIDENCE_DIR: ${{ github.workspace }}/build-logs/widgets/rendered
       WIDGET_PACKAGE_TEST_FILTER: ${{ inputs.package_test_filter }}
-      WIDGET_PACKAGE_TEST_PATH: ${{ inputs.validation_scope == 'bridge-package' && 'Packages/HanlinMiniAppsBridge' || inputs.validation_scope == 'textstudio-package' && 'Packages/HanlinTextStudioMiniApp' || 'Packages/HanlinPlatform' }}
+      WIDGET_PACKAGE_TEST_PATH: ${{ inputs.validation_scope == 'bridge-package' && 'Packages/HanlinMiniAppsBridge' || (inputs.validation_scope == 'textstudio-package' || inputs.validation_scope == 'textstudio-uikit') && 'Packages/HanlinTextStudioMiniApp' || 'Packages/HanlinPlatform' }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
-        if: inputs.validation_scope != 'textstudio-package'
+        if: inputs.validation_scope != 'textstudio-package' && inputs.validation_scope != 'textstudio-uikit'
         with:
           node-version: 24.5.0
       - name: Select stable SDK without changing the runner default
@@ -119,6 +119,7 @@ jobs:
             node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log
           fi
       - name: Focused widget and affected importer regressions
+        if: inputs.validation_scope != 'textstudio-uikit'
         shell: bash
         run: |
           set -euo pipefail
@@ -139,6 +140,78 @@ jobs:
             done
             test "$(grep -Ec '✔ Test run with 3 tests( in 1 suite)? passed after ' build-logs/widgets/package-tests.log)" -eq 1
           fi
+      - name: Mounted Text Studio UIKit Dynamic Type component
+        if: inputs.validation_scope == 'textstudio-uikit'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$WIDGET_PACKAGE_TEST_PATH" = 'Packages/HanlinTextStudioMiniApp'
+          test "$WIDGET_PACKAGE_TEST_FILTER" = 'TextStudioInstanceInputTests/mountedUIKitEditorScalesWithoutChangingTextOrSelection'
+          LOG_DIR="$GITHUB_WORKSPACE/build-logs/widgets"
+          RESULT_BUNDLE="$LOG_DIR/textstudio-uikit.xcresult"
+          test ! -e "$RESULT_BUNDLE"
+          xcodebuild -showsdks | tee "$LOG_DIR/available-sdks.log"
+          grep -Eq -- '-sdk iphonesimulator27([.[:space:]]|$)' "$LOG_DIR/available-sdks.log"
+
+          selection="$(python3 - <<'PY'
+          import json
+          import subprocess
+
+          payload = json.loads(subprocess.check_output(
+              ["xcrun", "simctl", "list", "devices", "available", "--json"],
+              text=True,
+          ))
+          candidates = []
+          for runtime, devices in payload.get("devices", {}).items():
+              if "iOS-27" not in runtime:
+                  continue
+              for device in devices:
+                  if device.get("isAvailable") and "iPad" in device.get("name", ""):
+                      is_mini = 1 if "mini" in device.get("name", "") else 0
+                      candidates.append((is_mini, runtime, device["name"], device["udid"]))
+          if not candidates:
+              raise SystemExit("No available iOS 27 iPad simulator was found")
+          candidates.sort(reverse=True)
+          _, runtime, name, udid = candidates[0]
+          print(f"{udid}\t{name}\t{runtime}")
+          PY
+          )"
+          IFS=$'\t' read -r SIMULATOR_UDID SIMULATOR_MODEL SIMULATOR_RUNTIME <<< "$selection"
+          test -n "$SIMULATOR_UDID"
+          printf '%s\n' "$selection" | tee "$LOG_DIR/textstudio-uikit-destination.tsv"
+
+          cd "$WIDGET_PACKAGE_TEST_PATH"
+          xcodebuild -list -json > "$LOG_DIR/textstudio-package-schemes.json"
+          python3 - "$LOG_DIR/textstudio-package-schemes.json" <<'PY'
+          import json
+          import sys
+          with open(sys.argv[1], encoding="utf-8") as stream:
+              listing = json.load(stream)
+          schemes = []
+          for value in listing.values():
+              if isinstance(value, dict):
+                  schemes.extend(value.get("schemes", []))
+          if "HanlinTextStudioMiniApp" not in schemes:
+              raise SystemExit("The original Text Studio package scheme is unavailable")
+          PY
+
+          # Build the original package graph and execute only the new UIKit
+          # component case. No macOS suite, Core6, Node9 or app pipeline runs here.
+          xcodebuild test \
+            -scheme HanlinTextStudioMiniApp \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+            -destination-timeout 60 \
+            -derivedDataPath "$GITHUB_WORKSPACE/build-products/textstudio-uikit" \
+            -resultBundlePath "$RESULT_BUNDLE" \
+            -parallel-testing-enabled NO \
+            "-only-testing:HanlinTextStudioMiniAppTests/$WIDGET_PACKAGE_TEST_FILTER" \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee "$LOG_DIR/package-tests.log"
+          test "$(grep -Fc '✔ Test mountedUIKitEditorScalesWithoutChangingTextOrSelection() passed after ' "$LOG_DIR/package-tests.log")" -eq 1
+          test "$(grep -Ec '✔ Test run with 1 test( in 1 suite)? passed after ' "$LOG_DIR/package-tests.log")" -eq 1
+          test "$(grep -Ec '✔ Test [^(]+\(\) passed after ' "$LOG_DIR/package-tests.log")" -eq 1
       - uses: actions/cache/save@v6.1.0
         if: success() && inputs.validation_scope == 'widget-package' && steps.widget-spm-cache.outputs.cache-hit != 'true'
         with:

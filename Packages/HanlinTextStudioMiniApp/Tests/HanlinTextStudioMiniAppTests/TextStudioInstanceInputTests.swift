@@ -6,6 +6,7 @@ import Testing
 #if canImport(SwiftUI) && canImport(Combine) && (canImport(UIKit) || canImport(AppKit))
 #if canImport(UIKit)
 import UIKit
+import SwiftUI
 #else
 import AppKit
 #endif
@@ -155,6 +156,114 @@ struct TextStudioInstanceInputTests {
             #expect(reason == "synthetic-owner-staging-only")
         }
     }
+
+    #if canImport(UIKit)
+    @Test func mountedUIKitEditorScalesWithoutChangingTextOrSelection() async throws {
+        let draft = "A real editor: שלום e\u{301} 👩🏽‍💻\nSelection survives font changes."
+        let owner = try Owner(draft: draft)
+        let context = try HanlinMiniAppInstanceContext(access: owner)
+        let session = try NativeAppTextStudioInstanceSession(instance: context, snapshot: owner.snapshot)
+        defer { session.revoke() }
+        let epoch = try #require(session.store.instanceInputEpoch)
+
+        // Mount the original root and its private representable in an owned
+        // UIKit hierarchy. The editor has no foreground-scene prerequisite;
+        // this component case does not create an app lifecycle or keyboard host.
+        let container = UIViewController()
+        container.loadViewIfNeeded()
+        container.view.frame = CGRect(x: 0, y: 0, width: 600, height: 800)
+        container.traitOverrides.preferredContentSizeCategory = .large
+        let host = UIHostingController(rootView: NativeAppTextStudioRootView(instanceSession: session))
+        container.addChild(host)
+        host.view.frame = container.view.bounds
+        host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        container.view.addSubview(host.view)
+        host.didMove(toParent: container)
+        defer {
+            session.revoke()
+            host.willMove(toParent: nil)
+            host.view.removeFromSuperview()
+            host.removeFromParent()
+        }
+
+        func originalEditor(in root: UIView) -> NativeAppTextStudioInstanceTextView? {
+            if let editor = root as? NativeAppTextStudioInstanceTextView { return editor }
+            for child in root.subviews {
+                if let editor = originalEditor(in: child) { return editor }
+            }
+            return nil
+        }
+
+        // Wait only for actual UIKit/SwiftUI work. No font is assigned by the
+        // test, no endpoint is manufactured, and no render callback is invoked.
+        func settleUntil(_ condition: () -> Bool) async throws {
+            for _ in 0..<300 {
+                try Task.checkCancellation()
+                container.updateTraitsIfNeeded()
+                container.view.setNeedsLayout()
+                container.view.layoutIfNeeded()
+                host.view.setNeedsLayout()
+                host.view.layoutIfNeeded()
+                if condition() { return }
+                try await Task.sleep(for: .milliseconds(10))
+            }
+            try #require(condition(),
+                "The mounted original editor did not reach its requested trait/font state")
+        }
+
+        try await settleUntil { originalEditor(in: host.view) != nil }
+        let editor = try #require(originalEditor(in: host.view))
+        try await settleUntil {
+            editor.traitCollection.preferredContentSizeCategory == .large
+                && (editor.font?.pointSize ?? 0) > 0
+        }
+        #expect(host.parent === container)
+        #expect(host.view.superview === container.view)
+        #expect(editor.isDescendant(of: host.view))
+        #expect(editor.store === session.store)
+        #expect(editor.frontier === session.input)
+        #expect(editor.expectedInputEpoch == epoch)
+        #expect(editor.isEditable)
+        #expect(editor.isSelectable)
+        #expect(editor.adjustsFontForContentSizeCategory)
+        #expect(editor.font?.fontDescriptor.symbolicTraits.contains(.traitMonoSpace) == true)
+        #expect((editor.text ?? "").utf8.elementsEqual(draft.utf8))
+        #expect(session.store.draft.utf8.elementsEqual(draft.utf8))
+        let baseline = try #require(editor.font?.pointSize)
+        let selection = (draft as NSString).range(of: "שלום")
+        try #require(selection.location != NSNotFound)
+        editor.selectedRange = selection
+        try #require(editor.selectedRange == selection)
+
+        for category in [UIContentSizeCategory.accessibilityExtraExtraExtraLarge, .small, .large] {
+            container.traitOverrides.preferredContentSizeCategory = category
+            try await settleUntil {
+                guard editor.traitCollection.preferredContentSizeCategory == category,
+                      let size = editor.font?.pointSize else { return false }
+                if category == .accessibilityExtraExtraExtraLarge { return size > baseline }
+                if category == .small { return size < baseline }
+                return abs(size - baseline) < 0.001
+            }
+            // It must be the same admitted endpoint; recreating a text view
+            // would conceal lost selection or a missing automatic update.
+            #expect(originalEditor(in: host.view) === editor)
+            #expect(editor.isDescendant(of: host.view))
+            #expect(editor.store === session.store)
+            #expect(editor.frontier === session.input)
+            #expect(editor.expectedInputEpoch == epoch)
+            #expect(editor.isEditable)
+            #expect(editor.isSelectable)
+            #expect(editor.selectedRange == selection)
+            #expect((editor.text ?? "").utf8.elementsEqual(draft.utf8))
+            #expect(session.store.draft.utf8.elementsEqual(draft.utf8))
+            #expect(session.snapshot.identity == owner.snapshot.identity)
+            #expect(session.snapshot.nativeReference == owner.snapshot.nativeReference)
+            #expect(session.snapshot.payload == owner.snapshot.payload)
+            #expect(session.lastNativeResult == nil)
+            #expect(owner.mutations.isEmpty)
+        }
+    }
+    #endif
 
     private func makeEnteredView(
         _ session: NativeAppTextStudioInstanceSession
