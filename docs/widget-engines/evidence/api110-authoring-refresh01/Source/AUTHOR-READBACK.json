@@ -1,0 +1,97 @@
+{
+  "scope": "SCRIPTWIDGET_API_1_10_AUTHOR_FULL_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "payloads": [
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "gitBlob": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+      "bytes": 19542,
+      "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "gitBlob": "50c23f2f2ad781d6b049e19b58af6697578291de",
+      "bytes": 4115,
+      "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+      "gitBlob": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+      "bytes": 7728,
+      "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+      "gitBlob": "bb6baeb191db718806b68b691fff625ed8a1ddd1",
+      "bytes": 14337,
+      "sha256": "64752dee9d21bbedd7b69f985bb837c0cc43b057efd6c34ef20f4e1b8c256f29"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+      "gitBlob": "4e6c66fb27727b5e9bc88eb626ed5dec7d97c01b",
+      "bytes": 19099,
+      "sha256": "56caef3c3067881207b3781894d38b892153307cf339878897dac37eb0e68e02"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+      "bytes": 31705,
+      "sha256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs",
+      "gitBlob": "9ceb5eae6c10207009d49c8ed9fc3b9f15416ea6",
+      "bytes": 22508,
+      "sha256": "7b61f154b270cb5df5a669e512e72a5f6a4f5103e0001625b1a1b2861ed6f9ea"
+    },
+    {
+      "path": "CHANGE.patch",
+      "gitBlob": "9b86ac2d5cf8a34a9f7283ad198c47b3a91ab1e3",
+      "bytes": 44115,
+      "sha256": "0946d76201191174172e91e678e0043d0a29daa493ee0004c73bd27ecc8beff4"
+    },
+    {
+      "path": "GENERATOR-INPUTS.json",
+      "gitBlob": "b7ec3f4b1448c5a5901e274d7310943cc69f5a49",
+      "bytes": 24971,
+      "sha256": "031f45507b1cc5795dfcfd247c9a086b48087e11f8614eadea9e0178cc6d4902"
+    },
+    {
+      "path": "SUITE-INPUTS.json",
+      "gitBlob": "d48d766288e07d390f42eac0bf9dbf98dff304ac",
+      "bytes": 33157,
+      "sha256": "2f0e2f282f8136dfad531ad89439c0bd3f17cd7ef9418e04970c803671c062ff"
+    },
+    {
+      "path": "SOURCE-RECEIPT.json",
+      "gitBlob": "9a9dd138f324000f96dd1a4484eb68bc4bca9729",
+      "bytes": 60335,
+      "sha256": "6aa0b92235177b2523bf291f2fb31f7b4aaa4e6b72d73274982dba5db8ba5d5f"
+    }
+  ],
+  "payloadCount": 11,
+  "payloadBytes": 281612,
+  "verification": "Each listed immutable Git blob was created and fetched in full. Returned UTF-8 body, Git blob SHA-1, SHA-256 and UTF-8 byte length matched its author body. This is author custody, not peer or execution acceptance.",
+  "checks": {
+    "wholeSourceForwardInverseFiles": 7,
+    "positionalGroups": 35,
+    "strictPatchHunks": 21,
+    "originalSourcePreservedExceptDeclaredChanges": true,
+    "allGeneratedOutputsPending": true,
+    "allTestsNotRunByAuthor": true
+  },
+  "history": {
+    "firstValidator": "3a6987ed4251bac4ebfab13a4179ecddc4216816",
+    "firstManifestTest": "faa190807f695c56dbf52f36bc44a8ceb108bb52",
+    "canonicalTestFirstSuccessor": "a194e659f94488c390ffe35d1539283673a72b88",
+    "status": "Historical source-only predecessors; final rows above include NFC key comparisons and returned-manifest preservation assertion."
+  },
+  "runtime": {
+    "hostExecution": false,
+    "compilerExecution": false,
+    "tests": false,
+    "sourceRefMutation": false,
+    "nativeAcceptance": false
+  }
+}

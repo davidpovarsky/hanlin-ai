@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "status": "CLEAR_NO_GENERATOR_INPUT_OR_DISCOVERY_INTERSECTION_FOR_RUNTIME_REFRESH_DELTA",
+  "reviewer": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parentReview": {
+    "gitBlob": "4efe8beae07554d7fc5b79ad78329fc4185d1a01",
+    "bytes": 26961,
+    "sha256": "f7e64db0a0df8b00cf120859f54daa62dab5bf49ad124bede092e033aa654983"
+  },
+  "inputClosure": {
+    "gitBlob": "56e4c2e939143acd9c72d5b0fcb800e93823f2de",
+    "bytes": 370087,
+    "sha256": "a857851b21439ffb4d41457439f656329c7006ae9730a4bace65c47ace32f736"
+  },
+  "originalGenerator": {
+    "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+    "bytes": 31443,
+    "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+  },
+  "originalImports": [
+    {
+      "gitBlob": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586"
+    },
+    {
+      "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+    }
+  ],
+  "unchangedPlatformManifest": {
+    "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+    "bytes": 11187,
+    "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+  },
+  "deltaGraph": {
+    "sourceClosureGit": "56e4c2e939143acd9c72d5b0fcb800e93823f2de",
+    "sourceClosureBaseCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+    "refreshBaseCommit": "82bb6f366f8782c6fe747dc0a677dc2fce1bdefd",
+    "refreshDeltaPaths": [
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageProfiles.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetDiagnosticLog.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
+      "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+      "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+      "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+      "Scripts/MiniApps/refresh-original-sources.mjs",
+      "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalWidgetSessionTests.swift"
+    ],
+    "profiles": {
+      "default": {
+        "closedInputs": 830,
+        "changedIntersections": [],
+        "trackedBytes": 10485754
+      },
+      "selected": {
+        "closedInputs": 31,
+        "changedIntersections": [],
+        "trackedBytes": 502705
+      }
+    },
+    "discoveryRules": [
+      {
+        "rule": "top-level canonical manifests",
+        "intersections": []
+      },
+      {
+        "rule": "application Swift path discovery",
+        "intersections": []
+      },
+      {
+        "rule": "application resource path discovery",
+        "intersections": []
+      },
+      {
+        "rule": "project/lock graph bytes",
+        "intersections": []
+      },
+      {
+        "rule": "application product declaration",
+        "intersections": []
+      },
+      {
+        "rule": "retained manifest discovery",
+        "intersections": []
+      },
+      {
+        "rule": "original generator and import bodies",
+        "intersections": []
+      }
+    ],
+    "newPaths": [
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift"
+    ],
+    "conclusion": "The18-file coherent Runtime refresh changes zero files in either existing generator input set, zero manifest/import/project/lock/product byte inputs and zero app source/resource path-discovery scopes. The two new Swift files are under the existing HanlinScriptWidgetOriginal library target, whose path declaration is supplied unchanged by Package.swift; generate_manifest does not enumerate library implementation files.",
+    "boundary": "This proves independence of the Runtime delta only. It does not certify unrelated changes between5d1 and the current integration head, actual generated outputs, selected-profile tests, or native behavior. Root must keep the original four optional-adapter intake files and all other original byte inputs/CLI/toolchain bindings exact when reusing saved generator results."
+  },
+  "sourceReadMapping": [
+    {
+      "source": "Scripts/SDK/generate_manifest.py",
+      "lines": "43–114",
+      "role": "Swift dump-package and recursive filesystem package-manifest evaluation; only Package.swift content hashes become retained input rows."
+    },
+    {
+      "source": "Scripts/SDK/generate_manifest.py",
+      "lines": "136–155",
+      "role": "Top-level discovery is Packages/*/Package.swift; no implementation-file enumeration."
+    },
+    {
+      "source": "Scripts/SDK/generate_manifest.py",
+      "lines": "194–222",
+      "role": "Library target declarations copy supplied manifest paths/excludes/source lists/resources/settings; implementation bodies are not read."
+    },
+    {
+      "source": "Scripts/SDK/generate_manifest.py",
+      "lines": "371–392",
+      "role": "Project.pbxproj, Package.resolved and application_products.json are read as graph bytes; none changes in this18-file delta."
+    },
+    {
+      "source": "Scripts/SDK/generate_manifest.py",
+      "lines": "427–445",
+      "role": "Swift/resource path enumeration is limited to original AI_HLY application scopes. Neither new library Swift path intersects."
+    },
+    {
+      "source": "Scripts/SDK/generate_manifest.py",
+      "lines": "501–511",
+      "role": "Output receipt hashes all selected top-level/retained Package.swift inputs plus application_products.json; refresh changes none."
+    },
+    {
+      "source": "Packages/HanlinPlatform/Package.swift",
+      "lines": "238–250",
+      "role": "HanlinScriptWidgetOriginal is a canonical target with default Sources/HanlinScriptWidgetOriginal path and no explicit sources list. Its existing resource/exclusion/Swift5/JavaScriptCore declarations remain exact."
+    }
+  ],
+  "conclusion": "The coherent Runtime refresh does not require regeneration of the optional A2UI manifest outputs solely because of these18 source changes. This is a source-dependency conclusion, not a claim that saved actual generator outputs or an unrelated integration head were freshly re-executed. Root may reuse prior output evidence only after the rest of that exact input closure, original CLI/profile/toolchain and actual output receipts remain joined. Native builds will consume the new library source files and require current native acceptance.",
+  "actions": {
+    "hostCalls": 0,
+    "importsOrExecutions": 0,
+    "tests": 0,
+    "sourceEdits": 0,
+    "refs": 0
+  }
+}

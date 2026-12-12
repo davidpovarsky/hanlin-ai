@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_RETAINED_GITHUB_HOST_ONLY_PROVIDER_RECORDS",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+  "workflowID": 449313138,
+  "workflowRoutePeer": "a549a3be579a5aeb46d40704248f978cab54d17f",
+  "runID": 48824027610,
+  "jobID": 150120269089,
+  "originalDispatch": {
+    "id": "job_1c39412be1b0",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797006089.444556,
+    "started_at": "2026-12-11T16:21:29.469687+00:00",
+    "finished_at": "2026-12-11T16:21:32.389545+00:00",
+    "duration_s": 2.92,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 40,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"kind\": \"dispatch_controller\", \"pid\": 1350536, \"pgid\": 1350536, \"atUTC\": \"2026-12-11T16:21:29.535488+00:00\"}\n{\"kind\": \"original_dispatch_intent\", \"workflow\": 449313138, \"head\": \"7c651ecbd9ca36e6d26b61a607185322d712dc3a\", \"ref\": \"fix/coherent-widget-runtime-20261211-3be487f3\", \"inputs\": {\"host_only_validation\": \"true\", \"publish_release\": \"false\", \"force_rebuild\": \"false\", \"reuse_artifacts_run_id\": \"\"}, \"atUTC\": \"2026-12-11T16:21:30.715158+00:00\", \"retryPolicy\": \"No automatic repeat after submission; reconcile exacthead throughoriginalActionsAPI.\"}\n{\"kind\": \"original_dispatch_return\", \"returncode\": 0, \"stdout\": \"https://github.com/davidpovarsky/hanlin-ai/actions/runs/48824027610\\n\", \"stderr\": \"\", \"finishedAtUTC\": \"2026-12-11T16:21:32.379190+00:00\", \"head\": \"7c651ecbd9ca36e6d26b61a607185322d712dc3a\", \"inputs\": {\"host_only_validation\": \"true\", \"publish_release\": \"false\", \"force_rebuild\": \"false\", \"reuse_artifacts_run_id\": \"\"}}"
+  },
+  "originalDispatchRawRecords": [
+    {
+      "kind": "dispatch_controller",
+      "pid": 1350536,
+      "pgid": 1350536,
+      "atUTC": "2026-12-11T16:21:29.535488+00:00"
+    },
+    {
+      "kind": "original_dispatch_intent",
+      "workflow": 449313138,
+      "head": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+      "ref": "fix/coherent-widget-runtime-20261211-3be487f3",
+      "inputs": {
+        "host_only_validation": "true",
+        "publish_release": "false",
+        "force_rebuild": "false",
+        "reuse_artifacts_run_id": ""
+      },
+      "atUTC": "2026-12-11T16:21:30.715158+00:00",
+      "retryPolicy": "No automatic repeat after submission; reconcile exacthead throughoriginalActionsAPI."
+    },
+    {
+      "kind": "original_dispatch_return",
+      "returncode": 0,
+      "stdout": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48824027610\n",
+      "stderr": "",
+      "finishedAtUTC": "2026-12-11T16:21:32.379190+00:00",
+      "head": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+      "inputs": {
+        "host_only_validation": "true",
+        "publish_release": "false",
+        "force_rebuild": "false",
+        "reuse_artifacts_run_id": ""
+      }
+    }
+  ],
+  "commitFilteredRunsAfterDispatch": [
+    {
+      "id": 48824027610,
+      "name": "Build RuntimeCore Bundle",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 7,
+      "jobs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48824027610/jobs",
+      "logs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48824027610/logs",
+      "workflow_id": 449313138
+    }
+  ],
+  "completedJobListing": [
+    {
+      "id": 150120269089,
+      "name": "Validate current Host and shipping SDK documentation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48824027610,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout exact validation source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Read pinned host Node version",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Set up pinned host Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Prepare and test current runtime host",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Validate exact shipping SDK documentation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Preserve Host validation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Upload Host validation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Set up pinned host Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Checkout exact validation source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 150120272951,
+      "name": "Plan immutable runtime bundle",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 48824027610,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 150120273211,
+      "name": "assemble-runtime-bundle",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 48824027610,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 150120273402,
+      "name": "build-node-${{ matrix.artifact_suffix }}",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 48824027610,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 150120273491,
+      "name": "prepare-runtime-host",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 48824027610,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 150120273511,
+      "name": "prepare-python-runtime",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 48824027610,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 150120275531,
+      "name": "publish-runtime-release",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 48824027610,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "artifactListing": [
+    {
+      "id": 16544421348,
+      "name": "runtime-host-validation-48824027610-1",
+      "size_in_bytes": 86463024,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16544421348",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16544421348/zip",
+      "expired": false,
+      "created_at": "2026-12-11T16:26:09Z",
+      "expires_at": "2026-12-25T16:26:07Z",
+      "updated_at": "2026-12-11T16:26:09Z",
+      "digest": "sha256:eb876d2d2973839a32a890f5a903f81b455ffa74eaf11eef84eb3b985a93e9b5",
+      "workflow_run": {
+        "id": 48824027610,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+        "head_sha": "7c651ecbd9ca36e6d26b61a607185322d712dc3a"
+      }
+    }
+  ],
+  "rawDecodedJobLogGitBlob": "7ca517e3a6cef88970f6f7adcc391a0c679cd8d1",
+  "rawDecodedJobLogWholeRemoteReadback": true,
+  "scope": "Provider/dispatch/completed steps and original decoded job log only. Archive download, byte verification, nested payload/SDK inventory and independent acceptance remain separate."
+}

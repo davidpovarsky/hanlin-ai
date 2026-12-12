@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "CLEAR_SOURCE_ONLY_DOCUMENTATION",
+  "findings": [],
+  "requestedCorrection": null,
+  "fixedBase": {
+    "commit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+    "tree": "d92293ba23fcf096f4fa9a16693290964ef1872d"
+  },
+  "scope": "Independent review of one documentation-only successor. This review creates no native, mounted UI, application-store persistence, surface or release acceptance.",
+  "soleProductPath": "Docs/SDK/TaskWorkspaceA2UIAdapter.md",
+  "parent": {
+    "gitBlob": "d2d68430e107b30aaf5f2a0e637ec41b587a6310",
+    "bytes": 12260,
+    "sha256": "ac41883c83ba41a5eb388a96e2ea4b363b6f77d1e0211d586abeb6b6518d310c",
+    "mode": "100644"
+  },
+  "candidate": {
+    "gitBlob": "adc38c946005bced6fd84d3b195eeff6f9b7d53f",
+    "bytes": 16981,
+    "sha256": "789026ea9b0ddfc1d81c0cee248c78285603cec95cef6655a153987f15a43ad1"
+  },
+  "packet": {
+    "objects": [
+      {
+        "role": "guide",
+        "gitBlob": "adc38c946005bced6fd84d3b195eeff6f9b7d53f",
+        "bytes": 16981,
+        "sha256": "789026ea9b0ddfc1d81c0cee248c78285603cec95cef6655a153987f15a43ad1"
+      },
+      {
+        "role": "patch",
+        "gitBlob": "23773986bc7f0dec8bc9b5ef5ea90744de33f378",
+        "bytes": 6172,
+        "sha256": "55ce657e65c43da2e6e79fcc7da78604e2b2577428f22a976e7ea5f488bf4dea"
+      },
+      {
+        "role": "receipt",
+        "gitBlob": "d8cf73c682dfe70429fbe5d1adbf85620494fc63",
+        "bytes": 23932,
+        "sha256": "d7ef95a47099b374d2e49b96b6b4d26ea8fd8800dc49f0afbfc8a782604134d1"
+      },
+      {
+        "role": "readback",
+        "gitBlob": "d1d977dff0ca78f3f2ca751df45e07e8680c1b07",
+        "bytes": 2096,
+        "sha256": "37301ff0d862afbbcf75d7cb1f24e351746a2c4412d651dc1e51e1aa06d9e71e"
+      }
+    ],
+    "objectCount": 4,
+    "totalBytes": 49181,
+    "allCompleteGitBodiesRehashed": true
+  },
+  "exactPreservation": {
+    "groups": 3,
+    "forward": [
+      {
+        "group": 1,
+        "position": 489,
+        "beforeSHA256": "ac41883c83ba41a5eb388a96e2ea4b363b6f77d1e0211d586abeb6b6518d310c",
+        "afterSHA256": "843f422893a8d93a9dfb72851d0916b38d2a54b5f12cd87cfceae1d22af3f4a8",
+        "insertedBytes": 1520,
+        "exact": true
+      },
+      {
+        "group": 2,
+        "position": 11213,
+        "beforeSHA256": "843f422893a8d93a9dfb72851d0916b38d2a54b5f12cd87cfceae1d22af3f4a8",
+        "afterSHA256": "ffb9c21627de3712d2d8a17df3c4d8ffe6260bad2e3967aee81a4cf42db6bd30",
+        "insertedBytes": 169,
+        "exact": true
+      },
+      {
+        "group": 3,
+        "position": 13651,
+        "beforeSHA256": "ffb9c21627de3712d2d8a17df3c4d8ffe6260bad2e3967aee81a4cf42db6bd30",
+        "afterSHA256": "789026ea9b0ddfc1d81c0cee248c78285603cec95cef6655a153987f15a43ad1",
+        "insertedBytes": 3032,
+        "exact": true
+      }
+    ],
+    "reverse": [
+      {
+        "group": 3,
+        "exact": true
+      },
+      {
+        "group": 2,
+        "exact": true
+      },
+      {
+        "group": 1,
+        "exact": true
+      }
+    ],
+    "wholeForwardExact": true,
+    "wholeReverseExact": true,
+    "wholeOldBytesPreserved": 12260,
+    "insertedBytes": 4721,
+    "strictPatchHunks": [
+      {
+        "oldStart": 11,
+        "oldCount": 6,
+        "newStart": 11,
+        "newCount": 31,
+        "adds": 25,
+        "deletes": 0,
+        "exact": true
+      },
+      {
+        "oldStart": 185,
+        "oldCount": 6,
+        "newStart": 210,
+        "newCount": 10,
+        "adds": 4,
+        "deletes": 0,
+        "exact": true
+      },
+      {
+        "oldStart": 216,
+        "oldCount": 3,
+        "newStart": 245,
+        "newCount": 53,
+        "adds": 50,
+        "deletes": 0,
+        "exact": true
+      }
+    ],
+    "strictPatchExact": true,
+    "currentTreeJoin": {
+      "rootTree": "d92293ba23fcf096f4fa9a16693290964ef1872d",
+      "docsTree": "9c7b49df4b4ce78253acc7b65da29ff492ea8375",
+      "row": {
+        "path": "SDK/TaskWorkspaceA2UIAdapter.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2d68430e107b30aaf5f2a0e637ec41b587a6310",
+        "size": 12260,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d2d68430e107b30aaf5f2a0e637ec41b587a6310"
+      },
+      "truncated": false
+    },
+    "addedLines": 79,
+    "deletedLines": 0,
+    "note": "Only three insertions are present. Every original byte, including the initial NOT_RUN statement, @Observable failure, old pin, dated graph proof and historical native results, remains verbatim under explicitly historical headings. This reviewer reproduced all sequential forward/reverse bodies and all strict patch contexts."
+  },
+  "currentSource": {
+    "kitPin": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "rootManifest": "dc366432493d261f81fec5e35cfabc90b06b2615",
+    "presentationManifest": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+    "optionalProduct": "HanlinTaskVisualizationUI",
+    "testSource": "afdfb43af9376056918b8ddc598ca723037e2509",
+    "methods": 15,
+    "orderedMethodNamesSHA256": "c906fe069c5636ad653772f76ec8a9b6717ab31ae6a0d311caa80c9191f98f56",
+    "capabilityRegression": "advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved",
+    "originalAuthority": "The original typed workspace source, live isActive checks, identity and mount lease, exact snapshot for domain actions, and async original handler remain the owner of authorization and successful commit acknowledgment. No copied task store, renderer, callback broker or new runtime is proposed.",
+    "defaultApplicationProductList": "554e2c818a0917cd54eb9e40334aa332dc5b952b",
+    "optionalProductAbsentFromDefaultApplicationList": true,
+    "reuse": "The original generator accepts explicit public --products selection and the original installer forwards it. The guide requests an owner-approved host integration through this existing path; it does not add default catalog registration.",
+    "currentShareOnlyRichGuard": {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "gitBlob": "f5819ba25a41637f1427b00ba723179ef7ef0834",
+      "preserved": true
+    },
+    "all17CurrentReadsetBodiesExact": true,
+    "readset": [
+      {
+        "path": "Package.swift",
+        "gitBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+        "bytes": 105829,
+        "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+        "bytes": 6947,
+        "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+        "gitBlob": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+        "bytes": 2271,
+        "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+        "gitBlob": "8d5176203537940ab16c15b520334cc01316d4d5",
+        "bytes": 3283,
+        "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+        "gitBlob": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+        "bytes": 7787,
+        "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+        "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      {
+        "path": "docs/a2ui/MediaReplayUI/App.swift",
+        "gitBlob": "6288ec767d992f99e49d54e1cba7d69b18f8c01b",
+        "bytes": 23181,
+        "sha256": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da"
+      },
+      {
+        "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "gitBlob": "2bd865e450069757e922e218e1a973f03c6f0401",
+        "bytes": 34241,
+        "sha256": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927"
+      },
+      {
+        "path": "docs/a2ui/prepare_media_replay_ui.py",
+        "gitBlob": "d15d2bba827033a33e6ebb7b4cb5dd45eda8cbe3",
+        "bytes": 9340,
+        "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40"
+      },
+      {
+        "path": "docs/a2ui/run_media_replay_ui.sh",
+        "gitBlob": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+        "bytes": 9701,
+        "sha256": "cbc03cabbee8b851e2ccdb6cc99282ad39a91b54cba81eaac256dd082636f2dd"
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "bytes": 229248,
+        "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+      },
+      {
+        "path": "Scripts/SDK/application_products.json",
+        "gitBlob": "554e2c818a0917cd54eb9e40334aa332dc5b952b",
+        "bytes": 4850,
+        "sha256": "4c3c2fc46b489b6c79996e75edf3cbd1be7d18920509f14b4fc375fe8ef17fcd"
+      },
+      {
+        "path": "Scripts/SDK/generate_manifest.py",
+        "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+        "bytes": 31443,
+        "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+      },
+      {
+        "path": "Scripts/SDK/install.py",
+        "gitBlob": "586300f213d332fe0401a6e05743872d0a54e934",
+        "bytes": 29635,
+        "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5"
+      },
+      {
+        "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAppPresentation.swift",
+        "gitBlob": "711d3039483c5ffcf9aafd11b035b3026c513d8c",
+        "bytes": 23812,
+        "sha256": "f7567195fac3ee073ec3c599b989cbf2ecfcc690976d7af5dd1373ce908490bf"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "gitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7",
+        "bytes": 40848,
+        "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "gitBlob": "f5819ba25a41637f1427b00ba723179ef7ef0834",
+        "bytes": 11073,
+        "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
+      }
+    ]
+  },
+  "historicalResults": {
+    "original": {
+      "record": {
+        "gitBlob": "1b5b373b272909dca5c125be15c52ec95ffe93ba",
+        "bytes": 17345,
+        "sha256": "9078e4e869b31aa4d2ac47dfb504c3c59cc9b50e337f4716f800ca2249447b00"
+      },
+      "sourceCommit": "592f2d32724d085b2a24e377f923e9a389f45d8d",
+      "productCommit": "d7f239d81244a6fc7137066d48f479dbd9f166fd",
+      "kitPin": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+      "methods": 14,
+      "cases": 27,
+      "scope": "Recorded 7 December macOS adapter contract result; failures retained. No mounted/iOS/application persistence acceptance."
+    },
+    "later": {
+      "peer": {
+        "gitBlob": "65a4b8faabff00b7442afd5f1cf050a20560c299",
+        "bytes": 10839,
+        "sha256": "2e9db84cdbddc98059290dc9b20e5e923f2c93651c02d7517070f2a0c06c1d73"
+      },
+      "rootAcceptance": {
+        "gitBlob": "f7d5424c11ee2904399f21d18ab9a6ef0f06a5ae",
+        "bytes": 2391,
+        "sha256": "0ccdcd9387840e12195d80273410826de2e46bb2dcdfd767fbb7c38f8f6efe8d"
+      },
+      "sourceCommit": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+      "evidenceCommit": "878ea23bc2894f0cd2fad8d2fd580caf65daa1e6",
+      "kitPin": "c26ea9b07345e0950d2849830bb6e8883016d626",
+      "methods": 15,
+      "invocations": 28,
+      "failures": 0,
+      "linkedDirectoryAndExactPeerRootRowsJoined": true,
+      "scope": "Previously accepted selected macOS package suite. Exact launch argv and retrospective known-PID closure were not recovered in that record; this guide does not manufacture either. It does not establish current mounted/iOS/application persistence."
+    },
+    "resultReclassification": false,
+    "nativeRerun": false
+  },
+  "existingMountedRoute": {
+    "app": {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "gitBlob": "6288ec767d992f99e49d54e1cba7d69b18f8c01b"
+    },
+    "originalFixture": "TaskWorkspaceReplayFixture",
+    "implementationJoin": "One HanlinA2UICatalogConfiguration supplies capabilities and the same catalogs: value to HanlinA2UIResultStore.registerModelPart; HanlinA2UIProjectedResultView renders that owner projection.",
+    "acknowledgment": "acknowledge() appends a VisualTask to fixture.snapshot.tasks, increments the fixture count and resumes the original continuation. This is in-memory fixture state, not a database commit.",
+    "preparer": "d15d2bba827033a33e6ebb7b4cb5dd45eda8cbe3",
+    "runner": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+    "testSource": "2bd865e450069757e922e218e1a973f03c6f0401",
+    "workflow": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+    "workflowPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "job": "a2ui-media-replay-ui",
+    "targetValidationGroup": "a2ui_media_replay_ui",
+    "testflightUpload": false,
+    "exactWorkspaceMethods": [
+      "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+      "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+      "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+      "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+      "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    ],
+    "selectorEnvironment": "A2UI_MEDIA_UI_TESTS",
+    "selectorDelimiter": "commas or whitespace",
+    "optionalSelectorPrefix": "MediaReplayUITests/MediaReplayUITests/",
+    "emptySelector": {
+      "total": 18,
+      "media": 12,
+      "workspace": 6
+    },
+    "sourceGateJoin": {
+      "runner": "xcode-27",
+      "jobMinutes": 35,
+      "diskMinimumBytes": 10737418240,
+      "freshDarwinScratchOutsideCheckout": true,
+      "freshOwnedIOS27Simulator": true,
+      "exactPinsBeforeNativeRun": true,
+      "defaultTestSeconds": 180,
+      "maximumTestSeconds": 240,
+      "destinationTimeoutSeconds": 60,
+      "originalSelectedResultRequirements": "Exactly the selected names, every case Passed, unique node identifiers, unchanged resolved lock and at least one actual exported PNG.",
+      "alwaysEvidenceUpload": "Original upload step is if: always(), if-no-files-found: error, retention 30 days.",
+      "selectionAndGuardsUnmodified": true
+    },
+    "currentRunStatus": "NOT_RUN_BY_THIS_REVIEW",
+    "dispatchPerformed": false
+  },
+  "reviewChecks": {
+    "allCurrentSourceRowsHashExact": true,
+    "exact15OrderedMethods": true,
+    "exact18UIOrderedMethods": true,
+    "exactSixWorkspaceMethods": true,
+    "twoManifestPinsExact": true,
+    "defaultApplicationDoesNotSelectOptionalProduct": true,
+    "originalRunnerSelectorPrefix": true,
+    "originalRunnerSeparator": true,
+    "originalRunnerDiskFloor": true,
+    "exactOnlySelectedGate": true,
+    "resolvedLockPreservedGate": true,
+    "screenshotRequired": true,
+    "workflowsUnmodified": true,
+    "rbThreePayloadsExact": true,
+    "oldBytes": 12260,
+    "currentNamesSHA256": "c906fe069c5636ad653772f76ec8a9b6717ab31ae6a0d311caa80c9191f98f56",
+    "ui18NamesSHA256": "40cc3cb227b500ed3b869bd25d65a8fae46298dcaf58cbaeb26d13493a9eee80"
+  },
+  "limits": [
+    "All current source, old text and historical result scopes remain distinct; this documentation edit is not a new native outcome.",
+    "The original mounted fixture does not qualify a production host's task authorization, cancellation, replacement or durable storage boundary.",
+    "No new JavaScript/TSX, default catalog/profile, Share Extension, Shortcuts Snippet, physical device or release capability is implied.",
+    "Asana identifiers are retained owner/handoff references from the author packet; this review performed no task-state write or renewed task-status acceptance.",
+    "The separate current Host/docs archive remains pending Root's capacity-qualified binary custody; this guide review does not accept that artifact."
+  ],
+  "operations": {
+    "hosts": 0,
+    "productOrTestExecution": 0,
+    "workflowDispatches": 0,
+    "productSourceEdits": 0,
+    "refsOrBranchesChanged": 0,
+    "onlyUnreferencedReviewPublication": true
+  }
+}

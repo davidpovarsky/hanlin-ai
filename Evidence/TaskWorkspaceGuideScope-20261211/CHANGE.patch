@@ -1,0 +1,100 @@
+diff --git a/Docs/SDK/TaskWorkspaceA2UIAdapter.md b/Docs/SDK/TaskWorkspaceA2UIAdapter.md
+--- a/Docs/SDK/TaskWorkspaceA2UIAdapter.md
++++ b/Docs/SDK/TaskWorkspaceA2UIAdapter.md
+@@ -11,6 +11,31 @@
+ The corresponding tests live under
+ `Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/`.
+ 
++### Current source and acceptance scope
++
++At reviewed Hanlin `7c651ecbd9ca36e6d26b61a607185322d712dc3a`, the root
++manifest and Presentation SDK both pin TaskVisualizationKit
++`c26ea9b07345e0950d2849830bb6e8883016d626`. The tracked
++[adapter suite](../../Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift)
++contains 15 Swift Testing methods, including public renderer-capability
++serialization. These are current source facts, not a new native execution.
++
++The historical macOS 27 result below remains 14 methods / 27 cases on its
++recorded 7 December sources. A later accepted macOS package result at Hanlin
++`d32e74e286ef136ffb614d37ed524b3773ecfc63` with the `c26ea9` Kit pin
++passed 15 methods / 28 invocations with zero failures. Its
++[original evidence](https://github.com/davidpovarsky/hanlin-ai/tree/878ea23bc2894f0cd2fad8d2fd580caf65daa1e6/docs/miniapp-sdk/evidence/a2ui-native-capabilities-macos01)
++and [canonical TaskVisualization handoff](https://app.asana.com/0/0/1220883442886052)
++retain the distinct source and acceptance scope. Neither package result proves
++mounted iOS interaction or an application's durable task commit.
++
++The existing six-method mounted iOS route described below remains
++**NOT_RUN for the current source review**. The initial failure and original
++publication status are retained verbatim in the historical subsection; they
++do not replace the later accepted package results.
++
++### Initial publication record — 7 December 2026 (historical)
++
+ The initial source cut is based on Hanlin
+ `95dfb60041f3e8ea913c2dfa39a5515104068cce`, original A2UI
+ `3ed9601862ecc78027e20ac80ad8b1b98a5d9079`, and the original
+@@ -185,6 +210,10 @@
+ an explicit test boundary: it verifies waiting, cancellation, failure and
+ ordering, not any application's real database persistence.
+ 
++The following 14-method / 27-case inventory records the original 7 December
++suite. The current 15-method source and later macOS package result are
++distinguished above.
++
+ The authored suite has 14 test methods / 27 expanded cases covering:
+ 
+ - Explicit catalog installation, original capability serialization and native
+@@ -216,3 +245,53 @@
+ The original native catalog retains only the renderer-local system function @index. Its original v1 wire serializer omits system functions and emits a rejecting empty anyFunction union. The adapter does not advertise a domain callback or task operation to model content.
+ 
+ See [the full acceptance report and retained failures](../../Evidence/TaskWorkspaceA2UIAdapter-20261207/ACCEPTANCE.md). This result does not qualify a mounted Hanlin consumer, iOS UI, Share Extension, Snippet, or a release. Those remain separate gates; default catalogs and profiles are unchanged.
++
++## Existing mounted consumer and remaining host integration
++
++The original [MediaReplayUI host](../../docs/a2ui/MediaReplayUI/App.swift)
++already contains `TaskWorkspaceReplayFixture`. It installs the optional catalog
++in one `HanlinA2UICatalogConfiguration`, passes that same `catalogs:` value to
++`HanlinA2UIResultStore.registerModelPart`, and renders the registered projection
++through `HanlinA2UIProjectedResultView`. Its typed action acknowledgment changes
++only fixture-owned in-memory state. It is not evidence of application database
++persistence.
++
++Reuse the original [preparer](../../docs/a2ui/prepare_media_replay_ui.py),
++[runner](../../docs/a2ui/run_media_replay_ui.sh), and
++[UI methods](../../docs/a2ui/MediaReplayUI/MediaReplayUITests.swift).
++The existing [native workflow](../../.github/workflows/build-ios26-unsigned-ipa.yml)
++accepts `target_validation_group: a2ui_media_replay_ui` with
++`testflight_upload: false`. Set `exact_test_selector` to these six existing
++names, separated by commas or whitespace:
++
++- `testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding`
++- `testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure`
++- `testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority`
++- `testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions`
++- `testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner`
++- `testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction`
++
++The runner also accepts each name prefixed with
++`MediaReplayUITests/MediaReplayUITests/`. An empty selector selects all 18
++original UI methods, including the 12 media methods. The workflow uses the
++existing `xcode-27` job with its 35-minute limit and always uploads the original
++evidence directory. The runner retains its 10 GiB disk preflight, fresh
++scratch/device setup, exact dependency pins, bounded native execution, and
++checks for every selected passed case, unchanged resolved lock and actual UI
++screenshots. Listing this route does not claim that it has run for the current
++source.
++
++A production MiniApps host still needs an explicit owner-approved integration:
++select the optional `HanlinTaskVisualizationUI` product through the original
++SDK generator/installer, supply authorized workspace identifiers and current
++typed snapshots/message identities, and connect the existing live authority
++predicate and async action handler to that host's real task store. The handler
++must acknowledge the actual durable commit; the mounted fixture's acknowledgment
++cannot substitute for it. Keep the same catalog configuration through
++capability serialization, validation, registration and rendering.
++
++The existing mounted route exercises the adapter. Production host acceptance
++must additionally exercise the real host's authorization, cancellation,
++replacement and durable commit boundary. It does not register TaskWorkspace in default profiles or establish
++JavaScript/TSX, Share Extension, Shortcuts Snippet, or physical-device support.
++Those surfaces retain their existing restrictions and separate acceptance.

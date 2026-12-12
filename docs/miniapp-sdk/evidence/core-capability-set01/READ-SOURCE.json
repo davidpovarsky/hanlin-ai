@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "kind": "CORE_CAPABILITY_SET_SINGLE_ORIGINAL_ARTIFACT_READER_SOURCE_1",
+  "verdict": "SOURCE_ONLY_EXECUTION_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parent": {
+    "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+    "bytes": 1816,
+    "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96",
+    "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/READ-ORIGINAL-ARTIFACTS.py",
+    "ref": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee"
+  },
+  "candidate": {
+    "gitBlob": "5c1509106620eb251a75507dc0792df53f672251",
+    "bytes": 1923,
+    "sha256": "c3fc2997c9b513c41702a86e4d7099028d518a615f5edf6fc285a0a4261a6eee",
+    "fullReadback": true
+  },
+  "completeSequentialChanges": [
+    {
+      "old": "rows=json.loads(sys.argv[1])\n",
+      "new": "rows=json.loads(sys.argv[1])\nassert os.getuid()==999 and isinstance(rows,list) and len(rows)==1,\"normal UID999 and exactly one artifact\"\n",
+      "offset": 65,
+      "before": {
+        "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+        "bytes": 1816,
+        "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+      },
+      "after": {
+        "gitBlob": "b42e15b52f619c83a1bbac2e067ac80cfa7200b7",
+        "bytes": 1924,
+        "sha256": "47b2ab78a3e9090b34e5b812a492f30eb4e51433cccc11ae6597569fb52c746b"
+      }
+    },
+    {
+      "old": "\"EXACT_TWO_GITHUB_WIDGET_ARTIFACTS_READ_ONLY\"",
+      "new": "\"EXACT_ONE_GITHUB_WIDGET_ARTIFACT_READ_ONLY\"",
+      "offset": 337,
+      "before": {
+        "gitBlob": "b42e15b52f619c83a1bbac2e067ac80cfa7200b7",
+        "bytes": 1924,
+        "sha256": "47b2ab78a3e9090b34e5b812a492f30eb4e51433cccc11ae6597569fb52c746b"
+      },
+      "after": {
+        "gitBlob": "5c1509106620eb251a75507dc0792df53f672251",
+        "bytes": 1923,
+        "sha256": "c3fc2997c9b513c41702a86e4d7099028d518a615f5edf6fc285a0a4261a6eee"
+      }
+    }
+  ],
+  "wholeInverseToParent": true,
+  "purpose": "One exact immutable artifact from the completed original package CI. The inherited pair-labelled reader previously accepted an arbitrary rows list; this successor truthfully labels one artifact and requires normal UID999 plus exactly one input row before GET.",
+  "inputs": [
+    {
+      "id": 16598690807,
+      "run": 48931640615,
+      "head": "154cecc8d5dfde79f8f9972e39a7f104576fa889",
+      "bytes": 10431,
+      "sha256": "84d31d5b8b0423cc650e5f0ac723ca30f4567604a3875dd3ae4f33293875ff43"
+    }
+  ],
+  "preserved": {
+    "wholeAlarmSeconds": 35,
+    "perGETSeconds": 12,
+    "ghCommand": [
+      "/usr/bin/gh",
+      "api",
+      "--method",
+      "GET"
+    ],
+    "providerSizeAndSHARequired": true,
+    "ZIPEntriesExactly": 3,
+    "ZIPExpandedTotalStrictlyLessThanBytes": 1048576,
+    "allowedMembers": [
+      "javascript-tests.log",
+      "package-tests.log",
+      "toolchain.log"
+    ],
+    "noDirectoryMembers": true,
+    "noEncryptedMembers": true,
+    "allMemberBytesReadForCRC": true,
+    "UTF8StrictDecode": true,
+    "eachMemberSizeSHA256GitBlobCRCAndRawReturned": true,
+    "payloadFilesWritten": 0,
+    "extractsToFilesystem": false,
+    "allOtherSourceBytesExact": true
+  },
+  "invocation": {
+    "linkID": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "hostID": "host_d9371d7904a92eba",
+    "interpreter": "python3",
+    "sudo": false,
+    "args": [
+      "[{\"id\":16598690807,\"run\":48931640615,\"head\":\"154cecc8d5dfde79f8f9972e39a7f104576fa889\",\"bytes\":10431,\"sha256\":\"84d31d5b8b0423cc650e5f0ac723ca30f4567604a3875dd3ae4f33293875ff43\"}]"
+    ],
+    "timeout": 35,
+    "cleanup": true,
+    "sourceIsExactCandidate": true
+  },
+  "boundaries": [
+    "No second GET to satisfy a pair label.",
+    "Sentinel may materialize its temporary script; payload download and ZIP members remain in memory.",
+    "No package/native tests, build, ref, cache, service or source operation.",
+    "No new sampled memory/resource acceptance or independent OS descendant-closure claim."
+  ]
+}

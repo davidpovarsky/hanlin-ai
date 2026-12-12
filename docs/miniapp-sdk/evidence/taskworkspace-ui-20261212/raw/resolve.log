@@ -1,0 +1,23 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project /Users/runner/work/_temp/a2ui-media-ui.karb3vYO/host/MediaReplay.xcodeproj -scheme MediaReplay
+
+Resolve Package Graph
+
+Fetching from https://github.com/a2ui-project/a2ui
+
+Fetching from https://github.com/scinfu/SwiftSoup.git
+
+Fetching from https://github.com/davidpovarsky/task-visualization-kit
+skipping cache due to an error: Failed to clone repository https://github.com/davidpovarsky/task-visualization-kit:
+    Cloning into bare repository '/Users/runner/Library/Caches/org.swift.swiftpm/repositories/task-visualization-kit-8ac93142'...
+    fatal: could not read Username for 'https://github.com': terminal prompts disabled
+
+Resolved source packages:
+  HanlinPresentationSDK: (null)
+
+2026-12-12 07:48:40.613 xcodebuild[2448:10651] Writing error result bundle to /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/ResultBundle_2026-12-12_07-48-0040.xcresult
+xcodebuild: error: Could not resolve package dependencies:
+  Failed to clone repository https://github.com/davidpovarsky/task-visualization-kit:
+    Cloning into bare repository '/Users/runner/Library/Developer/Xcode/DerivedData/MediaReplay-ajpmvanodjtwcvedlkgilrzfkgdz/SourcePackages/repositories/task-visualization-kit-8ac93142'...
+    fatal: could not read Username for 'https://github.com': terminal prompts disabled
+

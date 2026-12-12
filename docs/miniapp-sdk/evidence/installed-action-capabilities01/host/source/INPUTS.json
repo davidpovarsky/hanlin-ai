@@ -1,0 +1,84 @@
+{
+  "repo": "davidpovarsky/hanlin-ai",
+  "run": 48938887904,
+  "job": 150518786526,
+  "head": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+  "artifact": {
+    "id": 16601438528,
+    "name": "runtime-host-validation-48938887904-1",
+    "size_in_bytes": 86532037,
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16601438528",
+    "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16601438528/zip",
+    "expired": false,
+    "created_at": "2026-12-12T06:02:36Z",
+    "expires_at": "2026-12-26T06:02:34Z",
+    "updated_at": "2026-12-12T06:02:36Z",
+    "digest": "sha256:d331ec9c9a050e080aca35eb5f9d59ba0e0e171e9c428e622edcedfb893671f4",
+    "workflow_run": {
+      "id": 48938887904,
+      "repository_id": 1295277723,
+      "head_repository_id": 1295277723,
+      "head_branch": "qa/installed-capabilities-host-docs-20261212-3be487f3",
+      "head_sha": "b9b916126d4104a8d0b41cbeacede7c298dffa5c"
+    }
+  },
+  "root": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01",
+  "expectedPaths": [
+    "build/runtime-host/RuntimeHostResources.zip",
+    "build/runtime-host/host-metadata.json",
+    "build/runtime-host/runtime-host.sha256",
+    "build/runtime-host-validation/actual-source-commit.txt",
+    "build/runtime-host-validation/disk-usage.txt",
+    "build/runtime-host-validation/documentation-check.log",
+    "build/runtime-host-validation/input-hashes.txt",
+    "build/runtime-host-validation/miniapp-documentation-snippets.json",
+    "build/runtime-host-validation/node-version.txt",
+    "build/runtime-host-validation/npm-version.txt",
+    "build/runtime-host-validation/prepare-host.log",
+    "build/runtime-host-validation/run-identity.txt",
+    "build/runtime-host-validation/source-changes.patch",
+    "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+    "build/runtime-host-validation/source-status.txt",
+    "build/acceptance/expo-type-declarations/corrections.json",
+    "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json"
+  ],
+  "controlReservationBytes": 262144,
+  "collector": {
+    "bytes": 21134,
+    "sha256": "f77e3cab2a6f3c6911d9dc10d9c3df98590853066b8df4a34fb071927a3433a3"
+  },
+  "metadataParentChain": [
+    {
+      "path": "/mnt",
+      "device": 2049,
+      "inode": 1101,
+      "uid": 0,
+      "gid": 0,
+      "mode": 493
+    },
+    {
+      "path": "/mnt/development",
+      "device": 2049,
+      "inode": 787126,
+      "uid": 1000,
+      "gid": 1003,
+      "mode": 1533
+    },
+    {
+      "path": "/mnt/development/projects",
+      "device": 2049,
+      "inode": 787127,
+      "uid": 1000,
+      "gid": 1003,
+      "mode": 1533
+    },
+    {
+      "path": "/mnt/development/projects/evidence",
+      "device": 2049,
+      "inode": 1312133,
+      "uid": 1000,
+      "gid": 1003,
+      "mode": 1533
+    }
+  ]
+}

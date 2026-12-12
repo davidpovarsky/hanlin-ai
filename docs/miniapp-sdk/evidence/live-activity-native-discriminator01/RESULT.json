@@ -1,0 +1,966 @@
+{
+  "schemaVersion": 1,
+  "kind": "NATIVESCRIPT_ORIGINAL_LIVE_ACTIVITY_PAIRED_EXECUTION",
+  "sourceReceipt": "e14d262050ccc4ed844661988f0679bdb08af851",
+  "fixedBase": "a2244476f5633f3972fe569c6705160839985d19",
+  "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01",
+  "pid": 1554346,
+  "pgid": 1554346,
+  "startedAt": "2026-12-12T03:37:20.119821+00:00",
+  "operations": [
+    {
+      "label": "baseline-write-before-node-version",
+      "argv": [
+        "/usr/local/bin/node",
+        "--version"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01",
+      "startedAt": "2026-12-12T03:37:21.360475+00:00",
+      "pid": 1554347,
+      "pgid": 1554347,
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 0.10410578595474362,
+      "finishedAt": "2026-12-12T03:37:21.464608+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/baseline-write-before-node-version.stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "text": "v24.22.0\n",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/baseline-write-before-node-version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      }
+    },
+    {
+      "label": "baseline-write",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--write",
+        "--typescript-module",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline",
+      "startedAt": "2026-12-12T03:37:21.625691+00:00",
+      "pid": 1554348,
+      "pgid": 1554348,
+      "returncode": 1,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 4.523617635946721,
+      "finishedAt": "2026-12-12T03:37:26.149348+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/baseline-write.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/baseline-write.stderr",
+        "bytes": 464,
+        "sha256": "a2370d9cb0552872c29c8fcebf839b2cc07f03aaca8c1c4a32cf2cc0719c0241",
+        "text": "file:///dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline/Scripts/NativeScript/build-host-services.mjs:24\nif (valid.length) throw new Error('The public NativeScript runtime facade example does not typecheck.');\n                        ^\n\nError: The public NativeScript runtime facade example does not typecheck.\n    at file:///dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline/Scripts/NativeScript/build-host-services.mjs:24:25\n\nNode.js v24.22.0\n",
+        "textIsComplete": true
+      },
+      "role": "baseline",
+      "runtimeInputsBefore": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "sourceMembershipBefore": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline",
+        "files": 29,
+        "bytes": 228802,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "sourceMembershipAfter": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline",
+        "files": 29,
+        "bytes": 228802,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "runtimeInputsAfter": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "tmpRemaining": [],
+      "intendedOriginalSourceValidGateObserved": true
+    },
+    {
+      "label": "baseline-write-after-node-version",
+      "argv": [
+        "/usr/local/bin/node",
+        "--version"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01",
+      "startedAt": "2026-12-12T03:37:26.773819+00:00",
+      "pid": 1554357,
+      "pgid": 1554357,
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 0.10370909993071109,
+      "finishedAt": "2026-12-12T03:37:26.877555+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/baseline-write-after-node-version.stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "text": "v24.22.0\n",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/baseline-write-after-node-version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      }
+    },
+    {
+      "label": "candidate-write-before-node-version",
+      "argv": [
+        "/usr/local/bin/node",
+        "--version"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01",
+      "startedAt": "2026-12-12T03:37:27.649597+00:00",
+      "pid": 1554358,
+      "pgid": 1554358,
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 0.104062583995983,
+      "finishedAt": "2026-12-12T03:37:27.753698+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-write-before-node-version.stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "text": "v24.22.0\n",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-write-before-node-version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      }
+    },
+    {
+      "label": "candidate-write",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--write",
+        "--typescript-module",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+      "startedAt": "2026-12-12T03:37:27.917351+00:00",
+      "pid": 1554359,
+      "pgid": 1554359,
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 10.567970982985571,
+      "finishedAt": "2026-12-12T03:37:38.485349+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-write.stdout",
+        "bytes": 112,
+        "sha256": "7f655f532fc99ed42bc980f3062eea39147697d1bf6d6a3cfd8aeaeabf55e6d3",
+        "text": "PASS: TypeScript5.9.3 strict native facade, declarations and JS generated; native execution is a separate gate.\n",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-write.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      },
+      "role": "candidate",
+      "runtimeInputsBefore": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "sourceMembershipBefore": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+        "files": 29,
+        "bytes": 228866,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "sourceMembershipAfter": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+        "files": 29,
+        "bytes": 228934,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "runtimeInputsAfter": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "tmpRemaining": [],
+      "originalPASSBannerObserved": true
+    },
+    {
+      "label": "candidate-write-after-node-version",
+      "argv": [
+        "/usr/local/bin/node",
+        "--version"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01",
+      "startedAt": "2026-12-12T03:37:39.131442+00:00",
+      "pid": 1554486,
+      "pgid": 1554486,
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 0.10501522896811366,
+      "finishedAt": "2026-12-12T03:37:39.236484+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-write-after-node-version.stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "text": "v24.22.0\n",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-write-after-node-version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      }
+    },
+    {
+      "label": "candidate-check-before-node-version",
+      "argv": [
+        "/usr/local/bin/node",
+        "--version"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01",
+      "startedAt": "2026-12-12T03:37:40.029878+00:00",
+      "pid": 1554487,
+      "pgid": 1554487,
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 0.10450886399485171,
+      "finishedAt": "2026-12-12T03:37:40.134416+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-check-before-node-version.stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "text": "v24.22.0\n",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-check-before-node-version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      }
+    },
+    {
+      "label": "candidate-check",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--check",
+        "--typescript-module",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+      "startedAt": "2026-12-12T03:37:40.313537+00:00",
+      "pid": 1554488,
+      "pgid": 1554488,
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 9.54079971194733,
+      "finishedAt": "2026-12-12T03:37:49.854368+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-check.stdout",
+        "bytes": 1876,
+        "sha256": "279b949220693e7363a8d3b8d77e695ebbda34ff7cb499483577877124c6b331",
+        "text": "\u2714 workspace facade retains its native provider and does not retry an acknowledged publication (5.780953ms)\n\u2714 bound action handlers retain their provider across overlapping async results (1.052465ms)\n\u2714 malformed input and synchronous or asynchronous handler failures return one owned error (0.991618ms)\n\u2714 untyped invalid output is rejected at the existing native JSON boundary (0.381781ms)\n\u2714 non-string handler error messages fail once and retain the provider for the next request (0.98219ms)\n\u2714 unprintable handler rejections fail once while ordinary strings and later requests remain usable (0.770178ms)\n\u25b6 non-finite action results fail once and the same provider services the next request\n  \u2714 root NaN (0.68693ms)\n  \u2714 root positive Infinity (0.817647ms)\n  \u2714 root negative Infinity (0.581636ms)\n  \u2714 nested object NaN (0.801055ms)\n  \u2714 nested array positive Infinity (0.491132ms)\n  \u2714 nested object-array negative Infinity (0.287658ms)\n\u2714 non-finite action results fail once and the same provider services the next request (7.88609ms)\n\u2714 finite numeric action results and explicit null retain their JSON value (0.641691ms)\n\u2714 files transport retains original wire operations, areas and missing versus empty bytes (4.962798ms)\n\u2714 files transport captures independent providers across reverse-order completion (0.441076ms)\n\u2714 files transport propagates actual native errors without retry or a fallback route (1.231507ms)\n\u2714 files transport rejects missing, malformed or false read/write/delete/list receipts (1.258758ms)\n\u2714 files transport reports a write only after the original operation acknowledges it (0.414445ms)\n\u2139 tests 19\n\u2139 suites 0\n\u2139 pass 19\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 138.789498\nPASS: TypeScript5.9.3 strict native facade, declarations and JS unchanged; native execution is a separate gate.\n",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-check.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      },
+      "role": "candidate",
+      "runtimeInputsBefore": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "sourceMembershipBefore": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+        "files": 29,
+        "bytes": 228934,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "sourceMembershipAfter": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+        "files": 29,
+        "bytes": 228934,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "runtimeInputsAfter": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "tmpRemaining": [],
+      "originalPASSBannerObserved": true
+    },
+    {
+      "label": "candidate-check-after-node-version",
+      "argv": [
+        "/usr/local/bin/node",
+        "--version"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01",
+      "startedAt": "2026-12-12T03:37:50.499352+00:00",
+      "pid": 1554548,
+      "pgid": 1554548,
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 0.10429619497153908,
+      "finishedAt": "2026-12-12T03:37:50.603677+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-check-after-node-version.stdout",
+        "bytes": 9,
+        "sha256": "2b796b748c85883d00cfea9775eaa143435f0dc06c69311b444cf0dfc98214bc",
+        "text": "v24.22.0\n",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-check-after-node-version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      }
+    }
+  ],
+  "runs": [
+    {
+      "label": "baseline-write",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--write",
+        "--typescript-module",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline",
+      "startedAt": "2026-12-12T03:37:21.625691+00:00",
+      "pid": 1554348,
+      "pgid": 1554348,
+      "returncode": 1,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 4.523617635946721,
+      "finishedAt": "2026-12-12T03:37:26.149348+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/baseline-write.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/baseline-write.stderr",
+        "bytes": 464,
+        "sha256": "a2370d9cb0552872c29c8fcebf839b2cc07f03aaca8c1c4a32cf2cc0719c0241",
+        "text": "file:///dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline/Scripts/NativeScript/build-host-services.mjs:24\nif (valid.length) throw new Error('The public NativeScript runtime facade example does not typecheck.');\n                        ^\n\nError: The public NativeScript runtime facade example does not typecheck.\n    at file:///dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline/Scripts/NativeScript/build-host-services.mjs:24:25\n\nNode.js v24.22.0\n",
+        "textIsComplete": true
+      },
+      "role": "baseline",
+      "runtimeInputsBefore": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "sourceMembershipBefore": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline",
+        "files": 29,
+        "bytes": 228802,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "sourceMembershipAfter": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline",
+        "files": 29,
+        "bytes": 228802,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "runtimeInputsAfter": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "tmpRemaining": [],
+      "intendedOriginalSourceValidGateObserved": true
+    },
+    {
+      "label": "candidate-write",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--write",
+        "--typescript-module",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+      "startedAt": "2026-12-12T03:37:27.917351+00:00",
+      "pid": 1554359,
+      "pgid": 1554359,
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 10.567970982985571,
+      "finishedAt": "2026-12-12T03:37:38.485349+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-write.stdout",
+        "bytes": 112,
+        "sha256": "7f655f532fc99ed42bc980f3062eea39147697d1bf6d6a3cfd8aeaeabf55e6d3",
+        "text": "PASS: TypeScript5.9.3 strict native facade, declarations and JS generated; native execution is a separate gate.\n",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-write.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      },
+      "role": "candidate",
+      "runtimeInputsBefore": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "sourceMembershipBefore": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+        "files": 29,
+        "bytes": 228866,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "sourceMembershipAfter": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+        "files": 29,
+        "bytes": 228934,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "runtimeInputsAfter": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "tmpRemaining": [],
+      "originalPASSBannerObserved": true
+    },
+    {
+      "label": "candidate-check",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--check",
+        "--typescript-module",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript/lib/typescript.js"
+      ],
+      "cwd": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+      "startedAt": "2026-12-12T03:37:40.313537+00:00",
+      "pid": 1554488,
+      "pgid": 1554488,
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupAbsent": true,
+      "durationSeconds": 9.54079971194733,
+      "finishedAt": "2026-12-12T03:37:49.854368+00:00",
+      "stdout": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-check.stdout",
+        "bytes": 1876,
+        "sha256": "279b949220693e7363a8d3b8d77e695ebbda34ff7cb499483577877124c6b331",
+        "text": "\u2714 workspace facade retains its native provider and does not retry an acknowledged publication (5.780953ms)\n\u2714 bound action handlers retain their provider across overlapping async results (1.052465ms)\n\u2714 malformed input and synchronous or asynchronous handler failures return one owned error (0.991618ms)\n\u2714 untyped invalid output is rejected at the existing native JSON boundary (0.381781ms)\n\u2714 non-string handler error messages fail once and retain the provider for the next request (0.98219ms)\n\u2714 unprintable handler rejections fail once while ordinary strings and later requests remain usable (0.770178ms)\n\u25b6 non-finite action results fail once and the same provider services the next request\n  \u2714 root NaN (0.68693ms)\n  \u2714 root positive Infinity (0.817647ms)\n  \u2714 root negative Infinity (0.581636ms)\n  \u2714 nested object NaN (0.801055ms)\n  \u2714 nested array positive Infinity (0.491132ms)\n  \u2714 nested object-array negative Infinity (0.287658ms)\n\u2714 non-finite action results fail once and the same provider services the next request (7.88609ms)\n\u2714 finite numeric action results and explicit null retain their JSON value (0.641691ms)\n\u2714 files transport retains original wire operations, areas and missing versus empty bytes (4.962798ms)\n\u2714 files transport captures independent providers across reverse-order completion (0.441076ms)\n\u2714 files transport propagates actual native errors without retry or a fallback route (1.231507ms)\n\u2714 files transport rejects missing, malformed or false read/write/delete/list receipts (1.258758ms)\n\u2714 files transport reports a write only after the original operation acknowledges it (0.414445ms)\n\u2139 tests 19\n\u2139 suites 0\n\u2139 pass 19\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 138.789498\nPASS: TypeScript5.9.3 strict native facade, declarations and JS unchanged; native execution is a separate gate.\n",
+        "textIsComplete": true
+      },
+      "stderr": {
+        "path": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/logs/candidate-check.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "textIsComplete": true
+      },
+      "role": "candidate",
+      "runtimeInputsBefore": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "sourceMembershipBefore": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+        "files": 29,
+        "bytes": 228934,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "sourceMembershipAfter": {
+        "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+        "files": 29,
+        "bytes": 228934,
+        "allSHA256Exact": true,
+        "noExtraFilesOrDirectories": true
+      },
+      "runtimeInputsAfter": {
+        "node": {
+          "device": 2049,
+          "inode": 1572867,
+          "bytes": 126816376,
+          "mtimeNS": "1791963171000000000",
+          "uid": 1001,
+          "mode": 493,
+          "path": "/opt/nodejs/bin/node",
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "gitBlob": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+          "requestedPath": "/usr/local/bin/node",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/nativescript/node_modules/typescript",
+          "files": 130,
+          "bytes": 23624971,
+          "allSHA256Exact": true,
+          "noExtraFilesOrDirectories": true,
+          "versionExpected": "5.9.3",
+          "observedIdentityReceiptGit": "ec73db86cc505367cff8843d6aa280e0a66c5881",
+          "prior128MiBQualificationPassed": false
+        }
+      },
+      "tmpRemaining": [],
+      "originalPASSBannerObserved": true
+    }
+  ],
+  "limits": {
+    "wholeSeconds": 480,
+    "workSeconds": 470,
+    "generatorSeconds": 120,
+    "ownedBytes": 33554432,
+    "availableRAMFloor": 1073741824,
+    "tmpfsFreeFloor": 536870912,
+    "entryAvailableRAM": 2684354560,
+    "entryTmpfsFree": 570425344,
+    "forecastNewRAM": 1610612736,
+    "singleFileBytes": 1048576,
+    "logBytesPerStream": 262144,
+    "receiptBytes": 1048576,
+    "cleanupTermSeconds": 2,
+    "cleanupKillSeconds": 2
+  },
+  "status": "THREE_ORIGINAL_COMMANDS_COMPLETED_RAW_AND_GENERATED_REVIEW_REQUIRED",
+  "originalNativeScriptProducerInvoked": true,
+  "expoInstallOrCheckerInvoked": false,
+  "nativeExecutionInvoked": false,
+  "acceptanceBoundary": "Original NativeScript TypeScript5.9.3 strict source/negative/generated/packaged gates and the original two facade transport suites only. Baseline reaches the source-valid gate before generation. No Expo install/graph receipt, native runtime, UI, Shortcuts, or wider Host acceptance.",
+  "entryResources": {
+    "tmpfsFreeBytes": 921264128,
+    "availableRAM": 3735007232,
+    "ownedAllocatedBytes": 0,
+    "sampledOwnedRSSBytes": 20488192
+  },
+  "inheritedFileSizeLimit": [
+    -1,
+    -1
+  ],
+  "effectiveChildFileSizeCeiling": 1048576,
+  "externalBundleBefore": {
+    "device": 2049,
+    "inode": 1161905,
+    "bytes": 256827,
+    "mtimeNS": "1797046640106108401",
+    "uid": 999,
+    "mode": 384,
+    "path": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f4f4a08f74be46b5a2a4f386abe7aa59/live-activity-source-control01/SOURCE-BUNDLE.json",
+    "sha256": "8b102f04eae0a0859b425673554586bfaa653490bfa3c529581ea1e0491ce49b",
+    "gitBlob": "04146f8fbb38acc47cfd7a76b10e6f798c68fa89"
+  },
+  "rootWholeInverseChecks": [
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "groups": 1,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/live-activities.ts",
+      "groups": 1,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+      "groups": 1,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "preCreationResources": {
+    "tmpfsFreeBytes": 921264128,
+    "availableRAM": 3735007232,
+    "ownedAllocatedBytes": 0,
+    "sampledOwnedRSSBytes": 22126592
+  },
+  "candidateGeneratedOutputs": [
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "bytes": 6566,
+      "sha256": "cc88f8aab092fd45cfe2c602e759286f73789998229aed4677f6960afb8096b4",
+      "gitBlob": "7d9578eea81435400c9a8a20721b66c0a275c03f",
+      "content": "// Generated by TypeScript5.9.3 from Scripts/NativeScript/host-services.ts; SHA256 0b65ce4d13e5817363b3bc193f4845d3edc28cce099f20df5b5636938fc5e582\n/** Shared thin facade over the existing native Host Services transport. */\nexport type AppleJSON = null | boolean | number | string | AppleJSON[] | {\n    [key: string]: AppleJSON;\n};\nexport type AppleParameters = {\n    [key: string]: AppleJSON;\n};\nexport interface AppleCapabilityQuery {\n    text?: string;\n    family?: string;\n    framework?: string;\n    consumer?: 'swift' | 'sdk' | 'agent' | 'agentFreeCode' | 'node' | 'typescript' | 'python' | 'jsc' | 'expo' | 'nativescript' | 'builtinTool';\n    implementedOnly?: boolean;\n}\nexport interface AppleCapabilityDescriptor {\n    operationID: string;\n    frameworks: string[];\n    family: string;\n    requestSchemaJSON: string;\n    responseSchemaJSON: string;\n    exposure: Record<string, string>;\n    [key: string]: unknown;\n}\nexport interface AppleInvocationOptions {\n    schemaRevision?: number;\n}\nexport interface AppleNativeServices {\n    /** Discover exact parameters, native availability requirements and implementation evidence. */\n    catalog(query?: AppleCapabilityQuery): Promise<AppleCapabilityDescriptor[]>;\n    /** Calls the operation's one native Swift implementation. A failed call is never retried. */\n    invoke<T = AppleJSON>(operationID: string, parameters?: AppleParameters, options?: AppleInvocationOptions): Promise<T>;\n}\nexport type AppleHostTransport = <T>(operation: string, payload: unknown) => Promise<T>;\nexport declare function createAppleServices(transport: AppleHostTransport): AppleNativeServices;\n/** Workspace values are projections of the original Swift SDK, never access grants. */\nexport type AgentWorkspaceJSON = null | boolean | number | string | AgentWorkspaceJSON[] | {\n    [key: string]: AgentWorkspaceJSON;\n};\nexport interface AgentWorkspaceIdentity {\n    app: string;\n    account: string;\n    workspace: string;\n    space: string;\n    conversationID: string;\n    profileID?: string;\n    isTemporary: boolean;\n}\nexport interface AgentWorkspaceFileReference {\n    virtualPath: string;\n    area: 'data' | 'documents' | 'state' | 'cache';\n    scope: 'app' | 'package' | 'agent' | 'system' | 'shared';\n    ownerID?: string;\n    agentWorkspace?: AgentWorkspaceIdentity;\n    fileName: string;\n    mimeType: string;\n    byteCount: number;\n    sha256: string;\n}\nexport type AgentWorkspaceRetention = {\n    kind: 'durable';\n    expiresAt?: never;\n} | {\n    kind: 'cache';\n    expiresAt?: string;\n};\nexport interface AgentWorkspaceVersionReference {\n    id: string;\n    version: number;\n    sha256: string;\n}\nexport interface AgentWorkspaceArtifact {\n    id: string;\n    version: number;\n    metadataRevision: number;\n    referenceID: string;\n    owner: AgentWorkspaceIdentity;\n    title: string;\n    mimeType: string;\n    byteCount: number;\n    sha256: string;\n    createdAt: string;\n    updatedAt: string;\n    removedAt?: string;\n    source: {\n        kind: 'toolResult';\n        resultReference: string;\n        file?: never;\n    } | {\n        kind: 'hostFile';\n        file: AgentWorkspaceFileReference;\n        resultReference?: never;\n    };\n    provenance: {\n        call?: Record<string, AgentWorkspaceJSON>;\n        workflowRunID?: string;\n        checkpointPath?: string;\n    };\n    dependencies: AgentWorkspaceVersionReference[];\n    retention: AgentWorkspaceRetention;\n}\nexport interface AgentWorkspaceVersionOptions {\n    artifactID?: string;\n    expectedLatestVersion?: number;\n    retention?: AgentWorkspaceRetention;\n    dependencies?: AgentWorkspaceVersionReference[];\n}\nexport type AgentWorkspaceCommand = {\n    operation: 'list';\n    includeAllVersions?: boolean;\n    includeRemoved?: boolean;\n    offset?: number;\n    limit?: number;\n} | {\n    operation: 'get';\n    reference: string;\n} | {\n    operation: 'read';\n    reference: string;\n    offset?: number;\n    limit?: number;\n    encoding?: 'text' | 'base64';\n} | ({\n    operation: 'create';\n    title: string;\n    mimeType?: string;\n} & AgentWorkspaceVersionOptions & ({\n    text: string;\n    dataBase64?: never;\n} | {\n    dataBase64: string;\n    text?: never;\n})) | ({\n    operation: 'register';\n    file: AgentWorkspaceFileReference;\n    title?: string;\n} & AgentWorkspaceVersionOptions) | {\n    operation: 'update';\n    reference: string;\n    expectedMetadataRevision: number;\n    title?: string;\n    retention?: AgentWorkspaceRetention;\n} | {\n    operation: 'export';\n    reference: string;\n    fileName: string;\n} | {\n    operation: 'restore';\n    reference: string;\n    expectedLatestVersion: number;\n    fileName: string;\n} | {\n    operation: 'forget';\n    reference: string;\n    expectedMetadataRevision: number;\n} | {\n    operation: 'cleanup';\n};\nexport interface AgentWorkspaceFileReceipt {\n    file: AgentWorkspaceFileReference;\n    artifact?: AgentWorkspaceArtifact;\n    registrationError?: string;\n    /** False still acknowledges publication; callers must not automatically repeat it. */\n    publicationDurable?: boolean;\n}\nexport interface AgentWorkspaceResults {\n    list: {\n        artifacts: AgentWorkspaceArtifact[];\n        total: number;\n        offset: number;\n        nextOffset: number | null;\n    };\n    get: AgentWorkspaceArtifact;\n    read: {\n        reference: string;\n        encoding: 'text' | 'base64';\n        content: string;\n        offset: number;\n        bytes: number;\n        totalBytes: number;\n        nextOffset: number | null;\n    };\n    create: AgentWorkspaceArtifact;\n    register: AgentWorkspaceArtifact;\n    update: AgentWorkspaceArtifact;\n    export: AgentWorkspaceFileReceipt;\n    restore: AgentWorkspaceFileReceipt;\n    forget: {\n        forgottenReference: string;\n        canonicalEffectReceiptsPreserved: true;\n    };\n    cleanup: {\n        removedExpiredCacheReferences: string[];\n    };\n}\nexport type AgentWorkspaceResponse<C extends AgentWorkspaceCommand = AgentWorkspaceCommand> = C extends AgentWorkspaceCommand ? {\n    schemaRevision: 1;\n    operation: C['operation'];\n    effectState: C['operation'] extends 'list' | 'get' | 'read' ? 'confirmedNoEffect' : 'confirmedCommitted';\n    authorityCurrent: boolean;\n    result: AgentWorkspaceResults[C['operation']];\n} : never;\nexport interface AgentWorkspaceServices {\n    /** Uses the handle issued to this execution. An owner cannot be selected in JSON. */\n    invoke<C extends AgentWorkspaceCommand>(command: C): Promise<AgentWorkspaceResponse<C>>;\n}\nexport declare function createWorkspaceServices(transport: AppleHostTransport): AgentWorkspaceServices;\n"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "bytes": 2934,
+      "sha256": "06a8c26eff9efe39190c811fccf9faa0cb38627b3e69f4b6399313b2aa1bc0d7",
+      "gitBlob": "a56760abdf3b6753d2bb54f4e52843e3521138da",
+      "content": "// Generated by TypeScript5.9.3 from Scripts/NativeScript/host-services.ts; SHA256 0b65ce4d13e5817363b3bc193f4845d3edc28cce099f20df5b5636938fc5e582\nexport function createAppleServices(transport) {\n    return Object.freeze({\n        async catalog(query = {}) {\n            if (!query || typeof query !== 'object' || Array.isArray(query))\n                return Promise.reject(new TypeError('Apple catalog query must be an object.'));\n            validateAppleJSON(query);\n            return transport('apple.catalog', query);\n        },\n        async invoke(operationID, parameters = {}, options = {}) {\n            if (typeof operationID !== 'string' || operationID.length === 0 || operationID.includes('\\0'))\n                return Promise.reject(new TypeError('Apple operationID must be a nonempty string.'));\n            if (!parameters || typeof parameters !== 'object' || Array.isArray(parameters))\n                return Promise.reject(new TypeError('Apple parameters must be an object.'));\n            if (!options || typeof options !== 'object' || Array.isArray(options) ||\n                Object.keys(options).some(key => key !== 'schemaRevision'))\n                return Promise.reject(new TypeError('Apple options accept only schemaRevision.'));\n            const schemaRevision = options.schemaRevision ?? 1;\n            if (!Number.isSafeInteger(schemaRevision) || schemaRevision < 1)\n                return Promise.reject(new TypeError('Apple schemaRevision must be a positive integer.'));\n            validateAppleJSON(parameters);\n            return transport('apple.invoke', { operationID, parameters, schemaRevision });\n        },\n    });\n}\nfunction validateAppleJSON(value, ancestors = new Set()) {\n    if (value === null || typeof value === 'string' || typeof value === 'boolean')\n        return;\n    if (typeof value === 'number') {\n        if (!Number.isFinite(value))\n            throw new TypeError('Apple payload requires finite JSON numbers.');\n        return;\n    }\n    if (typeof value !== 'object' || Object.prototype.toString.call(value) !== '[object Object]' && !Array.isArray(value)\n        || typeof value.toJSON === 'function')\n        throw new TypeError('Apple payload must contain only plain JSON objects and values.');\n    if (ancestors.has(value))\n        throw new TypeError('Apple payload cannot contain a JSON cycle.');\n    ancestors.add(value);\n    for (const item of Array.isArray(value) ? value : Object.values(value))\n        validateAppleJSON(item, ancestors);\n    ancestors.delete(value);\n}\nexport function createWorkspaceServices(transport) {\n    return Object.freeze({\n        async invoke(command) {\n            if (!command || typeof command !== 'object' || Array.isArray(command))\n                throw new TypeError('Workspace command must be a JSON object.');\n            validateAppleJSON(command);\n            return transport('agent.workspace', command);\n        },\n    });\n}\n"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "bytes": 8118,
+      "sha256": "3ea0d9218fd204b3849fbe9bdbecf417946ac98b7314f900569b9612852e5882",
+      "gitBlob": "bdb203f589657b7f7b3a2fae6b20908328a254e6",
+      "content": "// Generated by TypeScript5.9.3 from Scripts/NativeScript/host-services.ts; SHA256 0b65ce4d13e5817363b3bc193f4845d3edc28cce099f20df5b5636938fc5e582\nexport type { AgentWorkspaceJSON, AgentWorkspaceIdentity, AgentWorkspaceFileReference, AgentWorkspaceRetention, AgentWorkspaceVersionReference, AgentWorkspaceArtifact, AgentWorkspaceVersionOptions, AgentWorkspaceCommand, AgentWorkspaceFileReceipt, AgentWorkspaceResults, AgentWorkspaceResponse, AgentWorkspaceServices } from './apple-services';\nexport type { AppleJSON, AppleParameters, AppleCapabilityQuery, AppleCapabilityDescriptor, AppleNativeServices, AppleInvocationOptions } from './apple-services';\nexport type { MiniAppAssistant, MiniAppAssistantRequest, MiniAppAssistantPart, MiniAppAssistantModel, MiniAppAssistantEvent, MiniAppAssistantUsage, MiniAppAssistantRun, MiniAppAssistantResult, MiniAppAssistantOptions, MiniAppAssistantAbortSignal, MiniAppAssistantJSON } from './miniapp-assistant';\nimport type { MiniAppLiveActivities } from \"./system-surfaces\";\nexport type { NativeSurfaceJSON, NativeSurfaceAction, NativeSurfaceNode, NativeSurfaceProperties, LiveActivityStart, NativeSurfaceLiveActivityStart, ScriptWidgetLiveActivityStart, LiveActivityUpdate, LiveActivityEnd, MiniAppLiveActivities } from \"./system-surfaces\";\n/** Typed facade over the existing Objective-C metadata bridge. No extra runtime. */\nexport type HanlinRuntimeKind = 'node' | 'typeScript' | 'localPython' | 'javaScriptCore' | 'shell';\nexport type RuntimeJSONValue = null | boolean | number | string | RuntimeJSONValue[] | {\n    [key: string]: RuntimeJSONValue;\n};\nexport interface RuntimeExecutionLimits {\n    timeoutMilliseconds?: number;\n    /** Preview only; full stdout/stderr remain in the job's artifacts. */\n    maximumOutputBytes: number;\n}\nexport interface RuntimeOutputArtifact {\n    path: string;\n    bytes: number;\n    sha256: string;\n}\nexport interface RuntimeExecutionResult {\n    executionID: string;\n    stdout: string;\n    stderr: string;\n    value?: RuntimeJSONValue;\n    exitCode?: number;\n    durationMilliseconds: number;\n    didTimeOut: boolean;\n    wasCancelled: boolean;\n    outputWasTruncated: boolean;\n    outputFiles?: Record<string, RuntimeOutputArtifact>;\n}\nexport interface RuntimeExecutionOptions {\n    arguments?: string[];\n    environment?: Record<string, string>;\n    limits?: RuntimeExecutionLimits;\n}\nexport interface RuntimeRequestHandle {\n    /** Null only when the native session rejected admission. */\n    readonly requestID: string | null;\n    readonly result: Promise<RuntimeExecutionResult>;\n    /** Cooperative request, not a claim that a native operation has drained. */\n    cancel(): boolean;\n}\n/** The existing Host storage areas. The native context chooses the package. */\nexport type MiniAppFileArea = 'data' | 'documents' | 'state' | 'cache';\nexport interface MiniAppFileServices {\n    /** Null means missing; an empty string is an existing zero-byte file. */\n    readBase64(path: string, area?: MiniAppFileArea): Promise<string | null>;\n    /** Base64 bytes, not a path or a caller-selected storage owner. */\n    writeBase64(path: string, base64: string, area?: MiniAppFileArea): Promise<{\n        ok: true;\n    }>;\n    delete(path: string, area?: MiniAppFileArea): Promise<{\n        ok: true;\n    }>;\n    list(area?: MiniAppFileArea): Promise<string[]>;\n}\nexport type MiniAppOperation = 'display' | 'insert' | 'replaceSelection' | 'replaceDocument' | 'custom';\nexport interface MiniAppContent {\n    kind: 'text' | 'url' | 'file' | 'json';\n    text?: string;\n    url?: string;\n    attachmentID?: string;\n    typeIdentifier?: string;\n    name?: string;\n}\nexport interface MiniAppSharedContext {\n    id: string;\n    appID: string;\n    actionID?: string;\n    operation: MiniAppOperation;\n    inputs: MiniAppContent[];\n    opensInNewWindow: boolean;\n    source: {\n        appID: string;\n        displayName: string;\n        documentID?: string;\n        documentTitle?: string;\n        revision?: string;\n        documentText?: string;\n        kind?: string;\n        locator?: string;\n        sceneID?: string;\n        selection?: {\n            location: number;\n            length: number;\n            text: string;\n            blockIDs: string[];\n        };\n        metadata: Record<string, string>;\n    };\n}\nexport interface MiniAppOutput {\n    operation?: MiniAppOperation;\n    status?: 'success' | 'error' | 'cancelled';\n    items?: MiniAppContent[];\n    message?: string;\n    metadata?: Record<string, string>;\n}\nexport interface MiniAppShortcutProgress {\n    completedUnitCount: number;\n    totalUnitCount: number;\n    message?: string;\n}\nexport interface MiniAppSharing {\n    /** Report actual completed work inside a long-running Shortcuts action. */\n    reportShortcutProgress(progress: MiniAppShortcutProgress): Promise<{\n        ok: true;\n    }>;\n    getContext(): Promise<MiniAppSharedContext>;\n    complete(output: string | MiniAppOutput): Promise<{\n        ok: true;\n    }>;\n    cancel(): Promise<{\n        ok: true;\n    }>;\n    readAttachment(id: string): Promise<{\n        base64: string;\n    }>;\n    writeAttachment(file: {\n        base64: string;\n        name?: string;\n        typeIdentifier?: string;\n    }): Promise<MiniAppContent>;\n}\n/** One result-producing handler bound to the current package/window provider. */\nexport interface MiniAppActionRequest {\n    readonly caller: string;\n    readonly parameters: RuntimeJSONValue;\n}\nexport type MiniAppActionHandler = (request: MiniAppActionRequest) => RuntimeJSONValue | Promise<RuntimeJSONValue>;\nexport interface NativeRuntimeBridge {\n    registerRequestHandlerCapabilityHandler(action: string, capability: string, handler: (caller: string, payloadJSON: string, reply: (result: string | null, error: string | null) => void) => void): void;\n    sendRequestActionCapabilityPayloadJSONCompletion(target: string, action: string, capability: string, payloadJSON: string, completion: (result: string | null, error: string | null) => void): void;\n    executeRuntimeCompletion(payloadJSON: string, completion: (result: string | null, error: string | null) => void): string | null;\n    cancelRuntime(requestID: string): boolean;\n}\n/** Capture once inside this package's active session. A later global session\n * cannot redirect the returned facade's calls or cancellation handles. */\nexport declare function createHostServices(): {\n    /** Register synchronously inside the window factory. The Host validates the\n     * installed action/capability and releases this handler when that window closes. */\n    registerRequestHandler(action: string, capability: string, handler: MiniAppActionHandler): void;\n    files: MiniAppFileServices;\n    apple: import(\"./index\").AppleNativeServices;\n    workspace: import(\"./index\").AgentWorkspaceServices;\n    assistant: import(\"./index\").MiniAppAssistant;\n    miniapps: MiniAppSharing;\n    liveActivities: MiniAppLiveActivities;\n    startRuntime: (kind: HanlinRuntimeKind, source: string, options?: RuntimeExecutionOptions) => RuntimeRequestHandle;\n    executeRuntime(kind: HanlinRuntimeKind, source: string, options?: RuntimeExecutionOptions): Promise<RuntimeExecutionResult>;\n};\n/** The Host supplies this opaque provider-bound bridge to one cooperating window. */\nexport declare function createHostServicesForBridge(bridge: NativeRuntimeBridge): {\n    /** Register synchronously inside the window factory. The Host validates the\n     * installed action/capability and releases this handler when that window closes. */\n    registerRequestHandler(action: string, capability: string, handler: MiniAppActionHandler): void;\n    files: MiniAppFileServices;\n    apple: import(\"./index\").AppleNativeServices;\n    workspace: import(\"./index\").AgentWorkspaceServices;\n    assistant: import(\"./index\").MiniAppAssistant;\n    miniapps: MiniAppSharing;\n    liveActivities: MiniAppLiveActivities;\n    startRuntime: (kind: HanlinRuntimeKind, source: string, options?: RuntimeExecutionOptions) => RuntimeRequestHandle;\n    executeRuntime(kind: HanlinRuntimeKind, source: string, options?: RuntimeExecutionOptions): Promise<RuntimeExecutionResult>;\n};\n"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "bytes": 11433,
+      "sha256": "3360f2f12400cc912730c6fc0cb8720bbe0204668a6f9d87173ab3b7041e20b3",
+      "gitBlob": "a2e0499d785c93f2f279bd9f7626d1d1b022498e",
+      "content": "// Generated by TypeScript5.9.3 from Scripts/NativeScript/host-services.ts; SHA256 0b65ce4d13e5817363b3bc193f4845d3edc28cce099f20df5b5636938fc5e582\nimport { createAppleServices, createWorkspaceServices } from './apple-services.mjs';\nimport { createMiniAppAssistant } from './miniapp-assistant.mjs';\n/** Capture once inside this package's active session. A later global session\n * cannot redirect the returned facade's calls or cancellation handles. */\nexport function createHostServices() {\n    if (typeof HanlinNativeServicesBridge === 'undefined')\n        throw new Error('Hanlin Host Services metadata is unavailable.');\n    const bridge = HanlinNativeServicesBridge.activeSessionBridge();\n    if (!bridge)\n        throw new Error('No active Hanlin NativeScript session.');\n    return createHostServicesForBridge(bridge);\n}\n/** The Host supplies this opaque provider-bound bridge to one cooperating window. */\nexport function createHostServicesForBridge(bridge) {\n    const boundBridge = bridge;\n    function startRuntime(kind, source, options = {}) {\n        let requestID = null;\n        const result = new Promise((resolve, reject) => {\n            requestID = boundBridge.executeRuntimeCompletion(JSON.stringify({ kind, source, ...options }), (receipt, error) => {\n                if (error !== null) {\n                    reject(new Error(error));\n                    return;\n                }\n                if (receipt === null) {\n                    reject(new Error('Runtime returned no execution receipt.'));\n                    return;\n                }\n                try {\n                    resolve(JSON.parse(receipt));\n                }\n                catch {\n                    reject(new Error('Runtime returned invalid receipt JSON.'));\n                }\n            });\n        });\n        return { requestID, result, cancel: () => requestID !== null && boundBridge.cancelRuntime(requestID) };\n    }\n    function share(operation, payload = {}) {\n        return new Promise((resolve, reject) => {\n            boundBridge.sendRequestActionCapabilityPayloadJSONCompletion('hanlin.cross-app', operation, 'miniapps', JSON.stringify(payload), (receipt, error) => {\n                if (error !== null) {\n                    reject(new Error(error));\n                    return;\n                }\n                if (receipt === null) {\n                    reject(new Error('MiniApps returned no receipt.'));\n                    return;\n                }\n                try {\n                    const value = JSON.parse(receipt);\n                    if ((operation === 'miniapps.complete' || operation === 'miniapps.cancel') &&\n                        (value === null || typeof value !== 'object' || Array.isArray(value) ||\n                            !Object.hasOwn(value, 'ok') || value.ok !== true)) {\n                        reject(new Error('MiniApps operation was not acknowledged.'));\n                        return;\n                    }\n                    resolve(value);\n                }\n                catch {\n                    reject(new Error('MiniApps returned invalid JSON.'));\n                }\n            });\n        });\n    }\n    function fileRequest(operation, payload) {\n        return new Promise((resolve, reject) => {\n            boundBridge.sendRequestActionCapabilityPayloadJSONCompletion('hanlin.host-services', operation, 'files', JSON.stringify(payload), (receipt, error) => {\n                if (error !== null) {\n                    reject(new Error(error));\n                    return;\n                }\n                if (receipt === null) {\n                    reject(new Error('File operation returned no receipt.'));\n                    return;\n                }\n                try {\n                    resolve(JSON.parse(receipt));\n                }\n                catch {\n                    reject(new Error('File operation returned invalid JSON.'));\n                }\n            });\n        });\n    }\n    function fileRecord(value) {\n        if (value === null || typeof value !== 'object' || Array.isArray(value)) {\n            throw new Error('File operation returned an invalid receipt.');\n        }\n        return value;\n    }\n    function fileAcknowledgment(value) {\n        const receipt = fileRecord(value);\n        if (!Object.hasOwn(receipt, 'ok') || receipt.ok !== true) {\n            throw new Error('File operation was not acknowledged.');\n        }\n        return { ok: true };\n    }\n    const files = {\n        async readBase64(path, area = 'data') {\n            const receipt = fileRecord(await fileRequest('files.read', { path, area }));\n            if (!Object.hasOwn(receipt, 'base64') || (receipt.base64 !== null && typeof receipt.base64 !== 'string')) {\n                throw new Error('File read returned invalid base64 metadata.');\n            }\n            return receipt.base64;\n        },\n        async writeBase64(path, base64, area = 'data') {\n            return fileAcknowledgment(await fileRequest('files.write', { path, base64, area }));\n        },\n        async delete(path, area = 'data') {\n            return fileAcknowledgment(await fileRequest('files.delete', { path, area }));\n        },\n        async list(area = 'data') {\n            const receipt = fileRecord(await fileRequest('files.list', { area }));\n            if (!Object.hasOwn(receipt, 'files') || !Array.isArray(receipt.files)\n                || receipt.files.some(file => typeof file !== 'string')) {\n                throw new Error('File listing returned invalid names.');\n            }\n            return [...receipt.files];\n        },\n    };\n    function surface(operation, payload = {}) {\n        return new Promise((resolve, reject) => {\n            boundBridge.sendRequestActionCapabilityPayloadJSONCompletion('hanlin.host-services', operation, 'live-activity', JSON.stringify(payload, (_key, value) => {\n                if (typeof value === 'number' && !Number.isFinite(value)) {\n                    throw new Error('Live Activity payload contains a non-finite number.');\n                }\n                return value;\n            }), (receipt, error) => {\n                if (error !== null) {\n                    reject(new Error(error));\n                    return;\n                }\n                if (receipt === null) {\n                    reject(new Error('Live Activity operation returned no result.'));\n                    return;\n                }\n                try {\n                    resolve(JSON.parse(receipt));\n                }\n                catch {\n                    reject(new Error('Live Activity operation returned invalid JSON.'));\n                }\n            });\n        });\n    }\n    function assistant(operation, payload) {\n        return new Promise((resolve, reject) => {\n            boundBridge.sendRequestActionCapabilityPayloadJSONCompletion('hanlin.host-services', operation, 'assistant', JSON.stringify(payload), (receipt, error) => {\n                if (error !== null) {\n                    reject(new Error(error));\n                    return;\n                }\n                if (receipt === null) {\n                    reject(new Error('Assistant returned no result.'));\n                    return;\n                }\n                try {\n                    resolve(JSON.parse(receipt));\n                }\n                catch {\n                    reject(new Error('Assistant returned invalid JSON.'));\n                }\n            });\n        });\n    }\n    function appleTransport(operation, payload) {\n        return new Promise((resolve, reject) => {\n            boundBridge.sendRequestActionCapabilityPayloadJSONCompletion('hanlin.host-services', operation, operation === 'agent.workspace' ? 'agent.workspace' : 'apple', JSON.stringify(payload), (receipt, error) => {\n                if (error !== null) {\n                    reject(new Error(error));\n                    return;\n                }\n                if (receipt === null) {\n                    reject(new Error('Apple API returned no result.'));\n                    return;\n                }\n                try {\n                    resolve(JSON.parse(receipt));\n                }\n                catch {\n                    reject(new Error('Apple API returned invalid JSON.'));\n                }\n            });\n        });\n    }\n    const liveActivities = {\n        areEnabled: async () => (await surface('liveActivities.areEnabled')).enabled,\n        list: async () => (await surface('liveActivities.list')).activityIDs,\n        start: request => surface('liveActivities.start', request),\n        update: (activityID, request) => surface('liveActivities.update', { ...request, activityID }),\n        end: (activityID, request = {}) => surface('liveActivities.end', { ...request, activityID }),\n    };\n    const miniapps = {\n        reportShortcutProgress: progress => share('miniapps.shortcutProgress', progress),\n        getContext: () => share('miniapps.context'),\n        complete: async (output) => {\n            const receipt = await share('miniapps.complete', output);\n            void share('miniapps.return').catch(() => { });\n            return receipt;\n        },\n        cancel: async () => {\n            const receipt = await share('miniapps.cancel');\n            void share('miniapps.return').catch(() => { });\n            return receipt;\n        },\n        readAttachment: id => share('miniapps.readAttachment', { id }),\n        writeAttachment: file => share('miniapps.writeAttachment', file),\n    };\n    return {\n        /** Register synchronously inside the window factory. The Host validates the\n         * installed action/capability and releases this handler when that window closes. */\n        registerRequestHandler(action, capability, handler) {\n            boundBridge.registerRequestHandlerCapabilityHandler(action, capability, (caller, payloadJSON, reply) => {\n                void Promise.resolve().then(() => handler({\n                    caller, parameters: JSON.parse(payloadJSON),\n                })).then(value => {\n                    const encoded = JSON.stringify(value, (_key, item) => {\n                        if (typeof item === 'number' && !Number.isFinite(item)) {\n                            throw new Error('Action result contains a non-finite number.');\n                        }\n                        return item;\n                    });\n                    if (typeof encoded !== 'string')\n                        throw new Error('A MiniApp action must return a JSON value.');\n                    return encoded;\n                }).then(encoded => reply(encoded, null), error => {\n                    let message = 'Action failed.';\n                    try {\n                        const display = error instanceof Error ? error.message : String(error);\n                        if (typeof display === 'string')\n                            message = display;\n                    }\n                    catch { }\n                    reply(null, message);\n                });\n            });\n        },\n        files,\n        apple: createAppleServices(appleTransport),\n        workspace: createWorkspaceServices(appleTransport),\n        assistant: createMiniAppAssistant(assistant),\n        miniapps,\n        liveActivities,\n        startRuntime,\n        executeRuntime(kind, source, options = {}) {\n            return startRuntime(kind, source, options).result;\n        },\n    };\n}\n"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "bytes": 3578,
+      "sha256": "fce65888752ec5fa6fedc2911c71ff11ac8ef551a4e342936a348e28fe823628",
+      "gitBlob": "5e98a25b4848b746e6baeaab08df217383a81bc0",
+      "content": "// Generated by TypeScript5.9.3 from Scripts/NativeScript/host-services.ts; SHA256 0b65ce4d13e5817363b3bc193f4845d3edc28cce099f20df5b5636938fc5e582\n/** Session-bound native AI. Uses Hanlin's Swift engine and configured providers. */\nexport type MiniAppAssistantJSON = null | boolean | number | string | MiniAppAssistantJSON[] | {\n    [key: string]: MiniAppAssistantJSON;\n};\nexport interface MiniAppAssistantModel {\n    /** Stable UUID of the existing Hanlin model record. */\n    id: string;\n    modelID: string;\n    displayName: string;\n    provider: string;\n    imageInput: boolean;\n    structuredOutput: boolean;\n    onDevice: boolean;\n}\nexport type MiniAppAssistantPart = {\n    type: 'text';\n    text: string;\n} | {\n    type: 'image';\n    url: string;\n    mediaType?: string;\n} | {\n    type: 'image';\n    base64: string;\n    mediaType: string;\n};\nexport interface MiniAppAssistantRequest {\n    /** Choose an ID from models(); otherwise use Hanlin's configured default. */\n    model?: string;\n    /** Scoped to this actual MiniApp session by the native host. */\n    conversationID?: string;\n    system?: string;\n    messages: {\n        role: 'user' | 'assistant';\n        content: string | MiniAppAssistantPart[];\n    }[];\n    temperature?: number;\n    maxOutputTokens?: number;\n    reasoning?: boolean;\n    /** Original JSON Schema. Structured mode emits no partial, unvalidated JSON. */\n    responseSchema?: {\n        [key: string]: MiniAppAssistantJSON;\n    };\n}\nexport interface MiniAppAssistantUsage {\n    inputTokens?: number;\n    outputTokens?: number;\n    reasoningTokens?: number;\n    cachedInputTokens?: number;\n    cacheWriteTokens?: number;\n    totalTokens?: number;\n}\nexport type MiniAppAssistantEvent = {\n    type: 'text';\n    text: string;\n} | {\n    type: 'reasoning';\n    text: string;\n} | {\n    type: 'source';\n    id: string;\n    url: string;\n    title?: string;\n} | {\n    type: 'structured';\n    value: MiniAppAssistantJSON;\n} | {\n    type: 'finish';\n    finishReason: string;\n    usage: MiniAppAssistantUsage;\n};\nexport interface MiniAppAssistantRun {\n    readonly requestID: string;\n    /** A single consumer, including for-await break/return cancellation. */\n    readonly events: AsyncIterable<MiniAppAssistantEvent>;\n    cancel(): Promise<void>;\n}\nexport interface MiniAppAssistantResult {\n    text: string;\n    reasoning: string;\n    value?: MiniAppAssistantJSON;\n    sources: Extract<MiniAppAssistantEvent, {\n        type: 'source';\n    }>[];\n    finishReason: string;\n    usage: MiniAppAssistantUsage;\n}\n/** Compatible with AbortSignal without requiring a browser runtime. */\nexport interface MiniAppAssistantAbortSignal {\n    readonly aborted: boolean;\n    addEventListener(type: 'abort', listener: () => void): void;\n    removeEventListener(type: 'abort', listener: () => void): void;\n}\nexport interface MiniAppAssistantOptions {\n    signal?: MiniAppAssistantAbortSignal;\n}\nexport interface MiniAppAssistant {\n    models(): Promise<MiniAppAssistantModel[]>;\n    start(request: MiniAppAssistantRequest): Promise<MiniAppAssistantRun>;\n    stream(request: MiniAppAssistantRequest, options?: MiniAppAssistantOptions): AsyncIterable<MiniAppAssistantEvent>;\n    generate(request: MiniAppAssistantRequest, options?: MiniAppAssistantOptions): Promise<MiniAppAssistantResult>;\n}\nexport type MiniAppAssistantInvoke = <T>(operation: string, payload: unknown) => Promise<T>;\n/** Transport-only facade shared by Expo and NativeScript; no provider SDK or keys. */\nexport declare function createMiniAppAssistant(invoke: MiniAppAssistantInvoke): MiniAppAssistant;\n"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "bytes": 4566,
+      "sha256": "d8e10e2fd479c75a75d693de3bcfe5a7ad772ae8a2ba09c9ed34fd2cb3f305cb",
+      "gitBlob": "90f45a6d657fb60cf8aa6c31a3d138d0fd5e3491",
+      "content": "// Generated by TypeScript5.9.3 from Scripts/NativeScript/host-services.ts; SHA256 0b65ce4d13e5817363b3bc193f4845d3edc28cce099f20df5b5636938fc5e582\nfunction abortError() {\n    const error = new Error('Assistant request cancelled.');\n    error.name = 'AbortError';\n    return error;\n}\n/** Transport-only facade shared by Expo and NativeScript; no provider SDK or keys. */\nexport function createMiniAppAssistant(invoke) {\n    async function start(request) {\n        const { responseSchema, ...rest } = request;\n        const wire = { ...rest, responseSchemaJSON: responseSchema === undefined ? undefined : JSON.stringify(responseSchema) };\n        const { requestID } = await invoke('assistant.start', wire);\n        if (typeof requestID !== 'string' || requestID.length === 0)\n            throw new Error('Assistant returned an invalid request handle.');\n        let cancellation;\n        let cancelled = false;\n        let finished = false;\n        let consuming = false;\n        function cancel() {\n            cancelled = true;\n            if (finished)\n                return Promise.resolve();\n            cancellation ??= invoke('assistant.cancel', { requestID }).then(() => { });\n            return cancellation;\n        }\n        const events = {\n            async *[Symbol.asyncIterator]() {\n                if (consuming)\n                    throw new Error('Only one reader may consume an assistant request.');\n                consuming = true;\n                try {\n                    while (!finished) {\n                        if (cancelled)\n                            throw abortError();\n                        const receipt = await invoke('assistant.next', { requestID });\n                        if (cancelled)\n                            throw abortError();\n                        if (!receipt || !receipt.event || !['text', 'reasoning', 'source', 'structured', 'finish'].includes(receipt.event.type)) {\n                            throw new Error('Assistant returned an invalid event.');\n                        }\n                        if (receipt.event.type === 'finish')\n                            finished = true;\n                        yield receipt.event;\n                    }\n                }\n                catch (error) {\n                    if (cancelled)\n                        throw abortError();\n                    throw error;\n                }\n                finally {\n                    // Consumer break, transport failure and abort all reach native cancellation.\n                    if (!finished)\n                        await cancel().catch(() => { });\n                }\n            },\n        };\n        return { requestID, events, cancel };\n    }\n    async function* stream(request, options = {}) {\n        const signal = options.signal;\n        if (signal?.aborted)\n            throw abortError();\n        const run = await start(request);\n        const onAbort = () => { void run.cancel().catch(() => { }); };\n        signal?.addEventListener('abort', onAbort);\n        try {\n            // The signal can change while the native start admission is awaiting a model.\n            if (signal?.aborted) {\n                await run.cancel();\n                throw abortError();\n            }\n            for await (const event of run.events)\n                yield event;\n        }\n        finally {\n            signal?.removeEventListener('abort', onAbort);\n            await run.cancel().catch(() => { });\n        }\n    }\n    return {\n        models: () => invoke('assistant.models', {}),\n        start,\n        stream,\n        async generate(request, options = {}) {\n            const result = { text: '', reasoning: '', sources: [], finishReason: '', usage: {} };\n            for await (const event of stream(request, options)) {\n                switch (event.type) {\n                    case 'text':\n                        result.text += event.text;\n                        break;\n                    case 'reasoning':\n                        result.reasoning += event.text;\n                        break;\n                    case 'source':\n                        result.sources.push(event);\n                        break;\n                    case 'structured':\n                        result.value = event.value;\n                        break;\n                    case 'finish':\n                        result.finishReason = event.finishReason;\n                        result.usage = event.usage;\n                        break;\n                }\n            }\n            return result;\n        },\n    };\n}\n"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
+      "bytes": 147,
+      "sha256": "c42e3fe3eb38b7289ba3cf49ca0b56bcbd7ac2d27d68955f27e3d5e33e642a7e",
+      "gitBlob": "67c1071c58c9e62984720f225a3ada3d2f147fd1",
+      "content": "{\n  \"name\": \"@hanlin/host-services\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"main\": \"index.mjs\",\n  \"types\": \"index.d.ts\"\n}\n"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "bytes": 3856,
+      "sha256": "471196a77d3b5e1eb925cd5d5aca4edee05ac338f865a9044a113c34cc85165c",
+      "gitBlob": "86de47921a8957ba273e120d8f59e519cc0a60c9",
+      "content": "// Generated by TypeScript5.9.3 from Scripts/NativeScript/host-services.ts; SHA256 0b65ce4d13e5817363b3bc193f4845d3edc28cce099f20df5b5636938fc5e582\n/** Shared native system-surface contract; this is not the expo-widgets module.\n * React Native and NativeScript use the same ActivityKit host and renderer. */\nexport type NativeSurfaceJSON = null | boolean | number | string | NativeSurfaceJSON[] | {\n    [key: string]: NativeSurfaceJSON;\n};\nexport interface NativeSurfaceAction {\n    __hanlinAppIntent: true;\n    name: string;\n    parameters?: NativeSurfaceJSON;\n}\nexport interface NativeSurfaceProperties {\n    text?: string;\n    content?: string;\n    title?: string;\n    systemName?: string;\n    systemImage?: string;\n    spacing?: number;\n    alignment?: string;\n    fill?: string;\n    cornerRadius?: number;\n    value?: number;\n    max?: number;\n    intent?: NativeSurfaceAction;\n    font?: number;\n    fontWeight?: 'ultraLight' | 'thin' | 'light' | 'regular' | 'medium' | 'semibold' | 'bold' | 'heavy' | 'black';\n    foregroundStyle?: string;\n    padding?: number;\n    frame?: {\n        width?: number;\n        height?: number;\n    };\n    opacity?: number;\n    lineLimit?: number;\n    minimumScaleFactor?: number;\n    strikethrough?: boolean;\n}\n/** Primitives already rendered by the native system-surface host. Buttons\n * address an installed action using the entrypoint selected at activity start. */\nexport interface NativeSurfaceNode {\n    kind: 'text' | 'image' | 'button' | 'hStack' | 'vStack' | 'zStack' | 'fragment' | 'group' | 'groupBox' | 'spacer' | 'divider' | 'progress' | 'label' | 'markdown' | 'contentUnavailableView' | 'circle' | 'capsule' | 'rectangle' | 'roundedRectangle' | 'liveActivityUI' | 'liveActivityContent' | 'liveActivityCompactLeading' | 'liveActivityCompactTrailing' | 'liveActivityMinimal' | 'liveActivityExpandedLeading' | 'liveActivityExpandedTrailing' | 'liveActivityExpandedCenter' | 'liveActivityExpandedBottom';\n    key?: string;\n    properties?: NativeSurfaceProperties;\n    children?: NativeSurfaceNode[];\n}\nexport interface NativeSurfaceLiveActivityStart {\n    scriptWidgetEntrypointID?: never;\n    widgetInstanceID?: never;\n    title?: string;\n    root: NativeSurfaceNode;\n    state?: NativeSurfaceJSON;\n    actionEntrypointID?: string;\n    staleDateEpochMilliseconds?: number;\n    relevanceScore?: number;\n}\n/** Runs this installed original ScriptWidget program for the Lock Screen and\n * every $dynamic_island region. The package's automatic default instance is\n * used when widgetInstanceID is omitted; no system widget placement is needed. */\nexport interface ScriptWidgetLiveActivityStart {\n    scriptWidgetEntrypointID: string;\n    widgetInstanceID?: string;\n    family?: 'systemSmall' | 'systemMedium' | 'systemLarge' | 'systemExtraLarge' | 'systemExtraLargePortrait' | 'accessoryCircular' | 'accessoryRectangular' | 'accessoryInline';\n    title?: string;\n    state?: Record<string, NativeSurfaceJSON>;\n    staleDateEpochMilliseconds?: number;\n    relevanceScore?: number;\n}\nexport type LiveActivityStart = NativeSurfaceLiveActivityStart | ScriptWidgetLiveActivityStart;\nexport interface LiveActivityUpdate {\n    title?: string;\n    root?: NativeSurfaceNode;\n    state?: NativeSurfaceJSON;\n    staleDateEpochMilliseconds?: number;\n    relevanceScore?: number;\n}\nexport interface LiveActivityEnd {\n    title?: string;\n    root?: NativeSurfaceNode;\n    state?: NativeSurfaceJSON;\n    dismissAfterSeconds?: number;\n}\nexport interface MiniAppLiveActivities {\n    areEnabled(): Promise<boolean>;\n    list(): Promise<string[]>;\n    start(request: LiveActivityStart): Promise<{\n        activityID: string;\n    }>;\n    update(activityID: string, request: LiveActivityUpdate): Promise<{\n        ok: boolean;\n    }>;\n    end(activityID: string, request?: LiveActivityEnd): Promise<{\n        ok: boolean;\n    }>;\n}\n"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "bytes": 159,
+      "sha256": "25a98c852b70053a8dfff563ef305cec2d5d1f4ba959924880b24bc7faffff9e",
+      "gitBlob": "ff5041511143e7d3108360ac9dbb9bf41f30ba03",
+      "content": "// Generated by TypeScript5.9.3 from Scripts/NativeScript/host-services.ts; SHA256 0b65ce4d13e5817363b3bc193f4845d3edc28cce099f20df5b5636938fc5e582\nexport {};\n"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "bytes": 5106,
+      "sha256": "8921295c2ef6b9262ad2c38b095a2679f9a5996d455750b851be305296f87cde",
+      "gitBlob": "737a02139250a4e1c8e3abc795e401bedea26639",
+      "content": "// Generated by TypeScript5.9.3 from Scripts/NativeScript/host-services.ts; SHA256 0b65ce4d13e5817363b3bc193f4845d3edc28cce099f20df5b5636938fc5e582\nexport const workspaceTypeDeclarations = \"export type AgentWorkspaceJSON = null | boolean | number | string | AgentWorkspaceJSON[] | {\\n    [key: string]: AgentWorkspaceJSON;\\n};\\nexport interface AgentWorkspaceIdentity {\\n    app: string;\\n    account: string;\\n    workspace: string;\\n    space: string;\\n    conversationID: string;\\n    profileID?: string;\\n    isTemporary: boolean;\\n}\\nexport interface AgentWorkspaceFileReference {\\n    virtualPath: string;\\n    area: 'data' | 'documents' | 'state' | 'cache';\\n    scope: 'app' | 'package' | 'agent' | 'system' | 'shared';\\n    ownerID?: string;\\n    agentWorkspace?: AgentWorkspaceIdentity;\\n    fileName: string;\\n    mimeType: string;\\n    byteCount: number;\\n    sha256: string;\\n}\\nexport type AgentWorkspaceRetention = {\\n    kind: 'durable';\\n    expiresAt?: never;\\n} | {\\n    kind: 'cache';\\n    expiresAt?: string;\\n};\\nexport interface AgentWorkspaceVersionReference {\\n    id: string;\\n    version: number;\\n    sha256: string;\\n}\\nexport interface AgentWorkspaceArtifact {\\n    id: string;\\n    version: number;\\n    metadataRevision: number;\\n    referenceID: string;\\n    owner: AgentWorkspaceIdentity;\\n    title: string;\\n    mimeType: string;\\n    byteCount: number;\\n    sha256: string;\\n    createdAt: string;\\n    updatedAt: string;\\n    removedAt?: string;\\n    source: {\\n        kind: 'toolResult';\\n        resultReference: string;\\n        file?: never;\\n    } | {\\n        kind: 'hostFile';\\n        file: AgentWorkspaceFileReference;\\n        resultReference?: never;\\n    };\\n    provenance: {\\n        call?: Record<string, AgentWorkspaceJSON>;\\n        workflowRunID?: string;\\n        checkpointPath?: string;\\n    };\\n    dependencies: AgentWorkspaceVersionReference[];\\n    retention: AgentWorkspaceRetention;\\n}\\nexport interface AgentWorkspaceVersionOptions {\\n    artifactID?: string;\\n    expectedLatestVersion?: number;\\n    retention?: AgentWorkspaceRetention;\\n    dependencies?: AgentWorkspaceVersionReference[];\\n}\\nexport type AgentWorkspaceCommand = {\\n    operation: 'list';\\n    includeAllVersions?: boolean;\\n    includeRemoved?: boolean;\\n    offset?: number;\\n    limit?: number;\\n} | {\\n    operation: 'get';\\n    reference: string;\\n} | {\\n    operation: 'read';\\n    reference: string;\\n    offset?: number;\\n    limit?: number;\\n    encoding?: 'text' | 'base64';\\n} | ({\\n    operation: 'create';\\n    title: string;\\n    mimeType?: string;\\n} & AgentWorkspaceVersionOptions & ({\\n    text: string;\\n    dataBase64?: never;\\n} | {\\n    dataBase64: string;\\n    text?: never;\\n})) | ({\\n    operation: 'register';\\n    file: AgentWorkspaceFileReference;\\n    title?: string;\\n} & AgentWorkspaceVersionOptions) | {\\n    operation: 'update';\\n    reference: string;\\n    expectedMetadataRevision: number;\\n    title?: string;\\n    retention?: AgentWorkspaceRetention;\\n} | {\\n    operation: 'export';\\n    reference: string;\\n    fileName: string;\\n} | {\\n    operation: 'restore';\\n    reference: string;\\n    expectedLatestVersion: number;\\n    fileName: string;\\n} | {\\n    operation: 'forget';\\n    reference: string;\\n    expectedMetadataRevision: number;\\n} | {\\n    operation: 'cleanup';\\n};\\nexport interface AgentWorkspaceFileReceipt {\\n    file: AgentWorkspaceFileReference;\\n    artifact?: AgentWorkspaceArtifact;\\n    registrationError?: string;\\n    /** False still acknowledges publication; callers must not automatically repeat it. */\\n    publicationDurable?: boolean;\\n}\\nexport interface AgentWorkspaceResults {\\n    list: {\\n        artifacts: AgentWorkspaceArtifact[];\\n        total: number;\\n        offset: number;\\n        nextOffset: number | null;\\n    };\\n    get: AgentWorkspaceArtifact;\\n    read: {\\n        reference: string;\\n        encoding: 'text' | 'base64';\\n        content: string;\\n        offset: number;\\n        bytes: number;\\n        totalBytes: number;\\n        nextOffset: number | null;\\n    };\\n    create: AgentWorkspaceArtifact;\\n    register: AgentWorkspaceArtifact;\\n    update: AgentWorkspaceArtifact;\\n    export: AgentWorkspaceFileReceipt;\\n    restore: AgentWorkspaceFileReceipt;\\n    forget: {\\n        forgottenReference: string;\\n        canonicalEffectReceiptsPreserved: true;\\n    };\\n    cleanup: {\\n        removedExpiredCacheReferences: string[];\\n    };\\n}\\nexport type AgentWorkspaceResponse<C extends AgentWorkspaceCommand = AgentWorkspaceCommand> = C extends AgentWorkspaceCommand ? {\\n    schemaRevision: 1;\\n    operation: C['operation'];\\n    effectState: C['operation'] extends 'list' | 'get' | 'read' ? 'confirmedNoEffect' : 'confirmedCommitted';\\n    authorityCurrent: boolean;\\n    result: AgentWorkspaceResults[C['operation']];\\n} : never;\\nexport interface AgentWorkspaceServices {\\n    /** Uses the handle issued to this execution. An owner cannot be selected in JSON. */\\n    invoke<C extends AgentWorkspaceCommand>(command: C): Promise<AgentWorkspaceResponse<C>>;\\n}\";\n"
+    }
+  ],
+  "baselineFinalMembership": {
+    "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/baseline",
+    "files": 29,
+    "bytes": 228802,
+    "allSHA256Exact": true,
+    "noExtraFilesOrDirectories": true
+  },
+  "candidateFinalMembership": {
+    "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01/candidate",
+    "files": 29,
+    "bytes": 228934,
+    "allSHA256Exact": true,
+    "noExtraFilesOrDirectories": true
+  },
+  "readOnlyBundleUnchanged": true,
+  "finalResources": {
+    "tmpfsFreeBytes": 920629248,
+    "availableRAM": 3610427392,
+    "ownedAllocatedBytes": 634880,
+    "sampledOwnedRSSBytes": 22712320
+  },
+  "finishedAt": "2026-12-12T03:37:50.795526+00:00",
+  "durationSeconds": 30.675773608963937,
+  "rootCreated": true,
+  "retainedResources": {
+    "ownedAllocatedBytes": 634880,
+    "tmpfsFreeBytes": 920629248,
+    "availableRAM": 3610427392,
+    "sampledPeakOwnedRSSBytes": 644231168,
+    "sampledPeakOwnedAllocatedBytes": 634880
+  }
+}

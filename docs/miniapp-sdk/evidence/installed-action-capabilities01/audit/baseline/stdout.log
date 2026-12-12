@@ -1,0 +1,43 @@
+✖ all current manifest fields have source authorities and future reader/schema drift is visible (33.637983ms)
+✖ declared action schemas remain mapped to the original canonical reader and fail on field drift (20.773252ms)
+✖ plural action capabilities remain source-bound and reject plural or legacy reader drift (17.72044ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.807883
+
+✖ failing tests:
+
+test at Scripts/Audit/Tests/manifest-contracts.test.mjs:30:1
+✖ all current manifest fields have source authorities and future reader/schema drift is visible (33.637983ms)
+  Error: Unmapped manifest field drift: Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift:actions[].; actual=capabilities,capability,entrypoint,handler,id,inputSchema,outputSchema,title; mapped=capability,entrypoint,handler,id,inputSchema,outputSchema,title
+      at assertKeys (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/miniapp-manifest-contracts.mjs:56:11)
+      at addDictionary (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/miniapp-manifest-contracts.mjs:74:3)
+      at auditManifestContracts (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/miniapp-manifest-contracts.mjs:224:3)
+      at async TestContext.<anonymous> (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/Tests/manifest-contracts.test.mjs:32:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at Scripts/Audit/Tests/manifest-contracts.test.mjs:152:1
+✖ declared action schemas remain mapped to the original canonical reader and fail on field drift (20.773252ms)
+  Error: Unmapped manifest field drift: Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift:actions[].; actual=capabilities,capability,entrypoint,handler,id,inputSchema,outputSchema,title; mapped=capability,entrypoint,handler,id,inputSchema,outputSchema,title
+      at assertKeys (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/miniapp-manifest-contracts.mjs:56:11)
+      at addDictionary (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/miniapp-manifest-contracts.mjs:74:3)
+      at auditManifestContracts (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/miniapp-manifest-contracts.mjs:224:3)
+      at async TestContext.<anonymous> (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/Tests/manifest-contracts.test.mjs:154:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at Scripts/Audit/Tests/manifest-contracts.test.mjs:187:1
+✖ plural action capabilities remain source-bound and reject plural or legacy reader drift (17.72044ms)
+  Error: Unmapped manifest field drift: Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift:actions[].; actual=capabilities,capability,entrypoint,handler,id,inputSchema,outputSchema,title; mapped=capability,entrypoint,handler,id,inputSchema,outputSchema,title
+      at assertKeys (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/miniapp-manifest-contracts.mjs:56:11)
+      at addDictionary (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/miniapp-manifest-contracts.mjs:74:3)
+      at auditManifestContracts (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/miniapp-manifest-contracts.mjs:224:3)
+      at async TestContext.<anonymous> (file:///dev/shm/shortcuts-manifest-audit-3be487f3-01/baseline/Scripts/Audit/Tests/manifest-contracts.test.mjs:189:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

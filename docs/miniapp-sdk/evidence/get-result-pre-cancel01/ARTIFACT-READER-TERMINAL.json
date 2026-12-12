@@ -1,0 +1,12 @@
+{
+  "schema": "hanlin.get-native-small-artifact-reader-terminal.v1",
+  "returncode": 0,
+  "durationSeconds": 1.53,
+  "providerOK": true,
+  "rawOutputBlob": "9f18846b19c848b0615ef0e8505327a264b45399",
+  "rawOutputSHA256": "f828174acb60a50edb8dbb514dd12a4aadf9b68c88a8298bcd8dac857bd84e6b",
+  "readerBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+  "filesWritten": 0,
+  "extractedToFilesystem": false,
+  "proofScope": "Reads exact two existing GitHub artifacts and all three members each in memory; no native execution or broad host/process closure claim."
+}

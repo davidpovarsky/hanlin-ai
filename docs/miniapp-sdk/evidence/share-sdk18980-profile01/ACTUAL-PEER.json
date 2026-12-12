@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "kind": "IndependentShareSDK18980ActualPortableComparisonReview",
+  "status": "ACCEPTED_ACTUAL_PORTABLE_BASELINE_ERROR_AND_CANDIDATE_TEN_PASS",
+  "reviewer": "/root/shortcuts_source",
+  "dispatcherAndPhysicalObserver": "/root",
+  "verdict": {
+    "correctionRequired": false,
+    "actualSavedEvidenceClear": true,
+    "reviewerExecutedOrReplayedAnything": false,
+    "scope": "One genuine original portable comparison. The single baseline method reaches the intended old-profile rejection; the candidate runs all ten methods of the existing OptionalSystemSharePreparationTests class."
+  },
+  "fixedSource": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+  "SDKProduct": "18980ee73e09c58e5891e4f7581d750683c8480c",
+  "evidence": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "complete actual RESULT including raw logs",
+      "gitBlob": "7c1d0da4f5bbe21f289af1fbc97b754cf4b6e792",
+      "bytes": 13274,
+      "sha256": "e990bd0c3fe0990597634a4ec0b49a3335d36ec2d10a44aae4be5859dc71d234",
+      "fullRemoteReadback": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "complete provider transport and independent physical closure",
+      "gitBlob": "28d02ecccce2d5ff2e273221d761dc8e8f90d6f7",
+      "bytes": 29471,
+      "sha256": "167ccdceb27b74c60cb35a74d55b7a8c3f966cd3d0b55d3e1b89db64a5d70987",
+      "fullRemoteReadback": true
+    }
+  ],
+  "evidenceBytes": 42745,
+  "acceptedSourceChain": {
+    "productPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "separate product source peer",
+      "gitBlob": "d9b115cc16385664e7f5bb2eee0918903844a54b",
+      "bytes": 33821,
+      "sha256": "300131c19d436ac4f05a5d6d733797986404cfcf6578c7f2289b53639384c35e",
+      "fullRemoteReadback": true
+    },
+    "runnerPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "separate original-runner source peer",
+      "gitBlob": "eaf4623813c9644cbad215dd0ccf7172738d38c8",
+      "bytes": 21773,
+      "sha256": "116b979b83d70dd5277e2cfec5aeeebac811de729a6aee7856400699687e9f96",
+      "fullRemoteReadback": true
+    },
+    "sourceReceipt": "ca83e03f9c940e4832ae6fd072cda99296138f52",
+    "runner": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "executed unmodified original runner derivative",
+      "gitBlob": "1c809f9014889ade4511e3d4ea064e05bb946cf9",
+      "bytes": 26667,
+      "sha256": "e0199db06aa2d5155686c49a8665c521962b506df82e3c0fe876857ad00b28fd",
+      "fullRemoteReadback": true
+    },
+    "originalRunner": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "original portable route",
+      "gitBlob": "370688fb3489245c76f7ced3c391de7913e817c3",
+      "bytes": 34217,
+      "sha256": "b1ba8795ad9d9eb1ff6e5bf6de3f58afef0bb9e6330e10d15c02c4829b00ddff",
+      "fullRemoteReadback": true
+    },
+    "originalInputReceipt": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "embedded-equivalent 13-file input map",
+      "gitBlob": "8439190d9385303289369f6d49b055c231fa7da7",
+      "bytes": 22701,
+      "sha256": "6f8494c725bb661338c07862abc494296c7342f4407ba7858aef2c5beb96ca0e",
+      "fullRemoteReadback": true
+    },
+    "runnerBindingReceipt": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "complete nine-group source binding",
+      "gitBlob": "d43ef97565e242912fc0fb3ea41919e52d138f6c",
+      "bytes": 86825,
+      "sha256": "3bb953116942f58936f56da85b0b40c0cf602926eb586ec2d97bc3348266e760",
+      "fullRemoteReadback": true
+    },
+    "authorReadback": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "final runner packet full readback",
+      "gitBlob": "c7653f1d2b81b24d0309932f3154acba1534f73e",
+      "bytes": 2270,
+      "sha256": "8c783083f9cd7f20268807a2e283976885c7c968a76efc34f25de36e18a2638a",
+      "fullRemoteReadback": true
+    },
+    "allCurrentArtifactIdentitiesAndFivePacketMembershipsExact": true,
+    "bothSourceInversesActuallyReportedExact": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "groups": 5,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "groups": 1,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      }
+    ],
+    "noReclassificationOfBaselineErrorAsPass": true
+  },
+  "provider": {
+    "job": "job_52f6b06d9d91",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exitCode": 0,
+    "naturalReturn": true,
+    "outputTruncated": false,
+    "startedAt": "2026-12-11T21:58:10.861037+00:00",
+    "finishedAt": "2026-12-11T21:58:26.324925+00:00",
+    "reportedDurationSeconds": 15.46,
+    "finiteOuterSeconds": 65,
+    "completeSavedOutputHasExactlyEntryAndTerminalJSONRecords": true,
+    "terminalReceiptObjectEqualsSeparateRESULT": true,
+    "terminalReceiptBytesSHA256AndPathExact": true,
+    "separateRESULTSerializationBytesExact": true
+  },
+  "transport": {
+    "sourceBytes": 1104,
+    "sourceSHA256": "bfc81e56d213010a4ccedd179fe018e9938b09c801b5e18f6980808ac6b43ef6",
+    "completeSourceRetainedIn": "28d02ecccce2d5ff2e273221d761dc8e8f90d6f7",
+    "fullSourceHashVerified": true,
+    "method": "The 1,104-byte transport takes the unmodified runner source as a separate argv value, checks full UTF-8 length/SHA256/Git blob identity, prints the actual controller PID/PGID and observations, then executes that exact compiled source.",
+    "entry": {
+      "kind": "ROOT_ORIGINAL_RUNNER_TRANSPORT_ENTRY",
+      "atUTC": "2026-12-11T21:58:10.922424+00:00",
+      "pid": 1456853,
+      "pgid": 1456853,
+      "uid": 999,
+      "sourceGit": "1c809f9014889ade4511e3d4ea064e05bb946cf9",
+      "sourceBytes": 26667,
+      "sourceSHA256": "e0199db06aa2d5155686c49a8665c521962b506df82e3c0fe876857ad00b28fd",
+      "tmpfsFreeBytes": 923713536,
+      "memAvailableBytes": 3698577408,
+      "declaredTemporaryReserveBytes": 33554432,
+      "declaredRAMReserveBytes": 536870912,
+      "originalGuardsUnchanged": true,
+      "peakResourceMeasurementClaim": false
+    },
+    "sourceMatchesReviewedRunner": true,
+    "noSourceRewriteOrNewTestHarness": true
+  },
+  "actualResults": [
+    {
+      "role": "baseline",
+      "pid": 1456959,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "OptionalSystemSharePreparationTests.test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+        "-v"
+      ],
+      "sourceRows": 13,
+      "sourceBytes": 350827,
+      "startedAt": "2026-12-11T21:58:16.769594+00:00",
+      "measuredChildDurationSeconds": 0.355885228025727,
+      "timedOut": false,
+      "outcome": {
+        "selected": 1,
+        "passed": 0,
+        "errors": 1,
+        "assertionFailures": 0,
+        "skipped": 0,
+        "returncode": 1,
+        "unittestDurationSeconds": 0.211,
+        "originalPublicProfileGuardConfirmed": true
+      },
+      "actualMethodResults": [
+        {
+          "name": "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+          "qualifiedName": "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+          "status": "ERROR"
+        }
+      ],
+      "completeRawLogs": [
+        {
+          "role": "baseline",
+          "stream": "stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "wholeBodyEmbeddedIn": "7c1d0da4f5bbe21f289af1fbc97b754cf4b6e792",
+          "separatelyPublishedClaim": false
+        },
+        {
+          "role": "baseline",
+          "stream": "stderr",
+          "bytes": 1340,
+          "sha256": "7707029d1ff960d071725b88169d25a547b0f3b0699d21e599c310cd3ecaeef0",
+          "gitBlob": "d4606ab60f7366b22198b0c19530c847b6a4e3d3",
+          "wholeBodyEmbeddedIn": "7c1d0da4f5bbe21f289af1fbc97b754cf4b6e792",
+          "separatelyPublishedClaim": false
+        }
+      ],
+      "allInputBytesUnchanged": true,
+      "originalTMPEntries": [],
+      "originalPostArmProcessGroupAbsent": true
+    },
+    {
+      "role": "candidate",
+      "pid": 1456996,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "OptionalSystemSharePreparationTests",
+        "-v"
+      ],
+      "sourceRows": 13,
+      "sourceBytes": 351433,
+      "startedAt": "2026-12-11T21:58:17.130690+00:00",
+      "measuredChildDurationSeconds": 9.17717005009763,
+      "timedOut": false,
+      "outcome": {
+        "selected": 10,
+        "passed": 10,
+        "errors": 0,
+        "assertionFailures": 0,
+        "skipped": 0,
+        "returncode": 0,
+        "unittestDurationSeconds": 9.022
+      },
+      "actualMethodResults": [
+        {
+          "name": "test_optional_preparation_accepts_complete_sdk580_profile",
+          "qualifiedName": "test_optional_preparation_accepts_complete_sdk580_profile",
+          "status": "ok"
+        },
+        {
+          "name": "test_optional_preparation_binds_complete_sdk12_qa_profile",
+          "qualifiedName": "test_optional_preparation_binds_complete_sdk12_qa_profile",
+          "status": "ok"
+        },
+        {
+          "name": "test_optional_preparation_binds_original_targets_storage_and_producers",
+          "qualifiedName": "test_optional_preparation_binds_original_targets_storage_and_producers",
+          "status": "ok"
+        },
+        {
+          "name": "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+          "qualifiedName": "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+          "status": "ok"
+        },
+        {
+          "name": "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+          "qualifiedName": "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+          "status": "ok"
+        },
+        {
+          "name": "test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+          "qualifiedName": "test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+          "status": "ok"
+        },
+        {
+          "name": "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+          "qualifiedName": "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+          "status": "ok"
+        },
+        {
+          "name": "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+          "qualifiedName": "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+          "status": "ok"
+        },
+        {
+          "name": "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+          "qualifiedName": "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+          "status": "ok"
+        },
+        {
+          "name": "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources",
+          "qualifiedName": "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources",
+          "status": "ok"
+        }
+      ],
+      "completeRawLogs": [
+        {
+          "role": "candidate",
+          "stream": "stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "wholeBodyEmbeddedIn": "7c1d0da4f5bbe21f289af1fbc97b754cf4b6e792",
+          "separatelyPublishedClaim": false
+        },
+        {
+          "role": "candidate",
+          "stream": "stderr",
+          "bytes": 1987,
+          "sha256": "ad94ce7ff4c53dbd2e83177d1f8bcd1bfa3197e4dd31132dd85496a628756aed",
+          "gitBlob": "0d513a1731ee1f3cbccecd660f630d02297c4d8b",
+          "wholeBodyEmbeddedIn": "7c1d0da4f5bbe21f289af1fbc97b754cf4b6e792",
+          "separatelyPublishedClaim": false
+        }
+      ],
+      "allInputBytesUnchanged": true,
+      "originalTMPEntries": [],
+      "originalPostArmProcessGroupAbsent": true
+    }
+  ],
+  "baselineCausality": {
+    "finalTestGit": "8f01057f215581345df792e5f2ca1ae2bfe56e16",
+    "oldAdapterGit": "d8be3f302cbfa7d9f76805591a424667e1e3dd47",
+    "testLine": 1257,
+    "testOperation": "receipt = self.adapter.prepare_actions_lab(**arguments)",
+    "oldAdapterLine": 156,
+    "exception": "ValueError: Unsupported or incomplete original SDK input profile",
+    "savedStackMatchesBothAuthenticSourceBodies": true,
+    "actualErrorOccursAtValidCurrentProfilePublicCallBeforeItsThreeNegativeVariants": true,
+    "noNewConstantOrMissingImportOrNameError": true,
+    "noFailedAssertionSubstitutedForExpectedOldGuard": true
+  },
+  "candidateScope": {
+    "class": "OptionalSystemSharePreparationTests",
+    "actualSelectedMethods": 10,
+    "priorNinePreparationMethodsRetainedAndPassed": true,
+    "newCurrentProductMethodPassed": true,
+    "sameFinalTestBodyInBothArms": true,
+    "defaultUnittestOrderEqualsSortedExactSourceMethodNames": true,
+    "otherFiveModuleMethodsUnselected": true,
+    "canonicalElevenSwiftUITestMethodsNotExecuted": true,
+    "currentProfileAcceptsProduct18980AndRejectsDedicatedQAProjectAndMixed580Vectors": "Covered by the selected original Python method and its saved successful completion; no native or installed-app behavior is inferred."
+  },
+  "inputAndPhysicalJoin": {
+    "root": "/dev/shm/shortcuts-share-sdk18980-3be487f3-01",
+    "uid": 999,
+    "python": "Python 3.12.3",
+    "gitVersionObserved": "git version 2.43.0",
+    "runtimeInputRows": 26,
+    "independentlyRecordedPhysicalInputRows": 26,
+    "everyPathGitBlobByteCountAndSHA256Exact": true,
+    "baselineSourceBytes": 350827,
+    "candidateSourceBytes": 351433,
+    "combinedSourceBytes": 702260,
+    "sameTwelveNonAdapterRuntimeInputsBetweenArms": true,
+    "fourRawLogBodiesRecomputedAndMatchedPhysicalTuples": true,
+    "logBytes": 3327,
+    "resultBytes": 13274,
+    "sourcePlusLogsBeforeResultBytes": 705587,
+    "completePhysicalFileCount": 31,
+    "finalRetainedLogicalBytes": 718861,
+    "finalRetainedAllocatedBytes": 786432,
+    "completePhysicalFileAccountingExact": true,
+    "twoOriginalRunnerTMPListsEmpty": true,
+    "rootFullAssessmentAlsoReportsBothTMPEmpty": true,
+    "separateIndependentTMPEnumerationRowsNotPresent": "The complete independent closure record lists source/log/result rows and process observations; this peer attributes TMP emptiness to the two exact runner lists and Root's FULL assessment, without inventing an additional per-directory physical row.",
+    "original512MiBEntryFloorPassed": true,
+    "entryFreeBytes": 923713536,
+    "originalFinalFreeBytes": 922943488,
+    "physicalClosureFreeBytes": 922927104,
+    "physicalClosureRAMAvailableBytes": 3729743872,
+    "noNewCapacityGrant": true
+  },
+  "physicalProcessClosure": {
+    "completeRecordIn": "28d02ecccce2d5ff2e273221d761dc8e8f90d6f7",
+    "controllerPIDAndPGID": 1456853,
+    "baselinePIDAndProcessGroup": 1456959,
+    "candidatePIDAndProcessGroup": 1456996,
+    "actualTestPopenStartNewSessionFromExactReviewedOriginalSource": true,
+    "observations": [
+      {
+        "atUTC": "2026-12-11T22:00:19.545544+00:00",
+        "PIDAbsent": {
+          "1456853": true,
+          "1456959": true,
+          "1456996": true
+        },
+        "PGAbsent": {
+          "1456853": true,
+          "1456959": true,
+          "1456996": true
+        },
+        "ownedScopeProcesses": []
+      },
+      {
+        "atUTC": "2026-12-11T22:00:19.954087+00:00",
+        "PIDAbsent": {
+          "1456853": true,
+          "1456959": true,
+          "1456996": true
+        },
+        "PGAbsent": {
+          "1456853": true,
+          "1456959": true,
+          "1456996": true
+        },
+        "ownedScopeProcesses": []
+      }
+    ],
+    "allThreeKnownPIDsAndPGsAbsentTwice": true,
+    "ownedScopeEmptyBothTimes": true,
+    "observationsAfterNaturalProviderReturn": true,
+    "physicalObserverRecordedNoMutationsOrReplay": true
+  },
+  "originalLimitsRetained": {
+    "wholeRemainingWindowSeconds": 50,
+    "childCommunicateMaximumSeconds": 15,
+    "fetchMaximumSeconds": 12,
+    "versionMaximumSeconds": 5,
+    "termWaitSeconds": 2,
+    "killWaitSeconds": 2,
+    "originalSourceInverseInputTmpProcessCodeUnchanged": true,
+    "allObservedNaturalDurationsWithinLimits": true,
+    "previousSourceReviewRemainingAfterPopenAndInterruptionLimitationStillTrue": true,
+    "limitationNotTriggeredInThisSavedNaturalRun": true
+  },
+  "boundaries": [
+    "The baseline ran one method and correctly errored at the old unsupported-profile guard. It did not pass, and the remaining baseline class methods were not selected.",
+    "The candidate ran and passed all ten preparation-class methods. The five other methods in the test module and all eleven Swift UI tests remain outside this actual execution.",
+    "Only the recorded controller and two test PID/PG identities have twice-observed independent closure. This does not prove that every transient Git child or arbitrary detached descendant was observed. The physical observer's own process closure is not recorded here.",
+    "The complete raw stdout/stderr bytes are embedded in the published RESULT. Their computed Git object IDs are not presented as separately published raw-log blobs.",
+    "Both TMP lists are empty in the exact original runner result, with a matching Root FULL assessment. This review does not add a separate physical TMP enumeration that is absent from the retained record.",
+    "Retained allocation is 786,432 bytes. Entry/final memory and disk observations are not peak RSS measurements, aggregate quota proofs, or current permission to start another operation.",
+    "No Swift compilation, original SDK generator production run, Apple/native/System Share UI, real Shortcuts continuation, device, workflow, ref, or new host action was performed by this reviewer or accepted by this portable result."
+  ],
+  "sourceOnlyHistoricalReceiptsRemainUnchanged": true,
+  "currentAcceptance": {
+    "portablePreparation": true,
+    "native": false,
+    "SwiftUI": false,
+    "device": false,
+    "ShortcutsContinuation": false,
+    "sourceIntegration": "Root-owned",
+    "nextHostAdmission": null
+  },
+  "reviewerActions": {
+    "GitFullReads": true,
+    "pureDataAndHashJoins": true,
+    "unreferencedReviewBlobPublication": true,
+    "hostCalls": 0,
+    "testReplay": 0,
+    "compilerRuns": 0,
+    "producerRuns": 0,
+    "refChanges": 0
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_INDEPENDENT_INSTALLED_ACTION_PLURAL_CAPABILITIES_SWIFT_ACCEPTANCE",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "atUTC": "2026-12-12T06:04:58.663Z",
+  "status": "ACCEPTED_FOR_EXACT_PACKAGE_REGISTRATION_SCOPE",
+  "sourceReceipt": "905bc09ec07efd982ccc17e85e5e513991582a87",
+  "sourcePeer": "7e9acded62e802880acbb1b54e26caf882fba30b",
+  "sourceMechanics": {
+    "verified": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "preimage": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+        "candidate": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+        "groups": 3,
+        "wholeForwardAndReverse": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+        "preimage": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+        "candidate": "f88ddd6b09d1373408d434b1f44458612d13d596",
+        "groups": 1,
+        "wholeForwardAndReverse": true
+      }
+    ],
+    "oldFullBytes": 47208,
+    "newTestBytes": 58838,
+    "oldPrefixAndFooterExact": true,
+    "sourceReview": "Parser original recognized-action boundary, null-presence, canonical throwing identifier, typed structural errors and unchanged singleton fallback reviewed; new tests actual canonical HanlinObject and retained old suite checked. No execution yet."
+  },
+  "actualReceipt": "f9719096a6909ee14774b5489a5ded70d695eaa4",
+  "actualReadback": "147b34222d27450ab1bea0913f7d7817db2bc728",
+  "sourceEquivalence": {
+    "commonParent": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+    "baseline": "4181d78474935bda39ec05f77b38a493875910e5",
+    "candidate": "ec68159d150384a8243412db04764737ab00b8d8",
+    "sameTest": "f88ddd6b09d1373408d434b1f44458612d13d596",
+    "oldParser": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+    "newParser": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+    "onlyParserDifference": true,
+    "tenCompleteTreePairJoins": true,
+    "workflow": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+    "package": "2a948c9bea501e20cce094a6d906f3baffc2f9bd"
+  },
+  "checks": {
+    "sixMembers": true,
+    "totalBytes": true,
+    "compactProviderBody": true,
+    "readerOutputOnlyInverse": true,
+    "providerTerminal": true,
+    "providerRunJoin": true,
+    "baselineActual": true,
+    "candidateActual": true,
+    "warningPeerCounts": true,
+    "noChangedFileWarnings": true
+  },
+  "providerChecks": {
+    "baseline": {
+      "head": true,
+      "event": true,
+      "attempt": true,
+      "workflow": true,
+      "id": true,
+      "status": true,
+      "conclusion": true,
+      "fullLogGit": true
+    },
+    "candidate": {
+      "head": true,
+      "event": true,
+      "attempt": true,
+      "workflow": true,
+      "id": true,
+      "status": true,
+      "conclusion": true,
+      "fullLogGit": true
+    }
+  },
+  "actualCounts": {
+    "baseline": {
+      "passedMethods": 24,
+      "failedMethods": 6,
+      "passedExpanded": 50,
+      "failedExpanded": 29,
+      "issueCount": 64,
+      "warnings": 8,
+      "nodeSummary": [
+        "ℹ tests 9",
+        "ℹ pass 9",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0"
+      ],
+      "build": [
+        "Build complete! (228.97 sec)"
+      ],
+      "passTitles": [
+        "Malformed declared action schemas fail registration instead of being discarded",
+        "Prepared action identifiers preserve export case, round trip, and reject malformed values",
+        "Stored package snapshot conforms to HanlinMiniAppRegistration and validates",
+        "Ambiguous assistant kinds need an exact registered handler without foreground fallback",
+        "Legacy descriptor JSON without supportedExposures decodes seamlessly with default derivation",
+        "HanlinScriptPackageDiscovery discovers registrations and builds catalog snapshot",
+        "Prepared action exports retain their identities behind one canonical App Intent bridge",
+        "Normal legacy foreground script package gets expected app/index.tsx behavior",
+        "Unknown and future exposure raw values survive Codable round-trip",
+        "NativeScript package preserves nativeScript implementation, runtimeProfile, and exposures",
+        "Several dedicated assistant tools preserve their sources, configuration and installed identities",
+        "Exposure-only package does not get fake .app entrypoint and retains declared exposures in catalog snapshot",
+        "Prepared action handlers resolve to the installed bundle without a second source prefix",
+        "Different App Intent handlers, runtimes and context sets remain conflicting canonical routes",
+        "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks",
+        "Declared schema dialects are preserved as metadata without asserting engine support",
+        "Identical foreground entries still violate the canonical unique-kind contract",
+        "Declared action schemas preserve exact values through registration and the original catalog",
+        "Absent action schemas preserve the original input default and absent output",
+        "Different assistant identities cannot alias the same dedicated handler",
+        "Absent plural capabilities preserve valid legacy singleton identifiers",
+        "Legacy-format NativeScript package with hanlinRuntime manifest field resolves to .nativeScript",
+        "Package entrypoint kinds bridge bidirectionally to canonical kinds",
+        "Manifest declared supportedExposures (translation_ui, widget, app_intent) are exposed in appDescriptor"
+      ],
+      "failTitles": [
+        "Every plural capability member must be a string without partial-list recovery",
+        "Present non-array action capabilities reject registration even with a valid singular",
+        "Explicit plural capabilities override every legacy singular shape without union",
+        "Plural action capabilities retain order, emptiness, duplicates, grants and contracts",
+        "Ignored malformed action entries retain their original omission and valid action order",
+        "Plural capability identifiers propagate the original typed error without normalization"
+      ]
+    },
+    "candidate": {
+      "passedMethods": 30,
+      "failedMethods": 0,
+      "passedExpanded": 79,
+      "failedExpanded": 0,
+      "issueCount": 0,
+      "warnings": 8,
+      "nodeSummary": [
+        "ℹ tests 9",
+        "ℹ pass 9",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0"
+      ],
+      "build": [
+        "Build complete! (358.03 sec)"
+      ],
+      "passTitles": [
+        "Legacy descriptor JSON without supportedExposures decodes seamlessly with default derivation",
+        "Exposure-only package does not get fake .app entrypoint and retains declared exposures in catalog snapshot",
+        "Explicit plural capabilities override every legacy singular shape without union",
+        "Absent action schemas preserve the original input default and absent output",
+        "Declared action schemas preserve exact values through registration and the original catalog",
+        "Prepared action exports retain their identities behind one canonical App Intent bridge",
+        "HanlinScriptPackageDiscovery discovers registrations and builds catalog snapshot",
+        "Absent plural capabilities preserve valid legacy singleton identifiers",
+        "Prepared action handlers resolve to the installed bundle without a second source prefix",
+        "Every plural capability member must be a string without partial-list recovery",
+        "Several dedicated assistant tools preserve their sources, configuration and installed identities",
+        "Unknown and future exposure raw values survive Codable round-trip",
+        "Present non-array action capabilities reject registration even with a valid singular",
+        "Stored package snapshot conforms to HanlinMiniAppRegistration and validates",
+        "Declared schema dialects are preserved as metadata without asserting engine support",
+        "Ambiguous assistant kinds need an exact registered handler without foreground fallback",
+        "Malformed declared action schemas fail registration instead of being discarded",
+        "Identical foreground entries still violate the canonical unique-kind contract",
+        "Plural capability identifiers propagate the original typed error without normalization",
+        "Ignored malformed action entries retain their original omission and valid action order",
+        "Legacy-format NativeScript package with hanlinRuntime manifest field resolves to .nativeScript",
+        "Different assistant identities cannot alias the same dedicated handler",
+        "Plural action capabilities retain order, emptiness, duplicates, grants and contracts",
+        "Normal legacy foreground script package gets expected app/index.tsx behavior",
+        "Package entrypoint kinds bridge bidirectionally to canonical kinds",
+        "NativeScript package preserves nativeScript implementation, runtimeProfile, and exposures",
+        "Manifest declared supportedExposures (translation_ui, widget, app_intent) are exposed in appDescriptor",
+        "Different App Intent handlers, runtimes and context sets remain conflicting canonical routes",
+        "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks",
+        "Prepared action identifiers preserve export case, round trip, and reject malformed values"
+      ],
+      "failTitles": []
+    }
+  },
+  "warnings": {
+    "criterion": "Unique original repository absolute-path warning headers after ANSI removal for analysis only; unmodified raw logs retained.",
+    "baselineUniqueRepositoryHeaders": 27,
+    "candidateUniqueRepositoryHeaders": 28,
+    "noneInChangedFiles": true,
+    "earlierEightCount": "Earlier root plain-pattern count of eight was not a count of all ANSI-formatted repository warnings; superseded by 27/28 exact unique headers here. All dependency warnings remain in the raw logs."
+  },
+  "custody": {
+    "originalTruncatedCapture": "b7a48e3d8788a34052b3737e115a307150f1e236",
+    "originalCaptureStatus": "TRUNCATED_NOT_RELABELED_FULL",
+    "compactReceipt": "f8325c9b3ec0a62d47b77dfbfcc77a852b6a9315",
+    "sixWholeMembers": "e1ca1c8e308258bfda458c511db78248008b50bf",
+    "memberChecks": [
+      {
+        "role": "baseline",
+        "path": "package-tests.log",
+        "artifact": 16600242728,
+        "bytes": 98838,
+        "gitBlob": "033c01e7b139966029b029816e2f5dc2107f3836",
+        "sha256": "9fda5f6e180280abaf752e083d5daaabb0f542e00696988ae29cde887e16b1b8",
+        "CRC32": 2096780273,
+        "wholeConsoleExact": true,
+        "fieldsExact": true
+      },
+      {
+        "role": "baseline",
+        "path": "toolchain.log",
+        "artifact": 16600242728,
+        "bytes": 129,
+        "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+        "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+        "CRC32": 419297184,
+        "wholeConsoleExact": true,
+        "fieldsExact": true
+      },
+      {
+        "role": "baseline",
+        "path": "javascript-tests.log",
+        "artifact": 16600242728,
+        "bytes": 921,
+        "gitBlob": "83d67729c068d3d99f33cfa3ae3c44a16a67f672",
+        "sha256": "e511fd8c7b4cb645cd8a4bea6301bb0d327749fefe7d87ee2e1a52b31c9a7cc2",
+        "CRC32": 492352589,
+        "wholeConsoleExact": true,
+        "fieldsExact": true
+      },
+      {
+        "role": "candidate",
+        "path": "javascript-tests.log",
+        "artifact": 16600093159,
+        "bytes": 921,
+        "gitBlob": "67312116603213ba989eb7433281042e2d3e25d1",
+        "sha256": "3fb3ae81ac1472d2707d2e649f09fa0c4d8bb58e46f5823c23313c3cb8ba7b91",
+        "CRC32": 370625449,
+        "wholeConsoleExact": true,
+        "fieldsExact": true
+      },
+      {
+        "role": "candidate",
+        "path": "package-tests.log",
+        "artifact": 16600093159,
+        "bytes": 72002,
+        "gitBlob": "12b3a713467c88f11c27cc0c17cf62d369137c21",
+        "sha256": "f633aadc9030aa2ca4dd01a87eb1f3b76e0f9484973bae38d37329d7d989258d",
+        "CRC32": 703341214,
+        "wholeConsoleExact": true,
+        "fieldsExact": true
+      },
+      {
+        "role": "candidate",
+        "path": "toolchain.log",
+        "artifact": 16600093159,
+        "bytes": 129,
+        "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+        "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+        "CRC32": 419297184,
+        "wholeConsoleExact": true,
+        "fieldsExact": true
+      }
+    ],
+    "totalBytes": 172940,
+    "normalization": "Only actual GitHub line transport timestamps removed from the six exact console segments. No source text repair, BOM or interleaved-line deletion needed within those segments.",
+    "independentProcessAbsence": false,
+    "zipGitIdentitiesComputedNotSeparatelyPublished": true
+  },
+  "dispatches": 2,
+  "testReplays": 0,
+  "boundaries": {
+    "standaloneSDKAppIntentTesting": false,
+    "installedNativeHost": false,
+    "fullApp": false,
+    "physicalDevice": false,
+    "shortcutsShareOrSnippet": false,
+    "generatedDocumentation": false,
+    "manifestAuditTests": "Separately accepted by root3327e45aed5844eb9d0a752cb8a28f1d725a5e5f; the nine Node prerequisites here are different.",
+    "finalIntegration": "Pending original generated-document source intake; PR60 stillbc1."
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent review of the existing ScriptWidget guide classification and its existing TypeScript compiler fixture",
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "CLEAR_SOURCE_ONLY_PENDING_ORIGINAL_VALIDATION",
+  "authorBase": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+  "independentlyJoinedComposition": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+  "sourceRows": [
+    {
+      "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+      "original": {
+        "gitBlob": "ca9f51fde9fbc6744ddb73f444643eb35b695959",
+        "bytes": 14719,
+        "sha256": "86ea0ebb585f0c900d5539253ef9e3f7ebb938f67e0ba5b43eb49c9979e7bc3d"
+      },
+      "candidate": {
+        "gitBlob": "db3c6b94cb54fb5522c33fb883606d4077c9c47a",
+        "bytes": 14819,
+        "sha256": "ad60d1d40ce5f6e01aebb626687e6269cfc29b19944eb850af1a2a5d4a64ce55"
+      },
+      "change": "Two immediately preceding labels only; complete reversal restores the whole original."
+    },
+    {
+      "path": "Scripts/MiniApps/authoring-examples.json",
+      "original": {
+        "gitBlob": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+        "bytes": 4606,
+        "sha256": "3ff3b2272bb77eb22fcc3df81063aab3994ec555b1e78562ee9e256b3cd0aa26"
+      },
+      "candidate": {
+        "gitBlob": "12001153b5a61ede6d9e4d13cddc988540995eff",
+        "bytes": 5459,
+        "sha256": "d8469b87a409b1a627ee2883215a06d83ac7776e9f95dc0e9187559fcbd6a6c3"
+      },
+      "change": "Two explicit contextual exclusion rows appended only to the existing ScriptWidget guide block inventory."
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "original": {
+        "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+        "bytes": 31705,
+        "sha256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a"
+      },
+      "candidate": {
+        "gitBlob": "0f6ea97f6a5700684c947b5ecd2774e358a68c60",
+        "bytes": 33826,
+        "sha256": "bc5b9c84ac73424152978f313efe67d3da0f65a73d919461d24bf4cdcd8cff16"
+      },
+      "change": "One appended test; all original 31,705 bytes and all 19 methods remain exact."
+    }
+  ],
+  "sourceVerification": {
+    "wholeGuideInverse": true,
+    "wholeInventoryInverse": true,
+    "wholeOriginalTestPrefix": true,
+    "originalTestBytes": 31705,
+    "appendedTestBytes": 2121,
+    "methodNamesPreservedInOrder": true,
+    "oldTopLevelMethods": 19,
+    "newTopLevelMethods": 20,
+    "strictPatch": {
+      "gitBlob": "adcf65e312bec122db864415491ed531b5f0f0c7",
+      "bytes": 4738,
+      "sha256": "09d5bf0d03257616a80e2c8c42d37a54a6874a3024eaa9a816aa93e8f142fa77"
+    },
+    "strictPatchHunks": 4,
+    "completeForwardAndReverse": [
+      {
+        "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+        "originalGit": "ca9f51fde9fbc6744ddb73f444643eb35b695959",
+        "candidateGit": "db3c6b94cb54fb5522c33fb883606d4077c9c47a",
+        "forwardExact": true,
+        "reverseExact": true,
+        "hunks": 2
+      },
+      {
+        "path": "Scripts/MiniApps/authoring-examples.json",
+        "originalGit": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+        "candidateGit": "12001153b5a61ede6d9e4d13cddc988540995eff",
+        "forwardExact": true,
+        "reverseExact": true,
+        "hunks": 1
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "originalGit": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+        "candidateGit": "0f6ea97f6a5700684c947b5ecd2774e358a68c60",
+        "forwardExact": true,
+        "reverseExact": true,
+        "hunks": 1
+      }
+    ],
+    "originalGuideChecker": {
+      "gitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+      "bytes": 18028,
+      "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6"
+    },
+    "checkerModified": false,
+    "originalGeneratorAndTypeDeclarationsModified": false,
+    "fragmentIdentities": [
+      {
+        "id": "widget.snippet-result",
+        "bytes": 69,
+        "sha256": "9bcfd3cfb80e6e211dfbfb3484cb48ac2ce38b0f1659e660e4cc8b06c1032a0a"
+      },
+      {
+        "id": "widget.expo-result-effect",
+        "bytes": 105,
+        "sha256": "8d43ec0334b9aee96f95b2813a2c2645f4990cd43ad038fb753922e8b862a657"
+      }
+    ],
+    "labels": [
+      {
+        "id": "widget.services",
+        "language": "tsx"
+      },
+      {
+        "id": "widget.http",
+        "language": "ts"
+      },
+      {
+        "id": "widget.presentation",
+        "language": "tsx"
+      },
+      {
+        "id": "widget.regeneration-commands",
+        "language": "bash"
+      },
+      {
+        "id": "widget.snippet-result",
+        "language": "ts"
+      },
+      {
+        "id": "widget.expo-result-effect",
+        "language": "ts"
+      }
+    ],
+    "authorPositionalInverse": {
+      "groups": 4,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "everyIntermediateGitBytesAndSHA256Exact": true
+    }
+  },
+  "substantiveReview": {
+    "observedProblem": "The actual paired E862 job stopped in the original guide checker at SCRIPTWIDGET_AUTHORING.md:134 with an unclassified fenced block. The Host350 result had already passed 349 tests with one skip; no native52 result followed.",
+    "checkerContract": "The unchanged checker requires a preceding label and exact inventory identity/language for every fenced block. The existing fixed project assignments cannot accept a new unassigned source ID; excluded blocks require an explicit reason. Both contextual TypeScript exclusions are disclosed as exclusions only from this guide-project checker.",
+    "precedentBoundary": "The original inventory had no prior contextual TypeScript-fragment exclusion. This proposal reuses the supported excluded-with-reason contract and assigns exact-body compiler coverage to the existing service test suite; it does not claim those fragments are independently compiled or executed by the guide checker.",
+    "exactBodyCoverage": "The appended test extracts each exact labelled tilde-fenced body and rejects missing or duplicate labels. The ScriptWidget statement is compiled verbatim. The Expo return-body is inserted verbatim into a typed callback context using the existing NativePresentationPropsEffect and WidgetActionJSON declarations.",
+    "authenticTypes": "WidgetActionJSON excludes functions; NativePresentationEffect.output accepts WidgetActionJSON; NativePresentationPropsEffect requires the existing __hanlinPresentationEffect property. No alternate runtime, renderer, output contract or native capability was introduced.",
+    "compilerChecks": "The unchanged diagnostics helper invokes the actual configured TypeScript compiler with strict:true, skipLibCheck:false, noEmit:true, original declaration roots and original finally cleanup. Both unchanged examples must compile. Each function-valued mutation must produce one real 2345 or 2322 diagnostic.",
+    "meaningfulBaseline": "Running the new selected method against the old unlabelled guide would fail its missing-label assertion, not a compiler-negative check. The actual old-checker failure is already independently retained. The candidate's function-valued mutations are the proposed negative compiler checks.",
+    "priorTests": "All 19 original service methods and helper/import/footer bytes remain present in the exact old-file prefix. The selected new method does not reaccept any skipped old method.",
+    "nativeScope": "No test, compiler, OS intent, App6, paired52, UI, device, host, credential or native operation was executed by this review. The .share-only rich OpenUI contract remains unchanged."
+  },
+  "originalFailure": {
+    "runId": 48769908581,
+    "jobId": 149931075872,
+    "head": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+    "rawGitBlob": "3f53592fdedd34b19d7e36374b7a45ccabf771a9",
+    "providerGitBlob": "9aa2ab38861fd05d63e1a0725b76798a7ea546eb",
+    "independentReviewGitBlob": "3d1d669eabdfa78c986105d46a604f39432a585b",
+    "failedStep": 15,
+    "native52": "NOT_RUN"
+  },
+  "fixedBaseReadset": [
+    {
+      "role": "inventory",
+      "path": "Scripts/MiniApps/authoring-examples.json",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "gitBlob": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+      "bytes": 4606,
+      "sha256": "3ff3b2272bb77eb22fcc3df81063aab3994ec555b1e78562ee9e256b3cd0aa26"
+    },
+    {
+      "role": "tests",
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+      "bytes": 31705,
+      "sha256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a"
+    },
+    {
+      "role": "nativeTypes",
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "gitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+      "bytes": 8757,
+      "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106"
+    },
+    {
+      "role": "hostGlobals",
+      "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "gitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+      "bytes": 2528,
+      "sha256": "603148dada2fd81794f8bd2953e6da8aa3f4aaf8bed1176d50435c31b1136c7a"
+    },
+    {
+      "role": "componentTypes",
+      "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+      "bytes": 5240,
+      "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651"
+    }
+  ],
+  "validationBoundary": {
+    "selectedMethod": "the original compiler checks both exact contextual snippet result examples from the public guide",
+    "focusedCommand": "node --test --test-name-pattern='^the original compiler checks both exact contextual snippet result examples from the public guide$' Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+    "environment": "HANLIN_AUTHORING_TYPESCRIPT must point to the authentic installed compiler and its existing real dependency files.",
+    "fullGuideCommand": "node Scripts/MiniApps/check-authoring-examples.mjs --sdk-archive <original-produced RuntimeHostResources.zip> --require-sdk-docs --report <owned report path>",
+    "shippingRequirement": "The unchanged --require-sdk-docs compares each checked repository guide to the corresponding original-produced staged SDK guide. Candidate db3c guide bytes therefore require genuine restaging/packaging. An old ca9 archive cannot substantiate candidate PASS. No hand-edited ZIP or checker bypass is proposed.",
+    "actualCompilerAndGuideResult": "NOT_RUN_BY_REVIEWER",
+    "noRefOrHostChanges": true,
+    "focusedInputs": [
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "gitBlob": "0f6ea97f6a5700684c947b5ecd2774e358a68c60",
+        "bytes": 33826,
+        "sha256": "bc5b9c84ac73424152978f313efe67d3da0f65a73d919461d24bf4cdcd8cff16",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+        "gitBlob": "db3c6b94cb54fb5522c33fb883606d4077c9c47a",
+        "bytes": 14819,
+        "sha256": "ad60d1d40ce5f6e01aebb626687e6269cfc29b19944eb850af1a2a5d4a64ce55",
+        "mode": "100644"
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "gitBlob": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+        "bytes": 19542,
+        "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c",
+        "mode": "100644"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+        "gitBlob": "50c23f2f2ad781d6b049e19b58af6697578291de",
+        "bytes": 4115,
+        "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5",
+        "mode": "100644"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+        "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+        "bytes": 5240,
+        "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651",
+        "mode": "100644"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+        "gitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+        "bytes": 2528,
+        "sha256": "603148dada2fd81794f8bd2953e6da8aa3f4aaf8bed1176d50435c31b1136c7a",
+        "mode": "100644"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+        "gitBlob": "20aaab30b1d159b4064201ad5ba2c47488ca0000",
+        "bytes": 2616,
+        "sha256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42",
+        "mode": "100644"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "gitBlob": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+        "bytes": 7728,
+        "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797",
+        "mode": "100644"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "gitBlob": "70bda2655831ca38ccc700cf7a02babb178194cb",
+        "bytes": 70881,
+        "sha256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1",
+        "mode": "100644"
+      },
+      {
+        "path": "Scripts/MiniApps/native-presentations.d.ts",
+        "gitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+        "bytes": 8757,
+        "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106",
+        "mode": "100644"
+      }
+    ],
+    "importClosure": "The original generator imports only Node builtins and the included pure service-shapes module. Its unchanged argv/file-URL CLI condition is false under import from the selected test. The six declaration files have no additional unbound local references beyond those included in the exact ten-file input list. No source module was imported or executed by the reviewer."
+  },
+  "authorPacket": {
+    "receipt": {
+      "gitBlob": "087d14923d9a5c591d91d378ac9d67ba76c30525",
+      "bytes": 37022,
+      "sha256": "630037fb926a1ab4fccd7ba2caaf6f4f71fd67d2c7b4b3c692a2476149ed1c69"
+    },
+    "readback": {
+      "gitBlob": "1c6a78f8b60a3273caa5818f0821e10fd5115dd2",
+      "bytes": 3674,
+      "sha256": "69ba77009f29cf8bf6a39c023694ce073fbfd28a219812e5286f44a5cc2b6a15"
+    },
+    "inputManifest": {
+      "gitBlob": "f1ea36be0a8aba998b36dcf7bc06cab865f23126",
+      "bytes": 5448,
+      "sha256": "0e2ed5305a556bcff57a61b78d1df9a4c9d954e55d78f39c5e0c1d08fd48540c"
+    },
+    "members": [
+      {
+        "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+        "gitBlob": "db3c6b94cb54fb5522c33fb883606d4077c9c47a",
+        "bytes": 14819,
+        "sha256": "ad60d1d40ce5f6e01aebb626687e6269cfc29b19944eb850af1a2a5d4a64ce55"
+      },
+      {
+        "path": "Scripts/MiniApps/authoring-examples.json",
+        "gitBlob": "12001153b5a61ede6d9e4d13cddc988540995eff",
+        "bytes": 5459,
+        "sha256": "d8469b87a409b1a627ee2883215a06d83ac7776e9f95dc0e9187559fcbd6a6c3"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "gitBlob": "0f6ea97f6a5700684c947b5ecd2774e358a68c60",
+        "bytes": 33826,
+        "sha256": "bc5b9c84ac73424152978f313efe67d3da0f65a73d919461d24bf4cdcd8cff16"
+      },
+      {
+        "path": "SOURCE.patch",
+        "gitBlob": "adcf65e312bec122db864415491ed531b5f0f0c7",
+        "bytes": 4738,
+        "sha256": "09d5bf0d03257616a80e2c8c42d37a54a6874a3024eaa9a816aa93e8f142fa77"
+      },
+      {
+        "path": "INPUT-MANIFEST.json",
+        "gitBlob": "f1ea36be0a8aba998b36dcf7bc06cab865f23126",
+        "bytes": 5448,
+        "sha256": "0e2ed5305a556bcff57a61b78d1df9a4c9d954e55d78f39c5e0c1d08fd48540c"
+      },
+      {
+        "path": "SOURCE-RECEIPT.json",
+        "gitBlob": "087d14923d9a5c591d91d378ac9d67ba76c30525",
+        "bytes": 37022,
+        "sha256": "630037fb926a1ab4fccd7ba2caaf6f4f71fd67d2c7b4b3c692a2476149ed1c69"
+      }
+    ],
+    "payloadObjects": 6,
+    "payloadBytes": 101312,
+    "totalObjects": 7,
+    "totalBytes": 104986,
+    "allSevenFullReadbackExact": true,
+    "focusedFiles": 10,
+    "focusedBytes": 170052,
+    "allTenSourceRowsFullReadbackExact": true,
+    "sourceDependencyLines": [
+      {
+        "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+        "dependencies": []
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+        "dependencies": [
+          "/// <reference path=\"./components.d.ts\" />",
+          "/// <reference path=\"./widget-manifest.d.ts\" />",
+          "/// <reference path=\"./service-types.d.ts\" />",
+          "/// <reference path=\"./original-api.d.ts\" />"
+        ]
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+        "dependencies": []
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "dependencies": []
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "dependencies": [
+          "/// <reference path=\"./components.d.ts\" />",
+          "/// <reference path=\"./service-types.d.ts\" />"
+        ]
+      },
+      {
+        "path": "Scripts/MiniApps/native-presentations.d.ts",
+        "dependencies": []
+      }
+    ]
+  },
+  "reviewDiagnostics": [
+    {
+      "kind": "reviewer metadata lookup omission",
+      "description": "First membership map omitted the already-fetched inventoryCandidate key and stopped on that member; adding that retained key made all seven saved objects and all ten source rows verify exactly. No candidate or metadata body changed."
+    }
+  ],
+  "finalFinding": {
+    "blockingSourceDefects": [],
+    "authorCorrectionRequested": false,
+    "productScopeUnchanged": true,
+    "testsAndFullGuideAcceptance": "Pending actual Root execution; no source-only result is promoted to execution."
+  }
+}

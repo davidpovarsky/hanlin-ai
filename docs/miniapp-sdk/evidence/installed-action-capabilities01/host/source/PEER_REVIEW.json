@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_PRIMARY_ONLY_COLLECTOR_FILESYSTEM_APPLICABILITY_PEER",
+  "verdict": "CLEAR_SOURCE_ONLY_NO_NEW_EXECUTION_AUTHORITY",
+  "reviewer": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "scope": "Independent review of the exact three-group source successor after the original660c actual entry refusal. No host observation, artifact GET, tests, retry, ref or source edit by this reviewer.",
+  "parent": {
+    "source": {
+      "gitBlob": "660c2c259d79b38a4eeec9645a7a12f8859bbf5c",
+      "bytes": 21189,
+      "sha256": "90db61b4629e17a61f2b9a2718b9ad2c7d394bdc5de540df1833fb8a95e24683"
+    },
+    "input": {
+      "gitBlob": "cc4f77ee4de0d53816eab4a3590adae4d7a39bf1",
+      "bytes": 2868,
+      "sha256": "cd25effbfaab8c2fefefc9f6d0807a20415546aad524bf8d20b6cd023d1c3f96"
+    },
+    "priorIndependentSourcePeer": "2dcefaf66a37dea8b13ee3db2ac206f99b9bc31e",
+    "physicalQualification": "e539bf547cfe76654cfe17400684593bee5e8234"
+  },
+  "operative": {
+    "source": {
+      "gitBlob": "1fca638594872098e71997ebcde4b80c29ebf9dd",
+      "bytes": 21134,
+      "sha256": "f77e3cab2a6f3c6911d9dc10d9c3df98590853066b8df4a34fb071927a3433a3"
+    },
+    "input": {
+      "gitBlob": "ab31fc97a262e458395548342bcfe457f5517035",
+      "bytes": 2868,
+      "sha256": "47e2c40b4f3eb66799e4103b02edffb61afbac6f2360bbba4c11e6d14e6ff06e"
+    },
+    "inverse": {
+      "gitBlob": "d63c8377efe71698ef5934ec6e8ba6f60d2de6b3",
+      "bytes": 7817,
+      "sha256": "f2ef918274535c8ef5df6c815ef8ca550b7134982a7529735318634e3d638f94"
+    },
+    "patch": {
+      "gitBlob": "39987203cb7a3137b145cbf00256c5948dcff678",
+      "bytes": 3183,
+      "sha256": "0c2adf67904a9a1d189e5d2f759ff07dfcc723d8046923208c43efcebb859ef3"
+    },
+    "receipt": {
+      "gitBlob": "229b3e7c6efea1aee909f14e1b663d7fb8f05b1a",
+      "bytes": 15838,
+      "sha256": "cad91aec47bdb49efd8ef9b77272a47d4d6eb373d4430e236b8a5382cd4f6da4"
+    },
+    "authorReadback": {
+      "gitBlob": "f1d661e57e1bf26f9ef974caecee7f3e3f4cf3a1",
+      "bytes": 1820,
+      "sha256": "d301dd2258a72f8d6d028e39ba3995ad9a9da37cab06053e990bb3e6a32f0bd6"
+    }
+  },
+  "fullReadset": [
+    {
+      "role": "source",
+      "gitBlob": "1fca638594872098e71997ebcde4b80c29ebf9dd",
+      "bytes": 21134,
+      "sha256": "f77e3cab2a6f3c6911d9dc10d9c3df98590853066b8df4a34fb071927a3433a3"
+    },
+    {
+      "role": "input",
+      "gitBlob": "ab31fc97a262e458395548342bcfe457f5517035",
+      "bytes": 2868,
+      "sha256": "47e2c40b4f3eb66799e4103b02edffb61afbac6f2360bbba4c11e6d14e6ff06e"
+    },
+    {
+      "role": "inverse",
+      "gitBlob": "d63c8377efe71698ef5934ec6e8ba6f60d2de6b3",
+      "bytes": 7817,
+      "sha256": "f2ef918274535c8ef5df6c815ef8ca550b7134982a7529735318634e3d638f94"
+    },
+    {
+      "role": "patch",
+      "gitBlob": "39987203cb7a3137b145cbf00256c5948dcff678",
+      "bytes": 3183,
+      "sha256": "0c2adf67904a9a1d189e5d2f759ff07dfcc723d8046923208c43efcebb859ef3"
+    },
+    {
+      "role": "receipt",
+      "gitBlob": "229b3e7c6efea1aee909f14e1b663d7fb8f05b1a",
+      "bytes": 15838,
+      "sha256": "cad91aec47bdb49efd8ef9b77272a47d4d6eb373d4430e236b8a5382cd4f6da4"
+    },
+    {
+      "role": "readback",
+      "gitBlob": "f1d661e57e1bf26f9ef974caecee7f3e3f4cf3a1",
+      "bytes": 1820,
+      "sha256": "d301dd2258a72f8d6d028e39ba3995ad9a9da37cab06053e990bb3e6a32f0bd6"
+    },
+    {
+      "role": "refusalReview",
+      "gitBlob": "53855d294b942fc76644c99dcb8de626c7a87caa",
+      "bytes": 7957,
+      "sha256": "fb608f11d85185c507b845a2f662f74ea4c1e9d5ded52d0dcce63456fb313b32"
+    },
+    {
+      "role": "refusalReadback",
+      "gitBlob": "f382eadcf1811a11b9a4f7c23dea644b0a53dea6",
+      "bytes": 2299,
+      "sha256": "b2dbfc45eb88a3434dc95942fa226e08249c4888fd2bdf3d5fbb28a95f136be7"
+    },
+    {
+      "role": "refusalRaw",
+      "gitBlob": "d3a053dcf493da8a1d8a4fad7e596b48bc7ae29e",
+      "bytes": 3718,
+      "sha256": "2ab70f253f97d85af374f23ea88a03df9eabaf6b97f92c7e5e6c2fe8d64071ad"
+    },
+    {
+      "role": "refusalClosure",
+      "gitBlob": "bb417fb56a109cd8c0e48f9d139601fdbeee717b",
+      "bytes": 1395,
+      "sha256": "ef634640b066c4e83b30eaa5848639ec5f95d8676601acdb9c9224d34a770b44"
+    }
+  ],
+  "mechanical": {
+    "authorGroupsMatchIndependentThreeGroups": true,
+    "allIntermediateHashesExact": true,
+    "typedInputLeaves": 2,
+    "allPreservedGuardSpansExact": true,
+    "functions": 12,
+    "wholeExactFunctions": 11,
+    "strictFiles": 2,
+    "strictHunks": 4,
+    "strictWholeForwardReverseExact": true,
+    "fivePayloadBytes": 50840,
+    "sixObjectBytes": 52660,
+    "independentThreeGroups": [
+      {
+        "ordinal": 1,
+        "offset": 7817,
+        "byteOffset": 7817,
+        "old": " assert tmpfs_free>=TMPFS_RESIDUAL_FREE,\"512MiB shared tmpfs residual; this reader writes none\"\n",
+        "new": " r[\"tmpfsPlannedAllocationBytes\"]=0;r[\"tmpfsFreeObservationOnly\"]=True\n",
+        "beforeGit": "660c2c259d79b38a4eeec9645a7a12f8859bbf5c",
+        "afterGit": "0784439fc16e3fd18ebb40b4a6ba628d00dd5923",
+        "beforeSHA256": "90db61b4629e17a61f2b9a2718b9ad2c7d394bdc5de540df1833fb8a95e24683",
+        "afterSHA256": "a5cba4c8632cdbab5f6281a951dcc1dd24bf47de8c564a2dc3296ddddca9cf34",
+        "oldSpanBytes": 96,
+        "newSpanBytes": 71
+      },
+      {
+        "ordinal": 2,
+        "offset": 12843,
+        "byteOffset": 12843,
+        "old": " assert before>=RESIDUAL_FREE+OWNED_LIMIT and r[\"initialTmpfsFreeBytes\"]>=TMPFS_RESIDUAL_FREE and mem[\"MemAvailable\"]>=BASELINE_RAM+MEMORY_LIMIT\n",
+        "new": " assert before>=RESIDUAL_FREE+OWNED_LIMIT and mem[\"MemAvailable\"]>=BASELINE_RAM+MEMORY_LIMIT\n",
+        "beforeGit": "0784439fc16e3fd18ebb40b4a6ba628d00dd5923",
+        "afterGit": "0107fb8935751619c22e84fd3c0c7eae8dab6986",
+        "beforeSHA256": "a5cba4c8632cdbab5f6281a951dcc1dd24bf47de8c564a2dc3296ddddca9cf34",
+        "afterSHA256": "da33d176d00d0b3d0611de755e75a611b4b6487175643c788bca1d66d4defb8e",
+        "oldSpanBytes": 145,
+        "newSpanBytes": 93
+      },
+      {
+        "ordinal": 3,
+        "offset": 18425,
+        "byteOffset": 18425,
+        "old": "\"sharedTmpfsResidual\":TMPFS_RESIDUAL_FREE,",
+        "new": "\"tmpfsPlannedAllocationBytes\":0,\"tmpfsFreeObservationOnly\":True,",
+        "beforeGit": "0107fb8935751619c22e84fd3c0c7eae8dab6986",
+        "afterGit": "1fca638594872098e71997ebcde4b80c29ebf9dd",
+        "beforeSHA256": "da33d176d00d0b3d0611de755e75a611b4b6487175643c788bca1d66d4defb8e",
+        "afterSHA256": "f77e3cab2a6f3c6911d9dc10d9c3df98590853066b8df4a34fb071927a3433a3",
+        "oldSpanBytes": 42,
+        "newSpanBytes": 64
+      }
+    ],
+    "inputOnlyCollectorBytesAndSHA": true,
+    "inputCollectorMatchesFullReviewedSource": true,
+    "allOtherInputDataExact": true,
+    "functionChecks": [
+      {
+        "name": "now",
+        "bytes": 74,
+        "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+        "exact": true
+      },
+      {
+        "name": "expired",
+        "bytes": 85,
+        "sha256": "5f6d8ca1207b35e2050b3345f6c7a3adc3d74f11d1d927046baab8c6adf0b4bd",
+        "exact": true
+      },
+      {
+        "name": "emit",
+        "bytes": 219,
+        "sha256": "9417e9636e671b125aa2ba24971162c517c4fa4696083cd58d426f7981937f96",
+        "exact": true
+      },
+      {
+        "name": "proc_row",
+        "bytes": 275,
+        "sha256": "2a922c2eab05cad485a74b7cd49a4d10da47a28343a43822978c2773fa8fe066",
+        "exact": true
+      },
+      {
+        "name": "group_rows",
+        "bytes": 745,
+        "sha256": "523fa969eb780e90bdd84489b0487e49e5cbfcc7a85501e9988ae273dbe888a7",
+        "exact": true
+      },
+      {
+        "name": "memory_check",
+        "bytes": 1263,
+        "sha256": "4535180911e29e1a9e74d60f46887e3625d9c8e95e3596f19066450099c87e19",
+        "exact": true
+      },
+      {
+        "name": "control_usage",
+        "bytes": 2527,
+        "sha256": "e28ec31c34374576f303a3f738de3d54a4add9618c655b783fbf768cc94c9fb4",
+        "exact": true
+      },
+      {
+        "name": "owned_allocation",
+        "bytes": 366,
+        "sha256": "643796acb82d24f10842318b6000edf1562fc8cb952047d85087b2f4bf6c7dbd",
+        "exact": true
+      },
+      {
+        "name": "disk_check",
+        "bytes": 876,
+        "sha256": "ec843e5dbc3629be8c2b951c22380037d30856f104f3c01f5c4ddba17fe125b0",
+        "exact": false
+      },
+      {
+        "name": "write_owned",
+        "bytes": 1183,
+        "sha256": "01ec879b0e06dac6ef0bafad5d13211a317076b3648ee2558364799fb55f4817",
+        "exact": true
+      },
+      {
+        "name": "child_group_exists",
+        "bytes": 166,
+        "sha256": "9041c90555fe2e1414aea31bd849643ef77615da9143d150383b64e8b1e0a4ad",
+        "exact": true
+      },
+      {
+        "name": "stop_owned_child",
+        "bytes": 841,
+        "sha256": "e672566efd795c344d444c81b341ab1ee2ddfe7f7635a6daebabc377b01e37d2",
+        "exact": true
+      }
+    ]
+  },
+  "semanticReview": {
+    "decision": "The source now applies disk-free admission to the verified primary filesystem receiving all planned output/control allocation. Shared tmpfs free space remains observable but is not an admission condition for this zero-planned-allocation filesystem.",
+    "threeChanges": [
+      "disk_check replaces only the tmpfs residual assertion with explicit tmpfsPlannedAllocationBytes=0 and tmpfsFreeObservationOnly=True; the current free-space sample is retained.",
+      "The entry conjunction removes only its tmpfs-free condition. Primary132MiB and availableRAM1.5GiB admission remain exact.",
+      "The final bounds labels report zero planned tmpfs allocation and observation-only status; they no longer claim an enforced tmpfs residual."
+    ],
+    "notAnOldRouteFloorChange": "The old full-disk33a and actual-tmpfs be821 variants are immutable and unchanged. Their original640MiB and516MiB entry conditions remain part of those routes. Actual660c failure is retained, not relabelled or retried.",
+    "unusedDeclaration": "TMPFS_RESIDUAL_FREE remains as a byte-exact legacy declaration with no operative references in this successor. It is not evidence that a tmpfs floor was passed.",
+    "newMechanism": false
+  },
+  "preserved": {
+    "root": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01",
+    "primaryDevice": 2049,
+    "metadataParentChain": [
+      {
+        "path": "/mnt",
+        "device": 2049,
+        "inode": 1101,
+        "uid": 0,
+        "gid": 0,
+        "mode": 493
+      },
+      {
+        "path": "/mnt/development",
+        "device": 2049,
+        "inode": 787126,
+        "uid": 1000,
+        "gid": 1003,
+        "mode": 1533
+      },
+      {
+        "path": "/mnt/development/projects",
+        "device": 2049,
+        "inode": 787127,
+        "uid": 1000,
+        "gid": 1003,
+        "mode": 1533
+      },
+      {
+        "path": "/mnt/development/projects/evidence",
+        "device": 2049,
+        "inode": 1312133,
+        "uid": 1000,
+        "gid": 1003,
+        "mode": 1533
+      }
+    ],
+    "ancestorIdentityChecksBeforeMkdirAndGET": true,
+    "controlMustUseSamePrimaryDevice": true,
+    "rootMustBeAbsent": true,
+    "ownRootUID999AndNoGroupWorldAccess": true,
+    "primaryEntryBytes": 138412032,
+    "primaryResidualBytes": 134217728,
+    "totalOwnedDiskIncludingControlsBytes": 4194304,
+    "retained14RawBodyBytes": 3145728,
+    "controlReservationBytes": 262144,
+    "fullPending64KiBStdoutPlusBlockGrowthReserved": true,
+    "sampledInclusiveMemoryBytes": 536870912,
+    "availableRAMEntryBytes": 1610612736,
+    "availableRAMBaselineBytes": 1073741824,
+    "workAlarmSeconds": 80,
+    "getDeadlineSeconds": 60,
+    "ownedTERMSeconds": 2,
+    "ownedKILLSeconds": 2,
+    "binaryPipeCapStrictlyBelowBytes": 104857600,
+    "diagnosticBytes": 65536,
+    "receiptBytes": 524288,
+    "inheritedFSIZELimitsNotRaised": true,
+    "originalGHCommandUnchanged": true,
+    "noRetryLoop": true,
+    "provider": {
+      "id": 16601438528,
+      "name": "runtime-host-validation-48938887904-1",
+      "size_in_bytes": 86532037,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16601438528",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16601438528/zip",
+      "expired": false,
+      "created_at": "2026-12-12T06:02:36Z",
+      "expires_at": "2026-12-26T06:02:34Z",
+      "updated_at": "2026-12-12T06:02:36Z",
+      "digest": "sha256:d331ec9c9a050e080aca35eb5f9d59ba0e0e171e9c428e622edcedfb893671f4",
+      "workflow_run": {
+        "id": 48938887904,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "qa/installed-capabilities-host-docs-20261212-3be487f3",
+        "head_sha": "b9b916126d4104a8d0b41cbeacede7c298dffa5c"
+      }
+    },
+    "expected17Paths": [
+      "build/runtime-host/RuntimeHostResources.zip",
+      "build/runtime-host/host-metadata.json",
+      "build/runtime-host/runtime-host.sha256",
+      "build/runtime-host-validation/actual-source-commit.txt",
+      "build/runtime-host-validation/disk-usage.txt",
+      "build/runtime-host-validation/documentation-check.log",
+      "build/runtime-host-validation/input-hashes.txt",
+      "build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "build/runtime-host-validation/node-version.txt",
+      "build/runtime-host-validation/npm-version.txt",
+      "build/runtime-host-validation/prepare-host.log",
+      "build/runtime-host-validation/run-identity.txt",
+      "build/runtime-host-validation/source-changes.patch",
+      "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+      "build/runtime-host-validation/source-status.txt",
+      "build/acceptance/expo-type-declarations/corrections.json",
+      "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json"
+    ],
+    "fullProviderLengthSHAThenAll17CRCSizeSHA": true,
+    "only14RawBodiesPersist": true,
+    "omittedBodyPaths": [
+      "build/runtime-host/RuntimeHostResources.zip",
+      "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+      "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json"
+    ],
+    "noPersistentZIPOrInstallerBodyCustody": true,
+    "savedResultAloneInsufficient": true,
+    "naturalTerminalAndPostReceiptResourceChecksRequired": true,
+    "elevenOfTwelveHelpersWholeExact": true,
+    "onlyHelperChanged": "disk_check"
+  },
+  "actualPriorAttemptJoin": {
+    "source": "660c2c259d79b38a4eeec9645a7a12f8859bbf5c",
+    "input": "cc4f77ee4de0d53816eab4a3590adae4d7a39bf1",
+    "review": {
+      "gitBlob": "53855d294b942fc76644c99dcb8de626c7a87caa",
+      "bytes": 7957,
+      "sha256": "fb608f11d85185c507b845a2f662f74ea4c1e9d5ded52d0dcce63456fb313b32"
+    },
+    "rawProvider": {
+      "gitBlob": "d3a053dcf493da8a1d8a4fad7e596b48bc7ae29e",
+      "bytes": 3718,
+      "sha256": "2ab70f253f97d85af374f23ea88a03df9eabaf6b97f92c7e5e6c2fe8d64071ad"
+    },
+    "closureProvider": {
+      "gitBlob": "bb417fb56a109cd8c0e48f9d139601fdbeee717b",
+      "bytes": 1395,
+      "sha256": "ef634640b066c4e83b30eaa5848639ec5f95d8676601acdb9c9224d34a770b44"
+    },
+    "job": "job_e5b78368e2f9",
+    "exitCode": 1,
+    "status": "FAILED_BEFORE_ROOT_AND_CHILD_AND_GET",
+    "controllerPID": 1611315,
+    "controllerPGID": 1611315,
+    "primaryFreeBytes": 296001536,
+    "availableRAMBytes": 3344179200,
+    "tmpfsFreeBytes": 536657920,
+    "tmpfsShortfallBytes": 212992,
+    "rootCreated": false,
+    "childRecorded": false,
+    "actualMembersVerified": 0,
+    "memorySamples": 0,
+    "knownClosure": [
+      {
+        "observedAtUTC": "2026-12-12T06:48:05.413065+00:00",
+        "pid": 1611315,
+        "pgid": 1611315,
+        "pidAbsent": true,
+        "pgidAbsent": true,
+        "rootAbsent": true
+      },
+      {
+        "observedAtUTC": "2026-12-12T06:48:05.813332+00:00",
+        "pid": 1611315,
+        "pgid": 1611315,
+        "pidAbsent": true,
+        "pgidAbsent": true,
+        "rootAbsent": true
+      }
+    ],
+    "durationSeconds": 0.1,
+    "outputTruncated": false,
+    "exactRawDerivedIdentities": [
+      {
+        "role": "rawStdout",
+        "gitBlob": "9872d380c4e9687502fe38b2a06f1778ce84dced",
+        "bytes": 3021,
+        "sha256": "8b0177c52513e00ade49ce12f156674203a03a47245abf03e2611221a16fe1eb"
+      },
+      {
+        "role": "terminalReceipt",
+        "gitBlob": "e5ea09b5f97f10d5c402c19f2de6c9ce376cf15b",
+        "bytes": 2855,
+        "sha256": "55f415423169f975c0e6327126b00dfe85280d9a474a49de97988c7fa8e1cecc"
+      },
+      {
+        "role": "closureOutput",
+        "gitBlob": "0b5a01d91dae6cc2e919bf9c9bc4ae2304448fa2",
+        "bytes": 1078,
+        "sha256": "c0d6b2584015dcf44d5c7284d9a06d95e7cb5f526d140b9bdf8a680393c89806"
+      }
+    ],
+    "derivedIdentityMethod": "Whole raw stdout and its exact final line are obtained without normalization from the complete immutable provider output; their byte lengths/Git/SHA match the previously published identities. Complete closure provider output matches its prior raw identity and the two observations.",
+    "causeBoundary": "Source/record arithmetic proves only the original entry conjunction's tmpfs condition failed: primary and RAM comparisons passed. No download, member check, metadata custody or memory peak gate ran.",
+    "memoryZeroBoundary": "The original result's sampleCount0 and recorded maximum0 indicate that sampling was not reached; they do not prove zero memory use.",
+    "closureScope": "Known controller PID and PG1611315 plus the exact uncreated root were absent twice. This is not global descendant closure, observer-process closure, control-directory cleanup or a new physical observation by this peer.",
+    "actualRefusalPreserved": true,
+    "priorFailureNotReclassified": true
+  },
+  "authorClaimsReviewed": {
+    "allSixObjectsFullFetchedAndHashExact": true,
+    "totalSixBytes": 52660,
+    "threeSourceGroupsAndTwoTypedInputLeavesExact": true,
+    "fourStrictHunksForwardReverseExact": true,
+    "completeParentBodiesRestored": true,
+    "noCorrectionRequested": true
+  },
+  "remainingBoundaries": [
+    "Revised1fca is NOT_RUN in this source peer. This receipt grants no retry, GET or host allocation.",
+    "Root must separately provide fresh owner/resource admission and invoke the exact reviewed source/input if appropriate.",
+    "The original80-second work alarm is disarmed before finalization; no all-path kernel hard exit is claimed.",
+    "Memory/process observations are sampled and limited to the controller and visible bound owned group. Free space is not reserved against other writers.",
+    "Any future success requires complete provider/member verification, retained14 metadata checks, terminal success and independent known-process closure. No full inner ZIP, installer receipt body, encrypted archive, installed-graph or native/physical acceptance follows from this source verdict."
+  ],
+  "findings": [],
+  "actualNewCollectorResult": null,
+  "actualNewArtifactGET": null,
+  "executionAuthority": false
+}

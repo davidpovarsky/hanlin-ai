@@ -1,0 +1,88 @@
+{
+  "status": "PASS_AUTHENTIC_BASELINE_RED_AND_CANDIDATE_GREEN",
+  "startedAt": "2026-12-11T08:40:24.202598+00:00",
+  "source": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+  "productionBaselineGit": "7cf9925613981be9f30b8794de61c5bbfc24b470",
+  "productionCandidateGit": "1375ddf6c60c384585a5cfa7af77646831852154",
+  "testCandidateGit": "face54e4fb86ea600a295145470f3f1443701156",
+  "receiptBeforeSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+  "freeBefore": 1616519168,
+  "steps": [
+    {
+      "phase": "baseline-red",
+      "argv": [
+        "npm",
+        "run",
+        "test:native-api-globals",
+        "--prefix",
+        "Scripts/Expo"
+      ],
+      "pid": 1092038,
+      "pgid": 1092038,
+      "exitCode": 1,
+      "stopReason": null,
+      "seconds": 32.23892207001336,
+      "processGroupAbsentTwice": [
+        true,
+        true
+      ],
+      "stdoutBytes": 8928,
+      "stdoutSHA256": "1fb6b53534b3af0b8bc62c2eeab6559f1aa25255fbb47b94b6c039ebe330af5d",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 1,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "freeAfter": 1612853248
+    },
+    {
+      "phase": "candidate-green",
+      "argv": [
+        "npm",
+        "run",
+        "test:native-api-globals",
+        "--prefix",
+        "Scripts/Expo"
+      ],
+      "pid": 1092444,
+      "pgid": 1092444,
+      "exitCode": 0,
+      "stopReason": null,
+      "seconds": 28.98908827395644,
+      "processGroupAbsentTwice": [
+        true,
+        true
+      ],
+      "stdoutBytes": 674,
+      "stdoutSHA256": "c59d1eb0b3a1844a8a5d8a2448feba9598cc41b3b9739ad955375109c2a54115",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "freeAfter": 1611468800
+    }
+  ],
+  "receiptAfterSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+  "correctionsAfterSHA256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+  "sourceChanges": [
+    "Scripts/Expo/Tests/native-api-globals.test.mjs",
+    "Scripts/Expo/prepare-types.mjs"
+  ],
+  "fixtureResiduals": [],
+  "guarantee": "All five original input validations complete before declaration writes; no whole-operation rollback claim. Genuine installed receipt unchanged.",
+  "sourceOverlay": "Two reviewed candidates retained in Root-owned checkout pending guarded integration",
+  "finishedAt": "2026-12-11T08:41:25.684034+00:00"
+}

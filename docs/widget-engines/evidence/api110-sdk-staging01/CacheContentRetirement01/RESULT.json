@@ -1,0 +1,90 @@
+{
+  "status": "PASS_ONLY_AUTHENTIC_IDLE_NPM_CONTENT_CACHE_RETIRED",
+  "at": "2026-12-11T08:57:24.500145+00:00",
+  "path": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/npm-cache/_cacache/content-v2",
+  "files": 596,
+  "logicalBytes": 182814275,
+  "ownedAllocatedBytes": 187543552,
+  "contentAddressesValidatedByRootPreflight": true,
+  "preflightAt": "2026-12-11T08:55:58.698898+00:00",
+  "wholeProcInspection": {
+    "count": 222,
+    "holders": 0,
+    "permissionDenied": 0
+  },
+  "freeBefore": 1079005184,
+  "freeAfter": 1266548736,
+  "scope": "Only reproducible npm content-addressed package cache; indexes/logs/installed graph/source/evidence retained",
+  "sameInstalledReceiptSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+  "cleanTrackedSource": true,
+  "stageInputUpperBounds": [
+    {
+      "path": "Scripts/Expo/node_modules/typescript",
+      "exists": true,
+      "symlink": false,
+      "files": 9,
+      "logicalBytes": 10548,
+      "allocatedBytes": 45056,
+      "symlinks": []
+    },
+    {
+      "path": "Scripts/Expo/node_modules/@typescript/old",
+      "exists": true,
+      "symlink": false,
+      "files": 140,
+      "logicalBytes": 24346827,
+      "allocatedBytes": 24772608,
+      "symlinks": []
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget",
+      "exists": true,
+      "symlink": false,
+      "files": 18,
+      "logicalBytes": 336164,
+      "allocatedBytes": 372736,
+      "symlinks": []
+    },
+    {
+      "path": "docs/miniapp-sdk",
+      "exists": true,
+      "symlink": false,
+      "files": 164,
+      "logicalBytes": 4080011,
+      "allocatedBytes": 4444160,
+      "symlinks": []
+    },
+    {
+      "path": "docs/hanlin-expo-runtime.md",
+      "exists": true,
+      "symlink": false,
+      "files": 1,
+      "logicalBytes": 18662,
+      "allocatedBytes": 20480,
+      "symlinks": []
+    },
+    {
+      "path": "docs/hanlin-nativescript-guide.md",
+      "exists": true,
+      "symlink": false,
+      "files": 1,
+      "logicalBytes": 17048,
+      "allocatedBytes": 20480,
+      "symlinks": []
+    },
+    {
+      "path": "Scripts/MiniApps/system-surfaces/package.json",
+      "exists": true,
+      "symlink": false,
+      "files": 1,
+      "logicalBytes": 247,
+      "allocatedBytes": 4096,
+      "symlinks": []
+    },
+    {
+      "path": "Scripts/MiniApps/system-surfaces/native-presentations.d.ts",
+      "exists": false,
+      "symlink": false
+    }
+  ]
+}

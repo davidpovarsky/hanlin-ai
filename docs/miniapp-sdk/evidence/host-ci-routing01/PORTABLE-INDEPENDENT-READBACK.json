@@ -1,0 +1,62 @@
+{
+  "bytes": 152119,
+  "inputs": [
+    {
+      "allExact": true,
+      "bytes": 669986,
+      "files": 113,
+      "label": "host350-baseline",
+      "tempEmpty": true
+    },
+    {
+      "allExact": true,
+      "bytes": 671160,
+      "files": 113,
+      "label": "host350-candidate",
+      "tempEmpty": true
+    },
+    {
+      "allExact": true,
+      "bytes": 88499,
+      "files": 5,
+      "label": "host-only-baseline",
+      "tempEmpty": true
+    },
+    {
+      "allExact": true,
+      "bytes": 92812,
+      "files": 5,
+      "label": "host-only-candidate",
+      "tempEmpty": true
+    }
+  ],
+  "inputsWritten": 0,
+  "kind": "INDEPENDENT_ACTUAL_HOST_CI_PORTABLE_RESULT_AND_PHYSICAL_READBACK",
+  "observations": [
+    {
+      "atUTC": "2026-12-11T13:06:47.006040+00:00",
+      "groups": {
+        "1262344": [],
+        "1262345": [],
+        "1262346": [],
+        "1262347": []
+      },
+      "pidPresent": []
+    },
+    {
+      "atUTC": "2026-12-11T13:06:48.016434+00:00",
+      "groups": {
+        "1262344": [],
+        "1262345": [],
+        "1262346": [],
+        "1262347": []
+      },
+      "pidPresent": []
+    }
+  ],
+  "reruns": 0,
+  "root": "/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3",
+  "sha256": "de961117cb7639752e4ea83868223e2569e992af61c5a228ac81a32496627eb8",
+  "sourceResult": "def81a46fa265355f717b08a995f6999abd42789",
+  "uid": 999
+}

@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "status": "AUTHORED_NOT_RUN_TEST_ONLY",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceObservationClockUTC": "2026-12-12 16:39:55 UTC",
+  "base": {
+    "commit": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "tree": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "freshDirectRefReadback": true,
+    "pr": 60,
+    "prOpenDraft": true
+  },
+  "ownership": {
+    "rootAuthorizedTestOnlyScope": true,
+    "soleAuthor": "/root/miniapps_share",
+    "rootNoOverlap": true,
+    "sourceAgentNoOverlap": true,
+    "presentationAgentNoOverlap": true,
+    "independentSourcePeer": "pending separately",
+    "hostCIRefOwner": "Root; no operation authorized to this source lane"
+  },
+  "problem": {
+    "kind": "missing existing consumer interaction coverage",
+    "productionDefectDemonstrated": false,
+    "currentIngressTests": "Original tests use direct Inbox copyFile; they do not pass a real prepared artifact through NSItemProvider and the public original loader.",
+    "currentUIKitProviderTests": "Ordinary/malformed file URL filename controls only; left unchanged.",
+    "noNewRuntimeCatalogStoreLoaderControllerOrHarness": true
+  },
+  "change": {
+    "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+    "mode": "100644",
+    "preimage": {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+      "git": "3f52ae7941eb2f190c7914229cd90812507a1068",
+      "bytes": 15181,
+      "sha256": "76fb107fb7a1561bc0d11857c284f09720f457b83dcbbe5dbb4c664c4af8479f"
+    },
+    "candidate": {
+      "bytes": 22941,
+      "git": "c12916ebb40c9d93dd5a2784f3166afb874498a2",
+      "sha256": "145dfa3dfd1e23d6656a2f58623978de6d2dbdde678c91f71093a69897a59778"
+    },
+    "wholeOriginalBody": {
+      "bytes": 15181,
+      "preserved": true,
+      "contiguousCandidateByteOffset": 49
+    },
+    "insertions": [
+      {
+        "byteOffsetInCurrent": 0,
+        "bytes": 49,
+        "purpose": "AppIntents and UniformTypeIdentifiers imports"
+      },
+      {
+        "byteOffsetInCurrent": 15230,
+        "bytes": 7711,
+        "purpose": "One appended extension method with two actual Foundation provider cases"
+      }
+    ],
+    "productionChanges": 0
+  },
+  "packet": {
+    "candidate": {
+      "bytes": 22941,
+      "git": "c12916ebb40c9d93dd5a2784f3166afb874498a2",
+      "sha256": "145dfa3dfd1e23d6656a2f58623978de6d2dbdde678c91f71093a69897a59778"
+    },
+    "patch": {
+      "git": "d1c5eb96343ed96f1d7b74b773669b45eba3f28c",
+      "bytes": 8571,
+      "sha256": "480d3af561521c3b55416906aed23a4c2f037282a0914fd9f458c2dda8523c6d"
+    },
+    "inverse": {
+      "git": "48973d9568e175d7ec680f28608203effb72486b",
+      "bytes": 10260,
+      "sha256": "76e67efc96204ccea9bfb0c7bb266e8ae627f0346f0eb55e6b6cc9a3e67309ad"
+    },
+    "readme": {
+      "git": "5bda19c882d04bee1031f6975cbc9ef071cb5d55",
+      "bytes": 4136,
+      "sha256": "240c64efdc55b3614bbca749202f7e963f9656df02b1f31b4bf1eea86cfa0fc0",
+      "path": "Evidence/ShareProviderIngress-20261212-3be487f3/README.md"
+    }
+  },
+  "mechanicalChecks": {
+    "strictPatchHunks": 2,
+    "strictForwardExact": true,
+    "strictReverseExact": true,
+    "completeSequentialByteGroups": 2,
+    "wholeByteForwardReverseExact": true,
+    "oldMethodsHelpersAssertionsPreservedByWholeBodyEquality": true
+  },
+  "testInventory": {
+    "originalMethods": 13,
+    "originalExpandedSourceCases": 26,
+    "original": [
+      {
+        "method": "aRetainedBatchCannotSelectANewerRequest",
+        "sourceExpandedCases": 2
+      },
+      {
+        "method": "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+        "sourceExpandedCases": 5
+      },
+      {
+        "method": "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+        "sourceExpandedCases": 5
+      },
+      {
+        "method": "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+        "sourceExpandedCases": 2
+      },
+      {
+        "method": "aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing",
+        "sourceExpandedCases": 1
+      },
+      {
+        "method": "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+        "sourceExpandedCases": 2
+      },
+      {
+        "method": "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+        "sourceExpandedCases": 2
+      },
+      {
+        "method": "aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest",
+        "sourceExpandedCases": 1
+      },
+      {
+        "method": "aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck",
+        "sourceExpandedCases": 1
+      },
+      {
+        "method": "aSuppliedSnapshotCannotSubstituteAnotherBatchsItems",
+        "sourceExpandedCases": 1
+      },
+      {
+        "method": "aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData",
+        "sourceExpandedCases": 1
+      },
+      {
+        "method": "ordinaryAttachmentsAlongsideOneRequestAreRetained",
+        "sourceExpandedCases": 1
+      },
+      {
+        "method": "aValidRequestCannotHideAMalformedMarkedCompanion",
+        "sourceExpandedCases": 2
+      }
+    ],
+    "addedMethod": "preparedProvidersKeepTheCommittedRequestAndExactResultIdentity",
+    "addedArguments": [
+      false,
+      true
+    ],
+    "argumentMeaning": {
+      "false": "Only UTType.json registered file representation",
+      "true": "Original file-URL object provider"
+    },
+    "addedMethods": 1,
+    "addedExpandedSourceCases": 2,
+    "totalMethods": 14,
+    "totalExpandedSourceCases": 28,
+    "qualification": "Source inventory only; Swift syntax, compilation, discovery and execution NOT_RUN."
+  },
+  "oracles": [
+    "Genuine request-file materializer retains original filename/UTType.json/removal policy; the IntentFile leaves scope before provider intake.",
+    "Two requests share the original public filename but use distinct actual prepared artifact URLs.",
+    "Actual Foundation JSON-file and URL providers traverse original HanlinShareItemLoader and produce exactly one owned file each, preserving type/name/ordinal/size and complete bytes.",
+    "Original Inbox commit/reopen retains the two exact batch snapshots; selecting the older batch recovers its UUID and full encoded wire despite a newer batch.",
+    "Preparation, intake and admission leave pending commands and both receipts empty.",
+    "Original invocation executor records two distinct supplied fixture handler values, selected first and newer last, with succeeded/attempt1 and exact invocation IDs.",
+    "Original Get intent initializer/UUID parser and the exact existing result reader return the appropriate JSON value for each UUID after reopening the store.",
+    "Unknown UUID throws missing; repeated completed selected command cannot call the handler; both receipts, batches and original source files remain exact."
+  ],
+  "controlledFixture": {
+    "source": "HanlinSharedMiniAppRequestTests.Fixture",
+    "git": "1ba92afcb61a54582e4e8da3596f3abd1c137a7a",
+    "fixtureNow": "Date.now for valid original executor lifetime",
+    "originalNativeProgram": "Original fixture program throws if rendered; admission verifies its artifact without rendering it.",
+    "executor": "Original public HanlinInvocationExecutor.execute(command:handler:); explicit test handlers supply results, as in the existing original request tests.",
+    "get": "The same internal HanlinInvocationResultFile reader used by public Get.perform; no host configuration injection or claim that public perform was exercised."
+  },
+  "target": {
+    "package": "Packages/HanlinPlatform",
+    "packageBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+    "platforms": [
+      "macOS26",
+      "iOS27"
+    ],
+    "suite": "HanlinSharedMiniAppIngressTests",
+    "target": "HanlinScriptExtensionsTests",
+    "fileImplicitlyIncluded": true,
+    "newConditionalCompilation": false,
+    "newDependency": false,
+    "existingTestDependencies": [
+      "HanlinScriptExtensions",
+      "HanlinChatCore",
+      "HanlinScriptCompiler",
+      "HanlinScriptStore",
+      "HanlinLegacyWidgetStoreFixture"
+    ],
+    "reusedAPIs": [
+      "AppIntents",
+      "Foundation.NSItemProvider",
+      "Foundation.NSExtensionItem",
+      "UniformTypeIdentifiers"
+    ],
+    "noUIKitTargetClaim": true
+  },
+  "originalGate": {
+    "workflow": ".github/workflows/validate-expo-runtime-spike.yml",
+    "workflowBlob": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+    "registry": 360824688,
+    "inputs": {
+      "validation_scope": "widget-package",
+      "package_test_filter": "HanlinSharedMiniAppIngressTests",
+      "simulator_suite": "all",
+      "simulator_tests": ""
+    },
+    "job": "validate-widget-package",
+    "runner": "xcode-27",
+    "timeoutMinutes": 30,
+    "nodeVersion": "24.5.0",
+    "commands": [
+      "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "swift test --package-path Packages/HanlinPlatform --filter HanlinSharedMiniAppIngressTests"
+    ],
+    "mandatoryNodeFixture": {
+      "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "git": "ad74e2ada783452522ef2a748a44f956a714deee",
+      "bytes": 8677,
+      "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+    },
+    "expectedNodeCallbacks": 9,
+    "newSourceTestTrait": "timeLimit(.minutes(1)) per parameterized method case",
+    "newResourceAuthority": false,
+    "dispatchPerformed": false,
+    "pairedBaselineRequired": false,
+    "pairedBaselineReason": "This is test coverage of unchanged production, not a claimed old/fixed behavior defect."
+  },
+  "taskRefresh": {
+    "tasks": [
+      {
+        "role": "shareTask",
+        "gid": "1220374076182161",
+        "name": "[INT-04][SHARE] Complete Share Extension -> MiniApp action dispatch, attachments and receipts",
+        "modifiedAt": "2026-12-12T02:33:06.649Z",
+        "commentCount": 44,
+        "commentLimit": "all returned comments within requested limit",
+        "latestComment": {
+          "gid": "1221436457463007",
+          "created_at": "2026-12-12T02:33:06.648Z"
+        },
+        "snapshot": {
+          "gitBlob": "b11e5c589aa0d36c23d0d1df3eeb6853b8bae19c",
+          "bytes": 122308,
+          "sha256": "0f4ac7b3ace8f7c34fb830ed81c8dac17c208fc3f0f4b83d7ca052236b77fdf4"
+        },
+        "snapshotIsPublishedBlob": false
+      },
+      {
+        "role": "miniAppsTask",
+        "gid": "1220917834401761",
+        "name": "[P0][MINIAPPS-SCRIPTABLE-1.8] השלמת יכולות מערכת, ווידג׳טים, Shortcuts ו־SDK — פערים ואימות מלא",
+        "modifiedAt": "2026-12-12T02:05:57.612Z",
+        "commentCount": 18,
+        "commentLimit": "all returned comments within requested limit",
+        "latestComment": {
+          "gid": "1221436264450283",
+          "created_at": "2026-12-12T02:05:57.611Z"
+        },
+        "snapshot": {
+          "gitBlob": "947af01ce1e6e2d44e862a7d6bc68feb5d5750c3",
+          "bytes": 67346,
+          "sha256": "f14eaf067191cc90c44a5ad02bb77d58d55c92cc2afc1d4fd7e16eef6d8468f6"
+        },
+        "snapshotIsPublishedBlob": false
+      },
+      {
+        "role": "parentTask",
+        "gid": "1221079871767235",
+        "name": "SDK 0.2 — הרחבת ספריית הפעולות הכללית מתוך DavLauncher",
+        "modifiedAt": "2026-12-12T15:14:12.595Z",
+        "commentCount": 50,
+        "commentLimit": "latest returned 50; no complete-history claim",
+        "latestComment": {
+          "gid": "1221439404511413",
+          "created_at": "2026-12-12T15:14:12.595Z"
+        },
+        "snapshot": {
+          "gitBlob": "7dbc74ea074ccd70cf3aedb3646188deaabe5e64",
+          "bytes": 207206,
+          "sha256": "8c3182b6180ac41be7098422c0411f333562dea05ca4a65c9b7ca5b5f2dfaa43"
+        },
+        "snapshotIsPublishedBlob": false
+      },
+      {
+        "role": "archTask",
+        "gid": "1221233946586333",
+        "name": "[ARCH-01][SDK MAP] מפת ספריות ומנועים קנוניים — Hanlin, MiniApps, Shortcuts, GSD/Lorvex ו-iTorah",
+        "modifiedAt": "2026-12-12T15:14:14.379Z",
+        "commentCount": 50,
+        "commentLimit": "latest returned 50; no complete-history claim",
+        "latestComment": {
+          "gid": "1221439518486683",
+          "created_at": "2026-12-12T15:14:14.378Z"
+        },
+        "snapshot": {
+          "gitBlob": "6b5b7d2f87e810a63978b5e7641afd3f5b954f12",
+          "bytes": 192924,
+          "sha256": "d4d9ab5d36f6361b2a43dcfbe407de2b79d87acab0a6a8121e76b8e26f3ac4da"
+        },
+        "snapshotIsPublishedBlob": false
+      },
+      {
+        "role": "shareParent",
+        "gid": "1220374212463856",
+        "name": "[P0][MINIAPP-EXT-RUNTIME-E2E] חיבור כלל הרחבות iOS ל-NativeScript/Expo ול-Node/TS/Python/JSC/Shell — אינטגרציה מלאה",
+        "modifiedAt": "2026-12-04T06:47:33.837Z",
+        "commentCount": 11,
+        "commentLimit": "all returned comments within requested limit",
+        "latestComment": {
+          "gid": "1221157534387610",
+          "created_at": "2026-12-04T06:47:33.836Z"
+        },
+        "snapshot": {
+          "bytes": 88359,
+          "sha256": "4e39e2fa8af1f7875c6d27570efe458a49feb6d8718ac3c2814131671a8c5cdb",
+          "git": "263e6f2998eddf407da95206d70b752df6344291"
+        },
+        "snapshotIsPublishedBlob": false
+      }
+    ],
+    "actionableDelta": "No new genuine optional Share host Metadata.appintents or physical device/receiver acceptance was supplied by the returned Share/MiniApps comments. Parent/ARCH updates cover separate SDK and owner acceptance.",
+    "oldSharedItemsNotImplementedNarrative": "Historical and not reopened; completed3a57178 work remains outside scope."
+  },
+  "metadataGate": {
+    "originalCherri": "ce1a5a87ca9f9298a3ad9326aa1dc39d8cfad34b",
+    "currentOldBundleOccurrences": 4,
+    "oldBundle": "com.itorah.shortcuts.kit.actionslab",
+    "optionalProduct": "18980ee73e09c58e5891e4f7581d750683c8480c",
+    "originalAdapter": "88b0af44114601c62ac2aec5dad2a3f11ca79df1",
+    "required": "Genuine current optional app and extension Metadata.appintents identifiers, parameters and execution targets before any four-site literal rebind or signing/import.",
+    "fixtureSubstitutionsMade": 0,
+    "excludedQA": [
+      "9f7e65c3d3f1b60096134351b7fcb7b6ce49e9aa",
+      "e37df2d4929e269105da3e54e0d46910279f9db3"
+    ],
+    "historicalDiagnosticPassIsNotFullFlowAcceptance": true,
+    "historicalLNConnectionErrorDomain1100Preserved": true
+  },
+  "readset": [
+    {
+      "role": "HanlinSharedMiniAppIngressTests.swift",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+      "git": "3f52ae7941eb2f190c7914229cd90812507a1068",
+      "bytes": 15181,
+      "sha256": "76fb107fb7a1561bc0d11857c284f09720f457b83dcbbe5dbb4c664c4af8479f",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "requestTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift",
+      "bytes": 17370,
+      "git": "1ba92afcb61a54582e4e8da3596f3abd1c137a7a",
+      "sha256": "2dfbe168fa6e8d08af6618d396ba29d524d288359ed86f0c63fda11c4598ae9a",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "HanlinSharedMiniAppRequestFileTests.swift",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+      "git": "fd8d41edd1b6ef67090182ec9715ef8d51e9e6ff",
+      "bytes": 13616,
+      "sha256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "itemLoader",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+      "git": "4e9bdea136254215526f9a95fa42cb370b259d53",
+      "bytes": 10095,
+      "sha256": "559397402995fd72c3d5eb862c3150328d738add7b6d6c96c919a63a0c2123e4",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "shareInbox",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "git": "319aacb445ba98d88d5df287db7857abd6262dda",
+      "bytes": 19943,
+      "sha256": "014323f8ca30d56d27646fa9300534ef2127792bab1608d14043d9d111880176",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "request",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
+      "git": "dea86bedee01f811356a73cc16855089f135e9e0",
+      "bytes": 8857,
+      "sha256": "35e9dcd11372970ca54ef2a67c7440596ac834cdb1b3ff6e0e7b10453a56e753",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "requestFile",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "git": "950a58155bf5b27716a54f1ba8d540f21a8f229e",
+      "bytes": 1760,
+      "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "ingress",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift",
+      "git": "38b03ba11e66e93fbac7b9d6f1b6312fb3c3d399",
+      "bytes": 6490,
+      "sha256": "1f55096bcbf048a5741be3464c1887931ebbcc72c92f699f0059fa656fcea337",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "executorCurrent",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "git": "979bc9fde3703a9813044b83195caf1ddfc08496",
+      "bytes": 6528,
+      "sha256": "038a8321814cb3924c18ec61304d5e32e3ff6e0dd8e19f0e5fb0a10e4f8a2aaf",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "getIntentCurrent",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "git": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8",
+      "bytes": 1498,
+      "sha256": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "getFile",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "git": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "getTestsCurrent",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "git": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "bytes": 21127,
+      "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "shareProviderTests",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareProviderTests.swift",
+      "git": "c2aa47202e730603b44382e57b895bcb990c46b1",
+      "bytes": 4202,
+      "sha256": "1a36e1d8c39ac68f3fc18586c20656918b9722eaa784cce31696ea3346fdb18a",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "richFileTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareRichTextFileIntakeTests.swift",
+      "git": "8c0151f5805f2c9c9b5bb568d845b8c2d66cebdc",
+      "bytes": 14723,
+      "sha256": "4f876204386205e3186c39f4375e55aa14917c50e60e14ccaf395e289065ef80",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "itemIntakeTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareExtensionItemIntakeTests.swift",
+      "git": "eaf898bc028b0b35ade47ea8a94040b95cc02148",
+      "bytes": 12785,
+      "sha256": "b6f4693d6fbcacc5f7c63ece9e26f718c364fcad937a7e9c7fc03f2caba0a561",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "Packages/HanlinPlatform/Package.swift",
+      "repo": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "ref": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+      "git": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": ".github/workflows/validate-expo-runtime-spike.yml",
+      "repo": "davidpovarsky/hanlin-ai",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "ref": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+      "git": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+      "bytes": 35410,
+      "sha256": "b04cc4bd6d2e32f881928b60b54376f45ea503a6029e3a844bde9145cba2ec72",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "nodeFixture",
+      "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "git": "ad74e2ada783452522ef2a748a44f956a714deee",
+      "bytes": 8677,
+      "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "adapter",
+      "gitBlob": "88b0af44114601c62ac2aec5dad2a3f11ca79df1",
+      "bytes": 18098,
+      "sha256": "53d9d1540a233ec8bc010a909053bad90026f19e9ce5821c0e4fbef7a6d3fde3",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "cherri",
+      "gitBlob": "ce1a5a87ca9f9298a3ad9326aa1dc39d8cfad34b",
+      "bytes": 1734,
+      "sha256": "298f9e415ec956239c270f19f910568ff56e469f4f79189d7d16d3e55f8cc46b",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "fixtureReadme",
+      "gitBlob": "664f973b93bd1f446b485c0460db9c59526799da",
+      "bytes": 12225,
+      "sha256": "26f12621153587500343d3b568ef1926dd67ba0ba6b52e31458e632423b35185",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bodyReadAndHashJoined": true
+    },
+    {
+      "role": "sdkProject",
+      "repo": "davidpovarsky/iTorahShortcutsKit",
+      "path": "Examples/ActionsLab/project.yml",
+      "ref": "18980ee73e09c58e5891e4f7581d750683c8480c",
+      "git": "0ea71238540b91a18690c2fa2d7ba7af33489df4",
+      "bytes": 3747,
+      "sha256": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+      "repository": "davidpovarsky/iTorahShortcutsKit",
+      "bodyReadAndHashJoined": true
+    }
+  ],
+  "baseModeAndAbsence": {
+    "parentTrees": [
+      {
+        "path": "root",
+        "git": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+        "entries": 56,
+        "truncated": false
+      },
+      {
+        "path": "Packages",
+        "git": "3f8d2a3dc304d3dbafe12b94293606f4db2cc928",
+        "entries": 25,
+        "truncated": false
+      },
+      {
+        "path": "Packages/HanlinPlatform",
+        "git": "23f4fe9ed7bc19f5093ddeec6fcfaa620a6a7bdf",
+        "entries": 7,
+        "truncated": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests",
+        "git": "f0c903f585780b8ed5eb688ab55ebc7538a33838",
+        "entries": 14,
+        "truncated": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests",
+        "git": "dd3cb9613f97430de5e5593eacb130ec448a7952",
+        "entries": 31,
+        "truncated": false
+      },
+      {
+        "path": "Evidence",
+        "git": "523a87ba8d1c48c4399dae6ef78eb52f09d86e5e",
+        "entries": 89,
+        "truncated": false
+      }
+    ],
+    "exactOldSourceMode": "100644",
+    "newEvidencePrefix": "Evidence/ShareProviderIngress-20261212-3be487f3",
+    "newEvidencePrefixAbsent": true
+  },
+  "acceptanceBoundaries": {
+    "swiftSyntax": "NOT_RUN",
+    "swiftCompile": "NOT_RUN",
+    "newTwoCases": "NOT_RUN",
+    "original26Cases": "NOT_RUN in this task",
+    "node9": "NOT_RUN in this task",
+    "appIntentConfiguredHost": "NOT_RUN",
+    "UIKitShare": "NOT_RUN",
+    "nativeRendererCommitACK": "NOT_RUN",
+    "AppleShortcutsIPCAndShow20": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "productionChange": false,
+    "originalProducerMetadata": "pending",
+    "hostOrCIOrRefWrites": 0
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "kind": "CURRENT_HOST_PROVIDER_METADATA_ONLY_CUSTODY",
+  "sourceCommit": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+  "run": 48938887904,
+  "job": 150518786526,
+  "artifact": 16601438528,
+  "root": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01",
+  "pid": 1614490,
+  "pgid": 1614490,
+  "startedAtUTC": "2026-12-12T06:55:52.075246+00:00",
+  "uid": 999,
+  "index": [
+    {
+      "path": "build/runtime-host/RuntimeHostResources.zip",
+      "bytes": 82074191,
+      "sha256": "9a41718dceadb265add57546d87ec83aa4799c97686f09f0a1d03841f3e1d85b",
+      "crc32": 3299206399,
+      "compressedBytes": 82074191,
+      "bodyRetained": false
+    },
+    {
+      "path": "build/runtime-host/host-metadata.json",
+      "bytes": 358,
+      "sha256": "47195ff60745711b9ac52ab9edfc8658a9179b2b238dcfb8b53fe0638f840dd0",
+      "crc32": 3137505592,
+      "compressedBytes": 358,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host/host-metadata.json",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host/runtime-host.sha256",
+      "bytes": 91,
+      "sha256": "33ef856b26e8385198936ecac731fd038915bf9af1bae15f552130dd1be41b9a",
+      "crc32": 2147736243,
+      "compressedBytes": 91,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host/runtime-host.sha256",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/actual-source-commit.txt",
+      "bytes": 41,
+      "sha256": "2cc16546d434d77eae6eee33101bffa5fac18e741f42a3f418d29f3f2f204497",
+      "crc32": 3913560670,
+      "compressedBytes": 41,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/actual-source-commit.txt",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/disk-usage.txt",
+      "bytes": 784,
+      "sha256": "89a2d3fa3c7818cf43702b8e97543f5ffde5b3e54228d6ee7c456c946beb1815",
+      "crc32": 764909807,
+      "compressedBytes": 784,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/disk-usage.txt",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/documentation-check.log",
+      "bytes": 701,
+      "sha256": "cfa9bf6c6e92e22f3eb4e3de224f6729a30ac6d0e0c7c907683cbed81bc6bd8f",
+      "crc32": 734623139,
+      "compressedBytes": 701,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/documentation-check.log",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/input-hashes.txt",
+      "bytes": 945,
+      "sha256": "8db36e5b10908e18b4934fdb42dd65d3751036238cb77ee923b700f7c350aed6",
+      "crc32": 2732209126,
+      "compressedBytes": 945,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/input-hashes.txt",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "bytes": 21475,
+      "sha256": "d11989d9747d940d445086cda9c3c888f0124c9714e484b0d6ecf2e4621d231a",
+      "crc32": 1179931229,
+      "compressedBytes": 21475,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/node-version.txt",
+      "bytes": 8,
+      "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a",
+      "crc32": 458136399,
+      "compressedBytes": 8,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/node-version.txt",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/npm-version.txt",
+      "bytes": 7,
+      "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+      "crc32": 4043421984,
+      "compressedBytes": 7,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/npm-version.txt",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/prepare-host.log",
+      "bytes": 44160,
+      "sha256": "8dc7d68cf6a9a112025cfa85e8a748b137ca3de9819089c650c79b553d8a87b9",
+      "crc32": 2339081776,
+      "compressedBytes": 44160,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/prepare-host.log",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/run-identity.txt",
+      "bytes": 123,
+      "sha256": "967610464348524b28fe6d276b80c2a78c055614b1ea8c3d913c4a82bae953a4",
+      "crc32": 2391491757,
+      "compressedBytes": 123,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/run-identity.txt",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/source-changes.patch",
+      "bytes": 106493,
+      "sha256": "2c8035c8b3183e684721677265103006baa16f2d8b232c96e70ad99ad9805b35",
+      "crc32": 2527810067,
+      "compressedBytes": 106493,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/source-changes.patch",
+      "bodyRetained": true
+    },
+    {
+      "path": "build/runtime-host-validation/source-status.txt",
+      "bytes": 178,
+      "sha256": "b7ae89778e11be0b7cd5ce864d95419acbabe62ccb5a8a2fb9314dd17b3a1174",
+      "crc32": 2453494561,
+      "compressedBytes": 178,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/source-status.txt",
+      "bodyRetained": true
+    },
+    {
+      "path": "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+      "bytes": 3296888,
+      "sha256": "a3052e39629847cda298be610fd57e7fdb5133c128b9834d857880bde179c2da",
+      "crc32": 1494786761,
+      "compressedBytes": 3296888,
+      "bodyRetained": false
+    },
+    {
+      "path": "build/acceptance/expo-type-declarations/corrections.json",
+      "bytes": 3600,
+      "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+      "crc32": 1728260212,
+      "compressedBytes": 3600,
+      "retainedPath": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/acceptance/expo-type-declarations/corrections.json",
+      "bodyRetained": true
+    },
+    {
+      "path": "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json",
+      "bytes": 978744,
+      "sha256": "8ca9177907e3f6e52dadfca45dd795473617097ae66c97d4e44d3a0187754678",
+      "crc32": 2557603082,
+      "compressedBytes": 978744,
+      "bodyRetained": false
+    }
+  ],
+  "sourceExecution": false,
+  "nativeExecution": false,
+  "wrapper": "Original bounded gh GET and full provider/17-member validation with a seekable volatile memory ZIP; only14 raw metadata bodies persist on the primary filesystem; no tmpfs writes, retained ZIP, installed-graph body custody or encrypted archive",
+  "omittedBodyPaths": [
+    "build/runtime-host/RuntimeHostResources.zip",
+    "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+    "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json"
+  ],
+  "memory": {
+    "sampleCount": 27,
+    "maximumSampledInclusiveRSS": 149250048,
+    "last": {
+      "atUTC": "2026-12-12T06:55:59.061886+00:00",
+      "controllerRSS": 20369408,
+      "controllerPeakRSS": 162295808,
+      "visibleOwnedGroup": [],
+      "inclusiveRSS": 20369408,
+      "reapedChildrenPeakRSS": 44793856,
+      "selfAndReapedPeakSum": 207089664,
+      "availableRAM": 2936193024
+    }
+  },
+  "controlAllocationPeak": 28672,
+  "ownedAllocationPeak": 278528,
+  "initialFreeBytes": 290144256,
+  "storage": "VOLATILE_MEMORY_ZIP_AND_PRIMARY_RAW_METADATA_ONLY",
+  "primaryDiskFreeBytes": 290144256,
+  "initialTmpfsFreeBytes": 153104384,
+  "namespaceParent": {
+    "path": "/mnt/development/projects/evidence",
+    "device": 2049,
+    "inode": 1312133,
+    "uid": 1000,
+    "gid": 1003,
+    "mode": 1533
+  },
+  "controlFiles": [
+    {
+      "path": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_54f02e55852044ab91184b2d8d40ec58/script.py",
+      "bytes": 21134,
+      "allocated": 24576,
+      "uid": 999,
+      "mode": 448,
+      "device": 2049,
+      "inode": 2654873,
+      "mtimeNS": "1797058551996312732"
+    }
+  ],
+  "controlDirectory": {
+    "path": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_54f02e55852044ab91184b2d8d40ec58",
+    "device": 2049,
+    "inode": 2654872,
+    "uid": 999,
+    "mode": 493,
+    "allocated": 4096
+  },
+  "controlSourceSHA256": "f77e3cab2a6f3c6911d9dc10d9c3df98590853066b8df4a34fb071927a3433a3",
+  "controlAllocatedBytes": 28672,
+  "controlOutputReserveBytes": 73728,
+  "fileSizeLimits": {
+    "inherited": [
+      -1,
+      -1
+    ],
+    "effective": [
+      104857600,
+      104857600
+    ],
+    "pipeBoundedSeparately": true
+  },
+  "initialAvailableRAM": 2946334720,
+  "tmpfsPlannedAllocationBytes": 0,
+  "tmpfsFreeObservationOnly": true,
+  "command": [
+    "/usr/bin/gh",
+    "api",
+    "repos/davidpovarsky/hanlin-ai/actions/artifacts/16601438528/zip",
+    "--allow-escape-sequences"
+  ],
+  "childPID": 1614491,
+  "childPGID": 1614491,
+  "childSession": 1614491,
+  "childStartTicks": "99803884",
+  "downloadedBytes": 86532037,
+  "downloadExit": 0,
+  "transport": {
+    "bytes": 86532037,
+    "sha256": "d331ec9c9a050e080aca35eb5f9d59ba0e0e171e9c428e622edcedfb893671f4",
+    "providerDigestExact": true,
+    "storage": "SEEKABLE_VOLATILE_MEMORY",
+    "persistentZIP": false
+  },
+  "childGroupAbsent": true,
+  "retainedMetadataBytes": 178964,
+  "volatileZIPBufferReleased": true,
+  "preFinalDisk": {
+    "metadataAllocated": 249856,
+    "controlsAllocated": 28672,
+    "controlReservation": 262144,
+    "receiptAndDiagnosticReserve": 589824,
+    "free": 289882112,
+    "tmpfsFree": 153104384,
+    "planned": 0
+  },
+  "status": "OUTER_TRANSPORT_DIGEST_EXACT_ALL17_MEMBERS_CRC_SHA_VERIFIED_METADATA_ONLY",
+  "finishedAtUTC": "2026-12-12T06:55:59.062925+00:00",
+  "rootCreated": true,
+  "downloadDiagnosticBytes": 0,
+  "downloadStderr": "",
+  "enforcedBounds": {
+    "binaryPipeBytes": 104857600,
+    "diagnosticBytes": 65536,
+    "retained14RawMetadataBytes": 3145728,
+    "receiptBytes": 524288,
+    "ownedAllocatedIncludingControls": 4194304,
+    "controlReservationBytes": 262144,
+    "inclusiveSampledRSS": 536870912,
+    "primaryFilesystemResidual": 134217728,
+    "tmpfsPlannedAllocationBytes": 0,
+    "tmpfsFreeObservationOnly": true,
+    "availableRAMBaseline": 1073741824,
+    "stdoutBytes": 65536
+  },
+  "timingScope": "Original80s work alarm is disarmed before finalization; GET60s and ownTERM2/KILL2 retained. No all-path kernel hard-exit or global descendant claim.",
+  "preReceiptDisk": {
+    "metadataAllocated": 249856,
+    "controlsAllocated": 28672,
+    "controlReservation": 262144,
+    "receiptAndDiagnosticReserve": 524288,
+    "free": 289882112,
+    "tmpfsFree": 153104384,
+    "planned": 0
+  },
+  "finalAvailableRAM": 2936193024,
+  "finalControllerPeakRSS": 162295808,
+  "finalReapedChildrenPeakRSS": 44793856
+}

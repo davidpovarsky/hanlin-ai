@@ -1,0 +1,9 @@
+{
+  "job": "job_3fd2fab545cb",
+  "status": "RETAINED_COLLECTOR_ASSERTION_FAILURE",
+  "failedPredicate": "discovery.selectedEngine == raw descriptor.engines.scriptwidget",
+  "cause": "Original CLI enriches engine with packageResources and declarationEntrypoints",
+  "productChange": false,
+  "originalStageReplayed": false,
+  "correction": "Require exact enriched selectedEngine/discovery.engines identity; project only the two original CLI additions; independently join added arrays to actual package.json and tsconfig."
+}

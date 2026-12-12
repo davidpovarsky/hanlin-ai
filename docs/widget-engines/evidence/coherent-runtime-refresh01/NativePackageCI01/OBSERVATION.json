@@ -1,0 +1,63 @@
+{
+  "observedAt": 1796971900.2738492,
+  "run": {
+    "id": 48730436179,
+    "head_sha": "457f9202488acc54f914d7513b21c25b665907d0",
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-12-11T06:48:46Z"
+  },
+  "rawLog": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/runtime-pr60-package6-ci01/result01/PACKAGE-JOB.log",
+    "bytes": 103799,
+    "sha256": "e0f25235ca699c25804690091e2e776870b2d9b8969cb57fbb422d5b806c05c3",
+    "gitBlob": "4b9db6d3848dc512659f5fe6e52c1055985adfbb"
+  },
+  "selectedLogLines": [
+    "2026-12-11T06:42:42.2820850Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests",
+    "2026-12-11T06:43:02.5465330Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests",
+    "2026-12-11T06:43:08.6804770Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests",
+    "2026-12-11T06:43:11.9296540Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests",
+    "2026-12-11T06:43:12.1212450Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests",
+    "2026-12-11T06:43:12.2369950Z Xcode 27.2",
+    "2026-12-11T06:43:15.5562980Z Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+    "2026-12-11T06:43:15.9397200Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests",
+    "2026-12-11T06:48:12.9657630Z Build complete! (257.22 sec)",
+    "2026-12-11T06:48:19.2057000Z \u25c7 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() started.",
+    "2026-12-11T06:48:19.2062990Z \u2714 Test nativeCancellationCanReenterAndCompleteItsOriginalLease() passed after 0.001 seconds.",
+    "2026-12-11T06:48:19.2066430Z \u2714 Test completionBeforeLeaseInstallationDoesNotRegisterAnOrphan() passed after 0.001 seconds.",
+    "2026-12-11T06:48:19.2067820Z \u2714 Test concurrentNativeAndNetworkAdmissionsHaveNoProductQuota() passed after 0.001 seconds.",
+    "2026-12-11T06:48:19.2069180Z \u2714 Test consolePreservesCompleteLongUTF8EntriesBeyondFormerRetentionLimit() passed after 0.007 seconds.",
+    "2026-12-11T06:48:19.2070280Z \u2714 Test actualURLSessionTaskOwnershipCountsOnceAndCancelsActiveTasks() passed after 0.012 seconds.",
+    "2026-12-11T06:48:19.2071680Z \u2714 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() passed after 0.175 seconds.",
+    "2026-12-11T06:48:19.2073890Z \u2714 Test run with 6 tests in 1 suite passed after 0.175 seconds.",
+    "2026-12-11T06:48:19.3166970Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests",
+    "2026-12-11T06:48:40.5298680Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests"
+  ],
+  "artifacts": {
+    "total_count": 1,
+    "artifacts": [
+      {
+        "id": 16494577999,
+        "node_id": "MDg6QXJ0aWZhY3QxNjQ5NDU3Nzk5OQ==",
+        "name": "widget-package-evidence-48730436179",
+        "size_in_bytes": 9423,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16494577999",
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16494577999/zip",
+        "expired": false,
+        "digest": "sha256:c6f3387b2f6d0a5fd48bf0831c1bbc267ab6f156e98f3497db1fb438cc9a5b62",
+        "created_at": "2026-12-11T06:48:41Z",
+        "updated_at": "2026-12-11T06:48:41Z",
+        "expires_at": "2026-12-25T06:48:40Z",
+        "workflow_run": {
+          "id": 48730436179,
+          "repository_id": 1295277723,
+          "head_repository_id": 1295277723,
+          "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+          "head_sha": "457f9202488acc54f914d7513b21c25b665907d0"
+        }
+      }
+    ]
+  },
+  "rawDataHandling": "Saved exact bytes without terminal display; gh escape protection required explicit archival output flag; excerpts strip ANSI only for display."
+}

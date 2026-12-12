@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_CURRENT_HOST_CUSTODY_REFUSAL",
+  "source": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+  "run": 48824027610,
+  "job": 150120269089,
+  "artifact": 16544421348,
+  "providerJob": {
+    "id": "job_0cd46a15fbc4",
+    "status": "failed",
+    "exitCode": 1,
+    "startedAt": "2026-12-11T16:43:02.279833+00:00",
+    "finishedAt": "2026-12-11T16:43:02.427898+00:00",
+    "timeout": 90,
+    "outputTruncated": false
+  },
+  "actualReceipt": {
+    "schemaVersion": 1,
+    "kind": "CURRENT_HOST_PROVIDER_ARTIFACT_CUSTODY",
+    "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+    "run": 48824027610,
+    "job": 150120269089,
+    "artifact": 16544421348,
+    "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/host-ci-run48824027610-artifact01",
+    "pid": 1356951,
+    "pgid": 1356951,
+    "startedAtUTC": "2026-12-11T16:43:02.403900+00:00",
+    "uid": 999,
+    "index": [],
+    "sourceExecution": false,
+    "nativeExecution": false,
+    "wrapper": "New bounded data-only custody wrapper reusing original gh archive GET command; no test/controller replacement",
+    "initialFreeBytes": 411566080,
+    "initialAvailableRAM": 4042731520,
+    "status": "ARTIFACT_CUSTODY_FAILED_OR_BLOCKED",
+    "error": "AssertionError: ",
+    "finishedAtUTC": "2026-12-11T16:43:02.410522+00:00",
+    "rootCreated": false
+  },
+  "independentReadOnlyClosure": {
+    "kind": "OWN_EVIDENCE_CAPACITY_AND_CUSTODY_REFUSAL_CLOSURE",
+    "atUTC": "2026-12-11T16:53:21.862836+00:00",
+    "uid": 999,
+    "observerPid": 1362210,
+    "observerPgid": 1362210,
+    "filesystem": {
+      "total": 258906374144,
+      "used": 258499379200,
+      "free": 390217728
+    },
+    "closedController": [
+      {
+        "atUTC": "2026-12-11T16:53:21.868031+00:00",
+        "pid": 1356951,
+        "pgid": 1356951,
+        "pidState": "ESRCH",
+        "pgidState": "ESRCH"
+      },
+      {
+        "atUTC": "2026-12-11T16:53:22.268593+00:00",
+        "pid": 1356951,
+        "pgid": 1356951,
+        "pidState": "ESRCH",
+        "pgidState": "ESRCH"
+      }
+    ],
+    "artifactTargetAbsent": true
+  },
+  "closureSourceQualification": "The small valid prefix is reproduced from the later read-only observation. The large du diagnostic response was truncated by provider and is not accepted as a complete inventory. No deletion or archive attempt occurred.",
+  "claims": {
+    "outerDownloaded": false,
+    "nestedVerified": false,
+    "artifactAccepted": false,
+    "sourceTestsUnaffected": true
+  },
+  "next": "Original640MiB entry floor and512MiB final floor preserved. Resolve authentic capacity or qualified original archive routing; no blind retry, no unique artifact deletion."
+}

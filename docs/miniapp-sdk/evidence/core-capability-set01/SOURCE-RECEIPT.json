@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 1,
+  "kind": "HANLIN_ORIGINAL_CAPABILITY_SET_VALIDATOR_COMPATIBLE_SOURCE_PROPOSAL_1",
+  "author": "/root/presentation_sdk",
+  "independentSourceReviewer": "/root/shortcuts_source",
+  "integrationAndExecutionOwner": "/root",
+  "verdict": "AUTHORED_SOURCE_ONLY_EXECUTION_NOT_RUN",
+  "scope": "Exactly two existing product files and two existing test files. Reuse the released original Set API/Host intersection/regression while preserving the newer response-validator and expectedAction contract.",
+  "frozenBase": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+    "tree": "8eaf566fe686f80a8d161a85bb65a45f0f10b323",
+    "parents": [
+      "a2244476f5633f3972fe569c6705160839985d19"
+    ],
+    "comparisonToPriorReviewedBase": {
+      "sha": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+      "files": [
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "Packages/HanlinExpoUI/src/system-surfaces.ts",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+        "Scripts/NativeScript/Fixtures/HostServices/live-activities.ts",
+        "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/ACTUAL-PEER.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/ACTUAL-STDOUT.jsonl",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/EVENTS.jsonl",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/EXECUTED.py",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/GRANT.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/INPUTS.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/OBSERVATION-FAILURE.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/PHYSICAL-CLOSURE.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/PROPOSAL.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/PROVIDER.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/READBACK.py",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/README.md",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/RECOVERY.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/RESULT.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/ROOT-ACCEPTANCE.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/RUN.py",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/SOURCE-BUNDLE.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/SOURCE-PEER.json",
+        "docs/miniapp-sdk/evidence/live-activity-native-discriminator01/SOURCE-RECEIPT.json",
+        "docs/widget-engines/CI_AND_DEVICE_RESULTS.md"
+      ],
+      "protectedPaths": [
+        "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+        "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+        "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+        "Packages/HanlinPlatform/Package.swift",
+        ".github/workflows/validate-expo-runtime-spike.yml",
+        "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift"
+      ],
+      "overlap": [],
+      "filesCount": 32
+    }
+  },
+  "ownership": {
+    "rootAuthorization": "Root explicitly assigned this thin four-path source proposal. Root retains the external Core/Main no-writer join, resource admission, ref mutation, original suite execution and app integration.",
+    "donorOwner": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+    "taskID": "1221194275620875",
+    "priorCompatibilityReview": {
+      "gitBlob": "01ebc726016492b956883bbb7e1e8d951563a461",
+      "bytes": 22839,
+      "sha256": "7e99f0aca4f2d9be47061fad26a5c26e4819783c6e2b4f50465912455e06d151",
+      "freshFullReadback": true
+    },
+    "donorRelease": {
+      "status": "WRITER_RELEASED",
+      "namespace": "h_plugin10_capability_set_publication01:actual:",
+      "atUTC": "2026-12-12T02:44:56.544Z",
+      "commit": "68929dfb44b2b3a6d786bd8db8bb9da169a2f4a5",
+      "branch": "hanlin/miniapp-capability-set-8c41bf36",
+      "entered": 10,
+      "returned": 10,
+      "qualified": 10,
+      "pending": 0,
+      "retries": 0,
+      "remainingPublicationAuthority": 0,
+      "resultPin": {
+        "bytes": 3402,
+        "sha256": "956e92a2144cee7fc3f644718ed04ab12e96fbdf07ae6f19f0f9b58ce737c2ad",
+        "gitBlob": "2cfb150807485d5bb5ce2327eacbec22a617d187"
+      },
+      "journalPin": {
+        "bytes": 169154,
+        "sha256": "4ccbeac5384adcee6c963d90852aec4fc9389686a5b1146a22337dbdb45699af",
+        "gitBlob": "764bc8b58577a544be0bc030dff528138bde42c4"
+      },
+      "scope": "This finite isolated source writer only. Original source/native ownership and all runtime NOT_RUN limits remain."
+    },
+    "externalMessagesSentByThisProposal": 0
+  },
+  "donor": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "68929dfb44b2b3a6d786bd8db8bb9da169a2f4a5",
+    "tree": "b5028b0a1116fcc6fc00999cfe3ea480b25eff8d",
+    "parents": [
+      "7c03877bdde8d2f77f9c1a54535579bf3e1b7f4f"
+    ],
+    "branch": "hanlin/miniapp-capability-set-8c41bf36",
+    "freshBranchSHA": "68929dfb44b2b3a6d786bd8db8bb9da169a2f4a5",
+    "capsule": {
+      "gitBlob": "8bd68060e975701517a190a63c00376621ec0e30",
+      "bytes": 200764,
+      "sha256": "ebe75abecf595294212be1d6ffc81e75d844c14641e8f178a8e626e5ce526f35",
+      "fullReadback": true
+    },
+    "capsulePins": {
+      "result": {
+        "bytes": 3402,
+        "sha256": "956e92a2144cee7fc3f644718ed04ab12e96fbdf07ae6f19f0f9b58ce737c2ad",
+        "gitBlob": "2cfb150807485d5bb5ce2327eacbec22a617d187"
+      },
+      "release": {
+        "bytes": 865,
+        "sha256": "d711d190012dd735b2db24b38a3ab37524cb87f343bc327e842209c7f3275783",
+        "gitBlob": "83f727442ec622c9f1ce6c5811e2c1912d801f79"
+      },
+      "callerACK": {
+        "bytes": 689,
+        "sha256": "272123d748ae4b31f31167a029be0c3c41b3b2e597807716fecabba42065d749",
+        "gitBlob": "0540ffe16e901d887d6e91cb6a3982f477aecda8"
+      },
+      "sourceContractHandoff": {
+        "bytes": 4478,
+        "sha256": "107a42d8c2ea4e6db3378f9a782ed66945b794ee0bbf08dcab08cd7695cabdfe",
+        "gitBlob": "7575e9a7fedca3fe4221c7e9be569c7d0d2177f0"
+      },
+      "publicationJournal": {
+        "bytes": 169154,
+        "sha256": "4ccbeac5384adcee6c963d90852aec4fc9389686a5b1146a22337dbdb45699af",
+        "gitBlob": "764bc8b58577a544be0bc030dff528138bde42c4"
+      }
+    },
+    "priorFullVerification": "The immutable01eb source review already joined all original capsule bodies and the three committed per-file patches. This proposal reread that complete review and current commit/ref metadata; it does not relabel a new full-capsule fetch.",
+    "originalProductRows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "parent": {
+          "gitBlob": "6e7fc3d683b90252468bc4403851a64f57f5b5f9",
+          "bytes": 8278,
+          "sha256": "01bf31169e04ca73898fc830d72e0d8824c43563678291823103ac978f114f2c",
+          "fullRead": true
+        },
+        "donor": {
+          "gitBlob": "2bfa01295636888d2615b2705aa12d79de021d93",
+          "bytes": 8744,
+          "sha256": "26b175550465bf5535e5ca7c3231407066abb56d2fcc68a2a0743d66e0877f9b",
+          "fullRead": true
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+        "parent": {
+          "gitBlob": "d08395c6c41e3b7b7ee0017bbe1f3f4d1442f88c",
+          "bytes": 21984,
+          "sha256": "0f19aee0d55b90cc3d38eecbb50b64357d3ec5968ca198ebec5825f85ef339ea",
+          "fullRead": true
+        },
+        "donor": {
+          "gitBlob": "b4f95b0cee1b7af4abb55a55f305cd73ddb22aff",
+          "bytes": 22013,
+          "sha256": "7658dd3cd1a214d426d4edd1fa9153ce24deb75d63d42223d7b3655b240f3d78",
+          "fullRead": true
+        }
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+        "parent": {
+          "gitBlob": "3d208736a8f4132a5b654359f44bd4aa55efd34c",
+          "bytes": 12427,
+          "sha256": "cb2def92460d2230d069879fdc560746b23ef8bc3016583067634b0d6c68a777",
+          "fullRead": true
+        },
+        "donor": {
+          "gitBlob": "e8c30eada8938857e0f87e6312d170db15659cd3",
+          "bytes": 15161,
+          "sha256": "96085bcb3ed1e91610ef16508e81cf5a93f5fe00669be61347daa233c718fe0c",
+          "fullRead": true
+        }
+      }
+    ],
+    "exactTestWholeBody": "e8c30eada8938857e0f87e6312d170db15659cd3",
+    "originalRuntimeStatus": "AUTHORED_NOT_RUN",
+    "standaloneDonorPatchFetchLimit": {
+      "claimedGitBlob": "81e84311292bc5f752c10e3df426932a84d636e5",
+      "declaredBytes": 7477,
+      "declaredSHA256": "9795f13835bf012d10bce7e3b164e30974c9f585882e9ced2c42eee1ca116318",
+      "directFetch": "GitHub returned404 on the standalone patch pointer; this reviewer does not claim that raw patch body is durable/fetchable.",
+      "alternateEvidence": "The actual committed per-file patches are complete and independently apply/reverse whole against all six actual pre/postimages. This is sufficient for this source review and does not synthesize the missing7477-byte patch object.",
+      "sourceAdoptionBlocker": false
+    }
+  },
+  "readset": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "ref": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+      "gitBlob": "a2f42f728596a6a922dbde70761ea0d27f70c84d",
+      "bytes": 9602,
+      "sha256": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281",
+      "fullRead": true,
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "ref": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+      "gitBlob": "035411e01503547e7aa0506ac8286b4795a227fd",
+      "bytes": 23337,
+      "sha256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07",
+      "fullRead": true,
+      "mode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+      "ref": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+      "gitBlob": "3d208736a8f4132a5b654359f44bd4aa55efd34c",
+      "bytes": 12427,
+      "sha256": "cb2def92460d2230d069879fdc560746b23ef8bc3016583067634b0d6c68a777",
+      "fullRead": true,
+      "mode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "ref": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+      "gitBlob": "d0b6e8f5299b26bbbc9b74761ecdfbfe0bfce33f",
+      "bytes": 11907,
+      "sha256": "d0710fc0b121140c484c22f78dfdebce5e731b3af221fc96d9f09d32962d053f",
+      "fullRead": true,
+      "mode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "ref": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "fullRead": true
+    },
+    {
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "ref": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+      "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "bytes": 34832,
+      "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295",
+      "fullRead": true
+    }
+  ],
+  "currentModeProof": {
+    "base": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+    "rootTree": "8eaf566fe686f80a8d161a85bb65a45f0f10b323",
+    "trace": [
+      {
+        "sha": "8eaf566fe686f80a8d161a85bb65a45f0f10b323",
+        "truncated": false,
+        "entryCount": 56
+      },
+      {
+        "sha": "2ae800928163acb29781f335093c0567fe804370",
+        "truncated": false,
+        "entryCount": 25
+      },
+      {
+        "sha": "d2502739ec59008dbfee8b2fe9e609598208d94a",
+        "truncated": false,
+        "entryCount": 23
+      },
+      {
+        "sha": "8298fd328557f87211293023bd3f49b79951efe3",
+        "truncated": false,
+        "entryCount": 7
+      },
+      {
+        "sha": "08b4077e9624629655922015fcb3196b2df3ed71",
+        "truncated": false,
+        "entryCount": 25
+      },
+      {
+        "sha": "ea26cd455fc2f96ba3a2336b99a075dbd7c879c9",
+        "truncated": false,
+        "entryCount": 17
+      },
+      {
+        "sha": "4a4b96ab710dc8200f7cee525825c2def4e6aced",
+        "truncated": false,
+        "entryCount": 2
+      },
+      {
+        "sha": "b28923ad4a9fef2d9f0bfc6d39def5b075a6e0c7",
+        "truncated": false,
+        "entryCount": 14
+      },
+      {
+        "sha": "57580a80c36c5540fe330ae7ad6ca25a1a41214c",
+        "truncated": false,
+        "entryCount": 10
+      },
+      {
+        "sha": "efb67719028e964cfaa911955364a3bd3e0538f8",
+        "truncated": false,
+        "entryCount": 8
+      }
+    ],
+    "rows": [
+      {
+        "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "035411e01503547e7aa0506ac8286b4795a227fd",
+        "size": 23337,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/035411e01503547e7aa0506ac8286b4795a227fd",
+        "parentTree": "4a4b96ab710dc8200f7cee525825c2def4e6aced",
+        "entryName": "HanlinMiniAppHost.swift"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d0b6e8f5299b26bbbc9b74761ecdfbfe0bfce33f",
+        "size": 11907,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d0b6e8f5299b26bbbc9b74761ecdfbfe0bfce33f",
+        "parentTree": "efb67719028e964cfaa911955364a3bd3e0538f8",
+        "entryName": "HanlinMiniAppResponseValidationTests.swift"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3d208736a8f4132a5b654359f44bd4aa55efd34c",
+        "size": 12427,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3d208736a8f4132a5b654359f44bd4aa55efd34c",
+        "parentTree": "efb67719028e964cfaa911955364a3bd3e0538f8",
+        "entryName": "HanlinMiniAppCoreTests.swift"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a2f42f728596a6a922dbde70761ea0d27f70c84d",
+        "size": 9602,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a2f42f728596a6a922dbde70761ea0d27f70c84d",
+        "parentTree": "57580a80c36c5540fe330ae7ad6ca25a1a41214c",
+        "entryName": "HanlinMiniAppRequestBroker.swift"
+      }
+    ]
+  },
+  "operativeObjects": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "mode": "100644",
+      "preimage": "a2f42f728596a6a922dbde70761ea0d27f70c84d",
+      "gitBlob": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+      "bytes": 10577,
+      "sha256": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d",
+      "deltaBytes": 975,
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "mode": "100644",
+      "preimage": "035411e01503547e7aa0506ac8286b4795a227fd",
+      "gitBlob": "040e4fd169cc7621f014f218154d929dc60164c1",
+      "bytes": 23370,
+      "sha256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99",
+      "deltaBytes": 33,
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+      "mode": "100644",
+      "preimage": "3d208736a8f4132a5b654359f44bd4aa55efd34c",
+      "gitBlob": "e8c30eada8938857e0f87e6312d170db15659cd3",
+      "bytes": 15161,
+      "sha256": "96085bcb3ed1e91610ef16508e81cf5a93f5fe00669be61347daa233c718fe0c",
+      "deltaBytes": 2734,
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "mode": "100644",
+      "preimage": "d0b6e8f5299b26bbbc9b74761ecdfbfe0bfce33f",
+      "gitBlob": "143e7461d54c91dd013b952e12b533cda4467cb1",
+      "bytes": 13882,
+      "sha256": "5798e177fd165cf31c59236f3be1c5d1192d039cc88e4e4f35f0e96133e8f931",
+      "deltaBytes": 1975,
+      "created": true,
+      "fullReadback": true
+    }
+  ],
+  "strictPatch": {
+    "gitBlob": "826ae3bd999c7d142f91d2237b1cc066d6f09fcc",
+    "bytes": 11146,
+    "sha256": "733736b4e667ad3ac71becdb933c302dacc927288ef251e6baf3695a07fbe3d5",
+    "fullReadback": true
+  },
+  "strictPatchVerification": {
+    "method": "Line-based exact-context unified patch; forward/reverse check every context, deletion and old/new hunk count/position; whole reconstructed strings and Git identities must match.",
+    "wholeForwardAllFour": true,
+    "wholeInverseAllFour": true,
+    "hunks": 6,
+    "additions": 135,
+    "deletions": 18,
+    "rows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "hunks": 3,
+        "additions": 26,
+        "deletions": 3,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+        "hunks": 1,
+        "additions": 14,
+        "deletions": 15,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+        "hunks": 1,
+        "additions": 55,
+        "deletions": 0,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+        "hunks": 1,
+        "additions": 40,
+        "deletions": 0,
+        "forward": true,
+        "inverse": true
+      }
+    ]
+  },
+  "sequentialChangeGroups": {
+    "count": 6,
+    "ordering": "Apply forward in listed order; inverse in reverse order. utf16Offset is JavaScript string offset; codePointOffset is Python Unicode-codepoint-compatible; utf8ByteOffset is raw UTF-8. Offsets refer to that group's intermediate preimage. A group may retain a shared marker/newline for exact positioning.",
+    "wholeForward": true,
+    "wholeInverse": true,
+    "groups": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "meaning": "Use a Set in the existing registration while preserving its validator factory and handler.",
+        "utf16Offset": 3555,
+        "codePointOffset": 3555,
+        "utf8ByteOffset": 3555,
+        "oldText": "        let capability: HanlinCapabilityID\n",
+        "newText": "        let capabilities: Set<HanlinCapabilityID>\n",
+        "beforeGit": "a2f42f728596a6a922dbde70761ea0d27f70c84d",
+        "afterGit": "dcb9001d19189ab06d27732f002c8b38fb6d9c52",
+        "beforeSHA256": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281",
+        "afterSHA256": "3845ee379818a784745b4eeb03f856f7f6da766685c46dc4e98046eb767a5143",
+        "oldBytes": 43,
+        "newBytes": 50
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "meaning": "Preserve the singleton overloads; add owner-compatible Set overloads with whole registration replacement and current factory compatibility.",
+        "utf16Offset": 4713,
+        "codePointOffset": 4713,
+        "utf8ByteOffset": 4713,
+        "oldText": "        routes[RouteKey(target: target, action: action)] = RouteRegistration(\n            capability: capability,\n            prepareResponseValidation: prepareResponseValidation,\n            handler: handler\n        )\n    }\n\n    public func unregister",
+        "newText": "        registerCapabilities(target: target, action: action, capabilities: [capability],\n                             prepareResponseValidation: prepareResponseValidation, handler: handler)\n    }\n\n    /// Registers the capability alternatives declared by one action.\n    /// Each registration replaces the route's capabilities and handler.\n    public func registerCapabilities(\n        target: HanlinAppID,\n        action: HanlinActionID,\n        capabilities: Set<HanlinCapabilityID>,\n        handler: @escaping Handler\n    ) {\n        registerCapabilities(target: target, action: action, capabilities: capabilities,\n                             prepareResponseValidation: nil, handler: handler)\n    }\n\n    public func registerCapabilities(\n        target: HanlinAppID,\n        action: HanlinActionID,\n        capabilities: Set<HanlinCapabilityID>,\n        prepareResponseValidation: ResponseValidatorFactory?,\n        handler: @escaping Handler\n    ) {\n        routes[RouteKey(target: target, action: action)] = RouteRegistration(\n            capabilities: capabilities,\n            prepareResponseValidation: prepareResponseValidation,\n            handler: handler\n        )\n    }\n\n    public func unregister",
+        "beforeGit": "dcb9001d19189ab06d27732f002c8b38fb6d9c52",
+        "afterGit": "2b2ea7f0528e694e34ba7f8a241bfc2d747cd073",
+        "beforeSHA256": "3845ee379818a784745b4eeb03f856f7f6da766685c46dc4e98046eb767a5143",
+        "afterSHA256": "df5c3aa1dd88e1fb10d0610e2257da567680ae3f9d1735e1820b7d8165fbea85",
+        "oldBytes": 252,
+        "newBytes": 1211
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "meaning": "Test admitted capability membership before the unchanged authorization and validation pipeline.",
+        "utf16Offset": 6858,
+        "codePointOffset": 6858,
+        "utf8ByteOffset": 6858,
+        "oldText": "        guard registration.capability == request.capability else {\n",
+        "newText": "        guard registration.capabilities.contains(request.capability) else {\n",
+        "beforeGit": "2b2ea7f0528e694e34ba7f8a241bfc2d747cd073",
+        "afterGit": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+        "beforeSHA256": "df5c3aa1dd88e1fb10d0610e2257da567680ae3f9d1735e1820b7d8165fbea85",
+        "afterSHA256": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d",
+        "oldBytes": 67,
+        "newBytes": 76
+      },
+      {
+        "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+        "meaning": "Register action∩app capabilities once; preserve current response factory and expectedAction; forward the selected request capability.",
+        "utf16Offset": 5879,
+        "codePointOffset": 5879,
+        "utf8ByteOffset": 5879,
+        "oldText": "                for cap in action.capabilities {\n                    guard capabilities.contains(cap) else { continue }\n                    let actionID = action.id\n                    await broker.register(target: targetID, action: actionID, capability: cap,\n                                          prepareResponseValidation: prepareResponseValidation) { request in\n                        return try await HanlinScriptingPlatform.platform(forInvocationID: request.id).executeHeadlessAction(\n                            caller: request.caller,\n                            targetAppID: targetID,\n                            action: actionID,\n                            capability: cap,\n                            payload: request.payload,\n                            invocationID: request.id,\n                            expectedAction: action\n                        )\n                    }\n                }\n",
+        "newText": "                let admittedCapabilities = Set(action.capabilities).intersection(capabilities)\n                guard !admittedCapabilities.isEmpty else { continue }\n                let actionID = action.id\n                await broker.registerCapabilities(target: targetID, action: actionID, capabilities: admittedCapabilities,\n                                                  prepareResponseValidation: prepareResponseValidation) { request in\n                    return try await HanlinScriptingPlatform.platform(forInvocationID: request.id).executeHeadlessAction(\n                        caller: request.caller,\n                        targetAppID: targetID,\n                        action: actionID,\n                        capability: request.capability,\n                        payload: request.payload,\n                        invocationID: request.id,\n                        expectedAction: action\n                    )\n                }\n",
+        "beforeGit": "035411e01503547e7aa0506ac8286b4795a227fd",
+        "afterGit": "040e4fd169cc7621f014f218154d929dc60164c1",
+        "beforeSHA256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07",
+        "afterSHA256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99",
+        "oldBytes": 914,
+        "newBytes": 947
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+        "meaning": "Reuse the exact released owner's one method/seven internal request outcomes; preserve the old six methods and all other bytes.",
+        "utf16Offset": 8402,
+        "codePointOffset": 8402,
+        "utf8ByteOffset": 8402,
+        "oldText": "    @Test(\"Per-entrypoint engine resolution works for hybrid descriptors\")\n",
+        "newText": "    @Test(\"A route accepts its declared capabilities and preserves authorization, replacement, and unregister\")\n    func brokerCapabilitySet() async throws {\n        let caller = try HanlinAppID(validating: \"demo.caller\")\n        let target = try HanlinAppID(validating: \"demo.target\")\n        let action = try HanlinActionID(validating: \"share.value\")\n        let firstCapability = try HanlinCapabilityID(validating: \"inter-app.share\")\n        let secondCapability = try HanlinCapabilityID(validating: \"inter-app.reply\")\n        let broker = HanlinMiniAppRequestBroker(\n            limits: .personalHost,\n            authorizer: { $0.caller == caller && $0.target == target }\n        )\n        await broker.registerCapabilities(target: target, action: action,\n                              capabilities: [firstCapability, secondCapability]) { request in\n            .string(request.capability.rawValue)\n        }\n        let allowed = [firstCapability, secondCapability].map { capability in\n            HanlinMiniAppRequest(caller: caller, target: target, action: action,\n                                capability: capability, payload: .null)\n        }\n        for request in allowed {\n            let response = try await broker.request(request)\n            #expect(response.requestID == request.id)\n            #expect(response.value == .string(request.capability.rawValue))\n        }\n\n        let undeclared = HanlinMiniAppRequest(\n            caller: caller, target: target, action: action,\n            capability: try HanlinCapabilityID(validating: \"inter-app.other\"), payload: .null\n        )\n        await #expect(throws: HanlinMiniAppRequestError.capabilityMismatch) {\n            try await broker.request(undeclared)\n        }\n        let unauthorized = HanlinMiniAppRequest(\n            caller: try HanlinAppID(validating: \"demo.other\"), target: target, action: action,\n            capability: firstCapability, payload: .null\n        )\n        await #expect(throws: HanlinMiniAppRequestError.unauthorized) {\n            try await broker.request(unauthorized)\n        }\n\n        // The original single-capability API replaces the complete prior route.\n        await broker.register(target: target, action: action, capability: secondCapability) { _ in\n            .string(\"replacement\")\n        }\n        await #expect(throws: HanlinMiniAppRequestError.capabilityMismatch) {\n            try await broker.request(allowed[0])\n        }\n        #expect(try await broker.request(allowed[1]).value == .string(\"replacement\"))\n\n        await broker.unregister(target: target, action: action)\n        await #expect(throws: HanlinMiniAppRequestError.routeNotFound) {\n            try await broker.request(allowed[1])\n        }\n    }\n\n    @Test(\"Per-entrypoint engine resolution works for hybrid descriptors\")\n",
+        "beforeGit": "3d208736a8f4132a5b654359f44bd4aa55efd34c",
+        "afterGit": "e8c30eada8938857e0f87e6312d170db15659cd3",
+        "beforeSHA256": "cb2def92460d2230d069879fdc560746b23ef8bc3016583067634b0d6c68a777",
+        "afterSHA256": "96085bcb3ed1e91610ef16508e81cf5a93f5fe00669be61347daa233c718fe0c",
+        "oldBytes": 75,
+        "newBytes": 2809
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+        "meaning": "Append one parameterized real-factory regression with both capabilities; valid identity and invalid response rejection/no success audit.",
+        "utf16Offset": 11899,
+        "codePointOffset": 11898,
+        "utf8ByteOffset": 11905,
+        "oldText": "",
+        "newText": "\n    @Test(arguments: [\"inter-app.share\", \"inter-app.reply\"])\n    func capabilitySetPreservesValidatedResponses(selectedCapability: String) async throws {\n        let broker = HanlinMiniAppRequestBroker(limits: .personalHost)\n        let template = try request(.string(\"valid capability-set response\"))\n        let capability = try HanlinCapabilityID(validating: selectedCapability)\n        let accepted = HanlinMiniAppRequest(\n            caller: template.caller, target: template.target, action: template.action,\n            capability: capability, payload: template.payload\n        )\n        let rejected = HanlinMiniAppRequest(\n            caller: template.caller, target: template.target, action: template.action,\n            capability: capability, payload: .string(\"invalid capability-set response\")\n        )\n        let capabilities: Set<HanlinCapabilityID> = [\n            try HanlinCapabilityID(validating: \"inter-app.share\"),\n            try HanlinCapabilityID(validating: \"inter-app.reply\")\n        ]\n        await broker.registerCapabilities(\n            target: accepted.target, action: accepted.action, capabilities: capabilities,\n            prepareResponseValidation: {\n                { value in\n                    guard value == accepted.payload else { throw ResponseContractFailure.rejected }\n                }\n            }\n        ) { $0.payload }\n\n        let response = try await broker.request(accepted)\n        #expect(response.requestID == accepted.id)\n        #expect(response.value == accepted.payload)\n        await #expect(throws: ResponseContractFailure.rejected) {\n            try await broker.request(rejected)\n        }\n        let events = await broker.auditEvents()\n        #expect(events.count == 2)\n        #expect(events.first?.requestID == accepted.id)\n        #expect(events.first?.outcome == \"success\")\n        #expect(events.last?.requestID == rejected.id)\n        #expect(events.last?.outcome == \"failure: action_failed\")\n    }\n",
+        "beforeGit": "d0b6e8f5299b26bbbc9b74761ecdfbfe0bfce33f",
+        "afterGit": "143e7461d54c91dd013b952e12b533cda4467cb1",
+        "beforeSHA256": "d0710fc0b121140c484c22f78dfdebce5e731b3af221fc96d9f09d32962d053f",
+        "afterSHA256": "5798e177fd165cf31c59236f3be1c5d1192d039cc88e4e4f35f0e96133e8f931",
+        "oldBytes": 0,
+        "newBytes": 1975
+      }
+    ]
+  },
+  "preservation": {
+    "oldCoreMethods": [
+      "catalog",
+      "launchPlan",
+      "dataStore",
+      "broker",
+      "hybridPerEntrypointResolution",
+      "expoEngineResolution"
+    ],
+    "currentCoreMethods": [
+      "catalog",
+      "launchPlan",
+      "dataStore",
+      "broker",
+      "brokerCapabilitySet",
+      "hybridPerEntrypointResolution",
+      "expoEngineResolution"
+    ],
+    "oldResponseMethods": [
+      "legacyAndValidatedResponsesKeepExactIdentity",
+      "invalidPlanCannotStartTheHandler",
+      "rejectedResponseCannotReturnOrRecordSuccess",
+      "responseSizeGuardPrecedesValidation",
+      "authorizationPrecedesPlanPreparation",
+      "cancellationAtEitherValidationStageCannotSucceed",
+      "cancelledInvocationDoesNotPoisonThePublishedRoute",
+      "routeReplacementCannotChangeAnInflightResultContract",
+      "genericFailuresKeepErrorIdentityWithoutAuditingDescriptions"
+    ],
+    "currentResponseMethods": [
+      "legacyAndValidatedResponsesKeepExactIdentity",
+      "invalidPlanCannotStartTheHandler",
+      "rejectedResponseCannotReturnOrRecordSuccess",
+      "responseSizeGuardPrecedesValidation",
+      "authorizationPrecedesPlanPreparation",
+      "cancellationAtEitherValidationStageCannotSucceed",
+      "cancelledInvocationDoesNotPoisonThePublishedRoute",
+      "routeReplacementCannotChangeAnInflightResultContract",
+      "genericFailuresKeepErrorIdentityWithoutAuditingDescriptions",
+      "capabilitySetPreservesValidatedResponses"
+    ],
+    "responseOldBytes": 11907,
+    "responsePrefixBytes": 11905,
+    "responseFooterBytes": 2,
+    "responseAppendBytes": 1975,
+    "coreWholeEqualsDonor": true,
+    "coreAppendedBytes": 2734,
+    "requestMembershipOnly": {
+      "oldBytes": 3563,
+      "newBytes": 3572,
+      "oldSHA256": "874a90f434210285769a446359ad37456dfdc21434a485b29b6604f176034462",
+      "newSHA256": "94ccc3fded17dc9f3b18dcf61568f60e5cfec09fe58a6d164524aba238c96d74",
+      "wholeInverse": true
+    },
+    "hostFactory": {
+      "bytes": 607,
+      "sha256": "1e43419e6377dbddc9c362a31ea61597a0cfa5d44ccdf4fe2ae14569a2654076",
+      "wholeExact": true
+    },
+    "allOtherBytesPreservedBySixCompleteInverseGroups": true
+  },
+  "behavior": {
+    "rootCause": "The old Host loop repeatedly registers one target/action key, so only its last admitted capability survives.",
+    "registration": "Both existing singleton signatures remain. The factory-bearing singleton delegates a one-element Set; the no-factory Set signature delegates nil to the factory-bearing Set overload. Only the final setter assigns one complete RouteRegistration. Re-registration replaces the capability set, factory and handler; no repeated-call union is introduced.",
+    "host": "Only action.capabilities ∩ current app descriptor capabilities is registered. An empty intersection is skipped. The existing output-schema factory is passed unchanged; the admitted request.capability is forwarded together with the original expectedAction.",
+    "request": "Only the original singleton membership expression changes. The rest of request() is whole-exact, retaining payload guard, authorization before factory preparation, captured route/handler across await, cancellation checks, timeout and personalHost behavior, response byte guard before validation, exact request/result identities, redacted generic-error audit and error propagation.",
+    "currentPlatformBoundary": {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "proof": "Unchanged from the prior fully reviewed a224 body: the complete actual a224→a9dd32-path delta has no intersection with this path. Its current captured-action/capability/handler admission stays outside this patch.",
+      "expectedActionPreserved": true,
+      "noSourceEdit": true
+    },
+    "authority": "The source correction admits alternatives already declared by both action and app and still subject to the original authorizer and platform revalidation. It introduces no new capability declaration, grant, catalog, store, engine, renderer or execution authority.",
+    "asyncLimits": "No new atomic whole-catalog update or stronger concurrency claim. Original captured-route semantics and request-local factory are preserved."
+  },
+  "tests": {
+    "status": "NOT_RUN",
+    "core": {
+      "oldMethods": 6,
+      "currentMethods": 7,
+      "unchangedOldBodies": true,
+      "addedMethod": "brokerCapabilitySet",
+      "exactReleasedDonorInsertionBytes": 2734,
+      "sourceFrameworkCasesAdded": 1,
+      "internalRequestOutcomes": 7,
+      "internalOutcomes": [
+        "first admitted capability accepted with exact requestID/value",
+        "second admitted capability accepted with exact requestID/value",
+        "undeclared capability rejected",
+        "unauthorized caller rejected",
+        "legacy singleton removes first capability",
+        "legacy singleton replaces handler and accepts remaining capability",
+        "unregister rejects remaining route"
+      ]
+    },
+    "response": {
+      "oldMethods": 9,
+      "oldSourceExpandedCases": 19,
+      "allOldBytesRetained": true,
+      "currentMethods": 10,
+      "currentSourceExpandedCases": 21,
+      "oldCaseRows": [
+        {
+          "method": "legacyAndValidatedResponsesKeepExactIdentity",
+          "sourceExpandedCases": 2
+        },
+        {
+          "method": "invalidPlanCannotStartTheHandler",
+          "sourceExpandedCases": 2
+        },
+        {
+          "method": "rejectedResponseCannotReturnOrRecordSuccess",
+          "sourceExpandedCases": 2
+        },
+        {
+          "method": "responseSizeGuardPrecedesValidation",
+          "sourceExpandedCases": 2
+        },
+        {
+          "method": "authorizationPrecedesPlanPreparation",
+          "sourceExpandedCases": 1
+        },
+        {
+          "method": "cancellationAtEitherValidationStageCannotSucceed",
+          "sourceExpandedCases": 2
+        },
+        {
+          "method": "cancelledInvocationDoesNotPoisonThePublishedRoute",
+          "sourceExpandedCases": 1
+        },
+        {
+          "method": "routeReplacementCannotChangeAnInflightResultContract",
+          "sourceExpandedCases": 1
+        },
+        {
+          "method": "genericFailuresKeepErrorIdentityWithoutAuditingDescriptions",
+          "sourceExpandedCases": 6
+        }
+      ],
+      "addedMethod": "capabilitySetPreservesValidatedResponses",
+      "arguments": [
+        "inter-app.share",
+        "inter-app.reply"
+      ],
+      "sourceFrameworkCasesAdded": 2,
+      "newMethodBytes": 1975,
+      "usesOriginalRequestFixture": true,
+      "usesOriginalResponseContractFailure": true,
+      "validEvidenceRequired": "For each selected capability, exact requestID and payload must survive the real validating Set overload.",
+      "invalidEvidenceRequired": "The same registered validator must reject an invalid response as ResponseContractFailure.rejected; exactly two audits must identify the accepted and rejected requests with success then failure: action_failed. No second registration, mock broker, alternate schema engine, arbitrary delay or separate fixture is introduced."
+    },
+    "compileRedBoundary": "On the unchanged preimage broker, the donor and new Set calls refer to an absent registerCapabilities API. Compile failure is a source expectation, not an executed baseline or seven failed assertions. No CI run is requested solely to prove an absent API.",
+    "genuineBehaviorAcceptance": "Root must run the original candidate SwiftPM selection after review. No old native49/68, Host/docs or donor source-only result is inherited.",
+    "appBoundary": "The original Platform package regression covers the broker. App Host registration, schema engine and expectedAction integration still require the normal app build/execution scope; this proposal does not manufacture that acceptance."
+  },
+  "originalRoute": {
+    "workflowID": 360824688,
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "fixedBaseBody": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+    "inputs": {
+      "validation_scope": "widget-package",
+      "simulator_suite": "all",
+      "package_test_filter": "brokerCapabilitySet|HanlinMiniAppResponseValidationTests",
+      "simulator_tests": ""
+    },
+    "job": "validate-widget-package",
+    "runsOn": "xcode-27",
+    "timeoutMinutes": 30,
+    "command": "swift test --package-path Packages/HanlinPlatform --filter \"$WIDGET_PACKAGE_TEST_FILTER\"",
+    "argv": [
+      "swift",
+      "test",
+      "--package-path",
+      "Packages/HanlinPlatform",
+      "--filter",
+      "brokerCapabilitySet|HanlinMiniAppResponseValidationTests"
+    ],
+    "preservedPrerequisites": [
+      "checkout",
+      "Node24.5.0",
+      "stable Xcode27 selection",
+      "existing HanlinPlatform SwiftPM cache restore/save",
+      "unchanged compiler-and-actions.test.mjs prerequisite",
+      "existing package regression log/artifact"
+    ],
+    "package": "Packages/HanlinPlatform",
+    "packageBody": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+    "sourceInferredSelectedMethods": 11,
+    "sourceInferredExpandedSwiftTestingCases": 22,
+    "actualSelectionMustComeFromOriginalLogs": true,
+    "workflowChangeRequired": false,
+    "newHelperOrRunnerRequired": false,
+    "separateBridgeWorkflow": "Root's separately owned backward-compatible Bridge selector proposal is outside this patch. If used in a later head, Root must retain the existing widget-package branch and rejoin its actual source.",
+    "packageClosure": "The original real SwiftPM package graph remains. This small fixture does not authorize a lean replacement package or reduced toolchain."
+  },
+  "operations": {
+    "sourceCandidatesCreated": true,
+    "immutableGitBlobsOnly": true,
+    "refsWritten": 0,
+    "hostCalls": 0,
+    "testsRun": 0,
+    "nativeRuns": 0,
+    "dispatches": 0,
+    "packageInstallations": 0,
+    "resourceOrAuthorityGrants": 0
+  },
+  "publication": {
+    "candidateBodiesFullReadback": true,
+    "strictPatchFullReadback": true,
+    "independentPeerAtAuthorSnapshot": "Operative four-source semantic CLEAR received from Source; final durable membership peer pending.",
+    "authorReadback": "A separate immutable record will join this receipt plus all four candidates and the patch after complete remote readback."
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schema": "original-ci-terminal-failure-review/v1",
+  "author": "/root/presentation_sdk",
+  "scope": "Independent actual provider/source review only",
+  "repository": "davidpovarsky/hanlin-ai",
+  "runId": 48769908581,
+  "jobId": 149931075872,
+  "head": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+  "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+  "attempt": 1,
+  "createdAt": "2026-12-11T11:06:16Z",
+  "updatedAt": "2026-12-11T11:33:19Z",
+  "runConclusion": "failure",
+  "jobName": "miniapps",
+  "rawLog": {
+    "gitBlob": "3f53592fdedd34b19d7e36374b7a45ccabf771a9",
+    "bytes": 5193200,
+    "sha256": "eb1da60584ccd32b076512ad79bce75f41d955cb826cd71db1fcf80cbb79b9e9",
+    "lines": 33609,
+    "actual": true,
+    "fullReadbackExact": true
+  },
+  "provider": {
+    "gitBlob": "9aa2ab38861fd05d63e1a0725b76798a7ea546eb",
+    "bytes": 29679,
+    "sha256": "d0c9ab7aacb16e14ef6770628c36121a26366e37bfe112f9d5560e413ccf38d8",
+    "actual": true,
+    "fullReadbackExact": true
+  },
+  "workflow": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "ref": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+    "path": ".github/workflows/validate-app-split.yml",
+    "gitBlob": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+    "bytes": 39762,
+    "sha256": "2a1385a5cecaadd87c214ce556526514613faa571653eed8d8d61227c3c0dab4"
+  },
+  "hostVector": {
+    "declaredTests": 350,
+    "passed": 349,
+    "failed": 0,
+    "skipped": 1,
+    "cancelled": 0,
+    "todo": 0,
+    "durationMs": 318608.527334,
+    "disposition": "Original Host process completed successfully with one explicitly reported skip; this is not350 passes and not native acceptance.",
+    "actualCorrectedRegression": [
+      {
+        "line": 33284,
+        "text": "2026-12-11T11:30:11.0654820Z ✔ the same original service restores exact source and version after accepted failed and cancelled proposal analysis (4858.638625ms)"
+      }
+    ],
+    "summary": {
+      "firstLine": 33400,
+      "lastLine": 33414,
+      "text": "2026-12-11T11:32:22.6550440Z ℹ tests 350\n2026-12-11T11:32:22.6550720Z ℹ suites 0\n2026-12-11T11:32:22.6551500Z ℹ pass 349\n2026-12-11T11:32:22.6552310Z ℹ fail 0\n2026-12-11T11:32:22.6552650Z ℹ cancelled 0\n2026-12-11T11:32:22.6553950Z ℹ skipped 1\n2026-12-11T11:32:22.6554800Z ℹ todo 0\n2026-12-11T11:32:22.6555430Z ℹ duration_ms 318608.527334\n2026-12-11T11:32:22.6557440Z {\"passed\":true,\"fetchImplementation\":\"node-fetch@3.3.2+native-web-api\",\"webAssemblyAvailable\":false,\"nonce\":\"cdddfe1d-aeba-470d-bc38-dc46c602b2af\",\"contracts\":[\"GET\",\"Request POST Unicode\",\"redirect\",\"HTTP error\",\"ReadableStream\",\"clone\",\"gzip\",\"multipart File\",\"abort\",\"HEAD\",\"204\"]}\n2026-12-11T11:32:23.1270490Z Prepared RuntimeHostResources.zip (8887ccd77e01b62b8bdcb5ad5eee8a63d6977b119865a8fc0bf52ffc7bc9adb5).\n2026-12-11T11:32:26.9739870Z Runtime Host: rebuilt locked dependencies and modules\n2026-12-11T11:32:27.0227020Z Generated /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json.\n2026-12-11T11:32:27.0768380Z /Users/runner/work/hanlin-ai/hanlin-ai/Vendor/Python/Python.xcframework/build/iOS-dylib-Info-template.plist: OK\n2026-12-11T11:32:27.0888960Z Verified native artifact c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95; current Host dependency closure c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95.\n2026-12-11T11:32:27.0890190Z Prepared verified RuntimeCore c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95: Node 24.5.0, Python 3.14.6.\n"
+    }
+  },
+  "failure": {
+    "step": 15,
+    "stepName": "Prepare existing native dependencies and Runtime host",
+    "command": "node Scripts/MiniApps/check-authoring-examples.mjs --sdk-archive build/runtime-host/RuntimeHostResources.zip --require-sdk-docs --report \"$SPLIT_EVIDENCE/miniapp-documentation-snippets.json\"",
+    "exitCode": 1,
+    "at": "2026-12-11T11:33:07.4626360Z",
+    "error": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md:134: unclassified fenced block",
+    "classification": "Existing public-guide inventory guard refused an unlabelled fenced snippet after successful native dependency/Runtime Host preparation.",
+    "guard": "extractGuideBlocks requires an immediately preceding miniapp-snippet label. Later original checks require exact inventoried count, ID, language and meaningful source/config assignment or an explicit exclusion reason.",
+    "phaseBoundary": "Failure occurs while readGuideExamples inventories docs, before guide-project TypeScript validation. Original checker failure exits1; nativeLaunch remains NOT_RUN. This observed failure is not private SDK authentication.",
+    "excerpts": [
+      {
+        "firstLine": 3310,
+        "lastLine": 3316,
+        "text": "2026-12-11T11:08:52.7441150Z \u001b[36;1mcp build/runtime-host/RuntimeHostResources.zip AI_HLY/RuntimeHostResources.zip\u001b[0m\n2026-12-11T11:08:52.7442050Z \u001b[36;1m# Check the actual public guide blocks against the exact SDK in the verified shipping ZIP.\u001b[0m\n2026-12-11T11:08:52.7442790Z \u001b[36;1m# Static authoring checks do not imply a MiniApp launched or a native service executed.\u001b[0m\n2026-12-11T11:08:52.7443750Z \u001b[36;1mnode Scripts/MiniApps/check-authoring-examples.mjs --sdk-archive build/runtime-host/RuntimeHostResources.zip --require-sdk-docs --report \"$SPLIT_EVIDENCE/miniapp-documentation-snippets.json\"\u001b[0m\n2026-12-11T11:08:52.7444830Z \u001b[36;1m# The verified ZIP above is the shipping payload. The lifecycle check's\u001b[0m\n2026-12-11T11:08:52.7445440Z \u001b[36;1m# temporary npm tree must not enter Xcode's synchronized app resources.\u001b[0m\n2026-12-11T11:08:52.7445860Z \u001b[36;1mrm -rf AI_HLY/Downstream/RuntimeCore/Node/Host/node_modules\u001b[0m\n"
+      },
+      {
+        "firstLine": 33415,
+        "lastLine": 33429,
+        "text": "2026-12-11T11:32:38.2745740Z {\"status\":\"reused\",\"toolingRoot\":\"/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/Expo\",\"files\":19589,\"packages\":642}\n2026-12-11T11:32:40.4153370Z {\"status\":\"reused\",\"toolingRoot\":\"/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/NativeScript\",\"files\":5966,\"packages\":140}\n2026-12-11T11:32:45.2830980Z PASS: five exact pinned declaration-file corrections; no skipLibCheck or runtime changes.\n2026-12-11T11:32:45.3536050Z ScriptWidget catalog: 29 component declarations generated from original source.\n2026-12-11T11:32:46.5410520Z Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\n2026-12-11T11:32:46.9513100Z PASS: SDK source inventory matches 104 sources and 223 local public exports.\n2026-12-11T11:32:52.8121400Z Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\n2026-12-11T11:32:58.1148810Z PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n2026-12-11T11:32:59.8591160Z Reusing verified current RuntimeHostResources.zip and its completed Host/JITless checks.\n2026-12-11T11:33:07.4271940Z {\n2026-12-11T11:33:07.4372100Z   \"status\": \"FAILED\",\n2026-12-11T11:33:07.4471350Z   \"error\": \"docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md:134: unclassified fenced block\",\n2026-12-11T11:33:07.4472980Z   \"nativeLaunch\": \"NOT_RUN\"\n2026-12-11T11:33:07.4473380Z }\n2026-12-11T11:33:07.4626360Z ##[error]Process completed with exit code 1.\n"
+      }
+    ],
+    "sourceReadset": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+        "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+        "gitBlob": "ca9f51fde9fbc6744ddb73f444643eb35b695959",
+        "bytes": 14719,
+        "sha256": "86ea0ebb585f0c900d5539253ef9e3f7ebb938f67e0ba5b43eb49c9979e7bc3d"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+        "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+        "gitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+        "bytes": 18028,
+        "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6"
+      }
+    ],
+    "guideContext": "In ScriptWidget, supply a JSON value through the original presentation binding:\n\n~~~ts\n$presentation.setResult({ selected: [\"א\", \"ב\"], accepted: true });\n~~~\n",
+    "sourceOwnership": "Root assigned the separate smallest guide/inventory correction to /root/miniapps_share. No source edit by this evidence reviewer."
+  },
+  "native": {
+    "requestedCaseCount": 52,
+    "requestedCountAttribution": "Root's original paired52 dispatch scope; the run never entered its paired consumer.",
+    "status": "NOT_RUN",
+    "acceptedCases": 0,
+    "skippedOriginalSteps": [
+      {
+        "name": "Export exact prepared native artifacts for reuse",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 16
+      },
+      {
+        "name": "Capture exact standalone compiler inputs",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 18
+      },
+      {
+        "name": "Execute actual standalone target XCUITests",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 19
+      },
+      {
+        "name": "Exercise actual request, return, cancellation and transfer across both products",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 20
+      }
+    ],
+    "distinction": "Earlier Node tests, dependency preparation and retained artifacts do not establish native52/10 pass, BFT or device interaction."
+  },
+  "artifacts": {
+    "firstPageListing": {
+      "artifacts": [
+        {
+          "id": 16515744873,
+          "name": "app-split-48769908581",
+          "size_in_bytes": 76992003,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16515744873",
+          "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16515744873/zip",
+          "expired": false,
+          "created_at": "2026-12-11T11:33:12Z",
+          "expires_at": "2026-12-25T11:33:08Z",
+          "updated_at": "2026-12-11T11:33:12Z",
+          "digest": "sha256:4bd61fc943beea10c737674ccf4a352ab671dc1855d3b2eba25b882e98f65ee9",
+          "workflow_run": {
+            "id": 48769908581,
+            "repository_id": 1295277723,
+            "head_repository_id": 1295277723,
+            "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+            "head_sha": "e862548ab0e918f0d4de1b195255af0ecb51adcc"
+          }
+        }
+      ]
+    },
+    "bodyFetched": false,
+    "claim": "Provider metadata only; no ZIP-body or reusable-fixture acceptance is inferred."
+  },
+  "unchangedRules": "No skipped gate, altered expected output, source modification, lock rewrite, retry, host invocation, credential operation, CI dispatch or ref write.",
+  "earlierExplicitPortableResults": {
+    "lifecycle": {
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "relocatedAuthoringCLI": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "evidence": [
+      {
+        "firstLine": 3199,
+        "lastLine": 3214,
+        "text": "2026-12-11T11:08:38.0980950Z ℹ tests 7\n2026-12-11T11:08:38.1020120Z ℹ suites 0\n2026-12-11T11:08:38.1036780Z ℹ pass 7\n2026-12-11T11:08:38.1038990Z ℹ fail 0\n2026-12-11T11:08:38.1075350Z ℹ cancelled 0\n2026-12-11T11:08:38.1109810Z ℹ skipped 0\n2026-12-11T11:08:38.1129440Z ℹ todo 0\n2026-12-11T11:08:38.1129990Z ℹ duration_ms 2388.778792\n2026-12-11T11:08:47.3700480Z ✔ the real CLI archives and revalidates retained source, diagnostics and output identity (8402.343709ms)\n2026-12-11T11:08:47.4197600Z ℹ tests 1\n2026-12-11T11:08:47.4295550Z ℹ suites 0\n2026-12-11T11:08:47.4400050Z ℹ pass 1\n2026-12-11T11:08:47.4502460Z ℹ fail 0\n2026-12-11T11:08:47.4604280Z ℹ cancelled 0\n2026-12-11T11:08:47.4707860Z ℹ skipped 0\n2026-12-11T11:08:47.4805040Z ℹ todo 0\n"
+      },
+      {
+        "firstLine": 3345,
+        "lastLine": 3376,
+        "text": "2026-12-11T11:09:01.9521780Z > hanlin-nativescript-tooling@1.0.0 prepare:ios-dependencies\n2026-12-11T11:09:01.9622110Z > node prepare-ios-dependencies.mjs\n2026-12-11T11:09:01.9747830Z \n2026-12-11T11:09:08.7656450Z ✔ workspace facade retains its native provider and does not retry an acknowledged publication (2.306292ms)\n2026-12-11T11:09:08.7730060Z ✔ bound action handlers retain their provider across overlapping async results (0.439833ms)\n2026-12-11T11:09:08.7738840Z ✔ malformed input and synchronous or asynchronous handler failures return one owned error (0.400625ms)\n2026-12-11T11:09:08.7744000Z ✔ untyped invalid output is rejected at the existing native JSON boundary (0.15375ms)\n2026-12-11T11:09:08.7901010Z ✔ non-string handler error messages fail once and retain the provider for the next request (0.203709ms)\n2026-12-11T11:09:08.8009550Z ✔ unprintable handler rejections fail once while ordinary strings and later requests remain usable (0.680625ms)\n2026-12-11T11:09:08.8098050Z ▶ non-finite action results fail once and the same provider services the next request\n2026-12-11T11:09:08.8104640Z   ✔ root NaN (0.271792ms)\n2026-12-11T11:09:08.8105710Z   ✔ root positive Infinity (0.1685ms)\n2026-12-11T11:09:08.8107560Z   ✔ root negative Infinity (0.128375ms)\n2026-12-11T11:09:08.8108100Z   ✔ nested object NaN (1.662042ms)\n2026-12-11T11:09:08.8108870Z   ✔ nested array positive Infinity (0.137708ms)\n2026-12-11T11:09:08.8109980Z   ✔ nested object-array negative Infinity (0.145083ms)\n2026-12-11T11:09:08.8110960Z ✔ non-finite action results fail once and the same provider services the next request (3.141708ms)\n2026-12-11T11:09:08.8111970Z ✔ finite numeric action results and explicit null retain their JSON value (0.283542ms)\n2026-12-11T11:09:08.8112950Z ✔ files transport retains original wire operations, areas and missing versus empty bytes (4.634458ms)\n2026-12-11T11:09:08.8113860Z ✔ files transport captures independent providers across reverse-order completion (0.221084ms)\n2026-12-11T11:09:08.8116660Z ✔ files transport propagates actual native errors without retry or a fallback route (0.456875ms)\n2026-12-11T11:09:08.8119470Z ✔ files transport rejects missing, malformed or false read/write/delete/list receipts (0.441791ms)\n2026-12-11T11:09:08.8122050Z ✔ files transport reports a write only after the original operation acknowledges it (0.149792ms)\n2026-12-11T11:09:08.8123850Z ℹ tests 19\n2026-12-11T11:09:08.8124770Z ℹ suites 0\n2026-12-11T11:09:08.8125730Z ℹ pass 19\n2026-12-11T11:09:08.8128910Z ℹ fail 0\n2026-12-11T11:09:08.8129920Z ℹ cancelled 0\n2026-12-11T11:09:08.8131080Z ℹ skipped 0\n2026-12-11T11:09:08.8132010Z ℹ todo 0\n2026-12-11T11:09:08.8133010Z ℹ duration_ms 125.529292\n2026-12-11T11:09:08.8135060Z PASS: TypeScript5.9.3 strict native facade, declarations and JS unchanged; native execution is a separate gate.\n"
+      }
+    ],
+    "nativeInterpretation": "Separate prerequisites only.",
+    "nativeScriptFacadePreparationNode": {
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "command": "npm run prepare:ios-dependencies --prefix Scripts/NativeScript",
+      "scope": "Original Node facade tests and TypeScript preparation; native execution remains separate."
+    }
+  },
+  "authorDiagnostic": {
+    "earlierUnhandedReview": "c65615d2ae4384c191febea86384fda10feba3a2",
+    "correction": "The separate19-case Node summary is inside NativeScript prepare:ios-dependencies, not the preceding metadata-tool step. Full adjacent actual command and cases now retained. Raw/provider/main failure classification are unchanged."
+  }
+}

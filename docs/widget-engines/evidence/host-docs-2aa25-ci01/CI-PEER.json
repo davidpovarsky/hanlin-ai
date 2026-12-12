@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ACTUAL_COMBINED_EXPO_HOST_AND_SHIPPING_DOC_CI_REVIEW",
+  "verdict": "CLEAR_ACTUAL_HOST_AND_DOCUMENTATION_EXECUTION_ARCHIVE_BYTE_CUSTODY_SEPARATE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "method": {
+    "providerReads": "Single terminal run, complete seven-job list, artifact metadata and decoded complete job-log read through GitHub connector; no polling loop, download, rerun or execution.",
+    "byteReview": "Pure-JavaScript UTF-8/SHA256/Git identity checks; exact decoded log string persisted including BOM and ANSI. Entire provider payloads retained in separate envelope.",
+    "sourceJoin": "Exact 2aa commit and complete recursive changed-tree comparison already independently sealed; all 14 full path bodies match reviewed originals."
+  },
+  "evidence": {
+    "rawLog": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "26c0a2424c34c1cf06b7d486dc588799f82b1433",
+      "bytes": 87671,
+      "sha256": "d5d306cb0ba7f1ca16d3b2c785c09f8b1fff676366636122bad2a1dc4792f725",
+      "fullReadbackExact": true,
+      "representation": "Exact decoded job log string returned by GitHub job-log tool, persisted as UTF-8 including BOM/ANSI; not a raw ZIP/HTTP-byte claim."
+    },
+    "provider": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "90ce3dbd8b47b8cea1bead316fa5b3e6f14714ab",
+      "bytes": 30109,
+      "sha256": "741166b96893caa7025123a6e07ae9e61c65297a4e03a6541401a97e4b6e4a1a",
+      "fullReadbackExact": true
+    },
+    "integration": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "a392d8e9f61361639f720aedd03bb136b23d4e10",
+      "bytes": 24575,
+      "sha256": "990e8742eefbb4bfda7b11ee35c348482d158584618f0bfb4f3ae68e63b82815",
+      "fullReadbackExact": true
+    },
+    "sourceReadset": [
+      {
+        "key": "checker",
+        "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+        "bytes": 18028,
+        "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6",
+        "providerSHA": "840c8d456452f4b051f7bc588b1c72a05c46b61c"
+      },
+      {
+        "key": "archiveValidator",
+        "path": "Scripts/Runtime/runtime_host_archive.py",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+        "bytes": 13467,
+        "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a",
+        "providerSHA": "02d345a91e7093a208825522ab1e85135b9d5c97"
+      },
+      {
+        "key": "hostPackage",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+        "bytes": 816,
+        "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+        "providerSHA": "37a539d83cc91716ea585fd1eb443a987c2b92b4"
+      },
+      {
+        "key": "runtimeLock",
+        "path": "RuntimeDependencies.lock.json",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+        "bytes": 7967,
+        "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+        "providerSHA": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+      },
+      {
+        "key": "hostLock",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+        "bytes": 74848,
+        "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+        "providerSHA": "ccea3044b5412094f6305cd1cb93e18116cc3224"
+      }
+    ]
+  },
+  "provider": {
+    "runID": 48878622324,
+    "jobID": 150313930354,
+    "workflowID": 449313138,
+    "workflowPath": ".github/workflows/build-runtime-bundle.yml",
+    "workflowName": "Build RuntimeCore Bundle",
+    "headSHA": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "headBranch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "event": "workflow_dispatch",
+    "runAttempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-12-11T21:23:03Z",
+    "runStartedAt": "2026-12-11T21:23:03Z",
+    "updatedAt": "2026-12-11T21:27:51Z",
+    "jobStartedAt": "2026-12-11T21:23:06Z",
+    "jobCompletedAt": "2026-12-11T21:27:50Z",
+    "runnerID": 1000032061,
+    "runnerName": "GitHub Actions 1000032061",
+    "runnerLabels": [
+      "ubuntu-latest"
+    ],
+    "jobConclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-11T21:23:07Z",
+        "completed_at": "2026-12-11T21:23:08Z"
+      },
+      {
+        "name": "Checkout exact validation source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-11T21:23:08Z",
+        "completed_at": "2026-12-11T21:23:18Z"
+      },
+      {
+        "name": "Read pinned host Node version",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-11T21:23:18Z",
+        "completed_at": "2026-12-11T21:23:19Z"
+      },
+      {
+        "name": "Set up pinned host Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-11T21:23:19Z",
+        "completed_at": "2026-12-11T21:23:24Z"
+      },
+      {
+        "name": "Prepare and test current runtime host",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-11T21:23:24Z",
+        "completed_at": "2026-12-11T21:27:36Z"
+      },
+      {
+        "name": "Validate exact shipping SDK documentation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-11T21:27:36Z",
+        "completed_at": "2026-12-11T21:27:45Z"
+      },
+      {
+        "name": "Preserve Host validation evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-11T21:27:45Z",
+        "completed_at": "2026-12-11T21:27:45Z"
+      },
+      {
+        "name": "Upload Host validation evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-11T21:27:45Z",
+        "completed_at": "2026-12-11T21:27:47Z"
+      },
+      {
+        "name": "Post Set up pinned host Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-11T21:27:47Z",
+        "completed_at": "2026-12-11T21:27:47Z"
+      },
+      {
+        "name": "Post Checkout exact validation source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-11T21:27:47Z",
+        "completed_at": "2026-12-11T21:27:48Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-11T21:27:48Z",
+        "completed_at": "2026-12-11T21:27:48Z"
+      }
+    ],
+    "otherJobs": [
+      {
+        "id": 150313933117,
+        "name": "Plan immutable runtime bundle",
+        "status": "completed",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "id": 150313933199,
+        "name": "prepare-python-runtime",
+        "status": "completed",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "id": 150313933272,
+        "name": "prepare-runtime-host",
+        "status": "completed",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "id": 150313933832,
+        "name": "build-node-${{ matrix.artifact_suffix }}",
+        "status": "completed",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "id": 150313935522,
+        "name": "assemble-runtime-bundle",
+        "status": "completed",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "id": 150313936065,
+        "name": "publish-runtime-release",
+        "status": "completed",
+        "conclusion": "skipped",
+        "steps": []
+      }
+    ]
+  },
+  "sourceAndDispatch": {
+    "commit": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "tree": "bda71f14320b42c1eaf05993eef01096ab610703",
+    "parent": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+    "products": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "gitBlob": "d0850731aa7360fe40c22646ae57ab132d59165d"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "gitBlob": "13c94798f9b41240240c171418aaf0a706ca4057"
+      },
+      {
+        "path": "Scripts/Runtime/prepare-runtime-host.sh",
+        "gitBlob": "931e72cd806ddd1157bea6eeb813042c66920161"
+      }
+    ],
+    "workflowGit": "30ccd93f18152ad0a645ba4311228de3f6769222",
+    "workflowUnchanged": true,
+    "dispatchFields": {
+      "host_only_validation": "true",
+      "publish_release": "false",
+      "force_rebuild": "false",
+      "reuse_artifacts_run_id": ""
+    },
+    "dispatchAttribution": "Root's acknowledged single dispatch; this reviewer did not dispatch. Provider confirms workflow_dispatch/workflow/head, not request input body.",
+    "exactCheckoutObservedInRaw": true,
+    "persistCredentials": false,
+    "jobTokenPermissionsInRaw": {
+      "Contents": "read",
+      "Metadata": "read"
+    },
+    "workflowConcurrencyCancelInProgress": false,
+    "allSixOtherJobsActuallySkipped": true
+  },
+  "hostSuite": {
+    "command": "npm test -> node --test Tests/*.test.mjs",
+    "npmScriptSource": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+    "actualNodeVersion": "v24.5.0",
+    "lockedNodeVersion": "24.5.0",
+    "actualUbuntu": "26.04.1 LTS",
+    "summary": {
+      "tests": 357,
+      "suites": 0,
+      "pass": 356,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "duration_ms": 190160.569968
+    },
+    "summaryLines": [
+      "ℹ tests 357",
+      "ℹ suites 0",
+      "ℹ pass 356",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 1",
+      "ℹ todo 0",
+      "ℹ duration_ms 190160.569968"
+    ],
+    "independentRawMarkerCounts": {
+      "pass": 356,
+      "skip": 1,
+      "fail": 0,
+      "eventLines": 357,
+      "orderedEventLinesSHA256": "65fdc566c76df50d8b5092f1645cf80610a4828ee50d211c6731c73c786b6e9f"
+    },
+    "skippedCase": {
+      "name": "actual Node job crosses 300 seconds with no hidden deadline",
+      "rawLine": "﹣ actual Node job crosses 300 seconds with no hidden deadline (0.085095ms) # SKIP",
+      "acceptance": "This case remains skipped and unaccepted."
+    },
+    "authoring": {
+      "sourceDeclaredCallbacks": 44,
+      "passNamesExactlyOnce": 44,
+      "skipNames": 0,
+      "names": [
+        {
+          "name": "real TypeScript reports semantic errors with original source locations",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "validation uses actual original package declarations from the supplied SDK",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "NativeScript package emits a runnable ESM graph and retains exact editable sources",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "NativeScript preserves authored CommonJS JavaScript and its source-map mode",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "import rechecks retained source and ignores a stale successful report",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "ScriptWidget keeps original source and its explicit ABI declaration",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "failed typecheck emits no package",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "a requested existing output directory is preserved",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "SDK discovery reads its real manifest and requested documentation",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "bundle-only imports do not receive a fabricated source typecheck pass",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "modified compiled output is rejected even when retained TypeScript is still valid",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "the real CLI archives and revalidates retained source, diagnostics and output identity",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "compiler-used sources named build or dist survive source retention and archive revalidation",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "NativeScript preserves the original npm runtime package rather than leaving an unresolved bare import",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "dedicated assistant build preserves the app entry without executing it and validates named exports",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "widget Host metadata validates both app engines and preserves ordinary JSON or explicit null through build",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "invalid widget Host declarations return structured diagnostics and never create a package",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "the exported system-surface declaration is checked by the real TypeScript compiler",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "prepared capture and Spotlight actions validate against each containing app engine",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "invalid prepared capture actions stop packaging with actionable source diagnostics",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "system native presentations require keyboard and notification source declarations",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "custom output inside the source project is excluded from retained authoring sources",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "retained source rejects a link outside the authored project and cleans only its new output",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "retained source materializes internal relative links without collecting aliased build output",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "resource selection excludes the whole canonical package output from source and runtime resources",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "authoring build receipt failure cannot publish success or keep its partial package",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "authoring build receipt success agrees with the returned package and survives revalidation",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "OpenUI native presentations preserve original source and exact profile through authoring",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "OpenUI native declarations reject invalid profile pins and widget-only fields",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "OpenUI native sources retain original path containment and reject invalid text envelopes",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "native widget presentation discriminators preserve legacy declarations and reject unknown types",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "OpenUI package copies refuse generated files and directory or ancestor conflicts",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "OpenUI package copies preserve retained sources and future authoring receipts",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "OpenUI final resource copying cannot replace a prepared package manifest",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "OpenUI copies preserve identical resources and ordinary sibling names",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "OpenUI protected paths use the original archive collision identity",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "OpenUI archive identity comparison preserves raw ordinary sibling paths",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "NativeScript ignores local require bindings without hiding unbound packages in another emitted file",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "NativeScript retains undeclared packages loaded by a genuine createRequire binding",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "NativeScript retains packages loaded through a renamed createRequire binding",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "NativeScript retains packages loaded through an alias of a genuine loader",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "NativeScript retains packages resolved through a genuine runtime loader",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "NativeScript includes explicit SDK declaration roots for ESM and CommonJS types",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        },
+        {
+          "name": "Expo resources cannot replace generated bundles or source maps",
+          "passMatches": 1,
+          "otherOutcomeLines": []
+        }
+      ],
+      "addedCallback": {
+        "name": "Expo resources cannot replace generated bundles or source maps",
+        "rawLine": "2026-12-11T21:27:09.7113263Z ✔ Expo resources cannot replace generated bundles or source maps (4822.76192ms)",
+        "countedTests": 1,
+        "sequentialCases": [
+          "bundle.js",
+          "bundle.js.map"
+        ],
+        "caseMeaning": "The exact source awaits both loop iterations. Its single PASS establishes both collision diagnostics and preservation assertions completed; these are not two separately counted Node tests.",
+        "assertionsPerCase": [
+          "All seven authored fixture inputs remain byte-exact.",
+          "The real Expo/Metro build report is unsuccessful.",
+          "MINIAPP_RESOURCE_OUTPUT_COLLISION names the selected generated output.",
+          "preparedPackagePath is undefined.",
+          "The requested output directory is absent (ENOENT)."
+        ],
+        "genuineSDKEntry": "Original producer stages MiniAppSDK once before npm test and supplies that actual WORK_ROOT path via a command-local HANLIN_AUTHORING_EXPO_SDK prefix. The original test skip guard was false; all 44 callbacks actually passed.",
+        "compiler": "Host package/lock pins TypeScript6.0.3 and the actual suite reports compiler6.0.3. Independent downloaded compiler-byte inventory is not claimed here."
+      }
+    },
+    "noFocusedReplay": true,
+    "countsReadFromCurrentRawNotInherited": true
+  },
+  "preparation": {
+    "originalScriptGit": "931e72cd806ddd1157bea6eeb813042c66920161",
+    "freshOutputRequiredByWorkflow": true,
+    "preparedArchiveReuseMessageAbsent": true,
+    "actualStage": {
+      "output": "/home/runner/work/_temp/hanlin-runtime-host.CJWh1E3V/MiniAppSDK",
+      "inputSHA256": "afdc6ab8fa6eaecf3838c2c792d16d5094b20149f50080b06d7f556ca6d7b1d0",
+      "files": 25759,
+      "engines": [
+        "expo",
+        "nativescript",
+        "scriptwidget"
+      ]
+    },
+    "originalInstallationLogs": [
+      {
+        "engine": "expo",
+        "files": 19598,
+        "packages": 645
+      },
+      {
+        "engine": "nativescript",
+        "files": 5969,
+        "packages": 142
+      }
+    ],
+    "sourceInventory": {
+      "sources": 104,
+      "localPublicExports": 223,
+      "originalWriteAndCheckReportedPassed": true
+    },
+    "reachability": {
+      "canonicalCells": 100,
+      "originalWriteAndCheckReportedPassed": true,
+      "physicalE2E": false
+    },
+    "scriptwidgetComponentDeclarations": 29,
+    "expoDeclarationCorrections": 5,
+    "validationFlow": "Original set-e/pipefail producer completed npm test, packed bytes, original runtime_host_archive.py validate, and the packed-payload Node --jitless smoke before success metadata. Silent validator success follows from guarded command completion; no standalone validator stdout record is invented.",
+    "jitlessSmoke": {
+      "passed": true,
+      "fetchImplementation": "node-fetch@3.3.2+native-web-api",
+      "webAssemblyAvailable": false,
+      "contracts": [
+        "GET",
+        "Request POST Unicode",
+        "redirect",
+        "HTTP error",
+        "ReadableStream",
+        "clone",
+        "gzip",
+        "multipart File",
+        "abort",
+        "HEAD",
+        "204"
+      ]
+    },
+    "innerZIPHashReportedByProducer": "4a37b248e5af31b1399025e1edf8308c4ac8bdad8b4cb8dbbbd1cfbf5fba1ec8",
+    "sourceWorkingTree": "Original audit writes may modify generated documentation before fingerprinting. Evidence-preservation step captured status/diff/input-hashes, but those artifact bodies have not been downloaded by this reviewer. No clean-tree or inherited prepared-doc claim."
+  },
+  "documentation": {
+    "command": "node Scripts/MiniApps/check-authoring-examples.mjs --sdk-archive build/runtime-host/RuntimeHostResources.zip --require-sdk-docs --report build/runtime-host-validation/miniapp-documentation-snippets.json",
+    "checkerGit": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+    "rawResult": {
+      "status": "EXECUTED_PASS",
+      "sourceBlocks": 14,
+      "jsonBlocks": 7,
+      "sdk": {
+        "manifestSHA256": "908d6180528aa3fe0b598f87ba37e68dd9949eb783b06b14610b10469b41d4d6",
+        "inputSHA256": "afdc6ab8fa6eaecf3838c2c792d16d5094b20149f50080b06d7f556ca6d7b1d0"
+      },
+      "projects": [
+        {
+          "name": "expo-guide",
+          "succeeded": true,
+          "diagnostics": []
+        },
+        {
+          "name": "nativescript-guide",
+          "succeeded": true,
+          "diagnostics": []
+        },
+        {
+          "name": "scriptwidget-guide",
+          "succeeded": true,
+          "diagnostics": []
+        },
+        {
+          "name": "scriptwidget-controls",
+          "succeeded": true,
+          "diagnostics": []
+        }
+      ],
+      "nativeLaunch": "NOT_RUN"
+    },
+    "strictness": "The unchanged original checker requires strict=true for every guide validation, preserves its existing NativeScript-specific skipLibCheck expectation and the ScriptWidget-controls checkJs gate. No source/example weakening.",
+    "sourceInputHashMatchesStage": true,
+    "newDescriptorAndInputIdentity": true,
+    "fullReportAndAllArchiveGuideBodyJoins": "PENDING_SEPARATE_ARTIFACT_CUSTODY",
+    "nativeLaunch": "NOT_RUN"
+  },
+  "artifact": {
+    "provider": {
+      "id": 16571680888,
+      "name": "runtime-host-validation-48878622324-1",
+      "size_in_bytes": 86463616,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16571680888",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16571680888/zip",
+      "expired": false,
+      "created_at": "2026-12-11T21:27:47Z",
+      "expires_at": "2026-12-25T21:27:46Z",
+      "updated_at": "2026-12-11T21:27:47Z",
+      "digest": "sha256:0d2bbe7b8175e5cbc9f59e90ef0530bd0be1686375868b5dc9a01c9f92dc91a0",
+      "workflow_run": {
+        "id": 48878622324,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+        "head_sha": "2aa25b2182455c22522e241fa133ac0a2bcbf285"
+      }
+    },
+    "logUploadFileCount": 17,
+    "logUploadSize": 86463616,
+    "logUploadSHA256": "0d2bbe7b8175e5cbc9f59e90ef0530bd0be1686375868b5dc9a01c9f92dc91a0",
+    "providerLogDigestMatch": true,
+    "reviewerDownloaded": false,
+    "outerByteVerification": false,
+    "innerEntryHashes": false,
+    "fullDescriptorPayloadSet": false,
+    "preparedDocPostimages": false,
+    "limit": "Provider artifact identity and original pipeline validation are accepted in this execution review; bounded independent archive byte/membership/source postimage custody remains Root's separate task. No previous f191 or 7c archive fingerprint is substituted."
+  },
+  "checks": {
+    "exactSummaryBlock": true,
+    "passMarkerCount": true,
+    "skipMarkerCount": true,
+    "soleSkipName": true,
+    "all44AuthoringOnce": true,
+    "noFailureMarkers": true,
+    "noExpoSkip": true,
+    "oneStage": true,
+    "stageBeforeTest": true,
+    "oneNpmSuite": true,
+    "noPreparedReuse": true,
+    "docsPass": true,
+    "docInputMatchesStage": true,
+    "nativeLaunchNotRun": true
+  },
+  "scope": {
+    "accepted": "Exact combined 2aa original Ubuntu Host357 suite with the genuine new Expo callback and exact original shipping-documentation command.",
+    "separatePriorFocusedEvidence": "5b9cee19c047e99d7377d8dce5acfd9526908e35 remains the earlier one-callback baseline/candidate proof; this full CI is independently observed.",
+    "notAccepted": [
+      "The skipped >300-second case.",
+      "Any Mac Host-proof importer cohort or native acceptance.",
+      "Apple app builds, simulator/device execution, physical Shortcuts/Share/Snippet roundtrip.",
+      "A native runtime bundle or release publication.",
+      "Byte custody of the downloadable current artifact before Root's later independent readback.",
+      "A clean generated working tree or current prepared source vector before artifact source-patch/descriptor joins."
+    ],
+    "reviewerActions": {
+      "host": false,
+      "testReplay": false,
+      "dispatch": false,
+      "refMutation": false,
+      "credentials": false,
+      "artifactDownload": false
+    }
+  }
+}

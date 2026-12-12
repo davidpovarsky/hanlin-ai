@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent peer of the existing ScriptWidget API1.10 authoring source correction",
+  "verdict": "CLEAR_SOURCE_ONLY_GENERATED_OUTPUTS_AND_EXECUTION_PENDING",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "basis": {
+    "fixedProductCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+    "evidenceOnlySuccessor": "047b54c15cda38ba85f1850792b3b1f1a624468b",
+    "nativeUpstreamCommit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+    "sourceReceipt": {
+      "gitBlob": "9a9dd138f324000f96dd1a4484eb68bc4bca9729",
+      "bytes": 60335,
+      "sha256": "6aa0b92235177b2523bf291f2fb31f7b4aaa4e6b72d73274982dba5db8ba5d5f"
+    },
+    "authorReadback": {
+      "gitBlob": "7cb94c91b29d6080db3e1a082b8bdc55f2c27169",
+      "bytes": 3853,
+      "sha256": "0f99f00c78fc990c96a11e06ef956f3013e3912f338e580bdf35fca13a49c159"
+    }
+  },
+  "completePacket": {
+    "payloadCount": 11,
+    "payloadBytes": 281612,
+    "totalObjects": 12,
+    "totalBytes": 285465,
+    "allBodiesFetchedAndGitBytesSHA256Exact": true
+  },
+  "products": [
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "parentGit": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e",
+      "candidate": {
+        "gitBlob": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+        "bytes": 19542,
+        "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+      }
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "parentGit": "a757b3d455ac3f45c002fcdb46dde12a240856dc",
+      "candidate": {
+        "gitBlob": "50c23f2f2ad781d6b049e19b58af6697578291de",
+        "bytes": 4115,
+        "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5"
+      }
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+      "parentGit": "5841a4481b5d75ba3c3541ab82062b6c7dace915",
+      "candidate": {
+        "gitBlob": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+        "bytes": 7728,
+        "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797"
+      }
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+      "parentGit": "7914cb2f31e68d130d7016b7f51c5f201c0e0556",
+      "candidate": {
+        "gitBlob": "bb6baeb191db718806b68b691fff625ed8a1ddd1",
+        "bytes": 14337,
+        "sha256": "64752dee9d21bbedd7b69f985bb837c0cc43b057efd6c34ef20f4e1b8c256f29"
+      }
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+      "parentGit": "91f4bef37a7d66ddc1247a7a81199d97e72ef321",
+      "candidate": {
+        "gitBlob": "4e6c66fb27727b5e9bc88eb626ed5dec7d97c01b",
+        "bytes": 19099,
+        "sha256": "56caef3c3067881207b3781894d38b892153307cf339878897dac37eb0e68e02"
+      }
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "parentGit": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2",
+      "candidate": {
+        "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+        "bytes": 31705,
+        "sha256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a"
+      }
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs",
+      "parentGit": "ecdb4be88d62f5440f7efcffc2362b3d1e08d598",
+      "candidate": {
+        "gitBlob": "9ceb5eae6c10207009d49c8ed9fc3b9f15416ea6",
+        "bytes": 22508,
+        "sha256": "7b61f154b270cb5df5a669e512e72a5f6a4f5103e0001625b1a1b2861ed6f9ea"
+      }
+    }
+  ],
+  "mechanicalChecks": {
+    "sequentialByteOffsetGroups": 35,
+    "everyIntermediateSHA256Exact": true,
+    "allSevenFullForwardAndReverseExact": true,
+    "strictPatchHunks": 21,
+    "strictPatch": {
+      "gitBlob": "9b86ac2d5cf8a34a9f7283ad198c47b3a91ab1e3",
+      "bytes": 44115,
+      "sha256": "0946d76201191174172e91e678e0043d0a29daa493ee0004c73bd27ecc8beff4"
+    },
+    "groupsByFile": [
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "groups": 7
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+        "groups": 1
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "groups": 1
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+        "groups": 11
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+        "groups": 7
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "groups": 3
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs",
+        "groups": 5
+      }
+    ],
+    "oldTestPreservation": {
+      "service": {
+        "oldMethods": 16,
+        "currentTopLevelMethods": 19,
+        "oldSourcePreservedExceptCounts": true,
+        "prefixBytes": 24291,
+        "appendedBytes": 7414
+      },
+      "manifest": {
+        "oldMethods": 9,
+        "currentTopLevelMethods": 12,
+        "oldSourcePreservedExceptNativeVersion": true,
+        "prefixBytes": 14470,
+        "appendedBytes": 8038,
+        "choiceComparisonNFCOnly": true,
+        "rawPreservationAssertionTargetsReturnedManifest": true
+      },
+      "actualExecution": "NOT_RUN"
+    }
+  },
+  "nativeReadset": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+      "gitBlob": "23f1fac63e0d3c24e91ae1f2a35b5940ef649f98",
+      "bytes": 78356,
+      "sha256": "f2e7c7a7e230125531fd54a41afd3d8d76884ddc08280e6338fd446fbcabce86"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+      "gitBlob": "346472665b8c40b52adb849ce6023e99397a7a32",
+      "bytes": 39990,
+      "sha256": "663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+      "gitBlob": "170b0fffc76956b1fa3d75dd6e1f98670d6d7688",
+      "bytes": 102752,
+      "sha256": "6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "gitBlob": "ed84052156c5034109b493ee4d2c9e3b2946a4ff",
+      "bytes": 9630,
+      "sha256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift",
+      "gitBlob": "d5ed4187c43fc8c53f2a5b74fea3001ff8c60099",
+      "bytes": 13240,
+      "sha256": "e860b4d54bbc1cd653a83b917155dfeb8bc37dfe7469b70475ca4d01ccdc31e6"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
+      "gitBlob": "b91219b175a736f6e74f2dec04b366ed851df822",
+      "bytes": 9276,
+      "sha256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
+      "gitBlob": "6d8be6a21c1a3d35472825464eb1c3f0426d56fc",
+      "bytes": 17233,
+      "sha256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+      "gitBlob": "352c8a8229176e9b054a50a1543976739189f050",
+      "bytes": 50645,
+      "sha256": "8d65401a39d233916bf91ee3ab8872cbfc6e4b4277d3a8694fa790f57f475a50"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+      "gitBlob": "1fae4232f1c180ed92afcc6a0e5d800c7dfc3f14",
+      "bytes": 16302,
+      "sha256": "11651690dce50b4f1505be5f4a90f228fac00fe2cf22b27efebd1645edcd4e61"
+    }
+  ],
+  "semanticGuard": {
+    "currentOriginalSevenPieceSHA256": "de80a64fc67f7d0e53646895d9a1a10227ff919b5665292b5c53915d08abef37",
+    "extendedPieces": 11,
+    "extendedBytes": 33301,
+    "extendedSHA256": "4bf4507a5ddfd9769b5cf58eae68e0537d611eeb91900646d518c211d71cfb9f",
+    "independentlyReconstructedFromCompleteNativeBodies": true,
+    "unchangedOriginalPiecesRetained": true,
+    "newNativeDeclarations": [
+      "WidgetSettingValue",
+      "WidgetPackageSettingOption",
+      "WidgetPackageSetting",
+      "WidgetPackageSettings"
+    ]
+  },
+  "findingsResolved": [
+    {
+      "kind": "Native choice equality",
+      "firstValidator": "3a6987ed4251bac4ebfab13a4179ecddc4216816",
+      "finalValidator": "4e6c66fb27727b5e9bc88eb626ed5dec7d97c01b",
+      "fix": "Three comparison-only NFC keys. Raw values and case are preserved.",
+      "primaryReference": "https://docs.swift.org/swift-book/LanguageGuide/StringsAndCharacters.html"
+    },
+    {
+      "kind": "Regression assertion target",
+      "intermediateTest": "a194e659f94488c390ffe35d1539283673a72b88",
+      "finalTest": "9ceb5eae6c10207009d49c8ed9fc3b9f15416ea6",
+      "fix": "Compare the returned parsed manifest with the original serialized values, not the serialized input object."
+    }
+  ],
+  "contractReview": {
+    "settings": "The emitted non-callable $settings value is a readonly map with boolean, number, string, null, readonly place and absent/undefined values. Its actual native getter resolves on first read, freezes the root and object values, caches the answer and removes the private resolver. The six tested drift literals each occur once in the retained Runtime body.",
+    "manifest": "The existing generator derives the current Bluetooth permission and Settings Codable fields. The existing validator retains prior name/path/network/action/control/permission checks and maps all eight settings kinds, typed defaults, bounds, allowed fields, Gregorian dates and calendar permission. Choice equality uses only NFC comparison keys, preserving raw values and case.",
+    "bluetooth": "The declaration uses the actual native normal result: status ok, item name/kind, battery.level number and nullable charging. It deliberately does not infer the broader editor sample's left/right/case battery fields or off status as native results. It remains a then-only native awaitable, with native macOS provider and runtime1.9/permission/availability conditions.",
+    "system": "CPU and network counters remain synchronous native macOS-only measurements. supports accepts a string and returns false for unknown names; the TypeScript signature is not narrowed to a fixed-name union.",
+    "audio": "Read-only normal result is a device object or null, with nullable volume/muted and the exact native kind union. Null covers no-output; unsupported/read-error paths retain the native JS error rather than promising a null fallback. iOS reads the current route without session activation and does not report mute state.",
+    "catalog": "The existing original data API catalog supplies platform/minimum-runtime/authorization/operation metadata. No second capability table, catalog, native engine, renderer or runtime is introduced. Catalog notes describe upstream capability; this source review does not establish device availability or a host settings form.",
+    "preservation": "The original method/arity/async/optional-return checks, settings source gates, provenance hashing and original strict TypeScript test helpers remain. All seven product changes are limited to the existing generators/mappings/two suites."
+  },
+  "tests": {
+    "oldTopLevelMethods": 25,
+    "serviceTopLevelMethods": 19,
+    "manifestTopLevelMethods": 12,
+    "appendedTopLevelMethods": 6,
+    "settingsNegativeVariants": 32,
+    "typescriptNegativeNewCases": 10,
+    "meaningfulCorrections": "Canonical-equivalent option duplicates are rejected; a canonically equivalent default is accepted while case remains distinct. The raw-preservation assertion checks the returned parsed manifest.",
+    "status": "NOT_RUN_BY_PEER"
+  },
+  "executionPlanReadsets": {
+    "generator": {
+      "gitBlob": "b7ec3f4b1448c5a5901e274d7310943cc69f5a49",
+      "bytes": 24971,
+      "sha256": "031f45507b1cc5795dfcfd247c9a086b48087e11f8614eadea9e0178cc6d4902"
+    },
+    "originalSuites": {
+      "gitBlob": "d48d766288e07d390f42eac0bf9dbf98dff304ac",
+      "bytes": 33157,
+      "sha256": "2f0e2f282f8136dfad531ad89439c0bd3f17cd7ef9418e04970c803671c062ff"
+    },
+    "qualification": "Both complete readset documents and their seven overlays were joined; this peer did not freshly fetch every one of the61/82 transitive input bodies. Root retains actual complete input/tool qualification and execution custody."
+  },
+  "requiredOriginalOperations": [
+    [
+      "node",
+      "Scripts/MiniApps/generate-scriptwidget-service-types.mjs"
+    ],
+    [
+      "node",
+      "Scripts/MiniApps/generate-scriptwidget-manifest.mjs"
+    ],
+    [
+      "node",
+      "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "--check"
+    ],
+    [
+      "node",
+      "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+      "--check"
+    ],
+    [
+      "node",
+      "--test",
+      "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+    ],
+    [
+      "node",
+      "--test",
+      "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs"
+    ]
+  ],
+  "limits": {
+    "fourGeneratedOutputs": "NOT_PRODUCED_BY_PEER; must be generated and checked using the original two generators before test credit.",
+    "compilerAndTests": "No Node, TypeScript, generator, suite, Swift, Python or native execution by this peer.",
+    "runtime": "No device/platform/host UI capability, runtime PASS or resource/admission authority inferred.",
+    "sourceIntegration": "No host, branch/ref, tree or commit mutation. Root owns original execution and integration.",
+    "reportedOldExecution": "Receipt baselineActual is explicitly Root-attributed; it was not independently fetched or credited here."
+  }
+}

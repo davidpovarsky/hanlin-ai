@@ -1,0 +1,58 @@
+{
+  "scope": "Independent review of the existing ScriptWidget authoring guide API1.10 factual update",
+  "verdict": "CLEAR_DOCUMENTATION_ONLY",
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+  "sourceCommit": "047b54c15cda38ba85f1850792b3b1f1a624468b",
+  "files": [
+    {
+      "role": "parent",
+      "gitBlob": "43a74e4171595a97e32e4dc60ee2fef479080dc8",
+      "bytes": 13432,
+      "sha256": "5a4d9351ad6da17459bab5d1e171f67d85f9c16f5c40b17aa3a7ddfc7d1d0b9f",
+      "independentFullReadbackExact": true
+    },
+    {
+      "role": "guide",
+      "gitBlob": "ca9f51fde9fbc6744ddb73f444643eb35b695959",
+      "bytes": 14719,
+      "sha256": "86ea0ebb585f0c900d5539253ef9e3f7ebb938f67e0ba5b43eb49c9979e7bc3d",
+      "independentFullReadbackExact": true
+    },
+    {
+      "role": "receipt",
+      "gitBlob": "274408a3117361c58fc631003c32f72309dec608",
+      "bytes": 7234,
+      "sha256": "4510de992618df82a221f7290d74f8d57abbd92815a14bb8daeea6eb7949e066",
+      "independentFullReadbackExact": true
+    }
+  ],
+  "verification": {
+    "positionalReplacementGroups": 5,
+    "wholeForwardAndReverseExact": true,
+    "everyIntermediateSHA256Verified": true,
+    "unchangedTail": {
+      "anchor": "### Use the actual original awaitable",
+      "bytes": 11181,
+      "sha256": "223a571da1e92b5710d65f46d6bb1c378a46be649fbd2222035982e2142bf0f4",
+      "includesAllOriginalMarkedExamples": true,
+      "independentlyExact": true
+    },
+    "actualOutputPeer": "cefb21a5bd9aa8bcd5c8b6a11b59d4fc965a7685",
+    "originalSourcePeer": "672d1f5e0c6e08a227d9fb0add1ac2b5c7f333d4",
+    "inventory": "25 native objects /125 methods /43 globals exactly matches the genuine generated native-api.json f13b18f4830a802cacb5e261c8ff958fda8fd5e6.",
+    "settings": "Guide correctly distinguishes the readonly value from callable services, first-access resolution and frozen root/object values, original defaults, null/undefined and readonly place fields. Settings1.7 is the native minimum.",
+    "platform": "Bluetooth device, CPU and network native providers remain macOS-only; the guide does not treat original cross-platform catalog prose as native device evidence.",
+    "audio": "Normal no-output null and nullable volume/muted remain distinct from unsupported/read errors. The existing iOS route reader does not activate an audio session.",
+    "originalExamples": "All original awaitable guidance and later marked examples remain byte-for-byte unchanged.",
+    "productFilesChanged": false
+  },
+  "limits": {
+    "executableOrGeneratedChange": false,
+    "nativeOrDeviceAcceptance": false,
+    "tests": "The guide itself changes no test or execution. Root separately reports31 top-level/77 Node cases; actual test evidence is pending separate review and is not credited here.",
+    "reviewerActions": "Git full-body fetch and in-memory byte/hash/source comparisons; no host, source import, test replay, compiler, native or ref action.",
+    "correctionRequired": false
+  }
+}

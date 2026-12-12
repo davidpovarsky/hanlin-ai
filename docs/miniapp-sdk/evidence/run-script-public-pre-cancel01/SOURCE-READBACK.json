@@ -1,0 +1,93 @@
+{
+  "schema": "hanlin.original-public-script-action-admission.author-readback.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "ACTUAL_IMMUTABLE_SOURCE_OBJECTS_ONLY",
+  "fixedBase": "b197251cf171040b7e308cccb5a678b1409d67eb",
+  "payloads": [
+    {
+      "role": "productionCandidate",
+      "gitBlob": "f5f9e4f05bac7ae9eb0b139966f746b479ae6f3f",
+      "bytes": 3030,
+      "sha256": "be0804084f741109e0cb98b3acca8ae48c9cc5006f5d08f28da291d6f4072dd0",
+      "fullBodyReadbackExact": true
+    },
+    {
+      "role": "testsCandidate",
+      "gitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "bytes": 24505,
+      "sha256": "590ab69fa0bbbcb7177df02239d4f4b4708f74dffbd941a9d5f08c7e83aa454c",
+      "fullBodyReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "gitBlob": "50d3686aab0c64869fa4972e5aa398f62af2ab90",
+      "bytes": 4897,
+      "sha256": "2ee701e0301dc8654d8c62705662b197d931f2369616c7d4550e9af64238d265",
+      "fullBodyReadbackExact": true
+    },
+    {
+      "role": "receipt",
+      "gitBlob": "d4a1e95ed2bf4fc78f570b9d5a87bd806e4790db",
+      "bytes": 67857,
+      "sha256": "43714c4ee827213ad53a89a1386b2624603ac484362c9aa26b170756e2df74b7",
+      "fullBodyReadbackExact": true
+    }
+  ],
+  "payloadCount": 4,
+  "payloadBytes": 100289,
+  "verification": {
+    "allPayloadsCreatedAndFullyFetched": true,
+    "strictPatchFiles": 2,
+    "strictPatchHunks": 3,
+    "completeSequentialInverseGroups": 3,
+    "wholeParentsRestored": true,
+    "originalHostActionTestBodyBytesPreserved": 21154,
+    "oldTestDeclarations": 10,
+    "oldSourceExpandedCases": 16,
+    "candidateTestDeclarations": 11,
+    "candidateSourceExpandedCases": 17,
+    "newSelectedMethod": "preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution",
+    "originalMethodBodiesAndHelpersUnchanged": true,
+    "moduleAudit": {
+      "files": 89,
+      "bytes": 645094,
+      "intentTypes": 12
+    },
+    "semanticReadsetFiles": 16,
+    "uniqueFullReadsetFiles": 99,
+    "uniqueFullReadsetBytes": 828993
+  },
+  "sourceBoundaries": {
+    "getAndAcceptedCancelUnchanged": true,
+    "allOtherIntentsUnchanged": true,
+    "originalQueueStoreAndForegroundContinuationUnchanged": true,
+    "privateValidationErrorsNotExported": true,
+    "originalWidgetPackageWorkflowUnchanged": true,
+    "externalOwnerDeliveryChannelNotIntaken": true
+  },
+  "execution": {
+    "host": false,
+    "syntaxCompiler": false,
+    "test": false,
+    "native": false,
+    "workflowDispatch": false,
+    "refOrBranchWrite": false,
+    "actualBaseline": null,
+    "actualCandidate": null,
+    "sourceDerivedExpectedBaseline": "One selected method fails with .notConfigured on the valid cancelled request after original ordinary/malformed controls.",
+    "sourceDerivedExpectedCandidate": "One selected method passes; no current result exists.",
+    "fullOldSuiteAcceptance": false,
+    "configuredHostOrPhysicalShortcutsAcceptance": false
+  },
+  "independentPeer": {
+    "agent": "/root/shortcuts_source",
+    "status": "PENDING_AT_AUTHOR_SNAPSHOT"
+  },
+  "integrationAndExecutionOwner": "/root",
+  "caveats": [
+    "The new check is cooperative entry admission, not transactional cancellation after admission.",
+    "The new fixture intentionally requires the real original package-test host to lack its app-owned configuration; it does not install a mock host or inject a store.",
+    "Candidate counts are source-derived only. No configured-host queue write or real Shortcuts behavior has been exercised."
+  ]
+}

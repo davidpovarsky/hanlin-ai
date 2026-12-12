@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "kind": "CURRENT_HOST_PROVIDER_ARTIFACT_CUSTODY",
+  "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+  "run": 48824027610,
+  "job": 150120269089,
+  "artifact": 16544421348,
+  "root": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01",
+  "pid": 1371779,
+  "pgid": 1371779,
+  "startedAtUTC": "2026-12-11T17:22:11.484491+00:00",
+  "uid": 999,
+  "index": [
+    {
+      "path": "build/runtime-host/host-metadata.json",
+      "bytes": 358,
+      "sha256": "f40355139547889ddedd398e3d42fb0bf8ed9c4c3f968c7b7c3954c6b87edbd3",
+      "crc32": 2879746727,
+      "compressedBytes": 358,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host/host-metadata.json"
+    },
+    {
+      "path": "build/runtime-host/runtime-host.sha256",
+      "bytes": 91,
+      "sha256": "a602741eb59df278452999754835b333573d6f1f3d788f0e42bf8091158378aa",
+      "crc32": 3610173638,
+      "compressedBytes": 91,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host/runtime-host.sha256"
+    },
+    {
+      "path": "build/runtime-host/RuntimeHostResources.zip",
+      "bytes": 82073467,
+      "sha256": "e7f19bd66dc600e2ab068df310e81d2b0bb99200ad5c81d0a053f4ae18a3b7d2",
+      "crc32": 2334091553,
+      "compressedBytes": 82073467
+    },
+    {
+      "path": "build/runtime-host-validation/actual-source-commit.txt",
+      "bytes": 41,
+      "sha256": "b0a19c15e277c6d9285aabe9732d45f4aa79efb0b3f485661550ef664127e27d",
+      "crc32": 3176829834,
+      "compressedBytes": 41,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/actual-source-commit.txt"
+    },
+    {
+      "path": "build/runtime-host-validation/disk-usage.txt",
+      "bytes": 797,
+      "sha256": "dd081cd4e36797263383d8c94272f930bf9f09190e4f13d5170c8209aa9a770b",
+      "crc32": 3274910202,
+      "compressedBytes": 797,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/disk-usage.txt"
+    },
+    {
+      "path": "build/runtime-host-validation/documentation-check.log",
+      "bytes": 701,
+      "sha256": "e1feca5f4e1c087ed0022e7320afef0bf4a1eee9558baf0f0197e6468d0fd558",
+      "crc32": 2024282422,
+      "compressedBytes": 701,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/documentation-check.log"
+    },
+    {
+      "path": "build/runtime-host-validation/input-hashes.txt",
+      "bytes": 945,
+      "sha256": "a54a2952ea238100828fd6623103dea00a09a81044e71dca767010d8fa4af9bb",
+      "crc32": 3473094882,
+      "compressedBytes": 945,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/input-hashes.txt"
+    },
+    {
+      "path": "build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "bytes": 21475,
+      "sha256": "88e7b4bda6b4e001f6b823ff8c301c47451fe4ca2c9e5bf60fb3cc60e469981f",
+      "crc32": 354141391,
+      "compressedBytes": 21475,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/miniapp-documentation-snippets.json"
+    },
+    {
+      "path": "build/runtime-host-validation/node-version.txt",
+      "bytes": 8,
+      "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a",
+      "crc32": 458136399,
+      "compressedBytes": 8,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/node-version.txt"
+    },
+    {
+      "path": "build/runtime-host-validation/npm-version.txt",
+      "bytes": 7,
+      "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+      "crc32": 4043421984,
+      "compressedBytes": 7,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/npm-version.txt"
+    },
+    {
+      "path": "build/runtime-host-validation/prepare-host.log",
+      "bytes": 43850,
+      "sha256": "19c42c5193f99262ef76bb697f46fa11dcfc789c05985a2c5550e3551c5d82b8",
+      "crc32": 349953590,
+      "compressedBytes": 43850,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/prepare-host.log"
+    },
+    {
+      "path": "build/runtime-host-validation/run-identity.txt",
+      "bytes": 123,
+      "sha256": "10bcf3acd2c1ab371995fb5889d87878bae0f8f95525d1b3376aa7d655d2efe6",
+      "crc32": 817514859,
+      "compressedBytes": 123,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/run-identity.txt"
+    },
+    {
+      "path": "build/runtime-host-validation/source-changes.patch",
+      "bytes": 38501,
+      "sha256": "39f1778a91b553d36a39b81b40a6772e8fb2a8efa080ef868f9ed8a4df2b774d",
+      "crc32": 1383018923,
+      "compressedBytes": 38501,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/source-changes.patch"
+    },
+    {
+      "path": "build/runtime-host-validation/source-status.txt",
+      "bytes": 178,
+      "sha256": "b7ae89778e11be0b7cd5ce864d95419acbabe62ccb5a8a2fb9314dd17b3a1174",
+      "crc32": 2453494561,
+      "compressedBytes": 178,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/source-status.txt"
+    },
+    {
+      "path": "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+      "bytes": 3296888,
+      "sha256": "a3052e39629847cda298be610fd57e7fdb5133c128b9834d857880bde179c2da",
+      "crc32": 1494786761,
+      "compressedBytes": 3296888,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/Scripts/Expo/node_modules/.hanlin-miniapp-install.json"
+    },
+    {
+      "path": "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json",
+      "bytes": 978744,
+      "sha256": "8ca9177907e3f6e52dadfca45dd795473617097ae66c97d4e44d3a0187754678",
+      "crc32": 2557603082,
+      "compressedBytes": 978744,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json"
+    },
+    {
+      "path": "build/acceptance/expo-type-declarations/corrections.json",
+      "bytes": 3600,
+      "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+      "crc32": 1728260212,
+      "compressedBytes": 3600,
+      "retainedPath": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/acceptance/expo-type-declarations/corrections.json"
+    }
+  ],
+  "sourceExecution": false,
+  "nativeExecution": false,
+  "wrapper": "Alternative bounded tmpfs data-only custody; original gh GET and byte/path checks retained; explicit volatile storage, not durable archive or test replay",
+  "initialFreeBytes": 2514644992,
+  "storage": "VOLATILE_TMPFS_NOT_ENCRYPTED_ARCHIVE",
+  "primaryDiskFreeBytes": 404234240,
+  "namespaceParent": {
+    "path": "/dev/shm",
+    "uid": 0,
+    "mode": 1023
+  },
+  "initialAvailableRAM": 5317287936,
+  "command": [
+    "/usr/bin/gh",
+    "api",
+    "repos/davidpovarsky/hanlin-ai/actions/artifacts/16544421348/zip",
+    "--allow-escape-sequences"
+  ],
+  "childPID": 1371780,
+  "childPGID": 1371780,
+  "downloadExit": 0,
+  "archive": {
+    "path": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/runtime-host-validation-48824027610-1.zip",
+    "bytes": 86463024,
+    "sha256": "eb876d2d2973839a32a890f5a903f81b455ffa74eaf11eef84eb3b985a93e9b5",
+    "providerDigestExact": true,
+    "uid": 999,
+    "mode": 384,
+    "device": 26,
+    "inode": 131593,
+    "mtimeNS": "1797009737824694066"
+  },
+  "childGroupAbsent": true,
+  "retainedMetadataBytes": 4386307,
+  "ownedAllocatedBytes": 90898432,
+  "freeAfterBytes": 2423746560,
+  "finalAvailableRAM": 4171476992,
+  "status": "OUTER_ARCHIVE_DIGEST_EXACT_ALL17_MEMBERS_CRC_SHA_VERIFIED",
+  "finishedAtUTC": "2026-12-11T17:22:19.100829+00:00",
+  "rootCreated": true,
+  "downloadDiagnosticBytes": 0,
+  "downloadStderr": "",
+  "enforcedBounds": {
+    "downloadFileBytes": 104857600,
+    "diagnosticBytes": 65536,
+    "retainedMetadataBytes": 15728640,
+    "receiptBytes": 524288,
+    "ownedAllocatedBytes": 134217728
+  },
+  "ownedAllocatedBeforeReceipt": 90898432,
+  "finalTmpfsFreeBytes": 2423746560,
+  "allOutcomeBudgetChecks": {
+    "allocatedWithMaximumReceiptWithinCap": true,
+    "tmpfsFreeAfterMaximumReceiptAtLeast512MiB": true,
+    "availableRAMAtLeast1GiB": true
+  }
+}

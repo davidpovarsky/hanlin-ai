@@ -1,0 +1,451 @@
+{
+  "scope": "Source-only correction of the existing Host proof importer cohort gate",
+  "author": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBase": {
+    "commit": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+    "tree": "3da57d8158445f855c97a46c7e1e9c8f5f50fad9",
+    "currentRootEvidenceOnlySuccessorReported": "b3367c5d8f447a5bc0648be983656dfb95118aa7",
+    "boundary": "Candidate authoring and exact source checks use the fixed 65b preimages. Root reports b336 changes evidence only; no source identity is rewritten to that future integration."
+  },
+  "problem": "The existing importer admits the original 153 and 220 complete Host cohorts but refuses the genuinely observed current 350 cohort before the unchanged full archive verifier. Merely adding a total would leave the cohort choice unbound to the test definition.",
+  "change": "Admit exactly 350 tests / 349 passes / 0 failures / 1 skip only when all current Host Tests bodies and the original package recipe hash to the independently reconstructed E862 = 65b fingerprint, then continue through every existing gate and verifier.",
+  "files": [
+    {
+      "role": "importer",
+      "original": {
+        "ref": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+        "path": "Scripts/ProductSplit/restore_host_proof.py",
+        "gitBlob": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+        "bytes": 40823,
+        "sha256": "e7144430978c253849e6f62d16d6caf562b971e302493a6f55143529f21be3c6"
+      },
+      "candidate": {
+        "path": "Scripts/ProductSplit/restore_host_proof.py",
+        "gitBlob": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+        "bytes": 41997,
+        "sha256": "e3b0579e0c1873c9fca830bccff621ada440e6568809ad9692158d706736fb15",
+        "fullReadbackExact": true
+      }
+    },
+    {
+      "role": "existing tests",
+      "original": {
+        "ref": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+        "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+        "gitBlob": "1f2b63275cf8cabb705e95e826f6428ed0be9daf",
+        "bytes": 53143,
+        "sha256": "ee7b381cfc63122a6dcb9d6cf90a5a0ee0fc8de5f8d43660aa1cbe18728ab486"
+      },
+      "candidate": {
+        "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+        "gitBlob": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+        "bytes": 59539,
+        "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815",
+        "fullReadbackExact": true
+      }
+    }
+  ],
+  "noOtherProductChanges": true,
+  "oldCohorts": [
+    {
+      "tests": 153,
+      "pass": 152,
+      "fail": 0,
+      "skipped": 1
+    },
+    {
+      "tests": 220,
+      "pass": 219,
+      "fail": 0,
+      "skipped": 1
+    }
+  ],
+  "oldCohortBoundary": "Both original signatures and their count predicate are byte-exact. They never invoke the new source-cohort helper.",
+  "newCohort": {
+    "tests": 350,
+    "pass": 349,
+    "fail": 0,
+    "skipped": 1,
+    "sourcePin": {
+      "sha256": "5bccc357bad4ab425cd6db76b75896a2ded263a3b2e1376a101285bb0eab8dcf",
+      "canonicalBytes": 18988,
+      "files": 111,
+      "totalBytes": 569624,
+      "testFiles": 110,
+      "topLevelSelectedTestFiles": 43,
+      "gitTestTree": "d5db4825f2e6e65fdb2d125ebf8b6f13c299a3d8",
+      "originalCommand": "node --test Tests/*.test.mjs",
+      "originHead": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+      "currentHead": "65b8382f89cd40e9e7ae588f902dec939b1c96f1",
+      "wholeTreeIdentityExact": true
+    },
+    "sourceAnchors": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests",
+        "type": "dir",
+        "actualE862Git": "d5db4825f2e6e65fdb2d125ebf8b6f13c299a3d8",
+        "current65bGit": "d5db4825f2e6e65fdb2d125ebf8b6f13c299a3d8",
+        "exact": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+        "type": "file",
+        "actualE862Git": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+        "current65bGit": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+        "exact": true
+      }
+    ],
+    "completeMembershipLocation": {
+      "artifact": {
+        "gitBlob": "5cd2dd909d2875e5bd3fd482b4f979ad91ec182a",
+        "bytes": 79449,
+        "sha256": "028faf6b7d9b3180267a6c7c7c6b25d8c9df62356e1087c5c19b83c5843f0241",
+        "fullReadbackExact": true
+      },
+      "objectPath": "host350.completeCohortInputs"
+    },
+    "addedRemovedChangedProof": {
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "method": "The complete Tests tree and package Git identities match between actual E862 and fixed 65b; every one of the 111 files was independently fetched and its Git/SHA256/UTF-8 length checked. All paths and modes are listed, including all 43 top-level files matched by the exact original Node recipe."
+    },
+    "canonicalization": "Full repository-relative ASCII path order; JSON array with only path and sha256, keys sorted, compact separators and UTF-8. 18,988 canonical bytes. Expected digest is 5bccc357bad4ab425cd6db76b75896a2ded263a3b2e1376a101285bb0eab8dcf.",
+    "pathSafety": "Existing source_hash -> source_file remains exact and rejects non-regular or symlink components. The new helper rejects an absent/symlink Tests root and hashes every current non-directory entry; added, missing or changed files change or invalidate the digest.",
+    "limits": "This source pin is an additional test-cohort condition, not a replacement for production Host sources, external fixtures, Node, SDK source inputs, archive integrity, platform or required steps."
+  },
+  "unchangedGates": [
+    "Positive original run ID; completed same-repository provider run; unique original miniapps job.",
+    "All three named original prerequisite steps must have conclusion success. Missing, failure, cancelled or skipped remains rejection.",
+    "Unique unexpired original app-split artifact and provider-bound SHA-256 of the downloaded outer ZIP.",
+    "Fixed original archive member names and member byte limits.",
+    "Exact current sw_vers/uname/xcodebuild prefix comparison and original 7/7/0/0 focused lifecycle signature.",
+    "Exact full Node versions/platform/architecture fingerprint passed to the unchanged original runtime_host_archive.py reuse verifier.",
+    "Existing Host/test/fixture/build and SDK source hash, inner archive/checksum/modules/dependencies, platform, source-reconstruction and rollback gates.",
+    "No destination Host copy or reused-origin proof publication before the existing verified_host_inputs context admits.",
+    "Original foreground proof restoration, main output handling and paired-required failure behavior."
+  ],
+  "actualEvidenceUsedOnlyForCohort": {
+    "runId": 48769908581,
+    "jobId": 149931075872,
+    "head": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+    "raw": {
+      "gitBlob": "3f53592fdedd34b19d7e36374b7a45ccabf771a9",
+      "bytes": 5193200,
+      "sha256": "eb1da60584ccd32b076512ad79bce75f41d955cb826cd71db1fcf80cbb79b9e9",
+      "lines": 33609
+    },
+    "provider": {
+      "gitBlob": "9aa2ab38861fd05d63e1a0725b76798a7ea546eb",
+      "bytes": 29679,
+      "sha256": "d0c9ab7aacb16e14ef6770628c36121a26366e37bfe112f9d5560e413ccf38d8"
+    },
+    "independentActualReview": {
+      "gitBlob": "3d1d669eabdfa78c986105d46a604f39432a585b",
+      "bytes": 15820,
+      "sha256": "d80e20eb2a95b01445e8b99fec306469660444aabe0c137adc3cbb6c4eea80a4"
+    },
+    "hostVector": {
+      "declaredTests": 350,
+      "passed": 349,
+      "failed": 0,
+      "skipped": 1,
+      "cancelled": 0,
+      "todo": 0,
+      "durationMs": 318608.527334,
+      "disposition": "Original Host process completed successfully with one explicitly reported skip; this is not350 passes and not native acceptance.",
+      "actualCorrectedRegression": [
+        {
+          "line": 33284,
+          "text": "2026-12-11T11:30:11.0654820Z ✔ the same original service restores exact source and version after accepted failed and cancelled proposal analysis (4858.638625ms)"
+        }
+      ],
+      "summary": {
+        "firstLine": 33400,
+        "lastLine": 33414,
+        "text": "2026-12-11T11:32:22.6550440Z ℹ tests 350\n2026-12-11T11:32:22.6550720Z ℹ suites 0\n2026-12-11T11:32:22.6551500Z ℹ pass 349\n2026-12-11T11:32:22.6552310Z ℹ fail 0\n2026-12-11T11:32:22.6552650Z ℹ cancelled 0\n2026-12-11T11:32:22.6553950Z ℹ skipped 1\n2026-12-11T11:32:22.6554800Z ℹ todo 0\n2026-12-11T11:32:22.6555430Z ℹ duration_ms 318608.527334\n2026-12-11T11:32:22.6557440Z {\"passed\":true,\"fetchImplementation\":\"node-fetch@3.3.2+native-web-api\",\"webAssemblyAvailable\":false,\"nonce\":\"cdddfe1d-aeba-470d-bc38-dc46c602b2af\",\"contracts\":[\"GET\",\"Request POST Unicode\",\"redirect\",\"HTTP error\",\"ReadableStream\",\"clone\",\"gzip\",\"multipart File\",\"abort\",\"HEAD\",\"204\"]}\n2026-12-11T11:32:23.1270490Z Prepared RuntimeHostResources.zip (8887ccd77e01b62b8bdcb5ad5eee8a63d6977b119865a8fc0bf52ffc7bc9adb5).\n2026-12-11T11:32:26.9739870Z Runtime Host: rebuilt locked dependencies and modules\n2026-12-11T11:32:27.0227020Z Generated /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json.\n2026-12-11T11:32:27.0768380Z /Users/runner/work/hanlin-ai/hanlin-ai/Vendor/Python/Python.xcframework/build/iOS-dylib-Info-template.plist: OK\n2026-12-11T11:32:27.0888960Z Verified native artifact c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95; current Host dependency closure c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95.\n2026-12-11T11:32:27.0890190Z Prepared verified RuntimeCore c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95: Node 24.5.0, Python 3.14.6.\n"
+      }
+    },
+    "originalRequiredStep": {
+      "number": 15,
+      "name": "Prepare existing native dependencies and Runtime host",
+      "conclusion": "failure",
+      "failedCommand": "node Scripts/MiniApps/check-authoring-examples.mjs --sdk-archive build/runtime-host/RuntimeHostResources.zip --require-sdk-docs --report \"$SPLIT_EVIDENCE/miniapp-documentation-snippets.json\"",
+      "error": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md:134: unclassified fenced block"
+    },
+    "reuseEligibility": "INELIGIBLE: the original required step failed after the successful Host process. This candidate does not change that result or import that prior artifact as accepted.",
+    "nativeAcceptance": "NOT_RUN; 0 native cases accepted"
+  },
+  "existingTestChanges": {
+    "scope": "Existing HostProofRestorationTests fixture only; no alternate producer or transport engine",
+    "originalClassMethods": 10,
+    "currentClassMethods": 16,
+    "originalWholeModuleMethods": 63,
+    "currentWholeModuleMethods": 69,
+    "all63OriginalMethodBodiesExact": true,
+    "helperExtension": "The existing fixture optionally copies genuine pinned source bytes, mutates only explicit negative-control input copies, and alters already-constructed prerequisite metadata. Existing mocked transport and full-verifier call observation remain in the original helper.",
+    "positive": "Current exact 350 source cohort reaches the original verifier once, then the original fixed outputs and retained logs are checked.",
+    "negatives": [
+      "Incorrect totals or pass totals; any reported failure; additional skip; missing original skip; invalid lifecycle signature.",
+      "One changed source, one missing source, one added source, and a changed original package test recipe.",
+      "Each of the three original prerequisite steps missing, failed, cancelled or skipped.",
+      "Unchanged full verifier refusal; platform mismatch; outer artifact digest mismatch."
+    ],
+    "baselineReason": "The same final positive regression with old importer first asserts absence of the captured unsupported-cohort error, before looking up the new helper. Intended old-source red is an assertion failure caused by the original count refusal, not an import/name error.",
+    "fixtureBoundary": "All provider responses/archive members inside unittest are explicitly constructed controls. A green importer fixture is not a genuine Runtime Host archive, Node350 run, native acceptance or a reusable GitHub run."
+  },
+  "preservation": {
+    "originalProductionFunctions": 18,
+    "newProductionFunctions": 19,
+    "wholeOriginalProductionFunctionsExact": 17,
+    "onlyChangedOriginalFunction": "restore",
+    "newHelper": "host350_test_input_hash",
+    "originalTestMethods": 63,
+    "newTestMethods": 69,
+    "all63OldTestMethodsWholeExact": true,
+    "importsWholeExact": true
+  },
+  "inverseMethod": "Complete sequential exact-span replacements with UTF-8 byte offsets and every full intermediate Git/bytes/SHA256 identity. Both whole forward and whole reverse reproduce the exact source bodies.",
+  "inverses": [
+    {
+      "path": "Scripts/ProductSplit/restore_host_proof.py",
+      "original": {
+        "gitBlob": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+        "bytes": 40823,
+        "sha256": "e7144430978c253849e6f62d16d6caf562b971e302493a6f55143529f21be3c6"
+      },
+      "candidate": {
+        "gitBlob": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+        "bytes": 41997,
+        "sha256": "e3b0579e0c1873c9fca830bccff621ada440e6568809ad9692158d706736fb15"
+      },
+      "groups": [
+        {
+          "index": 1,
+          "utf8ByteOffset": 20377,
+          "oldText": "def restore(run_id):\n",
+          "newText": "# The observed E862 Host350 cohort has 110 original test/fixture files plus its\n# package recipe. This pin does not replace the full Host/SDK/Node/archive proof.\nHOST350_TEST_INPUT_SHA256 = '5bccc357bad4ab425cd6db76b75896a2ded263a3b2e1376a101285bb0eab8dcf'\n\n\ndef host350_test_input_hash():\n    prefix = Path('AI_HLY/Downstream/RuntimeCore/Node/Host')\n    tests = ROOT/prefix/'Tests'\n    if tests.is_symlink() or not tests.is_dir():\n        raise ValueError('Original350 Host test source directory is unavailable')\n    names = [(prefix/'package.json').as_posix()]\n    for path in sorted(tests.rglob('*')):\n        if stat.S_ISDIR(path.lstat().st_mode):\n            continue\n        names.append(path.relative_to(ROOT).as_posix())\n    rows = [{'path': name, 'sha256': source_hash(name)} for name in sorted(names)]\n    return sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode())\n\n\ndef restore(run_id):\n",
+          "oldBytes": 21,
+          "newBytes": 919,
+          "before": {
+            "gitBlob": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+            "bytes": 40823,
+            "sha256": "e7144430978c253849e6f62d16d6caf562b971e302493a6f55143529f21be3c6"
+          },
+          "after": {
+            "gitBlob": "5cfe9b506ec7c2166fa21a380704cc54290dad3e",
+            "bytes": 41721,
+            "sha256": "fc3864ec9817962693a0558a014297f493fa8a17ac2c166c36a2d8cc462634ac"
+          }
+        },
+        {
+          "index": 2,
+          "utf8ByteOffset": 24872,
+          "oldText": "        if focused != {'tests':7,'pass':7,'fail':0,'skipped':0} or complete not in complete_signatures:\n",
+          "newText": "        if complete == {'tests':350, 'pass':349, 'fail':0, 'skipped':1}:\n            if host350_test_input_hash() != HOST350_TEST_INPUT_SHA256:\n                raise ValueError('Original350 Host test-source fingerprint changed')\n            complete_signatures += (complete,)\n        if focused != {'tests':7,'pass':7,'fail':0,'skipped':0} or complete not in complete_signatures:\n",
+          "oldBytes": 104,
+          "newBytes": 380,
+          "before": {
+            "gitBlob": "5cfe9b506ec7c2166fa21a380704cc54290dad3e",
+            "bytes": 41721,
+            "sha256": "fc3864ec9817962693a0558a014297f493fa8a17ac2c166c36a2d8cc462634ac"
+          },
+          "after": {
+            "gitBlob": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+            "bytes": 41997,
+            "sha256": "e3b0579e0c1873c9fca830bccff621ada440e6568809ad9692158d706736fb15"
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+      "original": {
+        "gitBlob": "1f2b63275cf8cabb705e95e826f6428ed0be9daf",
+        "bytes": 53143,
+        "sha256": "ee7b381cfc63122a6dcb9d6cf90a5a0ee0fc8de5f8d43660aa1cbe18728ab486"
+      },
+      "candidate": {
+        "gitBlob": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+        "bytes": 59539,
+        "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815"
+      },
+      "groups": [
+        {
+          "index": 1,
+          "utf8ByteOffset": 16459,
+          "oldText": "    def restore_fixture(self, complete, *, focused=(7, 7, 0, 0),\n                        source_error=False, changed_platform=False, bad_digest=False):",
+          "newText": "    def restore_fixture(self, complete, *, focused=(7, 7, 0, 0),\n                        source_error=False, changed_platform=False, bad_digest=False,\n                        current_cohort=False, cohort_change=None,\n                        missing_step=None, step_outcomes=None):",
+          "oldBytes": 151,
+          "newBytes": 280,
+          "before": {
+            "gitBlob": "1f2b63275cf8cabb705e95e826f6428ed0be9daf",
+            "bytes": 53143,
+            "sha256": "ee7b381cfc63122a6dcb9d6cf90a5a0ee0fc8de5f8d43660aa1cbe18728ab486"
+          },
+          "after": {
+            "gitBlob": "9ab5a9cb15082ef4606d56f08808082d23b5ba09",
+            "bytes": 53272,
+            "sha256": "710573e39ac01ca2af2338f16f0ac3775cc121c26f0bd652575d9b6b657ae1f1"
+          }
+        },
+        {
+          "index": 2,
+          "utf8ByteOffset": 17012,
+          "oldText": "            evidence = root/'evidence'\n            evidence.mkdir()\n            platform =",
+          "newText": "            evidence = root/'evidence'\n            evidence.mkdir()\n            if current_cohort:\n                # Copy genuine source bytes, not a synthetic passing cohort or\n                # a replacement fingerprint implementation.\n                host = ROOT/'AI_HLY/Downstream/RuntimeCore/Node/Host'\n                for source in [host/'package.json', *sorted((host/'Tests').rglob('*'))]:\n                    if source.is_dir():\n                        continue\n                    self.assertFalse(source.is_symlink())\n                    target = root/source.relative_to(ROOT)\n                    target.parent.mkdir(parents=True, exist_ok=True)\n                    target.write_bytes(source.read_bytes())\n                if cohort_change is not None:\n                    cohort_change(root)\n            platform =",
+          "oldBytes": 90,
+          "newBytes": 824,
+          "before": {
+            "gitBlob": "9ab5a9cb15082ef4606d56f08808082d23b5ba09",
+            "bytes": 53272,
+            "sha256": "710573e39ac01ca2af2338f16f0ac3775cc121c26f0bd652575d9b6b657ae1f1"
+          },
+          "after": {
+            "gitBlob": "335d41e78d95e262efd1b153c23653f4afe64e00",
+            "bytes": 54006,
+            "sha256": "598bd240693ffe115ca060b716c1456667cff6d51a9b213f0b91e4818e5f40c9"
+          }
+        },
+        {
+          "index": 3,
+          "utf8ByteOffset": 20152,
+          "oldText": "            fingerprint = '{\"versions\":{\"node\":\"fixture\"},\"platform\":\"darwin\",\"arch\":\"arm64\"}'\n            verifier_calls = []",
+          "newText": "            job_steps = responses[f'repos/{repository}/actions/runs/{origin}/jobs?per_page=100']['jobs'][0]['steps']\n            if missing_step is not None:\n                job_steps[:] = [step for step in job_steps if step['name'] != missing_step]\n            for step in job_steps:\n                if step['name'] in (step_outcomes or {}):\n                    step['conclusion'] = step_outcomes[step['name']]\n            fingerprint = '{\"versions\":{\"node\":\"fixture\"},\"platform\":\"darwin\",\"arch\":\"arm64\"}'\n            verifier_calls = []",
+          "oldBytes": 126,
+          "newBytes": 538,
+          "before": {
+            "gitBlob": "335d41e78d95e262efd1b153c23653f4afe64e00",
+            "bytes": 54006,
+            "sha256": "598bd240693ffe115ca060b716c1456667cff6d51a9b213f0b91e4818e5f40c9"
+          },
+          "after": {
+            "gitBlob": "52f94af4ceabdf2798935d41bb266e90d5da8c9c",
+            "bytes": 54418,
+            "sha256": "86b5b404a03efed55171c6860c7dc83f78cfe6e635566b1eeabf495e3799b904"
+          }
+        },
+        {
+          "index": 4,
+          "utf8ByteOffset": 25999,
+          "oldText": "\n\nclass PreparedHostInputsTests(unittest.TestCase):",
+          "newText": "\n\n    def test_current_complete350_requires_original_test_source_fingerprint(self):\n        result, error, calls, copied, retained, expected = self.restore_fixture(\n            (350, 349, 0, 1), current_cohort=True)\n        # With the original guard this first assertion fails at its actual\n        # unsupported-cohort refusal, before any new helper is referenced.\n        self.assertIsNone(error)\n        self.assertEqual(guard.host350_test_input_hash(),\n                         '5bccc357bad4ab425cd6db76b75896a2ded263a3b2e1376a101285bb0eab8dcf')\n        self.assertEqual(result['host'], {'tests':350, 'pass':349, 'fail':0, 'skipped':1})\n        self.assertEqual(result['status'], 'REUSED_VERIFIED_PASS')\n        self.assertEqual(len(calls), 1)\n        self.assertEqual(copied, expected)\n        self.assertEqual(retained, ['native-dependencies.log', 'package-lifecycle.log', 'preflight.log'])\n\n    def test_current350_wrong_totals_failures_skips_and_focused_count_are_rejected(self):\n        for complete in ((349, 348, 0, 1), (351, 350, 0, 1),\n                         (350, 348, 1, 1), (350, 348, 0, 2), (350, 350, 0, 0)):\n            with self.subTest(complete=complete):\n                self.assert_counts_rejected(complete, current_cohort=True)\n        self.assert_counts_rejected((350, 349, 0, 1), focused=(7, 6, 1, 0),\n                                    current_cohort=True)\n\n    def test_current350_changed_missing_added_test_inputs_and_recipe_are_rejected(self):\n        for kind in ('changed-test', 'missing-test', 'added-test', 'changed-recipe'):\n            with self.subTest(kind=kind):\n                def change(root):\n                    host = root/'AI_HLY/Downstream/RuntimeCore/Node/Host'\n                    target = host/'Tests/miniapp-visual-native-values.test.mjs'\n                    if kind == 'changed-test':\n                        target.write_bytes(target.read_bytes()+b'\\n// unreviewed cohort change\\n')\n                    elif kind == 'missing-test':\n                        target.unlink()\n                    elif kind == 'added-test':\n                        (host/'Tests/unreviewed-added.test.mjs').write_text(\n                            \"throw new Error('not executed by this guard fixture');\\n\")\n                    else:\n                        recipe = json.loads((host/'package.json').read_text())\n                        recipe['scripts']['test'] = 'node --test Tests/package-lifecycle.test.mjs'\n                        (host/'package.json').write_text(json.dumps(recipe)+'\\n')\n                result, error, calls, copied, retained, _ = self.restore_fixture(\n                    (350, 349, 0, 1), current_cohort=True, cohort_change=change)\n                self.assertIsNone(result)\n                self.assertIsInstance(error, ValueError)\n                self.assertIn('350 Host test-source fingerprint changed', str(error))\n                self.assertEqual((calls, copied, retained), ([], {}, []))\n\n    def test_current350_requires_all_original_successful_prerequisite_steps(self):\n        steps = ('Verify actual Mac toolchain, disk and installed simulator tooling',\n                 'Reproduce and verify affected package lifecycle on the actual Mac first',\n                 'Prepare existing native dependencies and Runtime host')\n        for step in steps:\n            for outcome in ('missing', 'failure', 'cancelled', 'skipped'):\n                with self.subTest(step=step, outcome=outcome):\n                    options = ({'missing_step': step} if outcome == 'missing'\n                               else {'step_outcomes': {step: outcome}})\n                    result, error, calls, copied, retained, _ = self.restore_fixture(\n                        (350, 349, 0, 1), current_cohort=True, **options)\n                    self.assertIsNone(result)\n                    self.assertIsInstance(error, ValueError)\n                    self.assertIn('Original Host prerequisite did not pass', str(error))\n                    self.assertEqual((calls, copied, retained), ([], {}, []))\n\n    def test_current350_source_verifier_refusal_cannot_publish_proof(self):\n        result, error, calls, copied, retained, _ = self.restore_fixture(\n            (350, 349, 0, 1), current_cohort=True, source_error=True)\n        self.assertIsNone(result)\n        self.assertIsInstance(error, subprocess.CalledProcessError)\n        self.assertEqual(len(calls), 1)\n        self.assertEqual((copied, retained), ({}, []))\n\n    def test_current350_preserves_platform_and_outer_digest_guards(self):\n        for options, message in (({'changed_platform': True}, 'fingerprint changed'),\n                                 ({'bad_digest': True}, 'outer checksum mismatch')):\n            with self.subTest(options=options):\n                result, error, calls, copied, retained, _ = self.restore_fixture(\n                    (350, 349, 0, 1), current_cohort=True, **options)\n                self.assertIsNone(result)\n                self.assertIsInstance(error, ValueError)\n                self.assertIn(message, str(error))\n                self.assertEqual((calls, copied, retained), ([], {}, []))\n\n\nclass PreparedHostInputsTests(unittest.TestCase):",
+          "oldBytes": 51,
+          "newBytes": 5172,
+          "before": {
+            "gitBlob": "52f94af4ceabdf2798935d41bb266e90d5da8c9c",
+            "bytes": 54418,
+            "sha256": "86b5b404a03efed55171c6860c7dc83f78cfe6e635566b1eeabf495e3799b904"
+          },
+          "after": {
+            "gitBlob": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+            "bytes": 59539,
+            "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815"
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "strictPatch": {
+    "gitBlob": "e52dc2e1e730b7d9262a0aab7d78a19f5f7a5d47",
+    "bytes": 10503,
+    "sha256": "79979a0a7970f599845097eb9332895e888a78cdbd675f59ac4c0adb2bb3a3fb",
+    "fullReadbackExact": true,
+    "checks": [
+      {
+        "path": "Scripts/ProductSplit/restore_host_proof.py",
+        "hunks": 2,
+        "serializedPatchForwardExact": true,
+        "serializedPatchReverseExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+        "hunks": 4,
+        "serializedPatchForwardExact": true,
+        "serializedPatchReverseExact": true
+      }
+    ]
+  },
+  "additionalPreviouslyFullReadSourceReadset": [
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+      "bytes": 13467,
+      "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "bytes": 5553,
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+    }
+  ],
+  "integrationBoundary": "No workflow, package recipe, lock, SDK pin, source production module, artifact importer, native selector, source grant or ref is changed. Separate Host-only workflow work belongs to /root/shortcuts_source.",
+  "rootExecutionHandoff": {
+    "manifest": {
+      "gitBlob": "5cd2dd909d2875e5bd3fd482b4f979ad91ec182a",
+      "bytes": 79449,
+      "sha256": "028faf6b7d9b3180267a6c7c7c6b25d8c9df62356e1087c5c19b83c5843f0241",
+      "fullReadbackExact": true
+    },
+    "utf8Bodies": {
+      "gitBlob": "8e0367bff2d39b8e958e8599047620c9d9b05e9e",
+      "bytes": 731692,
+      "sha256": "b8a72173a61829c4e393b7ffb47ea9052d1cb5f7520c8ea47447a6f83485471f",
+      "fullReadbackExact": true
+    },
+    "greenFiles": 113,
+    "greenExpandedBytes": 671160,
+    "redFiles": 113,
+    "redExpandedBytes": 669986,
+    "greenCommand": [
+      "python3",
+      "-B",
+      "Scripts/ProductSplit/test_restore_host_proof.py",
+      "HostProofRestorationTests",
+      "-v"
+    ],
+    "redCommand": [
+      "python3",
+      "-B",
+      "Scripts/ProductSplit/test_restore_host_proof.py",
+      "HostProofRestorationTests.test_current_complete350_requires_original_test_source_fingerprint",
+      "-v"
+    ],
+    "redOverlay": {
+      "path": "Scripts/ProductSplit/restore_host_proof.py",
+      "gitBlob": "d72b92a7053236b291efe93cabb9c763c29aaa3f"
+    },
+    "dependencies": "Python standard library and exact staged input bytes; no Node, Swift, PyYAML, install, Git clone or network dependency in the selected class.",
+    "existingClassCommandOnly": true
+  },
+  "authorActions": {
+    "sourceRead": true,
+    "pureJavaScriptMetadataComparison": true,
+    "immutableBlobCreateAndFullReadback": true,
+    "sourceImport": false,
+    "pythonExecution": false,
+    "ASTExecution": false,
+    "tests": "NOT_RUN",
+    "host": false,
+    "native": false,
+    "workflowDispatch": false,
+    "refs": false,
+    "credentials": false,
+    "authorizationGranted": false
+  }
+}

@@ -49,6 +49,8 @@ export interface NativeSurfaceNode {
 }
 
 export interface NativeSurfaceLiveActivityStart {
+  scriptWidgetEntrypointID?: never;
+  widgetInstanceID?: never;
   title?: string;
   root: NativeSurfaceNode;
   state?: NativeSurfaceJSON;

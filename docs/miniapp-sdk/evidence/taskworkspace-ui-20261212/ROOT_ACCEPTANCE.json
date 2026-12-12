@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_TASKWORKSPACE_ACTUAL_FAILURE_ACCEPTANCE",
+  "atUTC": "2026-12-12 08:16:43 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "ACCEPT_FAILURE_DIAGNOSIS_AND_BOUNDED_EVIDENCE_NO_UI_ACCEPTANCE",
+  "actualRun": {
+    "id": 48948741841,
+    "job": 150550670334,
+    "attempt": 1,
+    "head": "3657b16492ab3309b52c689d56a984369c449c11",
+    "conclusion": "failure",
+    "exitCode": 74,
+    "otherJobsSkipped": 28
+  },
+  "cause": {
+    "phase": "original package dependency resolution",
+    "privateRepository": "davidpovarsky/task-visualization-kit",
+    "pin": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "message": "fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+    "resolveLog": "829e8551c25a803e890aa64205cc496f54515993",
+    "processStatus": "11b4a6e200799eaa202b967667f7e9c86477bc1d",
+    "sourceDefectEstablished": false
+  },
+  "progress": {
+    "originalProjectGenerated": true,
+    "actualXcode": "27.2 / 27B52",
+    "actualSwift": "6.4.2",
+    "actualXcodeGen": "2.48.0",
+    "selectedUI": 6,
+    "executedUI": 0,
+    "compileReached": false,
+    "testReached": false,
+    "xcresultArchiveExists": false
+  },
+  "rootVerification": {
+    "actualProviderAndJobSourceJoin": true,
+    "actualArtifactMetadataJoin": true,
+    "actualProviderExit": 0,
+    "actualProviderSeconds": 0.79,
+    "actualStdoutTwoRecordsFullyParsed": true,
+    "resultRecordWholeEqual": true,
+    "authorReceipt": "6b718ed6d6702a72073050fdba1d6aaf98a51569",
+    "authorReadback": "765a21dd012a54a26eafe71c11d0137a138918c4",
+    "uniqueObjectsWholeFetchedAndHashVerified": 25,
+    "uniqueObjectBytes": 164455,
+    "retainedRawPaths": 18,
+    "retainedRawBytes": 10826,
+    "allRetainedBodiesFromActualResultMatchRemoteGitSHA256Size": true,
+    "readerActualSource": "6923a5a1c87b43e59be660fba58a00118df6718f",
+    "readerActualInput": "fdc6304a584f4f002f7671898f69c06a2f009a11",
+    "provider": "071802122e8068b6699fe189da34a5909b2a56a7",
+    "stdout": "290d77a9bbdf676ba9f75a16eb8c6c72885fe1e9",
+    "result": "dfadf3fe80315ef93eb1bf930e9bdba66818721b"
+  },
+  "custody": {
+    "artifactID": 16605932804,
+    "bytes": 156556,
+    "sha256": "2a7542973b66c50ec8d3833d48f152113b815cc0b38bab5b51aa0a6afd3463ea",
+    "all23MembersReadAndCRCCheckedByActualReader": true,
+    "expandedBytes": 781727,
+    "hashOnlyPaths": [
+      {
+        "path": "devices.json",
+        "bytes": 22084,
+        "git": "14f9f63ecef3e5bde26b0176a3385ab29e587503",
+        "sha256": "3de6b145ea038577555a4343b7319738434342f298a672780dc2b438793b4a67"
+      },
+      {
+        "path": "preparation.json",
+        "bytes": 334415,
+        "git": "5dfd9d08b36ca8b5bba2c2b3ab65107ba4804ec0",
+        "sha256": "754af45384956e9b52700acaf82f7750c0feb0facccf15aa7a88b7c4eaff5c69"
+      },
+      {
+        "path": "proof-inputs.json",
+        "bytes": 334415,
+        "git": "5dfd9d08b36ca8b5bba2c2b3ab65107ba4804ec0",
+        "sha256": "754af45384956e9b52700acaf82f7750c0feb0facccf15aa7a88b7c4eaff5c69"
+      },
+      {
+        "path": "runtimes.json",
+        "bytes": 60604,
+        "git": "a371b7493c410cd28048a4228d2cf43edc1e4c5f",
+        "sha256": "98c85285a4d1f588632082ac671813648cf8bec18aa505494fb2ef880b7215b4"
+      },
+      {
+        "path": "verified-environment.json",
+        "bytes": 19383,
+        "git": "827e17f9ff1a9339e8f37102e342a1a12e66d3bf",
+        "sha256": "97b667e4248b9b034efc6bfc44505f1d402da42ace1705dd28e0767b27601ce1"
+      }
+    ],
+    "zipDurablyPublished": false,
+    "wholePreparedSourceInventoryCustody": false,
+    "independentReaderProcessClosure": false,
+    "independentSimulatorClosure": false
+  },
+  "next": {
+    "action": "Join the original authorized cross-repository dependency read route and ownership before another selected original run",
+    "mainOwnerQuestion": "msg-080b8acce1784df9acdd53d5f2190c1a",
+    "newCredentialsOrSecretReads": 0,
+    "unchangedRedispatches": 0,
+    "SDK580PR61PermissionSeparate": true
+  },
+  "boundaries": [
+    "Six selectors remain NOT_RUN, not six XCTest failures or skips.",
+    "The original generated project has no iTorahShortcutsKit dependency.",
+    "No full app, domain persistence, actual Shortcuts/Share/Snippet, next-action roundtrip, physical-device or release acceptance.",
+    "No result is transferred to an evidence-only descendant as new execution.",
+    "Performance report COMPLETE means a completed report; estimated savings are not measurements.",
+    "Original failed run and earlier incomplete observation are preserved."
+  ]
+}

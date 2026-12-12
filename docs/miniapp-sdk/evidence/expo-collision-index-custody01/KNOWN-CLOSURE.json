@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_CORRECTED_INDEX_EXPORT_KNOWN_SCOPE_CLOSURE",
+  "source": {
+    "role": "exporter",
+    "gitBlob": "342deacb12e78c3bfa9dde09eeb72a13040db551",
+    "bytes": 16636,
+    "sha256": "07ddd1c9e7bab442b7b1db8363a2f51eeea9cf10852fe7cf5771f7189eb874bc"
+  },
+  "job": "job_b730b82a9b8b",
+  "observerSource": "import os,pathlib,socket,json,time,datetime,signal,shutil\nsignal.signal(signal.SIGALRM,lambda *_:os._exit(124));signal.alarm(8)\nassert os.getuid()==999 and socket.gethostname()==\"development-server\"\nknown=[{\"role\":\"controller\",\"pid\":1576096,\"pgid\":1576096,\"startTicks\":None},{\"role\":\"original-gh-post\",\"pid\":1576101,\"pgid\":1576101,\"startTicks\":\"99010366\"},{\"role\":\"original-gh-get\",\"pid\":1576107,\"pgid\":1576107,\"startTicks\":\"99010487\"}]\ngroups={r[\"pgid\"] for r in known};observations=[]\nfor seq in range(2):\n rows=[];denied=[];foreign=owned=seen=0\n for p in pathlib.Path(\"/proc\").iterdir():\n  if not p.name.isdigit():continue\n  seen+=1;assert seen<=4096\n  try:\n   if p.stat().st_uid!=999:foreign+=1;continue\n   owned+=1\n   fields=(p/\"stat\").read_text().rsplit(\")\",1)[1].split()\n   if int(fields[2]) in groups:rows.append({\"pid\":int(p.name),\"pgid\":int(fields[2]),\"startTicks\":fields[19],\"state\":fields[0]})\n  except FileNotFoundError:continue\n  except PermissionError:denied.append(int(p.name))\n statuses=[dict(r,PIDExists=pathlib.Path(\"/proc\",str(r[\"pid\"])).exists()) for r in known]\n item={\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"known\":statuses,\n       \"visibleOwnedGroupMembers\":rows,\"ownedProcessesInspected\":owned,\"foreignProcessesNotInspected\":foreign,\"deniedVisibility\":denied}\n observations.append(item)\n assert not rows and not any(r[\"PIDExists\"] for r in statuses)\n if seq==0:time.sleep(.25)\nmem=int(next(line.split()[1] for line in pathlib.Path(\"/proc/meminfo\").read_text().splitlines() if line.startswith(\"MemAvailable:\")))*1024\nprint(json.dumps({\"kind\":\"ACTUAL_INDEX_EXPORT_INDEPENDENT_KNOWN_PROCESS_CLOSURE\",\"uid\":os.getuid(),\"host\":socket.gethostname(),\n \"observations\":observations,\"allKnownPIDsAndVisibleOwnedGroupsAbsentTwice\":True,\n \"uncapturedStartTicksRemainNull\":True,\"noGlobalProcessClosureClaim\":True,\n \"MemAvailableBytes\":mem,\"primaryFreeBytes\":shutil.disk_usage(\"/mnt/development/projects\").free,\n \"tmpfsFreeBytes\":shutil.disk_usage(\"/dev/shm\").free,\"observerCurrentRSSBytes\":int(pathlib.Path(\"/proc/self/statm\").read_text().split()[1])*os.sysconf(\"SC_PAGE_SIZE\"),\n \"signalsSent\":0,\"indexOrPayloadContentReads\":0,\"networkRequests\":0,\"filesWritten\":0},separators=(\",\",\":\")),flush=True)\nsignal.alarm(0)\n",
+  "observerSourceIdentity": {
+    "gitBlob": "98a85a47ee2cc50ed10ed0eb17624bd12b3a9100",
+    "bytes": 2253,
+    "sha256": "4be33c6ad5f6cc77322fcf2cba9f3e85c77efd4d7001a9b0ca3035a4b938627e"
+  },
+  "originalObserverReuse": {
+    "parentReceipt": "a98f16e295858891d2c8287a39774b95e337f226",
+    "parentSource": {
+      "gitBlob": "2f44d2ffe24ec4de0b4a7ad0f160bef34f69d1ae",
+      "bytes": 2272,
+      "sha256": "cd07f459740e6eaade7cb53b8e7bfdbf2d3477b343700f72d9dc29f409c920b5"
+    },
+    "groups": [
+      {
+        "before": "known=[{\"role\":\"controller\",\"pid\":1561107,\"pgid\":1561107,\"startTicks\":None},{\"role\":\"positive-receiver\",\"pid\":1561114,\"pgid\":1561114,\"startTicks\":\"98734853\"},{\"role\":\"negative-output-bound-receiver\",\"pid\":1561115,\"pgid\":1561115,\"startTicks\":\"98734905\"}]\n",
+        "after": "known=[{\"role\":\"controller\",\"pid\":1576096,\"pgid\":1576096,\"startTicks\":None},{\"role\":\"original-gh-post\",\"pid\":1576101,\"pgid\":1576101,\"startTicks\":\"99010366\"},{\"role\":\"original-gh-get\",\"pid\":1576107,\"pgid\":1576107,\"startTicks\":\"99010487\"}]\n"
+      },
+      {
+        "before": "ACTUAL_SYNTHETIC_STDIN_INDEPENDENT_KNOWN_PROCESS_CLOSURE",
+        "after": "ACTUAL_INDEX_EXPORT_INDEPENDENT_KNOWN_PROCESS_CLOSURE"
+      }
+    ],
+    "fullInverseExact": true,
+    "known": [
+      {
+        "role": "controller",
+        "pid": 1576096,
+        "pgid": 1576096,
+        "startTicks": null
+      },
+      {
+        "role": "original-gh-post",
+        "pid": 1576101,
+        "pgid": 1576101,
+        "startTicks": "99010366"
+      },
+      {
+        "role": "original-gh-get",
+        "pid": 1576107,
+        "pgid": 1576107,
+        "startTicks": "99010487"
+      }
+    ]
+  },
+  "invocation": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_d9371d7904a92eba",
+    "command": "/usr/bin/python3 -B -c 'import os,pathlib,socket,json,time,datetime,signal,shutil\nsignal.signal(signal.SIGALRM,lambda *_:os._exit(124));signal.alarm(8)\nassert os.getuid()==999 and socket.gethostname()==\"development-server\"\nknown=[{\"role\":\"controller\",\"pid\":1576096,\"pgid\":1576096,\"startTicks\":None},{\"role\":\"original-gh-post\",\"pid\":1576101,\"pgid\":1576101,\"startTicks\":\"99010366\"},{\"role\":\"original-gh-get\",\"pid\":1576107,\"pgid\":1576107,\"startTicks\":\"99010487\"}]\ngroups={r[\"pgid\"] for r in known};observations=[]\nfor seq in range(2):\n rows=[];denied=[];foreign=owned=seen=0\n for p in pathlib.Path(\"/proc\").iterdir():\n  if not p.name.isdigit():continue\n  seen+=1;assert seen<=4096\n  try:\n   if p.stat().st_uid!=999:foreign+=1;continue\n   owned+=1\n   fields=(p/\"stat\").read_text().rsplit(\")\",1)[1].split()\n   if int(fields[2]) in groups:rows.append({\"pid\":int(p.name),\"pgid\":int(fields[2]),\"startTicks\":fields[19],\"state\":fields[0]})\n  except FileNotFoundError:continue\n  except PermissionError:denied.append(int(p.name))\n statuses=[dict(r,PIDExists=pathlib.Path(\"/proc\",str(r[\"pid\"])).exists()) for r in known]\n item={\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"known\":statuses,\n       \"visibleOwnedGroupMembers\":rows,\"ownedProcessesInspected\":owned,\"foreignProcessesNotInspected\":foreign,\"deniedVisibility\":denied}\n observations.append(item)\n assert not rows and not any(r[\"PIDExists\"] for r in statuses)\n if seq==0:time.sleep(.25)\nmem=int(next(line.split()[1] for line in pathlib.Path(\"/proc/meminfo\").read_text().splitlines() if line.startswith(\"MemAvailable:\")))*1024\nprint(json.dumps({\"kind\":\"ACTUAL_INDEX_EXPORT_INDEPENDENT_KNOWN_PROCESS_CLOSURE\",\"uid\":os.getuid(),\"host\":socket.gethostname(),\n \"observations\":observations,\"allKnownPIDsAndVisibleOwnedGroupsAbsentTwice\":True,\n \"uncapturedStartTicksRemainNull\":True,\"noGlobalProcessClosureClaim\":True,\n \"MemAvailableBytes\":mem,\"primaryFreeBytes\":shutil.disk_usage(\"/mnt/development/projects\").free,\n \"tmpfsFreeBytes\":shutil.disk_usage(\"/dev/shm\").free,\"observerCurrentRSSBytes\":int(pathlib.Path(\"/proc/self/statm\").read_text().split()[1])*os.sysconf(\"SC_PAGE_SIZE\"),\n \"signalsSent\":0,\"indexOrPayloadContentReads\":0,\"networkRequests\":0,\"filesWritten\":0},separators=(\",\",\":\")),flush=True)\nsignal.alarm(0)\n'",
+    "timeout": 12,
+    "background": false
+  },
+  "provider": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"output\":\"{\\\"kind\\\":\\\"ACTUAL_INDEX_EXPORT_INDEPENDENT_KNOWN_PROCESS_CLOSURE\\\",\\\"uid\\\":999,\\\"host\\\":\\\"development-server\\\",\\\"observations\\\":[{\\\"atUTC\\\":\\\"2026-12-12T04:45:00.014626+00:00\\\",\\\"known\\\":[{\\\"role\\\":\\\"controller\\\",\\\"pid\\\":1576096,\\\"pgid\\\":1576096,\\\"startTicks\\\":null,\\\"PIDExists\\\":false},{\\\"role\\\":\\\"original-gh-post\\\",\\\"pid\\\":1576101,\\\"pgid\\\":1576101,\\\"startTicks\\\":\\\"99010366\\\",\\\"PIDExists\\\":false},{\\\"role\\\":\\\"original-gh-get\\\",\\\"pid\\\":1576107,\\\"pgid\\\":1576107,\\\"startTicks\\\":\\\"99010487\\\",\\\"PIDExists\\\":false}],\\\"visibleOwnedGroupMembers\\\":[],\\\"ownedProcessesInspected\\\":46,\\\"foreignProcessesNotInspected\\\":165,\\\"deniedVisibility\\\":[]},{\\\"atUTC\\\":\\\"2026-12-12T04:45:00.269972+00:00\\\",\\\"known\\\":[{\\\"role\\\":\\\"controller\\\",\\\"pid\\\":1576096,\\\"pgid\\\":1576096,\\\"startTicks\\\":null,\\\"PIDExists\\\":false},{\\\"role\\\":\\\"original-gh-post\\\",\\\"pid\\\":1576101,\\\"pgid\\\":1576101,\\\"startTicks\\\":\\\"99010366\\\",\\\"PIDExists\\\":false},{\\\"role\\\":\\\"original-gh-get\\\",\\\"pid\\\":1576107,\\\"pgid\\\":1576107,\\\"startTicks\\\":\\\"99010487\\\",\\\"PIDExists\\\":false}],\\\"visibleOwnedGroupMembers\\\":[],\\\"ownedProcessesInspected\\\":46,\\\"foreignProcessesNotInspected\\\":165,\\\"deniedVisibility\\\":[]}],\\\"allKnownPIDsAndVisibleOwnedGroupsAbsentTwice\\\":true,\\\"uncapturedStartTicksRemainNull\\\":true,\\\"noGlobalProcessClosureClaim\\\":true,\\\"MemAvailableBytes\\\":3571609600,\\\"primaryFreeBytes\\\":182870016,\\\"tmpfsFreeBytes\\\":753418240,\\\"observerCurrentRSSBytes\\\":13049856,\\\"signalsSent\\\":0,\\\"indexOrPayloadContentReads\\\":0,\\\"networkRequests\\\":0,\\\"filesWritten\\\":0}\",\"duration\":0.34,\"returncode\":0}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "output": "{\"kind\":\"ACTUAL_INDEX_EXPORT_INDEPENDENT_KNOWN_PROCESS_CLOSURE\",\"uid\":999,\"host\":\"development-server\",\"observations\":[{\"atUTC\":\"2026-12-12T04:45:00.014626+00:00\",\"known\":[{\"role\":\"controller\",\"pid\":1576096,\"pgid\":1576096,\"startTicks\":null,\"PIDExists\":false},{\"role\":\"original-gh-post\",\"pid\":1576101,\"pgid\":1576101,\"startTicks\":\"99010366\",\"PIDExists\":false},{\"role\":\"original-gh-get\",\"pid\":1576107,\"pgid\":1576107,\"startTicks\":\"99010487\",\"PIDExists\":false}],\"visibleOwnedGroupMembers\":[],\"ownedProcessesInspected\":46,\"foreignProcessesNotInspected\":165,\"deniedVisibility\":[]},{\"atUTC\":\"2026-12-12T04:45:00.269972+00:00\",\"known\":[{\"role\":\"controller\",\"pid\":1576096,\"pgid\":1576096,\"startTicks\":null,\"PIDExists\":false},{\"role\":\"original-gh-post\",\"pid\":1576101,\"pgid\":1576101,\"startTicks\":\"99010366\",\"PIDExists\":false},{\"role\":\"original-gh-get\",\"pid\":1576107,\"pgid\":1576107,\"startTicks\":\"99010487\",\"PIDExists\":false}],\"visibleOwnedGroupMembers\":[],\"ownedProcessesInspected\":46,\"foreignProcessesNotInspected\":165,\"deniedVisibility\":[]}],\"allKnownPIDsAndVisibleOwnedGroupsAbsentTwice\":true,\"uncapturedStartTicksRemainNull\":true,\"noGlobalProcessClosureClaim\":true,\"MemAvailableBytes\":3571609600,\"primaryFreeBytes\":182870016,\"tmpfsFreeBytes\":753418240,\"observerCurrentRSSBytes\":13049856,\"signalsSent\":0,\"indexOrPayloadContentReads\":0,\"networkRequests\":0,\"filesWritten\":0}",
+      "duration": 0.34,
+      "returncode": 0
+    },
+    "isError": false
+  },
+  "record": {
+    "kind": "ACTUAL_INDEX_EXPORT_INDEPENDENT_KNOWN_PROCESS_CLOSURE",
+    "uid": 999,
+    "host": "development-server",
+    "observations": [
+      {
+        "atUTC": "2026-12-12T04:45:00.014626+00:00",
+        "known": [
+          {
+            "role": "controller",
+            "pid": 1576096,
+            "pgid": 1576096,
+            "startTicks": null,
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-post",
+            "pid": 1576101,
+            "pgid": 1576101,
+            "startTicks": "99010366",
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-get",
+            "pid": 1576107,
+            "pgid": 1576107,
+            "startTicks": "99010487",
+            "PIDExists": false
+          }
+        ],
+        "visibleOwnedGroupMembers": [],
+        "ownedProcessesInspected": 46,
+        "foreignProcessesNotInspected": 165,
+        "deniedVisibility": []
+      },
+      {
+        "atUTC": "2026-12-12T04:45:00.269972+00:00",
+        "known": [
+          {
+            "role": "controller",
+            "pid": 1576096,
+            "pgid": 1576096,
+            "startTicks": null,
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-post",
+            "pid": 1576101,
+            "pgid": 1576101,
+            "startTicks": "99010366",
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-get",
+            "pid": 1576107,
+            "pgid": 1576107,
+            "startTicks": "99010487",
+            "PIDExists": false
+          }
+        ],
+        "visibleOwnedGroupMembers": [],
+        "ownedProcessesInspected": 46,
+        "foreignProcessesNotInspected": 165,
+        "deniedVisibility": []
+      }
+    ],
+    "allKnownPIDsAndVisibleOwnedGroupsAbsentTwice": true,
+    "uncapturedStartTicksRemainNull": true,
+    "noGlobalProcessClosureClaim": true,
+    "MemAvailableBytes": 3571609600,
+    "primaryFreeBytes": 182870016,
+    "tmpfsFreeBytes": 753418240,
+    "observerCurrentRSSBytes": 13049856,
+    "signalsSent": 0,
+    "indexOrPayloadContentReads": 0,
+    "networkRequests": 0,
+    "filesWritten": 0
+  },
+  "limits": {
+    "controllerStartTicksCaptured": false,
+    "childStartTicksCaptured": true,
+    "arbitraryDetachedDescendantsProvenAbsent": false,
+    "foreignUIDProcessesInspected": false,
+    "observerOwnIndependentClosureProven": false,
+    "SentinelControlFileRemovalIndependentlyObserved": false,
+    "signalsSent": 0,
+    "networkRequests": 0,
+    "indexOrPayloadContentReads": 0
+  },
+  "futureScope": {
+    "exporterInclusiveRSS128MiB": "RETURNED_AFTER_NATURAL_TERMINAL_AND_TWO_KNOWN_SCOPE_OBSERVATIONS",
+    "primaryOwn16MiB": "NO_PAYLOAD_OUTPUT_ALLOCATION_CREATED; TEMPORARY_SENTINEL_SOURCE_CLEANUP_REQUESTED",
+    "retainedIndexAndPayloads": "UNCHANGED_RETAINED",
+    "retirementAuthorized": false
+  }
+}

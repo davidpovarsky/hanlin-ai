@@ -1,0 +1,53 @@
+✔ manifest declarations/schema match the installed original source and provenance (30.725071ms)
+✔ genuine action references, legacy controls and nullable optional fields validate (12.505544ms)
+✔ installed network declarations preserve the generated wildcard and reject malformed hosts (20.227871ms)
+✔ deep original package paths preserve traversal and NAME_MAX boundaries (6.729837ms)
+✔ original semantic and JSON shape errors include precise manifest locations (8.514811ms)
+✔ build keeps exact root widget.json, original JSX, declared assets and preview in a real archive (2359.142063ms)
+✔ original JSX semantic errors use the actual TypeScript compiler even with checkJs disabled in project config (526.401339ms)
+✔ manifest declarations reject incorrect control shapes in the authoring type environment (463.272606ms)
+✔ changed original semantic rules cannot silently publish a stale authoring validator (14.756676ms)
+✔ original Settings 1.0 and Bluetooth manifests work through the existing authoring route (408.960086ms)
+▶ original settings validation rejects invalid defaults, bounds, fields and permission versions
+  ✔ settings version (1.890821ms)
+  ✔ Bluetooth version (1.741774ms)
+  ✔ empty settings (0.792158ms)
+  ✔ too many settings (1.397347ms)
+  ✔ invalid key (0.813612ms)
+  ✔ case-insensitive keys (1.010862ms)
+  ✔ unknown kind (0.733372ms)
+  ✔ blank title (1.049261ms)
+  ✔ long title (0.973011ms)
+  ✔ toggle default (0.849781ms)
+  ✔ kind-specific fields (1.25938ms)
+  ✔ empty options (1.277052ms)
+  ✔ too many options (1.812931ms)
+  ✔ duplicate option (1.679997ms)
+  ✔ canonically equivalent options (1.6315ms)
+  ✔ control character option (0.892385ms)
+  ✔ unknown choice default (1.215399ms)
+  ✔ fractional text bound (1.084074ms)
+  ✔ large text bound (0.85321ms)
+  ✔ long text default (0.897425ms)
+  ✔ long placeholder (1.054523ms)
+  ✔ number range (0.84776ms)
+  ✔ number step (1.01377ms)
+  ✔ number default (1.019364ms)
+  ✔ invalid date (0.793474ms)
+  ✔ out-of-range date (0.794928ms)
+  ✔ lowercase color (0.780248ms)
+  ✔ place default (0.782495ms)
+  ✔ calendar permission (0.759698ms)
+  ✔ unknown setting field (0.583671ms)
+  ✔ non-scalar default (0.917021ms)
+  ✔ unknown option field (0.701572ms)
+✔ original settings validation rejects invalid defaults, bounds, fields and permission versions (39.417968ms)
+✔ new original Settings semantic changes still stop manifest generation (35.831789ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4507.43329

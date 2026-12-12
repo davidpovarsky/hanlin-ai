@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_COHERENT_MINIAPP_FACTORY_INSTANCE_SOURCE_REVIEW",
+  "status": "CLEAR_SOURCE_COMPOSITION_NATIVE_ACCEPTANCE_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+  "baseTree": "27ce21dc866fb1593ada41d150fb96f0ea708be4",
+  "author": "/root/shortcuts_source",
+  "independentSourcePeer": "561d72a05c1125e8888fe56639cc813f87b3c896",
+  "root": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sourceReceipt": "d572f351c1083ae48168c81075f7d2511a34b717",
+  "sourceMap": "548c6617222a9066f555b1044c9d61d8488f4b45",
+  "combinedPatch": "81071770b4964d05f6b27505a14ab54f32722128",
+  "rootWholePatchProof": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "before": {
+        "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+        "bytes": 21739,
+        "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516"
+      },
+      "after": {
+        "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+        "bytes": 21778,
+        "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+      },
+      "hunks": 1,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "before": {
+        "gitBlob": "8e2014c313f316438c60ea337a1d0d68dbd4ff4e",
+        "bytes": 10013,
+        "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67"
+      },
+      "after": {
+        "gitBlob": "98b845d15a202a419b04c902434ed615b34860cd",
+        "bytes": 12814,
+        "sha256": "1b96c0b5b79c1f067d362f8c2a2b7b585f2b5440f4a00cfd4158ae6258066dee"
+      },
+      "hunks": 3,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "before": {
+        "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+        "bytes": 202675,
+        "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c"
+      },
+      "after": {
+        "gitBlob": "d1803aa831e5e313ed95178904473cfa74499924",
+        "bytes": 210801,
+        "sha256": "ac72b4a9f56c952c12ea5b10336d6a48224c816270bdc00cf40b9f701418cdcb"
+      },
+      "hunks": 27,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "before": {
+        "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+        "bytes": 23420,
+        "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+      },
+      "after": {
+        "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+        "bytes": 43265,
+        "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+      },
+      "hunks": 7,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+      "before": {
+        "gitBlob": "b30673fa4c3ab9232a6153a8894ed67f991ddc2b",
+        "bytes": 1877,
+        "sha256": "0a0efd44f373f4069e39388b5a85a8b568943d8496abea6d121e246e9162f0db"
+      },
+      "after": {
+        "gitBlob": "9b90cf64100a4bd9ff136be8bb222466ec47a2de",
+        "bytes": 2852,
+        "sha256": "9e3ab9abc5092953eb3ad7581f978cbe56c5b84eb28252e3927034e0e70dad0c"
+      },
+      "hunks": 2,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "before": {
+        "gitBlob": "040e4fd169cc7621f014f218154d929dc60164c1",
+        "bytes": 23370,
+        "sha256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99"
+      },
+      "after": {
+        "gitBlob": "8208f8d5c8be769015f6f1d739feb43b272fb27b",
+        "bytes": 25647,
+        "sha256": "a58e963be37e18c2516061084828c93dd930ee501bf3a19eec968ed30d6c4d07"
+      },
+      "hunks": 1,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "before": {
+        "gitBlob": "521c6caa4882d5b0c2eca08ed7ce10f0ad0a0989",
+        "bytes": 4344,
+        "sha256": "51e5059bb9e1ec6848024bd31e5e4be78774dff600ad25e2ae2bd01b9c29bab8"
+      },
+      "after": {
+        "gitBlob": "2b8ace62bab048adeb72c1ae59df973ff0476750",
+        "bytes": 18183,
+        "sha256": "efb167a14c62fc07d59b3cd962fd862f7c0ff794255607ae942cf83e924b1c2a"
+      },
+      "hunks": 2,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift",
+      "before": null,
+      "after": {
+        "gitBlob": "8fec0946c4aed5df077ddf54494f869cd9af7bbb",
+        "bytes": 11840,
+        "sha256": "ebc072d507b209c3e49f0cdc3c4d15c0f242e7dbf66ecfcd82104cbd6b38a4fa"
+      },
+      "hunks": 1,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "rootSemanticReview": {
+    "originalFactory27HunksAndAllTenAddedTestMethodsRead": true,
+    "originalInstanceFiveFilesPreviouslyFullyReviewed": "5c061f4e69aef2af9a7a8dc5e93a13ec142ee560",
+    "allEightCurrentWholeSourcesJoined": true,
+    "all44HunksForwardAndReverseExact": true,
+    "noCustomProductionResolution": true,
+    "ownerOwnsServicesStoreCatalogDurableQueueAndForegroundContinuation": true,
+    "childPresentationAndCallbackStateIndependent": true,
+    "sessionOwnerStrongAndOwnerChildrenWeak": true,
+    "noNewStoreExecutorOrRuntimeCreatedByFactory": true,
+    "storeAssignedOnlyDuringOriginalInitializationAndChildReferenceCopy": true,
+    "sharedTransferAndActiveOperationAccounting": true,
+    "nativeAppliedOutcomePreservedAfterLateCancellationOrRetirement": true,
+    "noScriptedInputFrontierInvented": true,
+    "compiledProviderRequiresExplicitAdoption": true,
+    "existingServiceInitializersPreserved": true
+  },
+  "sourceScope": {
+    "production": 6,
+    "testFiles": 2,
+    "originalFactoryTestsPreserved": 13,
+    "originalFactoryTestsAdded": 10,
+    "instanceTestsAdded": 6,
+    "swiftUIConditionalTests": 1,
+    "totalNewDeclared": 16,
+    "actualTestsExecuted": 0
+  },
+  "protectedDependencies": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "gitBlob": "11afb60199e29a8c88d5cedf782bfe6ea9454800",
+      "bytes": 8682,
+      "sha256": "a544e891aa747e36892530b4e1447e4b429983d0fced8425e7a49ae2c5477cce"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "gitBlob": "68a05347caefdadf1aebf5cf9018ae050074cdbf",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "gitBlob": "6a24cee7c92d87ee2ae1cda3c947ea4931e9ce08",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "gitBlob": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+      "bytes": 10577,
+      "sha256": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "gitBlob": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+      "bytes": 20137,
+      "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6"
+    }
+  ],
+  "existingValidationRoute": {
+    "receipt": "07a60a6c4d595e8b35d3525162ead0f107e98ef6",
+    "peer": "cc445df2aaef3b40c1f413d2606351a83d586c30",
+    "workflow": 360824688,
+    "workflowBlob": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+    "scope": "widget-package",
+    "filter": "HanlinMiniAppInstancePortTests",
+    "expectedNativeCoreMethods": 6,
+    "mandatoryNodeCallbacks": 9,
+    "privateDependenciesInThisPackage": 0,
+    "runner": "xcode-27",
+    "jobDeadlineMinutes": 30,
+    "numericalResourceFloorDefinedByWorkflow": false,
+    "actualRunnerAndTestResults": "NOT_RUN; must be observed for actual candidate"
+  },
+  "remaining": {
+    "fullAppFactoryTen": "Blocked on genuine two-private-repository dependency access; single-target canonical helper is not simultaneous dual access.",
+    "nativeEditorAdapter": "Owner source courier f50e received separately, not integrated or accepted by this composition.",
+    "registeredProductionProviderAdoption": "Original M TextStudio owner active; not included here.",
+    "scriptedSnapshotAndInputDrain": "not implemented or accepted",
+    "physicalDeviceShortcutsShareSnippet": "NOT_RUN"
+  },
+  "publication": "Only this exact reviewed source overlay plus immutable evidence; no Main/f91 merge, dependency lock, version, signing or workflow edit."
+}

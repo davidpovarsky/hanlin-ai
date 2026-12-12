@@ -1,0 +1,797 @@
+Fetching https://github.com/davidpovarsky/swift-ai-sdk.git
+[1/13492] Fetching swift-ai-sdk
+Fetched https://github.com/davidpovarsky/swift-ai-sdk.git (1.12s)
+Fetching https://github.com/apple/swift-atomics.git
+Fetching https://github.com/weichsel/ZIPFoundation.git
+[1/1937] Fetching swift-atomics
+[1938/9646] Fetching swift-atomics, zipfoundation
+Fetched https://github.com/weichsel/ZIPFoundation.git (0.94s)
+Fetched https://github.com/apple/swift-atomics.git (0.94s)
+Fetching https://github.com/open-telemetry/opentelemetry-swift-core.git
+Fetching https://github.com/SwiftyJSON/SwiftyJSON.git
+[1/15241] Fetching opentelemetry-swift-core
+[7470/21570] Fetching opentelemetry-swift-core, swiftyjson
+Fetched https://github.com/SwiftyJSON/SwiftyJSON.git (0.88s)
+Fetched https://github.com/open-telemetry/opentelemetry-swift-core.git (0.88s)
+Fetching https://github.com/apple/swift-argument-parser
+[1/19489] Fetching swift-argument-parser
+Fetched https://github.com/apple/swift-argument-parser (0.96s)
+Computing version for https://github.com/apple/swift-argument-parser
+Computed https://github.com/apple/swift-argument-parser at 1.8.2 (3.32s)
+Computing version for https://github.com/weichsel/ZIPFoundation.git
+warning: 'zipfoundation': /Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Computed https://github.com/weichsel/ZIPFoundation.git at 0.9.19 (0.83s)
+Computing version for https://github.com/open-telemetry/opentelemetry-swift-core.git
+warning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Computed https://github.com/open-telemetry/opentelemetry-swift-core.git at 2.6.0 (3.85s)
+Computing version for https://github.com/SwiftyJSON/SwiftyJSON.git
+Computed https://github.com/SwiftyJSON/SwiftyJSON.git at 5.0.1 (2.82s)
+Computing version for https://github.com/apple/swift-atomics.git
+Computed https://github.com/apple/swift-atomics.git at 1.3.1 (0.40s)
+Creating working copy for https://github.com/open-telemetry/opentelemetry-swift-core.git
+Working copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0
+Creating working copy for https://github.com/SwiftyJSON/SwiftyJSON.git
+Working copy of https://github.com/SwiftyJSON/SwiftyJSON.git resolved at 5.0.1
+Creating working copy for https://github.com/weichsel/ZIPFoundation.git
+Working copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.19
+Creating working copy for https://github.com/apple/swift-atomics.git
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+Creating working copy for https://github.com/apple/swift-argument-parser
+Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+Creating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git
+Working copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+warning: 'zipfoundation': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+warning: 'opentelemetry-swift-core': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Building for debugging...
+[Computing dependencies]
+[Provisioning 2 / 81]
+[Constructing description]
+[Pre-planning 1 / 2020]
+[Planning 272 / 2020]
+[Planning 697 / 2020]
+[Planning 1220 / 2020]
+[Planning 1636 / 2020]
+[Planning deferred tasks]
+[Creating build graph]
+[Constructing 898 / 4464]
+[Starting]
+[45 / 989] ZIPFoundation_ZIPFoundation
+[127 / 989] HanlinScriptStore
+[191 / 989] HanlinScriptExtensions
+[302 / 989] HanlinPlatformContracts
+[386 / 989] AISDKZodAdapter
+[419 / 989] HanlinPlatform_HanlinScriptWidgetOriginal
+[430 / 989] HanlinPlatform_HanlinScriptingSDK
+[440 / 989]
+[454 / 989] HanlinPlatform_HanlinScriptExtensions
+[470 / 989]
+[481 / 989]
+[485 / 996] HanlinPlatformContracts
+[486 / 1038] OpenTelemetryApi
+[488 / 1082] AISDKProvider
+[490 / 1125]
+[492 / 1163]
+[495 / 1163]
+[498 / 1163]
+[504 / 1171]
+[510 / 1171]
+[516 / 1171]
+[522 / 1171]
+[526 / 1171]
+[530 / 1171]
+[535 / 1171]
+[539 / 1171]
+[544 / 1171]
+[548 / 1171]
+[554 / 1171]
+[555 / 1171]
+[557 / 1171]
+[560 / 1171]
+[564 / 1171]
+[567 / 1171]
+[572 / 1171]
+[576 / 1171]
+[579 / 1171]
+[582 / 1171]
+[586 / 1171]
+[590 / 1171]
+[594 / 1171]
+[597 / 1171]
+[600 / 1171]
+[602 / 1171]
+[605 / 1171]
+[609 / 1171]
+[610 / 1171]
+[611 / 1171]
+[614 / 1171]
+[616 / 1171]
+[618 / 1171]
+[621 / 1171] EventSourceParser
+[624 / 1171]
+[625 / 1171] EventSourceParser
+[628 / 1171] EventSourceParser
+[634 / 1171]
+[635 / 1171] OpenTelemetryApi
+[638 / 1171] AISDKProvider
+[640 / 1171] SwiftyJSON
+[640 / 1171] ZIPFoundation
+[653 / 1171] SwiftyJSON
+[660 / 1171]
+[661 / 1171] ZIPFoundation-product
+[663 / 1171]
+[664 / 1171] HanlinExtensionContracts
+[678 / 1171] ZIPFoundation
+[679 / 1171] HanlinPlatformContracts
+[681 / 1171] HanlinPlatformContracts
+[686 / 1171] SwiftyJSON-product
+[688 / 1171] OpenTelemetrySdk
+[690 / 1171] ZIPFoundation
+[692 / 1171] OpenTelemetryApi
+[693 / 1171] OpenTelemetryApi
+[694 / 1171] OpenTelemetryApi
+[695 / 1171] HanlinPlatformContracts
+[696 / 1171] HanlinPlatformContracts
+[698 / 1171] OpenTelemetryApi
+[699 / 1171] HanlinScriptContracts
+[702 / 1171] EventSourceParser
+[703 / 1171] EventSourceParser
+[704 / 1171] AISDKProvider
+[706 / 1171] EventSourceParser
+[708 / 1171] HanlinPlatformContracts
+[710 / 1171] AISDKProvider
+[711 / 1171]
+[713 / 1171] SwiftyJSON
+[714 / 1171] ZIPFoundation
+[718 / 1172] HanlinPlatformContracts
+[720 / 1179] HanlinExtensionContracts
+[723 / 1179] OpenTelemetrySdk
+[724 / 1179] OpenTelemetrySdk
+[727 / 1179] OpenTelemetrySdk
+[732 / 1179] OpenTelemetrySdk
+[733 / 1179] OpenTelemetrySdk-product
+[735 / 1179] OpenTelemetrySdk-product
+[736 / 1180]
+[738 / 1184] HanlinScriptContracts
+[740 / 1184] HanlinScriptContracts
+[742 / 1184] HanlinScriptContracts
+[748 / 1184]
+[751 / 1185]
+[752 / 1186]
+[754 / 1190] HanlinScriptRuntime
+[757 / 1194] HanlinScriptingSDK
+[764 / 1196] HanlinScriptRuntime
+[765 / 1196] HanlinScriptingSDKTests-product
+[775 / 1196] HanlinScriptRuntime
+[777 / 1196] HanlinScriptRuntime
+[791 / 1198]
+[795 / 1198]
+[797 / 1199] HanlinPlatformContractsTests-product
+[799 / 1205]
+[802 / 1240]
+[803 / 1240]
+[804 / 1240]
+[805 / 1244] AISDKZodAdapter
+[805 / 1244]
+[807 / 1244]
+[816 / 1282]
+[818 / 1282]
+[823 / 1282]
+[825 / 1282]
+[827 / 1282]
+[830 / 1282]
+[833 / 1282]
+[835 / 1282]
+[837 / 1282]
+[839 / 1282]
+[843 / 1282]
+[845 / 1282]
+[847 / 1282]
+[849 / 1282]
+[851 / 1282]
+[854 / 1282]
+[856 / 1282] HanlinPlatformContractsTests-product
+[857 / 1282]
+[858 / 1282] HanlinPlatformContractsTests-product
+[860 / 1282] HanlinPlatformContractsTests-product
+[865 / 1282]
+[866 / 1282]
+[867 / 1282] HanlinMiniAppCore
+[868 / 1282]
+[869 / 1282] HanlinMiniAppCore
+[871 / 1282] HanlinMiniAppCore
+[877 / 1282]
+[879 / 1282]
+[880 / 1282]
+[883 / 1282] HanlinScriptStore
+[884 / 1282] HanlinScriptStore
+[886 / 1282] HanlinScriptDeviceServices
+[887 / 1282] HanlinScriptDeviceServices
+[888 / 1282] HanlinScriptDeviceServices
+[890 / 1282] HanlinScriptDeviceServices
+[895 / 1282] HanlinScriptDeviceServices
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:33:59: [1;33mwarning: [1;39mwill never be executed[0;0m
+ [0;36m31 |[0;0m             return .init(platformSupported: supported, configurationProvided: true,
+ [0;36m32 |[0;0m                          configuredProfileCount: configuration.profiles.count, configurationValid: true,
+ [0;36m33 |[0;0m                          configurationIssues: supported ? [] : ["physical_ios_18_required"],
+    [0;36m|[0;0m                                               |           `- [1;33mwarning: [1;39mwill never be executed[0;0m
+    [0;36m|[0;0m                                               `- [1;39mnote: [1;39mcondition always evaluates to false[0;0m
+ [0;36m34 |[0;0m                          configuredOperations: supported ? HanlinAppleAccessorySetupOperation.allCases : [.capabilities],
+ [0;36m35 |[0;0m                          configuredProfiles: summaries)
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:34:60: [1;33mwarning: [1;39mwill never be executed[0;0m
+ [0;36m32 |[0;0m                          configuredProfileCount: configuration.profiles.count, configurationValid: true,
+ [0;36m33 |[0;0m                          configurationIssues: supported ? [] : ["physical_ios_18_required"],
+ [0;36m34 |[0;0m                          configuredOperations: supported ? HanlinAppleAccessorySetupOperation.allCases : [.capabilities],
+    [0;36m|[0;0m                                                |           `- [1;33mwarning: [1;39mwill never be executed[0;0m
+    [0;36m|[0;0m                                                `- [1;39mnote: [1;39mcondition always evaluates to false[0;0m
+ [0;36m35 |[0;0m                          configuredProfiles: summaries)
+ [0;36m36 |[0;0m         } catch {
+[896 / 1282] HanlinScriptWidgetOriginal
+[897 / 1282] HanlinScriptWidgetOriginal
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSoundAnalysisService.swift:319:38: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m314 |[0;0m     }
+[0;36m315 |[0;0m     func startFile() {
+[0;36m316 |[0;0m         queue.async {
+    [0;36m|[0;0m                     |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m317 |[0;0m             guard !self.finished, case .file(let analyzer) = self.native else { return }
+[0;36m318 |[0;0m             self.started = true
+[0;36m319 |[0;0m             analyzer.analyze { [weak self] reachedEOF in self?.fileEnded(reachedEOF) }
+    [0;36m|[0;0m                                      |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                      `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m320 |[0;0m         }
+[0;36m321 |[0;0m     }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[899 / 1282] HanlinScriptDeviceServices
+[902 / 1282] HanlinPlatformContractsTests-product
+[903 / 1282] HanlinAppleCatalogExporter-product
+[906 / 1282] HanlinMiniAppCore
+[907 / 1282] AISDKZodAdapter
+[907 / 1282] AISDKProviderUtils
+[910 / 1282] HanlinScriptDeviceServicesTests-product
+[917 / 1283]
+[918 / 1284] HanlinScriptStore
+[920 / 1288] HanlinScriptStore
+[924 / 1364] HanlinScriptStore
+[930 / 1364]
+[932 / 1364]
+[934 / 1364]
+[937 / 1364]
+[941 / 1364]
+[943 / 1364]
+[945 / 1364]
+[947 / 1364]
+[949 / 1364]
+[952 / 1364]
+[954 / 1364]
+[958 / 1364]
+[960 / 1364]
+[962 / 1364]
+[964 / 1364]
+[965 / 1364]
+[968 / 1364]
+[971 / 1364]
+[972 / 1364]
+[975 / 1364]
+[977 / 1364]
+[980 / 1364]
+[982 / 1364]
+[985 / 1364]
+[987 / 1364]
+[989 / 1364]
+[992 / 1364]
+[994 / 1364] HanlinScriptStoreTests-product
+[1000 / 1364] HanlinScriptServices
+[1003 / 1364] HanlinMiniAppCore
+[1006 / 1364] HanlinScriptContracts-product
+[1011 / 1365] HanlinScriptingSDKTests-product
+[1014 / 1365]
+[1016 / 1365]
+[1021 / 1366] HanlinScriptContractsTests-product
+[1022 / 1366] HanlinScriptWidgetOriginal
+[1024 / 1369] HanlinScriptingSDKTests-product
+[1027 / 1373] HanlinScriptingSDKTests-product
+[1033 / 1373] HanlinScriptContractsTests-product
+[1038 / 1373] HanlinScriptWidgetOriginal
+[1042 / 1373] HanlinScriptWidgetOriginal
+[1047 / 1373] HanlinWidgetCompiler
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:75:28: [1;33mwarning: [1;39m'CLGeocoder' was deprecated in macOS 26.0: Use MapKit[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m73 |[0;0m                 return
+ [0;36m74 |[0;0m             }
+ [0;36m75 |[0;0m             let geocoder = CLGeocoder()
+    [0;36m|[0;0m                            `- [1;33mwarning: [1;39m'CLGeocoder' was deprecated in macOS 26.0: Use MapKit[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+ [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:77:51: [1;33mwarning: [1;39m'cancelGeocode()' was deprecated in macOS 26.0: Use MKGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m75 |[0;0m             let geocoder = CLGeocoder()
+ [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+ [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+    [0;36m|[0;0m                                                   `- [1;33mwarning: [1;39m'cancelGeocode()' was deprecated in macOS 26.0: Use MKGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m78 |[0;0m             geocoder.reverseGeocodeLocation(CLLocation(latitude: value.coordinate.latitude, longitude: value.coordinate.longitude)) { places, error in
+ [0;36m79 |[0;0m                 cancellation.complete()
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:78:22: [1;33mwarning: [1;39m'reverseGeocodeLocation(_:completionHandler:)' was deprecated in macOS 26.0: Use MKReverseGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+ [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+ [0;36m78 |[0;0m             geocoder.reverseGeocodeLocation(CLLocation(latitude: value.coordinate.latitude, longitude: value.coordinate.longitude)) { places, error in
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39m'reverseGeocodeLocation(_:completionHandler:)' was deprecated in macOS 26.0: Use MKReverseGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m79 |[0;0m                 cancellation.complete()
+ [0;36m80 |[0;0m                 guard error == nil else { finish(.failure(ScriptWidgetSystemServiceError.unavailable)); return }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[1048 / 1373] HanlinWidgetCompiler
+[1049 / 1373] HanlinScriptContractsTests-product
+[1053 / 1373] HanlinScriptContractsTests-product
+[1055 / 1374] HanlinScriptServicesTests-product
+[1056 / 1374] HanlinScriptServicesTests-product
+[1060 / 1374] AISDKZodAdapter
+[1064 / 1379] HanlinScriptServicesTests-product
+[1064 / 1379] HanlinAppleCatalogExporter-product
+[1067 / 1381] HanlinScriptServicesTests-product
+[1071 / 1381] HanlinScriptServicesTests-product
+[1073 / 1381] HanlinAppleCatalogExporter-product
+[1075 / 1381] HanlinScriptServicesTests-product
+[1077 / 1381] HanlinScriptingSDKTests-product
+[1078 / 1381] HanlinScriptContracts-product
+[1082 / 1382] HanlinScriptServices-product
+[1083 / 1382] HanlinScriptingSDK-product
+[1086 / 1383] HanlinScriptContractsTests-product
+[1087 / 1383] HanlinScriptWidgetOriginal
+[1090 / 1383]
+[1093 / 1383] HanlinScriptServicesTests-product
+[1094 / 1383] HanlinScriptContractsTests-product
+[1097 / 1383] HanlinScriptDeviceServicesTests-product
+[1100 / 1389] HanlinScriptDeviceServices-product
+[1102 / 1408] HanlinScriptRuntimeTests-product
+[1103 / 1408] HanlinAppleCatalogExporter-product
+[1105 / 1408] AISDKProviderUtils
+[1118 / 1408]
+[1120 / 1408]
+[1122 / 1408]
+[1123 / 1408]
+[1125 / 1408]
+[1127 / 1408]
+[1127 / 1408] HanlinScriptWidgetOriginal
+[1131 / 1408] HanlinScriptRuntimeTests-product
+[1136 / 1408] HanlinWidgetCompiler
+[1140 / 1408] HanlinWidgetCompiler
+[1146 / 1408] HanlinScriptCompiler
+[1147 / 1408] OpenAIProvider
+[1148 / 1408] AISDKProviderUtils
+[1150 / 1408] AISDKProviderUtils-product
+[1152 / 1410] OpenAICompatibleProvider
+[1153 / 1414] OpenAIProvider
+[1154 / 1414] OpenAIProvider
+[1155 / 1418] OpenAICompatibleProvider
+[1156 / 1418] OpenAIProvider
+[1157 / 1418] OpenAICompatibleProvider
+[1169 / 1418] OpenAIProvider-product
+[1170 / 1418] OpenAIProvider-product
+[1171 / 1418] OpenAIProvider-product
+[1172 / 1418] OpenAICompatibleProvider-product
+[1175 / 1418] HanlinScriptContractsTests-product
+[1175 / 1418] HanlinWidgetCompiler
+[1179 / 1420] HanlinScriptDeviceServicesTests-product
+[1180 / 1420] HanlinMiniAppCoreTests-product
+[1181 / 1432]
+[1182 / 1432]
+[1183 / 1432]
+[1184 / 1432]
+[1185 / 1436] HanlinMiniAppCoreTests-product
+[1187 / 1436]
+[1189 / 1436] HanlinMiniAppCoreTests-product
+[1191 / 1436] HanlinMiniAppCoreTests-product
+[1192 / 1436] HanlinScriptDeviceServicesTests-product
+[1204 / 1436] HanlinScriptDeviceServicesTests-product
+[1207 / 1436] HanlinScriptDeviceServicesTests-product
+[1208 / 1436] HanlinScriptDeviceServicesTests-product
+[1209 / 1436] HanlinMiniAppCoreTests-product
+[1212 / 1436] HanlinMiniAppCoreTests-product
+[1213 / 1436] HanlinExtensionContracts-product
+[1216 / 1437] HanlinScriptStoreTests-product
+[1217 / 1437] HanlinScriptStoreTests-product
+[1218 / 1441] HanlinScriptStoreTests-product
+[1226 / 1441] HanlinScriptStoreTests-product
+[1228 / 1441] HanlinScriptStoreTests-product
+[1228 / 1441] HanlinMiniAppCoreTests-product
+[1229 / 1441] HanlinWidgetCompiler
+[1230 / 1441]
+[1233 / 1442]
+[1235 / 1446] HanlinScriptCompiler
+[1236 / 1446] HanlinScriptCompiler
+[1238 / 1446] HanlinScriptCompiler
+[1245 / 1446] HanlinScriptStoreTests-product
+[1246 / 1446] HanlinScriptDeviceServicesTests-product
+[1247 / 1446] HanlinScriptCompilerTests-product
+[1250 / 1446] HanlinScriptCompiler-product
+[1251 / 1446]
+[1254 / 1450] GoogleProvider
+[1258 / 1458] AnthropicProvider
+[1259 / 1458] AISDKJSONSchema
+[1260 / 1462] AnthropicProvider
+[1263 / 1466] GatewayProvider
+[1275 / 1466] AISDKJSONSchema
+[1277 / 1466] AISDKJSONSchema
+[1289 / 1466] GoogleProvider-product
+[1290 / 1466] GoogleProvider-product
+[1292 / 1466] GatewayProvider
+[1294 / 1466] AnthropicProvider
+[1295 / 1466] GoogleProvider
+[1297 / 1466] GatewayProvider
+[1298 / 1466] AnthropicProvider-product
+[1299 / 1466] AISDKJSONSchema
+[1300 / 1466] AISDKProviderUtils
+[1301 / 1466] AISDKJSONSchema
+[1302 / 1466] SwiftAISDK
+[1305 / 1467]
+[1306 / 1467]
+[1308 / 1467] HanlinAppleCatalogExporter-product
+[1309 / 1467] HanlinScriptCompiler
+[1315 / 1467] HanlinScriptCompiler-product
+[1315 / 1467]
+[1318 / 1468] HanlinScriptCompilerTests-product
+[1320 / 1479] SwiftAISDK
+[1321 / 1483] HanlinScriptCompilerTests-product
+[1322 / 1483] SwiftAISDK
+[1324 / 1483] SwiftAISDK
+[1331 / 1483] HanlinScriptCompilerTests-product
+[1335 / 1483] SwiftAISDK-product
+[1336 / 1483] SwiftAISDK-product
+[1337 / 1483] SwiftAISDK-product
+[1339 / 1483] SwiftAISDK
+[1341 / 1483] SwiftAISDK
+[1341 / 1483] HanlinScriptCompilerTests-product
+[1347 / 1483] HanlinScriptCompilerTests-product
+[1349 / 1483] HanlinScriptCompilerTests-product
+[1349 / 1483] HanlinMiniAppCoreTests-product
+[1351 / 1484] HanlinAppleCatalogExporter-product
+[1352 / 1484] AISDKProviderUtils
+[1354 / 1484] OpenAICompatibleProvider
+[1355 / 1484] GoogleProvider
+[1357 / 1484] AnthropicProvider
+[1359 / 1484] HanlinScriptCompilerTests-product
+[1360 / 1484] HanlinScriptCompilerTests-product
+[1361 / 1484] SwiftAISDK
+[1361 / 1484] HanlinChatCore
+[1364 / 1488] HanlinChatCore
+[1366 / 1488] HanlinChatCore
+[1369 / 1488] HanlinChatCore
+[1372 / 1488] HanlinChatCore
+[1373 / 1489] HanlinScriptCompilerTests-product
+[1376 / 1489]
+[1378 / 1489] HanlinScriptUI
+[1379 / 1494]
+[1382 / 1494] HanlinScriptUI
+[1383 / 1494] HanlinScriptUI
+[1385 / 1494] HanlinScriptUI
+[1392 / 1495]
+[1394 / 1496]
+[1396 / 1500] HanlinScriptingApplicationRuntime
+[1397 / 1500] HanlinScriptingApplicationRuntime
+[1398 / 1505] HanlinChatCore
+[1404 / 1505] HanlinScriptingApplicationRuntime
+[1405 / 1505] HanlinScriptingApplicationRuntimeTests-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift:31:24: [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+ [0;36m29 |[0;0m     /// True in the widget extension, where WidgetKit draws the elements.
+ [0;36m30 |[0;0m     static let isWidgetExtension = Bundle.main.bundleURL.pathExtension == "appex"
+ [0;36m31 |[0;0m     private static let effectType: (any Decodable.Type)? = {
+    [0;36m|[0;0m                        |- [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+    [0;36m|[0;0m                        |- [1;39mnote: [1;39madd '@MainActor' to make static property 'effectType' part of global actor 'MainActor'[0;0m
+    [0;36m|[0;0m                        `- [1;39mnote: [1;39mdisable concurrency-safety checks if accesses are protected by an external synchronization mechanism[0;0m
+ [0;36m32 |[0;0m         guard isWidgetExtension else { return nil }
+ [0;36m33 |[0;0m         guard let type = _typeByName("9WidgetKit24_ClockHandRotationEffectV") as? any Decodable.Type else {
+
+[#MutableGlobalVariable]: <https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable>
+[1406 / 1505] HanlinScriptingApplicationRuntime
+[1409 / 1505] HanlinScriptExtensions
+[1415 / 1505] HanlinScriptExtensions-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift:31:24: [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+ [0;36m29 |[0;0m     /// True in the widget extension, where WidgetKit draws the elements.
+ [0;36m30 |[0;0m     static let isWidgetExtension = Bundle.main.bundleURL.pathExtension == "appex"
+ [0;36m31 |[0;0m     private static let effectType: (any Decodable.Type)? = {
+    [0;36m|[0;0m                        |- [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+    [0;36m|[0;0m                        |- [1;39mnote: [1;39madd '@MainActor' to make static property 'effectType' part of global actor 'MainActor'[0;0m
+    [0;36m|[0;0m                        `- [1;39mnote: [1;39mdisable concurrency-safety checks if accesses are protected by an external synchronization mechanism[0;0m
+ [0;36m32 |[0;0m         guard isWidgetExtension else { return nil }
+ [0;36m33 |[0;0m         guard let type = _typeByName("9WidgetKit24_ClockHandRotationEffectV") as? any Decodable.Type else {
+
+[#MutableGlobalVariable]: <https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable>
+[1416 / 1505] HanlinScriptExtensions-product
+[1419 / 1505] HanlinScriptingApplicationRuntimeTests-product
+[1421 / 1506]
+[1423 / 1509] HanlinLegacyWidgetStoreFixture
+[1426 / 1509] HanlinLegacyWidgetStoreFixture
+[1436 / 1509]
+[1438 / 1510] HanlinChatCoreTests-product
+[1440 / 1514] HanlinChatCoreTests-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift:232:16: [1;33mwarning: [1;39mvalue 'commit' was defined but never used; consider replacing with boolean test[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m230 |[0;0m         var summary = "Storage consistency verified."
+ [0;36m231 |[0;0m 
+ [0;36m232 |[0;0m         if let commit {
+     [0;36m|[0;0m                `- [1;33mwarning: [1;39mvalue 'commit' was defined but never used; consider replacing with boolean test[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m233 |[0;0m             if let actual = actualRevPrefix, let expected = commitSnapPrefix, actual != expected {
+ [0;36m234 |[0;0m                 failingStage = "checkedRevision"
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[1441 / 1514] HanlinChatCoreTests-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:98:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+ [0;36m96 |[0;0m     func validatedIntent() throws -> HanlinGenericWidgetActionIntent {
+ [0;36m97 |[0;0m         _ = try widgetExtensionCommand(commandJSON)
+ [0;36m98 |[0;0m         var intent = HanlinGenericWidgetActionIntent()
+    [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+ [0;36m99 |[0;0m         intent.commandJSON = commandJSON
+[0;36m100 |[0;0m         return intent
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:129:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m127 |[0;0m     func validatedIntent() throws -> HanlinSetWidgetValueIntent {
+[0;36m128 |[0;0m         _ = try widgetExtensionCommand(commandJSON)
+[0;36m129 |[0;0m         var intent = HanlinSetWidgetValueIntent()
+    [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m130 |[0;0m         intent.commandJSON = commandJSON
+[0;36m131 |[0;0m         intent.value = value
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[1442 / 1514] HanlinChatCoreTests-product
+[1445 / 1514] HanlinChatCoreTests-product
+[1449 / 1514] HanlinScriptExtensions
+[1451 / 1514] HanlinScriptUI-product
+[1452 / 1514] HanlinScriptExtensions
+[1454 / 1514] HanlinLegacyWidgetStoreFixture
+[1456 / 1515] HanlinScriptingApplicationRuntime
+[1458 / 1519] HanlinScriptingApplicationRuntime
+[1460 / 1519] HanlinScriptUITests-product
+[1462 / 1519] HanlinScriptUITests-product
+[1468 / 1519]
+[1470 / 1519]
+[1471 / 1519]
+[1473 / 1519]
+[1475 / 1520] HanlinScriptingApplicationRuntimeTests-product
+[1476 / 1520] HanlinScriptingApplicationRuntimeTests-product
+[1477 / 1520]
+[1477 / 1520] HanlinScriptingApplicationRuntimeTests-product
+[1479 / 1520]
+[1483 / 1520] HanlinScriptUITests-product
+[1485 / 1521] HanlinScriptExtensionsTests-product
+[1487 / 1525] HanlinScriptingApplicationRuntimeTests-product
+[1488 / 1525] HanlinScriptingApplicationRuntimeTests-product
+[1490 / 1531] HanlinScriptingApplicationRuntimeTests-product
+[1494 / 1531] HanlinScriptingApplicationRuntimeTests-product
+[1495 / 1531] HanlinScriptingApplicationRuntimeTests-product
+[1497 / 1531] HanlinScriptingApplicationRuntimeTests-product
+[1498 / 1531] HanlinScriptExtensionsTests-product
+[1499 / 1531] HanlinScriptExtensionsTests-product
+[1503 / 1531] HanlinScriptExtensionsTests-product
+[1509 / 1531] HanlinScriptExtensionsTests-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:155:15: [1;33mwarning: [1;39m'catch' block is unreachable because no errors are thrown in 'do' block[0;0m
+ [0;36m153 |[0;0m                 try output.seekToEnd()
+ [0;36m154 |[0;0m                 try output.write(contentsOf: bytes)
+ [0;36m155 |[0;0m             } catch {
+     [0;36m|[0;0m               `- [1;33mwarning: [1;39m'catch' block is unreachable because no errors are thrown in 'do' block[0;0m
+ [0;36m156 |[0;0m                 print("Original HTTP diagnostic could not record \(label)/\(phase): \(error)")
+ [0;36m157 |[0;0m             }
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:299:27: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m297 |[0;0m             try program.validate(engine: .scriptwidget)
+ [0;36m298 |[0;0m             try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(program.javaScript)
+ [0;36m299 |[0;0m             let context = try #require(JSContext())
+     [0;36m|[0;0m                           `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m300 |[0;0m             let native = try HanlinOriginalScriptWidgetSession(context: context,
+ [0;36m301 |[0;0m                 root: root.appending(path: label), identity: UUID().uuidString,
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+macro expansion #expect:2:7: [1;33mwarning: [1;39mresult of call to 'contains' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+`- /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetExecutionLimitTests.swift:94:83: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m92 |[0;0m         let encoded = String(decoding: try JSONEncoder().encode(source), as: UTF8.self)
+ [0;36m93 |[0;0m         context.evaluateScript("__scriptWidgetPrepareEval(\(encoded))")
+ [0;36m94 |[0;0m         [4;39m#expect((context.exception?.toString() ?? "").contains("caller-selected"))[0;0m
+    [0;36m|[0;0m         `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall((context.exception?.toString() ?? "").self,calling: {
+[0;36m    |[0;0m[0;36m2 |[0;0m   $0?.contains($1)
+[0;36m    |[0;0m  [0;36m|[0;0m       `- [1;33mwarning: [1;39mresult of call to 'contains' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m    |[0;0m[0;36m3 |[0;0m },"caller-selected",expression: .__fromFunctionCall(.__fromSyntaxNode(#"(context.exception?.toString() ?? "")"#),"contains",(nil,.__fromStringLiteral(#""caller-selected""#, "caller-selected"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         let declaration = HanlinNativePresentationMetadata(engine: .scriptwidget, sourcePath: "view.jsx", sourceFormat: "jsx")
+ [0;36m96 |[0;0m         #expect(throws: (any Error).self) {
+
+macro expansion #expect:1:60: [1;33mwarning: [1;39mleft side of nil coalescing operator '??' has non-optional type 'String?', so the right side is never used[0;0m
+`- /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetExecutionLimitTests.swift:94:83: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m92 |[0;0m         let encoded = String(decoding: try JSONEncoder().encode(source), as: UTF8.self)
+ [0;36m93 |[0;0m         context.evaluateScript("__scriptWidgetPrepareEval(\(encoded))")
+ [0;36m94 |[0;0m         [4;39m#expect((context.exception?.toString() ?? "").contains("caller-selected"))[0;0m
+    [0;36m|[0;0m         `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall(([4;39mcontext.exception?.toString()[0;0m ?? "").self,calling: {
+[0;36m    |[0;0m  [0;36m|[0;0m                                                            `- [1;33mwarning: [1;39mleft side of nil coalescing operator '??' has non-optional type 'String?', so the right side is never used[0;0m
+[0;36m    |[0;0m[0;36m2 |[0;0m   $0?.contains($1)
+[0;36m    |[0;0m[0;36m3 |[0;0m },"caller-selected",expression: .__fromFunctionCall(.__fromSyntaxNode(#"(context.exception?.toString() ?? "")"#),"contains",(nil,.__fromStringLiteral(#""caller-selected""#, "caller-selected"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         let declaration = HanlinNativePresentationMetadata(engine: .scriptwidget, sourcePath: "view.jsx", sourceFormat: "jsx")
+ [0;36m96 |[0;0m         #expect(throws: (any Error).self) {
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[1511 / 1531] HanlinScriptExtensionsTests-product
+[1516 / 1531] HanlinChatCoreTests-product
+[1518 / 1531] HanlinScriptingApplicationRuntimeTests-product
+[1518 / 1531] HanlinScriptExtensionsTests-product
+[1519 / 1531]
+[1522 / 1531]
+[1523 / 1531] HanlinChatCoreTests-product
+[1525 / 1531] HanlinScriptExtensionsTests-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:93:69: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'context.objectForKeyedSubscript("__captured")' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m91 |[0;0m                 context.setObject(begin, forKeyedSubscript: "__beginOriginalPromise" as NSString)
+ [0;36m92 |[0;0m                 context.evaluateScript("globalThis.__originalSettlements = []; globalThis.__captured = {token:'original'};")
+ [0;36m93 |[0;0m                 capturedObject = JSManagedValue(value: try #require([4;39mcontext.objectForKeyedSubscript("__captured")[0;0m))
+    [0;36m|[0;0m                                                                     `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'context.objectForKeyedSubscript("__captured")' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m94 |[0;0m                 context.evaluateScript("""
+ [0;36m95 |[0;0m                     (async function(captured) {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:123:16: [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m121 |[0;0m 
+[0;36m122 |[0;0m     func resolve(_ value: String) {
+[0;36m123 |[0;0m         native.onJavaScriptQueue [4;39m{ autoreleasepool { operation.resolve?.call(withArguments: [value]) } }[0;0m
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m124 |[0;0m     }
+[0;36m125 |[0;0m 
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:127:16: [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m125 |[0;0m 
+[0;36m126 |[0;0m     func reject(_ value: String) {
+[0;36m127 |[0;0m         native.onJavaScriptQueue [4;39m{ autoreleasepool { operation.reject?.call(withArguments: [value]) } }[0;0m
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m128 |[0;0m     }
+[0;36m129 |[0;0m 
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:368:53: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'HanlinOriginalScriptWidgetSession.supportScript("util.js")' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m366 |[0;0m                 context.exceptionHandler = { _, error in failed(error?.toString() ?? "Native HTTP fixture exception") }
+ [0;36m367 |[0;0m                 context.evaluateScript("globalThis.$storage = {set: __httpTestStore};")
+ [0;36m368 |[0;0m                 context.evaluateScript(try #require([4;39mHanlinOriginalScriptWidgetSession.supportScript("util.js")[0;0m))
+     [0;36m|[0;0m                                                     `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'HanlinOriginalScriptWidgetSession.supportScript("util.js")' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m369 |[0;0m                 context.evaluateScript(program.javaScript)
+ [0;36m370 |[0;0m                 recordStage(label, "evaluating")
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1488:13: [1;33mwarning: [1;39mvariable 'toggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1486 |[0;0m         let toggleCommand = HanlinWidgetActionCommand(context: context, actionID: "backup", desiredValue: false)
+[0;36m1487 |[0;0m         let toggleOriginal = try HanlinSetWidgetValueIntent(command: toggleCommand, value: false)
+[0;36m1488 |[0;0m         var toggle = try HanlinSetExtensionWidgetValueIntent(wrapping: toggleOriginal)
+     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'toggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1489 |[0;0m         for value in [true, true, false, false] {
+[0;36m1490 |[0;0m             // App Intents may restore the intended Boolean after initialization.
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1538:17: [1;33mwarning: [1;39mvariable 'restored' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1536 |[0;0m             // Exercise the real entry points with parameters restored by the OS,
+[0;36m1537 |[0;0m             // so initializer-only validation cannot admit a different context.
+[0;36m1538 |[0;0m             var restored = HanlinWidgetExtensionActionIntent()
+     [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'restored' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1539 |[0;0m             restored.commandJSON = original.commandJSON
+[0;36m1540 |[0;0m             await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1543:17: [1;33mwarning: [1;39mvariable 'restoredToggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1541 |[0;0m                 _ = try await restored.perform()
+[0;36m1542 |[0;0m             }
+[0;36m1543 |[0;0m             var restoredToggle = HanlinSetExtensionWidgetValueIntent()
+     [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'restoredToggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1544 |[0;0m             restoredToggle.commandJSON = originalToggle.commandJSON
+[0;36m1545 |[0;0m             restoredToggle.value = true
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1550:13: [1;33mwarning: [1;39mvariable 'oversized' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1548 |[0;0m             }
+[0;36m1549 |[0;0m         }
+[0;36m1550 |[0;0m         var oversized = HanlinWidgetExtensionActionIntent()
+     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'oversized' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1551 |[0;0m         oversized.commandJSON = String(repeating: " ", count: 256 * 1_024 + 1)
+[0;36m1552 |[0;0m         await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1555:13: [1;33mwarning: [1;39mvariable 'malformed' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1553 |[0;0m             _ = try await oversized.perform()
+[0;36m1554 |[0;0m         }
+[0;36m1555 |[0;0m         var malformed = HanlinSetExtensionWidgetValueIntent()
+     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'malformed' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1556 |[0;0m         malformed.commandJSON = "{"
+[0;36m1557 |[0;0m         await #expect(throws: DecodingError.self) {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1586:25: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])' never equals 'nil' (from macro 'require')[0;0m
+[0;36m1584 |[0;0m     let image = try #require(renderer.cgImage)
+[0;36m1585 |[0;0m     #expect(image.width == 360 && image.height == 320)
+[0;36m1586 |[0;0m     return try #require([4;39mNSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])[0;0m)
+     [0;36m|[0;0m                         `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])' never equals 'nil' (from macro 'require')[0;0m
+[0;36m1587 |[0;0m }
+[0;36m1588 |[0;0m #endif
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift:395:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m393 |[0;0m     @Test(arguments: ["", "latest", "../ResumeQueue"])
+[0;36m394 |[0;0m     func cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value: String) async throws {
+[0;36m395 |[0;0m         var intent = HanlinCancelInvocationIntent()
+    [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m396 |[0;0m         intent.invocationID = value
+[0;36m397 |[0;0m         do {
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[1526 / 1531] HanlinScriptExtensionsTests-product
+[1527 / 1531] HanlinScriptExtensionsTests-product
+[1528 / 1531] HanlinScriptExtensionsTests-product
+[1529 / 1531] HanlinScriptExtensionsTests-product
+Build complete! (348.26 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original widget execution ownership" started.
+◇ Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() started.
+✘ Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:130:13: Expectation failed: HanlinOriginalScriptWidgetSession.globalAPIs.contains("$settings")
+↳ HanlinOriginalScriptWidgetSession.globalAPIs.contains("$settings") → false
+↳   HanlinOriginalScriptWidgetSession.globalAPIs → ["$alarms", "$calendar", "$component", "$console", "$contacts", "$device", "$documents", "$dynamic_island", "$element", "$error", "$fetch", "$file", "$getenv", "$health", "$home", "$http", "$icloud", "$import", "$location", "$maps", "$music", "$notifications", "$photos", "$reminders", "$render", "$runtime", "$services", "$storage", "$system", "$weather", "$xml", "console", "fetch"]
+✘ Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:131:13: Expectation failed: HanlinOriginalScriptWidgetSession.globalAPIs.contains("$bluetooth")
+↳ HanlinOriginalScriptWidgetSession.globalAPIs.contains("$bluetooth") → false
+↳   HanlinOriginalScriptWidgetSession.globalAPIs → ["$alarms", "$calendar", "$component", "$console", "$contacts", "$device", "$documents", "$dynamic_island", "$element", "$error", "$fetch", "$file", "$getenv", "$health", "$home", "$http", "$icloud", "$import", "$location", "$maps", "$music", "$notifications", "$photos", "$reminders", "$render", "$runtime", "$services", "$storage", "$system", "$weather", "$xml", "console", "fetch"]
+✘ Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:132:13: Expectation failed: context.evaluateScript("typeof $bluetooth !== 'undefined'")?.toBool() == true
+↳ context.evaluateScript("typeof $bluetooth !== 'undefined'")?.toBool() == true → false
+↳   context.evaluateScript("typeof $bluetooth !== 'undefined'")?.toBool() → false
+↳     some → false
+↳     some → true
+✘ Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:133:13: Expectation failed: context.evaluateScript("""
+                (function () {
+                  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "$settings");
+                  return !!descriptor && typeof descriptor.get === "function" &&
+                    descriptor.set === undefined && !descriptor.configurable && !descriptor.enumerable;
+                })()
+                """)?.toBool() == true
+↳ context.evaluateScript("""
+                  (function () {
+                    const descriptor = Object.getOwnPropertyDescriptor(globalThis, "$settings");
+                    return !!descriptor && typeof descriptor.get === "function" &&
+                      descriptor.set === undefined && !descriptor.configurable && !descriptor.enumerable;
+                  })()
+                  """)?.toBool() == true → false
+↳   context.evaluateScript("""
+                    (function () {
+                      const descriptor = Object.getOwnPropertyDescriptor(globalThis, "$settings");
+                      return !!descriptor && typeof descriptor.get === "function" &&
+                        descriptor.set === undefined && !descriptor.configurable && !descriptor.enumerable;
+                    })()
+                    """)?.toBool() → false
+↳     some → false
+↳     some → true
+✘ Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:153:17: Expectation failed: settings.isObject
+↳ settings.isObject → false
+↳   settings → undefined
+↳   isObject → false
+✘ Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() failed after 0.374 seconds with 5 issues.
+✘ Suite "Original widget execution ownership" failed after 0.375 seconds with 5 issues.
+✘ Test run with 1 test in 1 suite failed after 0.375 seconds with 5 issues.
+Note: Some test targets reported failures:
+  - HanlinScriptExtensionsTests (Swift Testing)

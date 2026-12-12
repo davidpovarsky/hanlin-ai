@@ -1,0 +1,82 @@
+{
+  "observedAt": 1796972816.1529963,
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/runtime-pr60-settings-baseline1-ci01/result01",
+  "run": {
+    "id": 48732101416,
+    "head_sha": "a455e480e53446e5b042d3ffb3f5261801e70e14",
+    "status": "completed",
+    "conclusion": "failure",
+    "updated_at": "2026-12-11T07:03:22Z"
+  },
+  "job": 149803654793,
+  "files": [
+    {
+      "path": "RUN.json",
+      "bytes": 12748,
+      "sha256": "dca59fc4d3bb9b08453730d830e02fefdbafdda8d16de4f2d301627987c659bb",
+      "gitBlob": "1a27d87a2c17b8bf5c682e63bc754396373b7744"
+    },
+    {
+      "path": "JOBS.json",
+      "bytes": 5029,
+      "sha256": "78a8f2b83fa9f69ae202ef289e4998504f9da0d1c7153609167b2ba3df10f3f9",
+      "gitBlob": "ef9acf6bfc4b125014d938d95df1edbe273aca34"
+    },
+    {
+      "path": "PACKAGE-JOB.log",
+      "bytes": 109492,
+      "sha256": "02a47cd50c056b30e57c053d5b7f98837fa42706f26875db056380d19c71f66e",
+      "gitBlob": "52cd61b5561dcefd83619e6678bf008d7be14adf"
+    },
+    {
+      "path": "ARTIFACTS.json",
+      "bytes": 789,
+      "sha256": "c6a76cec2d37c6b272e48677a5d95fe6d0757c6931ccd43875cea871fec6f92c",
+      "gitBlob": "f564c693d50ee6415d00f91c3c0a81a4f5fca6a9"
+    },
+    {
+      "path": "EVIDENCE.zip",
+      "bytes": 9890,
+      "sha256": "dd42a360a5a76b3c74132f822efad7c4657d774669c1b4ac1a61bf55b961066a",
+      "gitBlob": "132df2eb33c62b3d07afece7be5dbaea94d7cac6"
+    },
+    {
+      "path": "artifact/javascript-tests.log",
+      "bytes": 921,
+      "sha256": "e14759f2c6a4af90d411fd170cf518d2b71271ba16e4fe2d974c122cd0e5f7f1",
+      "gitBlob": "ffbe424429e87c8593348fd883c9a46d66eb3849"
+    },
+    {
+      "path": "artifact/package-tests.log",
+      "bytes": 54557,
+      "sha256": "d14ca575b0400ad7b405f1626be32442a2f9c4849beced0e95fd5adc99e22b40",
+      "gitBlob": "e49ff9bd1fa56b6ae3d61af64658053084a4cd71"
+    },
+    {
+      "path": "artifact/toolchain.log",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+      "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2"
+    }
+  ],
+  "selectedNativeLines": [
+    "Fetching https://github.com/apple/swift-argument-parser",
+    "[1/19489] Fetching swift-argument-parser",
+    "Fetched https://github.com/apple/swift-argument-parser (0.96s)",
+    "Computing version for https://github.com/apple/swift-argument-parser",
+    "Computed https://github.com/apple/swift-argument-parser at 1.8.2 (3.32s)",
+    "Creating working copy for https://github.com/apple/swift-argument-parser",
+    "Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2",
+    "393 |     @Test(arguments: [\"\", \"latest\", \"../ResumeQueue\"])",
+    "Build complete! (348.26 sec)",
+    "\u25c7 Test run started.",
+    "\u25c7 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() started.",
+    "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:130:13: Expectation failed: HanlinOriginalScriptWidgetSession.globalAPIs.contains(\"$settings\")",
+    "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:131:13: Expectation failed: HanlinOriginalScriptWidgetSession.globalAPIs.contains(\"$bluetooth\")",
+    "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:132:13: Expectation failed: context.evaluateScript(\"typeof $bluetooth !== 'undefined'\")?.toBool() == true",
+    "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:133:13: Expectation failed: context.evaluateScript(\"\"\"",
+    "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() recorded an issue at HanlinOriginalWidgetSessionTests.swift:153:17: Expectation failed: settings.isObject",
+    "\u2718 Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() failed after 0.374 seconds with 5 issues.",
+    "\u2718 Test run with 1 test in 1 suite failed after 0.375 seconds with 5 issues."
+  ]
+}

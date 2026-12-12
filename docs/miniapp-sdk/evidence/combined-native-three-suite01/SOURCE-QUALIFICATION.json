@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 1,
+  "kind": "SOURCE_ONLY_COMBINED_PUBLIC_ENTRY_SUITE_GATE_HANDOFF",
+  "reviewer": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "SOURCE_ROUTE_CLEAR_COMBINED_EXECUTION_NOT_RUN",
+  "currentSource": {
+    "commit": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+    "tree": "8cea1403162e5c931ef9d11e58e9462e3596d58b",
+    "soleParent": "0269272d1febe68dfdc91e2d47eb473aaf85767c",
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "packagesTree": "14e78b1ca82ce62d161043346b9af97c846a49f1",
+    "platformTree": "8298fd328557f87211293023bd3f49b79951efe3",
+    "platformTreeEntries": 785,
+    "platformTreeTruncated": false,
+    "nonDocsEqualFocusedAwaitCandidate": {
+      "currentCommit": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+      "currentTree": "8cea1403162e5c931ef9d11e58e9462e3596d58b",
+      "testedCommit": "d579c985a00e697116b378541da7a8518efea138",
+      "testedTree": "ddba47f6c351ecc3935461957910d2a3d66b0ad3",
+      "nonDocRootEntries": 55,
+      "exact": true,
+      "packages": "14e78b1ca82ce62d161043346b9af97c846a49f1"
+    }
+  },
+  "directCurrentFileReads": [
+    {
+      "role": "getTestsCurrent",
+      "gitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "bytes": 21127,
+      "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e",
+      "fullRemoteReadback": true
+    },
+    {
+      "role": "queueTestsCurrent",
+      "gitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "bytes": 36601,
+      "sha256": "2850b75210e443f3cd7bf490a7fcb5edfe290596f8f591201f4644a58e282fc6",
+      "fullRemoteReadback": true
+    },
+    {
+      "role": "hostActionTestsCurrent",
+      "gitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "bytes": 24505,
+      "sha256": "590ab69fa0bbbcb7177df02239d4f4b4708f74dffbd941a9d5f08c7e83aa454c",
+      "fullRemoteReadback": true
+    },
+    {
+      "role": "workflowCurrent",
+      "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "bytes": 34832,
+      "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295",
+      "fullRemoteReadback": true
+    }
+  ],
+  "fourPublicEntryFixesAndSuiteTreeRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "mode": "100644",
+      "gitBlob": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8",
+      "bytes": 1498
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "mode": "100644",
+      "gitBlob": "45d525c33b6c5c6fbf4ef60ee3016d122d331981",
+      "bytes": 2040
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "mode": "100644",
+      "gitBlob": "f5f9e4f05bac7ae9eb0b139966f746b479ae6f3f",
+      "bytes": 3030
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "mode": "100644",
+      "gitBlob": "7d52f9b129327304369a2ecc20f31664e7602b68",
+      "bytes": 8988
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "mode": "100644",
+      "gitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "bytes": 21127
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "mode": "100644",
+      "gitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "bytes": 36601
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "mode": "100644",
+      "gitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "bytes": 24505
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "mode": "100644",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187
+    }
+  ],
+  "originalWorkflow": {
+    "id": 360824688,
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+    "bytes": 34832,
+    "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295",
+    "invocationType": "Existing workflow_dispatch only; this handoff does not dispatch.",
+    "requestedRef": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "exactSourceCommit": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+    "inputs": {
+      "validation_scope": "widget-package",
+      "simulator_suite": "all",
+      "package_test_filter": "HanlinGetInvocationResultTests|HanlinInvocationQueueTests|HanlinWidgetHostActionTests",
+      "simulator_tests": ""
+    },
+    "inputContract": [
+      {
+        "key": "validation_scope",
+        "type": "choice",
+        "default": "full",
+        "options": [
+          "full",
+          "widget-package",
+          "widget-native-subset"
+        ]
+      },
+      {
+        "key": "simulator_suite",
+        "type": "choice",
+        "default": "all",
+        "options": [
+          "all",
+          "native-widgets"
+        ]
+      },
+      {
+        "key": "package_test_filter",
+        "type": "string",
+        "default": "HanlinDualWidgetEnginesTests|HanlinOriginalScriptWidgetRenderingTests|HanlinScriptExtensionStoreTests|HanlinScriptAnalyzerTests"
+      },
+      {
+        "key": "simulator_tests",
+        "type": "string",
+        "default": ""
+      }
+    ],
+    "filterQualification": "The three exact struct identifiers use the same OR-separated suite-name expression as the existing default. The workflow has no separate regex whitelist or nonempty-validation step; it passes the string through WIDGET_PACKAGE_TEST_FILTER into one quoted --filter argument. This review does not add validation, anchors, selectors, flags, or a workflow interpreter.",
+    "originalCommand": "swift test --package-path Packages/HanlinPlatform --filter \"$WIDGET_PACKAGE_TEST_FILTER\" 2>&1 | tee build-logs/widgets/package-tests.log",
+    "selectedJob": "validate-widget-package",
+    "jobCondition": "inputs.validation_scope == 'widget-package'",
+    "runsOn": "xcode-27",
+    "timeoutMinutes": 30,
+    "preservedOrder": [
+      "actions/checkout@v7.0.1",
+      "actions/setup-node@v7.1.0 with Node 24.5.0",
+      "Original Xcode_27 stable-directory selection into DEVELOPER_DIR",
+      "Original SwiftPM cache restore keyed by runner OS/arch/Xcode build/Package.resolved",
+      "Original toolchain probes and node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "Original quoted Swift package-test command",
+      "Original conditional success cache save",
+      "Original always() evidence upload"
+    ],
+    "originalNodePrerequisite": "The unchanged compiler-and-actions Node suite and its fixture freshness checks remain mandatory. Prior focused executions recorded nine passing Node methods each; the future combined run must supply its own genuine prerequisite result.",
+    "fixtureOrBuildBypass": false,
+    "buildDependencyClosureNarrowed": false,
+    "otherJobs": "validate-widget-native-subset and validate-expo-runtime are excluded by their original scope conditions.",
+    "artifact": {
+      "name": "widget-package-evidence-${{ github.run_id }}",
+      "path": "build-logs/widgets",
+      "retentionDays": 14,
+      "if": "always()",
+      "expectedLogs": [
+        "toolchain.log",
+        "javascript-tests.log",
+        "package-tests.log"
+      ]
+    },
+    "permissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "runnerAllocationOrDispatchGranted": false
+  },
+  "suiteInventory": [
+    {
+      "suite": "HanlinGetInvocationResultTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "role": "getTests",
+      "gitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "bytes": 21127,
+      "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e",
+      "declarations": 12,
+      "expandedCases": 21,
+      "methods": [
+        {
+          "annotationLine": 11,
+          "methodLine": 11,
+          "method": "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 24,
+          "methodLine": 31,
+          "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+          "expandedCases": 4,
+          "arguments": [
+            "HanlinValue.string",
+            "HanlinValue.data",
+            "HanlinValue.object",
+            "HanlinValue.array"
+          ]
+        },
+        {
+          "annotationLine": 56,
+          "methodLine": 56,
+          "method": "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 76,
+          "methodLine": 76,
+          "method": "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 102,
+          "methodLine": 103,
+          "method": "terminalFailuresNeverExposeAValue",
+          "expandedCases": 5,
+          "arguments": [
+            "failed",
+            "stale",
+            "expired",
+            "deferred",
+            "needsForeground"
+          ]
+        },
+        {
+          "annotationLine": 117,
+          "methodLine": 117,
+          "method": "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 155,
+          "methodLine": 155,
+          "method": "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 191,
+          "methodLine": 191,
+          "method": "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 230,
+          "methodLine": 230,
+          "method": "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 261,
+          "methodLine": 262,
+          "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+          "expandedCases": 3,
+          "arguments": [
+            "text",
+            "data",
+            "json"
+          ]
+        },
+        {
+          "annotationLine": 296,
+          "methodLine": 296,
+          "method": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 367,
+          "methodLine": 367,
+          "method": "preCancelledPublicWaitStopsBeforeHostResolution",
+          "expandedCases": 1
+        }
+      ]
+    },
+    {
+      "suite": "HanlinInvocationQueueTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "role": "queueTests",
+      "gitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "bytes": 36601,
+      "sha256": "2850b75210e443f3cd7bf490a7fcb5edfe290596f8f591201f4644a58e282fc6",
+      "declarations": 26,
+      "expandedCases": 30,
+      "methods": [
+        {
+          "annotationLine": 10,
+          "methodLine": 10,
+          "method": "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 25,
+          "methodLine": 25,
+          "method": "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 43,
+          "methodLine": 43,
+          "method": "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 75,
+          "methodLine": 75,
+          "method": "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 99,
+          "methodLine": 99,
+          "method": "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 129,
+          "methodLine": 129,
+          "method": "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 148,
+          "methodLine": 148,
+          "method": "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 179,
+          "methodLine": 179,
+          "method": "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 200,
+          "methodLine": 200,
+          "method": "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 243,
+          "methodLine": 243,
+          "method": "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 267,
+          "methodLine": 267,
+          "method": "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 282,
+          "methodLine": 282,
+          "method": "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 295,
+          "methodLine": 295,
+          "method": "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 307,
+          "methodLine": 307,
+          "method": "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 322,
+          "methodLine": 322,
+          "method": "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 334,
+          "methodLine": 334,
+          "method": "runningCancellationIsARequestUntilTheActualExecutorReturns",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 346,
+          "methodLine": 346,
+          "method": "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 364,
+          "methodLine": 364,
+          "method": "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 376,
+          "methodLine": 376,
+          "method": "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 394,
+          "methodLine": 395,
+          "method": "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+          "expandedCases": 3,
+          "arguments": [
+            "",
+            "latest",
+            "../ResumeQueue"
+          ]
+        },
+        {
+          "annotationLine": 406,
+          "methodLine": 406,
+          "method": "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 421,
+          "methodLine": 422,
+          "method": "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+          "expandedCases": 2,
+          "arguments": [
+            false,
+            true
+          ]
+        },
+        {
+          "annotationLine": 452,
+          "methodLine": 452,
+          "method": "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 468,
+          "methodLine": 468,
+          "method": "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 502,
+          "methodLine": 503,
+          "method": "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+          "expandedCases": 2,
+          "arguments": [
+            false,
+            true
+          ]
+        },
+        {
+          "annotationLine": 563,
+          "methodLine": 563,
+          "method": "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution",
+          "expandedCases": 1
+        }
+      ]
+    },
+    {
+      "suite": "HanlinWidgetHostActionTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "role": "hostActionTests",
+      "gitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "bytes": 24505,
+      "sha256": "590ab69fa0bbbcb7177df02239d4f4b4708f74dffbd941a9d5f08c7e83aa454c",
+      "declarations": 11,
+      "expandedCases": 17,
+      "methods": [
+        {
+          "annotationLine": 11,
+          "methodLine": 11,
+          "method": "ordinaryJSONParametersKeepNullNumbersUnicodeAndOmission",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 27,
+          "methodLine": 28,
+          "method": "currentOriginQueuesExactDeclaredTargetAndRetainsNull",
+          "expandedCases": 2,
+          "arguments": [
+            "expo",
+            "scriptwidget"
+          ]
+        },
+        {
+          "annotationLine": 44,
+          "methodLine": 44,
+          "method": "liveActivityParametersOverrideDefaultsWithoutChangingSourceIdentity",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 57,
+          "methodLine": 57,
+          "method": "nativeNodeLiveActivityRecordsItsRealRouteAndRetainsLegacyCompatibility",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 85,
+          "methodLine": 85,
+          "method": "optionalPresentationKeepsRealHandlerButPanelOnlyCannotQueue",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 117,
+          "methodLine": 117,
+          "method": "explicitNonceRetainsReceiptAndRejectsConflictingParameters",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 171,
+          "methodLine": 172,
+          "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+          "expandedCases": 6,
+          "arguments": [
+            "disabled",
+            "removedVariant",
+            "staleProgram",
+            "missingTarget",
+            "wrongProduct",
+            "duplicateTarget"
+          ]
+        },
+        {
+          "annotationLine": 202,
+          "methodLine": 202,
+          "method": "queuedOriginIsRevalidatedAfterDisableAndCancellationDoesNotExecute",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 223,
+          "methodLine": 223,
+          "method": "continuationUsesCanonicalStoreRootBeforeAndAfterCreation",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 260,
+          "methodLine": 260,
+          "method": "activationBeforeEnqueueUsesExistingDrainAndMissingHostKeepsQueue",
+          "expandedCases": 1
+        },
+        {
+          "annotationLine": 353,
+          "methodLine": 353,
+          "method": "preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution",
+          "expandedCases": 1
+        }
+      ]
+    }
+  ],
+  "expectedSourceCounts": {
+    "testDeclarations": 49,
+    "expandedLiteralArgumentCases": 68,
+    "formula": "(12 - 3 + 4 + 5 + 3) + (26 - 3 + 3 + 2 + 2) + (11 - 2 + 2 + 6) = 21 + 30 + 17 = 68",
+    "runtimeCounts": null,
+    "nativeResult": "NOT_RUN",
+    "interpretation": "These are source-declared methods and literal argument expansions, not a prior or future acceptance total. Swift Testing summary text can distinguish parameterized test declarations from individual argument cases; inspect exact names and argument coverage in the actual run rather than asserting that a single terminal summary must say 68 tests."
+  },
+  "sharedStateReview": {
+    "getSuite": {
+      "serializedAnnotation": false,
+      "mainActorSuite": false,
+      "tempRoot": "hanlin-get-invocation-result-<UUID>",
+      "scope": "Explicit HanlinScriptExtensionStore(root:) instances and per-invocation UUIDs. Cleanup affects only each test-owned temporary root."
+    },
+    "queueSuite": {
+      "serializedAnnotation": false,
+      "mainActorSuite": false,
+      "tempRoot": "hanlin-invocations-<UUID>",
+      "scope": "Explicit test-owned store roots, per-invocation UUIDs and local actor/task-group coordination. Deliberate concurrency is within those own fixtures."
+    },
+    "hostSuite": {
+      "serializedAnnotation": true,
+      "mainActorMethods": [
+        "continuationUsesCanonicalStoreRootBeforeAndAfterCreation",
+        "activationBeforeEnqueueUsesExistingDrainAndMissingHostKeepsQueue"
+      ],
+      "tempRoots": [
+        "hanlin-host-widget-<UUID>",
+        "hanlin-host-root-<UUID>"
+      ],
+      "scope": "Original .serialized suite and two @MainActor continuation tests are preserved. No claim that this serializes the other two suites."
+    },
+    "continuation": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+      "gitBlob": "19ee4c67491ff3be061f85b551306473b06a786f",
+      "bytes": 15077,
+      "sha256": "be6dc05655572a282c60899858208fd49756473595de2852f274a8be3763625b",
+      "sourceLines": "237-267",
+      "semantics": "MainActor registry keyed by canonical store.root path, with weak AnyObject owner. resume removes a missing-owner entry and otherwise invokes that key's drain. The two registering tests use distinct UUID roots and local owners; neither Get nor Queue suite registers this continuation.",
+      "limitations": "The first test does not explicitly unregister; its owner lifetime ends, leaving a weak registration for its unique path. This existing behavior is not rewritten or called global cleanup."
+    },
+    "publicEntryTests": [
+      "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+      "preCancelledPublicWaitStopsBeforeHostResolution",
+      "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution",
+      "preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution"
+    ],
+    "publicEntryHostPrecondition": "All four require Bundle.main's actual host-configuration key to be absent, prove the ordinary valid public call throws .notConfigured, cancel only a newly created child task before perform(), and check that the parent remains uncancelled. No test in these three files writes global host configuration or changes Bundle.main.",
+    "sourceConclusion": "No concrete cross-suite shared-store or host-configuration conflict is established by these exact sources. Preserve their existing serialization/actor policies and run the one original combined gate to establish the actual combined regression result."
+  },
+  "target": {
+    "name": "HanlinScriptExtensionsTests",
+    "dependencies": [
+      "HanlinScriptExtensions",
+      "HanlinChatCore",
+      "HanlinScriptCompiler",
+      "HanlinScriptStore",
+      "HanlinLegacyWidgetStoreFixture"
+    ],
+    "manifestGitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+    "allThreeSuitesBelongToTarget": true
+  },
+  "priorAcceptanceBoundary": {
+    "focusedAwaitPeer": "897a13ef176a59a4f21cfbaf5e932c5e3945d7aa",
+    "otherFocusedComparisons": "Get, Cancel and Run Script focused comparisons remain independently scoped. Their existence does not grant combined-suite acceptance.",
+    "integrationSourceEqualityOnly": true,
+    "actualCombinedRun": null
+  },
+  "operations": {
+    "readOnlyGitAndPureJS": true,
+    "sourceEdits": 0,
+    "workflowEdits": 0,
+    "testEdits": 0,
+    "hostCalls": 0,
+    "ciDispatches": 0,
+    "refWrites": 0,
+    "nativeExecutions": 0
+  }
+}

@@ -1,0 +1,1667 @@
+diff --git a/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift b/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift
+index 1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b..fcb5ad403391661e8ddf75152c20e5d17b5a12eb 100644
+--- a/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift
++++ b/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift
+@@ -106,9 +106,9 @@
+         do {
+             let request = try restoreRequest()
+             if result != nil { return }
+-            // Each scene owns its foreground model/controllers. The installed
+-            // package registry and canonical discovery remain shared.
+-            let platform = HanlinScriptingPlatform()
++            // Each scene owns its foreground model/controllers while retaining
++            // the original configured services, store and foreground queue owner.
++            let platform = HanlinScriptingPlatform.shared.makeMiniAppSession()
+             ownedPlatform = platform
+             platform.externalMiniAppCanLaunch = { [weak self] in
+                 guard let self else { return false }
+diff --git a/AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift b/AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift
+index 8e2014c313f316438c60ea337a1d0d68dbd4ff4e..98b845d15a202a419b04c902434ed615b34860cd 100644
+--- a/AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift
++++ b/AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift
+@@ -132,6 +132,53 @@
+         }
+     }
+ 
++    /// Opens one native-document-owned instance. The consumer keeps the returned
++    /// handle across inline/fullscreen presentation and owns native flush/cancel.
++    func openInstance(_ selected: HanlinMiniAppCatalogItem,
++                      access: any HanlinMiniAppInstanceAccess) async throws -> HanlinMiniAppMountedInstance {
++        let instance = try HanlinMiniAppInstanceContext(access: access)
++        guard instance.identity.appID == selected.id else { throw HanlinMiniAppInstanceError.foreignInstance }
++
++        // Use the actual configured owner's original session factory, never a
++        // new live initializer, registry, principal, data store or durable queue.
++        let session = platform.makeMiniAppSession()
++        session.externalMiniAppCanLaunch = { [weak instance] in
++            guard let instance else { return false }
++            do { try instance.requireCurrent(); return true } catch { return false }
++        }
++        let instanceProvider = HanlinMiniAppsProvider(host: host, platform: session)
++        var presentation: HanlinMiniAppInstancePresentation?
++        do {
++            try await instanceProvider.refreshCatalog()
++            try instance.requireCurrent()
++            try session.requireLaunchAdmission()
++            guard let item = host.items.first(where: { $0 == selected }) else { throw Failure.staleSelection }
++            // Scripted inbound operations alone do not supply an original input
++            // frontier or snapshot-replacement contract. Never invent a no-op one.
++            guard item.engine == .swift else { throw HanlinMiniAppInstanceError.unsupportedRuntime }
++            let snapshot = try await instance.readState()
++            try instance.requireSnapshot(snapshot)
++            try session.requireLaunchAdmission()
++            guard host.items.contains(where: { $0 == item }) else { throw Failure.staleSelection }
++            let opened = try host.compiledInstanceDestination(
++                for: item, instance: instance, snapshot: snapshot)
++            presentation = opened
++            try instance.requireCurrent()
++            return HanlinMiniAppMountedInstance(instance: instance, presentation: opened) {
++                session.externalMiniAppCanLaunch = { false }
++                session.externalMiniAppOperation = nil
++                session.dismissActiveApplication()
++            }
++        } catch {
++            instance.invalidate()
++            presentation?.revoke()
++            session.externalMiniAppCanLaunch = { false }
++            session.externalMiniAppOperation = nil
++            session.dismissActiveApplication()
++            throw error
++        }
++    }
++
+     func launch(packageID: HanlinInstalledPackageID) async throws -> AnyView {
+         guard !launching else { throw Failure.launchInProgress }
+         launching = true
+@@ -200,7 +247,8 @@
+     static func connected(to provider: HanlinMiniAppsProvider) -> Self {
+         Self(catalog: { try await provider.catalog() },
+              launch: { try await provider.launch($0) },
+-             packageManagement: { try provider.packageManagement() })
++             packageManagement: { try provider.packageManagement() },
++             openInstance: { try await provider.openInstance($0, access: $1) })
+     }
+ 
+ }
+@@ -210,7 +258,8 @@
+     /// Reuses its catalog, grants, installed registry and launch implementation.
+     @MainActor
+     static func connectedToHanlin() -> Self {
+-        .connected(to: HanlinMiniAppsProvider())
++        .connected(to: HanlinMiniAppsProvider(
++            platform: HanlinScriptingPlatform.shared.makeMiniAppSession()))
+     }
+ }
+ 
+diff --git a/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift b/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift
+index 3c397a868a3590f48e96e1855f912267e4d65b6a..d1803aa831e5e313ed95178904473cfa74499924 100644
+--- a/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift
++++ b/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift
+@@ -43,7 +43,7 @@
+ @Observable
+ final class HanlinScriptingPlatform {
+     var assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? {
+-        applicationServices?.assistantServiceFactory
++        currentApplicationServices?.assistantServiceFactory
+     }
+ 
+     /// Production defaults preserve bootstrap behavior; unit fixtures own their store and queue.
+@@ -169,7 +169,14 @@
+         }
+     }
+ 
+-    private(set) var installedPackages: [HanlinStoredPackageSnapshot] = []
++    private var ownedInstalledPackages: [HanlinStoredPackageSnapshot] = []
++    private(set) var installedPackages: [HanlinStoredPackageSnapshot] {
++        get { miniAppSessionOwner?.installedPackages ?? ownedInstalledPackages }
++        set {
++            if let miniAppSessionOwner { miniAppSessionOwner.installedPackages = newValue }
++            else { ownedInstalledPackages = newValue }
++        }
++    }
+     private(set) var bootstrapError: String?
+     private(set) var pendingResumeCommands: [HanlinScriptResumeCommand] = []
+     private(set) var resumeCommandRejections: [HanlinInvocationQueueRejection] = []
+@@ -205,7 +212,8 @@
+                                    command: HanlinScriptResumeCommand,
+                                    store: HanlinScriptExtensionStore) throws {
+         try Task.checkCancellation()
+-        guard actionPresentationAllowed, platform.actionPresentationAllowed,
++        guard miniAppSessionOwner == nil,
++              actionPresentationAllowed, platform.actionPresentationAllowed,
+               command.invocation.delivery?.source == .shortcuts,
+               command.invocation.delivery?.canPresentUI == true,
+               command.invocation.continueInForeground,
+@@ -269,14 +277,19 @@
+     private var analyzer: HanlinScriptAnalyzer?
+     private var store: HanlinAtomicScriptStore?
+     private var bundler: HanlinScriptingBundler?
+-    private var extensionStore: HanlinScriptExtensionStore?
++    private var ownedExtensionStore: HanlinScriptExtensionStore?
++    private var extensionStore: HanlinScriptExtensionStore? {
++        if let miniAppSessionOwner { return miniAppSessionOwner.extensionStore }
++        return ownedExtensionStore
++    }
+     private var invocationExecutor: HanlinInvocationExecutor?
+     /// Supplied by the owning MiniApps scene; never a process-global current request.
+     var externalMiniAppOperation: HanlinMiniAppExternalOperation?
+     var externalMiniAppCanLaunch: (@MainActor @Sendable () -> Bool)?
+ 
+     func requireLaunchAdmission() throws {
+         try Task.checkCancellation()
++        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
+         if let externalMiniAppCanLaunch, !externalMiniAppCanLaunch() {
+             throw CancellationError()
+         }
+@@ -293,12 +306,30 @@
+     }
+     private var expoSession: HanlinExpoSession?
+     private var expoHostServices: ExpoHostServicesAdapter?
+-    private(set) var isTransferringProductData = false
+-    private var activeStoreOperations = 0
++    private var localProductTransferActive = false
++    private(set) var isTransferringProductData: Bool {
++        get { miniAppSessionOwner?.isTransferringProductData ?? localProductTransferActive }
++        set { localProductTransferActive = newValue }
++    }
++    private var localActiveStoreOperations = 0
++    private var activeStoreOperations: Int {
++        get { miniAppSessionOwner?.activeStoreOperations ?? localActiveStoreOperations }
++        set {
++            if let miniAppSessionOwner { miniAppSessionOwner.activeStoreOperations = newValue }
++            else { localActiveStoreOperations = newValue }
++        }
++    }
+     private var scriptingStorageCheckpoint: UUID?
+     // Native engine teardown can finish on another thread.
+     // A fresh process gives transfer an observable quiescence boundary.
+-    private var needsFreshProcessForTransfer = false
++    private var localNeedsFreshProcessForTransfer = false
++    private var needsFreshProcessForTransfer: Bool {
++        get { miniAppSessionOwner?.needsFreshProcessForTransfer ?? localNeedsFreshProcessForTransfer }
++        set {
++            if let miniAppSessionOwner { miniAppSessionOwner.needsFreshProcessForTransfer = newValue }
++            else { localNeedsFreshProcessForTransfer = newValue }
++        }
++    }
+     private var isLaunching = false
+     private var isExecutingHeadlessNativeScriptAction = false
+     private var isProcessingResumeCommands = false
+@@ -307,6 +338,19 @@
+     private var queuedNativeScriptAdmissions: Set<UUID> = []
+     private var systemUIContinuation: CheckedContinuation<HanlinScriptingSystemUIResult, any Error>?
+     private var applicationServices: (any HanlinScriptingApplicationServices)?
++    // Only the composition owner configures application services and owns the
++    // durable foreground queue. A presentation session follows current service
++    // replacement/revocation without retaining an obsolete configuration.
++    private let miniAppSessionOwner: HanlinScriptingPlatform?
++    private final class MiniAppSessionReference {
++        weak var platform: HanlinScriptingPlatform?
++        init(_ platform: HanlinScriptingPlatform) { self.platform = platform }
++    }
++    private var miniAppSessions: [MiniAppSessionReference] = []
++    private var currentApplicationServices: (any HanlinScriptingApplicationServices)? {
++        if let miniAppSessionOwner { return miniAppSessionOwner.currentApplicationServices }
++        return applicationServices
++    }
+     private var applicationServicesGeneration = UUID()
+     private let initialization: Initialization
+     private let actionPresentationAllowed: Bool
+@@ -321,6 +365,7 @@
+ 
+     init(rootOverride: URL? = nil, initialization: Initialization = .live,
+          actionPresentationAllowed: Bool = true, registersForegroundContinuation: Bool = true) {
++        self.miniAppSessionOwner = nil
+         self.initialization = initialization
+         self.actionPresentationAllowed = actionPresentationAllowed
+         self.registersForegroundContinuation = registersForegroundContinuation
+@@ -378,11 +423,11 @@
+             store = try HanlinAtomicScriptStore(root: installed)
+             do {
+                 let sharedStore = try initialization.makeExtensionStore()
+-                extensionStore = sharedStore
++                ownedExtensionStore = sharedStore
+                 invocationExecutor = HanlinInvocationExecutor(store: sharedStore)
+             } catch {
+                 Self.logger.warning("extension_unavailable: App Group extension store unavailable: \(Self.safeMessage(error), privacy: .public)")
+-                extensionStore = nil
++                ownedExtensionStore = nil
+             }
+             stagingRoot = staging
+         } catch {
+@@ -392,6 +437,31 @@
+         registerWidgetHostActionContinuation()
+     }
+ 
++    /// A note or external invocation owns its controllers and callbacks while
++    /// retaining the original configured store and application lifetime.
++    func makeMiniAppSession() -> HanlinScriptingPlatform {
++        let owner = miniAppSessionOwner ?? self
++        let session = HanlinScriptingPlatform(miniAppSessionOwner: owner)
++        owner.miniAppSessions.removeAll { $0.platform == nil }
++        owner.miniAppSessions.append(MiniAppSessionReference(session))
++        return session
++    }
++
++    private init(miniAppSessionOwner owner: HanlinScriptingPlatform) {
++        miniAppSessionOwner = owner
++        initialization = owner.initialization
++        actionPresentationAllowed = owner.actionPresentationAllowed
++        registersForegroundContinuation = false
++        analyzer = owner.analyzer
++        bundler = owner.bundler
++        store = owner.store
++        stagingRoot = owner.stagingRoot
++        installedRoot = owner.installedRoot
++        bootstrapError = owner.bootstrapError
++        // Do not construct another store, executor, engine or foreground
++        // registration. The original launch methods create this session's UI.
++    }
++
+     private func registerWidgetHostActionContinuation() {
+         guard registersForegroundContinuation, let extensionStore else { return }
+         HanlinWidgetHostActionContinuation.register(owner: self, storeRoot: extensionStore.root) { [weak self] in
+@@ -422,6 +492,21 @@
+     }
+ 
+     #if DEBUG || HANLIN_TESTING
++    /// Read-only identity and accounting for the original shared store lifetime.
++    var miniAppSessionStorageState: (
++        storeIdentity: ObjectIdentifier?, activeOperations: Int, requiresFreshProcess: Bool,
++        pendingNotificationEventIDs: Set<UUID>, ownsInvocationExecutor: Bool,
++        transferPresentationsIdle: Bool
++    ) {
++        (store.map { ObjectIdentifier($0) }, activeStoreOperations, needsFreshProcessForTransfer,
++         Set(pendingNotificationEvents.keys), invocationExecutor != nil,
++         (miniAppSessionOwner ?? self).productTransferPresentationsAreIdle)
++    }
++
++    /// The actual runtime reference lets native acceptance observe shutdown;
++    /// tests cannot install a substitute session or controller through this seam.
++    var miniAppActiveExpoSession: HanlinExpoSession? { expoSession }
++
+     /// Observe the rejecting MainActor turn without draining or changing any owner.
+     private func traceProductTransferRejection(
+         _ phase: String, idle: Bool, checkpointBusy: Bool = false
+@@ -451,21 +536,42 @@
+     }
+     #endif
+ 
++    /// The original local transfer lifetime applies to every live presentation,
++    /// including a completed import whose preview remains open after its await.
++    private var localProductTransferPresentationIsIdle: Bool {
++        let idle: Bool
++        switch activity {
++        case .idle, .failed: idle = true
++        case .importing, .previewReady, .installing: idle = false
++        }
++        return idle && !isLaunching && !isExecutingHeadlessNativeScriptAction
++            && !isProcessingResumeCommands && queuedNativeScriptAdmissions.isEmpty
++            && activeApplicationID == nil && shortcutPresentation == nil
++            && applicationSession == nil && !hasNativeScriptApplicationSession
++            && expoSession == nil && systemUIContinuation == nil
++    }
++
++    private var productTransferPresentationsAreIdle: Bool {
++        localProductTransferPresentationIsIdle && miniAppSessions.allSatisfy {
++            $0.platform?.localProductTransferPresentationIsIdle ?? true
++        }
++    }
++
+     private func beginProductTransfer() throws {
++        // Presentation sessions cannot transfer the composition owner's store.
++        guard miniAppSessionOwner == nil else { throw HanlinProductTransferError.busy }
+         try HanlinMiniAppHost.shared.validateVisibilityStorage()
+         guard !needsFreshProcessForTransfer else { throw HanlinProductTransferError.restartRequired }
+         let idle: Bool
+         switch activity {
+         case .idle, .failed: idle = true
+         case .importing, .previewReady, .installing: idle = false
+         }
+-        guard idle, !isTransferringProductData, activeStoreOperations == 0,
++        miniAppSessions.removeAll { $0.platform == nil }
++        guard productTransferPresentationsAreIdle,
++              !isTransferringProductData, activeStoreOperations == 0,
+               !HanlinMiniAppSystemEntrypoints.shared.hasPendingWork,
+-              !HanlinScriptingApplicationSession.hasPendingDisposals,
+-              !isLaunching, !isExecutingHeadlessNativeScriptAction, !isProcessingResumeCommands,
+-              queuedNativeScriptAdmissions.isEmpty, activeApplicationID == nil, shortcutPresentation == nil,
+-              applicationSession == nil, !hasNativeScriptApplicationSession, expoSession == nil,
+-              systemUIContinuation == nil else {
++              !HanlinScriptingApplicationSession.hasPendingDisposals else {
+             #if DEBUG || HANLIN_TESTING
+             traceProductTransferRejection("combined-guard", idle: idle)
+             #endif
+@@ -582,28 +688,39 @@
+         defer { trace("exit") }
+         #endif
+         guard !isTransferringProductData else { return }
+-        #if DEBUG || HANLIN_TESTING
+-        trace("notification-events.persist.begin")
+-        #endif
+-        persistPendingNotificationEvents()
+-        #if DEBUG || HANLIN_TESTING
+-        trace("notification-events.persist.end")
+-        #endif
++        if miniAppSessionOwner == nil {
++            #if DEBUG || HANLIN_TESTING
++            trace("notification-events.persist.begin")
++            #endif
++            persistPendingNotificationEvents()
++            #if DEBUG || HANLIN_TESTING
++            trace("notification-events.persist.end")
++            #endif
++        }
+         activeStoreOperations += 1
+         defer { activeStoreOperations -= 1 }
+         guard let store else { return }
+         do {
++            if miniAppSessionOwner == nil {
++                #if DEBUG || HANLIN_TESTING
++                trace("grant-store.bind.begin")
++                #endif
++                await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)
++                #if DEBUG || HANLIN_TESTING
++                trace("grant-store.bind.end")
++                #endif
++            }
+             #if DEBUG || HANLIN_TESTING
+-            trace("grant-store.bind.begin")
+-            #endif
+-            await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)
+-            #if DEBUG || HANLIN_TESTING
+-            trace("grant-store.bind.end")
+             trace("package-store.restore.begin")
+             #endif
+             installedPackages = try await store.restore()
+             #if DEBUG || HANLIN_TESTING
+             trace("package-store.restore.end")
++            #endif
++            // Restoring a note's catalog is not foreground-queue admission.
++            // Snapshot publication and durable queue draining stay with owner.
++            guard miniAppSessionOwner == nil else { return }
++            #if DEBUG || HANLIN_TESTING
+             trace("pending-commands.scan.begin")
+             #endif
+             let scan = try extensionStore?.scanPendingCommands(limit: 128)
+@@ -727,6 +844,10 @@
+     }
+ 
+     func submitResumeCommand(_ command: HanlinScriptResumeCommand) throws {
++        if let miniAppSessionOwner {
++            try miniAppSessionOwner.submitResumeCommand(command)
++            return
++        }
+         guard let extensionStore else { throw HanlinScriptExtensionStoreError.appGroupUnavailable }
+         try extensionStore.enqueue(command)
+         try reloadPendingResumeCommands()
+@@ -737,6 +858,10 @@
+     /// retaining transient failures for retry; action execution continues apart
+     /// from the notification presentation deadline and obeys Host admission.
+     func receiveNotificationEvent(_ event: HanlinNotificationEvent) throws {
++        if let miniAppSessionOwner {
++            try miniAppSessionOwner.receiveNotificationEvent(event)
++            return
++        }
+         if let previous = pendingNotificationEvents[event.id], previous != event {
+             throw HanlinInvocationQueueError.duplicateIdentity
+         }
+@@ -748,11 +873,12 @@
+     }
+ 
+     private func persistPendingNotificationEvents() {
++        guard miniAppSessionOwner == nil else { return }
+         guard !pendingNotificationEvents.isEmpty, !isTransferringProductData else { return }
+         if extensionStore == nil {
+             do {
+                 let sharedStore = try initialization.makeExtensionStore()
+-                extensionStore = sharedStore
++                ownedExtensionStore = sharedStore
+                 invocationExecutor = HanlinInvocationExecutor(store: sharedStore)
+                 registerWidgetHostActionContinuation()
+             } catch {
+@@ -779,6 +905,7 @@
+     /// Called by both products' existing foreground lifecycle. Persisted
+     /// extension events remain queued while the Host is inactive/unavailable.
+     func resumePendingInvocations(recoverDeliveredNotifications: Bool = false) async {
++        guard miniAppSessionOwner == nil else { return }
+         guard UIApplication.shared.applicationState == .active, !isTransferringProductData else { return }
+         persistPendingNotificationEvents()
+         if recoverDeliveredNotifications {
+@@ -857,7 +984,10 @@
+     }
+ 
+     private func prepareShortcutDispatch(_ command: HanlinScriptResumeCommand, allowsUI: Bool) async throws {
+-        guard command.invocation.delivery?.source == .shortcuts,
++        // The original Shortcuts provider owns its own durable lease. A note's
++        // presentation session is never another executor for that global queue.
++        guard miniAppSessionOwner == nil,
++              command.invocation.delivery?.source == .shortcuts,
+               command.invocation.delivery?.canPresentUI == allowsUI,
+               command.invocation.continueInForeground == allowsUI,
+               actionPresentationAllowed == allowsUI,
+@@ -887,18 +1017,24 @@
+     }
+ 
+     func cancelResumeCommand(_ id: UUID) throws {
++        if let miniAppSessionOwner {
++            try miniAppSessionOwner.cancelResumeCommand(id)
++            return
++        }
+         guard let extensionStore else { throw HanlinScriptExtensionStoreError.appGroupUnavailable }
+         _ = try extensionStore.requestCancellation(id)
+         try reloadPendingResumeCommands()
+     }
+ 
+     private func reloadPendingResumeCommands() throws {
++        guard miniAppSessionOwner == nil else { return }
+         let scan = try extensionStore?.scanPendingCommands(limit: 128)
+         pendingResumeCommands = scan?.commands ?? []
+         resumeCommandRejections = scan?.rejections ?? []
+     }
+ 
+     func configure(applicationServices: (any HanlinScriptingApplicationServices)?) {
++        guard miniAppSessionOwner == nil else { return }
+         self.applicationServices = applicationServices
+         let generation = UUID()
+         applicationServicesGeneration = generation
+@@ -910,6 +1046,10 @@
+     }
+ 
+     func acknowledgeResumeCommand(_ command: HanlinScriptResumeCommand) {
++        if let miniAppSessionOwner {
++            miniAppSessionOwner.acknowledgeResumeCommand(command)
++            return
++        }
+         do {
+             try extensionStore?.acknowledge(command.id)
+             pendingResumeCommands.removeAll { $0.id == command.id }
+@@ -1236,14 +1376,25 @@
+         if case .failed = activity { activity = .idle }
+     }
+ 
++    private func dismissInstalledPackagePresentations(_ id: HanlinInstalledPackageID) {
++        let owner = miniAppSessionOwner ?? self
++        if owner.activeApplicationID == id { owner.dismissActiveApplication() }
++        owner.miniAppSessions.removeAll { $0.platform == nil }
++        for reference in owner.miniAppSessions {
++            if let platform = reference.platform, platform.activeApplicationID == id {
++                platform.dismissActiveApplication()
++            }
++        }
++    }
++
+     func uninstall(_ id: HanlinInstalledPackageID) async {
+         guard !isTransferringProductData else { return }
+         activeStoreOperations += 1
+         defer { activeStoreOperations -= 1 }
+         guard let store else { return }
+         do {
+             try invalidateExtensionWidgets(for: id)
+-            if activeApplicationID == id { dismissActiveApplication() }
++            dismissInstalledPackagePresentations(id)
+             try await store.uninstall(id)
+             widgetPublicationDiagnostics[id] = nil
+             installedPackages = try await store.snapshots()
+@@ -1260,7 +1411,7 @@
+         guard let store else { return }
+         do {
+             try invalidateExtensionWidgets(for: id)
+-            if activeApplicationID == id { dismissActiveApplication() }
++            dismissInstalledPackagePresentations(id)
+             _ = try await store.rollback(id, to: generation)
+             installedPackages = try await store.snapshots()
+             try await refreshExtensionSnapshot()
+@@ -1276,7 +1427,7 @@
+         guard let store else { return }
+         do {
+             try invalidateExtensionWidgets(for: id)
+-            if !enabled, activeApplicationID == id { dismissActiveApplication() }
++            if !enabled { dismissInstalledPackagePresentations(id) }
+             try await store.setEnabled(enabled, for: id)
+             if !enabled { widgetPublicationDiagnostics[id] = nil }
+             installedPackages = try await store.snapshots()
+@@ -1394,7 +1545,9 @@
+         guard !isLaunching else { return }
+         if activeApplicationID == id { return }
+         isLaunching = true
++        activeStoreOperations += 1
+         defer {
++            activeStoreOperations -= 1
+             isLaunching = false
+             Task { @MainActor [weak self] in try? await self?.processPendingResumeCommands() }
+         }
+@@ -2077,7 +2230,18 @@
+         guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
+         activeStoreOperations += 1
+         defer { activeStoreOperations -= 1 }
+-        guard let store, let extensionStore else { return }
++        guard let store else { return }
++        if let miniAppSessionOwner {
++            // A session can mutate the original catalog through the existing
++            // install/capability APIs. Publish its current authoritative store
++            // through the composition owner, never from a stale session copy.
++            miniAppSessionOwner.installedPackages = try await store.snapshots()
++            try await miniAppSessionOwner.refreshExtensionSnapshot()
++            widgetPublicationDiagnostics = miniAppSessionOwner.widgetPublicationDiagnostics
++            lastWidgetStorageDiagnostic = miniAppSessionOwner.lastWidgetStorageDiagnostic
++            return
++        }
++        guard let extensionStore else { return }
+ 
+         // Original Expo registrations share the same installed catalog lifecycle.
+         // Keep disabled choices, remove uninstalled data, and invalidate old
+@@ -2668,6 +2832,10 @@
+     }
+ 
+     func publishCompactAgentConfig() async {
++        if let miniAppSessionOwner {
++            await miniAppSessionOwner.publishCompactAgentConfig()
++            return
++        }
+         guard let applicationServices else { return }
+         commitCompactAgentConfig(using: applicationServices)
+     }
+@@ -2682,6 +2850,7 @@
+     }
+ 
+     private func processPendingResumeCommands() async throws {
++        guard miniAppSessionOwner == nil else { return }
+         guard !isTransferringProductData, shortcutPresentation == nil else { return }
+         guard let invocationExecutor else { return }
+         guard !isProcessingResumeCommands else {
+@@ -3295,7 +3464,7 @@
+     func performAssistant(
+         _ request: HanlinScriptingAssistantRequest
+     ) async throws -> AsyncThrowingStream<HanlinScriptingAssistantChunk, Error> {
+-        guard let applicationServices else {
++        guard let applicationServices = currentApplicationServices else {
+             throw HanlinScriptingNativeError(
+                 name: "Error",
+                 code: "assistant_configuration_unavailable",
+diff --git a/AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift b/AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift
+index 92fa1a5990b7ec49dbd60bc84fe129b00603a521..e5ede47880e38693fa628ad345c7a4a63e22b513 100644
+--- a/AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift
++++ b/AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift
+@@ -1,4 +1,7 @@
+ import Foundation
++import HanlinExpoRuntime
++import HanlinMiniAppCore
++import Observation
+ import HanlinScriptExtensions
+ import HanlinPlatformContracts
+ import HanlinScriptingApplicationRuntime
+@@ -134,6 +137,322 @@
+         #expect(queue.pending.isEmpty)
+     }
+ 
++    @Test func miniAppSessionsFollowCurrentServicesWithoutQueuingAnotherPublication() async throws {
++        let (root, owner, queue) = makePlatform()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let original = RecordingServices()
++        owner.configure(applicationServices: original)
++        let first = owner.makeMiniAppSession()
++        let second = owner.makeMiniAppSession()
++        #expect(first !== owner && second !== owner && first !== second)
++        #expect(queue.pending.count == 1)
++        _ = try await first.performAssistant(.init(kind: .streaming, prompt: "first note"))
++        _ = try await second.performAssistant(.init(kind: .streaming, prompt: "second note"))
++        #expect(original.requests.map(\.prompt) == ["first note", "second note"])
++
++        let replacement = RecordingServices()
++        owner.configure(applicationServices: replacement)
++        _ = try await first.performAssistant(.init(kind: .streaming, prompt: "current configuration"))
++        #expect(original.requests.count == 2)
++        #expect(replacement.requests.map(\.prompt) == ["current configuration"])
++        owner.configure(applicationServices: nil)
++        try await expectUnavailable(first)
++        try await expectUnavailable(second)
++        queue.drain()
++        #expect(original.publicationCount == 0 && replacement.publicationCount == 0)
++    }
++
++    @Test func miniAppSessionCannotReplaceOwnerConfigurationAndPublishesThroughOwner() async throws {
++        let (root, owner, queue) = makePlatform()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let configured = RecordingServices()
++        let unrelated = RecordingServices()
++        owner.configure(applicationServices: configured)
++        let session = owner.makeMiniAppSession()
++        session.configure(applicationServices: unrelated)
++        #expect(queue.pending.count == 1)
++        _ = try await session.performAssistant(.init(kind: .streaming, prompt: "owner configuration"))
++        #expect(configured.requests.count == 1 && unrelated.requests.isEmpty)
++        await session.publishCompactAgentConfig()
++        #expect(configured.publicationCount == 1 && unrelated.publicationCount == 0)
++        owner.configure(applicationServices: nil)
++        await session.publishCompactAgentConfig()
++        queue.drain()
++        #expect(configured.publicationCount == 1 && unrelated.publicationCount == 0)
++        try await expectUnavailable(session)
++    }
++
++    @Test func miniAppSessionsShareTheOriginalStoreAndBalancedTransferAccounting() async throws {
++        let (root, owner, _) = makePlatform()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let first = owner.makeMiniAppSession()
++        let second = first.makeMiniAppSession()
++        let originalStore = try #require(owner.miniAppSessionStorageState.storeIdentity)
++        #expect(first.miniAppSessionStorageState.storeIdentity == originalStore)
++        #expect(second.miniAppSessionStorageState.storeIdentity == originalStore)
++        #expect(!owner.miniAppSessionStorageState.requiresFreshProcess)
++        do {
++            _ = try await first.withAssistantToolExecution {
++                #expect(owner.miniAppSessionStorageState.activeOperations == 1)
++                #expect(second.miniAppSessionStorageState.activeOperations == 1)
++                return try await second.withAssistantToolExecution {
++                    #expect(owner.miniAppSessionStorageState.activeOperations == 2)
++                    throw FixtureFailure.loading
++                }
++            }
++            Issue.record("Expected the original operation failure")
++        } catch FixtureFailure.loading {}
++        #expect(owner.miniAppSessionStorageState.activeOperations == 0)
++        #expect(first.miniAppSessionStorageState.activeOperations == 0)
++        #expect(second.miniAppSessionStorageState.activeOperations == 0)
++        first.recordCompiledMiniAppStorageUse()
++        #expect(owner.miniAppSessionStorageState.requiresFreshProcess)
++        #expect(second.miniAppSessionStorageState.requiresFreshProcess)
++    }
++
++    @Test func miniAppPreviewKeepsOriginalTransferLifetimeUntilDiscardAndSessionRelease() async throws {
++        let (root, owner, _) = makePlatform()
++        defer { try? FileManager.default.removeItem(at: root) }
++        var session: HanlinScriptingPlatform? = owner.makeMiniAppSession()
++        weak var releasedSession = session
++        let archive = try originalExpoArchive()
++        #expect(owner.miniAppSessionStorageState.transferPresentationsIdle)
++        await session?.importPackage(from: archive)
++        try #require(session?.activity == .previewReady)
++        try #require(session?.preview != nil)
++        #expect(owner.activity == .idle)
++        #expect(owner.miniAppSessionStorageState.activeOperations == 0)
++        #expect(!owner.miniAppSessionStorageState.requiresFreshProcess)
++        // This is the exact predicate used by the original transfer admission,
++        // after the real import worker has returned and its counter is balanced.
++        #expect(!owner.miniAppSessionStorageState.transferPresentationsIdle)
++        session?.discardPreview()
++        #expect(session?.activity == .idle)
++        #expect(owner.miniAppSessionStorageState.transferPresentationsIdle)
++        // A weak owner must also release a still-open preview, not merely an
++        // already-idle child. Reuse the actual original inspection path.
++        await session?.importPackage(from: archive)
++        try #require(session?.activity == .previewReady)
++        #expect(!owner.miniAppSessionStorageState.transferPresentationsIdle)
++        session = nil
++        #expect(releasedSession == nil)
++        #expect(owner.miniAppSessionStorageState.transferPresentationsIdle)
++    }
++
++    @Test func miniAppSessionsObserveOriginalStoreInstallAndEnablementMutations() async throws {
++        let (root, owner, _) = makePlatform()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let first = owner.makeMiniAppSession()
++        let second = owner.makeMiniAppSession()
++        let archive = try originalExpoArchive()
++        await first.importPackage(from: archive)
++        try #require(first.canInstallPreview)
++        guard case let .installed(id) = await first.installPreview() else {
++            Issue.record("The original fixture must install through the original store")
++            return
++        }
++        let package = try #require(second.installedPackages.first { $0.record.installedPackageID == id })
++        let entry = try #require(package.entrypoints.first { $0.kind == .app })
++        #expect(owner.installedPackages.contains { $0.record.installedPackageID == id })
++        #expect(second.resolveResourceURL(packageID: package.record.packageID,
++                                          relativePath: entry.sourcePath) != nil)
++
++        let observation = MiniAppCatalogObservationProbe()
++        withObservationTracking {
++            _ = second.installedPackages
++        } onChange: {
++            observation.recordChange()
++        }
++        await owner.setEnabled(false, for: id)
++        let disabled = try #require(try await owner.assistantToolPackages().first { $0.record.installedPackageID == id })
++        #expect(!disabled.enabled)
++        #expect(observation.changeCount == 1)
++        #expect(first.installedPackages.first { $0.record.installedPackageID == id }?.enabled == false)
++        #expect(second.installedPackages.first { $0.record.installedPackageID == id }?.enabled == false)
++        #expect(second.resolveResourceURL(packageID: package.record.packageID,
++                                          relativePath: entry.sourcePath) == nil)
++
++        await first.setEnabled(true, for: id)
++        let enabled = try #require(try await owner.assistantToolPackages().first { $0.record.installedPackageID == id })
++        #expect(enabled.enabled)
++        #expect(owner.installedPackages.first { $0.record.installedPackageID == id }?.enabled == true)
++        #expect(second.installedPackages.first { $0.record.installedPackageID == id }?.enabled == true)
++        #expect(second.resolveResourceURL(packageID: package.record.packageID,
++                                          relativePath: entry.sourcePath) != nil)
++        #expect(owner.activity == .idle && second.activity == .idle)
++    }
++
++    @Test(.timeLimit(.minutes(4)))
++    func disablingOriginalExpoPackageShutsDownBothLiveMiniAppSessions() async throws {
++        let (root, owner, _) = makePlatform(expoRuntimeRegistration: {
++            HanlinExpoSession.ensureAppDefinesLoaded()
++        })
++        let first = owner.makeMiniAppSession()
++        let second = owner.makeMiniAppSession()
++        defer {
++            first.dismissActiveApplication()
++            second.dismissActiveApplication()
++            try? FileManager.default.removeItem(at: root)
++        }
++        await owner.importPackage(from: try originalExpoArchive())
++        try #require(owner.canInstallPreview)
++        guard case let .installed(id) = await owner.installPreview() else {
++            Issue.record("The actual Metro fixture must install before native session acceptance")
++            return
++        }
++        let package = try #require(owner.installedPackages.first { $0.record.installedPackageID == id })
++        await first.launch(id)
++        await second.launch(id)
++        let firstRuntime = try #require(first.miniAppActiveExpoSession)
++        let secondRuntime = try #require(second.miniAppActiveExpoSession)
++        #expect(firstRuntime !== secondRuntime && firstRuntime.sessionID != secondRuntime.sessionID)
++        try #require(firstRuntime.isActive && secondRuntime.isActive)
++        let firstController = try #require(first.activeExpoController)
++        let secondController = try #require(second.activeExpoController)
++        #expect(firstController !== secondController)
++        let firstID = UUID(), secondID = UUID()
++        let firstReply = try await originalExpoEcho(first, targetAppID: package.appID,
++                                                    id: firstID, payload: .object(["ordinal": .integer(19)]))
++        let secondReply = try await originalExpoEcho(second, targetAppID: package.appID,
++                                                     id: secondID, payload: .object(["ordinal": .integer(41)]))
++        guard case let .object(firstValue) = firstReply, case let .object(secondValue) = secondReply else {
++            Issue.record("Both installed Hermes handlers must return their actual replies")
++            return
++        }
++        #expect(firstValue["id"] == .string(firstID.uuidString) && firstValue["computed"] == .integer(20))
++        #expect(secondValue["id"] == .string(secondID.uuidString) && secondValue["computed"] == .integer(42))
++
++        await owner.setEnabled(false, for: id)
++        #expect(!firstRuntime.isActive && !secondRuntime.isActive)
++        #expect(first.activeApplicationID == nil && second.activeApplicationID == nil)
++        #expect(first.activeExpoController == nil && second.activeExpoController == nil)
++        #expect(first.miniAppActiveExpoSession == nil && second.miniAppActiveExpoSession == nil)
++        #expect(owner.installedPackages.first { $0.record.installedPackageID == id }?.enabled == false)
++        do {
++            _ = try await originalExpoEcho(first, targetAppID: package.appID, id: UUID(), payload: .null)
++            Issue.record("A disabled package must not reopen a closed original runtime")
++        } catch HanlinMiniAppRequestError.routeNotFound {}
++    }
++
++    @Test func miniAppSessionRestoreAndDismissLeaveTheOwnersDurableQueueUntouched() async throws {
++        let (root, owner, _) = makePlatform()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let queue = HanlinScriptExtensionStore(root: root.appending(path: "UnitExtensions"))
++        let command = HanlinScriptResumeCommand(
++            createdAt: .now.addingTimeInterval(-172_800),
++            invocation: .init(identity: .init(
++                installedPackageID: try .init(validating: "installed.session"),
++                packageID: try .init(validating: "test.session"), generation: 1,
++                entrypointID: "app.intent"), entityID: "probe", continueInForeground: true))
++        try queue.enqueue(command)
++        let original = try #require(try queue.receipt(for: command.id))
++        #expect(original.status == .queued)
++        let first = owner.makeMiniAppSession()
++        let second = owner.makeMiniAppSession()
++        await first.restore()
++        await second.restore()
++        await first.resumePendingInvocations()
++        first.dismissActiveApplication()
++        await Task.yield()
++        #expect(try queue.command(for: command.id) == command)
++        #expect(try queue.receipt(for: command.id) == original)
++        #expect(first.pendingResumeCommands.isEmpty && second.pendingResumeCommands.isEmpty)
++        // Positive control: the original owner's executor must still reach the
++        // real queue and expire this command without invoking a package engine.
++        await owner.restore()
++        #expect(try queue.receipt(for: command.id)?.status == .expired)
++    }
++
++    @Test func miniAppNotificationIngressStaysWithOwnerAcrossUnavailableStorageAndChildRestore() async throws {
++        let availability = ExtensionStoreAvailability()
++        let (root, owner, _) = makePlatform(beforeExtensionStoreOpen: {
++            if !availability.isAvailable { throw HanlinScriptExtensionStoreError.appGroupUnavailable }
++        })
++        defer { try? FileManager.default.removeItem(at: root) }
++        let queue = HanlinScriptExtensionStore(root: root.appending(path: "UnitExtensions"))
++        let session = owner.makeMiniAppSession()
++        let event = try HanlinNotificationEvent(
++            id: UUID(), createdAt: .now.addingTimeInterval(-7_200),
++            expiresAt: .now.addingTimeInterval(-3_600),
++            appID: .init(validating: "notification.session"),
++            identity: .init(installedPackageID: .init(validating: "installed.session"),
++                            packageID: .init(validating: "test.session"), generation: 1,
++                            entrypointID: "app.intent"),
++            actionID: .init(validating: "probe"), parameters: .object(["source": .string("notification")]))
++        try session.receiveNotificationEvent(event)
++        #expect(owner.miniAppSessionStorageState.pendingNotificationEventIDs == [event.id])
++        #expect(session.miniAppSessionStorageState.pendingNotificationEventIDs.isEmpty)
++        #expect(!owner.miniAppSessionStorageState.ownsInvocationExecutor)
++        #expect(!session.miniAppSessionStorageState.ownsInvocationExecutor)
++        #expect(try queue.receipt(for: event.id) == nil)
++
++        await session.restore()
++        await session.resumePendingInvocations()
++        session.dismissActiveApplication()
++        await Task.yield()
++        #expect(owner.miniAppSessionStorageState.pendingNotificationEventIDs == [event.id])
++        #expect(session.miniAppSessionStorageState.pendingNotificationEventIDs.isEmpty)
++        #expect(try queue.receipt(for: event.id) == nil)
++        #expect(session.pendingResumeCommands.isEmpty)
++
++        // Only the original owner recovers the store and commits the real
++        // notification. Expiry produces a durable receipt without an engine.
++        availability.isAvailable = true
++        await owner.restore()
++        let receipt = try #require(try queue.receipt(for: event.id))
++        #expect(receipt.status == .expired)
++        #expect(try queue.command(for: event.id) == HanlinNotificationInvocation.command(for: event))
++        #expect(owner.miniAppSessionStorageState.pendingNotificationEventIDs.isEmpty)
++        #expect(owner.miniAppSessionStorageState.ownsInvocationExecutor)
++        #expect(!session.miniAppSessionStorageState.ownsInvocationExecutor)
++        #expect(try session.resumeReceipt(event.id) == receipt)
++        #expect(session.miniAppSessionStorageState.activeOperations == 0)
++    }
++
++    @Test func miniAppSessionCreationPreservesTheExistingForegroundContinuation() async {
++        let (root, owner, _) = makePlatform()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root.appending(path: "UnitExtensions"))
++        let probe = ForegroundContinuationProbe()
++        HanlinWidgetHostActionContinuation.register(owner: owner, storeRoot: store.root) {
++            probe.resumes += 1
++        }
++        let first = owner.makeMiniAppSession()
++        let second = owner.makeMiniAppSession()
++        await HanlinWidgetHostActionContinuation.resume(storeRoot: store.root)
++        #expect(probe.resumes == 1)
++        #expect(first !== second)
++    }
++
++    @Test func miniAppSessionAdmissionAndCallbacksStayIndependent() async throws {
++        let (root, owner, _) = makePlatform()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let first = owner.makeMiniAppSession()
++        let second = owner.makeMiniAppSession()
++        first.externalMiniAppCanLaunch = { false }
++        second.externalMiniAppCanLaunch = { true }
++        first.externalMiniAppOperation = { _, _ in "first" }
++        second.externalMiniAppOperation = { _, _ in "second" }
++        #expect(throws: CancellationError.self) { try first.requireLaunchAdmission() }
++        try second.requireLaunchAdmission()
++        let secondOperation = try #require(second.externalMiniAppOperation)
++        #expect(try await secondOperation("fixture", "{}") == "second")
++        first.dismissActiveApplication()
++        try second.requireLaunchAdmission()
++        #expect(try await secondOperation("fixture", "{}") == "second")
++        #expect(owner.externalMiniAppOperation == nil && owner.externalMiniAppCanLaunch == nil)
++    }
++
++    @MainActor
++    private final class ExtensionStoreAvailability {
++        var isAvailable = false
++    }
++
++    @MainActor
++    private final class ForegroundContinuationProbe {
++        var resumes = 0
++    }
++
+     @Test func malformedImportedArchiveRetainsOriginalAndStructuredDiagnostic() async throws {
+         let (root, platform, _) = makePlatform()
+         defer { try? FileManager.default.removeItem(at: root) }
+@@ -347,6 +666,27 @@
+         #expect(platform.discardPreview(expectedAttemptID: secondID))
+     }
+ 
++    private func originalExpoEcho(_ platform: HanlinScriptingPlatform, targetAppID: HanlinAppID,
++                                  id: UUID, payload: HanlinValue) async throws -> HanlinValue {
++        // Match the original HostServices acceptance's 60-second reply bound.
++        // Structured cancellation joins the original channel request on failure.
++        try await withThrowingTaskGroup(of: HanlinValue.self) { group in
++            group.addTask { @MainActor in
++                try await platform.executeHeadlessAction(
++                    caller: .init(validating: "hanlin.host"), targetAppID: targetAppID,
++                    action: .init(validating: "hostServicesEcho"),
++                    capability: .init(validating: "inter-app.share"),
++                    payload: payload, invocationID: id)
++            }
++            group.addTask {
++                try await Task.sleep(for: .seconds(60))
++                throw FixtureFailure.runtimeTimeout
++            }
++            defer { group.cancelAll() }
++            return try #require(try await group.next())
++        }
++    }
++
+     private func originalExpoArchive() throws -> URL {
+         let bundle = Bundle(for: HanlinExpoHostServicesAcceptanceTests.self)
+         let resources = try #require(bundle.url(forResource: "HostServicesProbe", withExtension: "bundle", subdirectory: "Fixtures")
+@@ -397,6 +737,8 @@
+     }
+ 
+     private func makePlatform(
++        expoRuntimeRegistration: (() -> Void)? = nil,
++        beforeExtensionStoreOpen: (() throws -> Void)? = nil,
+         beforeImportInspection: (@MainActor @Sendable (UUID) async throws -> Void)? = nil,
+         beforeInstallArtifact: (@MainActor @Sendable (UUID) async throws -> Void)? = nil
+     ) -> (URL, HanlinScriptingPlatform, PublicationQueue) {
+@@ -408,9 +750,13 @@
+         var expoRegistrationCount = 0
+         var storeConstructionCount = 0
+         let platform = HanlinScriptingPlatform(rootOverride: root, initialization: .init(
+-            registerExpoDefines: { expoRegistrationCount += 1 },
++            registerExpoDefines: {
++                expoRegistrationCount += 1
++                expoRuntimeRegistration?()
++            },
+             makeExtensionStore: {
+                 storeConstructionCount += 1
++                try beforeExtensionStoreOpen?()
+                 let store = HanlinScriptExtensionStore(root: extensionRoot)
+                 #expect(store.root.deletingLastPathComponent().pathComponents == root.resolvingSymlinksInPath().pathComponents)
+                 return store
+@@ -448,7 +794,7 @@
+     }
+ 
+     private enum FixtureFailure: Error, Sendable {
+-        case loading, publishing, stream
++        case loading, publishing, stream, runtimeTimeout
+     }
+ 
+     @MainActor
+@@ -477,3 +823,23 @@
+         }
+     }
+ }
++
++
++// Observation callbacks may arrive outside MainActor; this probe records only
++// invalidation of the real owner-backed catalog, without replacing its storage.
++private final class MiniAppCatalogObservationProbe: @unchecked Sendable {
++    private let lock = NSLock()
++    private var changes = 0
++
++    func recordChange() {
++        lock.lock()
++        changes += 1
++        lock.unlock()
++    }
++
++    var changeCount: Int {
++        lock.lock()
++        defer { lock.unlock() }
++        return changes
++    }
++}
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift b/Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift
+index b30673fa4c3ab9232a6153a8894ed67f991ddc2b..9b90cf64100a4bd9ff136be8bb222466ec47a2de 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift
+@@ -11,6 +11,7 @@
+     public let catalog: () async throws -> [HanlinMiniAppCatalogItem]
+     public let launch: (HanlinMiniAppCatalogItem) async throws -> AnyView
+     public let packageManagement: () throws -> AnyView
++    public let openInstance: (HanlinMiniAppCatalogItem, any HanlinMiniAppInstanceAccess) async throws -> HanlinMiniAppMountedInstance
+ 
+     public enum IntegrationError: LocalizedError {
+         case unavailable
+@@ -32,12 +33,25 @@
+         let catalog = HanlinCanonicalMiniAppCatalog(discovery: discovery)
+         self.catalog = { try await catalog.items() }
+         self.launch = launch; self.packageManagement = packageManagement
++        self.openInstance = { _, _ in throw IntegrationError.unavailable }
+     }
+ 
+     public init(catalog: @escaping () async throws -> [HanlinMiniAppCatalogItem],
+                  launch: @escaping (HanlinMiniAppCatalogItem) async throws -> AnyView,
+                  packageManagement: @escaping () throws -> AnyView) {
+         self.catalog = catalog; self.launch = launch; self.packageManagement = packageManagement
++        self.openInstance = { _, _ in throw IntegrationError.unavailable }
+     }
++
++    /// A composition root explicitly supplies the document-instance route.
++    /// Existing initializers remain source-compatible and refuse this new operation.
++    public init(catalog: @escaping () async throws -> [HanlinMiniAppCatalogItem],
++                launch: @escaping (HanlinMiniAppCatalogItem) async throws -> AnyView,
++                packageManagement: @escaping () throws -> AnyView,
++                openInstance: @escaping (HanlinMiniAppCatalogItem, any HanlinMiniAppInstanceAccess) async throws -> HanlinMiniAppMountedInstance) {
++        self.catalog = catalog; self.launch = launch; self.packageManagement = packageManagement
++        self.openInstance = openInstance
++    }
+ }
++
+ #endif
+diff --git a/AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift b/AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift
+index 040e4fd169cc7621f014f218154d929dc60164c1..8208f8d5c8be769015f6f1d739feb43b272fb27b 100644
+--- a/AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift
++++ b/AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift
+@@ -214,6 +214,53 @@
+     }
+ 
+ 
++    /// Explicit instance adoption on the original registered compiled app. This
++    /// never falls back to its ordinary app-global root view.
++    func compiledInstanceDestination(
++        for item: HanlinMiniAppCatalogItem,
++        instance: HanlinMiniAppInstanceContext,
++        snapshot: HanlinMiniAppInstanceSnapshot
++    ) throws -> HanlinMiniAppInstancePresentation {
++        try instance.requireSnapshot(snapshot)
++        guard instance.identity.appID == item.id else { throw HanlinMiniAppInstanceError.foreignInstance }
++        guard !HanlinScriptingPlatform.shared.isTransferringProductData else {
++            throw HanlinProductTransferError.busy
++        }
++        let plan = try HanlinMiniAppLaunchPlan(descriptor: item.descriptor)
++        guard plan.engine == .swift else { throw HanlinMiniAppInstanceError.unsupportedRuntime }
++        BuiltinCanonicalRegistrations.ensureRegistered()
++        guard let provider = HanlinCompiledMiniAppRegistry.shared.provider(for: item.id)
++                as? any HanlinCompiledInstanceMiniAppProvider else {
++            throw HanlinMiniAppInstanceError.unsupportedRuntime
++        }
++        // Reuse the original canonical app principal, store and request broker.
++        // App-scoped storage is not the document instance's state/commit authority.
++        let context = HanlinMiniAppHostContext(
++            appID: item.id,
++            storage: HanlinMiniAppStorageContext(appID: item.id, store: dataStore),
++            requestBroker: requestBroker,
++            network: Self.fetchStatus,
++            dismiss: {},
++            requestWidgetRefresh: {
++                Task { @MainActor in
++                    try? await HanlinScriptingPlatform.shared.refreshExtensionSnapshot()
++                }
++            }
++        )
++        HanlinScriptingPlatform.shared.recordCompiledMiniAppStorageUse()
++        let presentation = try provider.makeInstancePresentation(
++            context: context, instance: instance, snapshot: snapshot)
++        do {
++            // The original synchronous factory may itself replace/retire the note.
++            try instance.requireSnapshot(snapshot)
++        } catch {
++            instance.invalidate()
++            presentation.revoke()
++            throw error
++        }
++        return presentation
++    }
++
+     func swiftDestination(for item: HanlinMiniAppCatalogItem,
+                           sharedInput: HanlinValue? = nil,
+                           completeSharedRequest: (@MainActor @Sendable (HanlinValue) async throws -> Void)? = nil) throws -> SwiftDestination {
+diff --git a/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift b/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift
+index 521c6caa4882d5b0c2eca08ed7ce10f0ad0a0989..2b8ace62bab048adeb72c1ae59df973ff0476750 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift
+@@ -10,6 +10,226 @@
+     case compact
+ }
+ 
++/// These IDs come from the native document. The app remains its canonical principal.
++/// A native document UUID is not a UnifiedDocuments logicalID or a filesystem path.
++public struct HanlinMiniAppInstanceIdentity: Equatable, Hashable, Sendable {
++    public let documentID: UUID
++    public let instanceID: UUID
++    public let appID: HanlinAppID
++
++    public init(documentID: UUID, instanceID: UUID, appID: HanlinAppID) {
++        self.documentID = documentID
++        self.instanceID = instanceID
++        self.appID = appID
++    }
++}
++
++/// A current native draft snapshot. Reading it makes no claim about disk durability.
++/// nativeReference carries the complete owner-encoded reference, including its
++/// revision, digest and metadata. The host must not reduce it to a numeric revision.
++/// payload is kept byte-for-byte; the native owner admits its actual format and assets.
++public struct HanlinMiniAppInstanceSnapshot: Sendable {
++    public let identity: HanlinMiniAppInstanceIdentity
++    public let nativeReference: Data
++    public let payload: Data
++
++    public init(identity: HanlinMiniAppInstanceIdentity, nativeReference: Data, payload: Data) {
++        self.identity = identity
++        self.nativeReference = nativeReference
++        self.payload = payload
++    }
++}
++
++/// One original native CAS operation. Reusing operationID is safe only under the
++/// owner's exact current-operation replay rules; this is not an unbounded replay log.
++public struct HanlinMiniAppInstanceMutation: Sendable {
++    public let expected: HanlinMiniAppInstanceSnapshot
++    public let replacementPayload: Data
++    public let fallbackSummary: String
++    public let operationID: UUID
++
++    public init(expected: HanlinMiniAppInstanceSnapshot, replacementPayload: Data,
++                fallbackSummary: String, operationID: UUID) {
++        self.expected = expected
++        self.replacementPayload = replacementPayload
++        self.fallbackSummary = fallbackSummary
++        self.operationID = operationID
++    }
++}
++
++/// The actual native commit, not a producer-generated receipt or a disk ACK.
++/// nativeCommit is the owner's exact encoding of its original commit type.
++public struct HanlinMiniAppInstanceCommit: Sendable {
++    public let identity: HanlinMiniAppInstanceIdentity
++    public let operationID: UUID
++    public let nativeCommit: Data
++
++    public init(identity: HanlinMiniAppInstanceIdentity, operationID: UUID, nativeCommit: Data) {
++        self.identity = identity
++        self.operationID = operationID
++        self.nativeCommit = nativeCommit
++    }
++}
++
++public enum HanlinMiniAppInstanceDurability: Sendable {
++    /// Only the original native persistence/receipt check may issue this value.
++    case confirmed
++    /// A staged draft or a held/failed/uncertain native save is not a rollback.
++    /// The native owner retains its recovery flow; the producer must not replay blindly.
++    case unconfirmed(nativeReason: String)
++}
++
++/// The native writer must preserve this outcome even if its later flush fails.
++/// An applied outcome also covers an exact current-operation replay that returns
++/// the original commit; it does not assert that another side effect was performed.
++public enum HanlinMiniAppInstanceNativeOutcome: Sendable {
++    case notApplied(nativeReason: String)
++    case applied(snapshot: HanlinMiniAppInstanceSnapshot, commit: HanlinMiniAppInstanceCommit,
++                 durability: HanlinMiniAppInstanceDurability)
++    case unresolved(lastKnownCommit: HanlinMiniAppInstanceCommit?, nativeReason: String)
++}
++
++public enum HanlinMiniAppInstanceDelivery: Sendable {
++    case current
++    case sourceRetired
++    case requestCancelled
++    case inconsistentNativeReceipt
++}
++
++/// A post-write lifetime or cancellation check never discards a returned native
++/// outcome. Consumers must resolve uncertain effects through the original owner.
++public struct HanlinMiniAppInstanceMutationResult: Sendable {
++    public enum Disposition: Sendable {
++        case notEntered
++        case returned(HanlinMiniAppInstanceNativeOutcome, delivery: HanlinMiniAppInstanceDelivery)
++    }
++
++    public let identity: HanlinMiniAppInstanceIdentity
++    public let operationID: UUID
++    public let disposition: Disposition
++
++    public init(identity: HanlinMiniAppInstanceIdentity, operationID: UUID, disposition: Disposition) {
++        self.identity = identity
++        self.operationID = operationID
++        self.disposition = disposition
++    }
++}
++
++/// Issued by the actual mounted document/consent owner for one exact instance.
++/// A conforming object is not proof of authority by itself: requireCurrent and
++/// every native writer must enforce the original permission, lifetime and CAS gates.
++@MainActor
++public protocol HanlinMiniAppInstanceAccess: AnyObject {
++    var identity: HanlinMiniAppInstanceIdentity { get }
++
++    func requireCurrent() throws
++    func readState() async throws -> HanlinMiniAppInstanceSnapshot
++    /// Validate this exact full reference against the current native editor before
++    /// mounting or applying an authoritative replacement. CAS replay remains in the writer.
++    func requireSnapshot(_ snapshot: HanlinMiniAppInstanceSnapshot) throws
++
++    /// Native implementation must use its original reference/operationID/commit,
++    /// preserve native logicalID/projection/unknown fields, and return the effect
++    /// plus durability/recovery outcome. Do not throw away an applied commit when
++    /// flush fails. Do not recursively flush from an input frontier being drained
++    /// by the native editor: that path stages the native draft and reports unconfirmed.
++    func compareAndSwapState(_ mutation: HanlinMiniAppInstanceMutation) async
++        -> HanlinMiniAppInstanceNativeOutcome
++
++    /// The owner supplies its original export representation and actual asset
++    /// retention guarantees. This port defines no independent asset transaction.
++    func exportInstance() async throws -> Data
++}
++
++public enum HanlinMiniAppInstanceError: Error, Equatable {
++    case closed
++    case foreignInstance
++    case unsupportedRuntime
++}
++
++/// Captures the exact issued access before suspension. Expiration never becomes
++/// the standalone app path, and a mounted runtime does not keep its note alive.
++@MainActor
++public final class HanlinMiniAppInstanceContext {
++    public let identity: HanlinMiniAppInstanceIdentity
++    private weak var access: (any HanlinMiniAppInstanceAccess)?
++    private var retired = false
++
++    public init(access: any HanlinMiniAppInstanceAccess) throws {
++        identity = access.identity
++        self.access = access
++        try requireCurrent()
++    }
++
++    public func requireCurrent() throws {
++        try Task.checkCancellation()
++        guard !retired, let access else { throw HanlinMiniAppInstanceError.closed }
++        guard access.identity == identity else { throw HanlinMiniAppInstanceError.foreignInstance }
++        try access.requireCurrent()
++        guard !retired, access.identity == identity else { throw HanlinMiniAppInstanceError.closed }
++    }
++
++    public func requireSnapshot(_ snapshot: HanlinMiniAppInstanceSnapshot) throws {
++        try requireCurrent()
++        guard snapshot.identity == identity else { throw HanlinMiniAppInstanceError.foreignInstance }
++        guard let access else { throw HanlinMiniAppInstanceError.closed }
++        try access.requireSnapshot(snapshot)
++        try requireCurrent()
++    }
++
++    public func readState() async throws -> HanlinMiniAppInstanceSnapshot {
++        try requireCurrent()
++        guard let access else { throw HanlinMiniAppInstanceError.closed }
++        let snapshot = try await access.readState()
++        try requireCurrent()
++        guard snapshot.identity == identity else { throw HanlinMiniAppInstanceError.foreignInstance }
++        return snapshot
++    }
++
++    public func compareAndSwapState(_ mutation: HanlinMiniAppInstanceMutation) async
++        -> HanlinMiniAppInstanceMutationResult {
++        func result(_ disposition: HanlinMiniAppInstanceMutationResult.Disposition)
++            -> HanlinMiniAppInstanceMutationResult {
++            .init(identity: identity, operationID: mutation.operationID, disposition: disposition)
++        }
++        do { try requireCurrent() } catch { return result(.notEntered) }
++        guard mutation.expected.identity == identity, let access else { return result(.notEntered) }
++        let outcome = await access.compareAndSwapState(mutation)
++
++        // Native application may have happened before cancellation or retirement.
++        // Preserve that exact outcome; do not convert the post-check into a throw.
++        let receiptMatches: Bool
++        switch outcome {
++        case .notApplied:
++            receiptMatches = true
++        case let .applied(snapshot, commit, _):
++            receiptMatches = snapshot.identity == identity && commit.identity == identity
++                && commit.operationID == mutation.operationID
++        case let .unresolved(commit, _):
++            receiptMatches = commit.map {
++                $0.identity == identity && $0.operationID == mutation.operationID
++            } ?? true
++        }
++        if !receiptMatches { return result(.returned(outcome, delivery: .inconsistentNativeReceipt)) }
++        if Task.isCancelled { return result(.returned(outcome, delivery: .requestCancelled)) }
++        do { try requireCurrent() }
++        catch { return result(.returned(outcome, delivery: .sourceRetired)) }
++        return result(.returned(outcome, delivery: .current))
++    }
++
++    public func exportInstance() async throws -> Data {
++        try requireCurrent()
++        guard let access else { throw HanlinMiniAppInstanceError.closed }
++        let result = try await access.exportInstance()
++        try requireCurrent()
++        return result
++    }
++
++    /// Retires only this runtime's access. It does not delete, roll back, flush or
++    /// claim persistence of the native document or any of its retained assets.
++    public func invalidate() { retired = true }
++}
++
+ public struct HanlinMiniAppHostContext: Sendable {
+     public let appID: HanlinAppID
+     public let storage: HanlinMiniAppStorageContext
+@@ -52,6 +272,102 @@
+     #endif
+ }
+ 
++#if canImport(SwiftUI)
++/// Original app-owned view and state lifecycle. Implementations must use their real
++/// input frontier and authoritative snapshot replacement, not no-op acknowledgments.
++/// Returning from commitPendingChanges stages input; only the native document flush
++/// can establish durability. Revocation never implies a save or native rollback.
++@MainActor
++public final class HanlinMiniAppInstancePresentation {
++    public let view: AnyView
++    public let commitPendingChanges: @MainActor () async throws -> Void
++    public let replaceSnapshot: @MainActor (HanlinMiniAppInstanceSnapshot) throws -> Void
++    public let revoke: @MainActor () -> Void
++    public let hasPendingChanges: @MainActor () -> Bool
++
++    public init(
++        view: AnyView,
++        commitPendingChanges: @escaping @MainActor () async throws -> Void,
++        replaceSnapshot: @escaping @MainActor (HanlinMiniAppInstanceSnapshot) throws -> Void,
++        revoke: @escaping @MainActor () -> Void,
++        hasPendingChanges: @escaping @MainActor () -> Bool
++    ) {
++        self.view = view
++        self.commitPendingChanges = commitPendingChanges
++        self.replaceSnapshot = replaceSnapshot
++        self.revoke = revoke
++        self.hasPendingChanges = hasPendingChanges
++    }
++}
++
++/// One original app presentation owned by a native document. Keep this handle
++/// across inline/fullscreen transitions; disappearing UI is not an instruction to
++/// create a second runtime or to save/discard the native draft.
++@MainActor
++public final class HanlinMiniAppMountedInstance {
++    public let identity: HanlinMiniAppInstanceIdentity
++    public var view: AnyView { presentation.view }
++    public var hasPendingChanges: Bool { !retired && presentation.hasPendingChanges() }
++
++    private let instance: HanlinMiniAppInstanceContext
++    private let presentation: HanlinMiniAppInstancePresentation
++    private let releaseRuntime: @MainActor () -> Void
++    private var retired = false
++
++    public init(instance: HanlinMiniAppInstanceContext,
++                presentation: HanlinMiniAppInstancePresentation,
++                releaseRuntime: @escaping @MainActor () -> Void) {
++        identity = instance.identity
++        self.instance = instance
++        self.presentation = presentation
++        self.releaseRuntime = releaseRuntime
++    }
++
++    public func commitPendingChanges() async throws {
++        try requireCurrent()
++        try await presentation.commitPendingChanges()
++        try requireCurrent()
++    }
++
++    /// The native owner first applies its authoritative Undo/Redo/reopen state.
++    /// This replaces only the original runtime's presentation of that snapshot.
++    public func replaceSnapshot(_ snapshot: HanlinMiniAppInstanceSnapshot) throws {
++        try requireCurrent()
++        try instance.requireSnapshot(snapshot)
++        try presentation.replaceSnapshot(snapshot)
++        try requireCurrent()
++    }
++
++    /// Native close must complete its original drain/flush before calling revoke.
++    /// Explicit retirement/cancel may revoke without a save, but is never a disk ACK.
++    public func revoke() {
++        guard !retired else { return }
++        retired = true
++        instance.invalidate()
++        presentation.revoke()
++        releaseRuntime()
++    }
++
++    private func requireCurrent() throws {
++        guard !retired else { throw HanlinMiniAppInstanceError.closed }
++        try instance.requireCurrent()
++    }
++
++    isolated deinit { revoke() }
++}
++
++/// Explicit adoption by the original registered app. Ordinary makeRootView is not
++/// an instance implementation and is never used as a fallback for this operation.
++public protocol HanlinCompiledInstanceMiniAppProvider: HanlinCompiledMiniAppProvider {
++    @MainActor
++    func makeInstancePresentation(
++        context: HanlinMiniAppHostContext,
++        instance: HanlinMiniAppInstanceContext,
++        snapshot: HanlinMiniAppInstanceSnapshot
++    ) throws -> HanlinMiniAppInstancePresentation
++}
++#endif
++
+ public protocol HanlinCompiledEmbeddedResultProvider: HanlinCompiledMiniAppProvider {
+     #if canImport(SwiftUI)
+     @MainActor
+diff --git a/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift b/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..8fec0946c4aed5df077ddf54494f869cd9af7bbb
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift
+@@ -0,0 +1,230 @@
++import Foundation
++import HanlinMiniAppCore
++import HanlinPlatformContracts
++import Testing
++#if canImport(SwiftUI)
++import SwiftUI
++#endif
++
++/// Tests the actual producer facade and lifecycle forwarding. The owner is a
++/// recording boundary that returns supplied native outcomes; it implements no
++/// second CAS algorithm, document store, renderer or native persistence policy.
++@MainActor
++@Suite("Native document MiniApp instance port")
++struct HanlinMiniAppInstancePortTests {
++    @Test func forwardsExactNativeReferencePayloadAndOperationID() async throws {
++        let owner = try Owner()
++        let context = try HanlinMiniAppInstanceContext(access: owner)
++        let read = try await context.readState()
++        try context.requireSnapshot(read)
++        #expect(read.nativeReference == owner.snapshot.nativeReference)
++        #expect(read.payload == owner.snapshot.payload)
++        #expect(owner.validatedReferences == [owner.snapshot.nativeReference])
++        let mutation = owner.mutation()
++        let result = await context.compareAndSwapState(mutation)
++        let forwarded = try #require(owner.mutations.first)
++        #expect(owner.mutations.count == 1)
++        #expect(forwarded.expected.identity == mutation.expected.identity)
++        #expect(forwarded.expected.nativeReference == mutation.expected.nativeReference)
++        #expect(forwarded.expected.payload == mutation.expected.payload)
++        #expect(forwarded.replacementPayload == mutation.replacementPayload)
++        #expect(forwarded.fallbackSummary == mutation.fallbackSummary)
++        #expect(forwarded.operationID == mutation.operationID)
++        #expect(result.identity == owner.identity && result.operationID == mutation.operationID)
++        guard case let .returned(.applied(snapshot, commit, .unconfirmed(reason)), .current) = result.disposition else {
++            Issue.record("The native draft result or its durability qualification was replaced"); return
++        }
++        #expect(snapshot.payload == owner.appliedSnapshot.payload)
++        #expect(commit.nativeCommit == owner.commit.nativeCommit)
++        #expect(commit.operationID == mutation.operationID && reason == "notDurable")
++        #expect(try await context.exportInstance() == owner.exportBytes)
++    }
++
++    @Test func appliedNativeCommitSurvivesSourceRetirement() async throws {
++        let owner = try Owner()
++        let context = try HanlinMiniAppInstanceContext(access: owner)
++        owner.beforeReturn = { [weak owner] in owner?.current = false }
++        let result = await context.compareAndSwapState(owner.mutation())
++        #expect(owner.mutations.count == 1)
++        #expect(result.operationID == owner.operationID)
++        guard case let .returned(.applied(_, commit, .unconfirmed(reason)), .sourceRetired) = result.disposition else {
++            Issue.record("Retirement erased a returned native effect or claimed durability"); return
++        }
++        #expect(commit.nativeCommit == owner.commit.nativeCommit && reason == "notDurable")
++        #expect(throws: HanlinMiniAppInstanceError.closed) { try context.requireCurrent() }
++        let later = await context.compareAndSwapState(owner.mutation())
++        guard case .notEntered = later.disposition else {
++            Issue.record("A retired context entered the native writer again"); return
++        }
++        #expect(owner.mutations.count == 1)
++    }
++
++    @Test func appliedNativeCommitSurvivesLateTaskCancellation() async throws {
++        let owner = try Owner()
++        let context = try HanlinMiniAppInstanceContext(access: owner)
++        // Cancel this actual operation task only after the native boundary has
++        // recorded entry. No timeout, sleep loop or substitute task controller.
++        owner.beforeReturn = { withUnsafeCurrentTask { $0?.cancel() } }
++        let operation = Task { @MainActor in
++            await context.compareAndSwapState(owner.mutation())
++        }
++        let result = await operation.value
++        #expect(owner.mutations.count == 1 && result.operationID == owner.operationID)
++        guard case let .returned(.applied(_, commit, .unconfirmed(reason)), .requestCancelled) = result.disposition else {
++            Issue.record("Late cancellation lost the actual native commit"); return
++        }
++        #expect(commit.nativeCommit == owner.commit.nativeCommit && reason == "notDurable")
++    }
++
++    @Test func expiredIssuedAccessNeverBecomesStandaloneOrALookalike() async throws {
++        var owner: Owner? = try Owner()
++        weak var original = owner
++        let mutation = try #require(owner).mutation()
++        let context = try HanlinMiniAppInstanceContext(access: #require(owner))
++        owner = nil
++        #expect(original == nil, "The runtime must not retain its native note owner")
++        let lookalike = try Owner()
++        #expect(lookalike.identity == context.identity)
++        #expect(throws: HanlinMiniAppInstanceError.closed) { try context.requireCurrent() }
++        let result = await context.compareAndSwapState(mutation)
++        guard case .notEntered = result.disposition else {
++            Issue.record("Expired issued access was rebound or treated as standalone"); return
++        }
++        #expect(result.identity == context.identity && result.operationID == mutation.operationID)
++        #expect(lookalike.mutations.isEmpty)
++    }
++
++    @Test func inconsistentOwnerReceiptIsPreservedWithoutBeingQualified() async throws {
++        let owner = try Owner()
++        let context = try HanlinMiniAppInstanceContext(access: owner)
++        let foreign = HanlinMiniAppInstanceCommit(identity: owner.identity,
++            operationID: UUID(), nativeCommit: Data("unexpected-original-receipt".utf8))
++        owner.outcome = .applied(snapshot: owner.appliedSnapshot, commit: foreign,
++                                 durability: .unconfirmed(nativeReason: "native-recovery"))
++        let result = await context.compareAndSwapState(owner.mutation())
++        guard case let .returned(.applied(_, actual, _), .inconsistentNativeReceipt) = result.disposition else {
++            Issue.record("An inconsistent native receipt was discarded or accepted as current"); return
++        }
++        #expect(actual.operationID == foreign.operationID)
++        #expect(actual.nativeCommit == foreign.nativeCommit)
++        #expect(result.operationID == owner.operationID)
++    }
++
++    #if canImport(SwiftUI)
++    @Test func mountedHandleUsesActualPresentationCallbacksAndRevokesBeforeRelease() async throws {
++        let owner = try Owner()
++        let context = try HanlinMiniAppInstanceContext(access: owner)
++        var events: [String] = []
++        var pending = true
++        var revocations = 0
++        var releases = 0
++        let presentation = HanlinMiniAppInstancePresentation(
++            view: AnyView(EmptyView()),
++            commitPendingChanges: { events.append("drain"); pending = false },
++            replaceSnapshot: { snapshot in
++                #expect(snapshot.nativeReference == owner.snapshot.nativeReference)
++                #expect(snapshot.payload == owner.snapshot.payload)
++                events.append("replace")
++            },
++            revoke: {
++                #expect(throws: HanlinMiniAppInstanceError.closed) { try context.requireCurrent() }
++                revocations += 1; events.append("revoke")
++            },
++            hasPendingChanges: { pending }
++        )
++        let mounted = HanlinMiniAppMountedInstance(instance: context, presentation: presentation) {
++            releases += 1; events.append("release")
++        }
++        #expect(mounted.identity == owner.identity && mounted.hasPendingChanges)
++        try await mounted.commitPendingChanges()
++        #expect(!mounted.hasPendingChanges)
++        try mounted.replaceSnapshot(owner.snapshot)
++        #expect(owner.validatedReferences == [owner.snapshot.nativeReference])
++        mounted.revoke()
++        mounted.revoke()
++        #expect(events == ["drain", "replace", "revoke", "release"])
++        #expect(revocations == 1 && releases == 1)
++        await #expect(throws: HanlinMiniAppInstanceError.closed) {
++            try await mounted.commitPendingChanges()
++        }
++        #expect(throws: HanlinMiniAppInstanceError.closed) {
++            try mounted.replaceSnapshot(owner.snapshot)
++        }
++        #expect(events == ["drain", "replace", "revoke", "release"])
++    }
++    #endif
++
++    @MainActor
++    private final class Owner: HanlinMiniAppInstanceAccess {
++        let identity: HanlinMiniAppInstanceIdentity
++        let operationID: UUID
++        let snapshot: HanlinMiniAppInstanceSnapshot
++        let appliedSnapshot: HanlinMiniAppInstanceSnapshot
++        let commit: HanlinMiniAppInstanceCommit
++        let exportBytes = Data([0, 0xff, 0x7b, 0x7d])
++        var mutations: [HanlinMiniAppInstanceMutation] = []
++        var validatedReferences: [Data] = []
++        var beforeReturn: () -> Void = {}
++        var outcome: HanlinMiniAppInstanceNativeOutcome
++        var current = true
++
++        init() throws {
++            let nativeIdentity = HanlinMiniAppInstanceIdentity(
++                documentID: UUID(uuidString: "10000000-0000-4000-8000-000000000001")!,
++                instanceID: UUID(uuidString: "10000000-0000-4000-8000-000000000002")!,
++                appID: try HanlinAppID(validating: "instance.fixture"))
++            // Opaque byte markers exercise transport, not a copied Notebook codec.
++            let initial = HanlinMiniAppInstanceSnapshot(identity: nativeIdentity,
++                nativeReference: Data("native-reference:\u{00e9}:revision-and-digest:unknown-metadata".utf8),
++                payload: Data(#"{"unknown":{"array":[2,1],"text":"שלום"},"assets":["durable-object-marker"]}"#.utf8))
++            let applied = HanlinMiniAppInstanceSnapshot(identity: nativeIdentity,
++                nativeReference: Data("actual-native-next-reference".utf8),
++                payload: Data(#"{"unknown":{"array":[2,1],"text":"חדש"},"assets":["durable-object-marker"]}"#.utf8))
++            let operation = UUID(uuidString: "10000000-0000-4000-8000-000000000003")!
++            let nativeCommit = HanlinMiniAppInstanceCommit(identity: nativeIdentity, operationID: operation,
++                nativeCommit: Data("actual-native-commit-marker:\u{00e9}".utf8))
++            identity = nativeIdentity
++            operationID = operation
++            snapshot = initial
++            appliedSnapshot = applied
++            commit = nativeCommit
++            outcome = .applied(snapshot: applied, commit: nativeCommit,
++                               durability: .unconfirmed(nativeReason: "notDurable"))
++        }
++
++        func requireCurrent() throws {
++            guard current else { throw HanlinMiniAppInstanceError.closed }
++        }
++
++        func readState() async throws -> HanlinMiniAppInstanceSnapshot {
++            try requireCurrent()
++            return snapshot
++        }
++
++        func requireSnapshot(_ snapshot: HanlinMiniAppInstanceSnapshot) throws {
++            try requireCurrent()
++            guard snapshot.identity == identity,
++                  snapshot.nativeReference == self.snapshot.nativeReference else {
++                throw HanlinMiniAppInstanceError.foreignInstance
++            }
++            validatedReferences.append(snapshot.nativeReference)
++        }
++
++        func compareAndSwapState(_ mutation: HanlinMiniAppInstanceMutation) async
++            -> HanlinMiniAppInstanceNativeOutcome {
++            mutations.append(mutation)
++            beforeReturn()
++            return outcome
++        }
++
++        func exportInstance() async throws -> Data {
++            try requireCurrent()
++            return exportBytes
++        }
++
++        func mutation() -> HanlinMiniAppInstanceMutation {
++            .init(expected: snapshot, replacementPayload: appliedSnapshot.payload,
++                  fallbackSummary: "native summary \u{00e9}", operationID: operationID)
++        }
++    }
++}

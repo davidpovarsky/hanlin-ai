@@ -1,0 +1,794 @@
+{
+  "schema": "hanlin-original-public-get-pre-cancellation-apple-gate-handoff-v1",
+  "status": "SOURCE_ONLY_PROPOSED_GIT_TREES_NATIVE_NOT_RUN",
+  "author": "/root/shortcuts_source",
+  "executionAndIntegrationOwner": "/root",
+  "currentSource": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "2f494cc6b5874c0627d48b88cc461294fe99a2a1",
+    "tree": "93dc1f31fa537a9d6c01b1b753d7ce3996382669",
+    "soleParent": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "bothTargetPreimagesFreshlyReadAtCurrentCommit": true
+  },
+  "acceptedSourcePacket": {
+    "sourceReceipt": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "SOURCE-RECEIPT.json",
+      "gitBlob": "6ac64b8c58c0749041bea93c781ad22a2ac92459",
+      "bytes": 32507,
+      "sha256": "f86b5d39e8d032750f78979a5d2801dcb5adc160512408a229f41f1c8a1451a9",
+      "fullRemoteReadback": true
+    },
+    "authorReadback": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AUTHOR-READBACK.json",
+      "gitBlob": "5fe833bbb9b1527ba58907f8899eef61df374f7e",
+      "bytes": 3019,
+      "sha256": "c52dfa87a9467fcc335f7c81589b952ea4fd811829d8304c4d95be14e5826198",
+      "fullRemoteReadback": true
+    },
+    "strictPatch": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "SOURCE.patch",
+      "gitBlob": "827c6ca99f63d7505e862edd29f9353044edacc1",
+      "bytes": 3874,
+      "sha256": "692ed2b7519705db904bed8a63c4339717d915e9792fab4e67e87ba6c66c9e49",
+      "fullRemoteReadback": true
+    },
+    "independentPeer": {
+      "gitBlob": "bd852f9940665f1deb19fb5bc7866dfc1df3efa8",
+      "bytes": 19573,
+      "sha256": "bc9170a89b61c106384e5d913bf9cda6cbe9229543e4ed743533bc6d706e35bd",
+      "repository": "davidpovarsky/hanlin-ai",
+      "status": "Reviewer-reported CLEAR_SOURCE_ONLY_NATIVE_NOT_RUN; no native claim."
+    }
+  },
+  "proposedArms": [
+    {
+      "role": "baseline",
+      "proposedBranch": "qa/get-result-pre-cancel-baseline-20261211-3be487f3",
+      "soleParent": "2f494cc6b5874c0627d48b88cc461294fe99a2a1",
+      "baseTree": "93dc1f31fa537a9d6c01b1b753d7ce3996382669",
+      "treeDelta": [
+        {
+          "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7d35f2a754726053ce8a478786d52af6a7c8a6df"
+        }
+      ],
+      "retainedIntent": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+      "sourceByteDeltaFromBase": 1978,
+      "actualCommit": null,
+      "actualTree": null,
+      "actualRef": null,
+      "expectedSelectedMethod": "NOT_RUN; intended failure from real HanlinExtensionConfigurationError.notConfigured at the final valid-ID pre-cancelled public perform.",
+      "proposedDispatchOnly": {
+        "endpoint": "POST /repos/davidpovarsky/hanlin-ai/actions/workflows/360824688/dispatches",
+        "body": {
+          "ref": "qa/get-result-pre-cancel-baseline-20261211-3be487f3",
+          "inputs": {
+            "validation_scope": "widget-package",
+            "simulator_suite": "all",
+            "package_test_filter": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+            "simulator_tests": ""
+          }
+        }
+      },
+      "dispatchAuthorizedByThisArtifact": false
+    },
+    {
+      "role": "candidate",
+      "proposedBranch": "qa/get-result-pre-cancel-candidate-20261211-3be487f3",
+      "soleParent": "2f494cc6b5874c0627d48b88cc461294fe99a2a1",
+      "baseTree": "93dc1f31fa537a9d6c01b1b753d7ce3996382669",
+      "treeDelta": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7d35f2a754726053ce8a478786d52af6a7c8a6df"
+        }
+      ],
+      "sourceByteDeltaFromBase": 2015,
+      "actualCommit": null,
+      "actualTree": null,
+      "actualRef": null,
+      "expectedSelectedMethod": "NOT_RUN; one selected new Swift Testing method passes all authentic host, invalid-ID and caller-cancellation assertions.",
+      "proposedDispatchOnly": {
+        "endpoint": "POST /repos/davidpovarsky/hanlin-ai/actions/workflows/360824688/dispatches",
+        "body": {
+          "ref": "qa/get-result-pre-cancel-candidate-20261211-3be487f3",
+          "inputs": {
+            "validation_scope": "widget-package",
+            "simulator_suite": "all",
+            "package_test_filter": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+            "simulator_tests": ""
+          }
+        }
+      },
+      "dispatchAuthorizedByThisArtifact": false
+    }
+  ],
+  "exactComparison": {
+    "bothArmsRetainSameFinalTest": "7d35f2a754726053ce8a478786d52af6a7c8a6df",
+    "onlyProductionDifferenceBetweenArms": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "mode": "100644",
+      "old": {
+        "gitBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+        "bytes": 1461,
+        "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891"
+      },
+      "new": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "gitBlob": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8",
+        "bytes": 1498,
+        "sha256": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d",
+        "fullRemoteReadback": true
+      },
+      "insertedBytes": 37,
+      "meaning": "Task.checkCancellation after valid UUID parsing, before default-store construction."
+    },
+    "allOtherGitRowsExpectedIdentical": true,
+    "branchesOrTreesCreatedByAuthor": false
+  },
+  "originalWorkflow": {
+    "registered": {
+      "id": 360824688,
+      "name": "Validate Expo Runtime Spike",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "state": "active",
+      "freshlyRead": true
+    },
+    "fullSource": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "bytes": 34832,
+      "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295",
+      "fullRemoteReadback": true
+    },
+    "trigger": "workflow_dispatch only",
+    "inputSchema": [
+      {
+        "key": "validation_scope",
+        "type": "choice",
+        "default": "full",
+        "options": [
+          "full",
+          "widget-package",
+          "widget-native-subset"
+        ],
+        "requiredDeclared": false,
+        "selected": "widget-package",
+        "effect": "Selects exactly the package job; omitting this explicit value chooses the unrelated full validation job."
+      },
+      {
+        "key": "simulator_suite",
+        "type": "choice",
+        "default": "all",
+        "options": [
+          "all",
+          "native-widgets"
+        ],
+        "requiredDeclared": false,
+        "selected": "all",
+        "effect": "Unused by the selected widget-package job."
+      },
+      {
+        "key": "package_test_filter",
+        "type": "string",
+        "default": "HanlinDualWidgetEnginesTests|HanlinOriginalScriptWidgetRenderingTests|HanlinScriptExtensionStoreTests|HanlinScriptAnalyzerTests",
+        "requiredDeclared": false,
+        "selected": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+        "effect": "Passed through an environment variable and quoted as the original Swift --filter argument. No whitelist or per-method case-count guard is declared."
+      },
+      {
+        "key": "simulator_tests",
+        "type": "string",
+        "default": "",
+        "requiredDeclared": false,
+        "selected": "",
+        "effect": "Unused by the selected widget-package job."
+      }
+    ],
+    "permissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "jobSelection": [
+      {
+        "id": "validate-widget-package",
+        "name": "Compile widget source and execute package regression tests",
+        "condition": "inputs.validation_scope == 'widget-package'",
+        "selected": true,
+        "runsOn": "xcode-27",
+        "timeoutMinutes": 30
+      },
+      {
+        "id": "validate-widget-native-subset",
+        "name": "Compile and link source-only Expo widget subset",
+        "condition": "inputs.validation_scope == 'widget-native-subset'",
+        "selected": false,
+        "runsOn": "xcode-27",
+        "timeoutMinutes": 15
+      },
+      {
+        "id": "validate-expo-runtime",
+        "name": "Compile and test Hanlin Expo runtime on macOS",
+        "condition": "inputs.validation_scope == 'full'",
+        "selected": false,
+        "runsOn": "xcode-27",
+        "timeoutMinutes": 90
+      }
+    ],
+    "selectedJobSpan": {
+      "bytes": 2635,
+      "sha256": "4b8a993a291e07f7a407e0cf36a83bbd70d120d8559821918d25f6ec7a89730b",
+      "unchanged": true
+    },
+    "selectedEnvironment": {
+      "HANLIN_WIDGET_EVIDENCE_DIR": "${{ github.workspace }}/build-logs/widgets/rendered",
+      "WIDGET_PACKAGE_TEST_FILTER": "${{ inputs.package_test_filter }}"
+    },
+    "steps": [
+      {
+        "order": 1,
+        "uses": "actions/checkout@v7.0.1",
+        "explicitRefOverride": false,
+        "contract": "Original full checkout action; Root must bind actual workflow head_sha and checkout commit to the approved arm."
+      },
+      {
+        "order": 2,
+        "uses": "actions/setup-node@v7.1.0",
+        "nodeVersion": "24.5.0"
+      },
+      {
+        "order": 3,
+        "name": "Select stable SDK without changing the runner default",
+        "contract": "Find /Applications/Xcode_27*.app, retain the original numeric stable-name regex, sort -V and select the last result; require nonempty, set job DEVELOPER_DIR and record xcodebuild's build-version line.",
+        "systemXcodeSelectMutation": false
+      },
+      {
+        "order": 4,
+        "uses": "actions/cache/restore@v6.1.0",
+        "path": "Packages/HanlinPlatform/.build",
+        "key": "widget-spm-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.widget-toolchain.outputs.build }}-${{ hashFiles('Packages/HanlinPlatform/Package.resolved') }}",
+        "restoreKeys": "widget-spm-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.widget-toolchain.outputs.build }}-"
+      },
+      {
+        "order": 5,
+        "name": "Compiler and fixture semantics",
+        "shell": "bash",
+        "pipefail": true,
+        "commands": [
+          "mkdir -p build-logs/widgets",
+          "xcodebuild -version | tee build-logs/widgets/toolchain.log",
+          "swift --version | tee -a build-logs/widgets/toolchain.log",
+          "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log"
+        ],
+        "sourceDeclaredNodeCases": 9,
+        "skipPermittedBySelectedJob": false
+      },
+      {
+        "order": 6,
+        "name": "Focused widget and affected importer regressions",
+        "shell": "bash",
+        "pipefail": true,
+        "command": "swift test --package-path Packages/HanlinPlatform --filter \"$WIDGET_PACKAGE_TEST_FILTER\" 2>&1 | tee build-logs/widgets/package-tests.log",
+        "filterLimitsExecutionNotBuildGraph": true
+      },
+      {
+        "order": 7,
+        "uses": "actions/cache/save@v6.1.0",
+        "condition": "success() && steps.widget-spm-cache.outputs.cache-hit != 'true'",
+        "path": "Packages/HanlinPlatform/.build",
+        "key": "${{ steps.widget-spm-cache.outputs.cache-primary-key }}",
+        "expectedBaselineFailureDoesNotSave": true
+      },
+      {
+        "order": 8,
+        "uses": "actions/upload-artifact@v7.0.2",
+        "condition": "always()",
+        "name": "widget-package-evidence-${{ github.run_id }}",
+        "path": "build-logs/widgets",
+        "retentionDays": 14,
+        "limit": "Upload is attempted on failure. Setup can fail before logs exist; source does not guarantee artifact presence for every early failure."
+      }
+    ],
+    "originalCommandsOnly": true,
+    "noWorkflowEdit": true
+  },
+  "runtimeAndAdmissionBoundary": {
+    "runnerSelection": "Exactly the label xcode-27; the source does not bind Mac1, Mac2, a hostname, UID, runner group or a particular machine.",
+    "currentRunnerRegistry": {
+      "source": "Root-reported fresh actual GCP gh API read, 2026-12-11T22:35:30Z",
+      "endpoint": "repos/davidpovarsky/hanlin-ai/actions/runners",
+      "httpSuccess": true,
+      "total_count": 0,
+      "runners": [],
+      "authorship": "Root observed this query; this source author did not run a host command or independently fetch that successful registry response.",
+      "interpretation": "Zero repository-level self-hosted runner entries neither proves GitHub-hosted/group capacity unavailable nor binds xcode-27 to either Scaleway Mac."
+    },
+    "historicalRouteObservation": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "endpoint": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48730436179/jobs?filter=all&per_page=100",
+      "fullProviderResponseRead": true,
+      "providerBodyBytes": 5002,
+      "providerBodySHA256": "4f83dbbb4e776d6e03d7466e8f7e74e1f2fbeabe07eb1532323404e2cdbbae8f",
+      "runID": 48730436179,
+      "jobID": 149798167855,
+      "headSHA": "457f9202488acc54f914d7513b21c25b665907d0",
+      "name": "Compile widget source and execute package regression tests",
+      "status": "completed",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000031723",
+      "runner_id": 1000031723,
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "xcode-27"
+      ],
+      "started_at": "2026-12-11T06:42:40Z",
+      "completed_at": "2026-12-11T06:48:46Z",
+      "skippedSiblings": [
+        {
+          "id": 149798169386,
+          "name": "Compile and link source-only Expo widget subset",
+          "status": "completed",
+          "conclusion": "skipped",
+          "labels": [
+            "xcode-27"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_name": null
+        },
+        {
+          "id": 149798170088,
+          "name": "Compile and test Hanlin Expo runtime on macOS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "labels": [
+            "xcode-27"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_name": null
+        }
+      ],
+      "scope": "Actual historical provider data confirms that this exact label/route ran in the named GitHub Actions runner group. It is not either Scaleway Mac by assumption, current pool availability, or current Get test acceptance.",
+      "connectorBoundary": "The dedicated jobs helper stripped runner fields; the full /actions/runs/.../jobs response supplies them. Individual /actions/jobs and /actions/runners endpoints were rejected by the fetch connector. These connector limitations are not provider capacity failures."
+    },
+    "originalJobResourceControls": {
+      "jobTimeoutMinutes": 30,
+      "explicitSwiftJobs": null,
+      "memoryLimit": null,
+      "diskFloor": null,
+      "UIDGate": null,
+      "managerLock": null,
+      "peerLedger": null,
+      "workflowConcurrencyGroup": null,
+      "currentNativeAllocation": false
+    },
+    "preservedBoundary": "Root must obtain a compatible actual runner/ownership/resource boundary. The unrelated SDK qualification, 57/60-second generation limits, 128 MiB reservation, native flags and Mac2 staging window do not authorize or constrain this original SwiftPM job by inference.",
+    "noSimulatorOrDeviceLaunchInSelectedJob": true,
+    "noSigningOrReleaseStepInSelectedJob": true,
+    "noNativeControlModification": true,
+    "mutableEffects": "Original checkout, Node setup, .build/cache restore/build/save when its guard allows, and build-logs output occur in the selected job. Native SwiftPM compilation may cover the package/test dependency graph even with one runtime test selected.",
+    "originalRoutingGuidance": {
+      "rootInstructions": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+      "projectInstructions": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+      "existingCIOptimizationGuide": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "docs/ci/CI_OPTIMIZATION_AND_CACHE_GUIDE.md",
+        "gitBlob": "2068378e9c36318d3018ab35c85956de3bd0ae94",
+        "sha256": "a86922a7224afc7a5b4e4efa06e7ef0e4b147b6267d220198ba753f9d416a2e3",
+        "scope": "Describes original build-ios26 cache/validation machinery. It does not authorize importing those job guards or ledger behavior into the widget-package job."
+      },
+      "skill": {
+        "name": "hybrid-apple-build:build-runner-router",
+        "resource": "skill://plugins_6b05f26e28708191a566327cede73194/build-runner-router/SKILL.md",
+        "contentsSHA256": "1438ba9e6c060742150996ca38d0238603611065dbd84758d65896ad0ce7298a",
+        "interpretation": "Scaleway is the original first route for owned Apple SDK work; existing GitHub Actions is also the documented route for required/repeatable CI or supported fallback. Root's explicit task requests readiness for this unchanged registered workflow. No source text grants a current machine or authorizes new capacity."
+      },
+      "feasibleRoute": "The unchanged active workflow and its authentic successful historical GitHub Actions group assignment provide the existing route. Current scheduling/capacity is a Root/provider decision; do not re-register a runner, change runs-on, or infer a new Mac allocation.",
+      "currentHostingOwnership": "The reviewed historical execution was provider-assigned to GitHub Actions group 0. No currently allocated Get job or active physical host is claimed. Root alone chooses and observes any new job.",
+      "additionalDiscovery": "A bounded default-branch code search for the exact xcode-27 label in Markdown returned no results; this is not a proof that no separate runner documentation exists. No generic search expansion or host probe was performed."
+    }
+  },
+  "inputAndFreshnessContracts": {
+    "packageManifest": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "fullRemoteReadback": true
+    },
+    "packageLock": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Package.resolved",
+      "gitBlob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "fullRemoteReadback": true
+    },
+    "lock": {
+      "originHash": "ac0e2b793a9df8329f12fbb27cd02ee91cb8cb29257f185e0969ebffa2510ebc",
+      "pins": [
+        {
+          "identity": "opentelemetry-swift-core",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+          "state": {
+            "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+            "version": "2.6.0"
+          }
+        },
+        {
+          "identity": "swift-ai-sdk",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+          "state": {
+            "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+          }
+        },
+        {
+          "identity": "swift-argument-parser",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-argument-parser",
+          "state": {
+            "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+            "version": "1.8.2"
+          }
+        },
+        {
+          "identity": "swift-atomics",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-atomics.git",
+          "state": {
+            "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+            "version": "1.3.1"
+          }
+        },
+        {
+          "identity": "swiftyjson",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/SwiftyJSON/SwiftyJSON.git",
+          "state": {
+            "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+            "version": "5.0.1"
+          }
+        },
+        {
+          "identity": "zipfoundation",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/weichsel/ZIPFoundation.git",
+          "state": {
+            "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+            "version": "0.9.19"
+          }
+        }
+      ],
+      "version": 3
+    },
+    "declaredSwiftToolsVersion": "6.2",
+    "declaredSwiftLanguageMode": "6",
+    "declaredPlatforms": {
+      "macOS": "26",
+      "iOS": "27.0"
+    },
+    "packageAccess": "The original SwiftPM graph and all six locked remote dependencies must resolve through ordinary existing access. This job declares no custom authentication bootstrap or alternative dependency graph.",
+    "sdkSeparation": "The selected HanlinPlatform manifest/lock has no direct iTorahShortcutsKit pin. Frozen standalone SDK18980/QA generation and native controls remain separate.",
+    "nodeFullyReadBodies": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+        "gitBlob": "ad74e2ada783452522ef2a748a44f956a714deee",
+        "bytes": 8677,
+        "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Scripts/Widgets/samples.mjs",
+        "gitBlob": "8b7f4881169be619db0a41804eae4d298262ba25",
+        "bytes": 13246,
+        "sha256": "17276929f27789a85f79f1d5174a67a5a088cde4f92cb0977951d57d3349250d",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Scripts/Widgets/deterministic-zip.mjs",
+        "gitBlob": "961bea239d697ed09fde949891f228934da9fc6f",
+        "bytes": 2215,
+        "sha256": "853b5c831fe3cc80c6c52f87991095930f5084c99d43f5999990782cdd4c1da0",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Scripts/Expo/package.json",
+        "gitBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f",
+        "bytes": 1759,
+        "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+        "fullRemoteReadback": true
+      }
+    ],
+    "nodeAdditionalResourceMetadata": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/ExpoWidgets.bundle",
+        "mode": "100644",
+        "gitBlob": "c6348eea875de9c0a1eff71f79de2ae4d54c7378",
+        "bytes": 102063,
+        "evidence": "Authentic untruncated Git tree row; body not newly fetched in this gate mapping."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/support.bundle/util.js",
+        "mode": "100644",
+        "gitBlob": "7b31855c353f2884c9a909da6695989ab5820952",
+        "bytes": 1025,
+        "evidence": "Authentic untruncated Git tree row; body not newly fetched in this gate mapping."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/core.js",
+        "mode": "100644",
+        "gitBlob": "dc20f84735ca553e83d606ab06807593151a907a",
+        "bytes": 2805380,
+        "evidence": "Authentic untruncated Git tree row; body not newly fetched in this gate mapping."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js",
+        "mode": "100644",
+        "gitBlob": "75d2d98dc381d07a37a6a83e13c3214b64813c9e",
+        "bytes": 11782,
+        "evidence": "Authentic untruncated Git tree row; body not newly fetched in this gate mapping."
+      }
+    ],
+    "nodeArchiveMetadata": [
+      {
+        "path": "Fixtures/Widgets/Hanlin-Expo-Widget-Counter.hanlinExpo",
+        "gitBlob": "939b67f0349c3fa1c772b2c8d55643def1cdfd77",
+        "bytes": 1149,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "Fixtures/Widgets/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+        "gitBlob": "d33a16935bbfb64216183568b97e660dddd6086d",
+        "bytes": 2190,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "Fixtures/Widgets/Hanlin-Expo-Widget-Visuals.hanlinExpo",
+        "gitBlob": "c7d3f6d00440987240d377e6fa889afb57c89e0c",
+        "bytes": 1283,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "Fixtures/Widgets/Hanlin-Mixed-Native-Widget.hanlinExpo",
+        "gitBlob": "234e4b0b1bf6535f681ad1d2cf9dcbb5d1494512",
+        "bytes": 1000,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "Fixtures/Widgets/Hanlin-ScriptWidget-Actions.scripting",
+        "gitBlob": "60b75892d301552659e5de4b7df6813186b527e7",
+        "bytes": 825,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "Fixtures/Widgets/Hanlin-ScriptWidget-Dashboard.scripting",
+        "gitBlob": "6f64a02b3f7d355e6452b1b753b1e42c79f0d81d",
+        "bytes": 968,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "Fixtures/Widgets/Hanlin-Widget-Invalid-Cases.hanlinExpo",
+        "gitBlob": "9ffea1e09848037430647c1fb80ac321f396fcb4",
+        "bytes": 949,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "Fixtures/Widgets/Hanlin-Widget-Legacy-Regression.scripting",
+        "gitBlob": "31bd2a33d7d078d70b54d1861e3c74cad766fcba",
+        "bytes": 444,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Counter.hanlinExpo",
+        "gitBlob": "939b67f0349c3fa1c772b2c8d55643def1cdfd77",
+        "bytes": 1149,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+        "gitBlob": "d33a16935bbfb64216183568b97e660dddd6086d",
+        "bytes": 2190,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Visuals.hanlinExpo",
+        "gitBlob": "c7d3f6d00440987240d377e6fa889afb57c89e0c",
+        "bytes": 1283,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYUITests/Fixtures/Hanlin-Mixed-Native-Widget.hanlinExpo",
+        "gitBlob": "234e4b0b1bf6535f681ad1d2cf9dcbb5d1494512",
+        "bytes": 1000,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYUITests/Fixtures/Hanlin-ScriptWidget-Actions.scripting",
+        "gitBlob": "60b75892d301552659e5de4b7df6813186b527e7",
+        "bytes": 825,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYUITests/Fixtures/Hanlin-ScriptWidget-Dashboard.scripting",
+        "gitBlob": "6f64a02b3f7d355e6452b1b753b1e42c79f0d81d",
+        "bytes": 968,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYUITests/Fixtures/Hanlin-Widget-Invalid-Cases.hanlinExpo",
+        "gitBlob": "9ffea1e09848037430647c1fb80ac321f396fcb4",
+        "bytes": 949,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYUITests/Fixtures/Hanlin-Widget-Legacy-Regression.scripting",
+        "gitBlob": "31bd2a33d7d078d70b54d1861e3c74cad766fcba",
+        "bytes": 444,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Counter.hanlinExpo",
+        "gitBlob": "939b67f0349c3fa1c772b2c8d55643def1cdfd77",
+        "bytes": 1149,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+        "gitBlob": "d33a16935bbfb64216183568b97e660dddd6086d",
+        "bytes": 2190,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Visuals.hanlinExpo",
+        "gitBlob": "c7d3f6d00440987240d377e6fa889afb57c89e0c",
+        "bytes": 1283,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Mixed-Native-Widget.hanlinExpo",
+        "gitBlob": "234e4b0b1bf6535f681ad1d2cf9dcbb5d1494512",
+        "bytes": 1000,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-ScriptWidget-Actions.scripting",
+        "gitBlob": "60b75892d301552659e5de4b7df6813186b527e7",
+        "bytes": 825,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-ScriptWidget-Dashboard.scripting",
+        "gitBlob": "6f64a02b3f7d355e6452b1b753b1e42c79f0d81d",
+        "bytes": 968,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Widget-Invalid-Cases.hanlinExpo",
+        "gitBlob": "9ffea1e09848037430647c1fb80ac321f396fcb4",
+        "bytes": 949,
+        "type": "file",
+        "metadataOnly": true
+      },
+      {
+        "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Widget-Legacy-Regression.scripting",
+        "gitBlob": "31bd2a33d7d078d70b54d1861e3c74cad766fcba",
+        "bytes": 444,
+        "type": "file",
+        "metadataOnly": true
+      }
+    ],
+    "nodeDeclaredCaseNames": [
+      "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+      "P3-09: original Expo JSX preserves named slot and nested text nodes",
+      "P3-08: separate executions cannot retain another package global",
+      "P3-15: the widget module closure excludes an unrelated foreground bundle",
+      "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+      "ScriptWidget starts an independent original compile budget for every Babel operation",
+      "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+      "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+      "P3-26: Expo fixture contracts match the exact embedded native widget versions"
+    ],
+    "nodeReadScope": "The Node test imports only Node builtins and the two original local helpers. It reads current embedded compiler/Expo/support resources, current Scripts/Expo/package.json, and eight fixture archives in each of three original locations. No npm install or prepared SDK/archive producer is called by this selected job.",
+    "authenticFreshnessChecks": [
+      "P3-26 rebuilds each original fixture archive with the original deterministicZip helper and demands exact whole-byte equality at all three tracked locations.",
+      "P3-26 checks every authored Expo sample's runtime/plugin/dependency versions against the current Scripts/Expo/package.json pins.",
+      "The other original Node cases exercise actual embedded compile/callback behavior and guards; all nine precede Swift execution."
+    ],
+    "noManufacturedFingerprint": "The selected job has no custom source-inventory SHA acceptance field, digest override or original host-proof reuse path. It does not invoke resolve-upstreams, refresh-scriptwidget-source, prepare-runtime-host, stage-sdk or any standalone SDK native control.",
+    "cacheIsNotEvidence": "The cache key uses OS, architecture, Xcode build and Package.resolved; its restore prefix can select an older compatible cache. A cache hit is never current test or source acceptance.",
+    "expectedInputChanges": "Between the two proposed arms, only the one production Swift guard differs. Their test, workflow, Node fixtures/resources, manifest and lock remain identical.",
+    "completeNativeBuildClosureProvided": false,
+    "closureMeaning": "This is a source/route handoff for the original full repository checkout and SwiftPM resolution, not a reduced native checkout, new build harness or fabricated compiler environment."
+  },
+  "requiredActualAcceptance": {
+    "baseline": {
+      "selectedMethod": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+      "expected": "One actual selected-method failure from real .notConfigured at the final valid-ID pre-cancelled public perform.",
+      "rejectAsRegressionProof": [
+        "Checkout or package-resolution error",
+        "Swift or macro compilation failure",
+        "Node prerequisite failure",
+        "Missing/unconfigured test-host prerequisite failure",
+        "Zero selected Swift tests",
+        "A different thrown error or failed assertion"
+      ]
+    },
+    "candidate": {
+      "selectedMethod": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+      "expected": "One actual selected-method PASS with no skip/cancel and all in-method prerequisites/assertions executed.",
+      "wholeSuiteClaim": false
+    },
+    "bothArms": [
+      "Actual immutable head commit/tree and unchanged workflow identity",
+      "Exact same final test blob; exact original/candidate intent blobs",
+      "Actual toolchain version and selected runner identity",
+      "Complete Node and Swift logs plus original provider run/job/step metadata",
+      "Artifact identity and readable contents, without converting absent early-failure logs into test evidence",
+      "Root's genuine job/ownership/resource completion evidence appropriate to the actual runner"
+    ],
+    "rawCounts": "The untouched suite has 11 declarations /20 source-expanded cases, but this proposed filter selects only the one new method. Do not infer execution of the other ten methods or real Shortcuts/device behavior.",
+    "actualStatuses": {
+      "baselineCompile": "NOT_RUN",
+      "baselineTest": "NOT_RUN",
+      "candidateCompile": "NOT_RUN",
+      "candidateTest": "NOT_RUN",
+      "realShortcutsContinuation": "NOT_RUN",
+      "physicalDevice": "NOT_RUN"
+    }
+  },
+  "sourceOperations": {
+    "newProductChanges": 0,
+    "newWorkflowChanges": 0,
+    "newRunnerOrVerifier": 0,
+    "newTreesOrCommits": 0,
+    "newRefs": 0,
+    "hostActions": 0,
+    "workflowDispatches": 0
+  }
+}

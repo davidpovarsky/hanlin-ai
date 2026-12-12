@@ -265,6 +265,18 @@ close the surface. Cancellation seals that invocation and old callbacks cannot
 revive it. The existing `$presentation.finish(text)` translation behavior is
 preserved; it is not a substitute for Snippet or Share confirmation.
 
+Declare any optional result schema in the matching registered
+`actions[].outputSchema` in `script.json`. The original native descriptor binds
+that action's schema for both widget and OpenUI presentations. Confirmation
+validates the exact selected output before writing a terminal success. Saving
+state or setting output is not proof that the schema has passed.
+
+A schema rejection leaves the shared executor's draft nonterminal; surface
+error handling still applies. **Run MiniApp Snippet** attempts to cancel its
+session and propagates the error, so this core behavior does not promise an
+editable retry in the same system Snippet. Omitting the schema preserves the
+existing JSON-output and confirmation checks.
+
 The confirmed action uses the shared original Shortcuts result conversion:
 a string becomes a UTF-8 text file, while JSON null, numbers, booleans, arrays
 and objects become a JSON file. The next Shortcuts action can read that file or
@@ -320,7 +332,14 @@ For example, merge the following metadata into a NativeScript package's existing
 }
 ```
 
-The two presentation files must exist and use their declared original renderer. Add their declared local callbacks to each presentation's `actions` array. An original Expo presentation uses `engine: "expo"` with its actual Expo layout/program; the public `NativePresentationDefinition` declares the supported formats. Metadata does not supply a missing renderer or JavaScript handler.
+The two presentation files must exist and use their declared original renderer. Add their declared local callbacks to each presentation's `actions` array. Choose `sourceFormat` for that renderer:
+
+| Presentation `engine` | Supported `sourceFormat` values |
+| --- | --- |
+| `expo` | `jsx`, `tsx`, `javascript`, `expo-layout` |
+| `scriptwidget` | `jsx`, `tsx`, `javascript` |
+
+The existing `NativePresentationDefinition` interface keeps `engine` and `sourceFormat` as separate unions for compatibility. A value satisfying that interface does not prove that the renderer/format pair is supported. In particular, `expo-layout` must use `engine: "expo"`. Run the original `validate_miniapp` and `build_miniapp` paths; an unsupported pair produces `MINIAPP_NATIVE_PRESENTATION_INVALID` before packaging. Metadata does not supply a missing renderer or JavaScript handler.
 
 ### Keyboard context and editing
 

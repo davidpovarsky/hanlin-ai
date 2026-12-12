@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_INSTALLED_EXPO_TWO_CAPABILITY_RESPONSE_SCHEMA_READINESS",
+  "author": "/root/miniapps_share",
+  "integrationAndExecutionOwner": "/root",
+  "status": "READ_ONLY_PROPOSAL_REQUIRES_ORIGINAL_PARSER_OWNER_JOIN_AND_NATIVE_ACCEPTANCE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "source": {
+    "baseCommit": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+    "baseTree": "8eaf566fe686f80a8d161a85bb65a45f0f10b323",
+    "candidateCommit": "154cecc8d5dfde79f8f9972e39a7f104576fa889",
+    "candidateTree": "0ef15b269d07abb797080407f531e75ae72fbee5",
+    "soleParent": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+    "primaryGapReport": "b63e0f0b284c29811c0a29e6ac22b59af98d532f",
+    "coreSourceReceipt": "b18d5f2294cec22afda578a5483c95dfef44f11d",
+    "coreSourcePeer": "d989ac3730a8690c5cac2e503532dedc61a62813",
+    "actualCommitAndCompareRead": true,
+    "currentCompareFiles": [
+      "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift"
+    ]
+  },
+  "finding": {
+    "summary": "The current genuine installed-package reader constructs exactly one action capability. A fixture-only plural array would be ignored, so the requested combined real Host proof needs the original reader contract to be extended first.",
+    "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+    "gitBlob": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+    "lines": [
+      247,
+      294
+    ],
+    "singularRead": "if case let .string(s) = actionObj[\"capability\"] { return s }",
+    "fallback": "return \"inter-app.share\"",
+    "descriptorConstruction": "capabilities: [capID]",
+    "unchangedAtCurrentCandidate": true,
+    "currentFixture": "All three actions have singular inter-app.share and no outputSchema; app capabilities already contain storage and inter-app.share.",
+    "canonicalDifference": "HanlinActionDescriptor and the separate canonical compiled app schema already support capability arrays. Those fields are not evidence that imported script.json consumes a plural field.",
+    "testOnlyWorkaroundRejected": "Do not inject a synthetic descriptor, replace the registration, or add a test-only broker route to bypass this reader."
+  },
+  "scopeBeforeAnySourceWrite": {
+    "ownerJoinPending": true,
+    "rootWillCoordinate": "Original Main/Core owners, including the installed registration path and source audit mapping.",
+    "prospectiveAuthoredPaths": [
+      {
+        "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+        "preimage": "136298d243a36274977f58f93a822417ecd555db",
+        "bytes": 18534,
+        "sha256": "b9d463b6fdddd37feb857a077d739ea87ff668be7f2e28b57c8bd557609ec0f0",
+        "purpose": "prospective focused test extension"
+      },
+      {
+        "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+        "preimage": "302c176a916e371ba743979f6b5dfe11d89e319b",
+        "bytes": 1639,
+        "sha256": "12d5c8abf129dbe22ea6a4a2e8746de2c2224261ec11cf386943626674a63fbf",
+        "purpose": "prospective existing Echo metadata extension"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "preimage": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+        "bytes": 18734,
+        "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e",
+        "purpose": "additional original parser prerequisite"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+        "preimage": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+        "bytes": 47208,
+        "sha256": "e84f6a9eee367d3d17d3853ed7959504c1c08514c79ee27abfdc99b691f8e536",
+        "purpose": "original parser regression location"
+      },
+      {
+        "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+        "preimage": "722e830c34603a11062d02c897de1465eb67a050",
+        "bytes": 45510,
+        "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+        "purpose": "required original field mapping"
+      },
+      {
+        "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+        "preimage": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+        "bytes": 14447,
+        "sha256": "6b6973b45cc646639e23747c96b5de5d18289065e71608313fcdf77ae82bfd6e",
+        "purpose": "original source drift regression location"
+      }
+    ],
+    "generatedOutputsAfterReviewedSource": [
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "preimage": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+        "bytes": 151631,
+        "fullBodyRead": true
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "preimage": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+        "bytes": 605146,
+        "fullBodyRead": false,
+        "qualification": "Exact directory metadata only; no full-body verification claimed in this proposal."
+      }
+    ],
+    "generatedOutputRule": "Only the existing audit producer may regenerate these two derived bodies. They have not been generated, edited or qualified here.",
+    "notRequiredToChange": [
+      "HanlinActionDescriptor",
+      "HanlinAppManifest.schema.json",
+      "HanlinPackageContracts known keys",
+      "HanlinScriptingPackage.schema.json",
+      "JS Echo handler",
+      "App.tsx",
+      "variant-a.ts",
+      "original fixture producer",
+      "Core candidate Host/broker",
+      "production notification queue",
+      "runtime transports or declaration generators",
+      "workflow, locks or refs"
+    ]
+  },
+  "recommendedParserContractForOwnerReview": {
+    "notImplemented": true,
+    "pluralField": "actions[].capabilities",
+    "selection": "When explicitly present, consume the plural array through the same original action registration. When absent, retain the entire old singular/default/fallback behavior.",
+    "validPlural": "Validate each string using the original HanlinCapabilityID initializer. Preserve declared order and the existing raw identifier semantics; do not normalize or manufacture a grant.",
+    "emptyAndDuplicates": "The existing canonical array contract permits empty arrays and does not declare uniqueness. Prefer preserving those data semantics: empty remains no capability rather than falling back; duplicates remain declared data and the existing Host Set handles admission. Do not add new limits without an owner contract.",
+    "bothFields": "Proposed explicit plural precedence with no union; legacy singular semantics remain unchanged when plural is absent. This precedence must be confirmed in the owner join before authoring.",
+    "malformedPlural": "A present non-array, non-string member or invalid capability identifier must fail the original registration with an existing typed error. It must not fall back to the singular/default capability.",
+    "grantBoundary": "Keep snapshot.grantedCapabilities, app capability declarations, Host authorization and Set intersection unchanged. A declared action capability does not grant it to the app.",
+    "schemasAndIdentity": "Keep current action ID omission behavior, handler path resolution, input/output schema parsing, exact schema bytes, action order, risk and catalog/codec behavior unchanged."
+  },
+  "originalParserTests": {
+    "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+    "preimage": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+    "explicitLegacyCoverage": [
+      {
+        "method": "manifestDeclaredSupportedExposures",
+        "lines": [
+          498,
+          549
+        ],
+        "assertion": "descriptor.actions.first?.capabilities.map(\\.rawValue) == [\"inter-app.share\"]"
+      }
+    ],
+    "otherReusableCoverage": [
+      {
+        "method": "preparedActionHandlersUseInstalledEntrypointPath",
+        "lines": [
+          552,
+          571
+        ],
+        "scope": "Original singular field and installed source/ handler resolution."
+      },
+      {
+        "method": "preparedActionSchemasRemainExact(runtime:)",
+        "lines": [
+          799,
+          848
+        ],
+        "scope": "Both Expo and NativeScript, exact schemas through snapshot registration, canonical catalog and original Codable round trip."
+      },
+      {
+        "method": "absentPreparedActionSchemasRetainLegacyDefaults",
+        "lines": [
+          850,
+          862
+        ],
+        "scope": "Original schema absence behavior."
+      },
+      {
+        "method": "preparedActionSchemasPreserveDeclaredDialect",
+        "lines": [
+          864,
+          879
+        ],
+        "scope": "Action omits capability and reaches old default, but the method does not independently assert that default capability."
+      },
+      {
+        "method": "preparedActionSnapshot",
+        "lines": [
+          897,
+          918
+        ],
+        "scope": "Existing helper; current default grant is only inter-app.share. It must not silently acquire a storage grant for a parser test."
+      }
+    ],
+    "coverageGap": "No explicit legacy invalid-singular fallback assertion or plural-field registration case was found in this full original file. Do not relabel the existing schema cases as capability-array acceptance.",
+    "minimumNewAssertions": [
+      "Two valid declared capability IDs retain their exact order through original appDescriptor, catalog and canonical round trip, with the same non-nil input/output schema values and handler.",
+      "Legacy singular valid, absent and invalid values retain the old one-capability/default behavior when plural is absent.",
+      "Malformed explicit plural values fail even if a valid legacy singular field is also supplied; exercise wrong container, mixed member types and invalid identifier.",
+      "An explicitly empty plural array does not become inter-app.share; no action declaration expands snapshot/app grants.",
+      "Assert the agreed both-fields precedence using the public original snapshot registration, not a mirror parser."
+    ],
+    "execution": "NOT_RUN"
+  },
+  "canonicalAndGenerationJoin": {
+    "canonicalType": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "gitBlob": "1497945d5febdbf2467deb4d171e8c1f26bcf547",
+      "lines": [
+        391,
+        419
+      ],
+      "facts": [
+        "capabilities is [HanlinCapabilityID]",
+        "outputSchema is HanlinJSONSchemaDocument?"
+      ]
+    },
+    "canonicalSchema": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "gitBlob": "7eed68e359738d9cf720b2a6d063713b9bda8d8e",
+      "lines": [
+        148,
+        180
+      ],
+      "facts": [
+        "action.capabilities is an array of existing identifiers",
+        "capabilities is required in the separate compiled descriptor format",
+        "no minItems or uniqueItems added by this proposal"
+      ]
+    },
+    "scriptSchema": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinScriptingPackage.schema.json",
+      "gitBlob": "0ae42afac1fb0c884ba8d0561bed484aa765ad47",
+      "facts": [
+        "Metadata resource requires name/version and allows additional properties",
+        "It does not itself define action fields or grant plural support",
+        "Keep enforcement in the original reader; no duplicate schema engine"
+      ]
+    },
+    "fieldAudit": {
+      "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "gitBlob": "722e830c34603a11062d02c897de1465eb67a050",
+      "lines": [
+        53,
+        76,
+        224,
+        232
+      ],
+      "facts": [
+        "addDictionary compares all original actionObj key reads with the declared map",
+        "Only actions[].capability is currently mapped",
+        "Reading actionObj[\"capabilities\"] requires a matching map entry or the original audit refuses field drift"
+      ]
+    },
+    "auditTests": {
+      "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+      "gitBlob": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+      "lines": [
+        30,
+        48,
+        152,
+        179
+      ],
+      "extension": "Extend the existing field-authority/drift test for plural metadata while preserving the original schema-field drift checks. This tests source mapping, not parser runtime behavior."
+    },
+    "originalGenerator": {
+      "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "gitBlob": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+      "lines": [
+        12,
+        24,
+        238,
+        255
+      ],
+      "argv": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--write"
+      ],
+      "checkArgv": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--check"
+      ],
+      "prerequisite": "Original Expo tooling @typescript/typescript6 exactly 6.0.2 or the existing explicitly supplied module argument; no toolchain availability or execution is asserted."
+    },
+    "sdkPropagation": {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "lines": [
+        78,
+        123
+      ],
+      "facts": [
+        "Canonical types/schema and generated source-inventory participate in original SDK input identities",
+        "Use the original prepare/stage pipeline after source changes; prior staged SDK or archive hashes are not acceptance of a new contract"
+      ]
+    },
+    "typescriptBoundary": {
+      "expoActionTypes": {
+        "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+        "gitBlob": "68a05347caefdadf1aebf5cf9018ae050074cdbf",
+        "bytes": 5153,
+        "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+        "role": "unchanged Expo action transport types",
+        "fullBodyRead": true
+      },
+      "expoFacade": {
+        "path": "Packages/HanlinExpoUI/src/host-services.ts",
+        "gitBlob": "5631353b6648f7df04b7f39756213ba0eba8e785",
+        "bytes": 11390,
+        "sha256": "2fa070e06c80b7d8425a2e9a731ad702e34caa86bad96f650498d298dae7b309",
+        "role": "unchanged Expo facade",
+        "fullBodyRead": true
+      },
+      "nativeScriptFacade": {
+        "path": "Scripts/NativeScript/host-services.ts",
+        "gitBlob": "505965a2e3feef4e34e712b8ba00e07bd8743a66",
+        "bytes": 15952,
+        "sha256": "c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44",
+        "role": "unchanged NativeScript facade",
+        "fullBodyRead": true
+      },
+      "nativeScriptProducer": {
+        "path": "Scripts/NativeScript/build-host-services.mjs",
+        "gitBlob": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+        "bytes": 7189,
+        "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+        "role": "unchanged original JS/declaration producer",
+        "fullBodyRead": true
+      },
+      "facts": [
+        "MiniAppActionInvocation describes id/deliveryID/action/caller/parameters, not imported manifest capability declarations.",
+        "The existing Expo handler map and NativeScript request-handler types remain unchanged.",
+        "The original NativeScript producer emits JS plus declarations together; no changes to these source inputs are proposed.",
+        "ScriptWidget widget.json schema/type generation is a distinct original format and must not be substituted for imported Expo script.json."
+      ],
+      "boundedClaim": "No new TypeScript declaration or generator is required by the proposed metadata-to-existing-array mapping. This is scoped to the inspected original declarations and producers, not an exhaustive assertion about every repository type."
+    }
+  },
+  "focusedInstalledHostExtension": {
+    "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+    "preimage": "136298d243a36274977f58f93a822417ecd555db",
+    "method": "testInstalledExpoActionsReturnActualReplyAndFailure",
+    "methodCount": "Keep the same one selected XCTest method; internal assertions and invocations are not separately counted tests.",
+    "fixturePath": "Fixtures/ExpoSwiftUIProbe/script.json",
+    "fixturePreimage": "302c176a916e371ba743979f6b5dfe11d89e319b",
+    "manifestProposal": {
+      "action": "hostServicesEcho",
+      "replaceSingularWithProposedPlural": [
+        "storage",
+        "inter-app.share"
+      ],
+      "appCapabilitiesAlreadyPresent": [
+        "storage",
+        "inter-app.share"
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "computed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "storageVerified": {
+            "const": true
+          }
+        },
+        "required": [
+          "computed",
+          "storageVerified"
+        ]
+      },
+      "scope": "Only Echo metadata. Preserve the other two action entries, entrypoints, app/widget metadata, names and producer."
+    },
+    "originalHandler": {
+      "path": "Fixtures/ExpoSwiftUIProbe/HostServicesProbe.tsx",
+      "gitBlob": "adee4d3d725fff5463a49f17792e807ea7c32867",
+      "lines": [
+        10,
+        25
+      ],
+      "facts": [
+        "Actual handler verifies real cache bytes and returns ordinal + 1, exact invocation identity and storageVerified true.",
+        "Its finally deletes only its unique invocation cache file.",
+        "Existing positive ordinals 19/41 yield source-expected 20/42; proposed -2 produces source-expected -1 without changing JS. These are source expectations, not an execution result."
+      ]
+    },
+    "necessaryAssertions": [
+      "Import the genuine newly built original archive into the production shared platform using existing collision refusal and owned teardown.",
+      "Require installed Echo capabilities exactly [storage, inter-app.share], both already admitted by the app; require actual outputSchema and its independent expected canonical content, handler and exact action identity.",
+      "Refresh the actual shared Host and require the published action equals the actual installed action. Keep the production response factory and captured expectedAction.",
+      "Retain the current real notification success: the original queue chooses the first declared capability (storage). Assert exact invocation/result fields and durable terminal receipt as today.",
+      "Add an explicit request under inter-app.share through the same shared requestBroker and original callback. Reuse the existing invoke helper's expectation/60-second cancellation plumbing via a default-preserving optional broker capability path, rather than creating another helper/executor. Assert exact reply/request UUID/payload/storage and success audit.",
+      "Use the unchanged direct helper with ordinal -2 as a control that the real JS handler successfully returns computed -1; then deliver the same semantic input with a fresh UUID through the original notification queue.",
+      "Require the invalid-output notification to terminate failed/actionFailed with attempt 1, nil value and no success audit for that UUID. Reopen and redeliver through existing store/queue helpers to retain the terminal failure.",
+      "Preserve all existing direct action failure/recovery, notification duplicate and widget consumer assertions, the second test method, current imports/cleanup and original time limits."
+    ],
+    "exactPath": [
+      "original beed no-argument Metro producer",
+      "genuine archive import / install",
+      "HanlinStoredPackageSnapshot.appDescriptor",
+      "HanlinMiniAppHost.refresh",
+      "registerFallbackRoutes non-nil response factory and capability Set",
+      "shared requestBroker",
+      "original callback captures installed action as expectedAction",
+      "real existing Hermes Echo handler",
+      "original schema validator before success/audit/queue receipt"
+    ],
+    "expectedActionBoundary": "This extends real successful traversal of the unchanged expectedAction equality guard. It does not claim a stale-action/racing re-registration negative, which remains separate.",
+    "execution": "NOT_RUN"
+  },
+  "originalNextRoute": {
+    "id": 310046367,
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "body": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+    "stateObserved": "active",
+    "scope": "target_validation_group=exact_test_selector",
+    "inputDeclarationLines": [
+      121,
+      130
+    ],
+    "planner": {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "body": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+      "selectorLines": [
+        694,
+        811
+      ],
+      "existingCanonicalMappingLines": [
+        1508,
+        1513
+      ]
+    },
+    "smallestOneCaseInput": {
+      "target_validation_group": "exact_test_selector",
+      "exact_test_selector": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests/testInstalledExpoActionsReturnActualReplyAndFailure",
+      "compare_base_sha": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+      "runtime_publish_release": false,
+      "full_validation": false,
+      "simulator_e2e_only": false,
+      "nativescript_poc_only": false
+    },
+    "optionalExistingFiveMethodInput": {
+      "target_validation_group": "exact_test_selector",
+      "exact_test_selector": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests/testInstalledExpoActionsReturnActualReplyAndFailure,AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaAbsenceKeepsLegacyValues(),AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaPreservesNativeIntegers(value:),AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaRejectsMismatchedOutput(),AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaFailurePrecedesBrokerHandler(json:)",
+      "compare_base_sha": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+      "runtime_publish_release": false,
+      "full_validation": false,
+      "simulator_e2e_only": false,
+      "nativescript_poc_only": false
+    },
+    "remainingInputDefaults": "Retain all original defaults and preparation. The future Root-owned ref must include the reviewed combined original sources; no dispatch is authorized by this proposal.",
+    "sourcePredictedSelectedCounts": {
+      "oneCase": {
+        "methods": 1,
+        "cases": 1
+      },
+      "fiveMethods": {
+        "methods": 5,
+        "cases": 8
+      },
+      "actualCountsMustComeFromXCResult": true
+    },
+    "selectorValidation": "Exact source grammar allows no-argument Swift Testing parentheses and parameter-label signatures; no argument values or replacement regex engine.",
+    "job": "full-app-simulator-smoke",
+    "runsOn": "xcode-27",
+    "timeoutMinutes": 240,
+    "project": "AI_HLY.xcodeproj",
+    "scheme": "AI_HLY",
+    "configuration": "Debug",
+    "schemeBody": "955191a3ac9879d198999af6cd4810518a10ec89",
+    "schemeTestTarget": "AI_HLYTests.xctest",
+    "appProduct": "AI_Hanlin.app",
+    "plan": "Exact selector keeps simulator unit execution and build-for-testing; unrelated full/device/IPA/UI work remains unselected. It retains runtimecore_host when actual changed inputs map there. Selecting HanlinExpoHostServicesAcceptanceTests sets the existing stage_scriptui_fixtures condition true.",
+    "preservedPreparation": [
+      "Original source resolver and exact input receipts",
+      "Original NativeScript/Expo tool preparation and no-argument Expo probe producer",
+      "Verified embedded RuntimeCore and current Host packaging",
+      "Original SwiftPM resolution/build provenance/caches",
+      "Original current-unit xctestrun prepare/seal/admit source/toolchain and product checks",
+      "Full app build-for-testing using the same exact selectors"
+    ],
+    "testWithoutBuilding": {
+      "lines": [
+        2986,
+        3044
+      ],
+      "argvShape": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<original admitted current xctestrun>",
+        "-destination",
+        "platform=iOS Simulator,id=<original selected simulator>",
+        "-resultBundlePath",
+        "<original log directory>/DownstreamTestsResult.xcresult",
+        "-parallel-testing-enabled",
+        "NO",
+        "-test-timeouts-enabled",
+        "YES",
+        "-maximum-test-execution-time-allowance",
+        "<original simulator_test_allowance.py>",
+        "-only-testing:<each exact selector>"
+      ],
+      "executionAllowanceSeconds": 300,
+      "individualExpoFixtureAllowanceSeconds": 240,
+      "fixtureAcknowledgementWaitSeconds": 60
+    },
+    "nonemptyExecutionGuard": {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "body": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "meaning": "Requires actual executed XCResult case nodes for each requested selector, including the original Swift Testing identity treatment; xcodebuild still owns failure. Exit0/suite headings alone are insufficient."
+    },
+    "concurrency": "For workflow_dispatch with target_validation_group exact_test_selector, the existing concurrency key includes github.run_id. No alteration is required; no active run was inspected or canceled by this review.",
+    "newWorkflowRequired": false,
+    "newRunnerRequired": false,
+    "newNativeRuntimeOrEngineRequired": false,
+    "dispatchPerformed": false,
+    "capacityAndAuth": "This is the original full app graph and its existing prerequisites. A small selector does not waive native resources, package access, source identity, fixture preparation or app compilation. No current resource/access availability is asserted.",
+    "futureExecutionRef": null,
+    "futureExecutionRefRequirement": "Root-reviewed combined original Core, parser, audit and genuine fixture/test source; no existing artifact or package result qualifies this future app case."
+  },
+  "acceptanceBoundaries": {
+    "corePackageRun": "Root/P report the current package run passed 22 expanded cases. This report does not independently re-read it and does not use it as installed parser, app Host, schema-engine or Metro fixture acceptance.",
+    "priorNativeSchemaCoverage": "Existing CanonicalMiniAppIntegrationTests execute the original native schema helper but do not replace the combined installed fixture.",
+    "newNativeRun": "NOT_RUN",
+    "newMetroArchive": "NOT_BUILT",
+    "physicalDeviceShortcutsPushTap": "NOT_RUN",
+    "ownerJoin": "P confirms no active writer in the two original fixture/test paths. Root must complete Main/Core ownership joins for all additional original contract/audit paths.",
+    "counts": "Actual selection/case counts must come from the original XCResult verifier; no future success or generated receipt is supplied."
+  },
+  "readset": [
+    {
+      "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+      "gitBlob": "136298d243a36274977f58f93a822417ecd555db",
+      "bytes": 18534,
+      "sha256": "b9d463b6fdddd37feb857a077d739ea87ff668be7f2e28b57c8bd557609ec0f0",
+      "role": "prospective focused test extension",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+      "gitBlob": "302c176a916e371ba743979f6b5dfe11d89e319b",
+      "bytes": 1639,
+      "sha256": "12d5c8abf129dbe22ea6a4a2e8746de2c2224261ec11cf386943626674a63fbf",
+      "role": "prospective existing Echo metadata extension",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "gitBlob": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+      "bytes": 18734,
+      "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e",
+      "role": "additional original parser prerequisite",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "gitBlob": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+      "bytes": 47208,
+      "sha256": "e84f6a9eee367d3d17d3853ed7959504c1c08514c79ee27abfdc99b691f8e536",
+      "role": "original parser regression location",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "gitBlob": "722e830c34603a11062d02c897de1465eb67a050",
+      "bytes": 45510,
+      "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+      "role": "required original field mapping",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+      "gitBlob": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+      "bytes": 14447,
+      "sha256": "6b6973b45cc646639e23747c96b5de5d18289065e71608313fcdf77ae82bfd6e",
+      "role": "original source drift regression location",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/HostServicesProbe.tsx",
+      "gitBlob": "adee4d3d725fff5463a49f17792e807ea7c32867",
+      "bytes": 9422,
+      "sha256": "d0791fba83acabe38ee0bd1d63a128540c7be2976de774a157f19dac97f7376f",
+      "role": "unchanged actual Echo handler",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/App.tsx",
+      "gitBlob": "01046f754dc4d0d180249e645280ee26787a55cf",
+      "bytes": 17788,
+      "sha256": "199f024921e35fbedca737045e342b75cf903b37e6692be5faf524a19a8e91ca",
+      "role": "unchanged handler import",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/variant-a.ts",
+      "gitBlob": "1d437361d86ce3674b8ed561d97b8054a00cd2b2",
+      "bytes": 288,
+      "sha256": "98a563ae71b1621c65dab5f494b055ec9bf8a401eef1ecd3771e2b1059e5eda6",
+      "role": "unchanged original bundle entry",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/Expo/build-probe.mjs",
+      "gitBlob": "beed016ccc35094bc6f2b8a4415b0ac1879d9907",
+      "bytes": 7556,
+      "sha256": "cdead47d9914543725e0e3160a14a13d91b31b2d584b737f0eb95c1b5539618c",
+      "role": "unchanged genuine fixture producer",
+      "fullBodyRead": true
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "gitBlob": "040e4fd169cc7621f014f218154d929dc60164c1",
+      "bytes": 23370,
+      "sha256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99",
+      "role": "current Core candidate Host",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "gitBlob": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+      "bytes": 10577,
+      "sha256": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d",
+      "role": "current Core candidate broker",
+      "fullBodyRead": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "bytes": 202675,
+      "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c",
+      "role": "unchanged queue and expectedAction boundary",
+      "fullBodyRead": true
+    },
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "gitBlob": "58266c2b6813ce32b12443fbca7307e696cfc6fa",
+      "bytes": 30222,
+      "sha256": "8bcfea83455a44eab48916314a5d9d28cc1770299fe36074944c4fc435ecf6d7",
+      "role": "existing native schema tests",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "gitBlob": "1497945d5febdbf2467deb4d171e8c1f26bcf547",
+      "bytes": 45063,
+      "sha256": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb",
+      "role": "existing canonical action type",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "gitBlob": "21850d5a3d5282e54debdc11cf008dc5b6dd4f5d",
+      "bytes": 16108,
+      "sha256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+      "role": "existing capability validation",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift",
+      "gitBlob": "1ba95599146746e21dc29d48fcf6437d2cd8a3e1",
+      "bytes": 5423,
+      "sha256": "ad59a698345d7c218b3787c721b93fc6104ae462f7f11000d9204b1dd03e8518",
+      "role": "existing typed errors",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+      "gitBlob": "5e788e7b4ab1519d2ddd52d6b31253a4be436fa6",
+      "bytes": 4842,
+      "sha256": "d763b95edd959241d4c6931892802eb20f1bf90bd21037ed6371c4d68a5e661a",
+      "role": "existing schema reader",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "gitBlob": "7eed68e359738d9cf720b2a6d063713b9bda8d8e",
+      "bytes": 26766,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "role": "separate canonical compiled descriptor schema",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+      "gitBlob": "cfdbd1d3ff7a74b6203860d948957defc4288c58",
+      "bytes": 16364,
+      "sha256": "226d7dbbd6ea1f5ec700fd1d957fbe29a2b96e4932afdc6e09388bce4589b751",
+      "role": "existing unknown-field retention",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinScriptingPackage.schema.json",
+      "gitBlob": "0ae42afac1fb0c884ba8d0561bed484aa765ad47",
+      "bytes": 839,
+      "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23",
+      "role": "existing scripting metadata schema",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "gitBlob": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+      "role": "unchanged reference/inventory producer",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3",
+      "role": "unchanged SDK input and staging producer",
+      "fullBodyRead": true
+    },
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "gitBlob": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+      "bytes": 151631,
+      "sha256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86",
+      "role": "current generated reference; regenerate only through original producer",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "gitBlob": "68a05347caefdadf1aebf5cf9018ae050074cdbf",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "role": "unchanged Expo action transport types",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "gitBlob": "5631353b6648f7df04b7f39756213ba0eba8e785",
+      "bytes": 11390,
+      "sha256": "2fa070e06c80b7d8425a2e9a731ad702e34caa86bad96f650498d298dae7b309",
+      "role": "unchanged Expo facade",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "gitBlob": "505965a2e3feef4e34e712b8ba00e07bd8743a66",
+      "bytes": 15952,
+      "sha256": "c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44",
+      "role": "unchanged NativeScript facade",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-host-services.mjs",
+      "gitBlob": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+      "bytes": 7189,
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+      "role": "unchanged original JS/declaration producer",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/Expo/prepare-types.mjs",
+      "gitBlob": "1375ddf6c60c384585a5cfa7af77646831852154",
+      "bytes": 7527,
+      "sha256": "29ee92b2d9fef04f1d6b364c59ee03d787abc05b629f931809733c23b054e778",
+      "role": "unchanged pinned upstream declaration preparation",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+      "gitBlob": "bb6baeb191db718806b68b691fff625ed8a1ddd1",
+      "bytes": 14337,
+      "sha256": "64752dee9d21bbedd7b69f985bb837c0cc43b057efd6c34ef20f4e1b8c256f29",
+      "role": "separate original widget.json contract; not substituted",
+      "fullBodyRead": true
+    }
+  ],
+  "metadataOnlyReadset": [
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "gitBlob": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+      "bytes": 605146,
+      "fullBodyRead": false
+    }
+  ],
+  "discoveryBounds": {
+    "currentCommitRead": true,
+    "fullCurrentParserAndFixtureAndTestRead": true,
+    "originalScriptsTreeEntries": 1464,
+    "originalScriptsTreeTruncated": false,
+    "defaultBranchCodeSearchReturnedNoRows": true,
+    "authoritativeClaimsFromFixedCommitReads": true
+  },
+  "operations": {
+    "productEdits": 0,
+    "sourceCandidatesCreated": 0,
+    "hostCalls": 0,
+    "tests": 0,
+    "dispatches": 0,
+    "refs": 0,
+    "installs": 0,
+    "resourceGrants": 0,
+    "immutableReadOnlyProposalBlobOnly": true
+  }
+}

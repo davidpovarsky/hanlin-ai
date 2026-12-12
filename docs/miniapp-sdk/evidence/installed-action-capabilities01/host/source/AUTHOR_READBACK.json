@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "PRIMARY_FILESYSTEM_APPLICABILITY_AUTHOR_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "payloads": [
+    {
+      "role": "source",
+      "gitBlob": "1fca638594872098e71997ebcde4b80c29ebf9dd",
+      "bytes": 21134,
+      "sha256": "f77e3cab2a6f3c6911d9dc10d9c3df98590853066b8df4a34fb071927a3433a3",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "input",
+      "gitBlob": "ab31fc97a262e458395548342bcfe457f5517035",
+      "bytes": 2868,
+      "sha256": "47e2c40b4f3eb66799e4103b02edffb61afbac6f2360bbba4c11e6d14e6ff06e",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "inverse",
+      "gitBlob": "d63c8377efe71698ef5934ec6e8ba6f60d2de6b3",
+      "bytes": 7817,
+      "sha256": "f2ef918274535c8ef5df6c815ef8ca550b7134982a7529735318634e3d638f94",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "gitBlob": "39987203cb7a3137b145cbf00256c5948dcff678",
+      "bytes": 3183,
+      "sha256": "0c2adf67904a9a1d189e5d2f759ff07dfcc723d8046923208c43efcebb859ef3",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "receipt",
+      "gitBlob": "229b3e7c6efea1aee909f14e1b663d7fb8f05b1a",
+      "bytes": 15838,
+      "sha256": "cad91aec47bdb49efd8ef9b77272a47d4d6eb373d4430e236b8a5382cd4f6da4",
+      "fullReadbackExact": true
+    }
+  ],
+  "payloadCount": 5,
+  "totalPayloadBytes": 50840,
+  "sourceGroups": 3,
+  "inputLeaves": 2,
+  "strictHunks": 4,
+  "functions": 12,
+  "wholeExactFunctions": 11,
+  "changedHelper": "disk_check",
+  "sourceWholeReverseTo": "660c2c259d79b38a4eeec9645a7a12f8859bbf5c",
+  "inputWholeReverseTo": "cc4f77ee4de0d53816eab4a3590adae4d7a39bf1",
+  "scope": "SOURCE_ONLY; actual refusal and closure remain immutable; Root owns fresh admission and any new execution.",
+  "noArtifactGETOrTestExecution": true
+}

@@ -1,0 +1,71 @@
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift
+index d2206718f08267023b95dc0ddebfc6acd56bda2d..f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift
+@@ -23,6 +23,7 @@
+ 
+     public func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
+         let id = try HanlinInvocationResultFile.invocationID(from: invocationID)
++        try Task.checkCancellation()
+         let store = try HanlinScriptExtensionStore()
+         return .result(value: try HanlinInvocationResultFile.read(id, from: store))
+     }
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift
+index 1a356c89162be71dc7d9c258c87b5b7cd4c6f8c0..7d35f2a754726053ce8a478786d52af6a7c8a6df 100644
+--- a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift
+@@ -1,5 +1,6 @@
+ import AppIntents
+ import Foundation
++import HanlinExtensionContracts
+ import HanlinPlatformContracts
+ @testable import HanlinScriptExtensions
+ import Testing
+@@ -292,6 +293,47 @@
+         #expect(try recordBytes(in: store) == beforeBytes)
+     }
+ 
++    @Test func preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution() async throws {
++        try #require(!Task.isCancelled)
++        // The original package test process has no app-owned host configuration.
++        try #require(Bundle.main.object(
++            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
++        let validID = UUID()
++        do {
++            _ = try await HanlinGetInvocationResultIntent(invocationID: validID).perform()
++            Issue.record("An unconfigured package test host unexpectedly returned a public Get result.")
++            return
++        } catch HanlinExtensionConfigurationError.notConfigured {}
++
++        for invalid in ["", "latest", "../ResumeQueue", validID.uuidString + "/result"] {
++            let invalidReader = Task<Void, Error> {
++                var intent = HanlinGetInvocationResultIntent()
++                intent.invocationID = invalid
++                withUnsafeCurrentTask { $0?.cancel() }
++                try #require(Task.isCancelled)
++                _ = try await intent.perform()
++            }
++            do {
++                try await invalidReader.value
++                Issue.record("A pre-cancelled public Get accepted an invalid invocation identifier.")
++            } catch HanlinGetInvocationResultError.invalidInvocation {}
++            try #require(!Task.isCancelled)
++        }
++
++        let reader = Task<Void, Error> {
++            let intent = HanlinGetInvocationResultIntent(invocationID: validID)
++            // Cancel this task before its first public perform await; no scheduling race.
++            withUnsafeCurrentTask { $0?.cancel() }
++            try #require(Task.isCancelled)
++            _ = try await intent.perform()
++        }
++        do {
++            try await reader.value
++            Issue.record("A pre-cancelled public Get returned a file.")
++        } catch is CancellationError {}
++        #expect(!Task.isCancelled)
++    }
++
+     private func recordBytes(in store: HanlinScriptExtensionStore) throws -> [String: Data] {
+         let files = try #require(FileManager.default.enumerator(
+             at: store.commandRoot, includingPropertiesForKeys: [.isRegularFileKey]))

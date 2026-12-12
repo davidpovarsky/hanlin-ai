@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "kind": "LIVE_ACTIVITY_SELECTOR_STATE_ORIGINAL_TYPES_SOURCE_PROPOSAL",
+  "status": "AUTHORED_SOURCE_ONLY_REQUIRES_INDEPENDENT_REVIEW_AND_ORIGINAL_COMPILER_RED_GREEN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBase": "a2244476f5633f3972fe569c6705160839985d19",
+  "authorLane": "/root/presentation_sdk",
+  "authorization": "Root assigned exactly two optional-never properties in the original canonical interface plus append-only coverage in the two original fixtures; original native behavior and all generated output bodies remain untouched. Root retains external MAIN_SESSION coordination and ref/integration/execution ownership.",
+  "ownership": {
+    "tasks": [
+      "1220373832827086",
+      "1220373608755846"
+    ],
+    "scope": "Existing Expo/NativeScript shared public Live Activity authoring types",
+    "notIncluded": [
+      "HanlinMiniAppRequestBroker.swift",
+      "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "HanlinMiniAppCoreTests.swift",
+      "AI_HLY/Downstream/ChatPresentation/HanlinOpenUIPresentation.swift",
+      "AI_HLY/Downstream/ChatCore/HanlinConversationMutation.swift",
+      "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift"
+    ]
+  },
+  "findings": {
+    "canonical": {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "preimage": {
+        "git": "389c4fe3d2c0ba6eaa987f60cf3c3b9b72ea3b8d",
+        "bytes": 3491,
+        "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432"
+      },
+      "originalShape": "LiveActivityStart is NativeSurfaceLiveActivityStart | ScriptWidgetLiveActivityStart; generic branch accepts NativeSurfaceJSON state and did not exclude selectors.",
+      "specificUnobservedCompilerCase": "A non-fresh variable carrying root, scriptWidgetEntrypointID or widgetInstanceID, and state:3 structurally satisfies the original native-root branch. Actual compiler reproduction remains NOT_RUN."
+    },
+    "unchangedNative": {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "git": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "bytes": 202675,
+      "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c",
+      "lines": [
+        3571,
+        3583
+      ],
+      "exactRelevantSource": "        let startsOriginal = operation == \"liveActivities.start\" &&\n            (payload[\"scriptWidgetEntrypointID\"] != nil || payload[\"widgetInstanceID\"] != nil)\n        let updatesOriginal = activityID.map {\n            HanlinScriptWidgetLiveActivityController.contains(systemActivityID: $0, installedPackageID: installedID.rawValue)\n        } ?? false\n        if startsOriginal || updatesOriginal {\n            guard let extensionStore else { throw HanlinScriptExtensionStoreError.appGroupUnavailable }\n            var values: [String: HanlinValue] = [:]\n            if let supplied = payload[\"state\"] {\n                guard let dictionary = supplied as? [String: Any] else {\n                    throw HanlinHostServiceError.invalidRequest(\"A ScriptWidget Live Activity state must be a JSON object.\")\n                }\n                values = try dictionary.mapValues(ExpoHostServicesAdapter.toHanlinValue)\n",
+      "interpretation": "Either selector chooses ScriptWidget before the native-root branch. The ScriptWidget branch requires supplied state to be a JSON object. This proposal does not claim all mixed-root requests are rejected natively; selector precedence is preserved."
+    },
+    "fix": "Only add scriptWidgetEntrypointID?: never and widgetInstanceID?: never to NativeSurfaceLiveActivityStart. The original ScriptWidget interface and original union remain unchanged. Existing valid native-root/scalar and ScriptWidget/object forms remain expressible; no instance-only API is added."
+  },
+  "products": [
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "mode": "100644",
+      "parent": {
+        "git": "389c4fe3d2c0ba6eaa987f60cf3c3b9b72ea3b8d",
+        "bytes": 3491,
+        "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432"
+      },
+      "candidate": {
+        "git": "f38d26366a54e19b0a03bffdf5fe42a628373dd5",
+        "bytes": 3555,
+        "sha256": "bb06fc8a54ede28f13c226ac9d67ee5a9cf12bc998ee45d2073c4e234f4a20c5"
+      },
+      "fullActualGitReadback": true,
+      "inverse": {
+        "indexing": "UTF-8 byte offset is authoritative; offsetUTF16 is supplied only for exact string checks.",
+        "offsetBytes": 1899,
+        "offsetUTF16": 1899,
+        "before": "",
+        "after": "  scriptWidgetEntrypointID?: never;\n  widgetInstanceID?: never;\n",
+        "forwardWholeGit": "f38d26366a54e19b0a03bffdf5fe42a628373dd5",
+        "reverseWholeGit": "389c4fe3d2c0ba6eaa987f60cf3c3b9b72ea3b8d",
+        "forwardWholeSHA256": "bb06fc8a54ede28f13c226ac9d67ee5a9cf12bc998ee45d2073c4e234f4a20c5",
+        "reverseWholeSHA256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432"
+      },
+      "oldPrefixPreserved": null,
+      "previousAssertions": null,
+      "finalAssertions": null
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/live-activities.ts",
+      "mode": "100644",
+      "parent": {
+        "git": "6534ee6cd0761637774f3704ff66718eb9fde40f",
+        "bytes": 1869,
+        "sha256": "5d9427bad52584fa0f022658376f2496434e826b144c56e500ce4720bac42efb"
+      },
+      "candidate": {
+        "git": "d96bb5a708906c57d31788cbd189a6f3c123be9b",
+        "bytes": 2478,
+        "sha256": "0686a3423aa5ca7ced279c3a19a1b48b6b746231d2f2203a3f9896b1ca363239"
+      },
+      "fullActualGitReadback": true,
+      "inverse": {
+        "indexing": "UTF-8 byte offset is authoritative; offsetUTF16 is supplied only for exact string checks.",
+        "offsetBytes": 1869,
+        "offsetUTF16": 1858,
+        "before": "",
+        "after": "\n// ScriptWidget selectors must not borrow the native-root branch's scalar state.\nvoid host.liveActivities.start({root, state: 3});\nconst mixedEntrypointStart = {root, scriptWidgetEntrypointID: 'scriptWidget', state: 3};\n// @ts-expect-error A ScriptWidget entrypoint selects object state even when a root is also supplied.\nvoid host.liveActivities.start(mixedEntrypointStart);\nconst mixedInstanceStart = {root, widgetInstanceID: 'scriptWidget-instance', state: 3};\n// @ts-expect-error A ScriptWidget instance cannot use the native-root scalar-state branch.\nvoid host.liveActivities.start(mixedInstanceStart);\n",
+        "forwardWholeGit": "d96bb5a708906c57d31788cbd189a6f3c123be9b",
+        "reverseWholeGit": "6534ee6cd0761637774f3704ff66718eb9fde40f",
+        "forwardWholeSHA256": "0686a3423aa5ca7ced279c3a19a1b48b6b746231d2f2203a3f9896b1ca363239",
+        "reverseWholeSHA256": "5d9427bad52584fa0f022658376f2496434e826b144c56e500ce4720bac42efb"
+      },
+      "oldPrefixPreserved": true,
+      "previousAssertions": 5,
+      "finalAssertions": 7
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+      "mode": "100644",
+      "parent": {
+        "git": "af657c0b1c939c1172a3c3a25655ee017d8c93fd",
+        "bytes": 1787,
+        "sha256": "2ecbea98e79b0b11a693f3b759460057665b5a1dc404e5b9e45ab0ca1ad98aae"
+      },
+      "candidate": {
+        "git": "bd95ff77c75d859a8bfd5f192e80ad2ee97b1f53",
+        "bytes": 3234,
+        "sha256": "37c51e36e74ad0f87f8276fe093f70e89313d095e36639192d7bb8a0673b4366"
+      },
+      "fullActualGitReadback": true,
+      "inverse": {
+        "indexing": "UTF-8 byte offset is authoritative; offsetUTF16 is supplied only for exact string checks.",
+        "offsetBytes": 1787,
+        "offsetUTF16": 1787,
+        "before": "",
+        "after": "\n// Check the same Live Activity contract through the shipped package entry.\nimport type {NativeSurfaceNode} from '../../../../Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services';\nconst packagedActivityRoot: NativeSurfaceNode = {\n  kind: 'liveActivityUI',\n  children: [\n    {kind: 'liveActivityContent', children: [{kind: 'text', properties: {text: 'Live Activity'}}]},\n    {kind: 'liveActivityCompactLeading', children: [{kind: 'text', properties: {text: '3'}}]},\n    {kind: 'liveActivityCompactTrailing', children: [{kind: 'text', properties: {text: 'tasks'}}]},\n    {kind: 'liveActivityMinimal', children: [{kind: 'text', properties: {text: '3'}}]},\n  ],\n};\nvoid host.liveActivities.start({root: packagedActivityRoot, state: 3});\nvoid host.liveActivities.start({scriptWidgetEntrypointID: 'scriptWidget', state: {count: 3}});\nconst packagedMixedEntrypoint = {root: packagedActivityRoot, scriptWidgetEntrypointID: 'scriptWidget', state: 3};\n// @ts-expect-error The shipped facade must not admit scalar state through a mixed entrypoint request.\nvoid host.liveActivities.start(packagedMixedEntrypoint);\nconst packagedMixedInstance = {root: packagedActivityRoot, widgetInstanceID: 'scriptWidget-instance', state: 3};\n// @ts-expect-error The shipped facade must not admit scalar state through a mixed instance request.\nvoid host.liveActivities.start(packagedMixedInstance);\n",
+        "forwardWholeGit": "bd95ff77c75d859a8bfd5f192e80ad2ee97b1f53",
+        "reverseWholeGit": "af657c0b1c939c1172a3c3a25655ee017d8c93fd",
+        "forwardWholeSHA256": "37c51e36e74ad0f87f8276fe093f70e89313d095e36639192d7bb8a0673b4366",
+        "reverseWholeSHA256": "2ecbea98e79b0b11a693f3b759460057665b5a1dc404e5b9e45ab0ca1ad98aae"
+      },
+      "oldPrefixPreserved": true,
+      "previousAssertions": 4,
+      "finalAssertions": 6
+    }
+  ],
+  "delta": {
+    "files": 3,
+    "insertions": 3,
+    "insertedBytes": 2120,
+    "removedBytes": 0,
+    "typeBytes": 64,
+    "fixtureBytes": 2056,
+    "allOldBytesPreservedInOrder": true,
+    "oldSourceFixtureBytes": 1869,
+    "oldPackagedFixtureBytes": 1787,
+    "oldAssertionCounts": [
+      5,
+      4
+    ],
+    "newAssertionCounts": [
+      7,
+      6
+    ],
+    "newNegativeAssertions": 4,
+    "newPositiveCalls": 3,
+    "generatedBodiesAuthored": 0,
+    "nativeBodiesChanged": 0
+  },
+  "patch": {
+    "git": "03ef3c4351057e2f20541ae3f1c41723c6f3a34a",
+    "bytes": 3687,
+    "sha256": "2c5b16e9212a53ab2aa2f63ab8fead12322588d7c561ec580f3894f91f6c4e63",
+    "fullReadback": true,
+    "strictHunks": 3,
+    "pureExactForward": true,
+    "pureExactReverse": true,
+    "gitApplyExecution": "NOT_RUN"
+  },
+  "inputManifest": {
+    "git": "461478237fa5d8bd80792ac83bb92cbc01270fac",
+    "bytes": 95140,
+    "sha256": "c139042ef53d75f148cb9599af6e596d20c419abbd9fb2e4f58c2a795c7338ec",
+    "fullReadback": true
+  },
+  "originalGenerator": {
+    "path": "Scripts/NativeScript/build-host-services.mjs",
+    "git": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+    "bytes": 7189,
+    "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+    "changed": false,
+    "validFixtureGate": "Original five-source-fixture program remains exactly intact.",
+    "packagedFixtureGate": "Original packaged/files-packaged program remains exactly intact and follows --write/--check output handling.",
+    "checkChildren": "Original --check still runs host-service-actions.test.mjs and host-service-files.test.mjs.",
+    "baselineBoundary": "The expected baseline source-valid gate exits before packaged assertions; do not report four baseline negatives as observed. The original generic error does not print the diagnostic list.",
+    "generatedImpact": "The common source hash covers this canonical type. Expect the eight generated JS/declaration banners and original workspace-types.mjs banner to change through the original producer, with the declaration body adding the two fields. package.json is not expected to change; all actual output identities remain unbound."
+  },
+  "originalExpoChecker": {
+    "path": "Scripts/Expo/check-ui-type-contract.mjs",
+    "git": "4db75809991ad4f7139466a2c4747759784fdbac",
+    "changed": false,
+    "requiredOriginalPreparation": "prepare-types.mjs imports full installed-graph receipt checks; the packed SDK alone is insufficient.",
+    "receiptConstraint": "Historical receipt32f9 is Node24.5.0-bound. Existing GCP original preparation passed at the authenticated API110 staging repository, but its present installation receipt/Node/current physical graph must be rejoined before use. Never rewrite an old receipt's Node field to get acceptance."
+  },
+  "exactSourceInputReadback": {
+    "count": 64,
+    "bytes": 901799,
+    "eachFullBodyFetchedAndGitMatchedCurrentTree": true,
+    "allModes": "100644",
+    "manifestCarriesCompleteIdentities": true,
+    "nativescript": {
+      "files": 29,
+      "baselineFinalFixtureBytes": 228802,
+      "candidateFinalFixtureBytes": 228866
+    },
+    "expo": {
+      "files": 38,
+      "candidateBytes": 693803
+    }
+  },
+  "borrowedToolchainBoundary": {
+    "nativeScript": {
+      "version": "5.9.3",
+      "files": 130,
+      "bytes": 23624971,
+      "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+    },
+    "expo": {
+      "package": "@typescript/typescript6@6.0.2",
+      "compilerVersion": "6.0.3",
+      "files": 146,
+      "bytes": 24357235
+    },
+    "historicalDescriptor": "0b81ae84aa44863766ca4c62ed390be68750c375",
+    "actualSDKReuse": "6b7bfef7271a54354ecb8939efbc99ab44fd4965",
+    "noFreshPhysicalAvailabilityClaim": true
+  },
+  "actualStatus": {
+    "baselineCompiler": "NOT_RUN",
+    "candidateCompiler": "NOT_RUN",
+    "originalGenerator": "NOT_RUN",
+    "generatedCandidateOutputs": "NOT_PRODUCED",
+    "expoOriginalChecker": "NOT_RUN",
+    "hostSuite": "NOT_REPLAYED",
+    "native49": "NOT_REPLAYED",
+    "resourceGrant": false,
+    "toolchainInstallation": false,
+    "hostOperations": false,
+    "refMutations": false
+  },
+  "unchangedBoundaries": [
+    "Original schema/catalog/runtime/renderer retained.",
+    "Share-only rich OpenUI guard unchanged.",
+    "Existing Live Activity OS/ActivityKit/physical acceptance remains separate.",
+    "No Node version substitution or npm provenance bypass.",
+    "Only Root may bind fresh custody/resources and execute the original commands."
+  ],
+  "payloads": [
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "git": "f38d26366a54e19b0a03bffdf5fe42a628373dd5",
+      "bytes": 3555,
+      "sha256": "bb06fc8a54ede28f13c226ac9d67ee5a9cf12bc998ee45d2073c4e234f4a20c5"
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/live-activities.ts",
+      "git": "d96bb5a708906c57d31788cbd189a6f3c123be9b",
+      "bytes": 2478,
+      "sha256": "0686a3423aa5ca7ced279c3a19a1b48b6b746231d2f2203a3f9896b1ca363239"
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+      "git": "bd95ff77c75d859a8bfd5f192e80ad2ee97b1f53",
+      "bytes": 3234,
+      "sha256": "37c51e36e74ad0f87f8276fe093f70e89313d095e36639192d7bb8a0673b4366"
+    },
+    {
+      "path": "SOURCE.patch",
+      "git": "03ef3c4351057e2f20541ae3f1c41723c6f3a34a",
+      "bytes": 3687,
+      "sha256": "2c5b16e9212a53ab2aa2f63ab8fead12322588d7c561ec580f3894f91f6c4e63",
+      "fullReadback": true
+    },
+    {
+      "path": "INPUT-MANIFEST.json",
+      "git": "461478237fa5d8bd80792ac83bb92cbc01270fac",
+      "bytes": 95140,
+      "sha256": "c139042ef53d75f148cb9599af6e596d20c419abbd9fb2e4f58c2a795c7338ec",
+      "fullReadback": true
+    }
+  ]
+}

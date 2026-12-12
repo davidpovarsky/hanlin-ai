@@ -1,0 +1,1660 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ACTUAL_COMBINED_NATIVE_PACKAGE_REGRESSION_REVIEW",
+  "reviewer": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "CLEAR_ACTUAL_ORIGINAL_COMBINED_THREE_SUITE_RUN",
+  "conclusion": "At exact integrated head 0cc5a010e113cbf44a68fcca433768708b8995cf, the unchanged original widget-package workflow completed successfully. All 49 declared methods in the three selected suites have exact unique start and PASS evidence. The log records 27 parameter argument starts across eight methods and counted PASS totals for all eight; together with 41 nonparameterized methods this establishes 68 expanded case invocations. The framework terminal reports 49 tests in three suites and is preserved without relabelling it as 68 tests. All nine original Node prerequisites also passed.",
+  "acceptance": {
+    "head": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+    "workflowId": 360824688,
+    "runId": 48913081955,
+    "runAttempt": 1,
+    "jobId": 150433171867,
+    "actualMethodStarts": 49,
+    "actualMethodPasses": 49,
+    "actualSuites": 3,
+    "parameterizedMethods": 8,
+    "actualParameterCaseStarts": 27,
+    "nonParameterizedMethods": 41,
+    "actualExpandedCaseInvocations": 68,
+    "actualExpandedCasePassCount": 68,
+    "sourceExpandedCases": 68,
+    "failedSwiftMethodMarkers": 0,
+    "skippedSwiftMethodMarkers": 0,
+    "actualFrameworkSummary": "✔ Test run with 49 tests in 3 suites passed after 1.326 seconds.",
+    "summaryJobLogLine": 898,
+    "node": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "fourPublicEntryRegressions": [
+      {
+        "method": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "startJobLogLine": 772,
+        "passJobLogLine": 861
+      },
+      {
+        "method": "preCancelledPublicWaitStopsBeforeHostResolution",
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "startJobLogLine": 778,
+        "passJobLogLine": 848
+      },
+      {
+        "method": "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution",
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "startJobLogLine": 799,
+        "passJobLogLine": 863
+      },
+      {
+        "method": "preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution",
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "startJobLogLine": 892,
+        "passJobLogLine": 893
+      }
+    ],
+    "doesNotEstablish": [
+      "Unselected package suites or the entire package test suite",
+      "Configured application-host acceptance",
+      "Physical iPhone or iPad execution",
+      "Actual Shortcuts continuation, foreground opening, Share or Snippet interaction",
+      "Standalone iTorahShortcutsKit frozen native control acceptance",
+      "TestFlight or distribution",
+      "New Scaleway or other shared-Mac allocation"
+    ]
+  },
+  "readset": [
+    {
+      "role": "sourceRoute",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "4308eb798465fc80c81d8bae3f805e2113e1d8fa",
+      "bytes": 24023,
+      "sha256": "7885a2a3d899aa157f96c861d0a4b84a86fe0470a87e9e3b09c6e34f0b784da8",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "publishedJobLog",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "c4e42ce47de10964ace75b3ddcbc3b0585bfe5b8",
+      "bytes": 105650,
+      "sha256": "a3141db1af1a1981748b88d28c1d2d0d6ce96c6a35c1b457b7393271969f49a3",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "rootProvider",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "47f09afaf059c4254e00bb95f395488807b6d446",
+      "bytes": 24121,
+      "sha256": "e95bf4577c2892c2dcd5ad32f4aeebee455a3df7c8787f4a452a91e0ea1115c5",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "artifactCustody",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "241a62da2e88c525d2de52305b32c8213059cc1d",
+      "bytes": 133020,
+      "sha256": "0a9770d4c5ec5d62eb0783049ea0bb067f6c786b029b1e131f707ea45173e1a1",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "rootCoverage",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "4edf8d913d043a57415841afcafb0a0cd60fdcb0",
+      "bytes": 66516,
+      "sha256": "db95767825ce79d95b08ccf375265bba8ca604f426cc0520b7b3faac3c07ac60",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "artifactReader",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "dispatchSource",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b132426e8f42a47a7acc38721c004ac1597ef532",
+      "bytes": 1158,
+      "sha256": "344a427fc0cf4696369e5fc89a54da343180423272bcba65fd8c0a02bf2d3220",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "getTests",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "bytes": 21127,
+      "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "queueTests",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "bytes": 36601,
+      "sha256": "2850b75210e443f3cd7bf490a7fcb5edfe290596f8f591201f4644a58e282fc6",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "hostActionTests",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "bytes": 24505,
+      "sha256": "590ab69fa0bbbcb7177df02239d4f4b4708f74dffbd941a9d5f08c7e83aa454c",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "workflow",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "bytes": 34832,
+      "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "javascript-tests.log",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "42ff08e7a3b0233758afa9848e1f05b20d588f0b",
+      "bytes": 918,
+      "sha256": "fff985fc94d7a85c8a4b80d47606d0b72695dccb497edf04f34823eaa3c8d7b3",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "package-tests.log",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "ae7a91fe4643c8c2d65c832241b5ce5c4559cf0c",
+      "bytes": 57134,
+      "sha256": "3ae02874752d42e50d27319284e632d793a2886a5211fa2b107622087e6912ea",
+      "fullContentReadAndIndependentlyRehashed": true
+    },
+    {
+      "role": "toolchain.log",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+      "fullContentReadAndIndependentlyRehashed": true
+    }
+  ],
+  "freshSourceJoin": {
+    "exactRef": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+    "qualifiedTree": "8cea1403162e5c931ef9d11e58e9462e3596d58b",
+    "qualifiedSoleParent": "0269272d1febe68dfdc91e2d47eb473aaf85767c",
+    "provenance": "Prior source qualification 4308 and accepted integration peer 18d363 provide tree/ancestry provenance. This actual review freshly fetched all three complete suite bodies and the original workflow at exact 0cc, independently rehashed them and rescanned ordered @Test/func declarations before joining log telemetry.",
+    "integrationPeer": "18d3634cd05c73e36ed1e417798f266d12bd3af6",
+    "files": [
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "gitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "bytes": 21127,
+        "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e",
+        "sourceDeclarations": 12,
+        "sourceExpandedCases": 21
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+        "gitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "bytes": 36601,
+        "sha256": "2850b75210e443f3cd7bf490a7fcb5edfe290596f8f591201f4644a58e282fc6",
+        "sourceDeclarations": 26,
+        "sourceExpandedCases": 30
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+        "gitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "bytes": 24505,
+        "sha256": "590ab69fa0bbbcb7177df02239d4f4b4708f74dffbd941a9d5f08c7e83aa454c",
+        "sourceDeclarations": 11,
+        "sourceExpandedCases": 17
+      }
+    ],
+    "workflow": {
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "bytes": 34832,
+      "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295"
+    },
+    "serializationAndState": {
+      "widgetSuiteSerialized": true,
+      "getAndQueueSuitesNotSerialized": true,
+      "sourcePolicyUnchanged": true,
+      "actualConclusion": "The unchanged policies ran together successfully in this invocation; no storage, cancellation hook or fixture was altered by this review."
+    }
+  },
+  "provenance": {
+    "independentReads": "GitHub run, full jobs, artifact metadata, workflow metadata and complete job log were independently read through read-only connectors; the independently fetched full log equals published c4e byte-for-byte.",
+    "crossChecks": {
+      "publishedProviderEqualsIndependentRunAndFullJobsOnReviewedFields": true,
+      "publishedCoverageEqualsIndependent49RowsAndAll27Arguments": true,
+      "sourceQualification": "4308eb798465fc80c81d8bae3f805e2113e1d8fa",
+      "dispatchSource": "b132426e8f42a47a7acc38721c004ac1597ef532",
+      "run": 48913081955,
+      "head": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+      "attempt": 1,
+      "job": 150433171867,
+      "runner": {
+        "id": 1000032200,
+        "name": "GitHub Actions 1000032200",
+        "group": "GitHub Actions",
+        "labels": [
+          "xcode-27"
+        ]
+      },
+      "artifact": {
+        "id": 16589094915,
+        "bytes": 10413,
+        "sha256": "c40ce936d7efcda1e6a6fac9804b0a6438e0b0459aee006292bf67fe7caab2d2",
+        "computedUnpublishedGitBlob": "4a44bd7983ec23d60947b7d6f6cfa3ee65e128a8",
+        "providerDigestMatches": true
+      },
+      "reader": {
+        "source": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+        "exactSingleRowArgument": true,
+        "terminalReturncode": 0,
+        "terminalSeconds": 0.91,
+        "atUTC": "2026-12-12T01:47:21.292966+00:00",
+        "outputBytes": 64568,
+        "outputSHA256": "ebe978d0a63bdff39d63036e903d9eed5ead2a1b82ef0b0e91765c0cb77ea27f",
+        "recordEqualsTerminal": true,
+        "topLevelTruncation": null
+      }
+    },
+    "run": {
+      "id": 48913081955,
+      "headSHA": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+      "headBranch": "fix/coherent-widget-runtime-20261211-3be487f3",
+      "workflowId": 360824688,
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-12T01:29:00Z",
+      "runStartedAt": "2026-12-12T01:29:00Z",
+      "updatedAt": "2026-12-12T01:35:53Z",
+      "htmlURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48913081955"
+    },
+    "selectedJob": {
+      "id": 150433171867,
+      "name": "Compile widget source and execute package regression tests",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-12T01:29:04Z",
+      "completedAt": "2026-12-12T01:35:52Z",
+      "runnerId": 1000032200,
+      "runnerName": "GitHub Actions 1000032200",
+      "runnerGroup": "GitHub Actions",
+      "runnerGroupId": 0,
+      "labels": [
+        "xcode-27"
+      ],
+      "htmlURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48913081955/job/150433171867",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v7.0.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v7.1.0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Select stable SDK without changing the runner default",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run actions/cache/restore@v6.1.0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Compiler and fixture semantics",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Focused widget and affected importer regressions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/cache/save@v6.1.0",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 9,
+          "name": "Run actions/upload-artifact@v7.0.2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Post Run actions/setup-node@v7.1.0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Post Run actions/checkout@v7.0.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "otherJobs": [
+      {
+        "id": 150433173632,
+        "name": "Compile and test Hanlin Expo runtime on macOS",
+        "status": "completed",
+        "conclusion": "skipped",
+        "labels": [
+          "xcode-27"
+        ]
+      },
+      {
+        "id": 150433173633,
+        "name": "Compile and link source-only Expo widget subset",
+        "status": "completed",
+        "conclusion": "skipped",
+        "labels": [
+          "xcode-27"
+        ]
+      }
+    ],
+    "hostingBoundary": "Provider identifies the GitHub Actions runner/group; job log identifies xcode-27-arm64 image. No Scaleway host or physical process-closure claim is made.",
+    "originalInvocation": {
+      "inputs": {
+        "validation_scope": "widget-package",
+        "simulator_suite": "all",
+        "package_test_filter": "HanlinGetInvocationResultTests|HanlinInvocationQueueTests|HanlinWidgetHostActionTests",
+        "simulator_tests": ""
+      },
+      "command": "swift test --package-path Packages/HanlinPlatform --filter \"$WIDGET_PACKAGE_TEST_FILTER\" 2>&1 | tee build-logs/widgets/package-tests.log",
+      "jobTimeoutMinutes": 30,
+      "runnerLabel": "xcode-27",
+      "nodeCommand": "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log",
+      "filterAndWorkflowSourceUnchanged": true,
+      "buildClosureNotNarrowedByFilter": true,
+      "originalCacheBehaviorUnchanged": true,
+      "conditionalCacheSaveSkippedNotATestSkip": true,
+      "artifactUploadAlways": true
+    },
+    "buildAndToolchain": {
+      "buildCompleteLine": "Build complete! (286.09 sec)",
+      "buildCompleteJobLogLine": 763,
+      "toolchainBody": "Xcode 27.2\nBuild version 27B52\nApple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "node": "v24.5.0",
+      "swiftTestingLibrary": "2403",
+      "image": "xcode-27-arm64",
+      "timingMeaning": "Observed durations only; no performance, peak-memory, allocation or resource-return inference.",
+      "compilerWarnings": "The unchanged full build log contains nonfatal compiler warnings. Build succeeded and no warning-driven post-test source rewrite occurred."
+    }
+  },
+  "exactMethodJoin": {
+    "comparison": "Exact source identifiers and declaration order were independently rescanned. Every selected method has one start and one PASS; no extra method is admitted. One-based job-log lines refer to full c4e42ce47de10964ace75b3ddcbc3b0585bfe5b8. Timestamp and ANSI prefixes were removed only for matching; all original evidence bytes are preserved.",
+    "suites": [
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "gitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceMethods": 12,
+        "actualMethodStarts": 12,
+        "actualMethodPasses": 12,
+        "sourceExpanded": 21,
+        "actualExpandedCases": 21
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "gitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceMethods": 26,
+        "actualMethodStarts": 26,
+        "actualMethodPasses": 26,
+        "sourceExpanded": 30,
+        "actualExpandedCases": 30
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "gitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceMethods": 11,
+        "actualMethodStarts": 11,
+        "actualMethodPasses": 11,
+        "sourceExpanded": 17,
+        "actualExpandedCases": 17
+      }
+    ],
+    "rows": [
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 11,
+        "sourceMethodLine": 11,
+        "method": "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 775,
+        "passJobLogLine": 823,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier() passed after 0.104 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 24,
+        "sourceMethodLine": 31,
+        "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+        "signature": "value:",
+        "sourceExpandedCases": 4,
+        "startJobLogLine": 779,
+        "passJobLogLine": 855,
+        "actualPassCases": 4,
+        "parameterCaseStartLines": [
+          791,
+          792,
+          793,
+          794
+        ],
+        "passText": "✔ Test originalReceiptReturnsNativeBytesOrLosslessJSON(value:) with 4 test cases passed after 0.338 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 56,
+        "sourceMethodLine": 56,
+        "method": "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 780,
+        "passJobLogLine": 827,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded() passed after 0.104 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 76,
+        "sourceMethodLine": 76,
+        "method": "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 782,
+        "passJobLogLine": 834,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults() passed after 0.225 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 102,
+        "sourceMethodLine": 103,
+        "method": "terminalFailuresNeverExposeAValue",
+        "signature": "status:",
+        "sourceExpandedCases": 5,
+        "startJobLogLine": 771,
+        "passJobLogLine": 796,
+        "actualPassCases": 5,
+        "parameterCaseStartLines": [
+          786,
+          787,
+          788,
+          789,
+          790
+        ],
+        "passText": "✔ Test terminalFailuresNeverExposeAValue(status:) with 5 test cases passed after 0.101 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 117,
+        "sourceMethodLine": 117,
+        "method": "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 776,
+        "passJobLogLine": 825,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes() passed after 0.104 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 155,
+        "sourceMethodLine": 155,
+        "method": "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 773,
+        "passJobLogLine": 862,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback() passed after 0.398 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 191,
+        "sourceMethodLine": 191,
+        "method": "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 777,
+        "passJobLogLine": 850,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry() passed after 0.282 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 230,
+        "sourceMethodLine": 230,
+        "method": "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 770,
+        "passJobLogLine": 797,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation() passed after 0.101 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 261,
+        "sourceMethodLine": 262,
+        "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+        "signature": "format:",
+        "sourceExpandedCases": 3,
+        "startJobLogLine": 769,
+        "passJobLogLine": 795,
+        "actualPassCases": 3,
+        "parameterCaseStartLines": [
+          783,
+          784,
+          785
+        ],
+        "passText": "✔ Test legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format:) with 3 test cases passed after 0.101 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 296,
+        "sourceMethodLine": 296,
+        "method": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 772,
+        "passJobLogLine": 861,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution() passed after 0.398 seconds."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLine": 367,
+        "sourceMethodLine": 367,
+        "method": "preCancelledPublicWaitStopsBeforeHostResolution",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 778,
+        "passJobLogLine": 848,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test preCancelledPublicWaitStopsBeforeHostResolution() passed after 0.282 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 10,
+        "sourceMethodLine": 10,
+        "method": "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 810,
+        "passJobLogLine": 866,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt() passed after 0.313 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 25,
+        "sourceMethodLine": 25,
+        "method": "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 804,
+        "passJobLogLine": 839,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases() passed after 0.146 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 43,
+        "sourceMethodLine": 43,
+        "method": "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 801,
+        "passJobLogLine": 856,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes() passed after 0.256 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 75,
+        "sourceMethodLine": 75,
+        "method": "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 803,
+        "passJobLogLine": 867,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes() passed after 0.319 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 99,
+        "sourceMethodLine": 99,
+        "method": "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 809,
+        "passJobLogLine": 857,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts() passed after 0.288 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 129,
+        "sourceMethodLine": 129,
+        "method": "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 815,
+        "passJobLogLine": 846,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart() passed after 0.178 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 148,
+        "sourceMethodLine": 148,
+        "method": "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 820,
+        "passJobLogLine": 864,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry() passed after 0.306 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 179,
+        "sourceMethodLine": 179,
+        "method": "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 814,
+        "passJobLogLine": 868,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable() passed after 0.318 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 200,
+        "sourceMethodLine": 200,
+        "method": "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 806,
+        "passJobLogLine": 896,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt() passed after 1.223 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 243,
+        "sourceMethodLine": 243,
+        "method": "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 798,
+        "passJobLogLine": 836,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue() passed after 0.147 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 267,
+        "sourceMethodLine": 267,
+        "method": "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 802,
+        "passJobLogLine": 837,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload() passed after 0.146 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 282,
+        "sourceMethodLine": 282,
+        "method": "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 811,
+        "passJobLogLine": 851,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner() passed after 0.187 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 295,
+        "sourceMethodLine": 295,
+        "method": "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 805,
+        "passJobLogLine": 838,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test interruptedNonIdempotentWorkIsDeferredWithoutReplay() passed after 0.146 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 307,
+        "sourceMethodLine": 307,
+        "method": "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 808,
+        "passJobLogLine": 840,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test registeredIdempotentRecoveryFencesOutTheOriginalOwner() passed after 0.160 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 322,
+        "sourceMethodLine": 322,
+        "method": "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 822,
+        "passJobLogLine": 849,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test expiredQueuedAndCancelledQueuedCommandsNeverStart() passed after 0.178 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 334,
+        "sourceMethodLine": 334,
+        "method": "runningCancellationIsARequestUntilTheActualExecutorReturns",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 813,
+        "passJobLogLine": 842,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test runningCancellationIsARequestUntilTheActualExecutorReturns() passed after 0.175 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 346,
+        "sourceMethodLine": 346,
+        "method": "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 816,
+        "passJobLogLine": 843,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore() passed after 0.174 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 364,
+        "sourceMethodLine": 364,
+        "method": "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 818,
+        "passJobLogLine": 860,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test twoPackagesReceiveTheirOwnDurableResultsAndFailures() passed after 0.294 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 376,
+        "sourceMethodLine": 376,
+        "method": "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 800,
+        "passJobLogLine": 895,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt() passed after 1.223 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 394,
+        "sourceMethodLine": 395,
+        "method": "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+        "signature": "value:",
+        "sourceExpandedCases": 3,
+        "startJobLogLine": 817,
+        "passJobLogLine": 844,
+        "actualPassCases": 3,
+        "parameterCaseStartLines": [
+          830,
+          831,
+          832
+        ],
+        "passText": "✔ Test cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) with 3 test cases passed after 0.174 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 406,
+        "sourceMethodLine": 406,
+        "method": "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 819,
+        "passJobLogLine": 845,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother() passed after 0.177 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 421,
+        "sourceMethodLine": 422,
+        "method": "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+        "signature": "running:",
+        "sourceExpandedCases": 2,
+        "startJobLogLine": 821,
+        "passJobLogLine": 847,
+        "actualPassCases": 2,
+        "parameterCaseStartLines": [
+          833,
+          835
+        ],
+        "passText": "✔ Test cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) with 2 test cases passed after 0.178 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 452,
+        "sourceMethodLine": 452,
+        "method": "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 812,
+        "passJobLogLine": 841,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest() passed after 0.175 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 468,
+        "sourceMethodLine": 468,
+        "method": "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 826,
+        "passJobLogLine": 853,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask() passed after 0.192 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 502,
+        "sourceMethodLine": 503,
+        "method": "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+        "signature": "queued:",
+        "sourceExpandedCases": 2,
+        "startJobLogLine": 807,
+        "passJobLogLine": 859,
+        "actualPassCases": 2,
+        "parameterCaseStartLines": [
+          828,
+          829
+        ],
+        "passText": "✔ Test preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) with 2 test cases passed after 0.296 seconds."
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLine": 563,
+        "sourceMethodLine": 563,
+        "method": "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 799,
+        "passJobLogLine": 863,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution() passed after 0.298 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 11,
+        "sourceMethodLine": 11,
+        "method": "ordinaryJSONParametersKeepNullNumbersUnicodeAndOmission",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 781,
+        "passJobLogLine": 824,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test ordinaryJSONParametersKeepNullNumbersUnicodeAndOmission() passed after 0.104 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 27,
+        "sourceMethodLine": 28,
+        "method": "currentOriginQueuesExactDeclaredTargetAndRetainsNull",
+        "signature": "engine:",
+        "sourceExpandedCases": 2,
+        "startJobLogLine": 852,
+        "passJobLogLine": 869,
+        "actualPassCases": 2,
+        "parameterCaseStartLines": [
+          854,
+          858
+        ],
+        "passText": "✔ Test currentOriginQueuesExactDeclaredTargetAndRetainsNull(engine:) with 2 test cases passed after 0.134 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 44,
+        "sourceMethodLine": 44,
+        "method": "liveActivityParametersOverrideDefaultsWithoutChangingSourceIdentity",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 870,
+        "passJobLogLine": 871,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test liveActivityParametersOverrideDefaultsWithoutChangingSourceIdentity() passed after 0.016 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 57,
+        "sourceMethodLine": 57,
+        "method": "nativeNodeLiveActivityRecordsItsRealRouteAndRetainsLegacyCompatibility",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 872,
+        "passJobLogLine": 873,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test nativeNodeLiveActivityRecordsItsRealRouteAndRetainsLegacyCompatibility() passed after 0.032 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 85,
+        "sourceMethodLine": 85,
+        "method": "optionalPresentationKeepsRealHandlerButPanelOnlyCannotQueue",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 874,
+        "passJobLogLine": 875,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test optionalPresentationKeepsRealHandlerButPanelOnlyCannotQueue() passed after 0.054 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 117,
+        "sourceMethodLine": 117,
+        "method": "explicitNonceRetainsReceiptAndRejectsConflictingParameters",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 876,
+        "passJobLogLine": 877,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test explicitNonceRetainsReceiptAndRejectsConflictingParameters() passed after 0.052 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 171,
+        "sourceMethodLine": 172,
+        "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+        "signature": "reason:",
+        "sourceExpandedCases": 6,
+        "startJobLogLine": 878,
+        "passJobLogLine": 885,
+        "actualPassCases": 6,
+        "parameterCaseStartLines": [
+          879,
+          880,
+          881,
+          882,
+          883,
+          884
+        ],
+        "passText": "✔ Test invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) with 6 test cases passed after 0.130 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 202,
+        "sourceMethodLine": 202,
+        "method": "queuedOriginIsRevalidatedAfterDisableAndCancellationDoesNotExecute",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 886,
+        "passJobLogLine": 887,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test queuedOriginIsRevalidatedAfterDisableAndCancellationDoesNotExecute() passed after 0.027 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 223,
+        "sourceMethodLine": 223,
+        "method": "continuationUsesCanonicalStoreRootBeforeAndAfterCreation",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 888,
+        "passJobLogLine": 889,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test continuationUsesCanonicalStoreRootBeforeAndAfterCreation() passed after 0.012 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 260,
+        "sourceMethodLine": 260,
+        "method": "activationBeforeEnqueueUsesExistingDrainAndMissingHostKeepsQueue",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 890,
+        "passJobLogLine": 891,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test activationBeforeEnqueueUsesExistingDrainAndMissingHostKeepsQueue() passed after 0.023 seconds."
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLine": 353,
+        "sourceMethodLine": 353,
+        "method": "preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution",
+        "signature": "",
+        "sourceExpandedCases": 1,
+        "startJobLogLine": 892,
+        "passJobLogLine": 893,
+        "actualPassCases": 1,
+        "parameterCaseStartLines": [],
+        "passText": "✔ Test preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution() passed after 0.002 seconds."
+      }
+    ],
+    "sourceMethodsStartedAndPassed": 49,
+    "noExtraOrMissingMethods": true,
+    "allStartsPrecedeTheirPass": true,
+    "allParameterStartsLieInsideTheirMethodStartAndPass": true,
+    "parameterArithmetic": "41 single-case methods + (4+5+3+3+2+2+2+6 parameter cases) = 68 actual expanded invocations, independently confirmed by all eight counted PASS lines.",
+    "parameterGroups": [
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLines": [
+          24,
+          31
+        ],
+        "sourceAnnotationAndSignature": "    @Test(arguments: [\n        HanlinValue.string(\"שלום MiniApps\\nשורה שנייה — exact input\"),\n        .data(Data([0, 255, 128, 10, 42])),\n        .object([\"integer\": .integer(Int64.max), \"boolean\": .bool(true),\n                 \"nothing\": .null, \"nested\": .array([.string(\"עברית\"), .integer(-42)])]),\n        .array([.integer(9_007_199_254_740_993), .bool(false), .null]),\n    ])\n    func originalReceiptReturnsNativeBytesOrLosslessJSON(value: HanlinValue) async throws {",
+        "cases": 4,
+        "argumentStarts": [
+          {
+            "jobLogLine": 791,
+            "text": "◇ Test case passing 1 argument value → .string(\"שלום MiniApps\\nשורה שנייה — exact input\") to originalReceiptReturnsNativeBytesOrLosslessJSON(value:) started."
+          },
+          {
+            "jobLogLine": 792,
+            "text": "◇ Test case passing 1 argument value → .data(5 bytes) to originalReceiptReturnsNativeBytesOrLosslessJSON(value:) started."
+          },
+          {
+            "jobLogLine": 793,
+            "text": "◇ Test case passing 1 argument value → .object(HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>(storage: [HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"boolean\", value: HanlinPlatformContracts.HanlinValue.bool(true)), HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"integer\", value: HanlinPlatformContracts.HanlinValue.integer(9223372036854775807)), HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"nested\", value: HanlinPlatformContracts.HanlinValue.array([HanlinPlatformContracts.HanlinValue.string(\"עברית\"), HanlinPlatformContracts.HanlinValue.integer(-42)])), HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"nothing\", value: HanlinPlatformContracts.HanlinValue.null)])) to originalReceiptReturnsNativeBytesOrLosslessJSON(value:) started."
+          },
+          {
+            "jobLogLine": 794,
+            "text": "◇ Test case passing 1 argument value → .array([HanlinPlatformContracts.HanlinValue.integer(9007199254740993), HanlinPlatformContracts.HanlinValue.bool(false), HanlinPlatformContracts.HanlinValue.null]) to originalReceiptReturnsNativeBytesOrLosslessJSON(value:) started."
+          }
+        ],
+        "countedPass": {
+          "jobLogLine": 855,
+          "text": "✔ Test originalReceiptReturnsNativeBytesOrLosslessJSON(value:) with 4 test cases passed after 0.338 seconds."
+        },
+        "join": "All four declared typed arguments matched their actual telemetry. Data is displayed as5 bytes, so its individual byte values are source-bound/test-asserted rather than independently printed by the log; object diagnostic address is not a stable identity."
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "method": "terminalFailuresNeverExposeAValue",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLines": [
+          102,
+          103
+        ],
+        "sourceAnnotationAndSignature": "    @Test(arguments: [HanlinInvocationReceipt.Status.failed, .stale, .expired, .deferred, .needsForeground])\n    func terminalFailuresNeverExposeAValue(status: HanlinInvocationReceipt.Status) throws {",
+        "cases": 5,
+        "argumentStarts": [
+          {
+            "jobLogLine": 786,
+            "text": "◇ Test case passing 1 argument status → .failed to terminalFailuresNeverExposeAValue(status:) started."
+          },
+          {
+            "jobLogLine": 787,
+            "text": "◇ Test case passing 1 argument status → .stale to terminalFailuresNeverExposeAValue(status:) started."
+          },
+          {
+            "jobLogLine": 788,
+            "text": "◇ Test case passing 1 argument status → .expired to terminalFailuresNeverExposeAValue(status:) started."
+          },
+          {
+            "jobLogLine": 789,
+            "text": "◇ Test case passing 1 argument status → .deferred to terminalFailuresNeverExposeAValue(status:) started."
+          },
+          {
+            "jobLogLine": 790,
+            "text": "◇ Test case passing 1 argument status → .needsForeground to terminalFailuresNeverExposeAValue(status:) started."
+          }
+        ],
+        "countedPass": {
+          "jobLogLine": 796,
+          "text": "✔ Test terminalFailuresNeverExposeAValue(status:) with 5 test cases passed after 0.101 seconds."
+        },
+        "join": "Exact ordered literal argument display set"
+      },
+      {
+        "suite": "HanlinGetInvocationResultTests",
+        "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+        "sourceBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "sourceAnnotationLines": [
+          261,
+          262
+        ],
+        "sourceAnnotationAndSignature": "    @Test(arguments: [\"text\", \"data\", \"json\"])\n    func legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format: String) async throws {",
+        "cases": 3,
+        "argumentStarts": [
+          {
+            "jobLogLine": 783,
+            "text": "◇ Test case passing 1 argument format → \"text\" to legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format:) started."
+          },
+          {
+            "jobLogLine": 784,
+            "text": "◇ Test case passing 1 argument format → \"data\" to legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format:) started."
+          },
+          {
+            "jobLogLine": 785,
+            "text": "◇ Test case passing 1 argument format → \"json\" to legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format:) started."
+          }
+        ],
+        "countedPass": {
+          "jobLogLine": 795,
+          "text": "✔ Test legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format:) with 3 test cases passed after 0.101 seconds."
+        },
+        "join": "Exact ordered literal argument display set"
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "method": "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLines": [
+          394,
+          395
+        ],
+        "sourceAnnotationAndSignature": "    @Test(arguments: [\"\", \"latest\", \"../ResumeQueue\"])\n    func cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value: String) async throws {",
+        "cases": 3,
+        "argumentStarts": [
+          {
+            "jobLogLine": 830,
+            "text": "◇ Test case passing 1 argument value → \"\" to cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) started."
+          },
+          {
+            "jobLogLine": 831,
+            "text": "◇ Test case passing 1 argument value → \"latest\" to cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) started."
+          },
+          {
+            "jobLogLine": 832,
+            "text": "◇ Test case passing 1 argument value → \"../ResumeQueue\" to cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) started."
+          }
+        ],
+        "countedPass": {
+          "jobLogLine": 844,
+          "text": "✔ Test cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) with 3 test cases passed after 0.174 seconds."
+        },
+        "join": "Exact ordered literal argument display set"
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "method": "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLines": [
+          421,
+          422
+        ],
+        "sourceAnnotationAndSignature": "    @Test(arguments: [false, true])\n    func cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running: Bool) throws {",
+        "cases": 2,
+        "argumentStarts": [
+          {
+            "jobLogLine": 833,
+            "text": "◇ Test case passing 1 argument running → false to cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) started."
+          },
+          {
+            "jobLogLine": 835,
+            "text": "◇ Test case passing 1 argument running → true to cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) started."
+          }
+        ],
+        "countedPass": {
+          "jobLogLine": 847,
+          "text": "✔ Test cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) with 2 test cases passed after 0.178 seconds."
+        },
+        "join": "Exact ordered literal argument display set"
+      },
+      {
+        "suite": "HanlinInvocationQueueTests",
+        "method": "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+        "sourceBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "sourceAnnotationLines": [
+          502,
+          503
+        ],
+        "sourceAnnotationAndSignature": "    @Test(arguments: [false, true])\n    func preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued: Bool) async throws {",
+        "cases": 2,
+        "argumentStarts": [
+          {
+            "jobLogLine": 828,
+            "text": "◇ Test case passing 1 argument queued → false to preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) started."
+          },
+          {
+            "jobLogLine": 829,
+            "text": "◇ Test case passing 1 argument queued → true to preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) started."
+          }
+        ],
+        "countedPass": {
+          "jobLogLine": 859,
+          "text": "✔ Test preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) with 2 test cases passed after 0.296 seconds."
+        },
+        "join": "Exact ordered literal argument display set"
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "method": "currentOriginQueuesExactDeclaredTargetAndRetainsNull",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLines": [
+          27,
+          28
+        ],
+        "sourceAnnotationAndSignature": "    @Test(arguments: [HanlinPlatformContracts.HanlinWidgetEngine.expo, .scriptwidget])\n    func currentOriginQueuesExactDeclaredTargetAndRetainsNull(engine: HanlinPlatformContracts.HanlinWidgetEngine) throws {",
+        "cases": 2,
+        "argumentStarts": [
+          {
+            "jobLogLine": 854,
+            "text": "◇ Test case passing 1 argument engine → .expo to currentOriginQueuesExactDeclaredTargetAndRetainsNull(engine:) started."
+          },
+          {
+            "jobLogLine": 858,
+            "text": "◇ Test case passing 1 argument engine → .scriptwidget to currentOriginQueuesExactDeclaredTargetAndRetainsNull(engine:) started."
+          }
+        ],
+        "countedPass": {
+          "jobLogLine": 869,
+          "text": "✔ Test currentOriginQueuesExactDeclaredTargetAndRetainsNull(engine:) with 2 test cases passed after 0.134 seconds."
+        },
+        "join": "Exact ordered literal argument display set"
+      },
+      {
+        "suite": "HanlinWidgetHostActionTests",
+        "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+        "sourceBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+        "sourceAnnotationLines": [
+          171,
+          172
+        ],
+        "sourceAnnotationAndSignature": "    @Test(arguments: [\"disabled\", \"removedVariant\", \"staleProgram\", \"missingTarget\", \"wrongProduct\", \"duplicateTarget\"])\n    func invalidCurrentOriginOrTargetDoesNotEnqueue(reason: String) throws {",
+        "cases": 6,
+        "argumentStarts": [
+          {
+            "jobLogLine": 879,
+            "text": "◇ Test case passing 1 argument reason → \"disabled\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+          },
+          {
+            "jobLogLine": 880,
+            "text": "◇ Test case passing 1 argument reason → \"removedVariant\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+          },
+          {
+            "jobLogLine": 881,
+            "text": "◇ Test case passing 1 argument reason → \"staleProgram\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+          },
+          {
+            "jobLogLine": 882,
+            "text": "◇ Test case passing 1 argument reason → \"missingTarget\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+          },
+          {
+            "jobLogLine": 883,
+            "text": "◇ Test case passing 1 argument reason → \"wrongProduct\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+          },
+          {
+            "jobLogLine": 884,
+            "text": "◇ Test case passing 1 argument reason → \"duplicateTarget\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+          }
+        ],
+        "countedPass": {
+          "jobLogLine": 885,
+          "text": "✔ Test invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) with 6 test cases passed after 0.130 seconds."
+        },
+        "join": "Exact ordered literal argument display set"
+      }
+    ],
+    "argumentDisplayLimits": "Five-byte Data argument contents [0,255,128,10,42] are bound to exact source and tested assertions; native telemetry prints only its five-byte length. Large integers are preserved as source/text strings, not round-tripped through JavaScript numbers. The object diagnostic address is a runtime rendering detail, not a reusable identity.",
+    "suiteEvents": [
+      {
+        "name": "Exact background MiniApp result",
+        "result": "started",
+        "jobLogLine": 767,
+        "text": "◇ Suite \"Exact background MiniApp result\" started."
+      },
+      {
+        "name": "Declared widget Host actions and canonical delivery",
+        "result": "started",
+        "jobLogLine": 768,
+        "text": "◇ Suite \"Declared widget Host actions and canonical delivery\" started."
+      },
+      {
+        "name": "Durable invocation delivery",
+        "result": "started",
+        "jobLogLine": 774,
+        "text": "◇ Suite \"Durable invocation delivery\" started."
+      },
+      {
+        "name": "Exact background MiniApp result",
+        "result": "passed after 0.411 seconds",
+        "jobLogLine": 865,
+        "text": "✔ Suite \"Exact background MiniApp result\" passed after 0.411 seconds."
+      },
+      {
+        "name": "Declared widget Host actions and canonical delivery",
+        "result": "passed after 0.780 seconds",
+        "jobLogLine": 894,
+        "text": "✔ Suite \"Declared widget Host actions and canonical delivery\" passed after 0.780 seconds."
+      },
+      {
+        "name": "Durable invocation delivery",
+        "result": "passed after 1.325 seconds",
+        "jobLogLine": 897,
+        "text": "✔ Suite \"Durable invocation delivery\" passed after 1.325 seconds."
+      }
+    ],
+    "terminal": [
+      {
+        "jobLogLine": 898,
+        "text": "✔ Test run with 49 tests in 3 suites passed after 1.326 seconds."
+      }
+    ],
+    "rootCoverageCrossCheck": {
+      "gitBlob": "4edf8d913d043a57415841afcafb0a0cd60fdcb0",
+      "all49RowsAnd27ArgumentsMatchIndependentDerivation": true,
+      "notUsedAsSubstituteForOriginalLog": true
+    }
+  },
+  "nodePrerequisites": {
+    "command": "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log",
+    "commandJobLogLine": 281,
+    "tests": [
+      {
+        "jobLogLine": 292,
+        "text": "✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (54.474375ms)"
+      },
+      {
+        "jobLogLine": 293,
+        "text": "✔ P3-09: original Expo JSX preserves named slot and nested text nodes (22.272542ms)"
+      },
+      {
+        "jobLogLine": 294,
+        "text": "✔ P3-08: separate executions cannot retain another package global (34.081ms)"
+      },
+      {
+        "jobLogLine": 295,
+        "text": "✔ P3-15: the widget module closure excludes an unrelated foreground bundle (21.757542ms)"
+      },
+      {
+        "jobLogLine": 296,
+        "text": "✔ P3-03/P3-24: ScriptWidget source functions preserve typed state (25.658875ms)"
+      },
+      {
+        "jobLogLine": 297,
+        "text": "✔ ScriptWidget starts an independent original compile budget for every Babel operation (64.856292ms)"
+      },
+      {
+        "jobLogLine": 298,
+        "text": "✔ P3-12: reserved guard identifiers and malformed JSX fail compilation (4.379916ms)"
+      },
+      {
+        "jobLogLine": 299,
+        "text": "✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (87.4345ms)"
+      },
+      {
+        "jobLogLine": 300,
+        "text": "✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (0.312417ms)"
+      }
+    ],
+    "metrics": {
+      "tests": 9,
+      "suites": 0,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 501.901333
+    },
+    "fixtureFreshnessTestsActuallyPassed": true,
+    "noPriorRunCountReuse": true
+  },
+  "artifactCustody": {
+    "completeCustodyGitBlob": "241a62da2e88c525d2de52305b32c8213059cc1d",
+    "artifact": {
+      "id": 16589094915,
+      "name": "widget-package-evidence-48913081955",
+      "run": 48913081955,
+      "head": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+      "bytes": 10413,
+      "sha256": "c40ce936d7efcda1e6a6fac9804b0a6438e0b0459aee006292bf67fe7caab2d2",
+      "computedGitBlob": "4a44bd7983ec23d60947b7d6f6cfa3ee65e128a8",
+      "binaryGitPublicationClaimed": false
+    },
+    "memberProof": [
+      {
+        "path": "javascript-tests.log",
+        "gitBlob": "42ff08e7a3b0233758afa9848e1f05b20d588f0b",
+        "bytes": 918,
+        "sha256": "fff985fc94d7a85c8a4b80d47606d0b72695dccb497edf04f34823eaa3c8d7b3",
+        "CRC32": 3244183108,
+        "fullPublishedBlobEqualsInlineBody": true,
+        "allHashesAndCRCExact": true
+      },
+      {
+        "path": "package-tests.log",
+        "gitBlob": "ae7a91fe4643c8c2d65c832241b5ce5c4559cf0c",
+        "bytes": 57134,
+        "sha256": "3ae02874752d42e50d27319284e632d793a2886a5211fa2b107622087e6912ea",
+        "CRC32": 3109095023,
+        "fullPublishedBlobEqualsInlineBody": true,
+        "allHashesAndCRCExact": true
+      },
+      {
+        "path": "toolchain.log",
+        "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+        "bytes": 129,
+        "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+        "CRC32": 419297184,
+        "fullPublishedBlobEqualsInlineBody": true,
+        "allHashesAndCRCExact": true
+      }
+    ],
+    "wholeMemberJobJoins": [
+      {
+        "path": "javascript-tests.log",
+        "gitBlob": "42ff08e7a3b0233758afa9848e1f05b20d588f0b",
+        "bytes": 918,
+        "wholeOriginalMemberContiguousInTimestampStrippedJob": true,
+        "offsetCharacters": 14311
+      },
+      {
+        "path": "package-tests.log",
+        "gitBlob": "ae7a91fe4643c8c2d65c832241b5ce5c4559cf0c",
+        "bytes": 57134,
+        "wholeOriginalMemberContiguousInTimestampStrippedJob": true,
+        "offsetCharacters": 15785
+      },
+      {
+        "path": "toolchain.log",
+        "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+        "bytes": 129,
+        "wholeOriginalMemberContiguousInTimestampStrippedJob": true,
+        "offsetCharacters": 14182
+      }
+    ],
+    "memberJoinMeaning": "Every complete raw member was independently UTF-8 hashed for byte length, SHA256, Git blob SHA and CRC32, matched to its fetched published Git blob, and found contiguously exact after removal of only full job timestamp prefixes. ANSI sequences were retained.",
+    "totalExpandedMemberBytes": 58181,
+    "reader": {
+      "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "originalSourceUnchanged": true,
+      "protocol": "Original reader takes one JSON artifact-list argument; actual list contains one artifact despite historical EXACT_TWO label.",
+      "input": {
+        "id": 16589094915,
+        "run": 48913081955,
+        "head": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+        "bytes": 10413,
+        "sha256": "c40ce936d7efcda1e6a6fac9804b0a6438e0b0459aee006292bf67fe7caab2d2"
+      },
+      "returncode": 0,
+      "durationSeconds": 0.91,
+      "atUTC": "2026-12-12T01:47:21.292966+00:00",
+      "hostname": "development-server",
+      "uid": 999,
+      "filesWritten": 0,
+      "extractedToFilesystem": false,
+      "terminalOutputBytes": 64568,
+      "terminalOutputSHA256": "ebe978d0a63bdff39d63036e903d9eed5ead2a1b82ef0b0e91765c0cb77ea27f",
+      "terminalParsesExactlyToSavedRecord": true,
+      "providerDigestAndPublishedReadbackMatch": true,
+      "noTopLevelTruncation": true,
+      "originalAlarmSeconds": 35,
+      "originalGHGetSeconds": 12
+    },
+    "retrievalHistory": "An earlier original read completed naturally0/0.70s before transient context restoration; only its exact identities survived in the continuation summary. This complete original-reader re-read at01:47:21Z is the durable custody body. It reads the same immutable artifact, performs no native replay and writes/extracts no payload file.",
+    "reviewerZIPRetrievals": 0,
+    "limitations": [
+      "ZIP binary identity is joined through the complete published original-reader record and independent provider metadata; this reviewer did not retrieve the ZIP or claim publication of its computed binary Git OID.",
+      "The re-read is an additional read-only artifact retrieval after transient context loss, not a CI or native rerun.",
+      "No independently observed remote uploaded-reader source, reader PID closure, shared-host resource return or arbitrary descendant closure is inferred."
+    ]
+  },
+  "finalScope": "Actual combined regression of the three named suites on integrated 0cc plus original Node9 prerequisites under the unchanged original workflow. The four earlier focused baseline/candidate comparisons remain separately preserved and are not added to this run's counts.",
+  "operations": {
+    "sourceWrites": 0,
+    "workflowChanges": 0,
+    "refChanges": 0,
+    "hostCalls": 0,
+    "nativeDispatches": 0,
+    "nativeReplays": 0,
+    "ZIPRetrievals": 0,
+    "compilerOrTestExecutions": 0,
+    "locks": 0,
+    "newReservations": 0,
+    "publication": "One unreferenced immutable peer blob plus full remote readback; no ref mutation."
+  }
+}

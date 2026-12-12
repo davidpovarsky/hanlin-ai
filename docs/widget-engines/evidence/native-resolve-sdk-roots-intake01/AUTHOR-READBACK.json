@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_DONOR_COMPOSITION_AUTHOR_READBACK",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBase": "cbec99b2e6d94b7706eb9ac031ac80d739b0b43a",
+  "status": "SOURCE_ONLY_NO_EXECUTION_OR_REF_CHANGE",
+  "payloads": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "name": "production",
+      "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+      "bytes": 105742,
+      "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+      "actualCreated": true,
+      "fullReadbackExact": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "name": "tests",
+      "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+      "bytes": 71272,
+      "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+      "actualCreated": true,
+      "fullReadbackExact": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "name": "patch",
+      "gitBlob": "75517bf2f425ac02911b992266590ac95d71b461",
+      "bytes": 9561,
+      "sha256": "d99ed351701a38f3412a11d74690b80239ba8fdc1764568bde1abf17f8f835c3",
+      "actualCreated": true,
+      "fullReadbackExact": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "name": "SOURCE-RECEIPT.json",
+      "gitBlob": "cd837f084bed095ef5633980f8cc5963fb45e05c",
+      "bytes": 65099,
+      "sha256": "16d8e5aa40ce2df3c481492d7164c5d7ee3f69921eb4ce9a87036d3d74b7c66d",
+      "actualCreated": true,
+      "fullReadbackExact": true
+    }
+  ],
+  "payloadCount": 4,
+  "payloadBytes": 251674,
+  "fullRemoteContentComparison": "All four payload bodies were independently fetched after creation and matched exact UTF-8 bytes, Git blob ID and SHA256.",
+  "sourceProof": {
+    "originalDonorLeaves": [
+      "058a8fdcb098b0aad0c88104e62ef49a2a40f135",
+      "86cd9465b8d63c1d70134ae672290d0cc5f5d106"
+    ],
+    "explicitOriginalEmitterPrerequisite": "485533a2107152a3ba883eac34b73e5664193825",
+    "sourcePaths": 2,
+    "strictPatchHunks": 4,
+    "wholeInverseGroups": 5,
+    "oldCallbacksPreserved": 41,
+    "newOriginalCallbacks": 2,
+    "currentSourceCallbacks": 43,
+    "relativeInputFiles": 12,
+    "relativeImportEdges": 17
+  },
+  "peer": null,
+  "actualBaseline": null,
+  "actualCandidate": null,
+  "hostCalls": 0,
+  "refs": 0,
+  "CI": 0,
+  "credentialsOrPermissionChanges": 0
+}

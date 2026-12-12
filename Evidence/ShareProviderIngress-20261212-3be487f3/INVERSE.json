@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+  "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+  "mode": "100644",
+  "completeSequentialGroups": [
+    {
+      "sequence": 1,
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+      "byteOffset": 0,
+      "old": "",
+      "new": "import AppIntents\nimport UniformTypeIdentifiers\n\n",
+      "before": {
+        "git": "3f52ae7941eb2f190c7914229cd90812507a1068",
+        "bytes": 15181,
+        "sha256": "76fb107fb7a1561bc0d11857c284f09720f457b83dcbbe5dbb4c664c4af8479f"
+      },
+      "after": {
+        "git": "ebc12cf10f64de2f713afae029e5617511104393",
+        "bytes": 15230,
+        "sha256": "8a05ba488f5495669770d887ed892f42ec453251d22d66c541cc79d44d50f4e0"
+      }
+    },
+    {
+      "sequence": 2,
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+      "byteOffset": 15230,
+      "old": "",
+      "new": "\nextension HanlinSharedMiniAppIngressTests {\n    @MainActor\n    @Test(.timeLimit(.minutes(1)), arguments: [false, true])\n    func preparedProvidersKeepTheCommittedRequestAndExactResultIdentity(asFileURL: Bool) async throws {\n        let fixture = try HanlinSharedMiniAppRequestTests.Fixture(now: .now)\n        defer { fixture.remove() }\n        let container = fixture.root.appending(path: \"provider-inbox\", directoryHint: .isDirectory)\n        try FileManager.default.createDirectory(at: container, withIntermediateDirectories: true)\n        let inbox = try HanlinShareInboxStore(container: container)\n        let selected = try fixture.request(text: \"selected שלום\\né e\\u{0301}\",\n                                          parameters: .integer(41))\n        let newer = try fixture.request(text: \"newer request must not replace the selected invocation\",\n                                       parameters: .integer(99))\n        var batches: [HanlinShareBatch] = []\n        var sources: [URL] = []\n        for request in [selected, newer] {\n            let expected = try request.encoded()\n            // Retain the genuine original artifact after its IntentFile leaves scope.\n            let source = try autoreleasepool {\n                let file = try HanlinSharedMiniAppRequestFile.make(\n                    request, store: fixture.store, now: fixture.now)\n                #expect(file.filename == HanlinSharedMiniAppRequest.filename)\n                #expect(file.type == .json && !file.removedOnCompletion)\n                return try #require(file.fileURL)\n            }\n            sources.append(source)\n            let provider: NSItemProvider\n            if asFileURL {\n                provider = NSItemProvider(object: source as NSURL)\n            } else {\n                provider = NSItemProvider()\n                provider.registerFileRepresentation(\n                    forTypeIdentifier: UTType.json.identifier, visibility: .all\n                ) { completion in\n                    completion(source, false, nil)\n                    return nil\n                }\n                #expect(provider.registeredTypeIdentifiers == [UTType.json.identifier])\n            }\n            provider.suggestedName = HanlinSharedMiniAppRequest.filename\n            let input = NSExtensionItem()\n            input.attachments = [provider]\n            let batchID = try inbox.begin()\n            let items = try await HanlinShareItemLoader.load(\n                [input], store: inbox, batchID: batchID)\n            #expect(items.count == 1, \"One provider must remain one request.\")\n            let item = try #require(items.first)\n            #expect(item.content == .file && item.failure == nil)\n            #expect(item.typeIdentifier == (asFileURL ? UTType.fileURL.identifier : UTType.json.identifier))\n            #expect(item.name == HanlinSharedMiniAppRequest.filename)\n            #expect(item.ordinal == 0 && item.bytes == Int64(expected.count))\n            let batch = try inbox.commit(batchID, items: items, createdAt: fixture.now)\n            let owned = try inbox.ownedFile(batchID: batch.id, itemID: item.id)\n            #expect(owned != source)\n            #expect(try Data(contentsOf: owned) == expected)\n            #expect(try Data(contentsOf: source) == expected)\n            #expect(try fixture.store.receipt(for: request.invocationID) == nil)\n            batches.append(batch)\n        }\n        #expect(sources[0] != sources[1])\n        #expect(try fixture.store.pendingCommands().isEmpty)\n\n        // Reopen both original stores, then select the older retained batch.\n        let reopenedInbox = try HanlinShareInboxStore(container: container)\n        let reopenedStore = HanlinScriptExtensionStore(root: fixture.root)\n        let admitted = try #require(try HanlinSharedMiniAppRequest.fromCommittedBatch(\n            batches[0], inbox: reopenedInbox, store: reopenedStore))\n        let admittedNewer = try #require(try HanlinSharedMiniAppRequest.fromCommittedBatch(\n            batches[1], inbox: reopenedInbox, store: reopenedStore))\n        #expect(admitted.invocationID == selected.invocationID)\n        #expect(admittedNewer.invocationID == newer.invocationID)\n        #expect(admitted.invocationID != admittedNewer.invocationID)\n        #expect(try admitted.encoded() == selected.encoded())\n        #expect(try admittedNewer.encoded() == newer.encoded())\n        #expect(try reopenedStore.pendingCommands().isEmpty)\n        #expect(try reopenedStore.receipt(for: selected.invocationID) == nil)\n        #expect(try reopenedStore.receipt(for: newer.invocationID) == nil)\n\n        let selectedValue: HanlinValue = .object([\"count\": .integer(2), \"source\": .string(\"selected\")])\n        let newerValue: HanlinValue = .object([\"count\": .integer(99), \"source\": .string(\"newer\")])\n        let executor = HanlinInvocationExecutor(store: reopenedStore)\n        var receipts: [UUID: HanlinInvocationReceipt] = [:]\n        // Explicit fixture handlers exercise the original executor and receipt path.\n        // This does not render a MiniApp or acknowledge its native input.\n        for (request, value) in [(admitted, selectedValue), (admittedNewer, newerValue)] {\n            let receipt = try #require(try await executor.execute(request.command) { command in\n                #expect(command.id == request.invocationID)\n                #expect(command.invocation.parameters == request.command.invocation.parameters)\n                return value\n            })\n            #expect(receipt.invocationID == request.invocationID)\n            #expect(receipt.status == .succeeded && receipt.attempt == 1)\n            #expect(receipt.value == value)\n            receipts[request.invocationID] = receipt\n        }\n\n        // The newer invocation completed last; the Get reader must still use its\n        // supplied UUID. Configured-host AppIntent.perform routing is a separate gate.\n        let cold = HanlinScriptExtensionStore(root: fixture.root)\n        for (request, value) in [(selected, selectedValue), (newer, newerValue)] {\n            let intent = HanlinGetInvocationResultIntent(invocationID: request.invocationID)\n            let id = try HanlinInvocationResultFile.invocationID(from: intent.invocationID)\n            #expect(id == request.invocationID)\n            let result = try HanlinInvocationResultFile.read(id, from: cold)\n            #expect(result.filename == \"MiniApp Result.json\" && result.type == .json)\n            #expect(try HanlinShortcutValueCodec.decode(\n                String(decoding: result.data, as: UTF8.self), as: .json) == value)\n            #expect(try cold.receipt(for: id) == receipts[id])\n        }\n        #expect(throws: HanlinGetInvocationResultError.missing) {\n            try HanlinInvocationResultFile.read(UUID(), from: cold)\n        }\n        let repeated = try await executor.execute(admitted.command) { _ in\n            Issue.record(\"Repeated provider delivery must not execute a completed invocation again.\")\n            return .string(\"MUST_NOT_RUN\")\n        }\n        #expect(repeated == receipts[selected.invocationID])\n        #expect(try cold.receipt(for: newer.invocationID) == receipts[newer.invocationID])\n        #expect(try cold.pendingCommands().isEmpty)\n        for (index, request) in [selected, newer].enumerated() {\n            let batch = batches[index]\n            #expect(try reopenedInbox.batch(batch.id) == batch)\n            let item = try #require(batch.items.first)\n            let owned = try reopenedInbox.ownedFile(batchID: batch.id, itemID: item.id)\n            #expect(try Data(contentsOf: owned) == request.encoded())\n            #expect(try Data(contentsOf: sources[index]) == request.encoded())\n        }\n    }\n}\n",
+      "before": {
+        "git": "ebc12cf10f64de2f713afae029e5617511104393",
+        "bytes": 15230,
+        "sha256": "8a05ba488f5495669770d887ed892f42ec453251d22d66c541cc79d44d50f4e0"
+      },
+      "after": {
+        "bytes": 22941,
+        "git": "c12916ebb40c9d93dd5a2784f3166afb874498a2",
+        "sha256": "145dfa3dfd1e23d6656a2f58623978de6d2dbdde678c91f71093a69897a59778"
+      }
+    }
+  ],
+  "wholeForwardReverseExact": true,
+  "strictPatch": {
+    "git": "d1c5eb96343ed96f1d7b74b773669b45eba3f28c",
+    "bytes": 8571,
+    "sha256": "480d3af561521c3b55416906aed23a4c2f037282a0914fd9f458c2dda8523c6d",
+    "hunks": [
+      {
+        "oldStart": 1,
+        "oldCount": 3,
+        "newStart": 1,
+        "newCount": 6
+      },
+      {
+        "oldStart": 295,
+        "oldCount": 3,
+        "newStart": 298,
+        "newCount": 133
+      }
+    ]
+  },
+  "oldOriginalBody": {
+    "git": "3f52ae7941eb2f190c7914229cd90812507a1068",
+    "bytes": 15181,
+    "preservedContiguouslyAtCandidateByteOffset": 49
+  },
+  "prohibitedClaims": [
+    "No Swift parse, compile or test execution",
+    "No production behavior defect established",
+    "No configured-host Get.perform, UIKit, commit ACK, Shortcuts or device acceptance"
+  ]
+}

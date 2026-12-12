@@ -1,0 +1,80 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 182]
+[Planning deferred tasks]
+[46 / 82] HanlinMiniAppsBridge_HanlinMiniAppsPicker
+[49 / 82] HanlinMiniAppsBridge_HanlinMiniAppsPicker
+[49 / 82]
+[50 / 83] HanlinMiniAppsBridge
+[54 / 121]
+[57 / 121]
+[59 / 121]
+[60 / 121]
+[62 / 121]
+[65 / 121]
+[67 / 121]
+[68 / 121]
+[69 / 121]
+[72 / 121]
+[73 / 121]
+[74 / 121]
+[75 / 121]
+[76 / 121]
+[78 / 121]
+[81 / 121]
+[82 / 121]
+[83 / 121]
+[84 / 121]
+[88 / 121] HanlinMiniAppsBridge
+[89 / 121] HanlinMiniAppsBridge
+[97 / 122] HanlinMiniAppsBridge
+[99 / 122] HanlinMiniAppsBridge
+[103 / 123] HanlinMiniAppsBridge-product
+[103 / 123] HanlinMiniAppsBridgeTests-product
+[104 / 129]
+[105 / 129]
+[109 / 164]
+[110 / 164] HanlinMiniAppsBridgeTests-product
+[111 / 164]
+[117 / 164]
+[119 / 164]
+[121 / 164]
+[122 / 164]
+[124 / 164]
+[125 / 164]
+[126 / 164]
+[128 / 164]
+[129 / 164]
+[131 / 164]
+[134 / 164]
+[137 / 164]
+[139 / 164]
+[140 / 164]
+[143 / 164]
+[145 / 164]
+[145 / 164] HanlinMiniAppsBridgeTests-product
+[147 / 164]
+[148 / 164]
+[151 / 164] HanlinMiniAppsPicker
+[157 / 164] HanlinMiniAppsPicker
+[159 / 164] HanlinMiniAppsPicker
+[160 / 164] HanlinMiniAppsBridgeTests-product
+[161 / 164] HanlinMiniAppsBridgeTests-product
+[163 / 164] HanlinMiniAppsBridgeTests-product
+Build complete! (55.74 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Byte-exact Bridge payload admission" started.
+◇ Test byteChangedSelectionWithSameUTF16RangeIsRejected() started.
+◇ Test canonicallyEquivalentDifferentRequestCannotReuseDurableIdentity() started.
+◇ Test exactRetriesPreserveFractionalDateTypedValuesAndDictionaryOrderIndependence() started.
+◇ Test insertRejectsChangedSelectionBytesAndPreservesExistingAdmission() started.
+◇ Test canonicallyEquivalentDifferentResultCannotAcknowledgeAnotherPayload() started.
+✔ Test byteChangedSelectionWithSameUTF16RangeIsRejected() passed after 0.026 seconds.
+✔ Test insertRejectsChangedSelectionBytesAndPreservesExistingAdmission() passed after 0.027 seconds.
+✔ Test canonicallyEquivalentDifferentRequestCannotReuseDurableIdentity() passed after 0.027 seconds.
+✔ Test exactRetriesPreserveFractionalDateTypedValuesAndDictionaryOrderIndependence() passed after 0.028 seconds.
+✔ Test canonicallyEquivalentDifferentResultCannotAcknowledgeAnotherPayload() passed after 0.028 seconds.
+✔ Suite "Byte-exact Bridge payload admission" passed after 0.029 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.030 seconds.

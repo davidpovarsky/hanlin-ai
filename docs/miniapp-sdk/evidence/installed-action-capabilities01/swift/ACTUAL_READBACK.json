@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_INSTALLED_ACTION_CAPABILITIES_ACTUAL_EVIDENCE_FULL_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "COMPLETE_ACTUAL_PACKET_READBACK",
+  "objects": [
+    {
+      "role": "baseline-complete-job-log",
+      "gitBlob": "d815439a4b1fb73a0907f80be348ee36fa7cddc5",
+      "bytes": 161728,
+      "sha256": "12b5c9237641d5bbba2bad5c94cf4a813bed083231e863c7b24125cdeaec886d",
+      "created": true,
+      "fullFetchByteEquality": true,
+      "gitBlobRecomputed": true,
+      "sha256Recomputed": true
+    },
+    {
+      "role": "candidate-complete-job-log",
+      "gitBlob": "a8a02b3e43424b85f65882c25219cca39114d92a",
+      "bytes": 131629,
+      "sha256": "67733ad078cdb7864af095dd575678c9942127fa1ea7265c652ba58984a6ff41",
+      "created": true,
+      "fullFetchByteEquality": true,
+      "gitBlobRecomputed": true,
+      "sha256Recomputed": true
+    },
+    {
+      "role": "terminal-provider",
+      "gitBlob": "6113968da49fd5cb26cba1163a54d4263c2ca55d",
+      "bytes": 49766,
+      "sha256": "43fdb7b3e863767313566fb5e4a4ba339c1aae94e7b28011558ab0b7069b11dc",
+      "created": true,
+      "fullFetchByteEquality": true,
+      "gitBlobRecomputed": true,
+      "sha256Recomputed": true
+    },
+    {
+      "role": "complete-six-member-custody",
+      "gitBlob": "e1ca1c8e308258bfda458c511db78248008b50bf",
+      "bytes": 196375,
+      "sha256": "46bef416a1776bc87cc1621371c6ddd5def19448c2e720e3526c8b5a9ed3741f",
+      "created": true,
+      "fullFetchByteEquality": true,
+      "gitBlobRecomputed": true,
+      "sha256Recomputed": true
+    },
+    {
+      "role": "compact-reader-source",
+      "gitBlob": "63fa2cacb2be825aa7816e8ff23483877a719f03",
+      "bytes": 1805,
+      "sha256": "cb9ff6fdff05b36c756cdc86b5c53f925a6ead24def47aa41892ba6105e44275",
+      "created": true,
+      "fullFetchByteEquality": true,
+      "gitBlobRecomputed": true,
+      "sha256Recomputed": true
+    },
+    {
+      "role": "compact-reader-actual-terminal",
+      "gitBlob": "f8325c9b3ec0a62d47b77dfbfcc77a852b6a9315",
+      "bytes": 14418,
+      "sha256": "fa467ef1b623b328da72da3f1a2a6c93e1ef679c6b90c68deb3d84d58eff6629",
+      "created": true,
+      "fullFetchByteEquality": true,
+      "gitBlobRecomputed": true,
+      "sha256Recomputed": true
+    },
+    {
+      "role": "preserved-original-truncated-reader",
+      "gitBlob": "b7a48e3d8788a34052b3737e115a307150f1e236",
+      "bytes": 124071,
+      "sha256": "e7151a26fbde0af1e0739add42014c52c6b0444e996b7dda1441e2bfbefeab88",
+      "created": true,
+      "fullFetchByteEquality": true,
+      "gitBlobRecomputed": true,
+      "sha256Recomputed": true
+    },
+    {
+      "role": "actual-comparison-receipt",
+      "gitBlob": "f9719096a6909ee14774b5489a5ded70d695eaa4",
+      "bytes": 55464,
+      "sha256": "18a0777a5aed93eb387feb692e6db9c07f093bab735431627f51e6b763da2dc2",
+      "created": true,
+      "fullFetchByteEquality": true,
+      "gitBlobRecomputed": true,
+      "sha256Recomputed": true
+    }
+  ],
+  "objectCount": 8,
+  "totalBytes": 735256,
+  "originalTruncatedCapturePreserved": true,
+  "separatelyAuthorizedCompactReadCompleted": true,
+  "wholeSixMemberHashesAndCRCMatch": true,
+  "ciDispatchByThisLane": false,
+  "testReruns": 0,
+  "remainingAcceptance": [
+    "Root independent actual acceptance/integration",
+    "Original manifest producer write/check",
+    "Genuine installed fixture rebuild and full app Host gate",
+    "Physical device and Shortcuts/Share next-action acceptance"
+  ],
+  "noIndependentReaderChildPIDPGClosureClaim": true
+}

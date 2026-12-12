@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "CORRECTED_INDEX_EXPORT_ACTUAL_AUTHOR_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "executor": "/root/shortcuts_source",
+  "authority": "One explicit Root grant, consumed once; this is membership readback, not an independent execution peer.",
+  "receipt": "25907449ebf7700b96b0fe2e1839a707ae6e5caf",
+  "members": [
+    {
+      "role": "boundInput",
+      "gitBlob": "32182ec058e3930f2e900a1d755f2d9408bfd872",
+      "bytes": 20520,
+      "sha256": "767ce49803116ac399a61d43d3713f2a6963701a342a48d90583a5c6398a70c5",
+      "completeRemoteReadback": true
+    },
+    {
+      "role": "stdoutEvidence",
+      "gitBlob": "7683e6f4a2ffc4862cd0c770774ee7ddbd6e4850",
+      "bytes": 26970,
+      "sha256": "737b1491503dba06308891e862909c79375d759e1cb5ced52d570b8920afdde6",
+      "completeRemoteReadback": true
+    },
+    {
+      "role": "providerEvidence",
+      "gitBlob": "c664b4ccebf42f444ea3464498074c98b9ac0708",
+      "bytes": 31520,
+      "sha256": "72f261c75403b2b75892401062a085343c0285ac158284bb5aeb2754ce91415a",
+      "completeRemoteReadback": true
+    },
+    {
+      "role": "closureEvidence",
+      "gitBlob": "d72c8f1bb471df17963121746f8121cfb4bb81ce",
+      "bytes": 13594,
+      "sha256": "b90fa18daa1f12395ecde831b2b9a281fe2e1d7c4bccdd4c540fe4bc146facbf",
+      "completeRemoteReadback": true
+    },
+    {
+      "role": "actualReceipt",
+      "gitBlob": "25907449ebf7700b96b0fe2e1839a707ae6e5caf",
+      "bytes": 16355,
+      "sha256": "fbf0791bbc9442d0e210504f070e50e38f597885af37d54ce8491e6cee403d7b",
+      "completeRemoteReadback": true
+    }
+  ],
+  "payloadBytes": 108959,
+  "actualResult": {
+    "job": "job_b730b82a9b8b",
+    "providerStatus": "succeeded",
+    "exitCode": 0,
+    "startedAt": "2026-12-12T04:43:33.244765+00:00",
+    "finishedAt": "2026-12-12T04:43:39.156991+00:00",
+    "status": "PASS_RECONSTRUCTED_GZIP_CUSTODY_DURABLE_FULL_READBACK",
+    "postCount": 1,
+    "fullGetCount": 1,
+    "retries": 0,
+    "gzip": {
+      "gitBlob": "dba1e103deb75459e97ab166c2705c09339050d3",
+      "bytes": 1424118,
+      "sha256": "fd81ff3cfbdbbae58655b089383f973d41ccb6e2cc4faa9943554a9cd5b3b614"
+    },
+    "independentClosure": {
+      "pidsAndPgroups": [
+        1576096,
+        1576101,
+        1576107
+      ],
+      "twoObservationsUTC": [
+        "2026-12-12T04:45:00.014626+00:00",
+        "2026-12-12T04:45:00.269972+00:00"
+      ],
+      "allKnownAbsent": true
+    }
+  },
+  "boundaries": {
+    "sourceUnchanged": "342deacb12e78c3bfa9dde09eeb72a13040db551",
+    "originalInputUnchanged": "0868ffccf55efc2233b8e521c9e9c49b15a4413b",
+    "earlierTwoPostFailuresAndEntryRefusalPreserved": true,
+    "rowStreamGitIdentityComputedButNotSeparatelyPublished": true,
+    "payloadTreeReread": false,
+    "arbitraryDetachedDescendantClosureClaimed": false,
+    "sentinelControlPhysicalRemovalIndependentlyObserved": false,
+    "oldHttp400CauseProven": false,
+    "newHostExecutionDuringReadback": false,
+    "exporterGrantRemaining": false,
+    "acquisitionArchiveRetirementCleanupNativeAuthority": false,
+    "rootAndIndependentActualAcceptance": "PENDING"
+  }
+}

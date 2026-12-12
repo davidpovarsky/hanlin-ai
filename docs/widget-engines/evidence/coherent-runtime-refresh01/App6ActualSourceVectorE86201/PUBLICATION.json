@@ -1,0 +1,64 @@
+{
+  "kind": "ACTUAL_APP6_E862_UPSTREAM_ARTIFACT_MEMORY_PUBLICATION",
+  "atUTC": "2026-12-11T11:09:21.986726+00:00",
+  "run": 48766231204,
+  "head": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+  "artifactId": 16511898628,
+  "zipBytes": 1562340,
+  "zipSHA256": "0421719e43596a9a56e2a70a3dbe2074b91366c862e4bd18a24d950dbe1e24e8",
+  "payloads": [
+    {
+      "path": "build/acceptance/miniapp-upstreams/adapted-native-source-inputs.tar.gz",
+      "gitBlob": "4bc71776b79fcc0e88c34a2222e12b49cb2c677c",
+      "bytes": 1501491,
+      "sha256": "12966c953a98cae22b5a83a1ec3fa8dd7e16b646b6c7c658c07b679aa691cba1"
+    },
+    {
+      "path": "build/acceptance/miniapp-upstreams/resolution.json",
+      "gitBlob": "701f0ea37f4b049e693295907011a20ee48a4867",
+      "bytes": 21662,
+      "sha256": "96520f02a43b7dbfdb9002d318e9e8a7dfa02b9fba3b7692424a5bec32e075f9"
+    },
+    {
+      "path": "simulator-logs/miniapp-upstream-inputs.patch",
+      "gitBlob": "eb935473384b048c9638464e32a770933569c8f1",
+      "bytes": 344476,
+      "sha256": "dca51ed21285231c00d292c16db82631a788b1632fd1af3a53851b76aacb0cb6"
+    },
+    {
+      "path": "simulator-logs/miniapp-upstream-resolution.json",
+      "gitBlob": "701f0ea37f4b049e693295907011a20ee48a4867",
+      "bytes": 21662,
+      "sha256": "96520f02a43b7dbfdb9002d318e9e8a7dfa02b9fba3b7692424a5bec32e075f9"
+    },
+    {
+      "path": "simulator-logs/miniapp-upstream-resolution.log",
+      "gitBlob": "fad0470beefa7544ffded61fb66a25cc7e5c4700",
+      "bytes": 10358,
+      "sha256": "bc16d53b1cb69429a11beb090f8f3b399e5292674cc2bbd4d61773b3ec419e62"
+    }
+  ],
+  "zipIndex": {
+    "path": "ZIP-INDEX.json",
+    "gitBlob": "636cc071301ffd5198a42b75e468a0d26527577e",
+    "bytes": 1883,
+    "sha256": "682f95994c22457b533b7969e7e8aeff5062c26c741d3d615da4c3b51291bf2b"
+  },
+  "tarInventory": {
+    "path": "TAR-INVENTORY.json",
+    "gitBlob": "e4a4b38359a41d153a4c31b32915639402cf1d3c",
+    "bytes": 119727,
+    "sha256": "2ec40684f85304765160d6c68ecc0c816a26a9e1e7a2e0c390714bf745fc7b15"
+  },
+  "newModifier": {
+    "path": "RenderingModeModifier.swift",
+    "gitBlob": "6af5fd8003a4e89830875758685fae1f8e4649a6",
+    "bytes": 443,
+    "sha256": "6b4b3ec4bd7d4a1ec30f25d7fd5353af4a668fce7a104a1f9fcf87ec5a142ba8"
+  },
+  "nativeAcceptance": false,
+  "testsExecutedByThisObserver": 0,
+  "producerExecutions": 0,
+  "filesystemPayloadWrites": 0,
+  "scope": "Authenticated actual existing GitHub artifact bytes, bounded in-memory ZIP/tar custody and immutable Git object publication only."
+}

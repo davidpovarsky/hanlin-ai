@@ -1,0 +1,688 @@
+{
+  "kind": "ORIGINAL_TWO_PHASE_PORTABLE_RUNNER_LOADER4_SOURCE_ADAPTER",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_PENDING_ACTUAL_NODE_BINDING_NOT_RUN",
+  "parent": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "bbfeb2566b6811fe44da6e181e687f159066096d",
+    "bytes": 30415,
+    "sha256": "3f37249271d78d9fba3cd70f15c059cca6643f07f628f799ef64e3580a6a1a6a"
+  },
+  "candidate": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "d71b269ff011d5928a38983327cb603d084ae652",
+    "bytes": 62080,
+    "sha256": "b5c8e925e68add7450b85ce8205345836696b252f84e476ad57015ec3f865112",
+    "fullReadback": true
+  },
+  "product": {
+    "sourceReceipt": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "443b52ea33858cccb9b686b6daf78915f19d5994",
+      "bytes": 64976,
+      "sha256": "425c3fc8fd80365f17ae03916f28b25ef9e20da3b11b8326fd26e0ce100f4c13",
+      "fullReadback": true
+    },
+    "authorReadback": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "ef1e0fd53b3c8a7091b58aaa3544ba2b2240281b",
+      "bytes": 2259,
+      "sha256": "5e8a966a9bdfb6e923f7bb1788b4a0911dae484880f4f9e783be717bc24cff41",
+      "fullReadback": true
+    },
+    "independentPeer": {
+      "gitBlob": "24a1b24984004294518cc7224c6132ddfdb3e001",
+      "bytes": 28203,
+      "sha256": "6cf2c7fa512110b36b7232a75cb124e51f3c5b06bc6f747caeb6f80215296171",
+      "fullReadback": true
+    }
+  },
+  "authorizedScope": "Retain original bbfeb two-phase execution and physical/source observations. Bind the exact loader-classifier input pair and four original Node callbacks; extend readonly identity checks to the actual Node binary/version and all146 retained compiler files before and after each phase. Root alone qualifies, binds and executes.",
+  "proposedRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01",
+  "namespace": {
+    "rootObserved": false,
+    "absenceObserved": false,
+    "ownerObserved": false,
+    "createMode": "0700",
+    "createExistOK": false,
+    "rootOwnedFreshQualification": "PENDING_ROOT",
+    "parentWritable": "UNQUALIFIED"
+  },
+  "inputJoin": {
+    "candidateFiles": 12,
+    "candidateBytes": 295127,
+    "baselineFiles": 12,
+    "baselineBytes": 291890,
+    "baselineUsesSameFinalTest": true,
+    "inputRows": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+          "bytes": 102252,
+          "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+          "bytes": 105489,
+          "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+          "bytes": 64785,
+          "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+          "bytes": 64785,
+          "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+          "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+          "bytes": 15917,
+          "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+          "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+          "bytes": 15917,
+          "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+          "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+          "bytes": 4700,
+          "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+          "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+          "bytes": 4700,
+          "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+          "bytes": 5106,
+          "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+          "bytes": 5106,
+          "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+          "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+          "bytes": 3884,
+          "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+          "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+          "bytes": 3884,
+          "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+          "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+          "bytes": 11252,
+          "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+          "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+          "bytes": 11252,
+          "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+          "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+          "bytes": 8268,
+          "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+          "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+          "bytes": 8268,
+          "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+          "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+          "bytes": 27975,
+          "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+          "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+          "bytes": 27975,
+          "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+          "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+          "bytes": 12333,
+          "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+          "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+          "bytes": 12333,
+          "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+          "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+          "bytes": 20761,
+          "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+          "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+          "bytes": 20761,
+          "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+          "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+          "bytes": 14657,
+          "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+          "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+          "bytes": 14657,
+          "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8",
+          "mode": "100644"
+        }
+      }
+    ],
+    "twoAuthenticSourceInverses": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "before": {
+          "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+          "bytes": 102252,
+          "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+        },
+        "after": {
+          "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+          "bytes": 105489,
+          "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed"
+        },
+        "groups": 1,
+        "offsetUnit": "Unicode code points after UTF8 decode, matching original Python string slicing",
+        "offsets": [
+          {
+            "before": 43728,
+            "after": 43728
+          }
+        ],
+        "completeBeforeAfterTextLocation": "embedded data.inverses in the actual candidate",
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "before": {
+          "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+          "bytes": 53432,
+          "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+        },
+        "after": {
+          "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+          "bytes": 64785,
+          "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d"
+        },
+        "groups": 1,
+        "offsetUnit": "Unicode code points after UTF8 decode, matching original Python string slicing",
+        "offsets": [
+          {
+            "before": 53414,
+            "after": 53414
+          }
+        ],
+        "completeBeforeAfterTextLocation": "embedded data.inverses in the actual candidate",
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      }
+    ],
+    "sourceFixtureMethods": 41,
+    "selected": 4,
+    "old37NotReaccepted": true,
+    "unmodifiedFetchByteCeiling": 1000000,
+    "sourceFetch": "Original gh api blob reader, strict Git-object/hash and length checks retained; original base64 validate=False argument unchanged."
+  },
+  "originalRuntimeRoute": {
+    "argv": [
+      "/usr/local/bin/node",
+      "--test",
+      "--test-name-pattern=^(?:NativeScript ignores local require bindings without hiding unbound packages in another emitted file|NativeScript retains undeclared packages loaded by a genuine createRequire binding|NativeScript retains packages loaded through a renamed createRequire binding|NativeScript retains packages loaded through an alias of a genuine loader)$",
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+    ],
+    "environment": {
+      "TMPDIR": "role/tmp, existing control",
+      "PYTHONDONTWRITEBYTECODE": "1, existing control",
+      "HANLIN_AUTHORING_TMP": "role/tmp, original test seam",
+      "HANLIN_AUTHORING_TYPESCRIPT": "file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js"
+    },
+    "originalPythonAndGitQualification": "Both original /usr/bin/python3 --version == Python3.12.3 and /usr/bin/git --version probes remain exact, each timeout remaining(5). No product Git operations are introduced.",
+    "nearestActualDirectNodeResult": {
+      "gitBlob": "1bacf4855f572f06fb7f526c7c314da9d79a0c51",
+      "bytes": 4741,
+      "sha256": "24c817c2483439fadd2230ee1e5287521525256d68bd3a4611d01fbe37264580",
+      "launcher": "/usr/local/bin/node",
+      "version": "v24.22.0",
+      "boundary": "Prior distinct focused guide test; not current loader4 acceptance."
+    }
+  },
+  "newReadonlyRuntimeInputs": {
+    "node": {
+      "path": "/usr/local/bin/node",
+      "resolvedPath": null,
+      "bytes": null,
+      "sha256": null,
+      "version": "v24.22.0"
+    },
+    "unboundNodeFields": [
+      "resolvedPath",
+      "bytes",
+      "sha256"
+    ],
+    "unboundGate": "After the unchanged UID/free-space guard and before root.mkdir, assert genuine absolute resolvedPath, positive integer size and64-character hash bindings. The current nulls necessarily refuse; no placeholder is a physical identity.",
+    "nodeRead": "Stream actual bytes with Python hashlib.file_digest; require stable dev/inode/size/mtime during read, exact actual resolved path/size/SHA, then original --version with remaining(5). Each successful phase records the measured values.",
+    "compiler": {
+      "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+      "files": 146,
+      "bytes": 24357235,
+      "qualificationGit": "1b80c3b88ae3ae8ba804f4664af6d68811907e37",
+      "qualificationSHA256": "f62a057b25d419e71dabdef090c9cb0975c879e2e91ec33cb9e963e7ee3e47d6",
+      "expectedPackage": {
+        "packageName": "@typescript/typescript6",
+        "packageVersion": "6.0.2",
+        "compilerVersion": "6.0.3"
+      },
+      "allRowsExactToPrior": true,
+      "readMode": "read_bytes only",
+      "pathGuards": "Canonical root and regular non-symlink canonical files; relative paths remain below scriptwidget/typescript and cannot contain..;146 unique rows and24,357,235 declared bytes.",
+      "fullRowsLocation": "data.compilerRows, copied exactly from1b80 actual prior qualification"
+    },
+    "callSites": [
+      "Immediately before the original child start in each of baseline/candidate.",
+      "After rawstdout/stderr logs are written and original source byte checks complete in each phase."
+    ],
+    "successfulComparisonChecks": 4,
+    "successfulNodeVersionProbes": 4,
+    "deadline": "Every runtime check uses the same original deadline through remaining(5), including per-file checkpoints. No fresh window, deadline increase or nested runner is introduced.",
+    "currentPhysicalQualification": "PENDING_ROOT; prior vectors are expected bytes, not claims of present custody.",
+    "compilerWrites": 0,
+    "downloadsOrInstallersAdded": 0
+  },
+  "preservedControls": {
+    "uid": 999,
+    "initialFreeBytesStrictlyGreaterThan": 536870912,
+    "wholeWorkRemainingSeconds": 50,
+    "fetchSeconds": 12,
+    "qualificationProbeSeconds": 5,
+    "testChildSeconds": 15,
+    "termCleanupSeconds": 2,
+    "killCleanupSeconds": 2,
+    "scope": "These are the original source limits. The remaining() deadline is shared; original timeout cleanup uses its separate two-second waits. No new hard wall-clock or total-RSS bound is claimed.",
+    "sourceFunctionsAndProcessSpans": {
+      "functions": [
+        {
+          "name": "remaining",
+          "bytes": 153,
+          "sha256": "0ee5c6798b4d09fc938195f122856a9179b98ba839dc9481e909725106a8544b"
+        },
+        {
+          "name": "fetch",
+          "bytes": 482,
+          "sha256": "2670e12a0cbd5352750b289627efac035c55dc7e0d2caf77c3608b5a9c0abd11"
+        },
+        {
+          "name": "check",
+          "bytes": 96,
+          "sha256": "29e4b2bd6945fc99639b628ca18b46e1bfde1e335553d57a0fbb4525b5a60ac9"
+        }
+      ],
+      "child": {
+        "bytes": 424,
+        "sha256": "a37b48403c513c6d37634f06a86222d1a9dd9e1aadb4eed4cdb45cceb5ed3ee9"
+      },
+      "processClosureAndReceiptFooter": {
+        "bytes": 635,
+        "sha256": "a1d69955c90790f33265c72d76cdcd973dbb5739c70bfec7f48d6d147f6041ba"
+      }
+    },
+    "rootAndPhaseExclusivity": "Original root.mkdir(exist_ok=False), phase directories and tmp directories unchanged except root literal.",
+    "sourcePreservation": "Original input-path checks, SHA verification before writes and after child, chmod0644, rawstdout/stderr files and result JSON remain.",
+    "closure": "Original child starts a new session. Timeout signals only proc.pid process group; communicate/reaping, one recorded group-absence check and raw logs are exact. Root's independent physical observations remain separate.",
+    "missingBudgets": "Parent does not contain an RSS admission limit, owned-byte admission cap or capture-size limit. ownedBytes is a terminal measurement. None has been invented, lowered or silently inherited from another procedure."
+  },
+  "sourceAdapterInverse": {
+    "groups": [
+      {
+        "index": 1,
+        "label": "exact 12-file baseline/candidate data; two authentic source inverses; prior146 compiler vector; unbound actual Node fields",
+        "offsetUTF8": 77,
+        "beforeText": "data=json.loads(\"{\\\"rows\\\":[{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py\\\",\\\"gitBlob\\\":\\\"990cc77e026d5d26ebf72cb676a376569d478598\\\",\\\"bytes\\\":14873,\\\"sha256\\\":\\\"0128ab8d3034ec16e8753ad8499d0d1b3c5e66b59046a44c4198fd211886fdb9\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py\\\",\\\"gitBlob\\\":\\\"d49bd63954ae4b842105a994287f90ac29f0d38d\\\",\\\"bytes\\\":15397,\\\"sha256\\\":\\\"553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54\\\"}},{\\\"path\\\":\\\"Scripts/SDK/tests/test_miniapp_share_adapter.py\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Scripts/SDK/tests/test_miniapp_share_adapter.py\\\",\\\"gitBlob\\\":\\\"e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a\\\",\\\"bytes\\\":43798,\\\"sha256\\\":\\\"77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Scripts/SDK/tests/test_miniapp_share_adapter.py\\\",\\\"gitBlob\\\":\\\"e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a\\\",\\\"bytes\\\":43798,\\\"sha256\\\":\\\"77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb\\\"}},{\\\"path\\\":\\\"Scripts/SDK/update_project.py\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Scripts/SDK/update_project.py\\\",\\\"gitBlob\\\":\\\"0a920bd9d3a11027db7566a9d2456c450f970cc7\\\",\\\"bytes\\\":57398,\\\"sha256\\\":\\\"7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Scripts/SDK/update_project.py\\\",\\\"gitBlob\\\":\\\"0a920bd9d3a11027db7566a9d2456c450f970cc7\\\",\\\"bytes\\\":57398,\\\"sha256\\\":\\\"7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b\\\"}},{\\\"path\\\":\\\"Scripts/ProductSplit/miniapps_extensions.py\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Scripts/ProductSplit/miniapps_extensions.py\\\",\\\"gitBlob\\\":\\\"09e05621651e6d3fd74e8c3fa83fa0a80836f39f\\\",\\\"bytes\\\":9346,\\\"sha256\\\":\\\"f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Scripts/ProductSplit/miniapps_extensions.py\\\",\\\"gitBlob\\\":\\\"09e05621651e6d3fd74e8c3fa83fa0a80836f39f\\\",\\\"bytes\\\":9346,\\\"sha256\\\":\\\"f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3\\\"}},{\\\"path\\\":\\\"Scripts/CI/IntegrationValidation/project_graph.py\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Scripts/CI/IntegrationValidation/project_graph.py\\\",\\\"gitBlob\\\":\\\"8cf7524183075b34a82b4fd64fdf59d989474a53\\\",\\\"bytes\\\":27514,\\\"sha256\\\":\\\"93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Scripts/CI/IntegrationValidation/project_graph.py\\\",\\\"gitBlob\\\":\\\"8cf7524183075b34a82b4fd64fdf59d989474a53\\\",\\\"bytes\\\":27514,\\\"sha256\\\":\\\"93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586\\\"}},{\\\"path\\\":\\\"Scripts/ProductSplit/extension_inventory.py\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Scripts/ProductSplit/extension_inventory.py\\\",\\\"gitBlob\\\":\\\"f13116eae553fe5bca6ed98bd12dbf8b6c0588d0\\\",\\\"bytes\\\":4427,\\\"sha256\\\":\\\"020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Scripts/ProductSplit/extension_inventory.py\\\",\\\"gitBlob\\\":\\\"f13116eae553fe5bca6ed98bd12dbf8b6c0588d0\\\",\\\"bytes\\\":4427,\\\"sha256\\\":\\\"020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0\\\"}},{\\\"path\\\":\\\"Scripts/SDK/install.py\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Scripts/SDK/install.py\\\",\\\"gitBlob\\\":\\\"586300f213d332fe0401a6e05743872d0a54e934\\\",\\\"bytes\\\":29635,\\\"sha256\\\":\\\"18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Scripts/SDK/install.py\\\",\\\"gitBlob\\\":\\\"586300f213d332fe0401a6e05743872d0a54e934\\\",\\\"bytes\\\":29635,\\\"sha256\\\":\\\"18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5\\\"}},{\\\"path\\\":\\\"Scripts/SDK/generate_manifest.py\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Scripts/SDK/generate_manifest.py\\\",\\\"gitBlob\\\":\\\"4ce7600dd04db2e1dd859d73adcc0d57db2379dd\\\",\\\"bytes\\\":31443,\\\"sha256\\\":\\\"1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Scripts/SDK/generate_manifest.py\\\",\\\"gitBlob\\\":\\\"4ce7600dd04db2e1dd859d73adcc0d57db2379dd\\\",\\\"bytes\\\":31443,\\\"sha256\\\":\\\"1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be\\\"}},{\\\"path\\\":\\\"Scripts/SDK/native_artifacts.py\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Scripts/SDK/native_artifacts.py\\\",\\\"gitBlob\\\":\\\"d81e2d35c85ad410c56fb45e0852378d8601d98a\\\",\\\"bytes\\\":55791,\\\"sha256\\\":\\\"2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Scripts/SDK/native_artifacts.py\\\",\\\"gitBlob\\\":\\\"d81e2d35c85ad410c56fb45e0852378d8601d98a\\\",\\\"bytes\\\":55791,\\\"sha256\\\":\\\"2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570\\\"}},{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift\\\",\\\"gitBlob\\\":\\\"2c122ac586a42703b5a9ef134e4d1b62a809263b\\\",\\\"bytes\\\":20612,\\\"sha256\\\":\\\"49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift\\\",\\\"gitBlob\\\":\\\"2c122ac586a42703b5a9ef134e4d1b62a809263b\\\",\\\"bytes\\\":20612,\\\"sha256\\\":\\\"49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5\\\"}},{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift\\\",\\\"gitBlob\\\":\\\"f803669558956cdb7a5e4acc1fab4d1c27cb1e91\\\",\\\"bytes\\\":7403,\\\"sha256\\\":\\\"6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift\\\",\\\"gitBlob\\\":\\\"f803669558956cdb7a5e4acc1fab4d1c27cb1e91\\\",\\\"bytes\\\":7403,\\\"sha256\\\":\\\"6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b\\\"}},{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist\\\",\\\"gitBlob\\\":\\\"670a5714ca21df86605001138f080272e9b1cf51\\\",\\\"bytes\\\":1540,\\\"sha256\\\":\\\"93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist\\\",\\\"gitBlob\\\":\\\"670a5714ca21df86605001138f080272e9b1cf51\\\",\\\"bytes\\\":1540,\\\"sha256\\\":\\\"93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c\\\"}},{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift\\\",\\\"baseline\\\":{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift\\\",\\\"gitBlob\\\":\\\"1f0cf3e0a0eba834652b1af1ddf745c07d106756\\\",\\\"bytes\\\":20009,\\\"sha256\\\":\\\"0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift\\\",\\\"gitBlob\\\":\\\"1f0cf3e0a0eba834652b1af1ddf745c07d106756\\\",\\\"bytes\\\":20009,\\\"sha256\\\":\\\"0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633\\\"}}],\\\"inverses\\\":[{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py\\\",\\\"before\\\":{\\\"gitBlob\\\":\\\"990cc77e026d5d26ebf72cb676a376569d478598\\\",\\\"bytes\\\":14873,\\\"sha256\\\":\\\"0128ab8d3034ec16e8753ad8499d0d1b3c5e66b59046a44c4198fd211886fdb9\\\"},\\\"after\\\":{\\\"gitBlob\\\":\\\"d49bd63954ae4b842105a994287f90ac29f0d38d\\\",\\\"bytes\\\":15397,\\\"sha256\\\":\\\"553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54\\\"},\\\"edits\\\":[{\\\"beforeOffset\\\":1793,\\\"afterOffset\\\":1793,\\\"beforeText\\\":\\\"\\\",\\\"afterText\\\":\\\"# Match one complete original input profile; never combine hashes across releases.\\\\n# The second profile is canonical SDK580beb56669020ad9771ee669d3dd78df8c791a9.\\\\nSDK_INPUT_PROFILES = (\\\\n    SDK_INPUTS,\\\\n    {\\\\n        **SDK_INPUTS,\\\\n        \\\\\\\"Examples/ActionsLab/generate.py\\\\\\\": \\\\\\\"94835eac6651603893b4b25064da655a0d30924914129b73ba87eadca6afd25b\\\\\\\",\\\\n        \\\\\\\"Examples/ActionsLab/project.yml\\\\\\\": \\\\\\\"a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185\\\\\\\",\\\\n    },\\\\n)\\\\n\\\"},{\\\"beforeOffset\\\":6412,\\\"afterOffset\\\":6872,\\\"beforeText\\\":\\\"    for relative, expected in SDK_INPUTS.items():\\\\n        if sdk_inputs.get(relative, {}).get(\\\\\\\"sha256\\\\\\\") != expected:\\\\n            raise ValueError(\\\\\\\"Unsupported or missing original SDK input: \\\\\\\" + relative)\\\\n\\\",\\\"afterText\\\":\\\"    if not any(\\\\n        all(sdk_inputs.get(relative, {}).get(\\\\\\\"sha256\\\\\\\") == expected\\\\n            for relative, expected in profile.items())\\\\n        for profile in SDK_INPUT_PROFILES\\\\n    ):\\\\n        raise ValueError(\\\\\\\"Unsupported or incomplete original SDK input profile\\\\\\\")\\\\n\\\"}]},{\\\"path\\\":\\\"Scripts/SDK/tests/test_miniapp_share_adapter.py\\\",\\\"before\\\":{\\\"gitBlob\\\":\\\"4bc3da95ba5954341e259674d3ae708e7f69c3be\\\",\\\"bytes\\\":30449,\\\"sha256\\\":\\\"e8f63a7ea76964d3cceee95d7c7a66bb7799512bb70c6f01739eb6395a0c4c2c\\\"},\\\"after\\\":{\\\"gitBlob\\\":\\\"e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a\\\",\\\"bytes\\\":43798,\\\"sha256\\\":\\\"77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb\\\"},\\\"edits\\\":[{\\\"beforeOffset\\\":16797,\\\"afterOffset\\\":16797,\\\"beforeText\\\":\\\"\\\",\\\"afterText\\\":\\\"# Exact changed inputs from canonical SDK580; the other five match SDK1f1.\\\\n# These are inert source data, used only in the existing temporary Git fixtures.\\\\nSDK580_PREPARATION_FIXTURE = {\\\\n    **SDK_PREPARATION_FIXTURE,\\\\n    'Examples/ActionsLab/generate.py': r'''#!/usr/bin/env python3\\\\nfrom pathlib import Path\\\\nimport shutil, subprocess, sys\\\\nimport json, re\\\\n\\\\ndef read_catalog(path):\\\\n    # The canonical catalogs use this finite quoted-row grammar, also covered\\\\n    # by the original host-install resource tests.\\\\n    translations = {}\\\\n    for number, line in enumerate(path.read_text(encoding=\\\\\\\"utf-8\\\\\\\").splitlines(), 1):\\\\n        if not line.strip():\\\\n            continue\\\\n        row = re.fullmatch(r'^(\\\\\\\"(?:[^\\\\\\\"\\\\\\\\\\\\\\\\]|\\\\\\\\\\\\\\\\.)*\\\\\\\")\\\\\\\\s*=\\\\\\\\s*(\\\\\\\"(?:[^\\\\\\\"\\\\\\\\\\\\\\\\]|\\\\\\\\\\\\\\\\.)*\\\\\\\");$', line)\\\\n        if row is None:\\\\n            raise ValueError(f\\\\\\\"{path}:{number}: malformed localization row\\\\\\\")\\\\n        key, value = (json.loads(token) for token in row.groups())\\\\n        if key in translations:\\\\n            raise ValueError(f\\\\\\\"{path}:{number}: duplicate localization key {key!r}\\\\\\\")\\\\n        translations[key] = value\\\\n    return translations\\\\n\\\\nhere=Path(__file__).resolve().parent\\\\nintegration=here.parent.parent/'HostIntegration'\\\\n# Validate and encode the complete host catalog before any Generated mutation.\\\\ntranslations = read_catalog(\\\\n    here.parent.parent / \\\\\\\"Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings\\\\\\\"\\\\n)\\\\nfor key, value in read_catalog(integration / \\\\\\\"Localization/he.lproj/Localizable.strings\\\\\\\").items():\\\\n    if key in translations and translations[key] != value:\\\\n        raise ValueError(f\\\\\\\"conflicting localization key {key!r}\\\\\\\")\\\\n    translations[key] = value\\\\nlocalization = \\\\\\\"\\\\\\\".join(\\\\n    json.dumps(key, ensure_ascii=False) + \\\\\\\" = \\\\\\\" + json.dumps(value, ensure_ascii=False) + \\\\\\\";\\\\\\\\n\\\\\\\"\\\\n    for key, value in translations.items()\\\\n).encode(\\\\\\\"utf-8\\\\\\\")\\\\ng=here/'Generated'\\\\nextensions = [\\\\n ('ComposeShare','AIComposeShareViewController.swift','ComposeShare-Info.plist'),\\\\n ('ComposeAction','AIComposeActionViewController.swift','ComposeAction-Info.plist'),\\\\n ('SpotlightPreview','SpotlightPreviewViewController.swift','SpotlightPreview-Info.plist')]\\\\n# Preflight every additional generated destination before the host installer\\\\n# writes any bindings. Keep the original installer's path-alias refusal.\\\\ndirectories = [g, g/'Host', *(g/module for module,_,_ in extensions), g/'Host'/'he.lproj']\\\\nfiles = [\\\\n path for module,template,_ in extensions\\\\n for path in (g/module/template, g/module/'Info.plist')\\\\n] + [g/'Host'/'he.lproj'/'Localizable.strings']\\\\nfor path in directories + files:\\\\n absolute = path.absolute()\\\\n for component in reversed((absolute, *absolute.parents)):\\\\n  if component.is_symlink():\\\\n   raise SystemExit(\\\\\\\"Refusing a symlink in an ActionsLab generated destination: \\\\\\\" + str(component))\\\\n if path.exists():\\\\n  if path in directories and not path.is_dir():\\\\n   raise SystemExit(\\\\\\\"Refusing a non-directory ActionsLab generated destination: \\\\\\\" + str(path))\\\\n  if path in files and not path.is_file():\\\\n   raise SystemExit(\\\\\\\"Refusing a non-regular ActionsLab generated output: \\\\\\\" + str(path))\\\\nsubprocess.run([sys.executable,str(integration/'install.py'),str(g/'Host'),'--modules','all'],check=True)\\\\nfor module,template,info in extensions:\\\\n out=g/module\\\\n out.mkdir(parents=True,exist_ok=True)\\\\n shutil.copyfile(integration/'Extensions'/(template+'.template'),out/template)\\\\n shutil.copyfile(integration/'Extensions'/info,out/'Info.plist')\\\\nloc=g/'Host'/'he.lproj'\\\\nloc.mkdir(parents=True,exist_ok=True)\\\\n(loc/'Localizable.strings').write_bytes(localization)\\\\nsubprocess.run(['xcodegen','generate','--spec',str(here/'project.yml')],cwd=here,check=True)\\\\n''',\\\\n    'Examples/ActionsLab/project.yml': r'''name: iTorahActionsLab\\\\noptions:\\\\n  bundleIdPrefix: com.itorah\\\\n  deploymentTarget:\\\\n    iOS: \\\\\\\"27.0\\\\\\\"\\\\npackages:\\\\n  iTorahShortcutsKit:\\\\n    path: ../..\\\\nsettings:\\\\n  base:\\\\n    SWIFT_VERSION: \\\\\\\"5.0\\\\\\\"\\\\n    TARGETED_DEVICE_FAMILY: \\\\\\\"1,2\\\\\\\"\\\\n    MARKETING_VERSION: \\\\\\\"0.2.0\\\\\\\"\\\\n    CURRENT_PROJECT_VERSION: \\\\\\\"1\\\\\\\"\\\\n    ITORAH_APP_GROUP: group.com.itorah.shortcuts.kit.actions.qa\\\\n    ITORAH_HOST_NAMESPACE: com.itorah.shortcuts.kit.actionslab\\\\ntargets:\\\\n  ActionsLab:\\\\n    type: application\\\\n    platform: iOS\\\\n    sources: [Sources, Generated/Host]\\\\n    dependencies:\\\\n      - package: iTorahShortcutsKit\\\\n        product: iTorahShortcutsKit\\\\n      - package: iTorahShortcutsKit\\\\n        product: iTorahShortcutsActions\\\\n      - target: ComposeShare\\\\n      - target: ComposeAction\\\\n      - target: SpotlightPreview\\\\n    scheme:\\\\n      testTargets: [ActionsSystemTests]\\\\n      environmentVariables:\\\\n        ITORAH_ACTIONS_TEST_BUNDLE_IDENTIFIER: \\\\\\\"$(PRODUCT_BUNDLE_IDENTIFIER)\\\\\\\"\\\\n    settings:\\\\n      base:\\\\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab\\\\n        PRODUCT_NAME: ActionsLab\\\\n        INFOPLIST_FILE: Info.plist\\\\n        GENERATE_INFOPLIST_FILE: YES\\\\n        INFOPLIST_KEY_UILaunchScreen_Generation: YES\\\\n        CODE_SIGN_ENTITLEMENTS: Group.entitlements\\\\n  ActionsSecondHost:\\\\n    type: application\\\\n    platform: iOS\\\\n    sources: [Sources, Generated/Host]\\\\n    dependencies:\\\\n      - package: iTorahShortcutsKit\\\\n        product: iTorahShortcutsKit\\\\n      - package: iTorahShortcutsKit\\\\n        product: iTorahShortcutsActions\\\\n    settings:\\\\n      base:\\\\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionssecondhost\\\\n        PRODUCT_NAME: ActionsSecondHost\\\\n        ITORAH_HOST_NAMESPACE: com.itorah.shortcuts.kit.actionssecondhost\\\\n        INFOPLIST_FILE: Info.plist\\\\n        GENERATE_INFOPLIST_FILE: YES\\\\n        INFOPLIST_KEY_UILaunchScreen_Generation: YES\\\\n        CODE_SIGN_ENTITLEMENTS: Group.entitlements\\\\n  ComposeShare:\\\\n    type: app-extension\\\\n    platform: iOS\\\\n    sources: [Generated/ComposeShare]\\\\n    dependencies:\\\\n      - package: iTorahShortcutsKit\\\\n        product: iTorahShortcutsActions\\\\n    settings:\\\\n      base:\\\\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.ComposeShare\\\\n        INFOPLIST_FILE: Generated/ComposeShare/Info.plist\\\\n        CODE_SIGN_ENTITLEMENTS: Group.entitlements\\\\n        APPLICATION_EXTENSION_API_ONLY: YES\\\\n  ComposeAction:\\\\n    type: app-extension\\\\n    platform: iOS\\\\n    sources: [Generated/ComposeAction]\\\\n    dependencies:\\\\n      - package: iTorahShortcutsKit\\\\n        product: iTorahShortcutsActions\\\\n    settings:\\\\n      base:\\\\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.ComposeAction\\\\n        INFOPLIST_FILE: Generated/ComposeAction/Info.plist\\\\n        CODE_SIGN_ENTITLEMENTS: Group.entitlements\\\\n        APPLICATION_EXTENSION_API_ONLY: YES\\\\n  SpotlightPreview:\\\\n    type: app-extension\\\\n    platform: iOS\\\\n    sources: [Generated/SpotlightPreview]\\\\n    dependencies:\\\\n      - package: iTorahShortcutsKit\\\\n        product: iTorahShortcutsActions\\\\n    settings:\\\\n      base:\\\\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.SpotlightPreview\\\\n        INFOPLIST_FILE: Generated/SpotlightPreview/Info.plist\\\\n        CODE_SIGN_ENTITLEMENTS: Group.entitlements\\\\n        APPLICATION_EXTENSION_API_ONLY: YES\\\\n  ActionsSystemTests:\\\\n    type: bundle.ui-testing\\\\n    platform: iOS\\\\n    sources: [SystemTests]\\\\n    dependencies:\\\\n      - target: ActionsLab\\\\n    settings:\\\\n      base:\\\\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.tests\\\\n        GENERATE_INFOPLIST_FILE: YES\\\\n        TEST_TARGET_NAME: ActionsLab\\\\n        FRAMEWORK_SEARCH_PATHS: \\\\\\\"$(inherited) $(PLATFORM_DIR)/Developer/Library/Frameworks\\\\\\\"\\\\n        OTHER_LDFLAGS: \\\\\\\"$(inherited) -framework AppIntentsTesting\\\\\\\"\\\\n''',\\\\n}\\\\n\\\\n\\\\n\\\"},{\\\"beforeOffset\\\":30401,\\\"afterOffset\\\":37815,\\\"beforeText\\\":\\\"\\\",\\\"afterText\\\":\\\"\\\\n    def commit_sdk_inputs(self, arguments, replacements):\\\\n        sdk = arguments[\\\\\\\"sdk_root\\\\\\\"]\\\\n        for name, text in replacements.items():\\\\n            path = sdk / name\\\\n            if text is None:\\\\n                path.unlink()\\\\n            else:\\\\n                path.write_bytes(text.encode())\\\\n        subprocess.run([\\\\\\\"git\\\\\\\", \\\\\\\"-C\\\\\\\", str(sdk), \\\\\\\"add\\\\\\\", \\\\\\\"--all\\\\\\\"], check=True)\\\\n        subprocess.run([\\\\n            \\\\\\\"git\\\\\\\", \\\\\\\"-C\\\\\\\", str(sdk), \\\\\\\"-c\\\\\\\", \\\\\\\"user.name=Fixture\\\\\\\",\\\\n            \\\\\\\"-c\\\\\\\", \\\\\\\"user.email=fixture@example.invalid\\\\\\\", \\\\\\\"-c\\\\\\\", \\\\\\\"commit.gpgsign=false\\\\\\\",\\\\n            \\\\\\\"commit\\\\\\\", \\\\\\\"-qm\\\\\\\", \\\\\\\"Exact SDK preparation profile\\\\\\\",\\\\n        ], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\\\\n        arguments[\\\\\\\"sdk_revision\\\\\\\"] = self.adapter.git(sdk, \\\\\\\"rev-parse\\\\\\\", \\\\\\\"HEAD\\\\\\\").decode().strip()\\\\n\\\\n    def test_optional_preparation_accepts_complete_sdk580_profile(self):\\\\n        arguments = self.make_fixture()\\\\n        self.commit_sdk_inputs(arguments, SDK580_PREPARATION_FIXTURE)\\\\n        sdk = arguments[\\\\\\\"sdk_root\\\\\\\"]\\\\n        hanlin = arguments[\\\\\\\"hanlin_root\\\\\\\"]\\\\n        before = (self.tracked_bytes(sdk), self.tracked_bytes(hanlin))\\\\n        receipt = self.adapter.prepare_actions_lab(**arguments)\\\\n        output = arguments[\\\\\\\"output\\\\\\\"]\\\\n        self.assertEqual(receipt[\\\\\\\"sdkRevision\\\\\\\"], arguments[\\\\\\\"sdk_revision\\\\\\\"])\\\\n        self.assertEqual(\\\\n            {name: row[\\\\\\\"sha256\\\\\\\"] for name, row in receipt[\\\\\\\"sdkInputs\\\\\\\"].items()},\\\\n            {name: hashlib.sha256(text.encode()).hexdigest()\\\\n             for name, text in SDK580_PREPARATION_FIXTURE.items()},\\\\n        )\\\\n        self.assertEqual((self.tracked_bytes(sdk), self.tracked_bytes(hanlin)), before)\\\\n        self.assertEqual(receipt, json.loads((output / \\\\\\\"PREPARATION.json\\\\\\\").read_text()))\\\\n        self.assertFalse(receipt[\\\\\\\"producerExecuted\\\\\\\"])\\\\n        self.assertFalse(receipt[\\\\\\\"buildExecuted\\\\\\\"])\\\\n        self.assertFalse(receipt[\\\\\\\"systemTestsExecuted\\\\\\\"])\\\\n        self.assertEqual(hashlib.sha256((output / \\\\\\\"ActionsLabApp.swift\\\\\\\").read_bytes()).hexdigest(),\\\\n                         \\\\\\\"edc6ea451102d358b8c23f0559a075185a1a1ac8b07b82fc81bbfadc57157557\\\\\\\")\\\\n        overlay = json.loads((output / \\\\\\\"project.json\\\\\\\").read_text())\\\\n        lab = sdk / \\\\\\\"Examples/ActionsLab\\\\\\\"\\\\n        self.assertEqual(overlay[\\\\\\\"include\\\\\\\"],\\\\n                         [{\\\\\\\"path\\\\\\\": str(lab / \\\\\\\"project.yml\\\\\\\"), \\\\\\\"relativePaths\\\\\\\": True}])\\\\n        self.assertEqual(receipt[\\\\\\\"commands\\\\\\\"][2:],\\\\n                         [{\\\\\\\"argv\\\\\\\": [sys.executable, str(lab / \\\\\\\"generate.py\\\\\\\")], \\\\\\\"cwd\\\\\\\": str(lab)},\\\\n                          {\\\\\\\"argv\\\\\\\": [\\\\\\\"xcodegen\\\\\\\", \\\\\\\"generate\\\\\\\", \\\\\\\"--spec\\\\\\\", str(output / \\\\\\\"project.json\\\\\\\"),\\\\n                                    \\\\\\\"--project\\\\\\\", str(lab)], \\\\\\\"cwd\\\\\\\": str(lab)}])\\\\n        self.assertFalse((output / \\\\\\\"Vendor\\\\\\\").exists())\\\\n        self.assertFalse(arguments[\\\\\\\"native_cache\\\\\\\"].exists())\\\\n        self.assertFalse((lab / \\\\\\\"Generated/Host\\\\\\\").exists())\\\\n\\\\n    def test_optional_preparation_rejects_mixed_sdk_profiles_before_writes(self):\\\\n        for changed in (\\\\\\\"Examples/ActionsLab/generate.py\\\\\\\", \\\\\\\"Examples/ActionsLab/project.yml\\\\\\\"):\\\\n            with self.subTest(changed=changed):\\\\n                arguments = self.make_fixture()\\\\n                self.commit_sdk_inputs(arguments, {changed: SDK580_PREPARATION_FIXTURE[changed]})\\\\n                before = (self.tracked_bytes(arguments[\\\\\\\"sdk_root\\\\\\\"]),\\\\n                          self.tracked_bytes(arguments[\\\\\\\"hanlin_root\\\\\\\"]))\\\\n                with self.assertRaises(ValueError):\\\\n                    self.adapter.prepare_actions_lab(**arguments)\\\\n                self.assertEqual((self.tracked_bytes(arguments[\\\\\\\"sdk_root\\\\\\\"]),\\\\n                                  self.tracked_bytes(arguments[\\\\\\\"hanlin_root\\\\\\\"])), before)\\\\n                self.assertFalse(arguments[\\\\\\\"output\\\\\\\"].exists())\\\\n                self.assertFalse((arguments[\\\\\\\"sdk_root\\\\\\\"] / \\\\\\\"Examples/ActionsLab/Generated\\\\\\\").exists())\\\\n\\\\n    def test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles(self):\\\\n        for profile_name, profile in ((\\\\\\\"SDK1f1\\\\\\\", SDK_PREPARATION_FIXTURE),\\\\n                                      (\\\\\\\"SDK580\\\\\\\", SDK580_PREPARATION_FIXTURE)):\\\\n            for missing in profile:\\\\n                with self.subTest(profile=profile_name, missing=missing):\\\\n                    arguments = self.make_fixture()\\\\n                    self.commit_sdk_inputs(arguments, {**profile, missing: None})\\\\n                    before = (self.tracked_bytes(arguments[\\\\\\\"sdk_root\\\\\\\"]),\\\\n                              self.tracked_bytes(arguments[\\\\\\\"hanlin_root\\\\\\\"]))\\\\n                    with self.assertRaises(ValueError):\\\\n                        self.adapter.prepare_actions_lab(**arguments)\\\\n                    self.assertEqual((self.tracked_bytes(arguments[\\\\\\\"sdk_root\\\\\\\"]),\\\\n                                      self.tracked_bytes(arguments[\\\\\\\"hanlin_root\\\\\\\"])), before)\\\\n                    self.assertFalse(arguments[\\\\\\\"output\\\\\\\"].exists())\\\\n                    self.assertFalse((arguments[\\\\\\\"sdk_root\\\\\\\"] / \\\\\\\"Examples/ActionsLab/Generated\\\\\\\").exists())\\\\n        for dirty in (\\\\\\\"Examples/ActionsLab/generate.py\\\\\\\", \\\\\\\"Examples/ActionsLab/project.yml\\\\\\\"):\\\\n            with self.subTest(profile=\\\\\\\"SDK580\\\\\\\", dirty=dirty):\\\\n                arguments = self.make_fixture()\\\\n                self.commit_sdk_inputs(arguments, SDK580_PREPARATION_FIXTURE)\\\\n                path = arguments[\\\\\\\"sdk_root\\\\\\\"] / dirty\\\\n                path.write_bytes(path.read_bytes() + b\\\\\\\"\\\\\\\\n# uncommitted profile change\\\\\\\\n\\\\\\\")\\\\n                before = (self.tracked_bytes(arguments[\\\\\\\"sdk_root\\\\\\\"]),\\\\n                          self.tracked_bytes(arguments[\\\\\\\"hanlin_root\\\\\\\"]))\\\\n                with self.assertRaisesRegex(ValueError, \\\\\\\"Source differs from the requested revision\\\\\\\"):\\\\n                    self.adapter.prepare_actions_lab(**arguments)\\\\n                self.assertEqual((self.tracked_bytes(arguments[\\\\\\\"sdk_root\\\\\\\"]),\\\\n                                  self.tracked_bytes(arguments[\\\\\\\"hanlin_root\\\\\\\"])), before)\\\\n                self.assertFalse(arguments[\\\\\\\"output\\\\\\\"].exists())\\\\n                self.assertFalse((arguments[\\\\\\\"sdk_root\\\\\\\"] / \\\\\\\"Examples/ActionsLab/Generated\\\\\\\").exists())\\\\n\\\\n\\\"}]}],\\\"rootInverse\\\":[{\\\"path\\\":\\\"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py\\\",\\\"groups\\\":2,\\\"before\\\":{\\\"gitBlob\\\":\\\"990cc77e026d5d26ebf72cb676a376569d478598\\\",\\\"bytes\\\":14873,\\\"sha256\\\":\\\"0128ab8d3034ec16e8753ad8499d0d1b3c5e66b59046a44c4198fd211886fdb9\\\"},\\\"after\\\":{\\\"gitBlob\\\":\\\"d49bd63954ae4b842105a994287f90ac29f0d38d\\\",\\\"bytes\\\":15397,\\\"sha256\\\":\\\"553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54\\\"},\\\"wholeForwardExact\\\":true,\\\"wholeReverseExact\\\":true},{\\\"path\\\":\\\"Scripts/SDK/tests/test_miniapp_share_adapter.py\\\",\\\"groups\\\":2,\\\"before\\\":{\\\"gitBlob\\\":\\\"4bc3da95ba5954341e259674d3ae708e7f69c3be\\\",\\\"bytes\\\":30449,\\\"sha256\\\":\\\"e8f63a7ea76964d3cceee95d7c7a66bb7799512bb70c6f01739eb6395a0c4c2c\\\"},\\\"after\\\":{\\\"gitBlob\\\":\\\"e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a\\\",\\\"bytes\\\":43798,\\\"sha256\\\":\\\"77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb\\\"},\\\"wholeForwardExact\\\":true,\\\"wholeReverseExact\\\":true}]}\")",
+        "afterText": "data=json.loads(\"{\\\"rows\\\":[{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\\\",\\\"gitBlob\\\":\\\"f43fa15aa4daf523d93cc403cb2963111e22824d\\\",\\\"bytes\\\":102252,\\\"sha256\\\":\\\"3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\\\",\\\"gitBlob\\\":\\\"7437fecf7c8effc56d6eb93678fa6744228f7397\\\",\\\"bytes\\\":105489,\\\"sha256\\\":\\\"5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\\\",\\\"gitBlob\\\":\\\"aab0ba29cd7ae465df3332f393064851e726f327\\\",\\\"bytes\\\":64785,\\\"sha256\\\":\\\"99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\\\",\\\"gitBlob\\\":\\\"aab0ba29cd7ae465df3332f393064851e726f327\\\",\\\"bytes\\\":64785,\\\"sha256\\\":\\\"99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs\\\",\\\"gitBlob\\\":\\\"9ae72544e35ba17a4c2b55a6112bad6cbd6d794c\\\",\\\"bytes\\\":15917,\\\"sha256\\\":\\\"afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs\\\",\\\"gitBlob\\\":\\\"9ae72544e35ba17a4c2b55a6112bad6cbd6d794c\\\",\\\"bytes\\\":15917,\\\"sha256\\\":\\\"afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs\\\",\\\"gitBlob\\\":\\\"8a85c36a02f4ae6b4dec66beca7a67712b7e08bf\\\",\\\"bytes\\\":4700,\\\"sha256\\\":\\\"4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs\\\",\\\"gitBlob\\\":\\\"8a85c36a02f4ae6b4dec66beca7a67712b7e08bf\\\",\\\"bytes\\\":4700,\\\"sha256\\\":\\\"4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\\\",\\\"gitBlob\\\":\\\"1362293fed156d7def177b1032ee51c50baee513\\\",\\\"bytes\\\":5106,\\\"sha256\\\":\\\"a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\\\",\\\"gitBlob\\\":\\\"1362293fed156d7def177b1032ee51c50baee513\\\",\\\"bytes\\\":5106,\\\"sha256\\\":\\\"a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs\\\",\\\"gitBlob\\\":\\\"24c238c975181af1cd046f2e3ac02b03e2bf79b4\\\",\\\"bytes\\\":3884,\\\"sha256\\\":\\\"dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs\\\",\\\"gitBlob\\\":\\\"24c238c975181af1cd046f2e3ac02b03e2bf79b4\\\",\\\"bytes\\\":3884,\\\"sha256\\\":\\\"dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs\\\",\\\"gitBlob\\\":\\\"956ed61740bc0608105c3d3657a81b2cbc2e54b3\\\",\\\"bytes\\\":11252,\\\"sha256\\\":\\\"fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs\\\",\\\"gitBlob\\\":\\\"956ed61740bc0608105c3d3657a81b2cbc2e54b3\\\",\\\"bytes\\\":11252,\\\"sha256\\\":\\\"fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs\\\",\\\"gitBlob\\\":\\\"e8264deac69f56feb1fe78802ecadd53271adf2c\\\",\\\"bytes\\\":8268,\\\"sha256\\\":\\\"95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs\\\",\\\"gitBlob\\\":\\\"e8264deac69f56feb1fe78802ecadd53271adf2c\\\",\\\"bytes\\\":8268,\\\"sha256\\\":\\\"95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs\\\",\\\"gitBlob\\\":\\\"4b1ccd6432d88cbd3ab8655b0e022e3050facb57\\\",\\\"bytes\\\":27975,\\\"sha256\\\":\\\"93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs\\\",\\\"gitBlob\\\":\\\"4b1ccd6432d88cbd3ab8655b0e022e3050facb57\\\",\\\"bytes\\\":27975,\\\"sha256\\\":\\\"93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs\\\",\\\"gitBlob\\\":\\\"fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6\\\",\\\"bytes\\\":12333,\\\"sha256\\\":\\\"f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs\\\",\\\"gitBlob\\\":\\\"fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6\\\",\\\"bytes\\\":12333,\\\"sha256\\\":\\\"f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs\\\",\\\"gitBlob\\\":\\\"162c65946158f602d6319a1b76aa2c4246fde609\\\",\\\"bytes\\\":20761,\\\"sha256\\\":\\\"90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs\\\",\\\"gitBlob\\\":\\\"162c65946158f602d6319a1b76aa2c4246fde609\\\",\\\"bytes\\\":20761,\\\"sha256\\\":\\\"90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c\\\",\\\"mode\\\":\\\"100644\\\"}},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs\\\",\\\"baseline\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs\\\",\\\"gitBlob\\\":\\\"e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de\\\",\\\"bytes\\\":14657,\\\"sha256\\\":\\\"172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8\\\",\\\"mode\\\":\\\"100644\\\"},\\\"candidate\\\":{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs\\\",\\\"gitBlob\\\":\\\"e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de\\\",\\\"bytes\\\":14657,\\\"sha256\\\":\\\"172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8\\\",\\\"mode\\\":\\\"100644\\\"}}],\\\"inverses\\\":[{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\\\",\\\"before\\\":{\\\"gitBlob\\\":\\\"f43fa15aa4daf523d93cc403cb2963111e22824d\\\",\\\"bytes\\\":102252,\\\"sha256\\\":\\\"3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e\\\"},\\\"after\\\":{\\\"gitBlob\\\":\\\"7437fecf7c8effc56d6eb93678fa6744228f7397\\\",\\\"bytes\\\":105489,\\\"sha256\\\":\\\"5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed\\\"},\\\"edits\\\":[{\\\"beforeOffset\\\":43728,\\\"afterOffset\\\":43728,\\\"beforeText\\\":\\\"function runtimeImports(ts, emittedSources) {\\\\n  const packages = new Set();\\\\n  for (const [file, source] of emittedSources) {\\\\n    const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);\\\\n    const add = literal => {\\\\n      if (literal && ts.isStringLiteralLike(literal)) {\\\\n        const name = runtimePackageName(literal.text);\\\\n        if (name) packages.add(name);\\\\n      }\\\\n    };\\\\n    const visit = node => {\\\\n      if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);\\\\n      if (ts.isCallExpression(node) &&\\\\n          (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression) && node.expression.text === 'require')) add(node.arguments[0]);\\\\n      ts.forEachChild(node, visit);\\\\n    };\\\\n    visit(ast);\\\\n  }\\\\n  return packages;\\\\n}\\\\n\\\",\\\"afterText\\\":\\\"function runtimeImports(ts, emittedSources) {\\\\n  const packages = new Set();\\\\n  const sources = new Map([...emittedSources].map(([file, source]) =>\\\\n    [slash(file), ts.createSourceFile(slash(file), source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)]));\\\\n  const host = {\\\\n    getSourceFile: file => sources.get(file), getDefaultLibFileName: () => '', writeFile: () => {},\\\\n    getCurrentDirectory: () => slash(process.cwd()), getDirectories: () => [],\\\\n    fileExists: file => sources.has(file), readFile: file => sources.get(file)?.text,\\\\n    getCanonicalFileName: file => file, useCaseSensitiveFileNames: () => true, getNewLine: () => '\\\\\\\\n'\\\\n  };\\\\n  const program = ts.createProgram([...sources.keys()],\\\\n    {allowJs: true, noLib: true, noResolve: true, noEmit: true, target: ts.ScriptTarget.Latest}, host);\\\\n  const checker = program.getTypeChecker();\\\\n  for (const ast of sources.values()) {\\\\n    // Separate emitted scripts can share a TypeScript global symbol. Only a\\\\n    // declaration in this actual emitted AST can shadow this file's require.\\\\n    const declarations = node => (checker.getSymbolAtLocation(node)?.declarations ?? [])\\\\n      .filter(declaration => declaration.getSourceFile() === ast);\\\\n    const importsModule = declaration => {\\\\n      let parent = declaration.parent;\\\\n      while (parent && !ts.isImportDeclaration(parent) && !ts.isSourceFile(parent)) parent = parent.parent;\\\\n      return parent && ts.isImportDeclaration(parent) && ts.isStringLiteralLike(parent.moduleSpecifier)\\\\n        && ['node:module', 'module'].includes(parent.moduleSpecifier.text);\\\\n    };\\\\n    const isCreateRequire = (node, seen = new Set()) => {\\\\n      if (ts.isParenthesizedExpression(node)) return isCreateRequire(node.expression, seen);\\\\n      if (ts.isPropertyAccessExpression(node) && node.name.text === 'createRequire' && ts.isIdentifier(node.expression))\\\\n        return declarations(node.expression).some(declaration =>\\\\n          (ts.isNamespaceImport(declaration) || ts.isImportClause(declaration)) && importsModule(declaration));\\\\n      if (!ts.isIdentifier(node)) return false;\\\\n      const symbol = checker.getSymbolAtLocation(node);\\\\n      if (!symbol || seen.has(symbol)) return false;\\\\n      const visited = new Set(seen).add(symbol);\\\\n      return declarations(node).some(declaration =>\\\\n        ts.isImportSpecifier(declaration) && (declaration.propertyName ?? declaration.name).text === 'createRequire' && importsModule(declaration)\\\\n        || ts.isVariableDeclaration(declaration) && declaration.initializer && isCreateRequire(declaration.initializer, visited));\\\\n    };\\\\n    const isRuntimeRequire = (node, seen = new Set()) => {\\\\n      const local = declarations(node);\\\\n      if (local.length === 0 && node.text === 'require') return true;\\\\n      const symbol = checker.getSymbolAtLocation(node);\\\\n      if (!symbol || seen.has(symbol)) return false;\\\\n      const visited = new Set(seen).add(symbol);\\\\n      // Follow initializer aliases of genuine loaders within this emitted AST.\\\\n      return local.some(declaration => {\\\\n        if (!ts.isVariableDeclaration(declaration) || !declaration.initializer) return false;\\\\n        let initializer = declaration.initializer;\\\\n        while (ts.isParenthesizedExpression(initializer)) initializer = initializer.expression;\\\\n        return ts.isIdentifier(initializer) ? isRuntimeRequire(initializer, visited)\\\\n          : ts.isCallExpression(initializer) && isCreateRequire(initializer.expression);\\\\n      });\\\\n    };\\\\n    const add = literal => {\\\\n      if (literal && ts.isStringLiteralLike(literal)) {\\\\n        const name = runtimePackageName(literal.text);\\\\n        if (name) packages.add(name);\\\\n      }\\\\n    };\\\\n    const visit = node => {\\\\n      if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);\\\\n      if (ts.isCallExpression(node) &&\\\\n          (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression)\\\\n            && isRuntimeRequire(node.expression))) add(node.arguments[0]);\\\\n      ts.forEachChild(node, visit);\\\\n    };\\\\n    visit(ast);\\\\n  }\\\\n  return packages;\\\\n}\\\\n\\\"}]},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\\\",\\\"before\\\":{\\\"gitBlob\\\":\\\"ac31e46a2b188d6bce9485497124ccb74ce0b293\\\",\\\"bytes\\\":53432,\\\"sha256\\\":\\\"2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a\\\"},\\\"after\\\":{\\\"gitBlob\\\":\\\"aab0ba29cd7ae465df3332f393064851e726f327\\\",\\\"bytes\\\":64785,\\\"sha256\\\":\\\"99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d\\\"},\\\"edits\\\":[{\\\"beforeOffset\\\":53414,\\\"afterOffset\\\":53414,\\\"beforeText\\\":\\\"\\\",\\\"afterText\\\":\\\"\\\\ntest('NativeScript ignores local require bindings without hiding unbound packages in another emitted file', async t => {\\\\n  const f = await fixture(t);\\\\n  const source = 'export const values: string[] = [require(\\\\\\\"local data\\\\\\\")];\\\\\\\\n'\\\\n    + 'function require(value: string): string { return value; }\\\\\\\\n'\\\\n    + 'function throughParameter(require: (value: string) => string): string { return require(\\\\\\\"local data\\\\\\\"); }\\\\\\\\n'\\\\n    + 'values.push(throughParameter(value => value));\\\\\\\\n'\\\\n    + '{ const require = (value: string): string => value; values.push(require(\\\\\\\"local data\\\\\\\")); }\\\\\\\\n';\\\\n  const shadowSource = 'function require(value) { return value; }\\\\\\\\nrequire(\\\\\\\"local data\\\\\\\");\\\\\\\\n';\\\\n  const unboundSource = 'module.exports = require(\\\\\\\"fixture-unbound-runtime\\\\\\\");\\\\\\\\n';\\\\n  const packageSource = 'module.exports = {answer: 42};\\\\\\\\n';\\\\n  await fs.writeFile(f.entry, source);\\\\n  await fs.writeFile(path.join(f.project, 'shadow.js'), shadowSource);\\\\n  await fs.writeFile(path.join(f.project, 'unbound.js'), unboundSource);\\\\n  const configPath = path.join(f.project, 'tsconfig.json');\\\\n  const config = JSON.parse(await fs.readFile(configPath));\\\\n  Object.assign(config.compilerOptions, {allowJs: true, checkJs: false});\\\\n  config.include = ['*.ts', '*.js'];\\\\n  await fs.writeFile(configPath, JSON.stringify(config));\\\\n  const packageRoot = path.join(f.project, 'node_modules/fixture-unbound-runtime');\\\\n  await fs.mkdir(packageRoot, {recursive: true});\\\\n  await fs.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({name: 'fixture-unbound-runtime', version: '1.0.0', main: 'index.cjs'}));\\\\n  await fs.writeFile(path.join(packageRoot, 'index.cjs'), packageSource);\\\\n  assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.project, 'package.json'))).dependencies ?? {}, {});\\\\n\\\\n  const report = await f.run('build');\\\\n  assert.equal(report.succeeded, true, JSON.stringify(report));\\\\n  const stage = report.preparedPackagePath;\\\\n  const app = path.join(stage, 'nativescript/app');\\\\n  assert.equal(await fs.readFile(path.join(stage, 'source/index.ts'), 'utf8'), source);\\\\n  assert.equal(await fs.readFile(path.join(stage, 'source/shadow.js'), 'utf8'), shadowSource);\\\\n  assert.equal(await fs.readFile(path.join(stage, 'source/unbound.js'), 'utf8'), unboundSource);\\\\n  assert.equal(await fs.readFile(path.join(app, 'node_modules/fixture-unbound-runtime/index.cjs'), 'utf8'), packageSource);\\\\n  const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);\\\\n  assert.deepEqual(module.values, ['local data', 'local data', 'local data']);\\\\n  const unboundPath = path.join(app, 'modules/unbound.js');\\\\n  const context = {module: {exports: {}}, require: createRequire(pathToFileURL(unboundPath))};\\\\n  runInNewContext(await fs.readFile(unboundPath, 'utf8'), context);\\\\n  assert.equal(context.module.exports.answer, 42);\\\\n});\\\\n\\\\ntest('NativeScript retains undeclared packages loaded by a genuine createRequire binding', async t => {\\\\n  const f = await fixture(t);\\\\n  await fs.rm(f.entry);\\\\n  const source = 'import {createRequire as makeRequire} from \\\\\\\"node:module\\\\\\\";\\\\\\\\n'\\\\n    + 'const require = makeRequire(import.meta.url);\\\\\\\\n'\\\\n    + 'export const answer = require(\\\\\\\"fixture-created-runtime\\\\\\\").answer;\\\\\\\\n';\\\\n  const packageSource = 'module.exports = {answer: 42};\\\\\\\\n';\\\\n  await fs.writeFile(path.join(f.project, 'index.js'), source);\\\\n  const authoringPath = path.join(f.project, 'hanlin.authoring.json');\\\\n  const authoring = JSON.parse(await fs.readFile(authoringPath));\\\\n  authoring.entry = 'index.js';\\\\n  await fs.writeFile(authoringPath, JSON.stringify(authoring));\\\\n  const configPath = path.join(f.project, 'tsconfig.json');\\\\n  const config = JSON.parse(await fs.readFile(configPath));\\\\n  Object.assign(config.compilerOptions, {allowJs: true, checkJs: false});\\\\n  config.include = ['*.ts', '*.js'];\\\\n  await fs.writeFile(configPath, JSON.stringify(config));\\\\n  const packageRoot = path.join(f.project, 'node_modules/fixture-created-runtime');\\\\n  await fs.mkdir(packageRoot, {recursive: true});\\\\n  await fs.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({name: 'fixture-created-runtime', version: '1.0.0', main: 'index.cjs'}));\\\\n  await fs.writeFile(path.join(packageRoot, 'index.cjs'), packageSource);\\\\n  assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.project, 'package.json'))).dependencies ?? {}, {});\\\\n\\\\n  const report = await f.run('build');\\\\n  assert.equal(report.succeeded, true, JSON.stringify(report));\\\\n  const app = path.join(report.preparedPackagePath, 'nativescript/app');\\\\n  assert.equal(await fs.readFile(path.join(report.preparedPackagePath, 'source/index.js'), 'utf8'), source);\\\\n  assert.equal(await fs.readFile(path.join(app, 'node_modules/fixture-created-runtime/index.cjs'), 'utf8'), packageSource);\\\\n  const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);\\\\n  assert.equal(module.answer, 42);\\\\n});\\\\n\\\\ntest('NativeScript retains packages loaded through a renamed createRequire binding', async t => {\\\\n  const {root, project, entry, run} = await fixture(t);\\\\n  const packageName = 'fixture-renamed-runtime-loader';\\\\n  const installed = path.join(project, 'node_modules', packageName);\\\\n  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});\\\\n  const runtimeSource = 'module.exports = {answer: 42};\\\\\\\\n';\\\\n  await fs.mkdir(installed, {recursive: true});\\\\n  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);\\\\n  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);\\\\n\\\\n  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));\\\\n  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);\\\\n  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);\\\\n  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));\\\\n  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));\\\\n  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));\\\\n  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({\\\\n    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']\\\\n  }));\\\\n  await fs.rm(entry);\\\\n  const source = [\\\\n    \\\\\\\"import {createRequire as makeLoader} from 'node:module';\\\\\\\",\\\\n    'const loadPackage = makeLoader(import.meta.url);',\\\\n    'const localLabel = value => value;',\\\\n    \\\\\\\"export const answer = loadPackage('fixture-renamed-runtime-loader').answer;\\\\\\\",\\\\n    \\\\\\\"export const localValue = localLabel('ordinary-local-data');\\\\\\\",\\\\n    \\\\\\\"export const globalValue = String('ordinary-global-data');\\\\\\\"\\\\n  ].join('\\\\\\\\n') + '\\\\\\\\n';\\\\n  await fs.writeFile(path.join(project, 'index.js'), source);\\\\n\\\\n  // A sibling output cannot resolve the original project's node_modules by ancestry.\\\\n  const output = path.join(root, 'prepared-renamed-loader');\\\\n  const report = await run('build', {outputDirectory: output});\\\\n  assert.equal(report.succeeded, true, JSON.stringify(report));\\\\n  const app = path.join(output, 'nativescript', 'app');\\\\n  const copied = path.join(app, 'node_modules', packageName);\\\\n  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {\\\\n    if (error.code === 'ENOENT') return false;\\\\n    throw error;\\\\n  });\\\\n  assert.equal(manifestExists, true, 'RENAMED_CREATE_REQUIRE_PACKAGE_NOT_COPIED');\\\\n  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);\\\\n  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);\\\\n  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);\\\\n  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);\\\\n  assert.equal(loaded.answer, 42);\\\\n  assert.equal(loaded.localValue, 'ordinary-local-data');\\\\n  assert.equal(loaded.globalValue, 'ordinary-global-data');\\\\n});\\\\n\\\\ntest('NativeScript retains packages loaded through an alias of a genuine loader', async t => {\\\\n  const {root, project, entry, run} = await fixture(t);\\\\n  const packageName = 'fixture-loader-alias';\\\\n  const installed = path.join(project, 'node_modules', packageName);\\\\n  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});\\\\n  const runtimeSource = 'module.exports = {answer: 42};\\\\\\\\n';\\\\n  await fs.mkdir(installed, {recursive: true});\\\\n  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);\\\\n  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);\\\\n  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));\\\\n  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);\\\\n  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);\\\\n  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));\\\\n  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));\\\\n  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));\\\\n  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({\\\\n    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']\\\\n  }));\\\\n  await fs.rm(entry);\\\\n  const source = [\\\\n    \\\\\\\"import {createRequire as makeLoader} from 'node:module';\\\\\\\",\\\\n    'const loadPackage = makeLoader(import.meta.url);',\\\\n    'const alias = (loadPackage);',\\\\n    'const localLabel = value => value;',\\\\n    'const localAlias = (localLabel);',\\\\n    \\\\\\\"export const answer = alias('fixture-loader-alias').answer;\\\\\\\",\\\\n    \\\\\\\"export const localValue = localAlias('ordinary-alias-data');\\\\\\\"\\\\n  ].join('\\\\\\\\n') + '\\\\\\\\n';\\\\n  await fs.writeFile(path.join(project, 'index.js'), source);\\\\n  const inputs = new Map(await Promise.all(['index.js', 'tsconfig.json', 'hanlin.authoring.json', 'package.json'].map(async name =>\\\\n    [name, await fs.readFile(path.join(project, name), 'utf8')])));\\\\n  // A sibling output cannot resolve the original project's node_modules by ancestry.\\\\n  const output = path.join(root, 'prepared-loader-alias');\\\\n  const report = await run('build', {outputDirectory: output});\\\\n  for (const [name, bytes] of inputs)\\\\n    assert.equal(await fs.readFile(path.join(project, name), 'utf8'), bytes);\\\\n  assert.equal(report.succeeded, true, JSON.stringify({report}));\\\\n  assert.equal(report.preparedPackagePath, output);\\\\n  const app = path.join(output, 'nativescript', 'app');\\\\n  const copied = path.join(app, 'node_modules', packageName);\\\\n  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {\\\\n    if (error.code === 'ENOENT') return false;\\\\n    throw error;\\\\n  });\\\\n  assert.equal(manifestExists, true, JSON.stringify({marker: 'ALIASED_CREATE_REQUIRE_PACKAGE_NOT_COPIED', report}));\\\\n  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);\\\\n  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);\\\\n  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);\\\\n  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);\\\\n  assert.equal(loaded.answer, 42);\\\\n  assert.equal(loaded.localValue, 'ordinary-alias-data');\\\\n});\\\\n\\\"}]}],\\\"rootInverse\\\":[{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\\\",\\\"groups\\\":1,\\\"before\\\":{\\\"gitBlob\\\":\\\"f43fa15aa4daf523d93cc403cb2963111e22824d\\\",\\\"bytes\\\":102252,\\\"sha256\\\":\\\"3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e\\\"},\\\"after\\\":{\\\"gitBlob\\\":\\\"7437fecf7c8effc56d6eb93678fa6744228f7397\\\",\\\"bytes\\\":105489,\\\"sha256\\\":\\\"5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed\\\"},\\\"wholeForwardExact\\\":true,\\\"wholeReverseExact\\\":true},{\\\"path\\\":\\\"AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\\\",\\\"groups\\\":1,\\\"before\\\":{\\\"gitBlob\\\":\\\"ac31e46a2b188d6bce9485497124ccb74ce0b293\\\",\\\"bytes\\\":53432,\\\"sha256\\\":\\\"2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a\\\"},\\\"after\\\":{\\\"gitBlob\\\":\\\"aab0ba29cd7ae465df3332f393064851e726f327\\\",\\\"bytes\\\":64785,\\\"sha256\\\":\\\"99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d\\\"},\\\"wholeForwardExact\\\":true,\\\"wholeReverseExact\\\":true}],\\\"node\\\":{\\\"path\\\":\\\"/usr/local/bin/node\\\",\\\"resolvedPath\\\":null,\\\"bytes\\\":null,\\\"sha256\\\":null,\\\"version\\\":\\\"v24.22.0\\\"},\\\"compilerRoot\\\":\\\"/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01\\\",\\\"compilerRows\\\":[{\\\"path\\\":\\\"scriptwidget/typescript/lib/tsc.js\\\",\\\"sha256\\\":\\\"a3032799a95ae97f51d986ee0bd7d3da80c12d854f733d42a29d5dbda5d167f2\\\",\\\"bytes\\\":39},{\\\"path\\\":\\\"scriptwidget/typescript/lib/tsserverlibrary.d.ts\\\",\\\"sha256\\\":\\\"c663fa1f60f3492796622f57087729fbe393627e48c3a8a748ab0fe72bddd5aa\\\",\\\"bytes\\\":53},{\\\"path\\\":\\\"scriptwidget/typescript/lib/tsserverlibrary.js\\\",\\\"sha256\\\":\\\"d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5\\\",\\\"bytes\\\":45},{\\\"path\\\":\\\"scriptwidget/typescript/lib/typescript.d.ts\\\",\\\"sha256\\\":\\\"c663fa1f60f3492796622f57087729fbe393627e48c3a8a748ab0fe72bddd5aa\\\",\\\"bytes\\\":53},{\\\"path\\\":\\\"scriptwidget/typescript/lib/typescript.js\\\",\\\"sha256\\\":\\\"d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5\\\",\\\"bytes\\\":45},{\\\"path\\\":\\\"scriptwidget/typescript/LICENSE.txt\\\",\\\"sha256\\\":\\\"a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47\\\",\\\"bytes\\\":9197},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/_tsc.js\\\",\\\"sha256\\\":\\\"1c59e77a54b186ec43fa7f3e0d3c4bb15ca5eb5ba43e96b1d3a267139eddd3e3\\\",\\\"bytes\\\":6239091},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/_tsserver.js\\\",\\\"sha256\\\":\\\"1992fc3518a4aa5443638a25794281995ec3ce84820692713296262997d5443b\\\",\\\"bytes\\\":27889},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/_typingsInstaller.js\\\",\\\"sha256\\\":\\\"71515c1c1aa29c8616309f7dea4d3a32eed662df3a4dbcf4345e7522ece56ac1\\\",\\\"bytes\\\":10364},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/cs/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"a00a333cb5ae58c1b1163bd90b6897eb9a2695de9d31dc12fc4a19c98843b6a7\\\",\\\"bytes\\\":322179},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/de/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"1df64ca10607a09e7fdd217f06488ab0b107d557157cef81cc2c9496a4439099\\\",\\\"bytes\\\":345510},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/es/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"85ad4bf3b496a74f37345af5a11c794379902b8d1b0ee68e90a7189222ddedbe\\\",\\\"bytes\\\":341947},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/fr/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"843a7a314c2ce9b3212c373f2694b7b166a60b8c1881c6651816c547110ae44a\\\",\\\"bytes\\\":347990},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/it/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"018ff991423a0c2f27f6adabca0bd705ded5ca3406e9cf80b0357d454523e4e6\\\",\\\"bytes\\\":340423},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/ja/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"8ceafe4cae6fbc9af735427557030269e5419eaed535c923d622967aee2c50f9\\\",\\\"bytes\\\":383553},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/ko/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"1287462fc976b79a02e82fe4af906004d7d58f7df37b8de54235b77dc5552674\\\",\\\"bytes\\\":347991},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.d.ts\\\",\\\"sha256\\\":\\\"0e6477e5049e579cc5de741a70ac91235252edc0468b2e569f22de9db3357786\\\",\\\"bytes\\\":953},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.decorators.d.ts\\\",\\\"sha256\\\":\\\"1ce14b81c5cc821994aa8ec1d42b220dd41b27fcc06373bce3958af7421b77d4\\\",\\\"bytes\\\":13153},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.decorators.legacy.d.ts\\\",\\\"sha256\\\":\\\"b3a048b3e9302ef9a34ef4ebb9aecfb28b66abb3bce577206a79fee559c230da\\\",\\\"bytes\\\":1287},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.dom.asynciterable.d.ts\\\",\\\"sha256\\\":\\\"7f57fc4404ff020bc45b9c620aff2b40f700b95fe31164024c453a5e3c163c54\\\",\\\"bytes\\\":933},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.dom.d.ts\\\",\\\"sha256\\\":\\\"d6b1eba8496bdd0eed6fc8a685768fe01b2da4a0388b5fe7df558290bffcf32f\\\",\\\"bytes\\\":2349483},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.dom.iterable.d.ts\\\",\\\"sha256\\\":\\\"7f57fc4404ff020bc45b9c620aff2b40f700b95fe31164024c453a5e3c163c54\\\",\\\"bytes\\\":933},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2015.collection.d.ts\\\",\\\"sha256\\\":\\\"105ba8ff7ba746404fe1a2e189d1d3d2e0eb29a08c18dded791af02f29fb4711\\\",\\\"bytes\\\":5305},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2015.core.d.ts\\\",\\\"sha256\\\":\\\"eadcffda2aa84802c73938e589b9e58248d74c59cb7fcbca6474e3435ac15504\\\",\\\"bytes\\\":22824},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2015.d.ts\\\",\\\"sha256\\\":\\\"3f88bedbeb09c6f5a6645cb24c7c55f1aa22d19ae96c8e6959cbd8b85a707bc6\\\",\\\"bytes\\\":1202},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2015.generator.d.ts\\\",\\\"sha256\\\":\\\"00343ca5b2e3d48fa5df1db6e32ea2a59afab09590274a6cccb1dbae82e60c7c\\\",\\\"bytes\\\":2518},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2015.iterable.d.ts\\\",\\\"sha256\\\":\\\"ebd9f816d4002697cb2864bea1f0b70a103124e18a8cd9645eeccc09bdf80ab4\\\",\\\"bytes\\\":18185},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2015.promise.d.ts\\\",\\\"sha256\\\":\\\"2c1afac30a01772cd2a9a298a7ce7706b5892e447bb46bdbeef720f7b5da77ad\\\",\\\"bytes\\\":3161},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2015.proxy.d.ts\\\",\\\"sha256\\\":\\\"7b0225f483e4fa685625ebe43dd584bb7973bbd84e66a6ba7bbe175ee1048b4f\\\",\\\"bytes\\\":5212},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2015.reflect.d.ts\\\",\\\"sha256\\\":\\\"c0a4b8ac6ce74679c1da2b3795296f5896e31c38e888469a8e0f99dc3305de60\\\",\\\"bytes\\\":6454},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2015.symbol.d.ts\\\",\\\"sha256\\\":\\\"3084a7b5f569088e0146533a00830e206565de65cae2239509168b11434cd84f\\\",\\\"bytes\\\":1610},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2015.symbol.wellknown.d.ts\\\",\\\"sha256\\\":\\\"c5079c53f0f141a0698faa903e76cb41cd664e3efb01cc17a5c46ec2eb0bef42\\\",\\\"bytes\\\":10971},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2016.array.include.d.ts\\\",\\\"sha256\\\":\\\"32cafbc484dea6b0ab62cf8473182bbcb23020d70845b406f80b7526f38ae862\\\",\\\"bytes\\\":5165},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2016.d.ts\\\",\\\"sha256\\\":\\\"7fe93b39b810eadd916be8db880dd7f0f7012a5cc6ffb62de8f62a2117fa6f1f\\\",\\\"bytes\\\":926},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2016.full.d.ts\\\",\\\"sha256\\\":\\\"19adadff5144f8f89fef0a10b299d7a96206f4913d4c17d4864171320e9edbd6\\\",\\\"bytes\\\":993},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2016.intl.d.ts\\\",\\\"sha256\\\":\\\"fca4cdcb6d6c5ef18a869003d02c9f0fd95df8cfaf6eb431cd3376bc034cad36\\\",\\\"bytes\\\":1445},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2017.arraybuffer.d.ts\\\",\\\"sha256\\\":\\\"b93ec88115de9a9dc1b602291b85baf825c85666bf25985cc5f698073892b467\\\",\\\"bytes\\\":876},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2017.d.ts\\\",\\\"sha256\\\":\\\"bb0074cc08b84a2374af33d8bf044b80851ccc9e719a5e202eacf40db2c31600\\\",\\\"bytes\\\":1123},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2017.date.d.ts\\\",\\\"sha256\\\":\\\"f5c06dcc3fe849fcb297c247865a161f995cc29de7aa823afdd75aaaddc1419b\\\",\\\"bytes\\\":1877},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2017.full.d.ts\\\",\\\"sha256\\\":\\\"83635f912d414d0c5a855fba3e18418e9db7e73c2e0e170009c48275cc8c1a36\\\",\\\"bytes\\\":993},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2017.intl.d.ts\\\",\\\"sha256\\\":\\\"c7b3542146734342e440a84b213384bfa188835537ddbda50d30766f0593aff9\\\",\\\"bytes\\\":1410},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2017.object.d.ts\\\",\\\"sha256\\\":\\\"b77e16112127a4b169ef0b8c3a4d730edf459c5f25fe52d5e436a6919206c4d7\\\",\\\"bytes\\\":2434},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2017.sharedmemory.d.ts\\\",\\\"sha256\\\":\\\"fbffd9337146eff822c7c00acbb78b01ea7ea23987f6c961eba689349e744f8c\\\",\\\"bytes\\\":7170},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2017.string.d.ts\\\",\\\"sha256\\\":\\\"a995c0e49b721312f74fdfb89e4ba29bd9824c770bbb4021d74d2bf560e4c6bd\\\",\\\"bytes\\\":2339},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2017.typedarrays.d.ts\\\",\\\"sha256\\\":\\\"ce6180fa19b1cccd07ee7f7dbb9a367ac19c0ed160573e4686425060b6df7f57\\\",\\\"bytes\\\":1503},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2018.asyncgenerator.d.ts\\\",\\\"sha256\\\":\\\"3f02e2476bccb9dbe21280d6090f0df17d2f66b74711489415a8aa4df73c9675\\\",\\\"bytes\\\":2653},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2018.asynciterable.d.ts\\\",\\\"sha256\\\":\\\"45e3ab34c1c013c8ab2dc1ba4c80c780744b13b5676800ae2e3be27ae862c40c\\\",\\\"bytes\\\":2218},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2018.d.ts\\\",\\\"sha256\\\":\\\"1a7daebe4f45fb03d9ec53d60008fbf9ac45a697fdc89e4ce218bc94b94f94d6\\\",\\\"bytes\\\":1049},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2018.full.d.ts\\\",\\\"sha256\\\":\\\"63787dbe04141f5d3ebce2e08b64bc9bba589beb0a4d22e7994d3005af1e48a6\\\",\\\"bytes\\\":1035},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2018.intl.d.ts\\\",\\\"sha256\\\":\\\"805c86f6cca8d7702a62a844856dbaa2a3fd2abef0536e65d48732441dde5b5b\\\",\\\"bytes\\\":2982},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2018.promise.d.ts\\\",\\\"sha256\\\":\\\"e42e397f1a5a77994f0185fd1466520691456c772d06bf843e5084ceb879a0ad\\\",\\\"bytes\\\":1314},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2018.regexp.d.ts\\\",\\\"sha256\\\":\\\"f4c2b41f90c95b1c532ecc874bd3c111865793b23aebcc1c3cbbabcd5d76ffb0\\\",\\\"bytes\\\":1193},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2019.array.d.ts\\\",\\\"sha256\\\":\\\"ab26191cfad5b66afa11b8bf935ef1cd88fabfcb28d30b2dfa6fad877d050332\\\",\\\"bytes\\\":3124},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2019.d.ts\\\",\\\"sha256\\\":\\\"f94b133a3cb14a288803be545ac2683e0d0ff6661bcd37e31aaaec54fc382aed\\\",\\\"bytes\\\":1032},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2019.full.d.ts\\\",\\\"sha256\\\":\\\"e3de8409485b0c198a5a075bd4a1d06d8f42dc52b377709d33b131b97de56456\\\",\\\"bytes\\\":1035},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2019.intl.d.ts\\\",\\\"sha256\\\":\\\"689da16f46e647cef0d64b0def88910e818a5877ca5379ede156ca3afb780ac3\\\",\\\"bytes\\\":919},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2019.object.d.ts\\\",\\\"sha256\\\":\\\"2088bc26531e38fb05eedac2951480db5309f6be3fa4a08d2221abb0f5b4200d\\\",\\\"bytes\\\":1434},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2019.string.d.ts\\\",\\\"sha256\\\":\\\"cb9d366c425fea79716a8fb3af0d78e6b22ebbab3bd64d25063b42dc9f531c1e\\\",\\\"bytes\\\":1489},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2019.symbol.d.ts\\\",\\\"sha256\\\":\\\"500934a8089c26d57ebdb688fc9757389bb6207a3c8f0674d68efa900d2abb34\\\",\\\"bytes\\\":967},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2020.bigint.d.ts\\\",\\\"sha256\\\":\\\"bc21cc8b6fee4f4c2440d08035b7ea3c06b3511314c8bab6bef7a92de58a2593\\\",\\\"bytes\\\":38258},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2020.d.ts\\\",\\\"sha256\\\":\\\"f59d0650799f8782fd74cf73c19223730c6d1b9198671b1c5b3a38e1188b5953\\\",\\\"bytes\\\":1162},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2020.date.d.ts\\\",\\\"sha256\\\":\\\"7ca53d13d2957003abb47922a71866ba7cb2068f8d154877c596d63c359fed25\\\",\\\"bytes\\\":2917},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2020.full.d.ts\\\",\\\"sha256\\\":\\\"577cc49be1979782a5a695b46049566d123e2a75382f10bb82f2e5c87e29059a\\\",\\\"bytes\\\":1035},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2020.intl.d.ts\\\",\\\"sha256\\\":\\\"48915f327cd1dea4d7bd358d9dc7732f58f9e1626a29cc0c05c8c692419d9bb7\\\",\\\"bytes\\\":22399},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2020.number.d.ts\\\",\\\"sha256\\\":\\\"b7bf9377723203b5a6a4b920164df22d56a43f593269ba6ae1fdc97774b68855\\\",\\\"bytes\\\":1548},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2020.promise.d.ts\\\",\\\"sha256\\\":\\\"54725f8c4df3d900cb4dac84b64689ce29548da0b4e9b7c2de61d41c79293611\\\",\\\"bytes\\\":1764},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2020.sharedmemory.d.ts\\\",\\\"sha256\\\":\\\"e5594bc3076ac29e6c1ebda77939bc4c8833de72f654b6e376862c0473199323\\\",\\\"bytes\\\":5089},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2020.string.d.ts\\\",\\\"sha256\\\":\\\"2f3eb332c2d73e729f3364fcc0c2b375e72a121e8157d25a82d67a138c83a95c\\\",\\\"bytes\\\":2451},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2020.symbol.wellknown.d.ts\\\",\\\"sha256\\\":\\\"6f4427f9642ce8d500970e4e69d1397f64072ab73b97e476b4002a646ac743b1\\\",\\\"bytes\\\":1566},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2021.d.ts\\\",\\\"sha256\\\":\\\"8a15b4607d9a499e2dbeed9ec0d3c0d7372c850b2d5f1fb259e8f6d41d468a84\\\",\\\"bytes\\\":997},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2021.full.d.ts\\\",\\\"sha256\\\":\\\"e4a70ead7fea07d9abe520cc9e30c04ac035ebceaab28f9e67211610006c65de\\\",\\\"bytes\\\":1035},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2021.intl.d.ts\\\",\\\"sha256\\\":\\\"a917a49ac94cd26b754ab84e113369a75d1a47a710661d7cd25e961cc797065f\\\",\\\"bytes\\\":8206},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2021.promise.d.ts\\\",\\\"sha256\\\":\\\"db9709688f82c9e5f65a119c64d835f906efe5f559d08b11642d56eb85b79357\\\",\\\"bytes\\\":2223},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2021.string.d.ts\\\",\\\"sha256\\\":\\\"4b25b8c874acd1a4cf8444c3617e037d444d19080ac9f634b405583fd10ce1f7\\\",\\\"bytes\\\":1553},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2021.weakref.d.ts\\\",\\\"sha256\\\":\\\"37be57d7c90cf1f8112ee2636a068d8fd181289f82b744160ec56a7dc158a9f5\\\",\\\"bytes\\\":3132},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2022.array.d.ts\\\",\\\"sha256\\\":\\\"6d3261badeb7843d157ef3e6f5d1427d0eeb0af0cf9df84a62cfd29fd47ac86e\\\",\\\"bytes\\\":4637},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2022.d.ts\\\",\\\"sha256\\\":\\\"26e0fe14baee4e127f4365d1ae0b276f400562e45e19e35fd2d4c296684715e6\\\",\\\"bytes\\\":1069},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2022.error.d.ts\\\",\\\"sha256\\\":\\\"195daca651dde22f2167ac0d0a05e215308119a3100f5e6268e8317d05a92526\\\",\\\"bytes\\\":2340},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2022.full.d.ts\\\",\\\"sha256\\\":\\\"01a30f9e8582b369075c0808df71121e6855cb06fd8d3d39511d9ebb66405205\\\",\\\"bytes\\\":1035},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2022.intl.d.ts\\\",\\\"sha256\\\":\\\"8b11e4285cd2bb164a4dc09248bdec69e9842517db4ca47c1ba913011e44ff2f\\\",\\\"bytes\\\":7653},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2022.object.d.ts\\\",\\\"sha256\\\":\\\"0508571a52475e245b02bc50fa1394065a0a3d05277fbf5120c3784b85651799\\\",\\\"bytes\\\":1046},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2022.regexp.d.ts\\\",\\\"sha256\\\":\\\"fc611fea8d30ea72c6bbfb599c9b4d393ce22e2f5bfef2172534781e7d138104\\\",\\\"bytes\\\":1304},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2022.string.d.ts\\\",\\\"sha256\\\":\\\"8f9af488f510c3015af3cc8c267a9e9d96c4dd38a1fdff0e11dc5a544711415b\\\",\\\"bytes\\\":1116},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2023.array.d.ts\\\",\\\"sha256\\\":\\\"0bd714129fca875f7d4c477a1a392200b0bcd13fb2e80928cd334b63830ea047\\\",\\\"bytes\\\":40197},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2023.collection.d.ts\\\",\\\"sha256\\\":\\\"e2c9037ae6cd2c52d80ceef0b3c5ffdb488627d71529cf4f63776daf11161c9a\\\",\\\"bytes\\\":861},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2023.d.ts\\\",\\\"sha256\\\":\\\"1e9332c23e9a907175e0ffc6a49e236f97b48838cc8aec9ce7e4cec21e544b65\\\",\\\"bytes\\\":960},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2023.full.d.ts\\\",\\\"sha256\\\":\\\"821bd6049b8f96b9d24c9fbc49b542dcf7a80d76f9efb330b5ef32c373af83d4\\\",\\\"bytes\\\":1035},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2023.intl.d.ts\\\",\\\"sha256\\\":\\\"135d5cf4d345f59f1a9caadfafcd858d3d9cc68290db616cc85797224448cccc\\\",\\\"bytes\\\":2854},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2024.arraybuffer.d.ts\\\",\\\"sha256\\\":\\\"bc238c3f81c2984751932b6aab223cd5b830e0ac6cad76389e5e9d2ffc03287d\\\",\\\"bytes\\\":2598},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2024.collection.d.ts\\\",\\\"sha256\\\":\\\"4a07f9b76d361f572620927e5735b77d6d2101c23cdd94383eb5b706e7b36357\\\",\\\"bytes\\\":1185},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2024.d.ts\\\",\\\"sha256\\\":\\\"3753fbc1113dc511214802a2342280a8b284ab9094f6420e7aa171e868679f91\\\",\\\"bytes\\\":1127},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2024.full.d.ts\\\",\\\"sha256\\\":\\\"b9f65879de79a7647ad2e5b8089277c215911fa99d4b858d78014df6ba2852f3\\\",\\\"bytes\\\":1035},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2024.object.d.ts\\\",\\\"sha256\\\":\\\"7c4e8dc6ab834cc6baa0227e030606d29e3e8449a9f67cdf5605ea5493c4db29\\\",\\\"bytes\\\":1220},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2024.promise.d.ts\\\",\\\"sha256\\\":\\\"de7ba0fd02e06cd9a5bd4ab441ed0e122735786e67dde1e849cced1cd8b46b78\\\",\\\"bytes\\\":1350},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2024.regexp.d.ts\\\",\\\"sha256\\\":\\\"6148e4e88d720a06855071c3db02069434142a8332cf9c182cda551adedf3156\\\",\\\"bytes\\\":1034},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2024.sharedmemory.d.ts\\\",\\\"sha256\\\":\\\"d63dba625b108316a40c95a4425f8d4294e0deeccfd6c7e59d819efa19e23409\\\",\\\"bytes\\\":3038},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2024.string.d.ts\\\",\\\"sha256\\\":\\\"0568d6befee03dd435bed4fc25c4e46865b24bdcb8c563fdc21f580a2c301904\\\",\\\"bytes\\\":1155},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2025.collection.d.ts\\\",\\\"sha256\\\":\\\"30d62269b05b584741f19a5369852d5d34895aa2ac4fd948956f886d15f9cc0d\\\",\\\"bytes\\\":3839},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2025.d.ts\\\",\\\"sha256\\\":\\\"999ca32883495a866aa5737fe1babc764a469e4cde6ee6b136a4b9ae68853e4b\\\",\\\"bytes\\\":1079},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2025.float16.d.ts\\\",\\\"sha256\\\":\\\"f128dae7c44d8f35ee42e0a437000a57c9f06cc04f8b4fb42eebf44954d53dc8\\\",\\\"bytes\\\":20489},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2025.full.d.ts\\\",\\\"sha256\\\":\\\"e03da518b01b46a4c99a1f88cd727ee98ddf14492c43dae1ae7a63e992971bab\\\",\\\"bytes\\\":1035},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2025.intl.d.ts\\\",\\\"sha256\\\":\\\"ffbe6d7b295306b2ba88030f65b74c107d8d99bdcf596ea99c62a02f606108b0\\\",\\\"bytes\\\":9390},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2025.iterator.d.ts\\\",\\\"sha256\\\":\\\"996fb27b15277369c68a4ba46ed138b4e9e839a02fb4ec756f7997629242fd9f\\\",\\\"bytes\\\":8637},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2025.promise.d.ts\\\",\\\"sha256\\\":\\\"79b712591b270d4778c89706ca2cfc56ddb8c3f895840e477388f1710dc5eda9\\\",\\\"bytes\\\":1619},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es2025.regexp.d.ts\\\",\\\"sha256\\\":\\\"20884846cef428b992b9bd032e70a4ef88e349263f63aeddf04dda837a7dba26\\\",\\\"bytes\\\":1255},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es5.d.ts\\\",\\\"sha256\\\":\\\"bcd24271a113971ba9eb71ff8cb01bc6b0f872a85c23fdbe5d93065b375933cd\\\",\\\"bytes\\\":218972},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.es6.d.ts\\\",\\\"sha256\\\":\\\"174a0fa01bb60bcb80e09b0b7bdcdddf688891433d6030244df5b44eb9ebd210\\\",\\\"bytes\\\":993},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.array.d.ts\\\",\\\"sha256\\\":\\\"5fcab789c73a97cd43828ee3cc94a61264cf24d4c44472ce64ced0e0f148bdb2\\\",\\\"bytes\\\":1752},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.collection.d.ts\\\",\\\"sha256\\\":\\\"db59a81f070c1880ad645b2c0275022baa6a0c4f0acdc58d29d349c6efcf0903\\\",\\\"bytes\\\":2598},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.d.ts\\\",\\\"sha256\\\":\\\"17f13ecb98cbc39243f2eee1f16d45cd8ec4706b03ee314f1915f1a8b42f6984\\\",\\\"bytes\\\":1244},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.date.d.ts\\\",\\\"sha256\\\":\\\"673294292640f5722b700e7d814e17aaf7d93f83a48a2c9b38f33cbc940ad8b0\\\",\\\"bytes\\\":917},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.decorators.d.ts\\\",\\\"sha256\\\":\\\"d786b48f934cbca483b3c6d0a798cb43bbb4ada283e76fb22c28e53ae05b9e69\\\",\\\"bytes\\\":1031},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.disposable.d.ts\\\",\\\"sha256\\\":\\\"1ecb8e347cb6b2a8927c09b86263663289418df375f5e68e11a0ae683776978f\\\",\\\"bytes\\\":6767},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.error.d.ts\\\",\\\"sha256\\\":\\\"142efd4ce210576f777dc34df121777be89eda476942d6d6663b03dcb53be3ff\\\",\\\"bytes\\\":990},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.full.d.ts\\\",\\\"sha256\\\":\\\"ef4a897cd2a3f91000c10264e400b3667c7e51e1b7365f03b62e8081dc53bde6\\\",\\\"bytes\\\":1035},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.intl.d.ts\\\",\\\"sha256\\\":\\\"379bc41580c2d774f82e828c70308f24a005b490c25ba34d679d84bcf05c3d9d\\\",\\\"bytes\\\":5305},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.sharedmemory.d.ts\\\",\\\"sha256\\\":\\\"ed484fb2aa8a1a23d0277056ec3336e0a0b52f9b8d6a961f338a642faf43235d\\\",\\\"bytes\\\":1028},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.temporal.d.ts\\\",\\\"sha256\\\":\\\"4ffedae1d1c2d53fdbca1c96d3c7dda544281f7d262f99b6880634f8fd8d9820\\\",\\\"bytes\\\":22011},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.esnext.typedarrays.d.ts\\\",\\\"sha256\\\":\\\"83a730b125d477dd264df8ba479afab27a3dae7152b005c214ab94dc7ee44fd3\\\",\\\"bytes\\\":3350},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.scripthost.d.ts\\\",\\\"sha256\\\":\\\"f13f4b465c99041e912db5c44129a94588e1aafee35a50eab51044833f50b4ee\\\",\\\"bytes\\\":9412},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.webworker.asynciterable.d.ts\\\",\\\"sha256\\\":\\\"7f57fc4404ff020bc45b9c620aff2b40f700b95fe31164024c453a5e3c163c54\\\",\\\"bytes\\\":933},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.webworker.d.ts\\\",\\\"sha256\\\":\\\"d52ed68e7eb5881768a55713c9b5c7c443e6b46de15c04e348928b8efd20b110\\\",\\\"bytes\\\":787076},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.webworker.importscripts.d.ts\\\",\\\"sha256\\\":\\\"2a2de5b9459b3fc44decd9ce6100b72f1b002ef523126c1d3d8b2a4a63d74d78\\\",\\\"bytes\\\":1002},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/lib.webworker.iterable.d.ts\\\",\\\"sha256\\\":\\\"7f57fc4404ff020bc45b9c620aff2b40f700b95fe31164024c453a5e3c163c54\\\",\\\"bytes\\\":933},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/pl/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"6b01538b70a7b5198df4fd73bad0b73b2dc677612840b1e57b689889d1af675c\\\",\\\"bytes\\\":343981},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/pt-br/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"bbe1683efe1d0fa34397a19d89685925f58fd2aa44078bdd35dc4d8431b23b54\\\",\\\"bytes\\\":332413},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/ru/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"6d74ebb94f11a576ad58c7b798f3fd5d56af31ae96e5f8faeb34560ddb7f76a6\\\",\\\"bytes\\\":444708},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/tr/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"cfad8d7530b1b75f4724bd3fa2aeadff2b7b981e5e7211b1eaa606506745c237\\\",\\\"bytes\\\":332492},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/tsc.js\\\",\\\"sha256\\\":\\\"2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983\\\",\\\"bytes\\\":267},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/tsserver.js\\\",\\\"sha256\\\":\\\"e3ccfeec65ec5c470b8ffc5611878a31182650c7e8a062c38a719f83b523edcb\\\",\\\"bytes\\\":272},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/tsserverlibrary.d.ts\\\",\\\"sha256\\\":\\\"cee9e9bf9a8f67388ee878afd5e172189421bae6625076b774d68563d036fbfd\\\",\\\"bytes\\\":866},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/tsserverlibrary.js\\\",\\\"sha256\\\":\\\"6a0b343fa3a3f53cf198c83a18035c104b6990b2a260272654f9a6b2f2380fdf\\\",\\\"bytes\\\":1013},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/typescript.d.ts\\\",\\\"sha256\\\":\\\"c967e03c8dbb4770f7e2f0b71b5d13593de679a41cc2b60266c4b69f1342a263\\\",\\\"bytes\\\":588452},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/typescript.js\\\",\\\"sha256\\\":\\\"569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39\\\",\\\"bytes\\\":9144216},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/typesMap.json\\\",\\\"sha256\\\":\\\"4143fb8b1c5d4421dfa19a4b80ddf2da375fc0835a349c3b18519fda5955e1d9\\\",\\\"bytes\\\":16788},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/typingsInstaller.js\\\",\\\"sha256\\\":\\\"2d48a038523ea7c626fa2796a30fa5fdc07612ea5fab83544423009d7683a213\\\",\\\"bytes\\\":280},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/watchGuard.js\\\",\\\"sha256\\\":\\\"008f2ceb504ee9b8c5d47054d43033e1ec3f2fef03f18d8aa1b2dd70cba6fc88\\\",\\\"bytes\\\":2314},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/zh-cn/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"2c30286e82999f53b4dd4f563bbb720d787b79d5f34b8cb404c5ebbb1b858cb5\\\",\\\"bytes\\\":297608},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/lib/zh-tw/diagnosticMessages.generated.json\\\",\\\"sha256\\\":\\\"166a9c81707df25d337216b1a7d196b268f247430773b832259d3ae8b306bb65\\\",\\\"bytes\\\":293400},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/LICENSE.txt\\\",\\\"sha256\\\":\\\"a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47\\\",\\\"bytes\\\":9197},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/package.json\\\",\\\"sha256\\\":\\\"9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9\\\",\\\"bytes\\\":3527},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/README.md\\\",\\\"sha256\\\":\\\"73147458477d90cd6236627cdd9b0871df12e6e8a21d2d0fda6d1ad2826bdc0e\\\",\\\"bytes\\\":2842},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/SECURITY.md\\\",\\\"sha256\\\":\\\"cec829e06ab53bb27e96fa6dcd8daa2b6cc4a6cc08b00ff5965fac1cbb54f7f1\\\",\\\"bytes\\\":2577},{\\\"path\\\":\\\"scriptwidget/typescript/node_modules/@typescript/old/ThirdPartyNoticeText.txt\\\",\\\"sha256\\\":\\\"1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c\\\",\\\"bytes\\\":37824},{\\\"path\\\":\\\"scriptwidget/typescript/package.json\\\",\\\"sha256\\\":\\\"d9b8fb53c67c947fece83bcb73fa8512227ea6a12b110e096fdab8ecdc02b655\\\",\\\"bytes\\\":841},{\\\"path\\\":\\\"scriptwidget/typescript/README.md\\\",\\\"sha256\\\":\\\"4cd26d4c4e3cc3c0586f79779d418df2dd2980154e9073d4e5ff325cd7beb580\\\",\\\"bytes\\\":230}],\\\"compilerFileURL\\\":\\\"file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js\\\",\\\"compilerQualificationGit\\\":\\\"1b80c3b88ae3ae8ba804f4664af6d68811907e37\\\",\\\"sourceReceipt\\\":\\\"443b52ea33858cccb9b686b6daf78915f19d5994\\\",\\\"peerReceipt\\\":\\\"24a1b24984004294518cc7224c6132ddfdb3e001\\\"}\")",
+        "preimage": {
+          "computedGitObjectID": "bbfeb2566b6811fe44da6e181e687f159066096d",
+          "bytes": 30415,
+          "sha256": "3f37249271d78d9fba3cd70f15c059cca6643f07f628f799ef64e3580a6a1a6a"
+        },
+        "postimage": {
+          "computedGitObjectID": "ce927ffc60ffdf91fec9bd763ee75f119fecf0c2",
+          "bytes": 59522,
+          "sha256": "65a2c8107be80b9a62bad600f094b1230c3838055105a4bb564d430875c119af"
+        }
+      },
+      {
+        "index": 2,
+        "label": "fresh proposed Root evidence namespace",
+        "offsetUTF8": 54599,
+        "beforeText": "root=pathlib.Path(\"/mnt/development/projects/shortcuts-share-profiles-20261211-0549-3be487f3\")",
+        "afterText": "root=pathlib.Path(\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01\")",
+        "preimage": {
+          "computedGitObjectID": "ce927ffc60ffdf91fec9bd763ee75f119fecf0c2",
+          "bytes": 59522,
+          "sha256": "65a2c8107be80b9a62bad600f094b1230c3838055105a4bb564d430875c119af"
+        },
+        "postimage": {
+          "computedGitObjectID": "ecdde37978b81bf706ed965b4a11c27145e9c75f",
+          "bytes": 59557,
+          "sha256": "0a3505aacb27e8ef282a60778c0c62e5fbbfa5741a608a29845b5ed8719b904c"
+        }
+      },
+      {
+        "index": 3,
+        "label": "fail closed before creating a namespace until Root supplies actual Node identity",
+        "offsetUTF8": 54801,
+        "beforeText": "assert free>512*1024*1024\nroot.mkdir(mode=0o700,exist_ok=False)",
+        "afterText": "assert free>512*1024*1024\nassert data[\"node\"][\"path\"]==\"/usr/local/bin/node\" and isinstance(data[\"node\"][\"resolvedPath\"],str) and pathlib.Path(data[\"node\"][\"resolvedPath\"]).is_absolute()\nassert type(data[\"node\"][\"bytes\"]) is int and data[\"node\"][\"bytes\"]>0 and isinstance(data[\"node\"][\"sha256\"],str) and len(data[\"node\"][\"sha256\"])==64\nroot.mkdir(mode=0o700,exist_ok=False)",
+        "preimage": {
+          "computedGitObjectID": "ecdde37978b81bf706ed965b4a11c27145e9c75f",
+          "bytes": 59557,
+          "sha256": "0a3505aacb27e8ef282a60778c0c62e5fbbfa5741a608a29845b5ed8719b904c"
+        },
+        "postimage": {
+          "computedGitObjectID": "4a075f095949610e4fb48f53d3ab6aec56fb14c6",
+          "bytes": 59867,
+          "sha256": "d07744f07f5ad6dacd94330dcc2607a7b023721c953de6a93da98bd1206d9d45"
+        }
+      },
+      {
+        "index": 4,
+        "label": "reuse byte checks for current Node and retained read-only146 compiler files",
+        "offsetUTF8": 55850,
+        "beforeText": "def check(row,b):\n assert len(b)==row[\"bytes\"] and hashlib.sha256(b).hexdigest()==row[\"sha256\"]\nchecked=[]",
+        "afterText": "def check(row,b):\n assert len(b)==row[\"bytes\"] and hashlib.sha256(b).hexdigest()==row[\"sha256\"]\ndef runtime_inputs():\n remaining(5)\n expected=data[\"node\"];node=pathlib.Path(expected[\"path\"])\n assert node.is_file() and str(node.resolve(strict=True))==expected[\"resolvedPath\"]\n before=node.stat()\n with node.open(\"rb\") as handle: digest=hashlib.file_digest(handle,\"sha256\").hexdigest()\n after=node.stat()\n assert (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns)\n assert after.st_size==expected[\"bytes\"] and digest==expected[\"sha256\"]\n version=subprocess.run([expected[\"path\"],\"--version\"],capture_output=True,text=True,timeout=remaining(5))\n assert version.returncode==0 and version.stdout.strip()==expected[\"version\"] and not version.stderr.strip()\n compiler=pathlib.Path(data[\"compilerRoot\"]);assert compiler.is_dir() and compiler.resolve(strict=True)==compiler\n rows=data[\"compilerRows\"];assert len(rows)==146 and len({row[\"path\"] for row in rows})==146 and sum(row[\"bytes\"] for row in rows)==24357235\n for row in rows:\n  remaining(5)\n  name=pathlib.PurePosixPath(row[\"path\"]);assert not name.is_absolute() and \"..\" not in name.parts and name.parts[:2]==(\"scriptwidget\",\"typescript\")\n  path=compiler/name;assert path.is_file() and not path.is_symlink() and path.resolve(strict=True)==path\n  check(row,path.read_bytes())\n remaining(5)\n return {\"node\":{\"path\":str(node),\"resolvedPath\":str(node.resolve(strict=True)),\"bytes\":after.st_size,\"sha256\":digest,\"version\":version.stdout.strip()},\"compiler\":{\"root\":str(compiler),\"files\":146,\"bytes\":24357235,\"allRowsExact\":True,\"priorQualificationGit\":data[\"compilerQualificationGit\"]}}\nchecked=[]",
+        "preimage": {
+          "computedGitObjectID": "4a075f095949610e4fb48f53d3ab6aec56fb14c6",
+          "bytes": 59867,
+          "sha256": "d07744f07f5ad6dacd94330dcc2607a7b023721c953de6a93da98bd1206d9d45"
+        },
+        "postimage": {
+          "computedGitObjectID": "925db36ebb4a7c2baa28a5359ed6aa8b87fcc25e",
+          "bytes": 61475,
+          "sha256": "33c4e9455235c374af5a2d6c15c15daef233f586026ef4bffd8f09ad1c1753b6"
+        }
+      },
+      {
+        "index": 5,
+        "label": "current source receipt",
+        "offsetUTF8": 58625,
+        "beforeText": "\"sourceReceipt\":\"8861caf47b73753f333e20fe0135f616f65a47e7\"",
+        "afterText": "\"sourceReceipt\":\"443b52ea33858cccb9b686b6daf78915f19d5994\"",
+        "preimage": {
+          "computedGitObjectID": "925db36ebb4a7c2baa28a5359ed6aa8b87fcc25e",
+          "bytes": 61475,
+          "sha256": "33c4e9455235c374af5a2d6c15c15daef233f586026ef4bffd8f09ad1c1753b6"
+        },
+        "postimage": {
+          "computedGitObjectID": "4b2d75ea5800617f6478822ea09cd3cbdda7a9df",
+          "bytes": 61475,
+          "sha256": "5c51edc09f21dd7c37565f11dcf6e18488e2529a0b725510292e4da869d1dee3"
+        }
+      },
+      {
+        "index": 6,
+        "label": "actual current independent product peer",
+        "offsetUTF8": 58684,
+        "beforeText": "\"peerReceipt\":\"3e9506e719a3dcbd5e8660943222b5d53ef45d36\"",
+        "afterText": "\"peerReceipt\":\"24a1b24984004294518cc7224c6132ddfdb3e001\"",
+        "preimage": {
+          "computedGitObjectID": "4b2d75ea5800617f6478822ea09cd3cbdda7a9df",
+          "bytes": 61475,
+          "sha256": "5c51edc09f21dd7c37565f11dcf6e18488e2529a0b725510292e4da869d1dee3"
+        },
+        "postimage": {
+          "computedGitObjectID": "be3617f71c8edf5fbb23eab4ef1f6a369e6a128c",
+          "bytes": 61475,
+          "sha256": "99967d9bdecff01ee405f6e7879cc9c95f8bab1f3a9a0592554aa092093870d8"
+        }
+      },
+      {
+        "index": 7,
+        "label": "fixed Root source base",
+        "offsetUTF8": 58741,
+        "beforeText": "\"fixedBase\":\"d03b313a30893135ddbb0a2e791c6dbfd0e70134\"",
+        "afterText": "\"fixedBase\":\"09ae5206b01f9b85043398ca3df9391fa64843dc\"",
+        "preimage": {
+          "computedGitObjectID": "be3617f71c8edf5fbb23eab4ef1f6a369e6a128c",
+          "bytes": 61475,
+          "sha256": "99967d9bdecff01ee405f6e7879cc9c95f8bab1f3a9a0592554aa092093870d8"
+        },
+        "postimage": {
+          "computedGitObjectID": "a6d61e209018473f09cc5d4d6c8684499ebb4fa9",
+          "bytes": 61475,
+          "sha256": "dd733eeb35ffcdbebf538c3bb105200a14d85599e94b5682c5014d00a8779d4b"
+        }
+      },
+      {
+        "index": 8,
+        "label": "truthful focused portable acceptance scope",
+        "offsetUTF8": 59034,
+        "beforeText": "Original seven portable preparation methods only; no Apple/native/UI/Shortcuts execution.",
+        "afterText": "Original four NativeScript authoring classifier callbacks only; original37 callbacks excluded; no Apple/native/UI/Shortcuts execution.",
+        "preimage": {
+          "computedGitObjectID": "a6d61e209018473f09cc5d4d6c8684499ebb4fa9",
+          "bytes": 61475,
+          "sha256": "dd733eeb35ffcdbebf538c3bb105200a14d85599e94b5682c5014d00a8779d4b"
+        },
+        "postimage": {
+          "computedGitObjectID": "94b305d9a0f5a8e24654433978cb7500d20b748e",
+          "bytes": 61520,
+          "sha256": "5b23f3465d5c0f21d3e069f603968b300ad3d3b59b6927953453c47b9e632f30"
+        }
+      },
+      {
+        "index": 9,
+        "label": "original env seam for actual compiler and owned temporary fixtures",
+        "offsetUTF8": 59697,
+        "beforeText": "env=os.environ.copy();env[\"TMPDIR\"]=str(tmp);env[\"PYTHONDONTWRITEBYTECODE\"]=\"1\"",
+        "afterText": "env=os.environ.copy();env[\"TMPDIR\"]=str(tmp);env[\"PYTHONDONTWRITEBYTECODE\"]=\"1\";env[\"HANLIN_AUTHORING_TMP\"]=str(tmp);env[\"HANLIN_AUTHORING_TYPESCRIPT\"]=data[\"compilerFileURL\"]",
+        "preimage": {
+          "computedGitObjectID": "94b305d9a0f5a8e24654433978cb7500d20b748e",
+          "bytes": 61520,
+          "sha256": "5b23f3465d5c0f21d3e069f603968b300ad3d3b59b6927953453c47b9e632f30"
+        },
+        "postimage": {
+          "computedGitObjectID": "da12867ecdfb09fb1e5e202dbd8ffa97ac927f8d",
+          "bytes": 61616,
+          "sha256": "ea747952636142eb093bec4c668fde10947ad6a7219ad804e33324710605a742"
+        }
+      },
+      {
+        "index": 10,
+        "label": "exact original Node four-name callback selection",
+        "offsetUTF8": 59874,
+        "beforeText": "argv=[\"/usr/bin/python3\",\"-B\",\"Scripts/SDK/tests/test_miniapp_share_adapter.py\",\"OptionalSystemSharePreparationTests\",\"-v\"]",
+        "afterText": "argv=[\"/usr/local/bin/node\",\"--test\",\"--test-name-pattern=^(?:NativeScript ignores local require bindings without hiding unbound packages in another emitted file|NativeScript retains undeclared packages loaded by a genuine createRequire binding|NativeScript retains packages loaded through a renamed createRequire binding|NativeScript retains packages loaded through an alias of a genuine loader)$\",\"AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\"]",
+        "preimage": {
+          "computedGitObjectID": "da12867ecdfb09fb1e5e202dbd8ffa97ac927f8d",
+          "bytes": 61616,
+          "sha256": "ea747952636142eb093bec4c668fde10947ad6a7219ad804e33324710605a742"
+        },
+        "postimage": {
+          "computedGitObjectID": "040f6b537d6bf6452cbc41077c4f59b1164b9e72",
+          "bytes": 61967,
+          "sha256": "9a618dd7fed9980543cca709b439c35424ea095b9ac8fb06133d36f83a18bde7"
+        }
+      },
+      {
+        "index": 11,
+        "label": "fresh runtime identity and146-file bytes before each child",
+        "offsetUTF8": 60349,
+        "beforeText": " started=datetime.datetime.now(datetime.timezone.utc).isoformat();tick=time.monotonic()",
+        "afterText": " runtime_before=runtime_inputs()\n started=datetime.datetime.now(datetime.timezone.utc).isoformat();tick=time.monotonic()",
+        "preimage": {
+          "computedGitObjectID": "040f6b537d6bf6452cbc41077c4f59b1164b9e72",
+          "bytes": 61967,
+          "sha256": "9a618dd7fed9980543cca709b439c35424ea095b9ac8fb06133d36f83a18bde7"
+        },
+        "postimage": {
+          "computedGitObjectID": "62ea45886824e5a878e4e066c9cf1a767a598bfe",
+          "bytes": 62000,
+          "sha256": "584baf4bf245d68172317c30f96d5a8aa4773927c2eb430f763fb59aef170f2c"
+        }
+      },
+      {
+        "index": 12,
+        "label": "retain actual before-phase qualification in raw result",
+        "offsetUTF8": 61087,
+        "beforeText": "\"stderr\":err.decode(),\"inputs\":inputs}",
+        "afterText": "\"stderr\":err.decode(),\"inputs\":inputs,\"runtimeInputsBefore\":runtime_before}",
+        "preimage": {
+          "computedGitObjectID": "62ea45886824e5a878e4e066c9cf1a767a598bfe",
+          "bytes": 62000,
+          "sha256": "584baf4bf245d68172317c30f96d5a8aa4773927c2eb430f763fb59aef170f2c"
+        },
+        "postimage": {
+          "computedGitObjectID": "083d0ca8713e89d5472b0f1a573736034ea7cadc",
+          "bytes": 62037,
+          "sha256": "25ddb2d20ef9cba96e2249beaac5d82560e5a805807b607b7e9e5384e9d3fec0"
+        }
+      },
+      {
+        "index": 13,
+        "label": "repeat exact runtime byte/version checks after each phase",
+        "offsetUTF8": 61308,
+        "beforeText": " run[\"allInputBytesUnchanged\"]=True;run[\"tmpRemaining\"]=sorted(x.name for x in tmp.iterdir())",
+        "afterText": " run[\"allInputBytesUnchanged\"]=True;run[\"runtimeInputsAfter\"]=runtime_inputs();run[\"tmpRemaining\"]=sorted(x.name for x in tmp.iterdir())",
+        "preimage": {
+          "computedGitObjectID": "083d0ca8713e89d5472b0f1a573736034ea7cadc",
+          "bytes": 62037,
+          "sha256": "25ddb2d20ef9cba96e2249beaac5d82560e5a805807b607b7e9e5384e9d3fec0"
+        },
+        "postimage": {
+          "computedGitObjectID": "d71b269ff011d5928a38983327cb603d084ae652",
+          "bytes": 62080,
+          "sha256": "b5c8e925e68add7450b85ce8205345836696b252f84e476ad57015ec3f865112"
+        }
+      }
+    ],
+    "groupCount": 13,
+    "allIntermediateForwardAndReverseIdentitiesExact": true,
+    "completeParentRestored": true,
+    "intermediateObjectStatus": "Intermediate identities are computed transformation checkpoints, not separately published Git blobs."
+  },
+  "originalExpectedOutcome": {
+    "status": "INFERRED_NOT_EXECUTED",
+    "baseline": {
+      "pass": 1,
+      "fail": 3
+    },
+    "candidate": {
+      "pass": 4,
+      "fail": 0
+    },
+    "control": "Genuine createRequire whose local identifier is require already works in the original.",
+    "preserveActualDifference": true,
+    "timing": "No same-current-input combined-four duration exists. Prior focused guide timing does not establish this cohort's duration. The original15s child/50s shared window remains unchanged; any real timeout is retained as failure, without automatic retry or bound changes."
+  },
+  "validation": {
+    "embeddedJSONParsedAndExact": true,
+    "sourceInverseUnicodeOffsetsVerified": true,
+    "all12SourceRowsSameAsFrozenReceipt": true,
+    "all146CompilerRowsSameAsPriorQualification": true,
+    "wholeAdapterForwardReverseExact": true,
+    "sourceNotCompiledOrExecuted": true,
+    "hostActions": 0,
+    "testsRun": 0,
+    "refsChanged": 0,
+    "productBodyChanges": 0
+  },
+  "readyFor": "Root source review and genuine three-field Node binding, current compiler/resource/namespace qualification, then the original two-phase execution only.",
+  "actualOutcomes": {
+    "baseline": null,
+    "candidate": null,
+    "resourceAdmission": null,
+    "processes": null
+  }
+}

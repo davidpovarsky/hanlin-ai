@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c5fbef6498954528a073dec067cb9f2b/script.py",
+    "[{\"arm\":\"baseline\",\"branch\":\"qa/bridge-insert-anchor-baseline-20261212-3be487f3\",\"sha\":\"8b3a6365928a7d2e994ac733dc68926730e3e854\"},{\"arm\":\"candidate\",\"branch\":\"qa/bridge-insert-anchor-candidate-20261212-3be487f3\",\"sha\":\"443de38c8e0e52702013ea32b373ea68d5e55ff5\"}]"
+  ],
+  "output": "{\"arm\": \"baseline\", \"branch\": \"qa/bridge-insert-anchor-baseline-20261212-3be487f3\", \"exactHeadReadBefore\": \"8b3a6365928a7d2e994ac733dc68926730e3e854\", \"workflow\": 360824688, \"inputs\": {\"validation_scope\": \"bridge-package\", \"package_test_filter\": \"MiniAppBridgeExactPayloadTests\", \"simulator_suite\": \"all\", \"simulator_tests\": \"\"}, \"startedUTC\": \"2026-12-12T06:58:12.107297+00:00\", \"finishedUTC\": \"2026-12-12T06:58:13.396407+00:00\", \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"\", \"dispatchAccepted\": true, \"resultPassed\": false}\n{\"arm\": \"candidate\", \"branch\": \"qa/bridge-insert-anchor-candidate-20261212-3be487f3\", \"exactHeadReadBefore\": \"443de38c8e0e52702013ea32b373ea68d5e55ff5\", \"workflow\": 360824688, \"inputs\": {\"validation_scope\": \"bridge-package\", \"package_test_filter\": \"MiniAppBridgeExactPayloadTests\", \"simulator_suite\": \"all\", \"simulator_tests\": \"\"}, \"startedUTC\": \"2026-12-12T06:58:13.396510+00:00\", \"finishedUTC\": \"2026-12-12T06:58:14.604430+00:00\", \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"\", \"dispatchAccepted\": true, \"resultPassed\": false}",
+  "duration": 2.56,
+  "returncode": 0
+}

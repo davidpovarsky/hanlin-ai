@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_APP6_RUNTIMECORE_PREPARATION_FAILURE_CUSTODY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "collector": "/root/presentation_sdk",
+  "provider": {
+    "jobLogsTool": "github_fetch_workflow_job_logs",
+    "jobStepsTool": "github_fetch_workflow_job_steps",
+    "runMetadataURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48757754006",
+    "jobID": 149889734950,
+    "runID": 48757754006,
+    "runAttempt": 1,
+    "headSHA": "1524c41f8f99ddf6019c02587d1969a4ea98c590",
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "event": "workflow_dispatch",
+    "workflowPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "status": "completed",
+    "conclusion": "failure",
+    "createdAt": "2026-12-11T09:49:34Z",
+    "startedAt": "2026-12-11T09:49:34Z",
+    "updatedAt": "2026-12-11T10:15:32Z",
+    "projectionBoundary": "The steps tool returns step summaries, not a full original job payload. No unreturned runner PID/group or exact step timestamps are invented."
+  },
+  "rawLog": {
+    "gitBlob": "e9909e724693bc634462a54f0b29208a9009b3e0",
+    "bytes": 5075672,
+    "sha256": "1891fbaa2b645604696ba1cafd43a80cc94cbedbe28f435ad637aceb926dbb17",
+    "fullReadbackExact": true,
+    "encodingBoundary": "UTF-8 encoding of the complete provider-decoded log. BOM, ANSI sequences, Unicode, timestamps and line endings preserved; no filtering or reencoding normalization."
+  },
+  "all55StepSummaries": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Live Activity Ã‚Â· refresh",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 2
+    },
+    {
+      "name": "Checkout repository",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Set up pinned RuntimeCore host Node",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Verify original OpenClaw source closure and parity",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 5
+    },
+    {
+      "name": "Prepare simulator logs and select stable Xcode",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Read the installed FoundationModels tool continuation interface",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Retain FoundationModels declarations before the application build",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Resolve current original MiniApp sources and exact build graph",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Preserve current original MiniApp build inputs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Prepare declaration-only metadata tool",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Prepare resolved original MiniApp native dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Restore simulator cloned Swift package dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Restore compatible simulator compiler state",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14
+    },
+    {
+      "name": "Report simulator cache mode",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15
+    },
+    {
+      "name": "Discard simulator compiler state for forced clean build",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 16
+    },
+    {
+      "name": "Create CI Config.xcconfig",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17
+    },
+    {
+      "name": "Prepare verified embedded RuntimeCore",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 18
+    },
+    {
+      "name": "Package current RuntimeCore host resources",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 19
+    },
+    {
+      "name": "Run RuntimeCore preflight",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 20
+    },
+    {
+      "name": "Export original prepared Hanlin SDK native artifacts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 21
+    },
+    {
+      "name": "Retain prepared Hanlin SDK native artifacts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 22
+    },
+    {
+      "name": "Resolve Swift Package dependencies",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 23
+    },
+    {
+      "name": "Record resolved diagnostics build provenance",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 24
+    },
+    {
+      "name": "Save validated simulator Swift package dependencies",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 25
+    },
+    {
+      "name": "Record simulator SourcePackages save status",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26
+    },
+    {
+      "name": "Restore unchanged simulator build input metadata",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 27
+    },
+    {
+      "name": "Capture simulator build input metadata",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 28
+    },
+    {
+      "name": "Stage modular headers into simulator Swift Package checkouts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 29
+    },
+    {
+      "name": "Stage exact original A2UI plugin schemas for the combined app graph",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 30
+    },
+    {
+      "name": "Retain prior unit manifests before the current test build",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 31
+    },
+    {
+      "name": "Build full arm64 simulator app",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 32
+    },
+    {
+      "name": "Measure same-run simulator no-op rebuild",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 33
+    },
+    {
+      "name": "Validate the current build-for-testing unit products",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 34
+    },
+    {
+      "name": "Save successful simulator compiler state",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 35
+    },
+    {
+      "name": "Record simulator DerivedData save status",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 36
+    },
+    {
+      "name": "Locate and scan simulator app",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 37
+    },
+    {
+      "name": "Live Activity Ã‚Â· refresh",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 38
+    },
+    {
+      "name": "Boot iPad Simulator and stage fixtures",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 39
+    },
+    {
+      "name": "Live Activity Ã‚Â· refresh",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 40
+    },
+    {
+      "name": "Stage the existing live provider account privately",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 41
+    },
+    {
+      "name": "Run simulator test suite",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 42
+    },
+    {
+      "name": "Verify bounded live evidence and remove the owned private account",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 43
+    },
+    {
+      "name": "Upload sanitized original live-provider acceptance",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 44
+    },
+    {
+      "name": "Verify affected Motion on the prepared app simulator",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 45
+    },
+    {
+      "name": "Analyze performance benchmark results",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 46
+    },
+    {
+      "name": "Run full Runtime Tooling acceptance and collect every group",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 47
+    },
+    {
+      "name": "Launch full app and verify runtime acceptance",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 48
+    },
+    {
+      "name": "Live Activity Ã‚Â· refresh",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 49
+    },
+    {
+      "name": "Collect simulator diagnostics",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 50
+    },
+    {
+      "name": "Clean up the owned compact UI simulator",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 51
+    },
+    {
+      "name": "Upload simulator smoke evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 52
+    },
+    {
+      "name": "Post Set up pinned RuntimeCore host Node",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 103
+    },
+    {
+      "name": "Post Checkout repository",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 104
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 105
+    }
+  ],
+  "observedFailure": {
+    "step": 18,
+    "name": "Prepare verified embedded RuntimeCore",
+    "outerCommand": "bash Scripts/Runtime/prepare-runtime-core.sh",
+    "nestedBuilder": "bash Scripts/Runtime/prepare-runtime-host.sh",
+    "testCommand": "node --test Tests/*.test.mjs",
+    "nodeVersion": "v24.5.0",
+    "runnerImage": "xcode-27-arm64",
+    "suite": {
+      "tests": 350,
+      "passed": 348,
+      "failed": 1,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "durationMilliseconds": 325721.25325
+    },
+    "test": "the same original service restores exact source and version after accepted failed and cancelled proposal analysis",
+    "source": "Tests/miniapp-visual-native-values.test.mjs",
+    "testLine": 268,
+    "assertionLine": 300,
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal",
+    "actual": "export const saved = \"untouched\";\n",
+    "expected": "import {Layout, Dip} from '@native-values/components';\nconst layout = new Layout();\nlayout.width={unit:\"dip\",value:1};",
+    "stepProcessExitCode": 1,
+    "exactFailureExcerpt": "2026-12-11T10:14:44.9880230Z ℹ tests 350\n2026-12-11T10:14:44.9884010Z ℹ suites 0\n2026-12-11T10:14:44.9885130Z ℹ pass 348\n2026-12-11T10:14:44.9885590Z ℹ fail 1\n2026-12-11T10:14:44.9886180Z ℹ cancelled 0\n2026-12-11T10:14:44.9886700Z ℹ skipped 1\n2026-12-11T10:14:44.9887260Z ℹ todo 0\n2026-12-11T10:14:44.9887820Z ℹ duration_ms 325721.25325\n2026-12-11T10:14:44.9888190Z \n2026-12-11T10:14:44.9888830Z ✖ failing tests:\n2026-12-11T10:14:44.9889160Z \n2026-12-11T10:14:44.9889740Z test at Tests/miniapp-visual-native-values.test.mjs:268:1\n2026-12-11T10:14:44.9891010Z ✖ the same original service restores exact source and version after accepted failed and cancelled proposal analysis (4498.034875ms)\n2026-12-11T10:14:44.9892150Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n2026-12-11T10:14:44.9892770Z   + actual - expected\n2026-12-11T10:14:44.9894930Z   \n2026-12-11T10:14:44.9895570Z   + 'export const saved = \"untouched\";\\n'\n2026-12-11T10:14:44.9896560Z   - \"import {Layout, Dip} from '@native-values/components';\\n\" +\n2026-12-11T10:14:44.9897200Z   -   'const layout = new Layout();\\n' +\n2026-12-11T10:14:44.9897840Z   -   'layout.width={unit:\"dip\",value:1};'\n2026-12-11T10:14:44.9898460Z   \n2026-12-11T10:14:44.9899390Z       at TestContext.<anonymous> (file:///Users/runner/work/_temp/hanlin-runtime-host.ILcZO0TD/Tests/miniapp-visual-native-values.test.mjs:300:68)\n2026-12-11T10:14:44.9900480Z       at async Test.run (node:internal/test_runner/test:1088:7)\n2026-12-11T10:14:44.9939760Z       at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {\n2026-12-11T10:14:44.9955910Z     generatedMessage: true,\n2026-12-11T10:14:44.9957220Z     code: 'ERR_ASSERTION',\n2026-12-11T10:14:44.9958420Z     actual: 'export const saved = \"untouched\";\\n',\n2026-12-11T10:14:44.9959520Z     expected: `import {Layout, Dip} from '@native-values/components';\\nconst layout = new Layout();\\nlayout.width={unit:\"dip\",value:1};`,\n2026-12-11T10:14:44.9962270Z     operator: 'strictEqual'\n2026-12-11T10:14:44.9963210Z   }\n2026-12-11T10:14:48.4493900Z Runtime Host preparation failed: Command ['bash', '/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/Runtime/prepare-runtime-host.sh'] returned non-zero exit status 1.\n2026-12-11T10:14:48.8095370Z ##[error]Process completed with exit code 1.\n"
+  },
+  "actualPriorPreparation": {
+    "resolutionStep": 9,
+    "resolutionStatus": "success",
+    "nativeDependenciesStep": 12,
+    "nativeDependenciesStatus": "success",
+    "reportedResolverChanges": 21,
+    "reportedVersions": {
+      "expo": "58.1.2",
+      "reactNative": "0.88.2",
+      "nativeScriptCore": "9.1.4",
+      "nativeScriptIOS": "9.1.1"
+    },
+    "reportedSDKStage": {
+      "inputSHA256": "5d91d5c59e47dd4a0027a68b5d374134c017ee7762cdfac76e9d5593b4631738",
+      "files": 26984,
+      "engines": [
+        "expo",
+        "nativescript",
+        "scriptwidget"
+      ]
+    },
+    "postResolverVectorBoundary": "Original resolution/patch/native-source ZIP artifacts are retained by GitHub. This receipt records the log-reported vector and artifact identities; it does not claim a full extracted post-resolution byte inventory."
+  },
+  "originalArtifacts": [
+    {
+      "id": 16510527681,
+      "name": "AI_Hanlin-iOS26-simulator-smoke-logs",
+      "size_in_bytes": 1627397,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16510527681",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16510527681/zip",
+      "expired": false,
+      "created_at": "2026-12-11T10:14:52Z",
+      "expires_at": "2026-12-25T10:14:50Z",
+      "updated_at": "2026-12-11T10:14:52Z",
+      "digest": "sha256:e98c7786ef6d573adab3c2e2c79cfe6c4db2f9f4105f938ebf736d96f54b47c7",
+      "workflow_run": {
+        "id": 48757754006,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+        "head_sha": "1524c41f8f99ddf6019c02587d1969a4ea98c590"
+      }
+    },
+    {
+      "id": 16507712991,
+      "name": "miniapp-upstream-inputs-full-app-simulator-smoke-48757754006",
+      "size_in_bytes": 1562392,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16507712991",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16507712991/zip",
+      "expired": false,
+      "created_at": "2026-12-11T09:53:06Z",
+      "expires_at": "2027-01-10T09:53:04Z",
+      "updated_at": "2026-12-11T09:53:06Z",
+      "digest": "sha256:d06e71215cfc316bca8d3367e40b9114fab2c4220f8ad0082225c9604071e199",
+      "workflow_run": {
+        "id": 48757754006,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+        "head_sha": "1524c41f8f99ddf6019c02587d1969a4ea98c590"
+      }
+    }
+  ],
+  "nativeDisposition": {
+    "app6CaseCountStarted": 0,
+    "buildForTestingStep32": "skipped",
+    "currentProductValidationStep34": "skipped",
+    "testSuiteStep42": "skipped",
+    "app6ActualResults": null,
+    "hostArchiveAcceptance": "Not produced/accepted by the failed builder",
+    "noHistoricalAcceptancePromoted": true,
+    "knownPIDGroupClosure": null
+  },
+  "operations": {
+    "hostCalls": 0,
+    "testsRunByReviewer": 0,
+    "retries": 0,
+    "ciDispatches": 0,
+    "workflowOrRefChanges": 0,
+    "rawFailurePreserved": true
+  }
+}

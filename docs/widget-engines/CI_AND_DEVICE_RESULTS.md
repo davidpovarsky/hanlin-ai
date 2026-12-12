@@ -260,3 +260,164 @@ Added in `HanlinDualWidgetEnginesTests.swift`:
 - **Asana Status:** READ-ONLY.
 - **Latest Physical iPad Verification (2026-11-09):** `OWNER_EXECUTED_FAIL_89401` — owner confirmed failures and supplied the Home Screen instance-picker integrity-error screenshot plus microphone route-change self-stop. The conditional diagnostic button was inaccessible to the owner; do not repeat that collection request. A real fractional-timestamp historical-envelope regression was reproduced and corrected in follow-up, with 40 store/dual-engine tests plus seven JS tests passing in [42528052562](https://github.com/davidpovarsky/hanlin-ai/actions/runs/42528052562) at `8305fff7`. This does not prove repair of the owner's exact persisted store. See [approved execution report](../voice-recording/APPROVED_PLAN_2026-11-08.md); no new distribution or physical PASS.
 
+## 2026-12-11 — Expo generated-output collision protection
+
+### Existing f191 Host and shipping-documentation result
+
+[Run 48850931167](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48850931167), job `150215845851`, executed the original Host and shipping-documentation route at `f191d0ee5689491b3fb939112cd395a1cb3c0b16`: **356 tests, 355 passed, 0 failed, 1 skipped**. All 43 authoring callbacks passed; the skipped long-running Node deadline case remains unaccepted. The documentation check passed 14 source blocks, 7 JSON blocks and all four guide projects. The [execution review](evidence/expo-output-collision-intake01/F191-HOST-ACTUAL-PEER.json) and [subsequent artifact review](evidence/expo-output-collision-intake01/F191-ARCHIVE-ACTUAL-PEER.json) bind these results and the archived source/SDK bytes to that exact run.
+
+### Focused Expo collision regression
+
+The original callback `Expo resources cannot replace generated bundles or source maps` ran with the same final test source `13c94798` in both arms, using genuine retained SDK tooling. Baseline `b941d413` produced **0 passed / 1 intended failure** when a resource overwrote `bundle.js`; that failure stopped the callback before its source-map case. Candidate `d0850731` produced **1 passed / 0 failed**, with no skip or cancellation. Its one callback completed both sequential `bundle.js` and `bundle.js.map` cases, including exact input preservation, the collision diagnostic and absence of a published output. These are two cases within one counted test. All 43 older callbacks were unselected. See the [actual result](evidence/expo-output-collision-intake01/EXPO02-RESULT.json) and [independent review](evidence/expo-output-collision-intake01/EXPO02-ACTUAL-PEER.json).
+
+### Combined integration status
+
+The integration candidate combines that authoring guard and regression with `prepare-runtime-host.sh` source `931e72cd`, which supplies its already-staged SDK to the original `npm test` invocation through `HANLIN_AUTHORING_EXPO_SDK`. **The combined producer, full Host suite and shipping-documentation CI are PENDING on the combined source.** The prior f191 result does not accept this added callback or producer change. Generated audit/reachability documents and source fingerprints must come from the original preparation route for the combined source. Apple native builds, simulator/device execution and physical Shortcuts/Share/Snippet acceptance are **NOT_RUN by this change's recorded validation**.
+
+## 2026-12-11 — Combined Expo protection: exact 2aa Host/docs and archive acceptance
+
+The original combined-source gate recorded as pending above completed at `2aa25b2182455c22522e241fa133ac0a2bcbf285` (tree `bda71f14320b42c1eaf05993eef01096ab610703`). [Run 48878622324](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48878622324), Ubuntu job `150313930354`, completed successfully at 21:27:51 UTC. This acceptance is scoped to that exact source.
+
+The full original Host suite reported **357 tests: 356 passed, 0 failed and 1 skipped**, with no cancelled or todo tests. All **44 authoring callbacks passed**. The sole skip remained `actual Node job crosses 300 seconds with no hidden deadline`. The original producer `931e72cd` supplied its already staged genuine SDK to the added Expo callback; its one counted test completed both sequential `bundle.js` and `bundle.js.map` collision cases. The original shipping-documentation check passed **14 source examples, 7 JSON examples and four projects**, with zero diagnostics and the existing ten exclusions. All six other workflow jobs were skipped.
+
+The actual provider artifact `16571680888` was independently acquired and checked: 86,463,616 bytes, SHA256 `0d2bbe7b8175e5cbc9f59e90ef0530bd0be1686375868b5dc9a01c9f92dc91a0`. The inner Host ZIP was 82,073,780 bytes, SHA256 `4a37b248e5af31b1399025e1edf8308c4ac8bdad8b4cb8dbbbd1cfbf5fba1ec8`. The bounded data-only inspection checked all 28,872 entries, all 25,759 declared SDK payloads with no extras, the complete 466-row current source vector, 48 Host files, 27 guides and four prepared documents. The vector SHA256 was `afdc6ab8fa6eaecf3838c2c792d16d5094b20149f50080b06d7f556ca6d7b1d0`. The exact current four-document patch and derivation are retained; generated provenance was not inherited from f191.
+
+[Current evidence and immutable object map](evidence/host-docs-2aa25-ci01/README.md) anchors the full CI log/provider, independent CI review, both actual custody results and closures, the original readers and their exact inputs, and the final [integrated archive review](evidence/host-docs-2aa25-ci01/ACTUAL-PEER.json). The data inspection did not rerun tests, a producer or a fingerprint command. Repeated physical observations confirmed all recorded process groups were absent and retained source/archive identities were unchanged.
+
+The binary archive remains in owned volatile tmpfs custody; **encrypted archive transfer is pending**. This record does not accept a later commit's freshly generated fingerprint, a Mac proof import, Apple/native execution, or physical Shortcuts/Share/Snippet and next-action behavior. The earlier entries and their historical scopes remain unchanged.
+
+## 2026-12-11 — Get MiniApp Result: public pre-cancellation
+
+The exact candidate `8ba4b9d88948bf125747272bc80739f0644e6c8f`, based on `2f494cc6b5874c0627d48b88cc461294fe99a2a1`, adds `Task.checkCancellation()` after invocation UUID validation and before default host/store resolution. Invalid UUID precedence, ordinary host resolution and the exact-invocation result reader remain unchanged. The tested production `f40e47bd` and final test `7d35f2a7` are retained exactly, including the nonfatal `var intent` warning.
+
+The original `widget-package` workflow selected only `preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution`. [Baseline run 48893726877](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48893726877) at `7e2ae935` compiled successfully and reported one intended failure from `.notConfigured`. [Candidate run 48893835961](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48893835961) at `8ba4b9d8` reported one selected test passed. Both used the same final test, Xcode 27.2 (`27B52`) / Swift 6.4.2, and each passed nine original JavaScript prerequisites. The ten earlier Get methods were unselected; no full eleven-method / twenty-case execution is inferred.
+
+[Focused evidence and independent acceptance](../miniapp-sdk/evidence/get-result-pre-cancel01/README.md) retain the complete provider/logs, both artifact identities and all six raw members, original source/gate snapshots and the separate in-memory artifact-reader terminal. Acceptance covers the public pre-cancelled call and malformed-ID precedence in the real unconfigured package host. Configured-app operation, real Shortcuts/Share/Snippet next-action behavior, simulator/device UI and physical acceptance remain open. The original workflow and all dependency locks are unchanged.
+
+
+
+## 2026-12-12 — public Cancel pre-cancellation boundary
+
+The original public Cancel entry now checks task cancellation after UUID validation and before resolving the default store. The 37-byte production addition preserves the existing request-cancellation helper, background execution policy, invocation identity and all 25 older queue-test methods. The candidate source/test blobs are `45d525c33b6c5c6fbf4ef60ee3016d122d331981` and `e0a25d58fce3be8e11dd915a4998b1e2f7b52116`.
+
+Original workflow `360824688` compared baseline `88e2c51a9f7ece13df38eade48fa900c719556c6` ([run 48902933029](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48902933029), job150398342190) with candidate `969d93057328f15753cac9a5711f87c965962302` ([run 48902935824](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48902935824), job150398351550). Both are direct children of `b197251cf171040b7e308cccb5a678b1409d67eb` and use the same final test. Both compiled; the single selected baseline test failed as intended with `.notConfigured`, and the candidate's single selected test passed. Each original Node prerequisite passed9/fail0/skip0. Two other workflow jobs were skipped in each run. Xcode27.2/27B52, Swift6.4.2; GitHub Actions runner, not Scaleway.
+
+Full native comparison and exact ZIP/member custody are in [the Cancel evidence record](../miniapp-sdk/evidence/cancel-public-pre-cancel01/README.md). Source counts26methods/30expandedcases are not executed totals. No configuredhost, realShortcuts/Share/Snippet/device result is inferred. Integration preserves the exact tested Packages tree; its docs/evidence update is not a new CI run or new acceptance for historical results.
+
+## 2026-12-12 — Run Script Action public pre-cancellation boundary
+
+The existing public `HanlinInvokeScriptActionIntent` now checks task cancellation after its original generation/JSON/identifier validation and command construction, before resolving the default host store. Its foreground policy, queue, continuation and original ten test methods remain unchanged. Candidate production `f5f9e4f05bac7ae9eb0b139966f746b479ae6f3f` and final test `c8ff155cedc08fa73c38d4cb0e74794b98d42e53` received source peer `2775b798` and actual native peer `051e8409`.
+
+The unchanged original workflow compared baseline `fac081098abf01769d25fd789d997feff77c7b08` ([48906503004](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48906503004), job 150410669179) with candidate `f88a0d695a37a41aa3a462d014b333ca36c80c83` ([48906505780](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48906505780), job 150410678763). Both are direct children of `84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1` with the same final test. Both compiled (398.73s/361.98s); the baseline's one selected test reproduced `.notConfigured`, and the candidate's one selected test passed. Each original Node prerequisite passed 9 / failed 0 / skipped 0; two other workflow jobs were skipped. Xcode 27.2/27B52 and Swift 6.4.2 on original GitHub Actions runners, with no Scaleway allocation and no CI rerun.
+
+[Full source and native evidence](../miniapp-sdk/evidence/run-script-public-pre-cancel01/README.md) includes exact ZIP/member custody, complete job/provider records and the retained initial response truncation followed by two complete read-only artifact fetches. Candidate 11 methods / 17 expanded cases are source counts; no full-suite, configured-host, actual foreground/Shortcuts/Share/Snippet/device acceptance is inferred. Exact tested Packages identity is preserved in the integration; no new integration-head execution is claimed.
+
+## 2026-12-12 — Public Await cancellation before host resolution
+
+The original `HanlinAwaitInvocationResultIntent` now checks task cancellation after UUID validation and before resolving its default host store. Its existing wait loop, terminal mappings and `openAppWhenRun = true` policy remain unchanged. The 37-byte addition and 1,414-byte appended public regression preserve every original source/test byte outside those additions.
+
+The unchanged original widget-package workflow compared baseline `17395b015ee0ff89c670e8043b5c27033c8ee216` ([48910202298](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48910202298)) with candidate `d579c985a00e697116b378541da7a8518efea138` ([48910205263](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48910205263)), both direct children of `0269272d`. Both compiled (328.01s/356.90s). The baseline's one selected test reproduced `.notConfigured`; the candidate's same one selected test passed. Both original Node prerequisites passed 9 / failed 0 / skipped 0, with two other jobs skipped per arm. Xcode 27.2/27B52, Swift 6.4.2, original GitHub Actions runners.
+
+[Full source and native evidence](../miniapp-sdk/evidence/await-public-pre-cancel01/README.md) retains source/ownership intake, independent reviews, complete logs/provider records and all six original artifact members. Each exact ZIP was read in one complete call without native replay. Source counts of 12 methods / 21 expanded cases are not full-suite execution. No configured-host, actual foreground, real Shortcuts/Share/Snippet/device or standalone SDK native acceptance is inferred. The integration preserves the tested candidate's complete non-doc source; no new integration-head CI execution is claimed.
+
+Independent actual native peer `897a13ef` accepted the one selected comparison and original Node prerequisites without correction or replay.
+
+## 2026-12-12 — Combined Get, Queue and Widget Host regressions on integrated source
+
+The unchanged original widget-package workflow ran all three suites together at exact integrated commit `0cc5a010e113cbf44a68fcca433768708b8995cf`, after the public Get, Cancel, Run Script Action and Await pre-cancellation fixes were composed. [Run 48913081955](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48913081955), job `150433171867`, completed successfully on attempt 1. The full package compiled in 286.09 seconds on Xcode 27.2/27B52, Swift 6.4.2, arm64 macOS 27.0.0.
+
+Swift Testing reports **49 tests in 3 suites passed**. The complete log joins every one of the 49 source methods to an actual start and PASS. Eight parameterized methods additionally record all 27 argument starts and their explicit case-count PASS lines; with the 41 non-parameterized methods, this establishes **68 expanded cases passed**, without counting those cases as another test run. The Get, Queue and Widget Host suites account for 12/26/11 methods and 21/30/17 expanded cases. The original Node prerequisite independently passed 9, failed 0 and skipped 0. Both other workflow jobs were skipped by the unchanged widget-package scope.
+
+[Complete source qualification, provider records, logs, coverage mapping, original artifact custody and independent review](../miniapp-sdk/evidence/combined-native-three-suite01/README.md) are retained together. The 10,413-byte original artifact has SHA-256 `c40ce936d7efcda1e6a6fac9804b0a6438e0b0459aee006292bf67fe7caab2d2`. After transient context restoration, a second read-only retrieval recovered the same immutable three log members; no native execution was repeated.
+
+This is actual combined macOS package acceptance for the exact integrated source. Real Shortcuts/Share/Snippet interaction, physical iPhone/iPad, current standalone SDK iOS-host builds, signing and distribution remain separate open gates. A later documentation-only successor preserves the entire tested non-doc source; it is not represented as another native run.
+
+
+## Live Activity native-branch TypeScript discrimination — 2026-12-12
+
+The existing `NativeSurfaceLiveActivityOptions` now excludes `scriptWidgetEntrypointID` and `widgetInstanceID` with optional-never properties. The existing source and packaged facade fixtures retain their prior assertions and cover structural mixed-selector values. The original native selector/object-state behavior remains unchanged; object-state values may still match the ScriptWidget branch.
+
+Actual original producer job `job_2ef49f51ff5f` completed naturally in30.8s. With identical final fixtures, the old production type failed the original source-valid gate (exit1); candidate `--write` and `--check` both passed. The candidate passed19 original Node cases (13 top-level+6 nested), zero failures/cancellations/skips/todo. Compiler fixture gates are separate and are not counted as extra Node tests. No detailed baseline diagnostic vector or downstream baseline acceptance is claimed.
+
+The actual generator produced10 outputs,9 changed. Beyond their original four-source digest banners, only the68-byte optional-never declaration insertion differs; package.json and all JavaScript bodies are unchanged. All12 product-path preimages were read at a224 and the nine outputs were published from actual captured bytes. Independent peer `43eb3357b708e64cdcc70179db1384b100dd76ff` accepts this exact source/actual scope.
+
+Independent physical closure `f55abf1a1f6be8709a2c3b90dfef92a64c3ee8e1` joins58 source/output files,18 logs,19 event lines and10 known PID/PG pairs absent twice at03:50:41.544/.804UTC. Complete89,749-byte RESULT SHA256 `1904291c80b7bef68c67141e2f9b972c5eac4c203dc1fe383dfbc36838c2db59` was recovered exactly; first observer inventory error and later transport truncation remain documented, with no execution replay. Peak sampledRSS644,231,168B was below its separately admitted1.5GiB bound; earlier128MiB qualification remains RESOURCE_FAIL.
+
+[Full source, actual evidence and scope](../miniapp-sdk/evidence/live-activity-native-discriminator01/README.md). No Apple/Expo/full Host/physical Shortcuts acceptance, new integration-head CI, SDK repin, workflow change, main merge, signing or distribution is inferred.
+
+
+## 2026-12-12 — Bridge locale identifier aliases: selected original package acceptance
+
+Integrated source: exact released `MiniAppContracts.swift` blob `3012590cafa556107fe7ad830e39043b323d14cc` (+178 bytes), corrected real Foundation fixture `e8808ca06e6da94fb8608edc32f38f2e8c5eebf7`, and the existing workflow's `bridge-package` selection `9467c6d1a1d01cb4faa5da5372f3398f8355e803` (+505 bytes). This reuses the original catalog and focused job; no engine, store, catalog or workflow was added.
+
+[Baseline run 48931041235](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931041235), exact head `9ffa1ff7f8378c897d0d243e91a9004ec4121148`, compiled and failed only the four intended en_GB/sr_Latn_RS title/subtitle lookups. [Candidate run 48931043256](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931043256), exact head `454832f1b8bab96d47abae82519f784a397955c2`, compiled and passed both selected Swift methods: three parameterized cases plus the ordinary exact-key precedence case. Both original Node prerequisites: 9 PASS, 0 failures/skips/cancellations/todos. Xcode 27.2/27B52, Swift 6.4.2, Node 24.5.0.
+
+Initial runs 48929206047 and48929208447 remain FAILED with six/two issues. The corrected fixture changes only an invalid Foundation input-spelling assumption; actual catalog assertions remain intact. Full first and corrected logs, provider metadata, all six raw artifact members, independent peer and Root acceptance are [retained together](../miniapp-sdk/evidence/bridge-locale-identifier01/README.md). Root independently reconstructed both production additions and all six workflow groups, and verified all raw artifact identities/whole-console joins.
+
+Scope: selected locale suite only. Exact Bridge package source is carried into the integration by tree identity; no new CI execution on the integration commit is asserted. Full Bridge/app Host/Share/Snippet/Shortcuts/physical-device/signing/distribution gates remain separate. Core capability-set QA and execution are outside this commit.
+
+
+## 2026-12-12 — Original MiniApp capability-set registration: selected package acceptance
+
+The released68929 donor was composed with current responseValidatorFactory/cancellation/redacted-audit and Host schema/expectedAction boundaries. Two singleton APIs retain full replacement semantics; new Set registration stores capabilities/factory/handler atomically. The Host registers action∩app capabilities once. Source peerd989ac37 and Root verified the exact four-file/6-group135+/18− composition.
+
+[Original run48931640615](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931640615), exact candidate154cecc8d5dfde79f8f9972e39a7f104576fa889, workflow360824688/widget-package, attempt1, SUCCESS. Swift11methods/22expandedcases (18actual argument starts+4ordinary) including all19old response cases and both new capability/factory cases. The donor's7internal outcomes are one framework test. Original Node9PASS/0FAIL/0SKIP/0CANCEL/0TODO. Xcode27.2/27B52,Swift6.4.2,Node24.5.0; build335.10s.70warning lines remain in full rawlog0405b0fb; no compiler-error or warning-free invention.
+
+Artifact16598690807:10,431B/84d31d5b8b0423cc650e5f0ac723ca30f4567604a3875dd3ae4f33293875ff43;3members61,134B all read/CRC/hash checked and durably published. Package/toolchain whole-console joins exact. Node whole-span join removes exactly one recorded interleaved swift-driver stderr line. [Complete source, execution, custody and limits](../miniapp-sdk/evidence/core-capability-set01/README.md).
+
+The whole HanlinPlatform tree is tested2bb177799107e615677e22f62e139b2a528174c0; the separate Bridge update cannot change this package's local dependencies. Existing widget-package route remains equivalent but the actual run is bound to old workflowd977, not claimed rerun on integrated9467. The app Host file is source-reviewed only. Installed manifest plural parsing and the real two-capability+schema Host fixture remain pending; real Shortcuts/Share/Snippet/devices/standaloneSDK/signing/distribution are NOT_RUN here. No absent-API baseline or unselected suite was invented.
+
+
+## Original collision-index custody — actual export preserved (2026-12-12)
+
+Evidence: [original exporter custody](../miniapp-sdk/evidence/expo-collision-index-custody01/README.md). Job `job_b730b82a9b8b` exited 0 in 5.91 s: one POST, one full GET, all 1,898,858 stdin bytes delivered, sampled inclusive peak 82,059,264 B under 128 MiB. The exact gzip `dba1e103deb75459e97ab166c2705c09339050d3` contains all 28,872 file and 4,399 directory rows; decompressed SHA-256 `ab13e39e8f5832c25f5f95d1c858636b5a8cb0e8876837fd20d2dbe3493f2668` equals the original terminal digest. This fills durable row custody; the earlier truncated stdout remains truncated and historical failed attempts remain failures.
+
+Root acceptance `ec636dbb475e4cda2158dafb4333bc22b04058df` checks the complete provider/stdout/source-input identities and known-process closure twice. Source indexes/payloads/recovery ZIPs remain intact. No repeated payload comparison, resource retirement, native/physical acceptance, SDK repin, lock edit or deployment is claimed. Any later retirement requires fresh separate admission and the original automatic sibling backup. This commit changes evidence only; the accepted Core and Bridge source cohorts remain identical.
+
+
+## Installed action capability declarations and current generated docs (2026-12-12)
+
+The original HanlinScriptStore manifest adapter and original Node audit now accept plural action `capabilities` with presence-based precedence over the legacy singular `capability`. Order, duplicates and empty arrays are preserved; explicit invalid/null plural values fail the indexed manifest/schema validation instead of falling back. An absent plural field retains the entire legacy route. No new registry, action engine or app-level permission grant is introduced. The installed Expo fixture uses two capabilities plus input/output schemas; its original Host acceptance method is authored and source-reviewed but remains **NOT_RUN**.
+
+The six source paths were frozen at `b9b916126d4104a8d0b41cbeacede7c298dffa5c`. The final intake also contains the independently accepted Bridge change below. All nine modified source/workflow paths versus `bc1b05757edf45c215a20bb420c8320130ea1ad7` are pinned in source preflight `09ba10ac5b6424a757561805baedca27e64281cd`; final integration does not relabel earlier executions as runs of its new head.
+
+| Actual gate | Baseline | Candidate | Scope |
+| --- | --- | --- | --- |
+| Original Swift ScriptStore suite | 24 methods / 50 expanded cases pass; 6 methods / 29 cases fail, 64 issues | 30 methods / 79 expanded cases pass, 0 issues | Runs 48936924873 / 48936926854; original 22 methods/34 cases plus 8 methods/45 cases |
+| Original manifest audit | 0 pass / 3 fail | 3 pass / 0 fail | Existing Node test command and exact 25-file source input |
+| Original Host-only CI | Not a new baseline run | 356 pass / 0 fail / 1 original skip, 357 total | Run 48938887904, job 150518786526; other six jobs skipped |
+| Installed native Expo Host fixture | NOT_RUN | NOT_RUN | Source acceptance does not execute the app |
+
+Both Swift arms also passed the original Node9 suite. The complete Swift logs retain 27/28 unique ANSI-normalized repository warning headers; the old plain-text count of 8 was incomplete. The Host run retains 75 npm warning lines. No warning-free or full-app acceptance is claimed.
+
+The actual Host artifact `16601438528` is 86,532,037 bytes, SHA-256 `d331ec9c9a050e080aca35eb5f9d59ba0e0e171e9c428e622edcedfb893671f4`. All 17 members were CRC/hash checked; 14 metadata members totaling 178,964 bytes were retained. The accepted corrected collector exited 0 in 7.09 seconds, and its recorded PIDs/process groups were absent in two closure samples. The prior pre-GET tmpfs refusal remains a separate failed attempt. Root metadata acceptance is `2d4216ab7b18dc3e9fa6952b246949deef18f2e4`; full raw custody and limits are in [the capability evidence](../miniapp-sdk/evidence/installed-action-capabilities01/README.md).
+
+Four generated documents were recovered from that actual run's 95-hunk patch, with exact positions, context, counts and whole-file inverse checks; independent peer `7dde275acebc9e55dc740692d4e3af91d319e731` is clear. Their original producer remains `b9b916126d4104a8d0b41cbeacede7c298dffa5c`. The 104 documented source inputs are unchanged by the later Bridge files and workflow filter; no producer rerun or fabricated integration-head timestamp was used. The reachability matrix still has 100 source-derived cells and **zero executed end-to-end cases**.
+
+## Bridge insert rejects a changed selection anchor (2026-12-12)
+
+The original `MiniAppTextEditing` insert route now performs the same byte-exact UTF-8 selection-anchor check already used by replaceSelection, after its existing range check. The production delta is 125 bytes. One new test method was appended; all four existing methods retain their exact source bytes. The existing bridge-package workflow only adds this exact test-filter value to its original condition.
+
+| Original CI arm | Head | Swift result | Original Node result |
+| --- | --- | --- | --- |
+| Baseline, run 48944394059 / job 150536687554 | `8b3a6365928a7d2e994ac733dc68926730e3e854` | 4 pass, 1 failed method with exactly 2 issues | 9 pass, 0 fail/skip/cancel/todo |
+| Candidate, run 48944395958 / job 150536690980 | `443de38c8e0e52702013ea32b373ea68d5e55ff5` | 5 pass, 0 issues | 9 pass, 0 fail/skip/cancel/todo |
+
+Both builds completed before test execution (39.09 s / 55.74 s). Baseline failures are the two new throws expectations for changed Hebrew/canonical Unicode selection bytes, not compile failures. The two QA trees differ only in the 125-byte production guard. All other original jobs and both cache steps were skipped. There were exactly two dispatches and no retries or reruns.
+
+Root acceptance `388b4d16f4fd04402a7ce1f706e5445bad4913cd` joins full consoles, provider metadata, original reader and all six raw artifact members (8,496 bytes). Five members are exact contiguous console spans after timestamps; the baseline Node log is the documented ordered projection that removes only one interleaved swift-driver line. No PID/process-group closure is asserted because this original reader did not record them. [Full Bridge evidence](../miniapp-sdk/evidence/bridge-insert-anchor01/README.md).
+
+This intake changes no SDK version or dependency lock and performs no Main merge, signing or distribution. Installed native Host, physical devices, real Shortcuts/Share/Snippet interaction and returning data to the next Shortcut action remain their separate pending acceptance gates.
+
+
+## TaskWorkspace mounted UI prerequisite failure — 2026-12-12
+
+Actual original run48948741841/job150550670334/attempt1 used exact integration3657b16492ab3309b52c689d56a984369c449c11. Project generation succeeded, then package resolution exited74 because the pinned private task-visualization-kit c26ea9b07345e0950d2849830bb6e8883016d626 could not authenticate its HTTPS clone. Compilation and XCTest were not reached; the six selected original methods remain NOT_RUN. All28 unrelated jobs were actually skipped.
+
+Actual tools: Xcode27.2/27B52, Swift6.4.2, XcodeGen2.48.0. This generated UI project has no iTorahShortcutsKit dependency. Original performance phase measurements were preflight24s, preparation2s, resolution63s and diagnostics6s; estimated savings are not measurements or test acceptance.
+
+One bounded artifact read naturally returned0 in0.79s. All23 members were read/CRC/hash checked;18 complete path bodies totaling10,826B are retained and five larger environment/proof bodies are hash-only. The156,556B ZIP has SHA256 2a7542973b66c50ec8d3833d48f152113b815cc0b38bab5b51aa0a6afd3463ea. No ZIP publication, full prepared inventory custody or independent process/simulator closure is claimed.
+
+Root957381ceecb7e6dc3680a3c222f574f025c00f0b independently read all25 unique evidence objects/164,455B and joined the actual provider, logs, source, artifact and all retained bodies. See docs/miniapp-sdk/evidence/taskworkspace-ui-20261212. Final source-integration peer e0b8025b84837eb9f74fe56dbd4f4c759ea76350 is also anchored under installed-action-capabilities01.
+
+The next prerequisite is the existing owner's authorized read route for TaskVisualizationKit. No unchanged redispatch, source workaround, credential/secret creation, new Main merge or release occurred. Product/workflow/lock trees remain exact3657; no execution on this evidence-only descendant is inferred.

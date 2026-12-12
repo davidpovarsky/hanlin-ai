@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ORIGINAL_LOADER4_RUNNER_SOURCE_AND_CURRENT_DATA_BINDING_PEER",
+  "reviewer": "/root/presentation_sdk",
+  "dispatcher": "/root",
+  "verdict": "CLEAR_SOURCE_ONLY_PENDING_ORIGINAL_BOUNDED_EXECUTION",
+  "blockingFindings": [],
+  "finalRunner": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "7b0e206296d726062d1399322317ffdfa5566ea9",
+    "bytes": 62169,
+    "sha256": "b59a545a3ebe54ef47803e75cb87656cb14889f91d17f031279a558b09cec766"
+  },
+  "originalParent": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "bbfeb2566b6811fe44da6e181e687f159066096d",
+    "bytes": 30415,
+    "sha256": "3f37249271d78d9fba3cd70f15c059cca6643f07f628f799ef64e3580a6a1a6a"
+  },
+  "fetchedPacket": [
+    {
+      "role": "runner",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "7b0e206296d726062d1399322317ffdfa5566ea9",
+      "bytes": 62169,
+      "sha256": "b59a545a3ebe54ef47803e75cb87656cb14889f91d17f031279a558b09cec766",
+      "completeUTF8ReadbackVerified": true
+    },
+    {
+      "role": "binding",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "86ba06144ef3f3154345b848ed0dae357309f2cf",
+      "bytes": 6753,
+      "sha256": "21b4afacf13cee31bc07ee22e26de9a461ed9858a910881d7ff199e4a24ea480",
+      "completeUTF8ReadbackVerified": true
+    },
+    {
+      "role": "inverse",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "a3d384113e90d9e872d334470954ec3e87672e98",
+      "bytes": 122098,
+      "sha256": "ca9a13a61c3325ee8fb1f4c8341f07d6e9f0ff207bec550c43fa7d1954394633",
+      "completeUTF8ReadbackVerified": true
+    },
+    {
+      "role": "pending",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d71b269ff011d5928a38983327cb603d084ae652",
+      "bytes": 62080,
+      "sha256": "b5c8e925e68add7450b85ce8205345836696b252f84e476ad57015ec3f865112",
+      "completeUTF8ReadbackVerified": true
+    },
+    {
+      "role": "readback",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "7984552a4b44fdd30ab6339ba560392975d68c57",
+      "bytes": 941,
+      "sha256": "f7af48210ab4ccc83d0e15c2ba2f7d5c498f67e6aab05e1f6fefbc11d2177935",
+      "completeUTF8ReadbackVerified": true
+    },
+    {
+      "role": "pendingReadback",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "165c1a42bc516de32be16d82b848fd7e23c8a774",
+      "bytes": 1464,
+      "sha256": "975ebe5641ed37d0367b180d2cb06c310ec872bbba6bb55b3c372d2950e65094",
+      "completeUTF8ReadbackVerified": true
+    },
+    {
+      "role": "qualification",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "6aa1945f8e41a4f0595f8eacc21d6549355fcf52",
+      "bytes": 84578,
+      "sha256": "8ce222230dbd24ad671d893b725a00fa3c46ae8256718ce90342659906e8d83c",
+      "completeUTF8ReadbackVerified": true
+    }
+  ],
+  "completeSourceInverses": {
+    "originalToPending": {
+      "groups": 13,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "allIntermediateGitBytesSHA256Exact": true
+    },
+    "pendingToFinal": {
+      "groups": 3,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "allIntermediateGitBytesSHA256Exact": true
+    }
+  },
+  "scope": {
+    "fixedProductBase": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+    "frozenProductReceipt": "443b52ea33858cccb9b686b6daf78915f19d5994",
+    "independentProductPeer": {
+      "gitBlob": "24a1b24984004294518cc7224c6132ddfdb3e001",
+      "bytes": 28203,
+      "sha256": "6cf2c7fa512110b36b7232a75cb124e51f3c5b06bc6f747caeb6f80215296171"
+    },
+    "runnerChanges": "Original bbfeb two-phase portable source controller: exact loader source/test/data/namespace/selection bindings; readonly Node and full compiler identity checks before and after each child. No additional product, renderer, loader.resolve, d.mts, URL/remap or runtime implementation is introduced.",
+    "finalBinding": "Only three initially null data.node leaves, resolvedPath/bytes/sha256, become the actual values from fully fetched current qualification 6aa.",
+    "bodyExecutionByReviewer": false,
+    "productSourceReviewRepeated": false
+  },
+  "sourceInputs": {
+    "filesPerArm": 12,
+    "baselineBytes": 291890,
+    "candidateBytes": 295127,
+    "sameFinalTestInBothArms": true,
+    "onlyDifferingArmInput": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+    "pathAndIdentityRows": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "baseline": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "candidate": "7437fecf7c8effc56d6eb93678fa6744228f7397"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "baseline": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "candidate": "aab0ba29cd7ae465df3332f393064851e726f327"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+        "baseline": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+        "candidate": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "baseline": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+        "candidate": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "baseline": "1362293fed156d7def177b1032ee51c50baee513",
+        "candidate": "1362293fed156d7def177b1032ee51c50baee513"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+        "baseline": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+        "candidate": "24c238c975181af1cd046f2e3ac02b03e2bf79b4"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "baseline": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+        "candidate": "956ed61740bc0608105c3d3657a81b2cbc2e54b3"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+        "baseline": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+        "candidate": "e8264deac69f56feb1fe78802ecadd53271adf2c"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+        "baseline": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+        "candidate": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+        "baseline": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+        "candidate": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+        "baseline": "162c65946158f602d6319a1b76aa2c4246fde609",
+        "candidate": "162c65946158f602d6319a1b76aa2c4246fde609"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+        "baseline": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+        "candidate": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de"
+      }
+    ],
+    "allTwelveBodiesPreviouslyFullyFetchedAndNowRehashed": true,
+    "authenticSourceInverses": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "groups": 1,
+        "beforeOffset": 43728,
+        "wholeForwardAndReverseExact": true,
+        "offsetUnit": "Python Unicode code points"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "groups": 1,
+        "beforeOffset": 53414,
+        "wholeForwardAndReverseExact": true,
+        "offsetUnit": "Python Unicode code points"
+      }
+    ],
+    "unicodeOffsetMeaning": "Embedded source offsets are Python Unicode code points. The test append is at code-point offset 53414, corresponding to UTF-8 prefix length 53432. Metadata verification used code points, not a byte or UTF-16 substitution.",
+    "selectedCallbackNames": [
+      "NativeScript ignores local require bindings without hiding unbound packages in another emitted file",
+      "NativeScript retains undeclared packages loaded by a genuine createRequire binding",
+      "NativeScript retains packages loaded through a renamed createRequire binding",
+      "NativeScript retains packages loaded through an alias of a genuine loader"
+    ],
+    "originalModuleCallbacks": 41,
+    "selected": 4,
+    "previousCallbacksNotReaccepted": 37,
+    "argv": [
+      "/usr/local/bin/node",
+      "--test",
+      "--test-name-pattern=^(?:NativeScript ignores local require bindings without hiding unbound packages in another emitted file|NativeScript retains undeclared packages loaded by a genuine createRequire binding|NativeScript retains packages loaded through a renamed createRequire binding|NativeScript retains packages loaded through an alias of a genuine loader)$",
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+    ],
+    "expectedOutcomes": {
+      "status": "SOURCE_INFERENCE_ONLY_NOT_EXECUTED",
+      "baseline": {
+        "pass": 1,
+        "fail": 3
+      },
+      "candidate": {
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    "exactFailureMeaning": "Root must retain actual complete outputs and classify the expected baseline assertion failures individually. Missing input/compiler/timeout failures do not establish the intended baseline distinction."
+  },
+  "currentRuntimeBinding": {
+    "qualification": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "6aa1945f8e41a4f0595f8eacc21d6549355fcf52",
+      "bytes": 84578,
+      "sha256": "8ce222230dbd24ad671d893b725a00fa3c46ae8256718ce90342659906e8d83c"
+    },
+    "atUTC": "2026-12-11T15:43:44.551844+00:00",
+    "uid": 999,
+    "currentNode": {
+      "requestedPath": "/usr/local/bin/node",
+      "resolvedPath": "/opt/nodejs/bin/node",
+      "bytes": 126816376,
+      "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "version": "v24.22.0",
+      "rawMtimeNSString": "1791963171000000000"
+    },
+    "compiler": {
+      "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+      "fileURL": "file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js",
+      "files": 146,
+      "bytes": 24357235,
+      "allCurrentQualificationRowsExact": true,
+      "package": {
+        "packageName": "@typescript/typescript6",
+        "packageVersion": "6.0.2",
+        "compilerVersion": "6.0.3"
+      }
+    },
+    "all146CurrentPathByteSHA256RowsEqualEmbeddedVector": true,
+    "compilerQualificationProvenance": "1b80c3b88ae3ae8ba804f4664af6d68811907e37",
+    "noPhysicalBinaryFetchByReviewer": true,
+    "actualPhysicalBytesAttribution": "The complete current Root qualification reports the Node binary and all146 compiler file observations. This reviewer independently fetched/hash-checked that raw UTF-8 record and joined every row to the operative data. It did not reread host files or execute Node.",
+    "requestedNodePathIntentionallyResolvesToObservedCanonicalPath": true,
+    "aliasPackageAndCompilerVersionsRemainDistinct": true,
+    "compilerFileURLRequired": true,
+    "originalEnvironmentSeams": {
+      "TMPDIR": "Per-arm owned tmp",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "HANLIN_AUTHORING_TMP": "Per-arm owned tmp",
+      "HANLIN_AUTHORING_TYPESCRIPT": "file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js"
+    },
+    "rawNanosecondMeaning": "Qualification nanoseconds are exact JSON strings; no JavaScript integer conversion was used to author operational data.",
+    "qualificationResourceSnapshot": {
+      "freeBytes": 935137280,
+      "memAvailableBytes": 7025278976,
+      "proposedOwnedRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01",
+      "ownedRootAbsent": true
+    },
+    "qualificationGrantsExecution": false,
+    "currentRootAdmissionStillRequired": true
+  },
+  "operationalControls": {
+    "originalExactSpans": [
+      {
+        "name": "remaining",
+        "bytes": 153,
+        "sha256": "0ee5c6798b4d09fc938195f122856a9179b98ba839dc9481e909725106a8544b",
+        "wholeOriginalSpanExact": true
+      },
+      {
+        "name": "fetch",
+        "bytes": 482,
+        "sha256": "2670e12a0cbd5352750b289627efac035c55dc7e0d2caf77c3608b5a9c0abd11",
+        "wholeOriginalSpanExact": true
+      },
+      {
+        "name": "check",
+        "bytes": 96,
+        "sha256": "29e4b2bd6945fc99639b628ca18b46e1bfde1e335553d57a0fbb4525b5a60ac9",
+        "wholeOriginalSpanExact": true
+      },
+      {
+        "name": "child",
+        "bytes": 424,
+        "sha256": "a37b48403c513c6d37634f06a86222d1a9dd9e1aadb4eed4cdb45cceb5ed3ee9",
+        "wholeOriginalSpanExact": true
+      },
+      {
+        "name": "processClosureAndReceiptFooter",
+        "bytes": 635,
+        "sha256": "a1d69955c90790f33265c72d76cdcd973dbb5739c70bfec7f48d6d147f6041ba",
+        "wholeOriginalSpanExact": true
+      }
+    ],
+    "originalRootUID": 999,
+    "strictInitialFreeBytesGreaterThan": 536870912,
+    "proposedExclusiveRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01",
+    "ownedRootMode": "0700",
+    "existOK": false,
+    "sharedRemainingSeconds": 50,
+    "eachGitFetchMaximumSeconds": 12,
+    "originalPythonAndGitProbesMaximumSeconds": 5,
+    "expectedPython": "Python 3.12.3",
+    "childMaximumSeconds": 15,
+    "timeoutTermDrainSeconds": 2,
+    "timeoutKillDrainSeconds": 2,
+    "originalSessionAndGroupSignalingUnchanged": true,
+    "baselineThenCandidate": true,
+    "candidateStillRunsAfterNaturalBaselineNonzero": true,
+    "timeoutStopsFurtherArm": true,
+    "rawStdoutStderrRetained": true,
+    "sourceBytesCheckedAfterEachChild": true,
+    "fourReadonlyRuntimeChecksAcrossBothArms": true,
+    "runtimeCheckDetail": "Each check measures the resolved Node file/size/SHA and stable before/after stat tuple, probes its exact version under the shared remaining budget, then checks all146 original compiler files below the canonical root with unique relative paths and exact bytes/SHA. No install, compiler write or second producer is added.",
+    "noNewDeadlineWindow": true,
+    "originalReceiptRecordsOutcomeRatherThanAssertingTestPass": true
+  },
+  "preservedOperationalLimits": [
+    "The 50-second remaining budget is cooperative, not an independently installed wall-clock alarm; filesystem reads can finish after a checkpoint. Root's bounded outer transport remains necessary.",
+    "Original Popen precedes remaining(15). An expiry raised by remaining itself is not subprocess.TimeoutExpired, so the unchanged source does not promise all-path child cleanup. The same known limitation was retained in System11; Root must preserve independent controller/child PID and PG capture/closure.",
+    "The raw child stdout/stderr files are written before post-phase runtime checks. A failing postcheck may terminate before final RESULT serialization; the provider result and retained files must remain evidence, rather than being rewritten as a test failure or success.",
+    "The parent has no RSS limit, owned-byte admission cap or capture-size cap; ownedBytes is a terminal measurement. No such cap is invented by this peer.",
+    "The original environment is copied and the four declared seams are set. This does not claim a globally sanitized process environment or global host ownership.",
+    "The original single child-group absence observation and terminal empty-tmp data are observations to inspect, not substitute acceptance assertions. Root retains actual raw-outcome review and independent known-process closure.",
+    "The current Node/compiler qualification is a saved identity observation, not ongoing exclusive custody or an allocation. No larger timeout, automatic retry or changed guard is authorized."
+  ],
+  "boundary": {
+    "actualBaseline": null,
+    "actualCandidate": null,
+    "sourceChangedByPeer": false,
+    "testsReplayed": false,
+    "original37Accepted": false,
+    "fullHost350Accepted": false,
+    "workflowNode245EquivalenceClaim": false,
+    "nativeOrAppleAcceptance": false,
+    "currentBranchBuildAcceptance": false,
+    "hostCalls": 0,
+    "refsChanged": false,
+    "authorityIssued": false
+  },
+  "membership": {
+    "pendingPacketPayloads": 2,
+    "pendingPayloadBytes": 184178,
+    "pendingReadbackBytes": 1464,
+    "finalPacketPayloads": 2,
+    "finalPayloadBytes": 68922,
+    "finalReadbackBytes": 941,
+    "allListedPayloadIdentitiesAndTotalsExact": true,
+    "reviewPublication": "Unreferenced immutable Git review; complete byte-exact readback required before delivery."
+  }
+}

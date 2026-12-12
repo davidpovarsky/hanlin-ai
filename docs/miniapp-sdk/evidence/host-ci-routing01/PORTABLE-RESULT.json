@@ -1,0 +1,3018 @@
+{
+  "acceptedAll": true,
+  "freeAfter": 707334144,
+  "freeBefore": 709980160,
+  "kind": "ACTUAL_ORIGINAL_HOST_CI_SELECTED_CLASS_BASELINE_CANDIDATE_RESULTS",
+  "memoryAvailableBefore": 7157170176,
+  "observedUTC": "2026-12-11T13:02:19.027525+00:00",
+  "physicalObservations": [
+    {
+      "atUTC": "2026-12-11T13:02:17.962447+00:00",
+      "states": [
+        {
+          "pgMembers": [],
+          "pid": 1262344,
+          "pidExists": false
+        },
+        {
+          "pgMembers": [],
+          "pid": 1262345,
+          "pidExists": false
+        },
+        {
+          "pgMembers": [],
+          "pid": 1262346,
+          "pidExists": false
+        },
+        {
+          "pgMembers": [],
+          "pid": 1262347,
+          "pidExists": false
+        }
+      ]
+    },
+    {
+      "atUTC": "2026-12-11T13:02:19.005391+00:00",
+      "states": [
+        {
+          "pgMembers": [],
+          "pid": 1262344,
+          "pidExists": false
+        },
+        {
+          "pgMembers": [],
+          "pid": 1262345,
+          "pidExists": false
+        },
+        {
+          "pgMembers": [],
+          "pid": 1262346,
+          "pidExists": false
+        },
+        {
+          "pgMembers": [],
+          "pid": 1262347,
+          "pidExists": false
+        }
+      ]
+    }
+  ],
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "records": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/ProductSplit/test_restore_host_proof.py",
+        "HostProofRestorationTests.test_current_complete350_requires_original_test_source_fingerprint",
+        "-v"
+      ],
+      "cwd": "/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3/host350-baseline",
+      "exit": 1,
+      "finishedUTC": "2026-12-11T13:02:15.386484+00:00",
+      "inputsAfter": [
+        {
+          "bytes": 101,
+          "gitBlob": "fe729fdb0ad42d29d60a9b783d9214c58092be99",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/package.json",
+          "sha256": "00e01b16d1e612ae0dd4a4d92a2fafc1f7e52cfc952cb2b5f7e7d30356c12803"
+        },
+        {
+          "bytes": 125,
+          "gitBlob": "24dfdb7b0798c211685c2b64be9a293197d87080",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/server.mjs",
+          "sha256": "7e1521b53b692c7d8a98b58b993c839b4ad4d0ff88671833d85bb4e2111c6d26"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "1142e16d3088348a6a5bae77e4205646697e5a69",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/commonjs-spawn-call/package.json",
+          "sha256": "8622d224936d7b9f0cd9e0ca3871f274ee47d196e3f3322968800195ebbac52a"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "e187728f48afc137acca63bbf931bf04304c029c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/commonjs-spawn-call/server.cjs",
+          "sha256": "f1c60042da7ad7b09e38656e645554a683ee4ada24758f4460678c1e7d79dd44"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "dc0ad40f6f857c4a1873e1067bba04f776b04aca",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/package.json",
+          "sha256": "38acff3bdeae5c7501d06d7a4689e4b375df1f1db014e3c6d6aa8e9ecc2fe6ab"
+        },
+        {
+          "bytes": 590,
+          "gitBlob": "6eb7a3941dafa478257c96df3173632d8d0ad97c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/server.mjs",
+          "sha256": "af757b65e58926dae8f3589bb7dc0c59b02830f745ea6731676aa6ef8db42cd8"
+        },
+        {
+          "bytes": 90,
+          "gitBlob": "22bf7b45cefb49d78b813c3c553b1c560b4f6b02",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/package.json",
+          "sha256": "a80e372624f66eb2b4bd96b0fdc369dc77d582c303db8d7b9e0e5b1364b97b97"
+        },
+        {
+          "bytes": 87,
+          "gitBlob": "941a31abd8f5be3446c36ba951d5510d8c74ffa8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/server.mjs",
+          "sha256": "bf25ec65bbcc4ad87197761ef3480767a83db0e8acc4f833c7ccca4fa59b1aaf"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "306ba09d938370f1f5a3ce888443a5fcc3d2f4bf",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/package.json",
+          "sha256": "4d962a17360a513f662edb370115bee50c6aa0e67df4b66493b2ee0f4ecb0c44"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "c9c889e2e41f7ea751b7bc66021d8b16e4be7599",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/server.mjs",
+          "sha256": "1666731ee4e9de5e6dc5fb001b0a70e74e72b023f03fb4295daf0a7651806932"
+        },
+        {
+          "bytes": 100,
+          "gitBlob": "93d0561f309f4debd0467923679edc7ea05d219b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/package.json",
+          "sha256": "d781369bc650080b31ac795cd65b0c1d3ccc4ef372fe0e2ed9f1f0ba64b904a5"
+        },
+        {
+          "bytes": 103,
+          "gitBlob": "3e4e39660d7a413b39fa2f52cdc891187079463d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/server.mjs",
+          "sha256": "be8004c181241556663195ccb4ec16be1945e92cadb321e7bad1e710a1fd628c"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "8165321332a05a22d511ec06ddd73393dfca022d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/package.json",
+          "sha256": "74df0885beac53df29c26fa8a82b2dd405a68b721425be1588e6b78d7afb6ea3"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "f26ac33c0a2a4e9e3961f5a897377bf578980072",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/server.mjs",
+          "sha256": "d60241ae2bf053b0def9fb275a50df155e24e3018f4914fdb7c3ade25fe8f6d4"
+        },
+        {
+          "bytes": 90,
+          "gitBlob": "0de2e744762f205f9a6e05bb172cdf64ad76389e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/package.json",
+          "sha256": "1b3e7faeb79ae38dc7331ce3f4ca8986e192d1007b1fa0cf4b569dabde29b19c"
+        },
+        {
+          "bytes": 87,
+          "gitBlob": "42355b818f9474fa09ea75a51d781d9f8341552a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/server.mjs",
+          "sha256": "f48c749f711648c7a2e66a13f9b57ddf02bdf27c79c86bbe010bedaa14469786"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "5b8071da79271040935eaab2279cd1fdaa0b328b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/package.json",
+          "sha256": "6899eb61afe0b952925b0d6ffad7cea93b833901650ba3236c221f01bc3eb972"
+        },
+        {
+          "bytes": 99,
+          "gitBlob": "12be5cac70c11dc9062b2f1cce559daed0098a4b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/server.mjs",
+          "sha256": "469e6811ee4107c85e9c677ce9671cb97e27d0a09e75cde21b80c2c37cac0e2b"
+        },
+        {
+          "bytes": 97,
+          "gitBlob": "1385e6cdd237a7e57f3e321a51a025caf1e280a6",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/package.json",
+          "sha256": "b27d0c617678bcefe25116729f5d0159165ce46ff7d05033e77f4ca8cd76a5fe"
+        },
+        {
+          "bytes": 92,
+          "gitBlob": "6f751360cad4301e86d15aeae97cab011e912d46",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/server.mjs",
+          "sha256": "97d410354e56192ad76696be8fc87a2667f31e94427b79ea69ee85e625c735ec"
+        },
+        {
+          "bytes": 122,
+          "gitBlob": "460faafbf688bb72ece01f6ced9417e6c9ccd3a8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/package.json",
+          "sha256": "288bd243a5bf5ccb282441295f9b2d969185dd3196699860d90fd73147b7be29"
+        },
+        {
+          "bytes": 60,
+          "gitBlob": "c1ed13ebef5708b4fadddcbf4228c05f7a30b9d9",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/server.mjs",
+          "sha256": "f8fa6c96fde4f2ecbf2dde0501c302fe92d126cd7e932244e9d2886e53ba658f"
+        },
+        {
+          "bytes": 91,
+          "gitBlob": "ca434551124ecd98d9659359c80df5126f0663f7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/package.json",
+          "sha256": "6b721ece791b04f850a6e41bf441ea9829b27c1c9a81b551bef4d9adf8f87b2e"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/server.mjs",
+          "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "3ec84bdebbbead646c41067973e09cb17322f399",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/package.json",
+          "sha256": "3ed20ec5e1ba9bbe45afcc79dd3637cd105e0bd50265443921ff611782410e9c"
+        },
+        {
+          "bytes": 97,
+          "gitBlob": "3a195277c807ef35cb5af26d6937cd26009d370e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/server.mjs",
+          "sha256": "77e660683b86d631a4ec91a19933d87e88ab23a1b1af33677c95ffa0d350ac67"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/module-a.mjs",
+          "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "5f94e9a67815c9985d787a39211853572884c7c8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/package.json",
+          "sha256": "073e7cfb564a0dffc4e971f41d1fa5a6c4d4dd4c2bbb4270d9d576f792df530d"
+        },
+        {
+          "bytes": 52,
+          "gitBlob": "bfa525f6098cf05b629474594fa727fd2ba3d708",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/server.mjs",
+          "sha256": "b475e1821d9ffa16c29e7ee7f84b42c43b97071a013c36450f32274af8ed72f1"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "815d8c6243467108292684c5d89ea94bd6305be7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/package.json",
+          "sha256": "d9558e8ef6ca0b8cf830e098e56036de5588e892031d9b82880bba8a5fee39d0"
+        },
+        {
+          "bytes": 31,
+          "gitBlob": "222c73d8e69bee3e23fe596b79dd45c0956f5e73",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/server.mjs",
+          "sha256": "107ad2aec7efd4e2cda5882c8d885fe5fa47e872279b79a1f868c5e7478330fa"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "5b8fc7383bfcff7de96d9f6111f08492ffd89243",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/package.json",
+          "sha256": "520f86a8f824a1a36db10e16751e33e78873e47b71f14569ccc80f17aa9a23df"
+        },
+        {
+          "bytes": 18,
+          "gitBlob": "87fbda20f8f61b60b62192cebb8c281460c9c560",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/server.mjs",
+          "sha256": "734230e94ef0bdf1ea36dd6fb2cf747ee6793da6253c54156819fd4d070fd50d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "b5b62abb88e73678ed99acb30313ff4438315bd8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/commonjs-blocked/package.json",
+          "sha256": "5ee27b2f7a1afca8eabba3bc5ff0c2bc06e184e6b84c0fd48492fd9b26b36bd1"
+        },
+        {
+          "bytes": 602,
+          "gitBlob": "bd55be319cd55c6d09cac4a61bcde18b5bc0d01d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/commonjs-blocked/server.cjs",
+          "sha256": "1c58d346a4326d5167252008021aaddc2f262d313cc8efda04e3d5f1b1f1a94f"
+        },
+        {
+          "bytes": 80,
+          "gitBlob": "cde88b6a5ed39b4a57bee08ff9fb0ca5361bde2e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/package.json",
+          "sha256": "ddd0b4c123f16ab60eb0f5baf91b2abed3b2acf12e22718fdc6a3621e4396f90"
+        },
+        {
+          "bytes": 586,
+          "gitBlob": "e985b195b492a23f8e6a1582e7a4c1c31c91a1fb",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/server.mjs",
+          "sha256": "35ef18067a5ebf605ecce7716a83867e86af0d3e4e962c4e4b6140f9c82e1573"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "89a76116d0c5b8d1519ed5e762ccc54f7440f534",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/package.json",
+          "sha256": "06ac762d77ae6b9d7b193d86101b83654f5c8e00d30b0af96050d48e0b52238c"
+        },
+        {
+          "bytes": 574,
+          "gitBlob": "ea1f03bf720fc743f2db24ecf79ddfa9f3f64c45",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/server.mjs",
+          "sha256": "89f6cf99c2588c96b646a27509251e65d3dbcc83162b0f0d16b5d12ef05f9002"
+        },
+        {
+          "bytes": 66,
+          "gitBlob": "b0a78594f30519e30f97e432478821a68a42ddc4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/index.js",
+          "sha256": "19a9007ac313dbe6f7dd8aee89b30f278716000e812acdd8f7b29ae5b320d089"
+        },
+        {
+          "bytes": 75,
+          "gitBlob": "4a659ff89d6e2f530237389547e38db191ac727e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/package.json",
+          "sha256": "649338383b3b9be7aee4058f9a5b4aa71253ab2fbed6ceb73bd695f620f4ef7c"
+        },
+        {
+          "bytes": 112,
+          "gitBlob": "8e1244bd344baadf986f5ee87b8bdae77ab2910a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/client/stdio.js",
+          "sha256": "3e106c01408b46e7e73871171446e6c08520cb913c0308c408d08518becb9c63"
+        },
+        {
+          "bytes": 146,
+          "gitBlob": "406a5830acb77ec1d63d9f6bc149f029c715b00f",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/package.json",
+          "sha256": "8eb3dc9742270c91937517cecc77d55873130733c0bea30ddb89f5ef5ca27e0c"
+        },
+        {
+          "bytes": 614,
+          "gitBlob": "c4d18db1f2eb975b3176674868b0c54b05e19e43",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/server/stdio.js",
+          "sha256": "0084cf7753dd64d55db54fa6f6fae0d9315e06e9dd2f3e2ab3b2085c3418140d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "f4120578e1e224ef619f5fda87434680bf7b2bbc",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/package.json",
+          "sha256": "cfc386f20c8abf2edb64079f87d35c65b03e8b8227103a9e842904d97944763a"
+        },
+        {
+          "bytes": 35,
+          "gitBlob": "7d13135dbe578a77ee2a98bdfd18f57349680b52",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/server.mjs",
+          "sha256": "e32b05eac2c5aff8741a3789ea663508ba158e32daa351edfc646792095d3ddf"
+        },
+        {
+          "bytes": 4278,
+          "gitBlob": "0bf084f5572e0f6791c8262d403f7b69c2222a93",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/fetch-compatibility-probe.mjs",
+          "sha256": "35074bed12cc9b999a442d2df93b52823d2b367e2ce71fad029ae16be2c108c3"
+        },
+        {
+          "bytes": 85,
+          "gitBlob": "5ea9687d1fa456327ea96823b223e38b91c64ab7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/package.json",
+          "sha256": "5b865d55da12ec8172084346336a14a7c78c9b149c03ca844c0b32b281de1cfa"
+        },
+        {
+          "bytes": 583,
+          "gitBlob": "4cbe0c4f7882991c7f349b98285531d41ad8464b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/server.mjs",
+          "sha256": "f4aaafa9ee2a7d17a9be772e7248445e0bda288ce76f66859f23f2a89444fde0"
+        },
+        {
+          "bytes": 2463,
+          "gitBlob": "cbb47c3ddc89b20074373056a4d202f3a8f28eba",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/mcp-reference-lifecycle.mjs",
+          "sha256": "b9731a89cf08147c9ab88b25e517e0935b757ff970f7c808085baf8dfe9fc2f6"
+        },
+        {
+          "bytes": 24,
+          "gitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/addon.node",
+          "sha256": "41b2bfdf8d25d33ec58a2a677b0a78c79c29b5030a7fbd5262a706190aa9a73d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "4db3c37ca4a63d011e17d34368960c51a66784f1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/package.json",
+          "sha256": "4bfd432e8f8aa167c2e4847c7841eb7ea70f0aea2940221abbc28b01d7b9c778"
+        },
+        {
+          "bytes": 25,
+          "gitBlob": "c05735ddc6f4fa8d32a3c24729c6e55d71843993",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/server.cjs",
+          "sha256": "c9f5901a33f9455a608a8cef81378caf5d4fdd155f63d9cd7e6c2ea2349f76c1"
+        },
+        {
+          "bytes": 29,
+          "gitBlob": "9f10477f0cf3f8d66ec818b62b69f94e1ba1eba3",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/module-a.mjs",
+          "sha256": "518dbab9b57fdde73a9d8d7a450ec07dee293c0b2293026ff901a0974cbf0cec"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "faa0e8e430eb4c54f735730a54d0f704c9b3fd2e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/package.json",
+          "sha256": "97d7d397153d509c7ddb7e48b000add70b0fecf7d3f62838b6656487b76dc924"
+        },
+        {
+          "bytes": 566,
+          "gitBlob": "a183aa6cac80c8b87c1abf7cf5b1e7955ba43f47",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/server.mjs",
+          "sha256": "777da3779c5b19b5f52aa0d3e0377350771f11d034b0b2ee9b93da71edc88a1d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "caf9c5bb386b6d7763c96388d2004d253d585c38",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/typescript-selected/package.json",
+          "sha256": "165f5204a88ecf18e31ac4531e57b18d49187f7b83c0d06310070a330ffc1c84"
+        },
+        {
+          "bytes": 685,
+          "gitBlob": "fc336348e7dde9902d3bb86dbfbda9ad1b52cbcf",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/typescript-selected/server.ts",
+          "sha256": "6d6a7e2810b2448e84187b0937e7b5090c497255405811598dace1911a97d4f0"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "cf235e3e26b1f015b437a9a2bc68eed69fc6c85d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/package.json",
+          "sha256": "056a752de536a4149bcc9f13f83c3e44452a2e7ddc5ccd8d397fbf3b46234f92"
+        },
+        {
+          "bytes": 537,
+          "gitBlob": "60b21b97d958a4c17f5b8d5ba2caa9a6459109c6",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/server.mjs",
+          "sha256": "7e655246f02417a2d116db324363e9aee036ebf7de04d829a2e68bcb8a0670f8"
+        },
+        {
+          "bytes": 24,
+          "gitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/unused/addon.node",
+          "sha256": "41b2bfdf8d25d33ec58a2a677b0a78c79c29b5030a7fbd5262a706190aa9a73d"
+        },
+        {
+          "bytes": 15,
+          "gitBlob": "822c1cd04a06b1aa7c9e3443ef09fb7ea660acdd",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/unused/binding.gyp",
+          "sha256": "a758f0791313b284d4e230a4d5f162fb002bbb9c0e814277ddc24b07ace36cb2"
+        },
+        {
+          "bytes": 4207,
+          "gitBlob": "f48db1573820738e91cb56c2ec035ff3ad7a01a1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/apple-type-overlays.test.mjs",
+          "sha256": "cee86207ee34add9c3232ae9688f82af44d6479eaf918dee2dbab67435c88766"
+        },
+        {
+          "bytes": 1757,
+          "gitBlob": "4e82dff44027038a0c3672bd58acc48cbbc6c961",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/archive-resources.test.mjs",
+          "sha256": "ef0caf9c8e714e3d943f0f14845c731f3a183c782bae055d9886a2b2a62b8712"
+        },
+        {
+          "bytes": 2328,
+          "gitBlob": "88677f23533cf44ace69fae4f98a5548bd79359c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cablate-google-map.integration.mjs",
+          "sha256": "d9adab3a75c797ba3225b1c35f95b9bbc0f21da242f0db37fba94e16afa5bdc9"
+        },
+        {
+          "bytes": 1726,
+          "gitBlob": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        },
+        {
+          "bytes": 16080,
+          "gitBlob": "f56c606244632a79670126519b59f5d42013f6ee",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/compatibility.test.mjs",
+          "sha256": "f2abaa0927107ca4ed1761637077381967127c48ca4ae4613b83d21ab91e6cce"
+        },
+        {
+          "bytes": 14443,
+          "gitBlob": "cd8ae33f66b8f0b0c4aa4ebe04dc8149617a310c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-input.test.mjs",
+          "sha256": "36da4dac42aefe9c0d08e46d8146e848ed642c12618c0fb9aad4ebad4054affb"
+        },
+        {
+          "bytes": 23830,
+          "gitBlob": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        },
+        {
+          "bytes": 1048,
+          "gitBlob": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-compatibility.test.mjs",
+          "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5"
+        },
+        {
+          "bytes": 1549,
+          "gitBlob": "6135391c96f4de97ae79f8b12c3d037aca1a930d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs",
+          "sha256": "4057560be54e16a5c1a3193852ff15534c352bdf02ba80ad1258a3c0a5ff8dfe"
+        },
+        {
+          "bytes": 16549,
+          "gitBlob": "355e2bb0031b4147919db9bdedec5779ad0b3963",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+          "sha256": "ca82e0de42518863b2275fd613c3fc04bb78f049989d1c0787b1ed726697e9a2"
+        },
+        {
+          "bytes": 4424,
+          "gitBlob": "02f91f0c4cf6b8c6795c289b538cf00983818459",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-dependency-patches.test.mjs",
+          "sha256": "404fb0ad2f3fca8597e03aaa48b6d4ffc98938ec71774806baaf2bbe3118718a"
+        },
+        {
+          "bytes": 7766,
+          "gitBlob": "23318ad396b57f6d2733528df7ced62dfbef3c29",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-operations.test.mjs",
+          "sha256": "d83cacb3e3ce67dbee05d44637067f78a32ef48c991698cdd603b4842ef94f02"
+        },
+        {
+          "bytes": 23804,
+          "gitBlob": "9c73a5edc778fc7c1a95fc3e9098a715e7fd9c28",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host.test.mjs",
+          "sha256": "9ebc3c45ab85b11f66b3d31d6bf8fc92c40772a05b2035d3092b631f130ee42e"
+        },
+        {
+          "bytes": 2407,
+          "gitBlob": "706dd58c3923e59b8e69ce3df9e1dc16d8f56d5d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/job-terminal-publication.test.mjs",
+          "sha256": "0b01e02fa3c3792e78ed0c8e79817176c62256e732c925438ec2340ffaa25acf"
+        },
+        {
+          "bytes": 15541,
+          "gitBlob": "880e4548885465c20934e1e5e83b4e8d2eb8c0cd",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/lifecycle.integration.mjs",
+          "sha256": "250459bbe1026aaea1ff91610c409a783525072ff8ef5c56afb67ee8fd184e77"
+        },
+        {
+          "bytes": 17905,
+          "gitBlob": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        },
+        {
+          "bytes": 11584,
+          "gitBlob": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+          "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756"
+        },
+        {
+          "bytes": 4248,
+          "gitBlob": "8dd6c99c919df9e6fc67d260aaf1e400d1415c23",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-install-lifecycle.test.mjs",
+          "sha256": "2b9b60e58bb374daaa4650c9e3907545f13dea699139b0ec0fb117200cffe2e8"
+        },
+        {
+          "bytes": 4881,
+          "gitBlob": "cfb9691bc9a0485b4162dc4832beef12f695776c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-probe.test.mjs",
+          "sha256": "a3ebc3f8f39167dc48825a6c6c41bf41dcea071ffbe788d3c775828c90f50df2"
+        },
+        {
+          "bytes": 7580,
+          "gitBlob": "3d6efbcb2bc35cc11f799ff712f0e45b6fdf03f7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-transport.test.mjs",
+          "sha256": "f3ea855dabb03883ae87db7a06acae4936a6be01a13e344bd1f974e762cf5b7b"
+        },
+        {
+          "bytes": 3499,
+          "gitBlob": "edd9daef6870c54337e70cf99e426ae3cd93852b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-package-generations.test.mjs",
+          "sha256": "96ea36d1338f056e0bff77adef5c0bbd60cca586af5d37c3c87436eecdc341dc"
+        },
+        {
+          "bytes": 2354,
+          "gitBlob": "aca7c5537298ad249425d511112651acb2e62b72",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-server-regression.integration.mjs",
+          "sha256": "9d206b38579703a08800ecdb62b42a4f53666224ccd5611716ab7917ffcadf0b"
+        },
+        {
+          "bytes": 17504,
+          "gitBlob": "58b839646c4da7b7745d1297d16a767bd89faa64",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-assistant-tools.test.mjs",
+          "sha256": "b8f86abaa554036ee22b12cbd25f0b61fad536432b98d9ad583dc3bc455c9cda"
+        },
+        {
+          "bytes": 53432,
+          "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+        },
+        {
+          "bytes": 11514,
+          "gitBlob": "af6a771c9ef092f68d433a18bde37596c7d21564",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-component-outline.test.mjs",
+          "sha256": "40c24d0e5ca1e2f2236f8e9ec722ccfd39830a2cae6c5b18327b9ea0e0f4ad0c"
+        },
+        {
+          "bytes": 27580,
+          "gitBlob": "2a6ee0a22de6b05dab77296a6a85c692148f7a9a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+          "sha256": "c14d3e387d9f9e35890a61acee89ac917f911610ef9752425012370697789b6f"
+        },
+        {
+          "bytes": 10354,
+          "gitBlob": "a6631a718554aa3cd85e8ca44768c584d35181c1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-native-presentation.integration.mjs",
+          "sha256": "12000ca578a0aab96685faa544a2f70647f7b9462f18df2ea52f5b1e9d0c54b1"
+        },
+        {
+          "bytes": 9062,
+          "gitBlob": "dc0526867889fc7a5a0e69aa526f5b00bd15cd22",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-sdk-resolution.test.mjs",
+          "sha256": "5feff98ed62727330f2a64abedff0d4a3af9f71d5a8b1f7c8e39396c90e7d65f"
+        },
+        {
+          "bytes": 17424,
+          "gitBlob": "8350db153556decfa002d3008b1335e460152c61",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+          "sha256": "f12a70b217a5d219d0f89e3136ecf915e067b9b00d9401517a596ea1fe93bef1"
+        },
+        {
+          "bytes": 23543,
+          "gitBlob": "17d0b268f21cbd5a3cabb0d8d364e83cc32b3617",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+          "sha256": "1a7f5f63a17e0ea222af5118e888ee8616950c98e2adba379161af659ab1e9d5"
+        },
+        {
+          "bytes": 23948,
+          "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+          "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a"
+        },
+        {
+          "bytes": 19113,
+          "gitBlob": "9108ca9a61d0182cc8540670cee2b1660ad93d08",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-property-insertion.test.mjs",
+          "sha256": "8eb9f046b015329c0fb11a7e5443605028d11e5cea83e0a0a692175028c8f1f3"
+        },
+        {
+          "bytes": 20955,
+          "gitBlob": "00fec37799276caf12fd742349ff60f37712ab9b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+          "sha256": "48a1da6add60db242f3b4bf729896a02ad2c56265b9705bebe82dd9842ab58ee"
+        },
+        {
+          "bytes": 22547,
+          "gitBlob": "08f2c251ba3f5cfd2cf439b3564de617bfe0c850",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs",
+          "sha256": "9dae5a3206d1d8bb26f2f9afe1b4df34f3215c2b42c0c9d8cd9d9f31c3541564"
+        },
+        {
+          "bytes": 17520,
+          "gitBlob": "bcdcd3535f505be040a67c5b4f8302e35379d15f",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/native-commands.test.mjs",
+          "sha256": "499815fe8fefeac546c6ef2b494f064ed7e9e5d388c5ebddf374a15b3f0524cd"
+        },
+        {
+          "bytes": 2160,
+          "gitBlob": "4bc9b53ec5983aa60235c4cd8e734d47dd01b009",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs",
+          "sha256": "8d0c8edfc99e5ca37f75b7bcceb68f04fb0b637c2be7f1d4749ad48a3f5faba5"
+        },
+        {
+          "bytes": 11245,
+          "gitBlob": "a67a14b6940e8335e6106415fbd3ae876908802a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/optional-lifecycle.test.mjs",
+          "sha256": "54d1ed12d8f044fda90e1ab5a81af5f7b33d306aa6c97a29479835912353f0b7"
+        },
+        {
+          "bytes": 16334,
+          "gitBlob": "4a8d94fafd3425a969c29b570edb7edd9d44c326",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-lifecycle.test.mjs",
+          "sha256": "c7d0fb58af6b07e61bfd235e01bdb9d11483254ed0601d4f9363b375c2e0f2f9"
+        },
+        {
+          "bytes": 5143,
+          "gitBlob": "4ae2d3c5e195cc11372081f082f3618e962ae470",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-validation.test.mjs",
+          "sha256": "6cfec074c956d98500c6c840f83970d2ec6ee076e1abb9024701af2dc34dc2df"
+        },
+        {
+          "bytes": 6081,
+          "gitBlob": "b57202e7151606582f917cbfc3ae64fe0cbd2cdc",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/portable-shell.test.mjs",
+          "sha256": "709ad1b564b1f7a0daa87a35059d25dd8f4bd89db28bdcf4f4436a0706801b8a"
+        },
+        {
+          "bytes": 750,
+          "gitBlob": "4c9b462446b60a02a4f322447212e27ae9aaff40",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-capabilities.test.mjs",
+          "sha256": "2c8fd6849c15517c1af5eb347533a174ab76f4c2d7cd50bc6881f7a7aa51d0ae"
+        },
+        {
+          "bytes": 9794,
+          "gitBlob": "aed9b023af051eb9404841e3bfbc7efaaf3b1589",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-command-broker.test.mjs",
+          "sha256": "31d9ba300648b0c13c558d49e99956aa6f6dbde8b833327cad7501ef5778b383"
+        },
+        {
+          "bytes": 11905,
+          "gitBlob": "a8c35ecc14ecb66baaeb01e6de3caad8f7649efb",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-package-target.test.mjs",
+          "sha256": "4ec582aa39ccbcb236e5b225f007b84a02127544adbc92c4a3096a349e4f64e0"
+        },
+        {
+          "bytes": 9258,
+          "gitBlob": "8e742f0b2a81c9bb1c5704511c59988600a2ab9d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime.test.mjs",
+          "sha256": "cbd84f7ef1d192ec3ba171982f6597aafea72e7efa4be14f69e207b9dbfee320"
+        },
+        {
+          "bytes": 3172,
+          "gitBlob": "9b8098f6d5fd46dd43669df0942005579930e818",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/server-everything.integration.mjs",
+          "sha256": "9789308a914581e96608eb80b192cfc39d4af945aac8b7939dcea79d307bc022"
+        },
+        {
+          "bytes": 7594,
+          "gitBlob": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        },
+        {
+          "bytes": 2148,
+          "gitBlob": "92fe0e801683011b50c2970fcd7424d01a5811c4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs",
+          "sha256": "40a6a53c243c06a01bf64b341ac535c6131b143c76fb1d598030fd0708ef28c1"
+        },
+        {
+          "bytes": 3020,
+          "gitBlob": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/workspace-io.test.mjs",
+          "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2"
+        },
+        {
+          "bytes": 816,
+          "gitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+          "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968"
+        },
+        {
+          "bytes": 40823,
+          "gitBlob": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+          "path": "Scripts/ProductSplit/restore_host_proof.py",
+          "sha256": "e7144430978c253849e6f62d16d6caf562b971e302493a6f55143529f21be3c6"
+        },
+        {
+          "bytes": 59539,
+          "gitBlob": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+          "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+          "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815"
+        }
+      ],
+      "inputsBefore": [
+        {
+          "bytes": 101,
+          "gitBlob": "fe729fdb0ad42d29d60a9b783d9214c58092be99",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/package.json",
+          "sha256": "00e01b16d1e612ae0dd4a4d92a2fafc1f7e52cfc952cb2b5f7e7d30356c12803"
+        },
+        {
+          "bytes": 125,
+          "gitBlob": "24dfdb7b0798c211685c2b64be9a293197d87080",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/server.mjs",
+          "sha256": "7e1521b53b692c7d8a98b58b993c839b4ad4d0ff88671833d85bb4e2111c6d26"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "1142e16d3088348a6a5bae77e4205646697e5a69",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/commonjs-spawn-call/package.json",
+          "sha256": "8622d224936d7b9f0cd9e0ca3871f274ee47d196e3f3322968800195ebbac52a"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "e187728f48afc137acca63bbf931bf04304c029c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/commonjs-spawn-call/server.cjs",
+          "sha256": "f1c60042da7ad7b09e38656e645554a683ee4ada24758f4460678c1e7d79dd44"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "dc0ad40f6f857c4a1873e1067bba04f776b04aca",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/package.json",
+          "sha256": "38acff3bdeae5c7501d06d7a4689e4b375df1f1db014e3c6d6aa8e9ecc2fe6ab"
+        },
+        {
+          "bytes": 590,
+          "gitBlob": "6eb7a3941dafa478257c96df3173632d8d0ad97c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/server.mjs",
+          "sha256": "af757b65e58926dae8f3589bb7dc0c59b02830f745ea6731676aa6ef8db42cd8"
+        },
+        {
+          "bytes": 90,
+          "gitBlob": "22bf7b45cefb49d78b813c3c553b1c560b4f6b02",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/package.json",
+          "sha256": "a80e372624f66eb2b4bd96b0fdc369dc77d582c303db8d7b9e0e5b1364b97b97"
+        },
+        {
+          "bytes": 87,
+          "gitBlob": "941a31abd8f5be3446c36ba951d5510d8c74ffa8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/server.mjs",
+          "sha256": "bf25ec65bbcc4ad87197761ef3480767a83db0e8acc4f833c7ccca4fa59b1aaf"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "306ba09d938370f1f5a3ce888443a5fcc3d2f4bf",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/package.json",
+          "sha256": "4d962a17360a513f662edb370115bee50c6aa0e67df4b66493b2ee0f4ecb0c44"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "c9c889e2e41f7ea751b7bc66021d8b16e4be7599",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/server.mjs",
+          "sha256": "1666731ee4e9de5e6dc5fb001b0a70e74e72b023f03fb4295daf0a7651806932"
+        },
+        {
+          "bytes": 100,
+          "gitBlob": "93d0561f309f4debd0467923679edc7ea05d219b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/package.json",
+          "sha256": "d781369bc650080b31ac795cd65b0c1d3ccc4ef372fe0e2ed9f1f0ba64b904a5"
+        },
+        {
+          "bytes": 103,
+          "gitBlob": "3e4e39660d7a413b39fa2f52cdc891187079463d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/server.mjs",
+          "sha256": "be8004c181241556663195ccb4ec16be1945e92cadb321e7bad1e710a1fd628c"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "8165321332a05a22d511ec06ddd73393dfca022d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/package.json",
+          "sha256": "74df0885beac53df29c26fa8a82b2dd405a68b721425be1588e6b78d7afb6ea3"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "f26ac33c0a2a4e9e3961f5a897377bf578980072",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/server.mjs",
+          "sha256": "d60241ae2bf053b0def9fb275a50df155e24e3018f4914fdb7c3ade25fe8f6d4"
+        },
+        {
+          "bytes": 90,
+          "gitBlob": "0de2e744762f205f9a6e05bb172cdf64ad76389e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/package.json",
+          "sha256": "1b3e7faeb79ae38dc7331ce3f4ca8986e192d1007b1fa0cf4b569dabde29b19c"
+        },
+        {
+          "bytes": 87,
+          "gitBlob": "42355b818f9474fa09ea75a51d781d9f8341552a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/server.mjs",
+          "sha256": "f48c749f711648c7a2e66a13f9b57ddf02bdf27c79c86bbe010bedaa14469786"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "5b8071da79271040935eaab2279cd1fdaa0b328b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/package.json",
+          "sha256": "6899eb61afe0b952925b0d6ffad7cea93b833901650ba3236c221f01bc3eb972"
+        },
+        {
+          "bytes": 99,
+          "gitBlob": "12be5cac70c11dc9062b2f1cce559daed0098a4b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/server.mjs",
+          "sha256": "469e6811ee4107c85e9c677ce9671cb97e27d0a09e75cde21b80c2c37cac0e2b"
+        },
+        {
+          "bytes": 97,
+          "gitBlob": "1385e6cdd237a7e57f3e321a51a025caf1e280a6",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/package.json",
+          "sha256": "b27d0c617678bcefe25116729f5d0159165ce46ff7d05033e77f4ca8cd76a5fe"
+        },
+        {
+          "bytes": 92,
+          "gitBlob": "6f751360cad4301e86d15aeae97cab011e912d46",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/server.mjs",
+          "sha256": "97d410354e56192ad76696be8fc87a2667f31e94427b79ea69ee85e625c735ec"
+        },
+        {
+          "bytes": 122,
+          "gitBlob": "460faafbf688bb72ece01f6ced9417e6c9ccd3a8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/package.json",
+          "sha256": "288bd243a5bf5ccb282441295f9b2d969185dd3196699860d90fd73147b7be29"
+        },
+        {
+          "bytes": 60,
+          "gitBlob": "c1ed13ebef5708b4fadddcbf4228c05f7a30b9d9",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/server.mjs",
+          "sha256": "f8fa6c96fde4f2ecbf2dde0501c302fe92d126cd7e932244e9d2886e53ba658f"
+        },
+        {
+          "bytes": 91,
+          "gitBlob": "ca434551124ecd98d9659359c80df5126f0663f7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/package.json",
+          "sha256": "6b721ece791b04f850a6e41bf441ea9829b27c1c9a81b551bef4d9adf8f87b2e"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/server.mjs",
+          "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "3ec84bdebbbead646c41067973e09cb17322f399",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/package.json",
+          "sha256": "3ed20ec5e1ba9bbe45afcc79dd3637cd105e0bd50265443921ff611782410e9c"
+        },
+        {
+          "bytes": 97,
+          "gitBlob": "3a195277c807ef35cb5af26d6937cd26009d370e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/server.mjs",
+          "sha256": "77e660683b86d631a4ec91a19933d87e88ab23a1b1af33677c95ffa0d350ac67"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/module-a.mjs",
+          "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "5f94e9a67815c9985d787a39211853572884c7c8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/package.json",
+          "sha256": "073e7cfb564a0dffc4e971f41d1fa5a6c4d4dd4c2bbb4270d9d576f792df530d"
+        },
+        {
+          "bytes": 52,
+          "gitBlob": "bfa525f6098cf05b629474594fa727fd2ba3d708",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/server.mjs",
+          "sha256": "b475e1821d9ffa16c29e7ee7f84b42c43b97071a013c36450f32274af8ed72f1"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "815d8c6243467108292684c5d89ea94bd6305be7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/package.json",
+          "sha256": "d9558e8ef6ca0b8cf830e098e56036de5588e892031d9b82880bba8a5fee39d0"
+        },
+        {
+          "bytes": 31,
+          "gitBlob": "222c73d8e69bee3e23fe596b79dd45c0956f5e73",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/server.mjs",
+          "sha256": "107ad2aec7efd4e2cda5882c8d885fe5fa47e872279b79a1f868c5e7478330fa"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "5b8fc7383bfcff7de96d9f6111f08492ffd89243",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/package.json",
+          "sha256": "520f86a8f824a1a36db10e16751e33e78873e47b71f14569ccc80f17aa9a23df"
+        },
+        {
+          "bytes": 18,
+          "gitBlob": "87fbda20f8f61b60b62192cebb8c281460c9c560",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/server.mjs",
+          "sha256": "734230e94ef0bdf1ea36dd6fb2cf747ee6793da6253c54156819fd4d070fd50d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "b5b62abb88e73678ed99acb30313ff4438315bd8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/commonjs-blocked/package.json",
+          "sha256": "5ee27b2f7a1afca8eabba3bc5ff0c2bc06e184e6b84c0fd48492fd9b26b36bd1"
+        },
+        {
+          "bytes": 602,
+          "gitBlob": "bd55be319cd55c6d09cac4a61bcde18b5bc0d01d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/commonjs-blocked/server.cjs",
+          "sha256": "1c58d346a4326d5167252008021aaddc2f262d313cc8efda04e3d5f1b1f1a94f"
+        },
+        {
+          "bytes": 80,
+          "gitBlob": "cde88b6a5ed39b4a57bee08ff9fb0ca5361bde2e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/package.json",
+          "sha256": "ddd0b4c123f16ab60eb0f5baf91b2abed3b2acf12e22718fdc6a3621e4396f90"
+        },
+        {
+          "bytes": 586,
+          "gitBlob": "e985b195b492a23f8e6a1582e7a4c1c31c91a1fb",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/server.mjs",
+          "sha256": "35ef18067a5ebf605ecce7716a83867e86af0d3e4e962c4e4b6140f9c82e1573"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "89a76116d0c5b8d1519ed5e762ccc54f7440f534",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/package.json",
+          "sha256": "06ac762d77ae6b9d7b193d86101b83654f5c8e00d30b0af96050d48e0b52238c"
+        },
+        {
+          "bytes": 574,
+          "gitBlob": "ea1f03bf720fc743f2db24ecf79ddfa9f3f64c45",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/server.mjs",
+          "sha256": "89f6cf99c2588c96b646a27509251e65d3dbcc83162b0f0d16b5d12ef05f9002"
+        },
+        {
+          "bytes": 66,
+          "gitBlob": "b0a78594f30519e30f97e432478821a68a42ddc4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/index.js",
+          "sha256": "19a9007ac313dbe6f7dd8aee89b30f278716000e812acdd8f7b29ae5b320d089"
+        },
+        {
+          "bytes": 75,
+          "gitBlob": "4a659ff89d6e2f530237389547e38db191ac727e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/package.json",
+          "sha256": "649338383b3b9be7aee4058f9a5b4aa71253ab2fbed6ceb73bd695f620f4ef7c"
+        },
+        {
+          "bytes": 112,
+          "gitBlob": "8e1244bd344baadf986f5ee87b8bdae77ab2910a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/client/stdio.js",
+          "sha256": "3e106c01408b46e7e73871171446e6c08520cb913c0308c408d08518becb9c63"
+        },
+        {
+          "bytes": 146,
+          "gitBlob": "406a5830acb77ec1d63d9f6bc149f029c715b00f",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/package.json",
+          "sha256": "8eb3dc9742270c91937517cecc77d55873130733c0bea30ddb89f5ef5ca27e0c"
+        },
+        {
+          "bytes": 614,
+          "gitBlob": "c4d18db1f2eb975b3176674868b0c54b05e19e43",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/server/stdio.js",
+          "sha256": "0084cf7753dd64d55db54fa6f6fae0d9315e06e9dd2f3e2ab3b2085c3418140d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "f4120578e1e224ef619f5fda87434680bf7b2bbc",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/package.json",
+          "sha256": "cfc386f20c8abf2edb64079f87d35c65b03e8b8227103a9e842904d97944763a"
+        },
+        {
+          "bytes": 35,
+          "gitBlob": "7d13135dbe578a77ee2a98bdfd18f57349680b52",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/server.mjs",
+          "sha256": "e32b05eac2c5aff8741a3789ea663508ba158e32daa351edfc646792095d3ddf"
+        },
+        {
+          "bytes": 4278,
+          "gitBlob": "0bf084f5572e0f6791c8262d403f7b69c2222a93",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/fetch-compatibility-probe.mjs",
+          "sha256": "35074bed12cc9b999a442d2df93b52823d2b367e2ce71fad029ae16be2c108c3"
+        },
+        {
+          "bytes": 85,
+          "gitBlob": "5ea9687d1fa456327ea96823b223e38b91c64ab7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/package.json",
+          "sha256": "5b865d55da12ec8172084346336a14a7c78c9b149c03ca844c0b32b281de1cfa"
+        },
+        {
+          "bytes": 583,
+          "gitBlob": "4cbe0c4f7882991c7f349b98285531d41ad8464b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/server.mjs",
+          "sha256": "f4aaafa9ee2a7d17a9be772e7248445e0bda288ce76f66859f23f2a89444fde0"
+        },
+        {
+          "bytes": 2463,
+          "gitBlob": "cbb47c3ddc89b20074373056a4d202f3a8f28eba",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/mcp-reference-lifecycle.mjs",
+          "sha256": "b9731a89cf08147c9ab88b25e517e0935b757ff970f7c808085baf8dfe9fc2f6"
+        },
+        {
+          "bytes": 24,
+          "gitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/addon.node",
+          "sha256": "41b2bfdf8d25d33ec58a2a677b0a78c79c29b5030a7fbd5262a706190aa9a73d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "4db3c37ca4a63d011e17d34368960c51a66784f1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/package.json",
+          "sha256": "4bfd432e8f8aa167c2e4847c7841eb7ea70f0aea2940221abbc28b01d7b9c778"
+        },
+        {
+          "bytes": 25,
+          "gitBlob": "c05735ddc6f4fa8d32a3c24729c6e55d71843993",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/server.cjs",
+          "sha256": "c9f5901a33f9455a608a8cef81378caf5d4fdd155f63d9cd7e6c2ea2349f76c1"
+        },
+        {
+          "bytes": 29,
+          "gitBlob": "9f10477f0cf3f8d66ec818b62b69f94e1ba1eba3",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/module-a.mjs",
+          "sha256": "518dbab9b57fdde73a9d8d7a450ec07dee293c0b2293026ff901a0974cbf0cec"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "faa0e8e430eb4c54f735730a54d0f704c9b3fd2e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/package.json",
+          "sha256": "97d7d397153d509c7ddb7e48b000add70b0fecf7d3f62838b6656487b76dc924"
+        },
+        {
+          "bytes": 566,
+          "gitBlob": "a183aa6cac80c8b87c1abf7cf5b1e7955ba43f47",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/server.mjs",
+          "sha256": "777da3779c5b19b5f52aa0d3e0377350771f11d034b0b2ee9b93da71edc88a1d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "caf9c5bb386b6d7763c96388d2004d253d585c38",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/typescript-selected/package.json",
+          "sha256": "165f5204a88ecf18e31ac4531e57b18d49187f7b83c0d06310070a330ffc1c84"
+        },
+        {
+          "bytes": 685,
+          "gitBlob": "fc336348e7dde9902d3bb86dbfbda9ad1b52cbcf",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/typescript-selected/server.ts",
+          "sha256": "6d6a7e2810b2448e84187b0937e7b5090c497255405811598dace1911a97d4f0"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "cf235e3e26b1f015b437a9a2bc68eed69fc6c85d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/package.json",
+          "sha256": "056a752de536a4149bcc9f13f83c3e44452a2e7ddc5ccd8d397fbf3b46234f92"
+        },
+        {
+          "bytes": 537,
+          "gitBlob": "60b21b97d958a4c17f5b8d5ba2caa9a6459109c6",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/server.mjs",
+          "sha256": "7e655246f02417a2d116db324363e9aee036ebf7de04d829a2e68bcb8a0670f8"
+        },
+        {
+          "bytes": 24,
+          "gitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/unused/addon.node",
+          "sha256": "41b2bfdf8d25d33ec58a2a677b0a78c79c29b5030a7fbd5262a706190aa9a73d"
+        },
+        {
+          "bytes": 15,
+          "gitBlob": "822c1cd04a06b1aa7c9e3443ef09fb7ea660acdd",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/unused/binding.gyp",
+          "sha256": "a758f0791313b284d4e230a4d5f162fb002bbb9c0e814277ddc24b07ace36cb2"
+        },
+        {
+          "bytes": 4207,
+          "gitBlob": "f48db1573820738e91cb56c2ec035ff3ad7a01a1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/apple-type-overlays.test.mjs",
+          "sha256": "cee86207ee34add9c3232ae9688f82af44d6479eaf918dee2dbab67435c88766"
+        },
+        {
+          "bytes": 1757,
+          "gitBlob": "4e82dff44027038a0c3672bd58acc48cbbc6c961",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/archive-resources.test.mjs",
+          "sha256": "ef0caf9c8e714e3d943f0f14845c731f3a183c782bae055d9886a2b2a62b8712"
+        },
+        {
+          "bytes": 2328,
+          "gitBlob": "88677f23533cf44ace69fae4f98a5548bd79359c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cablate-google-map.integration.mjs",
+          "sha256": "d9adab3a75c797ba3225b1c35f95b9bbc0f21da242f0db37fba94e16afa5bdc9"
+        },
+        {
+          "bytes": 1726,
+          "gitBlob": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        },
+        {
+          "bytes": 16080,
+          "gitBlob": "f56c606244632a79670126519b59f5d42013f6ee",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/compatibility.test.mjs",
+          "sha256": "f2abaa0927107ca4ed1761637077381967127c48ca4ae4613b83d21ab91e6cce"
+        },
+        {
+          "bytes": 14443,
+          "gitBlob": "cd8ae33f66b8f0b0c4aa4ebe04dc8149617a310c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-input.test.mjs",
+          "sha256": "36da4dac42aefe9c0d08e46d8146e848ed642c12618c0fb9aad4ebad4054affb"
+        },
+        {
+          "bytes": 23830,
+          "gitBlob": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        },
+        {
+          "bytes": 1048,
+          "gitBlob": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-compatibility.test.mjs",
+          "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5"
+        },
+        {
+          "bytes": 1549,
+          "gitBlob": "6135391c96f4de97ae79f8b12c3d037aca1a930d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs",
+          "sha256": "4057560be54e16a5c1a3193852ff15534c352bdf02ba80ad1258a3c0a5ff8dfe"
+        },
+        {
+          "bytes": 16549,
+          "gitBlob": "355e2bb0031b4147919db9bdedec5779ad0b3963",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+          "sha256": "ca82e0de42518863b2275fd613c3fc04bb78f049989d1c0787b1ed726697e9a2"
+        },
+        {
+          "bytes": 4424,
+          "gitBlob": "02f91f0c4cf6b8c6795c289b538cf00983818459",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-dependency-patches.test.mjs",
+          "sha256": "404fb0ad2f3fca8597e03aaa48b6d4ffc98938ec71774806baaf2bbe3118718a"
+        },
+        {
+          "bytes": 7766,
+          "gitBlob": "23318ad396b57f6d2733528df7ced62dfbef3c29",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-operations.test.mjs",
+          "sha256": "d83cacb3e3ce67dbee05d44637067f78a32ef48c991698cdd603b4842ef94f02"
+        },
+        {
+          "bytes": 23804,
+          "gitBlob": "9c73a5edc778fc7c1a95fc3e9098a715e7fd9c28",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host.test.mjs",
+          "sha256": "9ebc3c45ab85b11f66b3d31d6bf8fc92c40772a05b2035d3092b631f130ee42e"
+        },
+        {
+          "bytes": 2407,
+          "gitBlob": "706dd58c3923e59b8e69ce3df9e1dc16d8f56d5d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/job-terminal-publication.test.mjs",
+          "sha256": "0b01e02fa3c3792e78ed0c8e79817176c62256e732c925438ec2340ffaa25acf"
+        },
+        {
+          "bytes": 15541,
+          "gitBlob": "880e4548885465c20934e1e5e83b4e8d2eb8c0cd",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/lifecycle.integration.mjs",
+          "sha256": "250459bbe1026aaea1ff91610c409a783525072ff8ef5c56afb67ee8fd184e77"
+        },
+        {
+          "bytes": 17905,
+          "gitBlob": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        },
+        {
+          "bytes": 11584,
+          "gitBlob": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+          "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756"
+        },
+        {
+          "bytes": 4248,
+          "gitBlob": "8dd6c99c919df9e6fc67d260aaf1e400d1415c23",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-install-lifecycle.test.mjs",
+          "sha256": "2b9b60e58bb374daaa4650c9e3907545f13dea699139b0ec0fb117200cffe2e8"
+        },
+        {
+          "bytes": 4881,
+          "gitBlob": "cfb9691bc9a0485b4162dc4832beef12f695776c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-probe.test.mjs",
+          "sha256": "a3ebc3f8f39167dc48825a6c6c41bf41dcea071ffbe788d3c775828c90f50df2"
+        },
+        {
+          "bytes": 7580,
+          "gitBlob": "3d6efbcb2bc35cc11f799ff712f0e45b6fdf03f7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-transport.test.mjs",
+          "sha256": "f3ea855dabb03883ae87db7a06acae4936a6be01a13e344bd1f974e762cf5b7b"
+        },
+        {
+          "bytes": 3499,
+          "gitBlob": "edd9daef6870c54337e70cf99e426ae3cd93852b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-package-generations.test.mjs",
+          "sha256": "96ea36d1338f056e0bff77adef5c0bbd60cca586af5d37c3c87436eecdc341dc"
+        },
+        {
+          "bytes": 2354,
+          "gitBlob": "aca7c5537298ad249425d511112651acb2e62b72",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-server-regression.integration.mjs",
+          "sha256": "9d206b38579703a08800ecdb62b42a4f53666224ccd5611716ab7917ffcadf0b"
+        },
+        {
+          "bytes": 17504,
+          "gitBlob": "58b839646c4da7b7745d1297d16a767bd89faa64",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-assistant-tools.test.mjs",
+          "sha256": "b8f86abaa554036ee22b12cbd25f0b61fad536432b98d9ad583dc3bc455c9cda"
+        },
+        {
+          "bytes": 53432,
+          "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+        },
+        {
+          "bytes": 11514,
+          "gitBlob": "af6a771c9ef092f68d433a18bde37596c7d21564",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-component-outline.test.mjs",
+          "sha256": "40c24d0e5ca1e2f2236f8e9ec722ccfd39830a2cae6c5b18327b9ea0e0f4ad0c"
+        },
+        {
+          "bytes": 27580,
+          "gitBlob": "2a6ee0a22de6b05dab77296a6a85c692148f7a9a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+          "sha256": "c14d3e387d9f9e35890a61acee89ac917f911610ef9752425012370697789b6f"
+        },
+        {
+          "bytes": 10354,
+          "gitBlob": "a6631a718554aa3cd85e8ca44768c584d35181c1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-native-presentation.integration.mjs",
+          "sha256": "12000ca578a0aab96685faa544a2f70647f7b9462f18df2ea52f5b1e9d0c54b1"
+        },
+        {
+          "bytes": 9062,
+          "gitBlob": "dc0526867889fc7a5a0e69aa526f5b00bd15cd22",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-sdk-resolution.test.mjs",
+          "sha256": "5feff98ed62727330f2a64abedff0d4a3af9f71d5a8b1f7c8e39396c90e7d65f"
+        },
+        {
+          "bytes": 17424,
+          "gitBlob": "8350db153556decfa002d3008b1335e460152c61",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+          "sha256": "f12a70b217a5d219d0f89e3136ecf915e067b9b00d9401517a596ea1fe93bef1"
+        },
+        {
+          "bytes": 23543,
+          "gitBlob": "17d0b268f21cbd5a3cabb0d8d364e83cc32b3617",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+          "sha256": "1a7f5f63a17e0ea222af5118e888ee8616950c98e2adba379161af659ab1e9d5"
+        },
+        {
+          "bytes": 23948,
+          "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+          "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a"
+        },
+        {
+          "bytes": 19113,
+          "gitBlob": "9108ca9a61d0182cc8540670cee2b1660ad93d08",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-property-insertion.test.mjs",
+          "sha256": "8eb9f046b015329c0fb11a7e5443605028d11e5cea83e0a0a692175028c8f1f3"
+        },
+        {
+          "bytes": 20955,
+          "gitBlob": "00fec37799276caf12fd742349ff60f37712ab9b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+          "sha256": "48a1da6add60db242f3b4bf729896a02ad2c56265b9705bebe82dd9842ab58ee"
+        },
+        {
+          "bytes": 22547,
+          "gitBlob": "08f2c251ba3f5cfd2cf439b3564de617bfe0c850",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs",
+          "sha256": "9dae5a3206d1d8bb26f2f9afe1b4df34f3215c2b42c0c9d8cd9d9f31c3541564"
+        },
+        {
+          "bytes": 17520,
+          "gitBlob": "bcdcd3535f505be040a67c5b4f8302e35379d15f",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/native-commands.test.mjs",
+          "sha256": "499815fe8fefeac546c6ef2b494f064ed7e9e5d388c5ebddf374a15b3f0524cd"
+        },
+        {
+          "bytes": 2160,
+          "gitBlob": "4bc9b53ec5983aa60235c4cd8e734d47dd01b009",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs",
+          "sha256": "8d0c8edfc99e5ca37f75b7bcceb68f04fb0b637c2be7f1d4749ad48a3f5faba5"
+        },
+        {
+          "bytes": 11245,
+          "gitBlob": "a67a14b6940e8335e6106415fbd3ae876908802a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/optional-lifecycle.test.mjs",
+          "sha256": "54d1ed12d8f044fda90e1ab5a81af5f7b33d306aa6c97a29479835912353f0b7"
+        },
+        {
+          "bytes": 16334,
+          "gitBlob": "4a8d94fafd3425a969c29b570edb7edd9d44c326",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-lifecycle.test.mjs",
+          "sha256": "c7d0fb58af6b07e61bfd235e01bdb9d11483254ed0601d4f9363b375c2e0f2f9"
+        },
+        {
+          "bytes": 5143,
+          "gitBlob": "4ae2d3c5e195cc11372081f082f3618e962ae470",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-validation.test.mjs",
+          "sha256": "6cfec074c956d98500c6c840f83970d2ec6ee076e1abb9024701af2dc34dc2df"
+        },
+        {
+          "bytes": 6081,
+          "gitBlob": "b57202e7151606582f917cbfc3ae64fe0cbd2cdc",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/portable-shell.test.mjs",
+          "sha256": "709ad1b564b1f7a0daa87a35059d25dd8f4bd89db28bdcf4f4436a0706801b8a"
+        },
+        {
+          "bytes": 750,
+          "gitBlob": "4c9b462446b60a02a4f322447212e27ae9aaff40",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-capabilities.test.mjs",
+          "sha256": "2c8fd6849c15517c1af5eb347533a174ab76f4c2d7cd50bc6881f7a7aa51d0ae"
+        },
+        {
+          "bytes": 9794,
+          "gitBlob": "aed9b023af051eb9404841e3bfbc7efaaf3b1589",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-command-broker.test.mjs",
+          "sha256": "31d9ba300648b0c13c558d49e99956aa6f6dbde8b833327cad7501ef5778b383"
+        },
+        {
+          "bytes": 11905,
+          "gitBlob": "a8c35ecc14ecb66baaeb01e6de3caad8f7649efb",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-package-target.test.mjs",
+          "sha256": "4ec582aa39ccbcb236e5b225f007b84a02127544adbc92c4a3096a349e4f64e0"
+        },
+        {
+          "bytes": 9258,
+          "gitBlob": "8e742f0b2a81c9bb1c5704511c59988600a2ab9d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime.test.mjs",
+          "sha256": "cbd84f7ef1d192ec3ba171982f6597aafea72e7efa4be14f69e207b9dbfee320"
+        },
+        {
+          "bytes": 3172,
+          "gitBlob": "9b8098f6d5fd46dd43669df0942005579930e818",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/server-everything.integration.mjs",
+          "sha256": "9789308a914581e96608eb80b192cfc39d4af945aac8b7939dcea79d307bc022"
+        },
+        {
+          "bytes": 7594,
+          "gitBlob": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        },
+        {
+          "bytes": 2148,
+          "gitBlob": "92fe0e801683011b50c2970fcd7424d01a5811c4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs",
+          "sha256": "40a6a53c243c06a01bf64b341ac535c6131b143c76fb1d598030fd0708ef28c1"
+        },
+        {
+          "bytes": 3020,
+          "gitBlob": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/workspace-io.test.mjs",
+          "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2"
+        },
+        {
+          "bytes": 816,
+          "gitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+          "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968"
+        },
+        {
+          "bytes": 40823,
+          "gitBlob": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+          "path": "Scripts/ProductSplit/restore_host_proof.py",
+          "sha256": "e7144430978c253849e6f62d16d6caf562b971e302493a6f55143529f21be3c6"
+        },
+        {
+          "bytes": 59539,
+          "gitBlob": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+          "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+          "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815"
+        }
+      ],
+      "inputsUnchanged": true,
+      "label": "host350-baseline",
+      "pgid": 1262344,
+      "pid": 1262344,
+      "reportedTests": 1,
+      "startedUTC": "2026-12-11T13:02:15.048207+00:00",
+      "stderr": "test_current_complete350_requires_original_test_source_fingerprint (__main__.HostProofRestorationTests.test_current_complete350_requires_original_test_source_fingerprint) ... FAIL\n\n======================================================================\nFAIL: test_current_complete350_requires_original_test_source_fingerprint (__main__.HostProofRestorationTests.test_current_complete350_requires_original_test_source_fingerprint)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3/host350-baseline/Scripts/ProductSplit/test_restore_host_proof.py\", line 474, in test_current_complete350_requires_original_test_source_fingerprint\n    self.assertIsNone(error)\nAssertionError: ValueError('Original exact Host case counts changed or were incomplete') is not None\n\n----------------------------------------------------------------------\nRan 1 test in 0.046s\n\nFAILED (failures=1)\n",
+      "stdout": "",
+      "timedOut": false,
+      "tmpRemaining": []
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/ProductSplit/test_restore_host_proof.py",
+        "HostProofRestorationTests",
+        "-v"
+      ],
+      "cwd": "/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3/host350-candidate",
+      "exit": 0,
+      "finishedUTC": "2026-12-11T13:02:17.234551+00:00",
+      "inputsAfter": [
+        {
+          "bytes": 101,
+          "gitBlob": "fe729fdb0ad42d29d60a9b783d9214c58092be99",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/package.json",
+          "sha256": "00e01b16d1e612ae0dd4a4d92a2fafc1f7e52cfc952cb2b5f7e7d30356c12803"
+        },
+        {
+          "bytes": 125,
+          "gitBlob": "24dfdb7b0798c211685c2b64be9a293197d87080",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/server.mjs",
+          "sha256": "7e1521b53b692c7d8a98b58b993c839b4ad4d0ff88671833d85bb4e2111c6d26"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "1142e16d3088348a6a5bae77e4205646697e5a69",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/commonjs-spawn-call/package.json",
+          "sha256": "8622d224936d7b9f0cd9e0ca3871f274ee47d196e3f3322968800195ebbac52a"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "e187728f48afc137acca63bbf931bf04304c029c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/commonjs-spawn-call/server.cjs",
+          "sha256": "f1c60042da7ad7b09e38656e645554a683ee4ada24758f4460678c1e7d79dd44"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "dc0ad40f6f857c4a1873e1067bba04f776b04aca",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/package.json",
+          "sha256": "38acff3bdeae5c7501d06d7a4689e4b375df1f1db014e3c6d6aa8e9ecc2fe6ab"
+        },
+        {
+          "bytes": 590,
+          "gitBlob": "6eb7a3941dafa478257c96df3173632d8d0ad97c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/server.mjs",
+          "sha256": "af757b65e58926dae8f3589bb7dc0c59b02830f745ea6731676aa6ef8db42cd8"
+        },
+        {
+          "bytes": 90,
+          "gitBlob": "22bf7b45cefb49d78b813c3c553b1c560b4f6b02",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/package.json",
+          "sha256": "a80e372624f66eb2b4bd96b0fdc369dc77d582c303db8d7b9e0e5b1364b97b97"
+        },
+        {
+          "bytes": 87,
+          "gitBlob": "941a31abd8f5be3446c36ba951d5510d8c74ffa8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/server.mjs",
+          "sha256": "bf25ec65bbcc4ad87197761ef3480767a83db0e8acc4f833c7ccca4fa59b1aaf"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "306ba09d938370f1f5a3ce888443a5fcc3d2f4bf",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/package.json",
+          "sha256": "4d962a17360a513f662edb370115bee50c6aa0e67df4b66493b2ee0f4ecb0c44"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "c9c889e2e41f7ea751b7bc66021d8b16e4be7599",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/server.mjs",
+          "sha256": "1666731ee4e9de5e6dc5fb001b0a70e74e72b023f03fb4295daf0a7651806932"
+        },
+        {
+          "bytes": 100,
+          "gitBlob": "93d0561f309f4debd0467923679edc7ea05d219b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/package.json",
+          "sha256": "d781369bc650080b31ac795cd65b0c1d3ccc4ef372fe0e2ed9f1f0ba64b904a5"
+        },
+        {
+          "bytes": 103,
+          "gitBlob": "3e4e39660d7a413b39fa2f52cdc891187079463d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/server.mjs",
+          "sha256": "be8004c181241556663195ccb4ec16be1945e92cadb321e7bad1e710a1fd628c"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "8165321332a05a22d511ec06ddd73393dfca022d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/package.json",
+          "sha256": "74df0885beac53df29c26fa8a82b2dd405a68b721425be1588e6b78d7afb6ea3"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "f26ac33c0a2a4e9e3961f5a897377bf578980072",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/server.mjs",
+          "sha256": "d60241ae2bf053b0def9fb275a50df155e24e3018f4914fdb7c3ade25fe8f6d4"
+        },
+        {
+          "bytes": 90,
+          "gitBlob": "0de2e744762f205f9a6e05bb172cdf64ad76389e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/package.json",
+          "sha256": "1b3e7faeb79ae38dc7331ce3f4ca8986e192d1007b1fa0cf4b569dabde29b19c"
+        },
+        {
+          "bytes": 87,
+          "gitBlob": "42355b818f9474fa09ea75a51d781d9f8341552a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/server.mjs",
+          "sha256": "f48c749f711648c7a2e66a13f9b57ddf02bdf27c79c86bbe010bedaa14469786"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "5b8071da79271040935eaab2279cd1fdaa0b328b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/package.json",
+          "sha256": "6899eb61afe0b952925b0d6ffad7cea93b833901650ba3236c221f01bc3eb972"
+        },
+        {
+          "bytes": 99,
+          "gitBlob": "12be5cac70c11dc9062b2f1cce559daed0098a4b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/server.mjs",
+          "sha256": "469e6811ee4107c85e9c677ce9671cb97e27d0a09e75cde21b80c2c37cac0e2b"
+        },
+        {
+          "bytes": 97,
+          "gitBlob": "1385e6cdd237a7e57f3e321a51a025caf1e280a6",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/package.json",
+          "sha256": "b27d0c617678bcefe25116729f5d0159165ce46ff7d05033e77f4ca8cd76a5fe"
+        },
+        {
+          "bytes": 92,
+          "gitBlob": "6f751360cad4301e86d15aeae97cab011e912d46",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/server.mjs",
+          "sha256": "97d410354e56192ad76696be8fc87a2667f31e94427b79ea69ee85e625c735ec"
+        },
+        {
+          "bytes": 122,
+          "gitBlob": "460faafbf688bb72ece01f6ced9417e6c9ccd3a8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/package.json",
+          "sha256": "288bd243a5bf5ccb282441295f9b2d969185dd3196699860d90fd73147b7be29"
+        },
+        {
+          "bytes": 60,
+          "gitBlob": "c1ed13ebef5708b4fadddcbf4228c05f7a30b9d9",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/server.mjs",
+          "sha256": "f8fa6c96fde4f2ecbf2dde0501c302fe92d126cd7e932244e9d2886e53ba658f"
+        },
+        {
+          "bytes": 91,
+          "gitBlob": "ca434551124ecd98d9659359c80df5126f0663f7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/package.json",
+          "sha256": "6b721ece791b04f850a6e41bf441ea9829b27c1c9a81b551bef4d9adf8f87b2e"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/server.mjs",
+          "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "3ec84bdebbbead646c41067973e09cb17322f399",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/package.json",
+          "sha256": "3ed20ec5e1ba9bbe45afcc79dd3637cd105e0bd50265443921ff611782410e9c"
+        },
+        {
+          "bytes": 97,
+          "gitBlob": "3a195277c807ef35cb5af26d6937cd26009d370e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/server.mjs",
+          "sha256": "77e660683b86d631a4ec91a19933d87e88ab23a1b1af33677c95ffa0d350ac67"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/module-a.mjs",
+          "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "5f94e9a67815c9985d787a39211853572884c7c8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/package.json",
+          "sha256": "073e7cfb564a0dffc4e971f41d1fa5a6c4d4dd4c2bbb4270d9d576f792df530d"
+        },
+        {
+          "bytes": 52,
+          "gitBlob": "bfa525f6098cf05b629474594fa727fd2ba3d708",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/server.mjs",
+          "sha256": "b475e1821d9ffa16c29e7ee7f84b42c43b97071a013c36450f32274af8ed72f1"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "815d8c6243467108292684c5d89ea94bd6305be7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/package.json",
+          "sha256": "d9558e8ef6ca0b8cf830e098e56036de5588e892031d9b82880bba8a5fee39d0"
+        },
+        {
+          "bytes": 31,
+          "gitBlob": "222c73d8e69bee3e23fe596b79dd45c0956f5e73",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/server.mjs",
+          "sha256": "107ad2aec7efd4e2cda5882c8d885fe5fa47e872279b79a1f868c5e7478330fa"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "5b8fc7383bfcff7de96d9f6111f08492ffd89243",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/package.json",
+          "sha256": "520f86a8f824a1a36db10e16751e33e78873e47b71f14569ccc80f17aa9a23df"
+        },
+        {
+          "bytes": 18,
+          "gitBlob": "87fbda20f8f61b60b62192cebb8c281460c9c560",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/server.mjs",
+          "sha256": "734230e94ef0bdf1ea36dd6fb2cf747ee6793da6253c54156819fd4d070fd50d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "b5b62abb88e73678ed99acb30313ff4438315bd8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/commonjs-blocked/package.json",
+          "sha256": "5ee27b2f7a1afca8eabba3bc5ff0c2bc06e184e6b84c0fd48492fd9b26b36bd1"
+        },
+        {
+          "bytes": 602,
+          "gitBlob": "bd55be319cd55c6d09cac4a61bcde18b5bc0d01d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/commonjs-blocked/server.cjs",
+          "sha256": "1c58d346a4326d5167252008021aaddc2f262d313cc8efda04e3d5f1b1f1a94f"
+        },
+        {
+          "bytes": 80,
+          "gitBlob": "cde88b6a5ed39b4a57bee08ff9fb0ca5361bde2e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/package.json",
+          "sha256": "ddd0b4c123f16ab60eb0f5baf91b2abed3b2acf12e22718fdc6a3621e4396f90"
+        },
+        {
+          "bytes": 586,
+          "gitBlob": "e985b195b492a23f8e6a1582e7a4c1c31c91a1fb",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/server.mjs",
+          "sha256": "35ef18067a5ebf605ecce7716a83867e86af0d3e4e962c4e4b6140f9c82e1573"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "89a76116d0c5b8d1519ed5e762ccc54f7440f534",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/package.json",
+          "sha256": "06ac762d77ae6b9d7b193d86101b83654f5c8e00d30b0af96050d48e0b52238c"
+        },
+        {
+          "bytes": 574,
+          "gitBlob": "ea1f03bf720fc743f2db24ecf79ddfa9f3f64c45",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/server.mjs",
+          "sha256": "89f6cf99c2588c96b646a27509251e65d3dbcc83162b0f0d16b5d12ef05f9002"
+        },
+        {
+          "bytes": 66,
+          "gitBlob": "b0a78594f30519e30f97e432478821a68a42ddc4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/index.js",
+          "sha256": "19a9007ac313dbe6f7dd8aee89b30f278716000e812acdd8f7b29ae5b320d089"
+        },
+        {
+          "bytes": 75,
+          "gitBlob": "4a659ff89d6e2f530237389547e38db191ac727e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/package.json",
+          "sha256": "649338383b3b9be7aee4058f9a5b4aa71253ab2fbed6ceb73bd695f620f4ef7c"
+        },
+        {
+          "bytes": 112,
+          "gitBlob": "8e1244bd344baadf986f5ee87b8bdae77ab2910a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/client/stdio.js",
+          "sha256": "3e106c01408b46e7e73871171446e6c08520cb913c0308c408d08518becb9c63"
+        },
+        {
+          "bytes": 146,
+          "gitBlob": "406a5830acb77ec1d63d9f6bc149f029c715b00f",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/package.json",
+          "sha256": "8eb3dc9742270c91937517cecc77d55873130733c0bea30ddb89f5ef5ca27e0c"
+        },
+        {
+          "bytes": 614,
+          "gitBlob": "c4d18db1f2eb975b3176674868b0c54b05e19e43",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/server/stdio.js",
+          "sha256": "0084cf7753dd64d55db54fa6f6fae0d9315e06e9dd2f3e2ab3b2085c3418140d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "f4120578e1e224ef619f5fda87434680bf7b2bbc",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/package.json",
+          "sha256": "cfc386f20c8abf2edb64079f87d35c65b03e8b8227103a9e842904d97944763a"
+        },
+        {
+          "bytes": 35,
+          "gitBlob": "7d13135dbe578a77ee2a98bdfd18f57349680b52",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/server.mjs",
+          "sha256": "e32b05eac2c5aff8741a3789ea663508ba158e32daa351edfc646792095d3ddf"
+        },
+        {
+          "bytes": 4278,
+          "gitBlob": "0bf084f5572e0f6791c8262d403f7b69c2222a93",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/fetch-compatibility-probe.mjs",
+          "sha256": "35074bed12cc9b999a442d2df93b52823d2b367e2ce71fad029ae16be2c108c3"
+        },
+        {
+          "bytes": 85,
+          "gitBlob": "5ea9687d1fa456327ea96823b223e38b91c64ab7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/package.json",
+          "sha256": "5b865d55da12ec8172084346336a14a7c78c9b149c03ca844c0b32b281de1cfa"
+        },
+        {
+          "bytes": 583,
+          "gitBlob": "4cbe0c4f7882991c7f349b98285531d41ad8464b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/server.mjs",
+          "sha256": "f4aaafa9ee2a7d17a9be772e7248445e0bda288ce76f66859f23f2a89444fde0"
+        },
+        {
+          "bytes": 2463,
+          "gitBlob": "cbb47c3ddc89b20074373056a4d202f3a8f28eba",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/mcp-reference-lifecycle.mjs",
+          "sha256": "b9731a89cf08147c9ab88b25e517e0935b757ff970f7c808085baf8dfe9fc2f6"
+        },
+        {
+          "bytes": 24,
+          "gitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/addon.node",
+          "sha256": "41b2bfdf8d25d33ec58a2a677b0a78c79c29b5030a7fbd5262a706190aa9a73d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "4db3c37ca4a63d011e17d34368960c51a66784f1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/package.json",
+          "sha256": "4bfd432e8f8aa167c2e4847c7841eb7ea70f0aea2940221abbc28b01d7b9c778"
+        },
+        {
+          "bytes": 25,
+          "gitBlob": "c05735ddc6f4fa8d32a3c24729c6e55d71843993",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/server.cjs",
+          "sha256": "c9f5901a33f9455a608a8cef81378caf5d4fdd155f63d9cd7e6c2ea2349f76c1"
+        },
+        {
+          "bytes": 29,
+          "gitBlob": "9f10477f0cf3f8d66ec818b62b69f94e1ba1eba3",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/module-a.mjs",
+          "sha256": "518dbab9b57fdde73a9d8d7a450ec07dee293c0b2293026ff901a0974cbf0cec"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "faa0e8e430eb4c54f735730a54d0f704c9b3fd2e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/package.json",
+          "sha256": "97d7d397153d509c7ddb7e48b000add70b0fecf7d3f62838b6656487b76dc924"
+        },
+        {
+          "bytes": 566,
+          "gitBlob": "a183aa6cac80c8b87c1abf7cf5b1e7955ba43f47",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/server.mjs",
+          "sha256": "777da3779c5b19b5f52aa0d3e0377350771f11d034b0b2ee9b93da71edc88a1d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "caf9c5bb386b6d7763c96388d2004d253d585c38",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/typescript-selected/package.json",
+          "sha256": "165f5204a88ecf18e31ac4531e57b18d49187f7b83c0d06310070a330ffc1c84"
+        },
+        {
+          "bytes": 685,
+          "gitBlob": "fc336348e7dde9902d3bb86dbfbda9ad1b52cbcf",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/typescript-selected/server.ts",
+          "sha256": "6d6a7e2810b2448e84187b0937e7b5090c497255405811598dace1911a97d4f0"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "cf235e3e26b1f015b437a9a2bc68eed69fc6c85d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/package.json",
+          "sha256": "056a752de536a4149bcc9f13f83c3e44452a2e7ddc5ccd8d397fbf3b46234f92"
+        },
+        {
+          "bytes": 537,
+          "gitBlob": "60b21b97d958a4c17f5b8d5ba2caa9a6459109c6",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/server.mjs",
+          "sha256": "7e655246f02417a2d116db324363e9aee036ebf7de04d829a2e68bcb8a0670f8"
+        },
+        {
+          "bytes": 24,
+          "gitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/unused/addon.node",
+          "sha256": "41b2bfdf8d25d33ec58a2a677b0a78c79c29b5030a7fbd5262a706190aa9a73d"
+        },
+        {
+          "bytes": 15,
+          "gitBlob": "822c1cd04a06b1aa7c9e3443ef09fb7ea660acdd",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/unused/binding.gyp",
+          "sha256": "a758f0791313b284d4e230a4d5f162fb002bbb9c0e814277ddc24b07ace36cb2"
+        },
+        {
+          "bytes": 4207,
+          "gitBlob": "f48db1573820738e91cb56c2ec035ff3ad7a01a1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/apple-type-overlays.test.mjs",
+          "sha256": "cee86207ee34add9c3232ae9688f82af44d6479eaf918dee2dbab67435c88766"
+        },
+        {
+          "bytes": 1757,
+          "gitBlob": "4e82dff44027038a0c3672bd58acc48cbbc6c961",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/archive-resources.test.mjs",
+          "sha256": "ef0caf9c8e714e3d943f0f14845c731f3a183c782bae055d9886a2b2a62b8712"
+        },
+        {
+          "bytes": 2328,
+          "gitBlob": "88677f23533cf44ace69fae4f98a5548bd79359c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cablate-google-map.integration.mjs",
+          "sha256": "d9adab3a75c797ba3225b1c35f95b9bbc0f21da242f0db37fba94e16afa5bdc9"
+        },
+        {
+          "bytes": 1726,
+          "gitBlob": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        },
+        {
+          "bytes": 16080,
+          "gitBlob": "f56c606244632a79670126519b59f5d42013f6ee",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/compatibility.test.mjs",
+          "sha256": "f2abaa0927107ca4ed1761637077381967127c48ca4ae4613b83d21ab91e6cce"
+        },
+        {
+          "bytes": 14443,
+          "gitBlob": "cd8ae33f66b8f0b0c4aa4ebe04dc8149617a310c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-input.test.mjs",
+          "sha256": "36da4dac42aefe9c0d08e46d8146e848ed642c12618c0fb9aad4ebad4054affb"
+        },
+        {
+          "bytes": 23830,
+          "gitBlob": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        },
+        {
+          "bytes": 1048,
+          "gitBlob": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-compatibility.test.mjs",
+          "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5"
+        },
+        {
+          "bytes": 1549,
+          "gitBlob": "6135391c96f4de97ae79f8b12c3d037aca1a930d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs",
+          "sha256": "4057560be54e16a5c1a3193852ff15534c352bdf02ba80ad1258a3c0a5ff8dfe"
+        },
+        {
+          "bytes": 16549,
+          "gitBlob": "355e2bb0031b4147919db9bdedec5779ad0b3963",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+          "sha256": "ca82e0de42518863b2275fd613c3fc04bb78f049989d1c0787b1ed726697e9a2"
+        },
+        {
+          "bytes": 4424,
+          "gitBlob": "02f91f0c4cf6b8c6795c289b538cf00983818459",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-dependency-patches.test.mjs",
+          "sha256": "404fb0ad2f3fca8597e03aaa48b6d4ffc98938ec71774806baaf2bbe3118718a"
+        },
+        {
+          "bytes": 7766,
+          "gitBlob": "23318ad396b57f6d2733528df7ced62dfbef3c29",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-operations.test.mjs",
+          "sha256": "d83cacb3e3ce67dbee05d44637067f78a32ef48c991698cdd603b4842ef94f02"
+        },
+        {
+          "bytes": 23804,
+          "gitBlob": "9c73a5edc778fc7c1a95fc3e9098a715e7fd9c28",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host.test.mjs",
+          "sha256": "9ebc3c45ab85b11f66b3d31d6bf8fc92c40772a05b2035d3092b631f130ee42e"
+        },
+        {
+          "bytes": 2407,
+          "gitBlob": "706dd58c3923e59b8e69ce3df9e1dc16d8f56d5d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/job-terminal-publication.test.mjs",
+          "sha256": "0b01e02fa3c3792e78ed0c8e79817176c62256e732c925438ec2340ffaa25acf"
+        },
+        {
+          "bytes": 15541,
+          "gitBlob": "880e4548885465c20934e1e5e83b4e8d2eb8c0cd",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/lifecycle.integration.mjs",
+          "sha256": "250459bbe1026aaea1ff91610c409a783525072ff8ef5c56afb67ee8fd184e77"
+        },
+        {
+          "bytes": 17905,
+          "gitBlob": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        },
+        {
+          "bytes": 11584,
+          "gitBlob": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+          "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756"
+        },
+        {
+          "bytes": 4248,
+          "gitBlob": "8dd6c99c919df9e6fc67d260aaf1e400d1415c23",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-install-lifecycle.test.mjs",
+          "sha256": "2b9b60e58bb374daaa4650c9e3907545f13dea699139b0ec0fb117200cffe2e8"
+        },
+        {
+          "bytes": 4881,
+          "gitBlob": "cfb9691bc9a0485b4162dc4832beef12f695776c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-probe.test.mjs",
+          "sha256": "a3ebc3f8f39167dc48825a6c6c41bf41dcea071ffbe788d3c775828c90f50df2"
+        },
+        {
+          "bytes": 7580,
+          "gitBlob": "3d6efbcb2bc35cc11f799ff712f0e45b6fdf03f7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-transport.test.mjs",
+          "sha256": "f3ea855dabb03883ae87db7a06acae4936a6be01a13e344bd1f974e762cf5b7b"
+        },
+        {
+          "bytes": 3499,
+          "gitBlob": "edd9daef6870c54337e70cf99e426ae3cd93852b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-package-generations.test.mjs",
+          "sha256": "96ea36d1338f056e0bff77adef5c0bbd60cca586af5d37c3c87436eecdc341dc"
+        },
+        {
+          "bytes": 2354,
+          "gitBlob": "aca7c5537298ad249425d511112651acb2e62b72",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-server-regression.integration.mjs",
+          "sha256": "9d206b38579703a08800ecdb62b42a4f53666224ccd5611716ab7917ffcadf0b"
+        },
+        {
+          "bytes": 17504,
+          "gitBlob": "58b839646c4da7b7745d1297d16a767bd89faa64",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-assistant-tools.test.mjs",
+          "sha256": "b8f86abaa554036ee22b12cbd25f0b61fad536432b98d9ad583dc3bc455c9cda"
+        },
+        {
+          "bytes": 53432,
+          "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+        },
+        {
+          "bytes": 11514,
+          "gitBlob": "af6a771c9ef092f68d433a18bde37596c7d21564",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-component-outline.test.mjs",
+          "sha256": "40c24d0e5ca1e2f2236f8e9ec722ccfd39830a2cae6c5b18327b9ea0e0f4ad0c"
+        },
+        {
+          "bytes": 27580,
+          "gitBlob": "2a6ee0a22de6b05dab77296a6a85c692148f7a9a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+          "sha256": "c14d3e387d9f9e35890a61acee89ac917f911610ef9752425012370697789b6f"
+        },
+        {
+          "bytes": 10354,
+          "gitBlob": "a6631a718554aa3cd85e8ca44768c584d35181c1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-native-presentation.integration.mjs",
+          "sha256": "12000ca578a0aab96685faa544a2f70647f7b9462f18df2ea52f5b1e9d0c54b1"
+        },
+        {
+          "bytes": 9062,
+          "gitBlob": "dc0526867889fc7a5a0e69aa526f5b00bd15cd22",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-sdk-resolution.test.mjs",
+          "sha256": "5feff98ed62727330f2a64abedff0d4a3af9f71d5a8b1f7c8e39396c90e7d65f"
+        },
+        {
+          "bytes": 17424,
+          "gitBlob": "8350db153556decfa002d3008b1335e460152c61",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+          "sha256": "f12a70b217a5d219d0f89e3136ecf915e067b9b00d9401517a596ea1fe93bef1"
+        },
+        {
+          "bytes": 23543,
+          "gitBlob": "17d0b268f21cbd5a3cabb0d8d364e83cc32b3617",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+          "sha256": "1a7f5f63a17e0ea222af5118e888ee8616950c98e2adba379161af659ab1e9d5"
+        },
+        {
+          "bytes": 23948,
+          "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+          "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a"
+        },
+        {
+          "bytes": 19113,
+          "gitBlob": "9108ca9a61d0182cc8540670cee2b1660ad93d08",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-property-insertion.test.mjs",
+          "sha256": "8eb9f046b015329c0fb11a7e5443605028d11e5cea83e0a0a692175028c8f1f3"
+        },
+        {
+          "bytes": 20955,
+          "gitBlob": "00fec37799276caf12fd742349ff60f37712ab9b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+          "sha256": "48a1da6add60db242f3b4bf729896a02ad2c56265b9705bebe82dd9842ab58ee"
+        },
+        {
+          "bytes": 22547,
+          "gitBlob": "08f2c251ba3f5cfd2cf439b3564de617bfe0c850",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs",
+          "sha256": "9dae5a3206d1d8bb26f2f9afe1b4df34f3215c2b42c0c9d8cd9d9f31c3541564"
+        },
+        {
+          "bytes": 17520,
+          "gitBlob": "bcdcd3535f505be040a67c5b4f8302e35379d15f",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/native-commands.test.mjs",
+          "sha256": "499815fe8fefeac546c6ef2b494f064ed7e9e5d388c5ebddf374a15b3f0524cd"
+        },
+        {
+          "bytes": 2160,
+          "gitBlob": "4bc9b53ec5983aa60235c4cd8e734d47dd01b009",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs",
+          "sha256": "8d0c8edfc99e5ca37f75b7bcceb68f04fb0b637c2be7f1d4749ad48a3f5faba5"
+        },
+        {
+          "bytes": 11245,
+          "gitBlob": "a67a14b6940e8335e6106415fbd3ae876908802a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/optional-lifecycle.test.mjs",
+          "sha256": "54d1ed12d8f044fda90e1ab5a81af5f7b33d306aa6c97a29479835912353f0b7"
+        },
+        {
+          "bytes": 16334,
+          "gitBlob": "4a8d94fafd3425a969c29b570edb7edd9d44c326",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-lifecycle.test.mjs",
+          "sha256": "c7d0fb58af6b07e61bfd235e01bdb9d11483254ed0601d4f9363b375c2e0f2f9"
+        },
+        {
+          "bytes": 5143,
+          "gitBlob": "4ae2d3c5e195cc11372081f082f3618e962ae470",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-validation.test.mjs",
+          "sha256": "6cfec074c956d98500c6c840f83970d2ec6ee076e1abb9024701af2dc34dc2df"
+        },
+        {
+          "bytes": 6081,
+          "gitBlob": "b57202e7151606582f917cbfc3ae64fe0cbd2cdc",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/portable-shell.test.mjs",
+          "sha256": "709ad1b564b1f7a0daa87a35059d25dd8f4bd89db28bdcf4f4436a0706801b8a"
+        },
+        {
+          "bytes": 750,
+          "gitBlob": "4c9b462446b60a02a4f322447212e27ae9aaff40",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-capabilities.test.mjs",
+          "sha256": "2c8fd6849c15517c1af5eb347533a174ab76f4c2d7cd50bc6881f7a7aa51d0ae"
+        },
+        {
+          "bytes": 9794,
+          "gitBlob": "aed9b023af051eb9404841e3bfbc7efaaf3b1589",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-command-broker.test.mjs",
+          "sha256": "31d9ba300648b0c13c558d49e99956aa6f6dbde8b833327cad7501ef5778b383"
+        },
+        {
+          "bytes": 11905,
+          "gitBlob": "a8c35ecc14ecb66baaeb01e6de3caad8f7649efb",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-package-target.test.mjs",
+          "sha256": "4ec582aa39ccbcb236e5b225f007b84a02127544adbc92c4a3096a349e4f64e0"
+        },
+        {
+          "bytes": 9258,
+          "gitBlob": "8e742f0b2a81c9bb1c5704511c59988600a2ab9d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime.test.mjs",
+          "sha256": "cbd84f7ef1d192ec3ba171982f6597aafea72e7efa4be14f69e207b9dbfee320"
+        },
+        {
+          "bytes": 3172,
+          "gitBlob": "9b8098f6d5fd46dd43669df0942005579930e818",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/server-everything.integration.mjs",
+          "sha256": "9789308a914581e96608eb80b192cfc39d4af945aac8b7939dcea79d307bc022"
+        },
+        {
+          "bytes": 7594,
+          "gitBlob": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        },
+        {
+          "bytes": 2148,
+          "gitBlob": "92fe0e801683011b50c2970fcd7424d01a5811c4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs",
+          "sha256": "40a6a53c243c06a01bf64b341ac535c6131b143c76fb1d598030fd0708ef28c1"
+        },
+        {
+          "bytes": 3020,
+          "gitBlob": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/workspace-io.test.mjs",
+          "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2"
+        },
+        {
+          "bytes": 816,
+          "gitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+          "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968"
+        },
+        {
+          "bytes": 41997,
+          "gitBlob": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+          "path": "Scripts/ProductSplit/restore_host_proof.py",
+          "sha256": "e3b0579e0c1873c9fca830bccff621ada440e6568809ad9692158d706736fb15"
+        },
+        {
+          "bytes": 59539,
+          "gitBlob": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+          "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+          "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815"
+        }
+      ],
+      "inputsBefore": [
+        {
+          "bytes": 101,
+          "gitBlob": "fe729fdb0ad42d29d60a9b783d9214c58092be99",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/package.json",
+          "sha256": "00e01b16d1e612ae0dd4a4d92a2fafc1f7e52cfc952cb2b5f7e7d30356c12803"
+        },
+        {
+          "bytes": 125,
+          "gitBlob": "24dfdb7b0798c211685c2b64be9a293197d87080",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/server.mjs",
+          "sha256": "7e1521b53b692c7d8a98b58b993c839b4ad4d0ff88671833d85bb4e2111c6d26"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "1142e16d3088348a6a5bae77e4205646697e5a69",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/commonjs-spawn-call/package.json",
+          "sha256": "8622d224936d7b9f0cd9e0ca3871f274ee47d196e3f3322968800195ebbac52a"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "e187728f48afc137acca63bbf931bf04304c029c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/commonjs-spawn-call/server.cjs",
+          "sha256": "f1c60042da7ad7b09e38656e645554a683ee4ada24758f4460678c1e7d79dd44"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "dc0ad40f6f857c4a1873e1067bba04f776b04aca",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/package.json",
+          "sha256": "38acff3bdeae5c7501d06d7a4689e4b375df1f1db014e3c6d6aa8e9ecc2fe6ab"
+        },
+        {
+          "bytes": 590,
+          "gitBlob": "6eb7a3941dafa478257c96df3173632d8d0ad97c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/server.mjs",
+          "sha256": "af757b65e58926dae8f3589bb7dc0c59b02830f745ea6731676aa6ef8db42cd8"
+        },
+        {
+          "bytes": 90,
+          "gitBlob": "22bf7b45cefb49d78b813c3c553b1c560b4f6b02",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/package.json",
+          "sha256": "a80e372624f66eb2b4bd96b0fdc369dc77d582c303db8d7b9e0e5b1364b97b97"
+        },
+        {
+          "bytes": 87,
+          "gitBlob": "941a31abd8f5be3446c36ba951d5510d8c74ffa8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/server.mjs",
+          "sha256": "bf25ec65bbcc4ad87197761ef3480767a83db0e8acc4f833c7ccca4fa59b1aaf"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "306ba09d938370f1f5a3ce888443a5fcc3d2f4bf",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/package.json",
+          "sha256": "4d962a17360a513f662edb370115bee50c6aa0e67df4b66493b2ee0f4ecb0c44"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "c9c889e2e41f7ea751b7bc66021d8b16e4be7599",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/server.mjs",
+          "sha256": "1666731ee4e9de5e6dc5fb001b0a70e74e72b023f03fb4295daf0a7651806932"
+        },
+        {
+          "bytes": 100,
+          "gitBlob": "93d0561f309f4debd0467923679edc7ea05d219b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/package.json",
+          "sha256": "d781369bc650080b31ac795cd65b0c1d3ccc4ef372fe0e2ed9f1f0ba64b904a5"
+        },
+        {
+          "bytes": 103,
+          "gitBlob": "3e4e39660d7a413b39fa2f52cdc891187079463d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/server.mjs",
+          "sha256": "be8004c181241556663195ccb4ec16be1945e92cadb321e7bad1e710a1fd628c"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "8165321332a05a22d511ec06ddd73393dfca022d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/package.json",
+          "sha256": "74df0885beac53df29c26fa8a82b2dd405a68b721425be1588e6b78d7afb6ea3"
+        },
+        {
+          "bytes": 95,
+          "gitBlob": "f26ac33c0a2a4e9e3961f5a897377bf578980072",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/server.mjs",
+          "sha256": "d60241ae2bf053b0def9fb275a50df155e24e3018f4914fdb7c3ade25fe8f6d4"
+        },
+        {
+          "bytes": 90,
+          "gitBlob": "0de2e744762f205f9a6e05bb172cdf64ad76389e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/package.json",
+          "sha256": "1b3e7faeb79ae38dc7331ce3f4ca8986e192d1007b1fa0cf4b569dabde29b19c"
+        },
+        {
+          "bytes": 87,
+          "gitBlob": "42355b818f9474fa09ea75a51d781d9f8341552a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/server.mjs",
+          "sha256": "f48c749f711648c7a2e66a13f9b57ddf02bdf27c79c86bbe010bedaa14469786"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "5b8071da79271040935eaab2279cd1fdaa0b328b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/package.json",
+          "sha256": "6899eb61afe0b952925b0d6ffad7cea93b833901650ba3236c221f01bc3eb972"
+        },
+        {
+          "bytes": 99,
+          "gitBlob": "12be5cac70c11dc9062b2f1cce559daed0098a4b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/server.mjs",
+          "sha256": "469e6811ee4107c85e9c677ce9671cb97e27d0a09e75cde21b80c2c37cac0e2b"
+        },
+        {
+          "bytes": 97,
+          "gitBlob": "1385e6cdd237a7e57f3e321a51a025caf1e280a6",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/package.json",
+          "sha256": "b27d0c617678bcefe25116729f5d0159165ce46ff7d05033e77f4ca8cd76a5fe"
+        },
+        {
+          "bytes": 92,
+          "gitBlob": "6f751360cad4301e86d15aeae97cab011e912d46",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/server.mjs",
+          "sha256": "97d410354e56192ad76696be8fc87a2667f31e94427b79ea69ee85e625c735ec"
+        },
+        {
+          "bytes": 122,
+          "gitBlob": "460faafbf688bb72ece01f6ced9417e6c9ccd3a8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/package.json",
+          "sha256": "288bd243a5bf5ccb282441295f9b2d969185dd3196699860d90fd73147b7be29"
+        },
+        {
+          "bytes": 60,
+          "gitBlob": "c1ed13ebef5708b4fadddcbf4228c05f7a30b9d9",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/server.mjs",
+          "sha256": "f8fa6c96fde4f2ecbf2dde0501c302fe92d126cd7e932244e9d2886e53ba658f"
+        },
+        {
+          "bytes": 91,
+          "gitBlob": "ca434551124ecd98d9659359c80df5126f0663f7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/package.json",
+          "sha256": "6b721ece791b04f850a6e41bf441ea9829b27c1c9a81b551bef4d9adf8f87b2e"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/server.mjs",
+          "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "3ec84bdebbbead646c41067973e09cb17322f399",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/package.json",
+          "sha256": "3ed20ec5e1ba9bbe45afcc79dd3637cd105e0bd50265443921ff611782410e9c"
+        },
+        {
+          "bytes": 97,
+          "gitBlob": "3a195277c807ef35cb5af26d6937cd26009d370e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/server.mjs",
+          "sha256": "77e660683b86d631a4ec91a19933d87e88ab23a1b1af33677c95ffa0d350ac67"
+        },
+        {
+          "bytes": 89,
+          "gitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/module-a.mjs",
+          "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6"
+        },
+        {
+          "bytes": 96,
+          "gitBlob": "5f94e9a67815c9985d787a39211853572884c7c8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/package.json",
+          "sha256": "073e7cfb564a0dffc4e971f41d1fa5a6c4d4dd4c2bbb4270d9d576f792df530d"
+        },
+        {
+          "bytes": 52,
+          "gitBlob": "bfa525f6098cf05b629474594fa727fd2ba3d708",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/server.mjs",
+          "sha256": "b475e1821d9ffa16c29e7ee7f84b42c43b97071a013c36450f32274af8ed72f1"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "815d8c6243467108292684c5d89ea94bd6305be7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/package.json",
+          "sha256": "d9558e8ef6ca0b8cf830e098e56036de5588e892031d9b82880bba8a5fee39d0"
+        },
+        {
+          "bytes": 31,
+          "gitBlob": "222c73d8e69bee3e23fe596b79dd45c0956f5e73",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/server.mjs",
+          "sha256": "107ad2aec7efd4e2cda5882c8d885fe5fa47e872279b79a1f868c5e7478330fa"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "5b8fc7383bfcff7de96d9f6111f08492ffd89243",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/package.json",
+          "sha256": "520f86a8f824a1a36db10e16751e33e78873e47b71f14569ccc80f17aa9a23df"
+        },
+        {
+          "bytes": 18,
+          "gitBlob": "87fbda20f8f61b60b62192cebb8c281460c9c560",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/server.mjs",
+          "sha256": "734230e94ef0bdf1ea36dd6fb2cf747ee6793da6253c54156819fd4d070fd50d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "b5b62abb88e73678ed99acb30313ff4438315bd8",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/commonjs-blocked/package.json",
+          "sha256": "5ee27b2f7a1afca8eabba3bc5ff0c2bc06e184e6b84c0fd48492fd9b26b36bd1"
+        },
+        {
+          "bytes": 602,
+          "gitBlob": "bd55be319cd55c6d09cac4a61bcde18b5bc0d01d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/commonjs-blocked/server.cjs",
+          "sha256": "1c58d346a4326d5167252008021aaddc2f262d313cc8efda04e3d5f1b1f1a94f"
+        },
+        {
+          "bytes": 80,
+          "gitBlob": "cde88b6a5ed39b4a57bee08ff9fb0ca5361bde2e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/package.json",
+          "sha256": "ddd0b4c123f16ab60eb0f5baf91b2abed3b2acf12e22718fdc6a3621e4396f90"
+        },
+        {
+          "bytes": 586,
+          "gitBlob": "e985b195b492a23f8e6a1582e7a4c1c31c91a1fb",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/server.mjs",
+          "sha256": "35ef18067a5ebf605ecce7716a83867e86af0d3e4e962c4e4b6140f9c82e1573"
+        },
+        {
+          "bytes": 81,
+          "gitBlob": "89a76116d0c5b8d1519ed5e762ccc54f7440f534",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/package.json",
+          "sha256": "06ac762d77ae6b9d7b193d86101b83654f5c8e00d30b0af96050d48e0b52238c"
+        },
+        {
+          "bytes": 574,
+          "gitBlob": "ea1f03bf720fc743f2db24ecf79ddfa9f3f64c45",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/server.mjs",
+          "sha256": "89f6cf99c2588c96b646a27509251e65d3dbcc83162b0f0d16b5d12ef05f9002"
+        },
+        {
+          "bytes": 66,
+          "gitBlob": "b0a78594f30519e30f97e432478821a68a42ddc4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/index.js",
+          "sha256": "19a9007ac313dbe6f7dd8aee89b30f278716000e812acdd8f7b29ae5b320d089"
+        },
+        {
+          "bytes": 75,
+          "gitBlob": "4a659ff89d6e2f530237389547e38db191ac727e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/package.json",
+          "sha256": "649338383b3b9be7aee4058f9a5b4aa71253ab2fbed6ceb73bd695f620f4ef7c"
+        },
+        {
+          "bytes": 112,
+          "gitBlob": "8e1244bd344baadf986f5ee87b8bdae77ab2910a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/client/stdio.js",
+          "sha256": "3e106c01408b46e7e73871171446e6c08520cb913c0308c408d08518becb9c63"
+        },
+        {
+          "bytes": 146,
+          "gitBlob": "406a5830acb77ec1d63d9f6bc149f029c715b00f",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/package.json",
+          "sha256": "8eb3dc9742270c91937517cecc77d55873130733c0bea30ddb89f5ef5ca27e0c"
+        },
+        {
+          "bytes": 614,
+          "gitBlob": "c4d18db1f2eb975b3176674868b0c54b05e19e43",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/server/stdio.js",
+          "sha256": "0084cf7753dd64d55db54fa6f6fae0d9315e06e9dd2f3e2ab3b2085c3418140d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "f4120578e1e224ef619f5fda87434680bf7b2bbc",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/package.json",
+          "sha256": "cfc386f20c8abf2edb64079f87d35c65b03e8b8227103a9e842904d97944763a"
+        },
+        {
+          "bytes": 35,
+          "gitBlob": "7d13135dbe578a77ee2a98bdfd18f57349680b52",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/server.mjs",
+          "sha256": "e32b05eac2c5aff8741a3789ea663508ba158e32daa351edfc646792095d3ddf"
+        },
+        {
+          "bytes": 4278,
+          "gitBlob": "0bf084f5572e0f6791c8262d403f7b69c2222a93",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/fetch-compatibility-probe.mjs",
+          "sha256": "35074bed12cc9b999a442d2df93b52823d2b367e2ce71fad029ae16be2c108c3"
+        },
+        {
+          "bytes": 85,
+          "gitBlob": "5ea9687d1fa456327ea96823b223e38b91c64ab7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/package.json",
+          "sha256": "5b865d55da12ec8172084346336a14a7c78c9b149c03ca844c0b32b281de1cfa"
+        },
+        {
+          "bytes": 583,
+          "gitBlob": "4cbe0c4f7882991c7f349b98285531d41ad8464b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/server.mjs",
+          "sha256": "f4aaafa9ee2a7d17a9be772e7248445e0bda288ce76f66859f23f2a89444fde0"
+        },
+        {
+          "bytes": 2463,
+          "gitBlob": "cbb47c3ddc89b20074373056a4d202f3a8f28eba",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/mcp-reference-lifecycle.mjs",
+          "sha256": "b9731a89cf08147c9ab88b25e517e0935b757ff970f7c808085baf8dfe9fc2f6"
+        },
+        {
+          "bytes": 24,
+          "gitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/addon.node",
+          "sha256": "41b2bfdf8d25d33ec58a2a677b0a78c79c29b5030a7fbd5262a706190aa9a73d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "4db3c37ca4a63d011e17d34368960c51a66784f1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/package.json",
+          "sha256": "4bfd432e8f8aa167c2e4847c7841eb7ea70f0aea2940221abbc28b01d7b9c778"
+        },
+        {
+          "bytes": 25,
+          "gitBlob": "c05735ddc6f4fa8d32a3c24729c6e55d71843993",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/server.cjs",
+          "sha256": "c9f5901a33f9455a608a8cef81378caf5d4fdd155f63d9cd7e6c2ea2349f76c1"
+        },
+        {
+          "bytes": 29,
+          "gitBlob": "9f10477f0cf3f8d66ec818b62b69f94e1ba1eba3",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/module-a.mjs",
+          "sha256": "518dbab9b57fdde73a9d8d7a450ec07dee293c0b2293026ff901a0974cbf0cec"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "faa0e8e430eb4c54f735730a54d0f704c9b3fd2e",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/package.json",
+          "sha256": "97d7d397153d509c7ddb7e48b000add70b0fecf7d3f62838b6656487b76dc924"
+        },
+        {
+          "bytes": 566,
+          "gitBlob": "a183aa6cac80c8b87c1abf7cf5b1e7955ba43f47",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/server.mjs",
+          "sha256": "777da3779c5b19b5f52aa0d3e0377350771f11d034b0b2ee9b93da71edc88a1d"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "caf9c5bb386b6d7763c96388d2004d253d585c38",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/typescript-selected/package.json",
+          "sha256": "165f5204a88ecf18e31ac4531e57b18d49187f7b83c0d06310070a330ffc1c84"
+        },
+        {
+          "bytes": 685,
+          "gitBlob": "fc336348e7dde9902d3bb86dbfbda9ad1b52cbcf",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/typescript-selected/server.ts",
+          "sha256": "6d6a7e2810b2448e84187b0937e7b5090c497255405811598dace1911a97d4f0"
+        },
+        {
+          "bytes": 84,
+          "gitBlob": "cf235e3e26b1f015b437a9a2bc68eed69fc6c85d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/package.json",
+          "sha256": "056a752de536a4149bcc9f13f83c3e44452a2e7ddc5ccd8d397fbf3b46234f92"
+        },
+        {
+          "bytes": 537,
+          "gitBlob": "60b21b97d958a4c17f5b8d5ba2caa9a6459109c6",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/server.mjs",
+          "sha256": "7e655246f02417a2d116db324363e9aee036ebf7de04d829a2e68bcb8a0670f8"
+        },
+        {
+          "bytes": 24,
+          "gitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/unused/addon.node",
+          "sha256": "41b2bfdf8d25d33ec58a2a677b0a78c79c29b5030a7fbd5262a706190aa9a73d"
+        },
+        {
+          "bytes": 15,
+          "gitBlob": "822c1cd04a06b1aa7c9e3443ef09fb7ea660acdd",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/unused/binding.gyp",
+          "sha256": "a758f0791313b284d4e230a4d5f162fb002bbb9c0e814277ddc24b07ace36cb2"
+        },
+        {
+          "bytes": 4207,
+          "gitBlob": "f48db1573820738e91cb56c2ec035ff3ad7a01a1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/apple-type-overlays.test.mjs",
+          "sha256": "cee86207ee34add9c3232ae9688f82af44d6479eaf918dee2dbab67435c88766"
+        },
+        {
+          "bytes": 1757,
+          "gitBlob": "4e82dff44027038a0c3672bd58acc48cbbc6c961",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/archive-resources.test.mjs",
+          "sha256": "ef0caf9c8e714e3d943f0f14845c731f3a183c782bae055d9886a2b2a62b8712"
+        },
+        {
+          "bytes": 2328,
+          "gitBlob": "88677f23533cf44ace69fae4f98a5548bd79359c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cablate-google-map.integration.mjs",
+          "sha256": "d9adab3a75c797ba3225b1c35f95b9bbc0f21da242f0db37fba94e16afa5bdc9"
+        },
+        {
+          "bytes": 1726,
+          "gitBlob": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        },
+        {
+          "bytes": 16080,
+          "gitBlob": "f56c606244632a79670126519b59f5d42013f6ee",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/compatibility.test.mjs",
+          "sha256": "f2abaa0927107ca4ed1761637077381967127c48ca4ae4613b83d21ab91e6cce"
+        },
+        {
+          "bytes": 14443,
+          "gitBlob": "cd8ae33f66b8f0b0c4aa4ebe04dc8149617a310c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-input.test.mjs",
+          "sha256": "36da4dac42aefe9c0d08e46d8146e848ed642c12618c0fb9aad4ebad4054affb"
+        },
+        {
+          "bytes": 23830,
+          "gitBlob": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        },
+        {
+          "bytes": 1048,
+          "gitBlob": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-compatibility.test.mjs",
+          "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5"
+        },
+        {
+          "bytes": 1549,
+          "gitBlob": "6135391c96f4de97ae79f8b12c3d037aca1a930d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs",
+          "sha256": "4057560be54e16a5c1a3193852ff15534c352bdf02ba80ad1258a3c0a5ff8dfe"
+        },
+        {
+          "bytes": 16549,
+          "gitBlob": "355e2bb0031b4147919db9bdedec5779ad0b3963",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+          "sha256": "ca82e0de42518863b2275fd613c3fc04bb78f049989d1c0787b1ed726697e9a2"
+        },
+        {
+          "bytes": 4424,
+          "gitBlob": "02f91f0c4cf6b8c6795c289b538cf00983818459",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-dependency-patches.test.mjs",
+          "sha256": "404fb0ad2f3fca8597e03aaa48b6d4ffc98938ec71774806baaf2bbe3118718a"
+        },
+        {
+          "bytes": 7766,
+          "gitBlob": "23318ad396b57f6d2733528df7ced62dfbef3c29",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-operations.test.mjs",
+          "sha256": "d83cacb3e3ce67dbee05d44637067f78a32ef48c991698cdd603b4842ef94f02"
+        },
+        {
+          "bytes": 23804,
+          "gitBlob": "9c73a5edc778fc7c1a95fc3e9098a715e7fd9c28",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host.test.mjs",
+          "sha256": "9ebc3c45ab85b11f66b3d31d6bf8fc92c40772a05b2035d3092b631f130ee42e"
+        },
+        {
+          "bytes": 2407,
+          "gitBlob": "706dd58c3923e59b8e69ce3df9e1dc16d8f56d5d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/job-terminal-publication.test.mjs",
+          "sha256": "0b01e02fa3c3792e78ed0c8e79817176c62256e732c925438ec2340ffaa25acf"
+        },
+        {
+          "bytes": 15541,
+          "gitBlob": "880e4548885465c20934e1e5e83b4e8d2eb8c0cd",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/lifecycle.integration.mjs",
+          "sha256": "250459bbe1026aaea1ff91610c409a783525072ff8ef5c56afb67ee8fd184e77"
+        },
+        {
+          "bytes": 17905,
+          "gitBlob": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        },
+        {
+          "bytes": 11584,
+          "gitBlob": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+          "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756"
+        },
+        {
+          "bytes": 4248,
+          "gitBlob": "8dd6c99c919df9e6fc67d260aaf1e400d1415c23",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-install-lifecycle.test.mjs",
+          "sha256": "2b9b60e58bb374daaa4650c9e3907545f13dea699139b0ec0fb117200cffe2e8"
+        },
+        {
+          "bytes": 4881,
+          "gitBlob": "cfb9691bc9a0485b4162dc4832beef12f695776c",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-probe.test.mjs",
+          "sha256": "a3ebc3f8f39167dc48825a6c6c41bf41dcea071ffbe788d3c775828c90f50df2"
+        },
+        {
+          "bytes": 7580,
+          "gitBlob": "3d6efbcb2bc35cc11f799ff712f0e45b6fdf03f7",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-transport.test.mjs",
+          "sha256": "f3ea855dabb03883ae87db7a06acae4936a6be01a13e344bd1f974e762cf5b7b"
+        },
+        {
+          "bytes": 3499,
+          "gitBlob": "edd9daef6870c54337e70cf99e426ae3cd93852b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-package-generations.test.mjs",
+          "sha256": "96ea36d1338f056e0bff77adef5c0bbd60cca586af5d37c3c87436eecdc341dc"
+        },
+        {
+          "bytes": 2354,
+          "gitBlob": "aca7c5537298ad249425d511112651acb2e62b72",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-server-regression.integration.mjs",
+          "sha256": "9d206b38579703a08800ecdb62b42a4f53666224ccd5611716ab7917ffcadf0b"
+        },
+        {
+          "bytes": 17504,
+          "gitBlob": "58b839646c4da7b7745d1297d16a767bd89faa64",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-assistant-tools.test.mjs",
+          "sha256": "b8f86abaa554036ee22b12cbd25f0b61fad536432b98d9ad583dc3bc455c9cda"
+        },
+        {
+          "bytes": 53432,
+          "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+        },
+        {
+          "bytes": 11514,
+          "gitBlob": "af6a771c9ef092f68d433a18bde37596c7d21564",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-component-outline.test.mjs",
+          "sha256": "40c24d0e5ca1e2f2236f8e9ec722ccfd39830a2cae6c5b18327b9ea0e0f4ad0c"
+        },
+        {
+          "bytes": 27580,
+          "gitBlob": "2a6ee0a22de6b05dab77296a6a85c692148f7a9a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+          "sha256": "c14d3e387d9f9e35890a61acee89ac917f911610ef9752425012370697789b6f"
+        },
+        {
+          "bytes": 10354,
+          "gitBlob": "a6631a718554aa3cd85e8ca44768c584d35181c1",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-native-presentation.integration.mjs",
+          "sha256": "12000ca578a0aab96685faa544a2f70647f7b9462f18df2ea52f5b1e9d0c54b1"
+        },
+        {
+          "bytes": 9062,
+          "gitBlob": "dc0526867889fc7a5a0e69aa526f5b00bd15cd22",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-sdk-resolution.test.mjs",
+          "sha256": "5feff98ed62727330f2a64abedff0d4a3af9f71d5a8b1f7c8e39396c90e7d65f"
+        },
+        {
+          "bytes": 17424,
+          "gitBlob": "8350db153556decfa002d3008b1335e460152c61",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+          "sha256": "f12a70b217a5d219d0f89e3136ecf915e067b9b00d9401517a596ea1fe93bef1"
+        },
+        {
+          "bytes": 23543,
+          "gitBlob": "17d0b268f21cbd5a3cabb0d8d364e83cc32b3617",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+          "sha256": "1a7f5f63a17e0ea222af5118e888ee8616950c98e2adba379161af659ab1e9d5"
+        },
+        {
+          "bytes": 23948,
+          "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+          "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a"
+        },
+        {
+          "bytes": 19113,
+          "gitBlob": "9108ca9a61d0182cc8540670cee2b1660ad93d08",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-property-insertion.test.mjs",
+          "sha256": "8eb9f046b015329c0fb11a7e5443605028d11e5cea83e0a0a692175028c8f1f3"
+        },
+        {
+          "bytes": 20955,
+          "gitBlob": "00fec37799276caf12fd742349ff60f37712ab9b",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+          "sha256": "48a1da6add60db242f3b4bf729896a02ad2c56265b9705bebe82dd9842ab58ee"
+        },
+        {
+          "bytes": 22547,
+          "gitBlob": "08f2c251ba3f5cfd2cf439b3564de617bfe0c850",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs",
+          "sha256": "9dae5a3206d1d8bb26f2f9afe1b4df34f3215c2b42c0c9d8cd9d9f31c3541564"
+        },
+        {
+          "bytes": 17520,
+          "gitBlob": "bcdcd3535f505be040a67c5b4f8302e35379d15f",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/native-commands.test.mjs",
+          "sha256": "499815fe8fefeac546c6ef2b494f064ed7e9e5d388c5ebddf374a15b3f0524cd"
+        },
+        {
+          "bytes": 2160,
+          "gitBlob": "4bc9b53ec5983aa60235c4cd8e734d47dd01b009",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs",
+          "sha256": "8d0c8edfc99e5ca37f75b7bcceb68f04fb0b637c2be7f1d4749ad48a3f5faba5"
+        },
+        {
+          "bytes": 11245,
+          "gitBlob": "a67a14b6940e8335e6106415fbd3ae876908802a",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/optional-lifecycle.test.mjs",
+          "sha256": "54d1ed12d8f044fda90e1ab5a81af5f7b33d306aa6c97a29479835912353f0b7"
+        },
+        {
+          "bytes": 16334,
+          "gitBlob": "4a8d94fafd3425a969c29b570edb7edd9d44c326",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-lifecycle.test.mjs",
+          "sha256": "c7d0fb58af6b07e61bfd235e01bdb9d11483254ed0601d4f9363b375c2e0f2f9"
+        },
+        {
+          "bytes": 5143,
+          "gitBlob": "4ae2d3c5e195cc11372081f082f3618e962ae470",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-validation.test.mjs",
+          "sha256": "6cfec074c956d98500c6c840f83970d2ec6ee076e1abb9024701af2dc34dc2df"
+        },
+        {
+          "bytes": 6081,
+          "gitBlob": "b57202e7151606582f917cbfc3ae64fe0cbd2cdc",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/portable-shell.test.mjs",
+          "sha256": "709ad1b564b1f7a0daa87a35059d25dd8f4bd89db28bdcf4f4436a0706801b8a"
+        },
+        {
+          "bytes": 750,
+          "gitBlob": "4c9b462446b60a02a4f322447212e27ae9aaff40",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-capabilities.test.mjs",
+          "sha256": "2c8fd6849c15517c1af5eb347533a174ab76f4c2d7cd50bc6881f7a7aa51d0ae"
+        },
+        {
+          "bytes": 9794,
+          "gitBlob": "aed9b023af051eb9404841e3bfbc7efaaf3b1589",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-command-broker.test.mjs",
+          "sha256": "31d9ba300648b0c13c558d49e99956aa6f6dbde8b833327cad7501ef5778b383"
+        },
+        {
+          "bytes": 11905,
+          "gitBlob": "a8c35ecc14ecb66baaeb01e6de3caad8f7649efb",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-package-target.test.mjs",
+          "sha256": "4ec582aa39ccbcb236e5b225f007b84a02127544adbc92c4a3096a349e4f64e0"
+        },
+        {
+          "bytes": 9258,
+          "gitBlob": "8e742f0b2a81c9bb1c5704511c59988600a2ab9d",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime.test.mjs",
+          "sha256": "cbd84f7ef1d192ec3ba171982f6597aafea72e7efa4be14f69e207b9dbfee320"
+        },
+        {
+          "bytes": 3172,
+          "gitBlob": "9b8098f6d5fd46dd43669df0942005579930e818",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/server-everything.integration.mjs",
+          "sha256": "9789308a914581e96608eb80b192cfc39d4af945aac8b7939dcea79d307bc022"
+        },
+        {
+          "bytes": 7594,
+          "gitBlob": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        },
+        {
+          "bytes": 2148,
+          "gitBlob": "92fe0e801683011b50c2970fcd7424d01a5811c4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs",
+          "sha256": "40a6a53c243c06a01bf64b341ac535c6131b143c76fb1d598030fd0708ef28c1"
+        },
+        {
+          "bytes": 3020,
+          "gitBlob": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/workspace-io.test.mjs",
+          "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2"
+        },
+        {
+          "bytes": 816,
+          "gitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+          "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968"
+        },
+        {
+          "bytes": 41997,
+          "gitBlob": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+          "path": "Scripts/ProductSplit/restore_host_proof.py",
+          "sha256": "e3b0579e0c1873c9fca830bccff621ada440e6568809ad9692158d706736fb15"
+        },
+        {
+          "bytes": 59539,
+          "gitBlob": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+          "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+          "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815"
+        }
+      ],
+      "inputsUnchanged": true,
+      "label": "host350-candidate",
+      "pgid": 1262345,
+      "pid": 1262345,
+      "reportedTests": 16,
+      "startedUTC": "2026-12-11T13:02:15.417280+00:00",
+      "stderr": "test_any_failed_case_is_rejected (__main__.HostProofRestorationTests.test_any_failed_case_is_rejected) ... ok\ntest_bad_outer_digest_cannot_restore_or_publish_proof (__main__.HostProofRestorationTests.test_bad_outer_digest_cannot_restore_or_publish_proof) ... ok\ntest_changed_platform_cannot_restore_or_publish_proof (__main__.HostProofRestorationTests.test_changed_platform_cannot_restore_or_publish_proof) ... ok\ntest_changed_zero_skip_signature_is_rejected (__main__.HostProofRestorationTests.test_changed_zero_skip_signature_is_rejected) ... ok\ntest_current350_changed_missing_added_test_inputs_and_recipe_are_rejected (__main__.HostProofRestorationTests.test_current350_changed_missing_added_test_inputs_and_recipe_are_rejected) ... ok\ntest_current350_preserves_platform_and_outer_digest_guards (__main__.HostProofRestorationTests.test_current350_preserves_platform_and_outer_digest_guards) ... ok\ntest_current350_requires_all_original_successful_prerequisite_steps (__main__.HostProofRestorationTests.test_current350_requires_all_original_successful_prerequisite_steps) ... ok\ntest_current350_source_verifier_refusal_cannot_publish_proof (__main__.HostProofRestorationTests.test_current350_source_verifier_refusal_cannot_publish_proof) ... ok\ntest_current350_wrong_totals_failures_skips_and_focused_count_are_rejected (__main__.HostProofRestorationTests.test_current350_wrong_totals_failures_skips_and_focused_count_are_rejected) ... ok\ntest_current_complete220_is_admitted_before_unchanged_archive_verifier (__main__.HostProofRestorationTests.test_current_complete220_is_admitted_before_unchanged_archive_verifier) ... ok\ntest_current_complete350_requires_original_test_source_fingerprint (__main__.HostProofRestorationTests.test_current_complete350_requires_original_test_source_fingerprint) ... ok\ntest_current_counts_cannot_bypass_original_source_verifier (__main__.HostProofRestorationTests.test_current_counts_cannot_bypass_original_source_verifier) ... ok\ntest_extra_skip_is_rejected (__main__.HostProofRestorationTests.test_extra_skip_is_rejected) ... ok\ntest_incomplete_focused_lifecycle_is_rejected (__main__.HostProofRestorationTests.test_incomplete_focused_lifecycle_is_rejected) ... ok\ntest_original_complete153_retains_compatibility (__main__.HostProofRestorationTests.test_original_complete153_retains_compatibility) ... ok\ntest_unreviewed_case_count_is_rejected (__main__.HostProofRestorationTests.test_unreviewed_case_count_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 1.616s\n\nOK\n",
+      "stdout": "",
+      "timedOut": false,
+      "tmpRemaining": []
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests",
+        "-v"
+      ],
+      "cwd": "/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3/host-only-baseline",
+      "exit": 1,
+      "finishedUTC": "2026-12-11T13:02:17.593780+00:00",
+      "inputsAfter": [
+        {
+          "bytes": 46917,
+          "gitBlob": "649d0512656591f09fa37feb62385729984ce44d",
+          "path": ".github/workflows/build-runtime-bundle.yml",
+          "sha256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61"
+        },
+        {
+          "bytes": 16846,
+          "gitBlob": "847ee1b21d7a42207f338abcce929fecde7464fa",
+          "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+          "sha256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2"
+        },
+        {
+          "bytes": 10507,
+          "gitBlob": "be966b3086b8a4f51e36cf30d967c394b3437d06",
+          "path": "Scripts/Runtime/verify_runtime_reuse.py",
+          "sha256": "6dad51537864129eefa3441db8ad03504563fcbf10f9402f806ae3f1bd36cf74"
+        },
+        {
+          "bytes": 3239,
+          "gitBlob": "63a340ddfaff66f517e118ab9fabf90847d62632",
+          "path": "Scripts/Runtime/runtime_native_identity.py",
+          "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2"
+        },
+        {
+          "bytes": 10990,
+          "gitBlob": "1abdbd66ab9b599269ffa53adbf56969f85a24ce",
+          "path": "Scripts/Runtime/assemble-runtime-bundle.sh",
+          "sha256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264"
+        }
+      ],
+      "inputsBefore": [
+        {
+          "bytes": 46917,
+          "gitBlob": "649d0512656591f09fa37feb62385729984ce44d",
+          "path": ".github/workflows/build-runtime-bundle.yml",
+          "sha256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61"
+        },
+        {
+          "bytes": 16846,
+          "gitBlob": "847ee1b21d7a42207f338abcce929fecde7464fa",
+          "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+          "sha256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2"
+        },
+        {
+          "bytes": 10507,
+          "gitBlob": "be966b3086b8a4f51e36cf30d967c394b3437d06",
+          "path": "Scripts/Runtime/verify_runtime_reuse.py",
+          "sha256": "6dad51537864129eefa3441db8ad03504563fcbf10f9402f806ae3f1bd36cf74"
+        },
+        {
+          "bytes": 3239,
+          "gitBlob": "63a340ddfaff66f517e118ab9fabf90847d62632",
+          "path": "Scripts/Runtime/runtime_native_identity.py",
+          "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2"
+        },
+        {
+          "bytes": 10990,
+          "gitBlob": "1abdbd66ab9b599269ffa53adbf56969f85a24ce",
+          "path": "Scripts/Runtime/assemble-runtime-bundle.sh",
+          "sha256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264"
+        }
+      ],
+      "inputsUnchanged": true,
+      "label": "host-only-baseline",
+      "pgid": 1262346,
+      "pid": 1262346,
+      "reportedTests": 2,
+      "startedUTC": "2026-12-11T13:02:17.246439+00:00",
+      "stderr": "test_manual_host_validation_keeps_original_producer_and_cannot_publish (Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests.test_manual_host_validation_keeps_original_producer_and_cannot_publish) ... ERROR\ntest_reuse_requires_current_host_and_carries_exact_receipt_into_bundle (Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests.test_reuse_requires_current_host_and_carries_exact_receipt_into_bundle) ... ok\n\n======================================================================\nERROR: test_manual_host_validation_keeps_original_producer_and_cannot_publish (Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests.test_manual_host_validation_keeps_original_producer_and_cannot_publish)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3/host-only-baseline/Scripts/Runtime/Tests/test_runtime_reuse.py\", line 206, in test_manual_host_validation_keeps_original_producer_and_cannot_publish\n    manual = events[\"workflow_dispatch\"][\"inputs\"][\"host_only_validation\"]\n             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'host_only_validation'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.226s\n\nFAILED (errors=1)\n",
+      "stdout": "",
+      "timedOut": false,
+      "tmpRemaining": []
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests",
+        "-v"
+      ],
+      "cwd": "/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3/host-only-candidate",
+      "exit": 0,
+      "finishedUTC": "2026-12-11T13:02:17.923313+00:00",
+      "inputsAfter": [
+        {
+          "bytes": 51230,
+          "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+          "path": ".github/workflows/build-runtime-bundle.yml",
+          "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb"
+        },
+        {
+          "bytes": 16846,
+          "gitBlob": "847ee1b21d7a42207f338abcce929fecde7464fa",
+          "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+          "sha256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2"
+        },
+        {
+          "bytes": 10507,
+          "gitBlob": "be966b3086b8a4f51e36cf30d967c394b3437d06",
+          "path": "Scripts/Runtime/verify_runtime_reuse.py",
+          "sha256": "6dad51537864129eefa3441db8ad03504563fcbf10f9402f806ae3f1bd36cf74"
+        },
+        {
+          "bytes": 3239,
+          "gitBlob": "63a340ddfaff66f517e118ab9fabf90847d62632",
+          "path": "Scripts/Runtime/runtime_native_identity.py",
+          "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2"
+        },
+        {
+          "bytes": 10990,
+          "gitBlob": "1abdbd66ab9b599269ffa53adbf56969f85a24ce",
+          "path": "Scripts/Runtime/assemble-runtime-bundle.sh",
+          "sha256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264"
+        }
+      ],
+      "inputsBefore": [
+        {
+          "bytes": 51230,
+          "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+          "path": ".github/workflows/build-runtime-bundle.yml",
+          "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb"
+        },
+        {
+          "bytes": 16846,
+          "gitBlob": "847ee1b21d7a42207f338abcce929fecde7464fa",
+          "path": "Scripts/Runtime/Tests/test_runtime_reuse.py",
+          "sha256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2"
+        },
+        {
+          "bytes": 10507,
+          "gitBlob": "be966b3086b8a4f51e36cf30d967c394b3437d06",
+          "path": "Scripts/Runtime/verify_runtime_reuse.py",
+          "sha256": "6dad51537864129eefa3441db8ad03504563fcbf10f9402f806ae3f1bd36cf74"
+        },
+        {
+          "bytes": 3239,
+          "gitBlob": "63a340ddfaff66f517e118ab9fabf90847d62632",
+          "path": "Scripts/Runtime/runtime_native_identity.py",
+          "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2"
+        },
+        {
+          "bytes": 10990,
+          "gitBlob": "1abdbd66ab9b599269ffa53adbf56969f85a24ce",
+          "path": "Scripts/Runtime/assemble-runtime-bundle.sh",
+          "sha256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264"
+        }
+      ],
+      "inputsUnchanged": true,
+      "label": "host-only-candidate",
+      "pgid": 1262347,
+      "pid": 1262347,
+      "reportedTests": 2,
+      "startedUTC": "2026-12-11T13:02:17.597066+00:00",
+      "stderr": "test_manual_host_validation_keeps_original_producer_and_cannot_publish (Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests.test_manual_host_validation_keeps_original_producer_and_cannot_publish) ... ok\ntest_reuse_requires_current_host_and_carries_exact_receipt_into_bundle (Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests.test_reuse_requires_current_host_and_carries_exact_receipt_into_bundle) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.203s\n\nOK\n",
+      "stdout": "",
+      "timedOut": false,
+      "tmpRemaining": []
+    }
+  ],
+  "resultChecks": {
+    "host350Green": true,
+    "host350Red": true,
+    "hostOnlyGreen": true,
+    "hostOnlyRed": true
+  },
+  "root": "/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3",
+  "schema": 1,
+  "scope": "Original portable unittest classes; constructed proof transport only, no genuine Host reuse/native/workflow acceptance",
+  "sourceBundles": [
+    "8e0367bff2d39b8e958e8599047620c9d9b05e9e",
+    "8eda2dffb8e12d07dc217c392ca5de686c5a2197"
+  ],
+  "uid": 999,
+  "yaml": {
+    "path": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+    "sha256": "6e1974e6a49e3bed59c654918c6aef9769bd9eb5dbd67f7e1906ad4cdd0caea7",
+    "version": "6.0.1"
+  }
+}

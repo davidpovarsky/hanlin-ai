@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "run": 48732095122,
+  "headSHA": "457f9202488acc54f914d7513b21c25b665907d0",
+  "apiConclusion": "success",
+  "actualNative": {
+    "status": "PASS_15_METHODS_29_ACTUAL_CASES",
+    "namedMethods": [
+      {
+        "method": "defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies",
+        "cases": 1,
+        "seconds": 0.243
+      },
+      {
+        "method": "invalidHostBudgetsAreRejected",
+        "cases": 3,
+        "seconds": 0.243
+      },
+      {
+        "method": "aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge",
+        "cases": 3,
+        "seconds": 0.244
+      },
+      {
+        "method": "theCountLimitCanRejectGrowthBeforeTheByteLimit",
+        "cases": 1,
+        "seconds": 0.244
+      },
+      {
+        "method": "anInterruptedInitializationRequiresExplicitFutureReconciliation",
+        "cases": 2,
+        "seconds": 0.243
+      },
+      {
+        "method": "aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry",
+        "cases": 1,
+        "seconds": 0.244
+      },
+      {
+        "method": "changingGenerationDoesNotResetTheInstalledPackageBudget",
+        "cases": 1,
+        "seconds": 0.243
+      },
+      {
+        "method": "anotherInstalledPackageHasItsOwnPreparedAdmissionBudget",
+        "cases": 1,
+        "seconds": 0.244
+      },
+      {
+        "method": "independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts",
+        "cases": 1,
+        "seconds": 0.243
+      },
+      {
+        "method": "anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting",
+        "cases": 2,
+        "seconds": 0.244
+      },
+      {
+        "method": "directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests",
+        "cases": 2,
+        "seconds": 0.244
+      },
+      {
+        "method": "aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata",
+        "cases": 1,
+        "seconds": 0.244
+      },
+      {
+        "method": "concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances",
+        "cases": 1,
+        "seconds": 0.255
+      },
+      {
+        "method": "concurrentNewRequestsCannotBothSpendTheLastAdmission",
+        "cases": 1,
+        "seconds": 0.256
+      },
+      {
+        "method": "malformedAccountingFailsClosedEvenForVerifiedExistingBytes",
+        "cases": 8,
+        "seconds": 0.259
+      }
+    ],
+    "argumentChecks": [
+      {
+        "method": "invalidHostBudgetsAreRejected",
+        "actualArguments": [
+          "\"negativeBytes\"",
+          "\"negativeCount\"",
+          "\"tooManyMembers\""
+        ],
+        "expectedArguments": [
+          "\"negativeBytes\"",
+          "\"negativeCount\"",
+          "\"tooManyMembers\""
+        ]
+      },
+      {
+        "method": "anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting",
+        "actualArguments": [
+          "false",
+          "true"
+        ],
+        "expectedArguments": [
+          "false",
+          "true"
+        ]
+      },
+      {
+        "method": "aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge",
+        "actualArguments": [
+          "\"ledger\"",
+          "\"directory\"",
+          "\"marker\""
+        ],
+        "expectedArguments": [
+          "\"ledger\"",
+          "\"directory\"",
+          "\"marker\""
+        ]
+      },
+      {
+        "method": "malformedAccountingFailsClosedEvenForVerifiedExistingBytes",
+        "actualArguments": [
+          "\"duplicateKey\"",
+          "\"schema\"",
+          "\"foreignReference\"",
+          "\"negativeBytes\"",
+          "\"sumOverflow\"",
+          "\"oversized\"",
+          "\"wrongExistingCount\"",
+          "\"noncanonical\""
+        ],
+        "expectedArguments": [
+          "\"duplicateKey\"",
+          "\"schema\"",
+          "\"foreignReference\"",
+          "\"negativeBytes\"",
+          "\"sumOverflow\"",
+          "\"oversized\"",
+          "\"wrongExistingCount\"",
+          "\"noncanonical\""
+        ]
+      },
+      {
+        "method": "anInterruptedInitializationRequiresExplicitFutureReconciliation",
+        "actualArguments": [
+          "\"markerOnly\"",
+          "\"directoryOnly\""
+        ],
+        "expectedArguments": [
+          "\"markerOnly\"",
+          "\"directoryOnly\""
+        ]
+      },
+      {
+        "method": "directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests",
+        "actualArguments": [
+          "\"marker\"",
+          "\"ledger\""
+        ],
+        "expectedArguments": [
+          "\"marker\"",
+          "\"ledger\""
+        ]
+      }
+    ],
+    "suiteSeconds": 0.26,
+    "buildSeconds": 259.15,
+    "zeroFailuresOrSkips": true
+  },
+  "actualNode": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "existingRepeatedPrerequisite": true
+  },
+  "toolchain": "Xcode 27.2\nBuild version 27B52\nApple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "publications": [
+    {
+      "path": "ARTIFACTS.json",
+      "gitBlob": "3e9dac19f84a0f8d5997360cfad3a6e8a37bf6d3",
+      "bytes": 780,
+      "sha256": "c9f4be6d6fa942bcb6c292a37d48d54827b6d5a9cc07d572f5468287f53bb664",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "EVIDENCE.zip",
+      "gitBlob": "724e182eef6af2d0f95b4370c7f7d30ee48a113b",
+      "bytes": 8225,
+      "sha256": "096d35df344f52cabec9a86cd5fdc6e35e3cc90cf6846ac0cfa45635d9e3fcc9",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "JOBS.json",
+      "gitBlob": "daed5e447b38af23b29a2e4481f521d9f143f237",
+      "bytes": 5002,
+      "sha256": "2b8737014ee5242ad09075de723d984607dc96a2a6f29c2347c98599f87f6eea",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "OBSERVATION.json",
+      "gitBlob": "a3f07b0bbcaa0318be3abbb81624bd383393af8f",
+      "bytes": 8581,
+      "sha256": "a1c70e1ba0c0a51ae4cb13d2423ea3df00d446428e9a096676e8504a9108a509",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "PACKAGE-JOB.log",
+      "gitBlob": "925b7ab73da39feefa83ce3d740f39088c4c06fc",
+      "bytes": 87144,
+      "sha256": "69277f09439baa06a7d126df97ccd3b8c404e307ef2f47b0a5f6fea1d3616497",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "RUN.json",
+      "gitBlob": "e213b3ab0e9f271430bef718e8e292e25da9031a",
+      "bytes": 13268,
+      "sha256": "e1a6814e363c6665b720f3d51cb772e3228eb1e221e6b0e8ec71f21fb57c85f8",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "artifact/javascript-tests.log",
+      "gitBlob": "880b534fa772fdc83e33c933196e3e38da0182a5",
+      "bytes": 914,
+      "sha256": "a2a5c937de30984405147b9732bc867ba1c110b0f4ddfd86dddb7e9a9bc55e88",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "artifact/package-tests.log",
+      "gitBlob": "ffc54fd68d533410bb6151deb7f39babafcf63a0",
+      "bytes": 43210,
+      "sha256": "118d0dc05bf49ad541f61113a849a97fdd5e43c375a0f17272cc2c85fa99b674",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "artifact/toolchain.log",
+      "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+      "fullReadbackExact": true
+    }
+  ],
+  "boundary": "No iOS application/system/physical-device/release claim"
+}

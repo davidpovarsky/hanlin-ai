@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "status": "CLEAR_ACTUAL_BASELINE_RED_AND_CANDIDATE_GREEN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/shortcuts_source",
+  "executor": "/root",
+  "sourceAuthor": "/root/shortcuts_source",
+  "independentSourcePeer": "0df0d77c43d30ee27ae9a0b3f33bfd9b2ab4d348",
+  "sourceReceipt": "02586376dfcf5d96a60ab1d531f51f8db971c690",
+  "sourceBase": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+  "exactSources": {
+    "baseline": "7cf9925613981be9f30b8794de61c5bbfc24b470",
+    "candidate": "1375ddf6c60c384585a5cfa7af77646831852154",
+    "sameFinalTest": "face54e4fb86ea600a295145470f3f1443701156",
+    "originalTest": "4893486658bcb92c4d0e22c0b64f6e81d6bfa327",
+    "installer": "b7689a96c3760d896d547f77c2fbcbd52c692594"
+  },
+  "command": [
+    "npm",
+    "run",
+    "test:native-api-globals",
+    "--prefix",
+    "Scripts/Expo"
+  ],
+  "actualRunWindow": {
+    "startedAt": "2026-12-11T08:40:24.202598+00:00",
+    "finishedAt": "2026-12-11T08:41:25.684034+00:00"
+  },
+  "result": {
+    "red": {
+      "exitCode": 1,
+      "stopReason": null,
+      "seconds": 32.23892207001336,
+      "counts": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 1,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "recordedPID": 1092038,
+      "recordedPGID": 1092038
+    },
+    "green": {
+      "exitCode": 0,
+      "stopReason": null,
+      "seconds": 28.98908827395644,
+      "counts": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "recordedPID": 1092444,
+      "recordedPGID": 1092444
+    },
+    "redNamedResults": [
+      {
+        "passed": true,
+        "name": "actual Host global installer preserves C values when struct names collide",
+        "milliseconds": 25.915417
+      },
+      {
+        "passed": false,
+        "name": "missing later native input leaves all five declarations untouched",
+        "milliseconds": 213.554661
+      },
+      {
+        "passed": false,
+        "name": "mismatched later native input leaves all five declarations untouched",
+        "milliseconds": 193.388673
+      },
+      {
+        "passed": false,
+        "name": "declaration preparation validates every pinned input before writing declarations",
+        "milliseconds": 31029.185576
+      }
+    ],
+    "greenNamedResults": [
+      {
+        "passed": true,
+        "name": "actual Host global installer preserves C values when struct names collide",
+        "milliseconds": 17.234816
+      },
+      {
+        "passed": true,
+        "name": "missing later native input leaves all five declarations untouched",
+        "milliseconds": 197.50055
+      },
+      {
+        "passed": true,
+        "name": "mismatched later native input leaves all five declarations untouched",
+        "milliseconds": 164.490761
+      },
+      {
+        "passed": true,
+        "name": "declaration preparation validates every pinned input before writing declarations",
+        "milliseconds": 28092.011716
+      }
+    ],
+    "exactRedChildFailures": {
+      "count": 2,
+      "error": "AssertionError [ERR_ASSERTION]",
+      "message": "a later input failure must not mutate earlier declarations",
+      "operator": "deepStrictEqual",
+      "sourceLine": 107,
+      "sourceColumn": 16
+    },
+    "bothRedVectorObjects": {
+      "actual": [
+        {
+          "path": "Scripts/Expo/node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts",
+          "sha256": "aed96d9f0b4b196eb342fdc5c0e952025cdcbb894179360d00319bc9c2b37b4c"
+        },
+        {
+          "path": "Scripts/Expo/node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts",
+          "sha256": "51500c381dc135aba8268f7af110fb2cc657a0db9c823ec8555f0b9231de0272"
+        },
+        {
+          "path": "Scripts/Expo/node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts",
+          "sha256": "9f09899132976f3110b403314e07e1a0157459e9f2194259df42094e4114dbaf"
+        },
+        {
+          "path": "Scripts/Expo/node_modules/@nativescript/react-native/types/ios/Runtime.d.ts",
+          "sha256": "0ec1d58c4bc38f66f8ff77bf03240c304f5e74b5ac17b923de8976f45a68f0cc"
+        },
+        {
+          "path": "Scripts/Expo/node_modules/@nativescript/react-native/types/ios/UIKit.d.ts",
+          "sha256": "6ad19868e345469b507442f2666ca55ba69a5a98915e09459739e43246469638"
+        }
+      ],
+      "expected": [
+        {
+          "path": "Scripts/Expo/node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts",
+          "sha256": "0dde4c5442c332f01cb8f830ead7965b64996dca6b9bcc3a280806f48b8d3f21"
+        },
+        {
+          "path": "Scripts/Expo/node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts",
+          "sha256": "90335722e3f37fbca6dc2dc699efac7ebf2f8866a9cfddce21a3dd6bb9e9a92a"
+        },
+        {
+          "path": "Scripts/Expo/node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts",
+          "sha256": "b0599260380ad18e7b783d712990bdf0cfba1346719bb8273fbaf06ed5a61bae"
+        },
+        {
+          "path": "Scripts/Expo/node_modules/@nativescript/react-native/types/ios/Runtime.d.ts",
+          "sha256": "f28f211c956653fe859b9fc30a3765afb8902aa3d505248e28e3991fe32d1ca1"
+        },
+        {
+          "path": "Scripts/Expo/node_modules/@nativescript/react-native/types/ios/UIKit.d.ts",
+          "sha256": "6ad19868e345469b507442f2666ca55ba69a5a98915e09459739e43246469638"
+        }
+      ]
+    },
+    "vectorInterpretation": "Both red children show exactly four earlier declaration corrections; the fifth UIKit declaration is the pinned original. The actual hashes match the genuine TypesPreparation02 corrections object.",
+    "parentFailure": "The third red failure is the new parent's failed-subtests aggregate, as supported by exact Node24.22 test.js d7aa3ca7f1dd36edf65585814ec7cf34da55111b and utils.js10083ceaac15f78872750eb9d72b3e95d6e6485e.",
+    "originalTest": "The entire original1311-byte test body is preserved in face54 and its original named method passes in both actual logs.",
+    "failurePredicateBoundary": "Exact face54 verifies child natural exit1/no signal/no transport error, the intended missing/mismatched fifth-native-input error, empty stdout and no synthetic receipt/corrections file before the failing line107. Reaching that line in red, and passing the same test in green, supports those predicates; individual negative-child streams are not separately published.",
+    "candidateOutcome": "Both intended negative cases preserve all five pinned originals and pass, with the parent and original method also passing. No graph/input/import failure is mistaken for a valid red."
+  },
+  "installedGraph": {
+    "preparationResult": "2acc2eb2debd8806042cf6687f728ce1f8dfd5ec",
+    "preparationSource": "7cf9925613981be9f30b8794de61c5bbfc24b470",
+    "packages": 645,
+    "files": 19598,
+    "receiptBytes": 3296932,
+    "receiptSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+    "correctionsGit": "b1ae37a9280f9215026534f3370008b392cfc096",
+    "correctionsBytes": 3600,
+    "correctionsSHA256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+    "originalPostVerification": {
+      "gitBlob": "f4d754736822a90f2c22253f8ba5c922b046f470",
+      "at": "2026-12-11T08:44:15.983806+00:00",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 27.36190631100908,
+      "recordedPID": 1094715,
+      "recordedPGID": 1094715,
+      "stdoutGit": "dd5b85a00b4a53d73a9437c83d1f54da604a02ce"
+    },
+    "identitiesAgreeAcrossPreparationRedGreenAndPostverify": true,
+    "receiptCoverage": "Original inputIdentity covers package,lock,installer policy,Node/platform/architecture; installed inventory and local-package equality are unchanged. Production/test source overlays are outside the receipt's covered paths and require no new reseal.",
+    "archivedFullReceipt": {
+      "gitBlob": "cbe88ecfa1893368e27713e085f9a47e6bf1986d",
+      "compressedBytes": 1020987,
+      "compressedSHA256": "17846a66716595774af25b5df4db2e6a4c95b3c3a5d01e42549e6919dcf2de4a",
+      "source": "Root publication",
+      "fetchedOrExpandedByThisReview": false
+    }
+  },
+  "custody": {
+    "recordedSourceChanges": [
+      "Scripts/Expo/Tests/native-api-globals.test.mjs",
+      "Scripts/Expo/prepare-types.mjs"
+    ],
+    "fixtureResiduals": [],
+    "knownPGsRecordedAbsentTwice": [
+      1092038,
+      1092444,
+      1094715
+    ],
+    "stderr": "All three reviewed operation streams join the same authentic empty blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391.",
+    "publicationCopiesExactlyEqualStandaloneResults": true,
+    "hostObservationByReviewer": false,
+    "refChangeByReviewer": false,
+    "executionByReviewer": false
+  },
+  "scope": {
+    "accepted": "Meaningful actual failure of the original preparation ordering, passing two-case validation-before-write regression, preserved original test, and successful unchanged original graph verification.",
+    "notClaimed": [
+      "Whole-operation atomicity or rollback.",
+      "Successful synchronization/reseal inside the deliberately failing negative fixtures.",
+      "Apple/native runtime acceptance.",
+      "Independent new host observation or expansion of the archived full installation receipt."
+    ],
+    "next": "No source correction requested. Root may integrate the two exact reviewed source paths with this actual evidence and continue original audit/staging."
+  },
+  "readset": [
+    {
+      "role": "publication",
+      "gitBlob": "8bd7062a49ac7c26b2f2b6a8539a64490cb1f3c8",
+      "bytes": 10185,
+      "sha256": "0af833f0b6c2df38ca6e84eec42819e59ff7a7c6b52a0144efc0483c58a144d7",
+      "fullReadback": true
+    },
+    {
+      "role": "redstdout",
+      "gitBlob": "cff685b352993ff7742a8cd8b1dd22b33f63f07e",
+      "bytes": 8928,
+      "sha256": "1fb6b53534b3af0b8bc62c2eeab6559f1aa25255fbb47b94b6c039ebe330af5d",
+      "fullReadback": true
+    },
+    {
+      "role": "greenstdout",
+      "gitBlob": "a08bbcc0b5fe7d3523a78ed81848459b956d3a51",
+      "bytes": 674,
+      "sha256": "c59d1eb0b3a1844a8a5d8a2448feba9598cc41b3b9739ad955375109c2a54115",
+      "fullReadback": true
+    },
+    {
+      "role": "result",
+      "gitBlob": "1390f2e5430cf39a8933e36177f665bd2b054fde",
+      "bytes": 2786,
+      "sha256": "7c70cc134ee3bfe61fcb12936d4b4f962ec39720ecc7f87e5fdc57ac6e2d01cc",
+      "fullReadback": true
+    },
+    {
+      "role": "postverify",
+      "gitBlob": "f4d754736822a90f2c22253f8ba5c922b046f470",
+      "bytes": 809,
+      "sha256": "41ad4246efa8eb176824ad4fb1d0d8b127c5600c2befbde453db59f54abcbfec",
+      "fullReadback": true
+    },
+    {
+      "role": "corrections",
+      "gitBlob": "b1ae37a9280f9215026534f3370008b392cfc096",
+      "bytes": 3600,
+      "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+      "fullReadback": true
+    },
+    {
+      "role": "preparation",
+      "gitBlob": "2acc2eb2debd8806042cf6687f728ce1f8dfd5ec",
+      "bytes": 2397,
+      "sha256": "165c3204e39810d46a087ba8aab1b38f8f93eba3fbca6cd1f64c2dd00aae2b57",
+      "fullReadback": true
+    },
+    {
+      "role": "verifyStdout",
+      "gitBlob": "dd5b85a00b4a53d73a9437c83d1f54da604a02ce",
+      "bytes": 51,
+      "sha256": "0ad80a508ea5685cc5452e20063dc5f44e9c8ecf1a1a19731123f32d2757b15c",
+      "fullReadback": true
+    },
+    {
+      "role": "emptyStderr",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    }
+  ],
+  "totalReadsetObjects": 9,
+  "totalReadsetBytes": 29430
+}

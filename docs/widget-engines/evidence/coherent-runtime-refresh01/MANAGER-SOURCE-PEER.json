@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent source peer of the retained original ScriptManager merge resolution",
+  "status": "CLEAR_SOURCE_ONLY_COHERENT_REFRESH_STILL_REQUIRED",
+  "reviewer": "/root/shortcuts_source",
+  "author": "/root/presentation_sdk",
+  "integrationAndExecutionOwner": "/root",
+  "conclusion": "No blocking scoped source finding and no author correction. The two-file repair resolves the authentic retained conflict without losing any local adaptation or genuine upstream delta. It is an intermediate source proposal until the complete original refresh supplies coherent dependent sources.",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedInputBasis": {
+    "commit": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+    "tree": "7331e4738e3ac9e8f52e44cee734a38e2da0fa50",
+    "manifestParent": "44179b0d41b19d2d49c5f3f74a76951c28292421",
+    "note": "Runtime row172 is already the reviewed overlay. Later Root-reported integration commits remain explicitly attributed in the closure, not independently refetched or backdated by this review."
+  },
+  "packet": {
+    "objects": [
+      {
+        "role": "candidate",
+        "gitBlob": "ef17b9b6dfd7459351189e5f2e7c4051f68e8f61",
+        "bytes": 87370,
+        "sha256": "78d3cb2f3e062b8afdf450f8a687e2a8d8e0cd2c4804640c26f45f381061a268"
+      },
+      {
+        "role": "manifest",
+        "gitBlob": "5e73494c5425ae31c3b82147f60b1253e24157e1",
+        "bytes": 259660,
+        "sha256": "e12c75b63b975b8356653b67a3be0c6cf3869c1a9a1c7bbb32bee0ce1ed37b1c"
+      },
+      {
+        "role": "patch",
+        "gitBlob": "401285ea722f66949842340eb2b644b0cd98358b",
+        "bytes": 6872,
+        "sha256": "bb207aedb7ebd1e9c09afdc3038f369c0c89a3bd0cbfcc6ef6e7acc87d5c6d18"
+      },
+      {
+        "role": "closure",
+        "gitBlob": "02aca6991b12a109b25b3797dc43f75516a2b06e",
+        "bytes": 117917,
+        "sha256": "1f868e6f68627c2adf4eeb4f11feea8bdb028b4ee33b074a0a15317ec451e7ab"
+      },
+      {
+        "role": "receipt",
+        "gitBlob": "e67205994524f3623973a39dc9a146eecc38d1dc",
+        "bytes": 71984,
+        "sha256": "7768fadbda0e5fe4e8e33176b44031cfd8868fe602196478b64e23b20ab5e243"
+      },
+      {
+        "role": "authorReadback",
+        "gitBlob": "2dc5f449c41d925c115ce33beed546a6a2f64431",
+        "bytes": 2827,
+        "sha256": "92d9d03107c2e7ef77ed1e65d129d462464e2dbfdd6f0e174d10ebb5d8cd45a0"
+      }
+    ],
+    "payloads": 5,
+    "payloadBytes": 543803,
+    "totalObjects": 6,
+    "totalBytes": 546630,
+    "allFullBodiesFetchedAndGitBytesSHA256Checked": true,
+    "authorReadbackMembershipExact": true
+  },
+  "authenticatedMerge": {
+    "inputs": {
+      "gitBlob": "746ff4295c68f60fff3313cafab9c39db81da592",
+      "bytes": 2328,
+      "sha256": "cb2b304f4576f385882057cd4d43413b2057fe3574fed7a306914cff67c9d545"
+    },
+    "local": {
+      "gitBlob": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef",
+      "bytes": 86253,
+      "sha256": "3f02e5259e3deb5c41858ba9a4f0392ef640827b251f90de206a4e19bd7aa277"
+    },
+    "previous": {
+      "gitBlob": "1f5c8257450a152370d9296b8de15dcb5fcf850a",
+      "bytes": 86266,
+      "sha256": "16d5521c70b797b9acd5c9890792fc29fb00eaedca404b460b5bca75caece5d6"
+    },
+    "upstream": {
+      "gitBlob": "be49b2207a93d6eaa0989034e8531f11259b9d53",
+      "bytes": 87383,
+      "sha256": "ca7e1b65826f4706aa1597e609a0a90d67203890215e93333109a7efd9dfbd66"
+    },
+    "retainedConflict": {
+      "gitBlob": "14dbffa69272fb5aa3fd25c5ebf39037408978e7",
+      "bytes": 87892,
+      "sha256": "ce06fccb8814d0a2878bb29690876c8a6a9beda98250b8808194d935b8d2410b"
+    },
+    "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
+    "upstreamPath": "Shared/ScriptWidgetRuntime/Common/ScriptManager.swift",
+    "previousCommit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+    "observedUpstreamCommit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+    "exactInputRowsMatchAllFourBodies": true,
+    "recordedMergeExitCode": 1,
+    "recordedSignal": null,
+    "recordedError": null,
+    "actualRetainedConflictGroups": 1,
+    "resolution": "Take the exact upstream readScriptList method and retain the local empty separator. The local conflict side is one empty line; the previous side is one line with four spaces; the upstream side adds the method at that separator.",
+    "completeConflictResolutionReproducesCandidate": true,
+    "nonConflictPrefix": {
+      "bytes": 53942,
+      "sha256": "da216b30029f188b97b712c4f7c509771d2e35e73c2151955ed897c90c3aa169"
+    },
+    "nonConflictSuffix": {
+      "bytes": 32896,
+      "sha256": "60dd817369b8530a9540c84f02e1bddd3a4f475667e91ecba4de8a0062970a9a"
+    },
+    "resolvedRegionBytes": 532,
+    "allNonConflictBytesExact": true,
+    "runtimeHistoryBoundary": "The saved source operands and merge-exit evidence are authenticated. Root's source-execution/process/resource history remains Root-attributed; this reviewer ran no merge, importer or host process and applied no returned Map."
+  },
+  "wholeInverses": {
+    "authorGroups": [
+      {
+        "kind": "source",
+        "groups": 10,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "allIntermediateGitBytesSHA": true
+      },
+      {
+        "kind": "manifest",
+        "groups": 4,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "allIntermediateGitBytesSHA": true
+      },
+      {
+        "kind": "closure",
+        "groups": 11,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "allIntermediateGitBytesSHA": true
+      }
+    ],
+    "independentLineDiffGroups": 12,
+    "independentLineForwardAndReverseExact": true,
+    "groupingNote": "The author combines adjacent edits into10 byte groups; this review's line LCS yields12 groups. Both reproduce the complete same candidate and parent. Trailing-whitespace normalization is only supplemental comparison, never the operative source replacement.",
+    "strictPatch": {
+      "files": 2,
+      "hunks": 6,
+      "strictContextAndCounts": true,
+      "wholeOutputsExact": true,
+      "checks": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
+          "hunks": 5,
+          "gitBlob": "ef17b9b6dfd7459351189e5f2e7c4051f68e8f61",
+          "wholeExact": true
+        },
+        {
+          "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+          "hunks": 1,
+          "gitBlob": "5e73494c5425ae31c3b82147f60b1253e24157e1",
+          "wholeExact": true
+        }
+      ]
+    },
+    "sourceNetAddedBytes": 1117,
+    "manifestNetAddedBytes": 221,
+    "closureNetAddedBytes": 6653
+  },
+  "preservation": {
+    "all58LocalAdaptationGroupsTextExact": true,
+    "substantiveGroups": 15,
+    "whitespaceGroups": 43,
+    "genuineUpstream12LineDeltaGroupsEqualLocalToCandidate": true,
+    "upstreamSemantic10GroupDigest": "9731f65c16e8b9071b7e702985ff5c6dce0629a3482dc7003f0a57dfc8eb7a62",
+    "semanticDigestIndependentlyRecomputed": true,
+    "localScope": "HanlinPlatformContracts import, ZIPFoundation, caller-selected active snapshot/prepared-source/copy limits, host container/iCloud/resource-bundle substitutions and all other unchanged source remain exact. No new process, timeout, package-containment or cancellation engine.",
+    "protectedSpans": {
+      "substantive15Exact": true,
+      "all58LocalAdaptationGroupsTextExact": true,
+      "snapshot": {
+        "bytes": 3182,
+        "sha256": "c3833bc44ce820864702cd2273aeea8b22e13fb0b05406593c2925818d723070",
+        "wholeClassAndFollowingTwoCommentLines": true,
+        "exactParent": true
+      },
+      "archiveImportPrefix": {
+        "bytes": 9297,
+        "sha256": "03505329aa0d8f882a2f488da59d8d6b7af469461933042ac0c5bac8466c2f5a",
+        "exactParent": true
+      }
+    },
+    "snapshotSpanQualification": "The exact3,182-byte lexical span contains the complete ScriptWidgetExecutionSnapshot class plus the following two immutable-native-reference comment lines; it is not a claim that the isolated class alone has that byte length.",
+    "upstreamBehavior": [
+      "New adoptRestoredSource delegates after requireSameRoot to the original coordinated namespace installation journal.",
+      "The authentic duplication suffix changes Remix to Copy.",
+      "readScriptList validates the managed root before and after listing, and readScriptsInDirectory throws on unavailable/unsafe directory input.",
+      "Existing nonthrowing listScripts and listScriptsInDirectory preserve their empty-list fallback by catching errors.",
+      "ScriptPackageListing gains the upstream default throwing method; DefaultScriptPackageRepository uses the authentic optional manager and lazy shared-manager lookup."
+    ]
+  },
+  "manifest": {
+    "totalRows": 259,
+    "row": 174,
+    "changedFields": [
+      "commit",
+      "upstreamBlob",
+      "localSHA256",
+      "adaptation"
+    ],
+    "other258RowsWholeEqual": true,
+    "allTopLevelFieldsUnchanged": true,
+    "runtimeRow172Unchanged": true,
+    "before": {
+      "gitBlob": "44179b0d41b19d2d49c5f3f74a76951c28292421",
+      "bytes": 259439,
+      "sha256": "ca23ee28f1755f13c723a432cd94e718f78cf4d5742af64d46a8acb5ec1ade3b"
+    },
+    "after": {
+      "gitBlob": "5e73494c5425ae31c3b82147f60b1253e24157e1",
+      "bytes": 259660,
+      "sha256": "e12c75b63b975b8356653b67a3be0c6cf3869c1a9a1c7bbb32bee0ce1ed37b1c"
+    },
+    "completeForwardAndReverseExact": true,
+    "scope": "Only the ScriptManager row advances to the exact observed632/be49 source. Other dependency pins are intentionally left for the genuine original refresher rather than being relabeled without produced bytes."
+  },
+  "dependency": {
+    "current": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift",
+      "gitBlob": "f56fad2b848c939bd2dd02d0e72223b077499464",
+      "bytes": 83982,
+      "sha256": "54833459d4600b6500d3cbb5a54966ec411ad8f0d7307e0ff27d865635564397",
+      "adoptRestoredSourceOccurrences": 0
+    },
+    "required": {
+      "repository": "everettjf/scriptwidget",
+      "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+      "path": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetStorageNamespaces.swift",
+      "gitBlob": "c50d0609faa18dbcb195603e1e62c85d8d0b6118",
+      "bytes": 86172,
+      "sha256": "4d0b3af1846b7771a4d8ab1420b617f6c051ea65cc09dcf6725789eb78d12315",
+      "adoptRestoredSourceOccurrences": 1
+    },
+    "newMethodSourceReviewed": "Canonical-name/location/inode checks; original coordinated lock; no pending installation; ready index; exact matching receipt; existing binding no-op; maximum owner bound; journal save; checkpoint; committed finish required.",
+    "rawPackageRisk": "The new Manager call cannot be treated as compilable with the currently tracked namespace file. Metadata/Package/RunningState/Profiles/Namespaces and newly discovered sources must come from the complete unchanged original refresh before publication/native acceptance.",
+    "wrongLocatorDiagnostic": "An early author Common/... namespace locator returned404. The authenticated final source is Widget/API/... at the same c50d blob; final receipt and closure use that corrected path. No source change was required."
+  },
+  "closure": {
+    "before": {
+      "gitBlob": "da2ca4836331eac1c0212166f42da4a1ca7a026d",
+      "bytes": 111264,
+      "sha256": "c97ce3d44e37c02e1b7461fcadc507f5644f48028312a3b030701909e4805e34"
+    },
+    "after": {
+      "gitBlob": "02aca6991b12a109b25b3797dc43f75516a2b06e",
+      "bytes": 117917,
+      "sha256": "1f868e6f68627c2adf4eeb4f11feea8bdb028b4ee33b074a0a15317ec451e7ab"
+    },
+    "checks": {
+      "baseInputsWholeEqual": true,
+      "baseFiles": 266,
+      "baseBytes": 7663453,
+      "consumedOverlays": 4,
+      "carriedTests": 2,
+      "totalOverlays": 6,
+      "refreshFiles": 266,
+      "refreshBytes": 7666870,
+      "withTestsFiles": 268,
+      "withTestsBytes": 7690096,
+      "fullNodeUnionFiles": 271,
+      "fullNodeUnionBytes": 7731411,
+      "changedOverlayPaths": [
+        "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift"
+      ],
+      "allOtherOverlayRowsExact": true,
+      "unchangedOriginalImporter": true,
+      "unchangedArchivesPublicationsTypesRequestsNodeValidation": true
+    },
+    "changedTopLevelGroups": [
+      "status",
+      "inputEvidence",
+      "counts",
+      "overlay",
+      "overlayTreatment",
+      "acceptance",
+      "priorClosure",
+      "correctionPacket",
+      "managerResolution",
+      "failedRefreshHistory",
+      "integrationBasis"
+    ],
+    "originalMechanism": "Same refreshOriginalSources export and original Git/tree/fetch/merge gates. No fake Git metadata, overridden HEAD, new resolver or skipped conflict gate.",
+    "liveHEADRequirement": "The unchanged exporter must actually return632ed5; a different returned HEAD requires stopping/review. Source metadata is not a forced HEAD result.",
+    "outputRequirement": "Persist and review the entire returned files Map/receipt and run the original generated-types step. No partial returned Map from either failed attempt is accepted.",
+    "wrapperAttribution": "The earlier actual wrapper0164 SHA correction and historical stalea056 assertion remain intact.",
+    "originalNodeFixture": "Original25c88/b58d and four imports are unchanged. Root-reported14PASS is separate execution evidence; no Node suite was rerun by this reviewer.",
+    "authorityFieldsRemainNull": true,
+    "nativeFlagsRemainFalse": true
+  },
+  "originalRegressionPointers": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetExecutionLimitTests.swift",
+      "suite": "HanlinWidgetExecutionLimitTests",
+      "gitBlob": "714e6e8af3543f17142b0570ae7fb93e9468a434",
+      "bytes": 11007,
+      "sha256": "4a52550d893bcc2f9be8bdbd8eaf007e7c59a84474b280845c4103423fa27600",
+      "methods": 7,
+      "scope": "Exercises original snapshot leases/caller counts and source/file/depth bounds. These are the local Snapshot class and dependent original implementations this merge preserves.",
+      "state": "NOT_RUN_BY_THIS_REVIEW"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetCallerCancellationTests.swift",
+      "suite": "HanlinScriptWidgetCallerCancellationTests",
+      "gitBlob": "7a2171d7ee3249bb3f6a708284671a3227c9fdb0",
+      "bytes": 9920,
+      "sha256": "d99765e20b77eb9a9772f42002dc81983a86962905767a85da5cee37232e3eee",
+      "methods": 2,
+      "scope": "Actual original JS runtime/store cancellation and same-store successful recovery; protects the unchanged session/host path, not a simulated result.",
+      "state": "NOT_RUN_BY_THIS_REVIEW"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetOriginalLimitParityTests.swift",
+      "suite": "HanlinDualWidgetEnginesTests",
+      "gitBlob": "d9adf4dd430b992e509cb7a1818d62c3b077a8bb",
+      "bytes": 5524,
+      "sha256": "7c7cbb5d79026655befeba8c90ffc7b50a701599e931cf2defd1ede97756b783",
+      "methods": 1,
+      "scope": "Original compiled entry and actual runtime honor configured element count/depth; exact existing fixture remains unchanged.",
+      "state": "NOT_RUN_BY_THIS_REVIEW"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalWidgetSessionTests.swift",
+      "suite": "HanlinOriginalWidgetSessionTests",
+      "gitBlob": "8d98d14585bd0d53cde95e2954c9f98135094786",
+      "bytes": 10209,
+      "sha256": "f6c78127f295d404256d347d81aef6c8f8ca46136cff1770db1c20b37d656a82",
+      "methods": 6,
+      "scope": "Already-carried real session Settings/XML regression. Genuine refreshed dependencies must be the same in its eventual Runtime-only baseline/candidate arms.",
+      "state": "NOT_RUN_BY_THIS_REVIEW"
+    }
+  ],
+  "regressionBoundary": {
+    "allFourTestBodiesFullyFetched": true,
+    "declaredMethodsAndCountsJoined": true,
+    "newTestSourceAuthored": false,
+    "meaning": "Existing snapshot/caller-limit, actual cancellation/store, element-parity and six real-session methods remain unchanged and are meaningful downstream regressions.",
+    "actualCompileDiscoveryExecution": "NOT_RUN",
+    "baseline": "Old Manager with newly refreshed dependencies can fail compilation; such a failure is not a functional red result. The earlier Runtime-only red/green recipe still requires identical genuinely refreshed dependencies and differs only in Runtime.",
+    "noGuardWeakeningOrEmptyPass": true
+  },
+  "operations": {
+    "GitBlobReads": true,
+    "GitOnlyPeerArtifact": true,
+    "hostCalls": 0,
+    "GCPCalls": 0,
+    "MacCalls": 0,
+    "ASTCalls": 0,
+    "productImports": 0,
+    "compilerCalls": 0,
+    "tests": 0,
+    "refWrites": 0,
+    "sourceEdits": 0,
+    "mergeExecution": 0,
+    "originalExportExecution": 0,
+    "nativeAcceptance": false
+  },
+  "pending": {
+    "completeOriginalRefresh": null,
+    "completeReturnedMapCustody": null,
+    "generatedTypesResult": null,
+    "rawPackageBuild": null,
+    "nativeTestDiscoveryAndResults": null
+  }
+}

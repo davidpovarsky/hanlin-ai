@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "kind": "Root original audit Node comparison acceptance",
+  "status": "ACCEPTED_ORIGINAL_NODE_BASELINE_FAIL_CANDIDATE_PASS",
+  "owner": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sourceReceipt": "1328d8172d1120a2b15b2a81a4b6badc325837c1",
+  "sourcePeer": "33e9d9b8425af8ca50e5a0a094c64c90bd6a03b7",
+  "actualReceipt": "df64da9df858a5cadfe6819a80c0c331f0b33eb6",
+  "actualReadback": "d22cd01aacb8652be6a99cabef3c7ee19f998cfd",
+  "fullRaw": "b7cf2d91f5c0a17607d3161c714e551557b79def",
+  "provider": "e6797a1405974370694ee4ecfdeb71144dade311",
+  "closure": {
+    "source": {
+      "gitBlob": "4466bb06ebe2116c280d0f81ba30939173539ddc",
+      "bytes": 6266,
+      "sha256": "efcf2773df9a13d66b7760abecf223859701bb7826dda424077e4b3cd3833d20"
+    },
+    "actualObserverUID": 999,
+    "actualReturncode": 0,
+    "actualSeconds": 0.38,
+    "processSamples": [
+      {
+        "atUTC": "2026-12-12T05:36:59.031731+00:00",
+        "known": [
+          {
+            "pid": 1591476,
+            "pgid": 1591476,
+            "startTicks": "99315656",
+            "uid": 999,
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591477,
+            "expectedPGID": 1591477,
+            "pgid": 1591477,
+            "startTicks": "99315780",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591478,
+            "expectedPGID": 1591478,
+            "pgid": 1591478,
+            "startTicks": "99315803",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591496,
+            "expectedPGID": 1591496,
+            "pgid": 1591496,
+            "startTicks": "99315851",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591540,
+            "expectedPGID": 1591540,
+            "pgid": 1591540,
+            "startTicks": "99315973",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591438,
+            "pgid": 1591438,
+            "startTicks": null,
+            "role": "admission-controller",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591445,
+            "pgid": 1591445,
+            "startTicks": null,
+            "role": "admission-node-version",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          }
+        ],
+        "scopedProcesses": [],
+        "all55SavedPhysicalRowsExact": true
+      },
+      {
+        "atUTC": "2026-12-12T05:36:59.288910+00:00",
+        "known": [
+          {
+            "pid": 1591476,
+            "pgid": 1591476,
+            "startTicks": "99315656",
+            "uid": 999,
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591477,
+            "expectedPGID": 1591477,
+            "pgid": 1591477,
+            "startTicks": "99315780",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591478,
+            "expectedPGID": 1591478,
+            "pgid": 1591478,
+            "startTicks": "99315803",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591496,
+            "expectedPGID": 1591496,
+            "pgid": 1591496,
+            "startTicks": "99315851",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591540,
+            "expectedPGID": 1591540,
+            "pgid": 1591540,
+            "startTicks": "99315973",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591438,
+            "pgid": 1591438,
+            "startTicks": null,
+            "role": "admission-controller",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          },
+          {
+            "pid": 1591445,
+            "pgid": 1591445,
+            "startTicks": null,
+            "role": "admission-node-version",
+            "pidAbsent": true,
+            "pgAbsent": true,
+            "visibleGroupMembers": []
+          }
+        ],
+        "scopedProcesses": [],
+        "all55SavedPhysicalRowsExact": true
+      }
+    ],
+    "knownPIDAndPGCount": 7,
+    "allKnownAbsentTwice": true,
+    "matchingScopedProcesses": [],
+    "sourceFiles": 50,
+    "logFiles": 4,
+    "resultFiles": 1,
+    "all55FilesRehashedAndExact": true,
+    "all55PhysicalRowsStableAcrossTwoObservations": true,
+    "canonicalPhysicalRowsSHA256": "276bb01b181186bd1bc3edd7b0f0a3f7b862deb6ff51b6903e3abacdef356033",
+    "nanosecondFields": "mtimeNS/ctimeNS/atimeNS are exact decimal strings from Python integer values; no JS Number reconstruction.",
+    "tmpDirectoriesEmpty": true,
+    "rootAllocatedBytes": 1785856,
+    "rootLogicalFileBytes": 1697751,
+    "combinedRootAndMeasuredCarrierAllocationBytes": 2736128,
+    "controllerReportedSampledInclusiveRSSPeakBytes": 155410432,
+    "combinedCommandLogBytes": 9443,
+    "observationLimit": "Known processes/groups and matching visible own scope only; no arbitrary detached-descendant or observer-self physical closure claim.",
+    "observerOwnPhysicalClosure": null,
+    "arbitraryDetachedDescendantClosure": false,
+    "retained": true,
+    "cleanupPerformed": false,
+    "futureReservationReturned": "The future 256 MiB running reserve was returned to Root after actual independent closure. Retained disk allocations remain as recorded."
+  },
+  "mechanicalChecks": {
+    "candidateInputs": true,
+    "baselineInputs": true,
+    "sameOriginalCommands": true,
+    "actualWholeLogs": true,
+    "counts": true,
+    "expectedResults": true,
+    "runtimeExact": true,
+    "closureResultRaw": true,
+    "allKnownClosure": true,
+    "retainedFiles": true,
+    "resources": true,
+    "provider": true
+  },
+  "results": [
+    {
+      "role": "baseline",
+      "counts": {
+        "tests": 3,
+        "suites": 0,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "commandReturncode": 1,
+      "secondsIncludingKnownClosure": 0.4603360230103135,
+      "allThreeNames": [
+        "all current manifest fields have source authorities and future reader/schema drift is visible",
+        "declared action schemas remain mapped to the original canonical reader and fail on field drift",
+        "plural action capabilities remain source-bound and reject plural or legacy reader drift"
+      ],
+      "stdout": {
+        "gitBlob": "b4a20684a2b25afa0af0dcdf8c66747656117d96",
+        "bytes": 4089,
+        "sha256": "33b75fb08c5af97a47d9c3300c1b57433770fc20042f7d5742576ce9cb9c5795"
+      },
+      "stderr": {
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "role": "candidate",
+      "counts": {
+        "tests": 3,
+        "suites": 0,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "commandReturncode": 0,
+      "secondsIncludingKnownClosure": 0.7816917980089784,
+      "allThreeNames": [
+        "all current manifest fields have source authorities and future reader/schema drift is visible",
+        "declared action schemas remain mapped to the original canonical reader and fail on field drift",
+        "plural action capabilities remain source-bound and reject plural or legacy reader drift"
+      ],
+      "stdout": {
+        "gitBlob": "3d3bae59616263773a458ffcbb201f1195c7b5f5",
+        "bytes": 5336,
+        "sha256": "da2edc85c5627c0275b3a088dc13b6fca91819fd17de13a7a01a13a7e58d702c"
+      },
+      "stderr": {
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "baselineMeaning": "All three actual failures have the same intended original unmapped actions[].capabilities read-key guard. The old mapping cannot describe the real current parser; these failures remain failures, not pass credit.",
+  "candidateMeaning": "All three original Node callbacks passed, including both retained callbacks and the new plural/legacy source-map regression with its three mutations.",
+  "runtime": {
+    "path": "/usr/local/bin/node",
+    "resolvedPath": "/opt/nodejs/bin/node",
+    "bytes": 126816376,
+    "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+    "device": 2049,
+    "inode": 1572867,
+    "mtimeNS": "1791963171000000000"
+  },
+  "actualJob": "job_2453fb39cbae",
+  "startedUTC": "2026-12-12T05:34:29.791732+00:00",
+  "finishedUTC": "2026-12-12T05:34:33.235343+00:00",
+  "seconds": 3.44,
+  "peak": 155410432,
+  "scope": {
+    "fixtureIsNotCompleteGitCheckout": true,
+    "noTypeScriptProducerExecution": true,
+    "noSwiftRuntimeClaimFromNode": true,
+    "noNativeAppOrDeviceClaim": true,
+    "noTestsReplayed": true
+  }
+}

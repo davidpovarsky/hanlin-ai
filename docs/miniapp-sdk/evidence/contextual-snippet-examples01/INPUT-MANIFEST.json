@@ -1,0 +1,133 @@
+{
+  "schema": "hanlin-contextual-snippet-compiler-inputs/v1",
+  "sourceBase": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+  "purpose": "Exact source inputs for one new existing-suite test; no execution permission or result.",
+  "files": [
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "gitBlob": "0f6ea97f6a5700684c947b5ecd2774e358a68c60",
+      "bytes": 33826,
+      "sha256": "bc5b9c84ac73424152978f313efe67d3da0f65a73d919461d24bf4cdcd8cff16",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+      "gitBlob": "db3c6b94cb54fb5522c33fb883606d4077c9c47a",
+      "bytes": 14819,
+      "sha256": "ad60d1d40ce5f6e01aebb626687e6269cfc29b19944eb850af1a2a5d4a64ce55",
+      "mode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "gitBlob": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+      "bytes": 19542,
+      "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c",
+      "mode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "gitBlob": "50c23f2f2ad781d6b049e19b58af6697578291de",
+      "bytes": 4115,
+      "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5",
+      "mode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+      "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+      "bytes": 5240,
+      "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651",
+      "mode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+      "gitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+      "bytes": 2528,
+      "sha256": "603148dada2fd81794f8bd2953e6da8aa3f4aaf8bed1176d50435c31b1136c7a",
+      "mode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+      "gitBlob": "20aaab30b1d159b4064201ad5ba2c47488ca0000",
+      "bytes": 2616,
+      "sha256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42",
+      "mode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+      "gitBlob": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+      "bytes": 7728,
+      "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797",
+      "mode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "gitBlob": "70bda2655831ca38ccc700cf7a02babb178194cb",
+      "bytes": 70881,
+      "sha256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1",
+      "mode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "gitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+      "bytes": 8757,
+      "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106",
+      "mode": "100644"
+    }
+  ],
+  "counts": {
+    "files": 10,
+    "bytes": 170052
+  },
+  "test": {
+    "environment": {
+      "HANLIN_AUTHORING_TYPESCRIPT": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js"
+    },
+    "argv": [
+      "node",
+      "--test",
+      "--test-name-pattern=^the original compiler checks both exact contextual snippet result examples from the public guide$",
+      "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+    ],
+    "cwd": "Root-owned source tree containing the ten exact relative inputs",
+    "selection": "One new top-level test, four real compiler invocations; the other19 callbacks are filtered by the existing Node test runner. Preserve its actual filtered-test counters rather than manufacturing a whole-suite PASS.",
+    "acceptance": "Require the exact named case to pass naturally with no error/cancellation, complete unchanged input hashes, captured stdout/stderr/exit and empty owned diagnostic temporary directories. This is independent of full guide-checker/staged-document acceptance."
+  },
+  "compiler": {
+    "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+    "entry": {
+      "path": "scriptwidget/typescript/lib/typescript.js",
+      "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "bytes": 45
+    },
+    "descriptor": {
+      "path": "docs/widget-engines/evidence/api110-sdk-staging01/miniapp-sdk.json",
+      "gitBlob": "fb357d56202927a2b5e5607a826677dd8bc1cd79",
+      "bytes": 133547,
+      "sha256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d"
+    },
+    "qualification": {
+      "gitBlob": "1b80c3b88ae3ae8ba804f4664af6d68811907e37",
+      "bytes": 33731,
+      "sha256": "f62a057b25d419e71dabdef090c9cb0975c879e2e91ec33cb9e963e7ee3e47d6",
+      "independentlyFullFetchedAndHashExact": true,
+      "performedBy": "/root",
+      "at": "2026-12-11T12:22:06Z",
+      "reportedInventory": {
+        "payloads": 198,
+        "withDescriptorFiles": 199,
+        "bytes": 26142707,
+        "compilerFiles": 146,
+        "compilerBytes": 24357235
+      },
+      "payloadWrites": 0
+    },
+    "identity": {
+      "packageName": "@typescript/typescript6",
+      "packageVersion": "6.0.2",
+      "compilerVersion": "6.0.3"
+    },
+    "files": 146,
+    "bytes": 24357235
+  },
+  "allOtherCases": "The19 original test callbacks are not selected by this focused command; their source remains byte-exact."
+}

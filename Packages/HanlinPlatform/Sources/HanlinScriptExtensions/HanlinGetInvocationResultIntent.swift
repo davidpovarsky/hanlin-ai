@@ -23,6 +23,7 @@ public struct HanlinGetInvocationResultIntent: AppIntent {
 
     public func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         let id = try HanlinInvocationResultFile.invocationID(from: invocationID)
+        try Task.checkCancellation()
         let store = try HanlinScriptExtensionStore()
         return .result(value: try HanlinInvocationResultFile.read(id, from: store))
     }

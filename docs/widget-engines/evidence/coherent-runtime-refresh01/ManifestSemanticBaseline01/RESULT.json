@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_ORIGINAL_SEMANTIC_DIGEST_GATE_REJECTION",
+  "sourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "observedAt": "2026-12-11T07:14:43.218541+00:00",
+  "root": "/mnt/development/projects/shortcuts-api110-manifest-baseline-20261211-0712-3be487f3",
+  "argv": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/shortcuts-api110-manifest-baseline-20261211-0712-3be487f3/source/Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+    "--repository=/mnt/development/projects/shortcuts-api110-manifest-baseline-20261211-0712-3be487f3/source",
+    "--check"
+  ],
+  "pid": 1044434,
+  "pgid": 1044434,
+  "returncode": 1,
+  "timedOut": false,
+  "actions": [],
+  "seconds": 0.5109689310193062,
+  "ownedProcessGroupAbsent": true,
+  "fiveExactSourceInputsUnchanged": true,
+  "newGeneratedFiles": [],
+  "files": [
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+      "gitBlob": "7914cb2f31e68d130d7016b7f51c5f201c0e0556",
+      "bytes": 12810,
+      "sha256": "2c768de46884937c6ac6e99a0430c754be99257c32571e80c6a7210dbe049aff"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+      "gitBlob": "91f4bef37a7d66ddc1247a7a81199d97e72ef321",
+      "bytes": 13048,
+      "sha256": "c03efaa9e68fda4e54cef6cdc056563299c46312c78b7e578dd5a0dd7fc86396"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+      "gitBlob": "346472665b8c40b52adb849ce6023e99397a7a32",
+      "bytes": 39990,
+      "sha256": "663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+      "gitBlob": "170b0fffc76956b1fa3d75dd6e1f98670d6d7688",
+      "bytes": 102752,
+      "sha256": "6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
+      "gitBlob": "6d8be6a21c1a3d35472825464eb1c3f0426d56fc",
+      "bytes": 17233,
+      "sha256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80"
+    }
+  ],
+  "stdout": "",
+  "stderr": "file:///mnt/development/projects/shortcuts-api110-manifest-baseline-20261211-0712-3be487f3/source/Scripts/MiniApps/generate-scriptwidget-manifest.mjs:42\n    throw new Error('Original ScriptWidget manifest validation changed. Update the authoring semantic mapping against the installed original source before staging the SDK.');\n          ^\n\nError: Original ScriptWidget manifest validation changed. Update the authoring semantic mapping against the installed original source before staging the SDK.\n    at generateScriptWidgetManifest (file:///mnt/development/projects/shortcuts-api110-manifest-baseline-20261211-0712-3be487f3/source/Scripts/MiniApps/generate-scriptwidget-manifest.mjs:42:11)\n    at async file:///mnt/development/projects/shortcuts-api110-manifest-baseline-20261211-0712-3be487f3/source/Scripts/MiniApps/generate-scriptwidget-manifest.mjs:179:30\n\nNode.js v24.22.0\n",
+  "expectedOriginalGate": "Original ScriptWidget manifest validation changed. Update the authoring semantic mapping against the installed original source before staging the SDK.",
+  "boundary": "Five-file original read closure before strict digest gate; expected early rejection occurs before reading full source manifest or generated outputs. No package/native/test success implied."
+}

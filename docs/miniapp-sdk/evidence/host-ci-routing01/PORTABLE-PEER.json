@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ACTUAL_PORTABLE_HOST_CI_RESULTS_REVIEW",
+  "reviewer": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "ACCEPTED_ACTUAL_PORTABLE_BASELINE_CANDIDATE_COMPARISONS",
+  "discrepancies": [],
+  "correctionRequested": false,
+  "actualResult": {
+    "git": "def81a46fa265355f717b08a995f6999abd42789",
+    "bytes": 152119,
+    "sha256": "de961117cb7639752e4ea83868223e2569e992af61c5a228ac81a32496627eb8"
+  },
+  "fullResultReadbackExact": true,
+  "executor": "/root",
+  "providerJob": "job_f604616645fa",
+  "scope": "Original portable unittest classes; constructed proof transport only, no genuine Host reuse/native/workflow acceptance",
+  "sourceCustody": {
+    "host350": {
+      "bundle": {
+        "git": "8e0367bff2d39b8e958e8599047620c9d9b05e9e",
+        "bytes": 731692,
+        "sha256": "b8a72173a61829c4e393b7ffb47ea9052d1cb5f7520c8ea47447a6f83485471f"
+      },
+      "manifest": {
+        "git": "5cd2dd909d2875e5bd3fd482b4f979ad91ec182a",
+        "bytes": 79449,
+        "sha256": "028faf6b7d9b3180267a6c7c7c6b25d8c9df62356e1087c5c19b83c5843f0241"
+      },
+      "sourcePeer": {
+        "git": "4a88a8b43d8bddcf1b30b9a9b9b4c5ef6e937402",
+        "bytes": 15674,
+        "sha256": "07c250d0e28121d3e2fe11df3870287f7a0d60e2f68df8658777748657203e6d"
+      },
+      "oldImporter": {
+        "git": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+        "bytes": 40823,
+        "sha256": "e7144430978c253849e6f62d16d6caf562b971e302493a6f55143529f21be3c6"
+      },
+      "candidateImporter": {
+        "git": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+        "bytes": 41997,
+        "sha256": "e3b0579e0c1873c9fca830bccff621ada440e6568809ad9692158d706736fb15"
+      },
+      "sameFinalTests": {
+        "git": "ba841403bd925bd26ec047565537aaf49e3f6eae",
+        "bytes": 59539,
+        "sha256": "b181f82172cde4e3fbf46b6bc40c24068950c557df5fcfe99d0dafd3d005b815"
+      },
+      "all112EmbeddedBodiesGitHashExact": true,
+      "totalUniqueBytes": 711870,
+      "all113VariantRowsExact": true,
+      "independentDirectBlobEquality": true,
+      "hostCohort": {
+        "files": 111,
+        "bytes": 569624,
+        "canonicalBytes": 18988,
+        "sha256": "5bccc357bad4ab425cd6db76b75896a2ded263a3b2e1376a101285bb0eab8dcf",
+        "independentRecalculationExact": true,
+        "meaning": "Fingerprint of genuine input source files used by constructed transport tests, not a newly executed Node Host suite."
+      }
+    },
+    "hostOnly": {
+      "bundle": {
+        "git": "8eda2dffb8e12d07dc217c392ca5de686c5a2197",
+        "bytes": 151077,
+        "sha256": "ffde23e63270d4526f06ce98cc6fbe684ad4e8878b86db2ff0c0295c8dc3f727"
+      },
+      "sourceReceipt": {
+        "git": "f5254986d6ee4ada94eab98aa5c2172255547bf9",
+        "bytes": 27940,
+        "sha256": "293f4568107117a57200f1b0ef39d4dbd0493138b4bbbb840a1c475f8d2c2c4a"
+      },
+      "sourcePeer": {
+        "git": "ea4065fe09c5e2055f55293faa27f2baa51be646",
+        "bytes": 23826,
+        "sha256": "a2dbd9bf24a545d3c8dc3a7fde845a931a1fa26c861befd1697af0960b03d640",
+        "fullReadbackExact": true
+      },
+      "oldWorkflow": {
+        "git": "649d0512656591f09fa37feb62385729984ce44d",
+        "bytes": 46917,
+        "sha256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61"
+      },
+      "candidateWorkflow": {
+        "git": "30ccd93f18152ad0a645ba4311228de3f6769222",
+        "bytes": 51230,
+        "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb"
+      },
+      "sameFinalTests": {
+        "git": "847ee1b21d7a42207f338abcce929fecde7464fa",
+        "bytes": 16846,
+        "sha256": "988a7c1c50a83a503ee52433b17b7f923ae9ba21fb88b24b7810fb74a0193cd2"
+      },
+      "allSixEmbeddedBodiesAndFivePathVariantsExact": true
+    },
+    "beforeAndAfter": {
+      "fourExpectedVectorsExact": true,
+      "rowsPerObservation": 236,
+      "totalRecordedBeforeAndAfterRows": 472,
+      "projection": [
+        "path",
+        "gitBlob",
+        "bytes",
+        "sha256"
+      ],
+      "boundary": "Actual result supplies content identities, not file inode/mode/mtime rows; no stronger physical metadata claim is made."
+    }
+  },
+  "actualCases": [
+    {
+      "label": "host350-baseline",
+      "files": 113,
+      "bytes": 669986,
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/ProductSplit/test_restore_host_proof.py",
+        "HostProofRestorationTests.test_current_complete350_requires_original_test_source_fingerprint",
+        "-v"
+      ],
+      "fullBeforeAndAfterSourceVectorExact": true,
+      "stdoutBytes": 0,
+      "stderrBytes": 1010,
+      "stderrSHA256": "ba72581509c511151db27f0f686d8255deb5c713770a97c07765c7d57547da52",
+      "exit": 1,
+      "pid": 1262344,
+      "pgid": 1262344,
+      "timedOut": false,
+      "tmpRemaining": [],
+      "reportedTests": 1,
+      "startedUTC": "2026-12-11T13:02:15.048207+00:00",
+      "finishedUTC": "2026-12-11T13:02:15.386484+00:00",
+      "wallSecondsFromReportedTimes": 0.338,
+      "loggedMethods": [
+        {
+          "method": "test_current_complete350_requires_original_test_source_fingerprint",
+          "status": "FAIL"
+        }
+      ],
+      "rawStderr": "test_current_complete350_requires_original_test_source_fingerprint (__main__.HostProofRestorationTests.test_current_complete350_requires_original_test_source_fingerprint) ... FAIL\n\n======================================================================\nFAIL: test_current_complete350_requires_original_test_source_fingerprint (__main__.HostProofRestorationTests.test_current_complete350_requires_original_test_source_fingerprint)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3/host350-baseline/Scripts/ProductSplit/test_restore_host_proof.py\", line 474, in test_current_complete350_requires_original_test_source_fingerprint\n    self.assertIsNone(error)\nAssertionError: ValueError('Original exact Host case counts changed or were incomplete') is not None\n\n----------------------------------------------------------------------\nRan 1 test in 0.046s\n\nFAILED (failures=1)\n",
+      "wallTimePrecision": "Rounded to milliseconds from the saved UTC interval; raw microsecond timestamps retained."
+    },
+    {
+      "label": "host350-candidate",
+      "files": 113,
+      "bytes": 671160,
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/ProductSplit/test_restore_host_proof.py",
+        "HostProofRestorationTests",
+        "-v"
+      ],
+      "fullBeforeAndAfterSourceVectorExact": true,
+      "stdoutBytes": 0,
+      "stderrBytes": 2565,
+      "stderrSHA256": "26c3cd504e2017fafd96e67c97a9238acfd2183b72530c933859565b7a15a3ee",
+      "exit": 0,
+      "pid": 1262345,
+      "pgid": 1262345,
+      "timedOut": false,
+      "tmpRemaining": [],
+      "reportedTests": 16,
+      "startedUTC": "2026-12-11T13:02:15.417280+00:00",
+      "finishedUTC": "2026-12-11T13:02:17.234551+00:00",
+      "wallSecondsFromReportedTimes": 1.817,
+      "loggedMethods": [
+        {
+          "method": "test_any_failed_case_is_rejected",
+          "status": "ok"
+        },
+        {
+          "method": "test_bad_outer_digest_cannot_restore_or_publish_proof",
+          "status": "ok"
+        },
+        {
+          "method": "test_changed_platform_cannot_restore_or_publish_proof",
+          "status": "ok"
+        },
+        {
+          "method": "test_changed_zero_skip_signature_is_rejected",
+          "status": "ok"
+        },
+        {
+          "method": "test_current350_changed_missing_added_test_inputs_and_recipe_are_rejected",
+          "status": "ok"
+        },
+        {
+          "method": "test_current350_preserves_platform_and_outer_digest_guards",
+          "status": "ok"
+        },
+        {
+          "method": "test_current350_requires_all_original_successful_prerequisite_steps",
+          "status": "ok"
+        },
+        {
+          "method": "test_current350_source_verifier_refusal_cannot_publish_proof",
+          "status": "ok"
+        },
+        {
+          "method": "test_current350_wrong_totals_failures_skips_and_focused_count_are_rejected",
+          "status": "ok"
+        },
+        {
+          "method": "test_current_complete220_is_admitted_before_unchanged_archive_verifier",
+          "status": "ok"
+        },
+        {
+          "method": "test_current_complete350_requires_original_test_source_fingerprint",
+          "status": "ok"
+        },
+        {
+          "method": "test_current_counts_cannot_bypass_original_source_verifier",
+          "status": "ok"
+        },
+        {
+          "method": "test_extra_skip_is_rejected",
+          "status": "ok"
+        },
+        {
+          "method": "test_incomplete_focused_lifecycle_is_rejected",
+          "status": "ok"
+        },
+        {
+          "method": "test_original_complete153_retains_compatibility",
+          "status": "ok"
+        },
+        {
+          "method": "test_unreviewed_case_count_is_rejected",
+          "status": "ok"
+        }
+      ],
+      "rawStderr": "test_any_failed_case_is_rejected (__main__.HostProofRestorationTests.test_any_failed_case_is_rejected) ... ok\ntest_bad_outer_digest_cannot_restore_or_publish_proof (__main__.HostProofRestorationTests.test_bad_outer_digest_cannot_restore_or_publish_proof) ... ok\ntest_changed_platform_cannot_restore_or_publish_proof (__main__.HostProofRestorationTests.test_changed_platform_cannot_restore_or_publish_proof) ... ok\ntest_changed_zero_skip_signature_is_rejected (__main__.HostProofRestorationTests.test_changed_zero_skip_signature_is_rejected) ... ok\ntest_current350_changed_missing_added_test_inputs_and_recipe_are_rejected (__main__.HostProofRestorationTests.test_current350_changed_missing_added_test_inputs_and_recipe_are_rejected) ... ok\ntest_current350_preserves_platform_and_outer_digest_guards (__main__.HostProofRestorationTests.test_current350_preserves_platform_and_outer_digest_guards) ... ok\ntest_current350_requires_all_original_successful_prerequisite_steps (__main__.HostProofRestorationTests.test_current350_requires_all_original_successful_prerequisite_steps) ... ok\ntest_current350_source_verifier_refusal_cannot_publish_proof (__main__.HostProofRestorationTests.test_current350_source_verifier_refusal_cannot_publish_proof) ... ok\ntest_current350_wrong_totals_failures_skips_and_focused_count_are_rejected (__main__.HostProofRestorationTests.test_current350_wrong_totals_failures_skips_and_focused_count_are_rejected) ... ok\ntest_current_complete220_is_admitted_before_unchanged_archive_verifier (__main__.HostProofRestorationTests.test_current_complete220_is_admitted_before_unchanged_archive_verifier) ... ok\ntest_current_complete350_requires_original_test_source_fingerprint (__main__.HostProofRestorationTests.test_current_complete350_requires_original_test_source_fingerprint) ... ok\ntest_current_counts_cannot_bypass_original_source_verifier (__main__.HostProofRestorationTests.test_current_counts_cannot_bypass_original_source_verifier) ... ok\ntest_extra_skip_is_rejected (__main__.HostProofRestorationTests.test_extra_skip_is_rejected) ... ok\ntest_incomplete_focused_lifecycle_is_rejected (__main__.HostProofRestorationTests.test_incomplete_focused_lifecycle_is_rejected) ... ok\ntest_original_complete153_retains_compatibility (__main__.HostProofRestorationTests.test_original_complete153_retains_compatibility) ... ok\ntest_unreviewed_case_count_is_rejected (__main__.HostProofRestorationTests.test_unreviewed_case_count_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 1.616s\n\nOK\n",
+      "wallTimePrecision": "Rounded to milliseconds from the saved UTC interval; raw microsecond timestamps retained."
+    },
+    {
+      "label": "host-only-baseline",
+      "files": 5,
+      "bytes": 88499,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests",
+        "-v"
+      ],
+      "fullBeforeAndAfterSourceVectorExact": true,
+      "stdoutBytes": 0,
+      "stderrBytes": 1364,
+      "stderrSHA256": "7a186a49726591ce30d5a386fa0f881fb9f255d974f23181634d2626d38cc6be",
+      "exit": 1,
+      "pid": 1262346,
+      "pgid": 1262346,
+      "timedOut": false,
+      "tmpRemaining": [],
+      "reportedTests": 2,
+      "startedUTC": "2026-12-11T13:02:17.246439+00:00",
+      "finishedUTC": "2026-12-11T13:02:17.593780+00:00",
+      "wallSecondsFromReportedTimes": 0.347,
+      "loggedMethods": [
+        {
+          "method": "test_manual_host_validation_keeps_original_producer_and_cannot_publish",
+          "status": "ERROR"
+        },
+        {
+          "method": "test_reuse_requires_current_host_and_carries_exact_receipt_into_bundle",
+          "status": "ok"
+        }
+      ],
+      "rawStderr": "test_manual_host_validation_keeps_original_producer_and_cannot_publish (Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests.test_manual_host_validation_keeps_original_producer_and_cannot_publish) ... ERROR\ntest_reuse_requires_current_host_and_carries_exact_receipt_into_bundle (Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests.test_reuse_requires_current_host_and_carries_exact_receipt_into_bundle) ... ok\n\n======================================================================\nERROR: test_manual_host_validation_keeps_original_producer_and_cannot_publish (Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests.test_manual_host_validation_keeps_original_producer_and_cannot_publish)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3/host-only-baseline/Scripts/Runtime/Tests/test_runtime_reuse.py\", line 206, in test_manual_host_validation_keeps_original_producer_and_cannot_publish\n    manual = events[\"workflow_dispatch\"][\"inputs\"][\"host_only_validation\"]\n             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'host_only_validation'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.226s\n\nFAILED (errors=1)\n",
+      "wallTimePrecision": "Rounded to milliseconds from the saved UTC interval; raw microsecond timestamps retained."
+    },
+    {
+      "label": "host-only-candidate",
+      "files": 5,
+      "bytes": 92812,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests",
+        "-v"
+      ],
+      "fullBeforeAndAfterSourceVectorExact": true,
+      "stdoutBytes": 0,
+      "stderrBytes": 534,
+      "stderrSHA256": "edec8521233ac7f31d42926710ae9b17ae4f06b2a3864cdd791ca6e697c6fba0",
+      "exit": 0,
+      "pid": 1262347,
+      "pgid": 1262347,
+      "timedOut": false,
+      "tmpRemaining": [],
+      "reportedTests": 2,
+      "startedUTC": "2026-12-11T13:02:17.597066+00:00",
+      "finishedUTC": "2026-12-11T13:02:17.923313+00:00",
+      "wallSecondsFromReportedTimes": 0.326,
+      "loggedMethods": [
+        {
+          "method": "test_manual_host_validation_keeps_original_producer_and_cannot_publish",
+          "status": "ok"
+        },
+        {
+          "method": "test_reuse_requires_current_host_and_carries_exact_receipt_into_bundle",
+          "status": "ok"
+        }
+      ],
+      "rawStderr": "test_manual_host_validation_keeps_original_producer_and_cannot_publish (Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests.test_manual_host_validation_keeps_original_producer_and_cannot_publish) ... ok\ntest_reuse_requires_current_host_and_carries_exact_receipt_into_bundle (Scripts.Runtime.Tests.test_runtime_reuse.RuntimeReuseWorkflowTests.test_reuse_requires_current_host_and_carries_exact_receipt_into_bundle) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.203s\n\nOK\n",
+      "wallTimePrecision": "Rounded to milliseconds from the saved UTC interval; raw microsecond timestamps retained."
+    }
+  ],
+  "interpretation": {
+    "host350Baseline": {
+      "tests": 1,
+      "passes": 0,
+      "failures": 1,
+      "errors": 0,
+      "exit": 1,
+      "intended": true,
+      "sourceLine": 474,
+      "reason": "assertIsNone(error) sees the old importer's ValueError('Original exact Host case counts changed or were incomplete'). The assertion precedes lookup of the new source-hash helper. No import or missing-helper failure occurred."
+    },
+    "host350Candidate": {
+      "tests": 16,
+      "passes": 16,
+      "failures": 0,
+      "errors": 0,
+      "exit": 0,
+      "oldMethods": 10,
+      "newMethods": 6,
+      "coverage": "Exact original HostProofRestorationTests class. Accepts the new exact source-bound350 cohort in the constructed transport fixture and preserves old153/220, count, skip, focused lifecycle, source, prerequisite, platform and outer digest refusals.",
+      "wholeModuleMethods": 69,
+      "unselectedModuleMethods": 53
+    },
+    "hostOnlyBaseline": {
+      "tests": 2,
+      "passes": 1,
+      "failures": 0,
+      "errors": 1,
+      "exit": 1,
+      "intended": true,
+      "sourceLine": 206,
+      "reason": "The old existing workflow guard passes. The new method reaches the actual absent host_only_validation lookup and raises its intended KeyError, with PyYAML/imports successfully qualified."
+    },
+    "hostOnlyCandidate": {
+      "tests": 2,
+      "passes": 2,
+      "failures": 0,
+      "errors": 0,
+      "exit": 0,
+      "coverage": "Both existing RuntimeReuseWorkflowTests methods; manual mode structure/native-release fences and original reuse workflow constraints."
+    },
+    "aggregate": {
+      "actualMethodInvocations": 21,
+      "passes": 19,
+      "intendedBaselineFailures": 1,
+      "intendedBaselineErrors": 1,
+      "candidateMethodInvocations": 18,
+      "candidatePasses": 18,
+      "warning": "Do not report21 passing tests, a new Host350 run, or full module execution."
+    },
+    "rawUnittestOutputMatchedSourceNamesAndCounts": true,
+    "allStdoutEmpty": true,
+    "noSkipCancelOrTimeoutReported": true
+  },
+  "physicalCustody": {
+    "root": "/mnt/development/projects/shortcuts-host-ci-portable-20261211-1302-3be487f3",
+    "uid": 999,
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "pyyaml": {
+      "path": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+      "sha256": "6e1974e6a49e3bed59c654918c6aef9769bd9eb5dbd67f7e1906ad4cdd0caea7",
+      "version": "6.0.1"
+    },
+    "freeBefore": 709980160,
+    "freeAfter": 707334144,
+    "memoryAvailableBefore": 7157170176,
+    "allFourNaturalTerminalRecords": true,
+    "allFourTmpArraysEmpty": true,
+    "twoSavedObservationsExact": true,
+    "allFourRecordedGroupsClosed": true,
+    "observations": [
+      {
+        "atUTC": "2026-12-11T13:02:17.962447+00:00",
+        "states": [
+          {
+            "pgMembers": [],
+            "pid": 1262344,
+            "pidExists": false
+          },
+          {
+            "pgMembers": [],
+            "pid": 1262345,
+            "pidExists": false
+          },
+          {
+            "pgMembers": [],
+            "pid": 1262346,
+            "pidExists": false
+          },
+          {
+            "pgMembers": [],
+            "pid": 1262347,
+            "pidExists": false
+          }
+        ]
+      },
+      {
+        "atUTC": "2026-12-11T13:02:19.005391+00:00",
+        "states": [
+          {
+            "pgMembers": [],
+            "pid": 1262344,
+            "pidExists": false
+          },
+          {
+            "pgMembers": [],
+            "pid": 1262345,
+            "pidExists": false
+          },
+          {
+            "pgMembers": [],
+            "pid": 1262346,
+            "pidExists": false
+          },
+          {
+            "pgMembers": [],
+            "pid": 1262347,
+            "pidExists": false
+          }
+        ]
+      }
+    ],
+    "scope": "Recorded child PID/PG only; no host-idle claim.",
+    "independentLaterObservation": {
+      "git": "7a42630996813457fc35a28e1c7af8090406c7e7",
+      "bytes": 1389,
+      "sha256": "94dcab9dd0ed519e31dea9ea63c390c6a49c33f9acf7c96f10d8c4685292a980",
+      "fullReadbackExact": true,
+      "resultEnvelopeExact": true,
+      "rows": [
+        {
+          "allExact": true,
+          "bytes": 669986,
+          "files": 113,
+          "label": "host350-baseline",
+          "tempEmpty": true
+        },
+        {
+          "allExact": true,
+          "bytes": 671160,
+          "files": 113,
+          "label": "host350-candidate",
+          "tempEmpty": true
+        },
+        {
+          "allExact": true,
+          "bytes": 88499,
+          "files": 5,
+          "label": "host-only-baseline",
+          "tempEmpty": true
+        },
+        {
+          "allExact": true,
+          "bytes": 92812,
+          "files": 5,
+          "label": "host-only-candidate",
+          "tempEmpty": true
+        }
+      ],
+      "inputWrites": 0,
+      "reruns": 0,
+      "observations": [
+        {
+          "atUTC": "2026-12-11T13:06:47.006040+00:00",
+          "groups": {
+            "1262344": [],
+            "1262345": [],
+            "1262346": [],
+            "1262347": []
+          },
+          "pidPresent": []
+        },
+        {
+          "atUTC": "2026-12-11T13:06:48.016434+00:00",
+          "groups": {
+            "1262344": [],
+            "1262345": [],
+            "1262346": [],
+            "1262347": []
+          },
+          "pidPresent": []
+        }
+      ],
+      "allFourSetsCountsBytesAndTempExact": true,
+      "allFourPIDPGAbsentTwice": true
+    },
+    "actualControlBinding": "Exact7489 source now confirms22s/TERM3/KILL2,100s outer alarm, original512MiB/2GiB admission and only owned new-session PG termination."
+  },
+  "sourceAndFixtureLimits": [
+    "The Host350 tests intentionally mock API/platform/archive-verifier transport and use constructed archive content. They invoke the actual importer with actual111 fingerprint inputs, but certify importer behavior only.",
+    "The old e862 run48769908581 step15 failure remains ineligible for actual Host reuse despite its saved349PASS/0FAIL/1SKIP summary; this portable comparison does not change that history.",
+    "The Host-only class inspects YAML/source. Actual GitHub scheduling, full original all-engine preparation and shipping-documentation checks remain future separate evidence.",
+    "The selected class count16 does not execute all69 methods in the importer module. The selected workflow class count2 does not execute the14 other methods in its16-method module.",
+    "Apple/native/Shortcuts/UI, physical device, SDK12/13 and credential access remain outside this result."
+  ],
+  "reviewActions": {
+    "GitFullReads": true,
+    "pureTextHashAndInputVectorChecks": true,
+    "sourceOrTestImports": false,
+    "hostCalls": false,
+    "testsRerun": false,
+    "workflowDispatch": false,
+    "refsChanged": false,
+    "secrets": false
+  },
+  "acceptance": "Both narrowly selected original portable comparisons are supported by the exact sources, genuine before/after content vectors, raw child logs, natural terminals and two saved child-scope closure observations.",
+  "actualRunnerControl": {
+    "git": "7489ecdd6452a5c0052b22575348a20175461815",
+    "bytes": 7579,
+    "sha256": "d0426c4c0a0409acda0d06b53e454fdcd0300b4f62271c7fd2553f56309e8be1",
+    "fullReadbackExact": true,
+    "sourceChecks": {
+      "alarm100": true,
+      "uid999": true,
+      "freshRoot": true,
+      "disk512MiB": true,
+      "ram2GiB": true,
+      "sessionPerChild": true,
+      "deadline22": true,
+      "term3": true,
+      "kill2": true,
+      "killpgCalls": 2,
+      "allKillpgUseOwnPpid": 2,
+      "sourceBeforeAfter": true,
+      "twoRecordedProcReads": true,
+      "fixedGitBlobs": true
+    },
+    "limits": {
+      "outerAlarmSeconds": 100,
+      "gitReadSecondsEach": 12,
+      "childSeconds": 22,
+      "ownedTERMGraceSeconds": 3,
+      "ownedKILLReapSeconds": 2,
+      "postCaptureCombinedCharacterGuard": 200000,
+      "freeFloorBytes": 536870912,
+      "memoryAvailableFloorBytes": 2147483648
+    },
+    "authority": "Original already-executed Root collector only. Source read now; no execution by this reviewer.",
+    "controlBoundary": "No broad termination command. Both killpg calls target the Popen-created start_new_session PID only. This actual run exercised natural terminals, not timeout/escalation or outer-alarm cleanup."
+  },
+  "earlierReviewSnapshot": {
+    "git": "11cfa329eee8e091fecd8e9d0e695458f4b05f42",
+    "bytes": 22027,
+    "sha256": "bd578f27af7cdfb5459d9fcd57078c2f931f76300e4aed36f6897d25b4447261",
+    "fullReadbackExact": true,
+    "reason": "Created before Root supplied the immutable actual controller and later independent physical observation. Its result/source verdict remains unchanged. This final successor adds those newly available authentic custody facts; no test replay or altered outcome."
+  }
+}

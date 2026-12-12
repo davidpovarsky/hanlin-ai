@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "kind": "SOLE_INDEPENDENT_ACTUAL_CANCEL_PUBLIC_ENTRY_NATIVE_COMPARISON_PEER",
+  "reviewer": "/root/shortcuts_source",
+  "verdict": "CLEAR_ACTUAL_ONE_SELECTED_CANCEL_PUBLIC_ENTRY_TEST",
+  "correctionRequested": false,
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourcePeer": "bb871aebeaccbfdcb08ba8ddac8f8fa4c738dd38",
+  "sourceReceipt": "f3ee8570143d6f67cf07d6b146690af7890773f0",
+  "method": "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution",
+  "suite": "HanlinInvocationQueueTests / Durable invocation delivery",
+  "acceptedScope": "Exact original widget-package workflow comparison: one selected Swift Testing public-entry regression per arm and its nine original Node prerequisites. Baseline remains an expected test failure; candidate is an actual selected native package-test pass.",
+  "readset": {
+    "objects": 13,
+    "bytes": 520448,
+    "rows": [
+      {
+        "role": "provider",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "c0502966a64332b728940c4a91953619e95c2357",
+        "bytes": 48385,
+        "sha256": "bf888a511d35e59b02d4874755c1c6c59918ee9558a96772f006b0f37b013e21"
+      },
+      {
+        "role": "baselineLog",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "77b8ff4b55146d40d639cdef125876340a1aec8b",
+        "bytes": 102204,
+        "sha256": "04582abff688b4a7ae7e4e2dd2d686595cae958549045f2610588e9d5c599c7a"
+      },
+      {
+        "role": "candidateLog",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "35f9fb02659c8173f18b3c144c22dc5830b9745e",
+        "bytes": 110202,
+        "sha256": "2f4681d72370bc084fcb0d2882874bc46a3f3700ace1d09b2dd2310a2d606b88"
+      },
+      {
+        "role": "artifacts",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "3ebadb316f91ad3b84ff0effc52db8e4944d2c93",
+        "bytes": 119075,
+        "sha256": "be1fc3882a533f1f195a54f97b67a8b4d7060899ae0bf38fda2637df28316b17"
+      },
+      {
+        "role": "artifactReader",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+        "bytes": 1816,
+        "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+      },
+      {
+        "role": "artifactTerminal",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "2af21a54de763f1cfdc23e31cee3049a851f5003",
+        "bytes": 1386,
+        "sha256": "159b88fe3de2c037aca5d8e84e2981a21aa8062334164483f2fa77f9c1e17b6d"
+      },
+      {
+        "role": "sourceReceipt",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "f3ee8570143d6f67cf07d6b146690af7890773f0",
+        "bytes": 27146,
+        "sha256": "657f444638f22679f44c12e695e56c61f81cae5693e73e35c3edab379b47e17d"
+      },
+      {
+        "role": "sourcePeer",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "bb871aebeaccbfdcb08ba8ddac8f8fa4c738dd38",
+        "bytes": 26081,
+        "sha256": "eed2d21b17d9c1204599d73e9144be089473e0d2b0376ab82810876e33f12f4c"
+      },
+      {
+        "role": "workflow",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+        "bytes": 34832,
+        "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295"
+      },
+      {
+        "role": "baselineIntent",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "81d1129a45f03e0aeb0cbbd002b4dd770e3c130b",
+        "bytes": 2003,
+        "sha256": "741f081f06f7ac255cc8edfdbddb99c2319aef1892a80153f91a672470b91fb7"
+      },
+      {
+        "role": "candidateIntent",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "45d525c33b6c5c6fbf4ef60ee3016d122d331981",
+        "bytes": 2040,
+        "sha256": "11bc7d5d57bfa0ac8d6b7b234e7b6e38494f1b3afc0a03b144c65c8dd62634f3"
+      },
+      {
+        "role": "commonTest",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "bytes": 36601,
+        "sha256": "2850b75210e443f3cd7bf490a7fcb5edfe290596f8f591201f4644a58e282fc6"
+      },
+      {
+        "role": "nodeTests",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "ad74e2ada783452522ef2a748a44f956a714deee",
+        "bytes": 8677,
+        "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+      }
+    ],
+    "allCompleteBodiesLengthSHA256GitBlobVerified": true
+  },
+  "sourceJoin": {
+    "commonParent": "b197251cf171040b7e308cccb5a678b1409d67eb",
+    "baseline": {
+      "commit": "88e2c51a9f7ece13df38eade48fa900c719556c6",
+      "tree": "4d9d04298f4c17bfc84da4aeb0b60fa5ad75589c",
+      "soleParent": "b197251cf171040b7e308cccb5a678b1409d67eb",
+      "intent": "81d1129a45f03e0aeb0cbbd002b4dd770e3c130b",
+      "commonTest": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "completeChangedPaths": [
+        "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift"
+      ],
+      "ahead": 1,
+      "behind": 0
+    },
+    "candidate": {
+      "commit": "969d93057328f15753cac9a5711f87c965962302",
+      "tree": "18fc384e4f7f7ba4668039ec9fc43d845a8eb3da",
+      "soleParent": "b197251cf171040b7e308cccb5a678b1409d67eb",
+      "intent": "45d525c33b6c5c6fbf4ef60ee3016d122d331981",
+      "commonTest": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "completeChangedPaths": [
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+        "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift"
+      ],
+      "ahead": 1,
+      "behind": 0
+    },
+    "sameFinalTestBytes": true,
+    "originalTestBytes": 36601,
+    "productionChangeBytes": 37,
+    "productionOrder": "UUID parsing first, then Task.checkCancellation(), then original default-store construction and unchanged requestCancellation helper.",
+    "allOtherQARepositorySourceUnchanged": true,
+    "workflowAndNodeAndLocksAndFixturesUnchanged": true,
+    "freshGitReads": [
+      {
+        "role": "baselineCommit",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/88e2c51a9f7ece13df38eade48fa900c719556c6",
+        "sha": "88e2c51a9f7ece13df38eade48fa900c719556c6",
+        "tree": "4d9d04298f4c17bfc84da4aeb0b60fa5ad75589c",
+        "parents": [
+          "b197251cf171040b7e308cccb5a678b1409d67eb"
+        ]
+      },
+      {
+        "role": "candidateCommit",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/969d93057328f15753cac9a5711f87c965962302",
+        "sha": "969d93057328f15753cac9a5711f87c965962302",
+        "tree": "18fc384e4f7f7ba4668039ec9fc43d845a8eb3da",
+        "parents": [
+          "b197251cf171040b7e308cccb5a678b1409d67eb"
+        ]
+      },
+      {
+        "role": "baselineCompleteCompare",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/b197251cf171040b7e308cccb5a678b1409d67eb...88e2c51a9f7ece13df38eade48fa900c719556c6",
+        "base": "b197251cf171040b7e308cccb5a678b1409d67eb",
+        "mergeBase": "b197251cf171040b7e308cccb5a678b1409d67eb",
+        "commits": [
+          "88e2c51a9f7ece13df38eade48fa900c719556c6"
+        ],
+        "files": [
+          {
+            "filename": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+            "sha": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+            "status": "modified",
+            "additions": 44,
+            "deletions": 0,
+            "changes": 44
+          }
+        ]
+      },
+      {
+        "role": "candidateCompleteCompare",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/b197251cf171040b7e308cccb5a678b1409d67eb...969d93057328f15753cac9a5711f87c965962302",
+        "base": "b197251cf171040b7e308cccb5a678b1409d67eb",
+        "mergeBase": "b197251cf171040b7e308cccb5a678b1409d67eb",
+        "commits": [
+          "969d93057328f15753cac9a5711f87c965962302"
+        ],
+        "files": [
+          {
+            "filename": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+            "sha": "45d525c33b6c5c6fbf4ef60ee3016d122d331981",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 0,
+            "changes": 1
+          },
+          {
+            "filename": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+            "sha": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+            "status": "modified",
+            "additions": 44,
+            "deletions": 0,
+            "changes": 44
+          }
+        ]
+      }
+    ],
+    "legacySourceAcceptance": "The accepted bb871 source peer remains unchanged. This actual review does not revise tested production/test bytes or infer execution of any other method."
+  },
+  "originalWorkflow": {
+    "id": 360824688,
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "whole": {
+      "role": "workflow",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "bytes": 34832,
+      "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295"
+    },
+    "selectedJobSpan": {
+      "bytes": 2635,
+      "sha256": "4b8a993a291e07f7a407e0cf36a83bbd70d120d8559821918d25f6ec7a89730b"
+    },
+    "event": "workflow_dispatch",
+    "inputs": {
+      "validation_scope": "widget-package",
+      "package_test_filter": "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution",
+      "simulator_suite": "all",
+      "simulator_tests": ""
+    },
+    "selectedJob": "validate-widget-package",
+    "runnerLabel": "xcode-27",
+    "timeoutMinutes": 30,
+    "actualRunnerProvider": "GitHub Actions group; full logs report Hosted Compute Agent / MacCloud / xcode-27-arm64.",
+    "notScalewayOrRootMacAllocation": true,
+    "nodeCommand": "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log",
+    "swiftCommand": "swift test --package-path Packages/HanlinPlatform --filter \"$WIDGET_PACKAGE_TEST_FILTER\" 2>&1 | tee build-logs/widgets/package-tests.log",
+    "filterChangesBuildGraph": false,
+    "originalAlwaysArtifactUpload": true,
+    "otherJobsEachSkipped": 2,
+    "originalSetupToolchainCacheAndArtifactStepsPreserved": true
+  },
+  "executions": [
+    {
+      "arm": "baseline",
+      "run": 48902933029,
+      "job": 150398342190,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48902933029",
+      "head": "88e2c51a9f7ece13df38eade48fa900c719556c6",
+      "runAttempt": 1,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "runConclusion": "failure",
+      "jobConclusion": "failure",
+      "jobStartedAt": "2026-12-12T00:04:13Z",
+      "jobCompletedAt": "2026-12-12T00:09:30Z",
+      "runner": {
+        "id": 1000032130,
+        "name": "GitHub Actions 1000032130",
+        "group": "GitHub Actions",
+        "labels": [
+          "xcode-27"
+        ]
+      },
+      "selectedStepNumber": 7,
+      "prerequisiteStepsAllSuccess": true,
+      "swift": {
+        "selected": 1,
+        "passed": 0,
+        "failed": 1,
+        "issues": 1,
+        "compileSeconds": 223.83,
+        "error": "✘ Test preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution() recorded an issue at HanlinInvocationQueueTests.swift:563:6: Caught error: .notConfigured",
+        "selectedRuntimeSeconds": 0.033,
+        "summarySeconds": 0.034
+      },
+      "node": {
+        "counts": {
+          "tests": 9,
+          "suites": 0,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "names": [
+          "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+          "P3-09: original Expo JSX preserves named slot and nested text nodes",
+          "P3-08: separate executions cannot retain another package global",
+          "P3-15: the widget module closure excludes an unrelated foreground bundle",
+          "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+          "ScriptWidget starts an independent original compile budget for every Babel operation",
+          "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+          "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+          "P3-26: Expo fixture contracts match the exact embedded native widget versions"
+        ]
+      },
+      "actualNodeVersion": "24.5.0",
+      "nodeVersionLogEvidence": [
+        "2026-12-12T00:04:34.4944300Z   node-version: 24.5.0",
+        "2026-12-12T00:04:40.2991790Z node: v24.5.0"
+      ],
+      "otherJobsSkipped": 2,
+      "cacheSave": "skipped",
+      "artifactUpload": "success",
+      "decisiveFullLogLines": [
+        "2026-12-12T00:04:49.3472390Z ✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (8.637542ms)",
+        "2026-12-12T00:04:49.3473040Z ✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (0.291916ms)",
+        "2026-12-12T00:09:14.5903380Z Build complete! (223.83 sec)",
+        "2026-12-12T00:09:19.9754760Z ✘ Test preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution() recorded an issue at HanlinInvocationQueueTests.swift:563:6: Caught error: .notConfigured",
+        "2026-12-12T00:09:19.9762380Z ✘ Test run with 1 test in 1 suite failed after 0.034 seconds with 1 issue.",
+        "2026-12-12T00:09:21.1544540Z SHA256 digest of uploaded artifact is 16ccffdf728c465388a7cff10c5f892171c256d6ada52023b1638662cf87a9d1"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "run": 48902935824,
+      "job": 150398351550,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48902935824",
+      "head": "969d93057328f15753cac9a5711f87c965962302",
+      "runAttempt": 1,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "runConclusion": "success",
+      "jobConclusion": "success",
+      "jobStartedAt": "2026-12-12T00:04:16Z",
+      "jobCompletedAt": "2026-12-12T00:13:34Z",
+      "runner": {
+        "id": 1000032131,
+        "name": "GitHub Actions 1000032131",
+        "group": "GitHub Actions",
+        "labels": [
+          "xcode-27"
+        ]
+      },
+      "selectedStepNumber": 7,
+      "prerequisiteStepsAllSuccess": true,
+      "swift": {
+        "selected": 1,
+        "passed": 1,
+        "failed": 0,
+        "issues": 0,
+        "skipped": 0,
+        "compileSeconds": 393.3,
+        "selectedRuntimeSeconds": 0.04,
+        "summarySeconds": 0.041
+      },
+      "node": {
+        "counts": {
+          "tests": 9,
+          "suites": 0,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "names": [
+          "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+          "P3-09: original Expo JSX preserves named slot and nested text nodes",
+          "P3-08: separate executions cannot retain another package global",
+          "P3-15: the widget module closure excludes an unrelated foreground bundle",
+          "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+          "ScriptWidget starts an independent original compile budget for every Babel operation",
+          "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+          "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+          "P3-26: Expo fixture contracts match the exact embedded native widget versions"
+        ]
+      },
+      "actualNodeVersion": "24.5.0",
+      "nodeVersionLogEvidence": [
+        "2026-12-12T00:04:44.5608240Z   node-version: 24.5.0",
+        "2026-12-12T00:04:55.2441910Z node: v24.5.0"
+      ],
+      "otherJobsSkipped": 2,
+      "cacheSave": "success",
+      "artifactUpload": "success",
+      "decisiveFullLogLines": [
+        "2026-12-12T00:05:07.4683050Z ✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (12.845625ms)",
+        "2026-12-12T00:05:07.4684970Z ✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (0.890292ms)",
+        "2026-12-12T00:12:39.1511880Z Build complete! (393.30 sec)",
+        "2026-12-12T00:12:46.7889680Z ✔ Test run with 1 test in 1 suite passed after 0.041 seconds.",
+        "2026-12-12T00:13:24.9224280Z SHA256 digest of uploaded artifact is 52846ca79d27c559b1dcc84a5892004642b8a3431845cc51e760334e99d5783d"
+      ]
+    }
+  ],
+  "actualToolchain": {
+    "raw": "Xcode 27.2\nBuild version 27B52\nApple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "bothToolchainMembersIdentical": true,
+    "bytes": 129,
+    "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+    "xcode": "27.2",
+    "build": "27B52",
+    "swift": "6.4.2",
+    "hostOS": "macOS 27.0.1 (26A434)",
+    "image": "xcode-27-arm64",
+    "swiftTestingLibrary": "2403",
+    "reportedTestTarget": "arm64e-apple-macos14.0",
+    "semantics": "This is the original macOS package test route. The toolchain/compile result alone does not establish configured application, App Group, physical Shortcuts, simulator or device behavior."
+  },
+  "behavioralFinding": {
+    "baselineRawIssue": "✘ Test preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution() recorded an issue at HanlinInvocationQueueTests.swift:563:6: Caught error: .notConfigured",
+    "baselineRemainsFailure": true,
+    "candidateActualPass": true,
+    "controlOrder": [
+      "Parent uncancelled and real host dictionary absent",
+      "Ordinary valid public perform still throws .notConfigured",
+      "Four invalid IDs each execute public perform in a genuinely self-cancelled child and retain invalidInvocation",
+      "Parent remains uncancelled after each invalid-ID child",
+      "Valid UUID public perform in a self-cancelled child throws CancellationError before default-host resolution",
+      "Parent remains uncancelled"
+    ],
+    "exactSourceAndActualEvidenceInterpretation": "Candidate actual pass covers the sequential real unconfigured-host/notConfigured control, four malformed-ID precedence checks in self-cancelled tasks, then a valid pre-cancelled public perform requiring CancellationError and parent-task isolation. Baseline log records one .notConfigured issue; attribution to the final valid call follows the unchanged sequential test and public-entry source, not a separate per-inner-assertion trace.",
+    "noTestHookOrInjectedStore": true,
+    "noSleepOrSchedulingRaceDependency": true,
+    "realSelfCancelledChildTasks": true,
+    "uuidValidationErrorPrecedencePreserved": true,
+    "originalLaterHelperCancellationGuardPreserved": true,
+    "noConfiguredHostClaim": true,
+    "nonfatalCompilerWarnings": "Both jobs completed compilation with warnings, including the existing test var diagnostic at line 577. The reviewed e0a25 test was not edited after either execution.",
+    "originalMethodsUnselected": 25,
+    "wholeSuiteSourceCountsOnly": {
+      "declarations": 26,
+      "expandedCases": 30
+    },
+    "allSuiteExecuted": false
+  },
+  "artifactCustody": {
+    "reader": {
+      "role": "artifactReader",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+    },
+    "terminal": {
+      "role": "artifactTerminal",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "2af21a54de763f1cfdc23e31cee3049a851f5003",
+      "bytes": 1386,
+      "sha256": "159b88fe3de2c037aca5d8e84e2981a21aa8062334164483f2fa77f9c1e17b6d"
+    },
+    "readback": {
+      "role": "artifacts",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3ebadb316f91ad3b84ff0effc52db8e4944d2c93",
+      "bytes": 119075,
+      "sha256": "be1fc3882a533f1f195a54f97b67a8b4d7060899ae0bf38fda2637df28316b17"
+    },
+    "originalReaderReturnCode": 0,
+    "originalReaderDurationSeconds": 1.36,
+    "savedReadAtUTC": "2026-12-12T00:15:51.125755+00:00",
+    "savedReaderUID": 999,
+    "filesWritten": 0,
+    "filesystemExtraction": false,
+    "sourceBoundBehavior": "The unchanged original reader obtains only the two fixed evidence ZIPs through gh GET, enforces each exact size/SHA, requires exactly three non-directory members drawn from the original fixed path set with under-1-MiB total expanded contents, lets ZipFile.read verify member CRC, and emits all UTF-8 member bodies inline. The actual member set is independently verified to contain each expected path once.",
+    "originalBounds": {
+      "bodyAlarmSeconds": 35,
+      "eachDownloadSeconds": 12
+    },
+    "memberCount": 6,
+    "totalMemberBytes": 107059,
+    "allMemberLengthsSHA256GitAndCRC32IndependentlyRecomputed": true,
+    "providerArtifactMetadataAndUploadLogAndReadbackTuplesExact": true,
+    "rawLineJoin": "After removing only the GitHub timestamp prefix from full job lines, every nonempty raw member line occurs exactly and in order. Empty lines are excluded from this line-level correspondence; complete raw-member byte hashes are independently verified.",
+    "arms": [
+      {
+        "arm": "baseline",
+        "zip": {
+          "id": 16584218813,
+          "run": 48902933029,
+          "head": "88e2c51a9f7ece13df38eade48fa900c719556c6",
+          "bytes": 9349,
+          "sha256": "16ccffdf728c465388a7cff10c5f892171c256d6ada52023b1638662cf87a9d1",
+          "computedGitBlobOnly": "f0826678268bdbe5608bdecba74e1cfc27a4f23d",
+          "binaryBodyFetchedByReviewer": false
+        },
+        "members": [
+          {
+            "path": "package-tests.log",
+            "bytes": 51174,
+            "sha256": "8a89efbcb7c753a36dc536557c8a27afa4c200cb52cf52d0bfc36173c29d1ce5",
+            "gitBlob": "9f1c38609e579e25f13ad5f5da79a097ea5fecf9",
+            "crc32": 2699742831,
+            "allFourComputedIdentitiesExact": true,
+            "nonemptyRawLinesOrderedInFullProviderLog": true,
+            "mismatches": [],
+            "mismatchCount": 0
+          },
+          {
+            "path": "toolchain.log",
+            "bytes": 129,
+            "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+            "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+            "crc32": 419297184,
+            "allFourComputedIdentitiesExact": true,
+            "nonemptyRawLinesOrderedInFullProviderLog": true,
+            "mismatches": [],
+            "mismatchCount": 0
+          },
+          {
+            "path": "javascript-tests.log",
+            "bytes": 921,
+            "sha256": "f9d1b8f426550f0dc85ce4be4ab0dc4520778a277b077f6914c77534e5dc77b8",
+            "gitBlob": "23eedef2eb2c6d9d64f4ecac9c5ec6d3410f78b5",
+            "crc32": 571491111,
+            "allFourComputedIdentitiesExact": true,
+            "nonemptyRawLinesOrderedInFullProviderLog": true,
+            "mismatches": [],
+            "mismatchCount": 0
+          }
+        ]
+      },
+      {
+        "arm": "candidate",
+        "zip": {
+          "id": 16585047432,
+          "run": 48902935824,
+          "head": "969d93057328f15753cac9a5711f87c965962302",
+          "bytes": 9584,
+          "sha256": "52846ca79d27c559b1dcc84a5892004642b8a3431845cc51e760334e99d5783d",
+          "computedGitBlobOnly": "874e924d22dcaf44421ce1fbd41025ace7ae343a",
+          "binaryBodyFetchedByReviewer": false
+        },
+        "members": [
+          {
+            "path": "javascript-tests.log",
+            "bytes": 924,
+            "sha256": "6baf52dbaa4e6a6bb53f2e756ad34579a844d61622d03ccc598cc7e405d93073",
+            "gitBlob": "b052978319450b8950285e42cda4ab6a14ccf52d",
+            "crc32": 1512918078,
+            "allFourComputedIdentitiesExact": true,
+            "nonemptyRawLinesOrderedInFullProviderLog": true,
+            "mismatches": [],
+            "mismatchCount": 0
+          },
+          {
+            "path": "package-tests.log",
+            "bytes": 53782,
+            "sha256": "6b2fde25601084defb11c034fe3ec3a454fea61f515cf262f4fd2e4287fcab88",
+            "gitBlob": "e9d69367f919fba3f5c6d7fa0435cb896512c9e6",
+            "crc32": 1848402589,
+            "allFourComputedIdentitiesExact": true,
+            "nonemptyRawLinesOrderedInFullProviderLog": true,
+            "mismatches": [],
+            "mismatchCount": 0
+          },
+          {
+            "path": "toolchain.log",
+            "bytes": 129,
+            "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+            "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+            "crc32": 419297184,
+            "allFourComputedIdentitiesExact": true,
+            "nonemptyRawLinesOrderedInFullProviderLog": true,
+            "mismatches": [],
+            "mismatchCount": 0
+          }
+        ]
+      }
+    ],
+    "binaryBoundary": "ZIP lengths and SHA256 values are supported by provider metadata, upload logs and the original reader's saved actual result. The reviewer did not download those binary ZIP bodies. Their computed Git object IDs and the inline member Git IDs are not represented as separately published blobs.",
+    "observerProcessBoundary": "The original artifact reader has a natural successful terminal. No independent reader PID/PG closure observation is provided or claimed.",
+    "hostedRunnerBoundary": "Completed GitHub job/provider states and cleanup log lines are retained. No separate global hosted-runner process-closure claim is made."
+  },
+  "scopeLimits": {
+    "actualSelectedSwiftTestsEach": 1,
+    "actualNodeTestsEach": 9,
+    "full26Method30CaseSuite": false,
+    "old25MethodsExecuted": false,
+    "configuredAppOrAppGroupIntegration": false,
+    "realShortcutContinuation": false,
+    "physicalDevice": false,
+    "simulator": false,
+    "SDK18980OrQA32ControlsAcceptance": false,
+    "GetOrRunScriptActionAcceptanceInferred": false,
+    "laterCurrentSourceChangesAccepted": false,
+    "performanceComparison": false
+  },
+  "reviewerActions": {
+    "readOnlyGitSourceAndEvidence": true,
+    "pureJavaScriptComparison": true,
+    "newBlobOnly": true,
+    "sourceEdit": false,
+    "compiler": false,
+    "test": false,
+    "generator": false,
+    "host": false,
+    "dispatch": false,
+    "ref": false,
+    "workflowMutation": false,
+    "resourceGrant": false
+  },
+  "conclusion": "The exact old-intent/new-test baseline produced the intended single .notConfigured failure after a successful original compile. The exact guarded-intent/same-test candidate compiled and passed that one regression. Both arms passed all nine original Node prerequisites and published the expected three-file evidence artifacts. The complete source/provider/log/member joins are clear; no correction or replay is requested."
+}

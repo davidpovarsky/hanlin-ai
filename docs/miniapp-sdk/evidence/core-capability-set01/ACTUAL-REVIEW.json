@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "kind": "HANLIN_ORIGINAL_CORE_CAPABILITY_SET_PACKAGE_ACTUAL_REVIEW_1",
+  "reviewer": "/root/presentation_sdk",
+  "executionAndIntegrationOwner": "/root",
+  "verdict": "CLEAR_ACTUAL_ORIGINAL_PLATFORM_PACKAGE_CORE11_METHODS22_CASES_ONLY",
+  "source": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "head": "154cecc8d5dfde79f8f9972e39a7f104576fa889",
+    "tree": "0ef15b269d07abb797080407f531e75ae72fbee5",
+    "parents": [
+      "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee"
+    ],
+    "branch": "qa/core-capability-set-20261212-3be487f3",
+    "sourceReceipt": "b18d5f2294cec22afda578a5483c95dfef44f11d",
+    "authorReadback": "891bca5ee17b3968c1db371ff30d861c74761dfc",
+    "soleSourcePeer": "d989ac3730a8690c5cac2e503532dedc61a62813",
+    "exactFourChangedPaths": [
+      {
+        "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+        "sha": "040e4fd169cc7621f014f218154d929dc60164c1",
+        "status": "modified",
+        "additions": 14,
+        "deletions": 15
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "sha": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+        "status": "modified",
+        "additions": 26,
+        "deletions": 3
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+        "sha": "e8c30eada8938857e0f87e6312d170db15659cd3",
+        "status": "modified",
+        "additions": 55,
+        "deletions": 0
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+        "sha": "143e7461d54c91dd013b952e12b533cda4467cb1",
+        "status": "modified",
+        "additions": 40,
+        "deletions": 0
+      }
+    ],
+    "wholeSourceProposalReused": true,
+    "workflowBody": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+    "packageBody": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+    "workflowAndPackageUnchangedByQACommit": true
+  },
+  "provider": {
+    "workflowID": 360824688,
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "event": "workflow_dispatch",
+    "attempt": 1,
+    "runID": 48931640615,
+    "runStatus": "completed",
+    "runConclusion": "success",
+    "runCreatedAt": "2026-12-12T04:36:21Z",
+    "runStartedAt": "2026-12-12T04:36:21Z",
+    "runTerminalUpdatedAt": "2026-12-12T04:44:17Z",
+    "jobID": 150495085927,
+    "jobName": "Compile widget source and execute package regression tests",
+    "jobStatus": "completed",
+    "jobConclusion": "success",
+    "jobStartedAt": "2026-12-12T04:36:25Z",
+    "jobCompletedAt": "2026-12-12T04:44:16Z",
+    "runnerID": 1000032331,
+    "runnerName": "GitHub Actions 1000032331",
+    "runnerGroupID": 0,
+    "runnerGroupName": "GitHub Actions",
+    "labels": [
+      "xcode-27"
+    ],
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-12T04:36:25Z",
+        "completed_at": "2026-12-12T04:36:27Z"
+      },
+      {
+        "name": "Run actions/checkout@v7.0.1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-12T04:36:27Z",
+        "completed_at": "2026-12-12T04:36:46Z"
+      },
+      {
+        "name": "Run actions/setup-node@v7.1.0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-12T04:36:46Z",
+        "completed_at": "2026-12-12T04:36:53Z"
+      },
+      {
+        "name": "Select stable SDK without changing the runner default",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-12T04:36:53Z",
+        "completed_at": "2026-12-12T04:36:57Z"
+      },
+      {
+        "name": "Run actions/cache/restore@v6.1.0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-12T04:36:57Z",
+        "completed_at": "2026-12-12T04:36:57Z"
+      },
+      {
+        "name": "Compiler and fixture semantics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-12T04:36:57Z",
+        "completed_at": "2026-12-12T04:37:04Z"
+      },
+      {
+        "name": "Focused widget and affected importer regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-12T04:37:04Z",
+        "completed_at": "2026-12-12T04:43:39Z"
+      },
+      {
+        "name": "Run actions/cache/save@v6.1.0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-12T04:43:39Z",
+        "completed_at": "2026-12-12T04:44:09Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@v7.0.2",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-12T04:44:09Z",
+        "completed_at": "2026-12-12T04:44:10Z"
+      },
+      {
+        "name": "Post Run actions/setup-node@v7.1.0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-12T04:44:10Z",
+        "completed_at": "2026-12-12T04:44:10Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v7.0.1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-12T04:44:10Z",
+        "completed_at": "2026-12-12T04:44:12Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-12T04:44:12Z",
+        "completed_at": "2026-12-12T04:44:15Z"
+      }
+    ],
+    "otherJobs": [
+      {
+        "id": 150495087228,
+        "name": "Compile and test Hanlin Expo runtime on macOS",
+        "status": "completed",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-12T04:36:22Z",
+        "completedAt": "2026-12-12T04:36:22Z"
+      },
+      {
+        "id": 150495087498,
+        "name": "Compile and link source-only Expo widget subset",
+        "status": "completed",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-12T04:36:22Z",
+        "completedAt": "2026-12-12T04:36:22Z"
+      }
+    ],
+    "custody": {
+      "gitBlob": "53435a9743178cf3ac49aa4c49e989542d25507c",
+      "bytes": 39182,
+      "sha256": "9cce023843365e10cb29667cb2c7b4c6713cf532ea93b91fe518af9238344727",
+      "fullReadback": true
+    }
+  },
+  "rawLog": {
+    "gitBlob": "0405b0fbb3d29548e25fd2a3e337aafbd91c266c",
+    "bytes": 117016,
+    "sha256": "997726a4f3e7d28243c8a6bec0ed9febcf6105e3e2d38f6cb19a9c5efe3f48d4",
+    "fullReadback": true,
+    "retrieval": "Original GitHub job-log tool followed provider redirect and returned the complete decoded UTF-8 string. Git blob stores that exact string, including timestamps and ANSI/control sequences; no terminal rendering/execution or normalization was used for publication.",
+    "lineCount": 1248,
+    "byteLimit": "These are decoded UTF-8 string bytes. Original compressed transport/archive bytes were not fetched or independently asserted."
+  },
+  "originalCommand": {
+    "scope": "widget-package",
+    "filter": "brokerCapabilitySet|HanlinMiniAppResponseValidationTests",
+    "command": "swift test --package-path Packages/HanlinPlatform --filter \"$WIDGET_PACKAGE_TEST_FILTER\" 2>&1 | tee build-logs/widgets/package-tests.log",
+    "pipefail": true,
+    "actualFilterVisibleInLog": true,
+    "noNewWorkflowOrTestRunner": true
+  },
+  "toolchain": {
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcode": "27.2",
+    "xcodeBuild": "27B52",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+    "swiftCompilerTarget": "arm64-apple-macosx27.0.0",
+    "swiftDriver": "1.168.6",
+    "testingLibraryVersion": "2403",
+    "testingLibraryPrintedTarget": "arm64e-apple-macos14.0",
+    "printedTargetsKeptDistinct": true,
+    "node": "v24.5.0",
+    "basis": "Actual log version output and unchanged original Xcode/Node selection, not independent executable binary hashing."
+  },
+  "nodePrerequisite": {
+    "command": "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+    "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+    "gitBlob": "ad74e2ada783452522ef2a748a44f956a714deee",
+    "bytes": 8677,
+    "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c",
+    "unchangedByQACommit": true,
+    "metrics": {
+      "tests": 9,
+      "suites": 0,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 615.019875
+    },
+    "passRows": [
+      {
+        "line": 280,
+        "raw": "2026-12-12T04:37:04.9429790Z ✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (75.784417ms)"
+      },
+      {
+        "line": 281,
+        "raw": "2026-12-12T04:37:04.9482630Z ✔ P3-09: original Expo JSX preserves named slot and nested text nodes (53.096584ms)"
+      },
+      {
+        "line": 282,
+        "raw": "2026-12-12T04:37:04.9508270Z ✔ P3-08: separate executions cannot retain another package global (62.237875ms)"
+      },
+      {
+        "line": 283,
+        "raw": "2026-12-12T04:37:04.9580260Z ✔ P3-15: the widget module closure excludes an unrelated foreground bundle (23.641208ms)"
+      },
+      {
+        "line": 284,
+        "raw": "2026-12-12T04:37:04.9583190Z ✔ P3-03/P3-24: ScriptWidget source functions preserve typed state (27.034208ms)"
+      },
+      {
+        "line": 285,
+        "raw": "2026-12-12T04:37:04.9601300Z ✔ ScriptWidget starts an independent original compile budget for every Babel operation (100.380375ms)"
+      },
+      {
+        "line": 286,
+        "raw": "2026-12-12T04:37:04.9608400Z ✔ P3-12: reserved guard identifiers and malformed JSX fail compilation (6.260584ms)"
+      },
+      {
+        "line": 288,
+        "raw": "2026-12-12T04:37:04.9616510Z ✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (62.0335ms)"
+      },
+      {
+        "line": 289,
+        "raw": "2026-12-12T04:37:04.9632550Z ✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (1.224875ms)"
+      }
+    ],
+    "source": "ad74e2ada783452522ef2a748a44f956a714deee"
+  },
+  "swift": {
+    "frameworkTests": 11,
+    "suites": 2,
+    "expandedCases": 22,
+    "argumentCaseStarts": 18,
+    "unparameterizedMethods": 4,
+    "summary": "2026-12-12T04:43:39.5301550Z ✔ Test run with 11 tests in 2 suites passed after 0.012 seconds.",
+    "methods": [
+      {
+        "method": "invalidPlanCannotStartTheHandler",
+        "displayName": "invalidPlanCannotStartTheHandler(timed:)",
+        "expandedCases": 2,
+        "seconds": 0.011,
+        "line": 1154,
+        "exactLogLine": "2026-12-12T04:43:39.5235220Z ✔ Test invalidPlanCannotStartTheHandler(timed:) with 2 test cases passed after 0.011 seconds."
+      },
+      {
+        "method": "cancellationAtEitherValidationStageCannotSucceed",
+        "displayName": "cancellationAtEitherValidationStageCannotSucceed(duringPreparation:)",
+        "expandedCases": 2,
+        "seconds": 0.011,
+        "line": 1155,
+        "exactLogLine": "2026-12-12T04:43:39.5236950Z ✔ Test cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) with 2 test cases passed after 0.011 seconds."
+      },
+      {
+        "method": "capabilitySetPreservesValidatedResponses",
+        "displayName": "capabilitySetPreservesValidatedResponses(selectedCapability:)",
+        "expandedCases": 2,
+        "seconds": 0.011,
+        "line": 1156,
+        "exactLogLine": "2026-12-12T04:43:39.5238090Z ✔ Test capabilitySetPreservesValidatedResponses(selectedCapability:) with 2 test cases passed after 0.011 seconds."
+      },
+      {
+        "method": "authorizationPrecedesPlanPreparation",
+        "displayName": "authorizationPrecedesPlanPreparation()",
+        "expandedCases": 1,
+        "seconds": 0.011,
+        "line": 1157,
+        "exactLogLine": "2026-12-12T04:43:39.5238960Z ✔ Test authorizationPrecedesPlanPreparation() passed after 0.011 seconds."
+      },
+      {
+        "method": "cancelledInvocationDoesNotPoisonThePublishedRoute",
+        "displayName": "cancelledInvocationDoesNotPoisonThePublishedRoute()",
+        "expandedCases": 1,
+        "seconds": 0.011,
+        "line": 1158,
+        "exactLogLine": "2026-12-12T04:43:39.5240440Z ✔ Test cancelledInvocationDoesNotPoisonThePublishedRoute() passed after 0.011 seconds."
+      },
+      {
+        "method": "rejectedResponseCannotReturnOrRecordSuccess",
+        "displayName": "rejectedResponseCannotReturnOrRecordSuccess(timed:)",
+        "expandedCases": 2,
+        "seconds": 0.012,
+        "line": 1159,
+        "exactLogLine": "2026-12-12T04:43:39.5241430Z ✔ Test rejectedResponseCannotReturnOrRecordSuccess(timed:) with 2 test cases passed after 0.012 seconds."
+      },
+      {
+        "method": "responseSizeGuardPrecedesValidation",
+        "displayName": "responseSizeGuardPrecedesValidation(timed:)",
+        "expandedCases": 2,
+        "seconds": 0.012,
+        "line": 1160,
+        "exactLogLine": "2026-12-12T04:43:39.5242620Z ✔ Test responseSizeGuardPrecedesValidation(timed:) with 2 test cases passed after 0.012 seconds."
+      },
+      {
+        "method": "genericFailuresKeepErrorIdentityWithoutAuditingDescriptions",
+        "displayName": "genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed:stage:)",
+        "expandedCases": 6,
+        "seconds": 0.012,
+        "line": 1161,
+        "exactLogLine": "2026-12-12T04:43:39.5243810Z ✔ Test genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed:stage:) with 6 test cases passed after 0.012 seconds."
+      },
+      {
+        "method": "routeReplacementCannotChangeAnInflightResultContract",
+        "displayName": "routeReplacementCannotChangeAnInflightResultContract()",
+        "expandedCases": 1,
+        "seconds": 0.012,
+        "line": 1162,
+        "exactLogLine": "2026-12-12T04:43:39.5290990Z ✔ Test routeReplacementCannotChangeAnInflightResultContract() passed after 0.012 seconds."
+      },
+      {
+        "method": "brokerCapabilitySet",
+        "displayName": "\"A route accepts its declared capabilities and preserves authorization, replacement, and unregister\"",
+        "expandedCases": 1,
+        "seconds": 0.003,
+        "line": 1163,
+        "exactLogLine": "2026-12-12T04:43:39.5293550Z ✔ Test \"A route accepts its declared capabilities and preserves authorization, replacement, and unregister\" passed after 0.003 seconds."
+      },
+      {
+        "method": "legacyAndValidatedResponsesKeepExactIdentity",
+        "displayName": "legacyAndValidatedResponsesKeepExactIdentity(timed:)",
+        "expandedCases": 2,
+        "seconds": 0.012,
+        "line": 1164,
+        "exactLogLine": "2026-12-12T04:43:39.5296460Z ✔ Test legacyAndValidatedResponsesKeepExactIdentity(timed:) with 2 test cases passed after 0.012 seconds."
+      }
+    ],
+    "argumentRows": [
+      {
+        "line": 1135,
+        "raw": "2026-12-12T04:43:39.5200580Z ◇ Test case passing 1 argument duringPreparation → false to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) started."
+      },
+      {
+        "line": 1136,
+        "raw": "2026-12-12T04:43:39.5201860Z ◇ Test case passing 1 argument timed → false to invalidPlanCannotStartTheHandler(timed:) started."
+      },
+      {
+        "line": 1137,
+        "raw": "2026-12-12T04:43:39.5202750Z ◇ Test case passing 1 argument timed → true to invalidPlanCannotStartTheHandler(timed:) started."
+      },
+      {
+        "line": 1138,
+        "raw": "2026-12-12T04:43:39.5203700Z ◇ Test case passing 1 argument timed → false to rejectedResponseCannotReturnOrRecordSuccess(timed:) started."
+      },
+      {
+        "line": 1139,
+        "raw": "2026-12-12T04:43:39.5204860Z ◇ Test case passing 1 argument selectedCapability → \"inter-app.share\" to capabilitySetPreservesValidatedResponses(selectedCapability:) started."
+      },
+      {
+        "line": 1140,
+        "raw": "2026-12-12T04:43:39.5206000Z ◇ Test case passing 1 argument duringPreparation → true to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) started."
+      },
+      {
+        "line": 1141,
+        "raw": "2026-12-12T04:43:39.5207060Z ◇ Test case passing 1 argument timed → true to rejectedResponseCannotReturnOrRecordSuccess(timed:) started."
+      },
+      {
+        "line": 1142,
+        "raw": "2026-12-12T04:43:39.5208160Z ◇ Test case passing 1 argument selectedCapability → \"inter-app.reply\" to capabilitySetPreservesValidatedResponses(selectedCapability:) started."
+      },
+      {
+        "line": 1143,
+        "raw": "2026-12-12T04:43:39.5209710Z ◇ Test case passing 1 argument timed → false to legacyAndValidatedResponsesKeepExactIdentity(timed:) started."
+      },
+      {
+        "line": 1145,
+        "raw": "2026-12-12T04:43:39.5211900Z ◇ Test case passing 1 argument timed → true to legacyAndValidatedResponsesKeepExactIdentity(timed:) started."
+      },
+      {
+        "line": 1146,
+        "raw": "2026-12-12T04:43:39.5218350Z ◇ Test case passing 2 arguments timed → false, stage → \"handler\" to genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed:stage:) started."
+      },
+      {
+        "line": 1147,
+        "raw": "2026-12-12T04:43:39.5225110Z ◇ Test case passing 2 arguments timed → false, stage → \"preparation\" to genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed:stage:) started."
+      },
+      {
+        "line": 1148,
+        "raw": "2026-12-12T04:43:39.5227010Z ◇ Test case passing 2 arguments timed → false, stage → \"validation\" to genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed:stage:) started."
+      },
+      {
+        "line": 1149,
+        "raw": "2026-12-12T04:43:39.5229230Z ◇ Test case passing 2 arguments timed → true, stage → \"preparation\" to genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed:stage:) started."
+      },
+      {
+        "line": 1150,
+        "raw": "2026-12-12T04:43:39.5230300Z ◇ Test case passing 1 argument timed → false to responseSizeGuardPrecedesValidation(timed:) started."
+      },
+      {
+        "line": 1151,
+        "raw": "2026-12-12T04:43:39.5231520Z ◇ Test case passing 2 arguments timed → true, stage → \"handler\" to genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed:stage:) started."
+      },
+      {
+        "line": 1152,
+        "raw": "2026-12-12T04:43:39.5233020Z ◇ Test case passing 1 argument timed → true to responseSizeGuardPrecedesValidation(timed:) started."
+      },
+      {
+        "line": 1153,
+        "raw": "2026-12-12T04:43:39.5234130Z ◇ Test case passing 2 arguments timed → true, stage → \"validation\" to genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed:stage:) started."
+      }
+    ],
+    "requestedMethodsMissing": [],
+    "failuresOrSkipsInSelectedLog": [],
+    "countsMeaning": "The original Swift Testing summary counts11 method declarations. Seven parameterized methods account for18 actual argument-start rows; four unparameterized methods contribute4 cases, totaling22. All11 named pass lines match the source case counts. The donor's seven internal request outcomes are inside one method and are not seven additional framework tests.",
+    "oldResponseMethods": 9,
+    "oldResponseExpandedCases": 19,
+    "newFactoryMethods": 1,
+    "newFactoryExpandedCases": 2,
+    "donorMethods": 1,
+    "donorFrameworkCases": 1,
+    "donorInternalOutcomes": 7,
+    "actualNewCapabilityArguments": [
+      "inter-app.share",
+      "inter-app.reply"
+    ],
+    "missingRequestedMethods": [],
+    "failedRequestedCases": 0,
+    "skippedRequestedCases": 0,
+    "scopeOfZeroCounts": "No requested method is omitted/skipped; all named per-method case totals passed. This does not relabel unselected package tests as skipped or passed.",
+    "durationSeconds": 0.012
+  },
+  "semanticAcceptance": {
+    "setMembership": "Exact donor method executed and passed: both admitted alternatives retained their own request/value, third capability and unauthorized caller were rejected, singleton registration replaced the whole route/handler, and unregister removed it.",
+    "factoryCompatibility": "Both actual selectedCapability arguments executed the new test body. Each valid request retained its exact ID and value; the same registered validator then rejected invalid output as the original ResponseContractFailure.rejected. Two request-specific audit outcomes were required: success and redacted failure: action_failed.",
+    "oldContracts": "All19 current response cases executed under the original singleton API: preparation before handler, response-size order, timed/untimed paths, authorization, cancellation/reuse, captured contract during route replacement, and redacted generic errors.",
+    "sourceAndResultJoin": "Meaning derives from the immutable exact selected test bodies plus the actual pass/argument rows. No surrogate test engine, changed assertion or reduced test selection was introduced."
+  },
+  "compiler": {
+    "buildComplete": "2026-12-12T04:43:32.0143890Z Build complete! (335.10 sec)",
+    "warningLineCount": 70,
+    "diagnosticErrorRows": [],
+    "warningFreeClaim": false
+  },
+  "checkout": [
+    {
+      "line": 108,
+      "raw": "2026-12-12T04:36:28.7645270Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +154cecc8d5dfde79f8f9972e39a7f104576fa889:refs/remotes/origin/qa/core-capability-set-20261212-3be487f3"
+    },
+    {
+      "line": 110,
+      "raw": "2026-12-12T04:36:39.3070610Z  * [new ref]           154cecc8d5dfde79f8f9972e39a7f104576fa889 -> origin/qa/core-capability-set-20261212-3be487f3"
+    },
+    {
+      "line": 114,
+      "raw": "2026-12-12T04:36:39.3453640Z 154cecc8d5dfde79f8f9972e39a7f104576fa889"
+    },
+    {
+      "line": 218,
+      "raw": "2026-12-12T04:36:46.7677910Z 154cecc8d5dfde79f8f9972e39a7f104576fa889"
+    }
+  ],
+  "artifact": {
+    "providerMetadata": {
+      "id": 16598690807,
+      "node_id": "MDg6QXJ0aWZhY3QxNjU5ODY5MDgwNw==",
+      "name": "widget-package-evidence-48931640615",
+      "size_in_bytes": 10431,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16598690807",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16598690807/zip",
+      "expired": false,
+      "digest": "sha256:84d31d5b8b0423cc650e5f0ac723ca30f4567604a3875dd3ae4f33293875ff43",
+      "created_at": "2026-12-12T04:44:10Z",
+      "updated_at": "2026-12-12T04:44:10Z",
+      "expires_at": "2026-12-26T04:44:10Z",
+      "workflow_run": {
+        "id": 48931640615,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "qa/core-capability-set-20261212-3be487f3",
+        "head_sha": "154cecc8d5dfde79f8f9972e39a7f104576fa889"
+      }
+    },
+    "uploadLogAlsoMatchesSizeAndDigest": true,
+    "uploadLogReportedFiles": 3,
+    "downloaded": false,
+    "zipDigestIndependentlyVerified": false,
+    "innerFilesIndependentlyRead": false,
+    "scope": "Provider/log metadata only. The raw job log and this review are durable Git objects; the artifact ZIP remains at the original GitHub origin with its recorded retention."
+  },
+  "boundaries": {
+    "baselineExecuted": false,
+    "baselineCompileRed": "Absent registerCapabilities on original preimage remains a source expectation only; no baseline run was dispatched or invented.",
+    "noInheritedOldAcceptance": true,
+    "unselectedCoreMethodsReaccepted": false,
+    "unselectedOtherPackageSuitesReaccepted": false,
+    "appHostCompiledOrExecuted": false,
+    "installedManifestMultiCapabilityParserAccepted": false,
+    "iosSimulatorAcceptance": false,
+    "realShortcutsOrShareAcceptance": false,
+    "standaloneSDKPhaseANativeAuthority": false,
+    "appRouteReview": "b63e0f0b284c29811c0a29e6ac22b59af98d532f",
+    "appRouteFollowup": "Share separately reported the current installed-manifest parser reads only singular capability. Root owns that additional source/fixture prerequisite; this package run does not qualify it.",
+    "workingTreeAndLockLimit": "The exact four-file commit leaves tracked package/workflow inputs unchanged at checkout. This workflow does not supply a complete post-run Git working-tree/lock diff, so this review does not claim one.",
+    "physicalClosure": "Provider terminal success and original post-job cleanup are recorded. No independent runner PID/PGID, descendant, global-idle, disk/RAM or physical clean-state proof is claimed."
+  },
+  "operations": {
+    "dispatchesByReviewer": 0,
+    "retriesByReviewer": 0,
+    "hostExecutionsByReviewer": 0,
+    "refWritesByReviewer": 0,
+    "sourceMutationsDuringActualReview": 0,
+    "artifactDownloadsByReviewer": 0,
+    "immutableGitEvidencePublicationsOnly": true
+  },
+  "final": "The original candidate package obligation is accepted for the exact154ce source: Node9/9 and Swift11 methods/22 expanded cases. App Host registration/schema/expectedAction composition remains separately scoped and is not promoted by this result."
+}

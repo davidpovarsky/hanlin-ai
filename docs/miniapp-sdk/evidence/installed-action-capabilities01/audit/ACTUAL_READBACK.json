@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_MANIFEST_AUDIT_ACTUAL_AUTHOR_FULL_READBACK",
+  "author": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "ACTUAL_BASELINE_3_EXPECTED_FAILURES_CANDIDATE_3_PASSES_SCOPED_PROCESSES_CLOSED",
+  "payloadCount": 11,
+  "payloadBytes": 1208586,
+  "payloads": [
+    {
+      "role": "executed-controller",
+      "gitBlob": "a179395c1c4888798a3578c38395dc88d0186aa7",
+      "bytes": 945354,
+      "sha256": "fee14cde882ea3f3c96d0d309be34f36d9dca7b1d3302c82b46b6b0c6f498c83",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "admission-source",
+      "bytes": 2788,
+      "sha256": "bf258220e700fb7cd00c6c0680723718bfff7ca9ca7eec5bf2ee962741a8c758",
+      "gitBlob": "8052f93a3479e908bdcdc1cd779aab4417e5a4eb",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "raw-result",
+      "gitBlob": "b7cf2d91f5c0a17607d3161c714e551557b79def",
+      "bytes": 52642,
+      "sha256": "04234ed679488e3bdb9c16b85fdd137fc2971b312392ae905cd00567f79c14d8",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "baseline-stdout",
+      "gitBlob": "b4a20684a2b25afa0af0dcdf8c66747656117d96",
+      "bytes": 4089,
+      "sha256": "33b75fb08c5af97a47d9c3300c1b57433770fc20042f7d5742576ce9cb9c5795",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "candidate-stdout",
+      "gitBlob": "3d3bae59616263773a458ffcbb201f1195c7b5f5",
+      "bytes": 5336,
+      "sha256": "da2edc85c5627c0275b3a088dc13b6fca91819fd17de13a7a01a13a7e58d702c",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "both-stderr",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "natural-terminal-full-provider",
+      "gitBlob": "e6797a1405974370694ee4ecfdeb71144dade311",
+      "bytes": 52777,
+      "sha256": "d7028dbf91fedd516fdd0b5dd8364497de76ece16a26c8233072373601109f7f",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "independent-closure-full-provider",
+      "gitBlob": "127e8643a2a49adf84a5153ef6e5e4d8c227a260",
+      "bytes": 96232,
+      "sha256": "7650294fc1b01d8b82f2781e3d06c6dd0a2c167a45d69553f7f325780c764885",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "independent-closure-source",
+      "gitBlob": "4466bb06ebe2116c280d0f81ba30939173539ddc",
+      "bytes": 6266,
+      "sha256": "efcf2773df9a13d66b7760abecf223859701bb7826dda424077e4b3cd3833d20",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "fresh-admission-full-provider",
+      "gitBlob": "8dd6c86657ff4ea3ace250ec0e7993bec93ea482",
+      "bytes": 1469,
+      "sha256": "8f5728121a4e836540bf231242c87742f17bd8c2ea03a3383274d2850717dffd",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "execution-receipt",
+      "gitBlob": "df64da9df858a5cadfe6819a80c0c331f0b33eb6",
+      "bytes": 41633,
+      "sha256": "57be53c6a71011eccfee63b629f17568e2e1636148de79beff633f2d48c40686",
+      "fullReadbackExact": true
+    }
+  ],
+  "actualJob": "job_2453fb39cbae",
+  "allPublishedPayloadBodiesReadBackAndGitLengthSHA256Exact": true,
+  "sourcePeer": "33e9d9b8425af8ca50e5a0a094c64c90bd6a03b7",
+  "noReplay": true,
+  "currentRootAcceptance": "PENDING_ROOT_INDEPENDENT_REVIEW",
+  "limits": [
+    "Source-map Node tests only; not Swift parser runtime or generated-producer acceptance.",
+    "Same final test and parser in both arms; only audit mapping differs.",
+    "Known PID/PG closure only, no arbitrary detached-descendant or observer-self claim.",
+    "The controller is an explicit bounded execution adapter with five unchanged original lifecycle helpers; not described as an original whole-body data-only inverse."
+  ],
+  "actionsAfterActualRun": "Evidence publication/readback only; future running reserve returned and all owned files retained."
+}

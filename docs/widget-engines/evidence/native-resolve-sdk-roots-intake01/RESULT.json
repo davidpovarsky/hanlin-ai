@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "sourceReceipt": "cd837f084bed095ef5633980f8cc5963fb45e05c",
+  "peerReceipt": "8bc5f0f1de5636c2a73bafef6df5d4d45d13cd45",
+  "fixedBase": "cbec99b2e6d94b7706eb9ac031ac80d739b0b43a",
+  "root": "/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01",
+  "uid": 999,
+  "startedAt": "2026-12-11T18:27:45.984874+00:00",
+  "freeBefore": 2760757248,
+  "python": "Python 3.12.3",
+  "git": "git version 2.43.0",
+  "rootWholeInverseChecks": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "groups": 3,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "groups": 1,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "runs": [
+    {
+      "role": "baseline",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "--test-name-pattern=^(?:NativeScript retains packages resolved through a genuine runtime loader|NativeScript includes explicit SDK declaration roots for ESM and CommonJS types)$",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+      ],
+      "cwd": "/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01/baseline",
+      "pid": 1391866,
+      "startedAt": "2026-12-11T18:27:50.704902+00:00",
+      "durationSeconds": 7.067031889106147,
+      "returncode": 1,
+      "timedOut": false,
+      "stdout": "\u2716 NativeScript retains packages resolved through a genuine runtime loader (4587.284101ms)\n\u2716 NativeScript includes explicit SDK declaration roots for ESM and CommonJS types (1848.361457ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 2\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 7002.987294\n\n\u2716 failing tests:\n\ntest at AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:1064:1\n\u2716 NativeScript retains packages resolved through a genuine runtime loader (4587.284101ms)\n  AssertionError [ERR_ASSERTION]: {\"marker\":\"RESOLVED_RUNTIME_PACKAGE_NOT_COPIED\",\"report\":{\"schemaVersion\":1,\"engine\":\"nativescript\",\"operation\":\"build\",\"succeeded\":true,\"diagnostics\":[],\"sourceRoot\":\"/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01/baseline/tmp/hanlin-authoring-33LwZN/project\",\"sdk\":{\"packageVersions\":{\"typescript\":\"6.0.3\",\"@nativescript/core\":\"9.1.0\",\"@nativescript/ios\":\"9.1.0\"},\"manifestSHA256\":\"4a0cf0466d4a7a626985c914d51a68aed8da0d72ff94334cbf88217cbfd23ebe\",\"compilerVersion\":\"6.0.3\"},\"typecheck\":{\"strict\":true,\"checkJs\":false,\"skipLibCheck\":false,\"dependencyDeclarationsChecked\":true},\"preparedPackagePath\":\"/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01/baseline/tmp/hanlin-authoring-33LwZN/prepared-loader-resolve\"}}\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01/baseline/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:1109:10)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:1119:1\n\u2716 NativeScript includes explicit SDK declaration roots for ESM and CommonJS types (1848.361457ms)\n  AssertionError [ERR_ASSERTION]: {\"marker\":\"SDK_DECLARATION_ROOTS_NOT_INCLUDED\",\"validation\":{\"schemaVersion\":1,\"engine\":\"nativescript\",\"operation\":\"validate\",\"succeeded\":false,\"diagnostics\":[{\"code\":\"TS2552\",\"category\":\"error\",\"message\":\"Cannot find name 'SdkExplicitESMValue'. Did you mean 'SdkExplicitLegacyValue'?\",\"file\":\"index.ts\",\"line\":1,\"column\":12,\"endLine\":1,\"endColumn\":31},{\"code\":\"TS2304\",\"category\":\"error\",\"message\":\"Cannot find name 'SdkExplicitCommonJSValue'.\",\"file\":\"index.ts\",\"line\":2,\"column\":15,\"endLine\":2,\"endColumn\":39}],\"sourceRoot\":\"/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01/baseline/tmp/hanlin-authoring-vIt3b0/project\",\"sdk\":{\"packageVersions\":{\"typescript\":\"6.0.3\",\"@nativescript/core\":\"9.1.0\",\"@nativescript/ios\":\"9.1.0\"},\"manifestSHA256\":\"1ce3a05c6ff764a2b2a7e311fcd5808f7cfffcd629598a719077142a0cd354be\",\"compilerVersion\":\"6.0.3\"},\"typecheck\":{\"strict\":true,\"checkJs\":false,\"skipLibCheck\":false,\"dependencyDeclarationsChecked\":true}}}\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01/baseline/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:1152:10)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+      "stderr": "",
+      "inputs": [
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+          "bytes": 105489,
+          "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+          "bytes": 71272,
+          "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+          "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+          "bytes": 15917,
+          "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+          "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+          "bytes": 4700,
+          "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+          "bytes": 5106,
+          "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+          "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+          "bytes": 3884,
+          "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+          "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+          "bytes": 11252,
+          "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+          "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+          "bytes": 8268,
+          "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+          "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+          "bytes": 27975,
+          "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+          "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+          "bytes": 12333,
+          "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+          "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+          "bytes": 20761,
+          "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+          "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+          "bytes": 14657,
+          "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8"
+        }
+      ],
+      "runtimeInputsBefore": {
+        "node": {
+          "path": "/usr/local/bin/node",
+          "resolvedPath": "/opt/nodejs/bin/node",
+          "bytes": 126816376,
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+          "files": 146,
+          "bytes": 24357235,
+          "allRowsExact": true,
+          "priorQualificationGit": "1b80c3b88ae3ae8ba804f4664af6d68811907e37"
+        }
+      },
+      "allInputBytesUnchanged": true,
+      "runtimeInputsAfter": {
+        "node": {
+          "path": "/usr/local/bin/node",
+          "resolvedPath": "/opt/nodejs/bin/node",
+          "bytes": 126816376,
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+          "files": 146,
+          "bytes": 24357235,
+          "allRowsExact": true,
+          "priorQualificationGit": "1b80c3b88ae3ae8ba804f4664af6d68811907e37"
+        }
+      },
+      "tmpRemaining": [],
+      "processGroupAbsent": true
+    },
+    {
+      "role": "candidate",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "--test-name-pattern=^(?:NativeScript retains packages resolved through a genuine runtime loader|NativeScript includes explicit SDK declaration roots for ESM and CommonJS types)$",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+      ],
+      "cwd": "/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01/candidate",
+      "pid": 1391917,
+      "startedAt": "2026-12-11T18:27:58.808870+00:00",
+      "durationSeconds": 9.234545612009242,
+      "returncode": 0,
+      "timedOut": false,
+      "stdout": "\u2714 NativeScript retains packages resolved through a genuine runtime loader (4135.1797ms)\n\u2714 NativeScript includes explicit SDK declaration roots for ESM and CommonJS types (4451.860365ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 2\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 9172.769941\n",
+      "stderr": "",
+      "inputs": [
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+          "bytes": 105742,
+          "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+          "bytes": 71272,
+          "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+          "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+          "bytes": 15917,
+          "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+          "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+          "bytes": 4700,
+          "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+          "bytes": 5106,
+          "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+          "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+          "bytes": 3884,
+          "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+          "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+          "bytes": 11252,
+          "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+          "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+          "bytes": 8268,
+          "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+          "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+          "bytes": 27975,
+          "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+          "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+          "bytes": 12333,
+          "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+          "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+          "bytes": 20761,
+          "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+          "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+          "bytes": 14657,
+          "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8"
+        }
+      ],
+      "runtimeInputsBefore": {
+        "node": {
+          "path": "/usr/local/bin/node",
+          "resolvedPath": "/opt/nodejs/bin/node",
+          "bytes": 126816376,
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+          "files": 146,
+          "bytes": 24357235,
+          "allRowsExact": true,
+          "priorQualificationGit": "1b80c3b88ae3ae8ba804f4664af6d68811907e37"
+        }
+      },
+      "allInputBytesUnchanged": true,
+      "runtimeInputsAfter": {
+        "node": {
+          "path": "/usr/local/bin/node",
+          "resolvedPath": "/opt/nodejs/bin/node",
+          "bytes": 126816376,
+          "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "version": "v24.22.0"
+        },
+        "compiler": {
+          "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+          "files": 146,
+          "bytes": 24357235,
+          "allRowsExact": true,
+          "priorQualificationGit": "1b80c3b88ae3ae8ba804f4664af6d68811907e37"
+        }
+      },
+      "tmpRemaining": [],
+      "processGroupAbsent": true
+    }
+  ],
+  "acceptanceBoundary": "Original two donor MiniApps callbacks only; current41 callbacks excluded; no Apple/native/UI/Shortcuts execution.",
+  "completedAt": "2026-12-11T18:28:08.549221+00:00",
+  "freeAfter": 2760093696,
+  "ownedBytes": 607223
+}

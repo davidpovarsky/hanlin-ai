@@ -1,0 +1,768 @@
+{
+  "schema": 1,
+  "kind": "CORRECTED_BRIDGE_LOCALE_ORIGINAL_CI_ACTUAL_COMPARISON",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "verdict": "OBSERVED_EXPECTED_BASELINE_FOUR_LOOKUP_FAILURES_AND_CANDIDATE_SELECTED_SUITE_PASS",
+  "independentPeer": "PENDING_SEPARATE_SOURCE_AGENT_REVIEW",
+  "payloads": [
+    {
+      "role": "baseline",
+      "kind": "full-job-log",
+      "git": "7e38fb8da0c622b72345dbd70589b7191aa2869f",
+      "bytes": 36568,
+      "sha256": "4fe745f28367c9ed45a28635ad11446a5a6a0b677a2e27ae60d9babd353ed2fa",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "candidate",
+      "kind": "full-job-log",
+      "git": "f4f43bff0f6888cf7e41d830394e51d2cd859f2f",
+      "bytes": 34282,
+      "sha256": "7d7226666af188c90ae84da5dfd2eddbfc35f55b9756d6c20d5596ad14f0c944",
+      "fullReadbackExact": true
+    },
+    {
+      "name": "terminal-provider",
+      "git": "6670f2e616b9244bea05f583b693963f314e6435",
+      "bytes": 48766,
+      "sha256": "a9cdcf230378cbd0500d47d3877b77ae77f0aeb3ef2a34adf146539086b671ed",
+      "fullReadbackExact": true
+    },
+    {
+      "name": "artifact-raw-custody",
+      "git": "1fabacaf30f20d7692c6004b99dd5f2e274b871d",
+      "bytes": 10963,
+      "sha256": "9c85423ab8b8396560e1d466f6e2da6d623d4eddf403e8068cb2efff5fb26c94",
+      "fullReadbackExact": true
+    },
+    {
+      "name": "artifact-reader-terminal",
+      "git": "44483de360b68258a6bd11ce0ac7a87287500ada",
+      "bytes": 3039,
+      "sha256": "3b51fc51e2b353e9f252c9f0685335435ab3b8410a855b8efc58b376237e48db",
+      "fullReadbackExact": true
+    }
+  ],
+  "source": {
+    "originalFailureAndFixtureReceipt": "dca93ea334ec7ce136826434165235151cafe97b",
+    "correctedTest": {
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+      "git": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+      "bytes": 2718,
+      "sha256": "a33b651c643169b1fadcd3030dc5da92f05838967a255b70020bc6d86ac64475"
+    },
+    "strictSingleFixturePatch": "ce1ebe44a4ae21ce4622477a867540ff2826482c",
+    "qaIntakeReceipt": {
+      "git": "244792fb29a70e59338a238f4ddaa7445ff80eed",
+      "bytes": 14132,
+      "sha256": "ab23945b64b83181cddb0655f198f99c6dcd9e5a348971e5213ff24ea9acc47e"
+    },
+    "actualDispatchAndPairCohort": {
+      "git": "e2eb37e11edc0d99ce64d0fde517f4533235202b",
+      "bytes": 52201,
+      "sha256": "82e955eb6154161632ec03d927ef7b7710d6a7c8580ba0fa1faaa8958997392c"
+    },
+    "workflow": {
+      "id": 360824688,
+      "git": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml"
+    },
+    "originalPackage": "927b2801029268b21f42b663452ee4a9f6f2876b",
+    "exactOnlyPairedTreeDifference": [
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "baseline": {
+          "path": "MiniAppContracts.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+          "size": 9297,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b9ecd557d14a1248faa1be84d2fe0ac842c1b972"
+        },
+        "candidate": {
+          "path": "MiniAppContracts.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3012590cafa556107fe7ad830e39043b323d14cc",
+          "size": 9475,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3012590cafa556107fe7ad830e39043b323d14cc"
+        }
+      }
+    ],
+    "sameFixtureAndEveryOtherTreeEntry": true,
+    "updates": [
+      {
+        "role": "baseline",
+        "branch": "qa/bridge-locale-baseline-20261212-3be487f3",
+        "before": "876ee907ec14455088314f87cf5fb57f99beba46",
+        "after": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+        "beforeTree": "9b2de06f3e9bf9a19242f79ed573e925623f9749",
+        "afterTree": "2c4002b389701694248df4c24be623749547bb27",
+        "soleParent": "876ee907ec14455088314f87cf5fb57f99beba46",
+        "force": false,
+        "expectedSha": "876ee907ec14455088314f87cf5fb57f99beba46",
+        "updateAndReadbackExact": true
+      },
+      {
+        "role": "candidate",
+        "branch": "qa/bridge-locale-candidate-20261212-3be487f3",
+        "before": "234980f87b764bc800878c82f8d0009799a9cc04",
+        "after": "454832f1b8bab96d47abae82519f784a397955c2",
+        "beforeTree": "1a0e1eb814e3e510def6b77c04d1411d964abca2",
+        "afterTree": "b59720a139eb41e58afca447a5fc5ece7ed7d620",
+        "soleParent": "234980f87b764bc800878c82f8d0009799a9cc04",
+        "force": false,
+        "expectedSha": "234980f87b764bc800878c82f8d0009799a9cc04",
+        "updateAndReadbackExact": true
+      }
+    ]
+  },
+  "dispatch": {
+    "source": {
+      "git": "d6517d2d7fe4127290890f857d0d8b1b8b763385",
+      "bytes": 1404,
+      "sha256": "5131a6935688bd51b34b1deb20a22607cfaa9e32b9b56e6acc89de55ee832ca6",
+      "originalGit": "d3dba93a70063f5c7162872144c3d0cf730ab4b3",
+      "groups": [
+        {
+          "role": "baseline",
+          "offset": 243,
+          "before": "876ee907ec14455088314f87cf5fb57f99beba46",
+          "after": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+          "preGit": "d3dba93a70063f5c7162872144c3d0cf730ab4b3",
+          "postGit": "05588fd881d2b51f7c970ebff87142c792de845e"
+        },
+        {
+          "role": "candidate",
+          "offset": 394,
+          "before": "234980f87b764bc800878c82f8d0009799a9cc04",
+          "after": "454832f1b8bab96d47abae82519f784a397955c2",
+          "preGit": "05588fd881d2b51f7c970ebff87142c792de845e",
+          "postGit": "d6517d2d7fe4127290890f857d0d8b1b8b763385"
+        }
+      ],
+      "fullReadbackExact": true
+    },
+    "provider": {
+      "git": "248550a6443a574291a3d52eed5cdd5f0aeb82dd",
+      "bytes": 3901,
+      "sha256": "6b8052feadb320a630677aca93bfb3ae67b99d526b838de3729082966df00691"
+    },
+    "original": "d3dba93a70063f5c7162872144c3d0cf730ab4b3",
+    "onlyTwoExpectedHeadLiteralsChanged": true,
+    "actualCallsEach": 1,
+    "wholeProviderReturncode": 0,
+    "wholeProviderDurationSeconds": 2.51,
+    "inputs": {
+      "validation_scope": "bridge-package",
+      "package_test_filter": "MiniAppCatalogLocaleIdentifierTests",
+      "simulator_suite": "all",
+      "simulator_tests": ""
+    },
+    "noRetry": true
+  },
+  "actualRuns": [
+    {
+      "role": "baseline",
+      "id": 48931041235,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931041235",
+      "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+      "workflowID": 360824688,
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "conclusion": "failure",
+      "createdAt": "2026-12-12T04:29:58Z",
+      "completedProviderUpdatedAt": "2026-12-12T04:31:32Z",
+      "fullJobs": [
+        {
+          "id": 150493137026,
+          "name": "Compile widget source and execute package regression tests",
+          "conclusion": "failure"
+        },
+        {
+          "id": 150493138244,
+          "name": "Compile and link source-only Expo widget subset",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 150493138326,
+          "name": "Compile and test Hanlin Expo runtime on macOS",
+          "conclusion": "skipped"
+        }
+      ],
+      "observed": {
+        "run": 48931041235,
+        "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+        "checkoutLine": 217,
+        "counts": {
+          "tests": 9,
+          "suites": 0,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "nodeNames": [
+          "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+          "P3-09: original Expo JSX preserves named slot and nested text nodes",
+          "P3-08: separate executions cannot retain another package global",
+          "P3-15: the widget module closure excludes an unrelated foreground bundle",
+          "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+          "ScriptWidget starts an independent original compile budget for every Babel operation",
+          "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+          "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+          "P3-26: Expo fixture contracts match the exact embedded native widget versions"
+        ],
+        "build": "Build complete! (25.30 sec)",
+        "summary": "✘ Test run with 2 tests in 1 suite failed after 0.007 seconds with 4 issues.",
+        "issueLines": [
+          {
+            "line": 366,
+            "text": "2026-12-12T04:31:26.6246360Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"en_GB\" at MiniAppCatalogLocaleIdentifierTests.swift:39:9: Expectation failed: decoded.title(locale: locale) == \"Specific title\""
+          },
+          {
+            "line": 369,
+            "text": "2026-12-12T04:31:26.6252380Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"sr_Latn_RS\" at MiniAppCatalogLocaleIdentifierTests.swift:39:9: Expectation failed: decoded.title(locale: locale) == \"Specific title\""
+          },
+          {
+            "line": 372,
+            "text": "2026-12-12T04:31:26.6255970Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"sr_Latn_RS\" at MiniAppCatalogLocaleIdentifierTests.swift:40:9: Expectation failed: decoded.subtitle(locale: locale) == \"Specific subtitle\""
+          },
+          {
+            "line": 377,
+            "text": "2026-12-12T04:31:26.6260750Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"en_GB\" at MiniAppCatalogLocaleIdentifierTests.swift:40:9: Expectation failed: decoded.subtitle(locale: locale) == \"Specific subtitle\""
+          }
+        ],
+        "normalizedAssertionIssues": 0,
+        "argumentStarts": [
+          "en_GB",
+          "zh_Hans",
+          "sr_Latn_RS"
+        ],
+        "exactPrecedencePassed": true,
+        "selectedExcerpt": [
+          {
+            "line": 355,
+            "text": "2026-12-12T04:31:25.3658400Z Build complete! (25.30 sec)"
+          },
+          {
+            "line": 356,
+            "text": "2026-12-12T04:31:26.5948490Z ◇ Test run started."
+          },
+          {
+            "line": 357,
+            "text": "2026-12-12T04:31:26.6041620Z ↳ Testing Library Version: 2403"
+          },
+          {
+            "line": 358,
+            "text": "2026-12-12T04:31:26.6227750Z ↳ Target Platform: arm64e-apple-macos14.0"
+          },
+          {
+            "line": 359,
+            "text": "2026-12-12T04:31:26.6230090Z ◇ Suite \"MiniApp catalog locale identifier aliases\" started."
+          },
+          {
+            "line": 360,
+            "text": "2026-12-12T04:31:26.6231640Z ◇ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+          },
+          {
+            "line": 361,
+            "text": "2026-12-12T04:31:26.6235600Z ◇ Test originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias() started."
+          },
+          {
+            "line": 362,
+            "text": "2026-12-12T04:31:26.6237380Z ◇ Test case passing 1 argument identifier → \"en_GB\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+          },
+          {
+            "line": 363,
+            "text": "2026-12-12T04:31:26.6239910Z ◇ Test case passing 1 argument identifier → \"zh_Hans\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+          },
+          {
+            "line": 364,
+            "text": "2026-12-12T04:31:26.6242280Z ◇ Test case passing 1 argument identifier → \"sr_Latn_RS\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+          },
+          {
+            "line": 365,
+            "text": "2026-12-12T04:31:26.6244080Z ✔ Test originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias() passed after 0.003 seconds."
+          },
+          {
+            "line": 366,
+            "text": "2026-12-12T04:31:26.6246360Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"en_GB\" at MiniAppCatalogLocaleIdentifierTests.swift:39:9: Expectation failed: decoded.title(locale: locale) == \"Specific title\""
+          },
+          {
+            "line": 367,
+            "text": "2026-12-12T04:31:26.6249320Z ↳ decoded.title(locale: locale) == \"Specific title\" → false"
+          },
+          {
+            "line": 368,
+            "text": "2026-12-12T04:31:26.6250930Z ↳   decoded.title(locale: locale) → \"Language title\""
+          },
+          {
+            "line": 369,
+            "text": "2026-12-12T04:31:26.6252380Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"sr_Latn_RS\" at MiniAppCatalogLocaleIdentifierTests.swift:39:9: Expectation failed: decoded.title(locale: locale) == \"Specific title\""
+          },
+          {
+            "line": 370,
+            "text": "2026-12-12T04:31:26.6253790Z ↳ decoded.title(locale: locale) == \"Specific title\" → false"
+          },
+          {
+            "line": 371,
+            "text": "2026-12-12T04:31:26.6254420Z ↳   decoded.title(locale: locale) → \"Language title\""
+          },
+          {
+            "line": 372,
+            "text": "2026-12-12T04:31:26.6255970Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"sr_Latn_RS\" at MiniAppCatalogLocaleIdentifierTests.swift:40:9: Expectation failed: decoded.subtitle(locale: locale) == \"Specific subtitle\""
+          },
+          {
+            "line": 373,
+            "text": "2026-12-12T04:31:26.6257280Z ↳ decoded.subtitle(locale: locale) == \"Specific subtitle\" → false"
+          },
+          {
+            "line": 374,
+            "text": "2026-12-12T04:31:26.6258040Z ↳   decoded.subtitle(locale: locale) → \"Language subtitle\""
+          },
+          {
+            "line": 375,
+            "text": "2026-12-12T04:31:26.6258510Z ↳     some → \"Language subtitle\""
+          },
+          {
+            "line": 376,
+            "text": "2026-12-12T04:31:26.6259030Z ↳     some → \"Specific subtitle\""
+          },
+          {
+            "line": 377,
+            "text": "2026-12-12T04:31:26.6260750Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"en_GB\" at MiniAppCatalogLocaleIdentifierTests.swift:40:9: Expectation failed: decoded.subtitle(locale: locale) == \"Specific subtitle\""
+          },
+          {
+            "line": 378,
+            "text": "2026-12-12T04:31:26.6263570Z ↳ decoded.subtitle(locale: locale) == \"Specific subtitle\" → false"
+          },
+          {
+            "line": 379,
+            "text": "2026-12-12T04:31:26.6264180Z ↳   decoded.subtitle(locale: locale) → \"Language subtitle\""
+          },
+          {
+            "line": 380,
+            "text": "2026-12-12T04:31:26.6264620Z ↳     some → \"Language subtitle\""
+          },
+          {
+            "line": 381,
+            "text": "2026-12-12T04:31:26.6265070Z ↳     some → \"Specific subtitle\""
+          },
+          {
+            "line": 382,
+            "text": "2026-12-12T04:31:26.6265830Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) with 3 test cases failed after 0.004 seconds with 4 issues."
+          },
+          {
+            "line": 383,
+            "text": "2026-12-12T04:31:26.6268600Z ✘ Suite \"MiniApp catalog locale identifier aliases\" failed after 0.005 seconds with 4 issues."
+          },
+          {
+            "line": 384,
+            "text": "2026-12-12T04:31:26.6269340Z ✘ Test run with 2 tests in 1 suite failed after 0.007 seconds with 4 issues."
+          },
+          {
+            "line": 385,
+            "text": "2026-12-12T04:31:26.6269880Z Note: Some test targets reported failures:"
+          },
+          {
+            "line": 386,
+            "text": "2026-12-12T04:31:26.6270460Z   - HanlinMiniAppsBridgeTests (Swift Testing)"
+          },
+          {
+            "line": 387,
+            "text": "2026-12-12T04:31:26.6300520Z ##[error]Process completed with exit code 1."
+          }
+        ],
+        "toolchainLines": [
+          "2026-12-12T04:30:30.8286310Z node: v24.5.0",
+          "2026-12-12T04:30:35.3915830Z Xcode 27.2",
+          "2026-12-12T04:30:35.3917510Z Build version 27B52",
+          "2026-12-12T04:30:40.0748230Z Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+          "2026-12-12T04:30:40.0749050Z Target: arm64-apple-macosx27.0.0"
+        ],
+        "warningsAndCompilerErrors": []
+      }
+    },
+    {
+      "role": "candidate",
+      "id": 48931043256,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931043256",
+      "head": "454832f1b8bab96d47abae82519f784a397955c2",
+      "workflowID": 360824688,
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-12T04:30:00Z",
+      "completedProviderUpdatedAt": "2026-12-12T04:31:40Z",
+      "fullJobs": [
+        {
+          "id": 150493142791,
+          "name": "Compile widget source and execute package regression tests",
+          "conclusion": "success"
+        },
+        {
+          "id": 150493143865,
+          "name": "Compile and test Hanlin Expo runtime on macOS",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 150493144115,
+          "name": "Compile and link source-only Expo widget subset",
+          "conclusion": "skipped"
+        }
+      ],
+      "observed": {
+        "run": 48931043256,
+        "head": "454832f1b8bab96d47abae82519f784a397955c2",
+        "checkoutLine": 221,
+        "counts": {
+          "tests": 9,
+          "suites": 0,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "nodeNames": [
+          "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+          "P3-09: original Expo JSX preserves named slot and nested text nodes",
+          "P3-08: separate executions cannot retain another package global",
+          "P3-15: the widget module closure excludes an unrelated foreground bundle",
+          "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+          "ScriptWidget starts an independent original compile budget for every Babel operation",
+          "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+          "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+          "P3-26: Expo fixture contracts match the exact embedded native widget versions"
+        ],
+        "build": "Build complete! (27.40 sec)",
+        "summary": "✔ Test run with 2 tests in 1 suite passed after 0.001 seconds.",
+        "issueLines": [],
+        "normalizedAssertionIssues": 0,
+        "argumentStarts": [
+          "en_GB",
+          "zh_Hans",
+          "sr_Latn_RS"
+        ],
+        "exactPrecedencePassed": true,
+        "selectedExcerpt": [
+          {
+            "line": 353,
+            "text": "2026-12-12T04:31:31.9897320Z Build complete! (27.40 sec)"
+          },
+          {
+            "line": 354,
+            "text": "2026-12-12T04:31:32.9689910Z ◇ Test run started."
+          },
+          {
+            "line": 355,
+            "text": "2026-12-12T04:31:32.9691450Z ↳ Testing Library Version: 2403"
+          },
+          {
+            "line": 356,
+            "text": "2026-12-12T04:31:32.9694980Z ↳ Target Platform: arm64e-apple-macos14.0"
+          },
+          {
+            "line": 357,
+            "text": "2026-12-12T04:31:32.9699420Z ◇ Suite \"MiniApp catalog locale identifier aliases\" started."
+          },
+          {
+            "line": 358,
+            "text": "2026-12-12T04:31:32.9708540Z ◇ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+          },
+          {
+            "line": 359,
+            "text": "2026-12-12T04:31:32.9710240Z ◇ Test originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias() started."
+          },
+          {
+            "line": 360,
+            "text": "2026-12-12T04:31:32.9713110Z ◇ Test case passing 1 argument identifier → \"en_GB\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+          },
+          {
+            "line": 361,
+            "text": "2026-12-12T04:31:32.9716020Z ◇ Test case passing 1 argument identifier → \"zh_Hans\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+          },
+          {
+            "line": 362,
+            "text": "2026-12-12T04:31:32.9719150Z ◇ Test case passing 1 argument identifier → \"sr_Latn_RS\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+          },
+          {
+            "line": 363,
+            "text": "2026-12-12T04:31:32.9721970Z ✔ Test originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias() passed after 0.001 seconds."
+          },
+          {
+            "line": 364,
+            "text": "2026-12-12T04:31:32.9724320Z ✔ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) with 3 test cases passed after 0.001 seconds."
+          },
+          {
+            "line": 365,
+            "text": "2026-12-12T04:31:32.9726460Z ✔ Suite \"MiniApp catalog locale identifier aliases\" passed after 0.001 seconds."
+          },
+          {
+            "line": 366,
+            "text": "2026-12-12T04:31:32.9728150Z ✔ Test run with 2 tests in 1 suite passed after 0.001 seconds."
+          },
+          {
+            "line": 367,
+            "text": "2026-12-12T04:31:33.0260060Z ##[group]Run actions/upload-artifact@v7.0.2"
+          }
+        ],
+        "toolchainLines": [
+          "2026-12-12T04:30:33.3280340Z node: v24.5.0",
+          "2026-12-12T04:30:39.6911780Z Xcode 27.2",
+          "2026-12-12T04:30:39.7005280Z Build version 27B52",
+          "2026-12-12T04:30:43.5496470Z Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+          "2026-12-12T04:30:43.5497170Z Target: arm64-apple-macosx27.0.0"
+        ],
+        "warningsAndCompilerErrors": []
+      }
+    }
+  ],
+  "comparison": {
+    "baseline": {
+      "swiftTestDeclarations": 2,
+      "parameterizedCases": 3,
+      "exactPrecedenceMethod": "PASS",
+      "parameterizedMethod": "FAIL",
+      "issueCount": 4,
+      "fixtureNormalizationIssues": 0,
+      "failures": [
+        {
+          "argument": "en_GB",
+          "title": "Language title",
+          "subtitle": "Language subtitle",
+          "wantedTitle": "Specific title",
+          "wantedSubtitle": "Specific subtitle"
+        },
+        {
+          "argument": "sr_Latn_RS",
+          "title": "Language title",
+          "subtitle": "Language subtitle",
+          "wantedTitle": "Specific title",
+          "wantedSubtitle": "Specific subtitle"
+        }
+      ],
+      "swiftBuildSeconds": 25.3
+    },
+    "candidate": {
+      "swiftTestDeclarations": 2,
+      "parameterizedCases": 3,
+      "exactPrecedenceMethod": "PASS",
+      "parameterizedMethod": "PASS",
+      "issueCount": 0,
+      "swiftBuildSeconds": 27.4
+    },
+    "bothOriginalNode": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "namesAndOrderMatch": true
+    },
+    "scope": "Two Swift test declarations in one selected suite; one declaration contains three actual parameterized cases, and one is the exact-identifier precedence test. This is not a full Bridge package test-suite run.",
+    "noSharedCompileToolchainOrNodeFailure": true
+  },
+  "artifactCustody": {
+    "unchangedReader": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+    "originalReaderInputRows": [
+      {
+        "id": 16597344150,
+        "run": 48931041235,
+        "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+        "bytes": 1907,
+        "sha256": "bc648b66d2b1ae36e99c1005152004a23c7978e6e57b6c080ee6f5ace2c2a751"
+      },
+      {
+        "id": 16598366766,
+        "run": 48931043256,
+        "head": "454832f1b8bab96d47abae82519f784a397955c2",
+        "bytes": 1684,
+        "sha256": "bf0399ef1f9d6f2194940ed536cd8b5e785071559e7c42807af8fdca11d6d96f"
+      }
+    ],
+    "originalReaderTerminal": {
+      "name": "artifact-reader-terminal",
+      "git": "44483de360b68258a6bd11ce0ac7a87287500ada",
+      "bytes": 3039,
+      "sha256": "3b51fc51e2b353e9f252c9f0685335435ab3b8410a855b8efc58b376237e48db",
+      "fullReadbackExact": true
+    },
+    "originalReaderWholeStdout": {
+      "name": "artifact-raw-custody",
+      "git": "1fabacaf30f20d7692c6004b99dd5f2e274b871d",
+      "bytes": 10963,
+      "sha256": "9c85423ab8b8396560e1d466f6e2da6d623d4eddf403e8068cb2efff5fb26c94",
+      "fullReadbackExact": true
+    },
+    "actualProviderReturncode": 0,
+    "actualProviderDurationSeconds": 1.26,
+    "actualHostname": "development-server",
+    "actualUID": 999,
+    "payloadFilesWritten": 0,
+    "extractedToFilesystem": false,
+    "zipCount": 2,
+    "completeRawMemberRows": 6,
+    "rawMemberBytes": 8681,
+    "fullByteLengthShaGitCrc32Recomputed": true,
+    "allSixWholeTimestampOnlyConsoleJoins": true,
+    "exactJoinMethod": "Strip only each GitHub job-console timestamp prefix matching ^YYYY-MM-DDTHH:MM:SS[.fraction]Z<space>; require each entire original artifact member, including its terminal newline, as one complete substring. No line omission, normalization of content, or issue-only excerpts satisfy this check.",
+    "joins": [
+      {
+        "role": "baseline",
+        "artifact": 16597344150,
+        "run": 48931041235,
+        "zip": {
+          "bytes": 1907,
+          "sha256": "bc648b66d2b1ae36e99c1005152004a23c7978e6e57b6c080ee6f5ace2c2a751",
+          "computedGit": "4757158dd856c74d47f97534eb04511a8804229d",
+          "gitBlobPublished": false
+        },
+        "members": [
+          {
+            "path": "package-tests.log",
+            "bytes": 4203,
+            "sha256": "7a67dc40404f8b894dc4ec4591b1b1d31412d0a1cb2ff1d7e8075d82f62c28cf",
+            "git": "17d9f05868aae4ff6b707eac30f5ce97f5ce043d",
+            "crc32": 1001036931,
+            "completeTimestampOnlyConsoleSubstring": true,
+            "offsetInTimestampStrippedConsole": 14450,
+            "firstLine": "Building for debugging...",
+            "lastLines": [
+              "Note: Some test targets reported failures:",
+              "  - HanlinMiniAppsBridgeTests (Swift Testing)",
+              ""
+            ]
+          },
+          {
+            "path": "toolchain.log",
+            "bytes": 129,
+            "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+            "git": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+            "crc32": 419297184,
+            "completeTimestampOnlyConsoleSubstring": true,
+            "offsetInTimestampStrippedConsole": 12641,
+            "firstLine": "Xcode 27.2",
+            "lastLines": [
+              "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+              "Target: arm64-apple-macosx27.0.0",
+              ""
+            ]
+          },
+          {
+            "path": "javascript-tests.log",
+            "bytes": 921,
+            "sha256": "37afb1c3302b03d3f49bc54ccb206c04174713932870ca43f5d3c39ff937aa5d",
+            "git": "3e4f3448c20474266b1e0567979e8ef6bf719d51",
+            "crc32": 2601366714,
+            "completeTimestampOnlyConsoleSubstring": true,
+            "offsetInTimestampStrippedConsole": 12770,
+            "firstLine": "✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (36.366708ms)",
+            "lastLines": [
+              "ℹ todo 0",
+              "ℹ duration_ms 297.997375",
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "role": "candidate",
+        "artifact": 16598366766,
+        "run": 48931043256,
+        "zip": {
+          "bytes": 1684,
+          "sha256": "bf0399ef1f9d6f2194940ed536cd8b5e785071559e7c42807af8fdca11d6d96f",
+          "computedGit": "e21e814dee1f14c37cf78d53127752a09ee639d5",
+          "gitBlobPublished": false
+        },
+        "members": [
+          {
+            "path": "javascript-tests.log",
+            "bytes": 921,
+            "sha256": "a9db079556392d4e577573b3691b25968e0dc992eace379fbd7c6654e4cafcd6",
+            "git": "53bf05cb0b9c595e16d2d54af523092268e91609",
+            "crc32": 1150753383,
+            "completeTimestampOnlyConsoleSubstring": true,
+            "offsetInTimestampStrippedConsole": 12916,
+            "firstLine": "✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (52.253917ms)",
+            "lastLines": [
+              "ℹ todo 0",
+              "ℹ duration_ms 357.256917",
+              ""
+            ]
+          },
+          {
+            "path": "package-tests.log",
+            "bytes": 2378,
+            "sha256": "7340c104b541fd64e34a1f29c50159e877632e1cdcb43dcb26ab58334fa27615",
+            "git": "c23fc370ea4622e098e969bd757c9234b427293e",
+            "crc32": 2565638591,
+            "completeTimestampOnlyConsoleSubstring": true,
+            "offsetInTimestampStrippedConsole": 14596,
+            "firstLine": "Building for debugging...",
+            "lastLines": [
+              "✔ Suite \"MiniApp catalog locale identifier aliases\" passed after 0.001 seconds.",
+              "✔ Test run with 2 tests in 1 suite passed after 0.001 seconds.",
+              ""
+            ]
+          },
+          {
+            "path": "toolchain.log",
+            "bytes": 129,
+            "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+            "git": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+            "crc32": 419297184,
+            "completeTimestampOnlyConsoleSubstring": true,
+            "offsetInTimestampStrippedConsole": 12787,
+            "firstLine": "Xcode 27.2",
+            "lastLines": [
+              "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+              "Target: arm64-apple-macosx27.0.0",
+              ""
+            ]
+          }
+        ]
+      }
+    ],
+    "binaryCustodyBoundary": "ZIP byte size/SHA-256 and computed Git identity were measured by the original reader and match provider digest/size. ZIP binaries are retained by GitHub Actions; this packet did not create ZIP Git blobs. All six raw UTF-8 member bodies are embedded completely in the original-reader stdout blob; no separate member-blob publication is assumed.",
+    "processBoundary": "The unchanged original reader and dispatcher do not print controller or child PID/PG identities. Their subprocess calls returned and their provider terminals are natural zero with cleanup=true. No independent PID/PG absence observation is claimed."
+  },
+  "preservedFirstFailures": {
+    "runs": [
+      {
+        "id": 48929206047,
+        "head": "876ee907ec14455088314f87cf5fb57f99beba46",
+        "issues": 6,
+        "conclusion": "failure",
+        "raw": "b341c8d9d705a5e1bca985810b2ab98a60f7c657"
+      },
+      {
+        "id": 48929208447,
+        "head": "234980f87b764bc800878c82f8d0009799a9cc04",
+        "issues": 2,
+        "conclusion": "failure",
+        "raw": "72909c34dfbd931ee12c331a03e35e0f93c0ae73"
+      }
+    ],
+    "provider": "46be2ceaa5a86959734d2ba23811263890745191",
+    "noRelabelingOrReplacement": true
+  },
+  "boundaries": {
+    "originalPostEachArmOnce": true,
+    "noFurtherDispatch": true,
+    "noMainMergeOrPR60Update": true,
+    "noLocalBuildOrClone": true,
+    "noArtifactFilesystemExtraction": true,
+    "noCredentialOrConfigurationRead": true,
+    "noFullBridgeSuiteClaim": true,
+    "noConfiguredAppOrDeviceOrRealShortcutsClaim": true,
+    "sourceChangedAfterTest": false,
+    "firstFailuresRemainFailed": true,
+    "acceptanceRequiresIndependentReview": true
+  }
+}

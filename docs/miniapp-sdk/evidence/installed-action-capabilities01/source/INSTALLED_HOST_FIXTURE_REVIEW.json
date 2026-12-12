@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "kind": "EXISTING_INSTALLED_EXPO_HOST_CAPABILITIES_AND_OUTPUT_CONTRACT_SOURCE",
+  "author": "/root/miniapps_share",
+  "integrationAndExecutionOwner": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "AUTHORED_NOT_RUN_PARSER_PREREQUISITE_UNMET",
+  "fixedSource": {
+    "commit": "154cecc8d5dfde79f8f9972e39a7f104576fa889",
+    "tree": "0ef15b269d07abb797080407f531e75ae72fbee5",
+    "soleParent": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+    "commitAndCompareRead": true,
+    "modeTrees": {
+      "Fixtures": "1c6b40de85d01cdb86bbce01828719bce9d18d06",
+      "ExpoSwiftUIProbe": "50890663a8eaf47cd9bf79e805b4a92634687009",
+      "AI_HLYTests": "78bf33253031b27bda7ed97e60177ede9fe56e07"
+    },
+    "modeRows": [
+      {
+        "path": "Fixtures/ExpoSwiftUIProbe/App.tsx",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01046f754dc4d0d180249e645280ee26787a55cf",
+        "size": 17788
+      },
+      {
+        "path": "Fixtures/ExpoSwiftUIProbe/HostServicesProbe.tsx",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "adee4d3d725fff5463a49f17792e807ea7c32867",
+        "size": 9422
+      },
+      {
+        "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "302c176a916e371ba743979f6b5dfe11d89e319b",
+        "size": 1639
+      },
+      {
+        "path": "Fixtures/ExpoSwiftUIProbe/variant-a.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d437361d86ce3674b8ed561d97b8054a00cd2b2",
+        "size": 288
+      },
+      {
+        "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "136298d243a36274977f58f93a822417ecd555db",
+        "size": 18534
+      }
+    ]
+  },
+  "authority": {
+    "rootExplicitlyAuthorizedExactlyTheseTwoPaths": true,
+    "rootRelayedOwnerJoins": [
+      {
+        "owners": "Core Root/H/M/B",
+        "messageID": "msg-bff7cc5a7ee74186b9f43d053847e62f"
+      },
+      {
+        "owners": "Main/A/B/C",
+        "messageID": "msg-ab2096799a734606bf2b776bf6bec7ac"
+      }
+    ],
+    "sourceOnly": true,
+    "parserAuditAndGeneratedOutputsOutsideAuthorScope": true
+  },
+  "antecedents": {
+    "primaryGapReport": "b63e0f0b284c29811c0a29e6ac22b59af98d532f",
+    "readOnlyParserAndRouteProposal": "c1166e640bf3b78083a3cf96767333f83cd83e4b",
+    "coreSourceReceipt": "b18d5f2294cec22afda578a5483c95dfef44f11d",
+    "coreSourcePeer": "d989ac3730a8690c5cac2e503532dedc61a62813"
+  },
+  "products": [
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "302c176a916e371ba743979f6b5dfe11d89e319b",
+        "bytes": 1639,
+        "sha256": "12d5c8abf129dbe22ea6a4a2e8746de2c2224261ec11cf386943626674a63fbf"
+      },
+      "candidate": {
+        "gitBlob": "022af3cadea135e244f1a8d000b6177bf4db4218",
+        "bytes": 2016,
+        "sha256": "7cc49fb54a02cb68ed667d1ad08ea0d20e809be0f0bf28d0a77cd11102c7691a"
+      },
+      "actualCreatedAndFullReadback": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "136298d243a36274977f58f93a822417ecd555db",
+        "bytes": 18534,
+        "sha256": "b9d463b6fdddd37feb857a077d739ea87ff668be7f2e28b57c8bd557609ec0f0"
+      },
+      "candidate": {
+        "gitBlob": "fb4674bce03f0403deb4ea0e7f5ce9b900085f71",
+        "bytes": 25724,
+        "sha256": "7d99397c18b732bef30137a66eac8fb9219e0c7de58d10b700c5e48bb9473bf4"
+      },
+      "actualCreatedAndFullReadback": true
+    }
+  ],
+  "strictPatch": {
+    "gitBlob": "b064ce2e79f1163e926a8aa9a22ae22f01bf73d0",
+    "bytes": 10053,
+    "sha256": "07c000e4f4352f1006a34309c69eb722720744465ff0213eb10674317c9deb1e",
+    "files": [
+      {
+        "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+        "oldGit": "302c176a916e371ba743979f6b5dfe11d89e319b",
+        "newGit": "022af3cadea135e244f1a8d000b6177bf4db4218",
+        "oldLines": 68,
+        "newLines": 87,
+        "hunks": [
+          {
+            "oldLine": 29,
+            "oldCount": 7,
+            "newLine": 29,
+            "newCount": 26,
+            "removed": 1,
+            "added": 20
+          }
+        ]
+      },
+      {
+        "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+        "oldGit": "136298d243a36274977f58f93a822417ecd555db",
+        "newGit": "fb4674bce03f0403deb4ea0e7f5ce9b900085f71",
+        "oldLines": 291,
+        "newLines": 390,
+        "hunks": [
+          {
+            "oldLine": 20,
+            "oldCount": 6,
+            "newLine": 20,
+            "newCount": 27,
+            "removed": 0,
+            "added": 21
+          },
+          {
+            "oldLine": 89,
+            "oldCount": 6,
+            "newLine": 110,
+            "newCount": 75,
+            "removed": 0,
+            "added": 69
+          },
+          {
+            "oldLine": 222,
+            "oldCount": 12,
+            "newLine": 312,
+            "newCount": 21,
+            "removed": 1,
+            "added": 10
+          }
+        ]
+      }
+    ],
+    "strictForwardAndReverseExact": true,
+    "actualCreatedAndFullReadback": true
+  },
+  "completeSequentialTextGroups": [
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+      "label": "Existing Echo plural capabilities and output schema",
+      "utf8ByteOffset": 665,
+      "beforeText": "      \"id\": \"hostServicesEcho\",\n      \"title\": \"Host Services roundtrip\",\n      \"capability\": \"inter-app.share\",\n      \"handler\": \"bundle.js\"",
+      "afterText": "      \"id\": \"hostServicesEcho\",\n      \"title\": \"Host Services roundtrip\",\n      \"capabilities\": [\n        \"storage\",\n        \"inter-app.share\"\n      ],\n      \"outputSchema\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"computed\": {\n            \"type\": \"integer\",\n            \"minimum\": 0\n          },\n          \"storageVerified\": {\n            \"const\": true\n          }\n        },\n        \"required\": [\n          \"computed\",\n          \"storageVerified\"\n        ]\n      },\n      \"handler\": \"bundle.js\"",
+      "beforeSpanBytes": 141,
+      "afterSpanBytes": 518,
+      "parent": {
+        "gitBlob": "302c176a916e371ba743979f6b5dfe11d89e319b",
+        "bytes": 1639,
+        "sha256": "12d5c8abf129dbe22ea6a4a2e8746de2c2224261ec11cf386943626674a63fbf"
+      },
+      "successor": {
+        "gitBlob": "022af3cadea135e244f1a8d000b6177bf4db4218",
+        "bytes": 2016,
+        "sha256": "7cc49fb54a02cb68ed667d1ad08ea0d20e809be0f0bf28d0a77cd11102c7691a"
+      }
+    },
+    {
+      "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+      "label": "Require genuine installed plural capabilities and non-nil published schema",
+      "utf8ByteOffset": 590,
+      "beforeText": "    func testInstalledExpoActionsReturnActualReplyAndFailure() async throws {\n        let fixture = try await installedFixture(inProductionHost: true)\n        defer { fixture.platform.dismissActiveApplication(); try? FileManager.default.removeItem(at: fixture.root) }\n",
+      "afterText": "    func testInstalledExpoActionsReturnActualReplyAndFailure() async throws {\n        let fixture = try await installedFixture(inProductionHost: true)\n        defer { fixture.platform.dismissActiveApplication(); try? FileManager.default.removeItem(at: fixture.root) }\n        // Both alternatives and the output contract must survive the original installed-package reader.\n        let descriptor = try fixture.package.appDescriptor()\n        let echoAction = try XCTUnwrap(descriptor.actions.first { $0.id.rawValue == \"hostServicesEcho\" })\n        let expectedCapabilities = [try HanlinCapabilityID(validating: \"storage\"),\n                                    try HanlinCapabilityID(validating: \"inter-app.share\")]\n        XCTAssertEqual(echoAction.capabilities, expectedCapabilities,\n                       \"The original installed parser must preserve both declared action capabilities\")\n        guard echoAction.capabilities == expectedCapabilities else { return }\n        XCTAssertTrue(Set(expectedCapabilities).isSubset(of: Set(descriptor.capabilities.map(\\.id))),\n                      \"Both alternatives must already be granted to the installed app\")\n        let outputSchema = try XCTUnwrap(echoAction.outputSchema)\n        XCTAssertEqual(try outputSchema.canonicalJSONData(), Data(\n            #\"{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"properties\":{\"computed\":{\"minimum\":0,\"type\":\"integer\"},\"storageVerified\":{\"const\":true}},\"required\":[\"computed\",\"storageVerified\"],\"type\":\"object\"}\"#.utf8))\n        let host = HanlinMiniAppHost.shared\n        await host.refresh(installedPackages: fixture.platform.installedPackages)\n        XCTAssertNil(host.lastError)\n        let publishedItem = try XCTUnwrap(host.items.first { $0.id == fixture.package.appID })\n        let publishedAction = try XCTUnwrap(publishedItem.descriptor.actions.first { $0.id == echoAction.id })\n        XCTAssertEqual(publishedAction, echoAction,\n                       \"The broker factory and expectedAction must bind the installed action\")\n\n",
+      "beforeSpanBytes": 268,
+      "afterSpanBytes": 2036,
+      "parent": {
+        "gitBlob": "136298d243a36274977f58f93a822417ecd555db",
+        "bytes": 18534,
+        "sha256": "b9d463b6fdddd37feb857a077d739ea87ff668be7f2e28b57c8bd557609ec0f0"
+      },
+      "successor": {
+        "gitBlob": "a7104e13e2f7f83a78a35343284aa068502194a5",
+        "bytes": 20302,
+        "sha256": "bd5706e6e3c9022d6b967c205d022d9ce9e5f1544490d1e1b8cde777e40c663e"
+      }
+    },
+    {
+      "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+      "label": "Extend original method with second capability and invalid output receipt lifecycle",
+      "utf8ByteOffset": 7342,
+      "beforeText": "        }\n    }\n\n    func testPreparedExpoWidgetPublicationReachesExistingConsumer() async throws {",
+      "afterText": "        }\n\n        // The original notification queue selects the first declared capability (storage).\n        // Exercise the second alternative through that same shared Host registration.\n        let brokerID = UUID()\n        let brokerPayload: HanlinValue = .object([\"ordinal\": .integer(43), \"unicode\": .string(\"שלום🙂\")])\n        let brokerValue = try await invoke(fixture, action: \"hostServicesEcho\", id: brokerID,\n                                           payload: brokerPayload, brokerCapability: expectedCapabilities[1])\n        guard case let .object(brokerReply) = brokerValue else {\n            return XCTFail(\"The shared Host broker must retain the actual installed JS result\")\n        }\n        XCTAssertEqual(brokerReply[\"id\"], .string(brokerID.uuidString))\n        XCTAssertEqual(brokerReply[\"caller\"], .string(\"hanlin.host\"))\n        XCTAssertEqual(brokerReply[\"action\"], .string(\"hostServicesEcho\"))\n        XCTAssertEqual(brokerReply[\"parameters\"], brokerPayload)\n        XCTAssertEqual(brokerReply[\"computed\"], .integer(44))\n        XCTAssertEqual(brokerReply[\"storageVerified\"], .bool(true))\n        let admittedAudit = await host.requestBroker.auditEvents()\n        for acceptedID in [notification.id, brokerID] {\n            let events = admittedAudit.filter { $0.requestID == acceptedID }\n            XCTAssertEqual(events.count, 1)\n            XCTAssertEqual(events.first?.allowed, true)\n            XCTAssertEqual(events.first?.outcome, \"success\")\n        }\n        attach(brokerValue, name: \"expo-installed-second-capability-result\")\n\n        // The unchanged real handler can produce this ordinary JSON result. Its\n        // declared output contract must reject it before a queue success is saved.\n        let invalidPayload: HanlinJSONValue = .object([\"ordinal\": .integer(-2), \"unicode\": .string(\"שלום🙂\")])\n        let invalidControlID = UUID()\n        let invalidControl = try await invoke(fixture, action: \"hostServicesEcho\", id: invalidControlID,\n                                              payload: try HanlinValue(jsonValue: invalidPayload))\n        guard case let .object(invalidControlReply) = invalidControl else {\n            return XCTFail(\"The real Echo handler must produce the invalid-output control\")\n        }\n        XCTAssertEqual(invalidControlReply[\"id\"], .string(invalidControlID.uuidString))\n        XCTAssertEqual(invalidControlReply[\"parameters\"], try HanlinValue(jsonValue: invalidPayload))\n        XCTAssertEqual(invalidControlReply[\"computed\"], .integer(-1))\n        XCTAssertEqual(invalidControlReply[\"storageVerified\"], .bool(true))\n        attach(invalidControl, name: \"expo-installed-schema-invalid-control\")\n\n        let invalidOutput = try notificationEvent(fixture, action: \"hostServicesEcho\", payload: invalidPayload)\n        XCTAssertNotEqual(invalidOutput.id, invalidControlID)\n        try fixture.platform.receiveNotificationEvent(invalidOutput)\n        let invalidOutputReceipt = try await waitForNotificationReceipt(fixture, id: invalidOutput.id)\n        XCTAssertEqual(invalidOutputReceipt.invocationID, invalidOutput.id)\n        XCTAssertEqual(invalidOutputReceipt.status, .failed)\n        XCTAssertEqual(invalidOutputReceipt.failure, .actionFailed)\n        XCTAssertEqual(invalidOutputReceipt.attempt, 1)\n        XCTAssertNil(invalidOutputReceipt.value)\n        let invalidAudit = await host.requestBroker.auditEvents().filter { $0.requestID == invalidOutput.id }\n        XCTAssertEqual(invalidAudit.count, 1)\n        XCTAssertEqual(invalidAudit.first?.allowed, true)\n        XCTAssertEqual(invalidAudit.first?.outcome, \"failure: action_failed\")\n        XCTAssertFalse(invalidAudit.contains { $0.outcome == \"success\" })\n        XCTAssertEqual(try reopened.receipt(for: invalidOutput.id), invalidOutputReceipt)\n        try fixture.platform.receiveNotificationEvent(invalidOutput)\n        await fixture.platform.resumePendingInvocations()\n        XCTAssertEqual(try reopened.receipt(for: invalidOutput.id), invalidOutputReceipt,\n                       \"Schema rejection must remain terminal after reopening and redelivery\")\n        let retainedInvalidAudit = await host.requestBroker.auditEvents().filter { $0.requestID == invalidOutput.id }\n        XCTAssertEqual(retainedInvalidAudit, invalidAudit,\n                       \"Redelivery must not rerun the rejected action or publish success\")\n        for (name, data) in [(\"notification-installed-expo-schema-rejection\", try JSONEncoder().encode(invalidOutputReceipt)),\n                             (\"notification-installed-expo-schema-rejection-audit\", try JSONEncoder().encode(invalidAudit))] {\n            let attachment = XCTAttachment(data: data, uniformTypeIdentifier: \"public.json\")\n            attachment.name = name\n            attachment.lifetime = .keepAlways\n            add(attachment)\n        }\n    }\n\n    func testPreparedExpoWidgetPublicationReachesExistingConsumer() async throws {",
+      "beforeSpanBytes": 99,
+      "afterSpanBytes": 4932,
+      "parent": {
+        "gitBlob": "a7104e13e2f7f83a78a35343284aa068502194a5",
+        "bytes": 20302,
+        "sha256": "bd5706e6e3c9022d6b967c205d022d9ce9e5f1544490d1e1b8cde777e40c663e"
+      },
+      "successor": {
+        "gitBlob": "0c5fca8eb18e9d80bd30a6c9d99d41be6550be4a",
+        "bytes": 25135,
+        "sha256": "03dd6a4eb12b6ce835ee49d9e4bd5a5e62a5acbe7a4592471752e5d8a3003255"
+      }
+    },
+    {
+      "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+      "label": "Default-preserving explicit shared broker selection on original helper",
+      "utf8ByteOffset": 21393,
+      "beforeText": "    private func invoke(_ fixture: Fixture, action: String, id: UUID, payload: HanlinValue) async throws -> HanlinValue {",
+      "afterText": "    private func invoke(_ fixture: Fixture, action: String, id: UUID, payload: HanlinValue,\n                        brokerCapability: HanlinCapabilityID? = nil) async throws -> HanlinValue {",
+      "beforeSpanBytes": 121,
+      "afterSpanBytes": 190,
+      "parent": {
+        "gitBlob": "0c5fca8eb18e9d80bd30a6c9d99d41be6550be4a",
+        "bytes": 25135,
+        "sha256": "03dd6a4eb12b6ce835ee49d9e4bd5a5e62a5acbe7a4592471752e5d8a3003255"
+      },
+      "successor": {
+        "gitBlob": "9439eddc55a498c4ccf51c1f1a28028ad9722407",
+        "bytes": 25204,
+        "sha256": "45d81ddcc1708b606540cca3bdd963372823546abf71e2abd7ca2d0b780c022c"
+      }
+    },
+    {
+      "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+      "label": "Use original shared broker inside unchanged bounded invocation task",
+      "utf8ByteOffset": 21820,
+      "beforeText": "            do {\n                result = .success(try await fixture.platform.executeHeadlessAction(",
+      "afterText": "            do {\n                if let brokerCapability {\n                    let response = try await HanlinMiniAppHost.shared.requestBroker.request(.init(\n                        id: id, caller: try .init(validating: \"hanlin.host\"), target: fixture.package.appID,\n                        action: try .init(validating: action), capability: brokerCapability, payload: payload))\n                    XCTAssertEqual(response.requestID, id)\n                    result = .success(response.value)\n                    return\n                }\n                result = .success(try await fixture.platform.executeHeadlessAction(",
+      "beforeSpanBytes": 100,
+      "afterSpanBytes": 620,
+      "parent": {
+        "gitBlob": "9439eddc55a498c4ccf51c1f1a28028ad9722407",
+        "bytes": 25204,
+        "sha256": "45d81ddcc1708b606540cca3bdd963372823546abf71e2abd7ca2d0b780c022c"
+      },
+      "successor": {
+        "gitBlob": "fb4674bce03f0403deb4ea0e7f5ce9b900085f71",
+        "bytes": 25724,
+        "sha256": "7d99397c18b732bef30137a66eac8fb9219e0c7de58d10b700c5e48bb9473bf4"
+      }
+    }
+  ],
+  "inverseFormat": {
+    "offsetUnit": "UTF-8 byte offset in the immediately preceding whole body",
+    "forward": "At the exact offset require beforeText and replace it with afterText, then require the complete successor Git/length/SHA tuple.",
+    "reverse": "For each file visit its groups in reverse order, require afterText at that exact byte offset, replace it with beforeText, then require the complete parent tuple.",
+    "allFiveWholeForwardAndInverseChecksPassed": true,
+    "intermediateIdentities": "Computed from the complete in-memory text; only explicitly declared packet products have been created as Git blobs.",
+    "noFuzzOrOffsetSearch": true
+  },
+  "preservation": {
+    "identities": [
+      {
+        "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+        "gitBlob": "022af3cadea135e244f1a8d000b6177bf4db4218",
+        "bytes": 2016,
+        "sha256": "7cc49fb54a02cb68ed667d1ad08ea0d20e809be0f0bf28d0a77cd11102c7691a"
+      },
+      {
+        "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+        "gitBlob": "fb4674bce03f0403deb4ea0e7f5ce9b900085f71",
+        "bytes": 25724,
+        "sha256": "7d99397c18b732bef30137a66eac8fb9219e0c7de58d10b700c5e48bb9473bf4"
+      }
+    ],
+    "groups": 5,
+    "wholeInversesExact": true,
+    "manifestOnlyEchoChanged": true,
+    "originalMethodNames": [
+      "setUpWithError",
+      "testInstalledExpoActionsReturnActualReplyAndFailure",
+      "testPreparedExpoWidgetPublicationReachesExistingConsumer",
+      "installedFixture",
+      "invoke",
+      "notificationEvent",
+      "waitForNotificationReceipt",
+      "nativeTexts",
+      "attach"
+    ],
+    "widgetAndInstalledFixtureWholeBytesExact": 9201,
+    "authoredNotRun": true,
+    "methodSpans": [
+      {
+        "name": "setUpWithError",
+        "originalBytes": 125,
+        "candidateBytes": 125,
+        "originalSHA256": "df8caeec775c0a4d009668e87e3d9e7942617250b80e14f9208d966de1126b5f",
+        "candidateSHA256": "df8caeec775c0a4d009668e87e3d9e7942617250b80e14f9208d966de1126b5f",
+        "wholeDeclarationToNextDeclarationSpanExact": true
+      },
+      {
+        "name": "testInstalledExpoActionsReturnActualReplyAndFailure",
+        "originalBytes": 5001,
+        "candidateBytes": 11602,
+        "originalSHA256": "d7f82586c80d783b4a6b6dfe4b2ce1817059e91462f7e6385fbd11c6b107fcb6",
+        "candidateSHA256": "1b8ad0013f706eaadcdcadf08f739b4c83acfa0d332aa7ab68d60d91d47736e4",
+        "wholeDeclarationToNextDeclarationSpanExact": false
+      },
+      {
+        "name": "testPreparedExpoWidgetPublicationReachesExistingConsumer",
+        "originalBytes": 4287,
+        "candidateBytes": 4287,
+        "originalSHA256": "1bba56cc2cfb4ebfcfb97f2e8202163f53d2e76e170f9ea456c0387c01833e59",
+        "candidateSHA256": "1bba56cc2cfb4ebfcfb97f2e8202163f53d2e76e170f9ea456c0387c01833e59",
+        "wholeDeclarationToNextDeclarationSpanExact": true
+      },
+      {
+        "name": "installedFixture",
+        "originalBytes": 4914,
+        "candidateBytes": 4914,
+        "originalSHA256": "7adf29ef6d97c08a47f79602e41dd57cdbb8d0e509a0226cd9332d9fb08b8faa",
+        "candidateSHA256": "7adf29ef6d97c08a47f79602e41dd57cdbb8d0e509a0226cd9332d9fb08b8faa",
+        "wholeDeclarationToNextDeclarationSpanExact": true
+      },
+      {
+        "name": "invoke",
+        "originalBytes": 1107,
+        "candidateBytes": 1696,
+        "originalSHA256": "08e7a6160dab73ea8520c6a77233679703f59d0a86a4f5552ad30cd2d2970b94",
+        "candidateSHA256": "a5eb6a90f99dda71a40dcbeaf6d55ca4a25b9344ec71423055963e76e4c77d0b",
+        "wholeDeclarationToNextDeclarationSpanExact": false
+      },
+      {
+        "name": "notificationEvent",
+        "originalBytes": 891,
+        "candidateBytes": 891,
+        "originalSHA256": "f1e660622f59e883f0f58b015ec61ed89a5113bbdd27d7a89e7c93f132ff1759",
+        "candidateSHA256": "f1e660622f59e883f0f58b015ec61ed89a5113bbdd27d7a89e7c93f132ff1759",
+        "wholeDeclarationToNextDeclarationSpanExact": true
+      },
+      {
+        "name": "waitForNotificationReceipt",
+        "originalBytes": 798,
+        "candidateBytes": 798,
+        "originalSHA256": "77c9b6be10ff911c593124e48feafe1ad884fa8d7d53c9e9b27eea5f509eb809",
+        "candidateSHA256": "77c9b6be10ff911c593124e48feafe1ad884fa8d7d53c9e9b27eea5f509eb809",
+        "wholeDeclarationToNextDeclarationSpanExact": true
+      },
+      {
+        "name": "nativeTexts",
+        "originalBytes": 547,
+        "candidateBytes": 547,
+        "originalSHA256": "dd7cdd44f78d8807fb69bdfa55670ac47b516ddaf67e48c77eb21bbbc90f50c9",
+        "candidateSHA256": "dd7cdd44f78d8807fb69bdfa55670ac47b516ddaf67e48c77eb21bbbc90f50c9",
+        "wholeDeclarationToNextDeclarationSpanExact": true
+      },
+      {
+        "name": "attach",
+        "originalBytes": 399,
+        "candidateBytes": 399,
+        "originalSHA256": "0f4ae6fcc4e1d77732696e929f95f70b2812367ec2b98e083abf8e0349f4b94a",
+        "candidateSHA256": "0f4ae6fcc4e1d77732696e929f95f70b2812367ec2b98e083abf8e0349f4b94a",
+        "wholeDeclarationToNextDeclarationSpanExact": true
+      }
+    ],
+    "unchangedSpanCount": 7,
+    "originalInvocationTail": {
+      "bytes": 376,
+      "sha256": "c196619f291a14fcaaa65a2881775610d773c5c7e42eab5486b90b3ffc099f42",
+      "wholeExact": true
+    },
+    "manifest": "Only actions[0] (hostServicesEcho) changes. All other parsed manifest data remains equal, including app-level grants, other action rows and entrypoints.",
+    "originalFixtureImportAndOwnedTeardown": "Whole installedFixture span is unchanged, including genuine bundle import, collision refusal, owned uninstall teardown, original production store and activation.",
+    "helper": "One default-nil parameter and one explicit shared-broker branch are added inside the original Task. All original call sites keep the direct path, catch/defer/wait/task.cancel/result unwrap remain exact.",
+    "sourceNotChanged": [
+      "Core Host and broker",
+      "installed parser and parser tests",
+      "audit map and audit tests",
+      "JS Echo handler/App/entrypoint",
+      "original fixture producer",
+      "notification queue and stores",
+      "generated outputs and SDK assets",
+      "workflow, project, locks, refs"
+    ],
+    "originalXCTestLines": {
+      "assertionOrUnwrapLineRegex": "\\bXCT(?:Assert\\w*|Fail|Unwrap)\\(",
+      "assertionOrUnwrapLineCount": 78,
+      "allExactInOriginalOrder": true,
+      "allLinesContainingXCT": {
+        "count": 84,
+        "allExactInOriginalOrder": true
+      },
+      "countingBoundary": "Textual source lines, not runtime outcomes or separately executed tests. Supersedes the earlier informal 81-line label with this explicit selection."
+    }
+  },
+  "proposedCoverage": {
+    "framework": {
+      "selectedOriginalMethod": "testInstalledExpoActionsReturnActualReplyAndFailure",
+      "methodCountAdded": 0,
+      "wholeClassOriginalMethods": 2,
+      "wholeClassCandidateMethods": 2,
+      "oneSelectedCaseNotOneCasePerAssertion": true,
+      "actualExecution": null
+    },
+    "installedContract": {
+      "actionID": "hostServicesEcho",
+      "capabilitiesInDeclaredOrder": [
+        "storage",
+        "inter-app.share"
+      ],
+      "appGrantsUnchanged": true,
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "computed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "storageVerified": {
+            "const": true
+          }
+        },
+        "required": [
+          "computed",
+          "storageVerified"
+        ]
+      },
+      "canonicalOutputSchemaJSON": "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"properties\":{\"computed\":{\"minimum\":0,\"type\":\"integer\"},\"storageVerified\":{\"const\":true}},\"required\":[\"computed\",\"storageVerified\"],\"type\":\"object\"}",
+      "checks": [
+        "Genuine installed descriptor retains the exact capability array.",
+        "Both capabilities already belong to actual installed app grants.",
+        "Output schema is nonnil and its canonical bytes match an independent literal.",
+        "Original shared Host refresh has no lastError and publishes an equal complete action descriptor."
+      ]
+    },
+    "preservedPositiveNotification": {
+      "firstDeclaredCapability": "storage",
+      "inputOrdinal": 41,
+      "expectedComputed": 42,
+      "originalExactUUIDCallerActionPayloadStorageAndTerminalReceiptAssertionsUnchanged": true,
+      "extraAudit": "Exactly one event for this UUID; allowed=true, outcome=success."
+    },
+    "secondCapability": {
+      "capability": "inter-app.share",
+      "route": "Original shared Host requestBroker registration using the same installed package/action. No direct route registration or substitute broker.",
+      "inputOrdinal": 43,
+      "expectedComputed": 44,
+      "assertions": [
+        "response.requestID equals supplied fresh UUID before extracting .value",
+        "reply id/caller/action/parameters exact",
+        "computed44 and storageVerifiedtrue",
+        "exactly one allowed=true success audit for its UUID"
+      ]
+    },
+    "invalidOutput": {
+      "unchangedRealHandlerControl": {
+        "path": "Existing direct invoke path",
+        "inputOrdinal": -2,
+        "expectedComputed": -1,
+        "exactUUIDAndParameters": true,
+        "storageVerified": true,
+        "meaning": "Proves the unchanged actual installed JS handler can return the ordinary JSON value; no substitute result or fake validation closure."
+      },
+      "brokerPath": "A different fresh notification UUID traverses the original durable queue, refresh, registration, expectedAction and actual output validator.",
+      "expectedReceipt": {
+        "status": "failed",
+        "failure": "actionFailed",
+        "attempt": 1,
+        "value": null
+      },
+      "expectedAudit": {
+        "count": 1,
+        "allowed": true,
+        "outcome": "failure: action_failed",
+        "noSuccess": true
+      },
+      "persistence": [
+        "Read the same terminal receipt from the reopened original store.",
+        "Redeliver the same notification, resume pending invocations, and require identical terminal receipt.",
+        "Require the same entire filtered audit array after redelivery, preventing a later success or a second broker attempt from satisfying the test."
+      ],
+      "attachments": [
+        "Actual second-capability result",
+        "Actual direct negative-output control",
+        "Schema rejection receipt",
+        "Schema rejection audit"
+      ]
+    },
+    "boundaries": [
+      "Valid expectedAction equality is reached through the real Host callback; a stale-expectedAction negative is not added or claimed.",
+      "The original helper's 60-second expectation and task.cancel remain a test deadline mechanism, not a cancellation or task-closure proof.",
+      "Native push delivery, user taps, WidgetKit placement, real Shortcuts, Share extension and physical device execution are not established by this authored test.",
+      "The second capability receives a valid real result; the invalid-output negative uses the first capability through the queue. No second-capability invalid-output negative or future timing fit is claimed."
+    ]
+  },
+  "parserPrerequisite": {
+    "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+    "currentBody": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+    "currentEvidence": {
+      "singularReadLines": [
+        258,
+        263
+      ],
+      "arrayConstructionLine": 288,
+      "behavior": "Reads only actionObj[\"capability\"], retains legacy fallback, then constructs capabilities:[capID]. Explicit capabilities is not consumed."
+    },
+    "currentCandidateSourcePrediction": "With this fresh manifest but unchanged current parser, the installed action has only inter-app.share. The new equality assertion fails and the following guard returns before broker assertions; this is not XCTSkip or native acceptance.",
+    "correctionOwner": "Root-coordinated original parser/audit owners; no parser source changed here.",
+    "requiredBeforePositiveNativeGate": [
+      "Original installed parser must admit the explicit two-capability array while preserving its separately reviewed legacy and invalid-input rules.",
+      "Original audit mapping/tests and generated-reference requirements must be handled by their owners.",
+      "Rebuild the actual fixture using unchanged Scripts/Expo/build-probe.mjs from the combined source; a prior or manually edited archive cannot qualify this test."
+    ],
+    "currentNativeReadiness": "BLOCKED_ON_REVIEWED_PARSER_AND_GENUINE_CURRENT_FIXTURE_BUILD"
+  },
+  "originalRuntimeGate": {
+    "id": 310046367,
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "body": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+    "stateObserved": "active",
+    "scope": "target_validation_group=exact_test_selector",
+    "inputDeclarationLines": [
+      121,
+      130
+    ],
+    "planner": {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "body": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+      "selectorLines": [
+        694,
+        811
+      ],
+      "existingCanonicalMappingLines": [
+        1508,
+        1513
+      ]
+    },
+    "smallestOneCaseInput": {
+      "target_validation_group": "exact_test_selector",
+      "exact_test_selector": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests/testInstalledExpoActionsReturnActualReplyAndFailure",
+      "compare_base_sha": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+      "runtime_publish_release": false,
+      "full_validation": false,
+      "simulator_e2e_only": false,
+      "nativescript_poc_only": false
+    },
+    "remainingInputDefaults": "Retain all original defaults and preparation. The future Root-owned combined ref must contain the reviewed Core Host/broker, installed parser/audit prerequisites, and these exact fixture/test bodies. No execution reference is bound by this packet.",
+    "sourcePredictedSelectedCounts": {
+      "selectedMethod": "testInstalledExpoActionsReturnActualReplyAndFailure",
+      "selectedMethods": 1,
+      "sourceFrameworkCases": 1,
+      "wholeClassMethods": 2,
+      "actualCountsMustComeFromXCResult": true
+    },
+    "selectorValidation": "Exact source grammar allows no-argument Swift Testing parentheses and parameter-label signatures; no argument values or replacement regex engine.",
+    "job": "full-app-simulator-smoke",
+    "runsOn": "xcode-27",
+    "timeoutMinutes": 240,
+    "project": "AI_HLY.xcodeproj",
+    "scheme": "AI_HLY",
+    "configuration": "Debug",
+    "schemeBody": "955191a3ac9879d198999af6cd4810518a10ec89",
+    "schemeTestTarget": "AI_HLYTests.xctest",
+    "appProduct": "AI_Hanlin.app",
+    "plan": "Exact selector keeps simulator unit execution and build-for-testing; unrelated full/device/IPA/UI work remains unselected. It retains runtimecore_host when actual changed inputs map there. Selecting HanlinExpoHostServicesAcceptanceTests sets the existing stage_scriptui_fixtures condition true.",
+    "preservedPreparation": [
+      "Original source resolver and exact input receipts",
+      "Original NativeScript/Expo tool preparation and no-argument Expo probe producer",
+      "Verified embedded RuntimeCore and current Host packaging",
+      "Original SwiftPM resolution/build provenance/caches",
+      "Original current-unit xctestrun prepare/seal/admit source/toolchain and product checks",
+      "Full app build-for-testing using the same exact selectors"
+    ],
+    "testWithoutBuilding": {
+      "lines": [
+        2986,
+        3044
+      ],
+      "argvShape": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<original admitted current xctestrun>",
+        "-destination",
+        "platform=iOS Simulator,id=<original selected simulator>",
+        "-resultBundlePath",
+        "<original log directory>/DownstreamTestsResult.xcresult",
+        "-parallel-testing-enabled",
+        "NO",
+        "-test-timeouts-enabled",
+        "YES",
+        "-maximum-test-execution-time-allowance",
+        "<original simulator_test_allowance.py>",
+        "-only-testing:<each exact selector>"
+      ],
+      "executionAllowanceSeconds": 300,
+      "individualExpoFixtureAllowanceSeconds": 240,
+      "fixtureAcknowledgementWaitSeconds": 60
+    },
+    "nonemptyExecutionGuard": {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "body": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "meaning": "Requires actual executed XCResult case nodes for each requested selector, including the original Swift Testing identity treatment; xcodebuild still owns failure. Exit0/suite headings alone are insufficient."
+    },
+    "concurrency": "For workflow_dispatch with target_validation_group exact_test_selector, the existing concurrency key includes github.run_id. No alteration is required; no active run was inspected or canceled by this review.",
+    "newWorkflowRequired": false,
+    "newRunnerRequired": false,
+    "newNativeRuntimeOrEngineRequired": false,
+    "dispatchPerformed": false,
+    "capacityAndAuth": "This is the original full app graph and its existing prerequisites. A small selector does not waive native resources, package access, source identity, fixture preparation or app compilation. No current resource/access availability is asserted.",
+    "futureExecutionRef": null,
+    "futureExecutionRefRequirement": "Root-reviewed combined original Core, parser, audit and genuine fixture/test source; no existing artifact or package result qualifies this future app case."
+  },
+  "currentPackageEvidenceContext": {
+    "reportedBy": "/root/presentation_sdk",
+    "receipt": "337c080cd50d7a4ecbd2761518262e11ce74cce7",
+    "artifactAddendum": "fb24494f9f1a749baaae6c3f81bca37d75de9e54",
+    "reportedScope": "Core154 package11 Swift methods/22 expanded cases and originalNode9",
+    "directlyReadForThisPacket": false,
+    "notTransferred": "No installed manifest parser, app Host fixture or new method assertions are qualified by that separate package result."
+  },
+  "readset": [
+    {
+      "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+      "gitBlob": "136298d243a36274977f58f93a822417ecd555db",
+      "bytes": 18534,
+      "sha256": "b9d463b6fdddd37feb857a077d739ea87ff668be7f2e28b57c8bd557609ec0f0",
+      "role": "prospective focused test extension",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+      "gitBlob": "302c176a916e371ba743979f6b5dfe11d89e319b",
+      "bytes": 1639,
+      "sha256": "12d5c8abf129dbe22ea6a4a2e8746de2c2224261ec11cf386943626674a63fbf",
+      "role": "prospective existing Echo metadata extension",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "gitBlob": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+      "bytes": 18734,
+      "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e",
+      "role": "additional original parser prerequisite",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "gitBlob": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+      "bytes": 47208,
+      "sha256": "e84f6a9eee367d3d17d3853ed7959504c1c08514c79ee27abfdc99b691f8e536",
+      "role": "original parser regression location",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "gitBlob": "722e830c34603a11062d02c897de1465eb67a050",
+      "bytes": 45510,
+      "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+      "role": "required original field mapping",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+      "gitBlob": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+      "bytes": 14447,
+      "sha256": "6b6973b45cc646639e23747c96b5de5d18289065e71608313fcdf77ae82bfd6e",
+      "role": "original source drift regression location",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/HostServicesProbe.tsx",
+      "gitBlob": "adee4d3d725fff5463a49f17792e807ea7c32867",
+      "bytes": 9422,
+      "sha256": "d0791fba83acabe38ee0bd1d63a128540c7be2976de774a157f19dac97f7376f",
+      "role": "unchanged actual Echo handler",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/App.tsx",
+      "gitBlob": "01046f754dc4d0d180249e645280ee26787a55cf",
+      "bytes": 17788,
+      "sha256": "199f024921e35fbedca737045e342b75cf903b37e6692be5faf524a19a8e91ca",
+      "role": "unchanged handler import",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/variant-a.ts",
+      "gitBlob": "1d437361d86ce3674b8ed561d97b8054a00cd2b2",
+      "bytes": 288,
+      "sha256": "98a563ae71b1621c65dab5f494b055ec9bf8a401eef1ecd3771e2b1059e5eda6",
+      "role": "unchanged original bundle entry",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Scripts/Expo/build-probe.mjs",
+      "gitBlob": "beed016ccc35094bc6f2b8a4415b0ac1879d9907",
+      "bytes": 7556,
+      "sha256": "cdead47d9914543725e0e3160a14a13d91b31b2d584b737f0eb95c1b5539618c",
+      "role": "unchanged genuine fixture producer",
+      "fullBodyRead": true
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "gitBlob": "040e4fd169cc7621f014f218154d929dc60164c1",
+      "bytes": 23370,
+      "sha256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99",
+      "role": "current Core candidate Host",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "gitBlob": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+      "bytes": 10577,
+      "sha256": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d",
+      "role": "current Core candidate broker",
+      "fullBodyRead": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "bytes": 202675,
+      "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c",
+      "role": "unchanged queue and expectedAction boundary",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "gitBlob": "1497945d5febdbf2467deb4d171e8c1f26bcf547",
+      "bytes": 45063,
+      "sha256": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb",
+      "role": "existing canonical action type",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "gitBlob": "21850d5a3d5282e54debdc11cf008dc5b6dd4f5d",
+      "bytes": 16108,
+      "sha256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+      "role": "existing capability validation",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+      "gitBlob": "5e788e7b4ab1519d2ddd52d6b31253a4be436fa6",
+      "bytes": 4842,
+      "sha256": "d763b95edd959241d4c6931892802eb20f1bf90bd21037ed6371c4d68a5e661a",
+      "role": "existing schema reader",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "gitBlob": "7eed68e359738d9cf720b2a6d063713b9bda8d8e",
+      "bytes": 26766,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "role": "separate canonical compiled descriptor schema",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+      "gitBlob": "cfdbd1d3ff7a74b6203860d948957defc4288c58",
+      "bytes": 16364,
+      "sha256": "226d7dbbd6ea1f5ec700fd1d957fbe29a2b96e4932afdc6e09388bce4589b751",
+      "role": "existing unknown-field retention",
+      "fullBodyRead": true
+    }
+  ],
+  "validation": {
+    "kind": "Pure text/JSON/hash checks only",
+    "candidateSourceExecuted": false,
+    "swiftCompilerExecuted": false,
+    "fixtureProducerExecuted": false,
+    "testsExecuted": false,
+    "strictPatchWholeForwardReverseExact": true,
+    "fullNativeGate": "NOT_RUN",
+    "inputPreparation": "NOT_RUN",
+    "artifactsProduced": [],
+    "actualResults": null,
+    "actualExecutionRef": null
+  },
+  "operations": {
+    "gitBlobPublicationOnly": true,
+    "commitOrRefCreated": false,
+    "hostAccess": false,
+    "workflowDispatch": false,
+    "resourceAdmission": false,
+    "deviceOrSimulatorActions": false,
+    "generatedFileWrites": false,
+    "archiveEdits": false
+  },
+  "targetedIndependentReview": {
+    "gitBlob": "6f723011e6bfd7bedd518e5102c6a11c20d008fa",
+    "bytes": 23290,
+    "sha256": "25e0998d20033f7ac0997cb7b51d10894d9daf286c6ce2a06c3f69512a5fb138",
+    "reviewer": "/root/presentation_sdk",
+    "verdict": "CLEAR_CONTRACT_SOURCE_ONLY",
+    "fullBodyRead": true,
+    "scope": "Plural/legacy/error/grant contract plus targeted complete candidate semantic reads, helper inverse and protected span. Its author snapshot expressly predates this final whole-patch membership.",
+    "noExecutableCorrection": true
+  }
+}

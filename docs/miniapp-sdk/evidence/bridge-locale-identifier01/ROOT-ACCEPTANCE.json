@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_SELECTED_BRIDGE_LOCALE_ACCEPTANCE_AND_EXACT_INTEGRATION",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "ACCEPTED_SELECTED_ORIGINAL_PACKAGE_SUITE_ONLY",
+  "integrationBase": {
+    "commit": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+    "tree": "8eaf566fe686f80a8d161a85bb65a45f0f10b323",
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "PR": 60
+  },
+  "originalOwnerDonor": "5236b1ef064398a7b1eb1ae6619c199f71cb9998",
+  "sourceOwnerJoins": {
+    "workflowMain": "msg-bbf5657ca2b241dc9c3457df8a4c54d4",
+    "workflowCore": "msg-9701f9996a9f44839c80a0b58e78ac75"
+  },
+  "product": [
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "before": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+      "after": "3012590cafa556107fe7ad830e39043b323d14cc",
+      "deltaBytes": 178,
+      "meaning": "Reuse exact released alias lookup. Exact identifier remains first; underscore-to-hyphen alias then language/default. No public data, store, invocation or callback change."
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+      "before": null,
+      "after": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+      "meaning": "Real Foundation/Codable/title/subtitle/language fallback and exact-key precedence. Three actual parameterized cases plus one ordinary method."
+    },
+    {
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "before": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "after": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+      "deltaBytes": 505,
+      "meaning": "Append bridge-package to original focused job using two literal paths and exact suite filter. Original defaults/other jobs/Node/toolchain/evidence retained; Platform cache restricted to original scope."
+    }
+  ],
+  "actual": [
+    {
+      "role": "baseline",
+      "id": 48931041235,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931041235",
+      "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "conclusion": "failure",
+      "buildSeconds": 25.3,
+      "selectedMethods": 2,
+      "expandedCases": 4,
+      "node": {
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "issues": 4
+    },
+    {
+      "role": "candidate",
+      "id": 48931043256,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48931043256",
+      "head": "454832f1b8bab96d47abae82519f784a397955c2",
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "conclusion": "success",
+      "buildSeconds": 27.4,
+      "selectedMethods": 2,
+      "expandedCases": 4,
+      "node": {
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "issues": 0
+    }
+  ],
+  "fixtureCorrection": {
+    "old": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+    "new": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+    "reason": "Actual Foundation canonicalizes zh_Hans and sr_Latn_RS differently from the supplied input spelling. Only this false precondition was replaced with normalized actual identifier against an independent canonical fixture; all catalog assertions unchanged.",
+    "oldRunsRemainFailures": [
+      {
+        "id": 48929206047,
+        "issues": 6
+      },
+      {
+        "id": 48929208447,
+        "issues": 2
+      }
+    ]
+  },
+  "rootIndependentVerification": {
+    "workflowSixForwardReverse": true,
+    "productionTwoAdditionsOnly": true,
+    "verifiedRawMembers": [
+      {
+        "run": 48931041235,
+        "path": "package-tests.log",
+        "bytes": 4203,
+        "sha256": "7a67dc40404f8b894dc4ec4591b1b1d31412d0a1cb2ff1d7e8075d82f62c28cf",
+        "gitBlob": "17d9f05868aae4ff6b707eac30f5ce97f5ce043d",
+        "CRC32": 1001036931,
+        "wholeConsoleMatch": true
+      },
+      {
+        "run": 48931041235,
+        "path": "toolchain.log",
+        "bytes": 129,
+        "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+        "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+        "CRC32": 419297184,
+        "wholeConsoleMatch": true
+      },
+      {
+        "run": 48931041235,
+        "path": "javascript-tests.log",
+        "bytes": 921,
+        "sha256": "37afb1c3302b03d3f49bc54ccb206c04174713932870ca43f5d3c39ff937aa5d",
+        "gitBlob": "3e4f3448c20474266b1e0567979e8ef6bf719d51",
+        "CRC32": 2601366714,
+        "wholeConsoleMatch": true
+      },
+      {
+        "run": 48931043256,
+        "path": "javascript-tests.log",
+        "bytes": 921,
+        "sha256": "a9db079556392d4e577573b3691b25968e0dc992eace379fbd7c6654e4cafcd6",
+        "gitBlob": "53bf05cb0b9c595e16d2d54af523092268e91609",
+        "CRC32": 1150753383,
+        "wholeConsoleMatch": true
+      },
+      {
+        "run": 48931043256,
+        "path": "package-tests.log",
+        "bytes": 2378,
+        "sha256": "7340c104b541fd64e34a1f29c50159e877632e1cdcb43dcb26ab58334fa27615",
+        "gitBlob": "c23fc370ea4622e098e969bd757c9234b427293e",
+        "CRC32": 2565638591,
+        "wholeConsoleMatch": true
+      },
+      {
+        "run": 48931043256,
+        "path": "toolchain.log",
+        "bytes": 129,
+        "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+        "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+        "CRC32": 419297184,
+        "wholeConsoleMatch": true
+      }
+    ],
+    "sourcePeer": "99c492eb162695db5fbe54836bfcc6dda82af8d7",
+    "actualFixture": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+    "scope": "Selected locale suite only; 2methods4expanded plusNode9 perarm; no fullpackage/app/device claim."
+  },
+  "peer": {
+    "agent": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "git": "99c492eb162695db5fbe54836bfcc6dda82af8d7",
+    "bytes": 35610,
+    "sha256": "9bebbf1a81d63bb92fd2aaa3fdde76ef8d89a2719e1c7554d3c4524eb2231009",
+    "verdict": "CLEAR"
+  },
+  "toolchain": {
+    "Xcode": "27.2",
+    "build": "27B52",
+    "Swift": "6.4.2",
+    "Node": "24.5.0",
+    "target": "arm64-apple-macosx27.0.0"
+  },
+  "processBoundary": "Original tiny dispatch/reader returned naturally with cleanup=true. Their unmodified output contains no PID/PG identities; no independent physical absence is claimed.",
+  "acceptanceBoundary": [
+    "The candidate native test source and complete Bridge package are carried by exact blob/tree equality. These historical executions are not a new workflow run on the final integration commit.",
+    "Only the selected locale suite is accepted, not the entire Bridge test suite.",
+    "No app-host, actual Share Extension, Snippet, Shortcuts chaining, physical iPad/iPhone, full app build, signing or TestFlight result is claimed.",
+    "Core capability-set QA154cecc8/run48931640615 remains separate and does not appear in this integration."
+  ],
+  "evidenceFiles": [
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/ACTUAL-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6dd4e64c8a107ab17b5d0407cc9272ef92189908"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/ACTUAL-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99c492eb162695db5fbe54836bfcc6dda82af8d7"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/ACTUAL-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ef5fb5b23cba3a26a8d3a2db919b672798fc698"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6670f2e616b9244bea05f583b693963f314e6435"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/BASELINE-JOB.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e38fb8da0c622b72345dbd70589b7191aa2869f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/CANDIDATE-JOB.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4f43bff0f6888cf7e41d830394e51d2cd859f2f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/ARTIFACT-CUSTODY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fabacaf30f20d7692c6004b99dd5f2e274b871d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/ARTIFACT-READER-TERMINAL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44483de360b68258a6bd11ce0ac7a87287500ada"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/DISPATCH-AND-SOURCE-JOIN.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2eb37e11edc0d99ce64d0fde517f4533235202b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/WORKFLOW-SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35c254c3a72b1dfcdc8afa068475a087b4dd4577"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/FIRST-FAILURES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dca93ea334ec7ce136826434165235151cafe97b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/FIRST-BASELINE-JOB.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b341c8d9d705a5e1bca985810b2ab98a60f7c657"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/FIRST-CANDIDATE-JOB.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72909c34dfbd931ee12c331a03e35e0f93c0ae73"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/FIRST-PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46be2ceaa5a86959734d2ba23811263890745191"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/FIXTURE-CORRECTION.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce1ebe44a4ae21ce4622477a867540ff2826482c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/ARTIFACT-READER.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/DISPATCH.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6517d2d7fe4127290890f857d0d8b1b8b763385"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/QA-INTAKE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "244792fb29a70e59338a238f4ddaa7445ff80eed"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/bridge-locale-identifier01/INITIAL-FIXTURE.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c890748e1c4d77f551eabe6dabeda6659851bbc6"
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_AWAIT_INTAKE_AND_INTEGRATION_TREE_REVIEW",
+  "reviewer": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "CLEAR_INTAKE_TREE_AND_SOURCE_EQUIVALENCE_NO_NEW_NATIVE_RESULT",
+  "correctionRequested": false,
+  "commit": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+  "tree": "8cea1403162e5c931ef9d11e58e9462e3596d58b",
+  "soleParent": "0269272d1febe68dfdc91e2d47eb473aaf85767c",
+  "priorTestedCandidate": "d579c985a00e697116b378541da7a8518efea138",
+  "intake": {
+    "gitBlob": "3706c0fed66ef880c80bb3314bb6185342457084",
+    "bytes": 8072,
+    "sha256": "f86bfad038b16b3de59b21d2f80c2de1ffd9cb563e55b7e6c4138ded8d66f19a"
+  },
+  "actualGitProof": {
+    "rootEntries": 56,
+    "rootTruncated": false,
+    "comparePaths": 15,
+    "compareModified": 3,
+    "compareAdded": 12,
+    "compareAhead": 1,
+    "compareBehind": 0,
+    "compareCommits": 1,
+    "exactIntakePathSet": true,
+    "allModes": "100644",
+    "mappedBytes": 705917,
+    "packagesTree": "14e78b1ca82ce62d161043346b9af97c846a49f1",
+    "exactNonDocRootEntriesAgainstTestedCandidate": 55,
+    "exactOtherRootEntriesAgainstIntegrationParent": 54,
+    "completeNavigatedDocsTrees": [
+      {
+        "path": "docs",
+        "sha": "ed4aebb4754c8bed19643d86784a3b3e6d2555f7",
+        "entries": 59
+      },
+      {
+        "path": "docs/miniapp-sdk",
+        "sha": "91d6224d9aebe912d140fd3943723b8ca6daa1fb",
+        "entries": 29
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence",
+        "sha": "6795d158f32e495c4868175c257b1af32963c16f",
+        "entries": 323
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01",
+        "sha": "365081a8d79bfa7beff0c125d7f110cb2a8b17e7",
+        "entries": 12
+      },
+      {
+        "path": "docs/widget-engines",
+        "sha": "3989817fe434ba3af1073477c3dc26d4ad480ce0",
+        "entries": 18
+      }
+    ],
+    "method": "Actual Git commit/root/compare plus complete navigated document trees and actual tested Packages tree. Every mapped full UTF8 body was independently hashed to its declared Git blob, SHA-256 and byte length. No incomplete broad recursive response was used as closure evidence."
+  },
+  "fullMappedRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "sha": "7d52f9b129327304369a2ecc20f31664e7602b68",
+      "bytes": 8988,
+      "sha256": "a78229dc9ecf332396cb7449d688fe09eddb99f57069760670d88eee1d503c2e",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "sha": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "bytes": 21127,
+      "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/SOURCE.json",
+      "sha": "81c77263b3e125205bc2881ce7167bf2283665b1",
+      "bytes": 7523,
+      "sha256": "ba82241c7ea919b2bfbbafe008892e258c5dbb133ca8283d64ec10b1dee19f13",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/SOURCE-PEER.json",
+      "sha": "7465a30bf99b17d49e284a364c71e8eea744178c",
+      "bytes": 15373,
+      "sha256": "f9fab779dafdf0021ae7f94f2d8b5c0739bbe804e8e9e990bcbebef707c2ff30",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/OWNERSHIP-INTAKE.json",
+      "sha": "14ddad5538d5229a6b9ee28ccfc7f50592e2533a",
+      "bytes": 2659,
+      "sha256": "4ae651a3b005205be354b15304a86175a1a5e235ae3b0b4eebd10a88a8cd33ce",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/BASELINE.log",
+      "sha": "5c63eba1790f3751f6958593487c6ce1e4ea9d7f",
+      "bytes": 110333,
+      "sha256": "a26cbe7a1310213b737c46ca1a4801e0c9ca44953108b84eac94626aadf2ae32",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/CANDIDATE.log",
+      "sha": "777600c0fe55259339db26353eb1e907367ebf16",
+      "bytes": 111516,
+      "sha256": "271ebeb356ac5240c3f83bb1f0c53e35eebd94f935b10632142e97ae37935d8c",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/PROVIDER.json",
+      "sha": "f8aade4cebd20520fae6298a20d0dde478b0f3c2",
+      "bytes": 55946,
+      "sha256": "4093e0ac6048bc8323d480288473234b22777fc70d6c915e47e535b327ae773a",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/ARTIFACTS.json",
+      "sha": "a5abfe9801b6cc6953875056cff05411017dd2ce",
+      "bytes": 128975,
+      "sha256": "d1352f146e75c87a97562d22edec00dd59d188203e876936661e5786a747ad05",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/ARTIFACT-READER.py",
+      "sha": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/ARTIFACT-READ-TERMINAL.json",
+      "sha": "a29fb0a7f1e4e58197e52529a9f21fa1e149d4d1",
+      "bytes": 133714,
+      "sha256": "fb37f09021333dee9ea288f61b16f7b016e4dcba87dd8696148518594df296ea",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/NATIVE-PEER.json",
+      "sha": "897a13ef176a59a4f21cfbaf5e932c5e3945d7aa",
+      "bytes": 27404,
+      "sha256": "dd863f330ad0aed821ae39c76dc8688eeaee0a08735473a5e45c228823742def",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/README.md",
+      "sha": "ea15cfe9705b02d5372ae14c41ccc1fd7a4ccd98",
+      "bytes": 6462,
+      "sha256": "2fef7192e33d21ea8192c06eadfe80a686fc12a2d62e2deadd7e860cd07112e9",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/widget-engines/CI_AND_DEVICE_RESULTS.md",
+      "sha": "34b4e312526bc966705951b2ee848e60b5f8be5e",
+      "bytes": 66009,
+      "sha256": "cabe7cfe95ad6d4d2887982fc8b9c1b5c4c4dec47f1ecbf450072ac0e9f08c7c",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/INTAKE.json",
+      "sha": "3706c0fed66ef880c80bb3314bb6185342457084",
+      "bytes": 8072,
+      "sha256": "f86bfad038b16b3de59b21d2f80c2de1ffd9cb563e55b7e6c4138ded8d66f19a",
+      "mode": "100644",
+      "type": "blob",
+      "fullBodyAndActualTreeExact": true
+    }
+  ],
+  "ledgerInverse": {
+    "path": "docs/widget-engines/CI_AND_DEVICE_RESULTS.md",
+    "preimage": "2082cbaa5cefb4d1d43ee997f0ab6bcedfdf8a24",
+    "preimageBytes": 64133,
+    "preimageSHA256": "cb8f0df43437500d866efab442dde3106626b07b475690e5f8a17fcf0d555940",
+    "candidate": "34b4e312526bc966705951b2ee848e60b5f8be5e",
+    "candidateBytes": 66009,
+    "candidateSHA256": "cabe7cfe95ad6d4d2887982fc8b9c1b5c4c4dec47f1ecbf450072ac0e9f08c7c",
+    "preservedPrefixBytes": 64133,
+    "exactAppendBytes": 1876,
+    "appendSHA256": "5d2d97630677abaaf3c9a6ee3501b4868f3d8ce8a0d830c19c8d43eb6c5bd141",
+    "append": "\n## 2026-12-12 — Public Await cancellation before host resolution\n\nThe original `HanlinAwaitInvocationResultIntent` now checks task cancellation after UUID validation and before resolving its default host store. Its existing wait loop, terminal mappings and `openAppWhenRun = true` policy remain unchanged. The 37-byte addition and 1,414-byte appended public regression preserve every original source/test byte outside those additions.\n\nThe unchanged original widget-package workflow compared baseline `17395b015ee0ff89c670e8043b5c27033c8ee216` ([48910202298](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48910202298)) with candidate `d579c985a00e697116b378541da7a8518efea138` ([48910205263](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48910205263)), both direct children of `0269272d`. Both compiled (328.01s/356.90s). The baseline's one selected test reproduced `.notConfigured`; the candidate's same one selected test passed. Both original Node prerequisites passed 9 / failed 0 / skipped 0, with two other jobs skipped per arm. Xcode 27.2/27B52, Swift 6.4.2, original GitHub Actions runners.\n\n[Full source and native evidence](../miniapp-sdk/evidence/await-public-pre-cancel01/README.md) retains source/ownership intake, independent reviews, complete logs/provider records and all six original artifact members. Each exact ZIP was read in one complete call without native replay. Source counts of 12 methods / 21 expanded cases are not full-suite execution. No configured-host, actual foreground, real Shortcuts/Share/Snippet/device or standalone SDK native acceptance is inferred. The integration preserves the tested candidate's complete non-doc source; no new integration-head CI execution is claimed.\n\nIndependent actual native peer `897a13ef` accepted the one selected comparison and original Node prerequisites without correction or replay.\n",
+    "verified": "Candidate begins with the entire authentic 64,133-byte parent. Removing only this exact 1,876-byte final append restores the parent whole body and both hashes."
+  },
+  "sourceBoundary": {
+    "production": "7d52f9b129327304369a2ecc20f31664e7602b68",
+    "tests": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+    "sourceProposal": "81c77263b3e125205bc2881ce7167bf2283665b1",
+    "sourcePeer": "7465a30bf99b17d49e284a364c71e8eea744178c",
+    "boundedOwnershipIntake": "14ddad5538d5229a6b9ee28ccfc7f50592e2533a",
+    "priorSourcePeerSnapshotUnchanged": true,
+    "existingWaitHelperAndOpenAppWhenRunPreserved": true,
+    "allOtherPackageSourceEqualTestedCandidate": true,
+    "workflowPinsOtherSourceChanges": false
+  },
+  "documentationAndAcceptanceReview": {
+    "readme": "ea15cfe9705b02d5372ae14c41ccc1fd7a4ccd98",
+    "readmeBytes": 6462,
+    "selectedMethod": "preCancelledPublicWaitStopsBeforeHostResolution",
+    "baseline": {
+      "commit": "17395b015ee0ff89c670e8043b5c27033c8ee216",
+      "run": 48910202298,
+      "job": 150423320199,
+      "result": "One intended .notConfigured issue after successful compilation"
+    },
+    "candidate": {
+      "commit": "d579c985a00e697116b378541da7a8518efea138",
+      "run": 48910205263,
+      "job": 150423328294,
+      "result": "One selected method passed, zero issues"
+    },
+    "originalNodePrerequisites": "Nine pass, zero fail and zero skip per arm; both other jobs skipped by original scope.",
+    "actualNativePeer": "897a13ef176a59a4f21cfbaf5e932c5e3945d7aa",
+    "originalArtifactCustody": "Six complete saved UTF8 member bodies under reads[].record.artifacts, exact provider ZIP identities and complete original single-ZIP reader calls; no re-execution by this review.",
+    "correctlySeparated": [
+      "Original source-peer ownership-pending snapshot versus later bounded owner confirmation",
+      "12 declarations/21 expanded source cases versus one selected native method",
+      "Original openAppWhenRun=true versus untested actual foreground transition",
+      "Tested candidate source equality versus a new integration-head CI result",
+      "Prior Get/Cancel/Run Script acceptance versus this scoped Await comparison"
+    ],
+    "excluded": [
+      "Eleven unselected methods",
+      "Full21-case suite",
+      "Configured-host wait/result behavior",
+      "Cancellation after admitted work",
+      "Actual Shortcuts continuation",
+      "Share/Snippet/device behavior",
+      "Scaleway resource allocation or physical process closure",
+      "Standalone SDK native acceptance"
+    ]
+  },
+  "subsequentCombinedRoute": {
+    "sourceOnlyHandoff": "4308eb798465fc80c81d8bae3f805e2113e1d8fa",
+    "status": "NOT_RUN in this review; separate Root-dispatched run, if any, requires its own actual evidence.",
+    "sourceCountsOnly": {
+      "declarations": 49,
+      "expandedCases": 68
+    }
+  },
+  "operations": {
+    "gitReadsAndPureJSOnly": true,
+    "sourceEdits": 0,
+    "ciDispatches": 0,
+    "refWrites": 0,
+    "hostOperations": 0,
+    "nativeTests": 0,
+    "artifactDownloadsOrReadersReexecuted": 0
+  }
+}

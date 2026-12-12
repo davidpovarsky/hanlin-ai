@@ -1,0 +1,95 @@
+{
+  "scope": "API_1_10_EXISTING_AUTHORING_GUIDE_FACTUAL_UPDATE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+  "sourceCommit": "047b54c15cda38ba85f1850792b3b1f1a624468b",
+  "productEquivalentCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "parent": {
+    "gitBlob": "43a74e4171595a97e32e4dc60ee2fef479080dc8",
+    "bytes": 13432,
+    "sha256": "5a4d9351ad6da17459bab5d1e171f67d85f9c16f5c40b17aa3a7ddfc7d1d0b9f"
+  },
+  "candidate": {
+    "gitBlob": "ca9f51fde9fbc6744ddb73f444643eb35b695959",
+    "bytes": 14719,
+    "sha256": "86ea0ebb585f0c900d5539253ef9e3f7ebb938f67e0ba5b43eb49c9979e7bc3d"
+  },
+  "createdAndFullReadback": true,
+  "groups": [
+    {
+      "label": "Describe existing generated non-callable value binding",
+      "offsetUTF8": 573,
+      "before": "and emits the matching callable declarations.",
+      "after": "and emits the matching callable declarations and supported native value bindings.",
+      "beforeSHA256": "5a4d9351ad6da17459bab5d1e171f67d85f9c16f5c40b17aa3a7ddfc7d1d0b9f",
+      "afterSHA256": "bd4a1198dba2dd02f72f0a31d08665b7298ce19a8f503355219bd04449c3c3dc"
+    },
+    {
+      "label": "Use actual regenerated inventory counts",
+      "offsetUTF8": 656,
+      "before": "The current source baseline has 24 installed native objects and 118 exported methods, including the two console aliases. Evaluated support utilities and Hanlin additions complete 41 declared globals, including the current native presentation bindings.",
+      "after": "The current source baseline has 25 installed native objects and 125 exported methods, including the two console aliases. Evaluated support utilities, the read-only `$settings` value and Hanlin additions complete 43 declared globals, including the current native presentation bindings.",
+      "beforeSHA256": "bd4a1198dba2dd02f72f0a31d08665b7298ce19a8f503355219bd04449c3c3dc",
+      "afterSHA256": "9b48023349724925e75c002bdaa3c8b4fd46df6bdcb902bad06d84c3501fa7d7"
+    },
+    {
+      "label": "Identify the generated value declaration",
+      "offsetUTF8": 1260,
+      "before": "| `scriptwidget/original-api.d.ts` | Generated original native callable methods |",
+      "after": "| `scriptwidget/original-api.d.ts` | Generated original native callable methods and read-only value bindings |",
+      "beforeSHA256": "9b48023349724925e75c002bdaa3c8b4fd46df6bdcb902bad06d84c3501fa7d7",
+      "afterSHA256": "f3c2d078daba651bb8f2a0377856b81dd8bff0c967aa06546ae5350ad9c019a1"
+    },
+    {
+      "label": "Identify original availability metadata",
+      "offsetUTF8": 1731,
+      "before": "| `scriptwidget/native-api.json` | Machine-readable callable inventory and original source identities |",
+      "after": "| `scriptwidget/native-api.json` | Machine-readable callable/value inventory, original availability metadata and source identities |",
+      "beforeSHA256": "f3c2d078daba651bb8f2a0377856b81dd8bff0c967aa06546ae5350ad9c019a1",
+      "afterSHA256": "69ee04a232c9defc06ba4cb1e8f6bc3dabd1ce7ce98a968adca2fa64ae6cade9"
+    },
+    {
+      "label": "Document native Settings and platform/error boundaries",
+      "offsetUTF8": 1945,
+      "before": "The original service objects include alarms, calendar, contacts, device, documents, health, home, HTTP, iCloud JSON, location, maps, music, notifications, photos, reminders, connected services, storage, system, weather and the original declarative data-source plugin API. Native source remains authoritative for supported platform operations and responses. Type validation does not claim that an OS operation executed successfully.",
+      "after": "The original service objects include alarms, Bluetooth, calendar, contacts, device, documents, health, home, HTTP, iCloud JSON, location, maps, music, notifications, photos, reminders, connected services, storage, system, weather and the original declarative data-source plugin API. Native source remains authoritative for supported platform operations and responses. Type validation does not claim that an OS operation executed successfully.\n\n`$settings` is a read-only value, available to packages declaring settings with `minimumRuntimeVersion` 1.7 or later. The native getter resolves the declared settings once on first access, using stored values or native defaults, then freezes the result and its object values. Values can be booleans, numbers, strings, null, or read-only places with `name`, `latitude` and `longitude`; an undeclared key is undefined. Settings declarations and validation remain part of the original `widget.json` contract.\n\nAvailability metadata is retained from the original catalogs. `$bluetooth.devices()` requires the `bluetooth` permission and runtime 1.9; its current native provider, `$system.cpuUsage()` and `$system.networkThroughput()` are macOS-only and report unsupported operation on iPhone/iPad. `$system.audioOutput()` is read-only: a normal no-output result is null, and its `volume` and `muted` fields are nullable. Unsupported-platform and read-error paths still raise a native JavaScript error; the nullable type does not promise a fallback for those failures. The iOS provider reads the existing audio route without activating an audio session.",
+      "beforeSHA256": "69ee04a232c9defc06ba4cb1e8f6bc3dabd1ce7ce98a968adca2fa64ae6cade9",
+      "afterSHA256": "86ea0ebb585f0c900d5539253ef9e3f7ebb938f67e0ba5b43eb49c9979e7bc3d"
+    }
+  ],
+  "wholeInverse": true,
+  "unchangedTail": {
+    "anchor": "### Use the actual original awaitable",
+    "bytes": 11181,
+    "sha256": "223a571da1e92b5710d65f46d6bb1c378a46be649fbd2222035982e2142bf0f4",
+    "includesAllOriginalMarkedExamples": true
+  },
+  "scopePreserved": {
+    "executableFilesChanged": false,
+    "generatorsChanged": false,
+    "testsChanged": false,
+    "hostOrRefAction": false
+  },
+  "sourceBasis": {
+    "sourcePacket": "9a9dd138f324000f96dd1a4484eb68bc4bca9729",
+    "sourcePeer": "672d1f5e0c6e08a227d9fb0add1ac2b5c7f333d4",
+    "actualGeneration": "Root reported all four original generator/write/check steps PASS07:26:28UTC;43globals25objects125methods.",
+    "fourOutputIDsAtAuthoring": {
+      "originalAPI": "70bda2655831ca38ccc700cf7a02babb178194cb",
+      "nativeAPI": "f13b18f4830a802cacb5e261c8ff958fda8fd5e6",
+      "manifestDTS": "20aaab30b1d159b4064201ad5ba2c47488ca0000",
+      "manifestSchema": "9564aae30277b52138363d0680eb80db3d3a1135",
+      "status": "Root supplied identities while publication was in progress; author has not independently fetched these outputs."
+    }
+  },
+  "interpretation": {
+    "inventory": "Counts are generated source inventory, not OS-operation acceptance.",
+    "settings": "Declared native settings resolve once at first access, with readonly root/object values and original null/undefined semantics.",
+    "availability": "Original catalog metadata; Bluetooth and CPU/network native providers are macOS-only.",
+    "audio": "null is the normal no-output result. Unsupported-platform/read-error paths retain the native JavaScript error. Nullable types do not guarantee fallback. iOS provider does not activate an audio session."
+  },
+  "review": {
+    "reviewer": "/root/presentation_sdk",
+    "status": "PENDING_FOR_THIS_DOC_ONLY"
+  }
+}

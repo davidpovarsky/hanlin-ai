@@ -1,0 +1,9 @@
+file:///mnt/development/projects/shortcuts-api110-manifest-baseline-20261211-0712-3be487f3/source/Scripts/MiniApps/generate-scriptwidget-manifest.mjs:42
+    throw new Error('Original ScriptWidget manifest validation changed. Update the authoring semantic mapping against the installed original source before staging the SDK.');
+          ^
+
+Error: Original ScriptWidget manifest validation changed. Update the authoring semantic mapping against the installed original source before staging the SDK.
+    at generateScriptWidgetManifest (file:///mnt/development/projects/shortcuts-api110-manifest-baseline-20261211-0712-3be487f3/source/Scripts/MiniApps/generate-scriptwidget-manifest.mjs:42:11)
+    at async file:///mnt/development/projects/shortcuts-api110-manifest-baseline-20261211-0712-3be487f3/source/Scripts/MiniApps/generate-scriptwidget-manifest.mjs:179:30
+
+Node.js v24.22.0

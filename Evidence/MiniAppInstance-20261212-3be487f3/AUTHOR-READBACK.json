@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "kind": "HANLIN_CURRENT7004_ORIGINAL_FACTORY_INSTANCE_AUTHOR_READBACK",
+  "status": "FULL_PAYLOAD_READBACK_EXACT_SOURCE_ONLY_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "authorLane": "/root/shortcuts_source",
+  "sourceReceipt": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "d572f351c1083ae48168c81075f7d2511a34b717",
+    "bytes": 59555,
+    "sha256": "cdb25ec05d0b497fc63a65526054ea1c5b01418fb775683235a8a2bf409e5838"
+  },
+  "baseCommit": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+  "baseTree": "27ce21dc866fb1593ada41d150fb96f0ea708be4",
+  "method": "Fetched every listed complete UTF-8 Git blob after publication. Compared full content with the prepared body, UTF-8 byte count, SHA256 and Git blob SHA1. No truncated excerpt, reconstructed source or inferred publication is used.",
+  "members": [
+    {
+      "role": "source",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "mode": "100644",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+      "bytes": 21778,
+      "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "source",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "mode": "100644",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "98b845d15a202a419b04c902434ed615b34860cd",
+      "bytes": 12814,
+      "sha256": "1b96c0b5b79c1f067d362f8c2a2b7b585f2b5440f4a00cfd4158ae6258066dee",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "source",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d1803aa831e5e313ed95178904473cfa74499924",
+      "bytes": 210801,
+      "sha256": "ac72b4a9f56c952c12ea5b10336d6a48224c816270bdc00cf40b9f701418cdcb",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "source",
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "mode": "100644",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+      "bytes": 43265,
+      "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "source",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+      "mode": "100644",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "9b90cf64100a4bd9ff136be8bb222466ec47a2de",
+      "bytes": 2852,
+      "sha256": "9e3ab9abc5092953eb3ad7581f978cbe56c5b84eb28252e3927034e0e70dad0c",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "source",
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "mode": "100644",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "8208f8d5c8be769015f6f1d739feb43b272fb27b",
+      "bytes": 25647,
+      "sha256": "a58e963be37e18c2516061084828c93dd930ee501bf3a19eec968ed30d6c4d07",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "source",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "mode": "100644",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "2b8ace62bab048adeb72c1ae59df973ff0476750",
+      "bytes": 18183,
+      "sha256": "efb167a14c62fc07d59b3cd962fd862f7c0ff794255607ae942cf83e924b1c2a",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "source",
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift",
+      "mode": "100644",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "8fec0946c4aed5df077ddf54494f869cd9af7bbb",
+      "bytes": 11840,
+      "sha256": "ebc072d507b209c3e49f0cdc3c4d15c0f242e7dbf66ecfcd82104cbd6b38a4fa",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "81071770b4964d05f6b27505a14ab54f32722128",
+      "bytes": 84042,
+      "sha256": "b31a300445adbdfe192d8551d720855f09e41d1f22b45717e89bf9dd5f167f5a",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "inverse",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "6666c0b33cb092053c1c1f777912312425912fd5",
+      "bytes": 98985,
+      "sha256": "7ce9b8254cb1f366015ad97c0770172c91c790fbad9a0f77e95b2bd7142634f8",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "manifest",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "548c6617222a9066f555b1044c9d61d8488f4b45",
+      "bytes": 8318,
+      "sha256": "d887f5d63f3e61c8df46034fdb403ce2e45ea474ee3f1c163a560c2bcfaa1d3e",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "source-receipt",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d572f351c1083ae48168c81075f7d2511a34b717",
+      "bytes": 59555,
+      "sha256": "cdb25ec05d0b497fc63a65526054ea1c5b01418fb775683235a8a2bf409e5838",
+      "fullReadbackExact": true
+    }
+  ],
+  "memberCount": 12,
+  "totalMemberBytes": 598080,
+  "sourceCount": 8,
+  "sourceBytes": 347180,
+  "metadataCount": 4,
+  "strictComposition": {
+    "originalFactoryPaths": 4,
+    "originalInstancePaths": 5,
+    "orderedWholeForwardAndReverseChecks": 9,
+    "combinedPaths": 8,
+    "combinedHunks": 44,
+    "additions": 1232,
+    "deletions": 41
+  },
+  "originalSourcePostimagesOnly": true,
+  "currentProtocolAndCapabilitiesPreserved": true,
+  "tests": {
+    "oldFactoryMethodsPreserved": 13,
+    "newFactoryMethods": 10,
+    "newInstanceMethods": 6,
+    "swiftUIConditionalInstanceMethods": 1,
+    "actualCompilerOrTests": "NOT_RUN"
+  },
+  "pending": "Independent source peer and any Root-controlled integration/execution remain separate.",
+  "effects": {
+    "hostExecution": false,
+    "treeCreated": false,
+    "commitCreated": false,
+    "refMoved": false,
+    "MainAdopted": false,
+    "nativeAuthority": false
+  },
+  "selfReadback": "The author will fetch this complete readback blob after publication; its self identity is reported in the final handoff."
+}

@@ -1,0 +1,752 @@
+{
+  "schemaVersion": 1,
+  "type": "ORIGINAL_TASKWORKSPACE_MOUNTED_ROUTE_READINESS",
+  "createdAtUTC": "2026-12-12 07:28:49 UTC",
+  "author": "/root/miniapps_share",
+  "verdict": "CONCRETE_EXISTING_SIX_METHOD_GATE_IDENTIFIED_SOURCE_ONLY_AWAITING_ROOT_ADMISSION",
+  "scope": "Read-only canonical TaskVisualizationKit/RICH01/ARCH task and original source/CI route discovery. No implementation, workflow edit, host operation, dispatch, test execution or source ref change.",
+  "fixedSource": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+    "tree": "180ef537e01c74796600d45c05d412edaeff0772",
+    "parent": "9f15033310f8f0828d95ce6bf8afe4afa303cfb8",
+    "pr": 60,
+    "prState": "open",
+    "draft": true,
+    "readback": "Actual connector PR60 and immutable Git commit reads in this review. Root may subsequently integrate; do not silently repin this map."
+  },
+  "conclusion": {
+    "gap": "The existing mounted native TaskWorkspace consumer has not been accepted on the reviewed current source. The adapter and six real UI tests already exist; no new adapter, catalog, renderer, store or test harness is needed.",
+    "nextOriginalGate": "Use the existing MediaReplayUI workflow job and exactly the six original TaskWorkspace methods. The other twelve media methods remain unselected.",
+    "relevance": "This qualifies the original installed native A2UI component route before a MiniApps host can advertise it. It does not establish TaskWorkspace support in Shortcuts Snippet, Share Extension, JavaScript or an application domain store.",
+    "noObservedSourceBug": "This bounded review found no new concrete product defect requiring source changes. Existing fixture and original selectors are the next acceptance prerequisite."
+  },
+  "tasks": [
+    {
+      "id": "1220883442886052",
+      "name": "GSD + Lorvex — מרחב משימות חזותי חי, ספריות SwiftUI מקוריות ושתי מסירות TestFlight",
+      "modifiedAt": "2026-12-11T03:27:07.467Z",
+      "completed": false,
+      "assignee": null,
+      "url": "https://app.asana.com/1/1219597879016953/project/1220770501963372/task/1220883442886052",
+      "notesBytes": 8222,
+      "notesSHA256": "5083b4f7f18439f8cc5f162fa18732f3f215a17c55860f8c2a95e2922f951379",
+      "commentsReturned": 50,
+      "latestComment": {
+        "id": "1221400943115454",
+        "createdAt": "2026-12-11T03:27:07.467Z",
+        "sha256": "29cef008ba9c5a12f06693fcc612203a00622e1cfe8f7d3fab9ae7f34281c393",
+        "summary": "15 methods/28 macOS invocations at d32e74+Kitc26 accepted separately; mounted/Share/Shortcuts/physical not covered."
+      }
+    },
+    {
+      "id": "1220975349968471",
+      "name": "RICH01 — Hanlin SDK המקורי: מסמך מעורב, רכיבים, עריכה ומצב מתמיד",
+      "modifiedAt": "2026-12-10T15:58:40.047Z",
+      "completed": false,
+      "assignee": null,
+      "url": "https://app.asana.com/1/1219597879016953/project/1220770501963372/task/1220975349968471",
+      "notesBytes": 27950,
+      "notesSHA256": "00dc4b152ccbf1c7416387b42aaab5973c30cc6bbb259a61e13e56dfae84dae9",
+      "commentsReturned": 1,
+      "latestComment": {
+        "id": "1221233947694201",
+        "createdAt": "2026-12-07T13:00:16.216Z",
+        "sha256": "cdfc9baa0a4cde5d779447972709f8b0be11d9495fca3aa43b7cea0b44cc3ef2",
+        "summary": "ARCH source reuse HanlinRichDocument/state/commit ACK; no parallel editor/renderer or domain store."
+      }
+    },
+    {
+      "id": "1221233946586333",
+      "name": "[ARCH-01][SDK MAP] מפת ספריות ומנועים קנוניים — Hanlin, MiniApps, Shortcuts, GSD/Lorvex ו-iTorah",
+      "modifiedAt": "2026-12-12T06:07:36.871Z",
+      "completed": false,
+      "assignee": null,
+      "url": "https://app.asana.com/1/1219597879016953/project/1220973088114721/task/1221233946586333",
+      "notesBytes": 54537,
+      "notesSHA256": "a5f8fbbb845ab62d6330a747f1c19bc3fc9d0ef9f4bead14f6378ef70d195646",
+      "commentsReturned": 50,
+      "latestComment": {
+        "id": "1221451949958242",
+        "createdAt": "2026-12-12T06:07:36.871Z",
+        "sha256": "4cd54a2d4a64980a8e5dbfb188aa4743d0602a272f09a6fe96f3db89339d5bd8",
+        "summary": "Retained current task history; read-only source/dependency discovery."
+      }
+    },
+    {
+      "id": "1220883166671512",
+      "name": "VIZ03 — חבילת תצוגות חיה משותפת",
+      "modifiedAt": "2026-12-07T16:30:08.639Z",
+      "completed": false,
+      "assignee": null,
+      "url": "https://app.asana.com/1/1219597879016953/project/1220770501963372/task/1220883166671512",
+      "notesBytes": 13264,
+      "notesSHA256": "f3438b9562294eaace68ae73977b75433be7c4259e90beb96cdb5cf1976c2ab1",
+      "commentsReturned": 10,
+      "latestComment": {
+        "id": "1221233947634024",
+        "createdAt": "2026-12-07T13:00:18.946Z",
+        "sha256": "54d399df4de9444f73401060b5b8db3073bce66147426796780e22bfc9ff677e",
+        "summary": "Retained current task history; read-only source/dependency discovery."
+      }
+    },
+    {
+      "id": "1220883166623871",
+      "name": "VIZ06 — Hanlin: רכיבי משימות חיים בצ׳אט וכלי סוכן",
+      "modifiedAt": "2026-12-10T23:12:43.446Z",
+      "completed": false,
+      "assignee": null,
+      "url": "https://app.asana.com/1/1219597879016953/project/1220770501963372/task/1220883166623871",
+      "notesBytes": 25659,
+      "notesSHA256": "efa362cf66c2eddbc4c255fe76776085f5dc3de72809b2f5689c7ab457865f80",
+      "commentsReturned": 10,
+      "latestComment": {
+        "id": "1221185464441422",
+        "createdAt": "2026-12-04T20:50:11.447Z",
+        "sha256": "8350d8083e97b421a9d1d7f28edc8e5aa026989fb283126680ac80de4b8e9f4b",
+        "summary": "Retained current task history; read-only source/dependency discovery."
+      }
+    },
+    {
+      "id": "1221269337137494",
+      "name": "Component handoff — original A2UI TaskWorkspace adapter (optional)",
+      "modifiedAt": "2026-12-07T20:24:31.772Z",
+      "completed": false,
+      "assignee": null,
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221269337137494",
+      "notesBytes": 20280,
+      "notesSHA256": "2701e360c7c5654f5366cb07cc4d16058a1f64d71630a3b42989dde10c289335",
+      "commentsReturned": 0,
+      "latestComment": null
+    }
+  ],
+  "sourceReadset": {
+    "count": 21,
+    "totalBytes": 475231,
+    "allBodiesCompleteFetchedAndGitHashVerified": true,
+    "rows": [
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Docs/SDK/TaskWorkspaceA2UIAdapter.md",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "adc38c946005bced6fd84d3b195eeff6f9b7d53f",
+        "bytes": 16981,
+        "sha256": "789026ea9b0ddfc1d81c0cee248c78285603cec95cef6655a153987f15a43ad1"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "8d5176203537940ab16c15b520334cc01316d4d5",
+        "bytes": 3283,
+        "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+        "bytes": 2271,
+        "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+        "bytes": 7787,
+        "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+        "bytes": 6947,
+        "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "docs/a2ui/MediaReplayUI/App.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "6288ec767d992f99e49d54e1cba7d69b18f8c01b",
+        "bytes": 23181,
+        "sha256": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "2bd865e450069757e922e218e1a973f03c6f0401",
+        "bytes": 34241,
+        "sha256": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "docs/a2ui/prepare_media_replay_ui.py",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "d15d2bba827033a33e6ebb7b4cb5dd45eda8cbe3",
+        "bytes": 9340,
+        "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "docs/a2ui/run_media_replay_ui.sh",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+        "bytes": 9701,
+        "sha256": "cbc03cabbee8b851e2ccdb6cc99282ad39a91b54cba81eaac256dd082636f2dd"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "bytes": 229248,
+        "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+        "bytes": 3867,
+        "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "docs/a2ui/prepare_exact_pin_proof.py",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "535922286f4bf20c57555609ec66f931fac89507",
+        "bytes": 21695,
+        "sha256": "9ca1d52d75d51db676af512e5f49e71735ba8c1c85979a687b4b4cc2a4bd3606"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "2a21d04be60607abdb34d2e98ef6dad39f9f9e60",
+        "bytes": 14380,
+        "sha256": "6ad4c82fe8b4038ebe84ad56c9b445cb116020192b4e54949efbd16e0c90eadc"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultView.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "ea8fc1fa172df7c75a2dd5634d741331588c752d",
+        "bytes": 1997,
+        "sha256": "a6e42ae91cf512c97a8c33520820dc41d4081be9184f02bc098ab1b960acf1b1"
+      },
+      {
+        "repo": "davidpovarsky/task-visualization-kit",
+        "path": "Package.swift",
+        "ref": "c26ea9b07345e0950d2849830bb6e8883016d626",
+        "git": "e06cce25d517dc301648d4713617b01cf90ef1bf",
+        "bytes": 1112,
+        "sha256": "664c3ecaf1909ae8fc93f55df1697b79c0e8ec5981d3c8b3daf749587817ab67"
+      },
+      {
+        "repo": "davidpovarsky/task-visualization-kit",
+        "path": "Sources/TaskVisualizationKit/TaskWorkspaceView.swift",
+        "ref": "c26ea9b07345e0950d2849830bb6e8883016d626",
+        "git": "c34585ab16dbce12aeca4e5d754eb30f92575850",
+        "bytes": 12975,
+        "sha256": "b2f176d3bf4bba7d3a43823b7a77373fcc9dd4e9b51bac9f47b6f36ea48432ab"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "AI_HLYUITests/Fixtures/A2UIReplayMedia.jsonl",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "f7e4ae601bdbc09e2673d8d9149ef96b24e2fb58",
+        "bytes": 760,
+        "sha256": "1f0fbb0926011673b95bfae719babede6bc138119559156543b81a97acc5cb1e"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+        "bytes": 11500,
+        "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+      },
+      {
+        "repo": "davidpovarsky/hanlin-ai",
+        "path": "Scripts/CI/generate_performance_report.py",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "git": "8d740a17a5f86e4be30eb977c29c1508307513cc",
+        "bytes": 22940,
+        "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598"
+      }
+    ],
+    "notClaimed": "This 21-file review readset is not the complete future prepared package closure. The unchanged preparer computes/hash-binds all tracked selected package files at actual execution."
+  },
+  "canonicalAPI": {
+    "catalog": "HanlinTaskWorkspaceCatalog.makeExtension(resolveWorkspace:)",
+    "catalogID": "https://hanlin.ai/a2ui/catalogs/task-workspace/v1",
+    "reference": "hanlin.a2ui.task-workspace@1",
+    "source": "HanlinTaskWorkspaceSource(identity:snapshot:presentationState:graphBottomOverlayExclusionFrame:isActive:onAction:)",
+    "producer": "HanlinA2UIResultStore.registerModelPart(runID:messageID:partID:presentation:catalogs:sink:)",
+    "consumer": "HanlinA2UIProjectedResultView -> original HanlinA2UIResultView/Surface -> HanlinA2UITaskWorkspaceView -> TaskWorkspaceView",
+    "modeAPI": "Original TaskWorkspaceView(snapshot:presentation:Binding<TaskWorkspacePresentation>,presentationState:graphBottomOverlayExclusionFrame:onAction:)",
+    "fiveModes": [
+      "graph",
+      "board",
+      "timeline",
+      "network",
+      "table"
+    ],
+    "authority": "Exact host-issued workspace and PresentationMessageIdentity, original live result generation/closed/history state, mount/enable lease, typed async host action. The same catalog configuration is used for capabilities, admission and renderer.",
+    "commitBoundary": "Fixture acknowledgment changes only fixture-owned memory. Domain persistence/permission validation and durable commit ACK remain the original application's responsibility. The existing tests preserve success after ACK wins and reject/retire pending work."
+  },
+  "originalLibraryPins": {
+    "TaskVisualizationKit": {
+      "repository": "https://github.com/davidpovarsky/task-visualization-kit",
+      "revision": "c26ea9b07345e0950d2849830bb6e8883016d626",
+      "packageGit": "e06cce25d517dc301648d4713617b01cf90ef1bf",
+      "liveMainObserved": "2e6cf68daa8a45c25f128559ffe157203e99be95",
+      "rule": "Use the exact current consumer pin, not an unreviewed main update."
+    },
+    "A2UI": {
+      "repository": "https://github.com/a2ui-project/a2ui",
+      "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+    },
+    "SwiftSoup": {
+      "repository": "https://github.com/scinfu/SwiftSoup",
+      "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+    },
+    "kitDependencies": [
+      {
+        "repository": "https://github.com/davidpovarsky/SwiftFlow.git",
+        "revision": "b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280"
+      },
+      {
+        "repository": "https://github.com/NerdSnipe-Inc/AdvancedKanban.git",
+        "revision": "17c093670ca6198c9b86ed22cf9c7b0d5f527df9"
+      },
+      {
+        "repository": "https://github.com/ianleon/ForceGraph.git",
+        "revision": "55354c76d179a3ebbe58199544442d5f5f10765c"
+      }
+    ]
+  },
+  "workflow": {
+    "id": 310046367,
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "git": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+    "providerState": {
+      "id": 310046367,
+      "node_id": "W_kwDOTTRem84Seu6f",
+      "name": "Build iOS 26 Unsigned IPA",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "state": "active",
+      "created_at": "2026-07-09T17:02:57.000+03:00",
+      "updated_at": "2026-07-09T17:02:57.000+03:00",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/workflows/310046367",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/blob/main/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "badge_url": "https://github.com/davidpovarsky/hanlin-ai/workflows/Build%20iOS%2026%20Unsigned%20IPA/badge.svg"
+    },
+    "event": "workflow_dispatch",
+    "job": "a2ui-media-replay-ui",
+    "jobLines": {
+      "start": 286,
+      "end": 303
+    },
+    "jobSHA256": "612390ad09cc3dfa7db145c42afbd9f6fa1fcbf45b39a55caf82f31b4c3af33e",
+    "jobHasNeeds": false,
+    "checkout": "Original actions/checkout@v7.0.1 with no override; actual dispatch github.sha is the checkout source and the runner records git HEAD.",
+    "tokenScope": {
+      "actions": "read",
+      "contents": "read",
+      "newCredential": false
+    },
+    "closedInputs": {
+      "composer_validation_only": false,
+      "composer_expected_sha": "",
+      "nativescript_metadata_validation_only": false,
+      "runtime_job_foundation_only": false,
+      "markdown_renderer_validation_only": false,
+      "code_fence_webkit_validation_only": false,
+      "diagnostics_capture_validation_only": false,
+      "scripting_package_test_filter": "",
+      "testflight_upload": false,
+      "testflight_existing_build_number": "",
+      "testflight_audience_source_build": "",
+      "runtime_bundle_only": false,
+      "runtime_bundle_artifact_run_id": "",
+      "runtime_publish_release": false,
+      "runtime_reuse_artifacts_run_id": "",
+      "phase1_validation_only": false,
+      "fast_validation_only": false,
+      "nativescript_poc_only": false,
+      "force_clean_build": false,
+      "measure_warm_rebuild": false,
+      "simulator_e2e_only": false,
+      "full_validation": false,
+      "compare_base_sha": "",
+      "target_validation_group": "a2ui_media_replay_ui",
+      "exact_test_selector": "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding,testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure,testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority,testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions,testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner,testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    },
+    "inputRule": "All 25 declared inputs are explicitly closed here. All booleans false, including runtime_publish_release (whose workflow default is true); strings empty except target_validation_group and exact_test_selector. This is a source-only proposed input object, not a dispatch.",
+    "selectedCases": [
+      "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+      "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+      "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+      "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+      "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    ],
+    "exactNativeSelectors": [
+      "MediaReplayUITests/MediaReplayUITests/testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+      "MediaReplayUITests/MediaReplayUITests/testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+      "MediaReplayUITests/MediaReplayUITests/testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+      "MediaReplayUITests/MediaReplayUITests/testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+      "MediaReplayUITests/MediaReplayUITests/testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "MediaReplayUITests/MediaReplayUITests/testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    ],
+    "sourceEvaluatedJobDecisions": [
+      {
+        "job": "verify-scaleway-release",
+        "conditionLine": 147,
+        "conditionSHA256": "f6077923304dbd2503d5b2891c4ecd97a8709ede678e73eb5164429d62c00a75",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "chat-regression-native",
+        "conditionLine": 227,
+        "conditionSHA256": "4924b3621452c4a19a01877a5fad313c0e5512f916a764821896cda54b0ae1e3",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "simulator-environment-probe",
+        "conditionLine": 249,
+        "conditionSHA256": "7f24164839b464b1576ae41e09217438c8b7f7b083f81c129fe2b561059b49ba",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "chat-motion-product",
+        "conditionLine": 268,
+        "conditionSHA256": "1a4173e9742ad34f608d5ddef3860e8f3ad4366d253b6f5599116847402225e8",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "a2ui-media-replay-ui",
+        "conditionLine": 287,
+        "conditionSHA256": "7f47f6cc8f3153e419f1fe026426f9bc313d5758ef086d0548de76b440f04fad",
+        "sourceEvaluation": true,
+        "needsPlanner": false
+      },
+      {
+        "job": "inspect-existing-native-result",
+        "conditionLine": 305,
+        "conditionSHA256": "78f9fa78cd92588da8e5dd16814e089808e2c0ee3849e238b57ed3b571034abd",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "skill-format-app-resolution",
+        "conditionLine": 327,
+        "conditionSHA256": "75b8ac70ac5906cdb16e82b1012872cb9b2a995cd648591de4623bdccc60fe1e",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "composer-native-host-diagnostic",
+        "conditionLine": 382,
+        "conditionSHA256": "401a13c86dfc008d9a29745c5d724b6ae69920618dc7135e1561f88e4e0385e8",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "composer-sdk-eligibility-diagnostic",
+        "conditionLine": 404,
+        "conditionSHA256": "7d9d3d9b9e37709c8a1e38e6bda75f1bd2136257bff6a96a179b5e781937ef99",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "composer-metadata-only",
+        "conditionLine": 425,
+        "conditionSHA256": "383e78e11bf0b900e91fa5cfeb69bad83dbee93b785e3d46e8eb031f5ca332ca",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "original-platform-native",
+        "conditionLine": 446,
+        "conditionSHA256": "9cbe03792ba98b830abae70d9a6d8471cb7f925a9375f4a64c102e236578fb59",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "agent-sdk-proof",
+        "conditionLine": 501,
+        "conditionSHA256": "1773745df8d52cb0b6ca94ad73f190258b4d7d6dbad82659524ae46bcc5ebeb5",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "presentation-sdk-proof",
+        "conditionLine": 532,
+        "conditionSHA256": "03aed5cc9bcef33b5375b2c8cf24d06bb1e0d0e82e7c10c4b983dd39915f88c4",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "agent-sdk-lock-resolution",
+        "conditionLine": 552,
+        "conditionSHA256": "e3bc7a4a35ba71f506e367efbf01d152ad13bea31f7b50f39a6fd98023f54572",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "simulator-parity-ui",
+        "conditionLine": 570,
+        "conditionSHA256": "bfd1cff5c2cc6b2d7cf75d27311102a744b5c975c66011de678305755227fab9",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "focused-integration-tests",
+        "conditionLine": 591,
+        "conditionSHA256": "a6d1b3653317d1dc8d48306d8658395ab1a8181de494bfe060c6694f9ef2e13c",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "focused-composer-tests",
+        "conditionLine": 628,
+        "conditionSHA256": "39f301fae7de8e15912c2538fa7b726f7f86d9dfa86a82777fffcac2aa8a0286",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "focused-nativescript-metadata-tests",
+        "conditionLine": 648,
+        "conditionSHA256": "3164bd103547db4faf8b46188d6e92bc38d3cd05efb0462515139ef9458e045e",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "plan-affected-validation",
+        "conditionLine": 686,
+        "conditionSHA256": "f649b1e2888a485b38c6aff70674d2fd87ee85d2a121f43c0d862f9ce4bdf909",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "validate-hanlin-platform-phase1",
+        "conditionLine": 831,
+        "conditionSHA256": "8493cffcf8d4ac1ae4a23d180a18d6460655aa5ef4e4c62d370ea4d0bab6c1f4",
+        "sourceEvaluation": false,
+        "needsPlanner": true
+      },
+      {
+        "job": "validate-runtime-bundle",
+        "conditionLine": 1297,
+        "conditionSHA256": "498a1a86f89e078f4cef4c0d203fc0cd13ebb4c2f02b7ed077fb8283eb82dc19",
+        "sourceEvaluation": false,
+        "needsPlanner": true
+      },
+      {
+        "job": "build-ios26-unsigned-ipa",
+        "conditionLine": 1310,
+        "conditionSHA256": "4f8c60c838102d29df687e57d75627189d8166a078f8e3efb3c354c52e97f8a6",
+        "sourceEvaluation": false,
+        "needsPlanner": true
+      },
+      {
+        "job": "full-app-simulator-smoke",
+        "conditionLine": 2214,
+        "conditionSHA256": "3bfa2291264faf18ae0a56949b2d9038ead9f0551bd358e89532d8f8529b2823",
+        "sourceEvaluation": false,
+        "needsPlanner": true
+      },
+      {
+        "job": "verify-provider-conformance",
+        "conditionLine": 3814,
+        "conditionSHA256": "7d08c722833293fc982e54647d32a0fe65098382b3f81c316bcbc8f179816fab",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "focused-markdown-renderer-tests",
+        "conditionLine": 3920,
+        "conditionSHA256": "cb8c3920532622f1727315a4571328d3f545234014ada8c378c2ed90ae37afde",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "focused-code-fence-webkit-tests",
+        "conditionLine": 3924,
+        "conditionSHA256": "1aee24499b86b6e0ad2c8acc1dc6503adbeecf27df10af1734ae217533c070a6",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "focused-diagnostics-capture-tests",
+        "conditionLine": 3928,
+        "conditionSHA256": "316e01fa4bcdbdafbc319b2a754718da06abe4282123bd3d9613751c7ea6fd82",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "focused-scripting-package-tests",
+        "conditionLine": 3934,
+        "conditionSHA256": "8aca8943cfc30c7a8dbf12110785887f6c5578053168bb646378fb80a45a8fd0",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      },
+      {
+        "job": "upload-chavrusachat-to-testflight",
+        "conditionLine": 3943,
+        "conditionSHA256": "d56e94d08711d9cfd165fb755e7a181f512bd995aec3a5970b347d8d83044847",
+        "sourceEvaluation": false,
+        "needsPlanner": false
+      }
+    ],
+    "decisionMeaning": "Static evaluation with workflow_dispatch and the proposed closed inputs: exactly the selected job true, other28 false. Planner explicitly excludes a2ui_media_replay_ui. Its skipped needs outputs cannot equal 'true'; the always() provider-conformance condition remains false. This is not an actual Actions result.",
+    "mainAppPrivateSDKConclusion": "No unconditional main-app resolver/preparer occurs before this fixture. The selected job has only checkout, original runner and always artifact upload. Planner/main app/runtime/phase1/reused tests/TestFlight jobs are excluded by these inputs. The selected preparer stages only its original three local canonical packages; none of their manifests declares iTorahShortcutsKit/580beb. Thus the specific PR61 Hanlin-main-app -> private SDK580 read grant is not a prerequisite in this source route. Actual access/resolution for all other canonical package dependencies is still a fresh execution prerequisite, not inferred.",
+    "concurrency": {
+      "groupRule": "workflow name + dispatch ref + a2ui_media_replay_ui",
+      "cancelInProgress": true,
+      "limit": "Another same-ref/same-group dispatch can cancel an existing run. This is not a cross-host capacity/owner reservation."
+    },
+    "artifact": {
+      "name": "a2ui-media-replay-ui-${github.run_id}",
+      "path": "build/a2ui-media-replay-ui-evidence",
+      "always": true,
+      "ifNoFilesFound": "error",
+      "retentionDays": 30
+    }
+  },
+  "originalPreparation": {
+    "preparer": "docs/a2ui/prepare_media_replay_ui.py",
+    "preparerGit": "d15d2bba827033a33e6ebb7b4cb5dd45eda8cbe3",
+    "runner": "docs/a2ui/run_media_replay_ui.sh",
+    "runnerGit": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+    "importedHelper": "docs/a2ui/prepare_exact_pin_proof.py",
+    "importedHelperGit": "535922286f4bf20c57555609ec66f931fac89507",
+    "helperImportBoundary": "Imports REPOSITORY/UPSTREAM/REVISION/sha and verify_pin only; the helper's main() remains under its __main__ guard. It does not invoke its separate app-consumer route during import.",
+    "canonicalPackageRoots": [
+      "Packages/HanlinPresentationSDK",
+      "Packages/HanlinPlatform",
+      "Packages/HanlinAgentSDK"
+    ],
+    "selectorsPerPackage": [
+      "Package.swift",
+      "Sources",
+      "Tests",
+      "Examples",
+      "Vendor"
+    ],
+    "extraOriginalFiles": [
+      "docs/a2ui/MediaReplayUI/App.swift",
+      "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "AI_HLYUITests/Fixtures/A2UIReplayMedia.jsonl"
+    ],
+    "trackedSelection": "Original git ls-files -z under those selectors; nonempty unique regular/non-symlink files, all3 manifests present, exact3 relevant pin declarations. Whole source SHA256 list and generated project-spec hash in proof-inputs.json.",
+    "spec": "Original XcodeGen spec creates MediaReplay app and MediaReplayUITests, iOS27, Swift6, code signing disabled, device families1,2, Debug HANLIN_A2UI_POC. Uses local HanlinPresentationSDK and real A2UI/SwiftSoup/TaskVisualizationKit products.",
+    "freshDestination": "Original preparer requires Darwin and a fresh scratch destination outside checkout. No existing app project/lock is modified.",
+    "lockUse": "Original resolver generates a new fixture lock. verify_media_pins checks exact A2UI/SwiftSoup/TaskVisualizationKit and reads only the app lock's SwiftSoup row as comparison; it does not seed or resolve the main app. Final fixture lock must equal resolved-before bytes.",
+    "remainingDependencies": "Canonical Presentation manifest retains streaming-markdown a5b5448c, uim-swift c43082ca, Phosphor2.1.0 and local Agent/Platform dependencies; Platform retains SwiftyJSON5.0.1, OTel2.6.0, swift-ai-sdk abf0921c and ZIPFoundation range0.9.19. No dependency removal/flattening/cache fabrication is proposed.",
+    "fullFutureSourceClosure": "NOT_MATERIALIZED_OR_EXECUTED_IN_THIS_REVIEW"
+  },
+  "actualRunnerConstraints": {
+    "platform": "Existing xcode-27 job, 35-minute job timeout. Runner selects newest installed stable Xcode_27[.minor] app and prints Xcode/Swift/SDK/sw_vers/architecture; no exact27.2 or architecture eligibility is inferred.",
+    "disk": "Original preflight requires at least10GiB free on checkout filesystem. It is a preflight, not continuous storage or RSS enforcement.",
+    "tools": "Original runner conditionally executes brew install xcodegen if xcodegen is absent, then records its version. This existing behavior is disclosed for Root's eventual unchanged-route grant; no installation performed or new installer proposed here.",
+    "simulator": "Exact iOS Simulator SDK major27 and matching full-version available/non-internal runtime; first compatible iPhone type; fresh owned simctl device, not an existing user device. Selected tests launch en/en_US. No iPad/RTL/physical coverage is inferred.",
+    "buildAndTest": "Original xcodebuild test on generated MediaReplay project: Debug, parallel-testing-enabled NO, destination timeout60, per-test default180/maximum240, code signing NO, original -disableAutomaticPackageResolution -skipPackagePluginValidation -skipMacroValidation and six -only-testing selectors.",
+    "evidence": "Original process/source/selection/plan/pins, full xcodebuild log, readable tests.json, immutable finalized xcresult tar and original attachments/screenshots; result verifier requires exactly6 selected Passed identities and unchanged lock. Always upload attempts even on failure.",
+    "finalization": "Existing trap attempts only owned device shutdown and captures final screenshot. It is not a two-observation PID/PG or physical shutdown proof. Individual resolve/build processes remain governed by original job/test ceilings; no Mac manager/lease/RSS guard is implied."
+  },
+  "existingEvidence": {
+    "historicalNative27": "7 December productd7f239/test592f2d,14methods27casesPASS, original macOS contract only. Evidence55898/b657c6 custody; no rerun.",
+    "laterNative28": "Task1220883442886052 comment1221400943115454: d32e74e286ef136ffb614d37ed524b3773ecfc63 +Kitc26,15methods28invocationsPASS on macOS, originalSQC receipts under878ea23bc2894f0cd2fad8d2fd580caf65daa1e6/docs/miniapp-sdk/evidence/a2ui-native-capabilities-macos01. Attributed prior accepted evidence, not reverified native execution in this review.",
+    "currentMounted": "Guideadc38c94 and source-owner handoff explicitly retain six mounted methods NOT_RUN. Current source has18 UI methods total, six TaskWorkspace and twelve media. None executed by this lane.",
+    "noTransferOfCredit": [
+      "SDK package tests are not mounted UI",
+      "Fixture in-memory ACK is not GSD/Lorvex durable persistence",
+      "No current MiniApps application exposure",
+      "No Shortcuts/Share/Snippet/physical acceptance"
+    ]
+  },
+  "ownership": {
+    "root": "Root owns integration and any exact original workflow admission/dispatch. No source edits requested.",
+    "componentOriginalTask": "1221269337137494",
+    "priorAdapterAuthor": "/root/presentation_sdk original isolated adapter handoff; current P lane explicitly reports no active writer or newer mounted actual.",
+    "internalCurrentNoWriter": [
+      "P: no writer/run in the four fixture/preparer/runner paths; current SDK runtime-gate mapping only.",
+      "Source: no writer/run in the four paths; current SDK workflow registration-tree/PR60 verification only."
+    ],
+    "excludedScopes": [
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinMotionOriginalNode.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/ReadingProgress.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-source-inventory.json",
+      "Scripts/OpenUI/motion-v3.jsx",
+      "Scripts/OpenUI/motion-v3.test.mjs",
+      "Scripts/OpenUI/motion-reading-progress.test.mjs",
+      "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIMotionReadingProgressTests.swift",
+      ".github/workflows/qualify-motion-toggle-v3.yml",
+      "AI_HLY/Model/ChatRecords.swift",
+      "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "AI_HLYTests/HanlinApplicationSourceAssociationTests.swift",
+      "AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+      "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+      "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+      "AI_HLY/ChatView.swift",
+      "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift"
+    ],
+    "otherOwnerBoundary": "RICH01 SDK/presentation handoffs remain with the original Hanlin owner agent-2ce29d90badc4a2c8c90b62fdf24379f and GSD/Lorvex consumer owners; no app pins or presentation/Motion/association work is taken."
+  },
+  "currentRunVisibility": {
+    "exactBaseWorkflowDispatchRuns": {
+      "workflow_runs": []
+    },
+    "repositoryInProgress": {
+      "total_count": 1,
+      "workflow_runs": []
+    },
+    "repositoryQueued": {
+      "total_count": 0,
+      "workflow_runs": []
+    },
+    "recentTen": "All ten returned recent repository runs were completed. This does not prove absence of an older in-progress run.",
+    "limitation": "The in_progress response had total_count1 but workflow_runs[], so a complete repository-wide no-competing-run assertion is unavailable. The workflow-specific /workflows/310046367/runs URL was connector-policy HTTP400. Root must close any relevant active-run/owner overlap before actual dispatch; no silent assumption.",
+    "noGlobalNoUseClaim": true,
+    "snapshotTiming": "Read-only API observations during this review (UTC clock anchors 07:22:50 and07:24:20 for the active/recent queries; exact-base query later in the same review). Not refreshed at publication and not a dispatch preflight."
+  },
+  "proposedTaskUpdate": "VIZ/RICH dependency: qualify the existing mounted TaskWorkspace consumer through six original MediaReplayUI methods on a newly frozen exact PR60 source. Canonical APIs, optional product and fixture are already implemented. Preserve prior macOS package acceptance separately. Root owns the unchanged workflow gate and live concurrency/resource admission; production-domain persistence and Share/Snippet remain separate owner-approved dependencies.",
+  "actuals": {
+    "hostCalls": 0,
+    "testsExecuted": 0,
+    "dispatches": 0,
+    "sourceEdits": 0,
+    "refsChanged": 0,
+    "toolInstalls": 0,
+    "credentialsRead": 0,
+    "workflowRegistrationChanged": false,
+    "readyToRun": false
+  },
+  "sourceReadyForRootGateDecision": true
+}

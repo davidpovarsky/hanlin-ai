@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "kind": "HANLIN_IMPORTED_ACTION_CAPABILITIES_SWIFT_SOURCE_PROPOSAL",
+  "author": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_COMPLETE_PENDING_INDEPENDENT_REVIEW_AND_ACTUAL_TESTS",
+  "scope": {
+    "onlyProductPaths": [
+      "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift"
+    ],
+    "sourceAuthorization": "Root assigned these exact two Swift paths after reporting Main/A/B/C and Core no-writer joins; message msg-08a6c22b910b4b6083073e06a10511cc was reported at 05:12:57 UTC. No expanded grant is inferred.",
+    "integrationAndExecutionOwner": "/root",
+    "auditTwoPathOwner": "/root/miniapps_share",
+    "generatedFilesEdited": false,
+    "refChanges": false,
+    "hostExecution": false,
+    "ciDispatch": false
+  },
+  "base": {
+    "commit": "9f15033310f8f0828d95ce6bf8afe4afa303cfb8",
+    "tree": "14442946f5f7f06fe155b29b405f68a334bbb64d",
+    "parents": [
+      "63951e51c24a7ae3239e77dc619ca3634892037e"
+    ],
+    "fullCommitRead": true,
+    "currentPathModes": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+        "size": 18734,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e5a10f8ba31219c85ecc29bfda779e665cb86884"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+        "size": 47208,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/8dd3b61094dfe4af51daa6c737330105a30c2291"
+      }
+    ],
+    "latestRootNotice": {
+      "commit": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+      "soleParent": "9f15033310f8f0828d95ce6bf8afe4afa303cfb8",
+      "scope": "Root reports evidence-only and all product/workflow/lock trees exact. This author checked and froze the actual 9f150 preimages and does not claim a fresh independent read of bc1b."
+    }
+  },
+  "frozenContract": {
+    "gitBlob": "6f723011e6bfd7bedd518e5102c6a11c20d008fa",
+    "bytes": 23290,
+    "sha256": "25e0998d20033f7ac0997cb7b51d10894d9daf286c6ce2a06c3f69512a5fb138"
+  },
+  "products": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "mode": "100644",
+      "gitBlob": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+      "bytes": 20137,
+      "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6",
+      "fullGitReadbackVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "mode": "100644",
+      "gitBlob": "f88ddd6b09d1373408d434b1f44458612d13d596",
+      "bytes": 58838,
+      "sha256": "5d44a7a4e2cec1773a6fc1faa6774a6a340077b63c34718d1d555f647590d4b1",
+      "fullGitReadbackVerified": true
+    }
+  ],
+  "patch": {
+    "gitBlob": "e6f745f0b201b790d055e708273674a4da71d89d",
+    "bytes": 16388,
+    "sha256": "190a1f24c21b8ffebaab32d153da06f4ba8394d928a3b2ef60f7e1ee09ec3bc0",
+    "strict": true,
+    "fileCount": 2,
+    "hunks": 4,
+    "wholeForwardAndReversePass": true,
+    "files": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "hunks": 3,
+        "additions": 29,
+        "deletions": 8
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+        "hunks": 1,
+        "additions": 191,
+        "deletions": 0
+      }
+    ]
+  },
+  "implementation": {
+    "changeGroups": 3,
+    "summary": "The original action loop gains its source-array index. Inside the existing object/string-ID/valid-ID guard, a present plural field must be an array of strings validated by the original HanlinCapabilityID initializer. The original descriptor receives that exact array. The absent-plural else retains the original singular/default block.",
+    "pluralPresence": "Dictionary subscript presence distinguishes absence from HanlinJSONValue.null, so explicit null reaches the structural error instead of the legacy fallback.",
+    "arraySemantics": "Order, duplicates and [] are retained. No union, normalization, partial filtering, extra grant or new identifier limit is added.",
+    "structuralError": {
+      "type": "HanlinContractError.invalidManifest",
+      "issueCount": 1,
+      "code": "invalidSchema",
+      "containerPath": "actions[sourceArrayIndex].capabilities",
+      "memberPath": "actions[sourceArrayIndex].capabilities[memberIndex]",
+      "containerMessage": "Action capabilities must be an array of capability identifiers.",
+      "memberMessage": "Action capability must be a string."
+    },
+    "invalidID": "The original throwing HanlinCapabilityID(validating:) error propagates unchanged. The explicit plural field never enters the old try? fallback.",
+    "legacy": {
+      "originalBlockBytes": 368,
+      "originalSHA256": "38d6e698fe3b964a9d6b375e3a73c6b050aadfc50a94ab55a3ad6f96ee9e37bd",
+      "exactAfterIndentOnly": true
+    },
+    "preserved": "Original ignored-action semantics, handler/entrypoint mapping, title/risk, schema conversion, action order and descriptor validation remain. The app capability declarations still come only from grantedCapabilities. Host/broker, canonical types/schemas, app tests, fixture JS, producer/workflow and generated outputs are not edited.",
+    "literalReadContract": {
+      "old": [
+        "id",
+        "title",
+        "capability",
+        "handler",
+        "entrypoint",
+        "inputSchema",
+        "outputSchema"
+      ],
+      "new": [
+        "id",
+        "title",
+        "capabilities",
+        "capability",
+        "handler",
+        "entrypoint",
+        "inputSchema",
+        "outputSchema"
+      ],
+      "added": [
+        "capabilities"
+      ],
+      "removed": []
+    },
+    "protectedProductionSpans": [
+      {
+        "baseCodePointStart": 0,
+        "newCodePointStart": 0,
+        "bytes": 11145,
+        "sha256": "d28fc5cd0d61e0b758ec4c83de5a0bb0479ebc6f41cf7f4d110b18de30dbc357"
+      },
+      {
+        "baseCodePointStart": 11183,
+        "newCodePointStart": 11211,
+        "bytes": 397,
+        "sha256": "a1699fe557e511cbcf727fd8ea12cd4f843292aa986ce8e04fae355453516729"
+      },
+      {
+        "baseCodePointStart": 11948,
+        "newCodePointStart": 13340,
+        "bytes": 1673,
+        "sha256": "9207344b0756fc52773bfb08c2a9bdb3913441e73e0c4cd45a36349958baea3c"
+      },
+      {
+        "baseCodePointStart": 13668,
+        "newCodePointStart": 15071,
+        "bytes": 5066,
+        "sha256": "6d3137f1d0e4df9dbc132efc1ba50daa8aed5e18de3caaa21210c4fb74aacb6f"
+      }
+    ]
+  },
+  "regressionCoverage": {
+    "existingSuite": "HanlinScriptMiniAppRegistrationTests",
+    "appendedBytes": 11630,
+    "unchangedOriginalWholeFileBytes": 47208,
+    "originalPrefix": {
+      "bytes": 47206,
+      "sha256": "5b58db5862052f9ffd7ab6b97e81398ba5ae501d1ebcb882693d344d2037f5b0",
+      "exact": true
+    },
+    "originalFooter": {
+      "bytes": 2,
+      "exact": true
+    },
+    "originalMethodNames": [
+      "storedPackageProducesValidDescriptor",
+      "entrypointKindBridging",
+      "scriptPackageDiscovery",
+      "nativeScriptPreservesExecutionIdentityAndExposures",
+      "exposureOnlyPackageDoesNotFabricateApp",
+      "legacyForegroundScriptPackageGetsDefaultApp",
+      "unknownExposureRawValueSurvivesCodable",
+      "legacyDescriptorWithoutSupportedExposuresDecodes",
+      "legacyFormatNativeScriptPackageResolvesProperly",
+      "manifestDeclaredSupportedExposures",
+      "preparedActionHandlersUseInstalledEntrypointPath",
+      "preparedActionExportsShareCanonicalBridge",
+      "conflictingAppIntentBridgesRemainInvalid",
+      "duplicateForegroundEntrypointsRemainInvalid",
+      "preparedActionIdentifiersPreserveCaseAndRejectMalformedValues",
+      "preparedAssistantEntrypointsRemainDistinctInCatalog",
+      "assistantEntrypointResolutionRequiresExactHandler",
+      "duplicateAssistantHandlersRemainInvalid",
+      "preparedActionSchemasRemainExact",
+      "absentPreparedActionSchemasRetainLegacyDefaults",
+      "preparedActionSchemasPreserveDeclaredDialect",
+      "malformedPreparedActionSchemasAreRejected"
+    ],
+    "originalTestMethodCount": 22,
+    "originalSourceExpectedExpandedCases": 34,
+    "originalCaseArithmetic": "Twenty ordinary methods plus preparedActionSchemasRemainExact with 2 runtime cases and malformedPreparedActionSchemasAreRejected with 2 fields x 6 malformed values = 34. Internal loops are not separately counted.",
+    "oldHelpersPreserved": "The complete original prefix contains both original private fixture helpers and every prior test body unchanged. A single append before the original final two-byte footer retains all old bytes in order.",
+    "addedMethodCount": 8,
+    "addedSourceExpectedExpandedCases": 45,
+    "finalMethodCount": 30,
+    "finalSourceExpectedExpandedCases": 79,
+    "actualTestsExecuted": 0,
+    "sourceCountsAreNotAcceptance": true,
+    "methods": [
+      {
+        "method": "preparedActionPluralCapabilitiesPreserveContracts",
+        "sourceExpectedCases": 2,
+        "scope": "Five declared-array vectors in each of the two runtime cases; three original descriptor/catalog/codec projections, not separately counted tests.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "method": "preparedActionPluralCapabilitiesTakePrecedence",
+        "sourceExpectedCases": 7,
+        "scope": "Each singular-shape case checks both a valid plural pair and explicit empty plural.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "method": "preparedActionLegacyCapabilitySingletonsRemainExact",
+        "sourceExpectedCases": 4,
+        "scope": "Valid legacy singleton IDs, including the original 255-byte boundary.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "method": "preparedActionLegacyCapabilityFallbacksRemainExact",
+        "sourceExpectedCases": 12,
+        "scope": "Absent, null, scalar/container types and invalid identifiers retain the original default.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "method": "preparedActionPluralCapabilityContainersRejectMalformedValues",
+        "sourceExpectedCases": 5,
+        "scope": "Explicit null and other non-array shapes fail at original input index 2.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "method": "preparedActionPluralCapabilityMembersRejectMalformedValues",
+        "sourceExpectedCases": 5,
+        "scope": "Non-string member at index 1 fails without retaining a partial list.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "method": "preparedActionPluralCapabilityIdentifiersPreserveErrors",
+        "sourceExpectedCases": 9,
+        "scope": "Original invalidIdentifier errors are preserved exactly, including raw kind/value/reason.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "method": "preparedActionIgnoredMalformedEntriesRemainIgnored",
+        "sourceExpectedCases": 1,
+        "scope": "Ignored malformed action entries stay ignored; neighboring valid actions retain order and empty-array semantics.",
+        "execution": "NOT_RUN"
+      }
+    ],
+    "grantsSchemasExposures": "The positive runtime cases use the original preparedActionSnapshot and original discovery/catalog/codec. They assert the grant list stays exactly inter-app.share even when storage or another valid capability is declared. Both original entrypoint exposures and runtime profiles, installed handler mapping, nonnil schemas and independent exact 64-bit canonical output bytes are checked.",
+    "errorMeaning": "Malformed plural tests include a valid singular fallback bait and a previously valid array member. They must throw the exact structural or original identifier error, so a fallback or compactMap cannot satisfy them.",
+    "ignoredEntryMeaning": "Invalid non-object/missing/non-string/invalid-ID actions remain ignored before their malformed plural field is considered. Structural issue tests assert the original source-array index after ignored entries.",
+    "sourceOnlyRedExpectation": "With the exact same final test file, the old e5a parser still ignores plural fields and should fail the added plural assertions/required-error cases. The legacy-only cases should preserve behavior. Neither a baseline result/count nor a candidate PASS is claimed."
+  },
+  "authorCorrection": {
+    "superseded": {
+      "gitBlob": "4b8f9da38849a03f47b7e481af6d5292f6187ac7",
+      "bytes": 58834,
+      "sha256": "94a856ac2fdf9e74cbaa3930082b6423c411cc5c6c197dbc64f715acf272287a"
+    },
+    "old": "        var action: [String: HanlinJSONValue] = [\"id\": .string(\"hostServicesEcho\")]",
+    "new": "        var action: HanlinObject<HanlinJSONValue> = [\"id\": .string(\"hostServicesEcho\")]",
+    "reason": "The actual original HanlinJSONValue.object associated type is HanlinObject<HanlinJSONValue>; reuse the original typed object and mutable subscript.",
+    "declarationSource": "1a5a14591a84228a6890c6f6e1e0fb23658f28ad",
+    "scope": "One newly appended test variable declaration only; all original test bytes and parser2a20 stay unchanged.",
+    "correctedTest": {
+      "gitBlob": "f88ddd6b09d1373408d434b1f44458612d13d596",
+      "bytes": 58838,
+      "sha256": "5d44a7a4e2cec1773a6fc1faa6774a6a340077b63c34718d1d555f647590d4b1"
+    },
+    "reasonStatus": "Found by reading the actual original HanlinValue declaration before final packet freeze. No compiler or test was run.",
+    "supersededDraftWasPublishedButNotExecuted": true
+  },
+  "originalRoute": {
+    "workflow": {
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "gitBlob": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+      "bytes": 35337,
+      "sha256": "57a0c71c62185469435c3928537115306773bfe5c816140e3eae3f70ec09dc3c",
+      "fullBodyReadAtBase": true,
+      "id": 360824688
+    },
+    "package": {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "fullBodyReadAtBase": true,
+      "testTarget": "HanlinScriptStoreTests"
+    },
+    "existingCommand": "swift test --package-path \"$WIDGET_PACKAGE_TEST_PATH\" --filter \"$WIDGET_PACKAGE_TEST_FILTER\"",
+    "fullSuiteInputs": {
+      "validation_scope": "widget-package",
+      "simulator_suite": "all",
+      "package_test_filter": "HanlinScriptMiniAppRegistrationTests",
+      "simulator_tests": ""
+    },
+    "resolvedPackagePath": "Packages/HanlinPlatform",
+    "focusedAddedMethodsFilter": "preparedActionPluralCapabilitiesPreserveContracts|preparedActionPluralCapabilitiesTakePrecedence|preparedActionLegacyCapabilitySingletonsRemainExact|preparedActionLegacyCapabilityFallbacksRemainExact|preparedActionPluralCapabilityContainersRejectMalformedValues|preparedActionPluralCapabilityMembersRejectMalformedValues|preparedActionPluralCapabilityIdentifiersPreserveErrors|preparedActionIgnoredMalformedEntriesRemainIgnored",
+    "focusedSourceExpectedMethods": 8,
+    "focusedSourceExpectedCases": 45,
+    "sameFinalTestComparison": {
+      "baselineParser": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+      "candidateParser": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+      "testForBoth": "f88ddd6b09d1373408d434b1f44458612d13d596"
+    },
+    "preserved": "Original job, Node prerequisite, Xcode/toolchain selection, cache rules, permissions, evidence collection and 30-minute package-job ceiling remain. No new workflow/helper/runner is supplied. Root owns exact QA refs, dispatch, current resource/owner admission and actual result review."
+  },
+  "currentDependencyJoins": {
+    "exactCurrentTreeRows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1497945d5febdbf2467deb4d171e8c1f26bcf547",
+        "size": 45063,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1497945d5febdbf2467deb4d171e8c1f26bcf547"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21850d5a3d5282e54debdc11cf008dc5b6dd4f5d",
+        "size": 16108,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/21850d5a3d5282e54debdc11cf008dc5b6dd4f5d"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ba95599146746e21dc29d48fcf6437d2cd8a3e1",
+        "size": 5423,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1ba95599146746e21dc29d48fcf6437d2cd8a3e1"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cfdbd1d3ff7a74b6203860d948957defc4288c58",
+        "size": 16364,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/cfdbd1d3ff7a74b6203860d948957defc4288c58"
+      }
+    ],
+    "jsonValueObjectDeclaration": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a5a14591a84228a6890c6f6e1e0fb23658f28ad",
+      "size": 57167,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1a5a14591a84228a6890c6f6e1e0fb23658f28ad",
+      "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+      "fullBodyReadAndHashVerified": true,
+      "requiredType": "HanlinJSONValue.object(HanlinObject<HanlinJSONValue>)",
+      "mutableKeySubscriptPresent": true
+    },
+    "frozenContractReadsetReused": true,
+    "noThirtyBodySweepRepeated": true,
+    "nativeBuildClosureClaimed": false
+  },
+  "inverseFormat": {
+    "offsetUnit": "Unicode code points in the sequential intermediate whole body, matching Python string indexing; UTF-8 offsets are supplied separately.",
+    "forward": "At each group's offset require exact old text, replace with new text and require the complete next Git/SHA256/length.",
+    "reverse": "Traverse groups in reverse, require exact new text at the same offset, replace with old text and require the complete previous Git/SHA256/length. Empty old text is a single exact insertion.",
+    "newlines": "All files retain LF and their final newline."
+  },
+  "wholeInverses": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "preimage": {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "gitBlob": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+        "bytes": 18734,
+        "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e"
+      },
+      "candidate": {
+        "gitBlob": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+        "bytes": 20137,
+        "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6"
+      },
+      "mode": "100644",
+      "groups": [
+        {
+          "purpose": "Keep source-array index for typed structural issue paths",
+          "old": "            for item in actionItems {\n",
+          "new": "            for (actionIndex, item) in actionItems.enumerated() {\n",
+          "codePointOffset": 11145,
+          "utf8ByteOffset": 11145,
+          "before": {
+            "gitBlob": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+            "bytes": 18734,
+            "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e"
+          },
+          "after": {
+            "gitBlob": "e3b9f8f91f6414c3c0b45470db54bf1fef28d269",
+            "bytes": 18762,
+            "sha256": "f744cd38065281e195c5893c37d9f583b84714181a75ce3b88e965798a426595"
+          }
+        },
+        {
+          "purpose": "Read explicit plural inside original valid-action branch; preserve complete legacy fallback",
+          "old": "                    let capIDStr: String = {\n                        if case let .string(s) = actionObj[\"capability\"] { return s }\n                        return \"inter-app.share\"\n                    }()\n                    let capID = (try? HanlinCapabilityID(validating: capIDStr))\n                        ?? (try! HanlinCapabilityID(validating: \"inter-app.share\"))\n",
+          "new": "                    let actionCapabilities: [HanlinCapabilityID]\n                    if let capabilitiesField = actionObj[\"capabilities\"] {\n                        guard case let .array(values) = capabilitiesField else {\n                            throw HanlinContractError.invalidManifest([\n                                .init(code: .invalidSchema, path: \"actions[\\(actionIndex)].capabilities\",\n                                      message: \"Action capabilities must be an array of capability identifiers.\")\n                            ])\n                        }\n                        actionCapabilities = try values.enumerated().map { index, value in\n                            guard case let .string(rawValue) = value else {\n                                throw HanlinContractError.invalidManifest([\n                                    .init(code: .invalidSchema,\n                                          path: \"actions[\\(actionIndex)].capabilities[\\(index)]\",\n                                          message: \"Action capability must be a string.\")\n                                ])\n                            }\n                            return try HanlinCapabilityID(validating: rawValue)\n                        }\n                    } else {\n                        let capIDStr: String = {\n                            if case let .string(s) = actionObj[\"capability\"] { return s }\n                            return \"inter-app.share\"\n                        }()\n                        let capID = (try? HanlinCapabilityID(validating: capIDStr))\n                            ?? (try! HanlinCapabilityID(validating: \"inter-app.share\"))\n                        actionCapabilities = [capID]\n                    }\n",
+          "codePointOffset": 11608,
+          "utf8ByteOffset": 11608,
+          "before": {
+            "gitBlob": "e3b9f8f91f6414c3c0b45470db54bf1fef28d269",
+            "bytes": 18762,
+            "sha256": "f744cd38065281e195c5893c37d9f583b84714181a75ce3b88e965798a426595"
+          },
+          "after": {
+            "gitBlob": "3825c52763217d8843829b0b453bd0846aa70731",
+            "bytes": 20126,
+            "sha256": "1b5b19180835523847d0b60362a7e5010587a9ae8af306e8207e5f8b62a0dd56"
+          }
+        },
+        {
+          "purpose": "Pass exact declared array to original descriptor",
+          "old": "                        capabilities: [capID],\n",
+          "new": "                        capabilities: actionCapabilities,\n",
+          "codePointOffset": 15013,
+          "utf8ByteOffset": 15013,
+          "before": {
+            "gitBlob": "3825c52763217d8843829b0b453bd0846aa70731",
+            "bytes": 20126,
+            "sha256": "1b5b19180835523847d0b60362a7e5010587a9ae8af306e8207e5f8b62a0dd56"
+          },
+          "after": {
+            "gitBlob": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+            "bytes": 20137,
+            "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6"
+          }
+        }
+      ],
+      "wholeForwardAndReversePass": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "preimage": {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+        "gitBlob": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+        "bytes": 47208,
+        "sha256": "e84f6a9eee367d3d17d3853ed7959504c1c08514c79ee27abfdc99b691f8e536"
+      },
+      "candidate": {
+        "gitBlob": "f88ddd6b09d1373408d434b1f44458612d13d596",
+        "bytes": 58838,
+        "sha256": "5d44a7a4e2cec1773a6fc1faa6774a6a340077b63c34718d1d555f647590d4b1"
+      },
+      "mode": "100644",
+      "groups": [
+        {
+          "purpose": "Append eight original-suite contract regressions; all original bytes remain in order",
+          "old": "",
+          "new": "    @Test(\"Plural action capabilities retain order, emptiness, duplicates, grants and contracts\",\n          arguments: [HanlinRuntimeProfile.hanlinExpo, .hanlinNativeScript])\n    func preparedActionPluralCapabilitiesPreserveContracts(runtime: HanlinRuntimeProfile) async throws {\n        let bundle = runtime == .hanlinNativeScript ? \"bundle.mjs\" : \"bundle.js\"\n        let entries = [\n            HanlinPackageEntrypointDescriptor(\n                id: \"app\", kind: .app, sourcePath: \"source/\\(bundle)\",\n                supportedContexts: [.mainApplication], runtimePolicyID: \"foreground-app-v1\",\n                runtimeProfile: runtime, compatibility: .supported),\n            HanlinPackageEntrypointDescriptor(\n                id: \"hostServicesEcho\", kind: .appIntent, sourcePath: \"source/\\(bundle)\",\n                supportedContexts: [.appIntent, .mainApplication], runtimePolicyID: \"prepared-foreground-action-v1\",\n                runtimeProfile: runtime, compatibility: .supported)\n        ]\n        let input = try HanlinJSONValue.decodeCanonicalJSON(Data(\n            #\"{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\"}}}\"#.utf8))\n        let output = try HanlinJSONValue.decodeCanonicalJSON(Data(\n            #\"{\"type\":\"object\",\"properties\":{\"reference\":{\"const\":9007199254740993}},\"required\":[\"reference\"]}\"#.utf8))\n        let declaredArrays: [[String]] = [\n            [\"storage\", \"inter-app.share\"], [\"inter-app.share\", \"storage\"],\n            [], [\"storage\", \"storage\", \"inter-app.share\"], [String(repeating: \"a\", count: 255)]\n        ]\n        for declared in declaredArrays {\n            let snapshot = try preparedActionSnapshot(entrypoints: entries, runtime: runtime, actions: [\n                .object([\"id\": .string(\"hostServicesEcho\"), \"handler\": .string(bundle),\n                         \"capabilities\": .array(declared.map { .string($0) }),\n                         \"inputSchema\": input, \"outputSchema\": output])\n            ])\n            let descriptor = try snapshot.appDescriptor()\n            let catalog = HanlinCanonicalMiniAppCatalog(\n                discovery: HanlinScriptPackageDiscovery(snapshots: [snapshot]))\n            let items = try await catalog.items()\n            #expect(items.count == 1)\n            let item = try #require(items.first)\n            #expect(item.id == snapshot.appID)\n            let restored = try HanlinAppDescriptor.decodeAndValidate(descriptor.canonicalJSONData())\n            #expect(snapshot.grantedCapabilities.map(\\.rawValue).sorted() == [\"inter-app.share\"])\n            for projected in [descriptor, item.descriptor, restored] {\n                #expect(projected.capabilities.map(\\.id.rawValue) == [\"inter-app.share\"])\n                #expect(projected.supportedExposures == [.foregroundApp, .appIntent])\n                #expect(projected.entryPoints.map(\\.handler) == [\"source/\\(bundle)\", \"source/\\(bundle)\"])\n                #expect(projected.entryPoints.compactMap(\\.runtimeProfile) == [runtime, runtime])\n                #expect(projected.actions.count == 1)\n                let action = try #require(projected.actions.first)\n                #expect(action.id.rawValue == \"hostServicesEcho\")\n                #expect(action.capabilities.map(\\.rawValue) == declared)\n                #expect(action.handler == \"source/\\(bundle)\")\n                #expect(action.risk == .read)\n                #expect(try action.inputSchema.canonicalJSONData() == Data(\n                    #\"{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"properties\":{\"ordinal\":{\"type\":\"integer\"}},\"type\":\"object\"}\"#.utf8))\n                let actualOutput = try #require(action.outputSchema)\n                #expect(try actualOutput.canonicalJSONData() == Data(\n                    #\"{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"properties\":{\"reference\":{\"const\":9007199254740993}},\"required\":[\"reference\"],\"type\":\"object\"}\"#.utf8))\n            }\n        }\n    }\n\n    @Test(\"Explicit plural capabilities override every legacy singular shape without union\",\n          arguments: [#\"\"network.fetch\"\"#, #\"\"Storage\"\"#, \"null\", \"true\", \"0\", \"[]\", \"{}\"])\n    func preparedActionPluralCapabilitiesTakePrecedence(singularJSON: String) throws {\n        let singular = try HanlinJSONValue.decodeCanonicalJSON(Data(singularJSON.utf8))\n        for declared in [[\"storage\", \"inter-app.share\"], []] {\n            let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [\n                .object([\"id\": .string(\"hostServicesEcho\"), \"capability\": singular,\n                         \"capabilities\": .array(declared.map { .string($0) })])\n            ])\n            let descriptor = try snapshot.appDescriptor()\n            let action = try #require(descriptor.actions.first)\n            #expect(action.capabilities.map(\\.rawValue) == declared)\n            #expect(descriptor.capabilities.map(\\.id.rawValue) == [\"inter-app.share\"])\n        }\n    }\n\n    @Test(\"Absent plural capabilities preserve valid legacy singleton identifiers\",\n          arguments: [\"storage\", \"inter-app.share\", \"network.fetch\", String(repeating: \"a\", count: 255)])\n    func preparedActionLegacyCapabilitySingletonsRemainExact(capability: String) throws {\n        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [\n            .object([\"id\": .string(\"hostServicesEcho\"), \"capability\": .string(capability)])\n        ])\n        let descriptor = try snapshot.appDescriptor()\n        let action = try #require(descriptor.actions.first)\n        #expect(action.capabilities.map(\\.rawValue) == [capability])\n        #expect(descriptor.capabilities.map(\\.id.rawValue) == [\"inter-app.share\"])\n    }\n\n    @Test(\"Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks\",\n          arguments: [\"absent\", \"null\", \"true\", \"0\", \"[]\", \"{}\", #\"\"\"\"#, #\"\"Storage\"\"#,\n                      #\"\" storage\"\"#, #\"\"storage..read\"\"#, #\"\"תוכן\"\"#,\n                      \"\\\"\" + String(repeating: \"a\", count: 256) + \"\\\"\"])\n    func preparedActionLegacyCapabilityFallbacksRemainExact(singularJSON: String) throws {\n        var action: HanlinObject<HanlinJSONValue> = [\"id\": .string(\"hostServicesEcho\")]\n        if singularJSON != \"absent\" {\n            action[\"capability\"] = try HanlinJSONValue.decodeCanonicalJSON(Data(singularJSON.utf8))\n        }\n        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [.object(action)])\n        let descriptor = try snapshot.appDescriptor()\n        let registered = try #require(descriptor.actions.first)\n        #expect(registered.capabilities.map(\\.rawValue) == [\"inter-app.share\"])\n        #expect(descriptor.capabilities.map(\\.id.rawValue) == [\"inter-app.share\"])\n    }\n\n    @Test(\"Present non-array action capabilities reject registration even with a valid singular\",\n          arguments: [\"null\", #\"\"storage\"\"#, \"true\", \"0\", \"{}\"])\n    func preparedActionPluralCapabilityContainersRejectMalformedValues(json: String) throws {\n        let value = try HanlinJSONValue.decodeCanonicalJSON(Data(json.utf8))\n        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [\n            .null,\n            .object([\"id\": .string(\"invalid action\"), \"capabilities\": .null]),\n            .object([\"id\": .string(\"hostServicesEcho\"), \"capability\": .string(\"inter-app.share\"),\n                     \"capabilities\": value])\n        ])\n        do {\n            _ = try snapshot.appDescriptor()\n            Issue.record(\"A present malformed plural field must not fall back to the singular capability\")\n        } catch HanlinContractError.invalidManifest(let issues) {\n            #expect(issues.count == 1)\n            #expect(issues.first?.code == .invalidSchema)\n            #expect(issues.first?.path == \"actions[2].capabilities\")\n        }\n    }\n\n    @Test(\"Every plural capability member must be a string without partial-list recovery\",\n          arguments: [\"null\", \"true\", \"0\", \"{}\", \"[]\"])\n    func preparedActionPluralCapabilityMembersRejectMalformedValues(json: String) throws {\n        let value = try HanlinJSONValue.decodeCanonicalJSON(Data(json.utf8))\n        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [\n            .bool(false),\n            .object([\"id\": .string(\"hostServicesEcho\"), \"capability\": .string(\"inter-app.share\"),\n                     \"capabilities\": .array([.string(\"storage\"), value])])\n        ])\n        do {\n            _ = try snapshot.appDescriptor()\n            Issue.record(\"An invalid member must reject the whole action instead of keeping valid members\")\n        } catch HanlinContractError.invalidManifest(let issues) {\n            #expect(issues.count == 1)\n            #expect(issues.first?.code == .invalidSchema)\n            #expect(issues.first?.path == \"actions[1].capabilities[1]\")\n        }\n    }\n\n    @Test(\"Plural capability identifiers propagate the original typed error without normalization\",\n          arguments: [\"\", \"Storage\", \" storage\", \"storage \", \"storage..read\", \".storage\", \"storage-\",\n                      \"תוכן\", String(repeating: \"a\", count: 256)])\n    func preparedActionPluralCapabilityIdentifiersPreserveErrors(capability: String) throws {\n        let expectedError: HanlinContractError\n        do {\n            _ = try HanlinCapabilityID(validating: capability)\n            Issue.record(\"The invalid identifier vector must be rejected by the original identifier type\")\n            return\n        } catch let error as HanlinContractError {\n            expectedError = error\n        }\n        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [\n            .object([\"id\": .string(\"hostServicesEcho\"), \"capability\": .string(\"inter-app.share\"),\n                     \"capabilities\": .array([.string(\"storage\"), .string(capability)])])\n        ])\n        do {\n            _ = try snapshot.appDescriptor()\n            Issue.record(\"An invalid plural identifier must not become a legacy default or a partial list\")\n        } catch let error as HanlinContractError {\n            #expect(error == expectedError)\n            guard case let .invalidIdentifier(kind, value, _) = error else {\n                Issue.record(\"The original capability identifier error must remain intact\")\n                return\n            }\n            #expect(kind == \"capability\")\n            #expect(value == capability)\n        }\n    }\n\n    @Test(\"Ignored malformed action entries retain their original omission and valid action order\")\n    func preparedActionIgnoredMalformedEntriesRemainIgnored() throws {\n        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [\n            .object([\"id\": .string(\"hostServicesEcho\"),\n                     \"capabilities\": .array([.string(\"storage\"), .string(\"inter-app.share\")])]),\n            .null, .bool(true), .array([]), .object([:]),\n            .object([\"id\": .null, \"capabilities\": .null]),\n            .object([\"id\": .integer(1), \"capabilities\": .bool(true)]),\n            .object([\"id\": .string(\"invalid action\"), \"capabilities\": .null]),\n            .object([\"id\": .string(\"\"), \"capabilities\": .object([:])]),\n            .object([\"id\": .string(\"hostServicesFail\"), \"capability\": .string(\"inter-app.share\"),\n                     \"capabilities\": .array([])])\n        ])\n        let descriptor = try snapshot.appDescriptor()\n        #expect(descriptor.actions.map(\\.id.rawValue) == [\"hostServicesEcho\", \"hostServicesFail\"])\n        #expect(descriptor.actions.map { $0.capabilities.map(\\.rawValue) } == [\n            [\"storage\", \"inter-app.share\"], []\n        ])\n        #expect(descriptor.capabilities.map(\\.id.rawValue) == [\"inter-app.share\"])\n    }\n\n",
+          "codePointOffset": 47204,
+          "utf8ByteOffset": 47206,
+          "before": {
+            "gitBlob": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+            "bytes": 47208,
+            "sha256": "e84f6a9eee367d3d17d3853ed7959504c1c08514c79ee27abfdc99b691f8e536"
+          },
+          "after": {
+            "gitBlob": "f88ddd6b09d1373408d434b1f44458612d13d596",
+            "bytes": 58838,
+            "sha256": "5d44a7a4e2cec1773a6fc1faa6774a6a340077b63c34718d1d555f647590d4b1"
+          }
+        }
+      ],
+      "wholeForwardAndReversePass": true
+    }
+  ],
+  "acceptanceBoundaries": {
+    "parserNativeCompilationAndTests": "NOT_RUN",
+    "hostFixtureAndAppTests": "NOT_RUN; separate Share-owned fixture/test pair and genuine original archive producer are required.",
+    "auditMappingAndGeneratedDocs": "Separate Share audit pair and Root original producer execution; no generated files are edited here.",
+    "noInheritedFullHostSDKFingerprint": true,
+    "noAppGrantExpansion": true,
+    "noNativeTestAuthorityFromSourceReview": true,
+    "oldEvidenceNotRelabelled": true
+  }
+}

@@ -1,0 +1,666 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCRIPTWIDGET_API_1_10_ORIGINAL_AUTHORING_SOURCE_CORRECTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceAuthor": "/root/shortcuts_source",
+  "fixedProductCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "evidenceOnlySuccessor": "047b54c15cda38ba85f1850792b3b1f1a624468b",
+  "nativeUpstreamCommit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+  "sourceStatus": "CLEAR_PENDING_FINAL_PEER_MEMBERSHIP_AND_ROOT_EXECUTION",
+  "products": [
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e",
+        "bytes": 16651,
+        "sha256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2"
+      },
+      "candidate": {
+        "gitBlob": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+        "bytes": 19542,
+        "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+      },
+      "createdAndFullReadback": true,
+      "inverseGroups": [
+        {
+          "label": "join original global metadata",
+          "offsetUTF8": 2603,
+          "before": "  return {methods: new Map([...dataAPICatalog, ...storageAPICatalog].map(item => [item.id, item])), provenance};",
+          "after": "  const {scriptWidgetAPI} = await import(pathToFileURL(path.join(directory, 'scriptWidgetAPI.js')).href);\n  return {methods: new Map([...dataAPICatalog, ...storageAPICatalog].map(item => [item.id, item])),\n    globals: scriptWidgetAPI.functions, provenance};",
+          "beforeSHA256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2",
+          "afterSHA256": "48d8c712e1ece3c3107ac8d3cd808e326a094e1c6dc4d0dc524d80bd182f2959"
+        },
+        {
+          "label": "consume original global metadata",
+          "offsetUTF8": 4229,
+          "before": "  const {methods: catalog, provenance} = await catalogAt(root);",
+          "after": "  const {methods: catalog, globals: catalogGlobals, provenance} = await catalogAt(root);",
+          "beforeSHA256": "48d8c712e1ece3c3107ac8d3cd808e326a094e1c6dc4d0dc524d80bd182f2959",
+          "afterSHA256": "b67482f138cdb3c4a4729db12e6051263ed157fe059da07191b1ee62955b3e37"
+        },
+        {
+          "label": "preserve original policy and documentation",
+          "offsetUTF8": 7827,
+          "before": "      const details = metadata?.documentation ?? (metadata ? 'Original catalog: ' + id + (metadata.minimumRuntimeVersion ? '; runtime ' + metadata.minimumRuntimeVersion : '') + '.' : '');",
+          "after": "      const details = metadata?.documentation ?? metadata?.notes ?? (metadata ? 'Original catalog: ' + id + (metadata.minimumRuntimeVersion ? '; runtime ' + metadata.minimumRuntimeVersion : '') + '.' : '');\n      const availability = metadata && Object.fromEntries(['platforms', 'minimumRuntimeVersion', 'authorization', 'operation']\n        .filter(key => metadata[key] !== undefined).map(key => [key, metadata[key]]));\n      if (availability?.platforms) outputLines.push('  /** Original catalog platforms: ' + availability.platforms.join(', ') +\n        '; availability and package permissions must still be checked at runtime. */');",
+          "beforeSHA256": "b67482f138cdb3c4a4729db12e6051263ed157fe059da07191b1ee62955b3e37",
+          "afterSHA256": "c36a65df3e2a380c09ff54f7066986bec67a738f84365dfd8eefddc0e3de8118"
+        },
+        {
+          "label": "emit original policy alongside signature",
+          "offsetUTF8": 8766,
+          "before": "        resultAuthority: resultTypes[id] ? 'native semantic refinement' : metadata && 'value' in metadata ? 'original editor catalog, primitive values widened' : 'original native Swift type'});",
+          "after": "        resultAuthority: resultTypes[id] ? 'native semantic refinement' : metadata && 'value' in metadata ? 'original editor catalog, primitive values widened' : 'original native Swift type',\n        ...(availability && Object.keys(availability).length ? {availability} : {})});",
+          "beforeSHA256": "c36a65df3e2a380c09ff54f7066986bec67a738f84365dfd8eefddc0e3de8118",
+          "afterSHA256": "a3752865c75a1851406de0db2feb65329d30e3fbc8e72c145dc124c6f6b361fd"
+        },
+        {
+          "label": "project original read-only lazy settings",
+          "offsetUTF8": 9985,
+          "before": "  const hostGlobalsInstalled = [];",
+          "after": "  const valueBindings = [];\n  const settingsMetadata = catalogGlobals?.$settings;\n  const settingsInstalled = runtime.includes('WidgetPackageSettings.resolve(');\n  if (Boolean(settingsMetadata) !== settingsInstalled) throw new Error('Original settings catalog/native binding mismatch.');\n  if (settingsInstalled) {\n    const settingsPath = originalRoot + '/Common/ScriptMetadata.swift';\n    const settingsSource = await read(settingsPath);\n    const valueCases = settingsSource.match(/enum WidgetSettingValue[^\\{]*\\{([\\s\\S]*?)\\n\\}/)?.[1];\n    const kinds = [...(valueCases ?? '').matchAll(/^    case (\\w+)\\((\\w+)\\)$/gm)].map(match => match[1] + '(' + match[2] + ')');\n    if (JSON.stringify(kinds) !== JSON.stringify(['bool(Bool)', 'number(Double)', 'string(String)']) ||\n        settingsMetadata.minimumRuntimeVersion !== '1.7' || settingsMetadata.returns !== 'json' ||\n        !settingsSource.includes('static func resolve(_ declarations: [WidgetPackageSetting]?, saved: Any?) -> [String: Any]') ||\n        !settingsSource.includes('case \"place\":') || !settingsSource.includes('Set(place.keys).isSubset(of: [\"name\", \"latitude\", \"longitude\"])') ||\n        !runtime.includes('WidgetPackageSettings.resolve(declarations, saved: saved)') ||\n        !runtime.includes('Object.defineProperty(globalThis, \"$settings\", { configurable: false, enumerable: false, get() {') ||\n        !runtime.includes('if (cached === undefined)') || !runtime.includes('Object.freeze(values[key])') ||\n        !runtime.includes('cached = Object.freeze(values);') || !runtime.includes('delete globalThis.$settings_resolve;'))\n      throw new Error('Original settings value or read-only lazy binding changed.');\n    outputLines.push('/** ' + settingsMetadata.documentation.replaceAll('*/', '* /') + ' */',\n      'declare const $settings: ScriptWidgetSettings;', '');\n    valueBindings.push({global: '$settings', source: originalRoot + '/Widget/Runtime/ScriptWidgetRuntime.swift',\n      semanticSource: settingsPath, returnType: 'ScriptWidgetSettings', readOnly: true, lazy: true,\n      minimumRuntimeVersion: settingsMetadata.minimumRuntimeVersion});\n  }\n\n  const hostGlobalsInstalled = [];",
+          "beforeSHA256": "a3752865c75a1851406de0db2feb65329d30e3fbc8e72c145dc124c6f6b361fd",
+          "afterSHA256": "dfb62d3aa47297d9ed6bd05bc85d4bb8536ddf9aad094eb4ea0babfaea67397d"
+        },
+        {
+          "label": "include genuine settings global",
+          "offsetUTF8": 17628,
+          "before": "  const globals = [...new Set([...hostGlobalsInstalled, ...inventory.map(item => item.global),",
+          "after": "  const globals = [...new Set([...hostGlobalsInstalled, ...valueBindings.map(item => item.global), ...inventory.map(item => item.global),",
+          "beforeSHA256": "dfb62d3aa47297d9ed6bd05bc85d4bb8536ddf9aad094eb4ea0babfaea67397d",
+          "afterSHA256": "3ed25c8157d6ee4a2523147f2e769eaee193cc6a3b0b05d574fce80d47c88836"
+        },
+        {
+          "label": "describe non-callable original values separately",
+          "offsetUTF8": 17967,
+          "before": "    nativeMethodCount: inventory.reduce((sum, item) => sum + item.methods.length, 0), bindings: inventory,",
+          "after": "    nativeMethodCount: inventory.reduce((sum, item) => sum + item.methods.length, 0), bindings: inventory, valueBindings,",
+          "beforeSHA256": "3ed25c8157d6ee4a2523147f2e769eaee193cc6a3b0b05d574fce80d47c88836",
+          "afterSHA256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "a757b3d455ac3f45c002fcdb46dde12a240856dc",
+        "bytes": 4000,
+        "sha256": "447915c7602e466578791d9203fbebfe8af8f334482662f88227e191452a1427"
+      },
+      "candidate": {
+        "gitBlob": "50c23f2f2ad781d6b049e19b58af6697578291de",
+        "bytes": 4115,
+        "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5"
+      },
+      "createdAndFullReadback": true,
+      "inverseGroups": [
+        {
+          "label": "native result refinements",
+          "offsetUTF8": 2152,
+          "before": "export const resultTypes = {\n",
+          "after": "export const resultTypes = {\n  '$bluetooth.devices': 'ScriptWidgetBluetoothDevices',\n  '$system.audioOutput': 'ScriptWidgetAudioOutput | null',\n",
+          "beforeSHA256": "447915c7602e466578791d9203fbebfe8af8f334482662f88227e191452a1427",
+          "afterSHA256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "5841a4481b5d75ba3c3541ab82062b6c7dace915",
+        "bytes": 6854,
+        "sha256": "6f9d698a64440d307d568e2b1b857e63b06cc4868ea03ccdb44fc5efa4c44273"
+      },
+      "candidate": {
+        "gitBlob": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+        "bytes": 7728,
+        "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797"
+      },
+      "createdAndFullReadback": true,
+      "inverseGroups": [
+        {
+          "label": "native setting, bluetooth and audio value contracts",
+          "offsetUTF8": 272,
+          "before": "interface ScriptWidgetJSONObject { [key: string]: ScriptWidgetJSON; }\n",
+          "after": "interface ScriptWidgetJSONObject { [key: string]: ScriptWidgetJSON; }\n/** Original Settings 1.0 values are resolved once, then frozen; undeclared keys are absent. */\ntype ScriptWidgetSettingValue = boolean | number | string | null |\n  Readonly<{name: string; latitude: number; longitude: number}>;\ntype ScriptWidgetSettings = Readonly<Record<string, ScriptWidgetSettingValue | undefined>>;\n/** Native macOS provider: read-only battery levels, with no device identifiers. */\ninterface ScriptWidgetBluetoothDevices {\n  status: \"ok\";\n  items: {name: string; kind: \"headphones\" | \"mouse\" | \"keyboard\" | \"trackpad\" | \"other\";\n    battery: {level: number}; charging: boolean | null}[];\n}\n/** Original read-only output snapshot; iOS does not report mute state. */\ninterface ScriptWidgetAudioOutput {\n  name: string; kind: \"speaker\" | \"headphones\" | \"bluetooth\" | \"usb\" | \"hdmi\" | \"airplay\" | \"other\";\n  volume: number | null; muted: boolean | null;\n}\n",
+          "beforeSHA256": "6f9d698a64440d307d568e2b1b857e63b06cc4868ea03ccdb44fc5efa4c44273",
+          "afterSHA256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "7914cb2f31e68d130d7016b7f51c5f201c0e0556",
+        "bytes": 12810,
+        "sha256": "2c768de46884937c6ac6e99a0430c754be99257c32571e80c6a7210dbe049aff"
+      },
+      "candidate": {
+        "gitBlob": "bb6baeb191db718806b68b691fff625ed8a1ddd1",
+        "bytes": 14337,
+        "sha256": "64752dee9d21bbedd7b69f985bb837c0cc43b057efd6c34ef20f4e1b8c256f29"
+      },
+      "createdAndFullReadback": true,
+      "inverseGroups": [
+        {
+          "label": "fingerprint full delegated Settings contract",
+          "offsetUTF8": 2463,
+          "before": "    between(packageSource, '    func readManifest()', '    func effectiveManifest()')\n",
+          "after": "    between(packageSource, '    func readManifest()', '    func effectiveManifest()'),\n    declaration(metadata, 'WidgetSettingValue'),\n    declaration(metadata, 'WidgetPackageSettingOption'),\n    declaration(metadata, 'WidgetPackageSetting'),\n    declaration(metadata, 'WidgetPackageSettings')\n",
+          "beforeSHA256": "2c768de46884937c6ac6e99a0430c754be99257c32571e80c6a7210dbe049aff",
+          "afterSHA256": "e51ed463f2a74d632eb6d8b6067d93c180af502f248e728fe9dc4b5d74bec82c"
+        },
+        {
+          "label": "include original settings declarations",
+          "offsetUTF8": 3210,
+          "before": "    'WidgetPackagePushUpdates', 'WidgetPackageTimeline', 'WidgetPackageManifest'];",
+          "after": "    'WidgetPackagePushUpdates', 'WidgetPackageTimeline', 'WidgetPackageSettingOption', 'WidgetPackageSetting', 'WidgetPackageManifest'];",
+          "beforeSHA256": "e51ed463f2a74d632eb6d8b6067d93c180af502f248e728fe9dc4b5d74bec82c",
+          "afterSHA256": "f98fd241c8f296542fda9d661eb7985d7a2e2b60c2b5881a8ce3a716dc0d4b8c"
+        },
+        {
+          "label": "parse original escaped default member",
+          "offsetUTF8": 4051,
+          "before": "    const fields = [...body.matchAll(/^    var (\\w+): ([\\w[\\]?]+)(?: = [^\\n]+)?$/gm)]",
+          "after": "    const fields = [...body.matchAll(/^    var `?(\\w+)`?: ([\\w[\\]?]+)(?: = [^\\n]+)?$/gm)]",
+          "beforeSHA256": "f98fd241c8f296542fda9d661eb7985d7a2e2b60c2b5881a8ce3a716dc0d4b8c",
+          "afterSHA256": "390856a56fd24c8daa7dc2851425213f6374093a711faadea60cd79aa35eaf25"
+        },
+        {
+          "label": "map original finite numeric fields",
+          "offsetUTF8": 4452,
+          "before": "    if (type === 'Int') return {type: 'integer'};",
+          "after": "    if (type === 'Int') return {type: 'integer'};\n    if (type === 'Double') return {type: 'number'};",
+          "beforeSHA256": "390856a56fd24c8daa7dc2851425213f6374093a711faadea60cd79aa35eaf25",
+          "afterSHA256": "b5b164da380c5f64d950cb4d4651ddaed22f75ec6bfc106df862c96b7fbaa155"
+        },
+        {
+          "label": "reference original setting default union",
+          "offsetUTF8": 4715,
+          "before": "    if (enums[type] || members[type]) return {$ref: '#/$defs/' + type};",
+          "after": "    if (enums[type] || members[type] || type === 'WidgetSettingValue') return {$ref: '#/$defs/' + type};",
+          "beforeSHA256": "b5b164da380c5f64d950cb4d4651ddaed22f75ec6bfc106df862c96b7fbaa155",
+          "afterSHA256": "36aba0b06351505a877833fbd04b1cec08ddb8c9b97c38001a4f859ed5a76969"
+        },
+        {
+          "label": "source-derived settings kinds",
+          "offsetUTF8": 4890,
+          "before": "  const definitions = Object.fromEntries(Object.entries(enums).map(([name, values]) => [name, {type: 'string', enum: values}]));",
+          "after": "  const definitions = Object.fromEntries(Object.entries(enums).map(([name, values]) => [name, {type: 'string', enum: values}]));\n  definitions.WidgetSettingValue = {type: ['boolean', 'number', 'string']};\n  const settingTypes = [...(declaration(metadata, 'WidgetPackageSettings').match(/static let types = \\[([^\\]]+)\\]/)?.[1] ?? '')\n    .matchAll(/\"([^\"]+)\"/g)].map(match => match[1]);\n  if (!settingTypes.length) throw new Error('Original setting types were not found.');",
+          "beforeSHA256": "36aba0b06351505a877833fbd04b1cec08ddb8c9b97c38001a4f859ed5a76969",
+          "afterSHA256": "ca191a4d257f07252e951c26a60381cd116c6dc9a6a942da1db3ccba8a7682da"
+        },
+        {
+          "label": "original settings discriminants",
+          "offsetUTF8": 9366,
+          "before": "  refine('WidgetPackagePushUpdates', 'channel', {pattern: state.pattern}, 'invalid_push_channel');",
+          "after": "  refine('WidgetPackagePushUpdates', 'channel', {pattern: state.pattern}, 'invalid_push_channel');\n  refine('WidgetPackageSetting', 'key', {pattern: '^[a-z][A-Za-z0-9]{0,31}$'}, 'invalid_setting_key');\n  refine('WidgetPackageSetting', 'type', {enum: settingTypes}, 'invalid_setting_type');",
+          "beforeSHA256": "ca191a4d257f07252e951c26a60381cd116c6dc9a6a942da1db3ccba8a7682da",
+          "afterSHA256": "654cfe347da0f274cfc0a469da893f6f34f9ee78004eebad974b1fddd0911edf"
+        },
+        {
+          "label": "retain settings reader/Codable equality",
+          "offsetUTF8": 10331,
+          "before": "  const sourceManifest = JSON.parse(await readFile(path.join(root, 'docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json'), 'utf8'));",
+          "after": "  const settingKeys = [...(declaration(metadata, 'WidgetPackageSetting').match(/static let allowedKeys: Set<String> = \\[([^\\]]+)\\]/)?.[1] ?? '')\n    .matchAll(/\"([^\"]+)\"/g)].map(match => match[1]).sort();\n  if (JSON.stringify(settingKeys) !== JSON.stringify(Object.keys(definitions.WidgetPackageSetting.properties).sort()))\n    throw new Error('Original manifest reader/Codable keys differ: WidgetPackageSetting');\n  const sourceManifest = JSON.parse(await readFile(path.join(root, 'docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json'), 'utf8'));",
+          "beforeSHA256": "654cfe347da0f274cfc0a469da893f6f34f9ee78004eebad974b1fddd0911edf",
+          "afterSHA256": "747a637464e8beca2f538d8cfe3b47738ab95cad74c76a35a4613ebe956f329d"
+        },
+        {
+          "label": "numeric TypeScript projection",
+          "offsetUTF8": 11788,
+          "before": "    : ({String: 'string', Int: 'number', Bool: 'boolean'}[type] ?? type);",
+          "after": "    : ({String: 'string', Int: 'number', Double: 'number', Bool: 'boolean'}[type] ?? type);",
+          "beforeSHA256": "747a637464e8beca2f538d8cfe3b47738ab95cad74c76a35a4613ebe956f329d",
+          "afterSHA256": "1d050ef201dc0bb56c3ce984fc01037adbe266a25d020b5b30ebc7d356b08580"
+        },
+        {
+          "label": "original scalar default declaration",
+          "offsetUTF8": 12246,
+          "before": "  for (const [name, fields] of Object.entries(members)) {\n    if (name === control) continue;",
+          "after": "  declarations.push('type WidgetSettingValue = boolean | number | string;');\n  for (const [name, fields] of Object.entries(members)) {\n    if (name === control) continue;",
+          "beforeSHA256": "1d050ef201dc0bb56c3ce984fc01037adbe266a25d020b5b30ebc7d356b08580",
+          "afterSHA256": "b8f0bf6fd68bea20b1931ca16d0c1ca9642921658d4ccd27b153736ebe120961"
+        },
+        {
+          "label": "typed original setting kind union",
+          "offsetUTF8": 12634,
+          "before": "        name === manifest && field.name === 'runtimeVersion' ? JSON.stringify(runtimeVersion) : swiftToTS(field.type)) +",
+          "after": "        name === manifest && field.name === 'runtimeVersion' ? JSON.stringify(runtimeVersion) :\n        name === 'WidgetPackageSetting' && field.name === 'type' ? settingTypes.map(value => JSON.stringify(value)).join(' | ') : swiftToTS(field.type)) +",
+          "beforeSHA256": "b8f0bf6fd68bea20b1931ca16d0c1ca9642921658d4ccd27b153736ebe120961",
+          "afterSHA256": "64752dee9d21bbedd7b69f985bb837c0cc43b057efd6c34ef20f4e1b8c256f29"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "91f4bef37a7d66ddc1247a7a81199d97e72ef321",
+        "bytes": 13048,
+        "sha256": "c03efaa9e68fda4e54cef6cdc056563299c46312c78b7e578dd5a0dd7fc86396"
+      },
+      "candidate": {
+        "gitBlob": "4e6c66fb27727b5e9bc88eb626ed5dec7d97c01b",
+        "bytes": 19099,
+        "sha256": "56caef3c3067881207b3781894d38b892153307cf339878897dac37eb0e68e02"
+      },
+      "createdAndFullReadback": true,
+      "inverseGroups": [
+        {
+          "label": "bind complete current native semantic source",
+          "offsetUTF8": 209,
+          "before": "034d6940bfaf2a7fac8f5de034e03f33c0525caea0b3d333f3b59b4f78a187ed",
+          "after": "4bf4507a5ddfd9769b5cf58eae68e0537d611eeb91900646d518c211d71cfb9f",
+          "beforeSHA256": "c03efaa9e68fda4e54cef6cdc056563299c46312c78b7e578dd5a0dd7fc86396",
+          "afterSHA256": "8aa973b14030f4a3a843ffdaac9ea016cc7504fa5ba2486d5c70a95b09e82d21"
+        },
+        {
+          "label": "support the original scalar default union and finite Double",
+          "offsetUTF8": 4655,
+          "before": "    if ((rule.type === 'integer' && !Number.isInteger(value)) ||\n      (rule.type !== 'integer' && rule.type && actual !== rule.type)) {\n      fail('expected ' + rule.type + ', received ' + actual + '.'); return;\n    }",
+          "after": "    const types = Array.isArray(rule.type) ? rule.type : [rule.type];\n    if (rule.type && !types.some(type => type === 'integer' ? Number.isInteger(value)\n      : actual === type && (type !== 'number' || Number.isFinite(value)))) {\n      fail('expected ' + types.join(' or ') + ', received ' + actual + '.'); return;\n    }",
+          "beforeSHA256": "8aa973b14030f4a3a843ffdaac9ea016cc7504fa5ba2486d5c70a95b09e82d21",
+          "afterSHA256": "316e209c69e7ca797204ff9be8de145d49b30b931fb144b0e1a35c15600a6a1f"
+        },
+        {
+          "label": "preserve original Bluetooth minimum",
+          "offsetUTF8": 8174,
+          "before": "  if (permissions.has('icloud') && !supports('1.5', m.minimumRuntimeVersion ?? '0.0'))",
+          "after": "  if (permissions.has('bluetooth') && !supports('1.9', m.minimumRuntimeVersion ?? '0.0'))\n    issue('bluetooth_runtime', 'Bluetooth battery levels require minimumRuntimeVersion 1.9 or later.', '/minimumRuntimeVersion');\n  if (permissions.has('icloud') && !supports('1.5', m.minimumRuntimeVersion ?? '0.0'))",
+          "beforeSHA256": "316e209c69e7ca797204ff9be8de145d49b30b931fb144b0e1a35c15600a6a1f",
+          "afterSHA256": "1444e2d90ce98054f692223c8bb8ef09aace76888ab1164cf4adb2157bf2b826"
+        },
+        {
+          "label": "map full native Settings validation",
+          "offsetUTF8": 13337,
+          "before": "  return {manifest, diagnostics};",
+          "after": "  if (m.settings != null) {\n    // WidgetPackageSettings.validate; Codable has already checked the field shapes.\n    const whitespaceOnly = value => value.replace(/^[\\t\\p{Zs}]+|[\\t\\p{Zs}]+$/gu, '') === '';\n    const validDate = value => {\n      if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value)) return false;\n      const [year, month, day] = value.split('-').map(Number);\n      if (year < 1900 || year > 2200) return false;\n      const date = new Date(Date.UTC(year, month - 1, day));\n      return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;\n    };\n    if (!supports('1.7', m.minimumRuntimeVersion ?? '0.0'))\n      issue('settings_runtime', 'settings require minimumRuntimeVersion 1.7 or later.', '/minimumRuntimeVersion');\n    if (!m.settings.length) issue('empty_settings', 'settings must declare at least one setting, or be left out.', '/settings');\n    if (m.settings.length > 24) issue('too_many_settings', 'A package may declare at most 24 settings.', '/settings');\n    const seen = new Set();\n    for (const [index, setting] of m.settings.entries()) {\n      const base = '/settings/' + index;\n      if (seen.has(setting.key.toLowerCase())) issue('duplicate_settings', 'Setting keys must be unique, ignoring case.', base + '/key');\n      seen.add(setting.key.toLowerCase());\n      if (whitespaceOnly(setting.title) || characterCount(setting.title) > 40)\n        issue('invalid_setting_title', 'Setting titles require 1–40 characters.', base + '/title');\n      const allowed = {\n        toggle: ['default'], choice: ['default', 'options'], text: ['default', 'maxLength', 'placeholder'],\n        number: ['default', 'min', 'max', 'step'], date: ['default'], color: ['default'], place: [], calendar: []\n      };\n      for (const field of ['default', 'options', 'min', 'max', 'step', 'maxLength', 'placeholder'])\n        if (setting[field] != null && !allowed[setting.type].includes(field))\n          issue('invalid_setting_field', 'This setting type cannot declare ' + field + '.', base + '/' + field);\n      const value = setting.default;\n      switch (setting.type) {\n        case 'toggle':\n          if (value != null && typeof value !== 'boolean')\n            issue('invalid_setting_default', 'Toggle settings require a true or false default.', base + '/default');\n          break;\n        case 'choice': {\n          const options = setting.options ?? [];\n          if (!options.length || options.length > 16)\n            issue('invalid_setting_options', 'Choice settings require 1–16 options.', base + '/options');\n          const values = new Set();\n          for (const [optionIndex, option] of options.entries()) {\n            const optionPath = base + '/options/' + optionIndex;\n            if (!option.value || characterCount(option.value) > 64 || /[\\u0000-\\u001F\\u007F]/.test(option.value))\n              issue('invalid_setting_options', 'Option values require 1–64 characters without control characters.', optionPath + '/value');\n            if (whitespaceOnly(option.title) || characterCount(option.title) > 40)\n              issue('invalid_setting_options', 'Option titles require 1–40 characters.', optionPath + '/title');\n            if (values.has(option.value)) issue('invalid_setting_options', 'Option values must be unique.', optionPath + '/value');\n            values.add(option.value);\n          }\n          if (value != null && (typeof value !== 'string' || !values.has(value)))\n            issue('invalid_setting_default', 'Choice defaults must match an option value.', base + '/default');\n          break;\n        }\n        case 'text': {\n          const maximum = setting.maxLength ?? 100;\n          if (!Number.isInteger(maximum) || maximum < 1 || maximum > 500)\n            issue('invalid_setting_length', 'Text maxLength must be an integer from 1 to 500.', base + '/maxLength');\n          if (value != null && (typeof value !== 'string' || characterCount(value) > maximum))\n            issue('invalid_setting_default', 'Text defaults must fit maxLength.', base + '/default');\n          if (setting.placeholder != null && characterCount(setting.placeholder) > 80)\n            issue('invalid_setting_placeholder', 'Placeholders may contain at most 80 characters.', base + '/placeholder');\n          break;\n        }\n        case 'number':\n          if (setting.min == null || setting.max == null || !(setting.min < setting.max))\n            issue('invalid_setting_range', 'Number settings require min below max.', base);\n          if (setting.step != null && !(setting.step > 0))\n            issue('invalid_setting_range', 'Number step must be above zero.', base + '/step');\n          if (value != null && (typeof value !== 'number' || setting.min == null || setting.max == null || value < setting.min || value > setting.max))\n            issue('invalid_setting_default', 'Number defaults must lie between min and max.', base + '/default');\n          break;\n        case 'date':\n          if (value != null && (typeof value !== 'string' || !validDate(value)))\n            issue('invalid_setting_default', 'Date defaults must be Gregorian YYYY-MM-DD dates from 1900 through 2200.', base + '/default');\n          break;\n        case 'color':\n          if (value != null && (typeof value !== 'string' || !/^#[0-9A-F]{6}$/.test(value)))\n            issue('invalid_setting_default', 'Color defaults must use uppercase #RRGGBB.', base + '/default');\n          break;\n        case 'calendar':\n          if (!permissions.has('calendar'))\n            issue('setting_calendar_permission', 'Calendar settings require the calendar permission.', '/permissions');\n          break;\n      }\n    }\n  }\n  return {manifest, diagnostics};",
+          "beforeSHA256": "1444e2d90ce98054f692223c8bb8ef09aace76888ab1164cf4adb2157bf2b826",
+          "afterSHA256": "b7cb5c0bdcc4e474236525a0bb62790422ed73ac125799a38f0e13823f78ae0a"
+        },
+        {
+          "label": "Swift canonical equality: duplicate option comparison only",
+          "offsetUTF8": 16554,
+          "before": "values.has(option.value)",
+          "after": "values.has(option.value.normalize('NFC'))",
+          "beforeSHA256": "b7cb5c0bdcc4e474236525a0bb62790422ed73ac125799a38f0e13823f78ae0a",
+          "afterSHA256": "faaff23da6deff5c8064d4de224378898a7d5f72d15624b5b05b364c0c36dd95"
+        },
+        {
+          "label": "Swift canonical equality: stored comparison key only",
+          "offsetUTF8": 16699,
+          "before": "values.add(option.value)",
+          "after": "values.add(option.value.normalize('NFC'))",
+          "beforeSHA256": "faaff23da6deff5c8064d4de224378898a7d5f72d15624b5b05b364c0c36dd95",
+          "afterSHA256": "0c583010c65cf514540ec0ab88279ac2e22837c70a2a8f53c4018a2baefddbfe"
+        },
+        {
+          "label": "Swift canonical equality: default membership comparison only",
+          "offsetUTF8": 16815,
+          "before": "!values.has(value)",
+          "after": "!values.has(value.normalize('NFC'))",
+          "beforeSHA256": "0c583010c65cf514540ec0ab88279ac2e22837c70a2a8f53c4018a2baefddbfe",
+          "afterSHA256": "56caef3c3067881207b3781894d38b892153307cf339878897dac37eb0e68e02"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2",
+        "bytes": 24255,
+        "sha256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf"
+      },
+      "candidate": {
+        "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+        "bytes": 31705,
+        "sha256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a"
+      },
+      "createdAndFullReadback": true,
+      "inverseGroups": [
+        {
+          "label": "current original object count",
+          "offsetUTF8": 2036,
+          "before": "  assert.equal(result.nativeObjects, 24);",
+          "after": "  assert.equal(result.nativeObjects, 25);",
+          "beforeSHA256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf",
+          "afterSHA256": "b96c98eb0421c92b897aa705c3ed17ed06140133ada863cd815df535163804db"
+        },
+        {
+          "label": "current original method and global counts",
+          "offsetUTF8": 2078,
+          "before": "  assert.equal(result.nativeMethods, 118);",
+          "after": "  assert.equal(result.nativeMethods, 125);\n  assert.equal(result.globals, 43);",
+          "beforeSHA256": "b96c98eb0421c92b897aa705c3ed17ed06140133ada863cd815df535163804db",
+          "afterSHA256": "c235760457782d891053ba0397e2f46823370f5022ffd7ccc9819a2bbd42044a"
+        },
+        {
+          "label": "append meaningful original regressions",
+          "offsetUTF8": 24291,
+          "before": "",
+          "after": "\ntest('runtime 1.10 exports preserve native settings, audio nullability and catalog availability', async () => {\n  assert.deepEqual(await diagnostics([\n    'async function currentAPIs() {',\n    '  const settings: ScriptWidgetSettings = {enabled: true, amount: 1.5, label: \"שלום\", date: null, place: {name: \"Home\", latitude: 31.8, longitude: 35.2}, missing: undefined};',\n    '  const value: ScriptWidgetSettingValue | undefined = $settings.place;',\n    '  if (value !== null && typeof value === \"object\") { const latitude: number = value.latitude; void latitude; }',\n    '  const absent: ReturnType<typeof $system.audioOutput> = null;',\n    '  const unknown: ReturnType<typeof $system.audioOutput> = {name: \"Speakers\", kind: \"speaker\", volume: null, muted: null};',\n    '  const output = $system.audioOutput();',\n    '  if (output) { const volume: number | null = output.volume; const muted: boolean | null = output.muted; void [volume, muted]; }',\n    '  const devices = await $bluetooth.devices();',\n    '  const status: \"ok\" = devices.status;',\n    '  const level: number = devices.items[0].battery.level;',\n    '  const charging: boolean | null = devices.items[0].charging;',\n    '  const available: boolean = $bluetooth.isAvailable();',\n    '  const permission: string = $bluetooth.authorizationStatus();',\n    '  const cpu: number = $system.cpuUsage();',\n    '  const network: number = $system.networkThroughput().receivedBytesPerSecond;',\n    '  const supported: boolean = $system.supports(\"audioOutput\");',\n    '  const futureName: boolean = $system.supports(\"future-api\");',\n    '  void [settings, absent, unknown, status, level, charging, available, permission, cpu, network, supported, futureName];',\n    '}',\n    'void currentAPIs;'\n  ].join('\\n')), []);\n  const manifest = JSON.parse(await readFile(path.join(sdk, 'native-api.json'), 'utf8'));\n  const {dataAPICatalog} = await import(pathToFileURL(path.join(sdk, 'upstream/dataAPICatalog.js')).href);\n  const method = id => {\n    const [global, name] = id.split('.');\n    return manifest.bindings.find(item => item.global === global)?.methods.find(item => item.name === name);\n  };\n  for (const id of ['$bluetooth.isAvailable', '$bluetooth.authorizationStatus', '$bluetooth.devices',\n    '$system.cpuUsage', '$system.networkThroughput', '$system.audioOutput', '$system.supports']) {\n    const original = dataAPICatalog.find(item => item.id === id);\n    assert.ok(original, id);\n    assert.deepEqual(method(id)?.availability, Object.fromEntries(['platforms', 'minimumRuntimeVersion', 'authorization', 'operation']\n      .filter(key => original[key] !== undefined).map(key => [key, original[key]])), id);\n  }\n  for (const id of ['$bluetooth.devices', '$system.cpuUsage', '$system.networkThroughput'])\n    assert.deepEqual(method(id).availability.platforms, ['macos'], id);\n  assert.equal(method('$bluetooth.devices').availability.minimumRuntimeVersion, '1.9');\n  assert.equal(method('$system.audioOutput').availability.minimumRuntimeVersion, '1.10');\n  assert.equal(method('$system.audioOutput').availability.operation, 'read');\n  assert.ok(manifest.globals.includes('$settings'));\n  assert.ok(!manifest.globals.includes('$settings_resolve'));\n  assert.deepEqual(manifest.valueBindings.map(({global, returnType, readOnly, lazy, minimumRuntimeVersion}) =>\n    ({global, returnType, readOnly, lazy, minimumRuntimeVersion})), [\n    {global: '$settings', returnType: 'ScriptWidgetSettings', readOnly: true, lazy: true, minimumRuntimeVersion: '1.7'}\n  ]);\n});\n\ntest('runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio', async () => {\n  const cases = [\n    ['$settings.enabled = false;', [2542]],\n    ['const place = $settings.place; if (place !== null && typeof place === \"object\") place.latitude = 0;', [2540]],\n    ['const output: ScriptWidgetAudioOutput = $system.audioOutput();', [2322]],\n    ['const volume: number = $system.audioOutput()!.volume;', [2322]],\n    ['const muted: boolean = $system.audioOutput()!.muted;', [2322]],\n    ['const devices: ScriptWidgetBluetoothDevices = {status: \"ok\", items: [{name: \"Mouse\", kind: \"mouse\", battery: {level: 0.5}, charging: \"unknown\"}]};', [2322]],\n    ['const devices2: ScriptWidgetBluetoothDevices = {status: \"ok\", items: [{name: \"Headphones\", kind: \"headphones\", battery: {left: 0.5}, charging: null}]};', [2353]],\n    ['$system.setVolume(0.5);', [2339]],\n    ['$bluetooth.connect(\"device\");', [2339]],\n    ['$settings_resolve();', [2304]]\n  ];\n  const errors = await diagnostics(cases.map(([source]) => source).join('\\n'));\n  for (const [index, [, codes]] of cases.entries())\n    assert.ok(errors.some(error => error.line === index + 1 && codes.includes(error.code)),\n      'Missing real compiler diagnostic for line ' + (index + 1) + ': ' + JSON.stringify(errors));\n  assert.equal(errors.length, cases.length, JSON.stringify(errors));\n});\n\ntest('settings declarations reject drift in the original lazy readonly resolver', async t => {\n  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-settings-drift-'));\n  try {\n    for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',\n      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',\n      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',\n      'Scripts/MiniApps/native-presentations.d.ts',\n      'Scripts/MiniApps/scriptwidget'])\n      await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});\n    const file = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift');\n    const source = await readFile(file, 'utf8');\n    for (const [name, before, after] of [\n      ['lazy caching', 'if (cached === undefined)', 'if (true)'],\n      ['root freezing', 'cached = Object.freeze(values);', 'cached = values;'],\n      ['place freezing', 'Object.freeze(values[key])', 'values[key]'],\n      ['immutable global', 'configurable: false, enumerable: false, get()', 'configurable: true, enumerable: false, get()'],\n      ['saved value resolution', 'WidgetPackageSettings.resolve(declarations, saved: saved)', 'WidgetPackageSettings.resolve(declarations, saved: nil)'],\n      ['private resolver removal', 'delete globalThis.$settings_resolve;', 'void globalThis.$settings_resolve;']\n    ]) {\n      await t.test(name, async () => {\n        assert.ok(source.includes(before), name);\n        await writeFile(file, source.replace(before, after));\n        await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),\n          /Original settings value or read-only lazy binding changed/);\n      });\n    }\n    await writeFile(file, source);\n    const metadataFile = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift');\n    const metadata = await readFile(metadataFile, 'utf8');\n    assert.ok(metadata.includes('case number(Double)'));\n    await writeFile(metadataFile, metadata.replace('case number(Double)', 'case number(Int)'));\n    await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),\n      /Original settings value or read-only lazy binding changed/);\n  } finally { await rm(temporary, {recursive: true, force: true}); }\n});\n",
+          "beforeSHA256": "c235760457782d891053ba0397e2f46823370f5022ffd7ccc9819a2bbd42044a",
+          "afterSHA256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs",
+      "mode": "100644",
+      "parent": {
+        "gitBlob": "ecdb4be88d62f5440f7efcffc2362b3d1e08d598",
+        "bytes": 14469,
+        "sha256": "441d35fa0a2307164dd2344aa3b51814f0932348e9f50dbbfec3103ad5c52696"
+      },
+      "candidate": {
+        "gitBlob": "9ceb5eae6c10207009d49c8ed9fc3b9f15416ea6",
+        "bytes": 22508,
+        "sha256": "7b61f154b270cb5df5a669e512e72a5f6a4f5103e0001625b1a1b2861ed6f9ea"
+      },
+      "createdAndFullReadback": true,
+      "inverseGroups": [
+        {
+          "label": "current original runtime version expectation",
+          "offsetUTF8": 4990,
+          "before": "  assert.equal(result.nativeRuntimeVersion, '1.6');",
+          "after": "  assert.equal(result.nativeRuntimeVersion, '1.10');",
+          "beforeSHA256": "441d35fa0a2307164dd2344aa3b51814f0932348e9f50dbbfec3103ad5c52696",
+          "afterSHA256": "287e6ee6607b62d8b4638bdf5bf031a880df66fc6f0e7ea1f9c00d532b148579"
+        },
+        {
+          "label": "append meaningful original regressions",
+          "offsetUTF8": 14470,
+          "before": "",
+          "after": "\nconst settingsManifest = () => ({\n  ...original(), minimumRuntimeVersion: '1.10', permissions: ['storage', 'calendar', 'bluetooth'],\n  settings: [\n    {key: 'enabled', type: 'toggle', title: 'Enabled', default: true},\n    {key: 'layout', type: 'choice', title: 'Layout', options: [{value: 'small', title: 'Small'}, {value: 'large', title: 'Large'}], default: 'large'},\n    {key: 'message', type: 'text', title: 'Message', default: 'שלום', maxLength: 4, placeholder: 'Text'},\n    {key: 'amount', type: 'number', title: 'Amount', min: 0, max: 2, step: 0.5, default: 1.5},\n    {key: 'day', type: 'date', title: 'Date', default: '2000-02-29'},\n    {key: 'tint', type: 'color', title: 'Color', default: '#AABBCC'},\n    {key: 'place', type: 'place', title: 'Place'},\n    {key: 'calendar', type: 'calendar', title: 'Calendar'}\n  ]\n});\n\ntest('original Settings 1.0 and Bluetooth manifests work through the existing authoring route', async t => {\n  const manifest = settingsManifest();\n  assert.deepEqual((await validate(manifest)).diagnostics, []);\n  assert.deepEqual((await validate({...manifest, settings: null})).diagnostics, []);\n  const boundary = {...manifest, settings: Array.from({length: 24}, (_, index) => ({\n    key: 'setting' + index, type: 'text', title: 'T'.repeat(40), maxLength: 500,\n    placeholder: 'P'.repeat(80), default: 'ש'.repeat(500)\n  }))};\n  assert.deepEqual((await validate(boundary)).diagnostics, []);\n  const f = await fixture(t);\n  await fs.writeFile(path.join(f.project, 'widget.json'), JSON.stringify(manifest));\n  await fs.writeFile(path.join(f.project, 'settings.ts'), [\n    'const manifest: WidgetPackageManifest = ' + JSON.stringify(manifest) + ';',\n    'const absentDefault: WidgetPackageSetting = {key: \"optional\", type: \"toggle\", title: \"Optional\", default: null};',\n    'const value: ScriptWidgetSettingValue | undefined = $settings.message;',\n    'void [manifest, absentDefault, value];',\n    ''\n  ].join('\\n'));\n  const result = await f.run('validate');\n  assert.equal(result.succeeded, true, JSON.stringify(result));\n  assert.ok(schema.$defs.WidgetPackagePermission.enum.includes('bluetooth'));\n  assert.deepEqual(schema.$defs.WidgetPackageSetting.type, 'object');\n  assert.deepEqual(schema.$defs.WidgetSettingValue.type, ['boolean', 'number', 'string']);\n});\n\ntest('original settings validation rejects invalid defaults, bounds, fields and permission versions', async t => {\n  const cases = [\n    ['settings version', m => { m.minimumRuntimeVersion = '1.6'; m.permissions = ['storage', 'calendar']; }, 'settings_runtime'],\n    ['Bluetooth version', m => { m.minimumRuntimeVersion = '1.8'; }, 'bluetooth_runtime'],\n    ['empty settings', m => { m.settings = []; }, 'empty_settings'],\n    ['too many settings', m => { m.settings = Array.from({length: 25}, (_, i) => ({key: 'setting' + i, type: 'toggle', title: 'Enabled'})); }, 'too_many_settings'],\n    ['invalid key', m => { m.settings[0].key = '_enabled'; }, 'invalid_setting_key'],\n    ['case-insensitive keys', m => { m.settings[0].key = 'fooBar'; m.settings[1].key = 'foobar'; }, 'duplicate_settings'],\n    ['unknown kind', m => { m.settings[0].type = 'secret'; }, 'invalid_setting_type'],\n    ['blank title', m => { m.settings[0].title = '\\t \\u00A0'; }, 'invalid_setting_title'],\n    ['long title', m => { m.settings[0].title = 'T'.repeat(41); }, 'invalid_setting_title'],\n    ['toggle default', m => { m.settings[0].default = 'true'; }, 'invalid_setting_default'],\n    ['kind-specific fields', m => { m.settings[0].max = 1; }, 'invalid_setting_field'],\n    ['empty options', m => { m.settings[1].options = []; }, 'invalid_setting_options'],\n    ['too many options', m => { m.settings[1].options = Array.from({length: 17}, (_, i) => ({value: String(i), title: String(i)})); delete m.settings[1].default; }, 'invalid_setting_options'],\n    ['duplicate option', m => { m.settings[1].options[1].value = 'small'; }, 'invalid_setting_options'],\n    ['control character option', m => { m.settings[1].options[0].value = 'bad\\u007F'; }, 'invalid_setting_options'],\n    ['unknown choice default', m => { m.settings[1].default = 'missing'; }, 'invalid_setting_default'],\n    ['fractional text bound', m => { m.settings[2].maxLength = 4.5; }, 'invalid_setting_length'],\n    ['large text bound', m => { m.settings[2].maxLength = 501; }, 'invalid_setting_length'],\n    ['long text default', m => { m.settings[2].default += '!'; }, 'invalid_setting_default'],\n    ['long placeholder', m => { m.settings[2].placeholder = 'P'.repeat(81); }, 'invalid_setting_placeholder'],\n    ['number range', m => { m.settings[3].max = 0; }, 'invalid_setting_range'],\n    ['number step', m => { m.settings[3].step = 0; }, 'invalid_setting_range'],\n    ['number default', m => { m.settings[3].default = false; }, 'invalid_setting_default'],\n    ['invalid date', m => { m.settings[4].default = '2001-02-29'; }, 'invalid_setting_default'],\n    ['out-of-range date', m => { m.settings[4].default = '1800-01-01'; }, 'invalid_setting_default'],\n    ['lowercase color', m => { m.settings[5].default = '#aabbcc'; }, 'invalid_setting_default'],\n    ['place default', m => { m.settings[6].default = 'Home'; }, 'invalid_setting_field'],\n    ['calendar permission', m => { m.permissions = ['storage', 'bluetooth']; }, 'setting_calendar_permission'],\n    ['unknown setting field', m => { m.settings[0].unknown = true; }, 'unknown_manifest_field'],\n    ['non-scalar default', m => { m.settings[0].default = {}; }, 'invalid_manifest_field'],\n    ['unknown option field', m => { m.settings[1].options[0].unknown = true; }, 'unknown_manifest_field']\n  ];\n  for (const [name, mutate, code] of cases) await t.test(name, async () => {\n    const manifest = settingsManifest();\n    mutate(manifest);\n    const result = await validate(manifest);\n    const issue = result.diagnostics.find(item => item.originalCode === code);\n    assert.ok(issue, name + ': ' + JSON.stringify(result));\n    assert.ok(issue.line > 0 && issue.column > 0 && issue.jsonPath.startsWith('/'), name);\n  });\n});\n\ntest('new original Settings semantic changes still stop manifest generation', async t => {\n  const temporary = await fs.mkdtemp(path.join(process.env.HANLIN_AUTHORING_TMP ?? os.tmpdir(), 'scriptwidget-settings-contract-'));\n  t.after(() => fs.rm(temporary, {recursive: true, force: true}));\n  const common = 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common';\n  const paths = [common + '/ScriptMetadata.swift', common + '/ScriptWidgetPackage.swift',\n    'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift'];\n  for (const name of paths) {\n    await fs.mkdir(path.dirname(path.join(temporary, name)), {recursive: true});\n    await fs.copyFile(path.join(root, name), path.join(temporary, name));\n  }\n  const file = path.join(temporary, paths[0]), source = await fs.readFile(file, 'utf8');\n  for (const [before, after] of [\n    ['static let maximumSettings = 24', 'static let maximumSettings = 25'],\n    ['case number(Double)', 'case number(Int)'],\n    ['static let runtimeVersion = \"1.7\"', 'static let runtimeVersion = \"1.8\"']\n  ]) {\n    assert.ok(source.includes(before));\n    await fs.writeFile(file, source.replace(before, after));\n    await assert.rejects(generateScriptWidgetManifest({root: temporary}), /manifest validation changed/);\n  }\n});\n",
+          "beforeSHA256": "287e6ee6607b62d8b4638bdf5bf031a880df66fc6f0e7ea1f9c00d532b148579",
+          "afterSHA256": "70828e9f36e51f52c12cd742db7e32bc8fb9e03f74b2c59910c83c0257aa38e7"
+        },
+        {
+          "label": "Canonical-equivalent default accepted with original raw strings and case sensitivity",
+          "offsetUTF8": 15516,
+          "before": "  assert.deepEqual((await validate({...manifest, settings: null})).diagnostics, []);\n",
+          "after": "  assert.deepEqual((await validate({...manifest, settings: null})).diagnostics, []);\n  const canonicalChoice = settingsManifest();\n  canonicalChoice.settings[1].options = [{value: '\\u00E9', title: 'Lowercase'}, {value: '\\u00C9', title: 'Uppercase'}];\n  canonicalChoice.settings[1].default = 'e\\u0301';\n  const originalChoiceBytes = JSON.stringify(canonicalChoice);\n  assert.deepEqual((await validate(canonicalChoice)).diagnostics, []);\n  assert.equal(JSON.stringify(canonicalChoice), originalChoiceBytes);\n",
+          "beforeSHA256": "70828e9f36e51f52c12cd742db7e32bc8fb9e03f74b2c59910c83c0257aa38e7",
+          "afterSHA256": "7a44c6fe7e65ceef10be3bfc5800aa97da1602124932385d6ffa037925a6984c"
+        },
+        {
+          "label": "Canonically equivalent choice options rejected through original validator",
+          "offsetUTF8": 18723,
+          "before": "    ['duplicate option', m => { m.settings[1].options[1].value = 'small'; }, 'invalid_setting_options'],\n",
+          "after": "    ['duplicate option', m => { m.settings[1].options[1].value = 'small'; }, 'invalid_setting_options'],\n    ['canonically equivalent options', m => { m.settings[1].options = [{value: '\\u00E9', title: 'First'}, {value: 'e\\u0301', title: 'Second'}]; delete m.settings[1].default; }, 'invalid_setting_options'],\n",
+          "beforeSHA256": "7a44c6fe7e65ceef10be3bfc5800aa97da1602124932385d6ffa037925a6984c",
+          "afterSHA256": "cd78bdf4599040c2cd31b8c6caf1a67a777a6c07c0a2b30bc120941f97247f00"
+        },
+        {
+          "label": "Assert raw values on the validator-returned manifest, not the input argument",
+          "offsetUTF8": 15881,
+          "before": "  assert.deepEqual((await validate(canonicalChoice)).diagnostics, []);\n  assert.equal(JSON.stringify(canonicalChoice), originalChoiceBytes);",
+          "after": "  const canonicalResult = await validate(canonicalChoice);\n  assert.deepEqual(canonicalResult.diagnostics, []);\n  assert.equal(JSON.stringify(canonicalResult.manifest), originalChoiceBytes);",
+          "beforeSHA256": "cd78bdf4599040c2cd31b8c6caf1a67a777a6c07c0a2b30bc120941f97247f00",
+          "afterSHA256": "7b61f154b270cb5df5a669e512e72a5f6a4f5103e0001625b1a1b2861ed6f9ea"
+        }
+      ]
+    }
+  ],
+  "patch": {
+    "gitBlob": "9b86ac2d5cf8a34a9f7283ad198c47b3a91ab1e3",
+    "bytes": 44115,
+    "sha256": "0946d76201191174172e91e678e0043d0a29daa493ee0004c73bd27ecc8beff4"
+  },
+  "readsets": {
+    "generator": {
+      "gitBlob": "b7ec3f4b1448c5a5901e274d7310943cc69f5a49",
+      "bytes": 24971,
+      "sha256": "031f45507b1cc5795dfcfd247c9a086b48087e11f8614eadea9e0178cc6d4902"
+    },
+    "originalSuites": {
+      "gitBlob": "d48d766288e07d390f42eac0bf9dbf98dff304ac",
+      "bytes": 33157,
+      "sha256": "2f0e2f282f8136dfad531ad89439c0bd3f17cd7ef9418e04970c803671c062ff"
+    }
+  },
+  "pureChecks": {
+    "inverse": [
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "groups": 7,
+        "wholeInverse": true,
+        "wholeForward": true,
+        "allIntermediateSHA256": true,
+        "originalBytes": 16651,
+        "candidateBytes": 19542,
+        "oldFinalLF": true,
+        "newFinalLF": true
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+        "groups": 1,
+        "wholeInverse": true,
+        "wholeForward": true,
+        "allIntermediateSHA256": true,
+        "originalBytes": 4000,
+        "candidateBytes": 4115,
+        "oldFinalLF": true,
+        "newFinalLF": true
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "groups": 1,
+        "wholeInverse": true,
+        "wholeForward": true,
+        "allIntermediateSHA256": true,
+        "originalBytes": 6854,
+        "candidateBytes": 7728,
+        "oldFinalLF": true,
+        "newFinalLF": true
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+        "groups": 11,
+        "wholeInverse": true,
+        "wholeForward": true,
+        "allIntermediateSHA256": true,
+        "originalBytes": 12810,
+        "candidateBytes": 14337,
+        "oldFinalLF": true,
+        "newFinalLF": true
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+        "groups": 7,
+        "wholeInverse": true,
+        "wholeForward": true,
+        "allIntermediateSHA256": true,
+        "originalBytes": 13048,
+        "candidateBytes": 19099,
+        "oldFinalLF": true,
+        "newFinalLF": true
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "groups": 3,
+        "wholeInverse": true,
+        "wholeForward": true,
+        "allIntermediateSHA256": true,
+        "originalBytes": 24255,
+        "candidateBytes": 31705,
+        "oldFinalLF": true,
+        "newFinalLF": true
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs",
+        "groups": 5,
+        "wholeInverse": true,
+        "wholeForward": true,
+        "allIntermediateSHA256": true,
+        "originalBytes": 14469,
+        "candidateBytes": 22508,
+        "oldFinalLF": true,
+        "newFinalLF": true
+      }
+    ],
+    "strictPatch": [
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "hunks": 5,
+        "strictApplication": true,
+        "wholeResultGit": "346cd08b01ee0476514b442aadd1fd2f0d3da103"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+        "hunks": 1,
+        "strictApplication": true,
+        "wholeResultGit": "50c23f2f2ad781d6b049e19b58af6697578291de"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "hunks": 1,
+        "strictApplication": true,
+        "wholeResultGit": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5"
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+        "hunks": 6,
+        "strictApplication": true,
+        "wholeResultGit": "bb6baeb191db718806b68b691fff625ed8a1ddd1"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+        "hunks": 4,
+        "strictApplication": true,
+        "wholeResultGit": "4e6c66fb27727b5e9bc88eb626ed5dec7d97c01b"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "hunks": 2,
+        "strictApplication": true,
+        "wholeResultGit": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs",
+        "hunks": 2,
+        "strictApplication": true,
+        "wholeResultGit": "9ceb5eae6c10207009d49c8ed9fc3b9f15416ea6"
+      }
+    ]
+  },
+  "generatedOutputs": [
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "status": "NOT_PRODUCED_BY_AUTHOR",
+      "gitBlob": null,
+      "sha256": null
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "status": "NOT_PRODUCED_BY_AUTHOR",
+      "gitBlob": null,
+      "sha256": null
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+      "status": "NOT_PRODUCED_BY_AUTHOR",
+      "gitBlob": null,
+      "sha256": null
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+      "status": "NOT_PRODUCED_BY_AUTHOR",
+      "gitBlob": null,
+      "sha256": null
+    }
+  ],
+  "semanticSource": {
+    "historicalSevenPieceSHA256": "034d6940bfaf2a7fac8f5de034e03f33c0525caea0b3d333f3b59b4f78a187ed",
+    "currentSevenPieceBytes": 19022,
+    "currentSevenPieceSHA256": "de80a64fc67f7d0e53646895d9a1a10227ff919b5665292b5c53915d08abef37",
+    "extendedElevenPieceBytes": 33301,
+    "extendedElevenPieceSHA256": "4bf4507a5ddfd9769b5cf58eae68e0537d611eeb91900646d518c211d71cfb9f",
+    "newPieces": [
+      "WidgetSettingValue",
+      "WidgetPackageSettingOption",
+      "WidgetPackageSetting",
+      "WidgetPackageSettings"
+    ],
+    "oldRuleRejectionPreserved": true
+  },
+  "tests": {
+    "originalServicesTopLevel": 16,
+    "originalManifestTopLevel": 9,
+    "candidateServicesTopLevel": 19,
+    "candidateManifestTopLevel": 12,
+    "expectedTopLevelTotal": 31,
+    "nestedSubtests": true,
+    "execution": "NOT_RUN_BY_AUTHOR"
+  },
+  "baselineActual": {
+    "resultGit": "b2b602aaef873b8ec1d00e55fbf36318978e8c0a",
+    "stderrGit": "642e8b7650e416c769811af32813f2d91d250616",
+    "authority": "Root-reported actual original semantic gate rejection; this author has not independently fetched the execution receipt."
+  },
+  "contract": {
+    "oneOriginalPipeline": "Original service and manifest generators; original validator and two existing suites. No second catalog, importer, test engine or runtime.",
+    "service": "Keep old exports, optional synchronous-return guard, native awaitable/arity validation and prior presentation guards. Add lazy non-callable $settings value binding; retain original metadata on native methods.",
+    "settings": "Readonly dictionary of boolean/number/string/null/readonly place objects/undefined. Runtime resolves once, freezes root and object values and removes the private resolver. Manifest rules map the actual eight native setting kinds. NFC is applied only to choice equality keys; raw values and case remain unchanged.",
+    "platform": "Bluetooth, CPU usage and network throughput native providers are macOS-only; iPhone/iPad unsupported. Audio output is read-only and conditionally supported, returns null where unavailable; volume/muted remain nullable and no session activation is introduced.",
+    "catalog": "Availability/minimum-runtime/authorization/operation fields are copied from the existing original data API catalog rather than a second capability table.",
+    "preservation": "All original test methods/helpers remain except current inventory counts and runtimeVersion assertions. Old manifest semantic guards remain, and fingerprint adds delegated Settings bodies rather than bypassing or blindly replacing the digest.",
+    "currentInventoryExpectation": {
+      "nativeObjects": 25,
+      "nativeMethods": 125,
+      "globals": 43,
+      "nonCallableSettingsValueSeparate": true
+    },
+    "noNativeChanges": true
+  },
+  "testCoverage": {
+    "serviceAdded": [
+      "Actual strict TypeScript accepts Settings/place/null and native Bluetooth/audio shapes; original catalog availability is exposed.",
+      "Real compiler rejects readonly mutation, unchecked nullable audio, unsupported device battery fields, mutation APIs and private resolver access.",
+      "Original generation rejects six lazy resolver drifts and WidgetSettingValue shape drift."
+    ],
+    "manifestAdded": [
+      "All eight kinds, null/default/boundaries and real existing authoring service/TypeScript validate.",
+      "Original validator rejects32 negative Settings/Bluetooth cases, including canonically equivalent duplicate options; returned raw manifest is preserved on valid canonical-default comparison.",
+      "Original semantic gate rejects changed Settings maximum/type/runtime source."
+    ],
+    "unchangedOldGuards": [
+      "Invalid manifest/unknown JSON fields",
+      "Network declaration syntax",
+      "Path traversal and NAME_MAX",
+      "Strict TypeScript and native presentation typing",
+      "Real CLI archive retains exact widget.json and source assets",
+      "Optional native synchronous-result guard"
+    ],
+    "noMockNativePass": true
+  },
+  "originalConsumers": {
+    "stage": "Scripts/MiniApps/stage-sdk.mjs62e40bcb96aef78dfefe710d9d22f1a0330e3df4 invokes both generators before SDK staging.",
+    "AIStudio": "Existing MiniAppAuthoringService and Node miniapp-authoring.mjs read the staged original SDK via get_miniapp_sdk/readMiniAppSDK. No Studio runtime substitute is added.",
+    "componentGenerator": "The original29 component declarations are unchanged; these service/manifest outputs are a separate existing generator lane.",
+    "docsFollowup": "SCRIPTWIDGET_AUTHORING.md contains historical24/118/41 inventory; a narrow follow-up can use the actual generated inventory after Root's genuine output exists."
+  },
+  "ownership": {
+    "parentTask": "1221079871767235",
+    "architectureTask": "1221233946586333",
+    "studioTask": "1221078484607767",
+    "sourceOnlyAuthorizedByRoot": true,
+    "independentReviewer": "/root/presentation_sdk",
+    "peerStatus": "Operative CLEAR reported; final packet membership pending.",
+    "otherWriters": "Share owns downstream stage/consumer route; no overlapping generator/catalog/Studio author.",
+    "rootOnly": [
+      "generator/test execution",
+      "host",
+      "CI",
+      "resource",
+      "refs",
+      "integration"
+    ]
+  }
+}

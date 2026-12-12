@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "kind": "COMPACT_ORIGINAL_ARTIFACT_READER_ACTUAL_TERMINAL_AND_SOURCE_INVERSE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "authority": "Root authorized exactly one compact invocation after preserving b7a48 response truncation. No additional artifact GET, dispatch or test rerun follows.",
+  "originalReader": {
+    "body": "import subprocess,json,sys,hashlib,io,zipfile,datetime,os,signal\nrows=json.loads(sys.argv[1])\nsignal.signal(signal.SIGALRM,lambda n,f:(_ for _ in ()).throw(TimeoutError(\"artifact read deadline\")))\nsignal.alarm(35)\nresult={\"kind\":\"EXACT_TWO_GITHUB_WIDGET_ARTIFACTS_READ_ONLY\",\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"hostname\":os.uname().nodename,\"uid\":os.getuid(),\"filesWritten\":0,\"extractedToFilesystem\":False,\"artifacts\":[]}\nfor a in rows:\n p=subprocess.run([\"/usr/bin/gh\",\"api\",\"--method\",\"GET\",\"repos/davidpovarsky/hanlin-ai/actions/artifacts/\"+str(a[\"id\"])+\"/zip\"],capture_output=True,timeout=12)\n assert p.returncode==0,{\"artifact\":a[\"id\"],\"code\":p.returncode,\"error\":p.stderr.decode(errors=\"replace\")[:1000]}\n raw=p.stdout\n assert len(raw)==a[\"bytes\"] and hashlib.sha256(raw).hexdigest()==a[\"sha256\"],\"artifact size/hash\"\n z=zipfile.ZipFile(io.BytesIO(raw))\n assert len(z.infolist())==3 and sum(x.file_size for x in z.infolist())<1048576,\"original three small evidence files\"\n members=[]\n for info in z.infolist():\n  assert not info.is_dir() and info.filename in (\"javascript-tests.log\",\"package-tests.log\",\"toolchain.log\"),info.filename\n  assert not info.flag_bits&1,\"unexpected encrypted ZIP member\"\n  data=z.read(info)\n  text=data.decode(\"utf-8\")\n  members.append({\"path\":info.filename,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"CRC32\":info.CRC,\"raw\":text})\n result[\"artifacts\"].append({\"id\":a[\"id\"],\"run\":a[\"run\"],\"head\":a[\"head\"],\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest(),\"members\":members,\"downloadReturncode\":p.returncode})\nsignal.alarm(0)\nprint(json.dumps(result,ensure_ascii=False))\n",
+    "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+    "bytes": 1816,
+    "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+  },
+  "compactReader": {
+    "gitBlob": "63fa2cacb2be825aa7816e8ff23483877a719f03",
+    "bytes": 1805,
+    "sha256": "cb9ff6fdff05b36c756cdc86b5c53f925a6ead24def47aa41892ba6105e44275",
+    "body": "import subprocess,json,sys,hashlib,io,zipfile,datetime,os,signal\nrows=json.loads(sys.argv[1])\nsignal.signal(signal.SIGALRM,lambda n,f:(_ for _ in ()).throw(TimeoutError(\"artifact read deadline\")))\nsignal.alarm(35)\nresult={\"kind\":\"EXACT_TWO_GITHUB_WIDGET_ARTIFACTS_READ_ONLY\",\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"hostname\":os.uname().nodename,\"uid\":os.getuid(),\"filesWritten\":0,\"extractedToFilesystem\":False,\"artifacts\":[]}\nfor a in rows:\n p=subprocess.run([\"/usr/bin/gh\",\"api\",\"--method\",\"GET\",\"repos/davidpovarsky/hanlin-ai/actions/artifacts/\"+str(a[\"id\"])+\"/zip\"],capture_output=True,timeout=12)\n assert p.returncode==0,{\"artifact\":a[\"id\"],\"code\":p.returncode,\"error\":p.stderr.decode(errors=\"replace\")[:1000]}\n raw=p.stdout\n assert len(raw)==a[\"bytes\"] and hashlib.sha256(raw).hexdigest()==a[\"sha256\"],\"artifact size/hash\"\n z=zipfile.ZipFile(io.BytesIO(raw))\n assert len(z.infolist())==3 and sum(x.file_size for x in z.infolist())<1048576,\"original three small evidence files\"\n members=[]\n for info in z.infolist():\n  assert not info.is_dir() and info.filename in (\"javascript-tests.log\",\"package-tests.log\",\"toolchain.log\"),info.filename\n  assert not info.flag_bits&1,\"unexpected encrypted ZIP member\"\n  data=z.read(info)\n  text=data.decode(\"utf-8\")\n  members.append({\"path\":info.filename,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"CRC32\":info.CRC})\n result[\"artifacts\"].append({\"id\":a[\"id\"],\"run\":a[\"run\"],\"head\":a[\"head\"],\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest(),\"members\":members,\"downloadReturncode\":p.returncode})\nsignal.alarm(0)\nprint(json.dumps(result,ensure_ascii=False))\n"
+  },
+  "completeSingleInverse": {
+    "parent": {
+      "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+    },
+    "candidate": {
+      "gitBlob": "63fa2cacb2be825aa7816e8ff23483877a719f03",
+      "bytes": 1805,
+      "sha256": "cb9ff6fdff05b36c756cdc86b5c53f925a6ead24def47aa41892ba6105e44275"
+    },
+    "group": {
+      "offsetBytes": 1477,
+      "offsetCharacters": 1477,
+      "before": ",\"raw\":text",
+      "after": "",
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    "strictPatch": "--- a/read_widget_artifacts.py\n+++ b/read_widget_artifacts.py\n@@ -19,1 +19,1 @@\n-  members.append({\"path\":info.filename,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"CRC32\":info.CRC,\"raw\":text})\n+  members.append({\"path\":info.filename,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"CRC32\":info.CRC})\n",
+    "preserved": "All imports, 35-second alarm, two supplied rows, 12-second GET, whole ZIP digest/length, all three whole member reads, UTF-8 decoding, hashes/CRC metadata and terminal behavior are byte-exact; only raw member strings are omitted from printed output."
+  },
+  "inputRows": [
+    {
+      "id": 16600242728,
+      "run": 48936924873,
+      "head": "4181d78474935bda39ec05f77b38a493875910e5",
+      "bytes": 12912,
+      "sha256": "0d620148947707bac038ddd8a6c8416469f03e330778615303feb83bc5e09e7a"
+    },
+    {
+      "id": 16600093159,
+      "run": 48936926854,
+      "head": "ec68159d150384a8243412db04764737ab00b8d8",
+      "bytes": 11491,
+      "sha256": "bd03e01534a9f9afd7c49db681ff8d14dd452f6bedcda7e71a5bf6a6449eae4e"
+    }
+  ],
+  "originalPartial": {
+    "gitBlob": "b7a48e3d8788a34052b3737e115a307150f1e236",
+    "bytes": 124071,
+    "sha256": "e7151a26fbde0af1e0739add42014c52c6b0444e996b7dda1441e2bfbefeab88"
+  },
+  "capabilities": {
+    "ok": true,
+    "agent": "sentinelx-cloud-core",
+    "version": "0.23.60",
+    "host": {
+      "hostname": "development-server",
+      "label": null,
+      "kernel": "7.0.0-1018-gcp",
+      "arch": "x86_64"
+    },
+    "ops_supported": [
+      "capabilities",
+      "chmod",
+      "chown",
+      "copy",
+      "delete",
+      "edit",
+      "edit_upload_complete",
+      "edit_upload_file",
+      "edit_upload_init",
+      "exec",
+      "file_export_chunk",
+      "file_export_complete",
+      "file_export_init",
+      "git",
+      "help",
+      "list",
+      "move",
+      "ping",
+      "project_snapshot",
+      "read",
+      "read_audit",
+      "restart",
+      "script_run",
+      "search",
+      "service",
+      "state",
+      "upload_chunk",
+      "upload_complete",
+      "upload_file",
+      "upload_init"
+    ],
+    "limits": {
+      "exec_timeout_default": 60,
+      "exec_timeout_max": 600
+    },
+    "upload_base": "/var/lib/sentinelx/uploads",
+    "file_ops_limits": {
+      "max_read_bytes": 65536,
+      "max_list_entries": 1000,
+      "max_search_results": 200
+    },
+    "policy_summary": {
+      "allowed_commands": 86,
+      "services": 5,
+      "locations": 1,
+      "playbooks": 13,
+      "file_ops_paths": 1,
+      "writable_paths": 1,
+      "trusted_fetch_hosts": 2
+    },
+    "query_contract": {
+      "help": [
+        "topic",
+        "path",
+        "playbook",
+        "offset",
+        "limit"
+      ],
+      "capabilities_detail": [
+        "summary",
+        "full"
+      ],
+      "max_page_limit": 100,
+      "legacy_empty_payload": "full"
+    },
+    "next": {
+      "help_index": {
+        "backend_operation": "help",
+        "payload": {
+          "topic": "index"
+        }
+      },
+      "playbook": {
+        "backend_operation": "help",
+        "payload": {
+          "playbook": "<name>"
+        }
+      },
+      "full_capabilities": {
+        "backend_operation": "capabilities",
+        "payload": {
+          "detail": "full"
+        }
+      }
+    },
+    "hub_features": {
+      "async_jobs": "Long exec/script_run (and compute create) can run with background=true: the call returns a job_id at once and the result lands in the notifications pool, read with notifications_check. Optional notify_telegram / notify_resend push when the job finishes.",
+      "compute": "Cloud VMs can be listed, created (with auto-enroll), powered, snapshotted and destroyed via the compute tool, e.g. compute(operation='create', ...)."
+    }
+  },
+  "state": {
+    "ok": true,
+    "hostname": "development-server",
+    "kernel": "7.0.0-1018-gcp",
+    "arch": "x86_64",
+    "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+    "now_utc": "2026-12-12T05:44:04.391719+00:00",
+    "uptime_seconds": 993731.15,
+    "loadavg": [
+      0.12,
+      0.28,
+      0.31
+    ]
+  },
+  "preflightSource": "import os,json,shutil,datetime\nm={k:int(v.split()[0])*1024 for k,v in (x.split(':',1) for x in open('/proc/meminfo'))}\ns=open('/proc/self/stat').read();f=s[s.rfind(')')+2:].split()\nprint(json.dumps({'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'hostname':os.uname().nodename,'uid':os.getuid(),'pid':os.getpid(),'pgid':os.getpgrp(),'startTicks':f[19],'primaryFreeBytes':shutil.disk_usage('/mnt/development/projects').free,'tmpfsFreeBytes':shutil.disk_usage('/dev/shm').free,'availableRAMBytes':m['MemAvailable'],'filesWritten':0}))\nassert os.getuid()==999 and os.uname().nodename=='development-server'\n",
+  "preflight": {
+    "ok": true,
+    "output": "{\"atUTC\": \"2026-12-12T05:47:56.772127+00:00\", \"hostname\": \"development-server\", \"uid\": 999, \"pid\": 1595908, \"pgid\": 1595908, \"startTicks\": \"99396348\", \"primaryFreeBytes\": 169394176, \"tmpfsFreeBytes\": 748847104, \"availableRAMBytes\": 3544567808, \"filesWritten\": 0}",
+    "duration": 0.07,
+    "returncode": 0
+  },
+  "execution": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_702d74bcee6f49528bcc65bad908390e/read_widget_artifacts.py",
+      "[{\"id\":16600242728,\"run\":48936924873,\"head\":\"4181d78474935bda39ec05f77b38a493875910e5\",\"bytes\":12912,\"sha256\":\"0d620148947707bac038ddd8a6c8416469f03e330778615303feb83bc5e09e7a\"},{\"id\":16600093159,\"run\":48936926854,\"head\":\"ec68159d150384a8243412db04764737ab00b8d8\",\"bytes\":11491,\"sha256\":\"bd03e01534a9f9afd7c49db681ff8d14dd452f6bedcda7e71a5bf6a6449eae4e\"}]"
+    ],
+    "output": "{\"kind\": \"EXACT_TWO_GITHUB_WIDGET_ARTIFACTS_READ_ONLY\", \"atUTC\": \"2026-12-12T05:48:04.553340+00:00\", \"hostname\": \"development-server\", \"uid\": 999, \"filesWritten\": 0, \"extractedToFilesystem\": false, \"artifacts\": [{\"id\": 16600242728, \"run\": 48936924873, \"head\": \"4181d78474935bda39ec05f77b38a493875910e5\", \"bytes\": 12912, \"sha256\": \"0d620148947707bac038ddd8a6c8416469f03e330778615303feb83bc5e09e7a\", \"gitBlob\": \"bb13b17e979903e10642c4daffce60ec4b2bef30\", \"members\": [{\"path\": \"package-tests.log\", \"bytes\": 98838, \"sha256\": \"9fda5f6e180280abaf752e083d5daaabb0f542e00696988ae29cde887e16b1b8\", \"gitBlob\": \"033c01e7b139966029b029816e2f5dc2107f3836\", \"CRC32\": 2096780273}, {\"path\": \"toolchain.log\", \"bytes\": 129, \"sha256\": \"d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6\", \"gitBlob\": \"a50cd75bedf00a7ccb082dc203907ff06f63d2d2\", \"CRC32\": 419297184}, {\"path\": \"javascript-tests.log\", \"bytes\": 921, \"sha256\": \"e511fd8c7b4cb645cd8a4bea6301bb0d327749fefe7d87ee2e1a52b31c9a7cc2\", \"gitBlob\": \"83d67729c068d3d99f33cfa3ae3c44a16a67f672\", \"CRC32\": 492352589}], \"downloadReturncode\": 0}, {\"id\": 16600093159, \"run\": 48936926854, \"head\": \"ec68159d150384a8243412db04764737ab00b8d8\", \"bytes\": 11491, \"sha256\": \"bd03e01534a9f9afd7c49db681ff8d14dd452f6bedcda7e71a5bf6a6449eae4e\", \"gitBlob\": \"ffc07bd65b373d231a270232eacfe68d574db3f7\", \"members\": [{\"path\": \"javascript-tests.log\", \"bytes\": 921, \"sha256\": \"3fb3ae81ac1472d2707d2e649f09fa0c4d8bb58e46f5823c23313c3cb8ba7b91\", \"gitBlob\": \"67312116603213ba989eb7433281042e2d3e25d1\", \"CRC32\": 370625449}, {\"path\": \"package-tests.log\", \"bytes\": 72002, \"sha256\": \"f633aadc9030aa2ca4dd01a87eb1f3b76e0f9484973bae38d37329d7d989258d\", \"gitBlob\": \"12b3a713467c88f11c27cc0c17cf62d369137c21\", \"CRC32\": 703341214}, {\"path\": \"toolchain.log\", \"bytes\": 129, \"sha256\": \"d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6\", \"gitBlob\": \"a50cd75bedf00a7ccb082dc203907ff06f63d2d2\", \"CRC32\": 419297184}], \"downloadReturncode\": 0}]}",
+    "duration": 1.22,
+    "returncode": 0
+  },
+  "limits": {
+    "wholeAlarmSeconds": 35,
+    "perGETSeconds": 12,
+    "expectedArtifacts": 2,
+    "membersPerArtifact": 3,
+    "decompressedBytesPerArtifactStrictlyBelow": 1048576,
+    "toolTimeoutSeconds": 35,
+    "filesExtracted": 0,
+    "automaticRetry": false,
+    "budgetChanged": false
+  },
+  "custodyLimits": {
+    "readerReportsPayloadFilesWritten": 0,
+    "sentinelTinyControlCreatedAndCleanupRequested": true,
+    "readOnlyArtifactGETsInOriginalAttempt": 2,
+    "readOnlyArtifactGETsInAuthorizedCompactInvocation": 2,
+    "noFurtherArtifactGET": true,
+    "readerControllerPIDRecorded": false,
+    "APIChildPIDPGRecorded": false,
+    "independentProcessAbsenceSamples": 0,
+    "peakRSSRecorded": false,
+    "sourceLimitsWereNotExtended": "The unchanged original subprocess.run reader does not provide separate child PID/PG/start identities, RSS telemetry, or an independent physical absence sample. Natural terminal return and cleanup request must not be presented as that evidence."
+  }
+}

@@ -5,7 +5,7 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {expoRanges,latestMetadata,reactTypesSelection,compilerSelections,generatedHostVersions,generatedExpoHostVersions,generatedNativeAPIHostVersions} from '../resolve-upstreams.mjs';
-import {mergeOriginal,originalInHostTarget} from '../refresh-original-sources.mjs';
+import {mergeOriginal,originalInHostTarget,originalServiceRelativePath} from '../refresh-original-sources.mjs';
 import {sourceBuildIdentity} from '../../Expo/build-original-expo-source.mjs';
 
 test('Expo uses its published coherent matrix rather than unrelated latest React or Worklets',()=>{
@@ -132,4 +132,36 @@ test('SlotView refresh preserves native children and upstream changes without a 
     const foreground=await mergeOriginal({local:original,previous:original,next:original,cache,label:'foreground SlotView',target:'Packages/HanlinExpoRuntime/OriginalExpoUI/SlotView.swift'});
     assert.deepEqual(foreground,original,'the complete foreground React implementation must remain unchanged');
   } finally {await rm(cache,{recursive:true,force:true});}
+});
+
+test('original service discovery excludes app settings UI while retaining native settings and platform services',()=>{
+  const prefix='Shared/ScriptWidgetRuntime/';
+  const services=[
+    'Common/ScriptMetadata.swift',
+    'Widget/Runtime/ScriptWidgetRuntime.swift',
+    'Widget/Runtime/ScriptWidgetRunningState.swift',
+    'Widget/API/ScriptWidgetRuntimeBluetooth.swift',
+    'Widget/API/ScriptWidgetSystemAudio.swift',
+    'Plugin/ScriptWidgetDataSources.swift',
+    'Widget/Component/ScriptWidgetRuntimeElement.swift'
+  ];
+  const applicationUI=[
+    'Common/ScriptWidgetDiagnosticExportView.swift',
+    'Common/ScriptWidgetRecordStore.swift',
+    'Common/ScriptWidgetRecordsView.swift',
+    'Common/ScriptWidgetStorageUpgradeView.swift',
+    'Common/ScriptWidgetSettingsView.swift'
+  ];
+  const entries=[...applicationUI,...services].map(relative=>({type:'blob',path:prefix+relative}));
+  assert.deepEqual(entries.map(originalServiceRelativePath).filter(relative=>relative!==null),services);
+  for(const relative of applicationUI)assert.equal(originalServiceRelativePath({type:'blob',path:prefix+relative}),null,relative);
+  const rejected=[
+    {type:'tree',path:prefix+'Common/ScriptMetadata.swift'},
+    {type:'commit',path:prefix+'Widget/Runtime/ScriptWidgetRuntime.swift'},
+    {type:'blob',path:'Other/ScriptWidgetRuntime/Common/ScriptMetadata.swift'},
+    {type:'blob',path:prefix+'Common/ScriptMetadata.swift.json'},
+    {type:'blob',path:prefix+'Widget/Presentation/ScriptWidgetSettingsView.swift'},
+    {type:'blob',path:prefix+'Widget/Component/OtherElement.swift'}
+  ];
+  for(const entry of rejected)assert.equal(originalServiceRelativePath(entry),null,entry.path);
 });

@@ -1,0 +1,709 @@
+{
+  "schemaVersion": 1,
+  "kind": "OriginalScriptWidgetSDKStagingAndConsumerSourceRoute",
+  "status": "SOURCE_ROUTE_QUALIFIED_EXECUTION_NOT_RUN_MISSING_CURRENT_TOOLING_AND_COMPLETE_SOURCE_CUSTODY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/miniapps_share",
+  "fixedSourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "evidenceOnlySuccessor": "047b54c15cda38ba85f1850792b3b1f1a624468b",
+  "evidenceOnlySuccessorClassification": {
+    "originalReportGit": "58c662464a6015fe8a778353a80b9e93478b82dd",
+    "changedPaths": 14,
+    "prefix": "docs/widget-engines/evidence/coherent-runtime-refresh01/",
+    "productSourceUnchanged": true
+  },
+  "scope": "Existing ScriptWidget-only stageSDK producer, public SDK discovery/resource consumer and existing source/typecheck tests. No product or runner change; all commands below are proposed, not executed by this review.",
+  "sourceOperationPrerequisite": {
+    "generatorReadset": {
+      "gitBlob": "b7ec3f4b1448c5a5901e274d7310943cc69f5a49",
+      "bytes": 24971,
+      "sha256": "031f45507b1cc5795dfcfd247c9a086b48087e11f8614eadea9e0178cc6d4902"
+    },
+    "finalSuitesReadset": {
+      "gitBlob": "d48d766288e07d390f42eac0bf9dbf98dff304ac",
+      "bytes": 33157,
+      "sha256": "2f0e2f282f8136dfad531ad89439c0bd3f17cd7ef9418e04970c803671c062ff",
+      "effectiveInputs": 82,
+      "effectiveBytes": 1781725
+    },
+    "finalSourceAndTestOverlays": [
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "gitBlob": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+        "bytes": 19542,
+        "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c",
+        "parentGit": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+        "gitBlob": "50c23f2f2ad781d6b049e19b58af6697578291de",
+        "bytes": 4115,
+        "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5",
+        "parentGit": "a757b3d455ac3f45c002fcdb46dde12a240856dc"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "gitBlob": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+        "bytes": 7728,
+        "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797",
+        "parentGit": "5841a4481b5d75ba3c3541ab82062b6c7dace915"
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+        "gitBlob": "bb6baeb191db718806b68b691fff625ed8a1ddd1",
+        "bytes": 14337,
+        "sha256": "64752dee9d21bbedd7b69f985bb837c0cc43b057efd6c34ef20f4e1b8c256f29",
+        "parentGit": "7914cb2f31e68d130d7016b7f51c5f201c0e0556"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+        "gitBlob": "4e6c66fb27727b5e9bc88eb626ed5dec7d97c01b",
+        "bytes": 19099,
+        "sha256": "56caef3c3067881207b3781894d38b892153307cf339878897dac37eb0e68e02",
+        "parentGit": "91f4bef37a7d66ddc1247a7a81199d97e72ef321"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+        "bytes": 31705,
+        "sha256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a",
+        "parentGit": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs",
+        "gitBlob": "9ceb5eae6c10207009d49c8ed9fc3b9f15416ea6",
+        "bytes": 22508,
+        "sha256": "7b61f154b270cb5df5a669e512e72a5f6a4f5103e0001625b1a1b2861ed6f9ea",
+        "parentGit": "ecdb4be88d62f5440f7efcffc2362b3d1e08d598"
+      }
+    ],
+    "actualGeneratedOutputIdentities": [
+      {
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "preimage": {
+          "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+          "mode": "100644",
+          "gitBlob": "e95f12b2d9cd939c22dcaf78c4a283ebe3ebf480",
+          "bytes": 21547,
+          "sha256": "5de58350873214f2e345bddff6689cba1aa24021063327b6747f789ff11a40b8"
+        },
+        "actualCandidateGit": null,
+        "actualCandidateSHA256": null
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "preimage": {
+          "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+          "mode": "100644",
+          "gitBlob": "435f915f298373364480f36b9f23f8ed6c052fcd",
+          "bytes": 74136,
+          "sha256": "ddfb2187e1a4c4525855c02ecfa71b05517911162c9eb689a89e974ca336c34b"
+        },
+        "actualCandidateGit": null,
+        "actualCandidateSHA256": null
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+        "preimage": {
+          "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+          "mode": "100644",
+          "gitBlob": "8059edc4a9617fb8e4177954e66b4aac02efb3f6",
+          "bytes": 2052,
+          "sha256": "6d9d086bb8d8289390f5b3454b17a435aea0f148724f897c9befb62bf31d5e8f"
+        },
+        "actualCandidateGit": null,
+        "actualCandidateSHA256": null
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+        "preimage": {
+          "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+          "mode": "100644",
+          "gitBlob": "31fafcc6cc8758a73bd8b9dc244672d0e8a925ae",
+          "bytes": 13230,
+          "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e"
+        },
+        "actualCandidateGit": null,
+        "actualCandidateSHA256": null
+      }
+    ],
+    "finalComposedRootCommit": null,
+    "observation": "These five product-source and two existing-test successors are Source-owned. The final validator is4e6c66, superseding the earlier3a698 draft. Root owns original generation/check/tests and publication. Actual four derived output identities remain null in this readset until genuine producer output is supplied.",
+    "sourceFinalPacket": {
+      "receiptGit": "9a9dd138f324000f96dd1a4484eb68bc4bca9729",
+      "readbackGit": "7cb94c91b29d6080db3e1a082b8bdc55f2c27169",
+      "provenance": "Source supplied after sealing; source bodies match the82-input overlay map used here. This downstream review is not a substitute for P's semantic source peer."
+    }
+  },
+  "conclusions": [
+    "The original stageSDK CLI accepts --engines=scriptwidget and does not install any packages itself.",
+    "It skips the NativeScript and Expo engine-copy branches, but original lines342–344 still verify the complete Scripts/Expo installed graph and copy the real TypeScript compiler plus recursive original package dependencies.",
+    "The original full source inputReceipt is unconditional and is not filtered by --engines. An82-file test fixture cannot be presented as the complete staging source.",
+    "The smallest original staged-artifact consumer is miniapp.mjs sdk with --engine scriptwidget and supported --resource reads. These read exact real staged bytes and bind the emitted miniapp-sdk.json hash; they do not run a TypeScript program or native runtime.",
+    "The original planned19+12 tests already exercise generated API/type and manifest behavior. The manifest suite invokes the real miniapp CLI/build/validate and Python zipfile using its existing fixture. Exact later equality between tested source outputs and actual stage outputs can establish a content identity join, not a claim that the tests used the actual stage directory.",
+    "There is no original --check option on stageSDK and no ScriptWidget-only CLI filter on check-authoring-examples. Its complete guide checker and authoring-examples.test unconditionally use an Expo compiler and execute NativeScript/Expo as well."
+  ],
+  "originalCommands": {
+    "variables": {
+      "R": "Root-owned complete genuine source root after accepted final source composition and original generation; not the82-file subset",
+      "S": "Fresh absent owned SDK output outside the hashed source roots",
+      "E": "Root-owned evidence root outside the hashed source roots",
+      "NODE": "Actual qualified original Node executable"
+    },
+    "existingToolingReadOnlyAdmission": [
+      "<NODE>",
+      "<R>/Scripts/MiniApps/install-tooling.mjs",
+      "--repository=<R>",
+      "--engine=expo",
+      "--verify"
+    ],
+    "originalSupportedStage": [
+      "<NODE>",
+      "<R>/Scripts/MiniApps/stage-sdk.mjs",
+      "--repository=<R>",
+      "--output=<S>",
+      "--engines=scriptwidget"
+    ],
+    "publicEngineDiscovery": [
+      "<NODE>",
+      "<R>/Scripts/MiniApps/miniapp.mjs",
+      "sdk",
+      "--sdk",
+      "<S>",
+      "--engine",
+      "scriptwidget",
+      "--report",
+      "<E>/sdk-engine.json"
+    ],
+    "exactArtifactReads": [
+      {
+        "path": "scriptwidget/native-api.json",
+        "argv": [
+          "<NODE>",
+          "<R>/Scripts/MiniApps/miniapp.mjs",
+          "sdk",
+          "--sdk",
+          "<S>",
+          "--engine",
+          "scriptwidget",
+          "--resource",
+          "scriptwidget/native-api.json",
+          "--report",
+          "<E>/read-native-api.json.json"
+        ]
+      },
+      {
+        "path": "scriptwidget/original-api.d.ts",
+        "argv": [
+          "<NODE>",
+          "<R>/Scripts/MiniApps/miniapp.mjs",
+          "sdk",
+          "--sdk",
+          "<S>",
+          "--engine",
+          "scriptwidget",
+          "--resource",
+          "scriptwidget/original-api.d.ts",
+          "--report",
+          "<E>/read-original-api.d.ts.json"
+        ]
+      },
+      {
+        "path": "scriptwidget/widget-manifest.d.ts",
+        "argv": [
+          "<NODE>",
+          "<R>/Scripts/MiniApps/miniapp.mjs",
+          "sdk",
+          "--sdk",
+          "<S>",
+          "--engine",
+          "scriptwidget",
+          "--resource",
+          "scriptwidget/widget-manifest.d.ts",
+          "--report",
+          "<E>/read-widget-manifest.d.ts.json"
+        ]
+      },
+      {
+        "path": "scriptwidget/widget-manifest.schema.json",
+        "argv": [
+          "<NODE>",
+          "<R>/Scripts/MiniApps/miniapp.mjs",
+          "sdk",
+          "--sdk",
+          "<S>",
+          "--engine",
+          "scriptwidget",
+          "--resource",
+          "scriptwidget/widget-manifest.schema.json",
+          "--report",
+          "<E>/read-widget-manifest.schema.json.json"
+        ]
+      }
+    ],
+    "environmentForSDKReads": "HANLIN_AUTHORING_TYPESCRIPT absent/unset. The CLI imports this override even for sdk requests if present; it is not needed for discovery/resource reads.",
+    "noNewTestCommand": "Root's original19+12 suite commands remain as recorded in d48d766; do not repeat them merely to label staging complete.",
+    "resourceAndOutputSemantics": "--report writes JSON and creates its parent. StageSDK itself replaces an existing output using its original rename/rollback path. Root should bind a fresh absent owned output rather than claim the producer is intrinsically absent-only. No timeout/resource cap is added here."
+  },
+  "exactConsumption": {
+    "includedArtifacts": [
+      {
+        "path": "scriptwidget/native-api.json",
+        "actualSHA256": null,
+        "actualBytes": null,
+        "actualGitBlob": null
+      },
+      {
+        "path": "scriptwidget/original-api.d.ts",
+        "actualSHA256": null,
+        "actualBytes": null,
+        "actualGitBlob": null
+      },
+      {
+        "path": "scriptwidget/widget-manifest.d.ts",
+        "actualSHA256": null,
+        "actualBytes": null,
+        "actualGitBlob": null
+      },
+      {
+        "path": "scriptwidget/widget-manifest.schema.json",
+        "actualSHA256": null,
+        "actualBytes": null,
+        "actualGitBlob": null
+      }
+    ],
+    "generationInsideStage": "stageSDK lines338–341 import the current two original generators and pass {root:R,output:S.staging-PID/scriptwidget}; they are executed again as part of actual staging, not replaced with copied invented outputs.",
+    "finalInventory": "stageSDK lines357–374 collect all real remaining files, preserving generated bytes/hash in sorted files[]. miniapp-sdk.json contains actual sourceInputs, inputSHA256 and exact scriptwidget engine metadata.",
+    "typeDeclarationChain": "scriptwidget/tsconfig.json8c971 has components.d.ts + host-globals.d.ts root files. host-globals357e references widget-manifest.d.ts, service-types.d.ts and original-api.d.ts. Original parseProject includes base declaration roots in ts.createProgram and uses the original strict/checkJs/skipLibCheck contract.",
+    "runtimeManifestChain": "runMiniAppOperation -> validateOriginalScriptWidgetManifest reads actual SDK descriptor.packageManifestSchemaPath and imports descriptor.packageManifestValidatorPath; it passes actual widget.json text, original compiler and real source existence check.",
+    "nativeAPIInventory": "native-api.json is exposed at descriptor.nativeAPIManifestPath and public sdk resource read; it is an API inventory, not a TypeScript compiler input.",
+    "publicDiscoveryFields": [
+      "engine=scriptwidget",
+      "selectedEngine.toolingRoot=scriptwidget",
+      "selectedEngine.tsconfigPath=scriptwidget/tsconfig.json",
+      "selectedEngine.typescriptPath=scriptwidget/typescript/lib/typescript.js",
+      "selectedEngine.nativeAPIManifestPath=scriptwidget/native-api.json",
+      "selectedEngine.packageManifestSchemaPath=scriptwidget/widget-manifest.schema.json",
+      "selectedEngine.packageManifestValidatorPath=scriptwidget/manifest-validation.mjs",
+      "selectedEngine.declarationEntrypoints from actual tsconfig"
+    ],
+    "futureAcceptanceJoin": [
+      "Original installer --verify must succeed with actual receipt and physical graph; no receipt fabrication or compiler-only stand-in.",
+      "Original stage command must terminate successfully, report exactly engines:[scriptwidget], and its actual miniapp-sdk.json must contain all four unique artifact rows.",
+      "Whole raw staged artifacts, each files[] byte/hash row and all four public sdk resource contents must agree. All resource reports must have the actual manifestSHA256.",
+      "When Root supplies genuine19+12 output/source identities, compare all four staged output bodies against those exact generated/tested bodies. Do not substitute prior435f/e95f/8059/31faf output hashes.",
+      "Preserve actual failure/partial paths/provider and source inventory if any original strict generator/tooling gate fails. No automatic install, reduced readset, bypass or replay is authorized by this report."
+    ]
+  },
+  "installedToolchain": {
+    "sourcePins": {
+      "package": {
+        "gitBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f",
+        "bytes": 1759,
+        "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+        "typescriptDevDependency": "npm:@typescript/typescript6@6.0.2",
+        "localDependencies": [
+          [
+            "@hanlin/expo-native-api",
+            "file:../../Packages/HanlinExpoNativeAPIJS"
+          ],
+          [
+            "@hanlin/expo-ui",
+            "file:../../Packages/HanlinExpoUI"
+          ]
+        ]
+      },
+      "lock": {
+        "gitBlob": "88d328637a04350a00f9c955290057e5d0888659",
+        "bytes": 336325,
+        "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+        "lockfileVersion": 3,
+        "packageEntriesIncludingRoot": 691,
+        "typescript": [
+          {
+            "path": "node_modules/@typescript/old",
+            "name": "typescript",
+            "version": "6.0.3",
+            "resolved": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+            "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+            "devOptional": true,
+            "license": "Apache-2.0",
+            "bin": {
+              "tsc": "bin/tsc",
+              "tsserver": "bin/tsserver"
+            },
+            "engines": {
+              "node": ">=14.17"
+            }
+          },
+          {
+            "path": "node_modules/typescript",
+            "name": "@typescript/typescript6",
+            "version": "6.0.2",
+            "resolved": "https://registry.npmjs.org/@typescript/typescript6/-/typescript6-6.0.2.tgz",
+            "integrity": "sha512-mbCddXd+jm7hfx7w2YU64/Av4/NqqeG3GoRZgxPcgoTxYjhrcfJRw9ULch71SS4G+Q3bOXFhRvPqjguN0Hyp5w==",
+            "devOptional": true,
+            "license": "Apache-2.0",
+            "dependencies": {
+              "@typescript/old": "npm:typescript@^6"
+            },
+            "bin": {
+              "tsc6": "bin/tsc6"
+            }
+          }
+        ]
+      }
+    },
+    "receiptPath": "<R>/Scripts/Expo/.hanlin-miniapp-install.json",
+    "originalVerifier": {
+      "path": "Scripts/MiniApps/install-tooling.mjs",
+      "gitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594"
+    },
+    "requires": [
+      "package.json and package-lock.json raw SHA256",
+      "original installer policy file SHA256",
+      "actual Node version + process.platform + process.arch",
+      "every nonroot locked installed package/version (only original optional/devOptional exceptions)",
+      "exact original receipt packages vector",
+      "exact inventory/hash vector for authoring files",
+      "exact local package source contents for the two current file: dependencies"
+    ],
+    "localPackages": [
+      "Packages/HanlinExpoUI",
+      "Packages/HanlinExpoNativeAPIJS"
+    ],
+    "compiler": "Locked alias @typescript/typescript6 6.0.2 with @typescript/old implementation6.0.3. Original compilerIdentity records package name/version and actual compiler.version separately; recursive copyCompilerClosure retains implementation dependencies.",
+    "noNativeDownloads": "The stage command does not invoke npm, CocoaPods, Swift or Expo native artifact download. A missing graph cannot be repaired by this invocation. Original install-tooling --engine=expo (without --verify) is a separate potentially substantial npm-ci operation needing independent Root admission; not proposed for automatic execution.",
+    "nodeVersion": "Bind actual Node for this stage. A previously installed graph's receipt can fail if Node/platform/arch differ. Root's previously reported test Node24.22.0 is not a fresh staging qualification.",
+    "capacity": "Original stage has no built-in timeout/output cap. It copies actual compiler dependency bytes and docs, so no inherited16MiB output forecast is asserted. Root must qualify actual graph/source sizes and supply its finite outer budget. No host/capacity read was performed."
+  },
+  "completeSourceRequirement": {
+    "fixedFiles": [
+      "Scripts/CI/IntegrationValidation/project_graph.py",
+      "Scripts/ProductSplit/extension_inventory.py",
+      "Scripts/Expo/package.json",
+      "Scripts/Expo/package-lock.json",
+      "Scripts/Expo/dependency-lock.json",
+      "Scripts/Expo/babel.config.cjs",
+      "Scripts/Expo/metro.config.cjs",
+      "Scripts/Expo/prepare-types.mjs",
+      "Scripts/Expo/build-original-widget-runtime.mjs",
+      "Scripts/Expo/sync-original-ui-exports.mjs",
+      "Scripts/NativeScript/package.json",
+      "Scripts/NativeScript/package-lock.json",
+      "Scripts/NativeScript/dependency-lock.json",
+      "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "Tools/SwiftUIBridge/configuration.json",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIManager.swift",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+      "Packages/HanlinPlatform/Package.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+      "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+      "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+      "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "docs/miniapp-sdk/source-inventory.json",
+      "docs/miniapp-sdk/extension-reachability.json"
+    ],
+    "recursivelyHashedRoots": [
+      "Scripts/MiniApps",
+      "Packages/HanlinExpoUI",
+      "Packages/HanlinExpoNativeAPIJS",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/window-factory",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "Packages/HanlinAppExtensionsSDK/Sources",
+      "AI_HLY/Downstream/ScriptingPlatform",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "docs/miniapp-sdk",
+      "docs/hanlin-nativescript-guide.md",
+      "docs/hanlin-expo-runtime.md"
+    ],
+    "exactOriginalExclusions": [
+      "path segment node_modules",
+      "path segment Tests",
+      "path segment evidence",
+      "path segment .git",
+      "basename containing .bak.",
+      "project child .hanlin-build/.hanlin-authoring/.metro-cache under original Examples or AssistantExamples"
+    ],
+    "sourceCollector": "Original collectSDKSourceInputs follows stat and reads all selected full bytes, sorts path identities and computes inputSHA256. No new census implementation, empty directory stand-in or synthesized source list is proposed.",
+    "examples": "Original example/assistant-example indexes contain Expo/NativeScript entries only. With scriptwidget selection, the producer writes the two original empty indexes and skips their projects after catalog validation. That is intended original behavior, not proof of a shipped ScriptWidget example."
+  },
+  "originalTestsAndLimits": {
+    "stageHelperSuite": {
+      "gitBlob": "bc57a939a956bad2302ab1ebef54f69841282b04",
+      "declaredMethods": 6,
+      "whatItProves": "original copy/symlink/graph/alias/doc/example helpers using existing test fixtures",
+      "doesNotProve": "actual full graph admission or current stageSDK invocation",
+      "additionalRunRequested": false
+    },
+    "serviceSuite": {
+      "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+      "declaredMethods": 19,
+      "sourceClosure": {
+        "gitBlob": "b7ec3f4b1448c5a5901e274d7310943cc69f5a49",
+        "bytes": 24971,
+        "sha256": "031f45507b1cc5795dfcfd247c9a086b48087e11f8614eadea9e0178cc6d4902"
+      },
+      "plannedBy": "Root",
+      "actualOutcome": null
+    },
+    "manifestSuite": {
+      "gitBlob": "9ceb5eae6c10207009d49c8ed9fc3b9f15416ea6",
+      "declaredMethods": 12,
+      "plannedBy": "Root",
+      "actualOutcome": null,
+      "fixture": "Existing fixture copies real scriptwidget source and writes its own explicit SDK descriptor. This is authentic original test logic, not a full staged SDK.",
+      "consumerCases": [
+        "real CLI build retains widget.json/JSX/assets/preview in original ZIP",
+        "original validate reloads prepared package and compares identities",
+        "wrong type and semantic declarations fail through original compiler",
+        "actual SDK schema path/validator are consumed"
+      ],
+      "needs": "genuine TypeScript compiler and full lib declarations, Node, Python3 zipfile"
+    },
+    "fullGuideChecker": {
+      "gitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+      "availableCLI": "--sdk or --sdk-archive, --report, --repository, --require-sdk-docs",
+      "engineFilter": false,
+      "reasonNotSelected": "unconditional sdk.engines.expo.typescriptPath then all four Expo/NativeScript/ScriptWidget guide projects"
+    },
+    "noStagedLocationTypecheckClaim": "Original service/manifest test fixtures are not redirected to <S>. This route qualifies artifact export/readback + tested-content equality. Actual typechecking of a project against <S> is a distinct public validate/build operation and needs a genuine original project. No new fixture/runner or altered test is introduced here.",
+    "inspectedExistingFixtureLimits": "Fixtures/WidgetComponents has script.json/widget.jsx only; inspected fixtures provide no verified complete current ScriptWidget authoring project with original tsconfig/widget.json. No claim of global project absence is made.",
+    "native": "NOT_RUN; focused stage does not imply RuntimeHost/full Host52, Shortcuts, app-hosted UIKit, or native execution acceptance."
+  },
+  "sourceReadset": [
+    {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/MiniApps/install-tooling.mjs",
+      "gitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+      "bytes": 10914,
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/MiniApps/miniapp.mjs",
+      "gitBlob": "782e44105c78e31460f0ad4a0fae6a8941568595",
+      "bytes": 4101,
+      "sha256": "1c256c00392c626a54ebee2abe3ededaa792c5bfa6dd9b6c5aceb89be84e5b30",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+      "bytes": 102252,
+      "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+      "gitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+      "bytes": 18028,
+      "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/MiniApps/authoring-examples.json",
+      "gitBlob": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+      "bytes": 4606,
+      "sha256": "3ff3b2272bb77eb22fcc3df81063aab3994ec555b1e78562ee9e256b3cd0aa26",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/stage-sdk.test.mjs",
+      "gitBlob": "bc57a939a956bad2302ab1ebef54f69841282b04",
+      "bytes": 11432,
+      "sha256": "b64daa4c0a11d3750c1724f220c97d455ff715012704594d0479b34e521cf176",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/authoring-examples.test.mjs",
+      "gitBlob": "9c18648c2928ed4e68e6b4836eccd7630e9e9248",
+      "bytes": 8683,
+      "sha256": "e40ace95a429ba0ee013f2832a00e1d0d004106a18e2f7709ecd6275726c682e",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/Expo/package.json",
+      "gitBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f",
+      "bytes": 1759,
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "gitBlob": "88d328637a04350a00f9c955290057e5d0888659",
+      "bytes": 336325,
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/tsconfig.json",
+      "gitBlob": "8c971f725492ff7ec6f5134b3755df18abb8af27",
+      "bytes": 362,
+      "sha256": "7c3f30d1c5e0e38a5250930cc62aea4a47e1cfd9a9dbe5110f5796f0e6bf2e2b",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+      "gitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+      "bytes": 2528,
+      "sha256": "603148dada2fd81794f8bd2953e6da8aa3f4aaf8bed1176d50435c31b1136c7a",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+      "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+      "bytes": 5240,
+      "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651",
+      "sourceKind": "fixed 457 product source; unchanged at evidence-only 047b"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "gitBlob": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+      "bytes": 31705,
+      "sha256": "963cd3c8387134adc51d27eb2d4f4d8ef7686b2a6df5317acd976cbe5980065a",
+      "sourceKind": "Source final immutable candidate test"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs",
+      "gitBlob": "9ceb5eae6c10207009d49c8ed9fc3b9f15416ea6",
+      "bytes": 22508,
+      "sha256": "7b61f154b270cb5df5a669e512e72a5f6a4f5103e0001625b1a1b2861ed6f9ea",
+      "sourceKind": "Source final immutable candidate test"
+    }
+  ],
+  "transitiveCLIImports": {
+    "originReadset": "d48d766288e07d390f42eac0bf9dbf98dff304ac",
+    "rows": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "mode": "100644",
+        "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+        "bytes": 4700,
+        "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+        "mode": "100644",
+        "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+        "bytes": 15917,
+        "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "mode": "100644",
+        "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "bytes": 102252,
+        "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+        "mode": "100644",
+        "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+        "bytes": 3884,
+        "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "mode": "100644",
+        "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+        "bytes": 11252,
+        "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+        "mode": "100644",
+        "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+        "bytes": 27975,
+        "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+        "mode": "100644",
+        "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+        "bytes": 14657,
+        "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+        "mode": "100644",
+        "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+        "bytes": 8268,
+        "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+        "mode": "100644",
+        "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+        "bytes": 12333,
+        "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+        "mode": "100644",
+        "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+        "bytes": 20761,
+        "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "mode": "100644",
+        "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+        "bytes": 5106,
+        "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e"
+      }
+    ],
+    "reviewAttribution": "Full module bodies/closure independently joined by Source. This review full-fetched the main f43fa body and read its SDK/parse/manifest/build/run branches; no product module imported or executed."
+  },
+  "executionState": {
+    "hostCalls": 0,
+    "testsRun": 0,
+    "generatorsRun": 0,
+    "installs": 0,
+    "refsChanged": 0,
+    "productFilesChanged": 0,
+    "sourceRoot": null,
+    "outputRoot": null,
+    "actualToolingReceipt": null,
+    "actualStageResult": null,
+    "actualSDKManifest": null
+  }
+}

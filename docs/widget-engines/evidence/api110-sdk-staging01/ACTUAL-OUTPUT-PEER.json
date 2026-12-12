@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ORIGINAL_SDK_AUDIT_STAGE02_OUTPUT_REVIEW",
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "CLEAR_ACTUAL_ORIGINAL_SCRIPTWIDGET_SDK_STAGE_AND_PUBLIC_RESOURCE_OUTPUTS",
+  "sourceCommit": "2aae6add681965db0d03fed5c6da608e669ffa13",
+  "actualPR60Read": {
+    "number": 60,
+    "head": "2aae6add681965db0d03fed5c6da608e669ffa13",
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "draft": true,
+    "base": "82bb6f366f8782c6fe747dc0a677dc2fce1bdefd"
+  },
+  "reviewerActions": {
+    "GitReads": true,
+    "pureJavaScriptEvidenceHashing": true,
+    "hostCalls": 0,
+    "commandsExecuted": 0,
+    "testsRun": 0,
+    "refWrites": 0,
+    "productEdits": 0
+  },
+  "principalInputs": {
+    "publication": {
+      "gitBlob": "3ece142bbb00520bc7631f44d61c31a619a2d068",
+      "bytes": 37348,
+      "sha256": "d675e6a370c6043b87ac124243aed680723d02de1e5de6d669ad71e29b028d14"
+    },
+    "result": {
+      "gitBlob": "15b1cb2dac0a9b939e295219303a5381b18d10c9",
+      "bytes": 18956,
+      "sha256": "9bc0c804360b23eba98740df01510e5ed7062a04db93b7921cc7587b0d28aef5"
+    },
+    "rootPhysicalCustody": {
+      "gitBlob": "2539eb53873660d55d2fb8e727ed5254552b0c86",
+      "bytes": 2925,
+      "sha256": "ff205617b4eb3faa7c0e31c323d8615936c9d9333979fd1d228de86b7f018d04"
+    },
+    "descriptor": {
+      "gitBlob": "fb357d56202927a2b5e5607a826677dd8bc1cd79",
+      "bytes": 133547,
+      "sha256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d"
+    },
+    "publicDiscovery": {
+      "gitBlob": "2fdcf055457a2a8493435631a03f33225e9a5fa1",
+      "bytes": 6959,
+      "sha256": "662fb1f24af63efae128ee4d95fc60bd5ddf2d59c0258e879ee63b6be11a39a2"
+    },
+    "preservedFailedCollector": {
+      "gitBlob": "6d43679e156b527027cf543d5a5e8d3a19a3407c",
+      "bytes": 523,
+      "sha256": "63d7ebcf890d36332c5c3ee3c660adf867d9a3cadb87d99b7a2d2469c7f6650c"
+    },
+    "existingReviewPlan": {
+      "gitBlob": "ddcfa2883ef8af3c2110cab528d381d00d316d95"
+    },
+    "existingAdmissionAccounting": {
+      "gitBlob": "888b1b215610e51a25d263b09c200ff4018dbc6a"
+    }
+  },
+  "fullReadback": {
+    "publishedPathRows": 53,
+    "uniqueGitBlobs": 38,
+    "uniqueBodyBytes": 1584872,
+    "everyPublishedBodyFetched": true,
+    "everyCompleteUTF8ByteCountSHA256AndGitBlobVerified": true,
+    "publishedPathIdentityVectorSHA256": "25e23ed838d47f2c64e982ac83f43822554cc06a8eda3aaf7ebf0e967e109462",
+    "orderedUniqueIdentityVectorSHA256": "c895fec0a2f68d1ce8ddc6a76977f89186646baf46f4d891a54f3423f8a136d4",
+    "allRawCommandStdoutStderrAndSampleBodiesRead": true,
+    "allFourGeneratedDocumentsRead": true,
+    "publicationIdentityVectorIsAuthoritativeForExact53PathMembership": true
+  },
+  "actualExecution": {
+    "status": "PASS_ORIGINAL_AUDIT_REACHABILITY_STAGE_AND_PUBLIC_CONSUMER",
+    "startedAt": "2026-12-11T09:02:19.743998+00:00",
+    "finishedAt": "2026-12-11T09:03:37.440175+00:00",
+    "wholeSeconds": 77.69616615597624,
+    "commandCount": 11,
+    "allNaturalExitZero": true,
+    "allStderrEmpty": true,
+    "allResourceStopNull": true,
+    "allRecordedOwnedProcessGroupsAbsent": true,
+    "processClosureBoundary": "Each original runner record says processGroupAbsent after natural exit. The reviewer joined all raw sample and output records to those results; no independent host/PID probe was performed or inferred.",
+    "commandAndScopeBoundary": "Original prepare-types --check, original audit --write/--check, original reachability generation/--check, original stage --engines=scriptwidget, one original public discovery and four original public resource reads.",
+    "perCommand": [
+      [
+        "candidate-original-types-check",
+        0,
+        1104174,
+        25.288761174073443,
+        "e306b0aab2810afe97f501d8c95de0d46b3c354d",
+        47
+      ],
+      [
+        "original-sdk-audit-write",
+        0,
+        1104403,
+        1.2418700569542125,
+        "63984af1b06143bf9dfdcd3f3e972a6f9a9ff8eb",
+        2
+      ],
+      [
+        "original-sdk-audit-check",
+        0,
+        1104440,
+        0.712242160923779,
+        "e76e0f6aec1d2afe3eb0aca674e9e316fadcf91e",
+        1
+      ],
+      [
+        "original-reachability-generate",
+        0,
+        1104453,
+        12.755739541957155,
+        "1dfaded8b010b2a0370a57ac036c577e8b0afa31",
+        24
+      ],
+      [
+        "original-reachability-check",
+        0,
+        1104597,
+        10.96037454600446,
+        "007a838e3b114e6dd7f9a5a6f43e2b062ea9d29a",
+        20
+      ],
+      [
+        "original-sdk-stage",
+        0,
+        1104745,
+        20.54270331200678,
+        "665eaf71368686a318d3f319df4228417cbcda4a",
+        31
+      ],
+      [
+        "original-public-sdk-discovery",
+        0,
+        1104779,
+        0.7120259170187637,
+        "2fdcf055457a2a8493435631a03f33225e9a5fa1",
+        1
+      ],
+      [
+        "original-public-resource-1",
+        0,
+        1104792,
+        0.7164130890741944,
+        "281603b981945b2be75e61db663e89063c1c6e23",
+        1
+      ],
+      [
+        "original-public-resource-2",
+        0,
+        1104805,
+        0.7196477939141914,
+        "d890332b3f923afe791395726297900c3f3beee7",
+        1
+      ],
+      [
+        "original-public-resource-3",
+        0,
+        1104818,
+        0.7142506591044366,
+        "14ff31e589f705f434e089cb42d9decda1c09d39",
+        1
+      ],
+      [
+        "original-public-resource-4",
+        0,
+        1104831,
+        0.7192335879663005,
+        "a7d005aa6f055d9c8147ed1b16d35d97fdb6c0b5",
+        1
+      ]
+    ],
+    "originalStageStdout": {
+      "output": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+      "inputSHA256": "28e866d5ad5cfc530941ba755dc01fec271e4d9a25d1da1302cb636bb93e10bf",
+      "files": 198,
+      "engines": [
+        "scriptwidget"
+      ]
+    },
+    "admission": {
+      "freeBefore": 1533800448,
+      "ownedBaseline": 662315008,
+      "newOwnedByteBudget": 67108864,
+      "freeFloor": 1073741824,
+      "ownRSSBudget": 1610612736,
+      "wholeSeconds": 480
+    },
+    "newOwnedBytes": 30662656,
+    "freeAfter": 1502867456,
+    "noSuiteReplay": true,
+    "earlierEntryRefusal": {
+      "status": "NOT_ADMITTED_BEFORE_PRODUCERS",
+      "actualJob": "job_8ce68bfe54a8",
+      "adoptedSource": "2aae6add681965db0d03fed5c6da608e669ffa13",
+      "failedAssertion": "free > 1GiB + original prospective256MiB",
+      "exactAtEntryFree": "NOT_CAPTURED",
+      "producerCommandsStarted": 0,
+      "scope": "Root resource admission, not product FAIL; originalfailedtransport retained"
+    },
+    "perCommandFields": [
+      "name",
+      "exitCode",
+      "pidAndPGID",
+      "seconds",
+      "rawStdoutGitBlob",
+      "sampleCount"
+    ],
+    "allStderrGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "descriptorChecks": {
+    "exactOriginalTwoSpaceJSONAndTerminalLF": true,
+    "schemaVersion": 1,
+    "engineNames": [
+      "scriptwidget"
+    ],
+    "engine": {
+      "toolingRoot": "scriptwidget",
+      "tsconfigPath": "scriptwidget/tsconfig.json",
+      "typescriptPath": "scriptwidget/typescript/lib/typescript.js",
+      "typescript": {
+        "packageName": "@typescript/typescript6",
+        "packageVersion": "6.0.2",
+        "compilerVersion": "6.0.3"
+      },
+      "packageVersions": {
+        "everettjf/scriptwidget": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b,68f04194f00222558c44d5a832e7617a96f62574",
+        "@hanlin/system-surfaces": "1.1.0"
+      },
+      "systemSurfaces": {
+        "packageName": "@hanlin/system-surfaces",
+        "version": "1.1.0",
+        "typesPath": "scriptwidget/node_modules/@hanlin/system-surfaces/index.d.ts",
+        "docsPath": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "runtime": "declarations-only",
+        "widgetHostActions": "Foreground continuation in the containing Expo or NativeScript package"
+      },
+      "docs": [
+        "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+        "docs/miniapp-sdk/SCRIPTWIDGET_CONTROLS.md",
+        "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md"
+      ],
+      "capabilities": [
+        "prepared-widgets",
+        "original-native-services",
+        "original-control-widgets"
+      ],
+      "packageManifestSchemaPath": "scriptwidget/widget-manifest.schema.json",
+      "packageManifestValidatorPath": "scriptwidget/manifest-validation.mjs",
+      "nativeAPIManifestPath": "scriptwidget/native-api.json",
+      "nativeAPISummary": {
+        "globals": 43,
+        "objects": 25,
+        "methods": 125
+      },
+      "upstreamTypingStatus": "Original component catalog and declarations generated from the original native JSExport APIs and explicit Hanlin host additions embedded in this exact build."
+    },
+    "inputSHA256": "28e866d5ad5cfc530941ba755dc01fec271e4d9a25d1da1302cb636bb93e10bf",
+    "recomputedSHA256OfExactOrderedSourceInputs": "28e866d5ad5cfc530941ba755dc01fec271e4d9a25d1da1302cb636bb93e10bf",
+    "sourceInputRows": 466,
+    "uniqueSourcePaths": 466,
+    "sourceInputKeysExactly": [
+      "path",
+      "sha256"
+    ],
+    "fileRows": 198,
+    "uniqueFilePaths": 198,
+    "fileKeysExactly": [
+      "path",
+      "sha256",
+      "bytes"
+    ],
+    "payloadLogicalBytes": 26009160,
+    "descriptorBytes": 133547,
+    "totalPhysicalFiles": 199,
+    "totalPhysicalLogicalBytes": 26142707,
+    "byteCountWordingCorrection": "Root custody's stagedPayloadLogicalBytes=26142707 is the total of all 199 physical files, including the descriptor. The 198 files[] payload rows alone total26009160. No byte mismatch exists.",
+    "pathsRelativeAndNoParentTraversal": true,
+    "allSHA256AndIntegerByteShapesValid": true,
+    "allFourCurrentGeneratedResourceRowsExact": true,
+    "allFourActualGeneratedDocsInSourceInputsAndFiles": true,
+    "rootPhysicalCustodyAttribution": "Root's saved custody proves all466 physical source inputs and all198 staged payload bodies. Reviewer independently hashes the complete published descriptor, all53 published artifact paths, the four public content strings and specifically reviewed current source bodies; reviewer did not read all466/198 physical files from a host."
+  },
+  "publicConsumer": {
+    "discoveryManifestSHA256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d",
+    "rawDescriptorHashExact": true,
+    "selectedEngineEqualsDiscoveryEnginesScriptwidget": true,
+    "onlyOriginalEnrichmentKeys": [
+      "packageResources",
+      "declarationEntrypoints"
+    ],
+    "enrichedEngineMinusExactlyThoseKeysEqualsRawDescriptor": true,
+    "packageResources": [
+      {
+        "name": "@hanlin/system-surfaces",
+        "packageJSON": "scriptwidget/node_modules/@hanlin/system-surfaces/package.json",
+        "types": "scriptwidget/node_modules/@hanlin/system-surfaces/index.d.ts"
+      }
+    ],
+    "declarationEntrypoints": [
+      "scriptwidget/components.d.ts",
+      "scriptwidget/host-globals.d.ts"
+    ],
+    "exactCurrentOriginalInputJoins": [
+      {
+        "path": "scriptwidget/tsconfig.json",
+        "sourcePath": "Scripts/MiniApps/scriptwidget/tsconfig.json",
+        "sourceGitBlob": "8c971f725492ff7ec6f5134b3755df18abb8af27",
+        "sourceSHA256": "7c3f30d1c5e0e38a5250930cc62aea4a47e1cfd9a9dbe5110f5796f0e6bf2e2b",
+        "descriptorRowExact": true
+      },
+      {
+        "path": "scriptwidget/components.d.ts",
+        "sourcePath": "Scripts/MiniApps/scriptwidget/components.d.ts",
+        "sourceGitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+        "sourceSHA256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651",
+        "descriptorRowExact": true
+      },
+      {
+        "path": "scriptwidget/host-globals.d.ts",
+        "sourcePath": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+        "sourceGitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+        "sourceSHA256": "603148dada2fd81794f8bd2953e6da8aa3f4aaf8bed1176d50435c31b1136c7a",
+        "descriptorRowExact": true
+      },
+      {
+        "path": "scriptwidget/node_modules/@hanlin/system-surfaces/package.json",
+        "sourcePath": "Scripts/MiniApps/system-surfaces/package.json",
+        "sourceGitBlob": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b",
+        "sourceSHA256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada",
+        "descriptorRowExact": true
+      },
+      {
+        "path": "scriptwidget/node_modules/@hanlin/system-surfaces/index.d.ts",
+        "sourcePath": "Scripts/MiniApps/native-presentations.d.ts",
+        "sourceGitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+        "sourceSHA256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106",
+        "descriptorRowExact": true
+      }
+    ],
+    "fourResourceReports": [
+      {
+        "resource": "scriptwidget/native-api.json",
+        "reportGitBlob": "281603b981945b2be75e61db663e89063c1c6e23",
+        "rawContentGitBlob": "f13b18f4830a802cacb5e261c8ff958fda8fd5e6",
+        "bytes": 101587,
+        "sha256": "4910ef5d75ae9253d120276a5cffd6453a964b51b9bd46fb6af2d6b476391353",
+        "originalAndDescriptorExact": true
+      },
+      {
+        "resource": "scriptwidget/original-api.d.ts",
+        "reportGitBlob": "d890332b3f923afe791395726297900c3f3beee7",
+        "rawContentGitBlob": "70bda2655831ca38ccc700cf7a02babb178194cb",
+        "bytes": 70881,
+        "sha256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1",
+        "originalAndDescriptorExact": true
+      },
+      {
+        "resource": "scriptwidget/widget-manifest.d.ts",
+        "reportGitBlob": "14ff31e589f705f434e089cb42d9decda1c09d39",
+        "rawContentGitBlob": "20aaab30b1d159b4064201ad5ba2c47488ca0000",
+        "bytes": 2616,
+        "sha256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42",
+        "originalAndDescriptorExact": true
+      },
+      {
+        "resource": "scriptwidget/widget-manifest.schema.json",
+        "reportGitBlob": "a7d005aa6f055d9c8147ed1b16d35d97fdb6c0b5",
+        "rawContentGitBlob": "9564aae30277b52138363d0680eb80db3d3a1135",
+        "bytes": 16073,
+        "sha256": "332b4aa376ed3f212e4d8bbb2bd83f1bb6d40167270f0e66f137745a1cfc074b",
+        "originalAndDescriptorExact": true
+      }
+    ],
+    "resourceConsumerBoundary": "The unchanged public resource consumer constrains resource membership/realpath and returns the raw string plus manifestSHA256. It does not independently hash every payload row; exact content hashes were separately joined here and in Root physical custody.",
+    "originalSourceReadset": [
+      {
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+      },
+      {
+        "path": "Scripts/MiniApps/miniapp.mjs",
+        "gitBlob": "782e44105c78e31460f0ad4a0fae6a8941568595",
+        "bytes": 4101,
+        "sha256": "1c256c00392c626a54ebee2abe3ededaa792c5bfa6dd9b6c5aceb89be84e5b30"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "bytes": 102252,
+        "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      }
+    ],
+    "failedCollector": {
+      "job": "job_3fd2fab545cb",
+      "status": "RETAINED_COLLECTOR_ASSERTION_FAILURE",
+      "failedPredicate": "discovery.selectedEngine == raw descriptor.engines.scriptwidget",
+      "cause": "Original CLI enriches engine with packageResources and declarationEntrypoints",
+      "productChange": false,
+      "originalStageReplayed": false,
+      "correction": "Require exact enriched selectedEngine/discovery.engines identity; project only the two original CLI additions; independently join added arrays to actual package.json and tsconfig."
+    },
+    "originalStageReplayed": false
+  },
+  "auditAndReachability": {
+    "originalAudit": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+    "originalManifestContractAudit": "722e830c34603a11062d02c897de1465eb67a050",
+    "originalReachabilityAudit": "75a095b78a420ee64cc1ebb43edc8781e12e0313",
+    "inventorySourceCommit": "2aae6add681965db0d03fed5c6da608e669ffa13",
+    "inventoryUncommittedSourcePaths": [],
+    "sourceCount": 104,
+    "localPublicExports": 223,
+    "nativeScriptPublicExports": 20,
+    "expoPublicExports": 203,
+    "parser": {
+      "package": "@typescript/typescript6",
+      "version": "6.0.2",
+      "reportedCompilerVersion": "6.0.3",
+      "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "purpose": "syntax/export inventory; not strict typecheck or native availability proof"
+    },
+    "manifestFieldCount": 422,
+    "priorGeneratedManifestFieldCount": 409,
+    "manifestFamilyCount": 8,
+    "all14ChangedInventorySourceBodiesFetchedAt2aaeAndHashesExact": true,
+    "reachabilitySourceCommit": "2aae6add681965db0d03fed5c6da608e669ffa13",
+    "reachabilityUncommittedSourcePaths": [],
+    "sdkSourceRowsExactlyEqualInventory": true,
+    "sourceInputAndAuditSourceSetsAreDistinct": {
+      "sharedPaths": 45,
+      "allSharedHashesMatch": true,
+      "auditOnlyPaths": 59,
+      "reason": "The original stage source collector and original audit traverse different source sets; the audit's own104 rows are embedded in the generated source-inventory input."
+    },
+    "canonicalReachabilityCells": 100,
+    "uniqueSurfaceEngineRuntimeTuples": 100,
+    "changedReachabilityReferences": 25,
+    "distinctChangedReferenceFiles": 10,
+    "all25ChangedSHAAndLineAnchorsCheckedAtCurrent2aae": true,
+    "allMatrixRealSurfaceE2EFalseAndOnDeviceProofNull": true,
+    "acceptance": {
+      "fourExtensionCategoriesByTwoEnginesByFiveRuntimes": 40,
+      "additionalSurfaceCells": 60,
+      "canonicalHostRuntimeCells": 100,
+      "executedSurfaceE2EPasses": 0,
+      "signedPhysicalAcceptance": "NOT_RUN"
+    },
+    "actualGeneratedDocuments": [
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "priorGitBlob": "9dfd79c486e64ca8f57c93efad924d92f181e10a",
+        "actualGitBlob": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+        "inSourceInputsAndStagedFiles": true
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "priorGitBlob": "32047a546db1a7497de8365c7292fd4059d0e019",
+        "actualGitBlob": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+        "inSourceInputsAndStagedFiles": true
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "priorGitBlob": "68e7711f76f3f8b9abeacb6a12a88c40e97270dc",
+        "actualGitBlob": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+        "inSourceInputsAndStagedFiles": true
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "priorGitBlob": "d498b48b85cff7df979a191a88a629a0cdb5d34e",
+        "actualGitBlob": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+        "inSourceInputsAndStagedFiles": true
+      }
+    ],
+    "changedInventorySourceIdentityVectorSHA256": "7f4262d0ca4a2116569e73b8544d1866dcf0c8bc9eac2edbc730a2a640025546",
+    "changedInventorySourceGitBlobs": [
+      "29d8f4f9003a69f1762f655f17281a00c478c524",
+      "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+      "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "5631353b6648f7df04b7f39756213ba0eba8e785",
+      "6a12561637dbdf2491127c405adfb15d0bdf377c",
+      "bc45a3a8a532738edeab079db3050537e29d4ce1",
+      "346472665b8c40b52adb849ce6023e99397a7a32",
+      "170b0fffc76956b1fa3d75dd6e1f98670d6d7688",
+      "1375ddf6c60c384585a5cfa7af77646831852154",
+      "bb6baeb191db718806b68b691fff625ed8a1ddd1",
+      "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+      "4e6c66fb27727b5e9bc88eb626ed5dec7d97c01b",
+      "9564aae30277b52138363d0680eb80db3d3a1135",
+      "505965a2e3feef4e34e712b8ba00e07bd8743a66"
+    ]
+  },
+  "integrationGate": {
+    "currentObservedPR60Head": "2aae6add681965db0d03fed5c6da608e669ffa13",
+    "requiredTrackedDocumentUpdates": [
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "priorGitBlob": "9dfd79c486e64ca8f57c93efad924d92f181e10a",
+        "actualGitBlob": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+        "actualBytes": 151631,
+        "actualSHA256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "priorGitBlob": "32047a546db1a7497de8365c7292fd4059d0e019",
+        "actualGitBlob": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+        "actualBytes": 244753,
+        "actualSHA256": "abff65480b635ea22745a8ff8dcf1fa980166cedeff97abd5ed43806efc33a33"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "priorGitBlob": "68e7711f76f3f8b9abeacb6a12a88c40e97270dc",
+        "actualGitBlob": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+        "actualBytes": 57099,
+        "actualSHA256": "b6d409e6935f4e9ba07309024a3a4a7354631f7a580d8c23a33d18499061cece"
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "priorGitBlob": "d498b48b85cff7df979a191a88a629a0cdb5d34e",
+        "actualGitBlob": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+        "actualBytes": 605146,
+        "actualSHA256": "f4dc4e9ef31c2de5812a4e0757e2c0b5d6dc5c6000cd16f545a4e92fbc61360b"
+      }
+    ],
+    "commitScope": "Four generated tracked documents plus immutable evidence/review. No further producer/native/product change is required by this review.",
+    "preserveRecordedSourceCommit": "Keep sourceCommit=2aae6add681965db0d03fed5c6da608e669ffa13 and actual hashes. Do not rewrite authentic generated records to the future evidence child.",
+    "originalCheckSemantics": "Both original audit --check and reachability --check exclude sourceCommit/uncommittedSourcePaths from source drift comparison. Reachability Markdown is checked using its recorded sourceCommit. Therefore an otherwise source-identical evidence/document child does not require replay merely to change provenance text.",
+    "beforeRootRefUpdate": "Freshly compare PR60 expected head and any intervening product paths. If another source change intersects the466 stage paths,104 audit sources or current reachability references, do not relabel this result as that new-source result; retain the actual2aae outcome and qualify the precise changed original gate.",
+    "evidencePathConstraint": "Place new evidence outside the original input collector's effective source set, or explicitly account for any newly collected path. No automatic assumption that every directory named Evidence is excluded; the original exclusion is the exact lower-case evidence component.",
+    "noKnownAdditionalProductBlocker": true
+  },
+  "boundaries": {
+    "scriptwidgetOnly": true,
+    "upstreamPackageVersionOrderPreserved": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b,68f04194f00222558c44d5a832e7617a96f62574",
+    "typescriptAliasAndCompilerVersionDistinctAndAuthentic": true,
+    "nativeAPI": {
+      "globals": 43,
+      "uniqueGlobals": 43,
+      "objects": 25,
+      "methods": 125
+    },
+    "settings": "Original lazy read-only Settings semantics retained by current generated resources; no execution of native settings.",
+    "platforms": "Bluetooth devices, CPU usage and network throughput retain original macOS-only availability metadata; audioOutput retains original iOS/macOS availability and nullable/error distinctions.",
+    "snippet": "The existing prepared OpenUI projection remains share-only. The legacy Snippet declaration/native surface is not evidence of prepared rich-Snippet support.",
+    "nativeTests": "NOT_RUN",
+    "physicalAcceptance": "NOT_RUN",
+    "fullRuntimeHost": "NOT_RUN",
+    "A2UIGenerator": "NO_RESULT_IN_THIS_SCOPE",
+    "noTaskCompletionOrUserVisibleNativeAcceptanceInferred": true
+  },
+  "findings": [
+    "No blocking output/source-integrity finding.",
+    "Integrate the four actual generated tracked documents, not just an evidence-only child against their stale preimages.",
+    "Use payload26009160B versus all199physical26142707B accurately.",
+    "Retain the original entry refusal and failed publication-collector assertion as distinct non-product events; no successful stage replay occurred."
+  ]
+}

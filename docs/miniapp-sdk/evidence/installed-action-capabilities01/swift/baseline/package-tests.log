@@ -1,0 +1,1081 @@
+Fetching https://github.com/davidpovarsky/swift-ai-sdk.git
+[1/13492] Fetching swift-ai-sdk
+Fetched https://github.com/davidpovarsky/swift-ai-sdk.git (1.53s)
+Fetching https://github.com/apple/swift-argument-parser
+Fetching https://github.com/SwiftyJSON/SwiftyJSON.git
+[1/6329] Fetching swiftyjson
+[634/25818] Fetching swiftyjson, swift-argument-parser
+Fetched https://github.com/apple/swift-argument-parser (1.54s)
+Fetched https://github.com/SwiftyJSON/SwiftyJSON.git (1.54s)
+Fetching https://github.com/open-telemetry/opentelemetry-swift-core.git
+Fetching https://github.com/weichsel/ZIPFoundation.git
+[1/7719] Fetching zipfoundation
+[2/22960] Fetching zipfoundation, opentelemetry-swift-core
+Fetched https://github.com/weichsel/ZIPFoundation.git (1.41s)
+Fetched https://github.com/open-telemetry/opentelemetry-swift-core.git (1.41s)
+Computing version for https://github.com/apple/swift-argument-parser
+Fetching https://github.com/apple/swift-atomics.git
+[1/1937] Fetching swift-atomics
+Fetched https://github.com/apple/swift-atomics.git (1.23s)
+Computed https://github.com/apple/swift-argument-parser at 1.8.2 (4.30s)
+Computing version for https://github.com/weichsel/ZIPFoundation.git
+warning: 'zipfoundation': /Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Computed https://github.com/weichsel/ZIPFoundation.git at 0.9.19 (0.65s)
+Computing version for https://github.com/open-telemetry/opentelemetry-swift-core.git
+warning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Computed https://github.com/open-telemetry/opentelemetry-swift-core.git at 2.6.0 (2.66s)
+Computing version for https://github.com/SwiftyJSON/SwiftyJSON.git
+Computed https://github.com/SwiftyJSON/SwiftyJSON.git at 5.0.1 (1.99s)
+Computing version for https://github.com/apple/swift-atomics.git
+Computed https://github.com/apple/swift-atomics.git at 1.3.1 (0.38s)
+Creating working copy for https://github.com/weichsel/ZIPFoundation.git
+Working copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.19
+Creating working copy for https://github.com/apple/swift-argument-parser
+Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+Creating working copy for https://github.com/apple/swift-atomics.git
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+Creating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git
+Working copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+Creating working copy for https://github.com/SwiftyJSON/SwiftyJSON.git
+Working copy of https://github.com/SwiftyJSON/SwiftyJSON.git resolved at 5.0.1
+Creating working copy for https://github.com/open-telemetry/opentelemetry-swift-core.git
+Working copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0
+warning: 'zipfoundation': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+warning: 'opentelemetry-swift-core': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Building for debugging...
+[Computing dependencies]
+[Provisioning 2 / 81]
+[Pre-planning 1 / 2020]
+[Planning 694 / 2020]
+[Planning 1854 / 2020]
+[Planning deferred tasks]
+[Constructing 706 / 4464]
+[Starting]
+[49 / 989] OpenAIProvider
+[159 / 989] HanlinScriptServices
+[326 / 989] HanlinMiniAppCore
+[416 / 989] HanlinPlatform_HanlinWidgetCompiler
+[431 / 989]
+[452 / 989]
+[454 / 989] HanlinPlatform_HanlinScriptExtensions
+[455 / 989] HanlinPlatform_HanlinScriptExtensions
+[460 / 989] HanlinPlatform_HanlinScriptContracts
+[465 / 989] HanlinPlatform_HanlinScriptContracts
+[471 / 989] HanlinPlatform_HanlinScriptExtensions
+[474 / 989] HanlinPlatform_HanlinPlatformContracts
+[479 / 989] HanlinPlatform_HanlinPlatformContracts
+[481 / 989]
+[485 / 996] HanlinPlatformContracts
+[487 / 1038] EventSourceParser
+[488 / 1082] HanlinExtensionContracts
+[490 / 1125]
+[492 / 1162]
+[495 / 1162]
+[499 / 1170]
+[505 / 1170]
+[511 / 1170]
+[516 / 1170]
+[520 / 1170]
+[526 / 1170]
+[531 / 1170]
+[535 / 1170]
+[541 / 1170]
+[545 / 1170]
+[548 / 1170]
+[553 / 1170]
+[555 / 1170]
+[558 / 1170]
+[564 / 1170]
+[569 / 1170]
+[573 / 1170]
+[577 / 1170]
+[583 / 1170]
+[588 / 1170]
+[591 / 1170]
+[594 / 1170]
+[599 / 1170]
+[602 / 1170]
+[604 / 1170]
+[606 / 1170]
+[610 / 1170]
+[613 / 1170] EventSourceParser
+[615 / 1170]
+[619 / 1170] EventSourceParser
+[626 / 1170] OpenTelemetryApi
+[627 / 1170]
+[631 / 1170] AISDKProvider
+[645 / 1170]
+[653 / 1170]
+[654 / 1170]
+[655 / 1170]
+[657 / 1170]
+[665 / 1170] ZIPFoundation-product
+[666 / 1170] ZIPFoundation-product
+[667 / 1170] ZIPFoundation-product
+[669 / 1170]
+[672 / 1170] HanlinExtensionContracts
+[678 / 1170] SwiftyJSON
+[680 / 1170] HanlinPlatformContracts
+[681 / 1170] ZIPFoundation
+[689 / 1170] OpenTelemetrySdk
+[691 / 1170] OpenTelemetryApi-product
+[693 / 1170] OpenTelemetryApi
+[694 / 1170] HanlinPlatformContracts
+[697 / 1170] OpenTelemetryApi
+[698 / 1170] HanlinMiniAppCore
+[700 / 1170] HanlinExtensionContracts-product
+[703 / 1170] AISDKProvider
+[705 / 1170] EventSourceParser
+[706 / 1170] AISDKZodAdapter
+[708 / 1170] AISDKProvider
+[709 / 1170] HanlinPlatformContracts
+[710 / 1170]
+[713 / 1170] OpenTelemetryApi
+[714 / 1170] HanlinPlatformContracts
+[715 / 1170] HanlinExtensionContracts
+[716 / 1170] ZIPFoundation
+[719 / 1171]
+[720 / 1172]
+[721 / 1172] AISDKProvider
+[722 / 1172] HanlinPlatformContracts
+[723 / 1173]
+[725 / 1178] AISDKZodAdapter
+[726 / 1185] OpenTelemetrySdk
+[728 / 1189] HanlinScriptContracts
+[741 / 1223] OpenTelemetrySdk
+[744 / 1223]
+[752 / 1223]
+[754 / 1223]
+[757 / 1223]
+[761 / 1223]
+[765 / 1223]
+[767 / 1223]
+[771 / 1223]
+[775 / 1223]
+[777 / 1223] OpenTelemetrySdk-product
+[778 / 1223] OpenTelemetrySdk-product
+[781 / 1223] OpenTelemetrySdk
+[783 / 1223] HanlinMiniAppCore
+[785 / 1223] HanlinMiniAppCore
+[790 / 1223] HanlinScriptingSDK
+[792 / 1223] HanlinScriptContracts
+[794 / 1223] HanlinScriptStore
+[797 / 1223] AISDKZodAdapter
+[800 / 1223] HanlinMiniAppCore
+[805 / 1225] HanlinScriptingSDK
+[806 / 1228] OpenTelemetrySdk
+[811 / 1232] HanlinScriptingSDK
+[816 / 1232] HanlinScriptingSDK
+[825 / 1232] HanlinScriptStoreTests-product
+[833 / 1233]
+[834 / 1234]
+[836 / 1238] HanlinScriptServices
+[837 / 1240] HanlinScriptRuntime
+[841 / 1240] HanlinScriptServices
+[853 / 1240] HanlinScriptServices
+[860 / 1240] HanlinScriptContracts
+[867 / 1243] AISDKProviderUtils
+[868 / 1243] HanlinScriptRuntime
+[869 / 1249] AISDKProviderUtils
+[871 / 1254] HanlinExtensionContracts-product
+[872 / 1254] AISDKProviderUtils
+[874 / 1254] AISDKProviderUtils
+[876 / 1254] AISDKProviderUtils
+[882 / 1292]
+[884 / 1292]
+[885 / 1292]
+[886 / 1292]
+[887 / 1292]
+[888 / 1292]
+[890 / 1292] HanlinPlatformContractsTests-product
+[897 / 1292]
+[899 / 1292]
+[900 / 1292]
+[901 / 1292]
+[902 / 1292]
+[905 / 1292] HanlinPlatformContractsTests-product
+[908 / 1292] HanlinPlatformContractsTests-product
+[910 / 1292] AISDKProviderUtils
+[911 / 1292] OpenAIProvider
+[913 / 1292]
+[915 / 1292]
+[915 / 1292] OpenAIProvider
+[918 / 1292]
+[922 / 1292] HanlinScriptDeviceServices
+[922 / 1292] HanlinPlatformContractsTests-product
+[924 / 1292] HanlinScriptDeviceServices
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:33:59: [1;33mwarning: [1;39mwill never be executed[0;0m
+ [0;36m31 |[0;0m             return .init(platformSupported: supported, configurationProvided: true,
+ [0;36m32 |[0;0m                          configuredProfileCount: configuration.profiles.count, configurationValid: true,
+ [0;36m33 |[0;0m                          configurationIssues: supported ? [] : ["physical_ios_18_required"],
+    [0;36m|[0;0m                                               |           `- [1;33mwarning: [1;39mwill never be executed[0;0m
+    [0;36m|[0;0m                                               `- [1;39mnote: [1;39mcondition always evaluates to false[0;0m
+ [0;36m34 |[0;0m                          configuredOperations: supported ? HanlinAppleAccessorySetupOperation.allCases : [.capabilities],
+ [0;36m35 |[0;0m                          configuredProfiles: summaries)
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:34:60: [1;33mwarning: [1;39mwill never be executed[0;0m
+ [0;36m32 |[0;0m                          configuredProfileCount: configuration.profiles.count, configurationValid: true,
+ [0;36m33 |[0;0m                          configurationIssues: supported ? [] : ["physical_ios_18_required"],
+ [0;36m34 |[0;0m                          configuredOperations: supported ? HanlinAppleAccessorySetupOperation.allCases : [.capabilities],
+    [0;36m|[0;0m                                                |           `- [1;33mwarning: [1;39mwill never be executed[0;0m
+    [0;36m|[0;0m                                                `- [1;39mnote: [1;39mcondition always evaluates to false[0;0m
+ [0;36m35 |[0;0m                          configuredProfiles: summaries)
+ [0;36m36 |[0;0m         } catch {
+[925 / 1292] HanlinScriptDeviceServices
+[926 / 1292] HanlinScriptDeviceServices
+[932 / 1292] HanlinScriptDeviceServices
+[933 / 1292] HanlinScriptWidgetOriginal
+[934 / 1292] HanlinScriptWidgetOriginal
+[936 / 1292] HanlinScriptDeviceServices
+[936 / 1292] HanlinPlatformContractsTests-product
+[937 / 1292] AISDKProviderUtils
+[941 / 1292] HanlinScriptDeviceServicesTests-product
+[945 / 1294] OpenAICompatibleProvider
+[946 / 1298] OpenAIProvider
+[947 / 1302] OpenAICompatibleProvider
+[948 / 1302] OpenAIProvider
+[949 / 1302] HanlinScriptDeviceServices
+[957 / 1302] OpenAICompatibleProvider
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSoundAnalysisService.swift:319:38: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m314 |[0;0m     }
+[0;36m315 |[0;0m     func startFile() {
+[0;36m316 |[0;0m         queue.async {
+    [0;36m|[0;0m                     |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m317 |[0;0m             guard !self.finished, case .file(let analyzer) = self.native else { return }
+[0;36m318 |[0;0m             self.started = true
+[0;36m319 |[0;0m             analyzer.analyze { [weak self] reachedEOF in self?.fileEnded(reachedEOF) }
+    [0;36m|[0;0m                                      |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                      `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m320 |[0;0m         }
+[0;36m321 |[0;0m     }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[963 / 1302] OpenAIProvider-product
+[964 / 1302] OpenAIProvider-product
+[965 / 1302] OpenAIProvider-product
+[967 / 1303]
+[972 / 1303] HanlinScriptRuntime
+[976 / 1379] HanlinScriptContracts-product
+[981 / 1379]
+[984 / 1379]
+[988 / 1379]
+[992 / 1379]
+[996 / 1379]
+[1002 / 1379]
+[1006 / 1379]
+[1010 / 1379]
+[1014 / 1379]
+[1017 / 1379]
+[1019 / 1379]
+[1023 / 1379]
+[1027 / 1379]
+[1028 / 1379]
+[1030 / 1379]
+[1033 / 1379]
+[1037 / 1379]
+[1040 / 1379]
+[1043 / 1379] OpenAIProvider
+[1048 / 1380] HanlinScriptingSDKTests-product
+[1052 / 1380]
+[1056 / 1380] HanlinScriptServices-product
+[1060 / 1383] HanlinScriptingSDKTests-product
+[1061 / 1383] HanlinScriptingSDKTests-product
+[1062 / 1383] HanlinScriptingSDKTests-product
+[1064 / 1383] HanlinScriptingSDKTests-product
+[1070 / 1383] HanlinScriptWidgetOriginal
+[1070 / 1383] HanlinScriptingSDKTests-product
+[1072 / 1383] HanlinScriptWidgetOriginal
+[1080 / 1389] HanlinScriptServicesTests-product
+[1081 / 1389] HanlinScriptContractsTests-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:75:28: [1;33mwarning: [1;39m'CLGeocoder' was deprecated in macOS 26.0: Use MapKit[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m73 |[0;0m                 return
+ [0;36m74 |[0;0m             }
+ [0;36m75 |[0;0m             let geocoder = CLGeocoder()
+    [0;36m|[0;0m                            `- [1;33mwarning: [1;39m'CLGeocoder' was deprecated in macOS 26.0: Use MapKit[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+ [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:77:51: [1;33mwarning: [1;39m'cancelGeocode()' was deprecated in macOS 26.0: Use MKGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m75 |[0;0m             let geocoder = CLGeocoder()
+ [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+ [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+    [0;36m|[0;0m                                                   `- [1;33mwarning: [1;39m'cancelGeocode()' was deprecated in macOS 26.0: Use MKGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m78 |[0;0m             geocoder.reverseGeocodeLocation(CLLocation(latitude: value.coordinate.latitude, longitude: value.coordinate.longitude)) { places, error in
+ [0;36m79 |[0;0m                 cancellation.complete()
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:78:22: [1;33mwarning: [1;39m'reverseGeocodeLocation(_:completionHandler:)' was deprecated in macOS 26.0: Use MKReverseGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+ [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+ [0;36m78 |[0;0m             geocoder.reverseGeocodeLocation(CLLocation(latitude: value.coordinate.latitude, longitude: value.coordinate.longitude)) { places, error in
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39m'reverseGeocodeLocation(_:completionHandler:)' was deprecated in macOS 26.0: Use MKReverseGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m79 |[0;0m                 cancellation.complete()
+ [0;36m80 |[0;0m                 guard error == nil else { finish(.failure(ScriptWidgetSystemServiceError.unavailable)); return }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[1082 / 1389] HanlinAppleCatalogExporter-product
+[1083 / 1393] HanlinScriptServicesTests-product
+[1084 / 1397] HanlinScriptContractsTests-product
+[1086 / 1399] HanlinScriptContractsTests-product
+[1093 / 1399] HanlinScriptContractsTests-product
+[1098 / 1403] GatewayProvider
+[1099 / 1403] HanlinAppleCatalogExporter-product
+[1101 / 1407] GatewayProvider
+[1101 / 1407] HanlinScriptingSDKTests-product
+[1103 / 1411] HanlinScriptWidgetOriginal
+[1106 / 1411] GoogleProvider
+[1120 / 1411] HanlinScriptServicesTests-product
+[1122 / 1411] HanlinScriptContractsTests-product
+[1123 / 1411] HanlinScriptContractsTests-product
+[1130 / 1411] AnthropicProvider
+[1135 / 1411] HanlinAppleCatalogExporter-product
+[1137 / 1411] GoogleProvider
+[1139 / 1411] HanlinScriptContractsTests-product
+[1142 / 1411] HanlinAppleCatalogExporter-product
+[1144 / 1411] GatewayProvider
+[1146 / 1411] AnthropicProvider
+[1147 / 1411] AnthropicProvider
+[1148 / 1411] GoogleProvider
+[1150 / 1411] GatewayProvider
+[1152 / 1412] HanlinScriptRuntime
+[1155 / 1412]
+[1158 / 1412]
+[1163 / 1413] HanlinScriptRuntimeTests-product
+[1166 / 1416] HanlinScriptRuntimeTests-product
+[1168 / 1432] HanlinScriptRuntimeTests-product
+[1176 / 1432]
+[1178 / 1432]
+[1180 / 1432]
+[1181 / 1432]
+[1184 / 1432]
+[1187 / 1432] HanlinWidgetCompiler
+[1188 / 1432] HanlinWidgetCompiler
+[1190 / 1432] HanlinWidgetCompiler
+[1197 / 1432] HanlinScriptRuntimeTests-product
+[1200 / 1433] HanlinScriptContracts-product
+[1201 / 1437] HanlinScriptStore
+[1214 / 1437] HanlinMiniAppCore-product
+[1216 / 1438] HanlinScriptStore
+[1222 / 1439] AnthropicProvider
+[1224 / 1439] HanlinScriptWidgetOriginal
+[1226 / 1443] HanlinScriptStoreTests-product
+[1228 / 1454] SwiftAISDK
+[1230 / 1454] HanlinMiniAppCoreTests-product
+[1231 / 1454] SwiftAISDK
+[1244 / 1454] SwiftAISDK
+[1245 / 1454] SwiftAISDK
+[1246 / 1454] SwiftAISDK
+[1247 / 1454] SwiftAISDK
+[1248 / 1454] SwiftAISDK-product
+[1249 / 1454] SwiftAISDK-product
+[1250 / 1454] SwiftAISDK-product
+[1254 / 1454] HanlinMiniAppCoreTests-product
+[1255 / 1454] HanlinMiniAppCoreTests-product
+[1258 / 1456] HanlinScriptDeviceServicesTests-product
+[1258 / 1456] HanlinScriptStoreTests-product
+[1261 / 1460] HanlinScriptStoreTests-product
+[1263 / 1460] HanlinScriptStoreTests-product
+[1271 / 1472]
+[1273 / 1472]
+[1274 / 1472] HanlinScriptStoreTests-product
+[1276 / 1472] HanlinScriptStoreTests-product
+[1277 / 1472] HanlinScriptDeviceServicesTests-product
+[1280 / 1472] HanlinScriptDeviceServicesTests-product
+[1281 / 1472] HanlinScriptStoreTests-product
+[1283 / 1472] HanlinScriptStoreTests-product
+[1289 / 1472] HanlinScriptDeviceServicesTests-product
+[1293 / 1472] HanlinScriptDeviceServicesTests-product
+[1294 / 1472] HanlinScriptDeviceServicesTests-product
+[1296 / 1472] HanlinScriptWidgetOriginal
+[1299 / 1472]
+[1305 / 1473]
+[1307 / 1477] HanlinScriptCompiler
+[1310 / 1477] HanlinScriptCompiler
+[1315 / 1477] HanlinScriptCompiler
+[1316 / 1477] HanlinScriptDeviceServices-product
+[1320 / 1478] HanlinChatCore
+[1320 / 1478]
+[1321 / 1482] HanlinMiniAppCore-product
+[1323 / 1482] HanlinChatCore
+[1325 / 1482] HanlinChatCore
+[1332 / 1482] HanlinScriptCompiler
+[1334 / 1483]
+[1335 / 1488]
+[1337 / 1488] HanlinScriptUI
+[1338 / 1488] HanlinScriptUI
+[1339 / 1488] HanlinScriptUI
+[1345 / 1488] HanlinScriptUI
+[1351 / 1489] HanlinScriptUI
+[1355 / 1490] HanlinAppleCatalogExporter-product
+[1357 / 1494] HanlinScriptingApplicationRuntime
+[1358 / 1494] HanlinScriptingApplicationRuntime
+[1360 / 1494] HanlinScriptingApplicationRuntime
+[1366 / 1499] HanlinScriptingApplicationRuntime
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift:31:24: [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+ [0;36m29 |[0;0m     /// True in the widget extension, where WidgetKit draws the elements.
+ [0;36m30 |[0;0m     static let isWidgetExtension = Bundle.main.bundleURL.pathExtension == "appex"
+ [0;36m31 |[0;0m     private static let effectType: (any Decodable.Type)? = {
+    [0;36m|[0;0m                        |- [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+    [0;36m|[0;0m                        |- [1;39mnote: [1;39madd '@MainActor' to make static property 'effectType' part of global actor 'MainActor'[0;0m
+    [0;36m|[0;0m                        `- [1;39mnote: [1;39mdisable concurrency-safety checks if accesses are protected by an external synchronization mechanism[0;0m
+ [0;36m32 |[0;0m         guard isWidgetExtension else { return nil }
+ [0;36m33 |[0;0m         guard let type = _typeByName("9WidgetKit24_ClockHandRotationEffectV") as? any Decodable.Type else {
+
+[#MutableGlobalVariable]: <https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable>
+[1367 / 1499] HanlinScriptExtensions
+[1369 / 1499] HanlinScriptExtensions
+[1374 / 1499] HanlinScriptingApplicationRuntimeTests-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift:31:24: [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+ [0;36m29 |[0;0m     /// True in the widget extension, where WidgetKit draws the elements.
+ [0;36m30 |[0;0m     static let isWidgetExtension = Bundle.main.bundleURL.pathExtension == "appex"
+ [0;36m31 |[0;0m     private static let effectType: (any Decodable.Type)? = {
+    [0;36m|[0;0m                        |- [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+    [0;36m|[0;0m                        |- [1;39mnote: [1;39madd '@MainActor' to make static property 'effectType' part of global actor 'MainActor'[0;0m
+    [0;36m|[0;0m                        `- [1;39mnote: [1;39mdisable concurrency-safety checks if accesses are protected by an external synchronization mechanism[0;0m
+ [0;36m32 |[0;0m         guard isWidgetExtension else { return nil }
+ [0;36m33 |[0;0m         guard let type = _typeByName("9WidgetKit24_ClockHandRotationEffectV") as? any Decodable.Type else {
+
+[#MutableGlobalVariable]: <https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable>
+[1376 / 1499] HanlinScriptingApplicationRuntime
+[1377 / 1499] HanlinScriptingApplicationRuntime
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:98:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+ [0;36m96 |[0;0m     func validatedIntent() throws -> HanlinGenericWidgetActionIntent {
+ [0;36m97 |[0;0m         _ = try widgetExtensionCommand(commandJSON)
+ [0;36m98 |[0;0m         var intent = HanlinGenericWidgetActionIntent()
+    [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+ [0;36m99 |[0;0m         intent.commandJSON = commandJSON
+[0;36m100 |[0;0m         return intent
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:129:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m127 |[0;0m     func validatedIntent() throws -> HanlinSetWidgetValueIntent {
+[0;36m128 |[0;0m         _ = try widgetExtensionCommand(commandJSON)
+[0;36m129 |[0;0m         var intent = HanlinSetWidgetValueIntent()
+    [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m130 |[0;0m         intent.commandJSON = commandJSON
+[0;36m131 |[0;0m         intent.value = value
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[1377 / 1499] HanlinScriptExtensions
+[1380 / 1499] HanlinScriptingApplicationRuntimeTests-product
+[1382 / 1499]
+[1383 / 1500] HanlinScriptCompilerTests-product/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift:232:16: [1;33mwarning: [1;39mvalue 'commit' was defined but never used; consider replacing with boolean test[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m230 |[0;0m         var summary = "Storage consistency verified."
+ [0;36m231 |[0;0m 
+ [0;36m232 |[0;0m         if let commit {
+     [0;36m|[0;0m                `- [1;33mwarning: [1;39mvalue 'commit' was defined but never used; consider replacing with boolean test[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m233 |[0;0m             if let actual = actualRevPrefix, let expected = commitSnapPrefix, actual != expected {
+ [0;36m234 |[0;0m                 failingStage = "checkedRevision"
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+
+[1385 / 1500] HanlinScriptCompilerTests-product
+[1386 / 1500] AISDKProviderUtils
+[1388 / 1501] OpenAICompatibleProvider
+[1390 / 1501] GoogleProvider
+[1391 / 1504] HanlinLegacyWidgetStoreFixture
+[1391 / 1504] HanlinScriptDeviceServicesTests-product
+[1394 / 1504] AISDKJSONSchema
+[1401 / 1504] HanlinLegacyWidgetStoreFixture
+[1404 / 1504] HanlinLegacyWidgetStoreFixture
+[1410 / 1504] HanlinLegacyWidgetStoreFixture
+[1412 / 1508] HanlinScriptExtensionsTests-product
+[1414 / 1508] HanlinScriptCompilerTests-product
+[1423 / 1508]
+[1426 / 1508] SwiftAISDK
+[1429 / 1508] HanlinChatCore-product
+[1433 / 1509] HanlinChatCoreTests-product
+[1436 / 1509] HanlinScriptUI-product
+[1439 / 1513] HanlinScriptUI-product
+[1440 / 1513] HanlinScriptExtensions
+[1442 / 1513] HanlinChatCoreTests-product
+[1444 / 1513] HanlinChatCoreTests-product
+[1448 / 1513] HanlinScriptCompilerTests-product
+[1450 / 1514] HanlinScriptUITests-product
+[1451 / 1514] HanlinScriptUITests-product
+[1453 / 1518] HanlinScriptUITests-product
+[1454 / 1518] HanlinScriptUITests-product
+[1463 / 1518] HanlinScriptUITests-product
+[1469 / 1519] HanlinScriptUITests-product
+[1469 / 1519] HanlinScriptingApplicationRuntimeTests-product
+[1472 / 1523] HanlinScriptingApplicationRuntimeTests-product
+[1480 / 1523] HanlinScriptingApplicationRuntimeTests-product
+[1482 / 1523] HanlinScriptingApplicationRuntimeTests-product
+[1483 / 1523] HanlinScriptUITests-product
+[1487 / 1523]
+[1488 / 1523]
+[1493 / 1524] HanlinScriptExtensionsTests-product
+[1496 / 1530] HanlinScriptExtensionsTests-product
+[1500 / 1530] HanlinScriptExtensionsTests-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:155:15: [1;33mwarning: [1;39m'catch' block is unreachable because no errors are thrown in 'do' block[0;0m
+ [0;36m153 |[0;0m                 try output.seekToEnd()
+ [0;36m154 |[0;0m                 try output.write(contentsOf: bytes)
+ [0;36m155 |[0;0m             } catch {
+     [0;36m|[0;0m               `- [1;33mwarning: [1;39m'catch' block is unreachable because no errors are thrown in 'do' block[0;0m
+ [0;36m156 |[0;0m                 print("Original HTTP diagnostic could not record \(label)/\(phase): \(error)")
+ [0;36m157 |[0;0m             }
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:299:27: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m297 |[0;0m             try program.validate(engine: .scriptwidget)
+ [0;36m298 |[0;0m             try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(program.javaScript)
+ [0;36m299 |[0;0m             let context = try #require(JSContext())
+     [0;36m|[0;0m                           `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m300 |[0;0m             let native = try HanlinOriginalScriptWidgetSession(context: context,
+ [0;36m301 |[0;0m                 root: root.appending(path: label), identity: UUID().uuidString,
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[1501 / 1530] HanlinScriptingApplicationRuntimeTests-product
+[1504 / 1530] HanlinScriptExtensionsTests-product
+[1514 / 1530] HanlinScriptExtensionsTests-product
+macro expansion #expect:2:7: [1;33mwarning: [1;39mresult of call to 'contains' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+`- /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetExecutionLimitTests.swift:94:83: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m92 |[0;0m         let encoded = String(decoding: try JSONEncoder().encode(source), as: UTF8.self)
+ [0;36m93 |[0;0m         context.evaluateScript("__scriptWidgetPrepareEval(\(encoded))")
+ [0;36m94 |[0;0m         [4;39m#expect((context.exception?.toString() ?? "").contains("caller-selected"))[0;0m
+    [0;36m|[0;0m         `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall((context.exception?.toString() ?? "").self,calling: {
+[0;36m    |[0;0m[0;36m2 |[0;0m   $0?.contains($1)
+[0;36m    |[0;0m  [0;36m|[0;0m       `- [1;33mwarning: [1;39mresult of call to 'contains' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m    |[0;0m[0;36m3 |[0;0m },"caller-selected",expression: .__fromFunctionCall(.__fromSyntaxNode(#"(context.exception?.toString() ?? "")"#),"contains",(nil,.__fromStringLiteral(#""caller-selected""#, "caller-selected"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         let declaration = HanlinNativePresentationMetadata(engine: .scriptwidget, sourcePath: "view.jsx", sourceFormat: "jsx")
+ [0;36m96 |[0;0m         #expect(throws: (any Error).self) {
+
+macro expansion #expect:1:60: [1;33mwarning: [1;39mleft side of nil coalescing operator '??' has non-optional type 'String?', so the right side is never used[0;0m
+`- /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetExecutionLimitTests.swift:94:83: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m92 |[0;0m         let encoded = String(decoding: try JSONEncoder().encode(source), as: UTF8.self)
+ [0;36m93 |[0;0m         context.evaluateScript("__scriptWidgetPrepareEval(\(encoded))")
+ [0;36m94 |[0;0m         [4;39m#expect((context.exception?.toString() ?? "").contains("caller-selected"))[0;0m
+    [0;36m|[0;0m         `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall(([4;39mcontext.exception?.toString()[0;0m ?? "").self,calling: {
+[0;36m    |[0;0m  [0;36m|[0;0m                                                            `- [1;33mwarning: [1;39mleft side of nil coalescing operator '??' has non-optional type 'String?', so the right side is never used[0;0m
+[0;36m    |[0;0m[0;36m2 |[0;0m   $0?.contains($1)
+[0;36m    |[0;0m[0;36m3 |[0;0m },"caller-selected",expression: .__fromFunctionCall(.__fromSyntaxNode(#"(context.exception?.toString() ?? "")"#),"contains",(nil,.__fromStringLiteral(#""caller-selected""#, "caller-selected"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         let declaration = HanlinNativePresentationMetadata(engine: .scriptwidget, sourcePath: "view.jsx", sourceFormat: "jsx")
+ [0;36m96 |[0;0m         #expect(throws: (any Error).self) {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift:386:17: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m384 |[0;0m 
+[0;36m385 |[0;0m         let invalidIdentityRequest = Task<Void, Error> {
+[0;36m386 |[0;0m             var intent = HanlinInvokeScriptActionIntent(
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m387 |[0;0m                 identity: identity, actionName: "runRuntime", parametersJSON: parameters)
+[0;36m388 |[0;0m             intent.installedPackageID = "../Installed"
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[1515 / 1530] HanlinChatCoreTests-product
+[1516 / 1530] HanlinChatCoreTests-product
+[1517 / 1530] HanlinChatCoreTests-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:93:69: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'context.objectForKeyedSubscript("__captured")' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m91 |[0;0m                 context.setObject(begin, forKeyedSubscript: "__beginOriginalPromise" as NSString)
+ [0;36m92 |[0;0m                 context.evaluateScript("globalThis.__originalSettlements = []; globalThis.__captured = {token:'original'};")
+ [0;36m93 |[0;0m                 capturedObject = JSManagedValue(value: try #require([4;39mcontext.objectForKeyedSubscript("__captured")[0;0m))
+    [0;36m|[0;0m                                                                     `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'context.objectForKeyedSubscript("__captured")' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m94 |[0;0m                 context.evaluateScript("""
+ [0;36m95 |[0;0m                     (async function(captured) {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:123:16: [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m121 |[0;0m 
+[0;36m122 |[0;0m     func resolve(_ value: String) {
+[0;36m123 |[0;0m         native.onJavaScriptQueue [4;39m{ autoreleasepool { operation.resolve?.call(withArguments: [value]) } }[0;0m
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m124 |[0;0m     }
+[0;36m125 |[0;0m 
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:127:16: [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m125 |[0;0m 
+[0;36m126 |[0;0m     func reject(_ value: String) {
+[0;36m127 |[0;0m         native.onJavaScriptQueue [4;39m{ autoreleasepool { operation.reject?.call(withArguments: [value]) } }[0;0m
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m128 |[0;0m     }
+[0;36m129 |[0;0m 
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[1520 / 1530] HanlinScriptingApplicationRuntimeTests-product
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:368:53: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'HanlinOriginalScriptWidgetSession.supportScript("util.js")' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m366 |[0;0m                 context.exceptionHandler = { _, error in failed(error?.toString() ?? "Native HTTP fixture exception") }
+ [0;36m367 |[0;0m                 context.evaluateScript("globalThis.$storage = {set: __httpTestStore};")
+ [0;36m368 |[0;0m                 context.evaluateScript(try #require([4;39mHanlinOriginalScriptWidgetSession.supportScript("util.js")[0;0m))
+     [0;36m|[0;0m                                                     `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'HanlinOriginalScriptWidgetSession.supportScript("util.js")' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m369 |[0;0m                 context.evaluateScript(program.javaScript)
+ [0;36m370 |[0;0m                 recordStage(label, "evaluating")
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1488:13: [1;33mwarning: [1;39mvariable 'toggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1486 |[0;0m         let toggleCommand = HanlinWidgetActionCommand(context: context, actionID: "backup", desiredValue: false)
+[0;36m1487 |[0;0m         let toggleOriginal = try HanlinSetWidgetValueIntent(command: toggleCommand, value: false)
+[0;36m1488 |[0;0m         var toggle = try HanlinSetExtensionWidgetValueIntent(wrapping: toggleOriginal)
+     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'toggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1489 |[0;0m         for value in [true, true, false, false] {
+[0;36m1490 |[0;0m             // App Intents may restore the intended Boolean after initialization.
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1538:17: [1;33mwarning: [1;39mvariable 'restored' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1536 |[0;0m             // Exercise the real entry points with parameters restored by the OS,
+[0;36m1537 |[0;0m             // so initializer-only validation cannot admit a different context.
+[0;36m1538 |[0;0m             var restored = HanlinWidgetExtensionActionIntent()
+     [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'restored' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1539 |[0;0m             restored.commandJSON = original.commandJSON
+[0;36m1540 |[0;0m             await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1543:17: [1;33mwarning: [1;39mvariable 'restoredToggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1541 |[0;0m                 _ = try await restored.perform()
+[0;36m1542 |[0;0m             }
+[0;36m1543 |[0;0m             var restoredToggle = HanlinSetExtensionWidgetValueIntent()
+     [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'restoredToggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1544 |[0;0m             restoredToggle.commandJSON = originalToggle.commandJSON
+[0;36m1545 |[0;0m             restoredToggle.value = true
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1550:13: [1;33mwarning: [1;39mvariable 'oversized' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1548 |[0;0m             }
+[0;36m1549 |[0;0m         }
+[0;36m1550 |[0;0m         var oversized = HanlinWidgetExtensionActionIntent()
+     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'oversized' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1551 |[0;0m         oversized.commandJSON = String(repeating: " ", count: 256 * 1_024 + 1)
+[0;36m1552 |[0;0m         await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1555:13: [1;33mwarning: [1;39mvariable 'malformed' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1553 |[0;0m             _ = try await oversized.perform()
+[0;36m1554 |[0;0m         }
+[0;36m1555 |[0;0m         var malformed = HanlinSetExtensionWidgetValueIntent()
+     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'malformed' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m1556 |[0;0m         malformed.commandJSON = "{"
+[0;36m1557 |[0;0m         await #expect(throws: DecodingError.self) {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1586:25: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])' never equals 'nil' (from macro 'require')[0;0m
+[0;36m1584 |[0;0m     let image = try #require(renderer.cgImage)
+[0;36m1585 |[0;0m     #expect(image.width == 360 && image.height == 320)
+[0;36m1586 |[0;0m     return try #require([4;39mNSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])[0;0m)
+     [0;36m|[0;0m                         `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])' never equals 'nil' (from macro 'require')[0;0m
+[0;36m1587 |[0;0m }
+[0;36m1588 |[0;0m #endif
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:310:21: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m308 |[0;0m         for invalid in ["", "latest", "../ResumeQueue", validID.uuidString + "/result"] {
+[0;36m309 |[0;0m             let invalidReader = Task<Void, Error> {
+[0;36m310 |[0;0m                 var intent = HanlinGetInvocationResultIntent()
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m311 |[0;0m                 intent.invocationID = invalid
+[0;36m312 |[0;0m                 withUnsafeCurrentTask { $0?.cancel() }
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:374:13: [1;33mwarning: [1;39mvariable 'ordinary' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m372 |[0;0m             forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
+[0;36m373 |[0;0m         let id = UUID().uuidString
+[0;36m374 |[0;0m         var ordinary = HanlinAwaitInvocationResultIntent()
+    [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'ordinary' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m375 |[0;0m         ordinary.invocationID = id
+[0;36m376 |[0;0m         do {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:383:17: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m381 |[0;0m 
+[0;36m382 |[0;0m         let request = Task<Void, Error> {
+[0;36m383 |[0;0m             var intent = HanlinAwaitInvocationResultIntent()
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m384 |[0;0m             intent.invocationID = id
+[0;36m385 |[0;0m             // Cancel before the public perform await; no scheduling race or host injection.
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift:396:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m394 |[0;0m     @Test(arguments: ["", "latest", "../ResumeQueue"])
+[0;36m395 |[0;0m     func cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value: String) async throws {
+[0;36m396 |[0;0m         var intent = HanlinCancelInvocationIntent()
+    [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m397 |[0;0m         intent.invocationID = value
+[0;36m398 |[0;0m         do {
+
+/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift:577:21: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m575 |[0;0m         for invalid in ["", "latest", "../ResumeQueue", validID.uuidString + "/result"] {
+[0;36m576 |[0;0m             let invalidRequest = Task<Void, Error> {
+[0;36m577 |[0;0m                 var intent = HanlinCancelInvocationIntent()
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m578 |[0;0m                 intent.invocationID = invalid
+[0;36m579 |[0;0m                 withUnsafeCurrentTask { $0?.cancel() }
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[1524 / 1530] HanlinScriptExtensionsTests-product
+[1526 / 1530] HanlinScriptExtensionsTests-product
+[1527 / 1530] HanlinScriptExtensionsTests-product
+[1528 / 1530] HanlinScriptExtensionsTests-product
+Build complete! (228.97 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Script Mini App registration and discovery" started.
+◇ Test "Prepared action identifiers preserve export case, round trip, and reject malformed values" started.
+◇ Test "Every plural capability member must be a string without partial-list recovery" started.
+◇ Test "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" started.
+◇ Test "Stored package snapshot conforms to HanlinMiniAppRegistration and validates" started.
+◇ Test "Ambiguous assistant kinds need an exact registered handler without foreground fallback" started.
+◇ Test "Legacy descriptor JSON without supportedExposures decodes seamlessly with default derivation" started.
+◇ Test "HanlinScriptPackageDiscovery discovers registrations and builds catalog snapshot" started.
+◇ Test "Normal legacy foreground script package gets expected app/index.tsx behavior" started.
+◇ Test "Prepared action exports retain their identities behind one canonical App Intent bridge" started.
+◇ Test "Present non-array action capabilities reject registration even with a valid singular" started.
+◇ Test "Unknown and future exposure raw values survive Codable round-trip" started.
+◇ Test "NativeScript package preserves nativeScript implementation, runtimeProfile, and exposures" started.
+◇ Test "Several dedicated assistant tools preserve their sources, configuration and installed identities" started.
+◇ Test "Exposure-only package does not get fake .app entrypoint and retains declared exposures in catalog snapshot" started.
+◇ Test "Prepared action handlers resolve to the installed bundle without a second source prefix" started.
+◇ Test "Different App Intent handlers, runtimes and context sets remain conflicting canonical routes" started.
+◇ Test "Explicit plural capabilities override every legacy singular shape without union" started.
+◇ Test "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test "Declared action schemas preserve exact values through registration and the original catalog" started.
+◇ Test "Declared schema dialects are preserved as metadata without asserting engine support" started.
+◇ Test "Identical foreground entries still violate the canonical unique-kind contract" started.
+◇ Test "Absent action schemas preserve the original input default and absent output" started.
+◇ Test "Different assistant identities cannot alias the same dedicated handler" started.
+◇ Test "Absent plural capabilities preserve valid legacy singleton identifiers" started.
+◇ Test "Ignored malformed action entries retain their original omission and valid action order" started.
+◇ Test "Legacy-format NativeScript package with hanlinRuntime manifest field resolves to .nativeScript" started.
+◇ Test "Manifest declared supportedExposures (translation_ui, widget, app_intent) are exposed in appDescriptor" started.
+◇ Test "Plural capability identifiers propagate the original typed error without normalization" started.
+◇ Test "Package entrypoint kinds bridge bidirectionally to canonical kinds" started.
+◇ Test case passing 1 argument json → "null" to "Every plural capability member must be a string without partial-list recovery" started.
+◇ Test case passing 1 argument json → "true" to "Every plural capability member must be a string without partial-list recovery" started.
+✘ Test "Every plural capability member must be a string without partial-list recovery" recorded an issue with 1 argument json → "null" at HanlinScriptMiniAppRegistrationTests.swift:1052:25: Issue recorded
+↳ An invalid member must reject the whole action instead of keeping valid members
+✘ Test "Every plural capability member must be a string without partial-list recovery" recorded an issue with 1 argument json → "true" at HanlinScriptMiniAppRegistrationTests.swift:1052:25: Issue recorded
+↳ An invalid member must reject the whole action instead of keeping valid members
+◇ Test case passing 1 argument json → "0" to "Every plural capability member must be a string without partial-list recovery" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → "null" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 1 argument json → "{}" to "Every plural capability member must be a string without partial-list recovery" started.
+✘ Test "Every plural capability member must be a string without partial-list recovery" recorded an issue with 1 argument json → "0" at HanlinScriptMiniAppRegistrationTests.swift:1052:25: Issue recorded
+↳ An invalid member must reject the whole action instead of keeping valid members
+◇ Test case passing 1 argument json → "[]" to "Every plural capability member must be a string without partial-list recovery" started.
+✘ Test "Every plural capability member must be a string without partial-list recovery" recorded an issue with 1 argument json → "{}" at HanlinScriptMiniAppRegistrationTests.swift:1052:25: Issue recorded
+↳ An invalid member must reject the whole action instead of keeping valid members
+✘ Test "Every plural capability member must be a string without partial-list recovery" recorded an issue with 1 argument json → "[]" at HanlinScriptMiniAppRegistrationTests.swift:1052:25: Issue recorded
+↳ An invalid member must reject the whole action instead of keeping valid members
+◇ Test case passing 2 arguments field → "inputSchema", json → "true" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 1 argument runtime → .hanlinNativeScript to "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" started.
+◇ Test case passing 1 argument runtime → .hanlinExpo to "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → "[]" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → ""schema"" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → "{"$schema":1}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → "{"$schema":"relative"}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → "null" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → "true" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → "[]" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → ""schema"" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → "{"$schema":1}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 1 argument json → "null" to "Present non-array action capabilities reject registration even with a valid singular" started.
+✘ Test "Present non-array action capabilities reject registration even with a valid singular" recorded an issue with 1 argument json → "null" at HanlinScriptMiniAppRegistrationTests.swift:1033:25: Issue recorded
+↳ A present malformed plural field must not fall back to the singular capability
+◇ Test case passing 1 argument json → ""storage"" to "Present non-array action capabilities reject registration even with a valid singular" started.
+✘ Test "Present non-array action capabilities reject registration even with a valid singular" recorded an issue with 1 argument json → ""storage"" at HanlinScriptMiniAppRegistrationTests.swift:1033:25: Issue recorded
+↳ A present malformed plural field must not fall back to the singular capability
+◇ Test case passing 2 arguments field → "outputSchema", json → "{"$schema":"relative"}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 1 argument json → "true" to "Present non-array action capabilities reject registration even with a valid singular" started.
+✘ Test "Present non-array action capabilities reject registration even with a valid singular" recorded an issue with 1 argument json → "true" at HanlinScriptMiniAppRegistrationTests.swift:1033:25: Issue recorded
+↳ A present malformed plural field must not fall back to the singular capability
+◇ Test case passing 1 argument json → "0" to "Present non-array action capabilities reject registration even with a valid singular" started.
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Present non-array action capabilities reject registration even with a valid singular" recorded an issue with 1 argument json → "0" at HanlinScriptMiniAppRegistrationTests.swift:1033:25: Issue recorded
+↳ A present malformed plural field must not fall back to the singular capability
+◇ Test case passing 1 argument json → "{}" to "Present non-array action capabilities reject registration even with a valid singular" started.
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Present non-array action capabilities reject registration even with a valid singular" recorded an issue with 1 argument json → "{}" at HanlinScriptMiniAppRegistrationTests.swift:1033:25: Issue recorded
+↳ A present malformed plural field must not fall back to the singular capability
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["inter-app.share", "storage"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["inter-app.share", "storage"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["inter-app.share", "storage"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["inter-app.share", "storage"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["inter-app.share", "storage"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["inter-app.share", "storage"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+◇ Test case passing 1 argument singularJSON → ""network.fetch"" to "Explicit plural capabilities override every legacy singular shape without union" started.
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "storage", "inter-app.share"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "storage", "inter-app.share"]
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → ""network.fetch"" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["network.fetch"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "storage", "inter-app.share"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "storage", "inter-app.share"]
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → ""network.fetch"" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["network.fetch"]
+↳   declared → []
+◇ Test case passing 1 argument singularJSON → ""Storage"" to "Explicit plural capabilities override every legacy singular shape without union" started.
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "storage", "inter-app.share"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "storage", "inter-app.share"]
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → ""Storage"" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → ""Storage"" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+◇ Test case passing 1 argument singularJSON → "absent" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test case passing 1 argument singularJSON → "null" to "Explicit plural capabilities override every legacy singular shape without union" started.
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "null" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "null" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+◇ Test case passing 1 argument singularJSON → "null" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test case passing 1 argument singularJSON → "true" to "Explicit plural capabilities override every legacy singular shape without union" started.
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "true" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "true" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinNativeScript at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+◇ Test case passing 1 argument singularJSON → "true" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" recorded an issue with 1 argument runtime → .hanlinExpo at HanlinScriptMiniAppRegistrationTests.swift:965:17: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+◇ Test case passing 1 argument runtime → .hanlinExpo to "Declared action schemas preserve exact values through registration and the original catalog" started.
+◇ Test case passing 1 argument singularJSON → "0" to "Explicit plural capabilities override every legacy singular shape without union" started.
+◇ Test case passing 1 argument singularJSON → "0" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "0" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+◇ Test case passing 1 argument runtime → .hanlinNativeScript to "Declared action schemas preserve exact values through registration and the original catalog" started.
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "0" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+◇ Test case passing 1 argument singularJSON → "[]" to "Explicit plural capabilities override every legacy singular shape without union" started.
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "[]" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "[]" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+◇ Test case passing 1 argument singularJSON → "[]" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test case passing 1 argument singularJSON → "{}" to "Explicit plural capabilities override every legacy singular shape without union" started.
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "{}" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → ["storage", "inter-app.share"]
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" recorded an issue with 1 argument singularJSON → "{}" at HanlinScriptMiniAppRegistrationTests.swift:988:13: Expectation failed: action.capabilities.map(\.rawValue) == declared
+↳ action.capabilities.map(\.rawValue) == declared → false
+↳   action.capabilities.map(\.rawValue) → ["inter-app.share"]
+↳   declared → []
+◇ Test case passing 1 argument singularJSON → "{}" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test case passing 1 argument singularJSON → """" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test case passing 1 argument singularJSON → ""Storage"" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test case passing 1 argument singularJSON → "" storage"" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test case passing 1 argument singularJSON → ""storage..read"" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test case passing 1 argument singularJSON → ""תוכן"" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test case passing 1 argument singularJSON → ""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"" to "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" started.
+◇ Test case passing 1 argument capability → "storage" to "Absent plural capabilities preserve valid legacy singleton identifiers" started.
+◇ Test case passing 1 argument capability → "inter-app.share" to "Absent plural capabilities preserve valid legacy singleton identifiers" started.
+✘ Test "Ignored malformed action entries retain their original omission and valid action order" recorded an issue at HanlinScriptMiniAppRegistrationTests.swift:1105:9: Expectation failed: descriptor.actions.map { $0.capabilities.map(\.rawValue) } == [
+            ["storage", "inter-app.share"], []
+        ]
+↳ descriptor.actions.map { $0.capabilities.map(\.rawValue) } == [
+              ["storage", "inter-app.share"], []
+          ] → false
+↳   descriptor.actions.map { $0.capabilities.map(\.rawValue) } → [["inter-app.share"], ["inter-app.share"]]
+↳   [
+                ["storage", "inter-app.share"], []
+            ] → [["storage", "inter-app.share"], []]
+◇ Test case passing 1 argument capability → "network.fetch" to "Absent plural capabilities preserve valid legacy singleton identifiers" started.
+◇ Test case passing 1 argument capability → "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" to "Absent plural capabilities preserve valid legacy singleton identifiers" started.
+◇ Test case passing 1 argument capability → "" to "Plural capability identifiers propagate the original typed error without normalization" started.
+◇ Test case passing 1 argument capability → "Storage" to "Plural capability identifiers propagate the original typed error without normalization" started.
+◇ Test case passing 1 argument capability → " storage" to "Plural capability identifiers propagate the original typed error without normalization" started.
+✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+↳ An invalid plural identifier must not become a legacy default or a partial list
+✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "Storage" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+↳ An invalid plural identifier must not become a legacy default or a partial list
+◇ Test case passing 1 argument capability → "storage " to "Plural capability identifiers propagate the original typed error without normalization" started.
+◇ Test case passing 1 argument capability → "storage..read" to "Plural capability identifiers propagate the original typed error without normalization" started.
+✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → " storage" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+↳ An invalid plural identifier must not become a legacy default or a partial list
+◇ Test case passing 1 argument capability → ".storage" to "Plural capability identifiers propagate the original typed error without normalization" started.
+✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "storage " at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+↳ An invalid plural identifier must not become a legacy default or a partial list
+✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "storage..read" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+↳ An invalid plural identifier must not become a legacy default or a partial list
+◇ Test case passing 1 argument capability → "storage-" to "Plural capability identifiers propagate the original typed error without normalization" started.
+◇ Test case passing 1 argument capability → "תוכן" to "Plural capability identifiers propagate the original typed error without normalization" started.
+✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → ".storage" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+↳ An invalid plural identifier must not become a legacy default or a partial list
+◇ Test case passing 1 argument capability → "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" to "Plural capability identifiers propagate the original typed error without normalization" started.
+✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "storage-" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+↳ An invalid plural identifier must not become a legacy default or a partial list
+✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "תוכן" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+↳ An invalid plural identifier must not become a legacy default or a partial list
+✘ Test "Plural capability identifiers propagate the original typed error without normalization" recorded an issue with 1 argument capability → "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" at HanlinScriptMiniAppRegistrationTests.swift:1078:25: Issue recorded
+↳ An invalid plural identifier must not become a legacy default or a partial list
+✘ Test "Every plural capability member must be a string without partial-list recovery" with 5 test cases failed after 0.050 seconds with 5 issues.
+✔ Test "Malformed declared action schemas fail registration instead of being discarded" with 12 test cases passed after 0.050 seconds.
+✔ Test "Prepared action identifiers preserve export case, round trip, and reject malformed values" passed after 0.050 seconds.
+✔ Test "Stored package snapshot conforms to HanlinMiniAppRegistration and validates" passed after 0.050 seconds.
+✔ Test "Ambiguous assistant kinds need an exact registered handler without foreground fallback" passed after 0.050 seconds.
+✔ Test "Legacy descriptor JSON without supportedExposures decodes seamlessly with default derivation" passed after 0.050 seconds.
+✔ Test "HanlinScriptPackageDiscovery discovers registrations and builds catalog snapshot" passed after 0.050 seconds.
+✔ Test "Prepared action exports retain their identities behind one canonical App Intent bridge" passed after 0.050 seconds.
+✔ Test "Normal legacy foreground script package gets expected app/index.tsx behavior" passed after 0.050 seconds.
+✔ Test "Unknown and future exposure raw values survive Codable round-trip" passed after 0.050 seconds.
+✘ Test "Present non-array action capabilities reject registration even with a valid singular" with 5 test cases failed after 0.050 seconds with 5 issues.
+✔ Test "NativeScript package preserves nativeScript implementation, runtimeProfile, and exposures" passed after 0.050 seconds.
+✔ Test "Several dedicated assistant tools preserve their sources, configuration and installed identities" passed after 0.050 seconds.
+✔ Test "Exposure-only package does not get fake .app entrypoint and retains declared exposures in catalog snapshot" passed after 0.050 seconds.
+✔ Test "Prepared action handlers resolve to the installed bundle without a second source prefix" passed after 0.050 seconds.
+✔ Test "Different App Intent handlers, runtimes and context sets remain conflicting canonical routes" passed after 0.050 seconds.
+✘ Test "Explicit plural capabilities override every legacy singular shape without union" with 7 test cases failed after 0.050 seconds with 14 issues.
+✔ Test "Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks" with 12 test cases passed after 0.050 seconds.
+✘ Test "Plural action capabilities retain order, emptiness, duplicates, grants and contracts" with 2 test cases failed after 0.050 seconds with 30 issues.
+✔ Test "Declared schema dialects are preserved as metadata without asserting engine support" passed after 0.050 seconds.
+✔ Test "Identical foreground entries still violate the canonical unique-kind contract" passed after 0.050 seconds.
+✔ Test "Declared action schemas preserve exact values through registration and the original catalog" with 2 test cases passed after 0.050 seconds.
+✔ Test "Absent action schemas preserve the original input default and absent output" passed after 0.050 seconds.
+✔ Test "Different assistant identities cannot alias the same dedicated handler" passed after 0.050 seconds.
+✘ Test "Ignored malformed action entries retain their original omission and valid action order" failed after 0.050 seconds with 1 issue.
+✔ Test "Absent plural capabilities preserve valid legacy singleton identifiers" with 4 test cases passed after 0.050 seconds.
+✔ Test "Legacy-format NativeScript package with hanlinRuntime manifest field resolves to .nativeScript" passed after 0.050 seconds.
+✔ Test "Package entrypoint kinds bridge bidirectionally to canonical kinds" passed after 0.050 seconds.
+✔ Test "Manifest declared supportedExposures (translation_ui, widget, app_intent) are exposed in appDescriptor" passed after 0.050 seconds.
+✘ Test "Plural capability identifiers propagate the original typed error without normalization" with 9 test cases failed after 0.050 seconds with 9 issues.
+✘ Suite "Script Mini App registration and discovery" failed after 0.051 seconds with 64 issues.
+✘ Test run with 30 tests in 1 suite failed after 0.051 seconds with 64 issues.
+Note: Some test targets reported failures:
+  - HanlinScriptStoreTests (Swift Testing)

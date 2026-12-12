@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "kind": "CORE_CAPABILITY_SET_SINGLE_ORIGINAL_ARTIFACT_ACTUAL_REVIEW_1",
+  "verdict": "CLEAR_ACTUAL_ARCHIVE_AND_ORIGINAL_PLATFORM_PACKAGE_11_METHODS_22_CASES",
+  "repository": "davidpovarsky/hanlin-ai",
+  "supplementsWithoutModifying": {
+    "actualPackagePeer": {
+      "gitBlob": "337c080cd50d7a4ecbd2761518262e11ce74cce7",
+      "bytes": 25446,
+      "sha256": "36813ad2971d7de4fcf9e03410fe6c9956dbeda95650f84d6989505f0c4d2810",
+      "fullReadback": true
+    },
+    "jobLog": {
+      "gitBlob": "0405b0fbb3d29548e25fd2a3e337aafbd91c266c",
+      "bytes": 117016,
+      "sha256": "997726a4f3e7d28243c8a6bec0ed9febcf6105e3e2d38f6cb19a9c5efe3f48d4",
+      "fullReadback": true
+    },
+    "providerMetadata": {
+      "gitBlob": "53435a9743178cf3ac49aa4c49e989542d25507c",
+      "bytes": 39182,
+      "sha256": "9cce023843365e10cb29667cb2c7b4c6713cf532ea93b91fe518af9238344727",
+      "fullReadback": true
+    }
+  },
+  "sourceCohort": {
+    "head": "154cecc8d5dfde79f8f9972e39a7f104576fa889",
+    "tree": "0ef15b269d07abb797080407f531e75ae72fbee5",
+    "parent": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+    "branch": "qa/core-capability-set-20261212-3be487f3",
+    "exactChangedPaths": [
+      {
+        "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+        "sha": "040e4fd169cc7621f014f218154d929dc60164c1",
+        "status": "modified",
+        "additions": 14,
+        "deletions": 15
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "sha": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+        "status": "modified",
+        "additions": 26,
+        "deletions": 3
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+        "sha": "e8c30eada8938857e0f87e6312d170db15659cd3",
+        "status": "modified",
+        "additions": 55,
+        "deletions": 0
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+        "sha": "143e7461d54c91dd013b952e12b533cda4467cb1",
+        "status": "modified",
+        "additions": 40,
+        "deletions": 0
+      }
+    ],
+    "sourceReceipt": "b18d5f2294cec22afda578a5483c95dfef44f11d",
+    "sourcePeer": "d989ac3730a8690c5cac2e503532dedc61a62813",
+    "originalWorkflow": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+    "sourceScope": "The GitHub checkout/full-head proof and exact four-path candidate comparison are recorded in the prior actual peer. ZIP logs add full byte custody; they are not an independent source checkout or app Host build."
+  },
+  "hostedRun": {
+    "workflowID": 360824688,
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "runID": 48931640615,
+    "jobID": 150495085927,
+    "event": "workflow_dispatch",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "selection": "brokerCapabilitySet|HanlinMiniAppResponseValidationTests",
+    "originalNodePrerequisite": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "swiftMethods": [
+      {
+        "method": "invalidPlanCannotStartTheHandler",
+        "expandedCases": 2,
+        "exactPassLine": "2026-12-12T04:43:39.5235220Z ✔ Test invalidPlanCannotStartTheHandler(timed:) with 2 test cases passed after 0.011 seconds."
+      },
+      {
+        "method": "cancellationAtEitherValidationStageCannotSucceed",
+        "expandedCases": 2,
+        "exactPassLine": "2026-12-12T04:43:39.5236950Z ✔ Test cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) with 2 test cases passed after 0.011 seconds."
+      },
+      {
+        "method": "capabilitySetPreservesValidatedResponses",
+        "expandedCases": 2,
+        "exactPassLine": "2026-12-12T04:43:39.5238090Z ✔ Test capabilitySetPreservesValidatedResponses(selectedCapability:) with 2 test cases passed after 0.011 seconds."
+      },
+      {
+        "method": "authorizationPrecedesPlanPreparation",
+        "expandedCases": 1,
+        "exactPassLine": "2026-12-12T04:43:39.5238960Z ✔ Test authorizationPrecedesPlanPreparation() passed after 0.011 seconds."
+      },
+      {
+        "method": "cancelledInvocationDoesNotPoisonThePublishedRoute",
+        "expandedCases": 1,
+        "exactPassLine": "2026-12-12T04:43:39.5240440Z ✔ Test cancelledInvocationDoesNotPoisonThePublishedRoute() passed after 0.011 seconds."
+      },
+      {
+        "method": "rejectedResponseCannotReturnOrRecordSuccess",
+        "expandedCases": 2,
+        "exactPassLine": "2026-12-12T04:43:39.5241430Z ✔ Test rejectedResponseCannotReturnOrRecordSuccess(timed:) with 2 test cases passed after 0.012 seconds."
+      },
+      {
+        "method": "responseSizeGuardPrecedesValidation",
+        "expandedCases": 2,
+        "exactPassLine": "2026-12-12T04:43:39.5242620Z ✔ Test responseSizeGuardPrecedesValidation(timed:) with 2 test cases passed after 0.012 seconds."
+      },
+      {
+        "method": "genericFailuresKeepErrorIdentityWithoutAuditingDescriptions",
+        "expandedCases": 6,
+        "exactPassLine": "2026-12-12T04:43:39.5243810Z ✔ Test genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed:stage:) with 6 test cases passed after 0.012 seconds."
+      },
+      {
+        "method": "routeReplacementCannotChangeAnInflightResultContract",
+        "expandedCases": 1,
+        "exactPassLine": "2026-12-12T04:43:39.5290990Z ✔ Test routeReplacementCannotChangeAnInflightResultContract() passed after 0.012 seconds."
+      },
+      {
+        "method": "brokerCapabilitySet",
+        "expandedCases": 1,
+        "exactPassLine": "2026-12-12T04:43:39.5293550Z ✔ Test \"A route accepts its declared capabilities and preserves authorization, replacement, and unregister\" passed after 0.003 seconds."
+      },
+      {
+        "method": "legacyAndValidatedResponsesKeepExactIdentity",
+        "expandedCases": 2,
+        "exactPassLine": "2026-12-12T04:43:39.5296460Z ✔ Test legacyAndValidatedResponsesKeepExactIdentity(timed:) with 2 test cases passed after 0.012 seconds."
+      }
+    ],
+    "frameworkMethods": 11,
+    "expandedCases": 22,
+    "suites": 2,
+    "parameterizedArgumentStarts": 18,
+    "unparameterizedMethods": 4,
+    "allPriorResponseCasesActuallyExecuted": 19,
+    "newFactoryCapabilityCases": [
+      "inter-app.share",
+      "inter-app.reply"
+    ],
+    "donorCapabilitySetFrameworkCase": 1,
+    "donorSevenAssertionsAreNotSevenFrameworkCases": true,
+    "missingOrSkippedSelectedCases": [],
+    "unselectedTestsNotAccepted": true,
+    "otherJobsActuallySkipped": 2
+  },
+  "reader": {
+    "parent": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+    "source": {
+      "gitBlob": "5c1509106620eb251a75507dc0792df53f672251",
+      "bytes": 1923,
+      "sha256": "c3fc2997c9b513c41702a86e4d7099028d518a615f5edf6fc285a0a4261a6eee",
+      "fullReadback": true
+    },
+    "sourceDeltaAndWholeInverse": {
+      "gitBlob": "8cd54214c6fb45424f9cfd4a91435f725a1b873e",
+      "bytes": 4002,
+      "sha256": "8c35dbd445f0626630efd35b485814f29662b37e648d0538cec631b4e57e021e",
+      "fullReadback": true
+    },
+    "artifactGETsExecuted": 1,
+    "wholeAlarmSeconds": 35,
+    "perGETSeconds": 12,
+    "normalUIDRequired": 999,
+    "threeAllowedMembers": true,
+    "expandedZIPLessThanOneMiB": true
+  },
+  "actualRead": {
+    "jobID": "job_0122cb83e0d3",
+    "status": "succeeded",
+    "exitCode": 0,
+    "startedAt": "2026-12-12T04:52:55.135597+00:00",
+    "finishedAt": "2026-12-12T04:52:55.803881+00:00",
+    "durationSeconds": 0.67,
+    "outputTruncated": false,
+    "hostname": "development-server",
+    "uid": 999,
+    "payloadFilesWritten": 0,
+    "extractedToFilesystem": false,
+    "rawResult": {
+      "gitBlob": "8ce668889896cc1d3724947ca8cf90549585f478",
+      "bytes": 67781,
+      "sha256": "b5357389fe7993e784a75fc428580ab788c52c1d5420ba3fd7bc9b41c6ad6b2f",
+      "fullReadback": true
+    },
+    "fullProviderTerminalAndExactOutput": {
+      "gitBlob": "5906f22e77e81bcc5e7ff2bf5727982e5d73ec57",
+      "bytes": 72711,
+      "sha256": "c046e11fab9d7cb677881754a7f6ddca607ac4af5b656b8d3b92cda6a003409c",
+      "fullReadback": true
+    }
+  },
+  "archive": {
+    "id": 16598690807,
+    "name": "widget-package-evidence-48931640615",
+    "run": 48931640615,
+    "head": "154cecc8d5dfde79f8f9972e39a7f104576fa889",
+    "bytes": 10431,
+    "sha256": "84d31d5b8b0423cc650e5f0ac723ca30f4567604a3875dd3ae4f33293875ff43",
+    "computedBinaryGitBlob": "290349121066fdff9feff09c6a2fb006c1870829",
+    "binaryGitBlobWasNotPublished": true,
+    "providerSizeAndSHAExact": true,
+    "allBytesRead": true,
+    "originalGETReturncode": 0,
+    "ZIPEntryCount": 3,
+    "exactUniqueNamesVerified": true,
+    "allEntriesCRCVerifiedByFullRead": true,
+    "totalExpandedBytes": 61134,
+    "expiresAt": "2026-12-26T04:44:10Z",
+    "members": [
+      {
+        "path": "javascript-tests.log",
+        "gitBlob": "0897450b4d4266832bb58012fc04659fa6e1aea5",
+        "bytes": 922,
+        "sha256": "ccf37b7963c81a1c45f3e2160bc10d16f23a95e47bdbf4ea8acc8dd050af67f5",
+        "CRC32": 760855502,
+        "fullReadback": true
+      },
+      {
+        "path": "package-tests.log",
+        "gitBlob": "60293b3f8acabf22eba7a619526f819a6767150f",
+        "bytes": 60083,
+        "sha256": "47adaeae1be9dabd571d649dcb9a500f82039ee59937e4c006e5ee6006109a1f",
+        "CRC32": 3634175057,
+        "fullReadback": true
+      },
+      {
+        "path": "toolchain.log",
+        "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+        "bytes": 129,
+        "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+        "CRC32": 419297184,
+        "fullReadback": true
+      }
+    ]
+  },
+  "wholeConsoleJoins": {
+    "transformation": "Remove only each GitHub ISO8601 timestamp prefix (and possible initial BOM); retain all output bytes, ANSI escapes, line order and newlines.",
+    "normalizationRegex": "^\\uFEFF?\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d+Z ",
+    "normalizedConsoleSHA256": "829303ab2847a4e4708e9da40e8599312161f4b6d347a4c93f6382cb8287aedf",
+    "members": [
+      {
+        "path": "javascript-tests.log",
+        "bytes": 922,
+        "gitBlob": "0897450b4d4266832bb58012fc04659fa6e1aea5",
+        "sha256": "ccf37b7963c81a1c45f3e2160bc10d16f23a95e47bdbf4ea8acc8dd050af67f5",
+        "entireMemberIsContiguousExactConsoleOutput": false,
+        "consoleNormalizedCharacterOffset": -1,
+        "exactLinesInConsole": [
+          {
+            "line": "✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (75.784417ms)",
+            "offset": 13378
+          },
+          {
+            "line": "✔ P3-09: original Expo JSX preserves named slot and nested text nodes (53.096584ms)",
+            "offset": 13472
+          },
+          {
+            "line": "✔ P3-08: separate executions cannot retain another package global (62.237875ms)",
+            "offset": 13556
+          },
+          {
+            "line": "✔ P3-15: the widget module closure excludes an unrelated foreground bundle (23.641208ms)",
+            "offset": 13636
+          },
+          {
+            "line": "✔ P3-03/P3-24: ScriptWidget source functions preserve typed state (27.034208ms)",
+            "offset": 13725
+          },
+          {
+            "line": "✔ ScriptWidget starts an independent original compile budget for every Babel operation (100.380375ms)",
+            "offset": 13805
+          },
+          {
+            "line": "✔ P3-12: reserved guard identifiers and malformed JSX fail compilation (6.260584ms)",
+            "offset": 13907
+          },
+          {
+            "line": "✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (62.0335ms)",
+            "offset": 14022
+          },
+          {
+            "line": "✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (1.224875ms)",
+            "offset": 14105
+          },
+          {
+            "line": "ℹ tests 9",
+            "offset": 14198
+          },
+          {
+            "line": "ℹ suites 0",
+            "offset": 14208
+          },
+          {
+            "line": "ℹ pass 9",
+            "offset": 14219
+          },
+          {
+            "line": "ℹ fail 0",
+            "offset": 14228
+          },
+          {
+            "line": "ℹ cancelled 0",
+            "offset": 14237
+          },
+          {
+            "line": "ℹ skipped 0",
+            "offset": 14251
+          },
+          {
+            "line": "ℹ todo 0",
+            "offset": 14263
+          },
+          {
+            "line": "ℹ duration_ms 615.019875",
+            "offset": 14272
+          }
+        ],
+        "consoleRegion": {
+          "start": 13378,
+          "end": 14297,
+          "bytes": 953,
+          "sha256": "1762c7accbfa75cfdc58e9a6bb965576c78d22793dcbe148fab6769dd58dbf3c"
+        },
+        "exactInterleavedNonNodeLine": "swift-driver version: 1.168.6 \n",
+        "afterRemovingOnlyThatOneExactLineWholeMemberEqualsConsole": true
+      },
+      {
+        "path": "package-tests.log",
+        "bytes": 60083,
+        "gitBlob": "60293b3f8acabf22eba7a619526f819a6767150f",
+        "sha256": "47adaeae1be9dabd571d649dcb9a500f82039ee59937e4c006e5ee6006109a1f",
+        "entireMemberIsContiguousExactConsoleOutput": true,
+        "consoleNormalizedCharacterOffset": 14827
+      },
+      {
+        "path": "toolchain.log",
+        "bytes": 129,
+        "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+        "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+        "entireMemberIsContiguousExactConsoleOutput": true,
+        "consoleNormalizedCharacterOffset": 13249
+      }
+    ],
+    "explanation": "package-tests.log and toolchain.log each equal a complete contiguous timestamp-stripped console span. javascript-tests.log equals its complete bounded console span after removing exactly one interleaved 'swift-driver version: 1.168.6 ' stderr line. This precise exception is retained rather than claiming raw contiguous equality."
+  },
+  "toolchain": {
+    "node": "v24.5.0",
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcode": "27.2",
+    "xcodeBuild": "27B52",
+    "swift": "6.4.2",
+    "swiftlang": "6.4.2.1.9",
+    "clang": "2100.4.1.1",
+    "compilerTarget": "arm64-apple-macosx27.0.0",
+    "testingLibrary": "2403",
+    "testingLibraryReportedTarget": "arm64e-apple-macos14.0"
+  },
+  "limits": [
+    "Actual hosted package result and this read-only custody are separate executions; no tests, build or workflow were repeated.",
+    "All three original ZIP members are durably published with exact full readbacks. The original compressed ZIP was checked in memory and is not separately published as a Git blob or encrypted archive.",
+    "The output field filesWritten=0 refers to payload files; Sentinel materialized and cleaned its own temporary script transport.",
+    "Natural Sentinel exit0 and gh returncode0 are recorded. There is no independent OS PID/PG closure or resource-peak observation for this tiny data reader.",
+    "No app HanlinMiniAppHost compilation/installed-action integration, manifest-parser plural-capability behavior, genuine cross-app/Shortcuts invocation, simulator/device, or standalone SDK Phase-A/runtime/System acceptance is claimed.",
+    "The prior raw package peer remains immutable with its historical provider-only artifact wording; this supplemental receipt closes actual artifact byte custody only.",
+    "Current PR60 integration, future source changes and owner-held app fixture/parser work remain separate."
+  ]
+}

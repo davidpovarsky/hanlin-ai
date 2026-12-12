@@ -98,13 +98,17 @@ public struct HanlinA2UICatalogConfiguration: Sendable {
         extensions = validatedExtensions
     }
 
-    /// Use the original capability serializer on an effect-free, disposable original processor.
-    /// Nothing installs a listener, starts a Host session, or registers model-visible instructions.
+    /// Advertise the actual platform builders through the original capability serializer.
+    /// This disposable processor never receives content or installs an action handler/listener.
+    /// Legacy wire admission and history keep their original schema catalogs.
     @MainActor
     public func rendererCapabilitiesJSON(includeInlineCatalogs: Bool = false) throws -> Data {
-        let scratch = HanlinA2UISession(catalogs: self, onEvent: { _ in })
-        defer { scratch.close() }
-        return try scratch.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)
+        let scratch = MessageProcessor(catalogs: nativeCatalogs(locale: .current))
+        defer { scratch.dispose() }
+        let capabilities = try scratch.getRendererCapabilities(options: .init(
+            protocolVersion: .v10, includeInlineCatalogs: includeInlineCatalogs
+        ))
+        return try JSONEncoder().encode(capabilities)
     }
 
     var schemaCatalogs: [AnyCatalog] {

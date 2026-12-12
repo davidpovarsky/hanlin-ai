@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_SELECTED_PACKAGE_INGRESS_AND_NODE9_PASS",
+  "repository": "davidpovarsky/hanlin-ai",
+  "testedCommit": "85f9733659615f09965b626133e8f71353e2857c",
+  "testedTree": "948ea29fc9d09449b1923042a0c232e96d72c04d",
+  "sourceTest": {
+    "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+    "blob": "c12916ebb40c9d93dd5a2784f3166afb874498a2",
+    "productionChange": false
+  },
+  "run": {
+    "id": 49000114439,
+    "job": 150714559139,
+    "workflow": 360824688,
+    "workflowBlob": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+    "event": "workflow_dispatch",
+    "attempt": 1,
+    "scope": "widget-package",
+    "filter": "HanlinSharedMiniAppIngressTests",
+    "conclusion": "success",
+    "completedAt": "2026-12-12T16:58:31Z"
+  },
+  "observed": {
+    "swiftMethodsPassed": 14,
+    "swiftExpandedCasesPassed": 28,
+    "oldMethods": 13,
+    "oldCases": 26,
+    "newMethods": 1,
+    "newCases": 2,
+    "parameterStartRows": 22,
+    "methodPassRows": 14,
+    "swiftFailureRows": 0,
+    "allExpectedMethodsAndCasesPassed": true,
+    "node": {
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "unrelatedJobsSkipped": 2,
+    "buildSeconds": 279.1,
+    "suiteSeconds": 0.301,
+    "newMethodSeconds": 0.3,
+    "repositoryWarningHeaders": 29,
+    "dependencyManifestWarningHeaders": 2,
+    "modifiedTestWarningHeaders": 0
+  },
+  "acceptedInteraction": [
+    "original request-file materialization and retained bytes",
+    "original Foundation JSON-file and NSURL/file-URL providers",
+    "original loader and owned Share Inbox copy",
+    "retained older batch and exact UUID after a newer request",
+    "original executor with explicit test handlers",
+    "cold-store original result-file reader, missing UUID and completed-invocation idempotency"
+  ],
+  "notRunByThisRun": [
+    "UIKit Share Extension presentation",
+    "native MiniApp rendering, input and commit ACK",
+    "configured-host public Get.perform() success",
+    "signed 14-action Shortcuts flow and Show 20",
+    "foreground and physical-device behavior",
+    "genuine current optional SDK18980 app/extension metadata or four-reference rebinding"
+  ],
+  "artifact": {
+    "basis": "Producer upload log only",
+    "id": 16627638705,
+    "name": "widget-package-evidence-49000114439",
+    "bytes": 9185,
+    "reportedFiles": 3,
+    "sha256": "6873cd560f190cb78e523455854613e0d64471a322e2660af68d4fc67e7a6529",
+    "getCount": 0,
+    "zipCustody": false,
+    "memberCRCOrBodyCustody": false
+  },
+  "evidence": {
+    "ACTUAL.json": {
+      "git": "973bd4345fdff93a674ecd53e35d903fe2ffb2ac",
+      "bytes": 42784,
+      "sha256": "a6989f632b52e5292b8e47cd5a70095c88b42c9dc64927118a9d83a414446e01"
+    },
+    "JOB.log": {
+      "git": "24644004b25ec66ef2c91956ed51b51089166a8b",
+      "bytes": 100511,
+      "sha256": "37d80b9d9edf173b9aa2a4183fe3a04b8c990b3aad81bc02c2485823871f2fe1"
+    },
+    "RUN.json": {
+      "git": "ff81e5b16a50d84af8db754827e23f13533900f7",
+      "bytes": 13759,
+      "sha256": "cd7989ad48abea18dfdd05e35f3cf680d880254cd486654c63f284f9d60612ad"
+    },
+    "JOBS.json": {
+      "git": "952be58ba95375f0d08d70cc13a090c03e888e7c",
+      "bytes": 5002,
+      "sha256": "7ba5b30aaa65d5a9391b065b4ae46f056cc92c155438fe6d36d41293350a189c"
+    },
+    "AUTHOR-READBACK.json": {
+      "git": "9d4bd5fdabc40b838dc2c5d136882cc94c74149b",
+      "bytes": 1575,
+      "sha256": "50f5913df3a2be73b572851599954c8266a0e13ed15b6f3e3eb9fc45dc93945c"
+    },
+    "ROOT-SOURCE-PEER.json": {
+      "git": "1040aa2ff0a85cbcc424296d64cf3a058335f574",
+      "bytes": 4707,
+      "sha256": "45b4a054a73e2719d184a782e79fd5e96eed5545134659a0c8e6905a744f743d"
+    },
+    "DISPATCH.py": {
+      "git": "4963a1aee0a3e992a13a4af5ac4a93b0a70de4a4",
+      "bytes": 1321,
+      "sha256": "5f8017fd7e7b9855c4628d69dbc5cde89eff8a90f779e0f484b8a53846003ef0"
+    },
+    "DISPATCH-PROVIDER.json": {
+      "git": "65462037e77648fd4916dd3c2bbe104f6c7cadf6",
+      "bytes": 2287,
+      "sha256": "f7dabb04141d06656507f63e7122ef6e6e95307e8d85d837a44f213cb115e8fc"
+    }
+  },
+  "historicalBoundary": "Existing source evidence and Root's semantic peer retain their original pre-execution NOT_RUN state; this child adds a separate actual result without rewriting history.",
+  "observerBoundary": "The test author is the sole actual-result collector. Root supplied the independent source review and performed publication/dispatch. This record is not a semantic self-peer.",
+  "publicationScope": "New evidence directory only, sole parent exact tested commit. No product/test/workflow/dependency or existing evidence modification; no ref update or rerun by this lane.",
+  "dispatch": {
+    "providerGit": "65462037e77648fd4916dd3c2bbe104f6c7cadf6",
+    "returnCode": 0,
+    "accepted": true,
+    "startedUTC": "2026-12-12T16:51:26.810504+00:00",
+    "finishedUTC": "2026-12-12T16:51:28.126533+00:00",
+    "count": 1,
+    "operator": "/root"
+  }
+}

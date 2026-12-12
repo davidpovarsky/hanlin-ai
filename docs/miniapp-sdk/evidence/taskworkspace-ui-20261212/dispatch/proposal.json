@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "OriginalTaskWorkspaceSixMethodDispatchProposal",
+  "status": "SOURCE_ONLY_NOT_AUTHORIZED_FOR_EXECUTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "workflowID": 310046367,
+  "workflowPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+  "workflowGit": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+  "expectedCommit": "3657b16492ab3309b52c689d56a984369c449c11",
+  "expectedTree": "a75fb189391e45edbce1edaa90fc5bfbd1df34b0",
+  "expectedBranch": "fix/coherent-widget-runtime-20261211-3be487f3",
+  "originalDispatcher": {
+    "git": "d3dba93a70063f5c7162872144c3d0cf730ab4b3",
+    "bytes": 1404,
+    "sha256": "1c2ed2dfa90f4046330d8574cc16a4d4d729ed70e78d4fd14139eb254c96fefb"
+  },
+  "proposedDispatcher": {
+    "git": "99d847a47ab5ff6ba51140421686bab2e84b8d14",
+    "bytes": 2398,
+    "sha256": "56b200495f7ea31598399edcf9f2de65dc8d399e65729fa0938cf561cfb26421"
+  },
+  "inputJoin": {
+    "git": "b16f8efcad3cce8529a042fbb66b4bb3b35d286d",
+    "bytes": 16592,
+    "sha256": "52af62af7259991a152264ccbd508b2b1235b049ff5d14d5a74bf1e7f91dd1ff"
+  },
+  "readiness": {
+    "git": "4567264043f92dc82be41a21792cf655bf2ce629",
+    "bytes": 39060,
+    "sha256": "ce4b9073cfbcbecea0965b51e40d984248911837b319df8ea6f0c2929c2d7452"
+  },
+  "argv": [
+    "[{\"arm\":\"candidate\",\"branch\":\"fix/coherent-widget-runtime-20261211-3be487f3\",\"sha\":\"3657b16492ab3309b52c689d56a984369c449c11\"}]"
+  ],
+  "request": {
+    "ref": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "inputs": {
+      "composer_validation_only": "false",
+      "composer_expected_sha": "",
+      "nativescript_metadata_validation_only": "false",
+      "runtime_job_foundation_only": "false",
+      "markdown_renderer_validation_only": "false",
+      "code_fence_webkit_validation_only": "false",
+      "diagnostics_capture_validation_only": "false",
+      "scripting_package_test_filter": "",
+      "testflight_upload": "false",
+      "testflight_existing_build_number": "",
+      "testflight_audience_source_build": "",
+      "runtime_bundle_only": "false",
+      "runtime_bundle_artifact_run_id": "",
+      "runtime_publish_release": "false",
+      "runtime_reuse_artifacts_run_id": "",
+      "phase1_validation_only": "false",
+      "fast_validation_only": "false",
+      "nativescript_poc_only": "false",
+      "force_clean_build": "false",
+      "measure_warm_rebuild": "false",
+      "simulator_e2e_only": "false",
+      "full_validation": "false",
+      "compare_base_sha": "",
+      "target_validation_group": "a2ui_media_replay_ui",
+      "exact_test_selector": "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding,testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure,testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority,testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions,testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner,testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    }
+  },
+  "declaredTypedInputs": {
+    "composer_validation_only": false,
+    "composer_expected_sha": "",
+    "nativescript_metadata_validation_only": false,
+    "runtime_job_foundation_only": false,
+    "markdown_renderer_validation_only": false,
+    "code_fence_webkit_validation_only": false,
+    "diagnostics_capture_validation_only": false,
+    "scripting_package_test_filter": "",
+    "testflight_upload": false,
+    "testflight_existing_build_number": "",
+    "testflight_audience_source_build": "",
+    "runtime_bundle_only": false,
+    "runtime_bundle_artifact_run_id": "",
+    "runtime_publish_release": false,
+    "runtime_reuse_artifacts_run_id": "",
+    "phase1_validation_only": false,
+    "fast_validation_only": false,
+    "nativescript_poc_only": false,
+    "force_clean_build": false,
+    "measure_warm_rebuild": false,
+    "simulator_e2e_only": false,
+    "full_validation": false,
+    "compare_base_sha": "",
+    "target_validation_group": "a2ui_media_replay_ui",
+    "exact_test_selector": "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding,testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure,testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority,testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions,testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner,testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+  },
+  "selectors": [
+    "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+    "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+    "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+    "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+    "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+    "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+  ],
+  "prospectiveInvocation": {
+    "executor": "Root only",
+    "route": "Existing normal UID999 development-server Sentinel route; no new credential route.",
+    "python": "/usr/bin/python3",
+    "apiCommand": "/usr/bin/gh api --method POST repos/davidpovarsky/hanlin-ai/actions/workflows/310046367/dispatches --input -",
+    "perAPITimeoutSeconds": 15,
+    "outerSeconds": 45,
+    "maximumPOSTs": 1,
+    "retries": 0,
+    "sourceBytes": 2398,
+    "argumentsCount": 1
+  },
+  "preconditions": [
+    "A separately granted Root execution after the ordinary PR60 integration/ref review.",
+    "Root must freshly read the exact branch and PR head ==3657 before invocation; this original dispatcher trusts that external read and does not perform a separate internal head GET. Its exactHeadReadBefore field means supplied reviewed identity, not an API observation made inside this source.",
+    "Close conflicting active runs for this exact workflow/ref/a2ui_media_replay_ui group. The original workflow uses cancel-in-progress:true for that group. Unrelated hosted jobs are not declared conflicting.",
+    "Preserve the original conditional XcodeGen installation behavior only under Root's execution authorization.",
+    "Fresh tiny-control host admission and no bulk local file/build allocation. The GitHub-hosted job owns its separate original runner/simulator requirements.",
+    "On timeout or uncertain POST, do not repeat. Read provider metadata by expected workflow, event, head and attempt to resolve."
+  ],
+  "preserved": {
+    "uid": 999,
+    "hostname": "development-server",
+    "apiTool": "/usr/bin/gh",
+    "inputViaOriginalSubprocessRun": true,
+    "perAPITimeoutSeconds": 15,
+    "stdoutPrefixLimit": 2000,
+    "stderrPrefixLimit": 2000,
+    "naturalNonzeroStops": true,
+    "wholeJobTimeoutMinutes": 35,
+    "buildOrNativeInvocationByThisSource": false
+  },
+  "semanticChangeBeyondLiteralData": "One explicit assertion requires the input list to contain exactly the sole fixed candidate row, preventing duplicate items in one invocation. Original loop, process call and terminal handling remain byte-exact apart from selected workflow ID and data.",
+  "knownLimits": [
+    "The original source has no internal whole-body alarm or custom process-group cleanup; Root's existing bounded outer route remains responsible. No new lifecycle guarantee is inferred.",
+    "A successful dispatch POST is not a passing test result. actual run ID and checkout head must be joined from provider metadata.",
+    "21 reviewed input identities are equal; the complete package materialization and six UI methods still require actual evidence."
+  ],
+  "actuals": {
+    "executionAuthorized": false,
+    "dispatchInvoked": false,
+    "runID": null,
+    "testsExecuted": 0
+  }
+}

@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "status": "CLEAR_SOURCE_INTAKE_MANIFEST_CATALOG_TYPES_AND_PRODUCT_BASE_JOIN",
+  "reviewer": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "scope": "Independent source-only review of the genuine third original refresh's metadata, exact catalog/type bodies and complete considered-product base-tree join. Eleven native source semantics are separately reviewed by /root/presentation_sdk.",
+  "evidence": {
+    "intake": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3b58938a02c4ce17da2618491c9c6fecf1c258e3",
+      "bytes": 15306,
+      "sha256": "692f43c6727b88f58bf3c6bea6b09d79dded32d112fb8d3de0c00e3f0377640a"
+    },
+    "map": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "222d4484030f6e4cb703d76bc6c1d35b572fa2df",
+      "bytes": 92437,
+      "sha256": "aeb94b83aba15ebd777807acf618d79ffabe035fce6b3ec256d4e9de52e9f475"
+    },
+    "result": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "35829cd254b2c78c7671618910d433c2b7a79fc9",
+      "bytes": 94798,
+      "sha256": "2e840f11408917a8f487c81d5ffcd1484e0ffd340a302f260323d48ac2d67bbd"
+    },
+    "typesExecution": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "363bea2ef0fd985c783823a6462c20d5e70818ef",
+      "bytes": 892,
+      "sha256": "ac4833f7f5d1b7c2ff515900db26815a2f173473db15f5e0fe4b532f9c034993"
+    },
+    "operation": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "5d60f852963a0aaf808b47b081eb660fe73a6450",
+      "bytes": 1930,
+      "sha256": "3023f371a5e8edc39119d5a3bb5d29b56dd26e9576ba92269e0049c7d3b46789"
+    },
+    "priorFailedMergeCustody": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b1e14c3a0642238df7a4f37992e376d447bcb5d3",
+      "bytes": 3892,
+      "sha256": "dfaaa8257e7b04152f8c2287000c913712866b4b8735fe0795b7e9fd7662c31f"
+    },
+    "sourceClosure": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "02aca6991b12a109b25b3797dc43f75516a2b06e",
+      "bytes": 117917,
+      "sha256": "1f868e6f68627c2adf4eeb4f11feea8bdb028b4ee33b074a0a15317ec451e7ab"
+    },
+    "nativeSourcePeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "eda3b50ec7ab7b90385818487464173483a1c422",
+      "bytes": 28613,
+      "sha256": "b5839d06e36dd4dc5768c15d24a355f8ce852ee8ce957e12dfeeb6f1b5fb9cbe"
+    }
+  },
+  "actualExecutionJoin": {
+    "status": "SOURCE_REFRESH_COMPLETE_REQUIRES_REVIEW",
+    "sourceClosureGit": "02aca6991b12a109b25b3797dc43f75516a2b06e",
+    "originalRefresherGit": "25c88f07a76b964f6730121ae3268a196a7db729",
+    "actualScriptWidgetCommit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+    "started": "2026-12-11T06:25:27.185Z",
+    "finished": "2026-12-11T06:25:54.991Z",
+    "operationDurationSeconds": 27.896628436050378,
+    "operationReturncode": 0,
+    "completeMapEqualsSavedResultOutputs": true,
+    "completeReceiptObjectsEqual": true,
+    "readBoundary": "This peer fetched the saved original results and exact Git sources. It did not repeat execution or independently inspect any live process/host."
+  },
+  "baseJoin": {
+    "baseCommit": "82bb6f366f8782c6fe747dc0a677dc2fce1bdefd",
+    "baseTree": "cdee43ccf2efb581d7d2013b59654e3d40afe221",
+    "actualCommitTreeJoined": true,
+    "scopedTrees": [
+      {
+        "prefix": "Packages/HanlinPlatform",
+        "gitTree": "60f59ebe4d0117f64ee44602fe08dfa68a24a8c8",
+        "entries": 783,
+        "truncated": false
+      },
+      {
+        "prefix": "Packages/HanlinExpoRuntime",
+        "gitTree": "8e0bc9ff6dc85a51c526278a28c7a2d46d7f1757",
+        "entries": 62,
+        "truncated": false
+      },
+      {
+        "prefix": "Packages/HanlinExpoWidgetSubset",
+        "gitTree": "fc93855b928d82feed59819077aae3fb698709b0",
+        "entries": 125,
+        "truncated": false
+      },
+      {
+        "prefix": "Packages/HanlinWidgetSDK",
+        "gitTree": "b0327bc0f5117004c2aa6f02042c704c00e986e2",
+        "entries": 18,
+        "truncated": false
+      },
+      {
+        "prefix": "Scripts/MiniApps",
+        "gitTree": "2ea6d9bcb2feec673ed849521126f2faef740e8d",
+        "entries": 166,
+        "truncated": false
+      },
+      {
+        "prefix": "Scripts/Widgets",
+        "gitTree": "e04524d52391dc584a5e66599d4ceccdfbe0ff33",
+        "entries": 28,
+        "truncated": false
+      },
+      {
+        "prefix": "docs/widget-engines",
+        "gitTree": "4b9053126c380074f48505ddd563ccccfdcee29e",
+        "entries": 17,
+        "truncated": false
+      }
+    ],
+    "consideredProductFiles": 270,
+    "unchanged252": 252,
+    "delta18": 18,
+    "returnedMapFiles": 266,
+    "returnedMapBytes": 7726204,
+    "allPathsUniqueSafeRegular100644": true,
+    "comparison": "Every considered path is covered by the seven complete, non-truncated recursive subtrees joined to the actual root tree. Each unchanged file has identical mode/Git blob/byte count. Each changed file has the exact prior blob or proven absence stated in intake. The 36,741 whole-repository entry count and physical seven-input custody remain Root intake facts, not a separate full-repository/physical enumeration by this peer.",
+    "deltaRows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift",
+        "mode": "100644",
+        "gitBlob": "6716e713bf92a71d2ef4a769301d55ae8143118d",
+        "bytes": 86119,
+        "sha256": "bd359b4ec67d5f1d0c560970afb957b36962dcaf3e85eae3b5c72039539cf7ee",
+        "baseGitBlob": "f56fad2b848c939bd2dd02d0e72223b077499464",
+        "added": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift",
+        "mode": "100644",
+        "gitBlob": "d5ed4187c43fc8c53f2a5b74fea3001ff8c60099",
+        "bytes": 13240,
+        "sha256": "e860b4d54bbc1cd653a83b917155dfeb8bc37dfe7469b70475ca4d01ccdc31e6",
+        "baseGitBlob": "5a1792bff2cf24c7d999f514daf939abb4afbcbc",
+        "added": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift",
+        "mode": "100644",
+        "gitBlob": "16d77bbfba6499183d665579e24a109c857463c0",
+        "bytes": 18383,
+        "sha256": "e6fda88f2322a888bb1f94dc4f354290f137406205003fefb3413c62ffcb479c",
+        "baseGitBlob": "d6921e53de504bd20fc146b9757f2e1daa969df9",
+        "added": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+        "mode": "100644",
+        "gitBlob": "23f1fac63e0d3c24e91ae1f2a35b5940ef649f98",
+        "bytes": 78356,
+        "sha256": "f2e7c7a7e230125531fd54a41afd3d8d76884ddc08280e6338fd446fbcabce86",
+        "baseGitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7",
+        "added": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
+        "mode": "100644",
+        "gitBlob": "ef17b9b6dfd7459351189e5f2e7c4051f68e8f61",
+        "bytes": 87370,
+        "sha256": "78d3cb2f3e062b8afdf450f8a687e2a8d8e0cd2c4804640c26f45f381061a268",
+        "baseGitBlob": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef",
+        "added": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+        "mode": "100644",
+        "gitBlob": "346472665b8c40b52adb849ce6023e99397a7a32",
+        "bytes": 39990,
+        "sha256": "663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc",
+        "baseGitBlob": "15f63ae5fc77f48bed625c07964edd2aca9c68ea",
+        "added": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+        "mode": "100644",
+        "gitBlob": "170b0fffc76956b1fa3d75dd6e1f98670d6d7688",
+        "bytes": 102752,
+        "sha256": "6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465",
+        "baseGitBlob": "bdd5972d280698d1d75ae5af4d35ba72aad6d063",
+        "added": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageProfiles.swift",
+        "mode": "100644",
+        "gitBlob": "54c1f1e8ba6eaf3c55c7c02aed8278217fec539e",
+        "bytes": 68785,
+        "sha256": "be79fab13007a56269c763d2d6278f0b4213099f4ad1b80b0bab83c8d82d3591",
+        "baseGitBlob": "f9c887773b3200df67a322718047b1ac03fbc7e5",
+        "added": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetDiagnosticLog.swift",
+        "mode": "100644",
+        "gitBlob": "82cc58a300ee631600df114249a8faf59c5ca00c",
+        "bytes": 13436,
+        "sha256": "c68303b43000c1d960a3af3531a4c683cfde454ef5f7de3a1841ba643f4b537d",
+        "baseGitBlob": "b9557fa416d6e2c793912125413ee166de86921c",
+        "added": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+        "mode": "100644",
+        "gitBlob": "ed84052156c5034109b493ee4d2c9e3b2946a4ff",
+        "bytes": 9630,
+        "sha256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902",
+        "baseGitBlob": null,
+        "added": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
+        "mode": "100644",
+        "gitBlob": "b91219b175a736f6e74f2dec04b366ed851df822",
+        "bytes": 9276,
+        "sha256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41",
+        "baseGitBlob": null,
+        "added": true
+      },
+      {
+        "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+        "mode": "100644",
+        "gitBlob": "829b210015d4d805d96c51e9ac70af139cf3bb87",
+        "bytes": 260912,
+        "sha256": "22fca406222632ee9b316b30adad3e671f82797ecb2deb399e31577a6bf83ce7",
+        "baseGitBlob": "de8fe2f6570163925f34b3a99e99e2ca40467a0a",
+        "added": false
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+        "mode": "100644",
+        "gitBlob": "1fae4232f1c180ed92afcc6a0e5d800c7dfc3f14",
+        "bytes": 16302,
+        "sha256": "11651690dce50b4f1505be5f4a90f228fac00fe2cf22b27efebd1645edcd4e61",
+        "baseGitBlob": "7794d373aa243eab3637bc860e6a8f4abaefb6b0",
+        "added": false
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+        "mode": "100644",
+        "gitBlob": "352c8a8229176e9b054a50a1543976739189f050",
+        "bytes": 50645,
+        "sha256": "8d65401a39d233916bf91ee3ab8872cbfc6e4b4277d3a8694fa790f57f475a50",
+        "baseGitBlob": "79c5d104b91db1c0e4cffc3f9b6eb03a0db0a4a7",
+        "added": false
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+        "mode": "100644",
+        "gitBlob": "cc871fa618276a5b08a84def0d5362992800af16",
+        "bytes": 1868,
+        "sha256": "477b66bf79264b0d58cf593695ed53e9e6bbff1e992a80f43fb4487e629f44d0",
+        "baseGitBlob": "33f2ac24d746a4fb5e68e4d8ecc7edefbff76967",
+        "added": false
+      },
+      {
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "mode": "100644",
+        "gitBlob": "25c88f07a76b964f6730121ae3268a196a7db729",
+        "bytes": 32216,
+        "sha256": "0617838b9c2286bfc46bf3888e0a8e41827375a6b5d73a4ffa2d1cd2eb562297",
+        "baseGitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+        "added": false
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "mode": "100644",
+        "gitBlob": "b58d3a2e5e01a6ea7576373093ebe540e12d354f",
+        "bytes": 13017,
+        "sha256": "9997c85e5632a6a09b4f39e46e98dfd6187c2ae75aed55e9b3c77a5cdc26f922",
+        "baseGitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+        "added": false
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalWidgetSessionTests.swift",
+        "mode": "100644",
+        "gitBlob": "8d98d14585bd0d53cde95e2954c9f98135094786",
+        "bytes": 10209,
+        "sha256": "f6c78127f295d404256d347d81aef6c8f8ca46136cff1770db1c20b37d656a82",
+        "baseGitBlob": "eb7cc4c7e1bec6b7c4508a908670d86182d636e0",
+        "added": false
+      }
+    ]
+  },
+  "manifest": {
+    "artifact": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "829b210015d4d805d96c51e9ac70af139cf3bb87",
+      "bytes": 260912,
+      "sha256": "22fca406222632ee9b316b30adad3e671f82797ecb2deb399e31577a6bf83ce7"
+    },
+    "priorAuthoredManifest": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "5e73494c5425ae31c3b82147f60b1253e24157e1",
+      "bytes": 259660,
+      "sha256": "e12c75b63b975b8356653b67a3be0c6cf3869c1a9a1c7bbb32bee0ce1ed37b1c"
+    },
+    "rows": 261,
+    "distinctLocalPaths": 260,
+    "priorRows": 259,
+    "sourceGroups": {
+      "everettjf/scriptwidget@632ed5bc1e8f1b8447a0f6b8299ca04e3915434b": 103,
+      "expo/expo: expo-widgets@58.0.29": 45,
+      "everettjf/scriptwidget@68f04194f00222558c44d5a832e7617a96f62574": 2,
+      "expo/expo@917a61b581baeb852aa4fe331da2c1395d824351": 2,
+      "expo/expo: @expo/ui@58.0.29": 101,
+      "expo/expo: expo-modules-core@58.1.0": 8
+    },
+    "noRemovedOriginalRows": true,
+    "addedRows": [
+      {
+        "repository": "everettjf/scriptwidget",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+        "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+        "upstreamBlob": "ed84052156c5034109b493ee4d2c9e3b2946a4ff",
+        "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+        "localSHA256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902",
+        "byteIdentical": true,
+        "adaptation": "Original service/core dependency in the dedicated original ScriptWidget module."
+      },
+      {
+        "repository": "everettjf/scriptwidget",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+        "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetSystemAudio.swift",
+        "upstreamBlob": "b91219b175a736f6e74f2dec04b366ed851df822",
+        "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
+        "localSHA256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41",
+        "byteIdentical": true,
+        "adaptation": "Original service/core dependency in the dedicated original ScriptWidget module."
+      }
+    ],
+    "declaredLocalSHA256Join": {
+      "returnedMapRows": 257,
+      "unchangedHostAdapterOriginRows": 4,
+      "unchangedHostAdapterDistinctBodies": 3,
+      "allExact": true
+    },
+    "hostAdapterRows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+        "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift",
+        "gitBlob": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+        "bytes": 30192,
+        "sha256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js",
+        "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift",
+        "gitBlob": "75d2d98dc381d07a37a6a83e13c3214b64813c9e",
+        "bytes": 11782,
+        "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c"
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/HanlinExpoWidgetNative.swift",
+        "upstream": "packages/expo-widgets/ios/Widgets/Buttons.swift",
+        "gitBlob": "072345a6bb057b6b4f143cb5e29af65156f25d6b",
+        "bytes": 1898,
+        "sha256": "c1d9a7d74560b4cd5d598541142f8b43acf62b594b72946f9ad9b3f076c68fe0"
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/HanlinExpoWidgetNative.swift",
+        "upstream": "packages/expo-widgets/ios/WidgetsContext.swift",
+        "gitBlob": "072345a6bb057b6b4f143cb5e29af65156f25d6b",
+        "bytes": 1898,
+        "sha256": "c1d9a7d74560b4cd5d598541142f8b43acf62b594b72946f9ad9b3f076c68fe0"
+      }
+    ],
+    "adapterMeaning": "Four historical-origin rows intentionally retain historical adaptation provenance and carry latestUpstreamContract separately. They are three unchanged host adapter bodies, not replacement upstream implementations. Both origin rows for HanlinExpoWidgetNative refer to the same genuine local file.",
+    "staleWrapperSHA": "Original manifest's a056b0f95a33dc962c4cf0843369aa599b9351499a2a8206679347a9295a926d was stale. The original refresh now records actual 0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4 for unchanged Git10bc7ca3d33efee95b462963bd49c5f3fabda5f1; independently fully fetched.",
+    "changedOriginalRows": 103,
+    "changedFieldCounts": {
+      "commit": 99,
+      "localSHA256": 8,
+      "latestUpstreamContract": 4,
+      "upstreamBlob": 7
+    },
+    "unchangedTopLevelSchemaAndStatus": true,
+    "nativeLinkStatus": "SOURCE_INPUTS_UPDATED_REQUIRES_CURRENT_HOST_NATIVE_BUILD",
+    "expectedTwoNativePathsOnly": true,
+    "excludedApplicationUIAbsent": [
+      "ScriptWidgetSettingsView.swift",
+      "ScriptWidgetRecordStore.swift"
+    ],
+    "receiptManifestSHAExact": true
+  },
+  "catalog": {
+    "provenance": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "cc871fa618276a5b08a84def0d5362992800af16",
+      "bytes": 1868,
+      "sha256": "477b66bf79264b0d58cf593695ed53e9e6bbff1e992a80f43fb4487e629f44d0"
+    },
+    "sixFullBodyJoins": [
+      {
+        "file": "scriptWidgetAPI.js",
+        "gitBlob": "1fae4232f1c180ed92afcc6a0e5d800c7dfc3f14",
+        "bytes": 16302,
+        "sha256": "11651690dce50b4f1505be5f4a90f228fac00fe2cf22b27efebd1645edcd4e61",
+        "upstreamPath": "Editor/editorfe/src/scriptWidgetAPI.js",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+        "wholeBytesEqual": true
+      },
+      {
+        "file": "storageAPICatalog.js",
+        "gitBlob": "00cc0440463e0d9f88f61325a6fe7f78f0c99c58",
+        "bytes": 2067,
+        "sha256": "9b9cb5e46575b38697d56d0263fa147d50cd9bef6685f82ddd175ebe561b9f45",
+        "upstreamPath": "Editor/editorfe/src/storageAPICatalog.js",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+        "wholeBytesEqual": true
+      },
+      {
+        "file": "dataAPICatalog.js",
+        "gitBlob": "352c8a8229176e9b054a50a1543976739189f050",
+        "bytes": 50645,
+        "sha256": "8d65401a39d233916bf91ee3ab8872cbfc6e4b4277d3a8694fa790f57f475a50",
+        "upstreamPath": "Editor/editorfe/src/dataAPICatalog.js",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+        "wholeBytesEqual": true
+      },
+      {
+        "file": "LICENSE",
+        "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "upstreamPath": "LICENSE",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+        "wholeBytesEqual": true
+      },
+      {
+        "file": "NOTICE",
+        "gitBlob": "885cae4bc3587ea750e8f15e543d2358d4306c54",
+        "bytes": 592,
+        "sha256": "39d8aedeb5890cc1a1cda786d80b0133faf27f72df1158beacd1406ed275c249",
+        "upstreamPath": "NOTICE",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+        "wholeBytesEqual": true
+      },
+      {
+        "file": "systemAPICatalog.js",
+        "gitBlob": "73a003e7444444f2278e4398499c1cfbf8abb0ae",
+        "bytes": 23085,
+        "sha256": "78f83702de1766718ebfde97151a373094fe38f2e480d0b915d99e968b862c90",
+        "upstreamPath": "Editor/editorfe/src/systemAPICatalog.js",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+        "wholeBytesEqual": true
+      }
+    ],
+    "allSixFetchedFromExactUpstream632": true,
+    "wholeBytesMatchLocalAndMap": true,
+    "provenanceHashesAllExact": true,
+    "importChain": [
+      "scriptWidgetAPI.js → storageAPICatalog.js",
+      "scriptWidgetAPI.js → dataAPICatalog.js",
+      "dataAPICatalog.js → systemAPICatalog.js"
+    ],
+    "scriptAPIRuntimeVersion": "1.10",
+    "settingsMinimumRuntime": "1.7",
+    "bluetooth": {
+      "platforms": [
+        "macos"
+      ],
+      "minimumRuntimeVersion": "1.9",
+      "requires": "declared bluetooth permission and original runtime admission",
+      "unsupported": "iPhone/iPad explicitly unsupported_platform",
+      "samples": "Editor editable samples, including sample true availability, are not observed hardware results."
+    },
+    "systemMetrics": {
+      "cpuUsageAndNetworkThroughput": "Catalog method policy restricts native Apple support to macOS; iPhone/iPad explicitly unsupported.",
+      "audioOutput": "Runtime1.10 read-only current route; iPhone/iPad do not activate an audio session and may report unavailable/unsupported. No actual device capability is claimed."
+    },
+    "catalogReceiptHashMeaning": "receipt.catalogSHA256 hashes provenance.json, not a concatenation of all six catalog bodies."
+  },
+  "declarations": {
+    "artifact": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+      "bytes": 5240,
+      "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651"
+    },
+    "originalGenerator": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "52c840d15eeb61db4ddcaa90367c21b7cba2e641",
+      "bytes": 2623,
+      "sha256": "1bfd0374d0340080c9dd256126eef9b03b3f1d579a874fdd921cd87bc372ae13"
+    },
+    "actualSavedGenerateAndCheck": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "363bea2ef0fd985c783823a6462c20d5e70818ef",
+      "bytes": 892,
+      "sha256": "ac4833f7f5d1b7c2ff515900db26815a2f173473db15f5e0fe4b532f9c034993"
+    },
+    "orderedComponentCount": 29,
+    "orderedComponentNames": [
+      "VStack",
+      "HStack",
+      "ZStack",
+      "VGrid",
+      "HGrid",
+      "Text",
+      "Date",
+      "Image",
+      "Gif",
+      "Spacer",
+      "Rect",
+      "RoundedRect",
+      "Capsule",
+      "Ellipse",
+      "Circle",
+      "Gauge",
+      "Chart",
+      "Link",
+      "Divider",
+      "Line",
+      "Icon",
+      "Label",
+      "Progress",
+      "Ring",
+      "Badge",
+      "Chip",
+      "Stat",
+      "Button",
+      "Toggle"
+    ],
+    "orderedGeneratedNames": [
+      "vstack",
+      "hstack",
+      "zstack",
+      "vgrid",
+      "hgrid",
+      "text",
+      "date",
+      "image",
+      "gif",
+      "spacer",
+      "rect",
+      "roundedrect",
+      "capsule",
+      "ellipse",
+      "circle",
+      "gauge",
+      "chart",
+      "link",
+      "divider",
+      "line",
+      "icon",
+      "label",
+      "progress",
+      "ring",
+      "badge",
+      "chip",
+      "stat",
+      "button",
+      "toggle"
+    ],
+    "unchangedBaseGitBlob": true,
+    "propertyTypeMappingRead": true,
+    "originalGeneratorVerifiesAllProvenanceFilesBeforeGenerating": true,
+    "noPeerProductImportOrExecution": true
+  },
+  "nativeRoute": {
+    "sourceHandoff": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "a9818ce990cc2b55edb7aa883f48e6649e578cab",
+      "bytes": 14477,
+      "sha256": "81e46eda1810da8c53946a7bb868da52f849f6428b7639840106558436f6ac4b"
+    },
+    "currentBaseWorkflow": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "bytes": 34832,
+      "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295"
+    },
+    "workflowId": 360824688,
+    "inputs": {
+      "validation_scope": "widget-package",
+      "simulator_suite": "all",
+      "package_test_filter": "HanlinOriginalWidgetSessionTests",
+      "simulator_tests": ""
+    },
+    "expectedNodeCases": 9,
+    "expectedNativeMethods": 6,
+    "methods": [
+      "concurrentNativeAndNetworkAdmissionsHaveNoProductQuota",
+      "actualURLSessionTaskOwnershipCountsOnceAndCancelsActiveTasks",
+      "nativeCancellationCanReenterAndCompleteItsOriginalLease",
+      "completionBeforeLeaseInstallationDoesNotRegisterAnOrphan",
+      "consolePreservesCompleteLongUTF8EntriesBeyondFormerRetentionLimit",
+      "originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits"
+    ],
+    "requires": "Root must publish the coherent18-file product delta plus exact reviewed fixture at the dispatched ref. Existing workflow performs no implicit upstream refresh.",
+    "guards": "Existing selected ref, original package/filter, Node step, pipefail, timeout, cache and evidence upload remain unchanged. Six real Swift Testing methods must be observed; a zero XCTest summary is not acceptance.",
+    "redGreen": "Use the same genuine refreshed dependency bodies and same new fixture; vary only Runtime9310 to23f1. The unrefreshed1.6 package is not a valid behavior baseline.",
+    "nativeAcceptance": false
+  },
+  "separateNativeReview": {
+    "artifact": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "eda3b50ec7ab7b90385818487464173483a1c422",
+      "bytes": 28613,
+      "sha256": "b5839d06e36dd4dc5768c15d24a355f8ce852ee8ce957e12dfeeb6f1b5fb9cbe"
+    },
+    "nativeBodies": 11,
+    "totalBytes": 527337,
+    "retainedLocalGroups": 285,
+    "scope": "Uses P's independently fetched actual eleven bodies; this peer does not replace that semantic/local-guard verdict."
+  },
+  "optionalGenerator": {
+    "closure": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "56e4c2e939143acd9c72d5b0fcb800e93823f2de",
+      "bytes": 370087,
+      "sha256": "a857851b21439ffb4d41457439f656329c7006ae9730a4bace65c47ace32f736"
+    },
+    "generator": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+      "bytes": 31443,
+      "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+    },
+    "status": "Separate input/path-discovery graph analysis pending; not required to accept this coherent Runtime source delta. No prior generator result is promoted by this review."
+  },
+  "limits": {
+    "hostCalls": 0,
+    "refWrites": 0,
+    "compilerTests": 0,
+    "productImports": 0,
+    "astParses": 0,
+    "ciDispatches": 0,
+    "sourceEdits": 0,
+    "immutableReviewBlobOnly": true
+  },
+  "verdict": "No source correction requested. The genuine output Map, manifest/catalog/type bodies and full270 considered-path graph are clear for Root's coherent source integration. Current native acceptance and any optional generator-output reuse remain separate."
+}

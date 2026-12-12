@@ -1,0 +1,17 @@
+✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (37.208917ms)
+✔ P3-09: original Expo JSX preserves named slot and nested text nodes (14.464ms)
+✔ P3-08: separate executions cannot retain another package global (26.520084ms)
+✔ P3-15: the widget module closure excludes an unrelated foreground bundle (15.16825ms)
+✔ P3-03/P3-24: ScriptWidget source functions preserve typed state (14.0055ms)
+✔ ScriptWidget starts an independent original compile budget for every Babel operation (38.345125ms)
+✔ P3-12: reserved guard identifiers and malformed JSX fail compilation (3.306875ms)
+✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (7.6695ms)
+✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (0.221625ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 308.097541

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_AWAIT_PATH_OWNERSHIP_AND_SOURCE_INTAKE",
+  "owner": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceBase": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+  "sourceReceipt": "81c77263b3e125205bc2881ce7167bf2283665b1",
+  "sourcePeer": {
+    "gitBlob": "7465a30bf99b17d49e284a364c71e8eea744178c",
+    "bytes": 15373,
+    "sha256": "f9fab779dafdf0021ae7f94f2d8b5c0739bbe804e8e9e990bcbebef707c2ff30",
+    "scope": "Independent source review; ownership was pending at review time, no source correction."
+  },
+  "ownership": {
+    "query": "msg-6c3525a18cf24d70bfe7b5457f820d6b",
+    "reply": "msg-bd0610a7dfa64265aed9aaf3c0477304",
+    "sender": "agent-2ce29d90badc4a2c8c90b62fdf24379f",
+    "replyEpochSeconds": 1797036206,
+    "currentHanlinLanes": "root/A/B/C report no active writer, unpublished edit or pending successor on exact source and test paths.",
+    "ourCurrentLanes": "Root/source/P/Share have no competing product edits on these two paths; proposal is Root's bounded original Await-entry addition.",
+    "noGlobalOwnershipTransfer": true
+  },
+  "paths": [
+    {
+      "role": "production",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "preimage": {
+        "gitBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+        "bytes": 8951,
+        "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097"
+      },
+      "candidate": {
+        "gitBlob": "7d52f9b129327304369a2ecc20f31664e7602b68",
+        "bytes": 8988,
+        "sha256": "a78229dc9ecf332396cb7449d688fe09eddb99f57069760670d88eee1d503c2e"
+      }
+    },
+    {
+      "role": "tests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "preimage": {
+        "gitBlob": "7d35f2a754726053ce8a478786d52af6a7c8a6df",
+        "bytes": 19713,
+        "sha256": "f4359eea6ba00fcd0d6325211bf14b49861ecc87aa5a9f14e957a34cc1608dce"
+      },
+      "candidate": {
+        "gitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "bytes": 21127,
+        "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e"
+      }
+    }
+  ],
+  "acceptedScope": "Source candidate only; proceed with original selected native comparison after final Run Script integration and exact new-parent preimage binding.",
+  "sourceCountsOnly": {
+    "methods": 12,
+    "expandedCases": 21,
+    "newSelectedMethod": 1
+  },
+  "publicPolicy": "openAppWhenRun remains true; no background-only or actualOSforeground claim",
+  "native": "NOT_RUN",
+  "hostOperation": false,
+  "CI": false,
+  "ref": false
+}

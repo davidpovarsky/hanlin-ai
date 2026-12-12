@@ -1,0 +1,407 @@
+{
+  "status": "SOURCE_ONLY_DOCUMENTATION_CLARIFICATION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBaseCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+  "author": "/root/shortcuts_source",
+  "authorizedScope": "Docs/SDK/TaskWorkspaceA2UIAdapter.md only. Preserve all historical failures, dated results, current source counts and surface restrictions. Root owns any integration and execution.",
+  "product": {
+    "path": "Docs/SDK/TaskWorkspaceA2UIAdapter.md",
+    "mode": "100644",
+    "preimage": {
+      "gitBlob": "d2d68430e107b30aaf5f2a0e637ec41b587a6310",
+      "bytes": 12260,
+      "sha256": "ac41883c83ba41a5eb388a96e2ea4b363b6f77d1e0211d586abeb6b6518d310c"
+    },
+    "candidate": {
+      "gitBlob": "adc38c946005bced6fd84d3b195eeff6f9b7d53f",
+      "bytes": 16981,
+      "sha256": "789026ea9b0ddfc1d81c0cee248c78285603cec95cef6655a153987f15a43ad1"
+    },
+    "baseTreeEntry": {
+      "tree": "9c7b49df4b4ce78253acc7b65da29ff492ea8375",
+      "path": "SDK/TaskWorkspaceA2UIAdapter.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2d68430e107b30aaf5f2a0e637ec41b587a6310",
+      "size": 12260,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d2d68430e107b30aaf5f2a0e637ec41b587a6310"
+    }
+  },
+  "patch": {
+    "gitBlob": "23773986bc7f0dec8bc9b5ef5ea90744de33f378",
+    "bytes": 6172,
+    "sha256": "55ce657e65c43da2e6e79fcc7da78604e2b2577428f22a976e7ea5f488bf4dea",
+    "strictHunks": 3,
+    "forwardApplicationExact": true
+  },
+  "preservation": {
+    "completeOriginalBytes": 12260,
+    "addedBytes": 4721,
+    "deletedLines": 0,
+    "substitutions": 3,
+    "positions": 3,
+    "completeForwardAndReverse": true,
+    "allOriginalTextBytesRetained": true,
+    "explanation": "Each after span contains its complete before span. Deleting only the three inserted clarifications, in reverse recorded order with every intermediate whole-body hash checked, restores the exact original Git blob.",
+    "originalHistoricalFailuresAndResults": "All original guide bytes, including initial NOT_RUN, @Observable failure, historical 14/27 acceptance, original pins and graph proof, remain verbatim within explicitly historical sections.",
+    "noSourceTestManifestWorkflowOrCatalogMutation": true
+  },
+  "completeSequentialInverses": [
+    {
+      "label": "Scope current source and accepted historical evidence before the preserved initial publication record",
+      "characterPositions": [
+        489
+      ],
+      "positions": [
+        489
+      ],
+      "before": "The initial source cut is based on Hanlin\n",
+      "after": "### Current source and acceptance scope\n\nAt reviewed Hanlin `7c651ecbd9ca36e6d26b61a607185322d712dc3a`, the root\nmanifest and Presentation SDK both pin TaskVisualizationKit\n`c26ea9b07345e0950d2849830bb6e8883016d626`. The tracked\n[adapter suite](../../Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift)\ncontains 15 Swift Testing methods, including public renderer-capability\nserialization. These are current source facts, not a new native execution.\n\nThe historical macOS 27 result below remains 14 methods / 27 cases on its\nrecorded 7 December sources. A later accepted macOS package result at Hanlin\n`d32e74e286ef136ffb614d37ed524b3773ecfc63` with the `c26ea9` Kit pin\npassed 15 methods / 28 invocations with zero failures. Its\n[original evidence](https://github.com/davidpovarsky/hanlin-ai/tree/878ea23bc2894f0cd2fad8d2fd580caf65daa1e6/docs/miniapp-sdk/evidence/a2ui-native-capabilities-macos01)\nand [canonical TaskVisualization handoff](https://app.asana.com/0/0/1220883442886052)\nretain the distinct source and acceptance scope. Neither package result proves\nmounted iOS interaction or an application's durable task commit.\n\nThe existing six-method mounted iOS route described below remains\n**NOT_RUN for the current source review**. The initial failure and original\npublication status are retained verbatim in the historical subsection; they\ndo not replace the later accepted package results.\n\n### Initial publication record — 7 December 2026 (historical)\n\nThe initial source cut is based on Hanlin\n",
+      "beforeSHA256": "ac41883c83ba41a5eb388a96e2ea4b363b6f77d1e0211d586abeb6b6518d310c",
+      "afterSHA256": "843f422893a8d93a9dfb72851d0916b38d2a54b5f12cd87cfceae1d22af3f4a8",
+      "beforeBytes": 42,
+      "afterBytes": 1562
+    },
+    {
+      "label": "Label the unchanged original 14-method inventory as historical",
+      "characterPositions": [
+        11209
+      ],
+      "positions": [
+        11213
+      ],
+      "before": "The authored suite has 14 test methods / 27 expanded cases covering:\n",
+      "after": "The following 14-method / 27-case inventory records the original 7 December\nsuite. The current 15-method source and later macOS package result are\ndistinguished above.\n\nThe authored suite has 14 test methods / 27 expanded cases covering:\n",
+      "beforeSHA256": "843f422893a8d93a9dfb72851d0916b38d2a54b5f12cd87cfceae1d22af3f4a8",
+      "afterSHA256": "ffb9c21627de3712d2d8a17df3c4d8ffe6260bad2e3967aee81a4cf42db6bd30",
+      "beforeBytes": 69,
+      "afterBytes": 238
+    },
+    {
+      "label": "Link the existing mounted fixture and original route; state the remaining host-owned durable-commit seam",
+      "characterPositions": [
+        13645
+      ],
+      "positions": [
+        13651
+      ],
+      "before": "See [the full acceptance report and retained failures](../../Evidence/TaskWorkspaceA2UIAdapter-20261207/ACCEPTANCE.md). This result does not qualify a mounted Hanlin consumer, iOS UI, Share Extension, Snippet, or a release. Those remain separate gates; default catalogs and profiles are unchanged.\n",
+      "after": "See [the full acceptance report and retained failures](../../Evidence/TaskWorkspaceA2UIAdapter-20261207/ACCEPTANCE.md). This result does not qualify a mounted Hanlin consumer, iOS UI, Share Extension, Snippet, or a release. Those remain separate gates; default catalogs and profiles are unchanged.\n\n## Existing mounted consumer and remaining host integration\n\nThe original [MediaReplayUI host](../../docs/a2ui/MediaReplayUI/App.swift)\nalready contains `TaskWorkspaceReplayFixture`. It installs the optional catalog\nin one `HanlinA2UICatalogConfiguration`, passes that same `catalogs:` value to\n`HanlinA2UIResultStore.registerModelPart`, and renders the registered projection\nthrough `HanlinA2UIProjectedResultView`. Its typed action acknowledgment changes\nonly fixture-owned in-memory state. It is not evidence of application database\npersistence.\n\nReuse the original [preparer](../../docs/a2ui/prepare_media_replay_ui.py),\n[runner](../../docs/a2ui/run_media_replay_ui.sh), and\n[UI methods](../../docs/a2ui/MediaReplayUI/MediaReplayUITests.swift).\nThe existing [native workflow](../../.github/workflows/build-ios26-unsigned-ipa.yml)\naccepts `target_validation_group: a2ui_media_replay_ui` with\n`testflight_upload: false`. Set `exact_test_selector` to these six existing\nnames, separated by commas or whitespace:\n\n- `testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding`\n- `testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure`\n- `testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority`\n- `testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions`\n- `testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner`\n- `testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction`\n\nThe runner also accepts each name prefixed with\n`MediaReplayUITests/MediaReplayUITests/`. An empty selector selects all 18\noriginal UI methods, including the 12 media methods. The workflow uses the\nexisting `xcode-27` job with its 35-minute limit and always uploads the original\nevidence directory. The runner retains its 10 GiB disk preflight, fresh\nscratch/device setup, exact dependency pins, bounded native execution, and\nchecks for every selected passed case, unchanged resolved lock and actual UI\nscreenshots. Listing this route does not claim that it has run for the current\nsource.\n\nA production MiniApps host still needs an explicit owner-approved integration:\nselect the optional `HanlinTaskVisualizationUI` product through the original\nSDK generator/installer, supply authorized workspace identifiers and current\ntyped snapshots/message identities, and connect the existing live authority\npredicate and async action handler to that host's real task store. The handler\nmust acknowledge the actual durable commit; the mounted fixture's acknowledgment\ncannot substitute for it. Keep the same catalog configuration through\ncapability serialization, validation, registration and rendering.\n\nThe existing mounted route exercises the adapter. Production host acceptance\nmust additionally exercise the real host's authorization, cancellation,\nreplacement and durable commit boundary. It does not register TaskWorkspace in default profiles or establish\nJavaScript/TSX, Share Extension, Shortcuts Snippet, or physical-device support.\nThose surfaces retain their existing restrictions and separate acceptance.\n",
+      "beforeSHA256": "ffb9c21627de3712d2d8a17df3c4d8ffe6260bad2e3967aee81a4cf42db6bd30",
+      "afterSHA256": "789026ea9b0ddfc1d81c0cee248c78285603cec95cef6655a153987f15a43ad1",
+      "beforeBytes": 298,
+      "afterBytes": 3330
+    }
+  ],
+  "currentSourceJoin": {
+    "taskVisualizationKitPin": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "a2uiPin": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+    "currentMethodCount": 15,
+    "currentMethods": [
+      "originalSchemaAndNativeBuilderRequireExplicitInstallation",
+      "advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved",
+      "originalValidatorRejectsUndeclaredShapes",
+      "originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents",
+      "invalidResolvedValuesAndUnknownWorkspacesCannotDispatch",
+      "retainedActionCannotAdoptAnotherSourceOrLeaf",
+      "retainedBindingCannotWriteAfterPathOrWorkspaceReplacement",
+      "originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated",
+      "originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh",
+      "retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks",
+      "nativeActionWaitsForTheOriginalHostCommitAcknowledgment",
+      "actualHostFailureIsPropagatedWithoutReportingACommit",
+      "cancellationPropagatesToTheWaitingHostAndPreventsFutureWork",
+      "acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation",
+      "alreadyCancelledCallerNeverEntersTheOriginalHandler"
+    ],
+    "originalAdapterAndPresentationManifestEqualLaterHistoricalD32": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+        "bytes": 6947,
+        "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+        "fullBodyEqual": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+        "gitBlob": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+        "bytes": 2271,
+        "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01",
+        "fullBodyEqual": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+        "gitBlob": "8d5176203537940ab16c15b520334cc01316d4d5",
+        "bytes": 3283,
+        "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8",
+        "fullBodyEqual": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+        "gitBlob": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+        "bytes": 7787,
+        "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c",
+        "fullBodyEqual": true
+      }
+    ],
+    "distinction": "Current source identities and retained historical results are documented separately. This edit does not create a new native result."
+  },
+  "historicalEvidence": [
+    {
+      "role": "originalMacOS27Acceptance",
+      "sourceCommit": "592f2d32724d085b2a24e377f923e9a389f45d8d",
+      "path": "Evidence/TaskWorkspaceA2UIAdapter-20261207/ACCEPTANCE.md",
+      "gitBlob": "1b5b373b272909dca5c125be15c52ec95ffe93ba",
+      "bytes": 17345,
+      "sha256": "9078e4e869b31aa4d2ac47dfb504c3c59cc9b50e337f4716f800ca2249447b00",
+      "methods": 14,
+      "cases": 27,
+      "scope": "Original macOS 27 adapter contract only; earlier failures retained."
+    },
+    {
+      "role": "laterMacOSPackagePeer",
+      "sourceCommit": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+      "evidenceCommit": "878ea23bc2894f0cd2fad8d2fd580caf65daa1e6",
+      "path": "docs/miniapp-sdk/evidence/a2ui-native-capabilities-macos01/PEER-REVIEW.json",
+      "gitBlob": "65a4b8faabff00b7442afd5f1cf050a20560c299",
+      "bytes": 10839,
+      "sha256": "2e9db84cdbddc98059290dc9b20e5e923f2c93651c02d7517070f2a0c06c1d73",
+      "methods": 15,
+      "invocations": 28,
+      "scope": "Accepted historical selected package suite; not mounted UI, iOS, application persistence, or retrospective process closure."
+    },
+    {
+      "role": "laterRootAcceptance",
+      "path": "docs/miniapp-sdk/evidence/a2ui-native-capabilities-macos01/ROOT-ACCEPTANCE.json",
+      "gitBlob": "f7d5424c11ee2904399f21d18ab9a6ef0f06a5ae",
+      "bytes": 2391,
+      "sha256": "0ccdcd9387840e12195d80273410826de2e46bb2dcdfd767fbb7c38f8f6efe8d",
+      "status": "ACCEPT_ACTUAL_MACOS_PACKAGE_SUITE_ONLY"
+    }
+  ],
+  "sourceReadset": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Package.swift",
+      "gitBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "gitBlob": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+      "bytes": 2271,
+      "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+      "gitBlob": "8d5176203537940ab16c15b520334cc01316d4d5",
+      "bytes": 3283,
+      "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "gitBlob": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+      "bytes": 7787,
+      "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+      "bytes": 29838,
+      "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "gitBlob": "6288ec767d992f99e49d54e1cba7d69b18f8c01b",
+      "bytes": 23181,
+      "sha256": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "gitBlob": "2bd865e450069757e922e218e1a973f03c6f0401",
+      "bytes": 34241,
+      "sha256": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "gitBlob": "d15d2bba827033a33e6ebb7b4cb5dd45eda8cbe3",
+      "bytes": 9340,
+      "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "docs/a2ui/run_media_replay_ui.sh",
+      "gitBlob": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+      "bytes": 9701,
+      "sha256": "cbc03cabbee8b851e2ccdb6cc99282ad39a91b54cba81eaac256dd082636f2dd"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/SDK/application_products.json",
+      "gitBlob": "554e2c818a0917cd54eb9e40334aa332dc5b952b",
+      "bytes": 4850,
+      "sha256": "4c3c2fc46b489b6c79996e75edf3cbd1be7d18920509f14b4fc375fe8ef17fcd"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/SDK/generate_manifest.py",
+      "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+      "bytes": 31443,
+      "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/SDK/install.py",
+      "gitBlob": "586300f213d332fe0401a6e05743872d0a54e934",
+      "bytes": 29635,
+      "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAppPresentation.swift",
+      "gitBlob": "711d3039483c5ffcf9aafd11b035b3026c513d8c",
+      "bytes": 23812,
+      "sha256": "f7567195fac3ee073ec3c599b989cbf2ecfcc690976d7af5dd1373ce908490bf"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "gitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "bytes": 40848,
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "gitBlob": "f5819ba25a41637f1427b00ba723179ef7ef0834",
+      "bytes": 11073,
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
+    }
+  ],
+  "existingMountedRoute": {
+    "app": "docs/a2ui/MediaReplayUI/App.swift",
+    "fixture": "TaskWorkspaceReplayFixture",
+    "test": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+    "preparer": "docs/a2ui/prepare_media_replay_ui.py",
+    "runner": "docs/a2ui/run_media_replay_ui.sh",
+    "workflow": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "dispatchInputsForExistingJob": {
+      "target_validation_group": "a2ui_media_replay_ui",
+      "testflight_upload": false,
+      "exact_test_selector": "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding,testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure,testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority,testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions,testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner,testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    },
+    "originalRunnerEntry": "bash docs/a2ui/run_media_replay_ui.sh",
+    "selectorEnvironment": "A2UI_MEDIA_UI_TESTS",
+    "selectorOptionalPrefix": "MediaReplayUITests/MediaReplayUITests/",
+    "exactWorkspaceMethods": [
+      "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+      "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+      "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+      "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+      "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    ],
+    "emptySelector": {
+      "methods": 18,
+      "mediaMethods": 12,
+      "workspaceMethods": 6
+    },
+    "originalGuards": {
+      "runner": "xcode-27",
+      "workflowMinutes": 35,
+      "diskMinimumBytes": 10737418240,
+      "darwinAndIOS27SourceContract": true,
+      "freshScratchAndSimulator": true,
+      "exactPins": true,
+      "defaultTestSeconds": 180,
+      "maximumTestSeconds": 240,
+      "selectedCasesAllPassedUniqueAndExact": true,
+      "resolvedLockUnchanged": true,
+      "actualScreenshotRequired": true,
+      "alwaysArtifactUpload": true
+    },
+    "actualDispatchOrTestsByThisReview": false,
+    "currentMountedAcceptance": "NOT_RUN in this source review; no current mounted acceptance receipt is promoted or inferred.",
+    "fixtureACKScope": "Only fixture-owned in-memory state. It is not application database persistence."
+  },
+  "remainingOriginalHostSeam": {
+    "classification": "Explicit opt-in integration, not a discovered defect in the original adapter.",
+    "existingOptionalProduct": "HanlinTaskVisualizationUI",
+    "originalProducer": "Scripts/SDK/generate_manifest.py plus Scripts/SDK/install.py",
+    "hostInputs": [
+      "authorized exact workspaceID",
+      "current TaskWorkspaceSnapshot",
+      "original PresentationMessageIdentity",
+      "live isActive authority",
+      "original async TaskWorkspaceAction handler with real durable commit acknowledgment"
+    ],
+    "sharedConfiguration": "Use the same original HanlinA2UICatalogConfiguration for capabilities, validation, registration and rendering.",
+    "requiredHostAcceptance": "Current source-bound mounted result plus the real host's authorization, cancellation, replacement and durable commit boundary; the fixture alone cannot qualify the host store.",
+    "applicationDefaultUnchanged": "Current application product list and profile selection do not automatically install this optional target.",
+    "surfacesNotGranted": [
+      "default catalog/profile",
+      "JavaScript or TSX",
+      "Share Extension",
+      "Shortcuts Snippet",
+      "physical device",
+      "release"
+    ],
+    "ownership": "Coordinate with the existing TaskVisualization/A2UI host owners before production wiring; this packet adds no engine, catalog, runtime, store, registration or authority."
+  },
+  "taskReadset": [
+    {
+      "task": "1220883442886052",
+      "role": "Canonical TaskVisualization task",
+      "latestRelevantComment": "1221400943115454",
+      "claim": "Later d32/c26 historical package proof and its explicit surface limits."
+    },
+    {
+      "task": "1221233946586333",
+      "role": "ARCH-01",
+      "latestRelevantComments": [
+        "1221419097881192",
+        "1221420914042813"
+      ],
+      "claim": "Preserve original owner/integration boundaries; SQC source intake already integrated."
+    },
+    {
+      "task": "1221269337137494",
+      "role": "Original optional adapter handoff",
+      "claim": "Initial source/failures and accepted macOS 14-method/27-case history; no default app or Snippet authority."
+    }
+  ],
+  "verification": {
+    "fullReadsetHashesRecomputed": true,
+    "originalGuideTreeModeAndBlobJoined": true,
+    "current15AnnotationsAndNamedMethodsJoined": true,
+    "mounted18DeclaredMethodsAndExactLast6VectorJoined": true,
+    "newRelativeLinksJoinFullReadSourcePaths": true,
+    "laterEvidenceDirectoryFetchedAtExactEvidenceCommit": true,
+    "strictPatchPureTextApplication": true,
+    "nativeOrCompilerOrTestExecution": false,
+    "hostsOrDevices": false,
+    "refsCommitsOrBranchesChanged": false
+  }
+}

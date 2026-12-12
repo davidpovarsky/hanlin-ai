@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "kind": "SHARE_SDK18980_CURRENT_INPUT_COVERAGE_AND_REUSE_IMPACT",
+  "reviewer": "/root/presentation_sdk",
+  "status": "SOURCE_ONLY_IMPACT_HANDOFF_NO_EXECUTION_OR_REUSE_GRANT",
+  "fixedSource": {
+    "commit": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "tree": "bda71f14320b42c1eaf05993eef01096ab610703"
+  },
+  "scope": "Two approved Share profile paths, original fingerprint and CI contracts, and existing documentation intake. Product review remains with Source; README authorship remains with Share.",
+  "readset": {
+    "adapterPreimage": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d8be3f302cbfa7d9f76805591a424667e1e3dd47",
+      "bytes": 17492,
+      "sha256": "c1b0ff30d85606c17b8a76da0e6c5d4e899aec9e01e1b199efd74e9ff1c2331b"
+    },
+    "testPreimage": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "115d79b8b7269a6c86218aa7eefb61fad24532ff",
+      "bytes": 58938,
+      "sha256": "338520adb2df0d23c420893b744503b3574b2f2a31726ef6b9131c3c855a3662"
+    },
+    "adapterCandidate": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "88b0af44114601c62ac2aec5dad2a3f11ca79df1",
+      "bytes": 18098,
+      "sha256": "53d9d1540a233ec8bc010a909053bad90026f19e9ce5821c0e4fbef7a6d3fde3"
+    },
+    "testCandidate": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "8f01057f215581345df792e5f2ca1ae2bfe56e16",
+      "bytes": 68217,
+      "sha256": "5813dd6577670a56d30d9451135a7926a723828b7b45d48092ce7f6c62905bc9"
+    },
+    "author": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "ca83e03f9c940e4832ae6fd072cda99296138f52",
+      "bytes": 53163,
+      "sha256": "b09c33b2ca9ee663e8a817139b28e3c0cd0fd7b8bdced3074764d8d17a3bc3e4"
+    },
+    "productPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d9b115cc16385664e7f5bb2eee0918903844a54b",
+      "bytes": 33821,
+      "sha256": "300131c19d436ac4f05a5d6d733797986404cfcf6578c7f2289b53639384c35e"
+    },
+    "stageSDK": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+    },
+    "runtimeArchive": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+      "bytes": 13467,
+      "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a"
+    },
+    "prepareHost": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "gitBlob": "931e72cd806ddd1157bea6eeb813042c66920161",
+      "bytes": 5605,
+      "sha256": "d4328bba81ca1c117f3515d689b3b31b9eb484e65838799ac5b4f033a89cfb91"
+    },
+    "inventoryWriter": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "gitBlob": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404"
+    },
+    "reachabilityWriter": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/Audit/audit_miniapp_reachability.py",
+      "gitBlob": "75a095b78a420ee64cc1ebb43edc8781e12e0313",
+      "bytes": 78914,
+      "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892"
+    },
+    "appWorkflow": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+    },
+    "pairedWorkflow": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": ".github/workflows/validate-app-split.yml",
+      "gitBlob": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+      "bytes": 39762,
+      "sha256": "2a1385a5cecaadd87c214ce556526514613faa571653eed8d8d61227c3c0dab4"
+    },
+    "hostImporter": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/ProductSplit/restore_host_proof.py",
+      "gitBlob": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+      "bytes": 41997,
+      "sha256": "e3b0579e0c1873c9fca830bccff621ada440e6568809ad9692158d706736fb15"
+    },
+    "planner": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "gitBlob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48"
+    },
+    "routingMap": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/CI/affected-validation-map.json",
+      "gitBlob": "7e9a6105864369ab411ca0ed7a5b23a5bb61cd59",
+      "bytes": 192196,
+      "sha256": "4aa37c99d9cb7d98f3534c45701b54a158265f9d57d3d3493252ad1c9f80da65"
+    },
+    "SwiftPackage": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+      "bytes": 4990,
+      "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd"
+    },
+    "testInstall": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/SDK/tests/test_install.py",
+      "gitBlob": "8bf8aba982d72a1d93322643bd03f876697aacc8",
+      "bytes": 32571,
+      "sha256": "82173a06f1cc6f1ccce54cd30e5558602c97b431d797449eafa2ca46ccbb6f90"
+    },
+    "fixtureREADME": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "gitBlob": "cd8c86ef7709ee03abbfeb23a4cf738b3f28eef7",
+      "bytes": 10245,
+      "sha256": "92cdcae81b531000605d1d21d2ee0000caefd86ddc1c067bc35c4ae21abb8f9d"
+    },
+    "oldSDK12README": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "docs/miniapp-sdk/evidence/share-sdk12-profile01/README.md",
+      "gitBlob": "36c839d01c8364422ab924801b2d58eb00781d44",
+      "bytes": 2694,
+      "sha256": "dbd456b93354e77109d452d43061708103b97a45c4786075d81c86efe021344f"
+    },
+    "vector": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "9a58908a68f43832c24cc6c52c86192661887f30",
+      "bytes": 78357,
+      "sha256": "afdc6ab8fa6eaecf3838c2c792d16d5094b20149f50080b06d7f556ca6d7b1d0"
+    },
+    "integrationPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "a392d8e9f61361639f720aedd03bb136b23d4e10",
+      "bytes": 24575,
+      "sha256": "990e8742eefbb4bfda7b11ee35c348482d158584618f0bfb4f3ae68e63b82815"
+    },
+    "CIActualPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "e547541007e857fae8eb41130833d10394f158d8",
+      "bytes": 27503,
+      "sha256": "e5f8623b921a2de1c1e8c40121e4b30c143848402a5cf1eb2b718bfeaadf7a2e"
+    },
+    "archiveActualPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "26f4ae04d483f94241e7066ee5f673f19950f45b",
+      "bytes": 25126,
+      "sha256": "c51432d6374bf004788aa31e5e2445b021488edf5aac4044e43ae4eb8b50cae3"
+    },
+    "hostWorkflow": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": ".github/workflows/build-runtime-bundle.yml",
+      "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+      "bytes": 51230,
+      "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb"
+    }
+  },
+  "changes": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "mode": "100644",
+      "before": "d8be3f302cbfa7d9f76805591a424667e1e3dd47",
+      "after": "88b0af44114601c62ac2aec5dad2a3f11ca79df1",
+      "tree": "d48cfd49bf9e41a1b228f9ac639a6e2bddaa5825"
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "mode": "100644",
+      "before": "115d79b8b7269a6c86218aa7eefb61fad24532ff",
+      "after": "8f01057f215581345df792e5f2ca1ae2bfe56e16",
+      "tree": "0f5b8491973f1172245e7b4b5acc3ffa22e88cac"
+    }
+  ],
+  "directFingerprintImpact": {
+    "currentVector": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "9a58908a68f43832c24cc6c52c86192661887f30",
+      "bytes": 78357,
+      "sha256": "afdc6ab8fa6eaecf3838c2c792d16d5094b20149f50080b06d7f556ca6d7b1d0",
+      "rows": 466
+    },
+    "directProductIntersectionCount": 0,
+    "decisions": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "presentInCurrent466": false,
+        "explicitSDKInput": false,
+        "collectorReason": "AppExtensionsSDK collection root is Sources; Tests/SystemFixtures is not beneath it."
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "presentInCurrent466": false,
+        "explicitSDKInput": false,
+        "collectorReason": "Scripts/SDK is neither an explicit input nor a recursive SDK collector root."
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+        "presentInCurrent466": false,
+        "explicitSDKInput": false,
+        "collectorReason": "AppExtensionsSDK collection root is Sources; Tests/SystemFixtures is not beneath it."
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/share-sdk18980-profile01/README.md",
+        "presentInCurrent466": false,
+        "explicitSDKInput": false,
+        "collectorReason": "docs/miniapp-sdk is scanned, but an evidence path segment is explicitly pruned."
+      }
+    ],
+    "SDKCollector": "stage-sdk.mjs78-123 has neither changed file as an explicit input;195-214 recursively collects AppExtensionsSDK/Sources, not its Tests, and does not collect Scripts/SDK/tests.125-153 prunes each evidence segment. The actual complete466 rows independently contain neither product path nor the proposed README/evidence paths.",
+    "runtimeInputHash": "runtime_host_archive.py137-161 hashes the normalized complete Node versions/platform/arch, canonical MiniAppSDK input hash, all Host files including Tests except node_modules/.git/.DS_Store, four build scripts, two HostGrammarTools package inputs and RuntimeNetworkFixtures. Neither changed file is in these inputs.",
+    "conditionalConclusion": "For identical actual prepared input bytes and the same complete Node/platform fingerprint, the two-file proposal itself changes no SDK or Host fingerprint component. This is a source-dependency proof, not an executed fingerprint.",
+    "newRuntimeDigestComputed": false
+  },
+  "liveHeadBoundary": {
+    "source": "931e72cd806ddd1157bea6eeb813042c66920161",
+    "originalOrdering": "prepare-runtime-host.sh21-32 runs original install/type/audit writers and checks before35-36 computes Node identity and attempts prepared reuse.",
+    "inventory": "audit-miniapp-sdk.mjs248-254 reads git HEAD and writes it as sourceCommit in source-inventory.json; its check mode removes attribution fields before content comparison.",
+    "reachability": "audit_miniapp_reachability.py464 obtains current HEAD,493 puts it in Markdown,590-592 writes both JSON and Markdown. The check mode preserves prior attribution for semantic checks.",
+    "generatedDocumentsAreSDKFingerprintInputs": true,
+    "freshNewHeadFingerprintGuaranteedUnchanged": false,
+    "consequence": "A fresh original preparation at a new commit writes a different sourceCommit into collected documents despite zero direct intersection. Do not inherit afdc, descriptor908d, a Host digest or later-head artifact acceptance from this analysis. Exact future output remains an original producer/result concern."
+  },
+  "acceptedCurrentEvidence": {
+    "originHead": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "run": 48878622324,
+    "host": {
+      "tests": 357,
+      "pass": 356,
+      "fail": 0,
+      "skip": 1,
+      "authoringCallbacksPassed": 44
+    },
+    "docs": {
+      "sourceExamples": 14,
+      "jsonExamples": 7,
+      "projects": 4,
+      "diagnostics": 0
+    },
+    "nested": {
+      "entries": 28872,
+      "SDKPayloadRows": 25759,
+      "sourceRows": 466,
+      "HostRows": 48,
+      "guides": 27,
+      "preparedDocuments": 4
+    },
+    "reusableScope": "Accepted current2aa evidence remains valid for those exact tested sources and retained bytes. The proposed Share-only paths do not change tested Host source or shipping SDK inputs directly.",
+    "noAutomaticLaterHeadCredit": [
+      "New Python profile regression",
+      "New ten-method preparation-class execution",
+      "Fresh prepared documents/fingerprint/descriptor",
+      "New full CI result",
+      "Native/UI/Shortcuts/next-action acceptance"
+    ],
+    "recommendation": "The original meaningful Share comparison is the new focused gate. There is no direct changed Host-test input requiring a replay by source intersection alone. Root must keep accepted2aa attribution exact and preserve all original gates if choosing new-head preparation or operational archive reuse."
+  },
+  "coverage": {
+    "hostOnly": {
+      "workflow": "30ccd93f18152ad0a645ba4311228de3f6769222",
+      "job": "validate-runtime-host",
+      "lines": "48-138",
+      "route": "prepare-runtime-host.sh and check-authoring-examples.mjs",
+      "tests": "Host npm test -> node --test Tests/*.test.mjs",
+      "PythonShareModuleSelected": false,
+      "preparedArtifactRestored": false,
+      "freshOutputGuard": "Lines78-80 require absent build/runtime-host and execute the producer.",
+      "oldSixJobsSkipped": true
+    },
+    "python": {
+      "beforeModuleMethods": 14,
+      "afterModuleMethods": 15,
+      "unchangedGraphMethods": 5,
+      "preparationBefore": 9,
+      "preparationAfter": 10,
+      "newMethod": "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+      "baseline": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "OptionalSystemSharePreparationTests.test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+        "-v"
+      ],
+      "candidate": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "OptionalSystemSharePreparationTests",
+        "-v"
+      ],
+      "baselineExpected": "One selected method reaches the old complete-profile guard and errors; not acceptance.",
+      "candidateExpected": "Ten preparation methods pass; the new method contains one positive current profile and three negative subcases.",
+      "status": "Source expectation only; no test executed by reviewer",
+      "selectedClassInvokesInstallersOrXcodeGen": false
+    },
+    "SwiftPM": {
+      "manifest": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+      "target": "HanlinMiniAppShareUITests",
+      "excluded": "SystemFixtures",
+      "lines": "23-33",
+      "implication": "Normal SwiftPM tests do not run this Python adapter or optional app-host fixture."
+    },
+    "appInstallerStep": {
+      "workflow": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "lines": "957-966",
+      "command": "python3 -B -m unittest -v test_install",
+      "condition": "run_ci_router or run_full_validation",
+      "shareModuleImportedOrSelected": false
+    },
+    "routing": {
+      "actualPlannerRun": false,
+      "adapterAndFixtureReadme": {
+        "pattern": "Packages/HanlinAppExtensionsSDK/**",
+        "component": "canonical_extension_sdk",
+        "directGroups": [
+          "device_build",
+          "app_unit_tests"
+        ],
+        "unitSuite": "AI_HLYTests/HanlinApplicationSystemIntegrationTests",
+        "consumer": "project_packaging",
+        "consumerGroups": [
+          "device_build",
+          "ipa_packaging"
+        ]
+      },
+      "PythonTest": {
+        "pattern": "Scripts/SDK/**",
+        "component": "ci_router",
+        "groups": [
+          "ci_router"
+        ]
+      },
+      "prerequisites": {
+        "device_build": [
+          "nativescript_dependencies"
+        ],
+        "ipa_packaging": [
+          "device_build"
+        ]
+      },
+      "proposedEvidence": {
+        "pattern": "docs/**",
+        "noSpecificComponentMatched": true,
+        "classification": "no_impact"
+      },
+      "qualification": "These are static existing rules, not an observed later plan. Original manual selection, complete changed-path inventory and prerequisite logic still apply; no router edit or gate bypass is proposed."
+    }
+  },
+  "operationalReuse": {
+    "preparedArchive": {
+      "source": "02d345a91e7093a208825522ab1e85135b9d5c97",
+      "lines": "163-171",
+      "requires": [
+        "Current complete input hash and Node identity",
+        "Archive SHA equality",
+        "tests=passed",
+        "jitlessArchiveSmoke=passed",
+        "validate_archive(check_sources=True)"
+      ],
+      "laterAcceptanceClaimed": false
+    },
+    "pairedImporter": {
+      "source": "9d1946a097d2215a72f931d9f8d75b6def9c5d55",
+      "lines": "381-445",
+      "requires": [
+        "Completed same-repository origin",
+        "Unique original miniapps job",
+        "Three original Mac prerequisites passed",
+        "Unique app-split-<run> live artifact and provider digest",
+        "Matching Mac OS/architecture/Xcode",
+        "focused7 and supported153/220 or pinned350 complete cohort",
+        "Full current Host/SDK/Node/archive validation"
+      ],
+      "currentUbuntu357Eligible": false,
+      "why": "Current Ubuntu Host-only job/artifact are not the required Mac miniapps proof and357 is not an admitted cohort."
+    },
+    "originalPreparedTransaction": "An authenticated five-output source transaction exists in the importer; it is not a general unchanged-source waiver and does not bypass its Mac/job/cohort gates.",
+    "nativeBundleReused": false
+  },
+  "intake": {
+    "READMEAuthor": "/root/miniapps_share",
+    "currentFixtureREADME": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "gitBlob": "cd8c86ef7709ee03abbfeb23a4cf738b3f28eef7",
+      "bytes": 10245,
+      "sha256": "92cdcae81b531000605d1d21d2ee0000caefd86ddc1c067bc35c4ae21abb8f9d",
+      "mode": "100644",
+      "tree": "d48cfd49bf9e41a1b228f9ac639a6e2bddaa5825"
+    },
+    "oldSDK12Evidence": {
+      "path": "docs/miniapp-sdk/evidence/share-sdk12-profile01",
+      "tree": "6e7feda982d4c81222e746153343a9342c1cdb55",
+      "rows": [
+        {
+          "path": "INDEPENDENT-READBACK.json",
+          "mode": "100644",
+          "gitBlob": "b95c6dd617cbcb166710871eadb985cd6eb39957",
+          "bytes": 1432
+        },
+        {
+          "path": "PORTABLE-BINDING.json",
+          "mode": "100644",
+          "gitBlob": "7d39edb1e27b491e3b184259ef652bb4562b2db4",
+          "bytes": 74983
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "gitBlob": "36c839d01c8364422ab924801b2d58eb00781d44",
+          "bytes": 2694
+        },
+        {
+          "path": "RESULT.json",
+          "mode": "100644",
+          "gitBlob": "c4d1a6972b28d27e183ef455f59a5dda4ba00e9b",
+          "bytes": 14571
+        },
+        {
+          "path": "SOURCE-BUNDLE.json",
+          "mode": "100644",
+          "gitBlob": "fa8f9a61f42b4f1a005b2088446750a103a0be4d",
+          "bytes": 469801
+        },
+        {
+          "path": "SOURCE-INPUTS.json",
+          "mode": "100644",
+          "gitBlob": "87f1e7f3077714a24abaa40a970fdf615d8f9ce8",
+          "bytes": 44787
+        },
+        {
+          "path": "SOURCE-PEER.json",
+          "mode": "100644",
+          "gitBlob": "ff8af7e879fc20d5e9809948332a969d9d0e00ff",
+          "bytes": 30822
+        },
+        {
+          "path": "SOURCE-RECEIPT.json",
+          "mode": "100644",
+          "gitBlob": "17d7160054510ee03d1b3801630c289ec9fc0ed0",
+          "bytes": 54179
+        },
+        {
+          "path": "SOURCE.patch",
+          "mode": "100644",
+          "gitBlob": "9c54ea7f079d3f3e1100126125188d4d8185cd7b",
+          "bytes": 20419
+        },
+        {
+          "path": "run_portable.py",
+          "mode": "100644",
+          "gitBlob": "370688fb3489245c76f7ced3c391de7913e817c3",
+          "bytes": 34217
+        }
+      ],
+      "rowMeaning": "Exact fixed-tree membership metadata, not a new reread or reacceptance of every historical evidence body."
+    },
+    "proposedEvidencePath": "docs/miniapp-sdk/evidence/share-sdk18980-profile01",
+    "absentAtFixedHead": true,
+    "appendScope": "Share owns a minimal dated README append after actual comparison: complete published18980 profile, preserved prior profiles and canonical UI bytes, excluded QA9f7/e37 variants, and accurately scoped new actual result. Historical SDK12 nine-method evidence remains separate.",
+    "shippingGuideEditNeeded": false,
+    "fixtureREADMEAndEvidenceOutsideDirectSDKProjection": true,
+    "noCompetingDocCandidateAuthored": true
+  },
+  "limitations": {
+    "newSourceCommitNotYetReviewed": true,
+    "sourceGeneration": false,
+    "fingerprintExecution": false,
+    "testReplay": false,
+    "host": false,
+    "CI": false,
+    "ref": false,
+    "credentials": false,
+    "native": false,
+    "qualification": false,
+    "resourceGrant": false
+  }
+}

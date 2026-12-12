@@ -1,0 +1,87 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 182]
+[Planning deferred tasks]
+[27 / 82] HanlinMiniAppsBridgeTests-product
+[47 / 82] HanlinMiniAppsBridge_HanlinMiniAppsPicker
+[49 / 82]
+[50 / 83] HanlinMiniAppsBridge
+[54 / 121]
+[59 / 121]
+[60 / 121]
+[62 / 121]
+[67 / 121]
+[68 / 121]
+[69 / 121]
+[72 / 121]
+[73 / 121]
+[75 / 121]
+[78 / 121]
+[81 / 121]
+[82 / 121]
+[83 / 121]
+[84 / 121]
+[88 / 121] HanlinMiniAppsBridge
+[89 / 121] HanlinMiniAppsBridge
+[97 / 122] HanlinMiniAppsBridge
+[103 / 123] HanlinMiniAppsBridgeTests-product
+[104 / 129]
+[105 / 129]
+[108 / 129] HanlinMiniAppsBridgeTests-product
+[109 / 164]
+[110 / 164] HanlinMiniAppsBridgeTests-product
+[112 / 164] HanlinMiniAppsBridgeTests-product
+[117 / 164]
+[118 / 164]
+[119 / 164]
+[120 / 164]
+[121 / 164]
+[123 / 164]
+[124 / 164]
+[126 / 164]
+[127 / 164]
+[128 / 164]
+[130 / 164]
+[132 / 164]
+[133 / 164]
+[135 / 164]
+[136 / 164]
+[137 / 164]
+[138 / 164]
+[141 / 164]
+[143 / 164] HanlinMiniAppsBridgeTests-product
+[145 / 164]
+[145 / 164] HanlinMiniAppsBridgeTests-product
+[147 / 164]
+[148 / 164]
+[151 / 164] HanlinMiniAppsPicker
+[152 / 164] HanlinMiniAppsPicker
+[157 / 164] HanlinMiniAppsBridgeTests-product
+[158 / 164] HanlinMiniAppsPicker
+Build complete! (39.09 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Byte-exact Bridge payload admission" started.
+◇ Test canonicallyEquivalentDifferentResultCannotAcknowledgeAnotherPayload() started.
+◇ Test canonicallyEquivalentDifferentRequestCannotReuseDurableIdentity() started.
+◇ Test byteChangedSelectionWithSameUTF16RangeIsRejected() started.
+◇ Test insertRejectsChangedSelectionBytesAndPreservesExistingAdmission() started.
+◇ Test exactRetriesPreserveFractionalDateTypedValuesAndDictionaryOrderIndependence() started.
+✘ Test insertRejectsChangedSelectionBytesAndPreservesExistingAdmission() recorded an issue at MiniAppBridgeExactPayloadTests.swift:148:9: Expectation failed: an error was expected but none was thrown and "א 🙂 אחרר חדש סוף" was returned
+↳ MiniAppBridgeError.selectionChanged → <not evaluated>
+↳   MiniAppBridgeError → <not evaluated>
+↳   selectionChanged → <not evaluated>
+✘ Test insertRejectsChangedSelectionBytesAndPreservesExistingAdmission() recorded an issue at MiniAppBridgeExactPayloadTests.swift:159:9: Expectation failed: an error was expected but none was thrown and "א 🙂 ạ́ חדש סוף" was returned
+↳ MiniAppBridgeError.selectionChanged → <not evaluated>
+↳   MiniAppBridgeError → <not evaluated>
+↳   selectionChanged → <not evaluated>
+✔ Test byteChangedSelectionWithSameUTF16RangeIsRejected() passed after 0.008 seconds.
+✘ Test insertRejectsChangedSelectionBytesAndPreservesExistingAdmission() failed after 0.008 seconds with 2 issues.
+✔ Test canonicallyEquivalentDifferentRequestCannotReuseDurableIdentity() passed after 0.009 seconds.
+✔ Test canonicallyEquivalentDifferentResultCannotAcknowledgeAnotherPayload() passed after 0.010 seconds.
+✔ Test exactRetriesPreserveFractionalDateTypedValuesAndDictionaryOrderIndependence() passed after 0.010 seconds.
+✘ Suite "Byte-exact Bridge payload admission" failed after 0.011 seconds with 2 issues.
+✘ Test run with 5 tests in 1 suite failed after 0.011 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - HanlinMiniAppsBridgeTests (Swift Testing)

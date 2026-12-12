@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "label": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift <- Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift",
+  "target": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+  "sourceIdentity": {
+    "local": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+      "bytes": 76687,
+      "sha256": "d60e840bb8bfa5f8ed637eaaacb8d881167b440aa1b8b4ff11a5bdf115ef6e2f",
+      "gitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7"
+    },
+    "previous": {
+      "identity": {
+        "repository": "everettjf/scriptwidget",
+        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "path": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift"
+      },
+      "bytes": 70509,
+      "sha256": "7040cab9a460f5845ee96114c396b7e27e46caf8c9e62614a717e25adb1af574",
+      "gitBlob": "1504079272e64447a0cba422492ab6a8313c80c9"
+    },
+    "upstream": {
+      "identity": {
+        "repository": "everettjf/scriptwidget",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+        "path": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift"
+      },
+      "bytes": 72178,
+      "sha256": "e124476df1ef145d80ca09ec876f8248b7e52a38c0d794775738da3ee1ba1e3f",
+      "gitBlob": "81ed68dd8bd2ada18624b624d45dcf69b1e19a15"
+    }
+  },
+  "inputs": [
+    {
+      "file": "local",
+      "bytes": 76687,
+      "sha256": "d60e840bb8bfa5f8ed637eaaacb8d881167b440aa1b8b4ff11a5bdf115ef6e2f",
+      "gitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7"
+    },
+    {
+      "file": "previous",
+      "bytes": 70509,
+      "sha256": "7040cab9a460f5845ee96114c396b7e27e46caf8c9e62614a717e25adb1af574",
+      "gitBlob": "1504079272e64447a0cba422492ab6a8313c80c9"
+    },
+    {
+      "file": "upstream",
+      "bytes": 72178,
+      "sha256": "e124476df1ef145d80ca09ec876f8248b7e52a38c0d794775738da3ee1ba1e3f",
+      "gitBlob": "81ed68dd8bd2ada18624b624d45dcf69b1e19a15"
+    },
+    {
+      "file": "conflict.diff",
+      "bytes": 78895,
+      "sha256": "66e98b7b7eb7f9ae8bdb8aa2c9846ef511b1d8930bece6b80db0b5d2789c2163",
+      "gitBlob": "db3f80ccd4bb1e2e681ed36f0841c730beccaab1"
+    }
+  ],
+  "mergeExitCode": 1,
+  "signal": null,
+  "error": null
+}

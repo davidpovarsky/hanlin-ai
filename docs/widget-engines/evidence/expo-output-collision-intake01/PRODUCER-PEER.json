@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ORIGINAL_HOST_EXPO_SDK_TEST_ENVIRONMENT_SOURCE_REVIEW",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/miniapps_share",
+  "author": "/root/presentation_sdk",
+  "integrationAndExecutionOwner": "/root",
+  "verdict": "CLEAR_SOURCE_ONLY_COMBINED_INTEGRATION_AND_ACTUAL_CI_PENDING",
+  "correctionsRequested": [],
+  "source": {
+    "path": "Scripts/Runtime/prepare-runtime-host.sh",
+    "fixedBase": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+    "parent": {
+      "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "bytes": 5553,
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+    },
+    "candidate": {
+      "gitBlob": "931e72cd806ddd1157bea6eeb813042c66920161",
+      "bytes": 5605,
+      "sha256": "d4328bba81ca1c117f3515d689b3b31b9eb484e65838799ac5b4f033a89cfb91"
+    }
+  },
+  "packet": {
+    "patch": {
+      "gitBlob": "2f52bc1b1ca7028c5e0d88c4e23ca39f3c74246f",
+      "bytes": 637,
+      "sha256": "7254efcdab36fd16d3c5bfeea06d046fe4b9e2b49385226693417a22a1c5c580"
+    },
+    "sourceReceipt": {
+      "gitBlob": "ceb49e0d184155e5eaa3f8d8e4aaac24039d34cd",
+      "bytes": 13092,
+      "sha256": "76aac5db7e68894b7c1963d48cfd1ec779c722a4e309839e17fd5810fbde94bd"
+    },
+    "authorReadback": {
+      "gitBlob": "af625358d1377171749dc893272838b45482e411",
+      "bytes": 1363,
+      "sha256": "f4f9555869c2df2c6860c05719c3d60251bc55fd5cd4e2d5be409862df079df1"
+    }
+  },
+  "independentVerification": {
+    "oneLine": 71,
+    "addedBytes": 52,
+    "fullForwardReverseExact": true,
+    "strictHunks": 1,
+    "unchangedPrefixSuffixHashesExact": true,
+    "allOther99PhysicalLinesUnchanged": true,
+    "sourceReadset": 10,
+    "payloadBytes": 19334,
+    "includingReadbackBytes": 20697
+  },
+  "sourceChange": {
+    "line": 71,
+    "old": "  npm test\n",
+    "new": "  HANLIN_AUTHORING_EXPO_SDK=\"${WORK_ROOT}/MiniAppSDK\" npm test\n",
+    "addedBytes": 52,
+    "exactWholeForwardReverse": true,
+    "strictHunks": 1,
+    "all99OtherPhysicalLinesExact": true,
+    "unchangedPrefixBytes": 3828,
+    "unchangedSuffixBytes": 1714,
+    "prefixSHA256": "277beefff4da037ff5718917778286f5ad6b7baaef0a54fc255f48d7a88446f7",
+    "suffixSHA256": "d2ed377f70833701ccb34dc3df53cdbfab439a5f349104e0a180bb05c9903143",
+    "interpretation": "A command-local environment assignment applies only to npm test and its descendants. It is not a global export or a compiler override. The exact existing npm test command remains."
+  },
+  "stageBeforeTestProof": {
+    "originalProducer": {
+      "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "bytes": 5553,
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+    },
+    "originalStage": {
+      "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+    },
+    "originalInstallVerification": {
+      "gitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+      "bytes": 10914,
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120"
+    },
+    "order": "Original installer/preparation/audit commands precede reuse checking. On the existing preparation path, the producer copies the original Host/tests, invokes the one original stage-sdk command with output WORK_ROOT/MiniAppSDK, fingerprints the source, enters WORK_ROOT and runs the existing Host npm install/patch steps before npm test.",
+    "stageInvocation": "node \"${REPOSITORY_ROOT}/Scripts/MiniApps/stage-sdk.mjs\" --repository=\"${REPOSITORY_ROOT}\" --output=\"${WORK_ROOT}/MiniAppSDK\"",
+    "stageDefaultEngines": [
+      "expo",
+      "nativescript",
+      "scriptwidget"
+    ],
+    "installedGraphGate": "The unchanged stager calls verifyInstalledGraph for each selected Expo/NativeScript tooling directory before copying its authoring tree. The original verifier compares input identity, installed transitive packages and all inventoried file bytes.",
+    "descriptorPublish": "The unchanged stager inventories the full payload, writes miniapp-sdk.json and publishes its staged directory through its existing rename/failure cleanup. set -euo pipefail and the original command order prevent a failed staging command from continuing to npm test.",
+    "correctSDKRoot": "The callback receives WORK_ROOT/MiniAppSDK, which is the descriptor root, not WORK_ROOT/MiniAppSDK/expo.",
+    "noAdditionalProducerOrStagingCommand": true,
+    "unrelatedPreparationAndCleanupUnchanged": true
+  },
+  "publicTestConsumer": {
+    "hostPackage": {
+      "gitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+      "bytes": 816,
+      "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968"
+    },
+    "hostLock": {
+      "gitBlob": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+      "bytes": 74848,
+      "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4"
+    },
+    "npmTest": "node --test Tests/*.test.mjs",
+    "installedHostTypeScriptVersion": "6.0.3",
+    "lockIntegrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+    "exactProspectiveTest": {
+      "gitBlob": "13c94798f9b41240240c171418aaf0a706ca4057",
+      "bytes": 74009,
+      "sha256": "f0b74ae1e2fbcbe8078d8d0a01774b9aad048454d30d22b86b8d251b277abff3"
+    },
+    "fixedPreimageTest": {
+      "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+      "bytes": 71272,
+      "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8"
+    },
+    "callback": "Expo resources cannot replace generated bundles or source maps",
+    "currentDeclaredCallbacks": 43,
+    "prospectiveDeclaredCallbacks": 44,
+    "environmentConsumer": "The unchanged callback skips only when HANLIN_AUTHORING_EXPO_SDK is absent/empty. With this nonempty command-local path it resolves the root, calls readMiniAppSDK with engine expo and proceeds through real TypeScript/Metro builds.",
+    "invalidSDKIsFailure": "A missing or invalid staged SDK reaches original read/build assertions; no skip or fallback is introduced.",
+    "compiler": "The original test imports HANLIN_AUTHORING_TYPESCRIPT if explicitly present, otherwise local typescript. This producer adds no compiler variable; the unchanged Host npm lock installs6.0.3.",
+    "bothSequentialCases": [
+      "bundle.js",
+      "bundle.js.map"
+    ],
+    "preservedAssertions": "Original source bytes are preserved, resource collision diagnostics identify the exact file, no prepared package is returned and the failed output directory is absent.",
+    "noCallbackOrAssertionChangedByThisPacket": true
+  },
+  "reuseFingerprint": {
+    "originalImplementation": {
+      "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+      "bytes": 13467,
+      "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a"
+    },
+    "sourceDerivedJoin": "input_hash includes every original Host/test file and explicitly appends build/prepare-runtime-host.sh before hashing each complete file's bytes. The candidate therefore changes the existing source fingerprint without altering fingerprint code.",
+    "oldProofInvalidated": "The unchanged reuse predicate requires metadata.sourceInputsHash equal the newly computed input_hash, matching archiveSHA, tests=passed, jitlessArchiveSmoke=passed and full archive validation. A prior proof using904e, including one that skipped the prospective callback, cannot satisfy the same current-source equality after931e is installed.",
+    "noFingerprintOrReuseExecutedByReviewer": true,
+    "noCacheMetadataRewriteOrReuseBypass": true
+  },
+  "unchangedWorkflowRoute": {
+    "workflow": {
+      "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+      "bytes": 51230,
+      "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb"
+    },
+    "runtimeLock": {
+      "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+    },
+    "originalWorkflowId": 449313138,
+    "manualHostOnlyJob": "validate-runtime-host",
+    "exactSHAReadOnlyCheckout": true,
+    "timeoutMinutes": 20,
+    "noPreparedArchiveRestored": true,
+    "freshOutputAbsenceGate": "test ! -e build/runtime-host",
+    "producerCommand": "bash Scripts/Runtime/prepare-runtime-host.sh",
+    "fullShippingDocsCommand": "node Scripts/MiniApps/check-authoring-examples.mjs --sdk-archive build/runtime-host/RuntimeHostResources.zip --require-sdk-docs --report build/runtime-host-validation/miniapp-documentation-snippets.json",
+    "noWorkflowGatePermissionTimeoutLockOrSelectorChange": true,
+    "noNativeOrReleaseAuthority": true
+  },
+  "readset": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "bytes": 5553,
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+      "role": "fixed-source producer preimage"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+      "path": ".github/workflows/build-runtime-bundle.yml",
+      "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+      "bytes": 51230,
+      "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb",
+      "role": "unchanged original workflow"
+    },
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+      "bytes": 13467,
+      "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a",
+      "role": "archive"
+    },
+    {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3",
+      "role": "stage"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+      "path": "Scripts/MiniApps/install-tooling.mjs",
+      "gitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+      "bytes": 10914,
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+      "role": "installer"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+      "gitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+      "bytes": 816,
+      "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+      "role": "package"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+      "gitBlob": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+      "bytes": 74848,
+      "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+      "role": "lock"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+      "path": "RuntimeDependencies.lock.json",
+      "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "role": "runtimeLock"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+      "bytes": 71272,
+      "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+      "role": "fixed-source 43-callback test preimage"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "13c94798f9b41240240c171418aaf0a706ca4057",
+      "bytes": 74009,
+      "sha256": "f0b74ae1e2fbcbe8078d8d0a01774b9aad048454d30d22b86b8d251b277abff3",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "role": "already reviewed prospective 44-callback test"
+    }
+  ],
+  "allTenSupportingBodiesFetchedAndHashesJoined": true,
+  "acceptanceBoundary": {
+    "composeWithProduction": "d0850731aa7360fe40c22646ae57ab132d59165d",
+    "composeWithFinalTest": "13c94798f9b41240240c171418aaf0a706ca4057",
+    "productPeer": "00a88fd3736dfe5e5b3f39aca4baa146b81c71ac",
+    "dedicatedFocusedActualAcceptanceRequired": true,
+    "futureFullHostAndShippingDocsCIRequired": true,
+    "oldF191Or7cHostProofDoesNotAcceptNewCallback": true,
+    "noNewPassCountClaim": true,
+    "noTimingGuarantee": "The additional genuine Expo/Metro fixture is now enabled in the original full suite. The existing20-minute workflow budget remains; only an actual combined run can qualify time/count/artifact outcomes.",
+    "noAppleOrNativeAcceptance": true
+  },
+  "reviewerActions": {
+    "immutableGitReads": true,
+    "pureTextHashInverseChecks": true,
+    "shellSyntax": false,
+    "tests": false,
+    "stage": false,
+    "fingerprint": false,
+    "host": false,
+    "CI": false,
+    "refs": false
+  },
+  "allFutureGrants": false
+}

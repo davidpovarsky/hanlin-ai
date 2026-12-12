@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "kind": "BRIDGE_INSERT_BYTE_EXACT_SELECTION_SOURCE_CANDIDATE",
+  "status": "AUTHORED_NOT_RUN_NO_REF_OR_WORKFLOW_CHANGE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "authorAgent": "/root/shortcuts_source",
+  "base": {
+    "commit": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+    "root": "180ef537e01c74796600d45c05d412edaeff0772",
+    "packages": "5f67b4309e25141377461dca6c75bc4b2cd5df75",
+    "bridge": "b1fc85dd20e09d4444202c397ad31c2e2eca5e24",
+    "pathRows": [
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "927b2801029268b21f42b663452ee4a9f6f2876b",
+        "size": 711
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3012590cafa556107fe7ad830e39043b323d14cc",
+        "size": 9475
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+        "size": 4280
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec",
+        "size": 7956
+      }
+    ],
+    "treeReadMode": "Exact root -> Packages -> HanlinMiniAppsBridge tree chain; recursive Bridge subtree is complete."
+  },
+  "ownership": {
+    "authorization": "Root explicitly authorized an isolated two-file source candidate after current Main/A/B/C and Mini Root/B/H/M no-writer replies. No integration or native dispatch authorized.",
+    "currentNoWriterEvidence": {
+      "reportedBy": "/root",
+      "messageID": "msg-ec91ae20891249598f04efe2b03348d6",
+      "additionalRootReportedPrefixes": [
+        "47917",
+        "404872"
+      ],
+      "independentlyFetchedByThisCandidateAuthor": false
+    },
+    "historicalOwner": {
+      "agentID": "agent-1c5ba279574c4be1a51f23b600bd450e",
+      "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+      "lane": "HANLIN-FINAL-05 / bridge_extensions",
+      "verificationGit": "173059ed430c0e25d6fd4705d071f8b07d2b6ca4",
+      "ownershipStory": "1221155880634398"
+    },
+    "historicalOwnerCurrentReply": "PENDING; no donor response or release is claimed.",
+    "rootPendingQueryPrefix": "msg-bb834",
+    "priorOwnerFilterHandoffGit": "7193887ec227686b3afdf4eb526c04d3cde8f91a",
+    "writesLimitedTo": "Two source blobs, strict patch, this receipt and author readback. No tree, commit, ref, worktree, workflow, host, or test writes."
+  },
+  "problem": {
+    "publicAPI": "MiniAppTextEditing.applying(_:to:selection:)",
+    "operation": ".insert",
+    "oldBehavior": "A supplied selection was range-validated and only its upper bound was used. The old branch did not compare its captured text with current selected bytes. This permits a stale but still-valid UTF-16 range.",
+    "existingContractReused": "The adjacent .replaceSelection branch already compares text[range].utf8.elementsEqual(selection.text.utf8) and throws MiniAppBridgeError.selectionChanged.",
+    "sourceInferenceOnly": true,
+    "observedRuntimeFailure": false
+  },
+  "changes": [
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+      "mode": "100644",
+      "before": {
+        "git": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+        "bytes": 4280,
+        "sha256": "3d70231249f4429c430bc5d442aac87d817896633da2177f1439be6ec647ef28"
+      },
+      "after": {
+        "git": "8cfb037614ae61303805bd4553d821a78afa13b5",
+        "bytes": 4405,
+        "sha256": "1275bb0e02cc800335b328e90b7c0ddf7dd79fee70cbe7d1afba5ba791a82f1f"
+      },
+      "meaning": "Insert the existing exact UTF-8 selection guard immediately after the original range validation and before position = range.upperBound.",
+      "addedBytes": 125,
+      "otherOriginalBytesPreserved": true
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+      "mode": "100644",
+      "before": {
+        "git": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec",
+        "bytes": 7956,
+        "sha256": "7df0bc183e28ee4b280f018096dd425698b4e796735c0f4f7c8b5ed3db4287bf"
+      },
+      "after": {
+        "git": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+        "bytes": 11398,
+        "sha256": "82a662bd511bd1852b7b4ad255fe398f8d5b94613d455de0d3f1ef9a206b7309"
+      },
+      "meaning": "Append one @Test method in a same-file extension of the original suite. Entire 7,956-byte prior test file is an exact prefix.",
+      "addedBytes": 3442,
+      "otherOriginalBytesPreserved": true
+    }
+  ],
+  "completeInverseGroups": [
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+      "byteOffset": 3180,
+      "oldText": "",
+      "newText": "                guard text[range].utf8.elementsEqual(selection.text.utf8) else { throw MiniAppBridgeError.selectionChanged }\n",
+      "beforeGit": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+      "afterGit": "8cfb037614ae61303805bd4553d821a78afa13b5",
+      "oldBytes": 4280,
+      "newBytes": 4405,
+      "insertedBytes": 125,
+      "fullForwardSHA256": "1275bb0e02cc800335b328e90b7c0ddf7dd79fee70cbe7d1afba5ba791a82f1f",
+      "fullReverseSHA256": "3d70231249f4429c430bc5d442aac87d817896633da2177f1439be6ec647ef28",
+      "oldSHA256": "3d70231249f4429c430bc5d442aac87d817896633da2177f1439be6ec647ef28",
+      "newSHA256": "1275bb0e02cc800335b328e90b7c0ddf7dd79fee70cbe7d1afba5ba791a82f1f",
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+      "byteOffset": 7956,
+      "oldText": "",
+      "newText": "\nextension MiniAppBridgeExactPayloadTests {\n    @Test func insertRejectsChangedSelectionBytesAndPreservesExistingAdmission() throws {\n        let prefix = \"א 🙂 \"\n        let suffix = \" סוף\"\n        let selected = \"שלום\"\n        let insertion = \" חדש\"\n        let original = prefix + selected + suffix\n        let changed = prefix + \"אחרר\" + suffix\n        let selection = MiniAppTextSelection(location: prefix.utf16.count,\n                                            length: selected.utf16.count, text: selected)\n        let result = MiniAppResult(requestID: UUID(), operation: .insert,\n                                   items: [.init(kind: .text, text: insertion)])\n        #expect(original.utf16.count == changed.utf16.count)\n        #expect(throws: MiniAppBridgeError.selectionChanged) {\n            try MiniAppTextEditing.applying(result, to: changed, selection: selection)\n        }\n\n        let canonicalOriginal = prefix + first + suffix\n        let canonicalChanged = prefix + reordered + suffix\n        #expect(canonicalOriginal == canonicalChanged)\n        #expect(canonicalOriginal.utf16.count == canonicalChanged.utf16.count)\n        #expect(Data(canonicalOriginal.utf8) != Data(canonicalChanged.utf8))\n        let canonicalSelection = MiniAppTextSelection(location: prefix.utf16.count,\n                                                     length: first.utf16.count, text: first)\n        #expect(throws: MiniAppBridgeError.selectionChanged) {\n            try MiniAppTextEditing.applying(result, to: canonicalChanged,\n                                            selection: canonicalSelection)\n        }\n\n        let inserted = try MiniAppTextEditing.applying(result, to: original, selection: selection)\n        #expect(Data(inserted.utf8) == Data((prefix + selected + insertion + suffix).utf8))\n        let canonicalInserted = try MiniAppTextEditing.applying(result, to: canonicalOriginal,\n                                                                selection: canonicalSelection)\n        #expect(Data(canonicalInserted.utf8) == Data((prefix + first + insertion + suffix).utf8))\n        let appended = try MiniAppTextEditing.applying(result, to: original, selection: nil)\n        #expect(Data(appended.utf8) == Data((original + insertion).utf8))\n        let caret = MiniAppTextSelection(location: prefix.utf16.count, length: 0, text: \"\")\n        let caretInserted = try MiniAppTextEditing.applying(result, to: original, selection: caret)\n        #expect(Data(caretInserted.utf8) == Data((prefix + insertion + selected + suffix).utf8))\n\n        let invalid = MiniAppTextSelection(location: -1, length: selected.utf16.count,\n                                           text: \"not the selected text\")\n        #expect(throws: MiniAppBridgeError.invalidSelection) {\n            try MiniAppTextEditing.applying(result, to: changed, selection: invalid)\n        }\n        for status in [MiniAppResult.Status.cancelled, .error] {\n            let ignored = MiniAppResult(requestID: result.requestID, status: status,\n                                        operation: .insert, items: result.items)\n            for captured in [selection, invalid] {\n                let unchanged = try MiniAppTextEditing.applying(ignored, to: changed,\n                                                                selection: captured)\n                #expect(Data(unchanged.utf8) == Data(changed.utf8))\n            }\n        }\n    }\n}\n",
+      "beforeGit": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec",
+      "afterGit": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+      "oldBytes": 7956,
+      "newBytes": 11398,
+      "insertedBytes": 3442,
+      "fullForwardSHA256": "82a662bd511bd1852b7b4ad255fe398f8d5b94613d455de0d3f1ef9a206b7309",
+      "fullReverseSHA256": "7df0bc183e28ee4b280f018096dd425698b4e796735c0f4f7c8b5ed3db4287bf",
+      "oldSHA256": "7df0bc183e28ee4b280f018096dd425698b4e796735c0f4f7c8b5ed3db4287bf",
+      "newSHA256": "82a662bd511bd1852b7b4ad255fe398f8d5b94613d455de0d3f1ef9a206b7309",
+      "forwardExact": true,
+      "reverseExact": true
+    }
+  ],
+  "strictPatch": {
+    "git": "f599fe3325f7b28488f58a9b96a8429fd9f94374",
+    "bytes": 5015,
+    "sha256": "71ad59cc9b3162b8c0e38168bf645910ffa1de1bbfce94f6eb2cf87b2b196228",
+    "fullReadbackExact": true,
+    "hunks": 2,
+    "files": 2,
+    "fullForwardAndReverse": [
+      {
+        "key": "production",
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "key": "tests",
+        "forwardExact": true,
+        "reverseExact": true
+      }
+    ]
+  },
+  "semanticReview": {
+    "exactOriginalGuardReused": true,
+    "rangeValidationBeforeByteComparison": true,
+    "invalidRangeError": "MiniAppBridgeError.invalidSelection",
+    "byteChangeError": "MiniAppBridgeError.selectionChanged",
+    "nilSelection": "Original append-to-end path remains exact.",
+    "validCaret": "A zero-length selection with empty captured text still inserts at the existing UTF-16 boundary.",
+    "nonSuccessStatus": "Original success guard returns the text before selection validation for both .cancelled and .error.",
+    "otherOperations": "The original .display, .custom, .replaceDocument and .replaceSelection branches and private range helper are unchanged.",
+    "publicSurface": "No new API, store, dispatcher, engine, transaction, ACK or host hook.",
+    "hostBoundary": "Hosts still own current document/revision checks and atomic result/receipt commit. This pure helper neither mutates a document nor acknowledges transport."
+  },
+  "regression": {
+    "suite": "MiniAppBridgeExactPayloadTests",
+    "newMethod": "insertRejectsChangedSelectionBytesAndPreservesExistingAdmission",
+    "sourceDeclaredMethods": {
+      "before": 4,
+      "after": 5,
+      "new": 1
+    },
+    "parameterizedMethodAdded": false,
+    "actualTestCount": null,
+    "assertions": [
+      "A same-length Hebrew replacement at the valid captured UTF-16 range must throw selectionChanged.",
+      "The original suite's first/reordered canonical-equivalent strings are equal as Swift strings, equal in UTF-16 length, and unequal in UTF-8 bytes; .insert must reject the changed bytes.",
+      "An unchanged Hebrew selection inserts after the captured selection and preserves exact result bytes.",
+      "An unchanged original combining-mark selection retains its raw bytes and inserts after it.",
+      "Nil selection still appends the insertion to the end.",
+      "An empty-text zero-length caret still inserts at the captured boundary.",
+      "A negative location with mismatched captured text throws original invalidSelection before byte comparison.",
+      "Both cancelled and error statuses preserve exact current text with either stale or invalid selection."
+    ],
+    "fixtureEffects": "New method uses immutable strings, public value types and the original public helper only; it creates no store or files and uses no private hooks, sleeps or concurrency.",
+    "baselineExpectedFromSource": "Same final test with old 0432 production is expected to report two failed throws assertions (Hebrew and canonical-byte stale selection). This is inference, not an executed result.",
+    "candidateExpectedFromSource": "The five-method original suite is expected to pass with 8cfb production. Actual discovery and results must be observed through the original Apple route.",
+    "originalFourMethodBytesUnchanged": true
+  },
+  "originalRoute": {
+    "workflowID": 360824688,
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "currentWorkflowGit": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+    "currentBridgeFilterAllowsOnly": "MiniAppCatalogLocaleIdentifierTests",
+    "proposedExactAllowanceOnly": "MiniAppBridgeExactPayloadTests",
+    "allowanceOwner": "Root; this packet does not edit it.",
+    "inputs": {
+      "validation_scope": "bridge-package",
+      "package_test_filter": "MiniAppBridgeExactPayloadTests",
+      "simulator_suite": "all",
+      "simulator_tests": ""
+    },
+    "packagePath": "Packages/HanlinMiniAppsBridge",
+    "runnerLabel": "xcode-27",
+    "originalNodePrerequisites": 9,
+    "baselineCohort": {
+      "production": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+      "tests": "1dc45110a679f621b4c157a9947aaab8ded2d85a"
+    },
+    "candidateCohort": {
+      "production": "8cfb037614ae61303805bd4553d821a78afa13b5",
+      "tests": "1dc45110a679f621b4c157a9947aaab8ded2d85a"
+    },
+    "status": "NOT_DISPATCHED; current filter refuses this suite until Root's separately reviewed exact allowance exists."
+  },
+  "readset": [
+    {
+      "role": "Current original public helper",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+      "bytes": 4280,
+      "sha256": "3d70231249f4429c430bc5d442aac87d817896633da2177f1439be6ec647ef28",
+      "git": "0432ce9d7c48d253b82f348a71f845f2cd6d827e"
+    },
+    {
+      "role": "Current original suite and canonical-equivalence fixtures",
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+      "bytes": 7956,
+      "sha256": "7df0bc183e28ee4b280f018096dd425698b4e796735c0f4f7c8b5ed3db4287bf",
+      "git": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec"
+    },
+    {
+      "role": "Public selection/result/status/error value definitions",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "bytes": 9475,
+      "sha256": "d1626e6b1e50f696444c3fa9a44567c7decdb7689168829762e9b518db6f20b8",
+      "git": "3012590cafa556107fe7ad830e39043b323d14cc"
+    },
+    {
+      "role": "Original SwiftPM products, target and Swift mode",
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "bytes": 711,
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "git": "927b2801029268b21f42b663452ee4a9f6f2876b"
+    },
+    {
+      "role": "Current unchanged original Apple workflow/filter",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "bytes": 35337,
+      "sha256": "57a0c71c62185469435c3928537115306773bfe5c816140e3eae3f70ec09dc3c",
+      "git": "9467c6d1a1d01cb4faa5da5372f3398f8355e803"
+    }
+  ],
+  "validation": {
+    "fullSourceRead": true,
+    "fullByteForwardReverse": true,
+    "strictPatchForwardReverse": true,
+    "sourcePublishedAndFullReadBack": true,
+    "swiftSyntaxExecution": false,
+    "compile": false,
+    "testExecution": false,
+    "hostExecution": false,
+    "workflowAuthored": false,
+    "refMutation": false,
+    "configuredHostAcceptance": false,
+    "physicalDeviceAcceptance": false,
+    "independentPeerPending": true
+  },
+  "grants": {
+    "native": false,
+    "host": false,
+    "CI": false,
+    "integration": false,
+    "ref": false
+  }
+}

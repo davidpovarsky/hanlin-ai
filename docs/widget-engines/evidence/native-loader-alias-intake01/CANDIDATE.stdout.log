@@ -1,0 +1,12 @@
+✔ NativeScript ignores local require bindings without hiding unbound packages in another emitted file (4387.709203ms)
+✔ NativeScript retains undeclared packages loaded by a genuine createRequire binding (2857.554039ms)
+✔ NativeScript retains packages loaded through a renamed createRequire binding (2756.744692ms)
+✔ NativeScript retains packages loaded through an alias of a genuine loader (2498.739575ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13082.481387

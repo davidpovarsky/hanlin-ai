@@ -1,0 +1,17 @@
+
+> hanlin-expo-tooling@1.0.0 test:native-api-globals
+> node --test Tests/native-api-globals.test.mjs
+
+✔ actual Host global installer preserves C values when struct names collide (17.234816ms)
+▶ declaration preparation validates every pinned input before writing declarations
+  ✔ missing later native input leaves all five declarations untouched (197.50055ms)
+  ✔ mismatched later native input leaves all five declarations untouched (164.490761ms)
+✔ declaration preparation validates every pinned input before writing declarations (28092.011716ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28271.511685

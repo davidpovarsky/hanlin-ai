@@ -36,14 +36,18 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
     between(networkPolicySource, '    static func isValidDomainDeclaration(', '\n    static func host('),
     declaration(packageSource, 'ScriptWidgetPackageName'),
     between(packageSource, '    static func components(_ relative:', '    static func identity('),
-    between(packageSource, '    func readManifest()', '    func effectiveManifest()')
+    between(packageSource, '    func readManifest()', '    func effectiveManifest()'),
+    declaration(metadata, 'WidgetSettingValue'),
+    declaration(metadata, 'WidgetPackageSettingOption'),
+    declaration(metadata, 'WidgetPackageSetting'),
+    declaration(metadata, 'WidgetPackageSettings')
   ].join('\n');
   if (digest(semanticSource) !== originalManifestValidationSHA256)
     throw new Error('Original ScriptWidget manifest validation changed. Update the authoring semantic mapping against the installed original source before staging the SDK.');
 
   const enumNames = ['WidgetPackageFamily', 'WidgetPackagePermission', 'WidgetPackageControlType'];
   const structNames = ['WidgetPackageAuthor', 'WidgetPackageAction', 'WidgetPackageControl',
-    'WidgetPackagePushUpdates', 'WidgetPackageTimeline', 'WidgetPackageManifest'];
+    'WidgetPackagePushUpdates', 'WidgetPackageTimeline', 'WidgetPackageSettingOption', 'WidgetPackageSetting', 'WidgetPackageManifest'];
   const enums = Object.fromEntries(enumNames.map(name => {
     const body = declaration(metadata, name);
     const values = [...body.matchAll(/^    case ([^\n]+)$/gm)].flatMap(match => match[1].split(',').map(value => value.trim()));
@@ -54,7 +58,7 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
     throw new Error('Unmapped original ScriptWidget control kind; update its typed action/state semantics.');
   const members = Object.fromEntries(structNames.map(name => {
     const body = declaration(metadata, name);
-    const fields = [...body.matchAll(/^    var (\w+): ([\w[\]?]+)(?: = [^\n]+)?$/gm)]
+    const fields = [...body.matchAll(/^    var `?(\w+)`?: ([\w[\]?]+)(?: = [^\n]+)?$/gm)]
       .map(match => ({name: match[1], type: match[2].replace(/\?$/, ''), optional: match[2].endsWith('?')}));
     if (!fields.length) throw new Error('Unmapped original manifest members: ' + name);
     return [name, fields];
@@ -62,12 +66,17 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
   const scalar = type => {
     if (type === 'String') return {type: 'string'};
     if (type === 'Int') return {type: 'integer'};
+    if (type === 'Double') return {type: 'number'};
     if (type === 'Bool') return {type: 'boolean'};
     if (type.startsWith('[') && type.endsWith(']')) return {type: 'array', items: scalar(type.slice(1, -1))};
-    if (enums[type] || members[type]) return {$ref: '#/$defs/' + type};
+    if (enums[type] || members[type] || type === 'WidgetSettingValue') return {$ref: '#/$defs/' + type};
     throw new Error('Unmapped original manifest type: ' + type);
   };
   const definitions = Object.fromEntries(Object.entries(enums).map(([name, values]) => [name, {type: 'string', enum: values}]));
+  definitions.WidgetSettingValue = {type: ['boolean', 'number', 'string']};
+  const settingTypes = [...(declaration(metadata, 'WidgetPackageSettings').match(/static let types = \[([^\]]+)\]/)?.[1] ?? '')
+    .matchAll(/"([^"]+)"/g)].map(match => match[1]);
+  if (!settingTypes.length) throw new Error('Original setting types were not found.');
   for (const [name, fields] of Object.entries(members)) definitions[name] = {
     type: 'object',
     additionalProperties: false,
@@ -123,6 +132,8 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
   refine('WidgetPackageTimeline', 'dailyTimes', {minItems: 1, maxItems: 4, uniqueItems: true,
     items: {type: 'string', pattern: '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'}}, 'invalid_timeline');
   refine('WidgetPackagePushUpdates', 'channel', {pattern: state.pattern}, 'invalid_push_channel');
+  refine('WidgetPackageSetting', 'key', {pattern: '^[a-z][A-Za-z0-9]{0,31}$'}, 'invalid_setting_key');
+  refine('WidgetPackageSetting', 'type', {enum: settingTypes}, 'invalid_setting_type');
 
   // readManifest rejects unknown JSON keys independently of Codable. Verify that
   // the generated property set still matches that authoritative reader.
@@ -132,6 +143,10 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
     if (JSON.stringify(allowed) !== JSON.stringify(Object.keys(definitions[name].properties).sort()))
       throw new Error('Original manifest reader/Codable keys differ: ' + name);
   }
+  const settingKeys = [...(declaration(metadata, 'WidgetPackageSetting').match(/static let allowedKeys: Set<String> = \[([^\]]+)\]/)?.[1] ?? '')
+    .matchAll(/"([^"]+)"/g)].map(match => match[1]).sort();
+  if (JSON.stringify(settingKeys) !== JSON.stringify(Object.keys(definitions.WidgetPackageSetting.properties).sort()))
+    throw new Error('Original manifest reader/Codable keys differ: WidgetPackageSetting');
   const sourceManifest = JSON.parse(await readFile(path.join(root, 'docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json'), 'utf8'));
   const sources = [[common + 'ScriptMetadata.swift', metadata], [common + 'ScriptWidgetPackage.swift', packageSource],
     [networkPolicyPath, networkPolicySource]].map(([local, source]) => {
@@ -144,19 +159,21 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
     title: 'Original ScriptWidget Package 2.0 widget.json', $ref: '#/$defs/' + manifest, $defs: definitions,
     'x-original-contract': {runtimeVersion, nativeRuntimeVersion, validationSHA256: originalManifestValidationSHA256, sources}};
   const swiftToTS = type => type.startsWith('[') ? swiftToTS(type.slice(1, -1)) + '[]'
-    : ({String: 'string', Int: 'number', Bool: 'boolean'}[type] ?? type);
+    : ({String: 'string', Int: 'number', Double: 'number', Bool: 'boolean'}[type] ?? type);
   const declarations = [
     '// Generated from the installed original ScriptWidget Codable manifest; do not edit.',
     '// Semantic rules and source identities: widget-manifest.schema.json.', ''
   ];
   for (const [name, values] of Object.entries(enums))
     declarations.push('type ' + name + ' = ' + values.map(value => JSON.stringify(value)).join(' | ') + ';');
+  declarations.push('type WidgetSettingValue = boolean | number | string;');
   for (const [name, fields] of Object.entries(members)) {
     if (name === control) continue;
     declarations.push('', 'interface ' + name + ' {', ...fields.map(field =>
       '  ' + field.name + (field.optional ? '?' : '') + ': ' +
       (name === manifest && field.name === 'formatVersion' ? formatVersion :
-        name === manifest && field.name === 'runtimeVersion' ? JSON.stringify(runtimeVersion) : swiftToTS(field.type)) +
+        name === manifest && field.name === 'runtimeVersion' ? JSON.stringify(runtimeVersion) :
+        name === 'WidgetPackageSetting' && field.name === 'type' ? settingTypes.map(value => JSON.stringify(value)).join(' | ') : swiftToTS(field.type)) +
       (field.optional ? ' | null' : '') + ';'), '}');
   }
   declarations.push('', 'type WidgetPackageControl = {',

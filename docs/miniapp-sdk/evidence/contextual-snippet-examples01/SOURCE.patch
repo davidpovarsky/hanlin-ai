@@ -1,0 +1,88 @@
+diff --git a/docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md b/docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md
+index ca9f51fde9fbc6744ddb73f444643eb35b695959..db3c6b94cb54fb5522c33fb883606d4077c9c47a 100644
+--- a/docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md
++++ b/docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md
+@@ -131,6 +131,7 @@
+ 
+ In ScriptWidget, supply a JSON value through the original presentation binding:
+ 
++<!-- miniapp-snippet: widget.snippet-result -->
+ ~~~ts
+ $presentation.setResult({ selected: ["א", "ב"], accepted: true });
+ ~~~
+@@ -145,6 +146,7 @@
+ The corresponding original Expo Widgets callback returns its existing effects
+ field:
+ 
++<!-- miniapp-snippet: widget.expo-result-effect -->
+ ~~~ts
+ return {
+   ...props,
+diff --git a/Scripts/MiniApps/authoring-examples.json b/Scripts/MiniApps/authoring-examples.json
+index abede8e4acb0ba43aeb3b90458de78a83da24c7c..12001153b5a61ede6d9e4d13cddc988540995eff 100644
+--- a/Scripts/MiniApps/authoring-examples.json
++++ b/Scripts/MiniApps/authoring-examples.json
+@@ -141,6 +141,18 @@
+           "language": "bash",
+           "kind": "excluded",
+           "reason": "Repository shell instructions; not executed by the snippet checker"
++        },
++        {
++          "id": "widget.snippet-result",
++          "language": "ts",
++          "kind": "excluded",
++          "reason": "Contextual ScriptWidget native-presentation result call. Assigned to the original scriptwidget-services.test.mjs compiler fixture, which extracts this exact labelled guide body; not independently typechecked or executed by the guide checker."
++        },
++        {
++          "id": "widget.expo-result-effect",
++          "language": "ts",
++          "kind": "excluded",
++          "reason": "Return-body excerpt from an existing Expo Widgets callback whose props and value are supplied by that callback. Assigned to the original scriptwidget-services.test.mjs compiler fixture with the actual NativePresentationPropsEffect and WidgetActionJSON types; not independently typechecked or executed by the guide checker."
+         }
+       ]
+     },
+diff --git a/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs b/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs
+index 7618b42c0be2a8d68e94ad74f891b0cde0ddbc01..0f6ea97f6a5700684c947b5ecd2774e358a68c60 100644
+--- a/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs
++++ b/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs
+@@ -480,3 +480,40 @@
+       /Original settings value or read-only lazy binding changed/);
+   } finally { await rm(temporary, {recursive: true, force: true}); }
+ });
++
++test('the original compiler checks both exact contextual snippet result examples from the public guide', async () => {
++  const guide = await readFile(path.join(root, 'docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md'), 'utf8');
++  function fragment(id) {
++    const marker = '<!-- miniapp-snippet: ' + id + ' -->\n~~~ts\n';
++    const start = guide.indexOf(marker);
++    assert.ok(start >= 0, 'Missing labelled guide fragment: ' + id);
++    assert.equal(guide.indexOf(marker, start + marker.length), -1);
++    const end = guide.indexOf('\n~~~', start + marker.length);
++    assert.ok(end > start, 'Missing closing guide fence: ' + id);
++    return guide.slice(start + marker.length, end + 1);
++  }
++  const result = fragment('widget.snippet-result');
++  const effect = fragment('widget.expo-result-effect');
++  const effectModule = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));
++  // Supply only the callback's typed inputs/return context; retain the guide body verbatim.
++  const callback = body => [
++    'import type {NativePresentationPropsEffect, WidgetActionJSON} from ' + effectModule + ';',
++    'function select(props: Record<string, WidgetActionJSON>, value: WidgetActionJSON): NativePresentationPropsEffect & {selected: WidgetActionJSON} {',
++    body,
++    '}'
++  ].join('\n');
++  assert.deepEqual(await diagnostics(result), []);
++  assert.deepEqual(await diagnostics(callback(effect)), []);
++
++  const invalidResult = result.replace('accepted: true', 'accepted: () => true');
++  assert.notEqual(invalidResult, result);
++  const resultErrors = await diagnostics(invalidResult);
++  assert.equal(resultErrors.length, 1, JSON.stringify(resultErrors));
++  assert.ok(resultErrors.every(item => item.code === 2345 || item.code === 2322));
++
++  const invalidEffect = effect.replace('output: { selected: value }', 'output: { selected: () => value }');
++  assert.notEqual(invalidEffect, effect);
++  const effectErrors = await diagnostics(callback(invalidEffect));
++  assert.equal(effectErrors.length, 1, JSON.stringify(effectErrors));
++  assert.ok(effectErrors.every(item => item.code === 2345 || item.code === 2322));
++});

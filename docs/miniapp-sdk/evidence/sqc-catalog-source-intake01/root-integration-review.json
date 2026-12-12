@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "ROOT_ORIGINAL_SQC_CATALOG_INTAKE_REVIEW",
+  "status": "CLEAR_SOURCE_ONLY_CURRENT_NATIVE_NOT_RUN",
+  "fixedSourceBase": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+  "integrationParent": "964475b4cb1ec12d09d7790483acaad34bfacf43",
+  "parentSourcePreservation": "964475 is independently compared evidence-only32 additions above510; all product source, tests, locks and selectors remain exact.",
+  "ownerCandidate": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+  "priorIndependentOriginalSourcePeer": "38262eede644ca7b671c8c600956a7829b3f6eb4",
+  "authorSourceIntake": "233211ac1ed20a6bdf302aa746da60510a1ccb7e",
+  "reviewer": "/root",
+  "wholeByteChecks": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "old": {
+        "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+      },
+      "new": {
+        "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+      },
+      "groups": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "old": {
+        "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36",
+        "bytes": 27260,
+        "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0"
+      },
+      "new": {
+        "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      "groups": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "old": {
+        "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac",
+        "bytes": 21568,
+        "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55"
+      },
+      "new": {
+        "gitBlob": "e0f877ddd177d5fb5c351e2496e7636991b5edcb",
+        "bytes": 22573,
+        "sha256": "63700334829dfc7d141fb1ffecdc42f4ca8489aa6a3174fc52f893c56f5ef5c0"
+      },
+      "groups": 4,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "old": {
+        "gitBlob": "5ac1fea5758b97763a129d54f13d936ea9166f29",
+        "bytes": 30206,
+        "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197"
+      },
+      "new": {
+        "gitBlob": "58266c2b6813ce32b12443fbca7307e696cfc6fa",
+        "bytes": 30222,
+        "sha256": "8bcfea83455a44eab48916314a5d9d28cc1770299fe36074944c4fc435ecf6d7"
+      },
+      "groups": 4,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "old": {
+        "gitBlob": "b6f63e715eaf63f54b1e37f8276dce0a9828e56c",
+        "bytes": 34032,
+        "sha256": "1094d99d47890c36ae4517a4293c5ec610baf32265255f061965a8891b53afa8"
+      },
+      "new": {
+        "gitBlob": "67cc22e2b3227cdcc1d03c53c00f1613ef167346",
+        "bytes": 34176,
+        "sha256": "fe4d938518e73952f53bfed0473192f9b89de378151907de1430f40156f7eb91"
+      },
+      "groups": 4,
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "originalHunkGroups": 14,
+  "semanticReview": [
+    "Use the existing original platform-native catalogs only to advertise actual renderer capabilities via a disposable original MessageProcessor; no listener/frame/action handler is installed, and original schema catalog wire/history admission stays unchanged.",
+    "Reuse original TaskVisualizationUI optional-adapter capability regression. Core HanlinA2UI package remains independent of TaskVisualizationKit.",
+    "Reserved @index remains an unqualified renderer-only original catalog function; its absence in public inline function advertisement is asserted along with actual local index+offset behavior. Existing8other catalog methods and alloriginal lifecycle/authority expectations remain.",
+    "Four nested try tokens preserve original21integration methods/69expects; typed DynamicString fixture uses existing canonical schema reference/common schemas while preserving original strict anyOf and all9public consumer methods/75expects.",
+    "Root already contains original Node realpath and current object channel fixes; they are not reapplied. Existing SDK580 pin and every lock/package/workflow/selector remain unchanged."
+  ],
+  "acceptance": "Prior macOS Workspace15/28 proof stays scoped to originald32. SQC owner BFT and9+3 claim remains owner-reported until raw closure joins; neither is promoted to current Root native acceptance. Current app-host compilation/catalog/consumer tests require original configured target and genuine resolver/product/device receipts.",
+  "operations": "Git blob read + pure in-memory exact inverse review only; no tests or compilers executed in this review."
+}

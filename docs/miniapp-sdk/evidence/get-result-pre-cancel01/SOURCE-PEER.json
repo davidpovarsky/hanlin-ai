@@ -1,0 +1,428 @@
+{
+  "schema": "HANLIN_PUBLIC_GET_PRECANCEL_INDEPENDENT_SOURCE_PEER_1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root/shortcuts_source",
+  "status": "CLEAR_SOURCE_ONLY_NATIVE_NOT_RUN",
+  "correctionRequested": false,
+  "base": {
+    "authoredCommit": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "currentCommit": "2f494cc6b5874c0627d48b88cc461294fe99a2a1",
+    "currentTree": "93dc1f31fa537a9d6c01b1b753d7ce3996382669",
+    "currentParent": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "independentCurrentIntegrationPeer": "04f3d4a8094921536be5be95ac347660f21b7593",
+    "all33ActualInterveningPathsCompared": true,
+    "semanticReadsetIntersections": [],
+    "currentTargetBodiesFetchedByFullPathAndCommit": true,
+    "unchangedHanlinPlatformTree": "302913fc42d21d657a2ce36f43146de9f320cef5",
+    "sevenPackagePathModeRows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "mode": "100644",
+        "gitBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+        "bytes": 1461
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "mode": "100644",
+        "gitBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+        "bytes": 3619
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+        "mode": "100644",
+        "gitBlob": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+        "bytes": 71534
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+        "mode": "100644",
+        "gitBlob": "efe85c9129b9cefbe08879334b2250426746cb29",
+        "bytes": 6237
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "mode": "100644",
+        "gitBlob": "1a356c89162be71dc7d9c258c87b5b7cd4c6f8c0",
+        "bytes": 17735
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptExtensionStoreTests.swift",
+        "mode": "100644",
+        "gitBlob": "fb18675102e84e91f323154e00de5023a97a5955",
+        "bytes": 10276
+      },
+      {
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "mode": "100644",
+        "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "bytes": 11187
+      }
+    ],
+    "workflowTreeUnchanged": "ffe0afe279f5277f98da3d38c9ea2013da1a83ff"
+  },
+  "operativePacket": {
+    "objects": [
+      {
+        "role": "intent",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8",
+        "bytes": 1498,
+        "sha256": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "role": "test",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "7d35f2a754726053ce8a478786d52af6a7c8a6df",
+        "bytes": 19713,
+        "sha256": "f4359eea6ba00fcd0d6325211bf14b49861ecc87aa5a9f14e957a34cc1608dce",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "role": "patch",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "827c6ca99f63d7505e862edd29f9353044edacc1",
+        "bytes": 3874,
+        "sha256": "692ed2b7519705db904bed8a63c4339717d915e9792fab4e67e87ba6c66c9e49",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "role": "authorReceipt",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "6ac64b8c58c0749041bea93c781ad22a2ac92459",
+        "bytes": 32507,
+        "sha256": "f86b5d39e8d032750f78979a5d2801dcb5adc160512408a229f41f1c8a1451a9",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "role": "authorReadback",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "5fe833bbb9b1527ba58907f8899eef61df374f7e",
+        "bytes": 3019,
+        "sha256": "c52dfa87a9467fcc335f7c81589b952ea4fd811829d8304c4d95be14e5826198",
+        "fullIndependentFetchAndHash": true
+      }
+    ],
+    "objectCount": 5,
+    "totalObjectBytes": 60611,
+    "payloadCount": 4,
+    "payloadBytes": 57592,
+    "authorMembershipExact": true
+  },
+  "independentTransformation": {
+    "completeAuthorByteGroups": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "groups": [
+          {
+            "ordinal": 1,
+            "offsetBytes": 1316,
+            "oldBytes": 0,
+            "newBytes": 37,
+            "beforeSHA256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+            "afterSHA256": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d",
+            "forwardAndIntermediateExact": true
+          }
+        ],
+        "wholeForwardAndReverseExact": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "groups": [
+          {
+            "ordinal": 1,
+            "offsetBytes": 36,
+            "oldBytes": 0,
+            "newBytes": 32,
+            "beforeSHA256": "7ac6224546a1df516500c273f5d2e867eef7af139f1dcd46b56c5e084d8afed8",
+            "afterSHA256": "632b48c8d940284b42bdcf13725694a2a008782ad2a2fb5d69b724700b628cac",
+            "forwardAndIntermediateExact": true
+          },
+          {
+            "ordinal": 2,
+            "offsetBytes": 16392,
+            "oldBytes": 0,
+            "newBytes": 1946,
+            "beforeSHA256": "632b48c8d940284b42bdcf13725694a2a008782ad2a2fb5d69b724700b628cac",
+            "afterSHA256": "f4359eea6ba00fcd0d6325211bf14b49861ecc87aa5a9f14e957a34cc1608dce",
+            "forwardAndIntermediateExact": true
+          }
+        ],
+        "wholeForwardAndReverseExact": true
+      }
+    ],
+    "strictUnifiedPatch": {
+      "gitBlob": "827c6ca99f63d7505e862edd29f9353044edacc1",
+      "files": 2,
+      "hunks": 3,
+      "noFuzz": true,
+      "checks": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+          "hunks": 1,
+          "exactFullOutput": true,
+          "gitBlob": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+          "hunks": 2,
+          "exactFullOutput": true,
+          "gitBlob": "7d35f2a754726053ce8a478786d52af6a7c8a6df"
+        }
+      ]
+    },
+    "independentlyDerivedGroups": {
+      "production": {
+        "offsetBytes": 1316,
+        "oldText": "",
+        "newText": "        try Task.checkCancellation()\n",
+        "insertedBytes": 37
+      },
+      "testImport": {
+        "offsetBytes": 36,
+        "oldText": "",
+        "newText": "import HanlinExtensionContracts\n",
+        "insertedBytes": 32
+      },
+      "newMethod": {
+        "sequentialOffsetBytes": 16392,
+        "bytes": 1946,
+        "sha256": "223c71cfd4d00cec5c6b32e53061ec816b579749860fca3d4e73115d1db72f5d",
+        "gitBlobComputedSpanOnly": "b2d3705432346a4c17fce5bcc5cce1ee6c86ed2d"
+      }
+    },
+    "allForwardReverseAndIntermediateHashesExact": true,
+    "preservedSpans": [
+      {
+        "name": "intentPrefix",
+        "bytes": 1316,
+        "sha256": "c55263502ff929156de6b89be03a799a30252712589cdf931256fd12c3914784",
+        "wholeExact": true
+      },
+      {
+        "name": "intentSuffix",
+        "bytes": 145,
+        "sha256": "85fe2de4637f46c745bbcd6c5f57402422a6e303343b430cc4ffcf13fb84e1f1",
+        "wholeExact": true
+      },
+      {
+        "name": "tenOriginalMethodRegion",
+        "bytes": 16207,
+        "sha256": "f4033007c699e69ee5b0a1bf5e1b9cd0aefb6c050e5457fcfb0a337429128528",
+        "wholeExact": true
+      },
+      {
+        "name": "originalHelpersAndClosingBrace",
+        "bytes": 1375,
+        "sha256": "2157f981f4a33a6c396e89a675578aedfb320c67b90080e203f489bdb4cdf1e1",
+        "wholeExact": true
+      }
+    ],
+    "originalTestRegionQualification": "The 16,207-byte preserved region begins at @Suite and includes the struct declaration and all ten original methods. All three original helpers and the closing brace are also exact.",
+    "noOtherProductBytesChanged": true
+  },
+  "semanticReview": {
+    "malformedID": "The unchanged UUID parser still runs first and throws invalidInvocation, even in an already-cancelled task.",
+    "validPreCancelled": "The new check throws CancellationError before the default store attempts Bundle.main host configuration.",
+    "validUncancelled": "The default store and original reader path remain exact; an unconfigured package host still throws notConfigured.",
+    "existingReader": "Both original cancellation checks and exact-invocation receipt/status/value handling are unchanged.",
+    "scope": "Cooperative pre-cancellation/error-order correction; no atomic cancellation guarantee after the new check and no independently proven filesystem-write prevention claim."
+  },
+  "regressionReview": {
+    "publicAPI": true,
+    "usesRealDefaultStore": true,
+    "usesRealUnconfiguredPackageHost": true,
+    "noMockOrGlobalConfigurationMutation": true,
+    "qualification": "Require caller uncancelled and the original Bundle.main HanlinExtensionHost key absent, then require the genuine uncancelled perform() call to throw notConfigured.",
+    "malformedCases": [
+      "",
+      "latest",
+      "../ResumeQueue",
+      "<validUUID>/result"
+    ],
+    "selfCancellation": "Each child constructs the intent, cancels its own current task, requires Task.isCancelled, then calls the public async perform(). No parent-vs-child scheduling race or sleeps.",
+    "precedence": "Four invalid IDs must still throw invalidInvocation; valid ID must throw CancellationError. All other errors escape the typed catch and fail the throwing test.",
+    "parentIsolation": "The parent remains uncancelled between malformed-ID children and after the valid-ID child.",
+    "baselineInference": "With the unchanged parent intent and same final test, the uncancelled qualification and invalid-ID checks are expected to pass. The valid pre-cancelled call is expected to throw notConfigured rather than CancellationError. This is source reasoning only; no baseline was run here.",
+    "currentCounts": {
+      "oldDeclared": 10,
+      "newDeclared": 11,
+      "parameterizedArguments": [
+        4,
+        5,
+        3
+      ],
+      "oldSourceExpandedCases": 19,
+      "newSourceExpandedCases": 20,
+      "actualDiscoveryOrExecutionCountKnown": false
+    },
+    "preservedOldMethodNames": [
+      "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+      "originalReceiptReturnsNativeBytesOrLosslessJSON",
+      "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+      "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+      "terminalFailuresNeverExposeAValue",
+      "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+      "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+      "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+      "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+      "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline"
+    ],
+    "allOldTestBytesAndHelpersExact": true,
+    "newMethod": {
+      "sequentialOffsetBytes": 16392,
+      "bytes": 1946,
+      "sha256": "223c71cfd4d00cec5c6b32e53061ec816b579749860fca3d4e73115d1db72f5d",
+      "gitBlob": "b2d3705432346a4c17fce5bcc5cce1ee6c86ed2d",
+      "name": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution"
+    },
+    "baselineAndCandidateUseSameFinalTest": "7d35f2a754726053ce8a478786d52af6a7c8a6df",
+    "originalSelfCancellationPrecedent": "The unchanged preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry method already uses Task<Void, Error>, withUnsafeCurrentTask self-cancellation, awaited value and a CancellationError-only catch. The new method exercises the public intent entrypoint with that mechanism.",
+    "importGraph": "HanlinScriptExtensions directly depends on HanlinExtensionContracts. The existing test target depends on HanlinScriptExtensions and already imports transitive HanlinPlatformContracts; fb186751 store tests independently confirm that existing precedent. No Package.swift or compiler-import setting is changed.",
+    "issueRecording": "Unexpected successful calls record Testing issues. Nonmatching errors escape the typed catches and fail the async throwing test. No error is swallowed to make the cancellation case pass.",
+    "runtimeLimits": "The source qualifies one pre-cancelled entry point in the actual unconfigured Swift package host. It does not assert configured-app behavior or an atomic interruption of store resolution after the check."
+  },
+  "exactSemanticReadset": {
+    "count": 8,
+    "totalBytes": 156881,
+    "rows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "mode": "100644",
+        "gitBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+        "bytes": 1461,
+        "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "mode": "100644",
+        "gitBlob": "1a356c89162be71dc7d9c258c87b5b7cd4c6f8c0",
+        "bytes": 17735,
+        "sha256": "7ac6224546a1df516500c273f5d2e867eef7af139f1dcd46b56c5e084d8afed8",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "mode": "100644",
+        "gitBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+        "bytes": 3619,
+        "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+        "mode": "100644",
+        "gitBlob": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+        "bytes": 71534,
+        "sha256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+        "mode": "100644",
+        "gitBlob": "efe85c9129b9cefbe08879334b2250426746cb29",
+        "bytes": 6237,
+        "sha256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "mode": "100644",
+        "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "path": ".github/workflows/validate-expo-runtime-spike.yml",
+        "mode": "100644",
+        "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+        "bytes": 34832,
+        "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295",
+        "fullIndependentFetchAndHash": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptExtensionStoreTests.swift",
+        "mode": "100644",
+        "gitBlob": "fb18675102e84e91f323154e00de5023a97a5955",
+        "bytes": 10276,
+        "sha256": "4bf383b1311c688de6980bdb8485b49e17f46ad2c9fe3102cc8153bbddb0a32e",
+        "fullIndependentFetchAndHash": true
+      }
+    ],
+    "completeNativeBuildClosure": false
+  },
+  "originalAcceptanceRoute": {
+    "workflowID": 360824688,
+    "registrationState": "active",
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+    "inputs": {
+      "validation_scope": "widget-package",
+      "package_test_filter": "HanlinGetInvocationResultTests"
+    },
+    "originalCommand": "swift test --package-path Packages/HanlinPlatform --filter \"$WIDGET_PACKAGE_TEST_FILTER\" 2>&1 | tee build-logs/widgets/package-tests.log",
+    "dispatchNotPerformed": true,
+    "actualMacAdmissionRequired": true,
+    "preservedGates": [
+      "Original checkout",
+      "Stable Xcode 27 selection and job-local DEVELOPER_DIR",
+      "Original Node 24.5.0 setup",
+      "Original Packages/HanlinPlatform .build cache restore/save",
+      "Original compiler/version recording",
+      "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "Original 30-minute job timeout",
+      "Original always-uploaded widget-package evidence"
+    ],
+    "limitations": "Filtering selects test execution; it does not invent a narrow build closure or skip package compilation/dependency resolution. No App6, simulator, UI, SDK32, device, or Shortcuts continuation acceptance follows.",
+    "allOriginalFourInputs": {
+      "validation_scope": "widget-package",
+      "simulator_suite": "all",
+      "package_test_filter": "HanlinGetInvocationResultTests",
+      "simulator_tests": ""
+    },
+    "originalFocusedNewMethodFilter": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+    "registeredWorkflowGet": {
+      "id": 360824688,
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "state": "active",
+      "bytes": 566,
+      "sha256": "1248a81de14085b565b9d5b0f7846ccfa7aebfa67d645f1ba4830d1fda24f84d"
+    },
+    "sourceExpectedOnly": {
+      "suiteDeclarations": 11,
+      "expandedCasesFromSource": 20,
+      "methodFocusedSelection": 1
+    },
+    "package": {
+      "swiftToolsVersion": "6.2",
+      "swiftLanguageMode": "6",
+      "macOSMinimum": "26",
+      "iOSMinimum": "27.0"
+    },
+    "actualCompilation": "NOT_RUN",
+    "actualExecution": "NOT_RUN"
+  },
+  "ownershipAndHistoricalScope": {
+    "soleProductAuthor": "/root/shortcuts_source",
+    "soleIntegratorAndExecutor": "/root",
+    "noOverlappingShareOrPresentationWriter": true,
+    "priorAuthorHistoricalShortcutAudit": "The author's separate realShortcutsBoundary remains attributed context. This review did not replay or newly authenticate a signed Shortcut binary or the historical system route. Those five historical source references are not promoted to prerequisites or native acceptance for this two-file source cut.",
+    "noStandaloneSDKOrQAControlChange": true
+  },
+  "actions": {
+    "immutableSourceReads": true,
+    "pureJavaScriptHashesAndPatchApplication": true,
+    "reviewBlobPublication": true,
+    "host": false,
+    "compiler": false,
+    "importOrASTExecution": false,
+    "testExecution": false,
+    "workflowDispatch": false,
+    "refMutation": false,
+    "resourceGrant": false
+  },
+  "conclusion": "The exact two-file change is source-clear. The guard preserves malformed-UUID precedence and observes already-requested cancellation before real default-host configuration. Its new public-perform regression has a genuine source-defined failure in the old implementation and preserves all original tests. Actual compilation, discovery, baseline/candidate native outcomes and real Shortcuts behavior remain unaccepted until separately executed and reviewed."
+}

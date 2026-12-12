@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "kind": "CURRENT_HOST_METADATA_READER_ACTUAL_ENTRY_REFUSAL_AND_KNOWN_PROCESS_CLOSURE",
+  "verdict": "ACTUAL_RESOURCE_REFUSAL_CONFIRMED_NO_ARTIFACT_GET_OR_METADATA_CUSTODY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewedSource": {
+    "gitBlob": "660c2c259d79b38a4eeec9645a7a12f8859bbf5c",
+    "bytes": 21189,
+    "sha256": "90db61b4629e17a61f2b9a2718b9ad2c7d394bdc5de540df1833fb8a95e24683",
+    "fullFetchAndHashExact": true
+  },
+  "reviewedInputs": {
+    "gitBlob": "cc4f77ee4de0d53816eab4a3590adae4d7a39bf1",
+    "bytes": 2868,
+    "sha256": "cd25effbfaab8c2fefefc9f6d0807a20415546aad524bf8d20b6cd023d1c3f96",
+    "fullFetchAndHashExact": true
+  },
+  "priorSourcePeer": "2dcefaf66a37dea8b13ee3db2ac206f99b9bc31e",
+  "actualInvocation": {
+    "job": "job_e5b78368e2f9",
+    "host": "host_d9371d7904a92eba",
+    "source": "script_run@host_d9371d7904a92eba",
+    "status": "failed",
+    "exitCode": 1,
+    "startedAtUTC": "2026-12-12T06:44:06.147945+00:00",
+    "finishedAtUTC": "2026-12-12T06:44:06.243565+00:00",
+    "durationSeconds": 0.1,
+    "outerTimeoutSeconds": 100,
+    "outputTruncated": false,
+    "controllerPID": 1611315,
+    "controllerPGID": 1611315,
+    "root": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01",
+    "uid": 999,
+    "reportedControlSourceSHA256": "90db61b4629e17a61f2b9a2718b9ad2c7d394bdc5de540df1833fb8a95e24683",
+    "collectorInvocations": 1,
+    "retryOrSecondArtifactGet": 0
+  },
+  "refusal": {
+    "originalTerminalStatus": "ARTIFACT_CUSTODY_FAILED_OR_BLOCKED",
+    "originalError": "AssertionError: ",
+    "cause": "The unchanged entry conjunction fails solely on the measured shared-tmpfs residual comparison; the primary and RAM comparisons pass. This is a source/record arithmetic join, not a new measurement or inferred ZIP outcome.",
+    "sourceLine": 194,
+    "exactGuard": "assert before>=RESIDUAL_FREE+OWNED_LIMIT and r[\"initialTmpfsFreeBytes\"]>=TMPFS_RESIDUAL_FREE and mem[\"MemAvailable\"]>=BASELINE_RAM+MEMORY_LIMIT",
+    "primaryFreeBytes": 296001536,
+    "primaryEntryBytes": 138412032,
+    "primaryEntryPassed": true,
+    "tmpfsFreeBytes": 536657920,
+    "tmpfsResidualBytes": 536870912,
+    "tmpfsShortfallBytes": 212992,
+    "tmpfsEntryPassed": false,
+    "availableRAMBytes": 3344179200,
+    "availableRAMEntryBytes": 1610612736,
+    "availableRAMEntryPassed": true,
+    "rootCreated": false,
+    "ownedAllocationPeakBytes": 0,
+    "controlAllocatedBytes": 28672,
+    "controlOutputReserveBytes": 73728,
+    "memorySampleCount": 0,
+    "recordedMaximumSampledInclusiveRSS": 0,
+    "memoryInterpretation": "No collector memory sample ran. Recorded zero is not evidence of zero memory use or a completed peak-memory gate.",
+    "fileSizeLimits": {
+      "inherited": [
+        -1,
+        -1
+      ],
+      "effective": [
+        104857600,
+        104857600
+      ],
+      "pipeBoundedSeparately": true
+    }
+  },
+  "executionOrder": {
+    "relevantSourceOrder": [
+      "entry resource conjunction",
+      "artifact size and expected-path assertions",
+      "first memory and disk checks",
+      "exclusive root mkdir",
+      "BytesIO allocation",
+      "gh argv construction",
+      "Popen child creation"
+    ],
+    "entryRefusalPrecedesTargetMkdirAndChild": true,
+    "noChildCommandOrPIDRecorded": true,
+    "downloadDiagnosticBytes": 0,
+    "zipIndexRows": 0,
+    "expectedOuterMembers": 17,
+    "actualOuterMembersVerified": 0,
+    "expectedRetainedRawMembers": 14,
+    "actualRetainedRawMembers": 0,
+    "archiveLengthOrDigestVerified": false,
+    "zipCRCOrMemberHashesVerified": false,
+    "physicalResultFileWritten": false,
+    "terminalReceiptWasStdoutOnly": true
+  },
+  "closure": {
+    "source": {
+      "gitBlob": "cd50c56e5e5bbe14ae48cb74c583774391dc0288",
+      "bytes": 1728,
+      "sha256": "75d784f28d09a30d3988b233b08a4ce9904ec6e6928d5060bbc76a4d6c582908"
+    },
+    "rawOutput": {
+      "gitBlob": "0b5a01d91dae6cc2e919bf9c9bc4ae2304448fa2",
+      "bytes": 1078,
+      "sha256": "c0d6b2584015dcf44d5c7284d9a06d95e7cb5f526d140b9bdf8a680393c89806"
+    },
+    "provider": {
+      "gitBlob": "bb417fb56a109cd8c0e48f9d139601fdbeee717b",
+      "bytes": 1395,
+      "sha256": "ef634640b066c4e83b30eaa5848639ec5f95d8676601acdb9c9224d34a770b44"
+    },
+    "providerReturnCode": 0,
+    "providerDurationSeconds": 0.46,
+    "observations": [
+      {
+        "observedAtUTC": "2026-12-12T06:48:05.413065+00:00",
+        "pid": 1611315,
+        "pgid": 1611315,
+        "pidAbsent": true,
+        "pgidAbsent": true,
+        "rootAbsent": true
+      },
+      {
+        "observedAtUTC": "2026-12-12T06:48:05.813332+00:00",
+        "pid": 1611315,
+        "pgid": 1611315,
+        "pidAbsent": true,
+        "pgidAbsent": true,
+        "rootAbsent": true
+      }
+    ],
+    "knownPIDAndPGAbsentTwice": true,
+    "rootAbsentTwice": true,
+    "method": "Only os.kill(pid,0), os.killpg(pgid,0), and lexists(exact owned root), sampled twice 0.4 seconds apart; no signals, target writes, directory scan, binary reads or artifact GET.",
+    "observerPeakRSSBytes": 162295808,
+    "observerResourceMeaning": "Recorded self ru_maxrss, not an enforced 128 MiB admission claim or a reconstructed collector peak.",
+    "observerOwnProcessClosureClaim": false,
+    "globalDescendantClosureClaim": false,
+    "originalControlDirectoryCleanupClaim": false
+  },
+  "payloads": [
+    {
+      "role": "rawProvider",
+      "gitBlob": "d3a053dcf493da8a1d8a4fad7e596b48bc7ae29e",
+      "bytes": 3718,
+      "sha256": "2ab70f253f97d85af374f23ea88a03df9eabaf6b97f92c7e5e6c2fe8d64071ad",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "rawStdout",
+      "gitBlob": "9872d380c4e9687502fe38b2a06f1778ce84dced",
+      "bytes": 3021,
+      "sha256": "8b0177c52513e00ade49ce12f156674203a03a47245abf03e2611221a16fe1eb",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "terminalReceipt",
+      "gitBlob": "e5ea09b5f97f10d5c402c19f2de6c9ce376cf15b",
+      "bytes": 2855,
+      "sha256": "55f415423169f975c0e6327126b00dfe85280d9a474a49de97988c7fa8e1cecc",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "closureProvider",
+      "gitBlob": "bb417fb56a109cd8c0e48f9d139601fdbeee717b",
+      "bytes": 1395,
+      "sha256": "ef634640b066c4e83b30eaa5848639ec5f95d8676601acdb9c9224d34a770b44",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "closureOutput",
+      "gitBlob": "0b5a01d91dae6cc2e919bf9c9bc4ae2304448fa2",
+      "bytes": 1078,
+      "sha256": "c0d6b2584015dcf44d5c7284d9a06d95e7cb5f526d140b9bdf8a680393c89806",
+      "fullReadbackExact": true
+    }
+  ],
+  "rawPreservation": {
+    "providerRawTextPreserved": true,
+    "providerJobOutputEqualsRawStdout": true,
+    "terminalReceiptEqualsExactLastStdoutLine": true,
+    "closureRawProviderOutputEqualsRawClosure": true,
+    "nanosecondStringValuesRoundtripped": false,
+    "sourceAndInputFullReadbacksExact": true
+  },
+  "scope": {
+    "existingCI": {
+      "run": 48938887904,
+      "head": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+      "rootAcceptance": "79ae081a858c5a5cafec975b1483d939f55a26ac",
+      "tests": 357,
+      "pass": 356,
+      "fail": 0,
+      "skip": 1,
+      "scope": "Previously accepted original CI; independent of this refused artifact custody."
+    },
+    "artifactProviderOnly": {
+      "id": 16601438528,
+      "size": 86532037,
+      "digest": "sha256:d331ec9c9a050e080aca35eb5f9d59ba0e0e171e9c428e622edcedfb893671f4"
+    },
+    "generatedByteCustody": "PENDING",
+    "sourcePatchRecovery": "NOT_ENTERED",
+    "retainedMetadataRecovery": "NOT_ENTERED_BECAUSE_ROOT_ABSENT",
+    "persistentZip": false,
+    "encryptedArchive": false,
+    "installedGraphBodyCustody": false,
+    "nativeExecution": false,
+    "sourceExecution": false,
+    "testReplay": false,
+    "nextOperationAuthority": "NONE_CREATED; Root owns any separately fresh admission. This receipt neither retries nor lowers the original shared tmpfs floor."
+  }
+}

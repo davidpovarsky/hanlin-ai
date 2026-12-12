@@ -1,0 +1,454 @@
+﻿2026-12-12T06:58:17.9078560Z Current runner version: '2.338.2'
+2026-12-12T06:58:17.9096630Z ##[group]Runner Image Provisioner
+2026-12-12T06:58:17.9097170Z Hosted Compute Agent
+2026-12-12T06:58:17.9097590Z Version: 20261111.635
+2026-12-12T06:58:17.9098080Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T06:58:17.9098610Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T06:58:17.9099050Z Worker ID: {d93da772-e543-4bb3-b5be-ac3f43d52d03}
+2026-12-12T06:58:17.9100250Z Region: westus
+2026-12-12T06:58:17.9101640Z Cloud: MacCloud
+2026-12-12T06:58:17.9102610Z ##[endgroup]
+2026-12-12T06:58:17.9106330Z ##[group]Operating System
+2026-12-12T06:58:17.9107440Z macOS
+2026-12-12T06:58:17.9108310Z 27.0.1
+2026-12-12T06:58:17.9109140Z 26A434
+2026-12-12T06:58:17.9110040Z ##[endgroup]
+2026-12-12T06:58:17.9110960Z ##[group]Runner Image
+2026-12-12T06:58:17.9111970Z Image: xcode-27-arm64
+2026-12-12T06:58:17.9112930Z Version: 20261123.0387.2
+2026-12-12T06:58:17.9115250Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261123.0387/images/macos/xcode-27-arm64-Readme.md
+2026-12-12T06:58:17.9118170Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387
+2026-12-12T06:58:17.9120080Z ##[endgroup]
+2026-12-12T06:58:17.9122200Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T06:58:17.9126530Z Actions: read
+2026-12-12T06:58:17.9127570Z Contents: read
+2026-12-12T06:58:17.9128620Z Metadata: read
+2026-12-12T06:58:17.9129600Z ##[endgroup]
+2026-12-12T06:58:17.9133280Z Secret source: Actions
+2026-12-12T06:58:17.9134010Z Cache mode: write
+2026-12-12T06:58:17.9134650Z Prepare workflow directory
+2026-12-12T06:58:17.9797500Z Prepare all required actions
+2026-12-12T06:58:17.9873370Z Getting action download info
+2026-12-12T06:58:18.2809230Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-12T06:58:18.8771360Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-12T06:58:19.1852910Z Download action repository 'actions/cache@v6.1.0' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-12T06:58:19.4822880Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-12T06:58:19.8878470Z Complete job name: Compile widget source and execute package regression tests
+2026-12-12T06:58:20.0171510Z ##[group]Run actions/checkout@v7.0.1
+2026-12-12T06:58:20.0173090Z with:
+2026-12-12T06:58:20.0173770Z   repository: davidpovarsky/hanlin-ai
+2026-12-12T06:58:20.0180280Z   token: ***
+2026-12-12T06:58:20.0180930Z   ssh-strict: true
+2026-12-12T06:58:20.0181910Z   ssh-user: git
+2026-12-12T06:58:20.0182520Z   persist-credentials: true
+2026-12-12T06:58:20.0183240Z   clean: true
+2026-12-12T06:58:20.0183880Z   sparse-checkout-cone-mode: true
+2026-12-12T06:58:20.0184680Z   fetch-depth: 1
+2026-12-12T06:58:20.0185670Z   fetch-tags: false
+2026-12-12T06:58:20.0186290Z   show-progress: true
+2026-12-12T06:58:20.0187030Z   lfs: false
+2026-12-12T06:58:20.0187580Z   submodules: false
+2026-12-12T06:58:20.0188330Z   set-safe-directory: true
+2026-12-12T06:58:20.0189010Z   allow-unsafe-pr-checkout: false
+2026-12-12T06:58:20.0190350Z env:
+2026-12-12T06:58:20.0191480Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T06:58:20.0192850Z   WIDGET_PACKAGE_TEST_FILTER: MiniAppBridgeExactPayloadTests
+2026-12-12T06:58:20.0193850Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinMiniAppsBridge
+2026-12-12T06:58:20.0194690Z ##[endgroup]
+2026-12-12T06:58:20.8625780Z Syncing repository: davidpovarsky/hanlin-ai
+2026-12-12T06:58:20.8633460Z ##[group]Getting Git version info
+2026-12-12T06:58:20.8635830Z Working directory is '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-12-12T06:58:20.8639160Z [command]/opt/homebrew/bin/git version
+2026-12-12T06:58:20.9218680Z git version 2.56.1
+2026-12-12T06:58:20.9251310Z ##[endgroup]
+2026-12-12T06:58:20.9265320Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/2a881436-28f9-44ab-b7a8-f8405a7d5af4/.gitconfig'
+2026-12-12T06:58:20.9272870Z Temporarily overriding HOME='/Users/runner/work/_temp/2a881436-28f9-44ab-b7a8-f8405a7d5af4' before making global git config changes
+2026-12-12T06:58:20.9277510Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T06:58:20.9281450Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-12T06:58:20.9471390Z Deleting the contents of '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-12-12T06:58:20.9475510Z ##[group]Determining repository object format
+2026-12-12T06:58:20.9478390Z ##[endgroup]
+2026-12-12T06:58:20.9480820Z ##[group]Initializing the repository
+2026-12-12T06:58:20.9483870Z [command]/opt/homebrew/bin/git init /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-12T06:58:20.9819090Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T06:58:20.9821170Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T06:58:20.9822720Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T06:58:20.9824790Z hint: call:
+2026-12-12T06:58:20.9825490Z hint:
+2026-12-12T06:58:20.9826510Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T06:58:20.9827700Z hint:
+2026-12-12T06:58:20.9829610Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T06:58:20.9832290Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T06:58:20.9833580Z hint:
+2026-12-12T06:58:20.9834350Z hint: 	git branch -m <name>
+2026-12-12T06:58:20.9835020Z hint:
+2026-12-12T06:58:20.9835990Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T06:58:20.9837990Z Initialized empty Git repository in /Users/runner/work/hanlin-ai/hanlin-ai/.git/
+2026-12-12T06:58:20.9845420Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-12-12T06:58:20.9996070Z ##[endgroup]
+2026-12-12T06:58:20.9997790Z ##[group]Disabling automatic garbage collection
+2026-12-12T06:58:21.0000200Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-12T06:58:21.0102410Z ##[endgroup]
+2026-12-12T06:58:21.0103600Z ##[group]Setting up auth
+2026-12-12T06:58:21.0104330Z Removing SSH command configuration
+2026-12-12T06:58:21.0113350Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T06:58:21.0211150Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T06:58:21.2384180Z Removing HTTP extra header
+2026-12-12T06:58:21.2398860Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T06:58:21.2500940Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T06:58:21.5654920Z Removing includeIf entries pointing to credentials config files
+2026-12-12T06:58:21.5764700Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T06:58:21.6104430Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T06:58:21.9999640Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-3a9e284b-fdcc-4016-bd25-066800b6c591.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T06:58:22.0355030Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path /Users/runner/work/_temp/git-credentials-3a9e284b-fdcc-4016-bd25-066800b6c591.config
+2026-12-12T06:58:22.0673630Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-3a9e284b-fdcc-4016-bd25-066800b6c591.config
+2026-12-12T06:58:22.0991610Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3a9e284b-fdcc-4016-bd25-066800b6c591.config
+2026-12-12T06:58:22.1308290Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3a9e284b-fdcc-4016-bd25-066800b6c591.config
+2026-12-12T06:58:22.1394400Z ##[endgroup]
+2026-12-12T06:58:22.1425470Z ##[group]Fetching the repository
+2026-12-12T06:58:22.1437230Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +443de38c8e0e52702013ea32b373ea68d5e55ff5:refs/remotes/origin/qa/bridge-insert-anchor-candidate-20261212-3be487f3
+2026-12-12T06:58:33.5159120Z From https://github.com/davidpovarsky/hanlin-ai
+2026-12-12T06:58:33.5208520Z  * [new ref]           443de38c8e0e52702013ea32b373ea68d5e55ff5 -> origin/qa/bridge-insert-anchor-candidate-20261212-3be487f3
+2026-12-12T06:58:33.5251830Z [command]/opt/homebrew/bin/git branch --list --remote origin/qa/bridge-insert-anchor-candidate-20261212-3be487f3
+2026-12-12T06:58:33.5374400Z   origin/qa/bridge-insert-anchor-candidate-20261212-3be487f3
+2026-12-12T06:58:33.5386160Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/qa/bridge-insert-anchor-candidate-20261212-3be487f3
+2026-12-12T06:58:33.5491420Z 443de38c8e0e52702013ea32b373ea68d5e55ff5
+2026-12-12T06:58:33.5497490Z ##[endgroup]
+2026-12-12T06:58:33.5498160Z ##[group]Determining the checkout info
+2026-12-12T06:58:33.5500080Z ##[endgroup]
+2026-12-12T06:58:33.5508970Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-12T06:58:33.5642340Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T06:58:33.5814950Z ##[group]Checking out the ref
+2026-12-12T06:58:33.5818450Z [command]/opt/homebrew/bin/git checkout --progress --force -B qa/bridge-insert-anchor-candidate-20261212-3be487f3 refs/remotes/origin/qa/bridge-insert-anchor-candidate-20261212-3be487f3
+2026-12-12T06:58:34.8888930Z Updating files:  10% (2852/28312)
+2026-12-12T06:58:35.0777460Z Updating files:  11% (3115/28312)
+2026-12-12T06:58:35.2251110Z Updating files:  12% (3398/28312)
+2026-12-12T06:58:35.3169520Z Updating files:  13% (3681/28312)
+2026-12-12T06:58:35.5314040Z Updating files:  14% (3964/28312)
+2026-12-12T06:58:35.6735480Z Updating files:  15% (4247/28312)
+2026-12-12T06:58:35.7716240Z Updating files:  15% (4457/28312)
+2026-12-12T06:58:35.9688870Z Updating files:  16% (4530/28312)
+2026-12-12T06:58:36.0842910Z Updating files:  17% (4814/28312)
+2026-12-12T06:58:36.1816690Z Updating files:  18% (5097/28312)
+2026-12-12T06:58:36.2709450Z Updating files:  19% (5380/28312)
+2026-12-12T06:58:36.3804000Z Updating files:  20% (5663/28312)
+2026-12-12T06:58:36.4798000Z Updating files:  21% (5946/28312)
+2026-12-12T06:58:36.6198530Z Updating files:  22% (6229/28312)
+2026-12-12T06:58:36.6599570Z Updating files:  23% (6512/28312)
+2026-12-12T06:58:36.7163860Z Updating files:  23% (6629/28312)
+2026-12-12T06:58:36.8907490Z Updating files:  24% (6795/28312)
+2026-12-12T06:58:37.0994300Z Updating files:  25% (7078/28312)
+2026-12-12T06:58:37.2483700Z Updating files:  26% (7362/28312)
+2026-12-12T06:58:37.3641830Z Updating files:  27% (7645/28312)
+2026-12-12T06:58:37.4513250Z Updating files:  28% (7928/28312)
+2026-12-12T06:58:37.5186690Z Updating files:  29% (8211/28312)
+2026-12-12T06:58:37.6052640Z Updating files:  30% (8494/28312)
+2026-12-12T06:58:37.6600810Z Updating files:  31% (8777/28312)
+2026-12-12T06:58:37.7148210Z Updating files:  31% (8922/28312)
+2026-12-12T06:58:37.8119960Z Updating files:  32% (9060/28312)
+2026-12-12T06:58:37.9021590Z Updating files:  33% (9343/28312)
+2026-12-12T06:58:37.9748990Z Updating files:  34% (9627/28312)
+2026-12-12T06:58:38.1250550Z Updating files:  35% (9910/28312)
+2026-12-12T06:58:38.2615810Z Updating files:  36% (10193/28312)
+2026-12-12T06:58:38.4613720Z Updating files:  37% (10476/28312)
+2026-12-12T06:58:38.5497660Z Updating files:  38% (10759/28312)
+2026-12-12T06:58:38.6216780Z Updating files:  39% (11042/28312)
+2026-12-12T06:58:38.6596130Z Updating files:  40% (11325/28312)
+2026-12-12T06:58:38.7089630Z Updating files:  40% (11475/28312)
+2026-12-12T06:58:38.8080420Z Updating files:  41% (11608/28312)
+2026-12-12T06:58:38.9199620Z Updating files:  42% (11892/28312)
+2026-12-12T06:58:39.0513780Z Updating files:  43% (12175/28312)
+2026-12-12T06:58:39.1751930Z Updating files:  44% (12458/28312)
+2026-12-12T06:58:39.3403300Z Updating files:  45% (12741/28312)
+2026-12-12T06:58:39.4774330Z Updating files:  46% (13024/28312)
+2026-12-12T06:58:39.6012860Z Updating files:  47% (13307/28312)
+2026-12-12T06:58:39.6606300Z Updating files:  48% (13590/28312)
+2026-12-12T06:58:39.7156180Z Updating files:  48% (13739/28312)
+2026-12-12T06:58:39.8619900Z Updating files:  49% (13873/28312)
+2026-12-12T06:58:40.1344580Z Updating files:  50% (14156/28312)
+2026-12-12T06:58:40.2722600Z Updating files:  51% (14440/28312)
+2026-12-12T06:58:40.4070070Z Updating files:  52% (14723/28312)
+2026-12-12T06:58:40.4972260Z Updating files:  53% (15006/28312)
+2026-12-12T06:58:40.6134190Z Updating files:  54% (15289/28312)
+2026-12-12T06:58:40.6608450Z Updating files:  55% (15572/28312)
+2026-12-12T06:58:40.6861510Z Updating files:  55% (15746/28312)
+2026-12-12T06:58:40.7532750Z Updating files:  56% (15855/28312)
+2026-12-12T06:58:40.9064310Z Updating files:  57% (16138/28312)
+2026-12-12T06:58:41.0909340Z Updating files:  58% (16421/28312)
+2026-12-12T06:58:41.2149090Z Updating files:  59% (16705/28312)
+2026-12-12T06:58:41.3292290Z Updating files:  60% (16988/28312)
+2026-12-12T06:58:41.6294830Z Updating files:  61% (17271/28312)
+2026-12-12T06:58:41.6738390Z Updating files:  62% (17554/28312)
+2026-12-12T06:58:41.7365840Z Updating files:  62% (17683/28312)
+2026-12-12T06:58:41.8754580Z Updating files:  63% (17837/28312)
+2026-12-12T06:58:41.9755330Z Updating files:  64% (18120/28312)
+2026-12-12T06:58:42.2057690Z Updating files:  65% (18403/28312)
+2026-12-12T06:58:42.3014230Z Updating files:  66% (18686/28312)
+2026-12-12T06:58:42.4083440Z Updating files:  67% (18970/28312)
+2026-12-12T06:58:42.4797140Z Updating files:  68% (19253/28312)
+2026-12-12T06:58:42.6375140Z Updating files:  69% (19536/28312)
+2026-12-12T06:58:42.6598580Z Updating files:  70% (19819/28312)
+2026-12-12T06:58:42.7508400Z Updating files:  70% (19885/28312)
+2026-12-12T06:58:42.8798770Z Updating files:  71% (20102/28312)
+2026-12-12T06:58:43.0057850Z Updating files:  72% (20385/28312)
+2026-12-12T06:58:43.1294430Z Updating files:  73% (20668/28312)
+2026-12-12T06:58:43.3082310Z Updating files:  74% (20951/28312)
+2026-12-12T06:58:43.4797660Z Updating files:  75% (21234/28312)
+2026-12-12T06:58:43.5728070Z Updating files:  76% (21518/28312)
+2026-12-12T06:58:43.6573060Z Updating files:  77% (21801/28312)
+2026-12-12T06:58:43.6590150Z Updating files:  78% (22084/28312)
+2026-12-12T06:58:43.7548520Z Updating files:  78% (22090/28312)
+2026-12-12T06:58:43.8211120Z Updating files:  79% (22367/28312)
+2026-12-12T06:58:43.8861270Z Updating files:  80% (22650/28312)
+2026-12-12T06:58:44.0024880Z Updating files:  81% (22933/28312)
+2026-12-12T06:58:44.0920730Z Updating files:  82% (23216/28312)
+2026-12-12T06:58:44.2372350Z Updating files:  83% (23499/28312)
+2026-12-12T06:58:44.3894200Z Updating files:  84% (23783/28312)
+2026-12-12T06:58:44.4667670Z Updating files:  85% (24066/28312)
+2026-12-12T06:58:44.5524660Z Updating files:  86% (24349/28312)
+2026-12-12T06:58:44.6597440Z Updating files:  87% (24632/28312)
+2026-12-12T06:58:44.6710880Z Updating files:  87% (24867/28312)
+2026-12-12T06:58:44.7939120Z Updating files:  88% (24915/28312)
+2026-12-12T06:58:44.9259870Z Updating files:  89% (25198/28312)
+2026-12-12T06:58:45.2156770Z Updating files:  90% (25481/28312)
+2026-12-12T06:58:45.5043110Z Updating files:  91% (25764/28312)
+2026-12-12T06:58:45.5961440Z Updating files:  92% (26048/28312)
+2026-12-12T06:58:45.6617350Z Updating files:  93% (26331/28312)
+2026-12-12T06:58:45.7212830Z Updating files:  93% (26414/28312)
+2026-12-12T06:58:45.8307730Z Updating files:  94% (26614/28312)
+2026-12-12T06:58:45.8987360Z Updating files:  95% (26897/28312)
+2026-12-12T06:58:46.0056520Z Updating files:  96% (27180/28312)
+2026-12-12T06:58:46.1481880Z Updating files:  97% (27463/28312)
+2026-12-12T06:58:46.2717350Z Updating files:  98% (27746/28312)
+2026-12-12T06:58:46.3889610Z Updating files:  99% (28029/28312)
+2026-12-12T06:58:46.3893320Z Updating files: 100% (28312/28312)
+2026-12-12T06:58:46.3894910Z Updating files: 100% (28312/28312), done.
+2026-12-12T06:58:46.4574440Z Switched to a new branch 'qa/bridge-insert-anchor-candidate-20261212-3be487f3'
+2026-12-12T06:58:46.4590120Z branch 'qa/bridge-insert-anchor-candidate-20261212-3be487f3' set up to track 'origin/qa/bridge-insert-anchor-candidate-20261212-3be487f3'.
+2026-12-12T06:58:46.4671140Z ##[endgroup]
+2026-12-12T06:58:46.4950150Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-12T06:58:46.5140310Z 443de38c8e0e52702013ea32b373ea68d5e55ff5
+2026-12-12T06:58:46.5871290Z ##[group]Run actions/setup-node@v7.1.0
+2026-12-12T06:58:46.5871760Z with:
+2026-12-12T06:58:46.5871980Z   node-version: 24.5.0
+2026-12-12T06:58:46.5872290Z   check-latest: false
+2026-12-12T06:58:46.5874720Z   token: ***
+2026-12-12T06:58:46.5874990Z   package-manager-cache: true
+2026-12-12T06:58:46.5875280Z env:
+2026-12-12T06:58:46.5875650Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T06:58:46.5876950Z   WIDGET_PACKAGE_TEST_FILTER: MiniAppBridgeExactPayloadTests
+2026-12-12T06:58:46.5878340Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinMiniAppsBridge
+2026-12-12T06:58:46.5879810Z ##[endgroup]
+2026-12-12T06:58:47.0214560Z Attempting to download 24.5.0...
+2026-12-12T06:58:48.1192860Z Acquiring 24.5.0 - arm64 from https://github.com/actions/node-versions/releases/download/24.5.0-16666195981/node-24.5.0-darwin-arm64.tar.gz
+2026-12-12T06:58:49.1099520Z Extracting ...
+2026-12-12T06:58:49.1300620Z [command]/usr/bin/tar xz --strip 1 -C /Users/runner/work/_temp/50e4c0fd-c356-4d73-a1e6-fb204fd55ed0 -f /Users/runner/work/_temp/965165ad-1378-4345-8f84-e65d4a8af88b
+2026-12-12T06:58:51.9344070Z Adding to the cache ...
+2026-12-12T06:58:56.4829760Z ##[group]Environment details
+2026-12-12T06:58:57.0582380Z node: v24.5.0
+2026-12-12T06:58:57.0583110Z npm: 11.5.1
+2026-12-12T06:58:57.0588890Z yarn: 1.22.22
+2026-12-12T06:58:57.0594580Z ##[endgroup]
+2026-12-12T06:58:57.0941700Z ##[group]Run set -euo pipefail
+2026-12-12T06:58:57.0942200Z [36;1mset -euo pipefail[0m
+2026-12-12T06:58:57.0942830Z [36;1mselected_xcode="$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' -print | grep -E '/Xcode_27([._][0-9]+)*\.app$' | sort -V | tail -1)"[0m
+2026-12-12T06:58:57.0943590Z [36;1mtest -n "$selected_xcode"[0m
+2026-12-12T06:58:57.0944060Z [36;1mecho "DEVELOPER_DIR=$selected_xcode/Contents/Developer" >> "$GITHUB_ENV"[0m
+2026-12-12T06:58:57.0944930Z [36;1mecho "build=$(DEVELOPER_DIR="$selected_xcode/Contents/Developer" xcodebuild -version | sed -n '2s/^Build version //p')" >> "$GITHUB_OUTPUT"[0m
+2026-12-12T06:58:57.1209390Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T06:58:57.1210230Z env:
+2026-12-12T06:58:57.1210730Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T06:58:57.1211530Z   WIDGET_PACKAGE_TEST_FILTER: MiniAppBridgeExactPayloadTests
+2026-12-12T06:58:57.1212300Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinMiniAppsBridge
+2026-12-12T06:58:57.1212650Z ##[endgroup]
+2026-12-12T06:59:02.8908010Z ##[group]Run set -euo pipefail
+2026-12-12T06:59:02.8908620Z [36;1mset -euo pipefail[0m
+2026-12-12T06:59:02.8908970Z [36;1mmkdir -p build-logs/widgets[0m
+2026-12-12T06:59:02.8909720Z [36;1mxcodebuild -version | tee build-logs/widgets/toolchain.log[0m
+2026-12-12T06:59:02.8910340Z [36;1mswift --version | tee -a build-logs/widgets/toolchain.log[0m
+2026-12-12T06:59:02.8911170Z [36;1mnode --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log[0m
+2026-12-12T06:59:02.8983640Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T06:59:02.8983970Z env:
+2026-12-12T06:59:02.8984510Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T06:59:02.8985320Z   WIDGET_PACKAGE_TEST_FILTER: MiniAppBridgeExactPayloadTests
+2026-12-12T06:59:02.8985890Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinMiniAppsBridge
+2026-12-12T06:59:02.8986640Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-12T06:59:02.8987120Z ##[endgroup]
+2026-12-12T06:59:03.2508460Z Xcode 27.2
+2026-12-12T06:59:03.2592190Z Build version 27B52
+2026-12-12T06:59:09.9839120Z Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+2026-12-12T06:59:09.9841080Z Target: arm64-apple-macosx27.0.0
+2026-12-12T06:59:10.6131730Z ✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (53.933917ms)
+2026-12-12T06:59:10.6134280Z ✔ P3-09: original Expo JSX preserves named slot and nested text nodes (17.896583ms)
+2026-12-12T06:59:10.6137250Z ✔ P3-08: separate executions cannot retain another package global (27.32225ms)
+2026-12-12T06:59:10.6139100Z ✔ P3-15: the widget module closure excludes an unrelated foreground bundle (20.735458ms)
+2026-12-12T06:59:10.6141120Z ✔ P3-03/P3-24: ScriptWidget source functions preserve typed state (21.829125ms)
+2026-12-12T06:59:10.6143410Z ✔ ScriptWidget starts an independent original compile budget for every Babel operation (74.422833ms)
+2026-12-12T06:59:10.6146290Z ✔ P3-12: reserved guard identifiers and malformed JSX fail compilation (10.465709ms)
+2026-12-12T06:59:10.6148690Z ✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (21.093291ms)
+2026-12-12T06:59:10.6150820Z ✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (0.732084ms)
+2026-12-12T06:59:10.6206200Z ℹ tests 9
+2026-12-12T06:59:10.6207640Z ℹ suites 0
+2026-12-12T06:59:10.6209030Z ℹ pass 9
+2026-12-12T06:59:10.6209850Z ℹ fail 0
+2026-12-12T06:59:10.6210500Z ℹ cancelled 0
+2026-12-12T06:59:10.6211350Z ℹ skipped 0
+2026-12-12T06:59:10.6212030Z ℹ todo 0
+2026-12-12T06:59:10.6213430Z ℹ duration_ms 521.091542
+2026-12-12T06:59:10.6275960Z swift-driver version: 1.168.6 
+2026-12-12T06:59:10.6663550Z ##[group]Run set -euo pipefail
+2026-12-12T06:59:10.6664170Z [36;1mset -euo pipefail[0m
+2026-12-12T06:59:10.6664580Z [36;1mif [[ "$WIDGET_PACKAGE_TEST_PATH" == 'Packages/HanlinMiniAppsBridge' ]]; then[0m
+2026-12-12T06:59:10.6665380Z [36;1m  test "$WIDGET_PACKAGE_TEST_FILTER" = 'MiniAppCatalogLocaleIdentifierTests' || test "$WIDGET_PACKAGE_TEST_FILTER" = 'MiniAppBridgeExactPayloadTests'[0m
+2026-12-12T06:59:10.6665960Z [36;1mfi[0m
+2026-12-12T06:59:10.6666640Z [36;1mswift test --package-path "$WIDGET_PACKAGE_TEST_PATH" --filter "$WIDGET_PACKAGE_TEST_FILTER" 2>&1 | tee build-logs/widgets/package-tests.log[0m
+2026-12-12T06:59:10.6733030Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T06:59:10.6733430Z env:
+2026-12-12T06:59:10.6734070Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T06:59:10.6734640Z   WIDGET_PACKAGE_TEST_FILTER: MiniAppBridgeExactPayloadTests
+2026-12-12T06:59:10.6735310Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinMiniAppsBridge
+2026-12-12T06:59:10.6735750Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-12T06:59:10.6736210Z ##[endgroup]
+2026-12-12T06:59:46.1384720Z Building for debugging...
+2026-12-12T06:59:46.1392640Z [Computing dependencies]
+2026-12-12T06:59:46.3051380Z [Pre-planning 1 / 182]
+2026-12-12T06:59:47.0059960Z [Planning deferred tasks]
+2026-12-12T06:59:47.2318250Z [46 / 82] HanlinMiniAppsBridge_HanlinMiniAppsPicker
+2026-12-12T06:59:47.3269710Z [49 / 82] HanlinMiniAppsBridge_HanlinMiniAppsPicker
+2026-12-12T07:00:03.4487790Z [49 / 82]
+2026-12-12T07:00:06.5514260Z [50 / 83] HanlinMiniAppsBridge
+2026-12-12T07:00:06.9057250Z [54 / 121]
+2026-12-12T07:00:07.0678760Z [57 / 121]
+2026-12-12T07:00:07.2179440Z [59 / 121]
+2026-12-12T07:00:07.3720540Z [60 / 121]
+2026-12-12T07:00:07.6003020Z [62 / 121]
+2026-12-12T07:00:07.7764570Z [65 / 121]
+2026-12-12T07:00:07.8889100Z [67 / 121]
+2026-12-12T07:00:08.0880700Z [68 / 121]
+2026-12-12T07:00:09.2313390Z [69 / 121]
+2026-12-12T07:00:09.8802180Z [72 / 121]
+2026-12-12T07:00:10.1781120Z [73 / 121]
+2026-12-12T07:00:10.3557290Z [74 / 121]
+2026-12-12T07:00:10.5584200Z [75 / 121]
+2026-12-12T07:00:10.7705130Z [76 / 121]
+2026-12-12T07:00:11.1647650Z [78 / 121]
+2026-12-12T07:00:11.4864090Z [81 / 121]
+2026-12-12T07:00:12.2379920Z [82 / 121]
+2026-12-12T07:00:12.8562550Z [83 / 121]
+2026-12-12T07:00:13.6019700Z [84 / 121]
+2026-12-12T07:00:14.3454360Z [88 / 121] HanlinMiniAppsBridge
+2026-12-12T07:00:21.5017290Z [89 / 121] HanlinMiniAppsBridge
+2026-12-12T07:00:21.6287280Z [97 / 122] HanlinMiniAppsBridge
+2026-12-12T07:00:21.8194750Z [99 / 122] HanlinMiniAppsBridge
+2026-12-12T07:00:21.9281480Z [103 / 123] HanlinMiniAppsBridge-product
+2026-12-12T07:00:23.0146800Z [103 / 123] HanlinMiniAppsBridgeTests-product
+2026-12-12T07:00:23.9255270Z [104 / 129]
+2026-12-12T07:00:24.1836740Z [105 / 129]
+2026-12-12T07:00:24.7635280Z [109 / 164]
+2026-12-12T07:00:24.8957240Z [110 / 164] HanlinMiniAppsBridgeTests-product
+2026-12-12T07:00:25.0730340Z [111 / 164]
+2026-12-12T07:00:25.2462430Z [117 / 164]
+2026-12-12T07:00:25.3987970Z [119 / 164]
+2026-12-12T07:00:25.6334480Z [121 / 164]
+2026-12-12T07:00:25.7746230Z [122 / 164]
+2026-12-12T07:00:25.9583250Z [124 / 164]
+2026-12-12T07:00:26.3252350Z [125 / 164]
+2026-12-12T07:00:26.4762420Z [126 / 164]
+2026-12-12T07:00:26.6304440Z [128 / 164]
+2026-12-12T07:00:26.8901310Z [129 / 164]
+2026-12-12T07:00:27.0244270Z [131 / 164]
+2026-12-12T07:00:27.1328540Z [134 / 164]
+2026-12-12T07:00:27.2579230Z [137 / 164]
+2026-12-12T07:00:27.3642710Z [139 / 164]
+2026-12-12T07:00:27.7445180Z [140 / 164]
+2026-12-12T07:00:27.9584150Z [143 / 164]
+2026-12-12T07:00:28.3454410Z [145 / 164]
+2026-12-12T07:00:29.4712970Z [145 / 164] HanlinMiniAppsBridgeTests-product
+2026-12-12T07:00:30.1190640Z [147 / 164]
+2026-12-12T07:00:30.2820380Z [148 / 164]
+2026-12-12T07:00:30.7130720Z [151 / 164] HanlinMiniAppsPicker
+2026-12-12T07:00:40.2468100Z [157 / 164] HanlinMiniAppsPicker
+2026-12-12T07:00:40.3573060Z [159 / 164] HanlinMiniAppsPicker
+2026-12-12T07:00:40.5634360Z [160 / 164] HanlinMiniAppsBridgeTests-product
+2026-12-12T07:00:40.7601940Z [161 / 164] HanlinMiniAppsBridgeTests-product
+2026-12-12T07:00:40.8679340Z [163 / 164] HanlinMiniAppsBridgeTests-product
+2026-12-12T07:00:41.2962030Z Build complete! (55.74 sec)
+2026-12-12T07:00:43.9622840Z ◇ Test run started.
+2026-12-12T07:00:43.9761280Z ↳ Testing Library Version: 2403
+2026-12-12T07:00:43.9878530Z ↳ Target Platform: arm64e-apple-macos14.0
+2026-12-12T07:00:43.9981040Z ◇ Suite "Byte-exact Bridge payload admission" started.
+2026-12-12T07:00:44.0088190Z ◇ Test byteChangedSelectionWithSameUTF16RangeIsRejected() started.
+2026-12-12T07:00:44.0196480Z ◇ Test canonicallyEquivalentDifferentRequestCannotReuseDurableIdentity() started.
+2026-12-12T07:00:44.0327660Z ◇ Test exactRetriesPreserveFractionalDateTypedValuesAndDictionaryOrderIndependence() started.
+2026-12-12T07:00:44.0491220Z ◇ Test insertRejectsChangedSelectionBytesAndPreservesExistingAdmission() started.
+2026-12-12T07:00:44.0643940Z ◇ Test canonicallyEquivalentDifferentResultCannotAcknowledgeAnotherPayload() started.
+2026-12-12T07:00:44.0746400Z ✔ Test byteChangedSelectionWithSameUTF16RangeIsRejected() passed after 0.026 seconds.
+2026-12-12T07:00:44.0852570Z ✔ Test insertRejectsChangedSelectionBytesAndPreservesExistingAdmission() passed after 0.027 seconds.
+2026-12-12T07:00:44.0884470Z ✔ Test canonicallyEquivalentDifferentRequestCannotReuseDurableIdentity() passed after 0.027 seconds.
+2026-12-12T07:00:44.0889060Z ✔ Test exactRetriesPreserveFractionalDateTypedValuesAndDictionaryOrderIndependence() passed after 0.028 seconds.
+2026-12-12T07:00:44.0890800Z ✔ Test canonicallyEquivalentDifferentResultCannotAcknowledgeAnotherPayload() passed after 0.028 seconds.
+2026-12-12T07:00:44.0895160Z ✔ Suite "Byte-exact Bridge payload admission" passed after 0.029 seconds.
+2026-12-12T07:00:44.0908580Z ✔ Test run with 5 tests in 1 suite passed after 0.030 seconds.
+2026-12-12T07:00:44.2093240Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-12T07:00:44.2094050Z with:
+2026-12-12T07:00:44.2097340Z   name: widget-package-evidence-48944395958
+2026-12-12T07:00:44.2097750Z   path: build-logs/widgets
+2026-12-12T07:00:44.2108200Z   retention-days: 14
+2026-12-12T07:00:44.2112760Z   if-no-files-found: warn
+2026-12-12T07:00:44.2113070Z   compression-level: 6
+2026-12-12T07:00:44.2122520Z   overwrite: false
+2026-12-12T07:00:44.2122810Z   include-hidden-files: false
+2026-12-12T07:00:44.2123120Z   archive: true
+2026-12-12T07:00:44.2123320Z env:
+2026-12-12T07:00:44.2123810Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-12T07:00:44.2124450Z   WIDGET_PACKAGE_TEST_FILTER: MiniAppBridgeExactPayloadTests
+2026-12-12T07:00:44.2125030Z   WIDGET_PACKAGE_TEST_PATH: Packages/HanlinMiniAppsBridge
+2026-12-12T07:00:44.2125510Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-12T07:00:44.2125880Z ##[endgroup]
+2026-12-12T07:00:46.0402640Z With the provided path, there will be 3 files uploaded
+2026-12-12T07:00:46.0425990Z Artifact name is valid!
+2026-12-12T07:00:46.0427400Z Root directory input is valid!
+2026-12-12T07:00:46.3241940Z Uploading artifact: widget-package-evidence-48944395958.zip
+2026-12-12T07:00:46.3273210Z Beginning upload of artifact content to blob storage
+2026-12-12T07:00:46.3900030Z Uploaded bytes 1772
+2026-12-12T07:00:46.4047320Z Finished uploading artifact content to blob storage!
+2026-12-12T07:00:46.4096840Z SHA256 digest of uploaded artifact is ac00ef35b3bbf7ad8181bdf43d261ef161b1d58f2635d6974c36a99c7616abac
+2026-12-12T07:00:46.4097800Z Finalizing artifact upload
+2026-12-12T07:00:46.8077440Z Artifact widget-package-evidence-48944395958 successfully finalized. Artifact ID 16604402108
+2026-12-12T07:00:46.8224710Z Artifact widget-package-evidence-48944395958 has been successfully uploaded! Final size is 1772 bytes. Artifact ID is 16604402108
+2026-12-12T07:00:46.8332350Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/48944395958/artifacts/16604402108
+2026-12-12T07:00:46.8731740Z Post job cleanup.
+2026-12-12T07:00:47.2842620Z Post job cleanup.
+2026-12-12T07:00:47.6028040Z [command]/opt/homebrew/bin/git version
+2026-12-12T07:00:47.6454600Z git version 2.56.1
+2026-12-12T07:00:47.7406260Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/79e11610-fd4d-4558-a6c3-45fbcc269e1c/.gitconfig'
+2026-12-12T07:00:47.7509380Z Temporarily overriding HOME='/Users/runner/work/_temp/79e11610-fd4d-4558-a6c3-45fbcc269e1c' before making global git config changes
+2026-12-12T07:00:47.7612660Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T07:00:47.7713040Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-12T07:00:47.8066500Z Removing SSH command configuration
+2026-12-12T07:00:47.8204800Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T07:00:47.8512910Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T07:00:48.0399870Z Removing HTTP extra header
+2026-12-12T07:00:48.0420490Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T07:00:48.0596960Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T07:00:48.3190740Z Removing includeIf entries pointing to credentials config files
+2026-12-12T07:00:48.3293630Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T07:00:48.3400460Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-12-12T07:00:48.3504700Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-12-12T07:00:48.3620370Z includeif.gitdir:/github/workspace/.git.path
+2026-12-12T07:00:48.3722890Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T07:00:48.4052820Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-12-12T07:00:48.4165870Z /Users/runner/work/_temp/git-credentials-3a9e284b-fdcc-4016-bd25-066800b6c591.config
+2026-12-12T07:00:48.4471770Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-3a9e284b\-fdcc\-4016\-bd25\-066800b6c591\.config
+2026-12-12T07:00:48.4676660Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-12-12T07:00:48.4678100Z /Users/runner/work/_temp/git-credentials-3a9e284b-fdcc-4016-bd25-066800b6c591.config
+2026-12-12T07:00:48.4680490Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-3a9e284b\-fdcc\-4016\-bd25\-066800b6c591\.config
+2026-12-12T07:00:48.4682710Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-12T07:00:48.4683740Z /github/runner_temp/git-credentials-3a9e284b-fdcc-4016-bd25-066800b6c591.config
+2026-12-12T07:00:48.4685980Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3a9e284b\-fdcc\-4016\-bd25\-066800b6c591\.config
+2026-12-12T07:00:48.4688250Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T07:00:48.4689420Z /github/runner_temp/git-credentials-3a9e284b-fdcc-4016-bd25-066800b6c591.config
+2026-12-12T07:00:48.4692950Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3a9e284b\-fdcc\-4016\-bd25\-066800b6c591\.config
+2026-12-12T07:00:48.4697220Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T07:00:48.6414190Z Removing credentials config '/Users/runner/work/_temp/git-credentials-3a9e284b-fdcc-4016-bd25-066800b6c591.config'
+2026-12-12T07:00:48.6701410Z Cleaning up orphan processes

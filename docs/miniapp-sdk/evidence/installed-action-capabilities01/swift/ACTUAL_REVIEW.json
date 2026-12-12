@@ -1,0 +1,1564 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_INSTALLED_ACTION_CAPABILITIES_ACTUAL_CI_COMPARISON",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "ACTUAL_EXPECTED_BASELINE_FAILURE_AND_CANDIDATE_FULL_FILTER_PASS",
+  "independentAcceptanceOwner": "/root",
+  "scope": "Exactly one original workflow_dispatch attempt for each immutable QA head, same final f88 test, original widget-package job and HanlinScriptMiniAppRegistrationTests filter. This receipt records actual original execution and complete log/artifact joins; no new run, cancel, ref or product edit was performed.",
+  "originalWorkflow": {
+    "id": 360824688,
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "gitBlob": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+    "inputs": {
+      "validation_scope": "widget-package",
+      "package_test_filter": "HanlinScriptMiniAppRegistrationTests",
+      "simulator_suite": "all",
+      "simulator_tests": ""
+    },
+    "job": "validate-widget-package",
+    "runnerLabel": "xcode-27",
+    "jobTimeoutMinutes": 30,
+    "packagePath": "Packages/HanlinPlatform",
+    "command": "swift test --package-path \"$WIDGET_PACKAGE_TEST_PATH\" --filter \"$WIDGET_PACKAGE_TEST_FILTER\"",
+    "nodePrerequisite": "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+    "dispatchOwner": "Root",
+    "retries": 0,
+    "dispatchPerformedByThisLane": false
+  },
+  "sourceEquivalence": {
+    "fixedReviewedSource": "9f15033310f8f0828d95ce6bf8afe4afa303cfb8",
+    "sourcePeer": {
+      "gitBlob": "7e9acded62e802880acbb1b54e26caf882fba30b",
+      "bytes": 22524,
+      "sha256": "a8779f561301ab5f9b9cbafbf52372e88a7f405a5743b97510cdf571ba08016f",
+      "scope": "Source-only verdict remains unchanged; actual acceptance is recorded separately here."
+    },
+    "authoredSourceReceipt": "905bc09ec07efd982ccc17e85e5e513991582a87",
+    "commonParent": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+    "commits": [
+      {
+        "role": "baseline",
+        "head": "4181d78474935bda39ec05f77b38a493875910e5",
+        "tree": "bf905a3319ab008053a73e841d685c8b68d27ef5",
+        "parents": [
+          "bc1b05757edf45c215a20bb420c8320130ea1ad7"
+        ],
+        "branch": "qa/installed-action-capabilities-baseline-20261212-3be487f3"
+      },
+      {
+        "role": "candidate",
+        "head": "ec68159d150384a8243412db04764737ab00b8d8",
+        "tree": "e95b68be2bb207577d112232a4be5a07dd6654cb",
+        "parents": [
+          "bc1b05757edf45c215a20bb420c8320130ea1ad7"
+        ],
+        "branch": "qa/installed-action-capabilities-candidate-20261212-3be487f3"
+      }
+    ],
+    "changedLeaves": [
+      {
+        "role": "baseToBaseline",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+        "before": {
+          "path": "HanlinScriptMiniAppRegistrationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+          "size": 47208,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/8dd3b61094dfe4af51daa6c737330105a30c2291"
+        },
+        "after": {
+          "path": "HanlinScriptMiniAppRegistrationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f88ddd6b09d1373408d434b1f44458612d13d596",
+          "size": 58838,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f88ddd6b09d1373408d434b1f44458612d13d596"
+        }
+      },
+      {
+        "role": "baselineToCandidate",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "before": {
+          "path": "HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+          "size": 18734,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e5a10f8ba31219c85ecc29bfda779e665cb86884"
+        },
+        "after": {
+          "path": "HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+          "size": 20137,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/2a20c40f7d362c7c2b880b09b8b52bac93af235d"
+        }
+      }
+    ],
+    "completeDivergentTreeWalk": [
+      {
+        "role": "baseToBaseline",
+        "left": "180ef537e01c74796600d45c05d412edaeff0772",
+        "right": "bf905a3319ab008053a73e841d685c8b68d27ef5",
+        "path": "",
+        "equalEntries": 55,
+        "changedPaths": [
+          "Packages"
+        ]
+      },
+      {
+        "role": "baselineToCandidate",
+        "left": "bf905a3319ab008053a73e841d685c8b68d27ef5",
+        "right": "e95b68be2bb207577d112232a4be5a07dd6654cb",
+        "path": "",
+        "equalEntries": 55,
+        "changedPaths": [
+          "Packages"
+        ]
+      },
+      {
+        "role": "baseToBaseline",
+        "left": "5f67b4309e25141377461dca6c75bc4b2cd5df75",
+        "right": "a027a39763bdb2a2f4871fbcaff63bc895c90184",
+        "path": "Packages",
+        "equalEntries": 24,
+        "changedPaths": [
+          "Packages/HanlinPlatform"
+        ]
+      },
+      {
+        "role": "baselineToCandidate",
+        "left": "a027a39763bdb2a2f4871fbcaff63bc895c90184",
+        "right": "f884611588394e56da7e00fb2f4e5fbc9cc75a76",
+        "path": "Packages",
+        "equalEntries": 24,
+        "changedPaths": [
+          "Packages/HanlinPlatform"
+        ]
+      },
+      {
+        "role": "baseToBaseline",
+        "left": "2bb177799107e615677e22f62e139b2a528174c0",
+        "right": "dfd01dae6c20f4d7a5b25bc710418e44d03dface",
+        "path": "Packages/HanlinPlatform",
+        "equalEntries": 6,
+        "changedPaths": [
+          "Packages/HanlinPlatform/Tests"
+        ]
+      },
+      {
+        "role": "baselineToCandidate",
+        "left": "dfd01dae6c20f4d7a5b25bc710418e44d03dface",
+        "right": "04273df6bb43aae8ab8d56499b129b15131782f3",
+        "path": "Packages/HanlinPlatform",
+        "equalEntries": 6,
+        "changedPaths": [
+          "Packages/HanlinPlatform/Sources"
+        ]
+      },
+      {
+        "role": "baseToBaseline",
+        "left": "d69c172f1bea27db0d80956080f9f69730b1b354",
+        "right": "658f12c8b4789e47487c97cb37a47eb1e21b67d4",
+        "path": "Packages/HanlinPlatform/Tests",
+        "equalEntries": 13,
+        "changedPaths": [
+          "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests"
+        ]
+      },
+      {
+        "role": "baselineToCandidate",
+        "left": "e3f2097496541bf9ea89131fd46857e1d7d02d89",
+        "right": "f52b316db4eadd78f87aa2520e088a9f53645822",
+        "path": "Packages/HanlinPlatform/Sources",
+        "equalEntries": 16,
+        "changedPaths": [
+          "Packages/HanlinPlatform/Sources/HanlinScriptStore"
+        ]
+      },
+      {
+        "role": "baseToBaseline",
+        "left": "6050bd221fb08af12379b09c8f121759bae318b0",
+        "right": "0dc36adad6b2bd271c35388d8426bb6b05ca5ca5",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests",
+        "equalEntries": 7,
+        "changedPaths": [
+          "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift"
+        ]
+      },
+      {
+        "role": "baselineToCandidate",
+        "left": "5bf159c7ba36bea495a38ee98997cce9c69669ef",
+        "right": "c9d67a07ec4ad7e9939ade11906b0c9ae7544c9d",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore",
+        "equalEntries": 5,
+        "changedPaths": [
+          "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift"
+        ]
+      }
+    ],
+    "conclusion": "Ten complete, untruncated divergent tree-pair comparisons establish that baseline changes only the final test over common parent; candidate versus baseline changes only the parser. All other paths, modes, workflows, lockfiles and source are identical across the paired QA trees.",
+    "finalSameTest": {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "gitBlob": "f88ddd6b09d1373408d434b1f44458612d13d596",
+      "bytes": 58838,
+      "sha256": "5d44a7a4e2cec1773a6fc1faa6774a6a340077b63c34718d1d555f647590d4b1",
+      "mode": "100644"
+    },
+    "parser": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "baseline": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+      "candidate": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+      "mode": "100644"
+    },
+    "currentRouteBodyRows": [
+      {
+        "path": ".github/workflows/validate-expo-runtime-spike.yml",
+        "gitBlob": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+        "bytes": 35337,
+        "sha256": "57a0c71c62185469435c3928537115306773bfe5c816140e3eae3f70ec09dc3c"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+      },
+      {
+        "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+        "gitBlob": "ad74e2ada783452522ef2a748a44f956a714deee",
+        "bytes": 8677,
+        "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+      }
+    ]
+  },
+  "actualRuns": {
+    "baseline": {
+      "runID": 48936924873,
+      "head": "4181d78474935bda39ec05f77b38a493875910e5",
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "workflowID": 360824688,
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48936924873",
+      "status": "completed",
+      "conclusion": "failure",
+      "createdAt": "2026-12-12T05:34:26Z",
+      "startedAt": "2026-12-12T05:34:26Z",
+      "updatedAt": "2026-12-12T05:39:44Z",
+      "jobRows": [
+        {
+          "id": 150512371811,
+          "name": "Compile widget source and execute package regression tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-12-12T05:34:30Z",
+          "completedAt": "2026-12-12T05:39:44Z",
+          "runnerName": "GitHub Actions 1000032334",
+          "runnerLabels": [
+            "xcode-27"
+          ],
+          "stepsStoredInProviderPacket": true
+        },
+        {
+          "id": 150512372699,
+          "name": "Compile and link source-only Expo widget subset",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-12T05:34:28Z",
+          "completedAt": "2026-12-12T05:34:28Z",
+          "runnerName": null,
+          "runnerLabels": [
+            "xcode-27"
+          ],
+          "stepsStoredInProviderPacket": true
+        },
+        {
+          "id": 150512417070,
+          "name": "Compile and test Hanlin Expo runtime on macOS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-12T05:34:37Z",
+          "completedAt": "2026-12-12T05:34:28Z",
+          "runnerName": null,
+          "runnerLabels": [
+            "xcode-27"
+          ],
+          "stepsStoredInProviderPacket": true
+        }
+      ],
+      "completeLog": {
+        "gitBlob": "d815439a4b1fb73a0907f80be348ee36fa7cddc5",
+        "bytes": 161728,
+        "sha256": "12b5c9237641d5bbba2bad5c94cf4a813bed083231e863c7b24125cdeaec886d"
+      },
+      "node": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "swiftMethodRows": {
+        "methods": 30,
+        "passedMethods": 24,
+        "failedMethods": 6,
+        "expandedCasesFromTerminalSummaries": 79,
+        "passedCasesFromPassedMethodSummaries": 50,
+        "casesInFailedMethods": 29,
+        "issues": 64,
+        "oldMethods": 22,
+        "oldMethodsAllPassed": true,
+        "methodRows": [
+          {
+            "line": 1367,
+            "method": "preparedActionPluralCapabilityMembersRejectMalformedValues",
+            "cases": 5,
+            "outcome": "failed",
+            "issues": 5,
+            "original": false
+          },
+          {
+            "line": 1368,
+            "method": "malformedPreparedActionSchemasAreRejected",
+            "cases": 12,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1369,
+            "method": "preparedActionIdentifiersPreserveCaseAndRejectMalformedValues",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1370,
+            "method": "storedPackageProducesValidDescriptor",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1371,
+            "method": "assistantEntrypointResolutionRequiresExactHandler",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1372,
+            "method": "legacyDescriptorWithoutSupportedExposuresDecodes",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1373,
+            "method": "scriptPackageDiscovery",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1374,
+            "method": "preparedActionExportsShareCanonicalBridge",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1375,
+            "method": "legacyForegroundScriptPackageGetsDefaultApp",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1376,
+            "method": "unknownExposureRawValueSurvivesCodable",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1377,
+            "method": "preparedActionPluralCapabilityContainersRejectMalformedValues",
+            "cases": 5,
+            "outcome": "failed",
+            "issues": 5,
+            "original": false
+          },
+          {
+            "line": 1378,
+            "method": "nativeScriptPreservesExecutionIdentityAndExposures",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1379,
+            "method": "preparedAssistantEntrypointsRemainDistinctInCatalog",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1380,
+            "method": "exposureOnlyPackageDoesNotFabricateApp",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1381,
+            "method": "preparedActionHandlersUseInstalledEntrypointPath",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1382,
+            "method": "conflictingAppIntentBridgesRemainInvalid",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1383,
+            "method": "preparedActionPluralCapabilitiesTakePrecedence",
+            "cases": 7,
+            "outcome": "failed",
+            "issues": 14,
+            "original": false
+          },
+          {
+            "line": 1384,
+            "method": "preparedActionLegacyCapabilityFallbacksRemainExact",
+            "cases": 12,
+            "outcome": "passed",
+            "issues": 0,
+            "original": false
+          },
+          {
+            "line": 1385,
+            "method": "preparedActionPluralCapabilitiesPreserveContracts",
+            "cases": 2,
+            "outcome": "failed",
+            "issues": 30,
+            "original": false
+          },
+          {
+            "line": 1386,
+            "method": "preparedActionSchemasPreserveDeclaredDialect",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1387,
+            "method": "duplicateForegroundEntrypointsRemainInvalid",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1388,
+            "method": "preparedActionSchemasRemainExact",
+            "cases": 2,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1389,
+            "method": "absentPreparedActionSchemasRetainLegacyDefaults",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1390,
+            "method": "duplicateAssistantHandlersRemainInvalid",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1391,
+            "method": "preparedActionIgnoredMalformedEntriesRemainIgnored",
+            "cases": 1,
+            "outcome": "failed",
+            "issues": 1,
+            "original": false
+          },
+          {
+            "line": 1392,
+            "method": "preparedActionLegacyCapabilitySingletonsRemainExact",
+            "cases": 4,
+            "outcome": "passed",
+            "issues": 0,
+            "original": false
+          },
+          {
+            "line": 1393,
+            "method": "legacyFormatNativeScriptPackageResolvesProperly",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1394,
+            "method": "entrypointKindBridging",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1395,
+            "method": "manifestDeclaredSupportedExposures",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1396,
+            "method": "preparedActionPluralCapabilityIdentifiersPreserveErrors",
+            "cases": 9,
+            "outcome": "failed",
+            "issues": 9,
+            "original": false
+          }
+        ]
+      },
+      "logAnchors": {
+        "nodeRows": [
+          {
+            "line": 289,
+            "name": "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+            "milliseconds": 37.552291
+          },
+          {
+            "line": 290,
+            "name": "P3-09: original Expo JSX preserves named slot and nested text nodes",
+            "milliseconds": 15.07525
+          },
+          {
+            "line": 291,
+            "name": "P3-08: separate executions cannot retain another package global",
+            "milliseconds": 22.505875
+          },
+          {
+            "line": 292,
+            "name": "P3-15: the widget module closure excludes an unrelated foreground bundle",
+            "milliseconds": 21.926208
+          },
+          {
+            "line": 293,
+            "name": "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+            "milliseconds": 13.857708
+          },
+          {
+            "line": 294,
+            "name": "ScriptWidget starts an independent original compile budget for every Babel operation",
+            "milliseconds": 52.925709
+          },
+          {
+            "line": 295,
+            "name": "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+            "milliseconds": 3.505208
+          },
+          {
+            "line": 296,
+            "name": "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+            "milliseconds": 7.970125
+          },
+          {
+            "line": 297,
+            "name": "P3-26: Expo fixture contracts match the exact embedded native widget versions",
+            "milliseconds": 0.227125
+          }
+        ],
+        "toolchain": [
+          {
+            "line": 241,
+            "text": "2026-12-12T05:35:01.2481960Z node: v24.5.0"
+          },
+          {
+            "line": 285,
+            "text": "2026-12-12T05:35:05.2497890Z Xcode 27.2"
+          },
+          {
+            "line": 286,
+            "text": "2026-12-12T05:35:05.2499170Z Build version 27B52"
+          },
+          {
+            "line": 287,
+            "text": "2026-12-12T05:35:09.4976500Z Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+          },
+          {
+            "line": 288,
+            "text": "2026-12-12T05:35:09.4977520Z Target: arm64-apple-macosx27.0.0"
+          }
+        ],
+        "build": {
+          "line": 1050,
+          "text": "2026-12-12T05:39:34.7030460Z Build complete! (228.97 sec)"
+        },
+        "checkout": [
+          {
+            "line": 115,
+            "text": "2026-12-12T05:34:42.8022080Z 4181d78474935bda39ec05f77b38a493875910e5"
+          },
+          {
+            "line": 223,
+            "text": "2026-12-12T05:34:53.1522030Z 4181d78474935bda39ec05f77b38a493875910e5"
+          }
+        ],
+        "summary": [
+          {
+            "line": 1397,
+            "text": "2026-12-12T05:39:39.2058930Z ✘ Suite \"Script Mini App registration and discovery\" failed after 0.051 seconds with 64 issues."
+          },
+          {
+            "line": 1398,
+            "text": "2026-12-12T05:39:39.2060580Z ✘ Test run with 30 tests in 1 suite failed after 0.051 seconds with 64 issues."
+          }
+        ],
+        "swiftCompileErrorHeaders": []
+      },
+      "artifacts": [
+        {
+          "id": 16600242728,
+          "name": "widget-package-evidence-48936924873",
+          "size_in_bytes": 12912,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16600242728",
+          "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16600242728/zip",
+          "expired": false,
+          "created_at": "2026-12-12T05:39:40Z",
+          "expires_at": "2026-12-26T05:39:39Z",
+          "updated_at": "2026-12-12T05:39:40Z",
+          "digest": "sha256:0d620148947707bac038ddd8a6c8416469f03e330778615303feb83bc5e09e7a",
+          "workflow_run": {
+            "id": 48936924873,
+            "repository_id": 1295277723,
+            "head_repository_id": 1295277723,
+            "head_branch": "qa/installed-action-capabilities-baseline-20261212-3be487f3",
+            "head_sha": "4181d78474935bda39ec05f77b38a493875910e5"
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "runID": 48936926854,
+      "head": "ec68159d150384a8243412db04764737ab00b8d8",
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "workflowID": 360824688,
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48936926854",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-12T05:34:28Z",
+      "startedAt": "2026-12-12T05:34:28Z",
+      "updatedAt": "2026-12-12T05:42:50Z",
+      "jobRows": [
+        {
+          "id": 150512376848,
+          "name": "Compile widget source and execute package regression tests",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-12T05:34:32Z",
+          "completedAt": "2026-12-12T05:42:49Z",
+          "runnerName": "GitHub Actions 1000032335",
+          "runnerLabels": [
+            "xcode-27"
+          ],
+          "stepsStoredInProviderPacket": true
+        },
+        {
+          "id": 150512377810,
+          "name": "Compile and link source-only Expo widget subset",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-12T05:34:29Z",
+          "completedAt": "2026-12-12T05:34:29Z",
+          "runnerName": null,
+          "runnerLabels": [
+            "xcode-27"
+          ],
+          "stepsStoredInProviderPacket": true
+        },
+        {
+          "id": 150512378525,
+          "name": "Compile and test Hanlin Expo runtime on macOS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-12T05:34:29Z",
+          "completedAt": "2026-12-12T05:34:29Z",
+          "runnerName": null,
+          "runnerLabels": [
+            "xcode-27"
+          ],
+          "stepsStoredInProviderPacket": true
+        }
+      ],
+      "completeLog": {
+        "gitBlob": "a8a02b3e43424b85f65882c25219cca39114d92a",
+        "bytes": 131629,
+        "sha256": "67733ad078cdb7864af095dd575678c9942127fa1ea7265c652ba58984a6ff41"
+      },
+      "node": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "swiftMethodRows": {
+        "methods": 30,
+        "passedMethods": 30,
+        "failedMethods": 0,
+        "expandedCasesFromTerminalSummaries": 79,
+        "passedCasesFromPassedMethodSummaries": 79,
+        "casesInFailedMethods": 0,
+        "issues": 0,
+        "oldMethods": 22,
+        "oldExpandedCases": 34,
+        "newMethods": 8,
+        "newExpandedCases": 45,
+        "oldMethodsAllPassed": true,
+        "methodRows": [
+          {
+            "line": 1203,
+            "method": "legacyDescriptorWithoutSupportedExposuresDecodes",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1204,
+            "method": "exposureOnlyPackageDoesNotFabricateApp",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1205,
+            "method": "preparedActionPluralCapabilitiesTakePrecedence",
+            "cases": 7,
+            "outcome": "passed",
+            "issues": 0,
+            "original": false
+          },
+          {
+            "line": 1206,
+            "method": "absentPreparedActionSchemasRetainLegacyDefaults",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1207,
+            "method": "preparedActionSchemasRemainExact",
+            "cases": 2,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1208,
+            "method": "preparedActionExportsShareCanonicalBridge",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1209,
+            "method": "scriptPackageDiscovery",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1210,
+            "method": "preparedActionLegacyCapabilitySingletonsRemainExact",
+            "cases": 4,
+            "outcome": "passed",
+            "issues": 0,
+            "original": false
+          },
+          {
+            "line": 1211,
+            "method": "preparedActionHandlersUseInstalledEntrypointPath",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1212,
+            "method": "preparedActionPluralCapabilityMembersRejectMalformedValues",
+            "cases": 5,
+            "outcome": "passed",
+            "issues": 0,
+            "original": false
+          },
+          {
+            "line": 1213,
+            "method": "preparedAssistantEntrypointsRemainDistinctInCatalog",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1214,
+            "method": "unknownExposureRawValueSurvivesCodable",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1215,
+            "method": "preparedActionPluralCapabilityContainersRejectMalformedValues",
+            "cases": 5,
+            "outcome": "passed",
+            "issues": 0,
+            "original": false
+          },
+          {
+            "line": 1216,
+            "method": "storedPackageProducesValidDescriptor",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1217,
+            "method": "preparedActionSchemasPreserveDeclaredDialect",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1218,
+            "method": "assistantEntrypointResolutionRequiresExactHandler",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1219,
+            "method": "malformedPreparedActionSchemasAreRejected",
+            "cases": 12,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1220,
+            "method": "duplicateForegroundEntrypointsRemainInvalid",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1221,
+            "method": "preparedActionPluralCapabilityIdentifiersPreserveErrors",
+            "cases": 9,
+            "outcome": "passed",
+            "issues": 0,
+            "original": false
+          },
+          {
+            "line": 1222,
+            "method": "preparedActionIgnoredMalformedEntriesRemainIgnored",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": false
+          },
+          {
+            "line": 1223,
+            "method": "legacyFormatNativeScriptPackageResolvesProperly",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1224,
+            "method": "duplicateAssistantHandlersRemainInvalid",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1225,
+            "method": "preparedActionPluralCapabilitiesPreserveContracts",
+            "cases": 2,
+            "outcome": "passed",
+            "issues": 0,
+            "original": false
+          },
+          {
+            "line": 1226,
+            "method": "legacyForegroundScriptPackageGetsDefaultApp",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1227,
+            "method": "entrypointKindBridging",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1228,
+            "method": "nativeScriptPreservesExecutionIdentityAndExposures",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1229,
+            "method": "manifestDeclaredSupportedExposures",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1230,
+            "method": "conflictingAppIntentBridgesRemainInvalid",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          },
+          {
+            "line": 1231,
+            "method": "preparedActionLegacyCapabilityFallbacksRemainExact",
+            "cases": 12,
+            "outcome": "passed",
+            "issues": 0,
+            "original": false
+          },
+          {
+            "line": 1232,
+            "method": "preparedActionIdentifiersPreserveCaseAndRejectMalformedValues",
+            "cases": 1,
+            "outcome": "passed",
+            "issues": 0,
+            "original": true
+          }
+        ]
+      },
+      "logAnchors": {
+        "nodeRows": [
+          {
+            "line": 284,
+            "name": "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+            "milliseconds": 51.784833
+          },
+          {
+            "line": 285,
+            "name": "P3-09: original Expo JSX preserves named slot and nested text nodes",
+            "milliseconds": 20.315625
+          },
+          {
+            "line": 286,
+            "name": "P3-08: separate executions cannot retain another package global",
+            "milliseconds": 34.893917
+          },
+          {
+            "line": 287,
+            "name": "P3-15: the widget module closure excludes an unrelated foreground bundle",
+            "milliseconds": 15.99725
+          },
+          {
+            "line": 288,
+            "name": "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+            "milliseconds": 23.325834
+          },
+          {
+            "line": 289,
+            "name": "ScriptWidget starts an independent original compile budget for every Babel operation",
+            "milliseconds": 71.725542
+          },
+          {
+            "line": 290,
+            "name": "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+            "milliseconds": 5.06375
+          },
+          {
+            "line": 291,
+            "name": "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+            "milliseconds": 11.505625
+          },
+          {
+            "line": 292,
+            "name": "P3-26: Expo fixture contracts match the exact embedded native widget versions",
+            "milliseconds": 0.301917
+          }
+        ],
+        "toolchain": [
+          {
+            "line": 236,
+            "text": "2026-12-12T05:35:07.6378010Z node: v24.5.0"
+          },
+          {
+            "line": 280,
+            "text": "2026-12-12T05:35:13.8557710Z Xcode 27.2"
+          },
+          {
+            "line": 281,
+            "text": "2026-12-12T05:35:13.8562640Z Build version 27B52"
+          },
+          {
+            "line": 282,
+            "text": "2026-12-12T05:35:18.4675890Z Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+          },
+          {
+            "line": 283,
+            "text": "2026-12-12T05:35:18.4677130Z Target: arm64-apple-macosx27.0.0"
+          }
+        ],
+        "build": {
+          "line": 1110,
+          "text": "2026-12-12T05:42:11.9271710Z Build complete! (358.03 sec)"
+        },
+        "checkout": [
+          {
+            "line": 115,
+            "text": "2026-12-12T05:34:50.7267580Z ec68159d150384a8243412db04764737ab00b8d8"
+          },
+          {
+            "line": 218,
+            "text": "2026-12-12T05:34:59.2881590Z ec68159d150384a8243412db04764737ab00b8d8"
+          }
+        ],
+        "summary": [
+          {
+            "line": 1233,
+            "text": "2026-12-12T05:42:18.4311100Z ✔ Suite \"Script Mini App registration and discovery\" passed after 0.033 seconds."
+          },
+          {
+            "line": 1234,
+            "text": "2026-12-12T05:42:18.4311910Z ✔ Test run with 30 tests in 1 suite passed after 0.033 seconds."
+          }
+        ],
+        "swiftCompileErrorHeaders": []
+      },
+      "artifacts": [
+        {
+          "id": 16600093159,
+          "name": "widget-package-evidence-48936926854",
+          "size_in_bytes": 11491,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16600093159",
+          "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16600093159/zip",
+          "expired": false,
+          "created_at": "2026-12-12T05:42:44Z",
+          "expires_at": "2026-12-26T05:42:43Z",
+          "updated_at": "2026-12-12T05:42:44Z",
+          "digest": "sha256:bd03e01534a9f9afd7c49db681ff8d14dd452f6bedcda7e71a5bf6a6449eae4e",
+          "workflow_run": {
+            "id": 48936926854,
+            "repository_id": 1295277723,
+            "head_repository_id": 1295277723,
+            "head_branch": "qa/installed-action-capabilities-candidate-20261212-3be487f3",
+            "head_sha": "ec68159d150384a8243412db04764737ab00b8d8"
+          }
+        }
+      ]
+    }
+  },
+  "baselineIssueEvidence": {
+    "groups": [
+      {
+        "method": "preparedActionPluralCapabilityMembersRejectMalformedValues",
+        "issues": 5,
+        "uniqueCaseArguments": 5,
+        "byArguments": {
+          "json → \"null\"": 1,
+          "json → \"true\"": 1,
+          "json → \"0\"": 1,
+          "json → \"{}\"": 1,
+          "json → \"[]\"": 1
+        },
+        "sourceLines": [
+          1052
+        ]
+      },
+      {
+        "method": "preparedActionPluralCapabilityContainersRejectMalformedValues",
+        "issues": 5,
+        "uniqueCaseArguments": 5,
+        "byArguments": {
+          "json → \"null\"": 1,
+          "json → \"\"storage\"\"": 1,
+          "json → \"true\"": 1,
+          "json → \"0\"": 1,
+          "json → \"{}\"": 1
+        },
+        "sourceLines": [
+          1033
+        ]
+      },
+      {
+        "method": "preparedActionPluralCapabilitiesPreserveContracts",
+        "issues": 30,
+        "uniqueCaseArguments": 2,
+        "byArguments": {
+          "runtime → .hanlinExpo": 15,
+          "runtime → .hanlinNativeScript": 15
+        },
+        "sourceLines": [
+          965
+        ]
+      },
+      {
+        "method": "preparedActionPluralCapabilitiesTakePrecedence",
+        "issues": 14,
+        "uniqueCaseArguments": 7,
+        "byArguments": {
+          "singularJSON → \"\"network.fetch\"\"": 2,
+          "singularJSON → \"\"Storage\"\"": 2,
+          "singularJSON → \"null\"": 2,
+          "singularJSON → \"true\"": 2,
+          "singularJSON → \"0\"": 2,
+          "singularJSON → \"[]\"": 2,
+          "singularJSON → \"{}\"": 2
+        },
+        "sourceLines": [
+          988
+        ]
+      },
+      {
+        "method": "preparedActionIgnoredMalformedEntriesRemainIgnored",
+        "issues": 1,
+        "uniqueCaseArguments": 1,
+        "byArguments": {
+          "(unparameterized)": 1
+        },
+        "sourceLines": [
+          1105
+        ]
+      },
+      {
+        "method": "preparedActionPluralCapabilityIdentifiersPreserveErrors",
+        "issues": 9,
+        "uniqueCaseArguments": 9,
+        "byArguments": {
+          "capability → \"\"": 1,
+          "capability → \"Storage\"": 1,
+          "capability → \" storage\"": 1,
+          "capability → \"storage \"": 1,
+          "capability → \"storage..read\"": 1,
+          "capability → \".storage\"": 1,
+          "capability → \"storage-\"": 1,
+          "capability → \"תוכן\"": 1,
+          "capability → \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"": 1
+        },
+        "sourceLines": [
+          1078
+        ]
+      }
+    ],
+    "issueRecordCount": 64,
+    "completeIndividualRecordsIn": {
+      "gitBlob": "d815439a4b1fb73a0907f80be348ee36fa7cddc5",
+      "bytes": 161728,
+      "sha256": "12b5c9237641d5bbba2bad5c94cf4a813bed083231e863c7b24125cdeaec886d"
+    },
+    "rawLogIssueLineRange": {
+      "first": 1087,
+      "last": 1365
+    },
+    "eachFailedExpandedCaseHasActualIssue": true
+  },
+  "methodCounting": {
+    "frameworkSummaryCountsMethods": 30,
+    "expandedCaseCountDerivedFromActualPerMethodTerminalSummaries": 79,
+    "originalMethods": 22,
+    "originalExpandedCases": 34,
+    "appendedMethods": 8,
+    "appendedExpandedCases": 45,
+    "baselinePassedMethods": 24,
+    "baselineFailedMethods": 6,
+    "baselinePassedExpandedCases": 50,
+    "baselineFailedExpandedCases": 29,
+    "baselineIssueCount": 64,
+    "baselineFailureCaseSupport": "All29 expanded cases in the six failed methods have distinct actual argument-keyed issue records (including the one unparameterized case). Issue multiplicity is retained and is not a test-count multiplier.",
+    "candidatePassedMethods": 30,
+    "candidatePassedExpandedCases": 79,
+    "candidateFailedMethods": 0,
+    "candidateIssues": 0,
+    "innerLoopsAreNotAdditionalTests": true,
+    "sourceCountsAloneNotUsedAsPass": true,
+    "originalHelpersAndAssertionsPreserved": "Source peer7e9 proves the old47,206-byte prefix plus2-byte footer and all22 original methods; actual per-method summaries here show those methods ran and passed."
+  },
+  "meaningfulBaseline": {
+    "compileSucceeded": true,
+    "buildSeconds": 228.97,
+    "reasons": [
+      "Old parser ignores plural arrays and emits a legacy singleton, failing exact arrays through original descriptor/catalog/codec.",
+      "Old parser ignores present malformed plural container/member/identifier values instead of throwing the required typed errors.",
+      "Plural precedence and neighboring valid-action array checks fail at their original added assertions."
+    ],
+    "failingSourceLines": [
+      965,
+      988,
+      1033,
+      1052,
+      1078,
+      1105
+    ],
+    "unexpectedCompileOrMissingSymbolFailure": false,
+    "oldMethodsAllPassed": true,
+    "addedLegacyOnlyMethodsAllPassed": true,
+    "preservedStatus": "The baseline GitHub workflow remains failure. It is an accepted diagnostic result, not relabelled success."
+  },
+  "artifactCustody": {
+    "fullMemberPacket": {
+      "gitBlob": "e1ca1c8e308258bfda458c511db78248008b50bf",
+      "bytes": 196375,
+      "sha256": "46bef416a1776bc87cc1621371c6ddd5def19448c2e720e3526c8b5a9ed3741f"
+    },
+    "totalArtifacts": 2,
+    "totalMembers": 6,
+    "totalMemberBytes": 172940,
+    "memberJoins": [
+      {
+        "role": "baseline",
+        "artifact": 16600242728,
+        "path": "package-tests.log",
+        "consoleStartLine": 320,
+        "consoleEndLine": 1400,
+        "expected": {
+          "bytes": 98838,
+          "sha256": "9fda5f6e180280abaf752e083d5daaabb0f542e00696988ae29cde887e16b1b8",
+          "gitBlob": "033c01e7b139966029b029816e2f5dc2107f3836",
+          "CRC32": 2096780273
+        },
+        "actual": {
+          "bytes": 98838,
+          "sha256": "9fda5f6e180280abaf752e083d5daaabb0f542e00696988ae29cde887e16b1b8",
+          "gitBlob": "033c01e7b139966029b029816e2f5dc2107f3836",
+          "CRC32": 2096780273
+        },
+        "exact": true,
+        "normalization": "Known GitHub transport timestamp per line only; source text, ANSI escapes, order and final newline unchanged.",
+        "interleavingRemoved": false,
+        "includesOriginalSwiftFailureNotes": true
+      },
+      {
+        "role": "baseline",
+        "artifact": 16600242728,
+        "path": "toolchain.log",
+        "consoleStartLine": 285,
+        "consoleEndLine": 288,
+        "expected": {
+          "bytes": 129,
+          "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+          "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+          "CRC32": 419297184
+        },
+        "actual": {
+          "bytes": 129,
+          "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+          "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+          "CRC32": 419297184
+        },
+        "exact": true,
+        "normalization": "Known GitHub transport timestamp per line only; source text, ANSI escapes, order and final newline unchanged.",
+        "interleavingRemoved": false
+      },
+      {
+        "role": "baseline",
+        "artifact": 16600242728,
+        "path": "javascript-tests.log",
+        "consoleStartLine": 289,
+        "consoleEndLine": 305,
+        "expected": {
+          "bytes": 921,
+          "sha256": "e511fd8c7b4cb645cd8a4bea6301bb0d327749fefe7d87ee2e1a52b31c9a7cc2",
+          "gitBlob": "83d67729c068d3d99f33cfa3ae3c44a16a67f672",
+          "CRC32": 492352589
+        },
+        "actual": {
+          "bytes": 921,
+          "sha256": "e511fd8c7b4cb645cd8a4bea6301bb0d327749fefe7d87ee2e1a52b31c9a7cc2",
+          "gitBlob": "83d67729c068d3d99f33cfa3ae3c44a16a67f672",
+          "CRC32": 492352589
+        },
+        "exact": true,
+        "normalization": "Known GitHub transport timestamp per line only; source text, ANSI escapes, order and final newline unchanged.",
+        "interleavingRemoved": false
+      },
+      {
+        "role": "candidate",
+        "artifact": 16600093159,
+        "path": "javascript-tests.log",
+        "consoleStartLine": 284,
+        "consoleEndLine": 300,
+        "expected": {
+          "bytes": 921,
+          "sha256": "3fb3ae81ac1472d2707d2e649f09fa0c4d8bb58e46f5823c23313c3cb8ba7b91",
+          "gitBlob": "67312116603213ba989eb7433281042e2d3e25d1",
+          "CRC32": 370625449
+        },
+        "actual": {
+          "bytes": 921,
+          "sha256": "3fb3ae81ac1472d2707d2e649f09fa0c4d8bb58e46f5823c23313c3cb8ba7b91",
+          "gitBlob": "67312116603213ba989eb7433281042e2d3e25d1",
+          "CRC32": 370625449
+        },
+        "exact": true,
+        "normalization": "Known GitHub transport timestamp per line only; source text, ANSI escapes, order and final newline unchanged.",
+        "interleavingRemoved": false
+      },
+      {
+        "role": "candidate",
+        "artifact": 16600093159,
+        "path": "package-tests.log",
+        "consoleStartLine": 315,
+        "consoleEndLine": 1234,
+        "expected": {
+          "bytes": 72002,
+          "sha256": "f633aadc9030aa2ca4dd01a87eb1f3b76e0f9484973bae38d37329d7d989258d",
+          "gitBlob": "12b3a713467c88f11c27cc0c17cf62d369137c21",
+          "CRC32": 703341214
+        },
+        "actual": {
+          "bytes": 72002,
+          "sha256": "f633aadc9030aa2ca4dd01a87eb1f3b76e0f9484973bae38d37329d7d989258d",
+          "gitBlob": "12b3a713467c88f11c27cc0c17cf62d369137c21",
+          "CRC32": 703341214
+        },
+        "exact": true,
+        "normalization": "Known GitHub transport timestamp per line only; source text, ANSI escapes, order and final newline unchanged.",
+        "interleavingRemoved": false
+      },
+      {
+        "role": "candidate",
+        "artifact": 16600093159,
+        "path": "toolchain.log",
+        "consoleStartLine": 280,
+        "consoleEndLine": 283,
+        "expected": {
+          "bytes": 129,
+          "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+          "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+          "CRC32": 419297184
+        },
+        "actual": {
+          "bytes": 129,
+          "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+          "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+          "CRC32": 419297184
+        },
+        "exact": true,
+        "normalization": "Known GitHub transport timestamp per line only; source text, ANSI escapes, order and final newline unchanged.",
+        "interleavingRemoved": false
+      }
+    ],
+    "originalReader": {
+      "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+    },
+    "originalAttempt": {
+      "naturalReturncode": 0,
+      "seconds": 1.31,
+      "status": "TRUNCATED_CAPTURE_NOT_COMPLETE_CUSTODY",
+      "receipt": {
+        "gitBlob": "b7a48e3d8788a34052b3737e115a307150f1e236",
+        "bytes": 124071,
+        "sha256": "e7151a26fbde0af1e0739add42014c52c6b0444e996b7dda1441e2bfbefeab88"
+      },
+      "providerTruncation": {
+        "response_truncated": true,
+        "original_bytes": 203517,
+        "delivered_bytes": 123501,
+        "continuation_available": false,
+        "execution_status": "completed"
+      }
+    },
+    "separatelyAuthorizedCompactInvocation": {
+      "source": {
+        "gitBlob": "63fa2cacb2be825aa7816e8ff23483877a719f03",
+        "bytes": 1805,
+        "sha256": "cb9ff6fdff05b36c756cdc86b5c53f925a6ead24def47aa41892ba6105e44275"
+      },
+      "terminal": {
+        "gitBlob": "f8325c9b3ec0a62d47b77dfbfcc77a852b6a9315",
+        "bytes": 14418,
+        "sha256": "fa467ef1b623b328da72da3f1a2a6c93e1ef679c6b90c68deb3d84d58eff6629"
+      },
+      "completeInverse": {
+        "parent": {
+          "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+          "bytes": 1816,
+          "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+        },
+        "candidate": {
+          "gitBlob": "63fa2cacb2be825aa7816e8ff23483877a719f03",
+          "bytes": 1805,
+          "sha256": "cb9ff6fdff05b36c756cdc86b5c53f925a6ead24def47aa41892ba6105e44275"
+        },
+        "group": {
+          "offsetBytes": 1477,
+          "offsetCharacters": 1477,
+          "before": ",\"raw\":text",
+          "after": "",
+          "wholeForwardExact": true,
+          "wholeReverseExact": true
+        },
+        "strictPatch": "--- a/read_widget_artifacts.py\n+++ b/read_widget_artifacts.py\n@@ -19,1 +19,1 @@\n-  members.append({\"path\":info.filename,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"CRC32\":info.CRC,\"raw\":text})\n+  members.append({\"path\":info.filename,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"CRC32\":info.CRC})\n",
+        "preserved": "All imports, 35-second alarm, two supplied rows, 12-second GET, whole ZIP digest/length, all three whole member reads, UTF-8 decoding, hashes/CRC metadata and terminal behavior are byte-exact; only raw member strings are omitted from printed output."
+      },
+      "naturalReturncode": 0,
+      "seconds": 1.22,
+      "noResponseTruncation": true,
+      "sourceOnlyDifference": "Omit exactly the11-byte ,\"raw\":text member-output field.",
+      "originalCapsPreserved": true,
+      "artifactGETs": 2
+    },
+    "reconstruction": "All six entire body lengths, SHA256, Git blob hashes and CRC32 match the compact artifact output. Only each known GitHub transport timestamp was removed. No test text, ANSI sequence or line order was changed, no interleaving was removed, and the baseline includes its original final two Swift failure-note lines.",
+    "actualZIPBytesPublished": false,
+    "computedZIPGitIdentitiesNotClaimedAsPublishedBlobs": true,
+    "processEvidenceLimit": "The original reader does not capture controller/API-child PID/PG/start identities, peak RSS or independent process-absence samples. Natural terminal0 and cleanup=true are retained exactly and are not promoted to physical process-closure proof.",
+    "payloadFilesWritten": 0,
+    "sentinelControlTempOnly": true,
+    "noArtifactCodeExecution": true,
+    "noExtraGETAfterCompactInvocation": true
+  },
+  "warnings": {
+    "criterion": "Unique repository source/test warning header lines beginning with the absolute runner source path, after removing ANSI formatting for analysis only.",
+    "baselineCount": 27,
+    "candidateCount": 28,
+    "allRepositoryWarningHeadersInFullLogs": true,
+    "sharedHeaderCount": 27,
+    "candidateOnlyHeaders": [
+      "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift:232:16: warning: value 'commit' was defined but never used; consider replacing with boolean test [#NoUsage]"
+    ],
+    "baselineOnlyHeaders": [],
+    "noneInChangedParserOrTest": true,
+    "otherDependencyWarningsRetainedInFullLogs": true,
+    "warningsEdited": false
+  },
+  "packet": {
+    "payloads": [
+      {
+        "role": "baseline-complete-job-log",
+        "gitBlob": "d815439a4b1fb73a0907f80be348ee36fa7cddc5",
+        "bytes": 161728,
+        "sha256": "12b5c9237641d5bbba2bad5c94cf4a813bed083231e863c7b24125cdeaec886d"
+      },
+      {
+        "role": "candidate-complete-job-log",
+        "gitBlob": "a8a02b3e43424b85f65882c25219cca39114d92a",
+        "bytes": 131629,
+        "sha256": "67733ad078cdb7864af095dd575678c9942127fa1ea7265c652ba58984a6ff41"
+      },
+      {
+        "role": "terminal-provider",
+        "gitBlob": "6113968da49fd5cb26cba1163a54d4263c2ca55d",
+        "bytes": 49766,
+        "sha256": "43fdb7b3e863767313566fb5e4a4ba339c1aae94e7b28011558ab0b7069b11dc"
+      },
+      {
+        "role": "complete-six-member-custody",
+        "gitBlob": "e1ca1c8e308258bfda458c511db78248008b50bf",
+        "bytes": 196375,
+        "sha256": "46bef416a1776bc87cc1621371c6ddd5def19448c2e720e3526c8b5a9ed3741f"
+      },
+      {
+        "role": "compact-reader-source",
+        "gitBlob": "63fa2cacb2be825aa7816e8ff23483877a719f03",
+        "bytes": 1805,
+        "sha256": "cb9ff6fdff05b36c756cdc86b5c53f925a6ead24def47aa41892ba6105e44275"
+      },
+      {
+        "role": "compact-reader-actual-terminal",
+        "gitBlob": "f8325c9b3ec0a62d47b77dfbfcc77a852b6a9315",
+        "bytes": 14418,
+        "sha256": "fa467ef1b623b328da72da3f1a2a6c93e1ef679c6b90c68deb3d84d58eff6629"
+      },
+      {
+        "role": "preserved-original-truncated-reader",
+        "gitBlob": "b7a48e3d8788a34052b3737e115a307150f1e236",
+        "bytes": 124071,
+        "sha256": "e7151a26fbde0af1e0739add42014c52c6b0444e996b7dda1441e2bfbefeab88"
+      }
+    ],
+    "totalPayloadBytes": 679792,
+    "allPayloadsCreatedAndFullReadback": true
+  },
+  "acceptanceBoundaries": {
+    "originalPackageRegistrationSuite": true,
+    "originalNodeNinePerArm": true,
+    "realInstalledExpoHostServicesAcceptance": false,
+    "fixtureRebuilt": false,
+    "fullAppBuild": false,
+    "simulatorUI": false,
+    "physicalDevice": false,
+    "realShortcutsShareNextAction": false,
+    "appPermissionGrant": false,
+    "generatedManifestReferenceWrite": false,
+    "generatedManifestReferenceCheck": false,
+    "manifestAuditThreeTestsCoveredHere": false,
+    "note": "The separately executed original Node manifest-contracts comparison is not the nine-case widget prerequisite and is not inferred from this CI receipt. Package parser acceptance does not close the original installed-host fixture, app registration, broker output-schema path or device/Shortcuts route."
+  },
+  "providerPacket": {
+    "gitBlob": "6113968da49fd5cb26cba1163a54d4263c2ca55d",
+    "bytes": 49766,
+    "sha256": "43fdb7b3e863767313566fb5e4a4ba339c1aae94e7b28011558ab0b7069b11dc"
+  }
+}

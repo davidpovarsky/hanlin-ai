@@ -1,0 +1,50 @@
+{
+  "kind": "INDEPENDENT_SHARE_SDK12_PORTABLE_ACCEPTANCE",
+  "sourceReceipt": "17d7160054510ee03d1b3801630c289ec9fc0ed0",
+  "peerReceipt": "ff8af7e879fc20d5e9809948332a969d9d0e00ff",
+  "controller": "370688fb3489245c76f7ced3c391de7913e817c3",
+  "actualJob": "job_7e72a546127a",
+  "resultBytes": 14571,
+  "resultSHA256": "9b8d2517c603ad3d1a194f788dc7cf415df46fadbed4de8eb64e4171a3e788ce",
+  "baseline": "9methods8PASS1expectedERROR:SDK12unsupportedprofile",
+  "candidate": "9methods9PASS0FAIL0ERROR",
+  "all26SourceRowsExact": true,
+  "observations": [
+    {
+      "atUTC": "2026-12-11T12:03:55.376315+00:00",
+      "groups": [
+        {
+          "pid": 1231983,
+          "pidAbsent": true,
+          "pgid": 1231983,
+          "groupAbsent": true
+        },
+        {
+          "pid": 1233433,
+          "pidAbsent": true,
+          "pgid": 1233433,
+          "groupAbsent": true
+        }
+      ]
+    },
+    {
+      "atUTC": "2026-12-11T12:03:57.376637+00:00",
+      "groups": [
+        {
+          "pid": 1231983,
+          "pidAbsent": true,
+          "pgid": 1231983,
+          "groupAbsent": true
+        },
+        {
+          "pid": 1233433,
+          "pidAbsent": true,
+          "pgid": 1233433,
+          "groupAbsent": true
+        }
+      ]
+    }
+  ],
+  "nativeUIShortcutsAcceptance": false,
+  "limit": "Original portable preparation9 only; controller terminal0 observed through Sentinel; no controllerPG invented."
+}

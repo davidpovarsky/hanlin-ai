@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "ORIGINAL_B72_ARTIFACT_READER_TERMINAL",
+  "repository": "davidpovarsky/hanlin-ai",
+  "readerGit": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+  "readerUnchanged": true,
+  "inputs": [
+    {
+      "id": 16597344150,
+      "run": 48931041235,
+      "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+      "bytes": 1907,
+      "sha256": "bc648b66d2b1ae36e99c1005152004a23c7978e6e57b6c080ee6f5ace2c2a751"
+    },
+    {
+      "id": 16598366766,
+      "run": 48931043256,
+      "head": "454832f1b8bab96d47abae82519f784a397955c2",
+      "bytes": 1684,
+      "sha256": "bf0399ef1f9d6f2194940ed536cd8b5e785071559e7c42807af8fdca11d6d96f"
+    }
+  ],
+  "freshPreflight": {
+    "uid": 999,
+    "host": "development-server",
+    "utc": "2026-12-12T04:34:40.817904+00:00",
+    "disk": {
+      "/tmp": {
+        "free": 187158528,
+        "total": 258906374144
+      },
+      "/mnt/development/projects": {
+        "free": 187158528,
+        "total": 258906374144
+      },
+      "/dev/shm": {
+        "free": 753418240,
+        "total": 8381046784
+      }
+    },
+    "MemAvailable": 3578417152,
+    "payloadFilesWritten": 0
+  },
+  "providerTerminal": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bbe3afe303dc4583b2093617c7b01c29/bridge-locale-original-artifact-reader.py",
+      "[{\"id\":16597344150,\"run\":48931041235,\"head\":\"9ffa1ff7f8378c897d0d243e91a9004ec4121148\",\"bytes\":1907,\"sha256\":\"bc648b66d2b1ae36e99c1005152004a23c7978e6e57b6c080ee6f5ace2c2a751\"},{\"id\":16598366766,\"run\":48931043256,\"head\":\"454832f1b8bab96d47abae82519f784a397955c2\",\"bytes\":1684,\"sha256\":\"bf0399ef1f9d6f2194940ed536cd8b5e785071559e7c42807af8fdca11d6d96f\"}]"
+    ],
+    "duration": 1.26,
+    "returncode": 0
+  },
+  "providerOutput": {
+    "name": "artifact-raw-custody",
+    "git": "1fabacaf30f20d7692c6004b99dd5f2e274b871d",
+    "bytes": 10963,
+    "sha256": "9c85423ab8b8396560e1d466f6e2da6d623d4eddf403e8068cb2efff5fb26c94",
+    "fullReadbackExact": true
+  },
+  "actualIdentity": {
+    "host": "development-server",
+    "uid": 999,
+    "utc": "2026-12-12T04:34:44.142135+00:00"
+  },
+  "limits": {
+    "originalAlarmSeconds": 35,
+    "originalEachGetSeconds": 12,
+    "sentinelOuterSeconds": 45,
+    "originalMaxExpandedBytesPerArtifactExclusive": 1048576,
+    "originalArtifactMemberCountEach": 3
+  },
+  "allocation": {
+    "payloadFilesWritten": 0,
+    "extractedToFilesystem": false,
+    "controlFileOnly": true,
+    "cleanupRequestedAndProviderTrue": true
+  },
+  "processObservation": {
+    "controllerPid": "NOT_CAPTURED_BY_ORIGINAL_READER",
+    "childPids": "NOT_CAPTURED_BY_ORIGINAL_READER",
+    "bothOriginalSubprocessCallsReturned": true,
+    "independentPidGroupClosure": "NOT_OBSERVED"
+  },
+  "provenance": "Root explicitly authorized this separate unchanged reader after the two CI runs completed. Two GETs; no dispatch or artifact code execution."
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_ACTUAL_HOST_GENERATED_DOCUMENT_STRICT_RECOVERY",
+  "sourceCommit": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+  "workflowRun": 48938887904,
+  "job": 150518786526,
+  "artifact": 16601438528,
+  "artifactOuterSHA256": "d331ec9c9a050e080aca35eb5f9d59ba0e0e171e9c428e622edcedfb893671f4",
+  "patch": {
+    "git": "a5f4440a62f8587b97273d5e4527e8af175acc6f",
+    "bytes": 106493,
+    "sha256": "2c8035c8b3183e684721677265103006baa16f2d8b232c96e70ad99ad9805b35"
+  },
+  "collectorActualJob": "job_900e0d1cfcd8",
+  "collectorPhysicalResult": "1a264c7cf1689e516f03ff567c7451bf40dfabcf",
+  "method": {
+    "helperGit": "2edc0a1bc604d0eab08f07e2e3825ac36d5b27a7",
+    "strictModifiedMode": "100644",
+    "noFuzzyMatching": true,
+    "noSourceExecution": true,
+    "noRegeneration": true,
+    "actualPatchNotHistoricalTemplate": true
+  },
+  "results": [
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "before": {
+        "git": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+        "bytes": 151631,
+        "sha256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86"
+      },
+      "after": {
+        "git": "44bbd92af7026d67566328761c6823b4ba384183",
+        "bytes": 152279,
+        "sha256": "62900ad7086c40c77f99d3b0331437bf92d3ed9cbbd74286fd71a168ec490e02"
+      },
+      "hunks": 8,
+      "additions": 43,
+      "deletions": 42,
+      "gitOldPrefix": "f70ddd12",
+      "gitNewPrefix": "44bbd92a",
+      "exactPositionsContextCounts": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "before": {
+        "git": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+        "bytes": 244753,
+        "sha256": "abff65480b635ea22745a8ff8dcf1fa980166cedeff97abd5ed43806efc33a33"
+      },
+      "after": {
+        "git": "4e0f9d60c4c23d82f77e1667b8080608620bc88e",
+        "bytes": 244753,
+        "sha256": "30613236d78b70a1fbfac63ecd7cd7f6424651b922bdbf342e30822d108fa440"
+      },
+      "hunks": 11,
+      "additions": 13,
+      "deletions": 13,
+      "gitOldPrefix": "26d82962",
+      "gitNewPrefix": "4e0f9d60",
+      "exactPositionsContextCounts": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "before": {
+        "git": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+        "bytes": 57099,
+        "sha256": "b6d409e6935f4e9ba07309024a3a4a7354631f7a580d8c23a33d18499061cece"
+      },
+      "after": {
+        "git": "ee532e61463a0d8cac480c843a5a108ae08881a7",
+        "bytes": 57099,
+        "sha256": "38eebf71542b00a737fb85864b25e435fb3b5b88b1de51191c70e182190d4ab8"
+      },
+      "hunks": 2,
+      "additions": 4,
+      "deletions": 4,
+      "gitOldPrefix": "a3b3fe7b",
+      "gitNewPrefix": "ee532e61",
+      "exactPositionsContextCounts": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "before": {
+        "git": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+        "bytes": 605146,
+        "sha256": "f4dc4e9ef31c2de5812a4e0757e2c0b5d6dc5c6000cd16f545a4e92fbc61360b"
+      },
+      "after": {
+        "git": "fa7984c72dd6ab18021669a6cd07ae59faaf65ce",
+        "bytes": 606386,
+        "sha256": "7e293f67c776db205fb3393f2b120edc0e54841aaf280dc6b2f07fe44d4970d4"
+      },
+      "hunks": 74,
+      "additions": 152,
+      "deletions": 126,
+      "gitOldPrefix": "40612faf",
+      "gitNewPrefix": "fa7984c7",
+      "exactPositionsContextCounts": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "totalHunks": 95,
+  "sourceStatusExact": true,
+  "sourceCommitExact": true,
+  "persistedPostimages": true,
+  "independentPeer": "PENDING",
+  "fullRemoteReadbacks": [
+    {
+      "path": "helper",
+      "git": "2edc0a1bc604d0eab08f07e2e3825ac36d5b27a7",
+      "bytes": 2794,
+      "sha256": "dfcd74ab2acb5177d123617d1b8ee5e3382b7a4f0c8740ac7c7e4ed0cbd74614",
+      "wholeReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "git": "44bbd92af7026d67566328761c6823b4ba384183",
+      "bytes": 152279,
+      "sha256": "62900ad7086c40c77f99d3b0331437bf92d3ed9cbbd74286fd71a168ec490e02",
+      "wholeReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "git": "4e0f9d60c4c23d82f77e1667b8080608620bc88e",
+      "bytes": 244753,
+      "sha256": "30613236d78b70a1fbfac63ecd7cd7f6424651b922bdbf342e30822d108fa440",
+      "wholeReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "git": "ee532e61463a0d8cac480c843a5a108ae08881a7",
+      "bytes": 57099,
+      "sha256": "38eebf71542b00a737fb85864b25e435fb3b5b88b1de51191c70e182190d4ab8",
+      "wholeReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "git": "fa7984c72dd6ab18021669a6cd07ae59faaf65ce",
+      "bytes": 606386,
+      "sha256": "7e293f67c776db205fb3393f2b120edc0e54841aaf280dc6b2f07fe44d4970d4",
+      "wholeReadbackExact": true
+    }
+  ],
+  "hashBoundary": "Current raw artifact patch is provider-digest bound and applied strictly to complete frozen b9 preimages; postimage Git SHA1s are computed in full and checked against the original 8-hex Git-diff prefixes. No complete producer-side postimage SHA1 was present outside the patch.",
+  "atUTC": "2026-12-12 07:01:25 UTC"
+}

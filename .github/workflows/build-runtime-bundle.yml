@@ -3,6 +3,11 @@ name: Build RuntimeCore Bundle
 on:
   workflow_dispatch:
     inputs:
+      host_only_validation:
+        description: Prepare current Host and validate shipping SDK docs only; never build or publish native bundles
+        type: boolean
+        required: false
+        default: false
       publish_release:
         description: Publish or reuse the immutable verified RuntimeCore release
         type: boolean
@@ -40,8 +45,101 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate-runtime-host:
+    name: Validate current Host and shipping SDK documentation
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.host_only_validation == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact validation source
+        id: checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Read pinned host Node version
+        id: lock
+        run: echo "node_version=$(node -p 'require("./RuntimeDependencies.lock.json").node.version')" >> "$GITHUB_OUTPUT"
+
+      - name: Set up pinned host Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ steps.lock.outputs.node_version }}
+
+      - name: Prepare and test current runtime host
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/runtime-host-validation
+          # This job restores no prepared archive. Require a fresh producer output.
+          test ! -e build/runtime-host
+          bash Scripts/Runtime/prepare-runtime-host.sh 2>&1 | tee build/runtime-host-validation/prepare-host.log
+
+      - name: Validate exact shipping SDK documentation
+        id: documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          node Scripts/MiniApps/check-authoring-examples.mjs \
+            --sdk-archive build/runtime-host/RuntimeHostResources.zip \
+            --require-sdk-docs \
+            --report build/runtime-host-validation/miniapp-documentation-snippets.json \
+            2>&1 | tee build/runtime-host-validation/documentation-check.log
+
+      - name: Preserve Host validation evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/runtime-host-validation
+          printf '%s\n' \
+            "run_id=$GITHUB_RUN_ID" \
+            "run_attempt=$GITHUB_RUN_ATTEMPT" \
+            "source_sha=$GITHUB_SHA" \
+            "prepare=${{ steps.prepare.outcome }}" \
+            "documentation=${{ steps.documentation.outcome }}" \
+            > build/runtime-host-validation/run-identity.txt
+          node --version > build/runtime-host-validation/node-version.txt
+          npm --version > build/runtime-host-validation/npm-version.txt
+          df -h > build/runtime-host-validation/disk-usage.txt
+          git rev-parse HEAD > build/runtime-host-validation/actual-source-commit.txt
+          git status --porcelain=v1 > build/runtime-host-validation/source-status.txt
+          git diff --binary HEAD > build/runtime-host-validation/source-changes.patch
+          shasum -a 256 \
+            RuntimeDependencies.lock.json \
+            .github/workflows/build-runtime-bundle.yml \
+            Scripts/Runtime/prepare-runtime-host.sh \
+            Scripts/Runtime/runtime_host_archive.py \
+            Scripts/MiniApps/install-tooling.mjs \
+            Scripts/MiniApps/stage-sdk.mjs \
+            Scripts/MiniApps/check-authoring-examples.mjs \
+            Scripts/MiniApps/authoring-examples.json \
+            docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md \
+            > build/runtime-host-validation/input-hashes.txt
+
+      - name: Upload Host validation evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: runtime-host-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/runtime-host/
+            build/runtime-host-validation/
+            Scripts/Expo/node_modules/.hanlin-miniapp-install.json
+            build/acceptance/expo-type-declarations/corrections.json
+            Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
   plan-runtime:
     name: Plan immutable runtime bundle
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.host_only_validation == true) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -969,7 +1067,7 @@ jobs:
     needs:
       - plan-runtime
       - assemble-runtime-bundle
-    if: always()
+    if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.host_only_validation == true) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

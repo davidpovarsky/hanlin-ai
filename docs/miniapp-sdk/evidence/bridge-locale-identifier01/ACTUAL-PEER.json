@@ -1,0 +1,963 @@
+{
+  "schema": 1,
+  "kind": "INDEPENDENT_CORRECTED_BRIDGE_LOCALE_ACTUAL_COMPARISON_PEER",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/shortcuts_source",
+  "verdict": "CLEAR_ACTUAL_EXPECTED_BASELINE_LOOKUP_FAILURE_AND_CANDIDATE_SELECTED_SUITE_PASS",
+  "correctionsRequired": [],
+  "scope": "Independent saved-evidence review only. The corrected comparison uses the same final fixture on both exact QA commits and differs only in the original two catalog locale fallback lines. No CI dispatch, host command, ZIP download, source edit or ref mutation was performed by this reviewer.",
+  "authorPacket": {
+    "receipt": {
+      "role": "actualReceipt",
+      "gitBlob": "6dd4e64c8a107ab17b5d0407cc9272ef92189908",
+      "bytes": 32098,
+      "sha256": "9f6a55da990299bcaca4153f6cc3760f44d64589e077be44d16673d51f5f3986"
+    },
+    "readback": {
+      "role": "actualReadback",
+      "gitBlob": "4ef5fb5b23cba3a26a8d3a2db919b672798fc698",
+      "bytes": 2825,
+      "sha256": "fef957461104e2a1ff985a81d38e5ddd4f8b17dcfe2e4ecf50be9202995be8c6"
+    },
+    "members": [
+      {
+        "role": "baselineLog",
+        "gitBlob": "7e38fb8da0c622b72345dbd70589b7191aa2869f",
+        "bytes": 36568,
+        "sha256": "4fe745f28367c9ed45a28635ad11446a5a6a0b677a2e27ae60d9babd353ed2fa"
+      },
+      {
+        "role": "candidateLog",
+        "gitBlob": "f4f43bff0f6888cf7e41d830394e51d2cd859f2f",
+        "bytes": 34282,
+        "sha256": "7d7226666af188c90ae84da5dfd2eddbfc35f55b9756d6c20d5596ad14f0c944"
+      },
+      {
+        "role": "terminalProvider",
+        "gitBlob": "6670f2e616b9244bea05f583b693963f314e6435",
+        "bytes": 48766,
+        "sha256": "a9cdcf230378cbd0500d47d3877b77ae77f0aeb3ef2a34adf146539086b671ed"
+      },
+      {
+        "role": "artifactCustody",
+        "gitBlob": "1fabacaf30f20d7692c6004b99dd5f2e274b871d",
+        "bytes": 10963,
+        "sha256": "9c85423ab8b8396560e1d466f6e2da6d623d4eddf403e8068cb2efff5fb26c94"
+      },
+      {
+        "role": "artifactTerminal",
+        "gitBlob": "44483de360b68258a6bd11ce0ac7a87287500ada",
+        "bytes": 3039,
+        "sha256": "3b51fc51e2b353e9f252c9f0685335435ab3b8410a855b8efc58b376237e48db"
+      },
+      {
+        "role": "actualReceipt",
+        "gitBlob": "6dd4e64c8a107ab17b5d0407cc9272ef92189908",
+        "bytes": 32098,
+        "sha256": "9f6a55da990299bcaca4153f6cc3760f44d64589e077be44d16673d51f5f3986"
+      },
+      {
+        "role": "actualReadback",
+        "gitBlob": "4ef5fb5b23cba3a26a8d3a2db919b672798fc698",
+        "bytes": 2825,
+        "sha256": "fef957461104e2a1ff985a81d38e5ddd4f8b17dcfe2e4ecf50be9202995be8c6"
+      }
+    ],
+    "totalObjects": 7,
+    "totalBytes": 168541,
+    "allWholeGitFetchesAndUtf8Sha256GitSha1Exact": true,
+    "authorPendingPeerFieldsRetainedAsHistoricalSnapshot": true
+  },
+  "fullReadset": {
+    "objects": [
+      {
+        "role": "fixture",
+        "gitBlob": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+        "bytes": 2718,
+        "sha256": "a33b651c643169b1fadcd3030dc5da92f05838967a255b70020bc6d86ac64475"
+      },
+      {
+        "role": "fixtureParent",
+        "gitBlob": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+        "bytes": 2670,
+        "sha256": "4b018b6385ee5beb2bb8da9801bce429bc7c13a1b17a9f6d7f22320a8f56edb8"
+      },
+      {
+        "role": "fixturePatch",
+        "gitBlob": "ce1ebe44a4ae21ce4622477a867540ff2826482c",
+        "bytes": 935,
+        "sha256": "2e7b4c0c5f21456b075201722d4de9e7c5a089d5dbb7836352c4dcd9d1068a14"
+      },
+      {
+        "role": "firstReceipt",
+        "gitBlob": "dca93ea334ec7ce136826434165235151cafe97b",
+        "bytes": 42615,
+        "sha256": "c76fe4916c78d454e4819b3459cc1ea6b5563cd3de0dfe0b735d16b76275a8dc"
+      },
+      {
+        "role": "firstReadback",
+        "gitBlob": "e528792668b608a30a639d578989591d70097aa8",
+        "bytes": 2615,
+        "sha256": "6f908995b2532ff2461d5ee7149ba0241db087e753be8f76a132a7b30970b734"
+      },
+      {
+        "role": "cohortIntake",
+        "gitBlob": "244792fb29a70e59338a238f4ddaa7445ff80eed",
+        "bytes": 14132,
+        "sha256": "ab23945b64b83181cddb0655f198f99c6dcd9e5a348971e5213ff24ea9acc47e"
+      },
+      {
+        "role": "cohortEnvelope",
+        "gitBlob": "e2eb37e11edc0d99ce64d0fde517f4533235202b",
+        "bytes": 52201,
+        "sha256": "82e955eb6154161632ec03d927ef7b7710d6a7c8580ba0fa1faaa8958997392c"
+      },
+      {
+        "role": "oldProduction",
+        "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+        "bytes": 9297,
+        "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42"
+      },
+      {
+        "role": "candidateProduction",
+        "gitBlob": "3012590cafa556107fe7ad830e39043b323d14cc",
+        "bytes": 9475,
+        "sha256": "d1626e6b1e50f696444c3fa9a44567c7decdb7689168829762e9b518db6f20b8"
+      },
+      {
+        "role": "workflow",
+        "gitBlob": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+        "bytes": 35337,
+        "sha256": "57a0c71c62185469435c3928537115306773bfe5c816140e3eae3f70ec09dc3c"
+      },
+      {
+        "role": "package",
+        "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+        "bytes": 711,
+        "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e"
+      },
+      {
+        "role": "dispatchProvider",
+        "gitBlob": "248550a6443a574291a3d52eed5cdd5f0aeb82dd",
+        "bytes": 3901,
+        "sha256": "6b8052feadb320a630677aca93bfb3ae67b99d526b838de3729082966df00691"
+      },
+      {
+        "role": "firstBaselineLog",
+        "gitBlob": "b341c8d9d705a5e1bca985810b2ab98a60f7c657",
+        "bytes": 38717,
+        "sha256": "34af17c35344d2b8d5cc85ffcda8c8480511284f7656967a10cf1abfe4be5ffd"
+      },
+      {
+        "role": "firstCandidateLog",
+        "gitBlob": "72909c34dfbd931ee12c331a03e35e0f93c0ae73",
+        "bytes": 35389,
+        "sha256": "e3810447ab76a35c15cfcc859dd03265c405c161210d5144b98e76478a3004b5"
+      },
+      {
+        "role": "baselineLog",
+        "gitBlob": "7e38fb8da0c622b72345dbd70589b7191aa2869f",
+        "bytes": 36568,
+        "sha256": "4fe745f28367c9ed45a28635ad11446a5a6a0b677a2e27ae60d9babd353ed2fa"
+      },
+      {
+        "role": "candidateLog",
+        "gitBlob": "f4f43bff0f6888cf7e41d830394e51d2cd859f2f",
+        "bytes": 34282,
+        "sha256": "7d7226666af188c90ae84da5dfd2eddbfc35f55b9756d6c20d5596ad14f0c944"
+      },
+      {
+        "role": "terminalProvider",
+        "gitBlob": "6670f2e616b9244bea05f583b693963f314e6435",
+        "bytes": 48766,
+        "sha256": "a9cdcf230378cbd0500d47d3877b77ae77f0aeb3ef2a34adf146539086b671ed"
+      },
+      {
+        "role": "artifactCustody",
+        "gitBlob": "1fabacaf30f20d7692c6004b99dd5f2e274b871d",
+        "bytes": 10963,
+        "sha256": "9c85423ab8b8396560e1d466f6e2da6d623d4eddf403e8068cb2efff5fb26c94"
+      },
+      {
+        "role": "artifactTerminal",
+        "gitBlob": "44483de360b68258a6bd11ce0ac7a87287500ada",
+        "bytes": 3039,
+        "sha256": "3b51fc51e2b353e9f252c9f0685335435ab3b8410a855b8efc58b376237e48db"
+      },
+      {
+        "role": "artifactReader",
+        "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+        "bytes": 1816,
+        "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+      },
+      {
+        "role": "actualReceipt",
+        "gitBlob": "6dd4e64c8a107ab17b5d0407cc9272ef92189908",
+        "bytes": 32098,
+        "sha256": "9f6a55da990299bcaca4153f6cc3760f44d64589e077be44d16673d51f5f3986"
+      },
+      {
+        "role": "actualReadback",
+        "gitBlob": "4ef5fb5b23cba3a26a8d3a2db919b672798fc698",
+        "bytes": 2825,
+        "sha256": "fef957461104e2a1ff985a81d38e5ddd4f8b17dcfe2e4ecf50be9202995be8c6"
+      }
+    ],
+    "totalObjects": 22,
+    "totalBytes": 421070,
+    "hashDefinition": "UTF-8 bytes; SHA-256 over entire byte body; SHA-1 over ASCII blob header plus NUL plus body. No selected-line fetch was substituted for these full bodies."
+  },
+  "sourceCohorts": {
+    "baseline": {
+      "commit": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+      "tree": "2c4002b389701694248df4c24be623749547bb27",
+      "soleParent": "876ee907ec14455088314f87cf5fb57f99beba46",
+      "production": {
+        "role": "oldProduction",
+        "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+        "bytes": 9297,
+        "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42"
+      }
+    },
+    "candidate": {
+      "commit": "454832f1b8bab96d47abae82519f784a397955c2",
+      "tree": "b59720a139eb41e58afca447a5fc5ece7ed7d620",
+      "soleParent": "234980f87b764bc800878c82f8d0009799a9cc04",
+      "production": {
+        "role": "candidateProduction",
+        "gitBlob": "3012590cafa556107fe7ad830e39043b323d14cc",
+        "bytes": 9475,
+        "sha256": "d1626e6b1e50f696444c3fa9a44567c7decdb7689168829762e9b518db6f20b8"
+      }
+    },
+    "directGitTreeComparison": {
+      "rootEntries": 56,
+      "rootOnlyDifference": "Packages",
+      "packageEntries": 25,
+      "packageOnlyDifference": "HanlinMiniAppsBridge",
+      "bridgeEntries": 31,
+      "bridgeFileDifferences": [
+        {
+          "path": "Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+          "baseline": {
+            "path": "Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+            "size": 9297,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b9ecd557d14a1248faa1be84d2fe0ac842c1b972"
+          },
+          "candidate": {
+            "path": "Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3012590cafa556107fe7ad830e39043b323d14cc",
+            "size": 9475,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3012590cafa556107fe7ad830e39043b323d14cc"
+          }
+        }
+      ],
+      "sharedFixture": {
+        "path": "Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+        "size": 2718,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e8808ca06e6da94fb8608edc32f38f2e8c5eebf7"
+      },
+      "sharedManifest": {
+        "path": "Package.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "927b2801029268b21f42b663452ee4a9f6f2876b",
+        "size": 711,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/927b2801029268b21f42b663452ee4a9f6f2876b"
+      }
+    },
+    "rootsNotComparedByMergeBase": true,
+    "sameFixtureMode": "100644",
+    "sharedWorkflowCommitJoin": {
+      "ref": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "gitBlob": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+      "wholeBodyExact": true,
+      "otherArmSameRootGitHubTree": true
+    },
+    "productionWholeByteInverse": {
+      "insertions": [
+        "        localizedTitles[locale.identifier.replacingOccurrences(of: \"_\", with: \"-\")] ??\n",
+        "        localizedSubtitles?[locale.identifier.replacingOccurrences(of: \"_\", with: \"-\")] ??\n"
+      ],
+      "bytesAdded": 178,
+      "onlyChangedFunctions": [
+        "MiniAppCatalogItem.title(locale:)",
+        "MiniAppCatalogItem.subtitle(locale:)"
+      ],
+      "inverseRestoresWholeBaseline": true,
+      "lookupOrder": [
+        "original locale.identifier",
+        "locale.identifier replacing underscores with hyphens",
+        "language code",
+        "raw fallback title/subtitle"
+      ]
+    },
+    "fixtureWholeByteInverse": {
+      "parent": {
+        "role": "fixtureParent",
+        "gitBlob": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+        "bytes": 2670,
+        "sha256": "4b018b6385ee5beb2bb8da9801bce429bc7c13a1b17a9f6d7f22320a8f56edb8"
+      },
+      "candidate": {
+        "role": "fixture",
+        "gitBlob": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+        "bytes": 2718,
+        "sha256": "a33b651c643169b1fadcd3030dc5da92f05838967a255b70020bc6d86ac64475"
+      },
+      "before": "        #expect(locale.identifier == identifier)\n",
+      "after": "        #expect(locale.identifier.replacingOccurrences(of: \"_\", with: \"-\") == fixture.canonical)\n",
+      "bytesAdded": 48,
+      "hunks": 1,
+      "addedLines": 1,
+      "removedLines": 1,
+      "forwardAndReverseWholeBodiesExact": true,
+      "allRemainingBytesUnchanged": true
+    },
+    "meaning": "The correction permits Foundation's observed identifier normalization while still requiring the expected canonical locale key. It does not change title/subtitle, Codable, language-fallback or exact-identifier-precedence assertions. Baseline and candidate use the same corrected fixture.",
+    "originalPackage": {
+      "identity": {
+        "role": "package",
+        "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+        "bytes": 711,
+        "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e"
+      },
+      "swiftTools": "6.2",
+      "swiftLanguageMode": "6",
+      "externalPackageDependencies": 0,
+      "selectedProduct": "HanlinMiniAppsBridge",
+      "manifestUnchanged": true
+    }
+  },
+  "originalWorkflow": {
+    "identity": {
+      "role": "workflow",
+      "gitBlob": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+      "bytes": 35337,
+      "sha256": "57a0c71c62185469435c3928537115306773bfe5c816140e3eae3f70ec09dc3c"
+    },
+    "workflowId": 360824688,
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "event": "workflow_dispatch",
+    "attemptEach": 1,
+    "inputs": {
+      "validation_scope": "bridge-package",
+      "simulator_suite": "all",
+      "package_test_filter": "MiniAppCatalogLocaleIdentifierTests",
+      "simulator_tests": "",
+      "runner": "xcode-27",
+      "timeoutMinutes": 30,
+      "nodeVersion": "24.5.0",
+      "swiftCommand": "swift test --package-path \"$WIDGET_PACKAGE_TEST_PATH\" --filter \"$WIDGET_PACKAGE_TEST_FILTER\"",
+      "packagePath": "Packages/HanlinMiniAppsBridge",
+      "exactBridgeFilterGuard": true,
+      "nodePrerequisites": 9,
+      "artifactAlways": true,
+      "platformCacheStepsSkippedByScope": true,
+      "otherJobsSkippedByScope": true
+    },
+    "selectedJob": "Compile widget source and execute package regression tests",
+    "originalRunnerLabel": "xcode-27",
+    "originalTimeoutMinutes": 30,
+    "exactFilterGuard": "MiniAppCatalogLocaleIdentifierTests",
+    "commands": [
+      [
+        "node",
+        "--test",
+        "Scripts/Widgets/Tests/compiler-and-actions.test.mjs"
+      ],
+      [
+        "swift",
+        "test",
+        "--package-path",
+        "Packages/HanlinMiniAppsBridge",
+        "--filter",
+        "MiniAppCatalogLocaleIdentifierTests"
+      ]
+    ],
+    "bothOtherJobsSkipped": true,
+    "bothHanlinPlatformCacheStepsSkippedByOriginalBridgeScope": true,
+    "artifactUploadAlwaysOnBothArms": true,
+    "noFilterWideningOrSkipAdded": true
+  },
+  "actualResults": [
+    {
+      "role": "baseline",
+      "run": 48931041235,
+      "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+      "job": 150493137026,
+      "conclusion": "failure",
+      "reportedBuildSeconds": 25.3,
+      "methods": [
+        "canonicalLocaleKeysResolveBeforeLanguageFallback(_:)",
+        "originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias()"
+      ],
+      "argumentStarts": [
+        "en_GB",
+        "zh_Hans",
+        "sr_Latn_RS"
+      ],
+      "issueLines": [
+        "✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"en_GB\" at MiniAppCatalogLocaleIdentifierTests.swift:39:9: Expectation failed: decoded.title(locale: locale) == \"Specific title\"",
+        "✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"sr_Latn_RS\" at MiniAppCatalogLocaleIdentifierTests.swift:39:9: Expectation failed: decoded.title(locale: locale) == \"Specific title\"",
+        "✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"sr_Latn_RS\" at MiniAppCatalogLocaleIdentifierTests.swift:40:9: Expectation failed: decoded.subtitle(locale: locale) == \"Specific subtitle\"",
+        "✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"en_GB\" at MiniAppCatalogLocaleIdentifierTests.swift:40:9: Expectation failed: decoded.subtitle(locale: locale) == \"Specific subtitle\""
+      ],
+      "memberJoins": [
+        {
+          "path": "package-tests.log",
+          "bytes": 4203,
+          "sha256": "7a67dc40404f8b894dc4ec4591b1b1d31412d0a1cb2ff1d7e8075d82f62c28cf",
+          "gitBlob": "17d9f05868aae4ff6b707eac30f5ce97f5ce043d",
+          "CRC32": 1001036931,
+          "consoleOccurrences": 1
+        },
+        {
+          "path": "toolchain.log",
+          "bytes": 129,
+          "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+          "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+          "CRC32": 419297184,
+          "consoleOccurrences": 1
+        },
+        {
+          "path": "javascript-tests.log",
+          "bytes": 921,
+          "sha256": "37afb1c3302b03d3f49bc54ccb206c04174713932870ca43f5d3c39ff937aa5d",
+          "gitBlob": "3e4f3448c20474266b1e0567979e8ef6bf719d51",
+          "CRC32": 2601366714,
+          "consoleOccurrences": 1
+        }
+      ],
+      "artifact": {
+        "id": 16597344150,
+        "bytes": 1907,
+        "sha256": "bc648b66d2b1ae36e99c1005152004a23c7978e6e57b6c080ee6f5ace2c2a751",
+        "gitBlobComputedOnly": "4757158dd856c74d47f97534eb04511a8804229d"
+      },
+      "node": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "toolchain": "Xcode 27.2\nBuild version 27B52\nApple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "swiftSummary": [
+        "✘ Test run with 2 tests in 1 suite failed after 0.007 seconds with 4 issues."
+      ],
+      "wholeMemberBytesMatchConsole": true
+    },
+    {
+      "role": "candidate",
+      "run": 48931043256,
+      "head": "454832f1b8bab96d47abae82519f784a397955c2",
+      "job": 150493142791,
+      "conclusion": "success",
+      "reportedBuildSeconds": 27.4,
+      "methods": [
+        "canonicalLocaleKeysResolveBeforeLanguageFallback(_:)",
+        "originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias()"
+      ],
+      "argumentStarts": [
+        "en_GB",
+        "zh_Hans",
+        "sr_Latn_RS"
+      ],
+      "issueLines": [],
+      "memberJoins": [
+        {
+          "path": "javascript-tests.log",
+          "bytes": 921,
+          "sha256": "a9db079556392d4e577573b3691b25968e0dc992eace379fbd7c6654e4cafcd6",
+          "gitBlob": "53bf05cb0b9c595e16d2d54af523092268e91609",
+          "CRC32": 1150753383,
+          "consoleOccurrences": 1
+        },
+        {
+          "path": "package-tests.log",
+          "bytes": 2378,
+          "sha256": "7340c104b541fd64e34a1f29c50159e877632e1cdcb43dcb26ab58334fa27615",
+          "gitBlob": "c23fc370ea4622e098e969bd757c9234b427293e",
+          "CRC32": 2565638591,
+          "consoleOccurrences": 1
+        },
+        {
+          "path": "toolchain.log",
+          "bytes": 129,
+          "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+          "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+          "CRC32": 419297184,
+          "consoleOccurrences": 1
+        }
+      ],
+      "artifact": {
+        "id": 16598366766,
+        "bytes": 1684,
+        "sha256": "bf0399ef1f9d6f2194940ed536cd8b5e785071559e7c42807af8fdca11d6d96f",
+        "gitBlobComputedOnly": "e21e814dee1f14c37cf78d53127752a09ee639d5"
+      },
+      "node": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "toolchain": "Xcode 27.2\nBuild version 27B52\nApple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "swiftSummary": [
+        "✔ Test run with 2 tests in 1 suite passed after 0.001 seconds."
+      ],
+      "wholeMemberBytesMatchConsole": true
+    }
+  ],
+  "resultInterpretation": {
+    "baseline": {
+      "compile": "PASS",
+      "reportedBuildSeconds": 25.3,
+      "workflow": "FAILURE_RETAINED",
+      "selectedMethodCount": 2,
+      "parameterizedCaseStarts": 3,
+      "explicitMethodPass": 1,
+      "explicitMethodFail": 1,
+      "issues": 4,
+      "exactFailedPairs": [
+        [
+          "en_GB",
+          "title"
+        ],
+        [
+          "en_GB",
+          "subtitle"
+        ],
+        [
+          "sr_Latn_RS",
+          "title"
+        ],
+        [
+          "sr_Latn_RS",
+          "subtitle"
+        ]
+      ],
+      "observedWrongResults": [
+        "Language title",
+        "Language subtitle"
+      ],
+      "expectedResults": [
+        "Specific title",
+        "Specific subtitle"
+      ],
+      "fixtureNormalizationIssues": 0,
+      "note": "All three argument starts are recorded. The framework summarizes the parameterized method as failed with four issues; no synthetic per-case PASS row is invented for its remaining argument."
+    },
+    "candidate": {
+      "compile": "PASS",
+      "reportedBuildSeconds": 27.4,
+      "workflow": "SUCCESS",
+      "selectedMethodCount": 2,
+      "selectedSuiteCount": 1,
+      "exactPrecedenceMethod": "PASS",
+      "parameterizedMethod": "PASS_WITH_3_TEST_CASES",
+      "actualArgumentStarts": [
+        "en_GB",
+        "zh_Hans",
+        "sr_Latn_RS"
+      ],
+      "expandedCasesSupportedByLog": 4,
+      "recordedIssues": 0,
+      "note": "The actual summary says two tests in one suite. Four expanded cases follows from the explicit three-case PASS plus the separately passed nonparameterized method, not from source count alone."
+    },
+    "bothNode": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "sameNodeCaseNamesAndOrder": [
+      [
+        "✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+        "✔ P3-09: original Expo JSX preserves named slot and nested text nodes",
+        "✔ P3-08: separate executions cannot retain another package global",
+        "✔ P3-15: the widget module closure excludes an unrelated foreground bundle",
+        "✔ P3-03/P3-24: ScriptWidget source functions preserve typed state",
+        "✔ ScriptWidget starts an independent original compile budget for every Babel operation",
+        "✔ P3-12: reserved guard identifiers and malformed JSX fail compilation",
+        "✔ P3-26: fixture archives rebuild byte-for-byte in all three locations",
+        "✔ P3-26: Expo fixture contracts match the exact embedded native widget versions"
+      ],
+      [
+        "✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+        "✔ P3-09: original Expo JSX preserves named slot and nested text nodes",
+        "✔ P3-08: separate executions cannot retain another package global",
+        "✔ P3-15: the widget module closure excludes an unrelated foreground bundle",
+        "✔ P3-03/P3-24: ScriptWidget source functions preserve typed state",
+        "✔ ScriptWidget starts an independent original compile budget for every Babel operation",
+        "✔ P3-12: reserved guard identifiers and malformed JSX fail compilation",
+        "✔ P3-26: fixture archives rebuild byte-for-byte in all three locations",
+        "✔ P3-26: Expo fixture contracts match the exact embedded native widget versions"
+      ]
+    ],
+    "toolchain": {
+      "xcode": "27.2",
+      "xcodeBuild": "27B52",
+      "swift": "6.4.2",
+      "swiftDetails": "swiftlang-6.4.2.1.9 clang-2100.4.1.1",
+      "target": "arm64-apple-macosx27.0.0",
+      "testingLibrary": "2403",
+      "testingTarget": "arm64e-apple-macos14.0",
+      "node": "24.5.0"
+    }
+  },
+  "providerJoin": {
+    "baseline": {
+      "id": 48931041235,
+      "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+      "tree": "2c4002b389701694248df4c24be623749547bb27",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "workflow_dispatch",
+      "workflowId": 360824688,
+      "attempt": 1,
+      "createdUTC": "2026-12-12T04:29:58Z",
+      "completedUpdateUTC": "2026-12-12T04:31:32Z",
+      "jobs": [
+        {
+          "id": 150493137026,
+          "name": "Compile widget source and execute package regression tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+          "runnerId": 1000032296,
+          "runnerName": "GitHub Actions 1000032296",
+          "runnerGroup": "GitHub Actions",
+          "labels": [
+            "xcode-27"
+          ],
+          "startedUTC": "2026-12-12T04:30:02Z",
+          "completedUTC": "2026-12-12T04:31:31Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v7.0.1",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/setup-node@v7.1.0",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Select stable SDK without changing the runner default",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run actions/cache/restore@v6.1.0",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 6,
+              "name": "Compiler and fixture semantics",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "Focused widget and affected importer regressions",
+              "conclusion": "failure"
+            },
+            {
+              "number": 8,
+              "name": "Run actions/cache/save@v6.1.0",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 9,
+              "name": "Run actions/upload-artifact@v7.0.2",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Post Run actions/setup-node@v7.1.0",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 18,
+              "name": "Post Run actions/checkout@v7.0.1",
+              "conclusion": "success"
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 150493138244,
+          "name": "Compile and link source-only Expo widget subset",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+          "runnerId": null,
+          "runnerName": null,
+          "runnerGroup": null,
+          "labels": [
+            "xcode-27"
+          ],
+          "startedUTC": "2026-12-12T04:30:00Z",
+          "completedUTC": "2026-12-12T04:30:00Z",
+          "steps": []
+        },
+        {
+          "id": 150493138326,
+          "name": "Compile and test Hanlin Expo runtime on macOS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+          "runnerId": null,
+          "runnerName": null,
+          "runnerGroup": null,
+          "labels": [
+            "xcode-27"
+          ],
+          "startedUTC": "2026-12-12T04:30:00Z",
+          "completedUTC": "2026-12-12T04:30:00Z",
+          "steps": []
+        }
+      ]
+    },
+    "candidate": {
+      "id": 48931043256,
+      "head": "454832f1b8bab96d47abae82519f784a397955c2",
+      "tree": "b59720a139eb41e58afca447a5fc5ece7ed7d620",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "workflowId": 360824688,
+      "attempt": 1,
+      "createdUTC": "2026-12-12T04:30:00Z",
+      "completedUpdateUTC": "2026-12-12T04:31:40Z",
+      "jobs": [
+        {
+          "id": 150493142791,
+          "name": "Compile widget source and execute package regression tests",
+          "status": "completed",
+          "conclusion": "success",
+          "head": "454832f1b8bab96d47abae82519f784a397955c2",
+          "runnerId": 1000032297,
+          "runnerName": "GitHub Actions 1000032297",
+          "runnerGroup": "GitHub Actions",
+          "labels": [
+            "xcode-27"
+          ],
+          "startedUTC": "2026-12-12T04:30:04Z",
+          "completedUTC": "2026-12-12T04:31:40Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v7.0.1",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/setup-node@v7.1.0",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Select stable SDK without changing the runner default",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "Run actions/cache/restore@v6.1.0",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 6,
+              "name": "Compiler and fixture semantics",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "Focused widget and affected importer regressions",
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "Run actions/cache/save@v6.1.0",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 9,
+              "name": "Run actions/upload-artifact@v7.0.2",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Post Run actions/setup-node@v7.1.0",
+              "conclusion": "success"
+            },
+            {
+              "number": 18,
+              "name": "Post Run actions/checkout@v7.0.1",
+              "conclusion": "success"
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 150493143865,
+          "name": "Compile and test Hanlin Expo runtime on macOS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "454832f1b8bab96d47abae82519f784a397955c2",
+          "runnerId": null,
+          "runnerName": null,
+          "runnerGroup": null,
+          "labels": [
+            "xcode-27"
+          ],
+          "startedUTC": "2026-12-12T04:30:01Z",
+          "completedUTC": "2026-12-12T04:30:01Z",
+          "steps": []
+        },
+        {
+          "id": 150493144115,
+          "name": "Compile and link source-only Expo widget subset",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "454832f1b8bab96d47abae82519f784a397955c2",
+          "runnerId": null,
+          "runnerName": null,
+          "runnerGroup": null,
+          "labels": [
+            "xcode-27"
+          ],
+          "startedUTC": "2026-12-12T04:30:01Z",
+          "completedUTC": "2026-12-12T04:30:01Z",
+          "steps": []
+        }
+      ]
+    }
+  },
+  "artifactCustody": {
+    "wholeRaw": {
+      "role": "artifactCustody",
+      "gitBlob": "1fabacaf30f20d7692c6004b99dd5f2e274b871d",
+      "bytes": 10963,
+      "sha256": "9c85423ab8b8396560e1d466f6e2da6d623d4eddf403e8068cb2efff5fb26c94"
+    },
+    "terminal": {
+      "role": "artifactTerminal",
+      "gitBlob": "44483de360b68258a6bd11ce0ac7a87287500ada",
+      "bytes": 3039,
+      "sha256": "3b51fc51e2b353e9f252c9f0685335435ab3b8410a855b8efc58b376237e48db"
+    },
+    "reader": {
+      "role": "artifactReader",
+      "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+    },
+    "originalReaderSourceRead": true,
+    "actualProviderReturncode": 0,
+    "actualProviderDurationSeconds": 1.26,
+    "originalDeadlineSeconds": 35,
+    "perGetSeconds": 12,
+    "outerSeconds": 45,
+    "expectedMembersPerZip": 3,
+    "maxExpandedBytesEachExclusive": 1048576,
+    "twoProviderDigestsJoined": true,
+    "allSixInlineBodiesRehashed": true,
+    "allSixCrc32Recomputed": true,
+    "totalInlineMemberBytes": 8681,
+    "exactWholeConsoleJoin": "Removed only the per-line GitHub UTC prefix, then required each complete raw member body to occur exactly once. All bytes, including Unicode, newlines and compile output, join.",
+    "bytesOfZipNotRefetchedByReviewer": true,
+    "computedZipGitIdentitiesNotClaimedPublished": true,
+    "memberGitIdentitiesAreRecomputedInlineIdentities": "They are available in the full raw custody body. This peer does not assert that every computed member object was separately published.",
+    "noFilesystemExtraction": true,
+    "processBoundary": {
+      "controllerPid": "NOT_CAPTURED_BY_ORIGINAL_READER",
+      "childPids": "NOT_CAPTURED_BY_ORIGINAL_READER",
+      "bothOriginalSubprocessCallsReturned": true,
+      "independentPidGroupClosure": "NOT_OBSERVED"
+    },
+    "noIndependentReaderPidGroupClosureClaim": true
+  },
+  "preservedFirstFailures": {
+    "baseline": {
+      "run": 48929206047,
+      "head": "876ee907ec14455088314f87cf5fb57f99beba46",
+      "log": {
+        "role": "firstBaselineLog",
+        "gitBlob": "b341c8d9d705a5e1bca985810b2ab98a60f7c657",
+        "bytes": 38717,
+        "sha256": "34af17c35344d2b8d5cc85ffcda8c8480511284f7656967a10cf1abfe4be5ffd"
+      },
+      "issues": 6,
+      "fixtureSpellingIssues": 2,
+      "lookupIssues": 4
+    },
+    "candidate": {
+      "run": 48929208447,
+      "head": "234980f87b764bc800878c82f8d0009799a9cc04",
+      "log": {
+        "role": "firstCandidateLog",
+        "gitBlob": "72909c34dfbd931ee12c331a03e35e0f93c0ae73",
+        "bytes": 35389,
+        "sha256": "e3810447ab76a35c15cfcc859dd03265c405c161210d5144b98e76478a3004b5"
+      },
+      "issues": 2,
+      "fixtureSpellingIssues": 2,
+      "lookupIssues": 0
+    },
+    "bothRemainFailed": true,
+    "rawFailureLinesIndependentlyRead": true,
+    "originalReceipt": {
+      "role": "firstReceipt",
+      "gitBlob": "dca93ea334ec7ce136826434165235151cafe97b",
+      "bytes": 42615,
+      "sha256": "c76fe4916c78d454e4819b3459cc1ea6b5563cd3de0dfe0b735d16b76275a8dc"
+    },
+    "notReclassifiedAsPassedByLaterCorrection": true
+  },
+  "acceptanceLimits": {
+    "fullBridgeSuite": false,
+    "otherPreviouslyAuthoredMethods": false,
+    "configuredApp": false,
+    "physicalDevice": false,
+    "realShortcutsContinuation": false,
+    "localeUniverseBeyondThreeArguments": false,
+    "appleCapabilitiesBeyondSelectedFoundationSwiftPMBehavior": false,
+    "integrationOrRefMutationByReviewer": false,
+    "newCIOrHostExecutionByReviewer": false,
+    "formerInProgressProviderSnapshotSupersededOnlyBySavedTerminalEvidence": true
+  }
+}

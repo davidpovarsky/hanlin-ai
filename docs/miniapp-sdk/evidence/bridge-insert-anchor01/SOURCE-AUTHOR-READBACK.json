@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "BRIDGE_INSERT_SELECTION_AUTHOR_READBACK",
+  "status": "AUTHORED_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceReceipt": "a59ebbf684251673cf8fec2b54395dc7c762dab2",
+  "payloads": [
+    {
+      "role": "production",
+      "git": "8cfb037614ae61303805bd4553d821a78afa13b5",
+      "bytes": 4405,
+      "sha256": "1275bb0e02cc800335b328e90b7c0ddf7dd79fee70cbe7d1afba5ba791a82f1f",
+      "fullReadbackExact": true,
+      "fullFetchVerified": true
+    },
+    {
+      "role": "tests",
+      "git": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+      "bytes": 11398,
+      "sha256": "82a662bd511bd1852b7b4ad255fe398f8d5b94613d455de0d3f1ef9a206b7309",
+      "fullReadbackExact": true,
+      "fullFetchVerified": true
+    },
+    {
+      "role": "patch",
+      "git": "f599fe3325f7b28488f58a9b96a8429fd9f94374",
+      "bytes": 5015,
+      "sha256": "71ad59cc9b3162b8c0e38168bf645910ffa1de1bbfce94f6eb2cf87b2b196228",
+      "fullReadbackExact": true,
+      "fullFetchVerified": true
+    },
+    {
+      "role": "sourceReceipt",
+      "git": "a59ebbf684251673cf8fec2b54395dc7c762dab2",
+      "bytes": 16870,
+      "sha256": "ce534a2c2edc619aba99e33b8a21fdb0a3c0599ad82c4c2c880b29c5e97dcc6f",
+      "fullReadbackExact": true,
+      "fullFetchVerified": true
+    }
+  ],
+  "payloadCount": 4,
+  "payloadBytes": 37688,
+  "fullReadbackExact": true,
+  "sourceCounts": {
+    "oldMethods": 4,
+    "finalMethods": 5,
+    "newMethod": 1
+  },
+  "peer": null,
+  "executed": false,
+  "refsChanged": false,
+  "ownership": "Root authorized isolated source after reported current no-writer replies; original FINAL05 reply remains pending. No release is invented.",
+  "workflow": "Root owns the separately proposed exact existing suite-filter allowance. This product packet does not edit the workflow."
+}

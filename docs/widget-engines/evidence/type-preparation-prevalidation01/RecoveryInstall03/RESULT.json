@@ -1,0 +1,87 @@
+{
+  "status": "PASS_ORIGINAL_EXPO_INSTALL_AND_VERIFY",
+  "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3",
+  "head": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+  "startedAt": "2026-12-11T08:23:42.587449+00:00",
+  "admission": {
+    "freeBytes": 1404469248,
+    "ownedAllocatedBaseline": 736882688,
+    "newOwnedByteBudget": 268435456,
+    "hostFreeFloor": 1073741824,
+    "ownProcessRSSBudget": 1610612736,
+    "memoryAvailable": 6772736000,
+    "deadlineSeconds": 660,
+    "originalProducerUnchanged": true,
+    "originalIgnoreScriptsOption": true,
+    "networkInstallation": true,
+    "foreignNodeModulesCopied": false
+  },
+  "steps": [
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/MiniApps/install-tooling.mjs",
+        "--repository=/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo",
+        "--engine=expo",
+        "--ignore-scripts"
+      ],
+      "pid": 1084944,
+      "pgid": 1084944,
+      "exitCode": 0,
+      "seconds": 41.789443243993446,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1084944,
+        1084956
+      ],
+      "peakAggregateOwnRSS": 957698048,
+      "peakOwnedAllocated": 844939264,
+      "newOwnedBytes": 108056576,
+      "freeAfter": 1296146432,
+      "stdoutBytes": 189,
+      "stderrBytes": 228,
+      "stderrTail": "[MiniApps] Preparing original npm inputs: No verified original npm installation receipt. Run Scripts/MiniApps/install-tooling.mjs for /mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/Expo\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/MiniApps/install-tooling.mjs",
+        "--repository=/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo",
+        "--engine=expo",
+        "--verify"
+      ],
+      "pid": 1085112,
+      "pgid": 1085112,
+      "exitCode": 0,
+      "seconds": 12.067095144069754,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1085112
+      ],
+      "peakAggregateOwnRSS": 130629632,
+      "peakOwnedAllocated": 844951552,
+      "newOwnedBytes": 108068864,
+      "freeAfter": 1296117760,
+      "stdoutBytes": 51,
+      "stderrBytes": 0,
+      "stderrTail": ""
+    }
+  ],
+  "workingTreeClean": true,
+  "receiptPath": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+  "receiptBytes": 3296932,
+  "receiptSHA256": "8d652842ffa2d31e205d749ecd7e587029d910b29eac55324d533332140e5ad5",
+  "receiptKeys": [
+    "schemaVersion",
+    "inputs",
+    "packages",
+    "files",
+    "command"
+  ],
+  "observerChurnEvents": [],
+  "finishedAt": "2026-12-11T08:24:36.691779+00:00",
+  "seconds": 54.104322434053756,
+  "freeAfter": 1292812288
+}

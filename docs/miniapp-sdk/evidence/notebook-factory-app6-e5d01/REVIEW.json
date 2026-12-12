@@ -1,0 +1,310 @@
+{
+  "schema": "original-ci-terminal-failure-review/v1",
+  "author": "/root/presentation_sdk",
+  "scope": "Independent actual provider/source review only",
+  "repository": "davidpovarsky/hanlin-ai",
+  "runId": 48772010389,
+  "jobId": 149938484456,
+  "head": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c",
+  "branch": "fix/notebook-miniapp-factory-canonical-path-20261211-5d1c1ec6",
+  "attempt": 1,
+  "createdAt": "2026-12-11T11:19:39Z",
+  "updatedAt": "2026-12-11T11:45:41Z",
+  "runConclusion": "failure",
+  "jobName": "Launch full app on iPad Simulator",
+  "rawLog": {
+    "gitBlob": "56ed4e8ae2a7a2fc24cb20b6fae6a5c04daeb24e",
+    "bytes": 5151119,
+    "sha256": "afc102d539744481d7211595a4ed9314b41b775f11ad97721fa1982b041e872d",
+    "lines": 32098,
+    "actual": true,
+    "fullReadbackExact": true
+  },
+  "provider": {
+    "gitBlob": "f496146adc5931d978e64d3986093edb1e9ad3bd",
+    "bytes": 55283,
+    "sha256": "d287a09d80bac6cc7729ea9d81ef8fdd4ea888e45384d14cf43b39f9603b832c",
+    "actual": true,
+    "fullReadbackExact": true
+  },
+  "workflow": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "ref": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c",
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+    "bytes": 229248,
+    "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+  },
+  "hostVector": {
+    "declaredTests": 350,
+    "passed": 349,
+    "failed": 0,
+    "skipped": 1,
+    "cancelled": 0,
+    "todo": 0,
+    "durationMs": 270345.096292,
+    "disposition": "Original Host process completed successfully with one explicitly reported skip; this is not350 passes and not native acceptance.",
+    "actualCorrectedRegression": [
+      {
+        "line": 31232,
+        "text": "2026-12-11T11:40:11.1369560Z ✔ the same original service restores exact source and version after accepted failed and cancelled proposal analysis (4556.187458ms)"
+      }
+    ],
+    "summary": {
+      "firstLine": 31348,
+      "lastLine": 31362,
+      "text": "2026-12-11T11:41:43.8801850Z ℹ tests 350\n2026-12-11T11:41:43.8802360Z ℹ suites 0\n2026-12-11T11:41:43.8802780Z ℹ pass 349\n2026-12-11T11:41:43.8803350Z ℹ fail 0\n2026-12-11T11:41:43.8803840Z ℹ cancelled 0\n2026-12-11T11:41:43.8804350Z ℹ skipped 1\n2026-12-11T11:41:43.8804910Z ℹ todo 0\n2026-12-11T11:41:43.8806240Z ℹ duration_ms 270345.096292\n2026-12-11T11:42:20.6573270Z {\"passed\":true,\"fetchImplementation\":\"node-fetch@3.3.2+native-web-api\",\"webAssemblyAvailable\":false,\"nonce\":\"6933a091-a299-4e78-9e7e-c35d24d53938\",\"contracts\":[\"GET\",\"Request POST Unicode\",\"redirect\",\"HTTP error\",\"ReadableStream\",\"clone\",\"gzip\",\"multipart File\",\"abort\",\"HEAD\",\"204\"]}\n2026-12-11T11:42:21.3530530Z Prepared RuntimeHostResources.zip (ca2116991cbc62c13a607b5c34fc91ca22c3bcc269796358eb983eeab53c6203).\n2026-12-11T11:42:25.9624570Z Runtime Host: rebuilt locked dependencies and modules\n2026-12-11T11:42:26.0208130Z Generated /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json.\n2026-12-11T11:42:26.0758460Z /Users/runner/work/hanlin-ai/hanlin-ai/Vendor/Python/Python.xcframework/build/iOS-dylib-Info-template.plist: OK\n2026-12-11T11:42:26.0877850Z Verified native artifact c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95; current Host dependency closure c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95.\n2026-12-11T11:42:26.0879500Z Prepared verified RuntimeCore c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95: Node 24.5.0, Python 3.14.6.\n"
+    }
+  },
+  "failure": {
+    "step": 23,
+    "stepName": "Resolve Swift Package dependencies",
+    "command": "xcodebuild -project AI_HLY.xcodeproj -scheme AI_HLY -resolvePackageDependencies -clonedSourcePackagesDirPath build/SourcePackages -skipPackagePluginValidation -skipMacroValidation",
+    "executable": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+    "exitCode": 74,
+    "at": "2026-12-11T11:45:04.6173930Z",
+    "error": "fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+    "repositoryURL": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+    "classification": "Private SDK HTTPS clone refused without noninteractive credentials, at both the shared SwiftPM cache and the configured cloned SourcePackages location.",
+    "phaseBoundary": "Steps18–22 succeeded. Swift package resolution failed before the app build, build-for-testing validation and selected ten factory tests.",
+    "excerpts": [
+      {
+        "firstLine": 31660,
+        "lastLine": 31681,
+        "text": "2026-12-11T11:44:06.7629660Z + xcodebuild -project AI_HLY.xcodeproj -scheme AI_HLY -resolvePackageDependencies -clonedSourcePackagesDirPath build/SourcePackages -skipPackagePluginValidation -skipMacroValidation\n2026-12-11T11:44:06.7633510Z + tee simulator-logs/05-resolve-packages.log\n2026-12-11T11:44:10.4572670Z Command line invocation:\n2026-12-11T11:44:10.4574570Z     /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -project AI_HLY.xcodeproj -scheme AI_HLY -resolvePackageDependencies -clonedSourcePackagesDirPath build/SourcePackages -skipPackagePluginValidation -skipMacroValidation\n2026-12-11T11:44:10.4577740Z \n2026-12-11T11:44:12.4350380Z Resolve Package Graph\n2026-12-11T11:44:25.2509670Z \n2026-12-11T11:44:25.2513960Z Fetching from https://github.com/a2ui-project/a2ui\n2026-12-11T11:44:55.6024150Z \n2026-12-11T11:44:57.1603370Z Fetching from https://github.com/davidpovarsky/hanlin-streaming-markdown\n2026-12-11T11:44:59.5347100Z \n2026-12-11T11:45:03.5071930Z Fetching from https://github.com/davidpovarsky/iTorahShortcutsKit\n2026-12-11T11:45:03.9429300Z skipping cache due to an error: Failed to clone repository https://github.com/davidpovarsky/iTorahShortcutsKit:\n2026-12-11T11:45:03.9430550Z     Cloning into bare repository '/Users/runner/Library/Caches/org.swift.swiftpm/repositories/iTorahShortcutsKit-d645172c'...\n2026-12-11T11:45:04.2571800Z     fatal: could not read Username for 'https://github.com': terminal prompts disabled\n2026-12-11T11:45:04.2928200Z 2026-12-11 11:45:04.287 xcodebuild[60744:149407] Writing error result bundle to /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/ResultBundle_2026-11-12_11-45-0004.xcresult\n2026-12-11T11:45:04.5447750Z xcodebuild: error: Could not resolve package dependencies:\n2026-12-11T11:45:04.5448900Z   Failed to clone repository https://github.com/davidpovarsky/iTorahShortcutsKit:\n2026-12-11T11:45:04.5450600Z     Cloning into bare repository '/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages/repositories/iTorahShortcutsKit-d645172c'...\n2026-12-11T11:45:04.5451840Z     fatal: could not read Username for 'https://github.com': terminal prompts disabled\n2026-12-11T11:45:04.5452480Z \n2026-12-11T11:45:04.6173930Z ##[error]Process completed with exit code 74.\n"
+      }
+    ],
+    "sourceReadset": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c",
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+        "bytes": 341932,
+        "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c",
+        "path": "Scripts/SDK/miniapps_shortcuts.json",
+        "gitBlob": "54eb018dc1236b251e9a78725667f6294a4d6b95",
+        "bytes": 447,
+        "sha256": "e267e26a25b99b4b28e01de9bbd5c4841743bea81c7a7dea85cea5c6fc9343e9"
+      }
+    ],
+    "pinnedSDKCommit": "580beb56669020ad9771ee669d3dd78df8c791a9",
+    "relationToPriorApp6": "Same observed private SDK clone diagnostic as actual E862 App6run48766231204, independently established from this Notebook raw log rather than inferred.",
+    "priorApp6Review": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60",
+    "pendingSourceProposal": "dd323840e6cce7f74d200efed0b0acc933a941fc; new read-only SDK credential grant remains unapproved/unapplied"
+  },
+  "native": {
+    "requestedCaseCount": 10,
+    "requestedCountAttribution": "Exact ten SIMULATOR_UNIT_FILTER entries recorded in this run.",
+    "status": "NOT_RUN",
+    "acceptedCases": 0,
+    "skippedOriginalSteps": [
+      {
+        "name": "Record resolved diagnostics build provenance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 24
+      },
+      {
+        "name": "Stage modular headers into simulator Swift Package checkouts",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 29
+      },
+      {
+        "name": "Stage exact original A2UI plugin schemas for the combined app graph",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 30
+      },
+      {
+        "name": "Build full arm64 simulator app",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 32
+      },
+      {
+        "name": "Validate the current build-for-testing unit products",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 34
+      },
+      {
+        "name": "Boot iPad Simulator and stage fixtures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 39
+      },
+      {
+        "name": "Run simulator test suite",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 42
+      }
+    ],
+    "distinction": "Earlier Node tests, dependency preparation and retained artifacts do not establish native52/10 pass, BFT or device interaction.",
+    "actualSelectors": [
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionsFollowCurrentServicesWithoutQueuingAnotherPublication()",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionCannotReplaceOwnerConfigurationAndPublishesThroughOwner()",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionsShareTheOriginalStoreAndBalancedTransferAccounting()",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppPreviewKeepsOriginalTransferLifetimeUntilDiscardAndSessionRelease()",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionsObserveOriginalStoreInstallAndEnablementMutations()",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/disablingOriginalExpoPackageShutsDownBothLiveMiniAppSessions()",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionRestoreAndDismissLeaveTheOwnersDurableQueueUntouched()",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppNotificationIngressStaysWithOwnerAcrossUnavailableStorageAndChildRestore()",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionCreationPreservesTheExistingForegroundContinuation()",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/miniAppSessionAdmissionAndCallbacksStayIndependent()"
+    ]
+  },
+  "artifacts": {
+    "firstPageListing": {
+      "artifacts": [
+        {
+          "id": 16519720124,
+          "name": "AI_Hanlin-iOS26-simulator-smoke-logs",
+          "size_in_bytes": 1630346,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16519720124",
+          "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16519720124/zip",
+          "expired": false,
+          "created_at": "2026-12-11T11:45:07Z",
+          "expires_at": "2026-12-25T11:45:06Z",
+          "updated_at": "2026-12-11T11:45:07Z",
+          "digest": "sha256:1abd90fc5b2a7549a4395df711d1d220a013495459254bafbcd43e6e83cc6d6a",
+          "workflow_run": {
+            "id": 48772010389,
+            "repository_id": 1295277723,
+            "head_repository_id": 1295277723,
+            "head_branch": "fix/notebook-miniapp-factory-canonical-path-20261211-5d1c1ec6",
+            "head_sha": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c"
+          }
+        },
+        {
+          "id": 16519660467,
+          "name": "ci-performance-report",
+          "size_in_bytes": 1716,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16519660467",
+          "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16519660467/zip",
+          "expired": false,
+          "created_at": "2026-12-11T11:45:38Z",
+          "expires_at": "2027-01-10T11:45:37Z",
+          "updated_at": "2026-12-11T11:45:38Z",
+          "digest": "sha256:b9fe23ccc8d375f69b9a767b030febcc9b2938c4fcf92b56ca03255251f4e203",
+          "workflow_run": {
+            "id": 48772010389,
+            "repository_id": 1295277723,
+            "head_repository_id": 1295277723,
+            "head_branch": "fix/notebook-miniapp-factory-canonical-path-20261211-5d1c1ec6",
+            "head_sha": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c"
+          }
+        },
+        {
+          "id": 16518756216,
+          "name": "hanlin-sdk-native-prepared",
+          "size_in_bytes": 291571146,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16518756216",
+          "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16518756216/zip",
+          "expired": false,
+          "created_at": "2026-12-11T11:44:07Z",
+          "expires_at": "2027-01-10T11:44:03Z",
+          "updated_at": "2026-12-11T11:44:07Z",
+          "digest": "sha256:851c3b29bf274f10144df50e101b36d433a1e39d2e781fc411474dbe13d838fe",
+          "workflow_run": {
+            "id": 48772010389,
+            "repository_id": 1295277723,
+            "head_repository_id": 1295277723,
+            "head_branch": "fix/notebook-miniapp-factory-canonical-path-20261211-5d1c1ec6",
+            "head_sha": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c"
+          }
+        },
+        {
+          "id": 16517734949,
+          "name": "provider-conformance-summary",
+          "size_in_bytes": 2230,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16517734949",
+          "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16517734949/zip",
+          "expired": false,
+          "created_at": "2026-12-11T11:45:36Z",
+          "expires_at": "2027-01-10T11:45:36Z",
+          "updated_at": "2026-12-11T11:45:36Z",
+          "digest": "sha256:23836e9448caf9211053b532478e0d491e996e87fa2f73d51ba34774d407ee08",
+          "workflow_run": {
+            "id": 48772010389,
+            "repository_id": 1295277723,
+            "head_repository_id": 1295277723,
+            "head_branch": "fix/notebook-miniapp-factory-canonical-path-20261211-5d1c1ec6",
+            "head_sha": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c"
+          }
+        },
+        {
+          "id": 16517467342,
+          "name": "miniapp-upstream-inputs-full-app-simulator-smoke-48772010389",
+          "size_in_bytes": 1562338,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16517467342",
+          "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16517467342/zip",
+          "expired": false,
+          "created_at": "2026-12-11T11:22:50Z",
+          "expires_at": "2027-01-10T11:22:49Z",
+          "updated_at": "2026-12-11T11:22:50Z",
+          "digest": "sha256:3fa8772c7121b39b6b6e6d06f90a8cb227cf2a1f70f4148913f5dbea9ca5fbf7",
+          "workflow_run": {
+            "id": 48772010389,
+            "repository_id": 1295277723,
+            "head_repository_id": 1295277723,
+            "head_branch": "fix/notebook-miniapp-factory-canonical-path-20261211-5d1c1ec6",
+            "head_sha": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c"
+          }
+        },
+        {
+          "id": 16517278190,
+          "name": "ci-validation-plan",
+          "size_in_bytes": 4775,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16517278190",
+          "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16517278190/zip",
+          "expired": false,
+          "created_at": "2026-12-11T11:20:00Z",
+          "expires_at": "2026-12-25T11:19:59Z",
+          "updated_at": "2026-12-11T11:20:00Z",
+          "digest": "sha256:9764d12f85d2518e16813e8e8b76858a8958ce5e46991f6484ec837c7fd2d938",
+          "workflow_run": {
+            "id": 48772010389,
+            "repository_id": 1295277723,
+            "head_repository_id": 1295277723,
+            "head_branch": "fix/notebook-miniapp-factory-canonical-path-20261211-5d1c1ec6",
+            "head_sha": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c"
+          }
+        },
+        {
+          "id": 16516833631,
+          "name": "hanlin-foundation-models-interface",
+          "size_in_bytes": 29950,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16516833631",
+          "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16516833631/zip",
+          "expired": false,
+          "created_at": "2026-12-11T11:21:11Z",
+          "expires_at": "2026-12-25T11:21:09Z",
+          "updated_at": "2026-12-11T11:21:11Z",
+          "digest": "sha256:19c3494412d1ab7315f1eb4239fa3a705e68addb162803369571c5ee28221bf5",
+          "workflow_run": {
+            "id": 48772010389,
+            "repository_id": 1295277723,
+            "head_repository_id": 1295277723,
+            "head_branch": "fix/notebook-miniapp-factory-canonical-path-20261211-5d1c1ec6",
+            "head_sha": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c"
+          }
+        }
+      ]
+    },
+    "bodyFetched": false,
+    "claim": "Provider metadata only; no ZIP-body or reusable-fixture acceptance is inferred."
+  },
+  "unchangedRules": "No skipped gate, altered expected output, source modification, lock rewrite, retry, host invocation, credential operation, CI dispatch or ref write.",
+  "previousRouteReviews": [
+    "de1fb7d5d478ac099ce31e910a84bdfc81a9fe29",
+    "73a271b14b9da035c5b8533f4a0e0840456cd379",
+    "10df7f66aac22ca1e2aa087e1f2547aa37457f61"
+  ]
+}

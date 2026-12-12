@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_RESULT_READ_TRANSPORT_RECOVERY",
+  "physicalObserverSource": {
+    "gitBlob": "d7d6916156f6a8611f5df3aa677c4dd1c161d915",
+    "bytes": 6790,
+    "sha256": "5b220d928e71f9a3aeab04ed5de1a1ec1883500af61640cf057693cc2155a793"
+  },
+  "physicalObserverResult": {
+    "ok": true,
+    "returncode": 0,
+    "duration": 0.39,
+    "truncation": {
+      "response_truncated": true,
+      "original_bytes": 189720,
+      "delivered_bytes": 130187,
+      "continuation_available": false,
+      "execution_status": "completed"
+    },
+    "completeClosurePrefix": {
+      "gitBlob": "f55abf1a1f6be8709a2c3b90dfef92a64c3ee8e1",
+      "bytes": 34028,
+      "sha256": "c0cb042da7d36fc203b1154300536eed7df4bd2720ca8b5fa58aea1434a9857c",
+      "fullReadback": true
+    },
+    "truncatedField": "rawResultUTF8; the complete earlier closure object was extracted before this field"
+  },
+  "chunks": [
+    {
+      "offset": 0,
+      "bytes": 30000,
+      "sha256": "81ce7cfd6417100641c57ddf01c0e3ea68991bc59f6f1384eae2797600cb588e",
+      "identity": {
+        "device": 26,
+        "inode": 494744,
+        "uid": 999,
+        "gid": 991,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 89749,
+        "mtimeNS": "1797046670800186486",
+        "ctimeNS": "1797046670800186486"
+      },
+      "ok": true,
+      "returncode": 0,
+      "duration": 0.06,
+      "truncated": false
+    },
+    {
+      "offset": 30000,
+      "bytes": 30000,
+      "sha256": "2d667e21778dec258b1ec9716ae28f602356559f7455a39667eeffac12d9a8d3",
+      "identity": {
+        "device": 26,
+        "inode": 494744,
+        "uid": 999,
+        "gid": 991,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 89749,
+        "mtimeNS": "1797046670800186486",
+        "ctimeNS": "1797046670800186486"
+      },
+      "ok": true,
+      "returncode": 0,
+      "duration": 0.06,
+      "truncated": false
+    },
+    {
+      "offset": 60000,
+      "bytes": 29749,
+      "sha256": "1775ced9927574b88bcaea4fe6078be7b56daa47395687821bf32ae20d07b903",
+      "identity": {
+        "device": 26,
+        "inode": 494744,
+        "uid": 999,
+        "gid": 991,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 89749,
+        "mtimeNS": "1797046670800186486",
+        "ctimeNS": "1797046670800186486"
+      },
+      "ok": true,
+      "returncode": 0,
+      "duration": 0.07,
+      "truncated": false
+    }
+  ],
+  "readerSource": "import os,sys,json,stat,hashlib,base64,signal\nfrom pathlib import Path\nsignal.alarm(15)\np=Path(\"/dev/shm/shortcuts-live-activity-types-3be487f3-01/RESULT.json\")\nexpected=json.loads(sys.argv[1]);offset=int(sys.argv[2]);assert offset in (0,30000,60000)\nassert os.getuid()==999 and str(p.resolve())==str(p)\ndef ident(s):return dict(device=s.st_dev,inode=s.st_ino,uid=s.st_uid,gid=s.st_gid,mode=stat.S_IMODE(s.st_mode),nlink=s.st_nlink,bytes=s.st_size,mtimeNS=str(s.st_mtime_ns),ctimeNS=str(s.st_ctime_ns))\nbefore=p.lstat();assert stat.S_ISREG(before.st_mode)\nfor k,v in ident(before).items():assert expected[k]==v,(k,v)\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n assert ident(os.fstat(fd))==ident(before)\n with os.fdopen(fd,\"rb\",closefd=False) as f:raw=f.read(89750)\n assert ident(os.fstat(fd))==ident(before)\nfinally:os.close(fd)\nassert ident(p.lstat())==ident(before)\nassert len(raw)==89749 and hashlib.sha256(raw).hexdigest()==\"1904291c80b7bef68c67141e2f9b972c5eac4c203dc1fe383dfbc36838c2db59\"\nchunk=raw[offset:offset+30000]\nprint(json.dumps({\"offset\":offset,\"bytes\":len(chunk),\"sha256\":hashlib.sha256(chunk).hexdigest(),\"base64\":base64.b64encode(chunk).decode(\"ascii\"),\"identity\":ident(before)},separators=(\",\",\":\")))\n",
+  "assembledResult": {
+    "gitBlob": "ab2ffcb4755ae79e95a77355c4387bf050c540d3",
+    "bytes": 89749,
+    "sha256": "1904291c80b7bef68c67141e2f9b972c5eac4c203dc1fe383dfbc36838c2db59",
+    "fullReadback": true
+  },
+  "matchesCompleteOriginalJobReceipt": true,
+  "testsRepeated": false,
+  "filesWrittenToTarget": false
+}

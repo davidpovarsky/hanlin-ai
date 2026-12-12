@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "argv": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/shortcuts-runtime-refresh-20261211-0553-3be487f3/OPERATE-ORIGINAL-REFRESH-03.mjs"
+  ],
+  "startedAt": "2026-12-11T06:25:27.118107+00:00",
+  "finishedAt": "2026-12-11T06:25:55.014738+00:00",
+  "durationSeconds": 27.896628436050378,
+  "returncode": 0,
+  "stopReason": null,
+  "processGroupAbsent": true,
+  "peakObservedGroupRSSBytes": 141385728,
+  "ownedPeakObservedBytes": 58428847,
+  "freeBefore": 5341573120,
+  "freeAfter": 5326057472,
+  "operationSHA256": "7da2ab28b578243d5ab0c25185a4bbc76f5957c607eab900e6bc13726cc85635",
+  "stdout": "{\"phase\":\"archive-authenticated\",\"name\":\"@expo/ui\",\"bytes\":3022138,\"members\":1688,\"sha256\":\"559c84d9d72234fb5df033794e94dfb04cd6f99989f14685c3abbb397dc3f37c\"}\n{\"phase\":\"archive-authenticated\",\"name\":\"expo-modules-core\",\"bytes\":35542840,\"members\":987,\"sha256\":\"bb1bcaac52c1409fa58bb7268bae8eed9b472acb91c1653687013890e1a27524\"}\n{\"phase\":\"archive-authenticated\",\"name\":\"expo-widgets\",\"bytes\":121725,\"members\":219,\"sha256\":\"438dec5be1800a7b2bc9dd6987f15a9226831a54aec94e1243a1075a8e1fa670\"}\n{\"phase\":\"original-export-started\",\"at\":\"2026-12-11T06:25:28.004Z\",\"sourceGit\":\"25c88f07a76b964f6730121ae3268a196a7db729\"}\n{\"phase\":\"complete\",\"status\":\"SOURCE_REFRESH_COMPLETE_REQUIRES_REVIEW\",\"scriptWidgetCommit\":\"632ed5bc1e8f1b8447a0f6b8299ca04e3915434b\",\"outputFiles\":266,\"outputBytes\":7726204,\"nativeSourceChanges\":9,\"typeRow\":{\"path\":\"Scripts/MiniApps/scriptwidget/components.d.ts\",\"mode\":\"100644\",\"bytes\":5240,\"sha256\":\"6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651\",\"gitBlob\":\"da341551b8e60ff9e8bbcc42c6f277e7c64ad595\"}}\n",
+  "stderr": "",
+  "refreshResultExists": true,
+  "completeOutputMapExists": true,
+  "actualSourceClosureGit": "02aca6991b12a109b25b3797dc43f75516a2b06e"
+}

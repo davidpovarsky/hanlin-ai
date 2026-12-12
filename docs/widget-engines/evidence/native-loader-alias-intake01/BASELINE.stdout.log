@@ -1,0 +1,65 @@
+✖ NativeScript ignores local require bindings without hiding unbound packages in another emitted file (5132.121749ms)
+✔ NativeScript retains undeclared packages loaded by a genuine createRequire binding (3151.386413ms)
+✖ NativeScript retains packages loaded through a renamed createRequire binding (2835.296191ms)
+✖ NativeScript retains packages loaded through an alias of a genuine loader (2546.007992ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14273.6354
+
+✖ failing tests:
+
+test at AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:889:1
+✖ NativeScript ignores local require bindings without hiding unbound packages in another emitted file (5132.121749ms)
+  AssertionError [ERR_ASSERTION]: {"schemaVersion":1,"engine":"nativescript","operation":"build","succeeded":false,"diagnostics":[{"code":"MINIAPP_AUTHORING_FAILED","category":"error","message":"Original runtime package is not installed in the project or host SDK: local data","remediation":"Read get_miniapp_sdk for this installed host, repair the source/configuration, then validate again."}],"sourceRoot":"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01/baseline/tmp/hanlin-authoring-s1kq2R/project","sdk":{"packageVersions":{"typescript":"6.0.3","@nativescript/core":"9.1.0","@nativescript/ios":"9.1.0"},"manifestSHA256":"4a0cf0466d4a7a626985c914d51a68aed8da0d72ff94334cbf88217cbfd23ebe","compilerVersion":"6.0.3"},"typecheck":{"strict":true,"checkJs":false,"skipLibCheck":false,"dependencyDeclarationsChecked":true}}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01/baseline/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:914:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:961:1
+✖ NativeScript retains packages loaded through a renamed createRequire binding (2835.296191ms)
+  AssertionError [ERR_ASSERTION]: RENAMED_CREATE_REQUIRE_PACKAGE_NOT_COPIED
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01/baseline/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:1001:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:1011:1
+✖ NativeScript retains packages loaded through an alias of a genuine loader (2546.007992ms)
+  AssertionError [ERR_ASSERTION]: {"marker":"ALIASED_CREATE_REQUIRE_PACKAGE_NOT_COPIED","report":{"schemaVersion":1,"engine":"nativescript","operation":"build","succeeded":true,"diagnostics":[],"sourceRoot":"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01/baseline/tmp/hanlin-authoring-JM5pcl/project","sdk":{"packageVersions":{"typescript":"6.0.3","@nativescript/core":"9.1.0","@nativescript/ios":"9.1.0"},"manifestSHA256":"4a0cf0466d4a7a626985c914d51a68aed8da0d72ff94334cbf88217cbfd23ebe","compilerVersion":"6.0.3"},"typecheck":{"strict":true,"checkJs":false,"skipLibCheck":false,"dependencyDeclarationsChecked":true},"preparedPackagePath":"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01/baseline/tmp/hanlin-authoring-JM5pcl/prepared-loader-alias"}}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01/baseline/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:1055:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

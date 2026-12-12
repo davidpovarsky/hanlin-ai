@@ -1,5 +1,6 @@
 import AppIntents
 import Foundation
+import HanlinExtensionContracts
 import HanlinPlatformContracts
 @testable import HanlinScriptExtensions
 import Testing
@@ -555,5 +556,48 @@ extension HanlinInvocationQueueTests {
         #expect(repeated == completed)
         #expect(try Data(contentsOf: terminalFile) == terminalBytes)
         #expect(try Data(contentsOf: otherFile) == otherBytes)
+    }
+}
+
+extension HanlinInvocationQueueTests {
+    @Test func preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution() async throws {
+        try #require(!Task.isCancelled)
+        // The original package test process has no app-owned host configuration.
+        try #require(Bundle.main.object(
+            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
+        let validID = UUID()
+        do {
+            _ = try await HanlinCancelInvocationIntent(invocationID: validID).perform()
+            Issue.record("An unconfigured package test host unexpectedly returned a cancellation status.")
+            return
+        } catch HanlinExtensionConfigurationError.notConfigured {}
+
+        for invalid in ["", "latest", "../ResumeQueue", validID.uuidString + "/result"] {
+            let invalidRequest = Task<Void, Error> {
+                var intent = HanlinCancelInvocationIntent()
+                intent.invocationID = invalid
+                withUnsafeCurrentTask { $0?.cancel() }
+                try #require(Task.isCancelled)
+                _ = try await intent.perform()
+            }
+            do {
+                try await invalidRequest.value
+                Issue.record("A pre-cancelled public cancellation accepted an invalid invocation identifier.")
+            } catch HanlinGetInvocationResultError.invalidInvocation {}
+            try #require(!Task.isCancelled)
+        }
+
+        let request = Task<Void, Error> {
+            let intent = HanlinCancelInvocationIntent(invocationID: validID)
+            // Cancel this task before its first public perform await; no scheduling race.
+            withUnsafeCurrentTask { $0?.cancel() }
+            try #require(Task.isCancelled)
+            _ = try await intent.perform()
+        }
+        do {
+            try await request.value
+            Issue.record("A pre-cancelled public cancellation returned a status.")
+        } catch is CancellationError {}
+        #expect(!Task.isCancelled)
     }
 }

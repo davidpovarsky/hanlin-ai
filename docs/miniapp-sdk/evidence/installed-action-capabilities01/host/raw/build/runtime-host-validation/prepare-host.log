@@ -1,0 +1,478 @@
+[MiniApps] Preparing original npm inputs: No verified original npm installation receipt. Run Scripts/MiniApps/install-tooling.mjs for /home/runner/work/hanlin-ai/hanlin-ai/Scripts/Expo
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @babel/plugin-transform-arrow-functions@7.29.7
+npm warn Found: @babel/core@7.29.7
+npm warn node_modules/@babel/core
+npm warn   dev @babel/core@"^7.26.0" from the root project
+npm warn   59 more (@babel/helper-create-class-features-plugin, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @babel/core@"^7.0.0-0" from @babel/plugin-transform-arrow-functions@7.29.7
+npm warn node_modules/@babel/plugin-transform-arrow-functions
+npm warn   @babel/plugin-transform-arrow-functions@"^7.27.1" from react-native-worklets@0.13.0
+npm warn   node_modules/react-native-worklets
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @babel/plugin-transform-shorthand-properties@7.29.7
+npm warn Found: @babel/core@7.29.7
+npm warn node_modules/@babel/core
+npm warn   dev @babel/core@"^7.26.0" from the root project
+npm warn   59 more (@babel/helper-create-class-features-plugin, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @babel/core@"^7.0.0-0" from @babel/plugin-transform-shorthand-properties@7.29.7
+npm warn node_modules/@babel/plugin-transform-shorthand-properties
+npm warn   @babel/plugin-transform-shorthand-properties@"^7.27.1" from react-native-worklets@0.13.0
+npm warn   node_modules/react-native-worklets
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @babel/plugin-transform-template-literals@7.29.7
+npm warn Found: @babel/core@7.29.7
+npm warn node_modules/@babel/core
+npm warn   dev @babel/core@"^7.26.0" from the root project
+npm warn   59 more (@babel/helper-create-class-features-plugin, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @babel/core@"^7.0.0-0" from @babel/plugin-transform-template-literals@7.29.7
+npm warn node_modules/@babel/plugin-transform-template-literals
+npm warn   @babel/plugin-transform-template-literals@"^7.27.1" from react-native-worklets@0.13.0
+npm warn   node_modules/react-native-worklets
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @babel/preset-typescript@7.29.7
+npm warn Found: @babel/core@7.29.7
+npm warn node_modules/@babel/core
+npm warn   dev @babel/core@"^7.26.0" from the root project
+npm warn   59 more (@babel/helper-create-class-features-plugin, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @babel/core@"^7.0.0-0" from @babel/preset-typescript@7.29.7
+npm warn node_modules/@babel/preset-typescript
+npm warn   @babel/preset-typescript@"^7.23.0" from babel-preset-expo@58.0.26
+npm warn   node_modules/babel-preset-expo
+npm warn   1 more (react-native-worklets)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-native-worklets@0.13.0
+npm warn Found: @babel/core@7.29.7
+npm warn node_modules/@babel/core
+npm warn   dev @babel/core@"^7.26.0" from the root project
+npm warn   59 more (@babel/helper-create-class-features-plugin, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @babel/core@"*" from react-native-worklets@0.13.0
+npm warn node_modules/react-native-worklets
+npm warn   react-native-worklets@"0.13.0" from the root project
+npm warn   3 more (@expo/ui, @nativescript/react-native, expo-modules-core)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-native-worklets@0.13.0
+npm warn Found: @react-native/metro-config@0.88.1
+npm warn node_modules/@react-native/metro-config
+npm warn   dev @react-native/metro-config@"0.88.1" from the root project
+npm warn   1 more (@react-native/community-cli-plugin)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer @react-native/metro-config@"*" from react-native-worklets@0.13.0
+npm warn node_modules/react-native-worklets
+npm warn   react-native-worklets@"0.13.0" from the root project
+npm warn   3 more (@expo/ui, @nativescript/react-native, expo-modules-core)
+
+added 688 packages in 11s
+{"status":"installed","toolingRoot":"/home/runner/work/hanlin-ai/hanlin-ai/Scripts/Expo","files":19598,"packages":645}
+[MiniApps] Preparing original npm inputs: No verified original npm installation receipt. Run Scripts/MiniApps/install-tooling.mjs for /home/runner/work/hanlin-ai/hanlin-ai/Scripts/NativeScript
+npm warn deprecated source-map-resolve@0.6.0: See https://github.com/lydell/source-map-resolve#deprecated
+
+added 205 packages in 4s
+{"status":"installed","toolingRoot":"/home/runner/work/hanlin-ai/hanlin-ai/Scripts/NativeScript","files":5969,"packages":142}
+PASS: five exact pinned declaration-file corrections; no skipLibCheck or runtime changes.
+ScriptWidget catalog: 29 component declarations generated from original source.
+Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.
+PASS: SDK source inventory matches 104 sources and 223 local public exports.
+Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.
+PASS: 100 unique source-backed reachability cells; no E2E pass inferred.
+
+added 1 package in 286ms
+{"output":"/home/runner/work/_temp/hanlin-runtime-host.KAhNtnx8/MiniAppSDK","inputSHA256":"3ee01b01801a093134216db69e253564fa27a6414fd8018e2daf93222f15de8c","files":25759,"engines":["expo","nativescript","scriptwidget"]}
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 166 packages in 2s
+{"package":"@yarnpkg/shell","version":"4.1.3","files":5}
+{"unicode":"16.0","patterns":3,"comparedPerPattern":1114112,"ranges":736,"upstreamSHA256":"1847afd90236234c0797bd072647aca486a027c6ff696029e294b742985b57fb","patchedSHA256":"35d8582e121e974a0bd611fd2e628f5ea7c992ada05fc584b8eb1be57c575e85"}
+{"compiler":"0.10.0","originalParserReproduced":true,"grammarSHA256":"7471bb6efa3ffc8cafeeb73ae5443121d8f98fd55c12e04e3d2595f3ff25024f","parserSHA256":"cc894ae3938649fc62037e0a574ad3cded99c9771e4e042a2d893185789a47ef"}
+
+> hanlin-runtime-host@2.0.0 test
+> node --test Tests/*.test.mjs
+
+✔ original compiler accepts the real custom runtime import and retains typed output (4120.976843ms)
+✔ original strict diagnostics still reject incompatible native parameters and results (1731.501257ms)
+✔ type overlays are virtual, content-addressed and tied to the actual SDK module (2.132161ms)
+✔ JavaScriptCore type overlay preserves synchronous native results (0.363622ms)
+✔ real archive inventory exceeds former file/size caps with bounded I/O and preserves caller budgets (5146.611548ms)
+✔ actual CLI Worker resolves extensionless scripts and directory mains using Node resolution (159.269154ms)
+✔ runtime probe retries opaque Worker exits and loader diagnostics from stderr (1.585185ms)
+✔ unused client stdio and cross-spawn code do not reject the selected server path (127.484739ms)
+✔ direct-blocked may import child_process without executing it (84.924371ms)
+✔ esm-import-only may import child_process without executing it (78.19936ms)
+✔ transitive-blocked may import child_process without executing it (82.138294ms)
+✔ commonjs-blocked may import child_process without executing it (81.861833ms)
+✔ dynamic-blocked may import child_process without executing it (96.983475ms)
+✔ get-builtin-blocked may import child_process without executing it (80.076368ms)
+✔ spawn-call is rejected when subprocess execution is attempted (57.000468ms)
+✔ exec-call is rejected when subprocess execution is attempted (73.890875ms)
+✔ exec-file-call is rejected when subprocess execution is attempted (70.552884ms)
+✔ fork-call is rejected when subprocess execution is attempted (59.860873ms)
+✔ spawn-sync-call is rejected when subprocess execution is attempted (60.025548ms)
+✔ exec-sync-call is rejected when subprocess execution is attempted (63.571516ms)
+✔ exec-file-sync-call is rejected when subprocess execution is attempted (59.289674ms)
+✔ child-process-bypass is rejected when subprocess execution is attempted (101.953877ms)
+✔ fork-child-call is rejected when subprocess execution is attempted (68.108874ms)
+✔ commonjs-spawn-call is rejected when subprocess execution is attempted (64.256114ms)
+✔ get-builtin-call is rejected when subprocess execution is attempted (72.38674ms)
+✔ transitive-call is rejected when subprocess execution is attempted (66.65867ms)
+✔ cluster-blocked is rejected by the Worker runtime policy (94.478319ms)
+✔ binding-blocked is rejected by the Worker runtime policy (76.418127ms)
+✔ process-wrap-blocked is rejected by the Worker runtime policy (66.559299ms)
+✔ unreachable native build material is inventory, not an execution-path rejection (88.09232ms)
+✔ bounded concurrent archive scanning preserves serial safety results (9.083697ms)
+✔ only the selected reachable TypeScript entry is compiled by the Worker loader (535.853894ms)
+✔ a native addon actually resolved by the selected entry is rejected (63.847214ms)
+✔ archive safety rejects a symlink that escapes packageRoot (4.952934ms)
+✔ canonical parent aliases do not make a contained entry point appear to escape (88.453927ms)
+✔ execution-path analysis requires an explicit selected entry point (1.821819ms)
+✔ runtime probe bounds forced shutdown after MCP protocol success (1062.977501ms)
+✔ the production installer rejects executed child_process and preserves the prior package (388.216498ms)
+✔ MCP probe forwards explicitly supplied paths and credentials after bootstrap without argv caps (224.496459ms)
+✔ owned UTF-8 input remains strict without ICU TextDecoder, including scalar splits and BOM (63.992343ms)
+✔ actual authenticated HTTP control executes >32MiB Unicode input with exact durable hashes and no replay (1848.912593ms)
+✔ wrong digest, size, identity and invalid UTF8 preserve failed input without executing its source (18.745683ms)
+✔ interruption during claimed input preparation settles the original ID without a Worker or later replay (113.673769ms)
+✔ never-started receipts and nonregular inbox paths cannot be claimed as fresh execution (13.58498ms)
+✔ actual process termination during preflight recovers the claimed input as interrupted without source replay (115.033781ms)
+✔ ordinary cancellation before POST persists the first cause and prevents delayed file or Host operation side effects (7.492368ms)
+✔ cancelling an unregistered pre-existing journal never overwrites or classifies its history as never-started (8.056947ms)
+✔ Host-generated child job identity reaches input validation and its durable receipt (87.756516ms)
+✔ actual Worker interruption retains its cause and full output through reopen (63.272563ms)
+✔ late Host operation completion cannot erase an already requested system interruption (85.006255ms)
+✔ interruption before POST or during journal creation cannot start or replay side effects (23.809796ms)
+✔ esm resolves workspace modules and local exports before pinned global packages (138.456145ms)
+✔ commonjs resolves workspace modules and local exports before pinned global packages (144.770089ms)
+✔ managed CLI preload does not configure or leak its private bootstrap into nested Workers (131.903978ms)
+✔ Host command wait wakes for actual requests and aborts without cancelling the execution (321.517214ms)
+✔ full stdout and stderr survive preview limits and store reopen with verified hashes (1652.550087ms)
+✔ ordinary event-loop work finishes after module evaluation without being terminated early (202.781619ms)
+✔ explicit timeout retains partial output and is distinct from user cancellation (1509.002807ms)
+✔ explicit cancellation terminates the actual worker and retains partial output (61.235474ms)
+﹣ actual Node job crosses 300 seconds with no hidden deadline (0.1549ms) # SKIP
+✔ a later nonzero exit cannot be hidden by an earlier successful module export (49.227266ms)
+✔ user worker messages cannot hide the final module result (80.79819ms)
+✔ a restored job with no opened streams has an empty lossless output page (6.616054ms)
+✔ actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout (307.628756ms)
+✔ actual ESM CLI errors and exit status are retained without interpreting user messages as results (103.926171ms)
+✔ CLI cancellation stops the actual main and retains partial output; launch environment is frozen (47.067396ms)
+✔ user PATH HOME and NODE_OPTIONS apply to the job without reconfiguring Worker bootstrap (101.286967ms)
+✔ approved Skill job does not inherit host secrets and keeps its explicit environment (44.57659ms)
+✔ Fetch transport follows actual WebAssembly availability (1.064818ms)
+✔ real JITless Node supports Fetch request, streaming, clone, redirects, gzip, multipart and abort (348.703958ms)
+✔ native Fetch reference proves TLS, SRI and actual controlled Proxy routing (430.853207ms)
+✔ Host readiness and unauthorized requests do not initialize optional package or shell modules (229.493452ms)
+✔ A delayed package import leaves health responsive and then runs original package and capability routes (1692.744603ms)
+✔ A durable install is admitted and cancellable while its original package module is still loading (510.844635ms)
+✔ An optional module initialization failure settles its admitted job and preserves the ready Host (150.390523ms)
+✔ Install HTTP progress uses the admitted journal identity: generated (140.109821ms)
+✔ Install HTTP progress uses the admitted journal identity: uppercase (219.334399ms)
+✔ Execution HTTP requires a declared workspace: omitted (173.189826ms)
+✔ Execution HTTP requires a declared workspace: empty (141.43843ms)
+✔ Execution HTTP requires a declared workspace: null (113.09238ms)
+✔ Execution HTTP requires a declared workspace: array (120.104164ms)
+✔ Execution HTTP keeps explicit external, relative and linked workspaces available (247.096127ms)
+✔ actual published Yarn patch is idempotent and refuses changed bytes or versions (147.318865ms)
+✔ Host operation survives observer loss and retains complete progress, UTF8 previews, digests and reopen (25.139701ms)
+✔ Host cancellation stays requested until the real asynchronous operation drains (19.261282ms)
+✔ a real Host journal failure aborts extraction and exposes failed in-memory status with partial output (10.354005ms)
+✔ Host operation claims real oversized owned inputs before invoking the existing callback and never replays (336.647157ms)
+✔ Host operation ingress rejects changed input identity without executing its callback and retains the real bytes (5.211399ms)
+✔ Host operation callback receives its reserved journal identity: generated (7.228624ms)
+✔ Host operation callback receives its reserved journal identity: uppercase (6.193969ms)
+✔ Host operation callback receives its reserved journal identity: artifact (8.342128ms)
+✔ worker stdin and stdout remain isolated for multiple servers (75.834784ms)
+✔ lifecycle scripts retain native execution metadata while incompatible engines remain rejected (1.086038ms)
+✔ integrity mismatch fails closed (1.189322ms)
+✔ install cancellation aborts work (0.38873ms)
+✔ multiple package bins are listed and an explicit path preserves its bin name (0.848252ms)
+✔ unknown legacy transactions preserve both the installed package and its backup (13.158493ms)
+✔ host redirects npm state before preview and install modules initialize (12601.587879ms)
+✔ worker terminal status is observable only after its actual atomic journal rename (63.357455ms)
+✔ operation terminal status is observable only after its actual atomic journal rename (13.95969ms)
+✔ a real Host POST header alone does not order an unentered stdin job before a later cancellation (475.317371ms)
+✔ joined original cancel ACK prevents a post-header/pre-stdin request from arriving after its cancellation (427.876735ms)
+✔ joined original interrupt ACK prevents a post-header/pre-stdin request from arriving after its cancellation (482.794699ms)
+✔ false original cancellation ACK is resolved by the exact already-completed terminal journal (497.821055ms)
+✔ an unknown status and failed original cancellation persistence do not create a usable terminal receipt (493.070661ms)
+✔ pending MCP replay reaches natural HTTP EOF when Stop overlaps spool removal (273.709557ms)
+ℹ Owned Host fixture closure: {"pid":3373,"signals":[{"signal":"SIGTERM","accepted":true}],"exit":{"code":null,"signal":"SIGTERM"},"spawnError":null,"closed":true,"forced":false}
+✔ pending MCP attachment preserves older spool before the next frame in the same Worker batch (196.299574ms)
+ℹ Owned Host fixture closure: {"pid":3386,"signals":[{"signal":"SIGTERM","accepted":true}],"exit":{"code":null,"signal":"SIGTERM"},"spawnError":null,"closed":true,"forced":false}
+✔ actual MCP installation executes lifecycle before initialize/tools-list and preserves the prior server after failure (3842.967574ms)
+✔ actual MCP tools/list above the former one-MiB probe cap passes by default (156.153759ms)
+✔ ordinary installation probes a real >one-MiB schema after the former thirty-second deadline and journals exact output (31500.046864ms)
+✔ a stopped probe cancels its actual Worker without waiting for a protocol timeout (1168.632895ms)
+✔ exit zero without a protocol response fails promptly instead of waiting forever (71.686553ms)
+✔ complete protocol reply immediately followed by exit zero remains a valid probe (92.666148ms)
+✔ a caller-selected probe byte budget is honored without a hidden minimum (108.749594ms)
+✔ real MCP HTTP transport retains >eight-MiB disconnected frames, accepts owned >ten-MiB input, and binds generation (2691.045804ms)
+✔ cancelling an actual pending MCP startup settles the managed job and permits a clean later generation (3304.899811ms)
+✔ MCP generations retain actual late Worker imports across commit, rollback and process-style reopen (57.936153ms)
+✔ both engines require dedicated source declarations and a real optional renderer ID (2.890063ms)
+✔ malformed IDs, action schemas and renderer metadata cannot become attachable capabilities (0.663625ms)
+✔ case-distinct assistant action IDs dispatch separately through both generated wrappers (19.580214ms)
+✔ configuration validates nested catalogs, unique keys and geographic bounds (0.439164ms)
+✔ generated NativeScript wrapper registers only declared actions and preserves separate configuration (3.864212ms)
+✔ missing exports remain error handlers and non-JSON output is rejected (3.108784ms)
+✔ public and canonical JSON schemas share the exact assistant configuration contract (1.863076ms)
+✔ native temporal composer defaults survive both engine declarations without timezone normalization (0.866727ms)
+✔ temporal inputs reject invalid dates, hidden suffixes, missing zones and reversed ranges (0.600436ms)
+✔ duration preserves caller bounds without a product maximum (0.242535ms)
+✔ Swift, authoring types and both published schemas expose the same temporal kinds (3.078808ms)
+✔ real TypeScript reports semantic errors with original source locations (1906.339117ms)
+✔ validation uses actual original package declarations from the supplied SDK (2070.866618ms)
+✔ NativeScript package emits a runnable ESM graph and retains exact editable sources (2548.372387ms)
+✔ NativeScript preserves authored CommonJS JavaScript and its source-map mode (2080.734065ms)
+✔ import rechecks retained source and ignores a stale successful report (2966.171612ms)
+✔ ScriptWidget keeps original source and its explicit ABI declaration (955.754698ms)
+✔ failed typecheck emits no package (985.189531ms)
+✔ a requested existing output directory is preserved (1335.930397ms)
+✔ SDK discovery reads its real manifest and requested documentation (12.883118ms)
+✔ bundle-only imports do not receive a fabricated source typecheck pass (6.507261ms)
+✔ modified compiled output is rejected even when retained TypeScript is still valid (3003.309318ms)
+✔ the real CLI archives and revalidates retained source, diagnostics and output identity (7585.091625ms)
+✔ compiler-used sources named build or dist survive source retention and archive revalidation (4376.052001ms)
+✔ NativeScript preserves the original npm runtime package rather than leaving an unresolved bare import (4907.641758ms)
+✔ dedicated assistant build preserves the app entry without executing it and validates named exports (4098.879674ms)
+✔ widget Host metadata validates both app engines and preserves ordinary JSON or explicit null through build (11885.582117ms)
+✔ invalid widget Host declarations return structured diagnostics and never create a package (22844.869465ms)
+✔ the exported system-surface declaration is checked by the real TypeScript compiler (5487.208079ms)
+✔ prepared capture and Spotlight actions validate against each containing app engine (2216.955506ms)
+✔ invalid prepared capture actions stop packaging with actionable source diagnostics (8445.446476ms)
+✔ system native presentations require keyboard and notification source declarations (1238.61597ms)
+✔ custom output inside the source project is excluded from retained authoring sources (3948.764049ms)
+✔ retained source rejects a link outside the authored project and cleans only its new output (1185.530855ms)
+✔ retained source materializes internal relative links without collecting aliased build output (2704.731412ms)
+✔ resource selection excludes the whole canonical package output from source and runtime resources (2750.922466ms)
+✔ authoring build receipt failure cannot publish success or keep its partial package (1489.333899ms)
+✔ authoring build receipt success agrees with the returned package and survives revalidation (2387.869921ms)
+✔ OpenUI native presentations preserve original source and exact profile through authoring (5383.165334ms)
+✔ OpenUI native declarations reject invalid profile pins and widget-only fields (28512.783109ms)
+✔ OpenUI native sources retain original path containment and reject invalid text envelopes (11821.601958ms)
+✔ native widget presentation discriminators preserve legacy declarations and reject unknown types (7583.186302ms)
+✔ OpenUI package copies refuse generated files and directory or ancestor conflicts (10289.00507ms)
+✔ OpenUI package copies preserve retained sources and future authoring receipts (9418.552674ms)
+✔ OpenUI final resource copying cannot replace a prepared package manifest (2375.038511ms)
+✔ OpenUI copies preserve identical resources and ordinary sibling names (4225.522545ms)
+✔ OpenUI protected paths use the original archive collision identity (9867.848666ms)
+✔ OpenUI archive identity comparison preserves raw ordinary sibling paths (3419.962039ms)
+✔ NativeScript ignores local require bindings without hiding unbound packages in another emitted file (2473.799573ms)
+✔ NativeScript retains undeclared packages loaded by a genuine createRequire binding (2567.788025ms)
+✔ NativeScript retains packages loaded through a renamed createRequire binding (2299.632637ms)
+✔ NativeScript retains packages loaded through an alias of a genuine loader (2547.292856ms)
+✔ NativeScript retains packages resolved through a genuine runtime loader (2545.594838ms)
+✔ NativeScript includes explicit SDK declaration roots for ESM and CommonJS types (3870.623467ms)
+✔ Expo resources cannot replace generated bundles or source maps (5922.157273ms)
+✔ outline navigates nested original components without evaluating source (4025.240392ms)
+✔ outline retains verified descendants when a local wrapper is not from the SDK (515.733681ms)
+✔ outline delegates spread and callback eligibility to original visual authority (492.750878ms)
+✔ outline NativeScript assignments preserve original read-only properties (527.292522ms)
+✔ outline source IDs and caret ranges preserve exact Unicode bytes and UTF-16 (932.351386ms)
+✔ outline does not accept absent SDK package-version provenance (467.018025ms)
+✔ outline is opt-in and runtime source never claims MiniApp component support (979.037646ms)
+✔ outline rejects malformed opt-in instead of silently treating it as a request (5.338162ms)
+✔ outline authenticates every repeated component and records query cost (568.238126ms)
+ℹ {"componentCount":41,"elapsedMilliseconds":561.0569469999991,"compiler":"6.0.3"}
+✔ outline omits incomplete original inspections while preserving valid descendants (935.734004ms)
+✔ original TypeScript supplies member completion and declaration documentation (913.49775ms)
+✔ original TypeScript provides active parameter hints and UTF-16 positions (560.357398ms)
+✔ unsaved overlay diagnostics use canonical strict compiler and never rewrite source (485.572023ms)
+✔ editor refuses cursor and project path escapes, including symlinks (9.176439ms)
+✔ original runtime editor completes catalog operation IDs, parameters and results (264.530325ms)
+✔ original MiniApp facade receives generated native parameter and result help (454.079411ms)
+✔ same source revision receives fresh completions when native catalog bytes change (202.706454ms)
+✔ JavaScriptCore completion follows the existing synchronous Apple global (115.510587ms)
+✔ visual Expo literals come from the original checker and exact SDK declaration (145.474222ms)
+✔ visual Expo proposal preserves UTF-16 surroundings and validates through the original compiler (630.72873ms)
+✔ visual NativeScript assignment uses its actual class and round-trips a numeric setter (546.956079ms)
+✔ visual original literal enum rejects values that are absent from its declaration (657.846283ms)
+✔ visual edit rejects stale source versions and equal-version changed bytes (365.181683ms)
+✔ visual edit rejects changed original SDK and native declaration identities (385.783588ms)
+✔ visual JSX spreads and dynamic callbacks never authorize literal rewrites (241.179902ms)
+✔ visual NativeScript readonly and nonliteral properties remain explicit unsupported nodes (542.3379ms)
+✔ visual local components cannot impersonate this engine original SDK declarations (103.852763ms)
+✔ visual implicit boolean insertion is AST-bounded and validates without rewriting its neighbors (450.67526ms)
+✔ visual requests cannot supply their own spans or nonfinite numeric values (432.369891ms)
+✔ visual declaration revision changes retire old property identities without a fabricated edit (214.810157ms)
+✔ visual declaration symlinks outside the original SDK never expose editable provenance (107.263076ms)
+✔ visual provenance rejects both missing version authority (106.308395ms)
+✔ visual provenance rejects empty version authority (91.710771ms)
+✔ visual provenance rejects whitespace version authority (87.813838ms)
+✔ visual provenance rejects padded version authority (133.02543ms)
+✔ visual provenance rejects missing manifest entry version authority (130.487066ms)
+✔ visual provenance rejects inherited manifest entry version authority (184.744965ms)
+✔ visual provenance rejects inherited package field version authority (184.669874ms)
+✔ canonical module and type references use the supplied SDK while retaining its nested dependency (1813.399076ms)
+✔ NativeScript emission and copied bodies agree with canonical types and preserve project aliases and extra dependencies (2625.656713ms)
+✔ missing canonical exports, configs and SDK dependencies never resolve from ancestor packages (4066.033194ms)
+✔ bindings use original concrete types for values and event handlers (1472.136207ms)
+✔ bindings exclude any, unknown, nested any, type-only imports and unsafe lexical values (1073.491976ms)
+✔ bindings accept destructured state and current dynamic references without declaring state (876.109832ms)
+✔ binding proposal preserves UTF16 bytes, unrelated diagnostics, original snapshot and saved source (3813.375896ms)
+✔ binding proposal rejects new identical errors at a different original compiler span (3242.250691ms)
+✔ binding proposal reauthenticates source revision, SDK manifest and Apple types (2867.284447ms)
+✔ binding proposal rechecks an imported project value when its type changes on disk (1388.267582ms)
+✔ NativeScript bindings retain original writable-property policy and assignment printer (4072.676717ms)
+✔ binding inspection preserves spread, duplicate and non-MiniApp rejection (1255.525227ms)
+✔ binding candidate IDs reject arbitrary code and malformed or combined edit requests (1955.624066ms)
+✔ binding collection is opt-in and component outline never enumerates binding candidates (1120.246938ms)
+✔ a failed original proposal analysis restores source and snapshot generation before disposal (2308.743754ms)
+✔ catalog and import enumeration are opt-in and use original public JSX exports only (2358.302513ms)
+✔ original import producer and JSX factory compose a typed Unicode child without writing the project (5414.979586ms)
+✔ existing aliases and namespaces preserve nested children and require no import mutation (8284.56441ms)
+✔ original import actions can add a public SDK module and can edit imports following the selected parent (8742.315205ms)
+✔ required handlers and objects use safe original bindings including imported project values (4238.819707ms)
+✔ required text children are explicit and unsupported required values remain unavailable (6736.624569ms)
+✔ void, explicit, spread, duplicate, incomplete and foreign parents cannot accept a child edit (4290.127101ms)
+✔ name collisions, type-only imports and foreign original import edits cannot introduce unrelated code (5996.358973ms)
+✔ composition rejects malformed, stale and incomplete requests before proposing source (8448.679495ms)
+✔ combined import and child edits preserve shifted diagnostics and reject newly unused expect-error directives (7576.301279ms)
+✔ temporary import and proposal programs restore source and versions on success and compiler failure (5099.955577ms)
+✔ composition remains unavailable for non-JSX original runtimes without creating a substitute runtime (622.870711ms)
+✔ original NativeScript unions expose all three length records despite many scalar and template arms (1351.445807ms)
+✔ explicit alternative edits preserve Unicode and every byte outside the authenticated RHS (5210.503828ms)
+✔ an original scalar opening permits only an explicit complete alternative and carries no number implicitly (5444.530054ms)
+✔ declared homogeneous arrays reuse the original ordered value policy and factory (4427.14118ms)
+✔ original writable property and receiver authorities reject readonly private getter and foreign targets (4388.022703ms)
+✔ bindings calls shorthand spreads accessors computed keys and ambiguous literal openings remain read-only (6392.082035ms)
+✔ runtime class objects and unsupported original record shapes never become constructor surrogates (5715.393585ms)
+✔ the original aggregate schema budget allows nine alternatives and visibly rejects exhaustion without truncation (1367.642848ms)
+✔ ordered exact keys and selected schemas reject duplicate unsafe missing and cross-alternative values (8694.44057ms)
+✔ Apply reauthenticates exact source SDK target and alternative identities and rejects combined requests (6420.961914ms)
+✔ original comments and diagnostic multiplicity survive accepted edits and reject newly introduced identical errors (8227.802801ms)
+✔ the same original service restores exact source and version after accepted failed and cancelled proposal analysis (7809.670101ms)
+✔ native enumeration is explicitly opt-in and never queries binding candidates or executes authored source (1526.415696ms)
+✔ the affected original Expo consumer retains insertion replacement and ordered values after exact policy extraction (8488.966452ms)
+✔ missing properties come from original props and omit existing attributes, children and unresolved types (1250.769228ms)
+✔ literal insertion uses the original attribute factory for Unicode strings, numbers, booleans and enums (12329.86653ms)
+✔ named property insertion reuses imported aliases, handler assignability and safe lexical candidates (6482.950359ms)
+✔ one zero-length attribute insertion preserves both JSX forms, whitespace and child content (10242.120857ms)
+✔ missing required property can be explicitly added and original diagnostics are restored after analysis (2963.148682ms)
+✔ property creation preserves rejection for spreads, duplicate attributes, incomplete JSX and local components (2477.112523ms)
+✔ property insertion rejects malformed requests, unsupported values and arbitrary candidate source (5196.234434ms)
+✔ insertion reauthenticates source revision, exact bytes, SDK and still-missing property identity (5084.631988ms)
+✔ zero-span proposals preserve unrelated shifted diagnostics and reject a new identical error at another span (7092.97472ms)
+✔ insertion restores original source and snapshot generation when original proposal analysis fails (2360.317401ms)
+✔ missing-property enumeration is opt-in, absent from outline, and unavailable for NativeScript (2071.05484ms)
+✔ structure is opt-in and shares exactly one original canonical outline per explicit request (2866.762592ms)
+✔ move up and down preserve exact Unicode child bytes, bindings, separators and surrounding source (7675.896226ms)
+✔ removal deletes only the authenticated direct child and never evaluates or saves project source (3256.05865ms)
+✔ comments, dynamic expressions, fragments, text and unverified components are visible direct-child barriers (1345.343454ms)
+✔ ambiguous, incomplete, void and unresolved original parents do not expose structural actions (4275.331784ms)
+✔ empty parents and direct-child boundaries remain truthful while each existing child can be removed (4141.317344ms)
+✔ source, SDK, canonical identities, action and adjacent-neighbor request guards reject stale or forged edits (6074.129994ms)
+✔ the original compiler rejects removal of a required last child and identical-source swaps are not reported as edits (4301.998867ms)
+✔ whole-program diagnostics preserve shifted identical errors and reject a newly duplicated unused directive (7024.416443ms)
+✔ the same original service restores its opening source and revision after a proposal or compiler exception (4463.566447ms)
+✔ existing alias and namespace components retain original identities when reordered without import changes (5894.545463ms)
+✔ request exclusivity and original runtime boundaries remain enforced before any structural action (430.536797ms)
+✔ original schemas expose mixed scalar kinds, optional opaque branches and exact source member order (1487.966659ms)
+✔ array record edits preserve number versus string, Unicode and every byte outside the original JSX span (4667.656851ms)
+✔ missing arrays and records are inserted as one original attribute with explicit typed values (11242.112857ms)
+✔ bound values, calls, spreads, accessors and nonliteral members are preserved as read-only (6499.132589ms)
+✔ unsupported original shapes and exact row, depth, member and byte budgets decline visibly (5686.550268ms)
+✔ ordered input rejects exact and canonical duplicate keys, prototype names, missing fields and invalid scalar kinds (8610.332079ms)
+✔ record enum choices, unchanged values and unknown targets cannot introduce source (4061.501226ms)
+✔ exact source revisions and original SDK revisions are reauthenticated at Apply (4164.785992ms)
+✔ original component authentication rejects spreads, duplicate attributes, incomplete JSX and local components (2502.460775ms)
+✔ original factory keeps comments for value edits and declines structural changes in commented literals (4710.851321ms)
+✔ required structured creation preserves original diagnostic multiplicity and restores source after a proposal (6507.697533ms)
+✔ the same original service restores exact source and revision after proposal-analysis failure (2129.223132ms)
+✔ structured enumeration is opt-in, does not collect bindings and never evaluates the authored source (1949.808296ms)
+✔ explicit esm native command module executes a real CLI and retains complete binary streams (594.882899ms)
+✔ explicit commonjs native command module executes a real CLI and retains complete binary streams (638.034627ms)
+✔ an unattached context never fabricates an execution, PID or successful empty output (1.783996ms)
+✔ actual persistent MCP Worker can inspect the module but cannot inherit a chat command owner (73.217551ms)
+✔ Apple API esm transport keeps simultaneous owners and native error receipts distinct (247.080281ms)
+✔ Apple API commonjs transport keeps simultaneous owners and native error receipts distinct (235.084532ms)
+✔ Apple transport validates payloads and never invents an unattached native result (1.13067ms)
+✔ Apple wire rejects nonfinite values before enqueue so invalid schedules cannot become immediate (0.506721ms)
+✔ workspace esm uses owned command ports and preserves an acknowledged result after receipt failure (178.668794ms)
+✔ workspace commonjs uses owned command ports and preserves an acknowledged result after receipt failure (154.068016ms)
+✔ workspace rejects lossy JSON and has no ambient owner outside an original execution (1.107627ms)
+✔ network diagnostics preserve bounded cyclic AggregateError cause codes (1.735264ms)
+✔ the HTTPS diagnostic never disables TLS or accepts credential-bearing echo URLs (1.153484ms)
+✔ real TLS handshake failures remain failures for both fetch and node:https GET/POST (104.573732ms)
+✔ actual optional failure prunes its required ancestor and cyclic private deps, preserving required/shared builds and journals (1672.554551ms)
+✔ required failures and forged optional flags cannot erase required packages (965.593616ms)
+✔ aborted optional work never becomes an optional success or omission (36.255807ms)
+✔ malformed optional shell syntax is a real journaled build failure, while required syntax remains rejected (1494.848269ms)
+✔ actual registry reify retries previously omitted hooks after an unrelated root version update (953.822529ms)
+✔ actual Arborist tree plans dependency phases, root project phases and skips unchanged build products (68.245996ms)
+✔ immutable package generations preserve old files, reject conflicting commits and retain published generations (21.96696ms)
+✔ root aliases expose the same physical legacy and published generation without mutating reads (12.054849ms)
+✔ competing commits through host root aliases preserve conflict rejection (6.795776ms)
+✔ reading a missing legacy host does not create directories or introduce a missing-path error (13.534458ms)
+✔ npm lifecycle environment retains user values and flattens RFC183 package metadata (6.869882ms)
+✔ actual registry extraction and Arborist dependency hooks publish atomically and preserve unchanged builds (1190.98714ms)
+✔ command-only package validation hashes actual entries without executing invented CLI arguments (183.504072ms)
+✔ actual Worker loads import and require-only public roots from the staged package generation (160.204404ms)
+✔ an actual root dependency failure is not hidden by CLI or require fallback (90.11848ms)
+✔ subpath metadata does not pretend a nonexistent root was imported; invalid bin targets still fail (85.133673ms)
+✔ source execution preserves explicit positional arguments through the original parser (18.891011ms)
+✔ actual Yarn language preserves quoting, Unicode argv, environment and cwd across command adapters (6.842553ms)
+✔ original multiline shell source retains file redirection and stdout-to-stderr duplication (34.765461ms)
+✔ grammar newline boundaries preserve quoted text, comments, CRLF and continued commands (8.071518ms)
+✔ real interpreter pipes stdin and redirects output while retaining exact failing exit status (5.354763ms)
+✔ dynamic command names and command substitutions always reach adapters, never OS spawn (3.32689ms)
+✔ globs, groups and logical short-circuiting use the actual parser/interpreter (15.167227ms)
+✔ missing adapters fail truthfully and can be handled with shell control flow (2.53764ms)
+✔ capability facts identify the actual Node process and its actual built-in namespace (1.740153ms)
+✔ real parent Worker spools a >10MiB Unicode pipeline through actual CLI jobs without output loss (1424.117158ms)
+✔ npm run uses actual pre/main/post CLI jobs, lifecycle environment and stops at real exit23 (1366.072023ms)
+✔ durable completion receipt is idempotent across lost/reordered acknowledgements and rejects conflicts (10.189425ms)
+✔ parent cancellation remains pending until the actual linked-command receipt arrives (408.524975ms)
+✔ actual journal write failure returns a failed in-memory status and retains partial output (81.149393ms)
+✔ manifest compatibility uses the actual Node version, OS and architecture (4.155245ms)
+✔ an iOS target is not substituted with Darwin and CPU constraints remain effective (0.562044ms)
+✔ actual registry preview and global install use the running interpreter target (185.206961ms)
+✔ MCP candidate selection uses the actual interpreter against supplied registry metadata (8.282167ms)
+✔ actual global installation retains and executes a package beyond fifty thousand files (27920.715947ms)
+✔ npm requirement observations preserve absent and unpublished paths without installing (6.449148ms)
+NPM_OBSERVATION fixture_ready
+NPM_OBSERVATION absent_observed
+NPM_OBSERVATION installation_staged
+NPM_OBSERVATION installation_published
+NPM_OBSERVATION metadata_cases_completed
+NPM_OBSERVATION failed_installation_rejected
+NPM_OBSERVATION removal_staged
+✔ npm requirement observations follow the original isolated lifecycle without executing package code (175.668374ms)
+✔ commonjs waits for an exported asynchronous network operation before worker teardown (189.552102ms)
+✔ esm waits for an exported asynchronous network operation before worker teardown (143.480813ms)
+✔ generic ESM execution captures Hebrew output and a structured value (75.30199ms)
+✔ generic CommonJS execution returns module.exports (56.049039ms)
+✔ TypeScript 6 compiler emits JavaScript and source maps (69.297513ms)
+✔ execution output is capped without splitting the worker protocol (47.088121ms)
+✔ UTF-8 output budgets never split Hebrew or emoji (602.724661ms)
+✔ lifecycle planner preserves original portable shell source and rejects malformed syntax (18.164046ms)
+✔ failed executions preserve aggregate HTTPS cause codes (67.554802ms)
+✔ console errors preserve cyclic causes within the output budget (72.164813ms)
+✔ actual compiler Worker accepts >10MiB durable source and retains full typed output/hash/reopen (3915.384919ms)
+✔ actual project compiler preserves >128 argv values, emits files and reports locked compiler identity (841.993917ms)
+✔ compiler diagnostics are preserved with actual failing exit and no emitted JavaScript (802.307367ms)
+✔ virtual source does not replace an installed dependency with the same basename (781.045469ms)
+✔ actual compiler job cancellation retains entered Worker output and does not block another job (266.817256ms)
+✔ warning tracing is scoped, reference counted and idempotent (1.149015ms)
+✔ diagnostic execution retains the actual warning stack and worker identity (78.495957ms)
+✔ named fs and fs/promises imports use the execution workspace (78.192764ms)
+✔ relative copy and rename destinations plus native realpath stay in the execution workspace (59.491267ms)
+ℹ tests 357
+ℹ suites 0
+ℹ pass 356
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 249388.735582
+{"passed":true,"fetchImplementation":"node-fetch@3.3.2+native-web-api","webAssemblyAvailable":false,"nonce":"db68fbcf-1185-4ea2-ad64-d6f6e2664be8","contracts":["GET","Request POST Unicode","redirect","HTTP error","ReadableStream","clone","gzip","multipart File","abort","HEAD","204"]}
+Prepared RuntimeHostResources.zip (9a41718dceadb265add57546d87ec83aa4799c97686f09f0a1d03841f3e1d85b).

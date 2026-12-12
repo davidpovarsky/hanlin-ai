@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_FULL_READBACK_NOT_EXECUTED",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/shortcuts_source",
+  "baselineCommit": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+  "files": [
+    {
+      "role": "production",
+      "path": "Scripts/Expo/prepare-types.mjs",
+      "gitBlob": "1375ddf6c60c384585a5cfa7af77646831852154",
+      "bytes": 7527,
+      "sha256": "29ee92b2d9fef04f1d6b364c59ee03d787abc05b629f931809733c23b054e778",
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "role": "existing-suite regression",
+      "path": "Scripts/Expo/Tests/native-api-globals.test.mjs",
+      "gitBlob": "face54e4fb86ea600a295145470f3f1443701156",
+      "bytes": 6754,
+      "sha256": "92e51166065829a48190161010b1433fc9e19d4e2196c64b9e324d7483a7f43e",
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "role": "strict patch",
+      "path": null,
+      "gitBlob": "38c5cc06b200bd2d5ca6527c4862f978fad03e71",
+      "bytes": 7074,
+      "sha256": "d944d6822eeb60421da30a6aa13ab6f757e89df6b46022f80f956d6a02916791",
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "role": "source receipt",
+      "path": null,
+      "gitBlob": "02586376dfcf5d96a60ab1d531f51f8db971c690",
+      "bytes": 18165,
+      "sha256": "d114fc05b3823c2bb4fceeb249f2fb4b73e197e04633289819ec8816b26219e1",
+      "created": true,
+      "fullReadback": true
+    }
+  ],
+  "totalPayloads": 4,
+  "totalPayloadBytes": 39520,
+  "wholeSourceForwardAndReverseGroups": 4,
+  "strictPatchHunks": 4,
+  "wholeOriginalTestBytesPreserved": 1311,
+  "preservedFivePinBytes": 3253,
+  "preservedSyncResealTailBytes": 806,
+  "tests": "NOT_RUN",
+  "hostActions": false,
+  "refActions": false,
+  "currentPipelineOverlay": false,
+  "independentReview": {
+    "owner": "/root/miniapps_share",
+    "productionOperativeClearReported": true,
+    "finalRegressionAndMembershipPending": true
+  }
+}

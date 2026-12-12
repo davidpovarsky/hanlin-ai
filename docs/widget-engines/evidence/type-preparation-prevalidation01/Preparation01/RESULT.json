@@ -1,0 +1,46 @@
+{
+  "status": "FAIL",
+  "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3",
+  "head": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+  "startedAt": "2026-12-11T08:06:17.728869+00:00",
+  "admission": {
+    "freeBefore": 1657643008,
+    "ownedBaseline": 844570624,
+    "newOwnedByteBudget": 268435456,
+    "freeFloor": 1073741824,
+    "ownRSSBudget": 1610612736,
+    "wholeSeconds": 480
+  },
+  "steps": [
+    {
+      "name": "prepare-original-types",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/Expo/prepare-types.mjs"
+      ],
+      "pid": 1075172,
+      "pgid": 1075172,
+      "exitCode": 1,
+      "seconds": 0.8379169330000877,
+      "resourceStop": null,
+      "processGroupAbsent": true,
+      "knownPIDs": [
+        1075172
+      ],
+      "peakAggregateOwnRSS": 1110016,
+      "stdoutBytes": 0,
+      "stderrBytes": 891,
+      "stdoutTail": "",
+      "stderrTail": "node:internal/fs/promises:1345\n  return new FileHandle(await PromisePrototypeThen(\n                        ^\n\nError: ENOENT: no such file or directory, open '/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge/Install.mm'\n    at async open (node:internal/fs/promises:1345:25)\n    at async readFile (node:internal/fs/promises:2003:14)\n    at async file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/Expo/prepare-types.mjs:61:13 {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: '/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge/Install.mm'\n}\n\nNode.js v24.22.0\n"
+    }
+  ],
+  "nativeTests": "NOT_RUN",
+  "fullRuntimeHost": "NOT_RUN_ONLY_ORIGINAL_SDK_PRODUCERS",
+  "error": {
+    "type": "AssertionError",
+    "message": "{'name': 'prepare-original-types', 'argv': ['/usr/local/bin/node', 'Scripts/Expo/prepare-types.mjs'], 'pid': 1075172, 'pgid': 1075172, 'exitCode': 1, 'seconds': 0.8379169330000877, 'resourceStop': None, 'processGroupAbsent': True, 'knownPIDs': [1075172], 'peakAggregateOwnRSS': 1110016, 'stdoutBytes': 0, 'stderrBytes': 891, 'stdoutTail': '', 'stderrTail': \"node:internal/fs/promises:1345\\n  return new FileHandle(await PromisePrototypeThen(\\n                        ^\\n\\nError: ENOENT: no such file or directory, open '/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge/Install.mm'\\n    at async open (node:internal/fs/promises:1345:25)\\n    at async readFile (node:internal/fs/promises:2003:14)\\n    at async file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/Expo/prepare-types.mjs:61:13 {\\n  errno: -2,\\n  code: 'ENOENT',\\n  syscall: 'open',\\n  path: '/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge/Install.mm'\\n}\\n\\nNode.js v24.22.0\\n\"}"
+  },
+  "finishedAt": "2026-12-11T08:06:18.569443+00:00",
+  "seconds": 0.8405416730092838,
+  "freeAfter": 1657606144
+}

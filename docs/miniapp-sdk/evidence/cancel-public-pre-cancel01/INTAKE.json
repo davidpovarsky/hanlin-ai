@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_CANCEL_PUBLIC_CANCELLATION_SOURCE_AND_ACTUAL_NATIVE_INTAKE",
+  "owner": "/root",
+  "sourceAuthor": "/root/miniapps_share",
+  "independentReviewer": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parentCommit": "b197251cf171040b7e308cccb5a678b1409d67eb",
+  "parentTree": "cd53bf7a6713cb0dfb6e786b98bb183d4b8453c4",
+  "PR": 60,
+  "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+  "status": "ACCEPTED_TESTED_SOURCE_PAIR_AND_ORIGINAL_NATIVE_SELECTED_REGRESSION",
+  "sourcePeer": {
+    "gitBlob": "bb871aebeaccbfdcb08ba8ddac8f8fa4c738dd38",
+    "sha256": "eed2d21b17d9c1204599d73e9144be089473e0d2b0376ab82810876e33f12f4c"
+  },
+  "actualNativePeer": {
+    "gitBlob": "f04de4b7e381a75f8558fd070ab17c89b93f96fc",
+    "bytes": 26968,
+    "sha256": "819ff6f7d3c448aea9d91adebb2c3506db06b5e4b1ce794253b33a07da54fd99",
+    "verdict": "CLEAR_ACTUAL_ONE_SELECTED_CANCEL_PUBLIC_ENTRY_TEST"
+  },
+  "nativeComparison": {
+    "baseline": "EXPECTED_SINGLE_SELECTED_NOT_CONFIGURED_FAILURE_AFTER_SUCCESSFUL_COMPILATION",
+    "candidate": "ONE_SELECTED_NATIVE_SWIFT_TEST_PASS",
+    "baselineCompilerSeconds": 223.83,
+    "candidateCompilerSeconds": 393.3,
+    "javascriptEach": {
+      "pass": 9,
+      "fail": 0,
+      "skip": 0
+    },
+    "otherJobsEachSkipped": 2,
+    "allSuiteExecuted": false,
+    "physicalDevice": false,
+    "realShortcuts": false,
+    "provider": "GitHub Actions",
+    "scaleway": false
+  },
+  "baseline": {
+    "commit": "88e2c51a9f7ece13df38eade48fa900c719556c6",
+    "run": 48902933029,
+    "job": 150398342190,
+    "expectedError": ".notConfigured",
+    "compileSeconds": 223.83
+  },
+  "candidate": {
+    "commit": "969d93057328f15753cac9a5711f87c965962302",
+    "tree": "18fc384e4f7f7ba4668039ec9fc43d845a8eb3da",
+    "packagesTree": "ec2ec09cdf25d6a37670418447ff2fc6dde5572a",
+    "run": 48902935824,
+    "job": 150398351550,
+    "selectedPass": 1,
+    "compileSeconds": 393.3
+  },
+  "selectedMethod": "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution",
+  "testBlobIdenticalBothArms": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+  "productionBytesAdded": 37,
+  "preservedOlderTestDeclarations": 25,
+  "sourceCountsOnly": {
+    "methods": 26,
+    "expandedCases": 30
+  },
+  "filesExcludingThisIntake": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45d525c33b6c5c6fbf4ef60ee3016d122d331981",
+      "bytes": 2040,
+      "sha256": "11bc7d5d57bfa0ac8d6b7b234e7b6e38494f1b3afc0a03b144c65c8dd62634f3",
+      "kind": "testedSwift"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "bytes": 36601,
+      "sha256": "2850b75210e443f3cd7bf490a7fcb5edfe290596f8f591201f4644a58e282fc6",
+      "kind": "testedSwift"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b7b74e3f93f68a2f4843fa0ddda07702e1a9921",
+      "bytes": 5629,
+      "sha256": "19b73e81d73602981d90d32075de6457918745e145c7fef96b2d9237737a98a7",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/SOURCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3ee8570143d6f67cf07d6b146690af7890773f0",
+      "bytes": 27146,
+      "sha256": "657f444638f22679f44c12e695e56c61f81cae5693e73e35c3edab379b47e17d",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/SOURCE-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c16b3b7066bbb1b4907863250694cd65f2298616",
+      "bytes": 2952,
+      "sha256": "95ba2ec294890d93693cf5600ead8c9e377782c44d5116cdafe6f908a11f4a1d",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/SOURCE-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb871aebeaccbfdcb08ba8ddac8f8fa4c738dd38",
+      "bytes": 26081,
+      "sha256": "eed2d21b17d9c1204599d73e9144be089473e0d2b0376ab82810876e33f12f4c",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/BASELINE.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77b8ff4b55146d40d639cdef125876340a1aec8b",
+      "bytes": 102204,
+      "sha256": "04582abff688b4a7ae7e4e2dd2d686595cae958549045f2610588e9d5c599c7a",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/CANDIDATE.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35f9fb02659c8173f18b3c144c22dc5830b9745e",
+      "bytes": 110202,
+      "sha256": "2f4681d72370bc084fcb0d2882874bc46a3f3700ace1d09b2dd2310a2d606b88",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0502966a64332b728940c4a91953619e95c2357",
+      "bytes": 48385,
+      "sha256": "bf888a511d35e59b02d4874755c1c6c59918ee9558a96772f006b0f37b013e21",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/ARTIFACTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ebadb316f91ad3b84ff0effc52db8e4944d2c93",
+      "bytes": 119075,
+      "sha256": "be1fc3882a533f1f195a54f97b67a8b4d7060899ae0bf38fda2637df28316b17",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/ARTIFACT-READER.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/ARTIFACT-READ-TERMINAL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2af21a54de763f1cfdc23e31cee3049a851f5003",
+      "bytes": 1386,
+      "sha256": "159b88fe3de2c037aca5d8e84e2981a21aa8062334164483f2fa77f9c1e17b6d",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/cancel-public-pre-cancel01/NATIVE-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f04de4b7e381a75f8558fd070ab17c89b93f96fc",
+      "bytes": 26968,
+      "sha256": "819ff6f7d3c448aea9d91adebb2c3506db06b5e4b1ce794253b33a07da54fd99",
+      "kind": "evidence"
+    },
+    {
+      "path": "docs/widget-engines/CI_AND_DEVICE_RESULTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f15c37958b94a1fee26b973930dbb49b3c4858e8",
+      "bytes": 62223,
+      "sha256": "7b0ca5e68f2f0cb97be31318da8233e3349278c1c7ce580ba0691a490856bf73",
+      "kind": "appendOnlyLedger"
+    }
+  ],
+  "plannedWholeTreeChanges": 15,
+  "intakeSelfExcludedFromFileHashes": true,
+  "ledger": {
+    "parentBlob": "485c86abd9e123da491d80112a299fa2c0d2766e",
+    "parentBytes": 60538,
+    "parentSHA256": "b5c0a1b16f1cf39d7416ab5fe3f8abff519a4720a959ce50abb2a3fc156abe01",
+    "appendBytes": 1685,
+    "appendSHA256": "95b79a6c303a61ca86460d122524dc18d2929af18a24b0e1effe8c248c5dffcf",
+    "originalPrefixByteExact": true
+  },
+  "treePublicationRequirements": [
+    "Sole parent remains b197; normal expected-head compare-and-swap only.",
+    "Exactly these14 mapped files plus this intake; only2testedSwift and1appendledger are existing paths.",
+    "Complete Packages tree and all non-docroot entries equal candidate969d; all other parent subtrees preserved.",
+    "PRremainsopen/draft; no merge/deploy/pin/lock/workflow changes."
+  ],
+  "limits": [
+    "No new CI run on documentation-bearing integration commit claimed.",
+    "No full26method30case, configuredhost, realShortcuts/Share/Snippet/device or delivery acceptance.",
+    "No historical51/15/357 acceptance relabelled as new execution."
+  ],
+  "artifactReader": {
+    "originalBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+    "naturalExit": 0,
+    "durationSeconds": 1.36,
+    "extractedFiles": 0
+  },
+  "futureWork": "RunScriptAction source review is separate and not included."
+}

@@ -1,0 +1,32 @@
+{
+  "status": "EXECUTED_PASS",
+  "sourceBlocks": 14,
+  "jsonBlocks": 7,
+  "sdk": {
+    "manifestSHA256": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+    "inputSHA256": "a06f86ed9eb99541673e17c5faa7757757e3d1d55e0aa57db8064d32afa4549d"
+  },
+  "projects": [
+    {
+      "name": "expo-guide",
+      "succeeded": true,
+      "diagnostics": []
+    },
+    {
+      "name": "nativescript-guide",
+      "succeeded": true,
+      "diagnostics": []
+    },
+    {
+      "name": "scriptwidget-guide",
+      "succeeded": true,
+      "diagnostics": []
+    },
+    {
+      "name": "scriptwidget-controls",
+      "succeeded": true,
+      "diagnostics": []
+    }
+  ],
+  "nativeLaunch": "NOT_RUN"
+}

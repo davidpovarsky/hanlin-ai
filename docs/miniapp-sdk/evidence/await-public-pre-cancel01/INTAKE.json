@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_INTAKE_PUBLIC_AWAIT_PRE_CANCELLATION_ACTUAL_NATIVE_COMPARISON",
+  "owner": "/root",
+  "agentId": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversationId": "conv-3be487f363704f81bcec61339386b15f",
+  "repository": "davidpovarsky/hanlin-ai",
+  "pullRequest": 60,
+  "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+  "integrationParent": "0269272d1febe68dfdc91e2d47eb473aaf85767c",
+  "integrationBaseTree": "8c45fef9eaa75930552f32b1aed714957ad5de6e",
+  "source": {
+    "productionBefore": "f516861e34fcbb97124d83fde4e811df006c8113",
+    "productionAfter": "7d52f9b129327304369a2ecc20f31664e7602b68",
+    "addedProductionBytes": 37,
+    "testsBefore": "7d35f2a754726053ce8a478786d52af6a7c8a6df",
+    "testsAfter": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+    "preservedTestBytes": 19713,
+    "addedTestBytes": 1414,
+    "sourceCountsOnly": {
+      "declarations": 12,
+      "expandedCases": 21
+    },
+    "originalOpenAppWhenRun": true,
+    "sourcePeer": "7465a30bf99b17d49e284a364c71e8eea744178c",
+    "ownershipIntake": "14ddad5538d5229a6b9ee28ccfc7f50592e2533a",
+    "boundedOwnerReply": "msg-bd0610a7dfa64265aed9aaf3c0477304",
+    "freshNewParentPreimagesVerified": true
+  },
+  "native": {
+    "workflow": 360824688,
+    "workflowBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+    "selectedMethod": "preCancelledPublicWaitStopsBeforeHostResolution",
+    "baseline": {
+      "commit": "17395b015ee0ff89c670e8043b5c27033c8ee216",
+      "run": 48910202298,
+      "job": 150423320199,
+      "runner": "GitHub Actions 1000032176",
+      "compileSeconds": 328.01,
+      "selectedTests": 1,
+      "result": "Intended .notConfigured failure at367:6",
+      "jobCompletedUTC": "2026-12-12T01:10:54Z"
+    },
+    "candidate": {
+      "commit": "d579c985a00e697116b378541da7a8518efea138",
+      "run": 48910205263,
+      "job": 150423328294,
+      "runner": "GitHub Actions 1000032177",
+      "compileSeconds": 356.9,
+      "selectedTests": 1,
+      "result": "PASS, zero issues",
+      "jobCompletedUTC": "2026-12-12T01:11:56Z"
+    },
+    "eachRunAttempt": 1,
+    "eachNode": {
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0
+    },
+    "eachOtherJobsSkipped": 2,
+    "toolchain": "Xcode27.2/27B52, Swift6.4.2, arm64-apple-macosx27.0.0",
+    "peer": {
+      "gitBlob": "897a13ef176a59a4f21cfbaf5e932c5e3945d7aa",
+      "verdict": "CLEAR_ACTUAL_SELECTED_NATIVE_COMPARISON_AND_ORIGINAL_NODE9_PREREQUISITES",
+      "corrections": []
+    }
+  },
+  "artifacts": {
+    "baseline": {
+      "id": 16588183419,
+      "bytes": 9888,
+      "sha256": "7f193f2a8b56c2e646cb83838910219a98499063514c59552569178e2febec8b"
+    },
+    "candidate": {
+      "id": 16588593151,
+      "bytes": 9836,
+      "sha256": "142ee7b6e0a739cfedf447781d56fcdb469cfe714211c4694270bfad44e273c6"
+    },
+    "originalReader": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+    "completeMembers": 6,
+    "shape": "reads[].record.artifacts",
+    "readDurationsSeconds": [
+      0.71,
+      0.72
+    ],
+    "readNaturalExits": [
+      0,
+      0
+    ],
+    "incompleteDeliveries": 0,
+    "filesystemExtraction": false,
+    "nativeReruns": 0
+  },
+  "ledger": {
+    "path": "docs/widget-engines/CI_AND_DEVICE_RESULTS.md",
+    "preimageBlob": "2082cbaa5cefb4d1d43ee997f0ab6bcedfdf8a24",
+    "preservedBytes": 64133,
+    "appendBytes": 1876,
+    "afterBlob": "34b4e312526bc966705951b2ee848e60b5f8be5e",
+    "appendOnly": true
+  },
+  "integrationGates": {
+    "candidateRootTree": "ddba47f6c351ecc3935461957910d2a3d66b0ad3",
+    "expectedPackagesTree": "14e78b1ca82ce62d161043346b9af97c846a49f1",
+    "mustMatchNonDocCandidateRootEntries": 55,
+    "mustPreserveOtherBaseRootEntries": 54,
+    "expectedPaths": 15,
+    "modifiedPaths": 3,
+    "addedPaths": 12,
+    "soleParent": true,
+    "normalExpectedHeadCASRequired": true,
+    "newIntegrationHeadCIClaimed": false
+  },
+  "fullReadbackBodies": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "sha": "7d52f9b129327304369a2ecc20f31664e7602b68",
+      "bytes": 8988,
+      "sha256": "a78229dc9ecf332396cb7449d688fe09eddb99f57069760670d88eee1d503c2e"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "sha": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "bytes": 21127,
+      "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/SOURCE.json",
+      "sha": "81c77263b3e125205bc2881ce7167bf2283665b1",
+      "bytes": 7523,
+      "sha256": "ba82241c7ea919b2bfbbafe008892e258c5dbb133ca8283d64ec10b1dee19f13"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/SOURCE-PEER.json",
+      "sha": "7465a30bf99b17d49e284a364c71e8eea744178c",
+      "bytes": 15373,
+      "sha256": "f9fab779dafdf0021ae7f94f2d8b5c0739bbe804e8e9e990bcbebef707c2ff30"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/OWNERSHIP-INTAKE.json",
+      "sha": "14ddad5538d5229a6b9ee28ccfc7f50592e2533a",
+      "bytes": 2659,
+      "sha256": "4ae651a3b005205be354b15304a86175a1a5e235ae3b0b4eebd10a88a8cd33ce"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/BASELINE.log",
+      "sha": "5c63eba1790f3751f6958593487c6ce1e4ea9d7f",
+      "bytes": 110333,
+      "sha256": "a26cbe7a1310213b737c46ca1a4801e0c9ca44953108b84eac94626aadf2ae32"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/CANDIDATE.log",
+      "sha": "777600c0fe55259339db26353eb1e907367ebf16",
+      "bytes": 111516,
+      "sha256": "271ebeb356ac5240c3f83bb1f0c53e35eebd94f935b10632142e97ae37935d8c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/PROVIDER.json",
+      "sha": "f8aade4cebd20520fae6298a20d0dde478b0f3c2",
+      "bytes": 55946,
+      "sha256": "4093e0ac6048bc8323d480288473234b22777fc70d6c915e47e535b327ae773a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/ARTIFACTS.json",
+      "sha": "a5abfe9801b6cc6953875056cff05411017dd2ce",
+      "bytes": 128975,
+      "sha256": "d1352f146e75c87a97562d22edec00dd59d188203e876936661e5786a747ad05"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/ARTIFACT-READER.py",
+      "sha": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/ARTIFACT-READ-TERMINAL.json",
+      "sha": "a29fb0a7f1e4e58197e52529a9f21fa1e149d4d1",
+      "bytes": 133714,
+      "sha256": "fb37f09021333dee9ea288f61b16f7b016e4dcba87dd8696148518594df296ea"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/NATIVE-PEER.json",
+      "sha": "897a13ef176a59a4f21cfbaf5e932c5e3945d7aa",
+      "bytes": 27404,
+      "sha256": "dd863f330ad0aed821ae39c76dc8688eeaee0a08735473a5e45c228823742def"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/await-public-pre-cancel01/README.md",
+      "sha": "ea15cfe9705b02d5372ae14c41ccc1fd7a4ccd98",
+      "bytes": 6462,
+      "sha256": "2fef7192e33d21ea8192c06eadfe80a686fc12a2d62e2deadd7e860cd07112e9"
+    },
+    {
+      "path": "docs/widget-engines/CI_AND_DEVICE_RESULTS.md",
+      "sha": "34b4e312526bc966705951b2ee848e60b5f8be5e",
+      "bytes": 66009,
+      "sha256": "cabe7cfe95ad6d4d2887982fc8b9c1b5c4c4dec47f1ecbf450072ac0e9f08c7c"
+    }
+  ],
+  "excludedAcceptance": [
+    "Eleven unselected methods and full21 expanded cases",
+    "Configured host wait/result behavior or transactional post-admission cancellation",
+    "Background-only execution or actual foreground transition",
+    "Real Shortcuts, Share, Snippet, next Shortcut action and physical devices",
+    "Scaleway resource/process closure",
+    "Standalone SDK native phases",
+    "New integration-head CI execution, merge, locks, signing or deployment"
+  ]
+}

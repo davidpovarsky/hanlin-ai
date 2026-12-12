@@ -1,0 +1,1513 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_ACTUAL_THREE_SUITE_METHOD_AND_ARGUMENT_COVERAGE",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "repository": "davidpovarsky/hanlin-ai",
+  "head": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+  "run": 48913081955,
+  "job": 150433171867,
+  "sourceQualification": "4308eb798465fc80c81d8bae3f805e2113e1d8fa",
+  "packageLog": {
+    "git": "ae7a91fe4643c8c2d65c832241b5ce5c4559cf0c",
+    "bytes": 57134,
+    "sha256": "3ae02874752d42e50d27319284e632d793a2886a5211fa2b107622087e6912ea"
+  },
+  "counts": {
+    "reportedTestMethods": 49,
+    "suites": 3,
+    "actualNamedMethodsStarted": 49,
+    "actualNamedMethodsPassed": 49,
+    "nonParameterizedMethods": 41,
+    "parameterizedMethods": 8,
+    "actualArgumentCaseStarts": 27,
+    "actualExpandedPassedCases": 68,
+    "failures": 0,
+    "skips": 0
+  },
+  "method": "Join every exact source method name to one original actual start and PASS line. Parameterized methods also require matching source cardinality, all original argument-start lines and the reported N test-cases PASS count. 49 is the framework method summary; 68 is the reconciled expanded executed-case total, not another independent suite.",
+  "summary": "✔ Test run with 49 tests in 3 suites passed after 1.326 seconds.",
+  "suiteResults": [
+    "✔ Suite \"Exact background MiniApp result\" passed after 0.411 seconds.",
+    "✔ Suite \"Declared widget Host actions and canonical delivery\" passed after 0.780 seconds.",
+    "✔ Suite \"Durable invocation delivery\" passed after 1.325 seconds."
+  ],
+  "build": "Build complete! (286.09 sec)",
+  "rows": [
+    {
+      "annotationLine": 11,
+      "methodLine": 11,
+      "method": "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+      "expandedCases": 1,
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 457,
+        "method": "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+        "parameters": "",
+        "raw": "◇ Test actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier() started."
+      },
+      "actualPass": {
+        "line": 505,
+        "method": "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.104,
+        "raw": "✔ Test actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier() passed after 0.104 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 24,
+      "methodLine": 31,
+      "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+      "expandedCases": 4,
+      "arguments": [
+        "HanlinValue.string",
+        "HanlinValue.data",
+        "HanlinValue.object",
+        "HanlinValue.array"
+      ],
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 461,
+        "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+        "parameters": "value:",
+        "raw": "◇ Test originalReceiptReturnsNativeBytesOrLosslessJSON(value:) started."
+      },
+      "actualPass": {
+        "line": 537,
+        "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+        "parameters": "value:",
+        "cases": 4,
+        "seconds": 0.338,
+        "raw": "✔ Test originalReceiptReturnsNativeBytesOrLosslessJSON(value:) with 4 test cases passed after 0.338 seconds."
+      },
+      "actualArgumentStarts": [
+        {
+          "line": 473,
+          "argumentCount": 1,
+          "argumentName": "value",
+          "valueText": ".string(\"שלום MiniApps\\nשורה שנייה — exact input\")",
+          "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+          "parameters": "value:",
+          "raw": "◇ Test case passing 1 argument value → .string(\"שלום MiniApps\\nשורה שנייה — exact input\") to originalReceiptReturnsNativeBytesOrLosslessJSON(value:) started."
+        },
+        {
+          "line": 474,
+          "argumentCount": 1,
+          "argumentName": "value",
+          "valueText": ".data(5 bytes)",
+          "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+          "parameters": "value:",
+          "raw": "◇ Test case passing 1 argument value → .data(5 bytes) to originalReceiptReturnsNativeBytesOrLosslessJSON(value:) started."
+        },
+        {
+          "line": 475,
+          "argumentCount": 1,
+          "argumentName": "value",
+          "valueText": ".object(HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>(storage: [HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"boolean\", value: HanlinPlatformContracts.HanlinValue.bool(true)), HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"integer\", value: HanlinPlatformContracts.HanlinValue.integer(9223372036854775807)), HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"nested\", value: HanlinPlatformContracts.HanlinValue.array([HanlinPlatformContracts.HanlinValue.string(\"עברית\"), HanlinPlatformContracts.HanlinValue.integer(-42)])), HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"nothing\", value: HanlinPlatformContracts.HanlinValue.null)]))",
+          "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+          "parameters": "value:",
+          "raw": "◇ Test case passing 1 argument value → .object(HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>(storage: [HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"boolean\", value: HanlinPlatformContracts.HanlinValue.bool(true)), HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"integer\", value: HanlinPlatformContracts.HanlinValue.integer(9223372036854775807)), HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"nested\", value: HanlinPlatformContracts.HanlinValue.array([HanlinPlatformContracts.HanlinValue.string(\"עברית\"), HanlinPlatformContracts.HanlinValue.integer(-42)])), HanlinPlatformContracts.HanlinObject<HanlinPlatformContracts.HanlinValue>.(unknown context at $1119ea458).StorageMember(key: \"nothing\", value: HanlinPlatformContracts.HanlinValue.null)])) to originalReceiptReturnsNativeBytesOrLosslessJSON(value:) started."
+        },
+        {
+          "line": 476,
+          "argumentCount": 1,
+          "argumentName": "value",
+          "valueText": ".array([HanlinPlatformContracts.HanlinValue.integer(9007199254740993), HanlinPlatformContracts.HanlinValue.bool(false), HanlinPlatformContracts.HanlinValue.null])",
+          "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+          "parameters": "value:",
+          "raw": "◇ Test case passing 1 argument value → .array([HanlinPlatformContracts.HanlinValue.integer(9007199254740993), HanlinPlatformContracts.HanlinValue.bool(false), HanlinPlatformContracts.HanlinValue.null]) to originalReceiptReturnsNativeBytesOrLosslessJSON(value:) started."
+        }
+      ]
+    },
+    {
+      "annotationLine": 56,
+      "methodLine": 56,
+      "method": "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+      "expandedCases": 1,
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 462,
+        "method": "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+        "parameters": "",
+        "raw": "◇ Test aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded() started."
+      },
+      "actualPass": {
+        "line": 509,
+        "method": "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.104,
+        "raw": "✔ Test aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded() passed after 0.104 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 76,
+      "methodLine": 76,
+      "method": "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+      "expandedCases": 1,
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 464,
+        "method": "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+        "parameters": "",
+        "raw": "◇ Test pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults() started."
+      },
+      "actualPass": {
+        "line": 516,
+        "method": "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.225,
+        "raw": "✔ Test pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults() passed after 0.225 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 102,
+      "methodLine": 103,
+      "method": "terminalFailuresNeverExposeAValue",
+      "expandedCases": 5,
+      "arguments": [
+        "failed",
+        "stale",
+        "expired",
+        "deferred",
+        "needsForeground"
+      ],
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 453,
+        "method": "terminalFailuresNeverExposeAValue",
+        "parameters": "status:",
+        "raw": "◇ Test terminalFailuresNeverExposeAValue(status:) started."
+      },
+      "actualPass": {
+        "line": 478,
+        "method": "terminalFailuresNeverExposeAValue",
+        "parameters": "status:",
+        "cases": 5,
+        "seconds": 0.101,
+        "raw": "✔ Test terminalFailuresNeverExposeAValue(status:) with 5 test cases passed after 0.101 seconds."
+      },
+      "actualArgumentStarts": [
+        {
+          "line": 468,
+          "argumentCount": 1,
+          "argumentName": "status",
+          "valueText": ".failed",
+          "method": "terminalFailuresNeverExposeAValue",
+          "parameters": "status:",
+          "raw": "◇ Test case passing 1 argument status → .failed to terminalFailuresNeverExposeAValue(status:) started."
+        },
+        {
+          "line": 469,
+          "argumentCount": 1,
+          "argumentName": "status",
+          "valueText": ".stale",
+          "method": "terminalFailuresNeverExposeAValue",
+          "parameters": "status:",
+          "raw": "◇ Test case passing 1 argument status → .stale to terminalFailuresNeverExposeAValue(status:) started."
+        },
+        {
+          "line": 470,
+          "argumentCount": 1,
+          "argumentName": "status",
+          "valueText": ".expired",
+          "method": "terminalFailuresNeverExposeAValue",
+          "parameters": "status:",
+          "raw": "◇ Test case passing 1 argument status → .expired to terminalFailuresNeverExposeAValue(status:) started."
+        },
+        {
+          "line": 471,
+          "argumentCount": 1,
+          "argumentName": "status",
+          "valueText": ".deferred",
+          "method": "terminalFailuresNeverExposeAValue",
+          "parameters": "status:",
+          "raw": "◇ Test case passing 1 argument status → .deferred to terminalFailuresNeverExposeAValue(status:) started."
+        },
+        {
+          "line": 472,
+          "argumentCount": 1,
+          "argumentName": "status",
+          "valueText": ".needsForeground",
+          "method": "terminalFailuresNeverExposeAValue",
+          "parameters": "status:",
+          "raw": "◇ Test case passing 1 argument status → .needsForeground to terminalFailuresNeverExposeAValue(status:) started."
+        }
+      ]
+    },
+    {
+      "annotationLine": 117,
+      "methodLine": 117,
+      "method": "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+      "expandedCases": 1,
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 458,
+        "method": "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+        "parameters": "",
+        "raw": "◇ Test realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes() started."
+      },
+      "actualPass": {
+        "line": 507,
+        "method": "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.104,
+        "raw": "✔ Test realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes() passed after 0.104 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 155,
+      "methodLine": 155,
+      "method": "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+      "expandedCases": 1,
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 455,
+        "method": "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+        "parameters": "",
+        "raw": "◇ Test parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback() started."
+      },
+      "actualPass": {
+        "line": 544,
+        "method": "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.398,
+        "raw": "✔ Test parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback() passed after 0.398 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 191,
+      "methodLine": 191,
+      "method": "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+      "expandedCases": 1,
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 459,
+        "method": "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+        "parameters": "",
+        "raw": "◇ Test preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry() started."
+      },
+      "actualPass": {
+        "line": 532,
+        "method": "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.282,
+        "raw": "✔ Test preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry() passed after 0.282 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 230,
+      "methodLine": 230,
+      "method": "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+      "expandedCases": 1,
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 452,
+        "method": "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+        "parameters": "",
+        "raw": "◇ Test legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation() started."
+      },
+      "actualPass": {
+        "line": 479,
+        "method": "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.101,
+        "raw": "✔ Test legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation() passed after 0.101 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 261,
+      "methodLine": 262,
+      "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+      "expandedCases": 3,
+      "arguments": [
+        "text",
+        "data",
+        "json"
+      ],
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 451,
+        "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+        "parameters": "format:",
+        "raw": "◇ Test legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format:) started."
+      },
+      "actualPass": {
+        "line": 477,
+        "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+        "parameters": "format:",
+        "cases": 3,
+        "seconds": 0.101,
+        "raw": "✔ Test legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format:) with 3 test cases passed after 0.101 seconds."
+      },
+      "actualArgumentStarts": [
+        {
+          "line": 465,
+          "argumentCount": 1,
+          "argumentName": "format",
+          "valueText": "\"text\"",
+          "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+          "parameters": "format:",
+          "raw": "◇ Test case passing 1 argument format → \"text\" to legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format:) started."
+        },
+        {
+          "line": 466,
+          "argumentCount": 1,
+          "argumentName": "format",
+          "valueText": "\"data\"",
+          "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+          "parameters": "format:",
+          "raw": "◇ Test case passing 1 argument format → \"data\" to legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format:) started."
+        },
+        {
+          "line": 467,
+          "argumentCount": 1,
+          "argumentName": "format",
+          "valueText": "\"json\"",
+          "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+          "parameters": "format:",
+          "raw": "◇ Test case passing 1 argument format → \"json\" to legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format:) started."
+        }
+      ]
+    },
+    {
+      "annotationLine": 296,
+      "methodLine": 296,
+      "method": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+      "expandedCases": 1,
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 454,
+        "method": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+        "parameters": "",
+        "raw": "◇ Test preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution() started."
+      },
+      "actualPass": {
+        "line": 543,
+        "method": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.398,
+        "raw": "✔ Test preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution() passed after 0.398 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 367,
+      "methodLine": 367,
+      "method": "preCancelledPublicWaitStopsBeforeHostResolution",
+      "expandedCases": 1,
+      "suite": "HanlinGetInvocationResultTests",
+      "sourceGitBlob": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "actualStart": {
+        "line": 460,
+        "method": "preCancelledPublicWaitStopsBeforeHostResolution",
+        "parameters": "",
+        "raw": "◇ Test preCancelledPublicWaitStopsBeforeHostResolution() started."
+      },
+      "actualPass": {
+        "line": 530,
+        "method": "preCancelledPublicWaitStopsBeforeHostResolution",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.282,
+        "raw": "✔ Test preCancelledPublicWaitStopsBeforeHostResolution() passed after 0.282 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 10,
+      "methodLine": 10,
+      "method": "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 492,
+        "method": "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+        "parameters": "",
+        "raw": "◇ Test busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt() started."
+      },
+      "actualPass": {
+        "line": 548,
+        "method": "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.313,
+        "raw": "✔ Test busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt() passed after 0.313 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 25,
+      "methodLine": 25,
+      "method": "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 486,
+        "method": "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+        "parameters": "",
+        "raw": "◇ Test unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases() started."
+      },
+      "actualPass": {
+        "line": 521,
+        "method": "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.146,
+        "raw": "✔ Test unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases() passed after 0.146 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 43,
+      "methodLine": 43,
+      "method": "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 483,
+        "method": "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+        "parameters": "",
+        "raw": "◇ Test damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes() started."
+      },
+      "actualPass": {
+        "line": 538,
+        "method": "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.256,
+        "raw": "✔ Test damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes() passed after 0.256 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 75,
+      "methodLine": 75,
+      "method": "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 485,
+        "method": "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+        "parameters": "",
+        "raw": "◇ Test unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes() started."
+      },
+      "actualPass": {
+        "line": 549,
+        "method": "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.319,
+        "raw": "✔ Test unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes() passed after 0.319 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 99,
+      "methodLine": 99,
+      "method": "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 491,
+        "method": "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+        "parameters": "",
+        "raw": "◇ Test atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts() started."
+      },
+      "actualPass": {
+        "line": 539,
+        "method": "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.288,
+        "raw": "✔ Test atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts() passed after 0.288 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 129,
+      "methodLine": 129,
+      "method": "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 497,
+        "method": "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+        "parameters": "",
+        "raw": "◇ Test lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart() started."
+      },
+      "actualPass": {
+        "line": 528,
+        "method": "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.178,
+        "raw": "✔ Test lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart() passed after 0.178 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 148,
+      "methodLine": 148,
+      "method": "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 502,
+        "method": "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+        "parameters": "",
+        "raw": "◇ Test ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry() started."
+      },
+      "actualPass": {
+        "line": 546,
+        "method": "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.306,
+        "raw": "✔ Test ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry() passed after 0.306 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 179,
+      "methodLine": 179,
+      "method": "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 496,
+        "method": "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+        "parameters": "",
+        "raw": "◇ Test ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable() started."
+      },
+      "actualPass": {
+        "line": 550,
+        "method": "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.318,
+        "raw": "✔ Test ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable() passed after 0.318 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 200,
+      "methodLine": 200,
+      "method": "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 488,
+        "method": "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+        "parameters": "",
+        "raw": "◇ Test ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt() started."
+      },
+      "actualPass": {
+        "line": 578,
+        "method": "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 1.223,
+        "raw": "✔ Test ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt() passed after 1.223 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 243,
+      "methodLine": 243,
+      "method": "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 480,
+        "method": "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+        "parameters": "",
+        "raw": "◇ Test legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue() started."
+      },
+      "actualPass": {
+        "line": 518,
+        "method": "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.147,
+        "raw": "✔ Test legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue() passed after 0.147 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 267,
+      "methodLine": 267,
+      "method": "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 484,
+        "method": "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+        "parameters": "",
+        "raw": "◇ Test duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload() started."
+      },
+      "actualPass": {
+        "line": 519,
+        "method": "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.146,
+        "raw": "✔ Test duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload() passed after 0.146 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 282,
+      "methodLine": 282,
+      "method": "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 493,
+        "method": "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+        "parameters": "",
+        "raw": "◇ Test concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner() started."
+      },
+      "actualPass": {
+        "line": 533,
+        "method": "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.187,
+        "raw": "✔ Test concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner() passed after 0.187 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 295,
+      "methodLine": 295,
+      "method": "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 487,
+        "method": "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+        "parameters": "",
+        "raw": "◇ Test interruptedNonIdempotentWorkIsDeferredWithoutReplay() started."
+      },
+      "actualPass": {
+        "line": 520,
+        "method": "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.146,
+        "raw": "✔ Test interruptedNonIdempotentWorkIsDeferredWithoutReplay() passed after 0.146 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 307,
+      "methodLine": 307,
+      "method": "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 490,
+        "method": "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+        "parameters": "",
+        "raw": "◇ Test registeredIdempotentRecoveryFencesOutTheOriginalOwner() started."
+      },
+      "actualPass": {
+        "line": 522,
+        "method": "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.16,
+        "raw": "✔ Test registeredIdempotentRecoveryFencesOutTheOriginalOwner() passed after 0.160 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 322,
+      "methodLine": 322,
+      "method": "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 504,
+        "method": "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+        "parameters": "",
+        "raw": "◇ Test expiredQueuedAndCancelledQueuedCommandsNeverStart() started."
+      },
+      "actualPass": {
+        "line": 531,
+        "method": "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.178,
+        "raw": "✔ Test expiredQueuedAndCancelledQueuedCommandsNeverStart() passed after 0.178 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 334,
+      "methodLine": 334,
+      "method": "runningCancellationIsARequestUntilTheActualExecutorReturns",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 495,
+        "method": "runningCancellationIsARequestUntilTheActualExecutorReturns",
+        "parameters": "",
+        "raw": "◇ Test runningCancellationIsARequestUntilTheActualExecutorReturns() started."
+      },
+      "actualPass": {
+        "line": 524,
+        "method": "runningCancellationIsARequestUntilTheActualExecutorReturns",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.175,
+        "raw": "✔ Test runningCancellationIsARequestUntilTheActualExecutorReturns() passed after 0.175 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 346,
+      "methodLine": 346,
+      "method": "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 498,
+        "method": "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+        "parameters": "",
+        "raw": "◇ Test malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore() started."
+      },
+      "actualPass": {
+        "line": 525,
+        "method": "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.174,
+        "raw": "✔ Test malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore() passed after 0.174 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 364,
+      "methodLine": 364,
+      "method": "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 500,
+        "method": "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+        "parameters": "",
+        "raw": "◇ Test twoPackagesReceiveTheirOwnDurableResultsAndFailures() started."
+      },
+      "actualPass": {
+        "line": 542,
+        "method": "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.294,
+        "raw": "✔ Test twoPackagesReceiveTheirOwnDurableResultsAndFailures() passed after 0.294 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 376,
+      "methodLine": 376,
+      "method": "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 482,
+        "method": "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt",
+        "parameters": "",
+        "raw": "◇ Test actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt() started."
+      },
+      "actualPass": {
+        "line": 577,
+        "method": "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 1.223,
+        "raw": "✔ Test actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt() passed after 1.223 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 394,
+      "methodLine": 395,
+      "method": "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+      "expandedCases": 3,
+      "arguments": [
+        "",
+        "latest",
+        "../ResumeQueue"
+      ],
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 499,
+        "method": "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+        "parameters": "value:",
+        "raw": "◇ Test cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) started."
+      },
+      "actualPass": {
+        "line": 526,
+        "method": "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+        "parameters": "value:",
+        "cases": 3,
+        "seconds": 0.174,
+        "raw": "✔ Test cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) with 3 test cases passed after 0.174 seconds."
+      },
+      "actualArgumentStarts": [
+        {
+          "line": 512,
+          "argumentCount": 1,
+          "argumentName": "value",
+          "valueText": "\"\"",
+          "method": "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+          "parameters": "value:",
+          "raw": "◇ Test case passing 1 argument value → \"\" to cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) started."
+        },
+        {
+          "line": 513,
+          "argumentCount": 1,
+          "argumentName": "value",
+          "valueText": "\"latest\"",
+          "method": "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+          "parameters": "value:",
+          "raw": "◇ Test case passing 1 argument value → \"latest\" to cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) started."
+        },
+        {
+          "line": 514,
+          "argumentCount": 1,
+          "argumentName": "value",
+          "valueText": "\"../ResumeQueue\"",
+          "method": "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+          "parameters": "value:",
+          "raw": "◇ Test case passing 1 argument value → \"../ResumeQueue\" to cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value:) started."
+        }
+      ]
+    },
+    {
+      "annotationLine": 406,
+      "methodLine": 406,
+      "method": "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 501,
+        "method": "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+        "parameters": "",
+        "raw": "◇ Test cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother() started."
+      },
+      "actualPass": {
+        "line": 527,
+        "method": "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.177,
+        "raw": "✔ Test cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother() passed after 0.177 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 421,
+      "methodLine": 422,
+      "method": "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+      "expandedCases": 2,
+      "arguments": [
+        false,
+        true
+      ],
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 503,
+        "method": "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+        "parameters": "running:",
+        "raw": "◇ Test cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) started."
+      },
+      "actualPass": {
+        "line": 529,
+        "method": "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+        "parameters": "running:",
+        "cases": 2,
+        "seconds": 0.178,
+        "raw": "✔ Test cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) with 2 test cases passed after 0.178 seconds."
+      },
+      "actualArgumentStarts": [
+        {
+          "line": 515,
+          "argumentCount": 1,
+          "argumentName": "running",
+          "valueText": "false",
+          "method": "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+          "parameters": "running:",
+          "raw": "◇ Test case passing 1 argument running → false to cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) started."
+        },
+        {
+          "line": 517,
+          "argumentCount": 1,
+          "argumentName": "running",
+          "valueText": "true",
+          "method": "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+          "parameters": "running:",
+          "raw": "◇ Test case passing 1 argument running → true to cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running:) started."
+        }
+      ]
+    },
+    {
+      "annotationLine": 452,
+      "methodLine": 452,
+      "method": "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 494,
+        "method": "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+        "parameters": "",
+        "raw": "◇ Test cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest() started."
+      },
+      "actualPass": {
+        "line": 523,
+        "method": "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.175,
+        "raw": "✔ Test cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest() passed after 0.175 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 468,
+      "methodLine": 468,
+      "method": "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 508,
+        "method": "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask",
+        "parameters": "",
+        "raw": "◇ Test cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask() started."
+      },
+      "actualPass": {
+        "line": 535,
+        "method": "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.192,
+        "raw": "✔ Test cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask() passed after 0.192 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 502,
+      "methodLine": 503,
+      "method": "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+      "expandedCases": 2,
+      "arguments": [
+        false,
+        true
+      ],
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 489,
+        "method": "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+        "parameters": "queued:",
+        "raw": "◇ Test preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) started."
+      },
+      "actualPass": {
+        "line": 541,
+        "method": "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+        "parameters": "queued:",
+        "cases": 2,
+        "seconds": 0.296,
+        "raw": "✔ Test preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) with 2 test cases passed after 0.296 seconds."
+      },
+      "actualArgumentStarts": [
+        {
+          "line": 510,
+          "argumentCount": 1,
+          "argumentName": "queued",
+          "valueText": "false",
+          "method": "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+          "parameters": "queued:",
+          "raw": "◇ Test case passing 1 argument queued → false to preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) started."
+        },
+        {
+          "line": 511,
+          "argumentCount": 1,
+          "argumentName": "queued",
+          "valueText": "true",
+          "method": "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+          "parameters": "queued:",
+          "raw": "◇ Test case passing 1 argument queued → true to preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued:) started."
+        }
+      ]
+    },
+    {
+      "annotationLine": 563,
+      "methodLine": 563,
+      "method": "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution",
+      "expandedCases": 1,
+      "suite": "HanlinInvocationQueueTests",
+      "sourceGitBlob": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "actualStart": {
+        "line": 481,
+        "method": "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution",
+        "parameters": "",
+        "raw": "◇ Test preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution() started."
+      },
+      "actualPass": {
+        "line": 545,
+        "method": "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.298,
+        "raw": "✔ Test preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution() passed after 0.298 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 11,
+      "methodLine": 11,
+      "method": "ordinaryJSONParametersKeepNullNumbersUnicodeAndOmission",
+      "expandedCases": 1,
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 463,
+        "method": "ordinaryJSONParametersKeepNullNumbersUnicodeAndOmission",
+        "parameters": "",
+        "raw": "◇ Test ordinaryJSONParametersKeepNullNumbersUnicodeAndOmission() started."
+      },
+      "actualPass": {
+        "line": 506,
+        "method": "ordinaryJSONParametersKeepNullNumbersUnicodeAndOmission",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.104,
+        "raw": "✔ Test ordinaryJSONParametersKeepNullNumbersUnicodeAndOmission() passed after 0.104 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 27,
+      "methodLine": 28,
+      "method": "currentOriginQueuesExactDeclaredTargetAndRetainsNull",
+      "expandedCases": 2,
+      "arguments": [
+        "expo",
+        "scriptwidget"
+      ],
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 534,
+        "method": "currentOriginQueuesExactDeclaredTargetAndRetainsNull",
+        "parameters": "engine:",
+        "raw": "◇ Test currentOriginQueuesExactDeclaredTargetAndRetainsNull(engine:) started."
+      },
+      "actualPass": {
+        "line": 551,
+        "method": "currentOriginQueuesExactDeclaredTargetAndRetainsNull",
+        "parameters": "engine:",
+        "cases": 2,
+        "seconds": 0.134,
+        "raw": "✔ Test currentOriginQueuesExactDeclaredTargetAndRetainsNull(engine:) with 2 test cases passed after 0.134 seconds."
+      },
+      "actualArgumentStarts": [
+        {
+          "line": 536,
+          "argumentCount": 1,
+          "argumentName": "engine",
+          "valueText": ".expo",
+          "method": "currentOriginQueuesExactDeclaredTargetAndRetainsNull",
+          "parameters": "engine:",
+          "raw": "◇ Test case passing 1 argument engine → .expo to currentOriginQueuesExactDeclaredTargetAndRetainsNull(engine:) started."
+        },
+        {
+          "line": 540,
+          "argumentCount": 1,
+          "argumentName": "engine",
+          "valueText": ".scriptwidget",
+          "method": "currentOriginQueuesExactDeclaredTargetAndRetainsNull",
+          "parameters": "engine:",
+          "raw": "◇ Test case passing 1 argument engine → .scriptwidget to currentOriginQueuesExactDeclaredTargetAndRetainsNull(engine:) started."
+        }
+      ]
+    },
+    {
+      "annotationLine": 44,
+      "methodLine": 44,
+      "method": "liveActivityParametersOverrideDefaultsWithoutChangingSourceIdentity",
+      "expandedCases": 1,
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 552,
+        "method": "liveActivityParametersOverrideDefaultsWithoutChangingSourceIdentity",
+        "parameters": "",
+        "raw": "◇ Test liveActivityParametersOverrideDefaultsWithoutChangingSourceIdentity() started."
+      },
+      "actualPass": {
+        "line": 553,
+        "method": "liveActivityParametersOverrideDefaultsWithoutChangingSourceIdentity",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.016,
+        "raw": "✔ Test liveActivityParametersOverrideDefaultsWithoutChangingSourceIdentity() passed after 0.016 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 57,
+      "methodLine": 57,
+      "method": "nativeNodeLiveActivityRecordsItsRealRouteAndRetainsLegacyCompatibility",
+      "expandedCases": 1,
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 554,
+        "method": "nativeNodeLiveActivityRecordsItsRealRouteAndRetainsLegacyCompatibility",
+        "parameters": "",
+        "raw": "◇ Test nativeNodeLiveActivityRecordsItsRealRouteAndRetainsLegacyCompatibility() started."
+      },
+      "actualPass": {
+        "line": 555,
+        "method": "nativeNodeLiveActivityRecordsItsRealRouteAndRetainsLegacyCompatibility",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.032,
+        "raw": "✔ Test nativeNodeLiveActivityRecordsItsRealRouteAndRetainsLegacyCompatibility() passed after 0.032 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 85,
+      "methodLine": 85,
+      "method": "optionalPresentationKeepsRealHandlerButPanelOnlyCannotQueue",
+      "expandedCases": 1,
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 556,
+        "method": "optionalPresentationKeepsRealHandlerButPanelOnlyCannotQueue",
+        "parameters": "",
+        "raw": "◇ Test optionalPresentationKeepsRealHandlerButPanelOnlyCannotQueue() started."
+      },
+      "actualPass": {
+        "line": 557,
+        "method": "optionalPresentationKeepsRealHandlerButPanelOnlyCannotQueue",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.054,
+        "raw": "✔ Test optionalPresentationKeepsRealHandlerButPanelOnlyCannotQueue() passed after 0.054 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 117,
+      "methodLine": 117,
+      "method": "explicitNonceRetainsReceiptAndRejectsConflictingParameters",
+      "expandedCases": 1,
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 558,
+        "method": "explicitNonceRetainsReceiptAndRejectsConflictingParameters",
+        "parameters": "",
+        "raw": "◇ Test explicitNonceRetainsReceiptAndRejectsConflictingParameters() started."
+      },
+      "actualPass": {
+        "line": 559,
+        "method": "explicitNonceRetainsReceiptAndRejectsConflictingParameters",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.052,
+        "raw": "✔ Test explicitNonceRetainsReceiptAndRejectsConflictingParameters() passed after 0.052 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 171,
+      "methodLine": 172,
+      "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+      "expandedCases": 6,
+      "arguments": [
+        "disabled",
+        "removedVariant",
+        "staleProgram",
+        "missingTarget",
+        "wrongProduct",
+        "duplicateTarget"
+      ],
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 560,
+        "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+        "parameters": "reason:",
+        "raw": "◇ Test invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+      },
+      "actualPass": {
+        "line": 567,
+        "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+        "parameters": "reason:",
+        "cases": 6,
+        "seconds": 0.13,
+        "raw": "✔ Test invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) with 6 test cases passed after 0.130 seconds."
+      },
+      "actualArgumentStarts": [
+        {
+          "line": 561,
+          "argumentCount": 1,
+          "argumentName": "reason",
+          "valueText": "\"disabled\"",
+          "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+          "parameters": "reason:",
+          "raw": "◇ Test case passing 1 argument reason → \"disabled\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+        },
+        {
+          "line": 562,
+          "argumentCount": 1,
+          "argumentName": "reason",
+          "valueText": "\"removedVariant\"",
+          "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+          "parameters": "reason:",
+          "raw": "◇ Test case passing 1 argument reason → \"removedVariant\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+        },
+        {
+          "line": 563,
+          "argumentCount": 1,
+          "argumentName": "reason",
+          "valueText": "\"staleProgram\"",
+          "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+          "parameters": "reason:",
+          "raw": "◇ Test case passing 1 argument reason → \"staleProgram\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+        },
+        {
+          "line": 564,
+          "argumentCount": 1,
+          "argumentName": "reason",
+          "valueText": "\"missingTarget\"",
+          "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+          "parameters": "reason:",
+          "raw": "◇ Test case passing 1 argument reason → \"missingTarget\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+        },
+        {
+          "line": 565,
+          "argumentCount": 1,
+          "argumentName": "reason",
+          "valueText": "\"wrongProduct\"",
+          "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+          "parameters": "reason:",
+          "raw": "◇ Test case passing 1 argument reason → \"wrongProduct\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+        },
+        {
+          "line": 566,
+          "argumentCount": 1,
+          "argumentName": "reason",
+          "valueText": "\"duplicateTarget\"",
+          "method": "invalidCurrentOriginOrTargetDoesNotEnqueue",
+          "parameters": "reason:",
+          "raw": "◇ Test case passing 1 argument reason → \"duplicateTarget\" to invalidCurrentOriginOrTargetDoesNotEnqueue(reason:) started."
+        }
+      ]
+    },
+    {
+      "annotationLine": 202,
+      "methodLine": 202,
+      "method": "queuedOriginIsRevalidatedAfterDisableAndCancellationDoesNotExecute",
+      "expandedCases": 1,
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 568,
+        "method": "queuedOriginIsRevalidatedAfterDisableAndCancellationDoesNotExecute",
+        "parameters": "",
+        "raw": "◇ Test queuedOriginIsRevalidatedAfterDisableAndCancellationDoesNotExecute() started."
+      },
+      "actualPass": {
+        "line": 569,
+        "method": "queuedOriginIsRevalidatedAfterDisableAndCancellationDoesNotExecute",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.027,
+        "raw": "✔ Test queuedOriginIsRevalidatedAfterDisableAndCancellationDoesNotExecute() passed after 0.027 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 223,
+      "methodLine": 223,
+      "method": "continuationUsesCanonicalStoreRootBeforeAndAfterCreation",
+      "expandedCases": 1,
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 570,
+        "method": "continuationUsesCanonicalStoreRootBeforeAndAfterCreation",
+        "parameters": "",
+        "raw": "◇ Test continuationUsesCanonicalStoreRootBeforeAndAfterCreation() started."
+      },
+      "actualPass": {
+        "line": 571,
+        "method": "continuationUsesCanonicalStoreRootBeforeAndAfterCreation",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.012,
+        "raw": "✔ Test continuationUsesCanonicalStoreRootBeforeAndAfterCreation() passed after 0.012 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 260,
+      "methodLine": 260,
+      "method": "activationBeforeEnqueueUsesExistingDrainAndMissingHostKeepsQueue",
+      "expandedCases": 1,
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 572,
+        "method": "activationBeforeEnqueueUsesExistingDrainAndMissingHostKeepsQueue",
+        "parameters": "",
+        "raw": "◇ Test activationBeforeEnqueueUsesExistingDrainAndMissingHostKeepsQueue() started."
+      },
+      "actualPass": {
+        "line": 573,
+        "method": "activationBeforeEnqueueUsesExistingDrainAndMissingHostKeepsQueue",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.023,
+        "raw": "✔ Test activationBeforeEnqueueUsesExistingDrainAndMissingHostKeepsQueue() passed after 0.023 seconds."
+      },
+      "actualArgumentStarts": []
+    },
+    {
+      "annotationLine": 353,
+      "methodLine": 353,
+      "method": "preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution",
+      "expandedCases": 1,
+      "suite": "HanlinWidgetHostActionTests",
+      "sourceGitBlob": "c8ff155cedc08fa73c38d4cb0e74794b98d42e53",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift",
+      "actualStart": {
+        "line": 574,
+        "method": "preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution",
+        "parameters": "",
+        "raw": "◇ Test preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution() started."
+      },
+      "actualPass": {
+        "line": 575,
+        "method": "preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution",
+        "parameters": "",
+        "cases": 1,
+        "seconds": 0.002,
+        "raw": "✔ Test preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution() passed after 0.002 seconds."
+      },
+      "actualArgumentStarts": []
+    }
+  ],
+  "limits": [
+    "This is macOS Swift package execution on the original GitHub Actions runner, not a physical iPhone/iPad result.",
+    "No real Shortcuts, Share or Snippet foreground behavior is established.",
+    "No current standalone iTorahShortcutsKit native acceptance or TestFlight distribution is established.",
+    "Previous focused baseline/candidate regressions remain separately scoped; they are not added to this run's counts."
+  ]
+}

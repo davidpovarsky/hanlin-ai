@@ -304,7 +304,9 @@ class HostProofRestorationTests(unittest.TestCase):
     """Constructed transport controls; no Host/native suite or archive is certified."""
 
     def restore_fixture(self, complete, *, focused=(7, 7, 0, 0),
-                        source_error=False, changed_platform=False, bad_digest=False):
+                        source_error=False, changed_platform=False, bad_digest=False,
+                        current_cohort=False, cohort_change=None,
+                        missing_step=None, step_outcomes=None):
         def raw_counts(values):
             return ''.join(f'ℹ {name} {value}\n' for name, value in
                            zip(('tests', 'pass', 'fail', 'skipped'), values))
@@ -312,6 +314,19 @@ class HostProofRestorationTests(unittest.TestCase):
             root = Path(temporary)
             evidence = root/'evidence'
             evidence.mkdir()
+            if current_cohort:
+                # Copy genuine source bytes, not a synthetic passing cohort or
+                # a replacement fingerprint implementation.
+                host = ROOT/'AI_HLY/Downstream/RuntimeCore/Node/Host'
+                for source in [host/'package.json', *sorted((host/'Tests').rglob('*'))]:
+                    if source.is_dir():
+                        continue
+                    self.assertFalse(source.is_symlink())
+                    target = root/source.relative_to(ROOT)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(source.read_bytes())
+                if cohort_change is not None:
+                    cohort_change(root)
             platform = {'sw_vers': 'ProductName: macOS\nProductVersion: 27.0.1\nBuildVersion: 26A434\n',
                         'uname': 'arm64\n', 'xcodebuild': 'Xcode 27.2\nBuild version 27B52\n'}
             raw_platform = ''.join(platform.values()) + 'Original remaining preflight output\n'
@@ -343,6 +358,12 @@ class HostProofRestorationTests(unittest.TestCase):
                                     'digest': 'sha256:'+('0'*64 if bad_digest else
                                                           hashlib.sha256(archive).hexdigest())}]},
             }
+            job_steps = responses[f'repos/{repository}/actions/runs/{origin}/jobs?per_page=100']['jobs'][0]['steps']
+            if missing_step is not None:
+                job_steps[:] = [step for step in job_steps if step['name'] != missing_step]
+            for step in job_steps:
+                if step['name'] in (step_outcomes or {}):
+                    step['conclusion'] = step_outcomes[step['name']]
             fingerprint = '{"versions":{"node":"fixture"},"platform":"darwin","arch":"arm64"}'
             verifier_calls = []
 
@@ -443,6 +464,88 @@ class HostProofRestorationTests(unittest.TestCase):
         self.assertIsNone(result)
         self.assertIn('outer checksum mismatch', str(error))
         self.assertEqual((calls, copied, retained), ([], {}, []))
+
+
+    def test_current_complete350_requires_original_test_source_fingerprint(self):
+        result, error, calls, copied, retained, expected = self.restore_fixture(
+            (350, 349, 0, 1), current_cohort=True)
+        # With the original guard this first assertion fails at its actual
+        # unsupported-cohort refusal, before any new helper is referenced.
+        self.assertIsNone(error)
+        self.assertEqual(guard.host350_test_input_hash(),
+                         '5bccc357bad4ab425cd6db76b75896a2ded263a3b2e1376a101285bb0eab8dcf')
+        self.assertEqual(result['host'], {'tests':350, 'pass':349, 'fail':0, 'skipped':1})
+        self.assertEqual(result['status'], 'REUSED_VERIFIED_PASS')
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(copied, expected)
+        self.assertEqual(retained, ['native-dependencies.log', 'package-lifecycle.log', 'preflight.log'])
+
+    def test_current350_wrong_totals_failures_skips_and_focused_count_are_rejected(self):
+        for complete in ((349, 348, 0, 1), (351, 350, 0, 1),
+                         (350, 348, 1, 1), (350, 348, 0, 2), (350, 350, 0, 0)):
+            with self.subTest(complete=complete):
+                self.assert_counts_rejected(complete, current_cohort=True)
+        self.assert_counts_rejected((350, 349, 0, 1), focused=(7, 6, 1, 0),
+                                    current_cohort=True)
+
+    def test_current350_changed_missing_added_test_inputs_and_recipe_are_rejected(self):
+        for kind in ('changed-test', 'missing-test', 'added-test', 'changed-recipe'):
+            with self.subTest(kind=kind):
+                def change(root):
+                    host = root/'AI_HLY/Downstream/RuntimeCore/Node/Host'
+                    target = host/'Tests/miniapp-visual-native-values.test.mjs'
+                    if kind == 'changed-test':
+                        target.write_bytes(target.read_bytes()+b'\n// unreviewed cohort change\n')
+                    elif kind == 'missing-test':
+                        target.unlink()
+                    elif kind == 'added-test':
+                        (host/'Tests/unreviewed-added.test.mjs').write_text(
+                            "throw new Error('not executed by this guard fixture');\n")
+                    else:
+                        recipe = json.loads((host/'package.json').read_text())
+                        recipe['scripts']['test'] = 'node --test Tests/package-lifecycle.test.mjs'
+                        (host/'package.json').write_text(json.dumps(recipe)+'\n')
+                result, error, calls, copied, retained, _ = self.restore_fixture(
+                    (350, 349, 0, 1), current_cohort=True, cohort_change=change)
+                self.assertIsNone(result)
+                self.assertIsInstance(error, ValueError)
+                self.assertIn('350 Host test-source fingerprint changed', str(error))
+                self.assertEqual((calls, copied, retained), ([], {}, []))
+
+    def test_current350_requires_all_original_successful_prerequisite_steps(self):
+        steps = ('Verify actual Mac toolchain, disk and installed simulator tooling',
+                 'Reproduce and verify affected package lifecycle on the actual Mac first',
+                 'Prepare existing native dependencies and Runtime host')
+        for step in steps:
+            for outcome in ('missing', 'failure', 'cancelled', 'skipped'):
+                with self.subTest(step=step, outcome=outcome):
+                    options = ({'missing_step': step} if outcome == 'missing'
+                               else {'step_outcomes': {step: outcome}})
+                    result, error, calls, copied, retained, _ = self.restore_fixture(
+                        (350, 349, 0, 1), current_cohort=True, **options)
+                    self.assertIsNone(result)
+                    self.assertIsInstance(error, ValueError)
+                    self.assertIn('Original Host prerequisite did not pass', str(error))
+                    self.assertEqual((calls, copied, retained), ([], {}, []))
+
+    def test_current350_source_verifier_refusal_cannot_publish_proof(self):
+        result, error, calls, copied, retained, _ = self.restore_fixture(
+            (350, 349, 0, 1), current_cohort=True, source_error=True)
+        self.assertIsNone(result)
+        self.assertIsInstance(error, subprocess.CalledProcessError)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual((copied, retained), ({}, []))
+
+    def test_current350_preserves_platform_and_outer_digest_guards(self):
+        for options, message in (({'changed_platform': True}, 'fingerprint changed'),
+                                 ({'bad_digest': True}, 'outer checksum mismatch')):
+            with self.subTest(options=options):
+                result, error, calls, copied, retained, _ = self.restore_fixture(
+                    (350, 349, 0, 1), current_cohort=True, **options)
+                self.assertIsNone(result)
+                self.assertIsInstance(error, ValueError)
+                self.assertIn(message, str(error))
+                self.assertEqual((calls, copied, retained), ([], {}, []))
 
 
 class PreparedHostInputsTests(unittest.TestCase):

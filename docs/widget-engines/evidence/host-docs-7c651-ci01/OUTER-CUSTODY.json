@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_CURRENT_HOST_OUTER_CUSTODY_AND_INDEPENDENT_CLOSURE",
+  "run": 48824027610,
+  "head": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+  "artifact": 16544421348,
+  "controllerJob": "job_1d27a0e2a612",
+  "scriptGitBlob": "7bbb4262b4b33b73e4a9b0fa09dcf4c1f6c25b9f",
+  "inputsGitBlob": "34dedddb4770500808408059b62b2752ad3988e1",
+  "sourcePeerGitBlob": "4eb95c639482a69675e9b8f781ba5df3fb1609b3",
+  "preflight": {
+    "atUTC": "2026-12-11T17:21:29.876606+00:00",
+    "pid": 1371370,
+    "uid": 999,
+    "syntax": "PASS",
+    "scriptSHA256": "956383b4d1f14bbedb779b0b1debd3bb96728afe0aad7380a157737a10230c39",
+    "inputsSHA256": "d5431c4ef439333d37d59bd1d8c1fc85e47979cbc1d51fe37c35013252112f38",
+    "rootAbsent": true,
+    "tmpfs": {
+      "uid": 0,
+      "mode": 1023,
+      "canonical": true,
+      "free": 2514644992,
+      "total": 8381046784
+    },
+    "memory": {
+      "MemAvailable": 5272969216,
+      "Shmem": 5867958272,
+      "SwapTotal": 0,
+      "SwapFree": 0
+    },
+    "primaryDiskFree": 284991488,
+    "cpuOnlyInspection": true,
+    "noNamespaceCreated": true
+  },
+  "execution": {
+    "status": "succeeded",
+    "exitCode": 0,
+    "startedUTC": "2026-12-11T17:22:11.391611Z",
+    "finishedUTC": "2026-12-11T17:22:19.132106Z",
+    "durationSeconds": 7.74
+  },
+  "independent": {
+    "kind": "CURRENT_HOST_CUSTODY_INDEPENDENT_CLOSURE_AND_SMALL_METADATA",
+    "observerPID": 1372239,
+    "closure": [
+      {
+        "atUTC": "2026-12-11T17:24:09.570824+00:00",
+        "identities": [
+          {
+            "pid": 1371779,
+            "pidAbsent": true,
+            "groupAbsent": true
+          },
+          {
+            "pid": 1371780,
+            "pidAbsent": true,
+            "groupAbsent": true
+          }
+        ]
+      },
+      {
+        "atUTC": "2026-12-11T17:24:09.971065+00:00",
+        "identities": [
+          {
+            "pid": 1371779,
+            "pidAbsent": true,
+            "groupAbsent": true
+          },
+          {
+            "pid": 1371780,
+            "pidAbsent": true,
+            "groupAbsent": true
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": "RESULT.json",
+        "bytes": 8626,
+        "sha256": "ffec0185d66ecb0b7a2f0de22709fdb88b7a7c36e6669eecad63859f7fc346a5",
+        "text": "{\n  \"schemaVersion\": 1,\n  \"kind\": \"CURRENT_HOST_PROVIDER_ARTIFACT_CUSTODY\",\n  \"sourceCommit\": \"7c651ecbd9ca36e6d26b61a607185322d712dc3a\",\n  \"run\": 48824027610,\n  \"job\": 150120269089,\n  \"artifact\": 16544421348,\n  \"root\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01\",\n  \"pid\": 1371779,\n  \"pgid\": 1371779,\n  \"startedAtUTC\": \"2026-12-11T17:22:11.484491+00:00\",\n  \"uid\": 999,\n  \"index\": [\n    {\n      \"path\": \"build/runtime-host/host-metadata.json\",\n      \"bytes\": 358,\n      \"sha256\": \"f40355139547889ddedd398e3d42fb0bf8ed9c4c3f968c7b7c3954c6b87edbd3\",\n      \"crc32\": 2879746727,\n      \"compressedBytes\": 358,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host/host-metadata.json\"\n    },\n    {\n      \"path\": \"build/runtime-host/runtime-host.sha256\",\n      \"bytes\": 91,\n      \"sha256\": \"a602741eb59df278452999754835b333573d6f1f3d788f0e42bf8091158378aa\",\n      \"crc32\": 3610173638,\n      \"compressedBytes\": 91,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host/runtime-host.sha256\"\n    },\n    {\n      \"path\": \"build/runtime-host/RuntimeHostResources.zip\",\n      \"bytes\": 82073467,\n      \"sha256\": \"e7f19bd66dc600e2ab068df310e81d2b0bb99200ad5c81d0a053f4ae18a3b7d2\",\n      \"crc32\": 2334091553,\n      \"compressedBytes\": 82073467\n    },\n    {\n      \"path\": \"build/runtime-host-validation/actual-source-commit.txt\",\n      \"bytes\": 41,\n      \"sha256\": \"b0a19c15e277c6d9285aabe9732d45f4aa79efb0b3f485661550ef664127e27d\",\n      \"crc32\": 3176829834,\n      \"compressedBytes\": 41,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/actual-source-commit.txt\"\n    },\n    {\n      \"path\": \"build/runtime-host-validation/disk-usage.txt\",\n      \"bytes\": 797,\n      \"sha256\": \"dd081cd4e36797263383d8c94272f930bf9f09190e4f13d5170c8209aa9a770b\",\n      \"crc32\": 3274910202,\n      \"compressedBytes\": 797,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/disk-usage.txt\"\n    },\n    {\n      \"path\": \"build/runtime-host-validation/documentation-check.log\",\n      \"bytes\": 701,\n      \"sha256\": \"e1feca5f4e1c087ed0022e7320afef0bf4a1eee9558baf0f0197e6468d0fd558\",\n      \"crc32\": 2024282422,\n      \"compressedBytes\": 701,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/documentation-check.log\"\n    },\n    {\n      \"path\": \"build/runtime-host-validation/input-hashes.txt\",\n      \"bytes\": 945,\n      \"sha256\": \"a54a2952ea238100828fd6623103dea00a09a81044e71dca767010d8fa4af9bb\",\n      \"crc32\": 3473094882,\n      \"compressedBytes\": 945,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/input-hashes.txt\"\n    },\n    {\n      \"path\": \"build/runtime-host-validation/miniapp-documentation-snippets.json\",\n      \"bytes\": 21475,\n      \"sha256\": \"88e7b4bda6b4e001f6b823ff8c301c47451fe4ca2c9e5bf60fb3cc60e469981f\",\n      \"crc32\": 354141391,\n      \"compressedBytes\": 21475,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/miniapp-documentation-snippets.json\"\n    },\n    {\n      \"path\": \"build/runtime-host-validation/node-version.txt\",\n      \"bytes\": 8,\n      \"sha256\": \"2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a\",\n      \"crc32\": 458136399,\n      \"compressedBytes\": 8,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/node-version.txt\"\n    },\n    {\n      \"path\": \"build/runtime-host-validation/npm-version.txt\",\n      \"bytes\": 7,\n      \"sha256\": \"de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b\",\n      \"crc32\": 4043421984,\n      \"compressedBytes\": 7,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/npm-version.txt\"\n    },\n    {\n      \"path\": \"build/runtime-host-validation/prepare-host.log\",\n      \"bytes\": 43850,\n      \"sha256\": \"19c42c5193f99262ef76bb697f46fa11dcfc789c05985a2c5550e3551c5d82b8\",\n      \"crc32\": 349953590,\n      \"compressedBytes\": 43850,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/prepare-host.log\"\n    },\n    {\n      \"path\": \"build/runtime-host-validation/run-identity.txt\",\n      \"bytes\": 123,\n      \"sha256\": \"10bcf3acd2c1ab371995fb5889d87878bae0f8f95525d1b3376aa7d655d2efe6\",\n      \"crc32\": 817514859,\n      \"compressedBytes\": 123,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/run-identity.txt\"\n    },\n    {\n      \"path\": \"build/runtime-host-validation/source-changes.patch\",\n      \"bytes\": 38501,\n      \"sha256\": \"39f1778a91b553d36a39b81b40a6772e8fb2a8efa080ef868f9ed8a4df2b774d\",\n      \"crc32\": 1383018923,\n      \"compressedBytes\": 38501,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/source-changes.patch\"\n    },\n    {\n      \"path\": \"build/runtime-host-validation/source-status.txt\",\n      \"bytes\": 178,\n      \"sha256\": \"b7ae89778e11be0b7cd5ce864d95419acbabe62ccb5a8a2fb9314dd17b3a1174\",\n      \"crc32\": 2453494561,\n      \"compressedBytes\": 178,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/runtime-host-validation/source-status.txt\"\n    },\n    {\n      \"path\": \"Scripts/Expo/node_modules/.hanlin-miniapp-install.json\",\n      \"bytes\": 3296888,\n      \"sha256\": \"a3052e39629847cda298be610fd57e7fdb5133c128b9834d857880bde179c2da\",\n      \"crc32\": 1494786761,\n      \"compressedBytes\": 3296888,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/Scripts/Expo/node_modules/.hanlin-miniapp-install.json\"\n    },\n    {\n      \"path\": \"Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json\",\n      \"bytes\": 978744,\n      \"sha256\": \"8ca9177907e3f6e52dadfca45dd795473617097ae66c97d4e44d3a0187754678\",\n      \"crc32\": 2557603082,\n      \"compressedBytes\": 978744,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json\"\n    },\n    {\n      \"path\": \"build/acceptance/expo-type-declarations/corrections.json\",\n      \"bytes\": 3600,\n      \"sha256\": \"c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82\",\n      \"crc32\": 1728260212,\n      \"compressedBytes\": 3600,\n      \"retainedPath\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/retained/build/acceptance/expo-type-declarations/corrections.json\"\n    }\n  ],\n  \"sourceExecution\": false,\n  \"nativeExecution\": false,\n  \"wrapper\": \"Alternative bounded tmpfs data-only custody; original gh GET and byte/path checks retained; explicit volatile storage, not durable archive or test replay\",\n  \"initialFreeBytes\": 2514644992,\n  \"storage\": \"VOLATILE_TMPFS_NOT_ENCRYPTED_ARCHIVE\",\n  \"primaryDiskFreeBytes\": 404234240,\n  \"namespaceParent\": {\n    \"path\": \"/dev/shm\",\n    \"uid\": 0,\n    \"mode\": 1023\n  },\n  \"initialAvailableRAM\": 5317287936,\n  \"command\": [\n    \"/usr/bin/gh\",\n    \"api\",\n    \"repos/davidpovarsky/hanlin-ai/actions/artifacts/16544421348/zip\",\n    \"--allow-escape-sequences\"\n  ],\n  \"childPID\": 1371780,\n  \"childPGID\": 1371780,\n  \"downloadExit\": 0,\n  \"archive\": {\n    \"path\": \"/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/runtime-host-validation-48824027610-1.zip\",\n    \"bytes\": 86463024,\n    \"sha256\": \"eb876d2d2973839a32a890f5a903f81b455ffa74eaf11eef84eb3b985a93e9b5\",\n    \"providerDigestExact\": true,\n    \"uid\": 999,\n    \"mode\": 384,\n    \"device\": 26,\n    \"inode\": 131593,\n    \"mtimeNS\": \"1797009737824694066\"\n  },\n  \"childGroupAbsent\": true,\n  \"retainedMetadataBytes\": 4386307,\n  \"ownedAllocatedBytes\": 90898432,\n  \"freeAfterBytes\": 2423746560,\n  \"finalAvailableRAM\": 4171476992,\n  \"status\": \"OUTER_ARCHIVE_DIGEST_EXACT_ALL17_MEMBERS_CRC_SHA_VERIFIED\",\n  \"finishedAtUTC\": \"2026-12-11T17:22:19.100829+00:00\",\n  \"rootCreated\": true,\n  \"downloadDiagnosticBytes\": 0,\n  \"downloadStderr\": \"\",\n  \"enforcedBounds\": {\n    \"downloadFileBytes\": 104857600,\n    \"diagnosticBytes\": 65536,\n    \"retainedMetadataBytes\": 15728640,\n    \"receiptBytes\": 524288,\n    \"ownedAllocatedBytes\": 134217728\n  },\n  \"ownedAllocatedBeforeReceipt\": 90898432,\n  \"finalTmpfsFreeBytes\": 2423746560,\n  \"allOutcomeBudgetChecks\": {\n    \"allocatedWithMaximumReceiptWithinCap\": true,\n    \"tmpfsFreeAfterMaximumReceiptAtLeast512MiB\": true,\n    \"availableRAMAtLeast1GiB\": true\n  }\n}\n"
+      },
+      {
+        "path": "retained/build/runtime-host/host-metadata.json",
+        "bytes": 358,
+        "sha256": "f40355139547889ddedd398e3d42fb0bf8ed9c4c3f968c7b7c3954c6b87edbd3",
+        "text": "{\n  \"nodeVersion\": \"v24.5.0\",\n  \"archiveSha256\": \"e7f19bd66dc600e2ab068df310e81d2b0bb99200ad5c81d0a053f4ae18a3b7d2\",\n  \"sourceInputsHash\": \"d9e21859dfb49b34ecc75c9ea1b7c1fdb48c8ae701170ff1201298be743626dc\",\n  \"jitlessArchiveSmoke\": \"passed\",\n  \"npmInstall\": \"npm ci --omit=dev --ignore-scripts --workspaces=false --no-audit --no-fund\",\n  \"tests\": \"passed\"\n}\n"
+      },
+      {
+        "path": "retained/build/runtime-host/runtime-host.sha256",
+        "bytes": 91,
+        "sha256": "a602741eb59df278452999754835b333573d6f1f3d788f0e42bf8091158378aa",
+        "text": "e7f19bd66dc600e2ab068df310e81d2b0bb99200ad5c81d0a053f4ae18a3b7d2  RuntimeHostResources.zip\n"
+      },
+      {
+        "path": "retained/build/runtime-host-validation/actual-source-commit.txt",
+        "bytes": 41,
+        "sha256": "b0a19c15e277c6d9285aabe9732d45f4aa79efb0b3f485661550ef664127e27d",
+        "text": "7c651ecbd9ca36e6d26b61a607185322d712dc3a\n"
+      },
+      {
+        "path": "retained/build/runtime-host-validation/run-identity.txt",
+        "bytes": 123,
+        "sha256": "10bcf3acd2c1ab371995fb5889d87878bae0f8f95525d1b3376aa7d655d2efe6",
+        "text": "run_id=48824027610\nrun_attempt=1\nsource_sha=7c651ecbd9ca36e6d26b61a607185322d712dc3a\nprepare=success\ndocumentation=success\n"
+      },
+      {
+        "path": "retained/build/runtime-host-validation/input-hashes.txt",
+        "bytes": 945,
+        "sha256": "a54a2952ea238100828fd6623103dea00a09a81044e71dca767010d8fa4af9bb",
+        "text": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d  RuntimeDependencies.lock.json\n3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb  .github/workflows/build-runtime-bundle.yml\n1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a  Scripts/Runtime/prepare-runtime-host.sh\n01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a  Scripts/Runtime/runtime_host_archive.py\n6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120  Scripts/MiniApps/install-tooling.mjs\n3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3  Scripts/MiniApps/stage-sdk.mjs\n7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6  Scripts/MiniApps/check-authoring-examples.mjs\nd8469b87a409b1a627ee2883215a06d83ac7776e9f95dc0e9187559fcbd6a6c3  Scripts/MiniApps/authoring-examples.json\nad60d1d40ce5f6e01aebb626687e6269cfc29b19944eb850af1a2a5d4a64ce55  docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md\n"
+      },
+      {
+        "path": "retained/build/runtime-host-validation/source-status.txt",
+        "bytes": 178,
+        "sha256": "b7ae89778e11be0b7cd5ce864d95419acbabe62ccb5a8a2fb9314dd17b3a1174",
+        "text": " M docs/miniapp-sdk/MANIFEST_REFERENCE.md\n M docs/miniapp-sdk/extension-reachability.json\n M docs/miniapp-sdk/extension-reachability.md\n M docs/miniapp-sdk/source-inventory.json\n"
+      },
+      {
+        "path": "retained/build/runtime-host-validation/node-version.txt",
+        "bytes": 8,
+        "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a",
+        "text": "v24.5.0\n"
+      },
+      {
+        "path": "retained/build/runtime-host-validation/npm-version.txt",
+        "bytes": 7,
+        "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+        "text": "11.5.1\n"
+      },
+      {
+        "path": "retained/build/runtime-host-validation/documentation-check.log",
+        "bytes": 701,
+        "sha256": "e1feca5f4e1c087ed0022e7320afef0bf4a1eee9558baf0f0197e6468d0fd558",
+        "text": "{\n  \"status\": \"EXECUTED_PASS\",\n  \"sourceBlocks\": 14,\n  \"jsonBlocks\": 7,\n  \"sdk\": {\n    \"manifestSHA256\": \"74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3\",\n    \"inputSHA256\": \"4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2\"\n  },\n  \"projects\": [\n    {\n      \"name\": \"expo-guide\",\n      \"succeeded\": true,\n      \"diagnostics\": []\n    },\n    {\n      \"name\": \"nativescript-guide\",\n      \"succeeded\": true,\n      \"diagnostics\": []\n    },\n    {\n      \"name\": \"scriptwidget-guide\",\n      \"succeeded\": true,\n      \"diagnostics\": []\n    },\n    {\n      \"name\": \"scriptwidget-controls\",\n      \"succeeded\": true,\n      \"diagnostics\": []\n    }\n  ],\n  \"nativeLaunch\": \"NOT_RUN\"\n}\n"
+      },
+      {
+        "path": "retained/build/acceptance/expo-type-declarations/corrections.json",
+        "bytes": 3600,
+        "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+        "text": "{\n  \"schemaVersion\": 1,\n  \"reactNative\": \"0.88.1\",\n  \"nativeAPI\": \"9.1.2\",\n  \"boundary\": \"Declaration-only corrections; strict checking and native/Metro execution are separate mandatory gates.\",\n  \"patches\": [\n    {\n      \"package\": \"react-native\",\n      \"file\": \"Libraries/Animated/nodes/AnimatedProps.d.ts\",\n      \"originalSHA256\": \"0dde4c5442c332f01cb8f830ead7965b64996dca6b9bcc3a280806f48b8d3f21\",\n      \"correctedSHA256\": \"aed96d9f0b4b196eb342fdc5c0e952025cdcbb894179360d00319bc9c2b37b4c\",\n      \"source\": \"Libraries/Animated/nodes/AnimatedProps.js\",\n      \"sourceSHA256\": \"d860011a3cde601ef237ffb40eef05c68cb3b15bc3c25e2fead8db751f1167de\",\n      \"reason\": \"Flow explicitly permits an optional nullable style. The TS index signature must admit that named property.\"\n    },\n    {\n      \"package\": \"react-native\",\n      \"file\": \"Libraries/Lists/VirtualizedList.d.ts\",\n      \"originalSHA256\": \"90335722e3f37fbca6dc2dc699efac7ebf2f8866a9cfddce21a3dd6bb9e9a92a\",\n      \"correctedSHA256\": \"51500c381dc135aba8268f7af110fb2cc657a0db9c823ec8555f0b9231de0272\",\n      \"source\": \"Libraries/Lists/VirtualizedList.js\",\n      \"sourceSHA256\": \"94d0e1f682f3422648451be3070a68a6e69eeddce7bed4c43cc3124e89565b5e\",\n      \"reason\": \"The exported value is the actual class constructor. Infer its instance without the unrelated React static lifecycle generic constraint.\"\n    },\n    {\n      \"package\": \"react-native\",\n      \"file\": \"src/private/webapis/dom/nodes/ReadOnlyNode.d.ts\",\n      \"originalSHA256\": \"b0599260380ad18e7b783d712990bdf0cfba1346719bb8273fbaf06ed5a61bae\",\n      \"correctedSHA256\": \"9f09899132976f3110b403314e07e1a0157459e9f2194259df42094e4114dbaf\",\n      \"source\": \"src/private/webapis/dom/nodes/ReactNativeDocument.js\",\n      \"sourceSHA256\": \"dcafb922a27f7dac28f3d6079af34c90dfb047ea42f519d6a45fc16a671a4394\",\n      \"reason\": \"The abstract base throws; the concrete Document getter really returns null. Preserve that actual subclass behavior in the base return type.\"\n    },\n    {\n      \"package\": \"@nativescript/react-native\",\n      \"file\": \"Runtime.d.ts\",\n      \"originalSHA256\": \"f28f211c956653fe859b9fc30a3765afb8902aa3d505248e28e3991fe32d1ca1\",\n      \"correctedSHA256\": \"0ec1d58c4bc38f66f8ff77bf03240c304f5e74b5ac17b923de8976f45a68f0cc\",\n      \"source\": \"native-api/ffi/objc/shared/bridge/Install.mm\",\n      \"sourceSHA256\": \"f8c156b7ea87e6eed0e7aa9a5af1816bacb40332a68038ac521e191e15510e83\",\n      \"reason\": \"Actual Install.mm installs constants first and does not overwrite conflicting globals with struct constructors. Keep struct field types and actual constants; do not advertise new timezone()/new dyld_shared_cache_ranges().\"\n    },\n    {\n      \"package\": \"@nativescript/react-native\",\n      \"file\": \"UIKit.d.ts\",\n      \"originalSHA256\": \"6ad19868e345469b507442f2666ca55ba69a5a98915e09459739e43246469638\",\n      \"correctedSHA256\": \"fde14e711cf6a496d48ba026cc022808df3bce202eec8a0d5521efc72f23d837\",\n      \"source\": \"native-api/ffi/objc/shared/bridge/host_objects/Object.mm\",\n      \"sourceSHA256\": \"fbc95bc22a5115453f944a408183ca2a64e3338954ba8ca4b2b045146afe7348\",\n      \"reason\": \"Apple exposes the ObjC description selector, but the actual JS host object explicitly resolves description to a string before method lookup. Match that JS boundary and inherited NSObject property.\"\n    }\n  ],\n  \"originalUIExports\": {\n    \"module\": \"@expo/ui/swift-ui/modifiers\",\n    \"originalExports\": 232,\n    \"additionalExports\": 87,\n    \"originalPrecedence\": [\n      \"navigationBarTitleDisplayMode\",\n      \"preferredColorScheme\",\n      \"presentationCornerRadius\",\n      \"sectionIndexLabel\"\n    ]\n  }\n}\n"
+      }
+    ],
+    "noMutation": true
+  },
+  "boundaries": {
+    "outerCustody": "PASS",
+    "nestedSDKSourceValidation": "PENDING",
+    "encryptedDurableArchive": "NOT_RUN",
+    "nativeExecution": "NOT_RUN",
+    "testReplay": false
+  },
+  "retention": "Actual binary retained exclusively under own tmpfs root; volatile, not encrypted archive; no cleanup performed."
+}

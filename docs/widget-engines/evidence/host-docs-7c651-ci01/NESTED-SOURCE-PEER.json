@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_NEW_CURRENT_HOST_NESTED_COLLECTOR_SOURCE_REVIEW",
+  "reviewer": "/root/presentation_sdk",
+  "verdict": "CLEAR_SOURCE_ONLY_PENDING_ROOT_FRESH_ADMISSION_AND_ACTUAL_EXECUTION",
+  "subject": {
+    "script": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "61ca5cf240ddf620d45813822fbd0b14c8d7ab01",
+      "bytes": 10846,
+      "sha256": "312dac61b61f14124697cfc80da282dac2f8dfb47575a67541d2911f7a4813c3"
+    },
+    "inputs": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "cd501be9e2d719eba4762b918d1a95e627b21047",
+      "bytes": 36052,
+      "sha256": "27d5e9ab0b62ec1fa624705b24e89c5a91eb7bbac27247970283f2ad82f2490e"
+    },
+    "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+    "sourceTree": "d92293ba23fcf096f4fa9a16693290964ef1872d",
+    "run": 48824027610,
+    "artifact": 16544421348
+  },
+  "performed": {
+    "fullSourceRead": true,
+    "fullInputReadAndMetadataJoin": true,
+    "independentPureJSUTF8GitSHA256": true,
+    "hostActions": 0,
+    "sourceExecution": 0,
+    "syntaxExecution": 0,
+    "archiveReads": 0,
+    "testReplay": 0,
+    "referenceWrites": 0
+  },
+  "exactInputs": {
+    "checks": {
+      "scriptGitExact": true,
+      "inputGitExact": true,
+      "mappingWholeExact": true,
+      "canonicalVectorBytes": true,
+      "canonicalVectorWholeExact": true,
+      "canonicalVectorSHAExact": true,
+      "sourceRows466": true,
+      "allVectorPathsAndHashesASCII": true,
+      "outerActualTupleExact": true,
+      "host48": true,
+      "guides27": true,
+      "prepared4": true
+    },
+    "expectedSourceMapping": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3578d79f5a9a1f64a340f7094326df2fb25b60fa",
+      "bytes": 33773,
+      "sha256": "f27dc5a89ea12c91be95297cd166f2745826bad05574579aef8a2d6d2e30596a"
+    },
+    "sourceDerivation": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "1b03cfd62dda28f67947af7edae6d374e8ad57f9",
+      "bytes": 42022,
+      "sha256": "00243d6d6466493f31cb2fd58b96790823fc180aa32a4fd0c7c3e9ca3475672d"
+    },
+    "canonical466": {
+      "gitBlob": "2bc34333e6ea313534ce1ccacf908e4356ac81b8",
+      "bytes": 78357,
+      "sha256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2"
+    },
+    "outer": {
+      "path": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/runtime-host-validation-48824027610-1.zip",
+      "bytes": 86463024,
+      "sha256": "eb876d2d2973839a32a890f5a903f81b455ffa74eaf11eef84eb3b985a93e9b5"
+    },
+    "inner": {
+      "member": "build/runtime-host/RuntimeHostResources.zip",
+      "bytes": 82073467,
+      "sha256": "e7f19bd66dc600e2ab068df310e81d2b0bb99200ad5c81d0a053f4ae18a3b7d2"
+    },
+    "descriptorSHA256": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3"
+  },
+  "sourceChecks": [
+    {
+      "name": "Exclusive bounded destination",
+      "finding": "The exact new /dev/shm root must be absent; parent resolves to itself, is UID 0 mode 1777 and a tmpfs mount. UID 999 creates mode 0700. Outputs use fixed single-component filenames with O_EXCL and O_NOFOLLOW, mode 0600. Archive member names are not used as destination filesystem paths."
+    },
+    {
+      "name": "Existing outer custody",
+      "finding": "The outer path must resolve to itself under the exact existing custody root. It must be regular, UID 999, one link and the expected length. Full SHA256 precedes the inspection. Device/inode/size/mtime and full SHA256 are checked again afterward. This remains a read-only, sequential before/after custody observation, not an atomic snapshot or proof against an undisclosed concurrent same-UID writer."
+    },
+    {
+      "name": "Bounded in-memory inner archive",
+      "finding": "Only the exact named inner member is loaded; its unencrypted declared length is below 100 MiB and both full length and SHA256 must match the actual custody tuple. No second binary file is created. The nested ZIP is opened from memory."
+    },
+    {
+      "name": "Complete nested entry stream",
+      "finding": "The source limits entries to 35000 and declared expansion below 512 MiB, rejects encryption and symlinks, rejects noncanonical/absolute/backslash/traversal paths and duplicate directory/file identities, requires zero-length directory entries, streams every non-directory member in 1 MiB chunks, reaches EOF for CRC verification, and checks actual length while calculating SHA256 and Git blob identity. Individual non-directory entries must be below 128 MiB; retained metadata entries must also fit 16 MiB."
+    },
+    {
+      "name": "Exact declared SDK payload set",
+      "finding": "The descriptor itself must match expected SHA256 74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3, schemaVersion 1 and the three original engines. Exactly 25759 unique declared payloads must match indexed bytes/SHA256. Equality with all actual MiniAppSDK payload files, excluding only its descriptor, rejects missing and extra SDK payloads. Original engine TypeScript and tsconfig paths must exist in that exact set."
+    },
+    {
+      "name": "Canonical source-input comparison",
+      "finding": "Exactly 466 unique path/SHA256 rows with exact key order are serialized as UTF-8 JSON using no spaces or ASCII escaping. The expected canonical vector contains ASCII string values only, so the Python form is byte-equivalent to the original JSON.stringify vector. Required 78357 bytes and SHA256 4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2 bind the whole ordered vector, not only its row count."
+    },
+    {
+      "name": "Current original source and prepared documents",
+      "finding": "The embedded 3578 mapping is whole-exact. The full top-level .mjs set is exactly 42 and all 48 Host files match bytes, SHA256 and Git blob. The complete MiniAppSDK/docs Markdown set equals the 27 expected guides and every one is joined. All four prepared documents match the strict-patch-derived postimages by all three identity fields. These checks preserve the current 7c source and actual dirty-source patch boundaries."
+    },
+    {
+      "name": "Write and memory bounds",
+      "finding": "Every fixed output uses a 16 MiB per-file and cumulative 32 MiB written check, with RLIMIT_FSIZE 16 MiB and hard RLIMIT_AS 768 MiB. Final status additionally requires peak RSS <=512 MiB, allocated blocks plus 1 MiB receipt <=64 MiB, tmpfs free minus the receipt reserve >=512 MiB, and available RAM >=1 GiB. Entry floors are tmpfs free >=640 MiB and available RAM >=1 GiB. The RESULT body is capped at 1 MiB and its write is included in the cumulative write guard."
+    },
+    {
+      "name": "Deadline and failure classification",
+      "finding": "The 75-second SIGALRM applies to main inspection, including collection and data-output writes; it is cancelled in finally before bounded accounting and receipt emission. A caught failure remains FAILED_OR_BLOCKED. A failed final budget check also prevents a successful status. This review does not call the 75-second alarm a hard whole-process deadline or the 512 MiB RSS criterion a hard memory limit. There are no spawned subprocesses or signal targets beyond the collector's own alarm."
+    }
+  ],
+  "preservedLimits": [
+    "This is a newly explicit data-inspection wrapper, not the unrecovered historical wrapper.",
+    "No original source/fingerprint/test/native execution is performed or accepted here.",
+    "Expected current source provenance derives from the complete 510-to-7c Git delta and the four exact prepared-document patch postimages. Not every unarchived source-input body was independently fetched.",
+    "The original product validator is unchanged. This data collector complements its declared-payload checks without changing its acceptance rules.",
+    "The existing source archive remains volatile tmpfs custody; no durable encrypted archive is claimed.",
+    "Root must retain its exclusive archive/writer custody and perform the stated fresh admission and actual result readback. Current nested byte acceptance is pending."
+  ],
+  "concreteBlockingFindings": [],
+  "actualOutcome": "NOT_RUN_BY_REVIEWER"
+}

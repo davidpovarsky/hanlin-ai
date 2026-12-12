@@ -1,0 +1,12 @@
+--- a/.github/workflows/validate-app-split.yml
++++ b/.github/workflows/validate-app-split.yml
+@@ -439,8 +439,7 @@
+           if [[ '${{ inputs.paired_test_scope }}' == 'miniapp_authoring' || '${{ inputs.paired_test_scope }}' == 'miniapp_complete' || '${{ inputs.paired_test_scope }}' == 'miniapp_complete_with_extra26' ]]; then
+             miniapp_cli_root="$(mktemp -d "$RUNNER_TEMP/hanlin-cli-preflight.XXXXXX")"
+             mkdir -p "$miniapp_cli_root/Tests"
+-            cp "$host_root/miniapp-authoring.mjs" "$miniapp_cli_root/"
+-            cp "$host_root/miniapp-assistant-tools.mjs" "$miniapp_cli_root/"
++            cp "$host_root"/*.mjs "$miniapp_cli_root/"
+             cp "$host_root/Tests/miniapp-authoring.test.mjs" "$miniapp_cli_root/Tests/"
+             ln -s "$host_root/node_modules" "$miniapp_cli_root/node_modules"
+             (cd "$miniapp_cli_root"

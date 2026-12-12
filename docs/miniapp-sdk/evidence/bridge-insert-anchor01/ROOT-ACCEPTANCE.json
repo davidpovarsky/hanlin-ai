@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_INDEPENDENT_BRIDGE_INSERT_EXACT_ANCHOR_ACCEPTANCE",
+  "atUTC": "2026-12-12 07:22:08 UTC",
+  "verdict": "ACCEPT_EXACT_FIVE_METHOD_CANDIDATE_WITH_MEANINGFUL_BASELINE",
+  "sourceReceipt": "a59ebbf684251673cf8fec2b54395dc7c762dab2",
+  "sourcePeer": "8472c96fe5061db1f2ab9bf699002abca77ee448",
+  "workflow": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+  "workflowPeer": "6f525271e75fc333f557f2f5da6999041817f04a",
+  "actualAuthor": "050942f723e56994083830c20614b60846620346",
+  "actualReadback": "df8575854cd14c81ef9b1c29dd4bd3202eef62ca",
+  "directTreeJoin": {
+    "kind": "ROOT_DIRECT_TREE_BRIDGE_INSERT_QA_PAIR",
+    "base": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+    "baseline": "8b3a6365928a7d2e994ac733dc68926730e3e854",
+    "candidate": "443de38c8e0e52702013ea32b373ea68d5e55ff5",
+    "baselineChanges": [
+      {
+        "path": ".github/workflows/validate-expo-runtime-spike.yml",
+        "before": {
+          "path": "validate-expo-runtime-spike.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+          "size": 35337,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9467c6d1a1d01cb4faa5da5372f3398f8355e803"
+        },
+        "after": {
+          "path": "validate-expo-runtime-spike.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+          "size": 35410,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/067f3c7ca3a08cf3692b84cf077314d94a208625"
+        }
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+        "before": {
+          "path": "MiniAppBridgeExactPayloadTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec",
+          "size": 7956,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4ab087c720ba65de6abd4bd7e4ae1f35fab83aec"
+        },
+        "after": {
+          "path": "MiniAppBridgeExactPayloadTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+          "size": 11398,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1dc45110a679f621b4c157a9947aaab8ded2d85a"
+        }
+      }
+    ],
+    "candidateChanges": [
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+        "before": {
+          "path": "MiniAppPreferences.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+          "size": 4280,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0432ce9d7c48d253b82f348a71f845f2cd6d827e"
+        },
+        "after": {
+          "path": "MiniAppPreferences.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8cfb037614ae61303805bd4553d821a78afa13b5",
+          "size": 4405,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/8cfb037614ae61303805bd4553d821a78afa13b5"
+        }
+      }
+    ],
+    "joined": [
+      {
+        "path": "/",
+        "before": "d1adf59c3f833bb7067794f9ba6ea5f597822682",
+        "after": "859100305ee963ee37ad39ce584efdf1dd8291f6",
+        "beforeEntries": 56,
+        "afterEntries": 56
+      },
+      {
+        "path": ".github",
+        "before": "2fd7aa5c7b633d9c04643a9416871c092acbd59e",
+        "after": "1e092e445c4cc7ffd4f96a5a91576742fd10ccbc",
+        "beforeEntries": 2,
+        "afterEntries": 2
+      },
+      {
+        "path": ".github/workflows",
+        "before": "976cec201c6ac15cca14ee303c927d80c256da1c",
+        "after": "a790350a03f8594b63736b855e4c704c39339a41",
+        "beforeEntries": 25,
+        "afterEntries": 25
+      },
+      {
+        "path": "Packages",
+        "before": "f884611588394e56da7e00fb2f4e5fbc9cc75a76",
+        "after": "2ab4cf17686fe6a7b2e5bffda990c483ea1ef5d8",
+        "beforeEntries": 25,
+        "afterEntries": 25
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge",
+        "before": "b1fc85dd20e09d4444202c397ad31c2e2eca5e24",
+        "after": "2b00166ae2b107e9d02b81b66a4a9a3effc7f7df",
+        "beforeEntries": 5,
+        "afterEntries": 5
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Tests",
+        "before": "fde0ca9aa680327eb8be5007fecdf4852e320201",
+        "after": "138c9e46706d591469d49ce92e35c012385de66c",
+        "beforeEntries": 1,
+        "afterEntries": 1
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests",
+        "before": "f89a4dd8ab13b468be7553ca823b22a004056fc7",
+        "after": "b91caa77cb80570b5850a356931ea6727b89e995",
+        "beforeEntries": 3,
+        "afterEntries": 3
+      },
+      {
+        "path": "/",
+        "before": "859100305ee963ee37ad39ce584efdf1dd8291f6",
+        "after": "e9608122e3b9af2f37e71c3dc0a3ee05675e412e",
+        "beforeEntries": 56,
+        "afterEntries": 56
+      },
+      {
+        "path": "Packages",
+        "before": "2ab4cf17686fe6a7b2e5bffda990c483ea1ef5d8",
+        "after": "8bf44237116deec62845b0cfe01d4aace11a96f1",
+        "beforeEntries": 25,
+        "afterEntries": 25
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge",
+        "before": "2b00166ae2b107e9d02b81b66a4a9a3effc7f7df",
+        "after": "7d5f241b2423136ba7b1c9b6211f4ed2ef55ba18",
+        "beforeEntries": 5,
+        "afterEntries": 5
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources",
+        "before": "6a101eefb3717162409a5dada40d14edfe945206",
+        "after": "1163825771ccf75b6c6c9893b10e065b84be9496",
+        "beforeEntries": 2,
+        "afterEntries": 2
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge",
+        "before": "3dda64dcf8abb5d3636f04a673360163d0612e72",
+        "after": "10133526c295a8e904aad1fdd7367bad54577e8c",
+        "beforeEntries": 3,
+        "afterEntries": 3
+      }
+    ],
+    "onlyProductionDifference": true,
+    "productUntested": true
+  },
+  "counts": {
+    "baseline": {
+      "run": 48944394059,
+      "job": 150536687554,
+      "head": "8b3a6365928a7d2e994ac733dc68926730e3e854",
+      "status": "completed",
+      "conclusion": "failure",
+      "pass": [
+        "byteChangedSelectionWithSameUTF16RangeIsRejected",
+        "canonicallyEquivalentDifferentRequestCannotReuseDurableIdentity",
+        "canonicallyEquivalentDifferentResultCannotAcknowledgeAnotherPayload",
+        "exactRetriesPreserveFractionalDateTypedValuesAndDictionaryOrderIndependence"
+      ],
+      "fail": [
+        "insertRejectsChangedSelectionBytesAndPreservesExistingAdmission"
+      ],
+      "issues": [
+        {
+          "method": "insertRejectsChangedSelectionBytesAndPreservesExistingAdmission",
+          "line": 148,
+          "message": "Expectation failed: an error was expected but none was thrown and \"א 🙂 אחרר חדש סוף\" was returned"
+        },
+        {
+          "method": "insertRejectsChangedSelectionBytesAndPreservesExistingAdmission",
+          "line": 159,
+          "message": "Expectation failed: an error was expected but none was thrown and \"א 🙂 ạ́ חדש סוף\" was returned"
+        }
+      ],
+      "buildSeconds": 39.09,
+      "node": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "otherJobsSkipped": true
+    },
+    "candidate": {
+      "run": 48944395958,
+      "job": 150536690980,
+      "head": "443de38c8e0e52702013ea32b373ea68d5e55ff5",
+      "status": "completed",
+      "conclusion": "success",
+      "pass": [
+        "byteChangedSelectionWithSameUTF16RangeIsRejected",
+        "insertRejectsChangedSelectionBytesAndPreservesExistingAdmission",
+        "canonicallyEquivalentDifferentRequestCannotReuseDurableIdentity",
+        "exactRetriesPreserveFractionalDateTypedValuesAndDictionaryOrderIndependence",
+        "canonicallyEquivalentDifferentResultCannotAcknowledgeAnotherPayload"
+      ],
+      "fail": [],
+      "issues": [],
+      "buildSeconds": 55.74,
+      "node": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "otherJobsSkipped": true
+    }
+  },
+  "memberChecks": [
+    {
+      "role": "baseline",
+      "path": "package-tests.log",
+      "git": "61445dc67c185d6ac8112348c49e25334f3f6524",
+      "bytes": 3626,
+      "sha256": "b8f3c33963969cf48186af5032b62a505e92d9874fdfb48e2fee78b366d9cb21",
+      "crc32": 887664493,
+      "wholeBytesAndRemoteReadbackExact": true,
+      "consoleExactAfterOnlyRecordedTransportAndInterleave": true,
+      "consoleOnlyLines": []
+    },
+    {
+      "role": "baseline",
+      "path": "toolchain.log",
+      "git": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+      "crc32": 419297184,
+      "wholeBytesAndRemoteReadbackExact": true,
+      "consoleExactAfterOnlyRecordedTransportAndInterleave": true,
+      "consoleOnlyLines": []
+    },
+    {
+      "role": "baseline",
+      "path": "javascript-tests.log",
+      "git": "ccfa64e4a45b554fd824055f5d0c00530d7a2e1d",
+      "bytes": 924,
+      "sha256": "ccd30e629d250feb98907e1ccddcf04aab1d3d3c231d6663892ccfb223411648",
+      "crc32": 688962857,
+      "wholeBytesAndRemoteReadbackExact": true,
+      "consoleExactAfterOnlyRecordedTransportAndInterleave": true,
+      "consoleOnlyLines": [
+        {
+          "line": 285,
+          "text": "swift-driver version: 1.168.6 "
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "path": "javascript-tests.log",
+      "git": "2d4bb1c5ef4a82671afe820c42508590e0b9ebe4",
+      "bytes": 923,
+      "sha256": "d6ac4a88d2743be376a8f6949de1b82d738689000f8e60bb79de2b6da8d9d923",
+      "crc32": 710792764,
+      "wholeBytesAndRemoteReadbackExact": true,
+      "consoleExactAfterOnlyRecordedTransportAndInterleave": true,
+      "consoleOnlyLines": []
+    },
+    {
+      "role": "candidate",
+      "path": "package-tests.log",
+      "git": "d03123ca697cddb58779e1bb5dc315a2a4bad0f5",
+      "bytes": 2765,
+      "sha256": "a6ec71f099649c97072a3e10b2ffbe73c8c394a0f7dec23f26dec2387b64290a",
+      "crc32": 4289113818,
+      "wholeBytesAndRemoteReadbackExact": true,
+      "consoleExactAfterOnlyRecordedTransportAndInterleave": true,
+      "consoleOnlyLines": []
+    },
+    {
+      "role": "candidate",
+      "path": "toolchain.log",
+      "git": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+      "crc32": 419297184,
+      "wholeBytesAndRemoteReadbackExact": true,
+      "consoleExactAfterOnlyRecordedTransportAndInterleave": true,
+      "consoleOnlyLines": []
+    }
+  ],
+  "totalMemberBytes": 8496,
+  "reader": {
+    "source": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+    "input": "ea624a1e7872ed988c98f4e1d73002ff8f9fe046",
+    "provider": "0916d33347656ccddcc37de0095e4e53a33ac45b",
+    "stdout": "7b3ed870aa42b278d3ea497a7fa37ebb4e9f377b",
+    "naturalExit": 0,
+    "seconds": 1.43,
+    "GETs": 2,
+    "sourceUnchanged": true,
+    "wholeProviderOutputExact": true,
+    "PIDsRecorded": false,
+    "independentClosure": false,
+    "peakRSSRecorded": false
+  },
+  "logs": {
+    "baseline": "a82f73e44b84df5e1e9edb3c60da8a4c9ea37863",
+    "candidate": "fbb35d2e0a403ab029dfca6d6820c1ac703c9fcc",
+    "provider": "c35f019fd9a2d3da117f284da3becf6379f68085",
+    "sourceWarningHeaders": 0,
+    "rawPreserved": true
+  },
+  "dispatches": 2,
+  "testReplays": 0,
+  "limits": [
+    "Package scope only; no real Shortcuts/share/device/installed app host or standalone SDK acceptance.",
+    "No new engine/store/transaction/API; hosts retain original atomic commit and revision obligations.",
+    "Generated104-input docs exclude this helper; no inferred Host/doc producer rerun.",
+    "Later PR60 intake must preserve exact source/target package/workflow boundaries and be independently checked."
+  ]
+}

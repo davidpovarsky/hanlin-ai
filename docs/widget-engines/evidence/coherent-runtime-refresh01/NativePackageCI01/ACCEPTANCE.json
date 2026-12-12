@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-11T06:53:01.038998+00:00",
+  "sourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "workflow": 360824688,
+  "run": 48730436179,
+  "job": 149798167855,
+  "nativeResult": "SIX_NAMED_METHODS_PASS",
+  "nativePassed": [
+    {
+      "name": "nativeCancellationCanReenterAndCompleteItsOriginalLease",
+      "seconds": 0.001
+    },
+    {
+      "name": "completionBeforeLeaseInstallationDoesNotRegisterAnOrphan",
+      "seconds": 0.001
+    },
+    {
+      "name": "concurrentNativeAndNetworkAdmissionsHaveNoProductQuota",
+      "seconds": 0.001
+    },
+    {
+      "name": "consolePreservesCompleteLongUTF8EntriesBeyondFormerRetentionLimit",
+      "seconds": 0.007
+    },
+    {
+      "name": "actualURLSessionTaskOwnershipCountsOnceAndCancelsActiveTasks",
+      "seconds": 0.012
+    },
+    {
+      "name": "originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits",
+      "seconds": 0.175
+    }
+  ],
+  "nativeTotalSeconds": 0.175,
+  "buildSeconds": 257.22,
+  "toolchain": "Xcode 27.2\nBuild version 27B52\nApple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "nodeSummaryLines": [
+    "\u2714 P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (37.838333ms)",
+    "\u2714 P3-09: original Expo JSX preserves named slot and nested text nodes (14.787833ms)",
+    "\u2714 P3-08: separate executions cannot retain another package global (22.233084ms)",
+    "\u2714 P3-15: the widget module closure excludes an unrelated foreground bundle (13.575958ms)",
+    "\u2714 P3-03/P3-24: ScriptWidget source functions preserve typed state (12.889708ms)",
+    "\u2714 ScriptWidget starts an independent original compile budget for every Babel operation (40.189583ms)",
+    "\u2714 P3-12: reserved guard identifiers and malformed JSX fail compilation (3.472625ms)",
+    "\u2714 P3-26: fixture archives rebuild byte-for-byte in all three locations (5.553125ms)",
+    "\u2714 P3-26: Expo fixture contracts match the exact embedded native widget versions (0.246167ms)",
+    "\u2139 tests 9",
+    "\u2139 suites 0",
+    "\u2139 pass 9",
+    "\u2139 fail 0",
+    "\u2139 cancelled 0",
+    "\u2139 skipped 0",
+    "\u2139 todo 0",
+    "\u2139 duration_ms 278.663458"
+  ],
+  "publications": [
+    {
+      "path": "RUN.json",
+      "bytes": 14814,
+      "sha256": "db17a2c233ab35573d9a699d02cce74979402d9feb916c746ebcdfd675ff7176",
+      "gitBlob": "4637fb8e4adf0f520711a4e8836e87acdcae4574",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "JOBS.json",
+      "bytes": 6340,
+      "sha256": "3243478e882962a25d59cdcdce4340eb2dcdf1a5330749715dd0d4537cec49b1",
+      "gitBlob": "1597759dda9a0dd76c0674f46d5b5f113397634e",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "PACKAGE-JOB.log",
+      "bytes": 103799,
+      "sha256": "e0f25235ca699c25804690091e2e776870b2d9b8969cb57fbb422d5b806c05c3",
+      "gitBlob": "4b9db6d3848dc512659f5fe6e52c1055985adfbb",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "ARTIFACTS.json",
+      "bytes": 780,
+      "sha256": "ca6ec82368fef6d5044e7b778063837aa74a4f07b336c86a6966001bac909c4d",
+      "gitBlob": "66e29643708a26d9f1b26eb66a504208c828c1c7",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "OBSERVATION.json",
+      "bytes": 3832,
+      "sha256": "5e76050ab726aeb8bd33b9cad70147f68b5f1597f5abd02cbc7109fcee7873af",
+      "gitBlob": "c72160a6202a89262cb02ab8ab189ec31c5885c9",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "EVIDENCE.zip",
+      "bytes": 9423,
+      "sha256": "c6f3387b2f6d0a5fd48bf0831c1bbc267ab6f156e98f3497db1fb438cc9a5b62",
+      "gitBlob": "302edc97111dfa45e802c65612bb6ec8702ba144",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "artifact/javascript-tests.log",
+      "bytes": 922,
+      "sha256": "de3de8a7e6b857d7ab5d0d613b767e09e5d5f452d9c1a80dca190fdc5c3d85a0",
+      "gitBlob": "4eea3291dfb6e6e43dfaf413ba581587d62fb175",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "artifact/package-tests.log",
+      "bytes": 50547,
+      "sha256": "bfaaa7ffa5d0ba95155ebfa7bf63a4f91b54ba2ce0d174563562002d7d92a3d6",
+      "gitBlob": "b74276b3309205a57554efb656d2dd296299fd29",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "artifact/toolchain.log",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+      "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "fullReadbackExact": true
+    }
+  ],
+  "scope": "macOS original package session tests; no iOS app/system/physical/release acceptance",
+  "artifactSHA256": "c6f3387b2f6d0a5fd48bf0831c1bbc267ab6f156e98f3497db1fb438cc9a5b62"
+}

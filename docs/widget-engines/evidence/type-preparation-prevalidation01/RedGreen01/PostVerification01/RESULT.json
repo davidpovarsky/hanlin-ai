@@ -1,0 +1,25 @@
+{
+  "status": "PASS_ORIGINAL_POST_REGRESSION_GRAPH_VERIFY",
+  "at": "2026-12-11T08:44:15.983806+00:00",
+  "argv": [
+    "/usr/local/bin/node",
+    "Scripts/MiniApps/install-tooling.mjs",
+    "--repository=/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo",
+    "--engine=expo",
+    "--verify"
+  ],
+  "pid": 1094715,
+  "pgid": 1094715,
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 27.36190631100908,
+  "processGroupAbsentTwice": [
+    true,
+    true
+  ],
+  "stdout": "{\"status\":\"verified\",\"packages\":645,\"files\":19598}\n",
+  "stderr": "",
+  "receiptBeforeSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+  "receiptAfterSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+  "sameGraphBeforeRedAfterGreen": true
+}
