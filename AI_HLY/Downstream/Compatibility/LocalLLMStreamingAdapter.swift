@@ -97,11 +97,13 @@ struct HanlinLocalOutputProjection {
                 if buffer.isEmpty && !deltaContent.contains("<") && !deltaContent.isEmpty {
                     prefixStripped = true
                     onText(delta)
-                } else {
-                    buffer += deltaContent
-                    if buffer.contains("/>") {
+                } else if !buffer.isEmpty || !deltaContent.isEmpty {
+                    buffer += delta
+                    if let prefixEnd = buffer.range(of: "/>") {
                         prefixStripped = true
+                        let remainingText = String(buffer[prefixEnd.upperBound...])
                         buffer = ""
+                        if !remainingText.isEmpty { onText(remainingText) }
                     }
                 }
             } else {
