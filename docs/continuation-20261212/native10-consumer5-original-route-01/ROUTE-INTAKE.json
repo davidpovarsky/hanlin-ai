@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "status": "ORIGINAL_ROUTES_RECOVERED_NEW_COHORTS_NOT_RUN",
+  "sourceCommit": "30229108fc95b3adac9bf4ca97a899dd2da5f873",
+  "purpose": "Bind the existing original macOS execution routes for new native staging10 and consumer5, preserving all prior accepted cohorts. This is source/evidence intake, not another executable controller.",
+  "currentAllocation": {
+    "mac1": 0,
+    "mac2": 0
+  },
+  "native10": {
+    "source": "30229108fc95b3adac9bf4ca97a899dd2da5f873",
+    "nativeLeaf": "6140096e2846ee76b83d97e2f717e43ba7574c79",
+    "package": "Packages/NotebookKit",
+    "target": "NotebookKitTests",
+    "scheme": "SwiftPM package test target; no generated Xcode host or simulator",
+    "testFile": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift",
+    "testSHA256": "0a40591898d254aa02dfbc66047f0b881feb91df841951d47ecff55e9ba22be6",
+    "testClass": "NotebookEmbeddedContentStagingTests",
+    "expectedMethods": 10,
+    "selectors": [
+      "NotebookKitTests.NotebookEmbeddedContentStagingTests/testFullReferenceCASAndCurrentOperationReplayUseOriginalCommit",
+      "NotebookKitTests.NotebookEmbeddedContentStagingTests/testAuthoritativeRestoreAndSameByteReloadRevokeCapturedAccess",
+      "NotebookKitTests.NotebookEmbeddedContentStagingTests/testAppliedReceiptSurvivesSynchronousRetirementAndCancellation",
+      "NotebookKitTests.NotebookEmbeddedContentStagingTests/testReentrantLaterStageRetainsBothEffectsWithoutOverwritingLatestReceipt",
+      "NotebookKitTests.NotebookEmbeddedContentStagingTests/testOriginalAppKitEditRefusalDoesNotReturnPreparedCommitAsApplied",
+      "NotebookKitTests.NotebookEmbeddedContentStagingTests/testInputFrontierStagesOnceAndOnlyOuterNativeFlushPersistsItsCommit",
+      "NotebookKitTests.NotebookEmbeddedContentStagingTests/testFactoryCannotIssueAccessOutsideOriginalActivation",
+      "NotebookKitTests.NotebookEmbeddedContentStagingTests/testFailedFactoryCannotRetainNativeStageAuthority",
+      "NotebookKitTests.NotebookEmbeddedContentStagingTests/testWorkspaceFactoryBindsEachActualEditorWithTheSameNativeReference",
+      "NotebookKitTests.NotebookEmbeddedContentStagingTests/testLegacyVoidCallbackPreservesNoOpAndUsesOriginalStaging"
+    ],
+    "graph": {
+      "notebookKitManifest": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+      "notebookKitLock": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "comparedPaths": [
+        "Packages/NotebookKit/Package.swift",
+        "Packages/NotebookKit/Package.resolved",
+        "Packages/NotesSyncKit/Package.swift",
+        "Packages/NotesSyncKit/Package.resolved"
+      ],
+      "allFourByteExactAgainstAcceptedClose11": true,
+      "pins": [
+        {
+          "identity": "beautiful-mermaid-swift",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+          "state": {
+            "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+            "version": "1.0.4"
+          }
+        },
+        {
+          "identity": "elk-swift",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/lukilabs/elk-swift",
+          "state": {
+            "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+            "version": "1.0.2"
+          }
+        },
+        {
+          "identity": "swiftmath",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/mgriebling/SwiftMath",
+          "state": {
+            "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+            "version": "1.7.3"
+          }
+        },
+        {
+          "identity": "swiftsoup",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/scinfu/SwiftSoup.git",
+          "state": {
+            "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+            "version": "2.14.4"
+          }
+        }
+      ]
+    },
+    "preferredOriginalRoute": {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "prefix": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/",
+      "build": {
+        "file": "build_only.py",
+        "sha256": "b46ed60f39084bc229aa39b34833134521ecd86667577006abb9a7b4cb641e9a",
+        "bytes": 6205
+      },
+      "native": {
+        "file": "test_only.py",
+        "sha256": "a145698c692eae68fdb7f71f4f03695a880ced78497860291d5d8871c6f018e0",
+        "bytes": 7967
+      },
+      "originalInput": {
+        "source": "b032809446cb046d011f75062256b1eb9068168a",
+        "manifestFile": "inputs/SOURCE-b032809.json",
+        "manifestSHA256": "803f33adcb9a035672db7ac3e6f182a4c3c98dcb1e4e884415d1f4a74370aa50",
+        "sourceFiles": 433
+      },
+      "plan": {
+        "sha256": "b8d73ab035c900e191175ec2f774f61b6c3204bd9d5cc25317faae45ebd10d12",
+        "workspace": "/Users/m1/builds/notebook-miniapp-close-010da439/source",
+        "derived": "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47",
+        "sources": "/Users/m1/caches/managed/sources/55bc72f51ba5154daa176d47",
+        "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+        "workspaceKey": "dde899df3714561f81316351.workspace.lock"
+      },
+      "actualBuild": {
+        "sha256": "713fd5aa96a5dc28d8d1640c411a56dd102433822929624f94d58c21cab98d21",
+        "outcome": "BUILD_PASSED_TESTS_NOT_RUN",
+        "seconds": 21.60928574996069,
+        "builtExecutableSHA256": "eca1905b60842e6a2c2dbbee964c36ed9ffbc7ef77a541a18d8d42d744f6a98f"
+      },
+      "actualNative": {
+        "sha256": "246a9eca7717bb06bc758dcd512b2c0c60c91e2e85c4cd55221878a26e4149ab",
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "physicalSHA256": "9f95662b7aa74e38f3ac79479790abfdd52cc47e9384f9f62b32a1beacd63b6c",
+        "physicalAt": "2026-12-10T19:00:03.357258+00:00"
+      },
+      "toolchain": {
+        "developerDir": "/Applications/Xcode.app/Contents/Developer",
+        "xcode": "Xcode27.0 /27A266a",
+        "swift": "Apple Swift6.4 swiftlang6.4.0.34.1 clang2100.3.34.1",
+        "target": "arm64-apple-macosx27.0.0",
+        "bootstrap": "Aqua/501",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04"
+      },
+      "originalCommands": {
+        "common": [
+          "--jobs",
+          "2",
+          "--package-path",
+          "<current authenticated source>/Packages/NotebookKit",
+          "--scratch-path",
+          "<original managed derived plan>",
+          "--cache-path",
+          "<original managed packages plan>",
+          "--disable-automatic-resolution",
+          "--skip-update"
+        ],
+        "build": [
+          "/usr/bin/swift",
+          "build",
+          "<common>",
+          "--build-tests"
+        ],
+        "discovery": [
+          "/usr/bin/swift",
+          "test",
+          "<common>",
+          "list",
+          "--skip-build"
+        ],
+        "native": [
+          "/usr/bin/swift",
+          "test",
+          "<common>",
+          "--skip-build",
+          "--filter",
+          "NotebookEmbeddedContentStagingTests"
+        ]
+      },
+      "limits": {
+        "buildSeconds": 900,
+        "discoverySeconds": 60,
+        "nativeSeconds": 300,
+        "jobs": 2,
+        "coordinationAgeSeconds": 180,
+        "originalTimeoutTERMSeconds": 10
+      },
+      "unchangedAcceptance": [
+        "Exact source bytes and modes before/after.",
+        "Original immutable graph and clean actual checkout HEADs equal all four pins.",
+        "Native step authenticates the CURRENT successful build/log/executable and same toolchain/commands before --skip-build.",
+        "Exactly the ten named methods discovered, each starts/finishes once with pass; no unknown, missing, duplicated, failed or skipped case.",
+        "Original owned private process-group terminate/reap protocol and genuine independent physical return, including exact owned GUI jobs and lock handback."
+      ],
+      "requiredIdentityBindingsOnly": [
+        "Current immutable source/complete source manifest and unique evidence/output names.",
+        "Expected10 class/filter/exact selector list, preserving original reconciliation semantics.",
+        "Actual managed plan/custody, current peer allocation and current build-reuse receipts, without treating old final times as current grants."
+      ],
+      "noControllerAuthored": true
+    },
+    "originalResourceEvidence": {
+      "native7Forecast": {
+        "path": "/mnt/development/projects/evidence/notebook-editor-presentation-010da439/native01/GROWTH-FORECAST.json",
+        "sha256": "e3bcdfa125a84a0d54025ddf1497bbd1828e0e6763917b9d0860bf78264cc984",
+        "basis": "Same original NotebookKit package/native31, four unchanged dependencies, separate immutable source/cache; explicitly no warmth assumed.",
+        "priorCacheMeasuredBytes": 931328000,
+        "newPersistentBytes": 1207959552,
+        "newTransientBytes": 402653184,
+        "newTotalBytes": 1610612736
+      },
+      "close11BuildAllocation": {
+        "sha256": "950eab60f54ee48a4a0fd7782f74570c0f1e6787666dc2be5772af0a19ab8596",
+        "ownPersistentBytes": 1207959552,
+        "ownTransientBytes": 402653184,
+        "historicalOSMarginBytes": 2147483648,
+        "historicalPeerBytes": 4294967296
+      },
+      "close11NativeAllocation": {
+        "sha256": "a3c00a7dc26fda921cf838ef1e9f134579940a61e130f2df37d6d36bc2270e37",
+        "ownPersistentBytes": 134217728,
+        "ownTransientBytes": 134217728,
+        "condition": "Valid only after authentic matching successful build; cannot cover a new compile."
+      },
+      "ramFinding": "The recovered original native7/close11 runner and allocation JSONs contain no numeric RAM reservation. They record sysctl pressure/swap. This does not prove zero/low RAM or justify a reduced current allowance.",
+      "liveWarmth": "NOT_ESTABLISHED. Retained FULL9f956 proves historical b032 closure; later a549/f0a7 validate retained source/raw, not current Mac55bc cache occupancy or current302291 compiled outputs.",
+      "currentBoundary": "NO_CURRENT_BUILD_OR_NATIVE_ADMISSION. Historical1.5GiB build forecast and256MiB native forecast are recorded, not newly lowered to make current RAM fit. No current native10 executable exists in the recovered evidence.",
+      "preciseNextMissingFact": "Any actual use of existing55bc cache requires a separately admitted current source/cache/lease/normal-lock identity check. Source evidence alone cannot claim it warm or turn historical pressure-only observations into a current numerical RAM grant."
+    }
+  },
+  "consumer5": {
+    "package": "Packages/NotebookHanlinMiniApps",
+    "target": "NotebookInlineMiniAppsTests",
+    "platform": "macOS only",
+    "sourceCommit": "30229108fc95b3adac9bf4ca97a899dd2da5f873",
+    "testFile": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineNativeStagingTests.swift",
+    "testSHA256": "01bd40bf4f5fdb3f7d9f633b529b46fd3f9c3c71a24f1d6817be22717da5d015",
+    "selectors": [
+      "NotebookInlineMiniAppsTests.NotebookInlineNativeStagingTests/testOriginalAuthoringStagesConsecutiveRevisionsAndOnlyOuterFlushPersists",
+      "NotebookInlineMiniAppsTests.NotebookInlineNativeStagingTests/testAuthoritativeNativeRestoreRetiresOriginalAuthoringAndMountsCurrentSnapshot",
+      "NotebookInlineMiniAppsTests.NotebookInlineNativeStagingTests/testAppliedNativeEffectSurvivesSynchronousCloseAndTaskCancellation",
+      "NotebookInlineMiniAppsTests.NotebookInlineNativeStagingTests/testActualAppKitRefusalRetainsDraftAndAllowsExactOwnerRetry",
+      "NotebookInlineMiniAppsTests.NotebookInlineNativeStagingTests/testPublicBoundFactoryRequiresActualNativeSnapshotAndRevokesWithItsOwner"
+    ],
+    "packageSHA256": "97f6c973a48159cfda33466bdda4d8d5c66cf3b7762799e6bd674037406e7312",
+    "committedPackageResolved": false,
+    "defaultVendor": {
+      "commit": "4391d7f2cf0325e3a3aa46482e0bbf9829cb8be0",
+      "basicAuthoringPresent": true,
+      "requiredInitializerAbsent": true,
+      "viewPath": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift",
+      "viewSHA256": "ba05fcd4d1c6a5314ef86cb2f9dc4acc2100e9d11ace43e97c99eaf1c2f31d79",
+      "exactMissingLabels": [
+        "validateBinding:",
+        "applyDocument:"
+      ],
+      "consequence": "Default439 cannot compile current consumer call; no renamed shim, suppressed parameter, or weakened test proposed."
+    },
+    "realOriginalAPIBinding": {
+      "commit": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+      "viewSHA256": "ba316539e4734811486a9d03a8111e694023ac3cd4109214e499039122e1b7e8",
+      "initializerContainsBothLabels": true,
+      "sourceRoot": "/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source",
+      "sourceManifestSHA256": "e97558c406c8cab355ded91befe92bf615cfbd67a8ed1dd4e16a1e064ed463e5",
+      "sourceFiles": 1561,
+      "sourceIncludes": [
+        "Packages/HanlinPresentationSDK",
+        "Packages/HanlinPlatform",
+        "Packages/HanlinAgentSDK",
+        "two original Scripts/CI inputs"
+      ],
+      "sourceDoesNotInclude": "Packages/HanlinMiniAppsBridge"
+    },
+    "originalMacOSProducer20": {
+      "buildControlPath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/original-build20-control-04/CONTROLLER.py",
+      "buildControlSHA256": "dee64a58b4fbc9e67eefa27efce932d5db399b08f8f609a4838818f38564eecf",
+      "nativeControlPath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/original-native20-control-01/CONTROLLER.py",
+      "nativeControlSHA256": "95dddf93698d198a6ac382598ac37e5bcfd03d97c3f9e1fa4f6714eeaaab784d",
+      "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "actualPackage": "Packages/HanlinPresentationSDK",
+      "actualLockSHA256": "47e5c7f4a5bd6277f7abffeaab2f9c60f879f05a3a2d6ec7a6603953a89c3f92",
+      "pinCount": 20,
+      "actualNativeResult": "a27cbd375188f53e25edadae3b55740ab3a777490a3a990e27af44b09579974e",
+      "physical": "847a5c8ceebc93227267120c9e85e1939af1c5de291db1d011a7be59d22024aa",
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "acceptanceScope": "Original producer20 only; not new consumer5.",
+      "artifactLimit": "The old producer out tree was durably archived/restored and retired. Its actual prior pass establishes source/API/toolchain provenance, not a currently warm build or runnable new consumer artifact."
+    },
+    "concreteExistingConsumerHook": "Existing Package97f6 accepts a verified unified NOTEBOOK_HANLIN_SDK_ROOT, or the original explicit nested NOTEBOOK_HANLIN_PRESENTATION_PACKAGE and NOTEBOOK_HANLIN_BRIDGE_PACKAGE. All original inputs must be supplied coherently from the selected source. No package/host replacement is required.",
+    "prerequisites": [
+      "Select and authenticate original e56-or-descendant source containing the real initializer; preserve the declared source cohort rather than silently substituting Vendor439.",
+      "The retained e56 source1561 lacks the bridge package. Its immutable original bridge source must be included, or use a genuinely verified selected unified SDK with all five declared products.",
+      "A natural current consumer lock/checkout graph is required: no Package.resolved is committed here, and the old producer20 or iOS20 lock is not automatically this combined Notebook graph.",
+      "Use macOS original build/list/selected-XCTest mechanics with the exact five-case ledger and actual current runtime/source/resource paths. No completed original macOS NotebookHanlinMiniApps consumer run was recovered.",
+      "Do not borrow iOS mounted14's descriptor, signatures, source count, or simulator artifact as a macOS pass."
+    ],
+    "runtimeArtifacts": "For the original nested macOS presentation route, RichUI/OpenUI and ChatUI code-fence resources are original package resources; the read four original nested manifests contain no binaryTarget declaration. This alone does not validate current installed resources or authorize a whole-Application/Node artifact claim. Original Application747 installation is separate and not needed as a substitute host for these five native staging integration cases.",
+    "proposedNativeCommandAfterPrerequisites": [
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--package-path",
+      "<current source>/Packages/NotebookHanlinMiniApps",
+      "--scratch-path",
+      "<its actual resolved managed plan>",
+      "--cache-path",
+      "<its actual canonical package plan>",
+      "--disable-automatic-resolution",
+      "--skip-update",
+      "--skip-build",
+      "--filter",
+      "NotebookInlineNativeStagingTests"
+    ],
+    "noNewController": true,
+    "nativeStatus": "NOT_RUN",
+    "buildStatus": "NOT_RUN"
+  },
+  "preservedCohorts": [
+    "Accepted original31",
+    "Accepted original7",
+    "Accepted original controlled close11",
+    "Accepted original rich11 and producer20",
+    "Original21/other independent native cohorts"
+  ],
+  "newOldTestInvocations": 0,
+  "intakeLimitations": [
+    "No live Mac cache, process, device or capacity observation performed.",
+    "One bounded GCP git-grep over source/resources exceeded15 seconds; no conclusion derived from that failed command. Exact Swift source blobs were then read directly; the mistaken tentative 'Authoring absent' inference was corrected. The actual missing labels are explicitly proven.",
+    "No fresh or reduced resource forecast, resolver, source staging, wrapper, build or test was generated."
+  ],
+  "nextRecommendedBoundary": "Keep native10 independent from consumer5. Original current build/list is first; a matching successful build then enables original selected-native execution. Seek no warm/low-RAM claim from historical metadata. Root coordinates any actual read/admission; all future resource holds remain zero.",
+  "recordedAtUTC": "2026-12-12T10:44:31.187647+00:00"
+}
