@@ -1,0 +1,31 @@
+--- original-b550-prepare.py
++++ current9ab-prepare.py
+@@ -33,7 +33,7 @@
+ def identifier(name):
+     return hashlib.sha256(("HanlinReviewedMediaPolicyNativeHost:" + name).encode()).hexdigest()[:24].upper()
+ 
+-SELECTED_SOURCE = "b3184a0beeb9af105ab4f574cb175165d9bf9e92"
++SELECTED_SOURCE = "9ab2e541f0b1ceba0e49608c790949515b65a5d6"
+ SELECTED_PRODUCTS = [
+     "HanlinMiniAppsBridge", "HanlinMiniAppsPicker", "HanlinPresentationKit",
+     "HanlinRichUI", "HanlinChatUI", "HanlinExternalBridge",
+@@ -134,7 +134,7 @@
+         # original archived test-source snapshot used for Apple staging.
+         original_inputs = json.loads((HERE / "INPUTS.json").read_text())["test_sources"]
+         expected_sources = {entry["path"]: entry["sha256"] for entry in original_inputs}
+-        expected_sources["Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift"] = "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84"
++        expected_sources["Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift"] = "c6a745f159813b877fb6ffabc8f9e67818baf12f18d463f0f4d7797c5423f3b4"
+         assert set(expected_sources) == set(["Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift"] + [
+             "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/" + name for name in FILES
+         ])
+@@ -261,7 +261,9 @@
+             "reviewed_base": "26c0541c1504760f64ffed58d8a1dbc3bff033ef",
+             "production_contribution": "e3e59a47e743f60c45f85c9cc43c80d0b79cd740",
+             "test_fixture_contribution": "58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa",
+-            "native_image_identity_contribution": SELECTED_SOURCE,
++            "native_image_identity_contribution": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
++            "bundled_media_file_policy_contribution": "68fdb80c889aca7bdb85dd74dfea6f49b9a27f1a",
++            "public_accessibility_fixture_contribution": SELECTED_SOURCE,
+             "consumer_source_selection": "Exact selected original revision with the original installed Notebook union10 SDK profile; no runtime or storage substitute",
+             "selected_profile": binding,
+             "production_source_route": "One original installed HanlinSDK package reference; the three original test-linked products resolve within its unchanged ten-product graph",
