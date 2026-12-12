@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_DOCUMENTATION_ONLY_COMBINED_NATIVE_EVIDENCE_INTAKE",
+  "owner": "/root",
+  "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parent": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+  "parentTree": "8cea1403162e5c931ef9d11e58e9462e3596d58b",
+  "testedSourceCommit": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+  "testedPackagesTree": "14e78b1ca82ce62d161043346b9af97c846a49f1",
+  "run": 48913081955,
+  "job": 150433171867,
+  "counts": {
+    "reportedTestMethods": 49,
+    "suites": 3,
+    "actualNamedMethodsStarted": 49,
+    "actualNamedMethodsPassed": 49,
+    "nonParameterizedMethods": 41,
+    "parameterizedMethods": 8,
+    "actualArgumentCaseStarts": 27,
+    "actualExpandedPassedCases": 68,
+    "failures": 0,
+    "skips": 0
+  },
+  "node": {
+    "pass": 9,
+    "fail": 0,
+    "skip": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "peer": "5d00edef140ebb5a3ca61197cc2eed5ba919ac55",
+  "peerVerdict": "CLEAR_ACTUAL_ORIGINAL_COMBINED_THREE_SUITE_RUN",
+  "files": [
+    {
+      "role": "jobLog",
+      "git": "c4e42ce47de10964ace75b3ddcbc3b0585bfe5b8",
+      "bytes": 105650,
+      "sha256": "a3141db1af1a1981748b88d28c1d2d0d6ce96c6a35c1b457b7393271969f49a3",
+      "fullReadback": true,
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/JOB.log"
+    },
+    {
+      "role": "provider",
+      "git": "47f09afaf059c4254e00bb95f395488807b6d446",
+      "bytes": 24121,
+      "sha256": "e95bf4577c2892c2dcd5ad32f4aeebee455a3df7c8787f4a452a91e0ea1115c5",
+      "fullReadback": true,
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/PROVIDER.json"
+    },
+    {
+      "role": "artifactCustody",
+      "git": "241a62da2e88c525d2de52305b32c8213059cc1d",
+      "bytes": 133020,
+      "sha256": "0a9770d4c5ec5d62eb0783049ea0bb067f6c786b029b1e131f707ea45173e1a1",
+      "fullReadback": true,
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/ARTIFACT-CUSTODY.json"
+    },
+    {
+      "role": "coverage",
+      "git": "4edf8d913d043a57415841afcafb0a0cd60fdcb0",
+      "bytes": 66516,
+      "sha256": "db95767825ce79d95b08ccf375265bba8ca604f426cc0520b7b3faac3c07ac60",
+      "fullReadback": true,
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/COVERAGE.json"
+    },
+    {
+      "role": "javascript-tests.log",
+      "git": "42ff08e7a3b0233758afa9848e1f05b20d588f0b",
+      "bytes": 918,
+      "sha256": "fff985fc94d7a85c8a4b80d47606d0b72695dccb497edf04f34823eaa3c8d7b3",
+      "fullReadback": true,
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/javascript-tests.log"
+    },
+    {
+      "role": "package-tests.log",
+      "git": "ae7a91fe4643c8c2d65c832241b5ce5c4559cf0c",
+      "bytes": 57134,
+      "sha256": "3ae02874752d42e50d27319284e632d793a2886a5211fa2b107622087e6912ea",
+      "fullReadback": true,
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/package-tests.log"
+    },
+    {
+      "role": "toolchain.log",
+      "git": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+      "fullReadback": true,
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/toolchain.log"
+    },
+    {
+      "role": "sourceQualification",
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/SOURCE-QUALIFICATION.json",
+      "git": "4308eb798465fc80c81d8bae3f805e2113e1d8fa",
+      "bytes": 24023,
+      "sha256": "7885a2a3d899aa157f96c861d0a4b84a86fe0470a87e9e3b09c6e34f0b784da8",
+      "fullReadback": true
+    },
+    {
+      "role": "nativePeer",
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/ACTUAL-NATIVE-PEER.json",
+      "git": "5d00edef140ebb5a3ca61197cc2eed5ba919ac55",
+      "bytes": 71894,
+      "sha256": "2456bb4459d28a2f0ebeddd60c94d8272fa27669644d10b758b89104ac64256e",
+      "fullReadback": true
+    },
+    {
+      "role": "awaitTreePeer",
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/AWAIT-INTEGRATION-TREE-PEER.json",
+      "git": "18d3634cd05c73e36ed1e417798f266d12bd3af6",
+      "bytes": 13087,
+      "sha256": "b88ad1d773a06eca784458d8b946479dbe12b5078f7c42af123d49f51ab8c0d1",
+      "fullReadback": true
+    },
+    {
+      "role": "dispatchSource",
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/DISPATCH.py",
+      "git": "b132426e8f42a47a7acc38721c004ac1597ef532",
+      "bytes": 1158,
+      "sha256": "344a427fc0cf4696369e5fc89a54da343180423272bcba65fd8c0a02bf2d3220",
+      "fullReadback": true
+    },
+    {
+      "role": "artifactReader",
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/READ-ORIGINAL-ARTIFACTS.py",
+      "git": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96",
+      "fullReadback": true
+    },
+    {
+      "role": "readme",
+      "git": "c70b2c41a61b514c0a37aff3341f9b603b11597b",
+      "bytes": 6067,
+      "sha256": "80f7fb7028f063e6c11a58373533b43c06442ebee003e6cc82ecf958262504ba",
+      "path": "docs/miniapp-sdk/evidence/combined-native-three-suite01/README.md"
+    },
+    {
+      "git": "e6934dfa13074a9843dd610dcd1057ca9cd044c7",
+      "bytes": 68070,
+      "sha256": "66b8ef0d1204fe1af5384a274012098e80979b2cc8727a94fea28b2d1994b264",
+      "preimage": "34b4e312526bc966705951b2ee848e60b5f8be5e",
+      "preimageBytes": 66009,
+      "appendBytes": 2061,
+      "role": "ledger",
+      "path": "docs/widget-engines/CI_AND_DEVICE_RESULTS.md"
+    }
+  ],
+  "ledgerInverse": {
+    "originalGit": "34b4e312526bc966705951b2ee848e60b5f8be5e",
+    "originalBytes": 66009,
+    "appendBytes": 2061,
+    "originalPrefixPreserved": true
+  },
+  "commitGate": "Only these14 mapped files and this ROOT-INTAKE.json may differ. Verify exact all55 non-docrootentries, soleparent,15pathcompare and expected-head normalfastforward beforepush.",
+  "sourceChanges": false,
+  "locksChanged": false,
+  "SDKPinChanged": false,
+  "nativeRerun": false,
+  "merge": false,
+  "signing": false,
+  "distribution": false
+}
