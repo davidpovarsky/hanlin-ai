@@ -18,11 +18,12 @@ struct MCPServerInstallView: View {
                     .autocorrectionDisabled()
                     .accessibilityIdentifier("hanlin-mcp-package-input")
                 HStack {
-                    Button(MCPL10n.string("Preview")) { Task { await loadPreview() } }
-                        .disabled(packageInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || working)
+                    Button(MCPL10n.string("Preview"), action: loadPreview)
+                        .disabled(packageInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                            || working || provider.isPerformingAdministration)
                         .accessibilityIdentifier("hanlin-mcp-preview-button")
                     Button(MCPL10n.string("Import .tgz file")) { importing = true }
-                        .disabled(working)
+                        .disabled(working || provider.isPerformingAdministration)
                 }
             }
 
@@ -54,9 +55,10 @@ struct MCPServerInstallView: View {
                         Label(finding.localizedMessage, systemImage: findingIcon(finding.severity))
                             .foregroundStyle(findingColor(finding.severity))
                     }
-                    Button(MCPL10n.string("Install")) { Task { await install() } }
+                    Button(MCPL10n.string("Install"), action: install)
                         .buttonStyle(.borderedProminent)
-                        .disabled(preview.compatibility.verdict == .unsupported || working || spec == nil)
+                        .disabled(preview.compatibility.verdict == .unsupported || working || spec == nil
+                            || provider.isPerformingAdministration)
                         .accessibilityIdentifier("hanlin-mcp-install-button")
                 }
             }
@@ -70,61 +72,78 @@ struct MCPServerInstallView: View {
                 }
             }
             if let errorMessage {
-                Section {
-                    Text(errorMessage)
-                        .foregroundStyle(.red)
-                        .accessibilityIdentifier("hanlin-mcp-error-message")
+                if case .failed(_, let message, let rollbackMessage) = provider.installState,
+                   errorMessage == [message, rollbackMessage].compactMap({ $0 }).joined(separator: "\n") {
+                    // Keep the request error; the matching progress card already shows it.
+                    EmptyView()
+                } else {
+                    Section {
+                        Text(errorMessage)
+                            .foregroundStyle(.red)
+                            .accessibilityIdentifier("hanlin-mcp-error-message")
+                    }
                 }
             }
         }
         .navigationTitle(MCPL10n.string("Add MCP Server"))
         .fileImporter(isPresented: $importing, allowedContentTypes: [.mcpTGZ, .gzip]) { result in
             switch result {
-            case .success(let url): Task { await loadLocalPreview(url) }
+            case .success(let url): loadLocalPreview(url)
             case .failure(let error): errorMessage = error.localizedDescription
             }
         }
     }
 
-    private func loadPreview() async {
+    private func loadPreview() {
+        guard !working, !provider.isPerformingAdministration else { return }
+        let input = packageInput
         working = true
-        defer { working = false }
-        do {
-            let parsed = try MCPPackageSpec(packageInput)
-            spec = parsed
-            preview = try await provider.preview(spec: parsed)
-            selectedEntryPoint = preview?.entryPoints.first ?? ""
-            errorMessage = nil
-        } catch { errorMessage = error.localizedDescription; preview = nil }
-    }
-
-    private func loadLocalPreview(_ url: URL) async {
-        working = true
-        defer { working = false }
-        do {
-            let parsed = try MCPPackageSpec(localArchive: url)
-            spec = parsed
-            preview = try await provider.preview(spec: parsed)
-            selectedEntryPoint = preview?.entryPoints.first ?? ""
-            packageInput = url.lastPathComponent
-            errorMessage = nil
-        } catch { errorMessage = error.localizedDescription; preview = nil }
-    }
-
-    private func install() async {
-        guard let spec else { return }
-        working = true
-        await provider.install(
-            spec: spec,
-            entryPointOverride: preview?.entryPoints.count == 1 ? nil : selectedEntryPoint
-        )
-        if case .failed = provider.installState {
-            // The operation-scoped progress card owns terminal install failures.
-            errorMessage = nil
-        } else {
-            errorMessage = provider.lastError
+        errorMessage = nil
+        Task { @MainActor in
+            defer { working = false }
+            do {
+                let parsed = try MCPPackageSpec(input)
+                let loadedPreview = try await provider.preview(spec: parsed)
+                // Publish the package and its preview together after this request succeeds.
+                spec = parsed
+                preview = loadedPreview
+                selectedEntryPoint = loadedPreview.entryPoints.first ?? ""
+                errorMessage = nil
+            } catch { errorMessage = error.localizedDescription }
         }
-        working = false
+    }
+
+    private func loadLocalPreview(_ url: URL) {
+        guard !working, !provider.isPerformingAdministration else { return }
+        working = true
+        errorMessage = nil
+        Task { @MainActor in
+            defer { working = false }
+            do {
+                let parsed = try MCPPackageSpec(localArchive: url)
+                let loadedPreview = try await provider.preview(spec: parsed)
+                spec = parsed
+                preview = loadedPreview
+                selectedEntryPoint = loadedPreview.entryPoints.first ?? ""
+                packageInput = url.lastPathComponent
+                errorMessage = nil
+            } catch { errorMessage = error.localizedDescription }
+        }
+    }
+
+    private func install() {
+        guard !working, !provider.isPerformingAdministration,
+              let spec, let preview, preview.compatibility.verdict != .unsupported else { return }
+        // Install the displayed preview's package and selection, not later source-field edits.
+        let entryPointOverride = preview.entryPoints.count == 1 ? nil : selectedEntryPoint
+        working = true
+        errorMessage = nil
+        Task { @MainActor in
+            defer { working = false }
+            do {
+                _ = try await provider.installReporting(spec: spec, entryPointOverride: entryPointOverride)
+            } catch { errorMessage = error.localizedDescription }
+        }
     }
 
     private func findingIcon(_ severity: MCPCompatibilityFinding.Severity) -> String {
