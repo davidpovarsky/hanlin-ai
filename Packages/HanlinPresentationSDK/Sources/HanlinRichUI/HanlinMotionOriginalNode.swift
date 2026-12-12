@@ -99,14 +99,22 @@ import HanlinLocalization
                 } else { unavailable }
             case "MotionRating":
                 if let maximum = integer(p["maximum"]?.number, 1...7), let _ = text("name", maxLength: 80) {
-                    StarRating(rating: Binding(get: {
+                    let rating = Binding(get: {
                         integer(actions.value(fallback: p["currentValue"])?.number, 0...maximum)
                         ?? integer(p["defaultValue"]?.number, 0...maximum) ?? 0
                     }, set: { value in
                         guard element.isEnabled, (0...maximum).contains(value) else { return }
                         actions.setValue(.number(Double(value)))
-                    }), maximum: maximum, color: .accentColor, size: 24)
-                    .disabled(!element.isEnabled)
+                    })
+                    StarRating(rating: rating, maximum: maximum, color: .accentColor, size: 24)
+                        // Keep the original adjustable element and actions.
+                        // Each locale controls the number formatting and order.
+                        .accessibilityLabel(Text("Rating", tableName: "MotionAccessibility",
+                                                 bundle: HanlinLocalization.bundle))
+                        .accessibilityValue(Text(
+                            "\(rating.wrappedValue.formatted(.number.locale(locale))) of \(maximum.formatted(.number.locale(locale)))",
+                            tableName: "MotionAccessibility", bundle: HanlinLocalization.bundle))
+                        .disabled(!element.isEnabled)
                 } else { unavailable }
             case "MotionToggle":
                 if let name = text("name", maxLength: 80), !name.isEmpty,
