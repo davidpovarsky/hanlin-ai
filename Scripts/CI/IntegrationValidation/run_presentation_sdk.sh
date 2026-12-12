@@ -122,11 +122,11 @@ PY
   set +e
   python3 - "$root" "$package" "$scratch" "$evidence" "${native_selectors[@]}" <<'PY'
 from pathlib import Path
-import json,os,resource,signal,sys,time
+import hashlib,json,os,re,resource,signal,sys,time
 root,package,scratch,evidence=map(Path,sys.argv[1:5])
 selectors=sys.argv[5:]
 sys.path.insert(0,str(root/"Scripts/CI/SimulatorAcceptance"))
-import execution
+import execution,run_app
 # The original public capture owns this BFT and its original 1800s deadline.
 # This path creates no simulator and imports no private Mac admission module.
 def cancelled(number,_frame):
@@ -134,9 +134,73 @@ def cancelled(number,_frame):
 previous={number:signal.signal(number,cancelled) for number in (signal.SIGINT,signal.SIGTERM)}
 started=time.monotonic()
 result=None
+scheme_return=None
+build_invoked=False
 try:
     os.chdir(package)
-    argv=["xcodebuild","build-for-testing","-scheme","HanlinChatUI",
+    manifest=package/"Package.swift"
+    package_names=re.findall(r'let\s+package\s*=\s*Package\s*\(\s*name:\s*"([^"]+)"',manifest.read_text())
+    if package_names!=["HanlinPresentationSDK"]:
+        raise RuntimeError("Original package-name declaration differs")
+    selected_scheme=package_names[0]+"-Package"
+    scheme_argv=["xcodebuild","-list","-json",
+        "-clonedSourcePackagesDirPath",str(scratch/"NativeSourcePackages"),
+        "-packageCachePath",str(scratch/"NativePackageCache"),
+        "-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates",
+        "-skipPackagePluginValidation","-skipMacroValidation"]
+    scheme_proof=None
+    try:
+        listed,scheme_proof=execution.captured(scheme_argv,timeout_seconds=120)
+    except BaseException as error:
+        # Preserve the one original captured frame; do not create a replacement
+        # process owner or infer closure when construction/cancellation failed.
+        trace=error.__traceback__
+        while trace is not None:
+            if trace.tb_frame.f_code is execution.captured.__code__:
+                candidate=trace.tb_frame.f_locals.get("record")
+                if isinstance(candidate,dict):scheme_proof=candidate
+            trace=trace.tb_next
+        (evidence/"native-scheme-list.failure.json").write_text(json.dumps({
+            "error":repr(error),"actualOriginalCaptureRecovered":scheme_proof is not None,
+            "buildInvoked":False},indent=2,sort_keys=True)+"\n")
+        raise
+    finally:
+        if scheme_proof is not None:
+            (evidence/"native-scheme-list.process.json").write_text(
+                json.dumps(scheme_proof,indent=2,sort_keys=True)+"\n")
+    (evidence/"native-scheme-list.stdout.json").write_text(listed.stdout)
+    (evidence/"native-scheme-list.stderr.txt").write_text(listed.stderr)
+    scheme_return=listed.returncode
+    if len(listed.stdout.encode())>1048576 or len(listed.stderr.encode())>1048576:
+        raise RuntimeError("Original scheme-list output exceeds the finite metadata bound")
+    run_app.require_closed_native_process(scheme_proof,successful=True)
+    if listed.returncode!=0:
+        raise RuntimeError("Original bounded Xcode scheme listing failed")
+    catalog=json.loads(listed.stdout)
+    if not isinstance(catalog,dict):
+        raise RuntimeError("Actual Xcode scheme listing must be a dictionary")
+    containers=[(key,catalog[key]) for key in ("workspace","project") if key in catalog]
+    if len(containers)!=1 or not isinstance(containers[0][1],dict):
+        raise RuntimeError("Exactly one actual Xcode package container is required")
+    kind,container=containers[0]
+    schemes=container.get("schemes")
+    if container.get("name")!=package_names[0] or not isinstance(schemes,list) or not all(isinstance(x,str) for x in schemes):
+        raise RuntimeError("Actual original package scheme-list schema differs")
+    def ref(path):
+        with path.open("rb") as stream:digest=hashlib.file_digest(stream,"sha256").hexdigest()
+        return {"path":str(path),"sha256":digest,"bytes":path.stat().st_size}
+    selected=schemes.count(selected_scheme)==1
+    (evidence/"native-scheme-selection.json").write_text(json.dumps({
+        "status":"ACTUAL_PACKAGE_SCHEME_OBSERVED" if selected else "REQUIRED_PACKAGE_SCHEME_NOT_OBSERVED",
+        "packageName":package_names[0],"scheme":selected_scheme,"schemeObserved":selected,
+        "containerKind":kind,"observedSchemes":schemes,"packageManifest":ref(manifest),
+        "listing":ref(evidence/"native-scheme-list.stdout.json"),
+        "stderr":ref(evidence/"native-scheme-list.stderr.txt"),
+        "process":ref(evidence/"native-scheme-list.process.json"),
+        "preBuildObservationOnly":True,"nativeTestsExecuted":False},indent=2,sort_keys=True)+"\n")
+    if not selected:
+        raise RuntimeError("The manifest-derived package scheme is absent; no BFT was started")
+    argv=["xcodebuild","build-for-testing","-scheme",selected_scheme,
         "-destination","generic/platform=iOS Simulator",
         "-derivedDataPath",str(scratch/"IOSNativeDerivedData"),
         "-clonedSourcePackagesDirPath",str(scratch/"NativeSourcePackages"),
@@ -147,6 +211,7 @@ try:
         *["-only-testing:"+selector for selector in selectors],"CODE_SIGNING_ALLOWED=NO"]
     if execution.deadline(argv)!=1800:
         raise RuntimeError("Original BFT deadline changed")
+    build_invoked=True
     result=execution.logged(argv,evidence/"native-build.log")
 finally:
     for number,handler in previous.items():
@@ -156,6 +221,8 @@ finally:
     observation={
         "status":"ACTUAL_ORIGINAL_BFT_PROCESS_RESOURCE_OBSERVATION",
         "controllerPID":os.getpid(),"buildReturnCode":result,
+        "originalBFTInvoked":build_invoked,"schemeListReturnCode":scheme_return,
+        "observationIncludesOriginalSchemeListing":True,
         "elapsedSeconds":time.monotonic()-started,"originalCaptureDeadlineSeconds":1800,
         "xcodeBuildJobs":1,"resourceUnits":"Darwin getrusage ru_maxrss bytes",
         "self":{"maxRSSBytes":own.ru_maxrss,"userCPUSeconds":own.ru_utime,"systemCPUSeconds":own.ru_stime},
