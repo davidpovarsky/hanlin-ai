@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CLEAR_CANDIDATE02_TEST_AND_FIXTURE_ONLY_NATIVE_PENDING",
+  "reviewer": "editor_ud_recovery",
+  "scope": "Four additional shared-renderer/multiwindow cases and narrow private fixture extension. Parent independently owns the c513 production review.",
+  "candidate": {
+    "base": "6fece4444f8951033d8b451ed31f0e0b0f829d84",
+    "testSHA256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0",
+    "incrementalDiffSHA256": "704462bd2d9f81c2f043f5707d377ac0dd4c8bfa1c7f53ab5fca874ed4a9e8ef",
+    "fullDiffSHA256": "f67cec13caea3b30e41ede61eeae65c8127d338ef280c6db3a59d11ee6b7ed11",
+    "bindingSHA256": "2ebf201ba5dc33ff81bba1638933e237b1db0228afdaa101a89f21545000bf13",
+    "files": [
+      {
+        "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+        "bytes": 15610,
+        "sha256": "c5131722f986deca298ef8070f390fbf0ac1f6533ff8e52f96260a172dfdc810",
+        "indexExact": true
+      },
+      {
+        "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+        "bytes": 5012,
+        "sha256": "13668dba4d88d09e04d294e4d45dab4e6277a0d6883f79fef893e497d860b24a",
+        "indexExact": true
+      },
+      {
+        "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinExecutionScene.swift",
+        "bytes": 1453,
+        "sha256": "812d443d003118a7da71bf3864a478bf6760e58a284c7b5083fb7c9a8a8ef5ee",
+        "indexExact": true
+      },
+      {
+        "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+        "bytes": 33754,
+        "sha256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0",
+        "indexExact": true
+      }
+    ]
+  },
+  "priorReview": {
+    "sha256": "171607bcdd26ca3202b182c14bbaa833b4b25770f7fbfb2954a988bf157191ea",
+    "scope": "Candidate01 test/fixture only; preserved unchanged. It did not replace the parent's production review that subsequently identified cross-window retirement/error propagation."
+  },
+  "mechanical": {
+    "allPriorElevenBodiesByteIdentical": true,
+    "originalSevenIncluded": true,
+    "priorTestSHA256": "2ff596be16c000ac9a1e9024c63602a19f45b77dfcf21395e745a001a0b2e21b",
+    "priorBlobProvenance": "Previously staged dcfe5d4, rehashed to exact candidate01 SHA256.",
+    "comparisons": [
+      {
+        "name": "testOneSuppliedLifetimeCannotBeClaimedByTwoInstallationsBeforeMount",
+        "byteIdentical": true,
+        "sha256": "7b83dafea6388e4c715acaf570a440fe4561bb5d423c12137288c72134a05d02"
+      },
+      {
+        "name": "testRealConversationChildCoverPreservesOwnerUntilKitRetires",
+        "byteIdentical": true,
+        "sha256": "249a160a1e21d02e2521a1cc0534e2f6a1af9690c0ec5226c6db96bfacd17f9e"
+      },
+      {
+        "name": "testFactoryReplacementWaitsForExactDisplayedOwnerAndHostServices",
+        "byteIdentical": true,
+        "sha256": "b1ed1344fc8f65486c05d884b8adb3a28f5260c908e84975c95b710df0b94481"
+      },
+      {
+        "name": "testTerminalJoinRetainsOriginalFailureAndStillDrainsTaskAndServices",
+        "byteIdentical": true,
+        "sha256": "55ef269b6d952957109d38c4c4d2256543c1a976f32b6c4a9deb9f4e5c3a6103"
+      },
+      {
+        "name": "testLateFactoryCompletionAfterKitRetirementDrainsWithoutMounting",
+        "byteIdentical": true,
+        "sha256": "ef3a2197cf5d826489c281e6c963c703147fd61fe3541ac7a6171fa6aecdf43a"
+      },
+      {
+        "name": "testRetiredNativeBindingRemainsDeniedBySuppliedLifetimeAndInstallation",
+        "byteIdentical": true,
+        "sha256": "12de014feb31216c7c8250279c1c951460e014a162e5b56eb0590ad50cf66590"
+      },
+      {
+        "name": "testDeletedCanonicalConversationCannotBeReplacedByItsIdentifier",
+        "byteIdentical": true,
+        "sha256": "cb9ad4f758f2a294040728c56f26baabce2888cb0a128f7d8e41babe77819a93"
+      },
+      {
+        "name": "testFactoryWaitsForRealSceneAndBindsSameOriginalExecutionIdentity",
+        "byteIdentical": true,
+        "sha256": "c97aac478c6e4a1a7a86dc93d4398a5fc8903a032203dc3ce386c72107a519bb"
+      },
+      {
+        "name": "testSuppliedLifetimeForAnotherSceneIsDrainedWithoutMounting",
+        "byteIdentical": true,
+        "sha256": "e8fdbbb22b7377c2e5a3d3eddda7564c8374ff6e98318a7085c0fdc55db13130"
+      },
+      {
+        "name": "testMountedSceneReplacementRetiresOnlyTheOriginalDisplayedOwner",
+        "byteIdentical": true,
+        "sha256": "ff9dd535ceb1e7a98acb27a3010a02ecfc9227fff07d3ef059abf4792c48b207"
+      },
+      {
+        "name": "testSceneReplacementDuringFactoryWaitDrainsWithoutAdoptingItsCompletion",
+        "byteIdentical": true,
+        "sha256": "5f25ea66f4de07bf9b781b46f4a5b18fc3c2916423969539d3fa24f97f139ec2"
+      }
+    ],
+    "oldCount": 11,
+    "currentCount": 15,
+    "fullDiffExactlyCached": true,
+    "allFourFrozenIndexAndWorktreeFilesExact": true,
+    "gitDiffCheck": true
+  },
+  "newCases": [
+    {
+      "name": "testDifferentWindowsKeepTheirOriginalConversationOwnersIndependent",
+      "checked": "Two actual UIWindow instances, distinct original records and execution IDs, one original shared renderer/Application. Both original lifetimes validate while mounted; retiring the first leaves the second mounted and valid with no second revocation/drain."
+    },
+    {
+      "name": "testAnotherWindowCanPrepareWhileAnOriginalRetirementIsBlocked",
+      "checked": "The first window's actual service drain is suspended with the existing Signal. The second binds and validates before that gate is released; the first then completes, with the second still valid."
+    },
+    {
+      "name": "testUnrelatedFailedPreparationDoesNotPoisonAWindowButGlobalJoinRetainsIt",
+      "checked": "A genuinely wrong-scene supplied lifetime is claimed, refused and drained with an actual serviceDrain error. The wait uses the captured scope validator and c513's failures guard, which closes only after the error has been retained. A different window can still bind; global retireAndDrain subsequently must throw the exact retained serviceDrain error while draining the second."
+    },
+    {
+      "name": "testSameWindowReplacementStillWaitsForItsOriginalRetirement",
+      "checked": "The successor replaces the root controller of the SAME retained UIWindow with the SAME execution ID. Before release, the first lifetime is invalidated and its service drain has entered while the second factory has not entered; after release the second mounts and validates once."
+    }
+  ],
+  "fixtureAndAPIFindings": [
+    "Shared routing is keyed by ObjectIdentifier of the original NotebookWorkspaceEditBinding plus the matching original inspector ID. The original binding is a public final class in NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift, so the identity API is applicable.",
+    "The shared fixture retains the same genuinely registered HanlinApplicationContext and configured host-services prerequisite, creates two ordinary original records/native bindings, and supplies the same existing renderer rather than replacing a context/store/principal.",
+    "The default nil-host fixture still constructs and installs its own renderer as before; all previous test bodies and assertions are unchanged.",
+    "The optional retained UIWindow path checks its UIWindowScene identity before mounting; same-window coverage does not only reuse a UUID on a different window.",
+    "Both blocked-drain cases register Signals in fixture cleanup and use defer to release them on thrown test failure, so reversed shared-host teardown cannot wait on an unreleased gate introduced by these cases.",
+    "The shared factory's retained owner dictionary is released by the original host's retireAndDrain clearing factory; original teardown still joins the host/installations and removes only fixture-owned windows, rows and files.",
+    "Expected drain failure is marked on both fixtures only in the explicit global-error case, whose body still requires the exact original serviceDrain error. No skip, catch-and-pass native assertion or provider/runtime substitution is added.",
+    "No concrete Swift/API/fixture-lifecycle/cleanup blocker found in this bounded source read."
+  ],
+  "limits": [
+    "All 15 methods remain NOT_RUN. No compiler, parser, test, Mac probe or GUI action was performed.",
+    "The full original Application host, genuine registered context and configured hostServices, and same AI_Hanlin module owner remain required.",
+    "The parent owns the full production review; only the specific preparation/retirement/validator seams needed to assess these test observations were read.",
+    "No product/test source, package pins, current24 staged input, archive or Mac state was modified by this review."
+  ],
+  "reviewedAtUTC": "2026-12-12T06:01:56.809789+00:00"
+}
