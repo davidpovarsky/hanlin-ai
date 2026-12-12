@@ -95,7 +95,9 @@ public struct NativeAppTextStudioRootView: View {
         .id(store.instanceInputEpoch)
         .disabled(store.isInstanceOwned && !store.instanceEditingEnabled)
         .navigationTitle("Text Studio")
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        #endif
         .toolbar {
             if let onReturn {
                 ToolbarItem(placement: .confirmationAction) {
