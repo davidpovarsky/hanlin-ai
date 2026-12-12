@@ -13,6 +13,7 @@ struct SkillDetailView: View {
     @State private var instructionsText: String?
     @State private var isLoadingInstructions = true
     @State private var instructionLoadID = UUID()
+    @State private var loadedStoreRevision: UInt64?
     @State private var persistenceError: SkillStore.PersistenceFailure?
     @State private var isOverride: Bool = false
     @State private var isCustomOrImported: Bool = false
@@ -104,6 +105,15 @@ struct SkillDetailView: View {
             resourceDraftRequest = nil
             resourceDraftError = nil
             binaryMetadataResource = nil
+            loadSkillData()
+        }
+        .onChange(of: SkillStore.shared.revision) { _, current in
+            // Keep the active editor's source inputs stable until it dismisses.
+            guard !showEditor, loadedStoreRevision != current else { return }
+            loadSkillData()
+        }
+        .onChange(of: showEditor) { _, isPresented in
+            guard !isPresented, loadedStoreRevision != SkillStore.shared.revision else { return }
             loadSkillData()
         }
         .task(id: instructionLoadID) {
@@ -822,6 +832,7 @@ struct SkillDetailView: View {
         instructionsText = nil
         isLoadingInstructions = true
         instructionLoadID = UUID()
+        loadedStoreRevision = store.revision
     }
 
     private func reloadSavedSettings() {
