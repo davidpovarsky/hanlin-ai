@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_SELECTED_PACKAGE_INGRESS_AND_NODE9_PASS",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "roleBoundary": "This lane authored the test addition and collected this actual run. Root independently reviewed the source and owned the only branch update and dispatch. This record is not an independent semantic self-review.",
+  "rootIndependentSourcePeer": "1040aa2ff0a85cbcc424296d64cf3a058335f574",
+  "execution": {
+    "runID": 49000114439,
+    "jobID": 150714559139,
+    "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/49000114439",
+    "jobURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/49000114439/job/150714559139",
+    "workflowID": 360824688,
+    "workflowPath": ".github/workflows/validate-expo-runtime-spike.yml",
+    "headSHA": "85f9733659615f09965b626133e8f71353e2857c",
+    "headBranch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "event": "workflow_dispatch",
+    "attempt": 1,
+    "runNumber": 209,
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-12-12T16:51:27Z",
+    "runStartedAt": "2026-12-12T16:51:27Z",
+    "jobStartedAt": "2026-12-12T16:51:32Z",
+    "jobCompletedAt": "2026-12-12T16:58:31Z",
+    "runUpdatedAt": "2026-12-12T16:58:31Z",
+    "jobElapsedSeconds": 419,
+    "rootDispatch": {
+      "acceptedStart": "2026-12-12T16:51:26.810504Z",
+      "acceptedEnd": "2026-12-12T16:51:28.126533Z",
+      "rootPeer": "1040aa2ff0a85cbcc424296d64cf3a058335f574",
+      "dispatcher": "4963a1aee0a3e992a13a4af5ac4a93b0a70de4a4"
+    },
+    "inputs": {
+      "validation_scope": "widget-package",
+      "package_test_filter": "HanlinSharedMiniAppIngressTests",
+      "simulator_suite": "all",
+      "simulator_tests": ""
+    }
+  },
+  "source": {
+    "commit": "85f9733659615f09965b626133e8f71353e2857c",
+    "tree": "948ea29fc9d09449b1923042a0c232e96d72c04d",
+    "soleParent": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "changeScope": "One existing test file modified plus six evidence files added; no production or workflow change.",
+    "testPath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+    "test": {
+      "bytes": 22941,
+      "git": "c12916ebb40c9d93dd5a2784f3166afb874498a2",
+      "sha256": "145dfa3dfd1e23d6656a2f58623978de6d2dbdde678c91f71093a69897a59778"
+    },
+    "testPreimage": "3f52ae7941eb2f190c7914229cd90812507a1068",
+    "sourceReceipt": {
+      "git": "9689790db69360950af6643e5f0e4ca43caa0032",
+      "bytes": 24970,
+      "sha256": "4b060697072b8b86f69d0e0c08571bdba53cef848bb17cb3c96853da0387dc02"
+    },
+    "authorTreeVerification": {
+      "git": "86f9a9b23efdda1ad6f0f67cb1f0de8a90b7f2d3",
+      "bytes": 46897,
+      "sha256": "3e9752ca8f6e46cf025efab7ed5c3ab06051a1ed89e7614f236241f5dbff71e9"
+    },
+    "workflow": {
+      "repo": "davidpovarsky/hanlin-ai",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "ref": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+      "git": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+      "bytes": 35410,
+      "sha256": "b04cc4bd6d2e32f881928b60b54376f45ea503a6029e3a844bde9145cba2ec72"
+    },
+    "package": {
+      "repo": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "ref": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+      "git": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    "nodeFixture": {
+      "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "git": "ad74e2ada783452522ef2a748a44f956a714deee",
+      "bytes": 8677,
+      "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+    },
+    "sourceEquivalenceBasis": "Previously complete candidate Git tree and actual file readback, frozen source receipt, exact checkout SHA in this job's complete log and provider metadata. No source body was changed during the run.",
+    "checkoutAnchors": [
+      {
+        "line": 109,
+        "text": "[command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +85f9733659615f09965b626133e8f71353e2857c:refs/remotes/origin/fix/coherent-widget-runtime-20261211-3be487f3"
+      },
+      {
+        "line": 115,
+        "text": "85f9733659615f09965b626133e8f71353e2857c"
+      },
+      {
+        "line": 224,
+        "text": "85f9733659615f09965b626133e8f71353e2857c"
+      }
+    ]
+  },
+  "actual": {
+    "swift": {
+      "methods": 14,
+      "cases": 28,
+      "oldMethods": 13,
+      "oldCases": 26,
+      "newMethods": 1,
+      "newCases": 2,
+      "startedMethods": [
+        {
+          "method": "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+          "logLine": 832,
+          "text": "◇ Test twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches(repeatSameRequest:) started."
+        },
+        {
+          "method": "aValidRequestCannotHideAMalformedMarkedCompanion",
+          "logLine": 833,
+          "text": "◇ Test aValidRequestCannotHideAMalformedMarkedCompanion(malformedFirst:) started."
+        },
+        {
+          "method": "preparedProvidersKeepTheCommittedRequestAndExactResultIdentity",
+          "logLine": 834,
+          "text": "◇ Test preparedProvidersKeepTheCommittedRequestAndExactResultIdentity(asFileURL:) started."
+        },
+        {
+          "method": "aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck",
+          "logLine": 835,
+          "text": "◇ Test aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck() started."
+        },
+        {
+          "method": "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+          "logLine": 836,
+          "text": "◇ Test anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore(asFile:) started."
+        },
+        {
+          "method": "aSuppliedSnapshotCannotSubstituteAnotherBatchsItems",
+          "logLine": 837,
+          "text": "◇ Test aSuppliedSnapshotCannotSubstituteAnotherBatchsItems() started."
+        },
+        {
+          "method": "ordinaryAttachmentsAlongsideOneRequestAreRetained",
+          "logLine": 838,
+          "text": "◇ Test ordinaryAttachmentsAlongsideOneRequestAreRetained() started."
+        },
+        {
+          "method": "aRetainedBatchCannotSelectANewerRequest",
+          "logLine": 839,
+          "text": "◇ Test aRetainedBatchCannotSelectANewerRequest(asFile:) started."
+        },
+        {
+          "method": "aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData",
+          "logLine": 840,
+          "text": "◇ Test aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData() started."
+        },
+        {
+          "method": "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+          "logLine": 841,
+          "text": "◇ Test anExplicitRequestFilenameCannotDowngradeToOrdinarySharing(json:) started."
+        },
+        {
+          "method": "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+          "logLine": 842,
+          "text": "◇ Test ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore(json:) started."
+        },
+        {
+          "method": "aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest",
+          "logLine": 843,
+          "text": "◇ Test aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest() started."
+        },
+        {
+          "method": "aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing",
+          "logLine": 844,
+          "text": "◇ Test aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing() started."
+        },
+        {
+          "method": "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+          "logLine": 846,
+          "text": "◇ Test malformedExplicitFilesFailBeforeExecutionStoreInitialization(invalidUTF8:) started."
+        }
+      ],
+      "argumentRows": [
+        {
+          "parameter": "repeatSameRequest",
+          "value": "false",
+          "method": "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+          "logLine": 845,
+          "text": "◇ Test case passing 1 argument repeatSameRequest → false to twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches(repeatSameRequest:) started."
+        },
+        {
+          "parameter": "repeatSameRequest",
+          "value": "true",
+          "method": "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+          "logLine": 847,
+          "text": "◇ Test case passing 1 argument repeatSameRequest → true to twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches(repeatSameRequest:) started."
+        },
+        {
+          "parameter": "malformedFirst",
+          "value": "false",
+          "method": "aValidRequestCannotHideAMalformedMarkedCompanion",
+          "logLine": 848,
+          "text": "◇ Test case passing 1 argument malformedFirst → false to aValidRequestCannotHideAMalformedMarkedCompanion(malformedFirst:) started."
+        },
+        {
+          "parameter": "malformedFirst",
+          "value": "true",
+          "method": "aValidRequestCannotHideAMalformedMarkedCompanion",
+          "logLine": 849,
+          "text": "◇ Test case passing 1 argument malformedFirst → true to aValidRequestCannotHideAMalformedMarkedCompanion(malformedFirst:) started."
+        },
+        {
+          "parameter": "asFile",
+          "value": "false",
+          "method": "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+          "logLine": 850,
+          "text": "◇ Test case passing 1 argument asFile → false to anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore(asFile:) started."
+        },
+        {
+          "parameter": "asFile",
+          "value": "true",
+          "method": "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+          "logLine": 851,
+          "text": "◇ Test case passing 1 argument asFile → true to anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore(asFile:) started."
+        },
+        {
+          "parameter": "asFileURL",
+          "value": "false",
+          "method": "preparedProvidersKeepTheCommittedRequestAndExactResultIdentity",
+          "logLine": 852,
+          "text": "◇ Test case passing 1 argument asFileURL → false to preparedProvidersKeepTheCommittedRequestAndExactResultIdentity(asFileURL:) started."
+        },
+        {
+          "parameter": "asFileURL",
+          "value": "true",
+          "method": "preparedProvidersKeepTheCommittedRequestAndExactResultIdentity",
+          "logLine": 853,
+          "text": "◇ Test case passing 1 argument asFileURL → true to preparedProvidersKeepTheCommittedRequestAndExactResultIdentity(asFileURL:) started."
+        },
+        {
+          "parameter": "asFile",
+          "value": "false",
+          "method": "aRetainedBatchCannotSelectANewerRequest",
+          "logLine": 854,
+          "text": "◇ Test case passing 1 argument asFile → false to aRetainedBatchCannotSelectANewerRequest(asFile:) started."
+        },
+        {
+          "parameter": "asFile",
+          "value": "true",
+          "method": "aRetainedBatchCannotSelectANewerRequest",
+          "logLine": 855,
+          "text": "◇ Test case passing 1 argument asFile → true to aRetainedBatchCannotSelectANewerRequest(asFile:) started."
+        },
+        {
+          "parameter": "json",
+          "value": "\"{\"name\":\"ordinary JSON\"}\"",
+          "method": "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+          "logLine": 856,
+          "text": "◇ Test case passing 1 argument json → \"{\"name\":\"ordinary JSON\"}\" to ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore(json:) started."
+        },
+        {
+          "parameter": "json",
+          "value": "\"[1,true,null]\"",
+          "method": "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+          "logLine": 857,
+          "text": "◇ Test case passing 1 argument json → \"[1,true,null]\" to ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore(json:) started."
+        },
+        {
+          "parameter": "json",
+          "value": "\"{\"format\":\"some-other-document\"}\"",
+          "method": "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+          "logLine": 858,
+          "text": "◇ Test case passing 1 argument json → \"{\"format\":\"some-other-document\"}\" to ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore(json:) started."
+        },
+        {
+          "parameter": "json",
+          "value": "\"{\"document\":{\"format\":\"hanlin-miniapp-share\"}}\"",
+          "method": "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+          "logLine": 859,
+          "text": "◇ Test case passing 1 argument json → \"{\"document\":{\"format\":\"hanlin-miniapp-share\"}}\" to ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore(json:) started."
+        },
+        {
+          "parameter": "json",
+          "value": "\"{\"name\":\"ordinary JSON\"}\"",
+          "method": "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+          "logLine": 860,
+          "text": "◇ Test case passing 1 argument json → \"{\"name\":\"ordinary JSON\"}\" to anExplicitRequestFilenameCannotDowngradeToOrdinarySharing(json:) started."
+        },
+        {
+          "parameter": "json",
+          "value": "\"\"hanlin-miniapp-share\"\"",
+          "method": "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+          "logLine": 861,
+          "text": "◇ Test case passing 1 argument json → \"\"hanlin-miniapp-share\"\" to ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore(json:) started."
+        },
+        {
+          "parameter": "json",
+          "value": "\"[1,true,null]\"",
+          "method": "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+          "logLine": 862,
+          "text": "◇ Test case passing 1 argument json → \"[1,true,null]\" to anExplicitRequestFilenameCannotDowngradeToOrdinarySharing(json:) started."
+        },
+        {
+          "parameter": "json",
+          "value": "\"{\"format\":\"some-other-document\"}\"",
+          "method": "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+          "logLine": 863,
+          "text": "◇ Test case passing 1 argument json → \"{\"format\":\"some-other-document\"}\" to anExplicitRequestFilenameCannotDowngradeToOrdinarySharing(json:) started."
+        },
+        {
+          "parameter": "json",
+          "value": "\"{\"document\":{\"format\":\"hanlin-miniapp-share\"}}\"",
+          "method": "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+          "logLine": 864,
+          "text": "◇ Test case passing 1 argument json → \"{\"document\":{\"format\":\"hanlin-miniapp-share\"}}\" to anExplicitRequestFilenameCannotDowngradeToOrdinarySharing(json:) started."
+        },
+        {
+          "parameter": "json",
+          "value": "\"\"hanlin-miniapp-share\"\"",
+          "method": "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+          "logLine": 865,
+          "text": "◇ Test case passing 1 argument json → \"\"hanlin-miniapp-share\"\" to anExplicitRequestFilenameCannotDowngradeToOrdinarySharing(json:) started."
+        },
+        {
+          "parameter": "invalidUTF8",
+          "value": "false",
+          "method": "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+          "logLine": 866,
+          "text": "◇ Test case passing 1 argument invalidUTF8 → false to malformedExplicitFilesFailBeforeExecutionStoreInitialization(invalidUTF8:) started."
+        },
+        {
+          "parameter": "invalidUTF8",
+          "value": "true",
+          "method": "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+          "logLine": 867,
+          "text": "◇ Test case passing 1 argument invalidUTF8 → true to malformedExplicitFilesFailBeforeExecutionStoreInitialization(invalidUTF8:) started."
+        }
+      ],
+      "passedMethods": [
+        {
+          "method": "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+          "arguments": "repeatSameRequest:",
+          "cases": 2,
+          "seconds": 0.186,
+          "logLine": 868,
+          "text": "✔ Test twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches(repeatSameRequest:) with 2 test cases passed after 0.186 seconds."
+        },
+        {
+          "method": "aValidRequestCannotHideAMalformedMarkedCompanion",
+          "arguments": "malformedFirst:",
+          "cases": 2,
+          "seconds": 0.186,
+          "logLine": 869,
+          "text": "✔ Test aValidRequestCannotHideAMalformedMarkedCompanion(malformedFirst:) with 2 test cases passed after 0.186 seconds."
+        },
+        {
+          "method": "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+          "arguments": "asFile:",
+          "cases": 2,
+          "seconds": 0.186,
+          "logLine": 870,
+          "text": "✔ Test anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore(asFile:) with 2 test cases passed after 0.186 seconds."
+        },
+        {
+          "method": "aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck",
+          "arguments": "",
+          "cases": 1,
+          "seconds": 0.186,
+          "logLine": 871,
+          "text": "✔ Test aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck() passed after 0.186 seconds."
+        },
+        {
+          "method": "aSuppliedSnapshotCannotSubstituteAnotherBatchsItems",
+          "arguments": "",
+          "cases": 1,
+          "seconds": 0.186,
+          "logLine": 872,
+          "text": "✔ Test aSuppliedSnapshotCannotSubstituteAnotherBatchsItems() passed after 0.186 seconds."
+        },
+        {
+          "method": "ordinaryAttachmentsAlongsideOneRequestAreRetained",
+          "arguments": "",
+          "cases": 1,
+          "seconds": 0.186,
+          "logLine": 873,
+          "text": "✔ Test ordinaryAttachmentsAlongsideOneRequestAreRetained() passed after 0.186 seconds."
+        },
+        {
+          "method": "aRetainedBatchCannotSelectANewerRequest",
+          "arguments": "asFile:",
+          "cases": 2,
+          "seconds": 0.186,
+          "logLine": 874,
+          "text": "✔ Test aRetainedBatchCannotSelectANewerRequest(asFile:) with 2 test cases passed after 0.186 seconds."
+        },
+        {
+          "method": "aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData",
+          "arguments": "",
+          "cases": 1,
+          "seconds": 0.186,
+          "logLine": 875,
+          "text": "✔ Test aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData() passed after 0.186 seconds."
+        },
+        {
+          "method": "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+          "arguments": "json:",
+          "cases": 5,
+          "seconds": 0.186,
+          "logLine": 876,
+          "text": "✔ Test ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore(json:) with 5 test cases passed after 0.186 seconds."
+        },
+        {
+          "method": "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+          "arguments": "json:",
+          "cases": 5,
+          "seconds": 0.186,
+          "logLine": 877,
+          "text": "✔ Test anExplicitRequestFilenameCannotDowngradeToOrdinarySharing(json:) with 5 test cases passed after 0.186 seconds."
+        },
+        {
+          "method": "aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest",
+          "arguments": "",
+          "cases": 1,
+          "seconds": 0.186,
+          "logLine": 878,
+          "text": "✔ Test aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest() passed after 0.186 seconds."
+        },
+        {
+          "method": "aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing",
+          "arguments": "",
+          "cases": 1,
+          "seconds": 0.186,
+          "logLine": 879,
+          "text": "✔ Test aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing() passed after 0.186 seconds."
+        },
+        {
+          "method": "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+          "arguments": "invalidUTF8:",
+          "cases": 2,
+          "seconds": 0.198,
+          "logLine": 880,
+          "text": "✔ Test malformedExplicitFilesFailBeforeExecutionStoreInitialization(invalidUTF8:) with 2 test cases passed after 0.198 seconds."
+        },
+        {
+          "method": "preparedProvidersKeepTheCommittedRequestAndExactResultIdentity",
+          "arguments": "asFileURL:",
+          "cases": 2,
+          "seconds": 0.3,
+          "logLine": 881,
+          "text": "✔ Test preparedProvidersKeepTheCommittedRequestAndExactResultIdentity(asFileURL:) with 2 test cases passed after 0.300 seconds."
+        }
+      ],
+      "suite": [
+        "✔ Suite \"Original Share Inbox MiniApp request ingress\" passed after 0.301 seconds.",
+        "✔ Test run with 14 tests in 1 suite passed after 0.301 seconds."
+      ],
+      "observedFailureRows": [],
+      "skipRows": []
+    },
+    "node": {
+      "names": [
+        {
+          "name": "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+          "logLine": 308,
+          "text": "✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (59.845084ms)"
+        },
+        {
+          "name": "P3-09: original Expo JSX preserves named slot and nested text nodes",
+          "logLine": 309,
+          "text": "✔ P3-09: original Expo JSX preserves named slot and nested text nodes (24.956458ms)"
+        },
+        {
+          "name": "P3-08: separate executions cannot retain another package global",
+          "logLine": 310,
+          "text": "✔ P3-08: separate executions cannot retain another package global (54.822541ms)"
+        },
+        {
+          "name": "P3-15: the widget module closure excludes an unrelated foreground bundle",
+          "logLine": 311,
+          "text": "✔ P3-15: the widget module closure excludes an unrelated foreground bundle (25.141542ms)"
+        },
+        {
+          "name": "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+          "logLine": 312,
+          "text": "✔ P3-03/P3-24: ScriptWidget source functions preserve typed state (20.602667ms)"
+        },
+        {
+          "name": "ScriptWidget starts an independent original compile budget for every Babel operation",
+          "logLine": 313,
+          "text": "✔ ScriptWidget starts an independent original compile budget for every Babel operation (77.385875ms)"
+        },
+        {
+          "name": "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+          "logLine": 314,
+          "text": "✔ P3-12: reserved guard identifiers and malformed JSX fail compilation (7.068291ms)"
+        },
+        {
+          "name": "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+          "logLine": 315,
+          "text": "✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (24.711541ms)"
+        },
+        {
+          "name": "P3-26: Expo fixture contracts match the exact embedded native widget versions",
+          "logLine": 316,
+          "text": "✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (0.757209ms)"
+        }
+      ],
+      "summary": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 549.753542
+      }
+    },
+    "warnings": {
+      "normalization": "Strip transport timestamps, ANSI CSI and OSC formatting for header comparison only; raw complete log is preserved unchanged.",
+      "repositoryHeaderCount": 29,
+      "repositoryHeaders": [
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift:81:18: warning: weak variable 'original' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:33:59: warning: will never be executed",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:34:60: warning: will never be executed",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSoundAnalysisService.swift:319:38: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:75:28: warning: 'CLGeocoder' was deprecated in macOS 26.0: Use MapKit [#DeprecatedDeclaration]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:77:51: warning: 'cancelGeocode()' was deprecated in macOS 26.0: Use MKGeocodingRequest [#DeprecatedDeclaration]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:78:22: warning: 'reverseGeocodeLocation(_:completionHandler:)' was deprecated in macOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift:31:24: warning: static property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state [#MutableGlobalVariable]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:98:13: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:129:13: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift:232:16: warning: value 'commit' was defined but never used; consider replacing with boolean test [#NoUsage]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:155:15: warning: 'catch' block is unreachable because no errors are thrown in 'do' block",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:299:27: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift:386:17: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:93:69: warning: '#require(_:_:)' is redundant because 'context.objectForKeyedSubscript(\"__captured\")' never equals 'nil' (from macro 'require')",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:123:16: warning: result of call to 'onJavaScriptQueue' is unused [#NoUsage]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:127:16: warning: result of call to 'onJavaScriptQueue' is unused [#NoUsage]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:368:53: warning: '#require(_:_:)' is redundant because 'HanlinOriginalScriptWidgetSession.supportScript(\"util.js\")' never equals 'nil' (from macro 'require')",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1488:13: warning: variable 'toggle' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1538:17: warning: variable 'restored' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1543:17: warning: variable 'restoredToggle' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1550:13: warning: variable 'oversized' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1555:13: warning: variable 'malformed' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1586:25: warning: '#require(_:_:)' is redundant because 'NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])' never equals 'nil' (from macro 'require')",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:310:21: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:374:13: warning: variable 'ordinary' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:383:17: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift:396:13: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift:577:21: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]"
+      ],
+      "dependencyHeaderCount": 2,
+      "dependencyHeaders": [
+        "warning: 'zipfoundation': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]",
+        "warning: 'opentelemetry-swift-core': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]"
+      ],
+      "modifiedTestFileWarningCount": 0
+    },
+    "tools": [
+      "node: v24.5.0",
+      "Xcode 27.2",
+      "Build version 27B52",
+      "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+      "Target: arm64-apple-macosx27.0.0",
+      "swift-driver version: 1.168.6 "
+    ],
+    "cache": [
+      "Cache hit for: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a",
+      "Cache Size: ~642 MB (672941323 B)",
+      "Cache restored successfully",
+      "Cache restored from key: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a"
+    ],
+    "build": [
+      "Build complete! (279.10 sec)"
+    ],
+    "rawLogIdentity": {
+      "git": "24644004b25ec66ef2c91956ed51b51089166a8b",
+      "sha256": "37d80b9d9edf173b9aa2a4183fe3a04b8c990b3aad81bc02c2485823871f2fe1",
+      "bytes": 100511
+    }
+  },
+  "meaningfulNewOracle": {
+    "method": "preparedProvidersKeepTheCommittedRequestAndExactResultIdentity(asFileURL:)",
+    "parameters": [
+      false,
+      true
+    ],
+    "actualPassedCases": 2,
+    "actualMethodSeconds": 0.3,
+    "checks": [
+      "Real original request-file materializer preserves the file beyond the temporary IntentFile scope.",
+      "Original NSItemProvider JSON file representation and NSURL/file-URL provider both reach the original loader and owned Inbox copy.",
+      "Preparation, loading and ingress admission do not enqueue commands or create invocation receipts.",
+      "The older retained batch remains bound to its UUID after a newer request is added; exact wire body and copied file bytes are preserved.",
+      "The original executor commits results from explicit test handlers to the exact older and newer IDs; cold-store original Get result-file reader retrieves the selected result after the newer execution.",
+      "Missing UUID lookup fails; duplicate execution retains the completed receipt without invoking its replacement handler."
+    ]
+  },
+  "originalChecks": {
+    "nodeCommand": "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+    "swiftCommand": "swift test --package-path Packages/HanlinPlatform --filter HanlinSharedMiniAppIngressTests",
+    "jobTimeoutMinutes": 30,
+    "newTestMethodTimeLimitMinutes": 1,
+    "buildSeconds": 279.1,
+    "swiftSuiteSeconds": 0.301,
+    "nodeSummaryDurationMilliseconds": 549.753542,
+    "numericRAMOrDiskGate": "No additional numeric resource gate was introduced or inferred; the unchanged hosted workflow is the execution route."
+  },
+  "host": {
+    "labels": [
+      "xcode-27"
+    ],
+    "runnerID": 1000032710,
+    "runnerName": "GitHub Actions 1000032710",
+    "runnerGroupName": "GitHub Actions",
+    "runnerImage": "xcode-27-arm64",
+    "runnerImageVersion": "20261123.0387.2",
+    "macOS": "27.0.1",
+    "macOSBuild": "26A434",
+    "xcode": "27.2",
+    "xcodeBuild": "27B52",
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "swift": "6.4.2",
+    "swiftCompiler": "swiftlang-6.4.2.1.9",
+    "clang": "2100.4.1.1",
+    "swiftDriver": "1.168.6",
+    "node": "24.5.0",
+    "testingLibrary": "2403",
+    "swiftCompilerTarget": "arm64-apple-macosx27.0.0",
+    "testingLibraryTarget": "arm64e-apple-macos14.0",
+    "toolVersionsAreObserved": true
+  },
+  "jobs": {
+    "selected": {
+      "id": 150714559139,
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T16:51:32Z",
+          "completed_at": "2026-12-12T16:51:34Z"
+        },
+        {
+          "name": "Run actions/checkout@v7.0.1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T16:51:34Z",
+          "completed_at": "2026-12-12T16:51:56Z"
+        },
+        {
+          "name": "Run actions/setup-node@v7.1.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T16:51:56Z",
+          "completed_at": "2026-12-12T16:52:04Z"
+        },
+        {
+          "name": "Select stable SDK without changing the runner default",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T16:52:04Z",
+          "completed_at": "2026-12-12T16:52:08Z"
+        },
+        {
+          "name": "Run actions/cache/restore@v6.1.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T16:52:08Z",
+          "completed_at": "2026-12-12T16:52:41Z"
+        },
+        {
+          "name": "Compiler and fixture semantics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T16:52:41Z",
+          "completed_at": "2026-12-12T16:52:49Z"
+        },
+        {
+          "name": "Focused widget and affected importer regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T16:52:49Z",
+          "completed_at": "2026-12-12T16:58:20Z"
+        },
+        {
+          "name": "Run actions/cache/save@v6.1.0",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-12T16:58:20Z",
+          "completed_at": "2026-12-12T16:58:20Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7.0.2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T16:58:20Z",
+          "completed_at": "2026-12-12T16:58:22Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7.1.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-12T16:58:22Z",
+          "completed_at": "2026-12-12T16:58:22Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7.0.1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T16:58:22Z",
+          "completed_at": "2026-12-12T16:58:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T16:58:23Z",
+          "completed_at": "2026-12-12T16:58:27Z"
+        }
+      ]
+    },
+    "unrelatedSkipped": [
+      {
+        "id": 150714560252,
+        "name": "Compile and link source-only Expo widget subset",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "id": 150714560660,
+        "name": "Compile and test Hanlin Expo runtime on macOS",
+        "conclusion": "skipped",
+        "steps": []
+      }
+    ],
+    "cacheSave": "Skipped under the existing cache-hit workflow condition; upload and post-job cleanup steps succeeded."
+  },
+  "dependencies": {
+    "manifestUnchanged": true,
+    "restoredSPMCache": [
+      "Cache hit for: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a",
+      "Cache Size: ~642 MB (672941323 B)",
+      "Cache restored successfully",
+      "Cache restored from key: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a"
+    ],
+    "actualDependencyCompilation": "Whole package compilation used the restored existing cache and emitted nonfatal dependency manifest warnings. No claim that the complete dependency source graph was freshly downloaded or independently rehashed by this observer."
+  },
+  "custody": {
+    "rawJobLog": {
+      "git": "24644004b25ec66ef2c91956ed51b51089166a8b",
+      "sha256": "37d80b9d9edf173b9aa2a4183fe3a04b8c990b3aad81bc02c2485823871f2fe1",
+      "bytes": 100511
+    },
+    "fullRunAPI": {
+      "git": "ff81e5b16a50d84af8db754827e23f13533900f7",
+      "bytes": 13759,
+      "sha256": "cd7989ad48abea18dfdd05e35f3cf680d880254cd486654c63f284f9d60612ad"
+    },
+    "fullJobsAPI": {
+      "git": "952be58ba95375f0d08d70cc13a090c03e888e7c",
+      "bytes": 5002,
+      "sha256": "7ba5b30aaa65d5a9391b065b4ae46f056cc92c155438fe6d36d41293350a189c"
+    },
+    "fullLogRetrievedOnceAtTerminal": true,
+    "fullLogRetainsOriginalBOMAndTransportTimestamps": true,
+    "allThreePublishedAndFetchedBackByteExact": true,
+    "artifact": {
+      "basis": "Original upload step in complete console only; no artifact API or ZIP GET by this lane.",
+      "name": "widget-package-evidence-49000114439",
+      "id": 16627638705,
+      "bytes": 9185,
+      "sha256": "6873cd560f190cb78e523455854613e0d64471a322e2660af68d4fc67e7a6529",
+      "reportedFiles": 3,
+      "artifactGETCount": 0,
+      "zipBytesRetained": false,
+      "memberCRCOrSeparateBodyCustodyClaim": false
+    }
+  },
+  "collection": {
+    "startedOnlyAfterRootAcknowledgment": true,
+    "actualDispatchesByThisLane": 0,
+    "actualSourceOrRefChangesByThisLane": 0,
+    "hostCalls": 0,
+    "artifactGETs": 0,
+    "workflowRetries": 0,
+    "terminalLogCalls": 1,
+    "statusJobSnapshotsAfterInitial": 5,
+    "transportNotes": [
+      "An unsupported generic workflow-runs URL was rejected by connector policy before discovery; the supported exact-commit workflow_runs tool then identified the one run.",
+      "An initial typed call missing its required argument names was rejected at argument binding, before a GitHub operation.",
+      "These discovery-call errors do not alter the run result and did not dispatch or retry any workflow."
+    ]
+  },
+  "acceptanceBoundaries": {
+    "accepted": "Actual selected macOS package test interaction: original Foundation provider/file materialization, loader, retained Share Inbox, exact UUID ingress, executor and result-file reader. All 13 old methods/26 cases and the new one method/two cases passed; mandatory Node9 passed.",
+    "notAccepted": [
+      "UIKit Share Extension presentation or actual HanlinShareViewController foreground execution",
+      "OpenUI/native editor input, commit ACK or real production handler rendering",
+      "Successful public configured-host HanlinGetInvocationResultIntent.perform()",
+      "Signed Cherri 14-action Shortcuts IPC, actual Show 20 or physical-device acceptance",
+      "Optional SDK18980 host build/metadata/installer qualification or substitution of stale bundle references",
+      "Any other unselected Swift suite, full application, or independently verified artifact ZIP/member custody"
+    ],
+    "fourStaleCherriReferences": "Unchanged; genuine current optional app and extension Metadata.appintents remains required before rewriting them.",
+    "productionDefectClaim": false,
+    "baselineFailureClaim": false
+  }
+}
