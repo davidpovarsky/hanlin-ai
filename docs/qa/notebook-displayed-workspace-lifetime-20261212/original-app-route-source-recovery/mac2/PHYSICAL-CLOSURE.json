@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-12T04:39:53.379139+00:00",
+  "capturedExpectedSources": 0,
+  "foreignControllersExecuted": false,
+  "freeDiskBytes": 6585044992,
+  "noSignals": true,
+  "originalHelperUnchanged": true,
+  "originalWholeBudgetSeconds": 60,
+  "readOnly": true,
+  "resultSHA256": "5ab8a60a6777bc096a1fba8fed3edb9081e864da16ced0dcdd36b9b3a87ec931",
+  "returnedNEWReservationBytes": 8388608,
+  "returnedRAMBytes": 268435456,
+  "samples": [
+    [
+      {
+        "actualIdentity": null,
+        "groupExists": false,
+        "identity": {
+          "birth": [
+            1797050391,
+            82123
+          ],
+          "pgid": 21930,
+          "pid": 21930,
+          "ppid": 21929
+        }
+      }
+    ],
+    [
+      {
+        "actualIdentity": null,
+        "groupExists": false,
+        "identity": {
+          "birth": [
+            1797050391,
+            82123
+          ],
+          "pgid": 21930,
+          "pid": 21930,
+          "ppid": 21929
+        }
+      }
+    ]
+  ],
+  "sourceBytesExpected": 169839,
+  "sourceCountExpected": 3,
+  "sourceIdentityAndBytesUnchanged": false,
+  "status": "FULL_REFUSED_SOURCE_READ",
+  "wholeSeconds": 2.1514980792999268
+}

@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-12T04:31:39.403641+00:00",
+  "status": "FULL_OWNED_SOURCE_READ_FAILED",
+  "readOutcome": "Exact supplied Mac1 first controller path was absent; no source bodies obtained. Original child read failed. Parent postcheck raised on same missing path before writing its planned RESULT.json.",
+  "sourceCountObtained": 0,
+  "sourceBytesObtained": 0,
+  "originalResultAbsent": true,
+  "originalFailureLogSHA256": "236a6d7a11d685dd0d4c98706365db62bbbe19794110f371946c3b8ad2037285",
+  "originalChildClosurePath": "OWNED-PHASE-EXIT-original-full-application-source-read01.json",
+  "originalChildClosureSHA256": "897e3f14367b4448359f220a8f347dbc300fd7cbc1e5cb5048eea307f1730bdc",
+  "originalHelperSHA256": "b06485698cf0274ebe5705e14379e099e972cc08f2a169b04c5785132746f5fa",
+  "samples": [
+    [
+      {
+        "identity": {
+          "pid": 41559,
+          "ppid": 41558,
+          "pgid": 41559,
+          "birth": [
+            1797049843,
+            26233
+          ]
+        },
+        "actualIdentity": null,
+        "groupExists": false
+      },
+      {
+        "identity": {
+          "pid": 41570,
+          "ppid": 41559,
+          "pgid": 41570,
+          "birth": [
+            1797049843,
+            278243
+          ]
+        },
+        "actualIdentity": null,
+        "groupExists": false
+      }
+    ],
+    [
+      {
+        "identity": {
+          "pid": 41559,
+          "ppid": 41558,
+          "pgid": 41559,
+          "birth": [
+            1797049843,
+            26233
+          ]
+        },
+        "actualIdentity": null,
+        "groupExists": false
+      },
+      {
+        "identity": {
+          "pid": 41570,
+          "ppid": 41559,
+          "pgid": 41570,
+          "birth": [
+            1797049843,
+            278243
+          ]
+        },
+        "actualIdentity": null,
+        "groupExists": false
+      }
+    ]
+  ],
+  "returnedRAMBytes": 268435456,
+  "returnedNEWReservationBytes": 8388608,
+  "freeDiskBytes": 6128721920,
+  "foreignControllersExecuted": false,
+  "noSourceCopyOrMutation": true,
+  "noSignals": true,
+  "elapsedToIndependentReturnSeconds": 56.24112391471863,
+  "originalWholeBudgetSeconds": 60,
+  "originalWholeCompletedWithinBudget": true,
+  "noAutomaticRetry": true
+}

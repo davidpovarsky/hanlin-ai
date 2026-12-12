@@ -1,0 +1,175 @@
+{
+  "atUTC": "2026-12-12T04:42:09.893693+00:00",
+  "status": "ORIGINAL_CONTROLLER_SOURCE_NOT_RECOVERED",
+  "Mac1": {
+    "actualEntry": "2026-12-12T04:30:43.277603+00:00",
+    "controllerPIDAndPG": 41559,
+    "readChildPID": 41570,
+    "outcome": "FIRST_EXACT_PATH_ABSENT; child failed before any source capture; original parent RESULT absent after failed postcheck",
+    "FULL": "8ac93bb32f87dc6e98aa89d105e133972e3ec934595b44cca28a678afb042780",
+    "wholeSeconds": 56.24112391471863
+  },
+  "Mac2": {
+    "actualAdmission": "2026-12-12T04:39:51.335586+00:00",
+    "controllerPIDAndPG": 21930,
+    "outcome": "ADMISSION_REFUSED_BEFORE_TARGET_ACCESS",
+    "actualFreeDiskBytes": 6585376768,
+    "requiredDiskBytes": 7595884544,
+    "zeroPeerOriginalDiskFloorBytes": 6987710464,
+    "availableRAMBytes": 9964324126,
+    "pressure": 1,
+    "FULL": "ed6d16839e70558eaf86ea88bde7c93a2a80ec7f9bce905118a77e2d4550b1ad",
+    "wholeSeconds": 2.1514980792999268
+  },
+  "scope": {
+    "readOnly": true,
+    "targetFiles": 3,
+    "targetBytes": 169839,
+    "foreignControllersExecuted": false,
+    "capturedTargetSources": 0,
+    "Mac1CurrentAllocation": 0,
+    "Mac2CurrentAllocation": 0,
+    "noNativeOrBuildAdmission": true
+  },
+  "targetManifest": [
+    {
+      "name": "original_28_current_product.py",
+      "path": "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/original-app28-current-7c03877b-v1/original_28_current_product.py",
+      "sha256": "cc6c122d4cc7f3a5da9a07f740ca08ca842226b001da40d520663da6658af81d",
+      "bytes": 61531
+    },
+    {
+      "name": "original_contract.json",
+      "path": "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/original-app28-current-7c03877b-v1/original_contract.json",
+      "sha256": "09987696479c780b4415b0938fef5b4f3624a0352d431dc7479fc4d0f7275bcf",
+      "bytes": 43112
+    },
+    {
+      "name": "original_selected_composer.py",
+      "path": "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/original-composer-740b-native-v1/original_selected_composer.py",
+      "sha256": "bf0dfa802ffdb2afe5b51129fc7a71c3fca55011a1af0283cb5f7f09b7e8297e",
+      "bytes": 65196
+    }
+  ],
+  "originalOwnerSourceRequest": "msg-2a88da95f37f43fb921a0167793dcb91",
+  "routing": {
+    "Main_A_d14": "Hanlin AI",
+    "P2": "Notebook"
+  },
+  "limits": [
+    "Mac1 missing path does not establish source loss or Mac2 presence.",
+    "Mac2 capacity refusal does not establish any target path state.",
+    "No original full-app source/control contract was executed, replaced or inferred.",
+    "No typecheck or native acceptance is claimed; existing syntax-only parse remains separate."
+  ],
+  "files": [
+    {
+      "path": "mac1/CLOSURE-READER.py",
+      "bytes": 2782,
+      "sha256": "0884996fd8288f97024a95ab68590eb29092400fd59ead9f823ff913bddaa448",
+      "mode": 436
+    },
+    {
+      "path": "mac1/ENTRY.json",
+      "bytes": 780,
+      "sha256": "1f0c7e52a3520bb2761dc26884b3f7b02250a7b27a83bb2f2947284b59d3799d",
+      "mode": 420
+    },
+    {
+      "path": "mac1/FAILURE-CLOSURE-READER.py",
+      "bytes": 3090,
+      "sha256": "28bb59f993219d8de482501c553a34523491c5fde8aa57b4b651860ceb298a80",
+      "mode": 436
+    },
+    {
+      "path": "mac1/GCP-FAILED-INTAKE.json",
+      "bytes": 409,
+      "sha256": "8161a77a7b8076c640ac66b27c158d0e0738b1a13d4b6266eb51f35409077f17",
+      "mode": 436
+    },
+    {
+      "path": "mac1/MAC-SCRIPT.py",
+      "bytes": 5727,
+      "sha256": "bfa8b19fdb549b73e62c4238b4022f447a8a68ce6f99b5938a896feabb24e225",
+      "mode": 436
+    },
+    {
+      "path": "mac1/OWNED-PHASE-EXIT-original-full-application-source-read01.json",
+      "bytes": 609,
+      "sha256": "897e3f14367b4448359f220a8f347dbc300fd7cbc1e5cb5048eea307f1730bdc",
+      "mode": 420
+    },
+    {
+      "path": "mac1/PHYSICAL-CLOSURE.json",
+      "bytes": 2234,
+      "sha256": "8ac93bb32f87dc6e98aa89d105e133972e3ec934595b44cca28a678afb042780",
+      "mode": 420
+    },
+    {
+      "path": "mac1/PROCESS-original-full-application-source-read01.json",
+      "bytes": 1816,
+      "sha256": "5ba6acda03d37ec561a735f107dc3e0cfd0c6a4fe1bc3f7ce794d87e5fa74003",
+      "mode": 420
+    },
+    {
+      "path": "mac1/READ-STDERR.log",
+      "bytes": 902,
+      "sha256": "de69f29d048f2484c087fcc4096c46a1a9e9789a3d177c8292ca11564ba59b08",
+      "mode": 436
+    },
+    {
+      "path": "mac1/SOURCE-MANIFEST.json",
+      "bytes": 871,
+      "sha256": "635203d73413f0d06b08b49784254793de5d924072ca1194017ff28b8a8d7be6",
+      "mode": 420
+    },
+    {
+      "path": "mac1/original-full-application-source-read01.log",
+      "bytes": 443,
+      "sha256": "236a6d7a11d685dd0d4c98706365db62bbbe19794110f371946c3b8ad2037285",
+      "mode": 420
+    },
+    {
+      "path": "mac2/CLOSURE-READER.py",
+      "bytes": 3153,
+      "sha256": "4fdcce00847616151da4cf840ad518bed8275d05ac6aaa226f8fa5daac91c3a6",
+      "mode": 436
+    },
+    {
+      "path": "mac2/ENTRY.json",
+      "bytes": 1999,
+      "sha256": "4a8e0fb5ec07a495a352139d34ed199f364f2a6b9aad8d84a1dcae433259cf7c",
+      "mode": 420
+    },
+    {
+      "path": "mac2/INPUTS.json",
+      "bytes": 2304,
+      "sha256": "2a37a7a67c79d387d2f7aca38ce97d48d13347659a2b10c0201600f4115caf69",
+      "mode": 420
+    },
+    {
+      "path": "mac2/MAC-SCRIPT.py",
+      "bytes": 7327,
+      "sha256": "895067e0d52e6b6e3b894e78234ea9576b5b0b2bd5b082a3b622bdf317ae5a68",
+      "mode": 436
+    },
+    {
+      "path": "mac2/PHYSICAL-CLOSURE.json",
+      "bytes": 1168,
+      "sha256": "ed6d16839e70558eaf86ea88bde7c93a2a80ec7f9bce905118a77e2d4550b1ad",
+      "mode": 420
+    },
+    {
+      "path": "mac2/RESULT.json",
+      "bytes": 481,
+      "sha256": "5ab8a60a6777bc096a1fba8fed3edb9081e864da16ced0dcdd36b9b3a87ec931",
+      "mode": 420
+    },
+    {
+      "path": "mac2/SOURCE-MANIFEST.json",
+      "bytes": 871,
+      "sha256": "635203d73413f0d06b08b49784254793de5d924072ca1194017ff28b8a8d7be6",
+      "mode": 420
+    }
+  ]
+}

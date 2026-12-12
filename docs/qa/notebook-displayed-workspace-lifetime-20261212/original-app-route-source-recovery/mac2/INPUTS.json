@@ -1,0 +1,70 @@
+{
+  "manifest": [
+    {
+      "name": "original_28_current_product.py",
+      "path": "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/original-app28-current-7c03877b-v1/original_28_current_product.py",
+      "sha256": "cc6c122d4cc7f3a5da9a07f740ca08ca842226b001da40d520663da6658af81d",
+      "bytes": 61531
+    },
+    {
+      "name": "original_contract.json",
+      "path": "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/original-app28-current-7c03877b-v1/original_contract.json",
+      "sha256": "09987696479c780b4415b0938fef5b4f3624a0352d431dc7479fc4d0f7275bcf",
+      "bytes": 43112
+    },
+    {
+      "name": "original_selected_composer.py",
+      "path": "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/original-composer-740b-native-v1/original_selected_composer.py",
+      "sha256": "bf0dfa802ffdb2afe5b51129fc7a71c3fca55011a1af0283cb5f7f09b7e8297e",
+      "bytes": 65196
+    }
+  ],
+  "startByEpoch": 1797050449.540192,
+  "peerRAMBytes": 1610612736,
+  "peerNEWBytes": 608174080,
+  "peerEvidence": {
+    "MainGet": {
+      "status": "FULL",
+      "reference": "bf806 at04:30:28 / originalGET8f99 FULL61f911",
+      "returnedRAMBytes": 805306368,
+      "returnedNEWReservationBytes": 1743804514
+    },
+    "MiniInstall": {
+      "status": "FULL",
+      "reference": "msg-60364b919f65471d879717049f24a02e; PID20362 and SSH20539 FULL04:30:15.994"
+    },
+    "MainProductsRead": {
+      "status": "PHYSICAL_PENDING",
+      "pids": [
+        20232,
+        20234,
+        20236
+      ],
+      "RAMBytes": 268435456,
+      "NEWBytes": 67108864
+    },
+    "MiniUnknownHreq": {
+      "status": "UNRESOLVED",
+      "RAMBytes": 268435456,
+      "NEWBytes": 4194304
+    },
+    "MiniRestore": {
+      "status": "LATEST_REPORTED_UNENTERED_CONSERVATIVE_ALLOWANCE_ONLY",
+      "reference": "msg-cbb15a91ab9a4df4b151b304cd38947a",
+      "RAMBytes": 1073741824,
+      "NEWBytes": 536870912,
+      "notClaimedActive": true
+    },
+    "UIRetirement": {
+      "status": "UNENTERED_ZERO",
+      "latestDirectOwnerMessage": true
+    },
+    "MainNextAudit": {
+      "status": "PROPOSAL_ONLY_NOT_CHARGED",
+      "RAMBytes": 0,
+      "NEWBytes": 0
+    },
+    "OriginalMac1ReadFull": "8ac93bb32f87dc6e98aa89d105e133972e3ec934595b44cca28a678afb042780",
+    "NoUIKitHeavyGrant": true
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-12T04:39:51.335586+00:00",
+  "startedEpoch": 1797050391.228478,
+  "wholeDeadlineEpoch": 1797050451.228478,
+  "identity": {
+    "pid": 21930,
+    "ppid": 21929,
+    "pgid": 21930,
+    "birth": [
+      1797050391,
+      82123
+    ]
+  },
+  "phase": "original-full-application-source-read-mac2-01",
+  "state": "ADMISSION",
+  "host": "Mac2",
+  "freeDiskBytes": 6585376768,
+  "availableRAMBytes": 9964324126,
+  "pressure": 1,
+  "ownForecastRAMBytes": 268435456,
+  "ownForecastNEWBytes": 8388608,
+  "requiredDiskBytes": 7595884544,
+  "requiredRAMBytes": 5100273664,
+  "originalOSDiskGiB": 6,
+  "originalOSRAMGiB": 2.5,
+  "ordinaryRAMAndNEWGiB": 0.5,
+  "peers": {
+    "MainGet": {
+      "status": "FULL",
+      "reference": "bf806 at04:30:28 / originalGET8f99 FULL61f911",
+      "returnedRAMBytes": 805306368,
+      "returnedNEWReservationBytes": 1743804514
+    },
+    "MiniInstall": {
+      "status": "FULL",
+      "reference": "msg-60364b919f65471d879717049f24a02e; PID20362 and SSH20539 FULL04:30:15.994"
+    },
+    "MainProductsRead": {
+      "status": "PHYSICAL_PENDING",
+      "pids": [
+        20232,
+        20234,
+        20236
+      ],
+      "RAMBytes": 268435456,
+      "NEWBytes": 67108864
+    },
+    "MiniUnknownHreq": {
+      "status": "UNRESOLVED",
+      "RAMBytes": 268435456,
+      "NEWBytes": 4194304
+    },
+    "MiniRestore": {
+      "status": "LATEST_REPORTED_UNENTERED_CONSERVATIVE_ALLOWANCE_ONLY",
+      "reference": "msg-cbb15a91ab9a4df4b151b304cd38947a",
+      "RAMBytes": 1073741824,
+      "NEWBytes": 536870912,
+      "notClaimedActive": true
+    },
+    "UIRetirement": {
+      "status": "UNENTERED_ZERO",
+      "latestDirectOwnerMessage": true
+    },
+    "MainNextAudit": {
+      "status": "PROPOSAL_ONLY_NOT_CHARGED",
+      "RAMBytes": 0,
+      "NEWBytes": 0
+    },
+    "OriginalMac1ReadFull": "8ac93bb32f87dc6e98aa89d105e133972e3ec934595b44cca28a678afb042780",
+    "NoUIKitHeavyGrant": true
+  },
+  "unjoinedHeavy": [],
+  "foreignControllersExecuted": false
+}
