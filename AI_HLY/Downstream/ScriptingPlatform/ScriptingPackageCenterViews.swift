@@ -574,8 +574,9 @@ struct ScriptingInstalledPackageDetailView: View {
                                 .foregroundStyle(.secondary)
                             HStack(spacing: 12) {
                                 Button {
+                                    guard !isRetryingPublication else { return }
+                                    isRetryingPublication = true
                                     Task {
-                                        isRetryingPublication = true
                                         defer { isRetryingPublication = false }
                                         _ = await platform.republishWidgets(for: packageID)
                                         loadWidgetInstances()
