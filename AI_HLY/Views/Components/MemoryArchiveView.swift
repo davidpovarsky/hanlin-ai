@@ -22,6 +22,7 @@ struct MemoryArchiveView: View {
     @State private var memoryToEdit: MemoryArchive? = nil
     @State private var saveError: String? = nil
     @State private var deletionError: String? = nil
+    @State private var preferenceError: String? = nil
 
     // 获取用户的 useMemory 状态（默认 true）
     private var memoryEnabledBinding: Binding<Bool> {
@@ -29,8 +30,13 @@ struct MemoryArchiveView: View {
             get: { userInfos.first?.useMemory ?? true },
             set: { newValue in
                 if let userInfo = userInfos.first {
+                    preferenceError = nil
                     userInfo.useMemory = newValue
-                    try? modelContext.save()
+                    do {
+                        try modelContext.save()
+                    } catch {
+                        preferenceError = error.localizedDescription
+                    }
                 }
             }
         )
@@ -184,6 +190,14 @@ struct MemoryArchiveView: View {
 
     private var memoryListView: some View {
         List {
+            if let preferenceError {
+                Text(preferenceError)
+                    .foregroundColor(.red)
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("hanlin-memory-preference-error")
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+            }
             if let deletionError {
                 Text(deletionError)
                     .foregroundColor(.red)
