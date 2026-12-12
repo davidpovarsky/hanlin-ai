@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "status": "APPEND_ONLY_EVIDENCE_UPDATE",
+  "preparedAtUTC": "2026-12-12 08:11:05 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "parent": "9cb3caf7b091a2c885584eb2339affc738d37120",
+  "parentTree": "e0b4e0a406d53aa04566f1af7c140f52468c6f71",
+  "blobs": [
+    {
+      "file": "MINI-RELEASE-INPUT-OWNER-PROVENANCE.json",
+      "gitBlob": "420ecf3b73adf9c76cf464ef1e14bc0df365ae30",
+      "bytes": 349671,
+      "sha256": "4398505ba9cd4208cb2c0eda69f016075681b4d25446505b50371768ec12a2b3",
+      "scope": "Two exact original Asana task reads, complete providers and historical owner/build evidence. No current reservation, selected identity or private credential channel is inferred."
+    },
+    {
+      "file": "PLUGIN03-GLOBAL-TOGGLE-SOURCE-PROPOSAL.json",
+      "gitBlob": "359d086f82004118c145fbaaaa0fc9b863000fed",
+      "bytes": 1382600,
+      "sha256": "e8909d1073f237ec5571f3316dfe427adc8022e4f82fc5db4bf024489cd0fead",
+      "scope": "Exact original and proposed global-toggle source, recovered prior provider evidence, source peer, preserved local data refusal and originally unentered publication plan."
+    },
+    {
+      "file": "WORKFLOW-DISPLAYED-SOURCE-PROPOSAL01-CORRECTION-REQUIRED.json",
+      "gitBlob": "1b97b2948625a295e7ab3ef392defaad2e8cb687",
+      "bytes": 2651145,
+      "sha256": "dde8bfb22ac7b01ab417811e26021b33075a722ff2898c1b78eb51e5af5297d8",
+      "scope": "H complete first source proposal, all pre/postimages and six new fixture methods. M found a missing origin in intervention/post-EOF request reconstruction and fixture cleanup needs to retain rows after drain failure. This candidate is not published product source or accepted native behavior."
+    },
+    {
+      "file": "PLUGIN03-GLOBAL-PUBLICATION-AND-PRELOAD-PROPOSAL.json",
+      "gitBlob": "735ca955ad2ad79572cc3bebbf1856a9fc7a2e65",
+      "bytes": 311356,
+      "sha256": "45c351dabfb76422804511b34b75b873a1ef4292e82c7704f6af954ffab91870",
+      "scope": "Complete actual144139 global-toggle publication journal, release/later ACK and Asana comment; both Diagnostics drafts, Root refinement and final source peer, with child publication still unentered at the recorded cut."
+    }
+  ],
+  "globalMCP": {
+    "status": "ACTUALLY_PUBLISHED_SOURCE_ONLY",
+    "commit": "144139d526bd17df03dbd011e1fe8ce11eb94914",
+    "tree": "b88c5cd74f712d4b2155e8093fe5c908a670ddf8",
+    "parent": "4748d373784e24d997e5350fd087df19009aa7ca",
+    "branch": "hanlin/plugin03-global-enable-feedback-8c41bf36",
+    "files": 1,
+    "additions": 19,
+    "deletions": 2,
+    "postimage": {
+      "bytes": 7063,
+      "sha256": "a2a6f711c921cee939995c82c7b97db812156460b9f689e34145867aa43efeb1",
+      "gitBlob": "21a8fdf20824aa7d7ff02127378e9837fa8abf77"
+    },
+    "qualifiedCalls": 9,
+    "writes": 3,
+    "reads": 6,
+    "retries": 0,
+    "pending": 0,
+    "releaseUTC": "2026-12-12T08:00:16.114Z",
+    "laterAckUTC": "2026-12-12T08:00:25.798Z",
+    "asanaTask": "1221194469175870",
+    "asanaComment": "1221437505245316",
+    "asanaAtUTC": "2026-12-12T08:00:49.025Z",
+    "native": "NOT_COMPILED_NOT_RUN",
+    "mainAdoption": false
+  },
+  "diagnosticsPreload": {
+    "status": "ROOT_SOURCE_PEER_CLEAR_OWNER_JOIN_PENDING_NO_PUBLICATION",
+    "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServerDiagnosticsView.swift",
+    "plannedImmediateParent": "144139d526bd17df03dbd011e1fe8ce11eb94914",
+    "files": 1,
+    "additions": 41,
+    "deletions": 11,
+    "postimage": {
+      "bytes": 8676,
+      "sha256": "c9f2ee6340e3093c40b473854e634a2775b7e9ca926229f7b94185ac37d6736d",
+      "gitBlob": "17d71c85039495f08e1835338c86f047a548ebab"
+    },
+    "patch": {
+      "bytes": 3813,
+      "sha256": "4a4ec1fcfc93958c535853572ff0adca62f96ca636f11c9d80e730566c8ccb18",
+      "gitBlob": "4193f63d0b22b0f3e61c3f23246e2bea65595276"
+    },
+    "scope": "Current committed provider row supplies the control. Only installed rows show the control and its help. Existing throwing settings update preserves unrelated values, rejects missing/remote rows and avoids the wrapper upsert fallback. Captured-ID error is retained separately. No store, alias, credential or policy change.",
+    "historicalFinding": "The missing preload persistence hypothesis was disproved: preloadOnLaunch is the existing autoStart alias. Both old and refined source drafts and the Root review are preserved.",
+    "native": "NOT_COMPILED_NOT_RUN",
+    "publication": "Conditional only on actual final owner join; exact child source plan is unentered."
+  },
+  "workflowOrigin": {
+    "status": "PROPOSAL01_CORRECTION_REQUIRED_NOT_PUBLISHED",
+    "base": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+    "proposedBranch": "hanlin/original-displayed-source-provenance-8c41bf36",
+    "productionFiles": 3,
+    "newFixture": "AI_HLYTests/HanlinApplicationDisplayedSourceTests.swift",
+    "proposal01Production": {
+      "additions": 69,
+      "deletions": 1
+    },
+    "proposal01Total": {
+      "additions": 464,
+      "deletions": 1,
+      "newMethods": 6
+    },
+    "sourcePeer": {
+      "reviewer": "M",
+      "wholeCapsuleAndMembersAuthenticated": true,
+      "members": 46,
+      "wholeForwardInverse": true,
+      "patchBytes": 40604,
+      "preservedOriginalBlocks": 21,
+      "verdict": "CORRECTION_REQUIRED"
+    },
+    "requiredCorrections": [
+      "Controller interventionRequest reconstructs Request with omitted source, so supplied-source intervention and post-EOF receipt reads fail the new correct data-access match. Retain and forward the actual captured weak binding tied to admitted lastRequestID/beginToken, including after completed dictionary cleanup, without weakening authority checks.",
+      "The new fixture must retain its own rows when an original drain fails rather than deleting uncertain state.",
+      "The new fixture waitUntilPaused must observe cancellation or producer termination so an earlier preparation failure cannot strand the test."
+    ],
+    "successor": "H is combining scoped corrections. A seventh actual public-controller workflow/intervention/EOF/replacement regression is authored for the successor; all methods remain NOT_RUN. M must review corrected final bytes before any source ref publication.",
+    "mainChatView": "Separate Main five-path source6c1877b452b9a33775413ae4a57df789ebe4d53a is owner-reported published. H does not edit it or assume the actual Request argument integration is finished.",
+    "consumer": "Notebook owner reports source checkpointf2bc1f03d5bee97df46fd7af9ab92578de2935f3; the original public accessor remains its dependency. No native acceptance from that source checkpoint."
+  },
+  "mainRelease": {
+    "build": "PASS, seal f48e2a67 and physical FULLd411 retained",
+    "native55": "NOT_RUN in last received owner cut",
+    "currentRecovery": "Actual Intermediates retirement succeeded07:34:23, RESULT46652; observed free10245902336->13701697536, no exclusive attribution or later-fit inference. ModuleCache succeeded07:42:09-11/FULL517c. A's07:56:44 update reports four retirement operations physically closed, retains SDKStat0.309533s admission-window miss and tinyCompilation, and selects original Index qualification next.",
+    "newTestFlightConfirmed": false,
+    "miniInputInstallerCalls": 0,
+    "miniRestoreCalls": 0,
+    "miniResourceAuthority": "Fresh interval ungranted at this cut; original7b06 contract retained, no preparation replays.",
+    "historicalMiniObserver": "hreq_d6d1b8bd810d4289 remains UNKNOWN .25GiB RAM/4MiB NEW."
+  },
+  "inputOwnerProvenance": {
+    "currentReservationOrSignerEstablished": false,
+    "historicalReservation": "149301/8401 for26Novsource6dc1598512395a6173c968e9603a3e41829259d3, not a current8403 reservation.",
+    "routing": "Actual historical FINAL05 comment1221153169158827 identifies conv-f5da815c6b6640caba308ea76c3d4cfa and agent81ad; original PRO-03 keeps distribution. Routed9a920f/0dc017. Current owner response still pending; canceled Apple login remains canceled.",
+    "scope": "Two exact task returns and10+5 comments; no claim about uninspected project history and no secret values requested."
+  },
+  "communications": {
+    "context": "sentinelx_context_sxc_26T2NE9M",
+    "revision": 98,
+    "rootTask": "1221434584567021",
+    "latestRootComment": "1221437445518015",
+    "latestManualGmail": "1a26935fecfbbada",
+    "latestManualMailUTC": "2026-12-12T07:44:36Z",
+    "nextManualMailDueUTC": "2026-12-12T08:14:36Z"
+  },
+  "limits": [
+    "Only new evidence files are added; prior source and evidence are preserved.",
+    "Proposals and source peers are distinct from actual native compilation, UI acceptance, signing, upload and TestFlight.",
+    "UI Lab905844e42a145e227b4576022a479de8f146e3c6 stays separate."
+  ]
+}
