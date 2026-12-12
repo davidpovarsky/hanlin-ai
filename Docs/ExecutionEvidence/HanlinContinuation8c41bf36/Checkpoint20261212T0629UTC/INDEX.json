@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "status": "EVIDENCE_ONLY_CHECKPOINT",
+  "preparedAtUTC": "2026-12-12 06:31:16 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "ownerAgent": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+  "ownerConversation": "conv-8c41bf36fbf9486abf72060e38d617e3",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "parentCommit": "9006620e7d25ba5c833dc1de10fdb5da49a783d2",
+  "parentTree": "2312236337e3aa52815cf206979b0edea672941d",
+  "directory": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "purpose": "Anchor exact existing evidence Git blobs in a named isolated branch. Product code, workspaces and other branch refs are unchanged by this checkpoint.",
+  "blobs": [
+    {
+      "file": "MINI-ARCHIVE-PREACTION.json",
+      "gitBlob": "f559bd9f7979b99ffb3bba6d40a913c08bb92212",
+      "bytes": 50432,
+      "sha256": "bddad4d6a75eb770367b73e6a78dcabc598e75e7404788ac0ff4a64de5613e5b",
+      "status": "CLOSED_PREACTION_EVIDENCE"
+    },
+    {
+      "file": "MINI-ARCHIVE-ACTUAL-FULL.json",
+      "gitBlob": "7b5eac829392f128e48bd03dd2e447234c96b5ec",
+      "bytes": 267938,
+      "sha256": "f8f5e158483d18eb4886a885a10121df2d573fe249d414e3f9aac0f251c49d30",
+      "status": "ACTUAL_ARCHIVE_SUCCESS_PHYSICAL_FULL"
+    },
+    {
+      "file": "MINI-ARCHIVE-SOURCE-REVIEW.json",
+      "gitBlob": "433ce0676fe1cae2728047c38ec98d42c6858746",
+      "bytes": 117057,
+      "sha256": "870b547bf53c69ed4d2278d649490169cd0606a6d1323cdd73f3bdf3ca6badbd",
+      "status": "SOURCE_REVIEW_AND_ORIGINAL_GRAMMAR_EVIDENCE"
+    },
+    {
+      "file": "SIGNING-INSTALLED-IDENTITY-SOURCE.json",
+      "gitBlob": "c73fb40a84a8343000727f6030907fd05141d6c3",
+      "bytes": 190139,
+      "sha256": "1ccdf48fc294bf9a6e07945c671c70cf4c3b85f2e0c3b0ca9dd0be5adc42d5f6",
+      "status": "SOURCE_CLEAR_PRODUCT_PUBLICATION_PENDING"
+    },
+    {
+      "file": "SIGNING-SIX-TESTS-FAILED-AND-ENVIRONMENT.json",
+      "gitBlob": "33ff4ad9f12c9aa3a1efd5ceb10f04773d655eb1",
+      "bytes": 530228,
+      "sha256": "d8e271ea216cf486efbe0a0f57d8a88233f54f37ce2b99bc2b12c96226cdc167",
+      "status": "ACTUAL_FAILED_SIX_METHOD_RUN_2PASS_4AFFECTED_AND_SEPARATE_ENVIRONMENT_QUERY"
+    },
+    {
+      "file": "PLUGIN02-ROLLBACK-DRAFT02.json",
+      "gitBlob": "8aadefc9bbcfb7b8dc22b4a8cbbdd92a111ca1c4",
+      "bytes": 1418152,
+      "sha256": "cc0d073ffa0a99f897f6552aca533715202e4aa6150de188fb426a4978736db7",
+      "status": "SOURCE_CLEAR_NOT_COMPILED_NOT_RUN_NOT_INTEGRATED"
+    },
+    {
+      "file": "PLUGIN02-ENABLED-AFTER-ROLLBACK.json",
+      "gitBlob": "cceb67b69026f8ad89cad604d80066f5d62b425e",
+      "bytes": 3369922,
+      "sha256": "e10581558a90e428f5e333cab4ac7c19e2c156efdf873124623612a2c9c905d1",
+      "status": "SOURCE_CLEAR_NOT_COMPILED_NOT_RUN_NOT_INTEGRATED"
+    },
+    {
+      "file": "NOTIFICATION-TRIGGER-SOURCE-INITIAL.json",
+      "gitBlob": "92a9c24b739b0006b96efcbf73c5b0e216707494",
+      "bytes": 2292490,
+      "status": "SOURCE_ONLY_OWNERSHIP_JOIN_PENDING"
+    },
+    {
+      "file": "NOTIFICATION-TRIGGER-SOURCE-COMPATIBILITY.json",
+      "gitBlob": "b8e8f250020d86d227782add05ee88398efc111d",
+      "bytes": 2904503,
+      "sha256": "e7104e288de6b0f1abb82b5a1a2d0507130003c8069bfc6f4a3ba7bd71d87112",
+      "status": "SOURCE_AND_ADAPTER_COMPATIBILITY_CLEAR_NEW_METHOD_NOT_RUN"
+    },
+    {
+      "file": "CANONICAL-SUPPLIER-COMPOSITION03.txt",
+      "gitBlob": "135022cdc7194d401acba5e57b26fe8a1011730f",
+      "bytes": 10772,
+      "sha256": "fd72fdc6e83715b855ddfa02061231d3f5f815f19690c617b2a76dcd26247b2d",
+      "status": "SOURCE_COMPOSITION_PROPOSAL_CANONICAL_OWNER_POLICY_PENDING"
+    }
+  ],
+  "current": {
+    "main": {
+      "source": "740b (original owner shorthand)",
+      "adoptionResult": "356444",
+      "physicalClosure": "3f1cff",
+      "buildJob": "job_a995b858a980",
+      "reportedEntryUTC": "2026-12-12T06:19:12Z",
+      "reportMessage": "msg-e531590216174fee90c98f1d657a3c32",
+      "status": "BUILD_ENTERED_NO_TERMINAL_OR_NATIVE_PASS_YET",
+      "allocation": {
+        "ramGiB": 6,
+        "newDiskGiB": 12
+      },
+      "newTestFlightConfirmed": false
+    },
+    "mini": {
+      "archiveJob": "job_962bd90860e2",
+      "archiveStatus": "CLOSED_SUCCESS_FULL",
+      "newInputInstallerEntries": 0,
+      "originalRestoreEntries": 0,
+      "freshRestoreAdmission": false,
+      "historicalObserver": {
+        "request": "hreq_d6d1b8bd810d4289",
+        "status": "UNKNOWN",
+        "retainedRAMGiB": 0.25,
+        "retainedNewDiskMiB": 4,
+        "exactFilename": "qualify-mini-source-install-94420-once.sh",
+        "knownOwnedPID": null,
+        "existingResultBlob": "a35d7af50eaad0b9f9f8e615036a91c9fb0b9e86"
+      }
+    },
+    "signing": {
+      "sourceDiff": {
+        "added": 331,
+        "removed": 45
+      },
+      "actualNewMethodsRun": 6,
+      "methodsPassed": 2,
+      "methodsAffected": 4,
+      "previousMethodsReplayed": 0,
+      "environment": {
+        "separatelyObservedVersion": "cryptography 41.0.7",
+        "utcPropertiesPresent": false,
+        "queryPID": 1601246
+      },
+      "privateRuntime": {
+        "targetVersion": "51.0.1",
+        "status": "AUTHORIZED_ONE_INSTALL_PREPARATION_NOT_YET_ENTERED"
+      },
+      "fourFailedMethodRetry": "NOT_ENTERED; requires actual private-runtime metadata and original-runner binding",
+      "sourcePublication": "PENDING_CURRENT_OWNER_JOIN"
+    },
+    "plugin02": {
+      "rollback": {
+        "added": 59,
+        "removed": 4
+      },
+      "enabledAfterRollback": {
+        "added": 61,
+        "removed": 5
+      },
+      "sourcePeer": "CLEAR",
+      "sourcePublication": "NOT_ENTERED",
+      "nativeAcceptance": "NOT_RUN"
+    },
+    "uiLab": {
+      "commit": "905844e42a145e227b4576022a479de8f146e3c6",
+      "disposition": "KEEP_SEPARATE_UNTIL_USER_APPROVES_MAIN_APPLICATION"
+    },
+    "communication": {
+      "asanaTask": "1221434584567021",
+      "latestComment": "1221437139506375",
+      "latestManualGmailID": "1a268e1b2c38d45a",
+      "latestMailSentUTC": "2026-12-12T06:12:31Z",
+      "nextManualMailDueUTC": "2026-12-12T06:42:31Z",
+      "automationCreated": false,
+      "heartbeatRun": "chat-71d135e05fee454fb3231ab62dc2eef3",
+      "context": "sentinelx_context_sxc_26T2NE9M",
+      "contextRevision": 95
+    },
+    "parallelWork": {
+      "B": "Plugin02 evidence closed; six import runtime-description localization strings under review",
+      "H": "Private dependency install-controller source review and distinct Skill AST intake",
+      "M": "One isolated compatible dependency installation preparation; candidate unchanged"
+    }
+  },
+  "limits": [
+    "This checkpoint is not a product source merge, native acceptance, archive/sign/upload result, or TestFlight release.",
+    "Reported source and runtime states are explicitly distinguished. The failed six-method result remains immutable.",
+    "An API-created blob is an actual Git object; computed IDs are not listed as actual objects here.",
+    "Current unentered operations gain no extra permission or resource allocation from this checkpoint.",
+    "No secrets or signing material are intentionally included; existing evidence objects are reused byte-for-byte."
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "HANLIN_NOTEBOOK_CANONICAL_SUPPLIER_COMPOSITION_INTAKE_V1",
+  "status": "CONCRETE_EXISTING_API_COMPOSITION_OWNER_ISSUANCE_PENDING",
+  "reviewer": "/root/hanlin_release",
+  "producer": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "64eb4b41c3b5053e41da5d40246324d592e084d4"
+  },
+  "consumer": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "5a4424bcc6974643e8229cdf5fd3268e8f999ea2"
+  },
+  "completedConsumerJoins": [
+    {
+      "path": "Documentation/Validation/Notebook-Hanlin-Displayed-Lifetime-20261212/CANONICAL-FACTORY-PREREQUISITES.json",
+      "commit": "f3fb459d3211c68bbe0e44d1e4098383b597e855",
+      "pin": {
+        "bytes": 9504,
+        "sha256": "a386a3d1286341e69e16099a5298bd53784ca8da5556c72f5e0ee042c456b8cd",
+        "gitBlob": "5183f3c2bcf5b91cc43cdb4960d393ff05b011b1"
+      },
+      "read": "Complete prerequisite object."
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+      "pin": {
+        "bytes": 12463,
+        "sha256": "6ffff9df49a2103ac4fcac0f2ddf18dd1db12f562b027a63423afdb63707bd0d",
+        "gitBlob": "05fbba852c45e0aeab92c0de0b846fea65e62d04"
+      },
+      "read": "Complete source."
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+      "pin": {
+        "bytes": 4950,
+        "sha256": "714993e5927f9d0bc91558e9120dfb80ddd415c62fe8c3b0601c10f1a0b3bc07",
+        "gitBlob": "28569cc5804565d24e646f35cbe31e319b0c9165"
+      },
+      "read": "Complete source, one new exact read."
+    },
+    {
+      "path": "Notebook/NotebookApp.swift",
+      "pin": {
+        "bytes": 2095,
+        "sha256": "716f67fba30c75eada1fca7f72ae7129860d772a359faf0a158dcd61bfe704c1",
+        "gitBlob": "eb0d48ff8523248f2ca8955d2797b09800bd5f47"
+      },
+      "read": "Complete source, one new exact read."
+    }
+  ],
+  "concreteGap": {
+    "demonstrated": "The actual App supplies makeAI to Sefaria, and Workspace forwards to RendererHost.capability. RendererHost's factory remains an externally installed prerequisite. None of these complete consumer declarations supplies a canonical ApplicationContext, shared-record issuance/mapping, actual displayed executionSceneID or live service owner.",
+    "missingImplementation": "An original app/account/workspace owner must implement the installation supplier: canonical context initialization or retrieval; explicit existing-record selection or approved original record issuance; current displayed-scene identity; actual source-bound host service composition; and same-owner close/drain callbacks. The Inspector-owned RendererHost already consumes the result and owns adapter lifecycle.",
+    "whatIsNotMissing": "Current SDK already exposes context(configuration:modelContainer:), real createConversation/conversation lookup, configuration.hostServices for actual original sessions, and the displayed lifetime initializer with a separate final-writer validator. This intake identifies no need for a second renderer, headless controller, SDK context-discovery registry, parallel drain registry or invented principal."
+  },
+  "exactOwnerInputs": [
+    {
+      "name": "application",
+      "type": "HanlinApplicationContext",
+      "requirement": "The actual retained Notebook canonical context, with real registered modelContainer and original model schema; or the original owner's explicit configuration/container initialization decision. A new configuration with default account/workspace strings is not that decision."
+    },
+    {
+      "name": "configurationAtContextConstruction",
+      "type": "HanlinApplicationConfiguration with nonnil HanlinApplicationHostServicesFactory",
+      "requirement": "Actual app/account/workspace/storage/credential/runtime/system-integration and legacy-writer policy. hostServices is immutable and must be supplied during configuration construction; an existing nil configuration must not be silently cloned or supplemented with another context."
+    },
+    {
+      "name": "canonicalConversationID",
+      "type": "UUID returned by context.conversation(existingID) selection or context.createConversation(...) under an explicit owner issuance rule",
+      "requirement": "The same genuine ChatRecords object must remain resolved by that context. selection.id, inspector.id, filename/URL and ad hoc UUIDs are not record identity. Any new original record must be an explicit product issuance, not an invisible placeholder."
+    },
+    {
+      "name": "executionSceneID",
+      "type": "UUID issued/retained by the actual displayed native scene owner",
+      "requirement": "Must equal the scene observed by the original mounted ChatView. HanlinConversationView uses an existing hanlinAIExecutionSceneID environment value first and the supplied lifetime ID otherwise; bind requires exact equality. Notebook's current public SourceScope does not expose that producer scene identity."
+    },
+    {
+      "name": "validateSource",
+      "type": "@MainActor () throws -> Void",
+      "requirement": "Retain the exact captured NotebookHanlinSourceScope and call both binding.validate and inspector.validate, plus genuine canonical current-account/record/scene admission. Repeat around actual asynchronous supplier and service boundaries; do not replace the captured source with a newer selection."
+    },
+    {
+      "name": "validateFinalWriteAuthority",
+      "type": "@MainActor () throws -> Void",
+      "requirement": "Real canonical account/record/captured-writer authority that may remain valid while the Inspector UI retires. It must fail on actual authority withdrawal and must not be empty. Original captured permits and CAS checks remain in force."
+    },
+    {
+      "name": "originalServices",
+      "type": "HanlinApplicationHostServicesFactory plus exact original scope validate/revoke/drain callbacks",
+      "requirement": "Compose actual original session/ports/catalog/permissions/receipts. Revocation closes new admission synchronously; drain joins the same owned work after lifetime final flush and remains callable after revocation without enabling new reads, writes, navigation or retry."
+    }
+  ],
+  "minimalComposition": [
+    "At the original app/account/workspace initialization boundary, obtain or create the one admitted canonical context through the existing initializer, with its actual model container and nonnil genuine hostServices factory. Do not discover or borrow Main .hanlin state.",
+    "At the original displayed-source issuance boundary, validate the captured Notebook binding and Inspector context, obtain the approved existing or newly issued original record and actual native execution scene, and revalidate after any suspension.",
+    "Create HanlinConversationLifetime with that same context/record/scene, complete active source validator and genuine final-writer validator. The initializer validates source and exact registered record identity; it does not issue a context, principal or record.",
+    "Return NotebookHanlinInstallation(lifetime:validateOriginalScope:revokeOriginalScope:drainOriginalScope:) using the actual service owner's callbacks. The existing consumer retires and drains the old installation before replacing the factory and later joins the lifetime then service drain even if either fails.",
+    "Mount only the existing HanlinConversationView(lifetime:) through the Inspector-owned renderer. The original ChatView binds its actual owner and scene; no producer manufactures mounted state."
+  ],
+  "factoryConstraints": {
+    "actualEntry": "The existing primary and delegated producer callsites invoke configuration.hostServices only with a genuinely constructed original session after canonical store/namespace/source admission. Preserve those callsites, original observers, permission checks, result identities and post-await freshness guards.",
+    "delegatedIdentity": "A delegated session has a child conversationID while retaining the parent canonical namespace, objectReference and displayed scene. Do not require every session.conversationID to equal the displayed record ID. Resolve the exact source through original owner admission and the actual namespace/scene context, preserving the original parent/child checks.",
+    "optionalPorts": "Capabilities, interactions and cancellation-drain are independent original contracts. A source wrapper must preserve them when present, and must not convert synchronous cancel/revoke into a false drain acknowledgement.",
+    "noConditionalWriteUpgrade": "Notebook revision and selection freshness remain separate from native atomic compare-and-swap; existing permissions/CAS/uncertain receipt semantics cannot be weakened by the composition."
+  },
+  "proposedSourceOwnership": {
+    "producer": "Original canonical initialization/issuance and host-service composition owner, currently being joined by Root. No producer source writer has been claimed by H.",
+    "consumerReserved": "Inspector alone owns NotebookHanlinRendererHost.swift, focused consumer tests/package binding and final adapter integration. H will not edit those files.",
+    "finalIntegration": "PRO02 retains final app integration. Main .hanlin identity and d14's broker paths remain outside this scope.",
+    "smallestChange": "Implement the real owner-supplied bootstrap/composition using the already-existing public producer APIs. Do not add a convenience constructor that merely moves the missing context/account/scene choices into defaults. The exact owned implementation path must come from the pending original-owner join."
+  },
+  "pendingDecisions": [
+    "Which original owner is allowed to initialize the Notebook canonical context, with which real modelContainer/app/account/workspace/storage/credential policy?",
+    "Does the product reuse an existing canonical record mapping or intentionally issue an original new record for this displayed source, and which owner persists/selects that relationship?",
+    "Which actual native Notebook scene owner supplies the executionSceneID to the installation factory and guarantees it matches the original mounted environment?",
+    "Which original native service owner supplies current admission, revocation, final-writer authority and checked service drain for that same scope?"
+  ],
+  "validation": {
+    "sourceOnly": true,
+    "sourceEdits": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "consumerSevenCases": "NOT_RUN; unchanged from original handoff"
+  },
+  "next": "Root joins the exact original owner and supplies the genuine initialization/issuance/scene/service APIs; then the isolated producer implementation can be concrete without editing the reserved adapter or inventing authority."
+}
