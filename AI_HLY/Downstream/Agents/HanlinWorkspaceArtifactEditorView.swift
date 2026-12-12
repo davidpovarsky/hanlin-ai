@@ -280,6 +280,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
     }
 
     private func save() {
+        guard !submitting else { return }
         let retention = HanlinAgentArtifactDescriptor.Retention(kind: retentionKind,
             expiresAt: retentionKind == .cache && expires ? expiresAt : nil)
         let selectedFile = usesFile && !mode.isMetadata ? imported : nil
