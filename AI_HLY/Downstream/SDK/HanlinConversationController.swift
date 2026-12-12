@@ -214,6 +214,10 @@ public final class HanlinConversationController {
     /// Original begin identity survives completion. Late host cleanup can
     /// distinguish a newer request even before that request reaches admission.
     @ObservationIgnored private(set) var lastRequestID: UUID?
+    /// The exact weak source survives normal EOF with this original begin token.
+    /// Removing a drained DisplayedRequest must not turn supplied provenance into nil.
+    @ObservationIgnored private var lastRequestSource:
+        (beginToken: UUID, binding: HanlinWorkspaceLifetimeBinding)?
     @ObservationIgnored private var activeLease: HanlinConversationRunLease?
     @ObservationIgnored private var activeTask: Task<Void, Never>?
     @ObservationIgnored private var continuation: AsyncThrowingStream<HanlinConversationUpdate, Error>.Continuation?
@@ -226,6 +230,7 @@ public final class HanlinConversationController {
     private final class DisplayedRequest {
         let token: UUID
         weak var lifetime: HanlinConversationLifetime?
+        let displayedSource: HanlinWorkspaceLifetimeBinding
         var task: Task<Void, Never>?
         var manager: APIManager?
         var projection: HanlinConversationStreamProjection?
@@ -240,6 +245,7 @@ public final class HanlinConversationController {
         init(token: UUID, lifetime: HanlinConversationLifetime) {
             self.token = token
             self.lifetime = lifetime
+            displayedSource = HanlinWorkspaceLifetimeBinding(lifetime)
         }
 
         func requireSource(in application: HanlinApplicationContext) throws {
@@ -368,6 +374,7 @@ public final class HanlinConversationController {
         activeLease = lease
         activeToken = token
         lastRequestID = token
+        lastRequestSource = (token, displayed?.displayedSource ?? HanlinWorkspaceLifetimeBinding(nil))
         temporaryOwner?.recordRequest(token)
         activeLease?.onRevoke { [weak self] in self?.stop(ifCurrent: token) }
         state = .preparing
@@ -443,13 +450,15 @@ public final class HanlinConversationController {
         -> (request: HanlinAppAgentSessionOwner.Request, beginToken: UUID) {
         try Task.checkCancellation()
         guard !conversationWasDeleted, let admission = lastAdmission, let beginToken = lastRequestID,
+              let source = lastRequestSource, source.beginToken == beginToken,
               admission.conversationID == conversationID else { throw HanlinHostError.staleContext }
+        _ = try source.binding.requireCurrent(application: application)
         let record = try currentRecord()
         // The controller's begin token and the coordinator's UI run are distinct
         // original identities. Capture both; neither can stand in for the other.
         return (.init(conversation: record, conversationID: conversationID, sceneID: sceneID,
                       rowID: admission.responseRowID, uiRunID: admission.uiRunID,
-                      temporary: isTemporary, interaction: nil), beginToken)
+                      temporary: isTemporary, interaction: nil, displayedSource: source.binding), beginToken)
     }
 
     private func requireInterventionRequest(
@@ -458,7 +467,8 @@ public final class HanlinConversationController {
         guard current.beginToken == captured.beginToken,
               current.request.conversation === request.conversation,
               current.request.uiRunID == request.uiRunID, current.request.rowID == request.rowID,
-              current.request.sceneID == request.sceneID, current.request.temporary == request.temporary else {
+              current.request.sceneID == request.sceneID, current.request.temporary == request.temporary,
+              current.request.displayedSource.matches(request.displayedSource) else {
             throw HanlinHostError.staleContext
         }
     }
@@ -691,7 +701,7 @@ public final class HanlinConversationController {
             let originalRequest = HanlinAppAgentSessionOwner.Request(
                 conversation: record, conversationID: conversationID, sceneID: sceneID,
                 rowID: assistant.id, uiRunID: coordinator.runID, temporary: isTemporary,
-                interaction: request.interaction)
+                interaction: request.interaction, displayedSource: displayedRequests[token]?.displayedSource)
             var originalToolScope = await MCPRuntimeProvider.shared.requestScope(chatID: conversationID, temporary: isTemporary)
             originalToolScope.capabilityRestriction = request.capabilityRestriction
             let toolScope = try HanlinComposerCapabilities.scope(originalToolScope, attachments: request.capabilityAttachments)
