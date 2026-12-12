@@ -1,0 +1,55 @@
+{
+  "schema": "ROOT_ORIGINAL_ASC_EXISTING_FILE_AUTH_SOURCE_PEER_V1",
+  "status": "SOURCE_CLEAR_NEW_SCOPE_UNENTERED",
+  "reviewer": "/root",
+  "author": "/root/backlog_product",
+  "context": {
+    "id": "sentinelx_context_sxc_NFHKXSQD",
+    "revision": 1,
+    "summary": {
+      "bytes": 47380,
+      "sha256": "f1fb6049911cedddd2f4894f6a9d39715ae3cbe74a09c1495a1728787eaa1e59"
+    }
+  },
+  "command": {
+    "bytes": 8291,
+    "sha256": "b9b4002d54cd3f79313896555ec41b9453472e872e14f9e7a4a2085212e8895e"
+  },
+  "program": {
+    "bytes": 6591,
+    "sha256": "b0b73b6c90038703299290e9160c7e7db21096a706405e57ddd14495c7a315a9"
+  },
+  "read": "Root read the complete actual private context, all11 full entry strings and full command/program; every declared size/SHA256 matched. The complete original9078-byte verifier provider and1254-byte get declaration matched actual immutable22e source and blob24526417.",
+  "mechanics": {
+    "all11EntriesExact": true,
+    "fullOriginalVerifier9078Exact": true,
+    "verifierExpressionExact": true,
+    "clientOnlyCredentialInputDiff": true,
+    "embeddedWholeProgramExact": true,
+    "originalProgramPin": {
+      "bytes": 6261,
+      "sha256": "d92fb5e365ac1247b9885f5f959cbb421eac775441fe11caf045219be55d3a2c"
+    },
+    "newProgramPin": {
+      "bytes": 6591,
+      "sha256": "b0b73b6c90038703299290e9160c7e7db21096a706405e57ddd14495c7a315a9"
+    },
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "replacements": 13,
+    "bootstrapExactAfterOperationIdentity": true
+  },
+  "findings": [
+    "The adapted client differs from the original audit client only in the authentication-input expression. Path(os.environ[\"ASC_KEY_PATH\"]).read_bytes() is exact original verifier source. No key content is projected into another environment variable or written/exported.",
+    "The unchanged bootstrap guards original Darwin hostname/UID/EUID/name and existing env.sh regular-owner metadata, suppresses source output, then execs the existing Python3.12 -I -B. No unlock helper is repeated in this scope.",
+    "Existing name presence, original JWT dependencies and absolute regular key-file admission are checked before the first adapted client call. Actual host presence/dependencies/authentication remain unqualified until entry. is_file permits a normal resolved regular-file route, as the existing verifier does; no stronger file identity/ownership assertion is claimed.",
+    "Only two fixed-origin Apple GET calls are possible: unique exact Mini app, then latest3 build metadata. No redirect or mutation method; original30-second/2MiB request bounds and selected8KiB output remain. Query/result/terminal tail matches the prior complete program after truthful client-counter label normalization.",
+    "Key path/contents/ID/issuer/JWT and raw Apple responses/errors are not printed. HTTP failures retain only an allowed status code; generic exceptions retain only their class. Client-call counters are not unconditional evidence of actual network request counts.",
+    "Latest3 is not full build history or build-number reservation, and marketing version/source association are not inferred. This operation does not select a signing certificate or establish Mini8 profile/identity readiness."
+  ],
+  "runtime": "No command, key read, JWT import, Apple request, compiler or test was executed by this peer.",
+  "authority": "Original user release authorization covers the existing credential use. A fresh distinct finite Mac1 interval is still required; both previous helper/ASC scopes were already consumed. B remains sole operator/watcher. No automatic retry after unknown outcome.",
+  "localHistory": "One local candidate selector also matched the prior helper program marker and refused before any remote call. Corrected by selecting the exact retained ASC metadata command; no candidate/source changed.",
+  "correctionRequested": false,
+  "atUTC": "2026-12-12T17:51:01Z"
+}
