@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "status": "ORIGINAL_ROUTE_SOURCE_COMPATIBLE_NOT_ADMITTED",
+  "reviewer": "editor_ud_recovery",
+  "conclusion": "The original accepted macOS SwiftPM Session15 route can compile and select these two provider-only cases. No new UIKit/AI_Hanlin/Application host is needed. Operational entry, present cache state and new capacity forecast are not qualified by this source-only assessment.",
+  "candidate": {
+    "base": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0",
+    "worktree": "/mnt/development/projects/notebook-torah-sefaria-registration-5d1c1ec6",
+    "test": {
+      "path": "/mnt/development/projects/notebook-torah-sefaria-registration-5d1c1ec6/Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift",
+      "sha256": "433b12096fcb1532812a79245bc32e4e3f4638768f880bbfbd196bde0e69f5f2",
+      "bytes": 4924
+    },
+    "package": {
+      "path": "/mnt/development/projects/notebook-torah-sefaria-registration-5d1c1ec6/Packages/NotebookTorahIntegration/Package.swift",
+      "sha256": "fbc6df6bacc76b4cb92c982d2259b8fbd7c9d07696c68f2069f738e11dddf7dc",
+      "bytes": 3099
+    },
+    "ownerInterface": {
+      "path": "/mnt/development/projects/notebook-torah-sefaria-registration-5d1c1ec6/Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift",
+      "sha256": "d23c62a5affd074697b651c4dfed132ae657e36dcdb205c94934ced77e553b7c",
+      "bytes": 4764
+    },
+    "incrementalDiff": "0d9e5861d5c2b6cbe0f35d5edda60e059937ef72ec2d95fd0479a17a4dbab52e",
+    "fullDiffSHA256": "ce91f219800c1e55f510ef32c76fc4c7f87aed41dda8a697c59a92ef29742a48"
+  },
+  "originalRecipe": {
+    "notebookEvidenceCommit": "eaed71c20cece34c7a85f2ee760a755a4a4390b6",
+    "prefix": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/",
+    "source": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+    "runnerSHA256": "a288d1d0ec58719c300ce918ef663cc50208da0781230a3da04c71a2bb36436c",
+    "dispatcherSHA256": "d6b4d22242380a42fc48e014149ced7a3acaa4c7fc4246c367cdf4b03563d596",
+    "resultSHA256": "23ed98ca1d752a837ac4b055490586d79f45feffc38607056599651cc3a8e003",
+    "physicalSHA256": "aebdbcaee190cac77f0349828872930fa436e2e8414339f3c9af20fe67acd5b4",
+    "acceptedCounts": [
+      15,
+      0,
+      0
+    ],
+    "root": "/Users/m1/builds/notebook-torah-final-010da439",
+    "plan": {
+      "workspace": "/Users/m1/builds/notebook-torah-final-010da439/source",
+      "workspace_lock_key": "d23e592e545e6b56021efaf3.workspace.lock",
+      "project": "NotebookTorahIntegration",
+      "profile": "macOS-TorahSession15-Final-010da439",
+      "job_key": "5bb556151acc996a1d3c3da6",
+      "package_key": "531d350288f23d256d9f2e49",
+      "derived": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+      "sources": "/Users/m1/caches/managed/sources/5bb556151acc996a1d3c3da6",
+      "packages": "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49"
+    },
+    "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+    "environment": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+      "NOTEBOOK_UNIFIED_DOCUMENTS_ROOT": "/Users/m1/builds/notebook-torah-final-010da439/original-b849"
+    },
+    "rejectedOverrides": [
+      "PINKHA_*",
+      "OTZARIA_*",
+      "TORAH_INSPECTOR_KIT_ROOT"
+    ],
+    "sourceManifestSHA256": "bd5beedc0fdcec5838067778e26f0eedc772c0ff72ad44ca6c4ba1748da646e0",
+    "sourceManifestInputs": 600,
+    "providerSource": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+    "lockSHA256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189",
+    "pins": {
+      "maktabah": {
+        "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/Maktabah",
+        "head": "a2a44d34d312fa2eb229a6b4e003ed88b068faad",
+        "status": ""
+      },
+      "swiftmath": {
+        "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftMath",
+        "head": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "status": ""
+      },
+      "swiftsoup": {
+        "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftSoup",
+        "head": "8397a860c6955924b584c50c5265c6aac0970015",
+        "status": ""
+      },
+      "torahinspectorkit": {
+        "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/TorahInspectorKit",
+        "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "status": ""
+      },
+      "beautiful-mermaid-swift": {
+        "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/beautiful-mermaid-swift",
+        "head": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "status": ""
+      },
+      "elk-swift": {
+        "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/elk-swift",
+        "head": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "status": ""
+      },
+      "zstd": {
+        "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/zstd",
+        "head": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+        "status": ""
+      }
+    },
+    "commands": [
+      {
+        "command": [
+          "/usr/bin/swift",
+          "build",
+          "--jobs",
+          "2",
+          "--package-path",
+          "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+          "--scratch-path",
+          "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+          "--cache-path",
+          "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+          "--disable-automatic-resolution",
+          "--skip-update",
+          "--build-tests"
+        ],
+        "exitCode": 0,
+        "seconds": 296.72845787499995,
+        "log": "build.log",
+        "sha256": "2d5c96610f84972044af76034d50a555897cc5c869528b276e6dd241c9a56ee6"
+      },
+      {
+        "command": [
+          "/usr/bin/swift",
+          "test",
+          "--jobs",
+          "2",
+          "--package-path",
+          "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+          "--scratch-path",
+          "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+          "--cache-path",
+          "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+          "--disable-automatic-resolution",
+          "--skip-update",
+          "list",
+          "--skip-build"
+        ],
+        "exitCode": 0,
+        "seconds": 3.951612041999965,
+        "log": "test-list.log",
+        "sha256": "6483f58f0ff17fc586fda4cfdc4682b4f36844d7f45d9604c2d13dd44e3d3639"
+      },
+      {
+        "command": [
+          "/usr/bin/swift",
+          "test",
+          "--jobs",
+          "2",
+          "--package-path",
+          "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+          "--scratch-path",
+          "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+          "--cache-path",
+          "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+          "--disable-automatic-resolution",
+          "--skip-update",
+          "--skip-build",
+          "--filter",
+          "NotebookTorahSessionTests"
+        ],
+        "exitCode": 0,
+        "seconds": 2.358597583000005,
+        "log": "native.log",
+        "sha256": "d71856a1f530ead782e7327e6a397d8e011aa61df08a02b27509ca7ffe7c1ef7"
+      }
+    ]
+  },
+  "minimalInputChanges": [
+    "Bind the actual published Sefaria successor source, exact current compiled source closure and manifest to the original driver. Do not reuse old source0e9/600-input identity for modified bytes.",
+    "Preserve all original accepted raw/source receipts. Use a distinct owned attempt evidence path and normal source/cache ownership; if workspace/profile changes, obtain the plan from the same original mac-storage helper instead of copying old lock/cache keys.",
+    "Include the one changed owner, the new two-method test file and exactly one test-target PinkhaKit edge. README is source documentation. The pre-candidate package graph at0e9 and0b7 is byte-identical fe29c2cd.",
+    "Bind the expected case ledger/count/discovery regex/test filter to the two exact NotebookSefariaSourceOwnerTests methods. Keep exact set comparison, once-only pass checks, unexpected-case rejection and natural test exit gate.",
+    "Keep original seven external dependency pins and local original-b849 source. Reuse only after strict original checkout/lock/workspace verification; no hand lock patch or automatic resolution is authorized by this assessment."
+  ],
+  "selectedTests": [
+    "NotebookTorahIntegrationTests.NotebookSefariaSourceOwnerTests/testOriginalSefariaSearchRegistrationIsLazyAndRetires",
+    "NotebookTorahIntegrationTests.NotebookSefariaSourceOwnerTests/testRetiredSefariaOwnerCannotRegisterOrBeginLookup"
+  ],
+  "commandChange": {
+    "build": "Original swift build --build-tests unchanged, with current authenticated source/package/scratch/cache bindings.",
+    "discovery": "Original swift test list --skip-build unchanged; selected class regexp and exact expected set become the two new identities.",
+    "native": "Original swift test --skip-build --filter NotebookSefariaSourceOwnerTests; other common flags unchanged.",
+    "commonFlags": [
+      "--jobs",
+      "2",
+      "--disable-automatic-resolution",
+      "--skip-update"
+    ],
+    "phaseLimitsSeconds": {
+      "build": 900,
+      "list": 60,
+      "native": 300
+    }
+  },
+  "originalGuards": {
+    "bootstrap": "Aqua manager, managerUID501 and uid501; original allowed hosts and exact Xcode27.0/27A266a.",
+    "dependencies": "Seven exact pinned clean checkouts and lock hash before/after, no unexpected checkout.",
+    "ownership": "Original dispatcher normal workspace/package locks, operation lock, owned phase process-group custody, recorded phase exits, independent physical absence twice/lock/GUI return.",
+    "source": "Full source mode/blob/hash verification before/after, natural exit and exact two-case reconciliation.",
+    "capacity": "Original fresh forecast age<180s and free-capacity guard; current governing host floors and actual peers remain required."
+  },
+  "historicalResourceEnvelope": {
+    "ownNeedGiB": 3,
+    "ownRAMNeedGiB": 3,
+    "osMarginGiB": 1.25,
+    "ordinaryMarginGiB": 0.5,
+    "osRAMMarginGiB": 1,
+    "foreignRAMMarginGiB": 0,
+    "qualification": "HISTORICAL_ONLY",
+    "historicalRationale": "Reuse original closed resolved5bb graph (4,340,883,456 allocated bytes historical) with seven exact locked pins; no compiler/XCTest peer observed on Mac1. 3GiB incremental compile/test estimate from original handoff; no cold dependency allocation. 0.5GiB ordinary-background growth; root coordinates separate Mac2 jobs.",
+    "presentLimit": "The old3GiB NEW estimate assumed an already resolved closed5bb graph. Inspector reports later compiled output absent; this review performs no live cache check and grants no warm reuse. The historical1.25GiB OS margin cannot replace today's governing host reserve. A present cold/restoration envelope must be bound from actual retained inputs before root admits the original build."
+  },
+  "workspace14Alternative": {
+    "runnerSHA256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+    "scope": "Original iOS27 UIKit host/14 ownership cases",
+    "neededForNewCases": false,
+    "reason": "These cases use original provider/registry/HTTP boundary only, no UIKit or Application-only interface. No reason found to regenerate the old host, rerun14, or infer iOS/Sheet acceptance from macOS results."
+  },
+  "notClaimed": [
+    "Present existence or warmth of5bb/checkouts/packages",
+    "Present capacity/admission or any Mac reservation",
+    "New compiler/native/online/Sheet PASS",
+    "Acceptance transfer from old15/14",
+    "A complete in-flight HTTP drain"
+  ],
+  "operations": {
+    "MacReads": 0,
+    "sourceStages": 0,
+    "builds": 0,
+    "tests": 0,
+    "resolves": 0,
+    "newControllers": 0
+  },
+  "createdUTC": "2026-12-12T08:09:11.474119+00:00"
+}

@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR_NATIVE_NOT_RUN",
+  "reviewer": "editor_ud_recovery",
+  "scope": "Only two new NotebookSefariaSourceOwnerTests methods and the exact direct PinkhaKit test-target dependency; production owner read only to verify their actual API and registration-retirement contract. Root reviews production.",
+  "candidate": {
+    "base": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0",
+    "worktree": "/mnt/development/projects/notebook-torah-sefaria-registration-5d1c1ec6",
+    "test": {
+      "path": "/mnt/development/projects/notebook-torah-sefaria-registration-5d1c1ec6/Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift",
+      "sha256": "433b12096fcb1532812a79245bc32e4e3f4638768f880bbfbd196bde0e69f5f2",
+      "bytes": 4924
+    },
+    "package": {
+      "path": "/mnt/development/projects/notebook-torah-sefaria-registration-5d1c1ec6/Packages/NotebookTorahIntegration/Package.swift",
+      "sha256": "fbc6df6bacc76b4cb92c982d2259b8fbd7c9d07696c68f2069f738e11dddf7dc",
+      "bytes": 3099
+    },
+    "ownerInterface": {
+      "path": "/mnt/development/projects/notebook-torah-sefaria-registration-5d1c1ec6/Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift",
+      "sha256": "d23c62a5affd074697b651c4dfed132ae657e36dcdb205c94934ced77e553b7c",
+      "bytes": 4764
+    },
+    "incrementalDiff": "0d9e5861d5c2b6cbe0f35d5edda60e059937ef72ec2d95fd0479a17a4dbab52e",
+    "fullDiffSHA256": "ce91f219800c1e55f510ef32c76fc4c7f87aed41dda8a697c59a92ef29742a48"
+  },
+  "originalAPIs": {
+    "providerRevision": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+    "coreRevision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "files": [
+      {
+        "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/PinkhaSharedTorahService.swift",
+        "sha256": "a94973839668d092147d51d4a8ebf7962a90f71ef918abaa7568a1ace43d2b21",
+        "bytes": 10901
+      },
+      {
+        "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/PinkhaSefariaRegistration.swift",
+        "sha256": "70f2a5685fa22ee7dd9400c68b53134b7442ded7cd1735ea13a33c145fc903fe",
+        "bytes": 6289
+      },
+      {
+        "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/TorahHTTPTransport.swift",
+        "sha256": "92392f721d9cdf6d51a83b80a6229b5b7e1587bca7debbd0e17cc70fdfb1854b",
+        "bytes": 1599
+      },
+      {
+        "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/SefariaReferenceProvider.swift",
+        "sha256": "97ffdc6427957d7a8ca4e3da06625c35112f0cf48f3b182ab4ce49ac58b6972f",
+        "bytes": 4673
+      },
+      {
+        "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/SefariaClient.swift",
+        "sha256": "38bae3f054a68a2230a67ea665b25c7f9d3957764a474d23f27ce14067e7bb5f"
+      },
+      {
+        "gitRef": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea:Sources/TorahInspectorCore/TorahProviderRegistry.swift",
+        "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8",
+        "bytes": 17551
+      },
+      {
+        "gitRef": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea:Sources/TorahInspectorCore/TorahSearch.swift",
+        "sha256": "dc3af9866f5421fd0c4979dbd905142aa1da66b0c9faf8572d6cc42ca70e8b3a",
+        "bytes": 6055
+      }
+    ]
+  },
+  "findings": [
+    {
+      "area": "Original provider and transport",
+      "result": "CLEAR",
+      "detail": "The tests instantiate the actual Notebook owner and original PinkhaSharedTorahService/Core registry. SefariaReadWitness implements the existing Sendable TorahHTTPTransport protocol. It records URL/method and refuses at that boundary; it does not register a substitute provider or make a network request."
+    },
+    {
+      "area": "Lazy registration and defaults",
+      "result": "CLEAR",
+      "detail": "First case checks empty registry and zero transport calls after construction/runtime projection/validateHost, permits only Sefaria with online/search capability after the original lookup preparation, and keeps insertion authority and corpus absent."
+    },
+    {
+      "area": "Actual original search dispatch",
+      "result": "CLEAR",
+      "detail": "First case calls registry.search using runtime.sourceSearchAllowsNetwork, exact provider sefaria and bounded limit5. It checks admitted provider IDs, exact providerFailure, empty hits/cursors, and the second real HTTP request's host, POST method and /api/search-wrapper path."
+    },
+    {
+      "area": "Request/error API",
+      "result": "CLEAR",
+      "detail": "Original fc4 TorahSearchRequest accepts all supplied argument labels; TorahProviderFailure is Equatable and has the expected public initializer. Core registry catches provider-private TorahError as providerFailure and returns the admitted searched IDs. Original SefariaClient retries only selected URLError transport failures, so the chosen TorahError.network witness is nonretrying: one original reference GET followed by one original search POST."
+    },
+    {
+      "area": "Retirement",
+      "result": "CLEAR_WITH_EXPLICIT_LIMIT",
+      "detail": "Both success and throwing paths join invalidateAndDrainRegistration. Original prepared service joins preparation and unregisters entries. Original registry.unregister removes the entry and later publications use a token fence; this does not cancel or join an independently in-flight HTTP request. Tests finish their own GET/search before retirement and do not claim such a drain."
+    },
+    {
+      "area": "Retired lookup",
+      "result": "CLEAR",
+      "detail": "Second case retires the same owner before resolveSource, expects original NotebookTorahFailure.unavailable, and checks no registration/request began."
+    },
+    {
+      "area": "Swift and cleanup source review",
+      "result": "CLEAR_PENDING_COMPILATION",
+      "detail": "MainActor test/owner calls and async actor witness reads are coherent; assertion arguments are evaluated after explicit awaits. No new model container, runtime, task producer, credential, shared preference or filesystem fixture is introduced. Throwing paths retain original registration cleanup."
+    },
+    {
+      "area": "Dependency",
+      "result": "CLEAR",
+      "detail": "Mechanical Package diff is exactly one PinkhaKit product line added to the test target. The same product/package was already declared and used by the production target. No external URL/revision/constraint/lock or production target edge changes."
+    }
+  ],
+  "preserved": [
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookTorahSessionTests.swift",
+      "sha256": "adc9c477d72fbea9e9a6f3c082ebcc97c9c045327ffc2415feff9d289d3dc200",
+      "bytes": 24324,
+      "baseExact": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+      "sha256": "b448183101777b8c19781ef04f4a5b5ab3b72b4f21c6c7d36b8ac5b11aa5162e",
+      "bytes": 37440,
+      "baseExact": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookWorkspaceTorahHost.swift",
+      "sha256": "3282aebc49c643f1985caa67cc5189f5b5472d5fa0bd0bfed584bc9a226fb81e",
+      "bytes": 39203,
+      "baseExact": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahSession.swift",
+      "sha256": "655ea2d9db47d5cf14d5d6fdc57bde35addfd6d99bce7fa9df0189c94af0cdb8",
+      "bytes": 14734,
+      "baseExact": true
+    }
+  ],
+  "acceptance": {
+    "newTestMethods": 2,
+    "parse": "NOT_RUN",
+    "compiler": "NOT_RUN",
+    "native": "NOT_RUN",
+    "onlineHTTP": "NOT_RUN",
+    "sheetUI": "NOT_RUN",
+    "oldSession15": "Historical source-bound receipt preserved; not rerun or transferred to changed owner.",
+    "oldWorkspace14": "Historical source-bound receipt preserved; not rerun or transferred to changed owner.",
+    "productionReview": "Separate root-owned review, not duplicated or claimed here."
+  },
+  "operations": {
+    "sourceMutation": false,
+    "testExecutions": 0,
+    "compilerExecutions": 0,
+    "MacOperations": 0,
+    "broadScan": false
+  },
+  "createdUTC": "2026-12-12T08:09:11.474119+00:00"
+}
