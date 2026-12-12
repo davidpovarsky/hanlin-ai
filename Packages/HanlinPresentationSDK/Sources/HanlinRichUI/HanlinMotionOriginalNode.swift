@@ -22,7 +22,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider","MotionPoint","MotionReorder","MotionHoldConfirm"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider","MotionPoint","MotionReorder","MotionHoldConfirm","MotionReadingProgress"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -357,9 +357,54 @@ import HanlinLocalization
                     }
                     .frame(maxWidth: .infinity).frame(height: 156)
                 } else { unavailable }
+            case "MotionReadingProgress":
+                if let reading = readingProgressConfiguration {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: reading.label)
+                            .font(HanlinTypography.subheadline)
+                            .accessibilityAddTraits(.isHeader)
+                        ReadingProgressScrollView {
+                            VStack(alignment: .leading, spacing: 12) {
+                                ForEach(reading.paragraphs.indices, id: \.self) { index in
+                                    Text(verbatim: reading.paragraphs[index])
+                                        .font(HanlinTypography.body)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .accessibilityIdentifier("hanlin-motion-reading-paragraph-\(element.id)-\(index)")
+                                }
+                            }
+                            .padding(12)
+                        }
+                        .frame(height: reading.height)
+                        .scrollDisabled(!element.isEnabled)
+                        .accessibilityIdentifier("hanlin-motion-reading-\(element.id)")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else { unavailable }
             default: unavailable
             }
         }
+    }
+
+    private struct ReadingProgressConfiguration {
+        let label: String
+        let paragraphs: [String]
+        let height: CGFloat
+    }
+
+    private var readingProgressConfiguration: ReadingProgressConfiguration? {
+        guard let label = text("label"), !label.isEmpty, label.utf16.count <= 160,
+              let values = p["paragraphs"]?.array, (1...16).contains(values.count) else { return nil }
+        let paragraphs = values.compactMap(\.string)
+        guard paragraphs.count == values.count,
+              paragraphs.allSatisfy({ !$0.isEmpty && $0.utf16.count <= 800 }) else { return nil }
+        let height: Double
+        if let supplied = p["height"], supplied != .null {
+            guard let value = bounded(supplied.number, 120...480) else { return nil }
+            height = value
+        } else {
+            height = 240
+        }
+        return ReadingProgressConfiguration(label: label, paragraphs: paragraphs, height: CGFloat(height))
     }
 
     #if canImport(Reorderable)

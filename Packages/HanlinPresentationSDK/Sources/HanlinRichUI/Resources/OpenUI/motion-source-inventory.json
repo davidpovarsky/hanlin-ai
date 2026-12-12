@@ -195,7 +195,12 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV3Types": [
+        "MotionReadingProgress"
+      ],
+      "openUIV3Status": "sourceOnly",
+      "openUIV3Notes": "Exact packaged MIT ReadingProgressScrollView SHA-256 ecbf91d49271f2b2d14f4a2826f7abf899b1f7184c36094ee4a8d789d859b6e1 is preserved, including the Motion Lab RTL anchor adjustment. It differs from unmodified upstream541f258 source096c6d3e243097bceb92924dbb43791370ad5448c59985671f1a3592a8a2a66b. MotionReadingProgress presents only bounded plain-text paragraphs in the original native scroll view; actual scroll geometry drives the original decorative bar. No percentage field, read-completion action, second renderer or state owner. Existing data Set/Reset/hydration stay original. Native scrolling, progress-bar pixels, large text, RTL, disabled interaction and spoken accessibility remain NOT_RUN."
     },
     {
       "id": "ML-003",

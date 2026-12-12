@@ -102,6 +102,14 @@ export const motionReorderProps = z.object({
   value: reactive(z.array(z.string().min(1).max(80)).optional()),
 });
 
+// Original scroll-derived progress over bounded plain text. The reader owns
+// only its native scroll offset; it has no application field or action.
+export const motionReadingProgressProps = z.object({
+  label: z.string().min(1).max(160),
+  paragraphs: z.array(z.string().min(1).max(800)).min(1).max(16),
+  height: z.number().min(120).max(480).optional(),
+});
+
 // Native-only registration over the original parser and reactive store.
 // LiquidToggleStyle remains the provenance-pinned SwiftUI implementation.
 export const motionV3Definitions = [
@@ -185,6 +193,12 @@ export const motionV3Definitions = [
     name: 'MotionHoldConfirm',
     description: 'Original MIT MotionLibrary Hold to Confirm with the original 1.2-second hold. Supply a visible localized label, a localized accessibility hint that explains immediate accessible activation, and an explicit original action. A completed hold invokes that action once; early release is repaired to reset the original fill target without invoking it. The original accessible action is intentionally immediate and does not play the hold checkmark/haptic. The existing native action owner handles local Set/Reset and host permission/validation; holding is not authorization or proof that a host effect succeeded. Disabled and streaming gestures/callbacks are guarded. The original ephemeral progress and animations remain in the component, with Reduce Motion honored; there is no second application state store. Physical cancellation/timing/visual acceptance remains separate from portable action tests. Use outside unchanged original Form/Buttons slots.',
     props: motionHoldConfirmProps,
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionReadingProgress',
+    description: 'Original packaged MIT MotionLibrary ReadingProgressScrollView with its existing RTL bar anchoring. Supply a localized visible label and 1..16 plain-text paragraphs, each 1..800 UTF-16 code units; Markdown, HTML, URLs and code remain literal text. Optional viewport height is 120..480 points, default 240; the original 4-point bar is unchanged. Progress is derived from the actual native vertical scroll geometry, not a model-supplied percentage or application field. Existing Set/Reset and hydration may update paragraph data through the original owner. There is no read-completion action, link navigation, persistent reading position or new state store. Streaming/disabled content stays visible with native scrolling disabled. Native scroll interaction, progress pixels, large text, RTL and spoken accessibility remain separate acceptance obligations.',
+    props: motionReadingProgressProps,
     component: () => null,
   }),
 ];
