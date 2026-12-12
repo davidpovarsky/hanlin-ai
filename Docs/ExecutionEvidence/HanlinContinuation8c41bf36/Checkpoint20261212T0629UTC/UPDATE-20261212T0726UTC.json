@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "status": "APPEND_ONLY_EVIDENCE_UPDATE",
+  "preparedAtUTC": "2026-12-12 07:30:40 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "parentCommit": "e81f58d4b1b2b7d9b5fdb40ab3d95fd4bc925618",
+  "parentTree": "2345e56b1504020a43d4b56b618974fcb782a0cd",
+  "directory": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "reuse": "Attach already-created closed evidence objects by their exact Git blob IDs. Do not replay tests or re-publish product source. The earlier checkpoint files remain unchanged.",
+  "blobs": [
+    {
+      "file": "PLUGIN02-WIDGET-RETRY-PUBLICATION.json",
+      "gitBlob": "e538e9a923c00557b92532ac359d9cc3234ba77c",
+      "bytes": 287737,
+      "sha256": "c6d091c9c4b910b9b8e03f0ab651ac457b0d655522967dfcbf79d4a657d4b28b",
+      "scope": "B completed d959 fourth source publication; full exact source delta, eight-call journal, preserved qualification correction and later ACK. UI/native acceptance remains unrun."
+    },
+    {
+      "file": "MINI-MANUAL-CALLER-AND-DIAGNOSTIC-RUNTIME.json",
+      "gitBlob": "5fb16cc609749259a20bf92fe85474a6144ae225",
+      "bytes": 757985,
+      "sha256": "4fab4c24610c8f9044f505ce3f2332df953221476d411cb388ab553983438d60",
+      "scope": "M caller03 source and original/external tool identity boundary, unissued request, exact H new one-method diagnostic runtime, earlier source publication reference. Full43 members authenticated by H peer; no Mac entry or adoption."
+    },
+    {
+      "file": "SIGNING-DIAGNOSTIC-PUBLICATION-AND-CALLER-PEER.json",
+      "gitBlob": "94214eb3837cdced82a9d15f1f49e3a039dc9772",
+      "bytes": 257522,
+      "sha256": "4745e26262b3170532baf53931a3d95145adec5dfb5ebd2af284fd24e3e1ba29",
+      "scope": "H exact source30b2 nine-call publication terminal, full two postimages, source preservation, release/later ACK, actual Asana comment, and completed caller03 source peer. Runtime evidence references previous capsule without duplication."
+    },
+    {
+      "file": "MINI-SOURCE02-INSTALLER-AND-SYNTAX.json",
+      "gitBlob": "50253285479f9826f6fce739726e348bb4fa1e46",
+      "bytes": 838502,
+      "sha256": "1eb09946fca7a6bff992f0c5debb7c205b3c9380947ab78c468f5ac19915afda",
+      "scope": "M complete source02 installer data, all member bodies, B exact template peer with preserved initial4088/corrected4177 transmission, actual two-source compile-only PASS and independent later ACK. All installation/adoption/runtime plans remain unissued."
+    }
+  ],
+  "sourceMilestones": {
+    "plugin02": {
+      "commit": "d9594391376c3ea87b2d3391798598100c9f8612",
+      "tree": "9a909046d78480e5eee61672c36a707fc4580689",
+      "parent": "9927a04ed49c3df23abb149234c041c1300ebf86",
+      "branch": "hanlin/plugin02-rollback-enable-ack-8c41bf36",
+      "files": 1,
+      "additions": 2,
+      "deletions": 1,
+      "behavior": "Admit the manual Widget publish button synchronously before starting its Task; the existing completion and refresh paths remain.",
+      "acceptance": "Full source peer, exact immutable postimage and final ref. Native compilation and product UI acceptance are NOT_RUN."
+    },
+    "signingDependencyDiagnostic": {
+      "commit": "30b2e0f6a7b06aa2cbd7e266c0b764a9fde41ef9",
+      "tree": "a6b99f501deca0f8971e6d0385da144941dcd425",
+      "parent": "0f957a989b4b35f7bc6e3a6be2834dc50ed0f64e",
+      "branch": "hanlin/signing-dependency-api-diagnostic-8c41bf36",
+      "files": 2,
+      "additions": 93,
+      "deletions": 0,
+      "behavior": "Return an explicit dependency diagnostic when the required certificate UTC APIs are absent, while preserving certificate policy for supported APIs.",
+      "sourceReleaseUTC": "2026-12-12T07:03:51.979Z",
+      "sourceLaterAckUTC": "2026-12-12T07:04:28.034Z",
+      "newMethod": "test_missing_utc_certificate_apis_block_preparation_with_dependency_diagnostic",
+      "newMethodResult": {
+        "pid": 1614654,
+        "fromUTC": "2026-12-12T06:57:55.167677Z",
+        "toUTC": "2026-12-12T06:57:55.793011Z",
+        "methods": 1,
+        "subtestModes": [
+          "p12",
+          "installed"
+        ],
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "oldMethodsReplayed": 0,
+        "oldMethodsExcluded": 16,
+        "forbiddenEvents": 0,
+        "cleanup": true
+      },
+      "consumerAdoption": "The original manual caller currently binds external helper0f957. It does not silently adopt this later30b2 diagnostic."
+    },
+    "miniManualCaller": {
+      "bytes": 19172,
+      "sha256": "f70b43f87cc8b078af9a929b31898d80aa32ab83c5250b2fdec67b6c595cfbc1",
+      "gitBlob": "0d8af3bee4970dc758f59c51590f5177eaa0d437",
+      "oldBytes": 16074,
+      "additions": 56,
+      "deletions": 10,
+      "hunks": 8,
+      "peer": "H full source CLEAR; all9 original helpers and7 original gate blocks unchanged; full forward and inverse qualified.",
+      "boundary": "Frozen appHEAD22e/treeb9f and original checkout audit remain separate from external tool0f957. P12 default remains, installed mode needs explicit manual run context/keychain/identity. Original13profiles/8Mini/export/cleanup remain. Actual adoption, signer, build, route and resource grant UNISSUED."
+    },
+    "miniSource02Installer": {
+      "bytes": 12577,
+      "sha256": "9bddb61ebe88857cfe98f48f4f66f3cccd4580b87d3ec79835b3e4bc7d2f152e",
+      "gitBlob": "6581af69ae122ca2e83204d2dd2e8ece53fcee56",
+      "constantReplacements": 13,
+      "memberCount": 8,
+      "pythonMemberBytes": 128902,
+      "manifestBytes": 6788,
+      "totalInstalledBytes": 135690,
+      "peer": "B CLEAR exact template/delta/member table, full forward/inverse and unchanged other template bytes. Member bodies and whole bundle remain M-held; B does not claim independent whole-bundle or caller semantics review.",
+      "transportCorrection": "First peer transmission omitted one89-byte context line; original and exact correction are retained, without changing the source.",
+      "grant": "UNISSUED"
+    }
+  },
+  "syntaxOnlyResult": {
+    "scope": "Compile only the two changed source strings in memory; no execution/import of submitted source, no expanded installer/native action, no old tests.",
+    "pid": 1619726,
+    "fromUTC": "2026-12-12T07:21:35.925068Z",
+    "toUTC": "2026-12-12T07:21:35.936370Z",
+    "returncode": 0,
+    "sourceCount": 2,
+    "status": "PASS_WITH_COMPLETE_CLOSED_REQUEST_PROVIDER_RESULT_AND_LATER_ACK",
+    "warnings": [],
+    "providerBytes": 89360,
+    "providerSHA256": "0d6e26c2fce55310b175d92defb4a4ac956b2b1dbe628b7864a36b775166c09e",
+    "providerGitBlob": "da9f01a54227724856362dd9af332064f6b2429e",
+    "releaseUTC": "2026-12-12T07:22:00.707Z",
+    "laterAckUTC": "2026-12-12T07:22:12.220Z",
+    "calls": 1,
+    "retries": 0,
+    "pending": 0,
+    "capsule": "50253285479f9826f6fce739726e348bb4fa1e46",
+    "capsuleWriteClosedUTC": "2026-12-12T07:29:26.512Z"
+  },
+  "releaseStatus": {
+    "main": {
+      "build": "PASS/FULLd411",
+      "native55": "NOT_RUN_DISK_REFUSAL_BEFORE_ENTRY",
+      "freeBytesAtSingleFit": 9278148608,
+      "requiredBytesAtSingleFit": 15573450752,
+      "gapBytes": 6295302144,
+      "compilerCandidates": {
+        "intermediatesAllocatedBytes": 3636523008,
+        "siblingsAllocatedBytes": 1713229824,
+        "readsPhysicallyClosed": true,
+        "deletionConfirmed": false,
+        "reclaimedCreditBytes": 0
+      },
+      "firstHeavyPriority": "149204",
+      "newTestFlightConfirmed": false
+    },
+    "mini": {
+      "originalSource12": "All255151B exact original source pins recovered from immutable9006620 install request without a Mac re-read.",
+      "originalInputInstallerCalls": 0,
+      "originalRestoreCalls": 0,
+      "currentCoordinatorDisposition": "A653abfc27e2247f0be8e146f98410590 confirms original contract7b06 and explicitly holds new disk entries for actual Main compiler recovery/55 fit. No extra source review or separate capacity probe requested.",
+      "historicalUnknown": "hreq_d6d1b8bd810d4289 retains.25GiB RAM/4MiB NEW; no inferred closure.",
+      "signingInputs": "Actual reservation/selected existing identity/ASC/profile and private channel ownership requested fromA andoriginal21df, no secret values or invented8403 reservation.",
+      "newTestFlightConfirmed": false
+    }
+  },
+  "currentIndependentWork": {
+    "workflowOrigin": "H exact3originalproducer paths intake on6c493; real weak displayed-lifetime binding must reach original Request/RequestScope/services. Main is sole prospective ChatView writer. PRO01/MainB/C no-writer joins actual; SDKd14 current lane reply pending at this cut. No source edit yet.",
+    "plugin03": "B exact connection-management criterion and settings consumer intake; original Save fix retained. No new source edit claimed.",
+    "uiLab": "905844e42a145e227b4576022a479de8f146e3c6 remains separate."
+  },
+  "communication": {
+    "context": "sentinelx_context_sxc_26T2NE9M",
+    "contextRevision": 97,
+    "rootAsanaTask": "1221434584567021",
+    "rootComment": "1221437314241633",
+    "diagnosticComment": "1221437343346566",
+    "widgetComment": "1221437141360777",
+    "latestMailID": "1a26919fc6e660ee",
+    "latestMailUTC": "2026-12-12T07:14:00Z",
+    "nextManualMailDueUTC": "2026-12-12T07:44:00Z"
+  },
+  "limits": [
+    "This checkpoint changes evidence only, not product source or native acceptance.",
+    "Source and runtime receipts retain their actual scopes; syntaxPASS is not Mac, signing or TestFlightPASS.",
+    "Current runtime admission still requires the genuine original-owner boundary and unchanged original resource gates."
+  ]
+}
