@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-12T05:44:01.947055+00:00",
+  "phase": "simctl-delete-owned-142bf",
+  "identity": {
+    "pid": 31244,
+    "ppid": 31219,
+    "pgid": 31244,
+    "birth": [
+      1797054241,
+      945112
+    ]
+  },
+  "runnerPID": 31219,
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "delete",
+    "142BF02B-1ADA-4414-A3DC-D6CC51BCDD49"
+  ],
+  "timeoutSeconds": 60
+}

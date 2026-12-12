@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-12T06:03:44.852363+00:00",
+  "state": "PASS_COMPLETE_ORIGINAL_RETIREMENT_RAW_BYTE_MIRROR",
+  "files": [
+    {
+      "path": "ADMISSION.json",
+      "bytes": 3598,
+      "sha256": "e81aae2c661deaf4876228e6b5204c7e9cf6affad913da70e78f5a4dc3ad22c6",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/ADMISSION.json"
+    },
+    {
+      "path": "DELETE-INTENT.json",
+      "bytes": 938,
+      "sha256": "c7ea719607fd948f770a7ead615fea3902481f6821a1fe22c46432c92d3ebf77",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/DELETE-INTENT.json"
+    },
+    {
+      "path": "ENTRY.json",
+      "bytes": 411,
+      "sha256": "e44189f11ea1bf34fb845bd0ffd95540f9800c015f869f569da2cfaf2de50d5d",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/ENTRY.json"
+    },
+    {
+      "path": "ORIGINAL-TEST-CAPTURE-RETENTION.json",
+      "bytes": 850,
+      "sha256": "dc293be5472c7e6f81d898bcbe593679cd5bfee7b2666695066ff76dde6479d9",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/ORIGINAL-TEST-CAPTURE-RETENTION.json"
+    },
+    {
+      "path": "PROCESS-simctl-delete-owned-142bf.json",
+      "bytes": 375,
+      "sha256": "8356643e1921324d01ebc65577daa75b20abe22279949f123fcc12f814b99402",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/PROCESS-simctl-delete-owned-142bf.json"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 2112,
+      "sha256": "dca03b104a996be9cc7ff281d1615deabe0557ac43aef9f6dec816a35a35d4a2",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/RESULT.json"
+    },
+    {
+      "path": "simctl-delete-owned-142bf.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/simctl-delete-owned-142bf.log"
+    },
+    {
+      "path": "FRESH-NATIVE12-CLOSURE.json",
+      "bytes": 331,
+      "sha256": "a29d711caeec5e038bc700e26ca4bbb7ad960aff149e9a21b7723a7262eb4e21",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/FRESH-NATIVE12-CLOSURE.json"
+    },
+    {
+      "path": "OWNED-PHASE-EXIT-simctl-delete-owned-142bf.json",
+      "bytes": 595,
+      "sha256": "7ae05121f49ebb8a0c5842ba98faf0733bcf8fa650e296446c5dbbc7e78d0086",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/OWNED-PHASE-EXIT-simctl-delete-owned-142bf.json"
+    },
+    {
+      "path": "PHYSICAL-CLOSURE-01.json",
+      "bytes": 1621,
+      "sha256": "85af0b6fd90cc87105eca30b487c3d13c21e504aa8d8886fa5448b934576f5a8",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/PHYSICAL-CLOSURE-01.json"
+    },
+    {
+      "path": "BEFORE.json",
+      "bytes": 576568,
+      "sha256": "9fcb48f5db4f7179362d0a1bfce573538a01145a572a4a08143b5e17a573dd63",
+      "originalMacPath": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native12-142bf-mac2-ui12ad-01/BEFORE.json"
+    }
+  ],
+  "fileCount": 11,
+  "originalBytes": 587399,
+  "method": "Original read-only native SentinelX file API; BEFORE paged by exact nonoverlapping inclusive lines, no JSON numerical reserialization",
+  "sourceOriginalsPreserved": true,
+  "freshMacMetadataRestoreClaim": false,
+  "noNewMacWorker": true,
+  "currentMacAllocation": 0,
+  "nativeAcceptanceClaim": false,
+  "beforeLinkedInResult": false,
+  "originalResultSHA256": "dca03b104a996be9cc7ff281d1615deabe0557ac43aef9f6dec816a35a35d4a2",
+  "originalPhysicalFullSHA256": "85af0b6fd90cc87105eca30b487c3d13c21e504aa8d8886fa5448b934576f5a8"
+}

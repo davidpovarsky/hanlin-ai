@@ -1,0 +1,49 @@
+{
+  "state": "SOURCE_READY_UNENTERED",
+  "originalRetireSHA256": "01470d925fde3071b2149884d31f0d3e22dc98f65dfabec369be5fdcaa6893a0",
+  "newRetireSHA256": "3f3db8622eac72b32476df573cb2b93e9f9586a2527fdfaeac0293f0260574a4",
+  "diffSHA256": "978703fa6d91addfcfb7a6d34c1cb4014f6fde2462c45aa56a8a05ec769d5f76",
+  "helperSHA256": "6fd1f74ed5a78111368e8f1d8d15ebb58bf5f98a951faf5f4e1142b55c8a85ff",
+  "rawFiles": 2302,
+  "appDataOriginalEntries": 79,
+  "appDataOriginalBytes": 2224020,
+  "captures": 3,
+  "files": [
+    {
+      "name": "NATIVE12-RAW-MANIFEST.json",
+      "sha256": "54091b339634a64296880a58bca0ec5d1557f8ec75668bf5d296792020ff4a43",
+      "bytes": 606907
+    },
+    {
+      "name": "OWNED-CAPTURE-MANIFEST.json",
+      "sha256": "bc407e7d0064eec671a59226e5bb824b8547c692d7a21c9e225b0282f321aeff",
+      "bytes": 703899
+    },
+    {
+      "name": "run_uikit4.py",
+      "sha256": "6fd1f74ed5a78111368e8f1d8d15ebb58bf5f98a951faf5f4e1142b55c8a85ff",
+      "bytes": 41785
+    },
+    {
+      "name": "CAPTURES-PRESERVED.tar.gz",
+      "sha256": "137f0ec1881bd5d4511aeeb78bc6b4fd109c8b1d0ec5c2c814064da998c98562",
+      "bytes": 509239
+    },
+    {
+      "name": "GCP-CAPTURE-RESTORE.json",
+      "sha256": "cd2a913a4fa5f5a6407bb352d8f72dc87a335247d2e9fa779365a92b240739ee",
+      "bytes": 1291
+    },
+    {
+      "name": "ORIGINAL7D8-TO142BF.diff",
+      "sha256": "978703fa6d91addfcfb7a6d34c1cb4014f6fde2462c45aa56a8a05ec769d5f76",
+      "bytes": 31549
+    },
+    {
+      "name": "RETIRE.PREPARED.py",
+      "sha256": "3f3db8622eac72b32476df573cb2b93e9f9586a2527fdfaeac0293f0260574a4",
+      "bytes": 20123
+    }
+  ],
+  "preserved": "Original105/120/60simctl,5EX,own.25RAM64MiB,6GiBOS,allfreshsource/app/raw/pins/absence2x/noholder/Shutdown checks; only original7D8 facts rebound to real12/142BF and positive complete app-data proof."
+}

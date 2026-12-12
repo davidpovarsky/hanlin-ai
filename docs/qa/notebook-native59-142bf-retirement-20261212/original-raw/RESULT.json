@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-12T05:43:58.460523+00:00",
+  "controllerPID": 31219,
+  "privatePG": 31219,
+  "status": "OWNED_SHUTDOWN_DEVICE_RETIRED",
+  "ownRAMGiB": 0.25,
+  "ownNEWBytes": 67108864,
+  "wholeSeconds": 120,
+  "targetUUID": "142BF02B-1ADA-4414-A3DC-D6CC51BCDD49",
+  "deviceDeleted": true,
+  "noProductBuildOrNative": true,
+  "source": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "enteredAt": "2026-12-12T05:43:58.549537+00:00",
+  "normalLocks": [
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/operation.lock",
+    "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/d31d589ce47bdf6e89138469.workspace.lock",
+    "/Users/m1/.local/state/mac-storage/locks/35bc46f414164281a2585ee3.lock",
+    "/Users/m1/.local/state/mac-storage/locks/384e31e70e439aa2cde56b91.packages.lock"
+  ],
+  "deleteExitCode": 0,
+  "originalOwnedPhaseClosure": {
+    "at": "2026-12-12T05:44:02.094717+00:00",
+    "phase": "simctl-delete-owned-142bf",
+    "identity": {
+      "pid": 31244,
+      "ppid": 31219,
+      "pgid": 31244,
+      "birth": [
+        1797054241,
+        945112
+      ]
+    },
+    "pid": 31244,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 0.14981854200000022,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "freeDiskBefore": 13601566720,
+  "freeDiskAfter": 13618630656,
+  "observedGlobalDeltaBytes": 17063936,
+  "deltaIsExclusiveDeviceAttribution": false,
+  "logicalDuKiBBefore": 2492072,
+  "exactUUIDAbsent": true,
+  "priorHanlin12C0RetirementPreserved": "12C0AB56-D9C9-4EB8-9020-DFA0B95A60B3",
+  "sourceFilesUnchanged": 761,
+  "appMembersUnchanged": 267,
+  "originalRawFilesUnchanged": 2302,
+  "noForeignDeviceOrProductDeletion": true,
+  "sourceAndDescriptorAndLockUnchanged": true,
+  "endedAt": "2026-12-12T05:44:02.569315+00:00",
+  "seconds": 4.109226292000001
+}
