@@ -54,7 +54,7 @@ jobs:
           evidence = root / 'build/presentation-sdk-evidence'
           evidence.mkdir(parents=True, exist_ok=True)
           pinned = {
-              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '43047fbf1723ffc66f186eb8961337aadd8d2d44bd830b031011c140ecd591e6',
+              'Scripts/CI/IntegrationValidation/run_presentation_sdk.sh': '8f8c99b14920f012e8ddd1c1a9e2156f459bdb940b7f96cfa7044f2300e84197',
               'Scripts/CI/select_stable_xcode.py': 'cd75030ec922df607480cc3490e41b2630df683adf4032cff2e93046a97e5258',
               'Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HanlinRichDocumentTests.swift': '9721c1383a7811c152e67038cd944a52b1b1ac05e99d769abb2d6e8e270c3cf1',
               'Scripts/OpenUI/rich-document.test.mjs': '1133428e993d9214ee30079ed394f4201d8b67de7f866302e496b192a44a694d',
@@ -160,12 +160,12 @@ jobs:
       # Prospective isolated CI planning, not a measured package build peak.
       HANLIN_PRESENTATION_NATIVE_NEW_BYTES: '8589934592'
       HANLIN_PRESENTATION_NATIVE_HEADROOM_BYTES: '1073741824'
-      HANLIN_PRESENTATION_NATIVE_RAM_BYTES: '6442450944'
+      HANLIN_PRESENTATION_NATIVE_PRIOR_RAM_ESTIMATE_BYTES: '6442450944'
       HANLIN_PRESENTATION_NATIVE_ARCHIVE_MAX_BYTES: '2147483648'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
 
       - name: Authenticate original package-native source, lock and actual runner resources
@@ -190,14 +190,18 @@ jobs:
                and os.environ.get("GITHUB_REF")=="refs/heads/qualification/hanlin-original-media-native-20261212-f0c3921f",
                "This optional job belongs only to the reviewed isolated qualification branch")
           source=git("rev-parse","HEAD")
-          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="d048acdf816adc716eae1604cd382518b80c5f81",
-               "Actual original source and reviewed parent differ")
-          expected_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift","Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
+          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
+               and git("rev-parse","HEAD^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
+               "Actual correction, retained failed parent and original SDK base differ")
+          expected_changes=[".github/workflows/validate-rich-document-sdk.yml","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
           changed=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^","HEAD"],text=True,timeout=20).split("\0")))
-          need(changed==expected_changes and not git("status","--porcelain","--untracked-files=no"),
-               "Only the four reviewed optional-entry/fixture/lock/workflow files may differ")
+          expected_original_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift","Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
+          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^","HEAD"],text=True,timeout=20).split("\0")))
+          need(changed==expected_changes and original_changes==expected_original_changes
+               and not git("status","--porcelain","--untracked-files=no"),
+               "Only the reviewed optional entry/resource correction may differ from the failed parent")
           pins={
-              "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "43047fbf1723ffc66f186eb8961337aadd8d2d44bd830b031011c140ecd591e6",
+              "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "8f8c99b14920f012e8ddd1c1a9e2156f459bdb940b7f96cfa7044f2300e84197",
               "Scripts/CI/SimulatorAcceptance/execution.py": "ad83da07639d77cf67f1669d43a05fa6f38c86ce04093481d1b42b415d551bdf",
               "Scripts/CI/SimulatorAcceptance/run_app.py": "0fcdb7b819de67ecc21305bd9a74765e346881ec370e7b8f8ca4a015e86acb66",
               "Scripts/CI/SimulatorAcceptance/gate.py": "e26c78c8def3fc27ccf256e8e3f8413649391c89677c3f8703804293f313ae7c",
@@ -227,7 +231,8 @@ jobs:
                       raise RuntimeError("Unsupported tracked source input")
           inputs[".github/workflows/validate-rich-document-sdk.yml"]=digest(root/".github/workflows/validate-rich-document-sdk.yml")
           free=shutil.disk_usage(root).free
-          physical=int(subprocess.check_output(["/usr/sbin/sysctl","-n","hw.memsize"],text=True,timeout=10))
+          physical=int(subprocess.check_output(["/usr/sbin/sysctl","-n","hw.memsize"],text=True,timeout=5))
+          pressure=int(subprocess.check_output(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"],text=True,timeout=5))
           vm=subprocess.check_output(["/usr/bin/vm_stat"],text=True,timeout=10)
           match=re.search(r"page size of (\d+) bytes",vm)
           need(match is not None,"Actual runner VM page size is required")
@@ -236,20 +241,33 @@ jobs:
           available=(pages["Pages free"]+pages["Pages inactive"]+pages["Pages speculative"])*page_size
           future_new=int(os.environ["HANLIN_PRESENTATION_NATIVE_NEW_BYTES"])
           headroom=int(os.environ["HANLIN_PRESENTATION_NATIVE_HEADROOM_BYTES"])
-          ram=int(os.environ["HANLIN_PRESENTATION_NATIVE_RAM_BYTES"])
+          prior_ram=int(os.environ["HANLIN_PRESENTATION_NATIVE_PRIOR_RAM_ESTIMATE_BYTES"])
           resources={"diskFreeBytes":free,"physicalRAMBytes":physical,
-              "availableRAMPlanningBytes":available,"availableRAMMethod":"free+inactive+speculative pages",
-              "futureNEWForecastBytes":future_new,"diskHeadroomBytes":headroom,"RAMForecastBytes":ram,
+              "availableRAMSnapshotBytes":available,"availableRAMMethod":"free+inactive+speculative pages",
+              "futureNEWForecastBytes":future_new,"diskHeadroomBytes":headroom,
+              "priorUncalibratedRAMEstimateBytes":prior_ram,
+              "memoryPressureLevel":pressure,"normalMemoryPressureRequired":1,
+              "memoryAdmission":"bounded single-job original build on a fresh isolated standard 7GiB M1 VM",
+              "availableSnapshotIsNotWorkloadPeakOrFreeAllocationGuarantee":True,
+              "RAMWorkingSetPeakVerified":False,"xcodeBuildJobs":1,
               "forecastIsProspectiveEstimate":True,"observedPackageBuildPeak":None,
               "forecastBasis":"3 GiB source/dependency/cache growth + 2 GiB build products and intermediates + 2 GiB mode-preserving transfer + 1 GiB logs/results/metadata; one GiB separate CI disk headroom",
               "mainMacResourcePolicyApplied":False,"privateMacLeaseAcquired":False}
           (evidence/"runner-vm-stat.txt").write_text(vm)
           (evidence/"runner-resource-plan.json").write_text(json.dumps(resources,indent=2,sort_keys=True)+"\n")
-          need(free>=future_new+headroom and available>=ram,
-               "The actual standard runner cannot fit the declared package-build forecast and modest headroom")
+          need(free>=future_new+headroom,
+               "The actual standard runner cannot fit the unchanged disk forecast and headroom")
+          need(os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted"
+               and os.environ.get("RUNNER_ARCH")=="ARM64"
+               and physical>=7516192768 and pressure==1,
+               "The bounded original attempt requires a standard hosted 7GiB ARM64 VM at normal memory pressure")
           record={"status":"SOURCE_AUTHENTICATED_DIRECT_ORIGINAL_XCODE27_BUILD_JOB",
               "sourceSHA":source,"treeSHA":git("rev-parse","HEAD^{tree}"),
-              "parentSHA":"d048acdf816adc716eae1604cd382518b80c5f81","changedPaths":changed,
+              "parentSHA":"860259d06efaf0493de91260bb5b65bed8e16cac",
+              "originalSDKBaseSHA":"d048acdf816adc716eae1604cd382518b80c5f81",
+              "changedPaths":changed,"originalBaseChangedPaths":original_changes,
+              "retainedPriorResourceRefusal":{"run":48974292271,"job":150632009458,
+                  "artifact":16617010871,"artifactSHA256":"ddeee2e82b3ac1d9121a6fdc6d73e80c3e647ba432094d542d67b4a714da5c6c"},
               "github":{key:os.environ.get(key) for key in
                   ["GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT","GITHUB_JOB","GITHUB_WORKFLOW_REF","GITHUB_SHA","GITHUB_REF",
                    "RUNNER_OS","RUNNER_ARCH","RUNNER_ENVIRONMENT"]},
@@ -443,11 +461,21 @@ jobs:
               app.require_closed_native_process(process,successful=True)
               need(process["deadline_seconds"]==1800
                    and process["argv"][:2]==["xcodebuild","build-for-testing"]
+                   and process["argv"].count("-jobs")==1
+                   and process["argv"][process["argv"].index("-jobs")+1]=="1"
                    and [arg for arg in process["argv"] if arg.startswith("-only-testing:")]==["-only-testing:"+s for s in selectors]
                    and all(flag in process["argv"] for flag in
                        ["-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates"]),
                    "Actual original BFT bounds, selectors or locked resolution flags differ")
               record["originalBFTGroupsClosed"]=True
+              resource_path=evidence/"native-build-resource-observation.json"
+              measured=json.loads(resource_path.read_text())
+              need(measured["status"]=="ACTUAL_ORIGINAL_BFT_PROCESS_RESOURCE_OBSERVATION"
+                   and measured["buildReturnCode"]==0 and measured["xcodeBuildJobs"]==1
+                   and measured["originalCaptureDeadlineSeconds"]==1800
+                   and measured["rssValuesAreNotConcurrentProcessTreePeak"] is True,
+                   "Actual original BFT resource observation is required without aggregate-peak inference")
+              record["actualBFTResourceObservation"]=reference(resource_path)
               need(layout is not None and products is not None,
                    "Actual original native layout is missing")
               need((evidence/"tested-source-commit.txt").read_text().strip()==source

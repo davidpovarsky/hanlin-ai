@@ -122,7 +122,7 @@ PY
   set +e
   python3 - "$root" "$package" "$scratch" "$evidence" "${native_selectors[@]}" <<'PY'
 from pathlib import Path
-import os,signal,sys
+import json,os,resource,signal,sys,time
 root,package,scratch,evidence=map(Path,sys.argv[1:5])
 selectors=sys.argv[5:]
 sys.path.insert(0,str(root/"Scripts/CI/SimulatorAcceptance"))
@@ -132,6 +132,8 @@ import execution
 def cancelled(number,_frame):
     raise KeyboardInterrupt("Original package BFT cancelled: "+str(number))
 previous={number:signal.signal(number,cancelled) for number in (signal.SIGINT,signal.SIGTERM)}
+started=time.monotonic()
+result=None
 try:
     os.chdir(package)
     argv=["xcodebuild","build-for-testing","-scheme","HanlinChatUI",
@@ -141,7 +143,7 @@ try:
         "-packageCachePath",str(scratch/"NativePackageCache"),
         "-resultBundlePath",str(evidence/"NativeBuild.xcresult"),
         "-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates",
-        "-skipPackagePluginValidation","-skipMacroValidation","-jobs","2",
+        "-skipPackagePluginValidation","-skipMacroValidation","-jobs","1",
         *["-only-testing:"+selector for selector in selectors],"CODE_SIGNING_ALLOWED=NO"]
     if execution.deadline(argv)!=1800:
         raise RuntimeError("Original BFT deadline changed")
@@ -149,6 +151,19 @@ try:
 finally:
     for number,handler in previous.items():
         signal.signal(number,handler)
+    own=resource.getrusage(resource.RUSAGE_SELF)
+    children=resource.getrusage(resource.RUSAGE_CHILDREN)
+    observation={
+        "status":"ACTUAL_ORIGINAL_BFT_PROCESS_RESOURCE_OBSERVATION",
+        "controllerPID":os.getpid(),"buildReturnCode":result,
+        "elapsedSeconds":time.monotonic()-started,"originalCaptureDeadlineSeconds":1800,
+        "xcodeBuildJobs":1,"resourceUnits":"Darwin getrusage ru_maxrss bytes",
+        "self":{"maxRSSBytes":own.ru_maxrss,"userCPUSeconds":own.ru_utime,"systemCPUSeconds":own.ru_stime},
+        "reapedChildren":{"maxRSSBytes":children.ru_maxrss,"userCPUSeconds":children.ru_utime,"systemCPUSeconds":children.ru_stime},
+        "rssValuesAreNotConcurrentProcessTreePeak":True,
+        "entryRAMFitOrMeasuredPeakNotInferred":True,"nativeTestsExecuted":False}
+    (evidence/"native-build-resource-observation.json").write_text(
+        json.dumps(observation,indent=2,sort_keys=True)+"\n")
 raise SystemExit(result)
 PY
   native_status=$?
