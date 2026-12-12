@@ -1,0 +1,12 @@
+{
+  "name": "codesign-0-verify",
+  "command": [
+    "/usr/bin/codesign",
+    "--verify",
+    "--strict",
+    "--verbose=3",
+    "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app"
+  ],
+  "startedAt": "2026-12-11T10:44:46.245041+00:00",
+  "timeoutSeconds": 30
+}

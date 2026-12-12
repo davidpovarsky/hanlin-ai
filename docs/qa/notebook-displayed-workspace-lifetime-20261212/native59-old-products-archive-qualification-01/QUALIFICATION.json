@@ -1,0 +1,114 @@
+{
+  "status": "ARCHIVE_AND_SELECTED_FILESYSTEM_RESTORE_VERIFIED_NO_MAC_QUALIFICATION",
+  "startedAtUTC": "2026-12-12T05:53:31.763804+00:00",
+  "finishedAtUTC": "2026-12-12T05:53:37.736872+00:00",
+  "archive": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-transfer-01/ORIGINAL-B318-NATIVE59-MAC1-PRODUCTS.tar.gz",
+    "sha256": "cd0f3a71de8936d8336548617cc1be46ce81449e5cc5922681697587426776db",
+    "bytes": 54243952,
+    "inodeUnchanged": true,
+    "sizeModeTimeAndBytesUnchanged": true
+  },
+  "allArchiveEntries": {
+    "entries": 1587,
+    "regularFiles": 1394,
+    "directories": 193,
+    "regularBytes": 190284143,
+    "symlinks": 0,
+    "hardlinks": 0,
+    "specialFiles": 0,
+    "handoffRecords": 1586,
+    "allHandoffTypeModeSizeAndFileHashesExact": true,
+    "selfManifestAuthenticatedByArchiveSHA": true,
+    "verification": {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/ALL-ARCHIVE-ENTRY-VERIFICATION.json",
+      "bytes": 467379,
+      "sha256": "122e856d57d67257041a1ca6969c61cdeedf07bbc7811595d0c2648fe46be799"
+    }
+  },
+  "restore": {
+    "path": "/dev/shm/notebook-native59-old-products-restore-5d1c1ec6",
+    "trees": {
+      "caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug": {
+        "entries": 3,
+        "files": 1,
+        "directories": 2,
+        "logicalBytes": 17083088
+      },
+      "caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator": {
+        "entries": 744,
+        "files": 589,
+        "directories": 155,
+        "logicalBytes": 168046639
+      }
+    },
+    "entries": 747,
+    "files": 590,
+    "logicalBytes": 185129727,
+    "allocatedBytesIncludingContainmentDirectories": 186793984,
+    "upperBoundBytes": 200000000,
+    "tmpfsFreeBefore": 748847104,
+    "tmpfsFreeAfter": 562053120,
+    "everyRestoredTypeModeSizeAndHashRechecked": true,
+    "noAddedOrMissingSelectedPaths": true,
+    "symlinks": 0,
+    "hardlinks": 0,
+    "records": {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/RESTORED-SELECTED-ENTRIES.json",
+      "bytes": 247236,
+      "sha256": "57e4a0b65dff565299dbfc950adfad8f68ab6f7d4bc0eea7cc5ad29229d333f9"
+    }
+  },
+  "originalHandoffManifest": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/ORIGINAL-HANDOFF-MANIFEST.json",
+    "bytes": 489132,
+    "sha256": "105b07064e890fe4343959e500ebf4d2a7e4b4b3302c4da08939d67345d7cfa9"
+  },
+  "originalSignedAppManifest": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/ORIGINAL-SIGNED-APP-MANIFEST.json",
+    "bytes": 114893,
+    "sha256": "e4e353674224574b40c3474e0e808c5c00fc73f3aee0e7153d06cef3cb832a97"
+  },
+  "signedApp267RecordsExact": true,
+  "originalSignatureEvidence": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/SIGNATURES.json",
+      "bytes": 3698,
+      "sha256": "d5514a636d8ca0605d1a6dff19464a729069e052cc1192646468ba6ec988298d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/RUN-codesign-0-verify.json",
+      "bytes": 346,
+      "sha256": "ca4febf30148036bf8e740e86a6b66f7aeb167d0b3579c12a98e8081b5526cb4"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/RUN-codesign-1-verify.json",
+      "bytes": 398,
+      "sha256": "15736e050f1abe5c5c4925ff616f461e2bc8fdda83c07cba148b7f8b1f34319a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/codesign-0-verify.log",
+      "bytes": 323,
+      "sha256": "1aa68c8fe5f93d790fbe1ad55bb216c3dad6ab95fca0ff3e5025a67697034b81"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/codesign-1-verify.log",
+      "bytes": 427,
+      "sha256": "1b3fb989c6cf7e0933ea80e70f5168de4e9744ac4d7d3873b51ccffdb724002e"
+    }
+  ],
+  "originalDescriptorPreserved": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-native59-old-products-archive-qualification-01/ORIGINAL-DESCRIPTOR.xctestrun",
+    "bytes": 4753,
+    "sha256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb"
+  },
+  "limits": [
+    "This verifies only historical immutable archive bytes and a fresh Linux tmpfs restore of the two named Products trees.",
+    "No current Mac path, inode, ownership, holder, lock, source/descriptor compatibility, future consumer or reclaimable-byte assertion is made.",
+    "Historical codesign receipts are preserved and archived signed app bytes/modes match; codesign was not rerun on Linux.",
+    "The archive contains no symbolic or hard links; link preservation has an exact zero-member result.",
+    "POSIX permission modes are restored and checked. Original Mac UID/GID, ACLs, xattrs and filesystem flags are not a claimed portable restore contract; selected tar PAX headers contain only path/mtime.",
+    "The original sibling xctestrun, source and raw evidence remain in the unmodified archive; only the two explicitly selected Products trees are materialized in tmpfs.",
+    "Root remains sole actual Mac qualification/retirement operator. No Mac read, deletion, build or test was performed."
+  ]
+}

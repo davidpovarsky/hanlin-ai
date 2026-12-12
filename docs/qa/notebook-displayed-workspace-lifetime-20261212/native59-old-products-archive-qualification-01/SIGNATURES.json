@@ -1,0 +1,29 @@
+{
+  "records": [
+    {
+      "path": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app",
+      "mode": "display",
+      "exitCode": 0,
+      "output": "Executable=/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app/HanlinReviewedMediaPolicyNativeHost\nIdentifier=com.itorah.hanlin.reviewed-media-policy-native\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=327 flags=0x2(adhoc) hashes=3+3 location=embedded\nHash type=sha256 size=32\nCandidateCDHash sha256=230ff3ee367cb8a0acaa6c44349715ce49ad4fb2\nCandidateCDHashFull sha256=230ff3ee367cb8a0acaa6c44349715ce49ad4fb2141b7f48457d5d2b80385484\nHash choices=sha256\nCMSDigest=230ff3ee367cb8a0acaa6c44349715ce49ad4fb2141b7f48457d5d2b80385484\nCMSDigestType=2\nCDHash=230ff3ee367cb8a0acaa6c44349715ce49ad4fb2\nSignature=adhoc\nInfo.plist entries=23\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=263\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app",
+      "mode": "verify",
+      "exitCode": 0,
+      "output": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app: valid on disk\n/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app: satisfies its Designated Requirement\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app/PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest",
+      "mode": "display",
+      "exitCode": 0,
+      "output": "Executable=/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app/PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest/HanlinReviewedMediaPolicyNativeTests\nIdentifier=com.itorah.hanlin.reviewed-media-policy-native.tests\nFormat=bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=72845 flags=0x2(adhoc) hashes=2269+3 location=embedded\nHash type=sha256 size=32\nCandidateCDHash sha256=8958a8751deddd2214d127aefcdadae2541b6226\nCandidateCDHashFull sha256=8958a8751deddd2214d127aefcdadae2541b62263a28225b09d20b4711e87eb8\nHash choices=sha256\nCMSDigest=8958a8751deddd2214d127aefcdadae2541b62263a28225b09d20b4711e87eb8\nCMSDigestType=2\nCDHash=8958a8751deddd2214d127aefcdadae2541b6226\nSignature=adhoc\nInfo.plist entries=18\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=255\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app/PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest",
+      "mode": "verify",
+      "exitCode": 0,
+      "output": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app/PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest: valid on disk\n/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app/PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest: satisfies its Designated Requirement\n"
+    }
+  ],
+  "productionSigningUnchanged": true
+}
