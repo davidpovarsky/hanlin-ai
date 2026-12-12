@@ -35,6 +35,7 @@ struct KnowledgeWritingView: View {
     @State private var translated: Bool = false
     @State private var isTranslating: Bool = false
     @State private var translatedMessage: String = ""
+    @State private var activeTextTransformationID: UUID? = nil
         
     @State private var ocred: Bool = false
     @State private var isOCR: Bool = false
@@ -197,6 +198,9 @@ struct KnowledgeWritingView: View {
         .onDisappear {
             cancelPendingDraftSave()
             cancelEmbeddingRun()
+            if presentedBinding == knowledgeBinding {
+                retireTextTransformation()
+            }
             _ = saveVisibleDraft(showFailure: false)
             NotificationCenter.default.post(name: .hideTabBar, object: fromSheet ? true : false)
         }
@@ -758,62 +762,135 @@ struct KnowledgeWritingView: View {
 
     // MARK: - 文本优化
     private func optimizeMessage() {
+        guard activeTextTransformationID == nil, !isOptimizing, !isTranslating,
+              presentedBinding == knowledgeBinding else { return }
+        guard hasLiveKnowledgeRecord else {
+            presentKnowledgeFailure("knowledge.lifecycle.unavailable")
+            return
+        }
         isFeedBack.toggle()
+        if optimized {
+            if !original.isEmpty {
+                message = original
+            }
+            optimized = false
+            return
+        }
+
+        let requestID = UUID()
+        let binding = knowledgeBinding
+        let input = message
+        let exactInput = KnowledgeSnapshot.ExactText(input)
+        activeTextTransformationID = requestID
+        optimized = false
+        isOptimizing = true
+
         Task {
-            if optimized {
-                if !original.isEmpty {
-                    message = original
+            defer {
+                if activeTextTransformationID == requestID {
+                    activeTextTransformationID = nil
+                    isOptimizing = false
                 }
-                optimized = false
-            } else {
-                optimized = false
-                isOptimizing = true // 开始优化
-                original = message // 保留原句
-                if !message.isEmpty {
-                    do {
-                        let optimizer = SystemOptimizer(context: modelContext)
-                        optimizedMessage = try await optimizer.optimizeContent(inputContent: message)
-                        message = optimizedMessage
-                        optimized = true
-                    } catch {
-                        errorMessage = error.localizedDescription // 捕获错误信息
-                        showErrorAlert = true // 显示错误弹窗
-                    }
-                }
+            }
+            guard isCurrentTextTransformation(requestID, binding: binding, input: exactInput) else { return }
+            if input.isEmpty {
+                original = input
                 knowledgeRecord.isEmbedding = false
                 embeddingCompleted = false
-                isOptimizing = false // 优化结束
+                return
+            }
+            do {
+                let optimizer = SystemOptimizer(context: modelContext)
+                let result = try await optimizer.optimizeContent(inputContent: input)
+                guard isCurrentTextTransformation(requestID, binding: binding, input: exactInput) else { return }
+                original = input
+                optimizedMessage = result
+                message = result
+                optimized = true
+                knowledgeRecord.isEmbedding = false
+                embeddingCompleted = false
+            } catch {
+                guard isCurrentTextTransformation(requestID, binding: binding, input: exactInput) else { return }
+                errorMessage = error.localizedDescription
+                canReloadDraft = false
+                showErrorAlert = true
+                knowledgeRecord.isEmbedding = false
+                embeddingCompleted = false
             }
         }
     }
 
     // MARK: - 翻译
     private func translateMessage() {
+        guard activeTextTransformationID == nil, !isOptimizing, !isTranslating,
+              presentedBinding == knowledgeBinding else { return }
+        guard hasLiveKnowledgeRecord else {
+            presentKnowledgeFailure("knowledge.lifecycle.unavailable")
+            return
+        }
         isFeedBack.toggle()
+        if translated {
+            if !original.isEmpty {
+                message = original
+            }
+            translated = false
+            return
+        }
+
+        let requestID = UUID()
+        let binding = knowledgeBinding
+        let input = message
+        let exactInput = KnowledgeSnapshot.ExactText(input)
+        activeTextTransformationID = requestID
+        translated = false
+        isTranslating = true
+
         Task {
-            if translated {
-                if !original.isEmpty {
-                    message = original
+            defer {
+                if activeTextTransformationID == requestID {
+                    activeTextTransformationID = nil
+                    isTranslating = false
                 }
-                translated = false
-            } else {
-                translated = false
-                isTranslating = true // 开始优化
-                original = message // 保留原句
-                if !message.isEmpty {
-                    do {
-                        let optimizer = SystemOptimizer(context: modelContext)
-                        translatedMessage = try await optimizer.translatePrompt(inputPrompt: message)
-                        message = translatedMessage
-                        translated = true
-                    } catch {
-                        errorMessage = error.localizedDescription // 捕获错误信息
-                        showErrorAlert = true // 显示错误弹窗
-                    }
-                }
-                isTranslating = false // 优化结束
+            }
+            guard isCurrentTextTransformation(requestID, binding: binding, input: exactInput) else { return }
+            if input.isEmpty {
+                original = input
+                return
+            }
+            do {
+                let optimizer = SystemOptimizer(context: modelContext)
+                let result = try await optimizer.translatePrompt(inputPrompt: input)
+                guard isCurrentTextTransformation(requestID, binding: binding, input: exactInput) else { return }
+                original = input
+                translatedMessage = result
+                message = result
+                translated = true
+            } catch {
+                guard isCurrentTextTransformation(requestID, binding: binding, input: exactInput) else { return }
+                errorMessage = error.localizedDescription
+                canReloadDraft = false
+                showErrorAlert = true
             }
         }
+    }
+
+    private func isCurrentTextTransformation(
+        _ requestID: UUID,
+        binding: KnowledgeSnapshot.Binding,
+        input: KnowledgeSnapshot.ExactText
+    ) -> Bool {
+        !Task.isCancelled &&
+            activeTextTransformationID == requestID &&
+            presentedBinding == binding &&
+            knowledgeBinding == binding &&
+            hasLiveKnowledgeRecord &&
+            KnowledgeSnapshot.ExactText(message) == input
+    }
+
+    private func retireTextTransformation() {
+        activeTextTransformationID = nil
+        isOptimizing = false
+        isTranslating = false
     }
 
     // MARK: - Token 计算
@@ -992,6 +1069,7 @@ struct KnowledgeWritingView: View {
         // Old task and disappear captures cannot claim a newer presentation.
         clearPendingDraftSave()
         clearEmbeddingRun()
+        retireTextTransformation()
         presentedBinding = binding
     }
 
