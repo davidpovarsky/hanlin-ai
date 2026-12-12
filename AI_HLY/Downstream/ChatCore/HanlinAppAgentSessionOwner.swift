@@ -1905,6 +1905,7 @@ final class HanlinAppAgentSessionOwner {
         let child = HanlinAgentSession(identity: identity, host: services.host, engine: engine, store: childStore,
             capabilities: services.capabilities, interactions: services.interactions, fallbackResolver: fallbackResolver,
             attachmentStore: InterventionAttachmentReader(owner: self, identity: identity))
+        childHost.splitSession = child
         childSessions[identity.id] = child
         child.onProviderToolApproval = { [weak self] approval in
             guard let self, self.contextGeneration == generation, self.childSessions[identity.id]?.identity == identity else { return false }
