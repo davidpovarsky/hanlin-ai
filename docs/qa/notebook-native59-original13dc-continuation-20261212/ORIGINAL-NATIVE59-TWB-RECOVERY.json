@@ -1,0 +1,170 @@
+{
+  "schema": "NOTEBOOK_NATIVE59_ORIGINAL_TWB_RECOVERY_V1",
+  "state": "ORIGINAL_RUNNER_AND_INDEPENDENT_CLOSER_RECOVERED_NO_NEW_NATIVE_ENTRY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "recoveredBy": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "original": {
+    "source": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+    "runner": {
+      "path": "b318-native59-mac2-12-control/runner.py",
+      "sha256": "af08959baae18d5418b9dd8b9fb048094e4728afb44fe618d770346691af0a2a",
+      "bytes": 34951
+    },
+    "entry": {
+      "path": "b318-native59-mac2-12-control/ENTRY-CONTROLLER.BOUND-20261212T035033Z.py",
+      "sha256": "d8b08c5fe7deffdd23e8e9047d558254e949ff926c64013633097c5c9bbc1ae1",
+      "bytes": 85509
+    },
+    "independentCloser": {
+      "path": "/dev/shm/notebook-native12-closed-raw-5d1c1ec6/original59-native-mac2-12/PHYSICAL-INDEPENDENT-01-CONTROL.py",
+      "sha256": "838ea446ffee8e75ec21faa41242f8a771c05894432f58195f75fa05180c1d2a",
+      "bytes": 8884
+    },
+    "reconciler": {
+      "path": "b318-native59-mac2-12-control/reconcile_native59.py",
+      "sha256": "ef4add02d20f444f4bd1d6194f33536ce698efb0b4d28d6f3d02c39ecb6da4d2",
+      "bytes": 8945
+    },
+    "expectedArguments": {
+      "path": "b318-native59-mac2-12-control/EXPECTED-ARGUMENTS-ORIGINAL59.json",
+      "sha256": "e649d51898a63e501165f6be15d7d393be6d32f2f36cf88105d72bf985125b4a",
+      "bytes": 19455
+    },
+    "resourceObserver": {
+      "sha256": "5ae3ed02f4871490d85a793fd27d4d00c6f2ee68ed7f0e02fad5bd19094d2847",
+      "bytes": 97526
+    },
+    "warmWorker": {
+      "sha256": "515ca12d034f8be5be81cbda03840c1c90f681512d93945bfe943af028dd0602",
+      "bytes": 20382
+    },
+    "result": "027f40ed906da10284c57efd444e7bdea8ddd02411f13c3d4b6381048a60e80c",
+    "physicalFull": "2f33a016b8f25a6ded9a2dff69a110468ac7e7b520645844ab00b37e50fbc08b",
+    "actual": {
+      "methods": 36,
+      "invocations": 59,
+      "passed": 52,
+      "failed": 7,
+      "skipped": 0,
+      "testExit": 65,
+      "observedStartLines": 74,
+      "recordedPIDs": 514,
+      "recordedPGIDs": 509,
+      "samples": 212,
+      "peakSampledOwnedPhysicalFootprintBytes": 4259754056
+    },
+    "rawArchive": {
+      "path": "/dev/shm/notebook-native12-closed-raw-5d1c1ec6/CLOSED-RAW.tar.gz",
+      "sha256": "158d1d4c22c4ba6e931c1475db8321e21015fbb8127a96bff05d25725e84f85e",
+      "bytes": 72156463,
+      "rawFiles": 2302,
+      "rawBytes": 86384530,
+      "restoreReceipt": "757d061b9d9fa5e81d5a84a2316aedfdde860f0081e155a2ada2a27120513b20",
+      "relocationReceipt": "12505ba08c72fa0a0664d007b24c25aeb69c77e07c34835e7e5a5859b9aa9996"
+    }
+  },
+  "originalCommands": {
+    "gui": [
+      "/usr/bin/python3",
+      "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/control/submit_gui_job.py",
+      "notebook-b318-original59-mac2-12",
+      "/usr/bin/python3",
+      "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-native-mac2-12/runner.py",
+      "original59-build-01"
+    ],
+    "test": [
+      "/Users/m1/.local/bin/mac-storage",
+      "build",
+      "--workspace",
+      "<original ROOT>",
+      "--project",
+      "HanlinPresentationSDK",
+      "--profile",
+      "notebook-reviewedb318-union10-27.0-5d1c1ec6",
+      "--dependency-file",
+      "<original APP20 lock>",
+      "--need-gib",
+      "3",
+      "--margin-gib",
+      "3",
+      "--",
+      "test-without-building",
+      "-xctestrun",
+      "<actual descriptor>",
+      "-destination",
+      "platform=iOS Simulator,id=<owned UUID>",
+      "-resultBundlePath",
+      "<fresh EV>/Tests.xcresult",
+      "-parallel-testing-enabled",
+      "NO",
+      "-test-timeouts-enabled",
+      "YES",
+      "-maximum-test-execution-time-allowance",
+      "300",
+      "-only-testing:HanlinReviewedMediaPolicyNativeTests"
+    ],
+    "reconciliation": [
+      "python3",
+      "reconcile_native59.py",
+      "--expected",
+      "EXPECTED-ARGUMENTS-ORIGINAL59.json",
+      "--tests",
+      "<EV>/test-results-tests.log",
+      "--summary",
+      "<EV>/test-results-summary.log",
+      "--execution",
+      "<EV>/RESULT.json",
+      "--output",
+      "<fresh reconciliation directory>",
+      "--source-sha",
+      "<actual full SDK source SHA>"
+    ]
+  },
+  "unchangedContract": {
+    "methods": 36,
+    "invocations": 59,
+    "testSeconds": 900,
+    "perCaseSeconds": 300,
+    "observerSeconds": 1800,
+    "ownSampledPhysicalGiB": 5,
+    "ownNEWGiB": 3,
+    "entryAvailableRAMGiB": 8,
+    "entryDiskGiB": 8,
+    "postBootManagedNeedPlusMarginGiB": 6,
+    "OSRAMGiB": 2.5,
+    "ordinaryRAMGiB": 0.5,
+    "OSDiskGiB": 2,
+    "ordinaryNEWGiB": 0.875,
+    "liveAgeSeconds": 8,
+    "firstLIVESeconds": 10,
+    "warmRequestSeconds": 5,
+    "osHardLimit": false,
+    "platform": "iOS 27.0 simulator / arm64 / runtime24A434 / Xcode27.0 build27A266a / actual Aqua501",
+    "actualPeers": "Fresh same-host current peer/resource/UI admission remains additional; no stale peer reuse.",
+    "oracle": "Reconciler exit0 is completeness/consistency even for FAIL_NATIVE_EXPECTATIONS. Acceptance additionally requires PASS_NATIVE_EXPECTATIONS, exact36/59, passed59/failed0/no other, successful native exit, no timeout, immutable source/Products/pins/signatures and genuine independent physical return.",
+    "closure": "Original runner owns shutdown and phase cleanup. Original independent closer observes union of runner/phase/observer/sample identities twice, all five locks, exact source/Product/descriptor/lock bytes and own Shutdown. It sends no signals."
+  },
+  "necessaryNewBindingOnly": [
+    "Fresh13dc source root/SDK root/evidence label and exact current source manifest, preserving all consumed source bytes/modes including original17 host and736 SDK inputs.",
+    "Genuine actual13dc BFT RESULT/FULL/SOURCE-after/DESCRIPTOR/PRODUCTS and managed profile/lease/state/lock identities. Old65728/913/35bc are historical only.",
+    "Actual same-host build descriptor and signed Products. Do not preserve a fictitious old Mac1-to-Mac2 transfer267 or checker294→a0f relocation for newly built Mac2 outputs; read and bind the actual produced descriptor/runtime proof.",
+    "Fresh owned simulator name/creation record and actual terminal result/observed identities for the original independent closer. Do not reuse historical failure-only RESULT027f, PID13349, 74start or app267 assertions as new results.",
+    "Fresh actual peer receipt/start deadline, source stage/admission and original owner authorization. No automatic next attempt.",
+    "Observer5ae3, warm515c, reconciler ef4add and arguments e649 need no product/test changes."
+  ],
+  "continuation": {
+    "sdkSource": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+    "hostRecipeSource": "4ace59ad94b5a31a29b396b3a99d4abbfa1a0f8b",
+    "controlsPublication": "1de071232c5b1408657be18aa86e1b8a6b74eb8f",
+    "actualInstallAndBFT": "NOT_RUN at this recovery; UI is sole Mac2 operator. No executable native successor is claimed before their actual receipts."
+  },
+  "limits": {
+    "newController": 0,
+    "newTests": 0,
+    "MacReads": 0,
+    "MacWrites": 0,
+    "native": 0,
+    "CI": 0
+  },
+  "observedAtUTC": "2026-12-12T17:31:01.462531+00:00"
+}
