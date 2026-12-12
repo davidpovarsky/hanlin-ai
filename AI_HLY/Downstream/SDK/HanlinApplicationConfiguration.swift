@@ -96,6 +96,100 @@ public struct HanlinApplicationCredentials: Hashable, Sendable {
     }
 }
 
+/// Immutable declaration metadata selected before the original request catalog
+/// freezes. This value owns no executable source, registry or permission.
+public struct HanlinApplicationToolPreparation: Hashable, Sendable {
+    public let declarations: [HanlinHostTool]
+    public let replacingNativeToolIDs: Set<HanlinLogicalToolID>
+
+    private struct DeclarationIdentity: Codable, Hashable, Sendable {
+        let alias: Data
+        let descriptor: Data
+        let writeGuarantee: String
+        let originalInputSchemaJSON: Data?
+    }
+    private let identities: [DeclarationIdentity]
+    private let declarationRevisions: [String]
+
+    public init(declarations: [HanlinHostTool],
+                replacingNativeToolIDs: Set<HanlinLogicalToolID> = []) throws {
+        let ordered = declarations.sorted { $0.route.alias.utf8.lexicographicallyPrecedes($1.route.alias.utf8) }
+        guard Set(ordered.map(\.route.alias)).count == ordered.count,
+              Set(ordered.map(\.route.logicalToolID)).count == ordered.count else {
+            throw HanlinHostError.duplicateAlias
+        }
+        for tool in ordered {
+            guard !tool.route.alias.isEmpty, tool.route.alias.utf8.count <= 128,
+                  tool.route.logicalToolID == tool.descriptor.logicalID,
+                  tool.route.descriptorRevision == tool.descriptor.descriptorRevision,
+                  tool.writeGuarantee != .readOnly || [.passive, .read, .sensitiveRead].contains(tool.descriptor.risk)
+            else { throw HanlinHostError.invalidArguments }
+        }
+        self.declarations = ordered
+        self.replacingNativeToolIDs = replacingNativeToolIDs
+        self.identities = try ordered.map(Self.identity)
+        self.declarationRevisions = try ordered.map {
+            SHA256.hash(data: try Self.declarationBytes($0)).map { String(format: "%02x", $0) }.joined()
+        }
+    }
+
+    public static func == (left: Self, right: Self) -> Bool {
+        left.identities == right.identities && left.replacingNativeToolIDs == right.replacingNativeToolIDs
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        // Only local Hashable request identity; public catalog revisions use
+        // the original deterministic catalog hash, never this Hasher.
+        hasher.combine(identities)
+        hasher.combine(replacingNativeToolIDs)
+    }
+
+    private static func identity(_ tool: HanlinHostTool) throws -> DeclarationIdentity {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return .init(alias: Data(tool.route.alias.utf8), descriptor: try encoder.encode(tool.descriptor),
+                     writeGuarantee: tool.writeGuarantee.rawValue,
+                     originalInputSchemaJSON: tool.originalInputSchemaJSON)
+    }
+
+    static func declarationBytes(_ tool: HanlinHostTool) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return try encoder.encode(identity(tool))
+    }
+
+    var aliases: Set<String> { Set(declarations.map(\.route.alias)) }
+
+    func requireMatchingDeclarations(_ offered: [HanlinHostTool]) throws {
+        guard Set(offered.map(\.route.alias)).count == offered.count else { throw HanlinHostError.duplicateAlias }
+        for tool in offered {
+            guard let index = declarations.firstIndex(where: { $0.route.alias == tool.route.alias }),
+                  try Self.identity(tool) == identities[index] else { throw HanlinHostError.staleContext }
+        }
+    }
+
+    /// Exact references for original profile, request and composer validation.
+    /// Use makeAttachment() on these values; a missing or stale revision is refused.
+    @MainActor
+    public var capabilityDeclarations: [HanlinComposerCapabilityDescriptor] {
+        zip(declarations, declarationRevisions).map { tool, revision in
+            // A schema/effect change also changes the exact selection revision.
+            return HanlinComposerCapabilityDescriptor(reference: .init(
+                kind: UUID(uuidString: tool.route.logicalToolID.providerInstanceID.rawValue) == nil ? .tool : .mcp,
+                sourceID: tool.route.logicalToolID.providerInstanceID.rawValue,
+                capabilityID: tool.route.logicalToolID.localToolID.rawValue, revision: revision),
+                title: tool.descriptor.title.preferredValue(),
+                summary: tool.descriptor.summary.preferredValue(),
+                systemImage: tool.descriptor.presentation.executionPresentation?.systemImage ?? "wrench.and.screwdriver")
+        }
+    }
+
+    @MainActor
+    var capabilityCatalog: [HanlinComposerCapabilityDescriptor] {
+        HanlinComposerCapabilities.catalog(replacingToolIDs: replacingNativeToolIDs, adding: capabilityDeclarations)
+    }
+}
+
 /// Configuration for one original Hanlin model container and its conversation
 /// namespace. A host chooses storage and service scopes explicitly; importing
 /// the package does not opt into Hanlin's CloudKit container or Keychain group.
@@ -127,6 +221,8 @@ public struct HanlinApplicationConfiguration {
     public let runtime: HanlinApplicationRuntimeConfiguration
     public let systemIntegrations: HanlinApplicationSystemIntegrations
     public let hostServices: HanlinApplicationHostServicesFactory?
+    /// Nil preserves native preparation; an explicit choice never falls back to it.
+    public let toolPreparation: HanlinApplicationToolPreparation?
     /// Optional original PR29 writer participation. Non-nil closes managed
     /// writes until an exact original source/store/access admission succeeds.
     public let legacyWriteAuthority: HanlinApplicationLegacyWriteAuthority?
@@ -138,7 +234,8 @@ public struct HanlinApplicationConfiguration {
                 runtime: HanlinApplicationRuntimeConfiguration? = nil,
                 systemIntegrations: HanlinApplicationSystemIntegrations = .init(),
                 hostServices: HanlinApplicationHostServicesFactory? = nil,
-                legacyWriteAuthority: HanlinApplicationLegacyWriteAuthority? = nil) {
+                legacyWriteAuthority: HanlinApplicationLegacyWriteAuthority? = nil,
+                toolPreparation: HanlinApplicationToolPreparation? = nil) {
         self.appIdentifier = appIdentifier
         self.accountIdentifier = accountIdentifier
         self.workspaceIdentifier = workspaceIdentifier
@@ -150,6 +247,7 @@ public struct HanlinApplicationConfiguration {
         self.runtime = runtime ?? .applicationSupport(appIdentifier: appIdentifier)
         self.systemIntegrations = systemIntegrations
         self.hostServices = hostServices
+        self.toolPreparation = toolPreparation
         self.legacyWriteAuthority = legacyWriteAuthority
     }
 

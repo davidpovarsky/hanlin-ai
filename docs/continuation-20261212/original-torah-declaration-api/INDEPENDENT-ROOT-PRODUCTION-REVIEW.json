@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "at": "2026-12-12T13:06:36.736145+00:00",
+  "parent": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+  "sourcePath": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift",
+  "sourceSHA256": "92fd387ceb81fb3d42fae9117ca3cc12bd4c34d65642f492eae86abe391951f9",
+  "originalBlob": "ef9892904b27259766a68b3bc9d9ae7d4eae0643",
+  "originalSHA256": "38ffee4715602ff30e8fc0bd1613d5f14c3f68fb1e3dac36d6de24a9eb33dfdb",
+  "mechanicalInverse": "PASS_BYTE_EXACT",
+  "sourceReview": "SOURCE_CLEAR",
+  "compiler": "NOT_RUN",
+  "nativeTests": "NOT_RUN",
+  "api": "public static func HanlinTorahToolSchema.declaration(for operation: HanlinTorahOperation) throws -> HanlinHostTool",
+  "observations": [
+    "The only producer change exposes the existing enum and one declaration-only accessor returning the original HanlinTorahToolDefinition(operation:).tool.",
+    "All original JSON schema bytes, bilingual metadata, canonical torah.shared namespace, revision2, operation aliases, read/write risks, approval declarations and writeGuarantee remain exact.",
+    "The method performs original schema construction/validation only; it has no registration, session, executor, provider or writer side effect.",
+    "Descriptor availability does not admit a tool for execution. Existing contributor/authority/current session/provider capabilities/native CAS writer must still authorize and execute; an empty restriction remains denial.",
+    "Other enum members retain their original nonpublic visibility. No duplicate schema, identity alias, runtime, Session or registry is introduced.",
+    "The original six other package files/manifest and the new two-case fixture have separate owner/peer verification; this receipt claims no compilation or runtime test pass."
+  ]
+}

@@ -110,6 +110,20 @@ enum HanlinComposerCapabilities {
     static func catalog() -> [HanlinComposerCapabilityDescriptor] { assistantCatalog() }
     #endif
 
+    /// Request-local declaration projection. Existing global registration and
+    /// the zero-argument picker catalog remain unchanged.
+    static func catalog(replacingToolIDs: Set<HanlinLogicalToolID>,
+                        adding declarations: [HanlinComposerCapabilityDescriptor]) -> [HanlinComposerCapabilityDescriptor] {
+        let original = catalog().filter { descriptor in
+            !replacingToolIDs.contains {
+                descriptor.reference.kind == .tool
+                    && descriptor.reference.sourceID == $0.providerInstanceID.rawValue
+                    && descriptor.reference.capabilityID == $0.localToolID.rawValue
+            }
+        }
+        return original + declarations
+    }
+
     nonisolated static func skillSymbol(_ id: String) -> String {
         switch id {
         case "code": "apple.terminal"

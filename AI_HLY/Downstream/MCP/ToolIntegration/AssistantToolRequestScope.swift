@@ -1,4 +1,5 @@
 import Foundation
+import HanlinHostContracts
 import HanlinPlatformContracts
 
 struct AssistantToolRequestScope: Hashable, Sendable {
@@ -12,6 +13,14 @@ struct AssistantToolRequestScope: Hashable, Sendable {
     /// Set only by the original child factory from its parent's admitted scope.
     var capabilityToolCeiling: Set<HanlinLogicalToolID>? = nil
     var capabilitySkillCeiling: Set<HanlinSkillID>? = nil
+    var toolPreparation: HanlinApplicationToolPreparation? = nil
+
+    func preparingTools(_ selected: HanlinApplicationToolPreparation?) throws -> Self {
+        guard toolPreparation == nil || toolPreparation == selected else { throw HanlinHostError.staleContext }
+        var result = self
+        result.toolPreparation = selected
+        return result
+    }
 
     static let nativeOnly = AssistantToolRequestScope(
         chatID: nil,

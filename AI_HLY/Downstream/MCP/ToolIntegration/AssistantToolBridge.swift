@@ -231,11 +231,13 @@ enum AssistantToolBridge {
     let executors: Executors
     let legacySources: [HanlinCanonicalToolAuthority.LegacySource]
     let agentProfiles: [HanlinAgentProfile]
+    let toolPreparation: HanlinApplicationToolPreparation?
     let capabilityRestriction: [HanlinCapabilityAttachment]?
     let restrictedToolAliases: Set<String>?
     let restrictedSkillIDs: Set<HanlinSkillID>?
     var capabilityCatalog: [HanlinComposerCapabilityDescriptor] {
-      HanlinComposerCapabilities.catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: agentProfiles)
+      AssistantToolBridge.capabilityCatalog(toolPreparation: toolPreparation)
+        + HanlinAgentAssistantToolExports.descriptors(profiles: agentProfiles)
     }
 
     init(
@@ -245,15 +247,21 @@ enum AssistantToolBridge {
       agentProfiles: [HanlinAgentProfile] = [],
       capabilityRestriction: [HanlinCapabilityAttachment]? = nil,
       restrictedToolAliases: Set<String>? = nil,
-      restrictedSkillIDs: Set<HanlinSkillID>? = nil
+      restrictedSkillIDs: Set<HanlinSkillID>? = nil,
+      toolPreparation: HanlinApplicationToolPreparation? = nil
     ) {
       self.authority = authority
       self.executors = executors
       self.legacySources = legacySources
       self.agentProfiles = agentProfiles
+      self.toolPreparation = toolPreparation
       self.capabilityRestriction = capabilityRestriction
       self.restrictedToolAliases = capabilityRestriction == nil ? nil : (restrictedToolAliases ?? [])
       self.restrictedSkillIDs = capabilityRestriction == nil ? nil : (restrictedSkillIDs ?? [])
+    }
+
+    var declaredContributionAliases: Set<String> {
+      Set(authority.backendRoutes.filter { $0.backend.isDeclaredContribution }.map(\.route.alias))
     }
 
     func permitsAlias(_ alias: String) -> Bool {
@@ -270,6 +278,7 @@ enum AssistantToolBridge {
     func applyingCapabilityRestriction(_ scope: AssistantToolRequestScope,
                                       previousTools: Set<HanlinLogicalToolID>? = nil,
                                       previousSkills: Set<HanlinSkillID>? = nil) async throws -> PreparedTools {
+      guard scope.toolPreparation == toolPreparation else { throw HanlinHostError.staleContext }
       guard let restriction = scope.capabilityRestriction else {
         guard capabilityRestriction == nil else { throw HanlinHostError.staleContext }
         return self
@@ -293,7 +302,7 @@ enum AssistantToolBridge {
       return PreparedTools(authority: authority, executors: executors,
         legacySources: legacySources, agentProfiles: agentProfiles,
         capabilityRestriction: restriction, restrictedToolAliases: resolved.aliases,
-        restrictedSkillIDs: resolved.skills)
+        restrictedSkillIDs: resolved.skills, toolPreparation: toolPreparation)
     }
 
     var mcpAliases: [String] {
@@ -304,7 +313,8 @@ enum AssistantToolBridge {
       scope: AssistantToolRequestScope,
       scriptingRegistry: HanlinScriptingProviderRegistry = .shared
     ) async throws -> PreparedTools {
-      guard scope.capabilityRestriction == capabilityRestriction else { throw HanlinHostError.staleContext }
+      guard scope.capabilityRestriction == capabilityRestriction,
+            scope.toolPreparation == toolPreparation else { throw HanlinHostError.staleContext }
       try HanlinComposerCapabilities.validate(scope.capabilityAttachments, catalog: capabilityCatalog)
       var nativeSources = try NativeToolBridge.canonicalSourcesForRequest(
         explicitToolNames: HanlinComposerCapabilities.explicitNativeNames(in: scope.capabilityAttachments))
@@ -319,10 +329,10 @@ enum AssistantToolBridge {
           nativeSources: nativeSources,
           mcpTools: mcpTools,
           scriptSources: scriptSources,
-          legacySources: legacySources
+          legacySources: legacySources, toolPreparation: toolPreparation
         ),
         executors: executors,
-        legacySources: legacySources, agentProfiles: agentProfiles
+        legacySources: legacySources, agentProfiles: agentProfiles, toolPreparation: toolPreparation
       )
       return try await refreshed.applyingCapabilityRestriction(scope,
         previousTools: restrictedToolRoutes.map { Set($0.values) }, previousSkills: restrictedSkillIDs)
@@ -356,8 +366,11 @@ enum AssistantToolBridge {
       preferredAliases: Set<String> = [],
       allowedAliases: Set<String>? = nil
     ) -> [CanonicalToolSearchRecord] {
-      CanonicalToolSearchRecord.search(
-        authority.searchableMetadata().filter { permitsAlias($0.alias) && (allowedAliases?.contains($0.alias) ?? true) },
+      let declared = declaredContributionAliases
+      return CanonicalToolSearchRecord.search(
+        authority.searchableMetadata().filter {
+          permitsAlias($0.alias) && (allowedAliases?.contains($0.alias) ?? !declared.contains($0.alias))
+        },
         query: query, limit: limit, offset: offset, preferredAliases: preferredAliases)
     }
 
@@ -437,6 +450,10 @@ enum AssistantToolBridge {
         result = await executors.executeScripting(route, argumentsJSON)
       case .legacy(let toolName):
         result = await executors.executeLegacy(toolName, argumentsJSON, executionContext)
+      case .declaredContribution:
+        result = NativeToolResult(
+          modelText: "A declared contribution requires the original Host invocation. No operation was dispatched.",
+          outcome: .rejectedByAvailability)
       }
       let logicalID = resolution.route.logicalToolID
       result.diagnostics.canonicalLogicalToolID =
@@ -461,6 +478,8 @@ enum AssistantToolBridge {
         "scripting:\(route.providerInstanceID.rawValue)"
       case .legacy(let toolName):
         "legacy:\(toolName)"
+      case .declaredContribution(let provider, _):
+        "host-contribution:\(provider.rawValue)"
       }
     }
 
@@ -470,8 +489,13 @@ enum AssistantToolBridge {
       case .mcp: "mcp"
       case .scripting: "scripting"
       case .legacy: "legacy"
+      case .declaredContribution: "host-contribution"
       }
     }
+  }
+
+  static func capabilityCatalog(toolPreparation: HanlinApplicationToolPreparation?) -> [HanlinComposerCapabilityDescriptor] {
+    toolPreparation?.capabilityCatalog ?? HanlinComposerCapabilities.catalog()
   }
 
   static func prepare(
@@ -483,7 +507,8 @@ enum AssistantToolBridge {
   ) async throws -> PreparedTools {
     do {
       try HanlinComposerCapabilities.validate(scope.capabilityAttachments,
-        catalog: HanlinComposerCapabilities.catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: agentProfiles))
+        catalog: capabilityCatalog(toolPreparation: scope.toolPreparation)
+          + HanlinAgentAssistantToolExports.descriptors(profiles: agentProfiles))
       let explicitNames = HanlinComposerCapabilities.explicitNativeNames(in: scope.capabilityAttachments)
       var selectedLegacySources = legacySources
       let existingLegacyIDs = Set(legacySources.map { $0.descriptor.logicalID })
@@ -508,10 +533,10 @@ enum AssistantToolBridge {
           nativeSources: nativeSources,
           mcpTools: mcpTools,
           scriptSources: scriptSources,
-          legacySources: selectedLegacySources
+          legacySources: selectedLegacySources, toolPreparation: scope.toolPreparation
         ),
         executors: executors,
-        legacySources: selectedLegacySources, agentProfiles: agentProfiles
+        legacySources: selectedLegacySources, agentProfiles: agentProfiles, toolPreparation: scope.toolPreparation
       )
       return try await prepared.applyingCapabilityRestriction(scope)
     } catch {

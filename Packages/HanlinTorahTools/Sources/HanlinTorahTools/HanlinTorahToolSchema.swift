@@ -31,7 +31,15 @@ struct HanlinTorahToolDefinition: Sendable {
     }
 }
 
-enum HanlinTorahToolSchema {
+public enum HanlinTorahToolSchema {
+    /// Original declaration metadata for preparation before a Host session exists.
+    /// This does not register a tool or grant catalog, provider, or native-write
+    /// authority. The original contributor must still admit the matching tool
+    /// through its current host authority, provider capabilities, and writer.
+    public static func declaration(for operation: HanlinTorahOperation) throws -> HanlinHostTool {
+        try HanlinTorahToolDefinition(operation: operation).tool
+    }
+
     // Exact source fields match TorahSourceReference; no normalized surrogate,
     // provider path, model-provided quote text or mutation target is accepted.
     private static let source = #"""

@@ -3,6 +3,7 @@ import CryptoKit
 import Foundation
 
 import HanlinPlatformContracts
+import HanlinHostContracts
 
 /// The process-local backend route selected by the canonical catalog.
 /// Executable objects and runtime sessions never enter portable contracts.
@@ -31,6 +32,13 @@ enum HanlinCanonicalToolBackendRoute: Hashable, Sendable {
   case mcp(serverID: UUID, toolName: String)
   case scripting(HanlinScriptBackendRoute)
   case legacy(toolName: String)
+  /// Declaration only. The actual original Host owns contributor execution.
+  case declaredContribution(providerInstanceID: HanlinProviderInstanceID, declaration: Data)
+
+  var isDeclaredContribution: Bool {
+    if case .declaredContribution = self { return true }
+    return false
+  }
 
   var providerIdentity: String {
     switch self {
@@ -42,6 +50,8 @@ enum HanlinCanonicalToolBackendRoute: Hashable, Sendable {
       route.providerInstanceID.rawValue
     case .legacy:
       "hanlin-legacy"
+    case .declaredContribution(let provider, _):
+      provider.rawValue
     }
   }
 }
@@ -249,6 +259,7 @@ struct HanlinCanonicalToolAuthority {
         case .mcp: return "mcp"
         case .scripting: return "script"
         case .legacy: return "legacy"
+        case .declaredContribution: return "host-contribution"
         }
       }()
       let titleStr = descriptor.title.preferredValue()
@@ -285,12 +296,19 @@ struct HanlinCanonicalToolAuthority {
     mcpTools: [MCPToolDescriptor],
     scriptSources: [ScriptSource] = [],
     legacySources: [LegacySource] = [],
+    toolPreparation: HanlinApplicationToolPreparation? = nil,
     generatedAt: Date = .now
   ) throws -> Self {
     let descriptorRevision = try HanlinDescriptorRevision(1)
     var candidates: [Candidate] = []
 
     for source in nativeSources.sorted(by: { $0.entry.name < $1.entry.name }) {
+      if let toolPreparation {
+        let nativeID = try HanlinLogicalToolID(
+          providerInstanceID: NativeToolCanonicalShadowAdapter.providerInstanceID(for: source.entry),
+          localToolID: HanlinToolID(validating: source.entry.name))
+        if toolPreparation.replacingNativeToolIDs.contains(nativeID) { continue }
+      }
       let projection = try NativeToolCanonicalShadowAdapter.project(
         schema: source.canonicalSchema,
         entry: source.entry,
@@ -424,6 +442,22 @@ struct HanlinCanonicalToolAuthority {
       )
     }
 
+    for tool in toolPreparation?.declarations ?? [] {
+      let input = try tool.originalInputSchemaJSON ?? tool.descriptor.inputSchema.canonicalJSONData()
+      let parameters = try JSONSerialization.jsonObject(with: input)
+      let modelSchema: [String: Any] = ["type": "function", "function": [
+        "name": tool.route.alias, "description": tool.descriptor.summary.preferredValue(),
+        "parameters": parameters
+      ]]
+      candidates.append(Candidate(
+        descriptor: tool.descriptor, preferredAlias: tool.route.alias, modelSchema: modelSchema,
+        backend: .declaredContribution(providerInstanceID: tool.route.logicalToolID.providerInstanceID,
+          declaration: try HanlinApplicationToolPreparation.declarationBytes(tool)),
+        presentationProfile: ToolPresentationProfileRegistry.resolve(toolName: tool.route.alias),
+        resultTitle: tool.descriptor.title.preferredValue(),
+        precedence: 4, discriminator: tool.route.alias))
+    }
+
     candidates.sort(by: Candidate.precedes)
     try validateLogicalIdentities(candidates)
 
@@ -506,6 +540,10 @@ struct HanlinCanonicalToolAuthority {
         authority.originalInputSchemasByAlias[item.alias] = original.inputSchemaJSON
       }
     }
+    for tool in toolPreparation?.declarations ?? [] {
+      authority.originalInputSchemasByAlias[tool.route.alias] =
+        try tool.originalInputSchemaJSON ?? tool.descriptor.inputSchema.canonicalJSONData()
+    }
     return authority
   }
 
@@ -549,6 +587,10 @@ struct HanlinCanonicalToolAuthority {
     try validateAlias(candidate.preferredAlias)
     if allocatedAliases.insert(candidate.preferredAlias).inserted {
       return candidate.preferredAlias
+    }
+    if case .declaredContribution = candidate.backend {
+      throw HanlinCanonicalToolAuthorityError.routeInvariant(
+        "declared contribution alias collision at \(candidate.preferredAlias)")
     }
     guard case .native = candidate.backend else {
       var attempt = 0
@@ -636,6 +678,11 @@ struct HanlinCanonicalToolAuthority {
       material.append(0)
       material.append(try encoder.encode(descriptor))
       material.append(0)
+      if case .declaredContribution(_, let declaration) = candidate.candidate.backend {
+        // Exact original schema and effect policy are part of this selection.
+        material.append(declaration)
+        material.append(0)
+      }
       material.append(
         try JSONSerialization.data(
           withJSONObject: candidate.modelSchema,

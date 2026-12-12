@@ -10,9 +10,10 @@ import HanlinPlatformContracts
 @MainActor
 enum HanlinOriginalToolCatalog {
     static func make(source: (any HanlinOriginalToolSource)?, context: HanlinHostContext,
-                     additionalTools: [HanlinHostTool] = []) throws
+                     additionalTools: [HanlinHostTool] = [], excludingAliases: Set<String> = []) throws
         -> (catalog: HanlinHostCatalog, definitions: [String: HanlinAISDKToolDefinition]) {
-        let available = try source?.allToolDefinitions().sorted { $0.name < $1.name } ?? []
+        let available = try source?.allToolDefinitions().filter { !excludingAliases.contains($0.name) }
+            .sorted { $0.name < $1.name } ?? []
         guard Set(available.map(\.name)).count == available.count else { throw HanlinHostError.duplicateAlias }
         var tools = try available.map { definition -> HanlinHostTool in
             let source = source?.descriptor(for: definition.name)
