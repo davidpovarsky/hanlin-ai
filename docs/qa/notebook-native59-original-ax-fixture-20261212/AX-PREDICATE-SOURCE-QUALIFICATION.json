@@ -1,0 +1,16 @@
+{
+  "atUTC": "2026-12-12T04:30:38.814952+00:00",
+  "originalClassificationSHA256": "9df1b59d8270e70cd17621202a516e46a795ab62ad4b27facb7dac5362eb33ea",
+  "sourceTestSHA256": "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84",
+  "galleryWaitPredicate": "findGalleryElement(label:label,button:true,in:view) exists AND lacks .notEnabled trait (original521-526).",
+  "fiveGalleryObservedFact": "Initial galleryButton eligibility wait failed at522, called from304/343/401 before actions. Actual raw does not distinguish absent button versus matching disabled button.",
+  "trustedNativeObservedFact": "Direct756 findGalleryElement(identifier:hanlin-editorial-photo,in:host.view) returned nil.",
+  "traversalAlreadyIncludes": [
+    "UIView.subviews",
+    "accessibilityElements",
+    "automationElements",
+    "indexed accessibilityElementCount/accessibilityElement(at:)",
+    "ObjectIdentifier cycle prevention"
+  ],
+  "noUnsupportedConclusion": "No measured native12 AX candidate tree was recorded; no product absence, disabled-state root cause or missing automationElements implementation is asserted."
+}

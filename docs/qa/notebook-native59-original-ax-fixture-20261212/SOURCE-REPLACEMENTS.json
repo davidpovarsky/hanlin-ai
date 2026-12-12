@@ -1,0 +1,52 @@
+{
+  "replacements": [
+    {
+      "before": "try await withHost(block(fixture, configuration: .bundled, recorder: recorder)) { host in",
+      "after": "try await withHost(block(fixture, configuration: .bundled, recorder: recorder)\n            .environment(\\.accessibilityEnabled, true)) { host in",
+      "count": 2
+    },
+    {
+      "before": "onPreviewAction: { recorder.preview.append($0) }), recorder: recorder)\n            } else {",
+      "after": "onPreviewAction: { recorder.preview.append($0) }), recorder: recorder)\n                    .environment(\\.accessibilityEnabled, true)\n            } else {",
+      "count": 1
+    },
+    {
+      "before": "host.rootView = block(replacement, configuration: .bundled, recorder: recorder)",
+      "after": "host.rootView = block(replacement, configuration: .bundled, recorder: recorder)\n                    .environment(\\.accessibilityEnabled, true)",
+      "count": 1
+    },
+    {
+      "before": "try await withHost(GalleryParent(block: content)) { host in",
+      "after": "try await withHost(GalleryParent(block: content)\n            .environment(\\.accessibilityEnabled, true)) { host in",
+      "count": 1
+    },
+    {
+      "before": "host.rootView = GalleryParent(block: nil)",
+      "after": "host.rootView = GalleryParent(block: nil)\n                .environment(\\.accessibilityEnabled, true)",
+      "count": 1
+    },
+    {
+      "before": "host.rootView = GalleryParent(block: block(fixture, configuration: .bundled, recorder: recorder))",
+      "after": "host.rootView = GalleryParent(block: block(fixture, configuration: .bundled, recorder: recorder))\n                .environment(\\.accessibilityEnabled, true)",
+      "count": 1
+    },
+    {
+      "before": "try await withHost(block(fixture, configuration: .init(mediaPolicy: .bundledOnly), recorder: recorder)) { host in",
+      "after": "try await withHost(block(fixture, configuration: .init(mediaPolicy: .bundledOnly), recorder: recorder)\n            .environment(\\.accessibilityEnabled, true)) { host in",
+      "count": 1
+    },
+    {
+      "before": "try await withHost(NativeOpenUINode(value: imageTree(\"Image\", url: key),\n            runtime: OpenUIBridgeModel(), configuration: configuration)\n            .onAppear { recorder.appeared = true }) { host in",
+      "after": "try await withHost(NativeOpenUINode(value: imageTree(\"Image\", url: key),\n            runtime: OpenUIBridgeModel(), configuration: configuration)\n            .onAppear { recorder.appeared = true }\n            .environment(\\.accessibilityEnabled, true)) { host in",
+      "count": 1
+    },
+    {
+      "before": "try await withHost(NativeOpenUINode(value: imageTree(\"Image\", url: denied),\n            runtime: OpenUIBridgeModel(), configuration: configuration)) { host in",
+      "after": "try await withHost(NativeOpenUINode(value: imageTree(\"Image\", url: denied),\n            runtime: OpenUIBridgeModel(), configuration: configuration)\n            .environment(\\.accessibilityEnabled, true)) { host in",
+      "count": 1
+    }
+  ],
+  "getter": "    /// Read the same public UIKit identifier from each actual semantic object.\n    private func nativeAccessibilityIdentifier(of object: NSObject) -> String? {\n        if let identified = object as? any UIAccessibilityIdentification {\n            return identified.accessibilityIdentifier\n        }\n        let getter = #selector(getter: UIAccessibilityIdentification.accessibilityIdentifier)\n        guard object.responds(to: getter) else { return nil }\n        return object.perform(getter)?.takeUnretainedValue() as? String\n    }\n",
+  "predicateBefore": "(object as? any UIAccessibilityIdentification)?.accessibilityIdentifier == identifier",
+  "predicateAfter": "nativeAccessibilityIdentifier(of: object) == identifier"
+}

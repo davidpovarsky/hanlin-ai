@@ -1,0 +1,2036 @@
+{
+  "atUTC": "2026-12-12T04:20:57.003453+00:00",
+  "state": "EXACT_ORIGINAL_FAILED_PREDICATES_LOCALIZED",
+  "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "sourceTestPath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+  "sourceTestSHA256": "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84",
+  "databaseSHA256": "82dd4d99e857b357be9d7e62e1771c995de70672b0c7dc392104d2d9f0a33bba",
+  "exactIssueStackReceiptSHA256": "606095f7dddd76ec931955acbfd1b171beb3cc281495409f0c6bf4c20c2024a3",
+  "symbolicationOutputSHA256": "8dabaafd4d8a08020844267b6a13556f981ea59c4b117d423e6dee0e3b125f4e",
+  "symbolicationSourceSHA256": "b5fe51826005e66d5d04e8c19f064e91f26977ceaeb67fff840d9ee64213a411",
+  "symbolicationPhysicalFullSHA256": "2414ea309cdaeb342c11f32b4947807d6613728443e1be45c7cd2ad553c91970",
+  "loadBase": "0x105f88000",
+  "loadBaseProof": "Four independent original native12 backtrace symbol+offset witnesses agree against exact app267 binary symbol table; original binary/dSYM UUID match. No guessed load address.",
+  "originalBinarySHA256": "551e969b2b0cb25330a5765f0f7b54a6d17d308eac1c7ba9d9cd1846228558a9",
+  "originalDwarfSHA256": "b6e428258fbd559c74f12eec4ff4cfe988d4c90ca84459b3cf38b02f3548bbf0",
+  "imageUUID": "787d2f70eb113cdfa0f8cd4b55fb9a37",
+  "cases": [
+    {
+      "issueID": 2,
+      "testRunID": 34,
+      "test": "nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally()",
+      "arguments": [],
+      "firstFailedCallerOrDirectLine": 304,
+      "classification": "Initial first-image galleryButton discovery; helper522, before any accessibilityActivate or preview."
+    },
+    {
+      "issueID": 3,
+      "testRunID": 35,
+      "test": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+      "arguments": [
+        {
+          "identifier": null,
+          "parameterName": "change",
+          "description": "\"source\"",
+          "debugDescription": "\"source\"",
+          "typeName": "String"
+        }
+      ],
+      "firstFailedCallerOrDirectLine": 343,
+      "classification": "Initial original-image galleryButton discovery; helper522, before accessibilityActivate or any source/policy/navigation change."
+    },
+    {
+      "issueID": 4,
+      "testRunID": 36,
+      "test": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+      "arguments": [
+        {
+          "identifier": null,
+          "parameterName": "change",
+          "description": "\"policy\"",
+          "debugDescription": "\"policy\"",
+          "typeName": "String"
+        }
+      ],
+      "firstFailedCallerOrDirectLine": 343,
+      "classification": "Initial original-image galleryButton discovery; helper522, before accessibilityActivate or any source/policy/navigation change."
+    },
+    {
+      "issueID": 5,
+      "testRunID": 37,
+      "test": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+      "arguments": [
+        {
+          "identifier": null,
+          "parameterName": "change",
+          "description": "\"navigation\"",
+          "debugDescription": "\"navigation\"",
+          "typeName": "String"
+        }
+      ],
+      "firstFailedCallerOrDirectLine": 343,
+      "classification": "Initial original-image galleryButton discovery; helper522, before accessibilityActivate or any source/policy/navigation change."
+    },
+    {
+      "issueID": 6,
+      "testRunID": 38,
+      "test": "nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved()",
+      "arguments": [],
+      "firstFailedCallerOrDirectLine": 401,
+      "classification": "Initial retained-image galleryButton discovery; helper522, before accessibilityActivate or real parent removal."
+    },
+    {
+      "issueID": 7,
+      "testRunID": 45,
+      "test": "bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh()",
+      "arguments": [],
+      "firstFailedCallerOrDirectLine": 709,
+      "classification": "First failed asynchronous predicate is CSP securitypolicyviolation observation. Later foreign-file, restored-image and refresh predicates were not reached. Separate deferred issue670 reports four incomplete request35."
+    },
+    {
+      "issueID": 9,
+      "testRunID": 46,
+      "test": "bundledNativeImageUsesOnlyExplicitTrustedValue()",
+      "arguments": [],
+      "firstFailedCallerOrDirectLine": 756,
+      "classification": "Direct required findGalleryElement(identifier:hanlin-editorial-photo,in:host.view) returned nil after original appeared readiness. No claim that image rendering itself was absent."
+    }
+  ],
+  "issues": [
+    {
+      "issueID": 2,
+      "testRunID": 34,
+      "test": "nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally()",
+      "invocationURL": "test://com.apple.xcode/HanlinReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeTests/OpenUILocalPreviewTests/nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally()",
+      "arguments": [],
+      "reportedIssueLine": 902,
+      "message": "Expectation failed: condition(): The actual mounted original renderer did not reach its expected state",
+      "originalPCFrames": [
+        {
+          "frameID": 43,
+          "orderInContainer": 0,
+          "address": "4335525504",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 44,
+          "orderInContainer": 1,
+          "address": "4335167515",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 45,
+          "orderInContainer": 2,
+          "address": "4395196363",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.eventually(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:902)"
+        },
+        {
+          "frameID": 46,
+          "orderInContainer": 3,
+          "address": "4395343484",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.galleryButton(label:in:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:522)"
+        },
+        {
+          "frameID": 47,
+          "orderInContainer": 4,
+          "address": "4395329964",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "closure #1 in OpenUILocalPreviewTests.nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally() (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:304)"
+        },
+        {
+          "frameID": 48,
+          "orderInContainer": 5,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 49,
+          "orderInContainer": 6,
+          "address": "4395201552",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.withHost<A>(_:operation:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:930)"
+        },
+        {
+          "frameID": 50,
+          "orderInContainer": 7,
+          "address": "4395322384",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally() (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:302)"
+        },
+        {
+          "frameID": 51,
+          "orderInContainer": 8,
+          "address": "4395153524",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 52,
+          "orderInContainer": 9,
+          "address": "4395156856",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 53,
+          "orderInContainer": 10,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 54,
+          "orderInContainer": 11,
+          "address": "4335423872",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 55,
+          "orderInContainer": 12,
+          "address": "4335429328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 56,
+          "orderInContainer": 13,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 57,
+          "orderInContainer": 14,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 58,
+          "orderInContainer": 15,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 59,
+          "orderInContainer": 16,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 60,
+          "orderInContainer": 17,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 61,
+          "orderInContainer": 18,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 62,
+          "orderInContainer": 19,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 63,
+          "orderInContainer": 20,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 64,
+          "orderInContainer": 21,
+          "address": "7538626792",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        }
+      ]
+    },
+    {
+      "issueID": 3,
+      "testRunID": 35,
+      "test": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+      "invocationURL": "test://com.apple.xcode/HanlinReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeTests/OpenUILocalPreviewTests/nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)?args=073171f7f5e1438ae632cb252bda87d19e1bfab1a0ba309e91bdd645886f24ea",
+      "arguments": [
+        {
+          "identifier": null,
+          "parameterName": "change",
+          "description": "\"source\"",
+          "debugDescription": "\"source\"",
+          "typeName": "String"
+        }
+      ],
+      "reportedIssueLine": 902,
+      "message": "Expectation failed: condition(): The actual mounted original renderer did not reach its expected state",
+      "originalPCFrames": [
+        {
+          "frameID": 65,
+          "orderInContainer": 0,
+          "address": "4335525504",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 66,
+          "orderInContainer": 1,
+          "address": "4335167515",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 67,
+          "orderInContainer": 2,
+          "address": "4395196363",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.eventually(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:902)"
+        },
+        {
+          "frameID": 68,
+          "orderInContainer": 3,
+          "address": "4395343484",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.galleryButton(label:in:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:522)"
+        },
+        {
+          "frameID": 69,
+          "orderInContainer": 4,
+          "address": "4395390300",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "closure #1 in OpenUILocalPreviewTests.nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:343)"
+        },
+        {
+          "frameID": 70,
+          "orderInContainer": 5,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 71,
+          "orderInContainer": 6,
+          "address": "4395201552",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.withHost<A>(_:operation:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:930)"
+        },
+        {
+          "frameID": 72,
+          "orderInContainer": 7,
+          "address": "4395383620",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:341)"
+        },
+        {
+          "frameID": 73,
+          "orderInContainer": 8,
+          "address": "4395271328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 74,
+          "orderInContainer": 9,
+          "address": "4395276928",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 75,
+          "orderInContainer": 10,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 76,
+          "orderInContainer": 11,
+          "address": "4395277448",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 77,
+          "orderInContainer": 12,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 78,
+          "orderInContainer": 13,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 79,
+          "orderInContainer": 14,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 80,
+          "orderInContainer": 15,
+          "address": "4335423872",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 81,
+          "orderInContainer": 16,
+          "address": "4335429328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 82,
+          "orderInContainer": 17,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 83,
+          "orderInContainer": 18,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 84,
+          "orderInContainer": 19,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 85,
+          "orderInContainer": 20,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 86,
+          "orderInContainer": 21,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 87,
+          "orderInContainer": 22,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 88,
+          "orderInContainer": 23,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 89,
+          "orderInContainer": 24,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 90,
+          "orderInContainer": 25,
+          "address": "7538626792",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        }
+      ]
+    },
+    {
+      "issueID": 4,
+      "testRunID": 36,
+      "test": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+      "invocationURL": "test://com.apple.xcode/HanlinReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeTests/OpenUILocalPreviewTests/nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)?args=17ad92e63c962393c0329c658937d16eccaea13036412a3d1d0a5b6b8f29d738",
+      "arguments": [
+        {
+          "identifier": null,
+          "parameterName": "change",
+          "description": "\"policy\"",
+          "debugDescription": "\"policy\"",
+          "typeName": "String"
+        }
+      ],
+      "reportedIssueLine": 902,
+      "message": "Expectation failed: condition(): The actual mounted original renderer did not reach its expected state",
+      "originalPCFrames": [
+        {
+          "frameID": 91,
+          "orderInContainer": 0,
+          "address": "4335525504",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 92,
+          "orderInContainer": 1,
+          "address": "4335167515",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 93,
+          "orderInContainer": 2,
+          "address": "4395196363",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.eventually(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:902)"
+        },
+        {
+          "frameID": 94,
+          "orderInContainer": 3,
+          "address": "4395343484",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.galleryButton(label:in:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:522)"
+        },
+        {
+          "frameID": 95,
+          "orderInContainer": 4,
+          "address": "4395390300",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "closure #1 in OpenUILocalPreviewTests.nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:343)"
+        },
+        {
+          "frameID": 96,
+          "orderInContainer": 5,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 97,
+          "orderInContainer": 6,
+          "address": "4395201552",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.withHost<A>(_:operation:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:930)"
+        },
+        {
+          "frameID": 98,
+          "orderInContainer": 7,
+          "address": "4395383620",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:341)"
+        },
+        {
+          "frameID": 99,
+          "orderInContainer": 8,
+          "address": "4395271328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 100,
+          "orderInContainer": 9,
+          "address": "4395276928",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 101,
+          "orderInContainer": 10,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 102,
+          "orderInContainer": 11,
+          "address": "4395277448",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 103,
+          "orderInContainer": 12,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 104,
+          "orderInContainer": 13,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 105,
+          "orderInContainer": 14,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 106,
+          "orderInContainer": 15,
+          "address": "4335423872",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 107,
+          "orderInContainer": 16,
+          "address": "4335429328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 108,
+          "orderInContainer": 17,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 109,
+          "orderInContainer": 18,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 110,
+          "orderInContainer": 19,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 111,
+          "orderInContainer": 20,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 112,
+          "orderInContainer": 21,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 113,
+          "orderInContainer": 22,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 114,
+          "orderInContainer": 23,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 115,
+          "orderInContainer": 24,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 116,
+          "orderInContainer": 25,
+          "address": "7538626792",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        }
+      ]
+    },
+    {
+      "issueID": 5,
+      "testRunID": 37,
+      "test": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)",
+      "invocationURL": "test://com.apple.xcode/HanlinReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeTests/OpenUILocalPreviewTests/nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:)?args=9e13b2d3d1ebc59411a1465720c3c596993d510b0652451fb60ee6614e916564",
+      "arguments": [
+        {
+          "identifier": null,
+          "parameterName": "change",
+          "description": "\"navigation\"",
+          "debugDescription": "\"navigation\"",
+          "typeName": "String"
+        }
+      ],
+      "reportedIssueLine": 902,
+      "message": "Expectation failed: condition(): The actual mounted original renderer did not reach its expected state",
+      "originalPCFrames": [
+        {
+          "frameID": 117,
+          "orderInContainer": 0,
+          "address": "4335525504",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 118,
+          "orderInContainer": 1,
+          "address": "4335167515",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 119,
+          "orderInContainer": 2,
+          "address": "4395196363",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.eventually(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:902)"
+        },
+        {
+          "frameID": 120,
+          "orderInContainer": 3,
+          "address": "4395343484",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.galleryButton(label:in:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:522)"
+        },
+        {
+          "frameID": 121,
+          "orderInContainer": 4,
+          "address": "4395390300",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "closure #1 in OpenUILocalPreviewTests.nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:343)"
+        },
+        {
+          "frameID": 122,
+          "orderInContainer": 5,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 123,
+          "orderInContainer": 6,
+          "address": "4395201552",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.withHost<A>(_:operation:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:930)"
+        },
+        {
+          "frameID": 124,
+          "orderInContainer": 7,
+          "address": "4395383620",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:341)"
+        },
+        {
+          "frameID": 125,
+          "orderInContainer": 8,
+          "address": "4395271328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 126,
+          "orderInContainer": 9,
+          "address": "4395276928",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 127,
+          "orderInContainer": 10,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 128,
+          "orderInContainer": 11,
+          "address": "4395277448",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 129,
+          "orderInContainer": 12,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 130,
+          "orderInContainer": 13,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 131,
+          "orderInContainer": 14,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 132,
+          "orderInContainer": 15,
+          "address": "4335423872",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 133,
+          "orderInContainer": 16,
+          "address": "4335429328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 134,
+          "orderInContainer": 17,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 135,
+          "orderInContainer": 18,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 136,
+          "orderInContainer": 19,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 137,
+          "orderInContainer": 20,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 138,
+          "orderInContainer": 21,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 139,
+          "orderInContainer": 22,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 140,
+          "orderInContainer": 23,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 141,
+          "orderInContainer": 24,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 142,
+          "orderInContainer": 25,
+          "address": "7538626792",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        }
+      ]
+    },
+    {
+      "issueID": 6,
+      "testRunID": 38,
+      "test": "nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved()",
+      "invocationURL": "test://com.apple.xcode/HanlinReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeTests/OpenUILocalPreviewTests/nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved()",
+      "arguments": [],
+      "reportedIssueLine": 902,
+      "message": "Expectation failed: condition(): The actual mounted original renderer did not reach its expected state",
+      "originalPCFrames": [
+        {
+          "frameID": 143,
+          "orderInContainer": 0,
+          "address": "4335525504",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 144,
+          "orderInContainer": 1,
+          "address": "4335167515",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 145,
+          "orderInContainer": 2,
+          "address": "4395196363",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.eventually(_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:902)"
+        },
+        {
+          "frameID": 146,
+          "orderInContainer": 3,
+          "address": "4395343484",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.galleryButton(label:in:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:522)"
+        },
+        {
+          "frameID": 147,
+          "orderInContainer": 4,
+          "address": "4395422440",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "closure #1 in OpenUILocalPreviewTests.nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved() (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:401)"
+        },
+        {
+          "frameID": 148,
+          "orderInContainer": 5,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 149,
+          "orderInContainer": 6,
+          "address": "4395201552",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.withHost<A>(_:operation:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:930)"
+        },
+        {
+          "frameID": 150,
+          "orderInContainer": 7,
+          "address": "4395416728",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved() (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:399)"
+        },
+        {
+          "frameID": 151,
+          "orderInContainer": 8,
+          "address": "4395153524",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 152,
+          "orderInContainer": 9,
+          "address": "4395156856",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 153,
+          "orderInContainer": 10,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 154,
+          "orderInContainer": 11,
+          "address": "4335423872",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 155,
+          "orderInContainer": 12,
+          "address": "4335429328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 156,
+          "orderInContainer": 13,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 157,
+          "orderInContainer": 14,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 158,
+          "orderInContainer": 15,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 159,
+          "orderInContainer": 16,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 160,
+          "orderInContainer": 17,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 161,
+          "orderInContainer": 18,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 162,
+          "orderInContainer": 19,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 163,
+          "orderInContainer": 20,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 164,
+          "orderInContainer": 21,
+          "address": "7538626792",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        }
+      ]
+    },
+    {
+      "issueID": 7,
+      "testRunID": 45,
+      "test": "bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh()",
+      "invocationURL": "test://com.apple.xcode/HanlinReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeTests/OpenUILocalPreviewTests/bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh()",
+      "arguments": [],
+      "reportedIssueLine": 896,
+      "message": "Expectation failed: observed: The actual WK page did not observe the expected source update",
+      "originalPCFrames": [
+        {
+          "frameID": 165,
+          "orderInContainer": 0,
+          "address": "4335525504",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 166,
+          "orderInContainer": 1,
+          "address": "4335157543",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 167,
+          "orderInContainer": 2,
+          "address": "4395181443",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.eventuallyJavaScript(in:_:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:896)"
+        },
+        {
+          "frameID": 168,
+          "orderInContainer": 3,
+          "address": "4395533132",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "closure #2 in OpenUILocalPreviewTests.bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh() (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:709)"
+        },
+        {
+          "frameID": 169,
+          "orderInContainer": 4,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 170,
+          "orderInContainer": 5,
+          "address": "4395201552",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.withHost<A>(_:operation:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:930)"
+        },
+        {
+          "frameID": 171,
+          "orderInContainer": 6,
+          "address": "4395519076",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh() (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:694)"
+        },
+        {
+          "frameID": 172,
+          "orderInContainer": 7,
+          "address": "4395153524",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 173,
+          "orderInContainer": 8,
+          "address": "4395156856",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 174,
+          "orderInContainer": 9,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 175,
+          "orderInContainer": 10,
+          "address": "4335423872",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 176,
+          "orderInContainer": 11,
+          "address": "4335429328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 177,
+          "orderInContainer": 12,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 178,
+          "orderInContainer": 13,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 179,
+          "orderInContainer": 14,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 180,
+          "orderInContainer": 15,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 181,
+          "orderInContainer": 16,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 182,
+          "orderInContainer": 17,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 183,
+          "orderInContainer": 18,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 184,
+          "orderInContainer": 19,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 185,
+          "orderInContainer": 20,
+          "address": "7538626792",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        }
+      ]
+    },
+    {
+      "issueID": 8,
+      "testRunID": 45,
+      "test": "bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh()",
+      "invocationURL": "test://com.apple.xcode/HanlinReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeTests/OpenUILocalPreviewTests/bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh()",
+      "arguments": [],
+      "reportedIssueLine": 670,
+      "message": "Expectation failed: images.failures.isEmpty\nimages.failures \u2192 [\"incomplete request: 35\", \"incomplete request: 35\", \"incomplete request: 35\", \"incomplete request: 35\"]\nisEmpty \u2192 false",
+      "originalPCFrames": [
+        {
+          "frameID": 186,
+          "orderInContainer": 0,
+          "address": "4335525504",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 187,
+          "orderInContainer": 1,
+          "address": "4335199343",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 188,
+          "orderInContainer": 2,
+          "address": "4395524551",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "$defer #1 () in OpenUILocalPreviewTests.bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh() (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:670)"
+        },
+        {
+          "frameID": 189,
+          "orderInContainer": 3,
+          "address": "4395521331",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh() (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:0)"
+        },
+        {
+          "frameID": 190,
+          "orderInContainer": 4,
+          "address": "4395153524",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 191,
+          "orderInContainer": 5,
+          "address": "4395156856",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 192,
+          "orderInContainer": 6,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 193,
+          "orderInContainer": 7,
+          "address": "4335423872",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 194,
+          "orderInContainer": 8,
+          "address": "4335429328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 195,
+          "orderInContainer": 9,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 196,
+          "orderInContainer": 10,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 197,
+          "orderInContainer": 11,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 198,
+          "orderInContainer": 12,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 199,
+          "orderInContainer": 13,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 200,
+          "orderInContainer": 14,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 201,
+          "orderInContainer": 15,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 202,
+          "orderInContainer": 16,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 203,
+          "orderInContainer": 17,
+          "address": "7538626792",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        }
+      ]
+    },
+    {
+      "issueID": 9,
+      "testRunID": 46,
+      "test": "bundledNativeImageUsesOnlyExplicitTrustedValue()",
+      "invocationURL": "test://com.apple.xcode/HanlinReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeTests/OpenUILocalPreviewTests/bundledNativeImageUsesOnlyExplicitTrustedValue()",
+      "arguments": [],
+      "reportedIssueLine": 756,
+      "message": "Expectation failed: findGalleryElement(identifier: \"hanlin-editorial-photo\", in: host.view)\n\"hanlin-editorial-photo\" \u2192 ()\nhost.view \u2192 \"hanlin-editorial-photo\"",
+      "originalPCFrames": [
+        {
+          "frameID": 204,
+          "orderInContainer": 0,
+          "address": "4335525504",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 205,
+          "orderInContainer": 1,
+          "address": "4335191015",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 206,
+          "orderInContainer": 2,
+          "address": "4335192855",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 207,
+          "orderInContainer": 3,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 208,
+          "orderInContainer": 4,
+          "address": "4395201552",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.withHost<A>(_:operation:) (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:930)"
+        },
+        {
+          "frameID": 209,
+          "orderInContainer": 5,
+          "address": "4395554100",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "OpenUILocalPreviewTests.bundledNativeImageUsesOnlyExplicitTrustedValue() (in HanlinReviewedMediaPolicyNativeTests) (OpenUILocalPreviewTests.swift:752)"
+        },
+        {
+          "frameID": 210,
+          "orderInContainer": 6,
+          "address": "4395153524",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 211,
+          "orderInContainer": 7,
+          "address": "4395156856",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 212,
+          "orderInContainer": 8,
+          "address": "4395577364",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": "<deduplicated_symbol> (in HanlinReviewedMediaPolicyNativeTests) + 0"
+        },
+        {
+          "frameID": 213,
+          "orderInContainer": 9,
+          "address": "4335423872",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 214,
+          "orderInContainer": 10,
+          "address": "4335429328",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 215,
+          "orderInContainer": 11,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 216,
+          "orderInContainer": 12,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 217,
+          "orderInContainer": 13,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 218,
+          "orderInContainer": 14,
+          "address": "4334856072",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 219,
+          "orderInContainer": 15,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 220,
+          "orderInContainer": 16,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 221,
+          "orderInContainer": 17,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 222,
+          "orderInContainer": 18,
+          "address": "4334858736",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        },
+        {
+          "frameID": 223,
+          "orderInContainer": 19,
+          "address": "7538626792",
+          "imageName": null,
+          "symbolName": null,
+          "filePath": null,
+          "lineNumber": null,
+          "originalAtos": null
+        }
+      ]
+    }
+  ],
+  "installedRestrictedHTML": {
+    "sourcePath": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html",
+    "bytes": 489,
+    "sourceAndInstalledApp267SHA256": "2251ca801b97e81abc53f59a1e53334e3e74674669b4ea35c65065c5a198bb33",
+    "policy": "img-src 'self'; media-src 'self'; connect-src 'none'"
+  },
+  "limits": [
+    "First failed predicates proven; root causes still require source-backed diagnosis",
+    "Gallery lifecycle transitions were not reached by these failed invocations",
+    "No proof of visual image absence from AX discovery failure",
+    "No native rerun, source mutation, assertions changed or acceptance claimed",
+    "No native13 authorized"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "atUTC": "2026-12-12T04:50:49.346527+00:00",
+  "status": "FROZEN_SOURCE_CANDIDATE_UNCOMPILED_NOT_RUN",
+  "writer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "branch": "fix/notebook-native59-original-ax-fixture-20261212-5d1c1ec6",
+  "worktree": "/mnt/development/projects/hanlin-native59-original-ax-fixture-5d1c1ec6",
+  "baseCommit": "68fdb80c889aca7bdb85dd74dfea6f49b9a27f1a",
+  "changedPaths": [
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift"
+  ],
+  "originalTestSHA256": "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84",
+  "candidateTestSHA256": "c6a745f159813b877fb6ffabc8f9e67818baf12f18d463f0f4d7797c5423f3b4",
+  "diffSHA256": "eb1ea9d1798666fc4a041f612e8428db37ff8919d4e2c25d1de197cef184e63f",
+  "completeInverseSHA256": "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84",
+  "completeInverseByteExactToOriginal": true,
+  "environmentRootAndReplacementSites": 10,
+  "originalGenericHostUnchanged": true,
+  "noNewWrapperOrAnyView": true,
+  "identifierGetterDonorCommit": "7c03877bdde8d2f77f9c1a54535579bf3e1b7f4f",
+  "identifierGetterDonorPath": "AI_HLYTests/ChatMarkdownViewLifetimeTests.swift",
+  "identifierGetterVerbatim": true,
+  "identifierGetterSHA256": "897eaf6ec76b8c493801c2f112c09cebb9d361f77037f34a37dd59cc507257c9",
+  "allOriginalAssertionAndTimeoutAndSelectorBytesPreservedByCompleteInverse": true,
+  "originalProductSourcesUnchangedIncludingCSP41d70545": true,
+  "fixtureInvalidation": [
+    {
+      "testMethod": "nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally",
+      "state": "NEEDS_TEST",
+      "priorNative12Status": "FAILED",
+      "cause": "Original supported AX environment at actual roots and exact public identifier getter; all original semantic predicates retained"
+    },
+    {
+      "testMethod": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange",
+      "state": "NEEDS_TEST",
+      "priorNative12Status": "FAILED",
+      "cause": "Original supported AX environment at actual roots and exact public identifier getter; all original semantic predicates retained"
+    },
+    {
+      "testMethod": "nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved",
+      "state": "NEEDS_TEST",
+      "priorNative12Status": "FAILED",
+      "cause": "Original supported AX environment at actual roots and exact public identifier getter; all original semantic predicates retained"
+    },
+    {
+      "testMethod": "bundledNativeImageUsesOnlyExplicitTrustedValue",
+      "state": "NEEDS_TEST",
+      "priorNative12Status": "FAILED",
+      "cause": "Original supported AX environment at actual roots and exact public identifier getter; all original semantic predicates retained"
+    },
+    {
+      "testMethod": "bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh",
+      "state": "NEEDS_TEST",
+      "priorNative12Status": "FAILED",
+      "cause": "Original supported AX environment at actual roots and exact public identifier getter; all original semantic predicates retained"
+    }
+  ],
+  "invalidatedInvocationCount": 7,
+  "native59Vector": {
+    "methods": 36,
+    "invocations": 59,
+    "unchanged": true,
+    "native13": "NOT_RUN"
+  },
+  "noActualPassOrCompilationClaim": true,
+  "macAllocation": 0
+}

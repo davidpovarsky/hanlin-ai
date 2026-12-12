@@ -1,0 +1,119 @@
+diff --git a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift
+index f7760d33ffa..dbf1ade18c2 100644
+--- a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift
++++ b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift
+@@ -299,7 +299,8 @@ struct OpenUILocalPreviewTests {
+         let firstAlt = "First actual image", secondAlt = "תמונה שנייה 🖼️"
+         let fixture = try fixture(galleryProgram([(firstURL, firstAlt), (secondURL, secondAlt)]))
+         let recorder = Recorder()
+-        try await withHost(block(fixture, configuration: .bundled, recorder: recorder)) { host in
++        try await withHost(block(fixture, configuration: .bundled, recorder: recorder)
++            .environment(\.accessibilityEnabled, true)) { host in
+             _ = try await readyWebView(in: host.view)
+             _ = try await galleryButton(label: firstAlt, in: host.view)
+             let second = try await galleryButton(label: secondAlt, in: host.view)
+@@ -338,7 +339,8 @@ struct OpenUILocalPreviewTests {
+         let nextURL = try images.observe("current.png")
+         let oldAlt = "Original image", nextAlt = "Current source image"
+         let fixture = try fixture(galleryProgram([(oldURL, oldAlt)])), recorder = Recorder()
+-        try await withHost(block(fixture, configuration: .bundled, recorder: recorder)) { host in
++        try await withHost(block(fixture, configuration: .bundled, recorder: recorder)
++            .environment(\.accessibilityEnabled, true)) { host in
+             let web = try await readyWebView(in: host.view)
+             let originalButton = try await galleryButton(label: oldAlt, in: host.view)
+             #expect(originalButton.accessibilityActivate())
+@@ -353,10 +355,12 @@ struct OpenUILocalPreviewTests {
+             } else if change == "policy" {
+                 host.rootView = block(fixture, configuration: .init(policy: .localPreview,
+                     onPreviewAction: { recorder.preview.append($0) }), recorder: recorder)
++                    .environment(\.accessibilityEnabled, true)
+             } else {
+                 let replacement = replacingProgram(in: fixture,
+                     with: try galleryProgram([(nextURL, nextAlt)]))
+                 host.rootView = block(replacement, configuration: .bundled, recorder: recorder)
++                    .environment(\.accessibilityEnabled, true)
+             }
+             host.view.layoutIfNeeded()
+             try await eventually { host.presentedViewController == nil }
+@@ -396,7 +400,8 @@ struct OpenUILocalPreviewTests {
+         let alt = "Retained native image control"
+         let fixture = try fixture(galleryProgram([(url, alt)])), recorder = Recorder()
+         let content = block(fixture, configuration: .bundled, recorder: recorder)
+-        try await withHost(GalleryParent(block: content)) { host in
++        try await withHost(GalleryParent(block: content)
++            .environment(\.accessibilityEnabled, true)) { host in
+             _ = try await readyWebView(in: host.view)
+             let originalButton = try await galleryButton(label: alt, in: host.view)
+             #expect(originalButton.accessibilityActivate())
+@@ -404,6 +409,7 @@ struct OpenUILocalPreviewTests {
+             let acquired = images.count(url)
+             try #require(acquired > 0)
+             host.rootView = GalleryParent(block: nil)
++                .environment(\.accessibilityEnabled, true)
+             host.view.layoutIfNeeded()
+             try await eventually {
+                 host.presentedViewController == nil && findWebView(in: host.view) == nil
+@@ -415,6 +421,7 @@ struct OpenUILocalPreviewTests {
+             #expect(host.presentedViewController == nil)
+             #expect(images.count(url) == acquired)
+             host.rootView = GalleryParent(block: block(fixture, configuration: .bundled, recorder: recorder))
++                .environment(\.accessibilityEnabled, true)
+             host.view.layoutIfNeeded()
+             _ = try await readyWebView(in: host.view)
+             let currentButton = try await galleryButton(label: alt, in: host.view)
+@@ -546,6 +553,16 @@ struct OpenUILocalPreviewTests {
+         try await eventually { host.presentedViewController == nil }
+     }
+ 
++    /// Read the same public UIKit identifier from each actual semantic object.
++    private func nativeAccessibilityIdentifier(of object: NSObject) -> String? {
++        if let identified = object as? any UIAccessibilityIdentification {
++            return identified.accessibilityIdentifier
++        }
++        let getter = #selector(getter: UIAccessibilityIdentification.accessibilityIdentifier)
++        guard object.responds(to: getter) else { return nil }
++        return object.perform(getter)?.takeUnretainedValue() as? String
++    }
++
+     /// Original App native-fixture public AX traversal, with cycle protection.
+     /// This activates the shipping SwiftUI control rather than a test callback.
+     private func findGalleryElement(identifier: String? = nil, label: String? = nil,
+@@ -554,7 +571,7 @@ struct OpenUILocalPreviewTests {
+         func find(_ object: NSObject) -> NSObject? {
+             guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
+             let matchesID = identifier != nil &&
+-                (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier == identifier
++                nativeAccessibilityIdentifier(of: object) == identifier
+             let matchesLabel = label != nil && object.accessibilityLabel == label
+             if (matchesID || matchesLabel), !button || object.accessibilityTraits.contains(.button) { return object }
+             if let view = object as? UIView {
+@@ -691,7 +708,8 @@ struct OpenUILocalPreviewTests {
+         root = ImageGallery([{src: $photo, alt: "Original bundled image"}])
+         """, target: .react)
+         let recorder = Recorder()
+-        try await withHost(block(fixture, configuration: .init(mediaPolicy: .bundledOnly), recorder: recorder)) { host in
++        try await withHost(block(fixture, configuration: .init(mediaPolicy: .bundledOnly), recorder: recorder)
++            .environment(\.accessibilityEnabled, true)) { host in
+             let web = try await readyWebView(in: host.view)
+             #expect(web.url?.lastPathComponent == "index-bundled-media.html")
+             try await eventuallyJavaScript(in: web, """
+@@ -751,7 +769,8 @@ struct OpenUILocalPreviewTests {
+             bundledImages: [key.absoluteString: Image(uiImage: trusted)])
+         try await withHost(NativeOpenUINode(value: imageTree("Image", url: key),
+             runtime: OpenUIBridgeModel(), configuration: configuration)
+-            .onAppear { recorder.appeared = true }) { host in
++            .onAppear { recorder.appeared = true }
++            .environment(\.accessibilityEnabled, true)) { host in
+             try await eventually { recorder.appeared }
+             let rendered = try #require(findGalleryElement(identifier: "hanlin-editorial-photo", in: host.view))
+             #expect(rendered.accessibilityTraits.contains(.image))
+@@ -759,7 +778,8 @@ struct OpenUILocalPreviewTests {
+         // A URL-shaped key confers no file permission when absent from the exact map.
+         let denied = URL(fileURLWithPath: "/private/unlisted-native-image.png")
+         try await withHost(NativeOpenUINode(value: imageTree("Image", url: denied),
+-            runtime: OpenUIBridgeModel(), configuration: configuration)) { host in
++            runtime: OpenUIBridgeModel(), configuration: configuration)
++            .environment(\.accessibilityEnabled, true)) { host in
+             try await Task.sleep(for: .milliseconds(150))
+             #expect(findGalleryElement(identifier: "hanlin-editorial-photo", in: host.view) == nil)
+         }

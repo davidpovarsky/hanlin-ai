@@ -1,0 +1,19 @@
+{
+  "atUTC": "2026-12-12T04:52:17.336655+00:00",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "writer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "status": "SOURCE_REVIEW_CLEAR_NATIVE_NOT_RUN",
+  "base": "68fdb80c889aca7bdb85dd74dfea6f49b9a27f1a",
+  "candidateSHA256": "c6a745f159813b877fb6ffabc8f9e67818baf12f18d463f0f4d7797c5423f3b4",
+  "originalSHA256": "c21c4fac5a834c9f5c87ada3f9ab51813f6a0f6876a9536700baa0b688262d84",
+  "findings": [
+    "Full exact 7981-byte diff reviewed: only ten original public accessibility environments, the original app public identifier getter, and its call replace the protocol-conformance-only check.",
+    "Getter is verbatim from actual original7c038 ChatMarkdownViewLifetimeTests; no private selector or synthetic action callback.",
+    "All original expectation/requirement line sequences and Test attributes remain exact; positive/negative controls, waits, timeouts and disabled/button/label predicates are retained.",
+    "Initial and replacement roots keep the same generic SwiftUI type; no AnyView or replacement runtime/loader.",
+    "This corrects a supported fixture exposure prerequisite; it does not prove six AX failures fixed or native acceptance. React later Refresh remains unverified."
+  ],
+  "authoritativePriorNative": "b318 original59:52 PASS/7 FAIL/0 SKIP",
+  "newNative": "NOT_RUN",
+  "requiredNext": "Original BFT on changed source/resource then the coordinated original native gate with all preserved obligations."
+}
