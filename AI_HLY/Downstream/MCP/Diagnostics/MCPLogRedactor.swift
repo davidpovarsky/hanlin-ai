@@ -7,6 +7,11 @@ enum MCPLogRedactor {
 
     static func redact(_ value: String) -> String {
         var redacted = value
+        redacted = redacted.replacingOccurrences(
+            of: "(?i)Bearer\\s+[A-Za-z0-9._~+/=-]+",
+            with: "Bearer <redacted>",
+            options: .regularExpression
+        )
         for key in keys {
             let pattern = "(?i)(\(NSRegularExpression.escapedPattern(for: key))\\s*[:=]\\s*)([^\\s,;]+)"
             redacted = redacted.replacingOccurrences(
@@ -15,11 +20,6 @@ enum MCPLogRedactor {
                 options: .regularExpression
             )
         }
-        redacted = redacted.replacingOccurrences(
-            of: "(?i)Bearer\\s+[A-Za-z0-9._~+/=-]+",
-            with: "Bearer <redacted>",
-            options: .regularExpression
-        )
         return redacted
     }
 }
