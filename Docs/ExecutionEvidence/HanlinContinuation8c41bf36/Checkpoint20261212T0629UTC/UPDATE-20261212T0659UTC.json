@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "status": "APPEND_ONLY_EVIDENCE_UPDATE",
+  "preparedAtUTC": "2026-12-12 07:00:00 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "parentCommit": "a267d2e48bdab3bd054c1aec5fcc041617cedb9e",
+  "parentTree": "c033ebca213ed54530da7161e237c0486d53e43d",
+  "directory": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "reuse": "Both complete evidence objects already exist and their creators reported closed writes. This tree adds exact Git object references and this update record; previous checkpoint bytes remain unchanged.",
+  "blobs": [
+    {
+      "file": "SIGNING-ACTUAL-PASS-AND-PUBLICATION.json",
+      "gitBlob": "5dfa2095f69b2210f2dc649979111fff20811f15",
+      "bytes": 1404905,
+      "sha256": "c32487e9643030a9d0c628fd6ce459e55dce35e30c43aaaa7e85ac832af3a05d",
+      "scope": "Completed private dependency install, metadata, four affected methods, and actual 0f957 source publication. Historical failed six-method evidence remains unchanged."
+    },
+    {
+      "file": "PLUGIN02-THREE-COMMITS-PUBLICATION.json",
+      "gitBlob": "3d03f43c3fed2563f5642fb9c9cd25642be57410",
+      "bytes": 2367225,
+      "sha256": "a1fd7673cfe4b832355cabd21e047131b3929cef7a7f4809fc2ae59153af40f1",
+      "scope": "Actual rollback, enabled and runtime-localization source publications, complete journals and comments; source-only acceptance."
+    }
+  ],
+  "sourcePublications": {
+    "signing": {
+      "commit": "0f957a989b4b35f7bc6e3a6be2834dc50ed0f64e",
+      "tree": "c0bbadc15143670890ba7548dc2768e6938ce801",
+      "parent": "de611923c55df7b6b766d2ca50a67f571b268583",
+      "branch": "hanlin/miniapps-installed-signing-identity-8c41bf36",
+      "files": 3,
+      "additions": 331,
+      "deletions": 45,
+      "acceptance": "Source peer plus two earlier passing methods and four later passing affected methods. No Mac signing or TestFlight result."
+    },
+    "plugin02": {
+      "branch": "hanlin/plugin02-rollback-enable-ack-8c41bf36",
+      "chain": [
+        {
+          "commit": "af4c901dcbdf041a3ccd8a135133fc891ecc9cf9",
+          "kind": "Rollback acknowledgement",
+          "files": 3,
+          "additions": 59,
+          "deletions": 4
+        },
+        {
+          "commit": "61a43d1d53a5cc3728146d59f82212dfc7f36fa4",
+          "kind": "Enabled-state acknowledgement",
+          "files": 3,
+          "additions": 61,
+          "deletions": 5
+        },
+        {
+          "commit": "9927a04ed49c3df23abb149234c041c1300ebf86",
+          "kind": "Runtime descriptions localization",
+          "files": 2,
+          "additions": 156,
+          "deletions": 6
+        }
+      ],
+      "terminalTree": "2b9d6cfef9bdf5c830fb6e3bd105db1ec5a651b7",
+      "acceptance": "Source reviewed, immutable postimages and final ref qualified; compilation/UI/device acceptance NOT_RUN. A separate fourth manual-widget admission fix is authorized but no publication result is in this checkpoint."
+    }
+  },
+  "runtimeEvidence": {
+    "privateRuntime": {
+      "version": "cryptography 51.0.1",
+      "root": "/tmp/hanlin-miniapps-signing-crypto51-8c41bf36-01",
+      "rootIdentity": [
+        2049,
+        1322,
+        0,
+        0,
+        448
+      ],
+      "pipReport": {
+        "bytes": 19964,
+        "sha256": "ceeabac57500b3564a2bd348ec478844140256064998dfbe0613c35c56465239"
+      }
+    },
+    "fourAffectedMethods": {
+      "pid": 1608141,
+      "fromUTC": "2026-12-12T06:35:47.566005Z",
+      "toUTC": "2026-12-12T06:35:48.006147Z",
+      "methods": 4,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "priorMethodsReplayed": 0,
+      "sourceInputsUnchanged": 7,
+      "forbiddenEvents": 0,
+      "cleanup": true
+    },
+    "diagnosticFollowup": {
+      "sourceBase": "0f957a989b4b35f7bc6e3a6be2834dc50ed0f64e",
+      "sourceDelta": {
+        "files": 2,
+        "additions": 93,
+        "deletions": 0
+      },
+      "sourcePublished": false,
+      "method": "test_missing_utc_certificate_apis_block_preparation_with_dependency_diagnostic",
+      "actualPID": 1614654,
+      "fromUTC": "2026-12-12T06:57:55.167677Z",
+      "toUTC": "2026-12-12T06:57:55.793011Z",
+      "methods": 1,
+      "subtestModes": [
+        "p12",
+        "installed"
+      ],
+      "status": "PASS_REPORTED_BY_SOLE_EXECUTOR_M_WITH_CLOSED_RESULT_AND_LATER_ACK",
+      "priorMethodsReplayed": 0,
+      "forbiddenEvents": 0,
+      "sourceInputsUnchanged": 7,
+      "providerSHA256": "28e11e4e23cbed968adffa33ec5276ed9b32a41d001cdd73ad00c82179b40b8c",
+      "evidenceLocation": "M/H complete records; not included in the two capsules anchored by this update."
+    }
+  },
+  "currentRelease": {
+    "main": {
+      "buildJob": "job_a995b858a980",
+      "buildFinishedUTC": "2026-12-12T06:42:15.503658Z",
+      "buildExit": 0,
+      "seal": "f48e2a6736762ec3af603db061c3fcd37a18fa57a89963da21b4f8cf6b44e551",
+      "physicalFull": "d4117480de8a2f7fd273c486009551c0243d1fc38952d62ed141387daf61117b",
+      "native55": "NOT_RUN",
+      "latestTestFitUTC": "2026-12-12T06:54:00Z",
+      "testFit": "DISK_REFUSED_BEFORE_TEST_ENTRY",
+      "freeBytes": 9278148608,
+      "requiredBytes": 15573450752,
+      "gapBytes": 6295302144,
+      "newTestFlightConfirmed": false
+    },
+    "mini": {
+      "newInputInstallerEntries": 0,
+      "originalRestoreEntries": 0,
+      "freshIntervalRequestedMessage": "msg-1ec362b4a0584a3887f390970ca612f4",
+      "freshAdmission": "NOT_GRANTED_IN_LAST_RECEIVED_CUT",
+      "historicalObserver": "hreq_d6d1b8bd810d4289 remains UNKNOWN; 0.25 GiB RAM and 4 MiB retained",
+      "versionBuildReservation": "Not established by held task notes and ten returned comments; workspace8403 is not a reservation.",
+      "signingInputs": "Explicit selected keychain/identity and actual profile/ASC input-owner channel remain unresolved; no secret values stored."
+    },
+    "notebook": {
+      "native2": "Exact2PASS/FULL66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332; P2 reported all phase scopes returned",
+      "bootstrap": "Original PRO01 consumer and Main producer owners retain the genuine local context/source-association work; no duplicate writer assigned here."
+    }
+  },
+  "communication": {
+    "asanaRootTask": "1221434584567021",
+    "rootComment": "1221437207303353",
+    "miniComment": "1221437206971178",
+    "pluginComments": [
+      "1221437140392418",
+      "1221437207351823"
+    ],
+    "latestManualMailID": "1a268fef72eb8927",
+    "latestMailUTC": "2026-12-12T06:44:29Z",
+    "nextManualMailDueUTC": "2026-12-12T07:14:29Z",
+    "context": "sentinelx_context_sxc_26T2NE9M",
+    "contextRevision": 96
+  },
+  "limits": [
+    "Evidence publication does not merge source into Main or create native, signing, upload or TestFlight acceptance.",
+    "Source and run results are historical at their recorded cuts; live owner messages govern admission.",
+    "UI Lab branch 905844e42a145e227b4576022a479de8f146e3c6 remains separate."
+  ]
+}
