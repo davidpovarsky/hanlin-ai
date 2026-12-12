@@ -339,5 +339,236 @@ class InstalledSigningIdentityTests(unittest.TestCase):
         self.assertEqual(calls, ["/v1/bundleIds", "/v1/bundleIds/unit-bundle/profiles"])
 
 
+class ReleaseAuthenticationInputTests(unittest.TestCase):
+    """Inert inputs at real auth/admission seams; no signing or external operations."""
+
+    class SigningBoundary(RuntimeError):
+        pass
+
+    def setUp(self):
+        from types import ModuleType
+        from unittest.mock import Mock
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name).resolve()
+        self.key_path = self.directory / "inert-auth-input.bin"
+        self.key_bytes = b"inert fixture bytes, not a signing key\n"
+        self.key_path.write_bytes(self.key_bytes)
+        self.environment = {
+            "ASC_KEY_PATH": str(self.key_path),
+            "ASC_KEY_ID": "unit-key-id",
+            "ASC_ISSUER_ID": "unit-issuer-id",
+        }
+        self.signer = Mock(side_effect=self.SigningBoundary("stopped before signing"))
+        jwt = ModuleType("jwt")
+        jwt.encode = self.signer
+        self.start_patch(patch.dict("sys.modules", {"jwt": jwt}))
+        self.forbidden = {}
+        for target in (
+            "audit_release_resources.urllib.request.build_opener",
+            "prepare_signed_products.subprocess.run",
+            "prepare_signed_products.run_owned_process",
+            "prepare_signed_products.resolve_original_profiles",
+            "prepare_signed_products.install_profile",
+        ):
+            self.forbidden[target] = self.start_patch(patch(
+                target, side_effect=AssertionError("Forbidden operation: " + target)))
+
+    def start_patch(self, patcher):
+        value = patcher.start()
+        self.addCleanup(patcher.stop)
+        return value
+
+    def tearDown(self):
+        for operation in self.forbidden.values():
+            operation.assert_not_called()
+
+    def test_file_auth_selects_owned_bytes_before_signing(self):
+        from audit_release_resources import apple_get
+        for encoded in (None, ""):
+            environment = dict(self.environment)
+            if encoded is not None:
+                environment["ASC_KEY_P8"] = encoded
+            self.signer.reset_mock()
+            with self.subTest(encoded=encoded), patch.dict(os.environ, environment, clear=True):
+                with self.assertRaises(self.SigningBoundary):
+                    apple_get("/v1/apps", {})
+                self.assertEqual(dict(os.environ), environment)
+            self.signer.assert_called_once()
+            self.assertEqual(self.signer.call_args.args[1], self.key_bytes)
+            self.assertEqual(self.signer.call_args.kwargs["algorithm"], "ES256")
+            self.assertEqual(self.key_path.read_bytes(), self.key_bytes)
+
+    def test_nonempty_p8_takes_precedence_over_file(self):
+        import base64
+        from audit_release_resources import apple_get
+        encoded = base64.b64encode(b"inert encoded input").decode()
+        for supplied, expected in ((encoded, b"inert encoded input"),
+                                   (" \n" + encoded + "\t", b"inert encoded input"),
+                                   (" \t\n", b"")):
+            environment = dict(self.environment, ASC_KEY_P8=supplied,
+                               ASC_KEY_PATH="relative-unused-input")
+            self.signer.reset_mock()
+            with self.subTest(supplied=supplied), patch.dict(os.environ, environment, clear=True), \
+                    patch.object(Path, "read_bytes",
+                                 side_effect=AssertionError("File fallback is forbidden")) as read:
+                with self.assertRaises(self.SigningBoundary):
+                    apple_get("/v1/apps", {})
+                read.assert_not_called()
+            self.signer.assert_called_once()
+            self.assertEqual(self.signer.call_args.args[1], expected)
+
+    def test_malformed_p8_never_reads_file_or_signs(self):
+        import binascii
+        from audit_release_resources import apple_get
+        environment = dict(self.environment, ASC_KEY_P8="not-base64!%")
+        with patch.dict(os.environ, environment, clear=True), \
+                patch.object(Path, "read_bytes",
+                             side_effect=AssertionError("File fallback is forbidden")) as read:
+            with self.assertRaises(binascii.Error):
+                apple_get("/v1/apps", {})
+            read.assert_not_called()
+        self.signer.assert_not_called()
+
+    def test_file_path_failures_have_fixed_safe_diagnostics(self):
+        from audit_release_resources import AppleReadFailure, apple_get
+        for path in ("relative-auth-input", str(self.directory / "missing"), str(self.directory)):
+            environment = dict(self.environment, ASC_KEY_PATH=path)
+            with self.subTest(path=path), patch.dict(os.environ, environment, clear=True):
+                with self.assertRaises(AppleReadFailure) as raised:
+                    apple_get("/v1/apps", {})
+                self.assertEqual(str(raised.exception), "ASC_KEY_FILE_UNAVAILABLE")
+                self.assertNotIn(path, str(raised.exception))
+        with patch.dict(os.environ, self.environment, clear=True), \
+                patch.object(Path, "read_bytes",
+                             side_effect=PermissionError("private path " + str(self.key_path))) as read:
+            with self.assertRaises(AppleReadFailure) as raised:
+                apple_get("/v1/apps", {})
+            read.assert_called_once_with()
+            self.assertEqual(str(raised.exception), "ASC_KEY_FILE_UNREADABLE")
+            self.assertTrue(raised.exception.__suppress_context__)
+            self.assertNotIn(str(self.key_path), str(raised.exception))
+        self.signer.assert_not_called()
+
+    def test_audit_file_gate_keeps_other_required_names(self):
+        from audit_release_resources import ROLES, apple_resources
+        with patch.dict(os.environ, self.environment, clear=True), \
+                patch("audit_release_resources.apple_get", return_value={"data": []}) as read:
+            facts = apple_resources()
+        self.assertEqual(facts["status"], "READ_ONLY_AUDIT_COMPLETE")
+        self.assertEqual([row["bundle_id"] for row in facts["products"]],
+                         [row[1] for row in ROLES[:2]])
+        self.assertEqual([call.args[0] for call in read.call_args_list],
+                         ["/v1/apps", "/v1/bundleIds", "/v1/apps", "/v1/bundleIds"])
+        for absent, expected in (
+            (("ASC_KEY_ID",), ["ASC_KEY_ID"]),
+            (("ASC_ISSUER_ID",), ["ASC_ISSUER_ID"]),
+            (("ASC_KEY_PATH",), ["ASC_KEY_P8"]),
+        ):
+            environment = {key: value for key, value in self.environment.items() if key not in absent}
+            with self.subTest(absent=absent), patch.dict(os.environ, environment, clear=True), \
+                    patch("audit_release_resources.apple_get",
+                          side_effect=AssertionError("Missing-input gate must stop reads")) as read:
+                self.assertEqual(apple_resources(), {"status": "MISSING", "secret_names": expected})
+                read.assert_not_called()
+        self.signer.assert_not_called()
+
+    def preparation_environment(self, label):
+        return {
+            **self.environment,
+            "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai",
+            "GITHUB_SHA": "0" * 40,
+            "GITHUB_RUN_ID": "",
+            "SPLIT_EVIDENCE": str(self.directory / label),
+            "RUNNER_TEMP": str(self.directory),
+            "APPLE_TEAM_ID": "UNITTEAM00",
+        }
+
+    def stopped_preparation(self, environment, *, identity_mode):
+        from contextlib import redirect_stdout
+        import io
+        import json
+        output = io.StringIO()
+        arguments = {}
+        if identity_mode == "installed":
+            arguments = {"installed_keychain": str(self.directory / "never-opened.keychain-db"),
+                         "installed_identity": "A" * 40}
+        with patch.dict(os.environ, environment, clear=True), redirect_stdout(output), \
+                patch("prepare_signed_products.installed_certificate",
+                      side_effect=RuntimeError("identity boundary " + str(self.key_path))) as installed, \
+                patch("prepare_signed_products.certificate",
+                      side_effect=AssertionError("P12 identity must not be entered")) as p12, \
+                patch("prepare_signed_products.remove_installed_profiles") as cleanup:
+            code = main("miniapps", identity_mode=identity_mode, **arguments)
+            self.assertEqual(dict(os.environ), environment)
+        cleanup.assert_called_once_with([])
+        p12.assert_not_called()
+        self.assertEqual(code, 1)
+        directory = Path(environment["SPLIT_EVIDENCE"])
+        facts = json.loads((directory / "signed-products/acceptance.json").read_text())
+        self.assertEqual(facts["status"], "PREPARATION_FAILED")
+        self.assertEqual(facts["cleanup"], "PASS")
+        self.assertEqual(facts["products"], [])
+        self.assertEqual(facts["release_decision"], "NO_GO")
+        self.assertEqual(json.loads((directory / "signed-products/commands.json").read_text()), [])
+        self.assertEqual(json.loads((directory / "acceptance.json").read_text()), facts)
+        self.assertEqual(json.loads(output.getvalue()), facts)
+        self.assertFalse(list(self.directory.glob("hanlin-authorized-signing-*")))
+        self.assertEqual(self.key_path.read_bytes(), self.key_bytes)
+        return facts, installed
+
+    def test_installed_file_admission_redacts_path_before_identity_work(self):
+        for index, encoded in enumerate((None, "")):
+            environment = self.preparation_environment("installed-" + str(index))
+            if encoded is not None:
+                environment["ASC_KEY_P8"] = encoded
+            with self.subTest(encoded=encoded):
+                facts, installed = self.stopped_preparation(environment, identity_mode="installed")
+                installed.assert_called_once()
+                self.assertEqual(installed.call_args.args[:2],
+                                 (str(self.directory / "never-opened.keychain-db"), "A" * 40))
+                self.assertEqual(facts["error"], "identity boundary [REDACTED]")
+                self.assertNotIn(str(self.key_path), str(facts))
+                self.assertEqual(facts["profile_policy"], "EXISTING_COMPATIBLE_PROFILES_ONLY")
+                self.assertEqual(facts["run_id"], "")
+                self.assertFalse(facts["github_run_claim"])
+        self.signer.assert_not_called()
+
+    def test_file_input_does_not_satisfy_p12_required_gate(self):
+        for index, run_id in enumerate(("", "123456")):
+            environment = self.preparation_environment("p12-" + str(index))
+            environment.update(GITHUB_RUN_ID=run_id,
+                               APPLE_CERTIFICATE_P12_B64="inert-not-a-p12",
+                               APPLE_CERTIFICATE_PASSWORD="inert-password")
+            with self.subTest(run_id=run_id):
+                facts, installed = self.stopped_preparation(environment, identity_mode="p12")
+                installed.assert_not_called()
+                self.assertEqual(facts["error"], "Missing secret names: ASC_KEY_P8")
+                self.assertEqual(facts["run_id"], run_id)
+        self.signer.assert_not_called()
+
+    def test_file_input_does_not_waive_installed_run_context(self):
+        for index, run_id in enumerate((None, "123456")):
+            environment = self.preparation_environment("run-context-" + str(index))
+            if run_id is None:
+                del environment["GITHUB_RUN_ID"]
+            else:
+                environment["GITHUB_RUN_ID"] = run_id
+            with self.subTest(run_id=run_id), patch.dict(os.environ, environment, clear=True), \
+                    patch("prepare_signed_products.installed_certificate") as installed, \
+                    patch("prepare_signed_products.certificate") as p12, \
+                    patch("prepare_signed_products.remove_installed_profiles") as cleanup:
+                with self.assertRaisesRegex(ValueError, "explicit empty GITHUB_RUN_ID"):
+                    main("miniapps", identity_mode="installed",
+                         installed_keychain=str(self.directory / "never-opened.keychain-db"),
+                         installed_identity="A" * 40)
+                self.assertEqual(dict(os.environ), environment)
+                installed.assert_not_called()
+                p12.assert_not_called()
+                cleanup.assert_not_called()
+                self.assertFalse(Path(environment["SPLIT_EVIDENCE"]).exists())
+        self.signer.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
