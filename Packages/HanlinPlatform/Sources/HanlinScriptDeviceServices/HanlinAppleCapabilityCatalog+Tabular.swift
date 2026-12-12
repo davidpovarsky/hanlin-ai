@@ -19,7 +19,12 @@ extension HanlinAppleCapabilityCatalog {
             object(["csvBase64": ["type": "string", "contentEncoding": "base64"], "csvOptions": readOptions], required: ["csvBase64"]),
             object(["csvOptions": readOptions])
         ]]
-        let filter = object(["column": string, "comparison": ["type": "string", "enum": ["equal", "not_equal", "less", "less_or_equal", "greater", "greater_or_equal", "contains", "is_missing", "is_present"]], "value": string], required: ["column", "comparison"])
+        var filter = object(["column": string, "comparison": ["type": "string", "enum": ["equal", "not_equal", "less", "less_or_equal", "greater", "greater_or_equal", "contains", "is_missing", "is_present"]], "value": string], required: ["column", "comparison"])
+        // Presence follows the original decoder; an empty string is still a supplied value.
+        filter["if"] = ["properties": ["comparison": ["enum": ["is_missing", "is_present"]]],
+                        "required": ["comparison"]]
+        filter["then"] = ["not": ["required": ["value"]]]
+        filter["else"] = ["required": ["value"]]
         let join = object(["leftColumn": string, "rightColumn": string,
             "kind": ["type": "string", "enum": HanlinTabularJoinKind.allCases.map(\.rawValue)]], required: ["leftColumn", "rightColumn", "kind"])
         let writeOptions = object(["includesHeader": boolean, "nilEncoding": string, "delimiter": string,
