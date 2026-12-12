@@ -212,6 +212,9 @@ final class HanlinActiveComposerSessionBridge {
         // copy from the previous SwiftUI render (including a just-mounted form).
         var readInputCommit: (() -> HanlinComposerInputCommit?)? = nil
         var validateInputOwner: (() throws -> Void)? = nil
+        // A pure witness supplied only by the original mounted ChatView. An
+        // arbitrary same-row lifetime cannot stand in for its actual owner.
+        var ownsDisplayedLifetime: (@MainActor (HanlinConversationLifetime) -> Bool)? = nil
         // Leaving a still-displayed original form does not grant permission to
         // save or execute in a revoked context. Legacy endpoints keep their
         // existing validator unless they supply this narrower UI witness.

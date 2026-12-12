@@ -520,6 +520,9 @@ struct ChatView: View {
         let registration = composerRegistrationToken
         let currentRegistration = $composerRegistrationToken
         let currentAdmission = $executionSceneAdmission
+        let currentOwner = $agentSessionOwner
+        let currentScene = $sessionScopeID
+        let displayedScene = sessionScopeID
         let currentInput = $composerInputCommit
         let currentModels = $modelTemp, currentModelIndex = $selectedModelIndex
         let preparationError = $inputPreparationError
@@ -597,6 +600,14 @@ struct ChatView: View {
                     throw HanlinComposerInputCommitError.replaced
                 }
                 try requireCurrentRegistration()
+            },
+            ownsDisplayedLifetime: { [weak lifetime = conversationLifetime, weak owner = agentSessionOwner] candidate in
+                guard let lifetime, let owner, candidate === lifetime,
+                      currentRegistration.wrappedValue == registration,
+                      currentOwner.wrappedValue === owner,
+                      currentScene.wrappedValue == displayedScene else { return false }
+                if case .retired = currentAdmission.wrappedValue { return false }
+                return lifetime.admits(owner: owner, sourceID: displayedScene)
             },
             validateNavigationOwner: {
                 try requireCurrentRegistration()

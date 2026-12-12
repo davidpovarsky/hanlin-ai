@@ -1,6 +1,8 @@
 import Foundation
+import HanlinHostContracts
 import Observation
 import SwiftUI
+import SwiftData
 import HanlinPlatformContracts
 
 enum HanlinConversationSurface: Equatable { case full, composer }
@@ -29,6 +31,56 @@ public final class HanlinConversationPresentation {
     public var draft: String {
         get { bridge.activeEndpoint?.currentMessage ?? "" }
         set { bridge.activeEndpoint?.message.wrappedValue = newValue }
+    }
+
+    /// Seeds only an empty draft owned by this exact displayed lifetime.
+    /// A pre-mount call throws and is never queued. Native edits take precedence;
+    /// this neither sends a message nor changes the selected conversation.
+    @discardableResult
+    public func seedDraftIfEmpty(_ text: String, for lifetime: HanlinConversationLifetime) throws -> Bool {
+        try Task.checkCancellation()
+        guard lifetime.context === context, lifetime.conversationID == conversationID else {
+            throw HanlinHostError.staleContext
+        }
+        try lifetime.validateMountedSource()
+        let record = try context.record(conversationID)
+        guard let endpoint = bridge.activeEndpoint,
+              bridge.expectedActiveSessionID == conversationID,
+              endpoint.sessionID == conversationID, endpoint.chatRecord === record,
+              endpoint.ownsDisplayedLifetime?(lifetime) == true else {
+            throw HanlinHostError.staleContext
+        }
+        try endpoint.validateInputOwner?()
+        try lifetime.validateMountedSource()
+        try Task.checkCancellation()
+        // Source/input validators may synchronously revoke or replace the mount.
+        guard let current = bridge.activeEndpoint,
+              bridge.expectedActiveSessionID == conversationID,
+              current.sessionID == conversationID,
+              current.registrationToken == endpoint.registrationToken,
+              current.chatRecord === record,
+              current.ownsDisplayedLifetime?(lifetime) == true else {
+            throw HanlinHostError.staleContext
+        }
+        let isBusy = current.isResponding.wrappedValue
+        let latestDraft = current.currentMessage
+        try Task.checkCancellation()
+        // Bindings and the native getter can also reenter. The final witness is
+        // pure and belongs to the actual ChatView owner; no host callback follows.
+        guard let original = bridge.activeEndpoint,
+              bridge.expectedActiveSessionID == conversationID,
+              original.sessionID == conversationID,
+              original.registrationToken == endpoint.registrationToken,
+              original.chatRecord === record,
+              record.id == conversationID, !record.isDeleted,
+              record.modelContext === context.modelContainer.mainContext,
+              original.ownsDisplayedLifetime?(lifetime) == true else {
+            throw HanlinHostError.staleContext
+        }
+        guard !isBusy else { throw HanlinComposerInputCommitError.busy }
+        guard latestDraft.isEmpty, !text.isEmpty else { return false }
+        original.message.wrappedValue = text
+        return true
     }
 
     public var capabilityAttachments: [HanlinCapabilityAttachment] {

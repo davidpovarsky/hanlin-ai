@@ -1,5 +1,6 @@
 import HanlinLocalization
 import Foundation
+import HanlinHostContracts
 import SwiftData
 import SwiftUI
 
@@ -35,18 +36,21 @@ public struct HanlinConversationView: View {
     private let context: HanlinApplicationContext
     private let destination: HanlinConversationDestination
     private let lifetime: HanlinConversationLifetime?
+    private let presentation: HanlinConversationPresentation?
 
     public init(context: HanlinApplicationContext, conversationID: UUID,
                 matchedMessageID: UUID? = nil) {
         self.context = context
         self.destination = .init(conversationID: conversationID, messageID: matchedMessageID)
         self.lifetime = nil
+        self.presentation = nil
     }
 
     public init(context: HanlinApplicationContext, destination: HanlinConversationDestination) {
         self.context = context
         self.destination = destination
         self.lifetime = nil
+        self.presentation = nil
     }
 
     /// Embeds the original UI with an explicit owner retirement boundary.
@@ -56,11 +60,35 @@ public struct HanlinConversationView: View {
         self.context = lifetime.context
         self.destination = .init(conversationID: lifetime.conversationID, messageID: matchedMessageID)
         self.lifetime = lifetime
+        self.presentation = nil
+    }
+
+    /// Exposes the same full ChatView's original Composer through a presentation.
+    /// The host retains both handles; this creates no second draft or controller.
+    public init(lifetime: HanlinConversationLifetime,
+                presentation: HanlinConversationPresentation,
+                matchedMessageID: UUID? = nil) throws {
+        guard presentation.context === lifetime.context,
+              presentation.conversationID == lifetime.conversationID else {
+            throw HanlinHostError.staleContext
+        }
+        try lifetime.validateSource()
+        self.context = lifetime.context
+        self.destination = .init(conversationID: lifetime.conversationID, messageID: matchedMessageID)
+        self.lifetime = lifetime
+        self.presentation = presentation
     }
 
     public var body: some View {
-        HanlinResolvedConversationView(destination: destination, lifetime: lifetime)
-            .hanlinApplicationContext(context)
+        Group {
+            if let presentation {
+                HanlinResolvedConversationView(destination: destination, lifetime: lifetime)
+                    .environment(\.hanlinComposerSessionBridge, presentation.bridge)
+            } else {
+                HanlinResolvedConversationView(destination: destination, lifetime: lifetime)
+            }
+        }
+        .hanlinApplicationContext(context)
     }
 }
 

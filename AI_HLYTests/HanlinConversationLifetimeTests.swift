@@ -96,12 +96,30 @@ struct HanlinConversationLifetimeTests {
     /// owner; these cases cannot pass through a standalone lifetime-only binding.
     private func withMountedConversation(_ f: AppFixture,
         operation: () async throws -> Void) async throws {
+        try await withMountedConversation(f, presentation: nil, lifetime: f.lifetime) { _ in
+            try await operation()
+        }
+    }
+
+    /// The legacy path remains unchanged. The opt-in path waits for the actual
+    /// original endpoint and pure owner witness, never model/send readiness.
+    private func withMountedConversation(_ f: AppFixture,
+        presentation: HanlinConversationPresentation?,
+        lifetime: HanlinConversationLifetime,
+        operation: (UIWindow) async throws -> Void) async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             .first { $0.activationState == .foregroundActive })
         let previous = scene.windows.first { $0.isKeyWindow }
         let window = UIWindow(windowScene: scene)
         window.frame = scene.coordinateSpace.bounds
-        let host = UIHostingController(rootView: HanlinConversationView(lifetime: f.lifetime))
+        let view: HanlinConversationView
+        if let presentation {
+            view = try HanlinConversationView(lifetime: lifetime,
+                presentation: presentation, matchedMessageID: nil)
+        } else {
+            view = HanlinConversationView(lifetime: lifetime)
+        }
+        let host = UIHostingController(rootView: view)
         window.rootViewController = host
         host.loadViewIfNeeded()
         window.makeKeyAndVisible()
@@ -111,14 +129,347 @@ struct HanlinConversationLifetimeTests {
             window.rootViewController = nil
             previous?.makeKey()
         }
+        func originalEndpointIsMounted() -> Bool {
+            guard lifetime.isBound else { return false }
+            guard let presentation else { return true }
+            guard let endpoint = presentation.bridge.activeEndpoint,
+                  presentation.bridge.expectedActiveSessionID == lifetime.conversationID,
+                  endpoint.sessionID == lifetime.conversationID,
+                  endpoint.chatRecord === f.record,
+                  endpoint.ownsDisplayedLifetime?(lifetime) == true else { return false }
+            return true
+        }
         let deadline = Date().addingTimeInterval(10)
-        while !f.lifetime.isBound, Date() < deadline {
+        while !originalEndpointIsMounted(), Date() < deadline {
             try await Task.sleep(for: .milliseconds(20))
         }
-        try #require(f.lifetime.isBound && host.view.window === window && window.isKeyWindow)
-        try f.lifetime.validateMountedSource()
-        #expect(!f.lifetime.admits(owner: f.owner, sourceID: f.sceneID))
-        try await operation()
+        try #require(originalEndpointIsMounted() && host.view.window === window && window.isKeyWindow)
+        try lifetime.validateMountedSource()
+        try #require(originalEndpointIsMounted())
+        #expect(!lifetime.admits(owner: f.owner, sourceID: f.sceneID))
+        try await operation(window)
+    }
+
+    /// Both endpoint values come from two real mounted ChatViews over the same
+    /// original application and row. No test supplies an owner predicate.
+    private func withTwoMountedOriginalOwners(_ f: AppFixture,
+        presentation: HanlinConversationPresentation,
+        operation: (HanlinActiveComposerSessionBridge.Endpoint,
+                    HanlinConversationLifetime,
+                    HanlinActiveComposerSessionBridge.Endpoint) async throws -> Void) async throws {
+        try await withMountedConversation(f, presentation: presentation, lifetime: f.lifetime) { _ in
+            let first = try #require(presentation.bridge.activeEndpoint)
+            try #require(first.ownsDisplayedLifetime?(f.lifetime) == true)
+            let source = f.source
+            let secondLifetime = try HanlinConversationLifetime(
+                context: f.application, conversationID: #require(f.record.id),
+                executionSceneID: UUID(), validateSource: {
+                    guard source.current else { throw HanlinHostError.staleContext }
+                })
+            do {
+                try await withMountedConversation(f, presentation: presentation,
+                    lifetime: secondLifetime) { _ in
+                    let second = try #require(presentation.bridge.activeEndpoint)
+                    try f.lifetime.validateMountedSource()
+                    try secondLifetime.validateMountedSource()
+                    try #require(first.chatRecord === second.chatRecord)
+                    try #require(first.sessionID == second.sessionID)
+                    try #require(first.registrationToken != second.registrationToken)
+                    try #require(second.ownsDisplayedLifetime?(secondLifetime) == true)
+                    try #require(second.ownsDisplayedLifetime?(f.lifetime) == false)
+                    try await operation(first, secondLifetime, second)
+                }
+                try await secondLifetime.invalidateAndDrain()
+            } catch {
+                let original = error
+                try? await secondLifetime.invalidateAndDrain()
+                throw original
+            }
+        }
+    }
+
+    @MainActor private final class SeedObservation {
+        var writes = 0
+        var sends = 0
+        var cancellations = 0
+    }
+
+    /// Keep the real native draft binding and owner witness. These counters
+    /// observe unexpected requests without starting a model/network operation.
+    private func observingOriginalEndpoint(
+        _ original: HanlinActiveComposerSessionBridge.Endpoint,
+        observation: SeedObservation
+    ) -> HanlinActiveComposerSessionBridge.Endpoint {
+        var endpoint = original
+        let originalMessage = original.message
+        endpoint.message = Binding(get: { originalMessage.wrappedValue }, set: {
+            observation.writes += 1
+            originalMessage.wrappedValue = $0
+        })
+        endpoint.onSendUser = { observation.sends += 1 }
+        endpoint.onSendObserve = { observation.sends += 1 }
+        endpoint.onCancel = { observation.cancellations += 1 }
+        return endpoint
+    }
+
+    private func originalComposerTextView(in window: UIWindow) throws -> UITextView {
+        func matches(in view: UIView) -> [UITextView] {
+            var result: [UITextView] = []
+            if let editor = view as? UITextView,
+               editor.accessibilityIdentifier == "hanlin-chat-input" {
+                result.append(editor)
+            }
+            for child in view.subviews { result.append(contentsOf: matches(in: child)) }
+            return result
+        }
+        let editors = matches(in: window)
+        try #require(editors.count == 1)
+        let editor = try #require(editors.first)
+        try #require(editor.window === window && window.isKeyWindow)
+        return editor
+    }
+
+    @Test
+    func sourceSeedBeforeMountDoesNotQueueAReplay() async throws {
+        try await withApp { f in
+            let presentation = try HanlinConversationPresentation(
+                context: f.application, conversationID: #require(f.record.id))
+            #expect(presentation.bridge.activeEndpoint == nil)
+            #expect(throws: HanlinHostError.staleContext) {
+                _ = try presentation.seedDraftIfEmpty("Rejected before mount", for: f.lifetime)
+            }
+            try await withMountedConversation(f, presentation: presentation, lifetime: f.lifetime) { _ in
+                #expect(presentation.draft.isEmpty)
+                // Give ordinary appearance/update work a turn; no rejected seed
+                // may be retained and replayed when the endpoint becomes ready.
+                try await Task.sleep(for: .milliseconds(100))
+                #expect(presentation.draft.isEmpty)
+                let original = try #require(presentation.bridge.activeEndpoint)
+                let observation = SeedObservation()
+                presentation.bridge.update(endpoint:
+                    observingOriginalEndpoint(original, observation: observation))
+                #expect(try presentation.seedDraftIfEmpty("Explicit mounted retry", for: f.lifetime))
+                #expect(Data(presentation.draft.utf8) == Data("Explicit mounted retry".utf8))
+                #expect(observation.writes == 1 && observation.sends == 0)
+                #expect(f.record.messages?.isEmpty != false)
+            }
+        }
+    }
+
+    @Test
+    func mountedSourceSeedWritesTheOriginalDraftOnceWithoutSending() async throws {
+        try await withApp { f in
+            let presentation = try HanlinConversationPresentation(
+                context: f.application, conversationID: #require(f.record.id))
+            try await withMountedConversation(f, presentation: presentation, lifetime: f.lifetime) { window in
+                let original = try #require(presentation.bridge.activeEndpoint)
+                try #require(original.currentMessage.isEmpty && !original.isResponding.wrappedValue)
+                let observation = SeedObservation()
+                presentation.bridge.update(endpoint:
+                    observingOriginalEndpoint(original, observation: observation))
+                let selectedText = "Selected note שלום 👩🏽‍💻\nSecond line"
+                #expect(try presentation.seedDraftIfEmpty(selectedText, for: f.lifetime))
+                #expect(Data(original.currentMessage.utf8) == Data(selectedText.utf8))
+                #expect(Data(presentation.draft.utf8) == Data(selectedText.utf8))
+                #expect(observation.writes == 1)
+                #expect(try presentation.seedDraftIfEmpty("Must not replace", for: f.lifetime) == false)
+                #expect(observation.writes == 1 && observation.sends == 0 && observation.cancellations == 0)
+                #expect(f.record.messages?.isEmpty != false)
+                #expect(!presentation.isRunning)
+                let editor = try originalComposerTextView(in: window)
+                let deadline = Date().addingTimeInterval(2)
+                while editor.text != selectedText, Date() < deadline {
+                    try await Task.sleep(for: .milliseconds(20))
+                }
+                #expect(Data(editor.text.utf8) == Data(selectedText.utf8))
+                #expect(f.record.messages?.isEmpty != false)
+                #expect(!presentation.isRunning)
+            }
+        }
+    }
+
+    @Test(arguments: ["Existing unsent draft", " \n", "e\u{301} שלום"])
+    func mountedSourceSeedPreservesExistingOriginalDraft(existing: String) async throws {
+        try await withApp { f in
+            let presentation = try HanlinConversationPresentation(
+                context: f.application, conversationID: #require(f.record.id))
+            try await withMountedConversation(f, presentation: presentation, lifetime: f.lifetime) { _ in
+                presentation.draft = existing
+                let original = try #require(presentation.bridge.activeEndpoint)
+                let observation = SeedObservation()
+                presentation.bridge.update(endpoint:
+                    observingOriginalEndpoint(original, observation: observation))
+                #expect(try presentation.seedDraftIfEmpty("Selected note", for: f.lifetime) == false)
+                #expect(Data(original.currentMessage.utf8) == Data(existing.utf8))
+                #expect(Data(presentation.draft.utf8) == Data(existing.utf8))
+                #expect(observation.writes == 0 && observation.sends == 0)
+            }
+        }
+    }
+
+    @Test
+    func mountedSourceSeedPreservesNativeTextAheadOfTheRenderedBinding() async throws {
+        try await withApp { f in
+            let presentation = try HanlinConversationPresentation(
+                context: f.application, conversationID: #require(f.record.id))
+            try await withMountedConversation(f, presentation: presentation, lifetime: f.lifetime) { window in
+                let original = try #require(presentation.bridge.activeEndpoint)
+                try #require(original.currentMessage.isEmpty)
+                let editor = try originalComposerTextView(in: window)
+                try #require(editor.isEditable && editor.isUserInteractionEnabled)
+                try #require(editor.becomeFirstResponder())
+                try #require(editor.text.isEmpty)
+                let pending = "Native pending שלום 👩🏽‍💻"
+                editor.insertText(pending)
+                let readOriginalState = try #require(original.readCurrentMessageState)
+                let nativeState = try #require(readOriginalState())
+                try #require(Data(nativeState.text.utf8) == Data(pending.utf8))
+                let observation = SeedObservation()
+                var intercepted = observingOriginalEndpoint(original, observation: observation)
+                let originalMessage = original.message
+                // Reproduce an older rendered Binding while retaining the same
+                // actual native draft getter and original write destination.
+                intercepted.message = Binding(get: { "" }, set: {
+                    observation.writes += 1
+                    originalMessage.wrappedValue = $0
+                })
+                presentation.bridge.update(endpoint: intercepted)
+                #expect(try presentation.seedDraftIfEmpty("Must not overwrite native typing",
+                    for: f.lifetime) == false)
+                #expect(Data(editor.text.utf8) == Data(pending.utf8))
+                #expect(Data(original.currentMessage.utf8) == Data(pending.utf8))
+                #expect(observation.writes == 0 && observation.sends == 0)
+            }
+        }
+    }
+
+    @Test
+    func sameRowDifferentMountedLifetimeCannotSeedTheDisplayedOwner() async throws {
+        try await withApp { f in
+            let presentation = try HanlinConversationPresentation(
+                context: f.application, conversationID: #require(f.record.id))
+            try await withTwoMountedOriginalOwners(f, presentation: presentation) { first, _, second in
+                try #require(first.currentMessage.isEmpty && second.currentMessage.isEmpty)
+                let observation = SeedObservation()
+                presentation.bridge.update(endpoint:
+                    observingOriginalEndpoint(second, observation: observation))
+                #expect(throws: HanlinHostError.staleContext) {
+                    _ = try presentation.seedDraftIfEmpty("Wrong displayed lifetime", for: f.lifetime)
+                }
+                #expect(first.currentMessage.isEmpty && second.currentMessage.isEmpty)
+                #expect(observation.writes == 0 && observation.sends == 0)
+            }
+        }
+    }
+
+    @Test
+    func revokedMountedLifetimeCannotSeedTheOriginalDraft() async throws {
+        try await withApp { f in
+            let presentation = try HanlinConversationPresentation(
+                context: f.application, conversationID: #require(f.record.id))
+            try await withMountedConversation(f, presentation: presentation, lifetime: f.lifetime) { _ in
+                let original = try #require(presentation.bridge.activeEndpoint)
+                try #require(original.currentMessage.isEmpty)
+                let observation = SeedObservation()
+                presentation.bridge.update(endpoint:
+                    observingOriginalEndpoint(original, observation: observation))
+                f.lifetime.invalidate()
+                #expect(throws: HanlinHostError.staleContext) {
+                    _ = try presentation.seedDraftIfEmpty("Revoked source", for: f.lifetime)
+                }
+                #expect(original.currentMessage.isEmpty)
+                #expect(observation.writes == 0 && observation.sends == 0)
+            }
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func inputValidationChangingTheEndpointOrRouteRefusesSourceSeed(changeRoute: Bool) async throws {
+        try await withApp { f in
+            let presentation = try HanlinConversationPresentation(
+                context: f.application, conversationID: #require(f.record.id))
+            try await withMountedConversation(f, presentation: presentation, lifetime: f.lifetime) { _ in
+                let original = try #require(presentation.bridge.activeEndpoint)
+                try #require(original.currentMessage.isEmpty)
+                let observation = SeedObservation()
+                var intercepted = observingOriginalEndpoint(original, observation: observation)
+                let originalValidation = original.validateInputOwner
+                var armed = false
+                intercepted.validateInputOwner = {
+                    try originalValidation?()
+                    guard armed else { return }
+                    armed = false
+                    if changeRoute {
+                        presentation.bridge.expectedActiveSessionID = UUID()
+                    } else {
+                        presentation.bridge.unregister(sessionID: original.sessionID,
+                            token: original.registrationToken)
+                    }
+                }
+                presentation.bridge.update(endpoint: intercepted)
+                defer {
+                    presentation.bridge.expectedActiveSessionID = original.sessionID
+                    if original.ownsDisplayedLifetime?(f.lifetime) == true {
+                        presentation.bridge.register(endpoint: original)
+                    }
+                }
+                armed = true
+                #expect(throws: HanlinHostError.staleContext) {
+                    _ = try presentation.seedDraftIfEmpty("Stale after validation", for: f.lifetime)
+                }
+                #expect(!armed)
+                #expect(original.currentMessage.isEmpty)
+                #expect(observation.writes == 0 && observation.sends == 0)
+            }
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func draftOrBusyGetterReplacingTheActualMountedGenerationRefusesSeed(fromDraftGetter: Bool) async throws {
+        try await withApp { f in
+            let presentation = try HanlinConversationPresentation(
+                context: f.application, conversationID: #require(f.record.id))
+            try await withTwoMountedOriginalOwners(f, presentation: presentation) { first, _, second in
+                try #require(first.currentMessage.isEmpty && second.currentMessage.isEmpty)
+                try #require(!first.isResponding.wrappedValue && !second.isResponding.wrappedValue)
+                let observation = SeedObservation()
+                var intercepted = observingOriginalEndpoint(first, observation: observation)
+                var armed = false
+                if fromDraftGetter {
+                    let originalRead = try #require(first.readCurrentMessageState)
+                    intercepted.readCurrentMessageState = {
+                        if armed {
+                            armed = false
+                            presentation.bridge.register(endpoint: second)
+                        }
+                        return originalRead()
+                    }
+                } else {
+                    let originalBusy = first.isResponding
+                    intercepted.isResponding = Binding(get: {
+                        if armed {
+                            armed = false
+                            presentation.bridge.register(endpoint: second)
+                        }
+                        return originalBusy.wrappedValue
+                    }, set: { originalBusy.wrappedValue = $0 })
+                }
+                // Installing an endpoint snapshots it. Arm only afterward so
+                // the side effect occurs inside the API under test.
+                presentation.bridge.register(endpoint: intercepted)
+                defer { presentation.bridge.register(endpoint: second) }
+                try #require(presentation.bridge.activeEndpoint?.registrationToken == first.registrationToken)
+                try #require(first.ownsDisplayedLifetime?(f.lifetime) == true)
+                armed = true
+                #expect(throws: HanlinHostError.staleContext) {
+                    _ = try presentation.seedDraftIfEmpty("Stale after a live getter", for: f.lifetime)
+                }
+                #expect(!armed)
+                #expect(presentation.bridge.activeEndpoint?.registrationToken == second.registrationToken)
+                #expect(first.currentMessage.isEmpty && second.currentMessage.isEmpty)
+                #expect(observation.writes == 0 && observation.sends == 0)
+            }
+        }
     }
 
     @Test
