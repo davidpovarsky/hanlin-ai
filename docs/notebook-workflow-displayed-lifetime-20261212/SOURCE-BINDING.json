@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "base": "8f1a87b73abe2fb700b4926447b3481a5b6b834d",
+  "patch": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/displayed-workflow-implementation-01/CANDIDATE04.diff",
+    "sha256": "76fef95f36cead45f86e58f5fcffaeaa8853d8e47c25b071dcec7945d575ad1e",
+    "bytes": 61452
+  },
+  "source": [
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkflowRunsView.swift",
+      "sha256": "9e23fd9fbd47e0c0100b5aef7f7b5787837e811ca90e36dd92c08a33ed08eb7f",
+      "bytes": 30424
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowRunCenter.swift",
+      "sha256": "64e533e79c01f11d9d6fb796bb478d090fbe613492d18462de5cfca88771f869",
+      "bytes": 22059
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "sha256": "a90ffdd89f6b56edcfaa5f2bb5695f70c65238f6ff2ee9b12eaa2c166cf49278",
+      "bytes": 49135
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+      "sha256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+      "bytes": 20718
+    }
+  ],
+  "rootProducerDependency": "37f456e0eba593e1d26e29c6060e7f67a76fb8c7",
+  "workspaceDependency": "0b37105c479991aa072c9e301a0e31d49f62ab54",
+  "compile": "NOT_RUN",
+  "native": "NOT_RUN",
+  "testMethods": [
+    "unmountedOrRetiredSourceCannotCreateAStandaloneConversation",
+    "originalChildTargetKeepsItsOwnConversationAndCanonicalWorkflow",
+    "oldRequestRetirementCannotCancelAReplacementOnTheSameController",
+    "reentrantCenterRegistrationFailureStopsOnlyItsCapturedOriginalToken",
+    "actualOriginalProjectionWriteFailureSurvivesCompletionAndTerminalDrain",
+    "ordinaryAdmissionRefusalDoesNotBecomeATerminalWriteFailure",
+    "terminalBeforeOriginalTaskEntryStillJoinsThatTaskAndDoesNotDispatch",
+    "closedPanelRejectsControlAndExportWithoutRewritingOriginalReceipts",
+    "rootOwnerCheckDoesNotRetargetARecordedWorkflowChild"
+  ],
+  "macAllocation": 0
+}
