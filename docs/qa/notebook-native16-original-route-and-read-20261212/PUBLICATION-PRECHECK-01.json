@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "status": "PUBLICATION_PREFLIGHT_REFUSED_BEFORE_INDEX_OR_COMMIT",
+  "cause": "Five exact owned .log artifacts are omitted by ordinary untracked-file enumeration; no unrelated files or tracked source changes. Explicit scoped forced add retains the authorized raw evidence without changing ignore policy.",
+  "reconciliation": {
+    "head": "0a991a16836f7bd6f7977642557faa0b1f8cee26",
+    "status": "?? docs/qa/notebook-native16-original-route-and-read-20261212/\n",
+    "notReported": [
+      "docs/qa/notebook-native16-original-route-and-read-20261212/actual-dispatch-01/create-own-evidence.log",
+      "docs/qa/notebook-native16-original-route-and-read-20261212/actual-dispatch-01/physical-refusal-supplement.log",
+      "docs/qa/notebook-native16-original-route-and-read-20261212/actual-dispatch-01/physical.log",
+      "docs/qa/notebook-native16-original-route-and-read-20261212/actual-dispatch-01/stage-read-script.log",
+      "docs/qa/notebook-native16-original-route-and-read-20261212/actual-dispatch-01/worker.log"
+    ],
+    "unrelated": [],
+    "ignored": ""
+  }
+}

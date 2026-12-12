@@ -1,0 +1,190 @@
+--- original-f9a3
++++ notebookkit16-read
+@@ -1,29 +1,27 @@
+ #!/usr/bin/env python3
+-"""One bounded read of the original Session15/Workspace14 inputs and caches.
++"""One bounded read of the original NotebookKit close11 inputs and caches.
+ No resolve, compiler, restore, source/cache mutation or native acceptance.
+ --close independently binds the original two-sample/normal-lock return protocol.
+ """
+ from pathlib import Path
+ import datetime, fcntl, hashlib, json, os, re, signal, stat, subprocess, sys, time
+ 
+-ROOT = Path("/Users/m1/builds/notebook-torah-final-010da439")
+-E = ROOT / "sefaria2-known-inputs-qualification-01"
+-LOCKS = [Path("/Users/m1/.local/state/mac-storage/locks") / n for n in (
+-    "d23e592e545e6b56021efaf3.workspace.lock",
+-    "531d350288f23d256d9f2e49.packages.lock")]
+-BASELINE = ROOT / "source/Packages/NotebookTorahIntegration/Package.resolved"
+-LOCK_SHA = "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189"
+-MANIFEST = ROOT / "native-workspace14-b0f404c/SOURCE-MANIFEST-b0f404c.json"
+-MANIFEST_SHA = "e89cf191d2ac132065211ec1495c7912012114adb6db44099a562f4f479b1309"
+-PINS = [{"identity":"beautiful-mermaid-swift","kind":"remoteSourceControl","location":"https://github.com/lukilabs/beautiful-mermaid-swift","state":{"revision":"6a23a29e91af8f5b3e9fc09945332ca193bd69ec","version":"1.0.4"}},{"identity":"elk-swift","kind":"remoteSourceControl","location":"https://github.com/lukilabs/elk-swift","state":{"revision":"32f8042e3509a4819f00ff9cd46e829ec2b26da0","version":"1.0.2"}},{"identity":"maktabah","kind":"remoteSourceControl","location":"https://github.com/davidpovarsky/Maktabah.git","state":{"revision":"a2a44d34d312fa2eb229a6b4e003ed88b068faad"}},{"identity":"swiftmath","kind":"remoteSourceControl","location":"https://github.com/mgriebling/SwiftMath","state":{"revision":"fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7","version":"1.7.3"}},{"identity":"swiftsoup","kind":"remoteSourceControl","location":"https://github.com/scinfu/SwiftSoup.git","state":{"revision":"8397a860c6955924b584c50c5265c6aac0970015","version":"2.14.4"}},{"identity":"torahinspectorkit","kind":"remoteSourceControl","location":"https://github.com/davidpovarsky/TorahInspectorKit.git","state":{"revision":"fc4b0aca347e6ad9f9172231b3f06d0fba184fea"}},{"identity":"zstd","kind":"remoteSourceControl","location":"https://github.com/facebook/zstd.git","state":{"revision":"f8745da6ff1ad1e7bab384bd1f9d742439278e99","version":"1.5.7"}}]
+-NAMES = {"maktabah":"Maktabah","swiftmath":"SwiftMath","swiftsoup":"SwiftSoup",
+-         "torahinspectorkit":"TorahInspectorKit","beautiful-mermaid-swift":"beautiful-mermaid-swift",
+-         "elk-swift":"elk-swift","zstd":"zstd"}
+-REPOS = {"maktabah":"Maktabah-7323c00d","swiftmath":"SwiftMath-843ed1ef",
+-         "swiftsoup":"SwiftSoup-04d4e63a","torahinspectorkit":"TorahInspectorKit-776a6c0e",
+-         "beautiful-mermaid-swift":"beautiful-mermaid-swift-b33dfee2",
+-         "elk-swift":"elk-swift-c0e11bee","zstd":"zstd-bc97cb5e"}
++ROOT = Path("/Users/m1/builds/notebook-miniapp-close-010da439")
++E = ROOT / "nativekit16-known-inputs-qualification-01"
++LOCKS = [ROOT / "native11-02/.run.lock"] + [Path("/Users/m1/.local/state/mac-storage/locks") / n for n in (
++    "dde899df3714561f81316351.workspace.lock",
++    "55bc72f51ba5154daa176d47.lock",
++    "e4c21eb7ee12213e52f381db.packages.lock")]
++BASELINE = ROOT / "source/Packages/NotebookKit/Package.resolved"
++LOCK_SHA = "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
++MANIFEST = ROOT / "inputs/SOURCE-b032809.json"
++MANIFEST_SHA = "803f33adcb9a035672db7ac3e6f182a4c3c98dcb1e4e884415d1f4a74370aa50"
++PINS = [{"identity":"beautiful-mermaid-swift","kind":"remoteSourceControl","location":"https://github.com/lukilabs/beautiful-mermaid-swift","state":{"revision":"6a23a29e91af8f5b3e9fc09945332ca193bd69ec","version":"1.0.4"}},{"identity":"elk-swift","kind":"remoteSourceControl","location":"https://github.com/lukilabs/elk-swift","state":{"revision":"32f8042e3509a4819f00ff9cd46e829ec2b26da0","version":"1.0.2"}},{"identity":"swiftmath","kind":"remoteSourceControl","location":"https://github.com/mgriebling/SwiftMath","state":{"revision":"fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7","version":"1.7.3"}},{"identity":"swiftsoup","kind":"remoteSourceControl","location":"https://github.com/scinfu/SwiftSoup.git","state":{"revision":"8397a860c6955924b584c50c5265c6aac0970015","version":"2.14.4"}}]
++NAMES = {"swiftmath":"SwiftMath","swiftsoup":"SwiftSoup",
++         "beautiful-mermaid-swift":"beautiful-mermaid-swift","elk-swift":"elk-swift"}
+ CACHE = Path("/Users/m1/caches/managed")
++LEASE = Path("/Users/m1/.local/state/mac-storage/leases/55bc72f51ba5154daa176d47.json")
++EXPECTED_PLAN = {"workspace":"/Users/m1/builds/notebook-miniapp-close-010da439/source","workspace_lock_key":"dde899df3714561f81316351.workspace.lock","project":"Notebook","profile":"macOS-NotebookEmbeddedContentClose-Debug","job_key":"55bc72f51ba5154daa176d47","package_key":"e4c21eb7ee12213e52f381db","derived":"/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47","sources":"/Users/m1/caches/managed/sources/55bc72f51ba5154daa176d47","packages":"/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"}
+ GIB = 1024 ** 3
+ DEADLINE_EPOCH = float(sys.argv[-1])
+ deadline = time.monotonic() + max(0, DEADLINE_EPOCH - time.time())
+@@ -206,45 +204,81 @@
+                           "availableRAMBytes":available,"RAMRequiredBytes":int(ram_required),
+                           "peerSHA256":sha(E/"PEER-JOIN.json"),"pressure":1}
+     assert available >= ram_required
+-    result["originalRoots"] = [metadata(p) for p in (ROOT,ROOT/"source",ROOT/"original-b849",BASELINE,MANIFEST,ROOT/"SOURCE-MANIFEST.json")]
++    result["originalRoots"] = [metadata(p) for p in (ROOT,ROOT/"source",BASELINE,MANIFEST)]
+     assert sha(BASELINE) == LOCK_SHA and sha(MANIFEST) == MANIFEST_SHA
+     manifest = json.loads(MANIFEST.read_bytes())
+-    assert manifest["notebookSHA"] == "b0f404cc318483f82bdd37d5e1dde0b2c30464f8"
+-    assert len(manifest["files"]) == 591
+-    for p in (BASELINE,MANIFEST,ROOT/"SOURCE-MANIFEST.json"):
++    assert manifest["sourceSHA"] == "b032809446cb046d011f75062256b1eb9068168a"
++    assert len(manifest["files"]) == 433
++    for p in (BASELINE,MANIFEST,ROOT/"native11-02/storage-plan.json",
++              ROOT/"native11-02/BUILD-RESULT.json",ROOT/"native11-02/RESULT.json",
++              ROOT/"native11-02/NATIVE-PHYSICAL-CLOSURE.json"):
+         if p.is_file() and not p.is_symlink():
+             result["protectedHashes"][str(p)] = sha(p)
+     mismatches = []
+     for row in manifest["files"]:
+         assert time.monotonic() < active_deadline
+-        p = ROOT / row["path"]
+-        if row["gitMode"] == "120000":
+-            okay = p.is_symlink() and p.resolve().is_relative_to(ROOT)
+-            body = os.readlink(p).encode() if p.is_symlink() else b""
+-        else:
+-            okay = p.is_file() and not p.is_symlink() and (p.stat().st_mode & 0o777) == int(row["gitMode"][-3:],8)
+-            body = p.read_bytes() if p.is_file() and not p.is_symlink() else b""
++        p = ROOT / "source" / row["path"]
++        okay = p.is_file() and not p.is_symlink() and (p.stat().st_mode & 0o777) == int(row["mode"],8)
++        body = p.read_bytes() if p.is_file() and not p.is_symlink() else b""
+         blob = hashlib.sha1(("blob " + str(len(body)) + "\0").encode()+body).hexdigest()
+         if not okay or hashlib.sha256(body).hexdigest() != row["sha256"] or blob != row["gitBlob"]:
+             mismatches.append(row["path"])
+-    result["historicalSource"] = {"manifestSHA256":MANIFEST_SHA,"inputs":591,"mismatches":mismatches}
++    result["historicalSource"] = {"manifestSHA256":MANIFEST_SHA,"inputs":433,
++                                  "sourceSHA":manifest["sourceSHA"],"mismatches":mismatches}
+     rc, value, _ = run_read(["/Users/m1/.local/bin/mac-storage","plan",
+-        "--workspace",str(ROOT/"source"),"--project","NotebookTorahIntegration",
+-        "--profile","macOS-TorahSession15-Final-010da439","--dependency-file",str(BASELINE)])
++        "--workspace",str(ROOT/"source"),"--project","Notebook",
++        "--profile","macOS-NotebookEmbeddedContentClose-Debug","--dependency-file",str(BASELINE)])
+     assert rc == 0
+     plan = json.loads(value)
+     result["plan"] = plan
+-    assert plan == {'workspace': '/Users/m1/builds/notebook-torah-final-010da439/source', 'workspace_lock_key': 'd23e592e545e6b56021efaf3.workspace.lock', 'project': 'NotebookTorahIntegration', 'profile': 'macOS-TorahSession15-Final-010da439', 'job_key': '5bb556151acc996a1d3c3da6', 'package_key': '531d350288f23d256d9f2e49', 'derived': '/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6', 'sources': '/Users/m1/caches/managed/sources/5bb556151acc996a1d3c3da6', 'packages': '/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49'}
+-    assert plan["job_key"] == "5bb556151acc996a1d3c3da6" and plan["package_key"] == "531d350288f23d256d9f2e49"
+-    assert plan["workspace_lock_key"] == LOCKS[0].name and plan["workspace"] == str(ROOT/"source")
+-    roots = [(CACHE/"derived/5bb556151acc996a1d3c3da6/checkouts",NAMES,"checkout"),
+-             (CACHE/"sources/5bb556151acc996a1d3c3da6/checkouts",NAMES,"checkout"),
+-             (CACHE/"sources/fddd7ec0c358609bbf733708/checkouts",NAMES,"checkout"),
+-             (CACHE/"packages/531d350288f23d256d9f2e49/repositories",REPOS,"bare")]
+-    result["cacheRoots"] = [metadata(p) for p,_,_ in roots]
+-    for folder,names,kind in roots:
+-        for pin in PINS:
+-            path = folder / names[pin["identity"]]
++    assert plan == EXPECTED_PLAN
++    result["lease"] = metadata(LEASE)
++    if result["lease"]["exists"]:
++        assert LEASE.is_file() and not LEASE.is_symlink()
++        lease_bytes = LEASE.read_bytes()
++        lease = json.loads(lease_bytes)
++        result["protectedHashes"][str(LEASE)] = hashlib.sha256(lease_bytes).hexdigest()
++        result["lease"].update(sha256=result["protectedHashes"][str(LEASE)],
++            fields={k:lease.get(k) for k in ("state","status","pid","started_at","finished_at",
++                       "startedAt","finishedAt","owner","job_key","workspace") if k in lease})
++    result["workspaceStates"] = []
++    for p in (CACHE/"derived/55bc72f51ba5154daa176d47/workspace-state.json",
++              CACHE/"sources/55bc72f51ba5154daa176d47/workspace-state.json"):
++        row = metadata(p)
++        if row["exists"] and p.is_file() and not p.is_symlink():
++            row["sha256"] = sha(p)
++            result["protectedHashes"][str(p)] = row["sha256"]
++            state = json.loads(p.read_bytes())
++            row["topLevelKeys"] = sorted(state)
++            obj = state.get("object",state)
++            row["dependencyCount"] = len(obj.get("dependencies",[]))
++        result["workspaceStates"].append(row)
++    roots = [(CACHE/"derived/55bc72f51ba5154daa176d47/checkouts","checkout"),
++             (CACHE/"sources/55bc72f51ba5154daa176d47/checkouts","checkout"),
++             (CACHE/"packages/e4c21eb7ee12213e52f381db/repositories","bare")]
++    result["cacheRoots"] = [metadata(p) for p,_ in roots]
++    for folder,kind in roots:
++        candidates = []
++        if kind == "checkout":
++            candidates = [(folder/NAMES[pin["identity"]],pin) for pin in PINS]
++        elif folder.exists():
++            assert folder.is_dir() and not folder.is_symlink()
++            children = sorted(folder.iterdir())
++            assert len(children) <= 16
++            for path in children:
++                row = metadata(path)
++                if not row["directory"] or row["symlink"]:
++                    result.setdefault("unqualifiedNamespaceEntries",[]).append(row)
++                    continue
++                rc, origin, _ = run_read(["/usr/bin/git","--no-optional-locks","-C",str(path),
++                                         "config","--get","remote.origin.url"])
++                matched = [pin for pin in PINS if origin.strip() == pin["location"]]
++                row.update(originReadExit=rc,originSHA256=hashlib.sha256(origin.encode()).hexdigest())
++                if rc != 0 or len(matched) != 1:
++                    result.setdefault("unqualifiedNamespaceEntries",[]).append(row)
++                    continue
++                candidates.append((path,matched[0]))
++        for path,pin in candidates:
+             row = metadata(path)
+             row.update(identity=pin["identity"],kind=kind,expectedRevision=pin["state"]["revision"])
+             result["cachePaths"].append(row)
+@@ -263,15 +297,26 @@
+             row["originMatchesExactly"] = rc == 0 and origin.strip() == pin["location"]
+             row["originSHA256"] = hashlib.sha256(origin.encode()).hexdigest()
+             row["cleanCheckout"] = "NOT_CHECKED_BY_THIS_METADATA_READ"
+-            if kind == "bare":
+-                packs = path / "objects/pack"
+-                row["packFiles"] = []
+-                if packs.is_dir() and not packs.is_symlink():
+-                    names_in_pack = sorted(packs.iterdir())
+-                    assert len(names_in_pack) <= 100
+-                    row["packFiles"] = [metadata(p) for p in names_in_pack if p.is_file() and not p.is_symlink()]
++    build_path = ROOT / "native11-02/BUILD-RESULT.json"
++    assert sha(build_path) == "713fd5aa96a5dc28d8d1640c411a56dd102433822929624f94d58c21cab98d21"
++    build = json.loads(build_path.read_bytes())
++    result["historicalProducts"] = []
++    for expected in build["builtTestExecutables"]:
++        p = Path(expected["path"])
++        assert p.is_relative_to(CACHE/"derived/55bc72f51ba5154daa176d47")
++        row = metadata(p)
++        row["historicalSHA256"] = expected["sha256"]
++        if p.is_file() and not p.is_symlink():
++            assert p.stat().st_size <= 128 * 1024 ** 2
++            row["actualSHA256"] = sha(p)
++            row["matchesHistorical"] = row["actualSHA256"] == expected["sha256"]
++            result["protectedHashes"][str(p)] = row["actualSHA256"]
++        result["historicalProducts"].append(row)
++    result["current731aSourceStaged"] = False
++    result["currentNative16Compiled"] = False
++    result["warmReuseQualified"] = False
+     result["status"] = "EXACT_INPUT_READ_COMPLETE"
+-    result["sourceStageQualified"] = not mismatches
++    result["historicalSourceQualified"] = not mismatches
+ except BaseException as error:
+     result["error"] = repr(error)
+ finally:

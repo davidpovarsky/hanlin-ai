@@ -1,0 +1,65 @@
+--- original-78de
++++ notebookkit16-read
+@@ -1,22 +1,22 @@
+ from pathlib import Path
+ import datetime, hashlib, json, os, selectors, signal, subprocess, sys, time
+-C=Path("/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control")
+-A=C/"actual-known-inputs-01"
+-E="/Users/m1/builds/notebook-torah-final-010da439/sefaria2-known-inputs-qualification-01"
+-EXPECTED="f9a3e08a9374f2f42b3ff317101a10caaf846aa085527d3f6dc5d061ea2b342f"
++C=Path("/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/nativekit16-original-input-qualification-01")
++A=C/"actual-dispatch-01"
++E="/Users/m1/builds/notebook-miniapp-close-010da439/nativekit16-known-inputs-qualification-01"
++EXPECTED="b8388550cdd2a91dc4474752c487b37d5068ea703aa079223eed9607dba8838d"
+ assert hashlib.sha256((C/"qualify_original_inputs.py").read_bytes()).hexdigest()==EXPECTED
+ A.mkdir(exist_ok=False)
+ started=time.time(); deadline=started+60
+ prefix=["sudo","-n","-u","d_povarsky","--"]
+ ssh=prefix+["ssh","-oBatchMode=yes","-oConnectTimeout=5","scaleway-mac"]
+ scp=prefix+["scp","-p","-oBatchMode=yes","-oConnectTimeout=5"]
+-targets=["agent-e6f2288e8ca740e481a2369c4de28709","agent-0e80c0871bea4a80bdf397acc3a9c03c","agent-be124d18093f4c47ba0bcb1781de807a"]
++targets=["agent-e6f2288e8ca740e481a2369c4de28709","agent-0e80c0871bea4a80bdf397acc3a9c03c","agent-137d4f38ed924d66aa5f89274edc929a"]
+ record={"startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"deadlineEpoch":deadline,"scriptSHA256":EXPECTED,"commands":[],"notifications":[],"MacScope":"PENDING_ENTRY"}
+ def save(name,data):
+  (A/name).write_text(json.dumps(data,indent=2)+"\n")
+ def notice(subject,body):
+  for target in targets:
+-  args=["/usr/bin/python3","/opt/project-heartbeat/agent_inbox.py","send","--agent","agent-137d4f38ed924d66aa5f89274edc929a","--to","agent:"+target,"--project","Notebook","--kind","update","--subject",subject,"--body",body]
++  args=["/usr/bin/python3","/opt/project-heartbeat/agent_inbox.py","send","--agent","agent-be124d18093f4c47ba0bcb1781de807a","--to","agent:"+target,"--project","Notebook","--kind","update","--subject",subject,"--body",body]
+   try:
+    r=subprocess.run(args,capture_output=True,text=True,timeout=3)
+    record["notifications"].append({"target":target,"returncode":r.returncode,"response":r.stdout})
+@@ -39,7 +39,8 @@
+  (A/(name+".log")).write_text(out)
+  save("TRANSPORT.json",record)
+  return p.returncode,out
+-peer={"observedAtEpoch":time.time(),"ownerReportedAt":"2026-12-12T08:46:12Z","receipt":"msg-6443fc948af349d3986f5f7048738449","reference":"PRO02-PEER-MAC1-SEFARIA2-READ-20261212T0845Z","actualDisposition":"P2 Mac1 and Mac2 scope0; P2 sequences0721 only after this actual handback. Root/Editor Mac1 scopes0. UI Mac2 FULLb474.","ownRAMGiB":0.25,"ownNEWBytes":33554432,"osDiskGiB":4,"osRAMGiB":2.5,"ordinaryDiskGiB":0.5,"ordinaryRAMGiB":0.5,"actualPeers":[]}
++peer=json.loads((C/"PEER-JOIN.json").read_bytes())
++assert 0 <= time.time() - peer["observedAtEpoch"] < 180
+ save("PEER-JOIN.json",peer)
+ peer_sha=hashlib.sha256((A/"PEER-JOIN.json").read_bytes()).hexdigest()
+ try:
+@@ -70,7 +71,7 @@
+     if "entry" in item and entry is None:
+      entry=item["entry"];record["actualEntry"]=entry;record["MacScope"]="ACTUAL_READ"
+      save("ACTUAL-ENTRY.json",entry)
+-     notice("ACTUAL Sefaria2 exact input read", "Mac1 read entered "+entry["at"]+" PID/private PG "+str(entry["pid"])+", own .25GiB RAM/32MiB NEW, same60s deadline. Exact source/cache metadata only, no resolver/build/restore. Native path "+E+". P2 actual msg6443 join consumed; physical handback follows automatically.")
++     notice("ACTUAL NotebookKit16 original input read", "Mac1 read entered "+entry["at"]+" PID/private PG "+str(entry["pid"])+", own .25GiB RAM/32MiB NEW, same60s deadline. Exact source/cache metadata only, no resolver/build/restore. Native path "+E+". Current P2 owner disposition bound in PEER-JOIN; physical handback follows automatically.")
+    else: sel.unregister(key.fileobj)
+   if p.poll() is not None and not sel.get_map(): break
+  out="".join(log);(A/"worker.log").write_text(out);row["returncode"]=p.wait();row["childReaped"]=True
+@@ -85,10 +86,13 @@
+  record["physical"]=closure
+  assert rc==0 and closure and closure["state"]=="PHYSICALLY_CLOSED"
+  (A/"native").mkdir()
++ import pwd
++ mirror_owner=pwd.getpwnam("d_povarsky")
++ os.chown(A/"native",mirror_owner.pw_uid,mirror_owner.pw_gid)
+  rc,_=call(scp+["scaleway-mac:"+E+"/*.json",str(A/"native")+"/"],"mirror-exact-raw",8)
+  record["rawMirrorExit"]=rc
+  record["MacScope"]="RETURNED"
+- notice("FULL Sefaria2 exact input read", "Mac1 actual read is physically FULL: "+closure["endedAt"]+", status "+closure["qualificationStatus"]+", free "+str(closure["freeBytes"])+"B. Two empty PID/PG samples and both original normal locks returned. Own .25GiB RAM/32MiB NEW returned; current0. No source stage/resolver/compiler/native run. Exact "+E+"/PHYSICAL-CLOSURE.json; resultSHA "+closure["resultSHA256"]+". P2 may take its actual next boundary; source/cache diagnosis follows from retained raw.")
++ notice("FULL NotebookKit16 original input read", "Mac1 actual read is physically FULL: "+closure["endedAt"]+", status "+closure["qualificationStatus"]+", free "+str(closure["freeBytes"])+"B. Two empty PID/PG samples and all four exact original locks returned. Own .25GiB RAM/32MiB NEW returned; current0. No source stage/resolver/compiler/native run. Exact "+E+"/PHYSICAL-CLOSURE.json; resultSHA "+closure["resultSHA256"]+". P2 may take its actual next boundary; source/cache diagnosis follows from retained raw.")
+ except BaseException as error:
+  record["error"]=repr(error)
+  record["MacScope"]="RETURNED" if (record.get("physical") or {}).get("state")=="PHYSICALLY_CLOSED" else "NOT_RETURNED_UNLESS_PHYSICAL_PROVED"

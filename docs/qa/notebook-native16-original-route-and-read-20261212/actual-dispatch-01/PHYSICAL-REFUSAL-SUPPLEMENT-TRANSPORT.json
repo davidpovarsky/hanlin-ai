@@ -1,0 +1,75 @@
+{
+  "startedAt": "2026-12-12T11:41:05.836764+00:00",
+  "endedAt": "2026-12-12T11:41:08.628811+00:00",
+  "returncode": 0,
+  "transportChildNaturallyReaped": true,
+  "sourceSHA256": "2b4aa06fede44e51c367c1b7a8713c12d295ad8bb6f853ccd74ab15c1f4106ca",
+  "stdoutSHA256": "8d0deb4dacc730115bf5462c08cd52fc49da89df93a47a8c80553c4be040421f",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "physical": {
+    "startedAt": "2026-12-12T11:41:07.301895+00:00",
+    "supplementPID": 49435,
+    "supplementPGID": 49435,
+    "status": "OWNED_READ_PHYSICALLY_CLOSED_AFTER_PRE_READ_REFUSAL",
+    "qualificationStatus": "QUALIFICATION_FAILED",
+    "qualificationSucceeded": false,
+    "sourceCacheProductsCapacityRead": "NOT_ENTERED",
+    "samples": [
+      {
+        "at": "2026-12-12T11:41:07.405565+00:00",
+        "matched": []
+      },
+      {
+        "at": "2026-12-12T11:41:08.566040+00:00",
+        "matched": []
+      }
+    ],
+    "resultSHA256": "d212d2214480d8bc8675ba6bb0b620060b27764d1c9d23578332c61c6156a06d",
+    "originalFailedCloserSHA256": "c7b0dab5897091c1c416fac528c98324651231c26af265e6c8aa0072320a5f97",
+    "locks": [
+      {
+        "path": "/Users/m1/builds/notebook-miniapp-close-010da439/native11-02/.run.lock",
+        "exists": true,
+        "mode": 420,
+        "uid": 501,
+        "gid": 20,
+        "dev": 16777232,
+        "ino": 144096195,
+        "bytes": 0,
+        "allocatedBytes": 0,
+        "symlink": false,
+        "directory": false
+      },
+      {
+        "path": "/Users/m1/.local/state/mac-storage/locks/dde899df3714561f81316351.workspace.lock",
+        "exists": false
+      },
+      {
+        "path": "/Users/m1/.local/state/mac-storage/locks/55bc72f51ba5154daa176d47.lock",
+        "exists": false
+      },
+      {
+        "path": "/Users/m1/.local/state/mac-storage/locks/e4c21eb7ee12213e52f381db.packages.lock",
+        "exists": true,
+        "mode": 420,
+        "uid": 501,
+        "gid": 20,
+        "dev": 16777232,
+        "ino": 149537680,
+        "bytes": 0,
+        "allocatedBytes": 0,
+        "symlink": false,
+        "directory": false
+      }
+    ],
+    "existingLocksAvailable": true,
+    "allOriginalLocksPresent": false,
+    "absentLocks": [
+      "/Users/m1/.local/state/mac-storage/locks/dde899df3714561f81316351.workspace.lock",
+      "/Users/m1/.local/state/mac-storage/locks/55bc72f51ba5154daa176d47.lock"
+    ],
+    "normalLocksReleased": true,
+    "endedAt": "2026-12-12T11:41:08.566219+00:00"
+  },
+  "supplementSHA256": "1a1043481c1ac94ad01cada50d4882f4b3e9b608445d111c7291ad2dce4d0d48"
+}

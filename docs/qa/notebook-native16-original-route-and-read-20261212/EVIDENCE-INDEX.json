@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "ACTUAL-PROVIDER-RESULT.json",
+      "sha256": "052d5f5b96489437f202ae6f268cf33052edb5807808402d291507044eb4ee48",
+      "bytes": 5448
+    },
+    {
+      "path": "CURRENT-OWNER-MESSAGES.json",
+      "sha256": "98f0e3563743edae8f1dec269ae92409f96830796814537709d3a7f0ee436a87",
+      "bytes": 25118
+    },
+    {
+      "path": "NATIVE16-SOURCE-AND-ORACLE.json",
+      "sha256": "648ef75159f03abaa3e8874cbd5ea3b635519cd0133631f299074ef1e559a9e7",
+      "bytes": 15804
+    },
+    {
+      "path": "ORIGINAL-QUALIFIER-REBIND.diff",
+      "sha256": "8322d6e9d293796c645066d2e3ecb147caa97cbde5b419b5e4cd62a27f839c50",
+      "bytes": 14443
+    },
+    {
+      "path": "ORIGINAL-SETUP-RECONCILIATION.json",
+      "sha256": "282d19eafb69c1e1a36377292c27889c305b2b41f4100f51522a68dee60f8888",
+      "bytes": 14227
+    },
+    {
+      "path": "ORIGINAL-TRANSPORT-REBIND.diff",
+      "sha256": "b9b2db14143157ee7f3e480510234e46a135d623878610f89cfb9a26b54c177e",
+      "bytes": 5856
+    },
+    {
+      "path": "PEER-JOIN.json",
+      "sha256": "62a74c9cc769f17dd87d429b04f896bdcbccef916b221d0819fde690d1ed06e9",
+      "bytes": 799
+    },
+    {
+      "path": "PUBLICATION-PRECHECK-01.json",
+      "sha256": "ebac7a28dfd54a10ed8850f535fd9e0ff1c47c47dd45a3cc4824c592c4416785",
+      "bytes": 1093
+    },
+    {
+      "path": "READ-BINDING.json",
+      "sha256": "338d57911d857c39b093561ca80b0d4663d5d52e8fd572485f4fd54805323081",
+      "bytes": 2450
+    },
+    {
+      "path": "READ-INTENT-NOTICES.json",
+      "sha256": "65701f6f7e4311c343af161d644ac8ab66ad644749573f6aad74ff08212a15a0",
+      "bytes": 483
+    },
+    {
+      "path": "README.md",
+      "sha256": "2efbb03007ce1f1dd1b5ede9ef347aa93cb7a4c8a8f12b50d7e095d58a7f1611",
+      "bytes": 1881
+    },
+    {
+      "path": "TRANSPORT-QUALIFY.py",
+      "sha256": "74eecfb932fb86e794d5ccbc9551749d6afff1fa354fb8ac4e7a69a30b1a73b8",
+      "bytes": 6362
+    },
+    {
+      "path": "actual-dispatch-01/ACTUAL-ENTRY.json",
+      "sha256": "e2c1315eee29957f4425772de268049993c42a414501e443041a91799f5c6c3b",
+      "bytes": 1130
+    },
+    {
+      "path": "actual-dispatch-01/PEER-JOIN.json",
+      "sha256": "62a74c9cc769f17dd87d429b04f896bdcbccef916b221d0819fde690d1ed06e9",
+      "bytes": 799
+    },
+    {
+      "path": "actual-dispatch-01/PHYSICAL-REFUSAL-SUPPLEMENT-SOURCE.py",
+      "sha256": "2b4aa06fede44e51c367c1b7a8713c12d295ad8bb6f853ccd74ab15c1f4106ca",
+      "bytes": 3292
+    },
+    {
+      "path": "actual-dispatch-01/PHYSICAL-REFUSAL-SUPPLEMENT-TRANSPORT.json",
+      "sha256": "93f32a01ae5fd067791e6cf3f9f58f5446159eac76ddb157eaff5b0299be6ee2",
+      "bytes": 2588
+    },
+    {
+      "path": "actual-dispatch-01/PHYSICAL-RETURN-NOTICES.json",
+      "sha256": "d214c97da74341afb1f9fed878f31f5b4cb883a11032f8bef3076009c7324a14",
+      "bytes": 723
+    },
+    {
+      "path": "actual-dispatch-01/TRANSPORT.json",
+      "sha256": "443de4f41f90e7972d66ee8f2147ea099f81c12df9eb0b0a4e6ee3d67d548385",
+      "bytes": 5539
+    },
+    {
+      "path": "actual-dispatch-01/create-own-evidence.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "actual-dispatch-01/native/ENTRY.json",
+      "sha256": "e2c1315eee29957f4425772de268049993c42a414501e443041a91799f5c6c3b",
+      "bytes": 1130
+    },
+    {
+      "path": "actual-dispatch-01/native/PHYSICAL-CLOSURE.json",
+      "sha256": "c7b0dab5897091c1c416fac528c98324651231c26af265e6c8aa0072320a5f97",
+      "bytes": 297
+    },
+    {
+      "path": "actual-dispatch-01/native/PHYSICAL-REFUSAL-SUPPLEMENT.json",
+      "sha256": "1a1043481c1ac94ad01cada50d4882f4b3e9b608445d111c7291ad2dce4d0d48",
+      "bytes": 1934
+    },
+    {
+      "path": "actual-dispatch-01/native/RESULT.json",
+      "sha256": "d212d2214480d8bc8675ba6bb0b620060b27764d1c9d23578332c61c6156a06d",
+      "bytes": 447
+    },
+    {
+      "path": "actual-dispatch-01/physical-refusal-supplement.log",
+      "sha256": "8d0deb4dacc730115bf5462c08cd52fc49da89df93a47a8c80553c4be040421f",
+      "bytes": 3888
+    },
+    {
+      "path": "actual-dispatch-01/physical-refusal-supplement.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "actual-dispatch-01/physical.log",
+      "sha256": "9e778897a1e7f68f5e6bf035e0e11defee39e8a2d76e576e2f2bca8d04c97cf9",
+      "bytes": 283
+    },
+    {
+      "path": "actual-dispatch-01/stage-read-script.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "actual-dispatch-01/worker.log",
+      "sha256": "85240947e8c29e3d4bddcfb3d0b43ff3ca4006383f3a0d1e296b669ba8f7272a",
+      "bytes": 1253
+    },
+    {
+      "path": "qualify_original_inputs.py",
+      "sha256": "b8388550cdd2a91dc4474752c487b37d5068ea703aa079223eed9607dba8838d",
+      "bytes": 18474
+    }
+  ]
+}

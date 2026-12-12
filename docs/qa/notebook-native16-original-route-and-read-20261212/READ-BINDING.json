@@ -1,0 +1,59 @@
+{
+  "bounds": {
+    "NEWBytes": 33554432,
+    "RAMGiB": 0.25,
+    "closureReserveSeconds": 35,
+    "minimumRAMGiB": 3.5,
+    "ordinaryDiskGiB": 0.5,
+    "osDiskGiB": 4,
+    "wholeSeconds": 60
+  },
+  "currentNative16": "NOT_RUN; source not staged and warm reuse not qualified",
+  "locks": [
+    "original native11-02 .run.lock",
+    "original workspace dde899",
+    "original managed job55bc",
+    "original packages e4c"
+  ],
+  "operation": "One original bounded read-only qualification; no source/cache/Products mutation or build",
+  "originalQualifier": "f9a3e08a9374f2f42b3ff317101a10caaf846aa085527d3f6dc5d061ea2b342f",
+  "originalTransport": "78de414314d654bbc4836b9e7e3559bd57473800d28a3473b2ff89971176fe35",
+  "preservedQualifierDefinitions": [
+    "now",
+    "sha",
+    "save",
+    "metadata",
+    "acquire",
+    "close_worker",
+    "run_read"
+  ],
+  "preservedTransportDefinitions": [
+    "save",
+    "call"
+  ],
+  "schemaVersion": 1,
+  "scope": "Exact original close11 root,55bc derived/source, e4c canonical package namespace and historical b032 manifest433. No foreign simulator/cache namespace.",
+  "source": [
+    {
+      "bytes": 18474,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/nativekit16-original-input-qualification-01/qualify_original_inputs.py",
+      "sha256": "b8388550cdd2a91dc4474752c487b37d5068ea703aa079223eed9607dba8838d"
+    },
+    {
+      "bytes": 6362,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/nativekit16-original-input-qualification-01/TRANSPORT-QUALIFY.py",
+      "sha256": "74eecfb932fb86e794d5ccbc9551749d6afff1fa354fb8ac4e7a69a30b1a73b8"
+    },
+    {
+      "bytes": 14443,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/nativekit16-original-input-qualification-01/ORIGINAL-QUALIFIER-REBIND.diff",
+      "sha256": "8322d6e9d293796c645066d2e3ecb147caa97cbde5b419b5e4cd62a27f839c50"
+    },
+    {
+      "bytes": 5856,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/nativekit16-original-input-qualification-01/ORIGINAL-TRANSPORT-REBIND.diff",
+      "sha256": "b9b2db14143157ee7f3e480510234e46a135d623878610f89cfb9a26b54c177e"
+    }
+  ],
+  "transportDifference": "Exact path/hash/sender/notice/actual peer binding plus own GCP mirror directory owner for the already authenticated d_povarsky SCP route. No helper/custody/deadline relaxation."
+}

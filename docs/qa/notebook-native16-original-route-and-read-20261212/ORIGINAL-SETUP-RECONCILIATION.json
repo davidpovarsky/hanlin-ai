@@ -1,0 +1,421 @@
+{
+  "schema": 1,
+  "kind": "ORIGINAL_CLOSE11_SETUP_AND_CURRENT_REFUSAL_RECONCILIATION",
+  "currentRead": {
+    "providerJob": "job_c7d4de92484c",
+    "entry": "2026-12-12T11:39:02.899877+00:00",
+    "pid": 48921,
+    "processGroup": 48921,
+    "wholeSeconds": 60,
+    "cleanupReserveSeconds": 35,
+    "scopeRAMBytes": 268435456,
+    "scopeNewBytes": 33554432,
+    "status": "FAILED_BEFORE_SUBSTANTIVE_READS",
+    "resultSHA256": "d212d2214480d8bc8675ba6bb0b620060b27764d1c9d23578332c61c6156a06d",
+    "failedCloserSHA256": "c7b0dab5897091c1c416fac528c98324651231c26af265e6c8aa0072320a5f97",
+    "physicalSupplement": {
+      "sha256": "1a1043481c1ac94ad01cada50d4882f4b3e9b608445d111c7291ad2dce4d0d48",
+      "at": "2026-12-12T11:41:08.566219+00:00",
+      "status": "OWNED_READ_PHYSICALLY_CLOSED_AFTER_PRE_READ_REFUSAL",
+      "sshNaturalReturn": "2026-12-12T11:41:08.628811+00:00"
+    },
+    "currentMacAllocation": 0,
+    "sourceCacheProductsAndCapacityRead": false,
+    "buildTestsResolveOrMutation": false,
+    "missingLocks": [
+      "/Users/m1/.local/state/mac-storage/locks/dde899df3714561f81316351.workspace.lock",
+      "/Users/m1/.local/state/mac-storage/locks/55bc72f51ba5154daa176d47.lock"
+    ],
+    "conclusions": [
+      "The worker refused at missing original-normal lock preimages, before sysctl/capacity/source/cache/Products commands.",
+      "The automatic closer failed at the same precondition; it was not accepted as physical closure.",
+      "The separate finite physical supplement proved the worker/private group absent twice and both existing same-inode locks free; missing paths stayed absent.",
+      "No lockfile, lease or source/cache entry was manufactured.",
+      "Original worker failure and original 60-second deadline remain unchanged; physical recovery is a distinct later operation."
+    ]
+  },
+  "setupSources": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-01/READY.json",
+      "sha256": "59575c9072c2899cb98d656a2bbf9d6dc7a7fe33738c6dd712d79669cdd9a265",
+      "bytes": 1805
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-01/PREPARATION.json",
+      "sha256": "699de6c422e8220824f51b70d9966a98b3b173412a64cfbecfe11009b8401304",
+      "bytes": 6097,
+      "keys": [
+        "schema",
+        "at",
+        "sourceSHA",
+        "sourceManifestSHA256",
+        "sourceFiles",
+        "sourceBytes",
+        "expectedTests",
+        "packet",
+        "packetBytes",
+        "packetSHA256",
+        "members",
+        "sourceChanges",
+        "scriptDeltas",
+        "state",
+        "allocationFilePresent",
+        "guiPlistCreated",
+        "compilerOrNativeInvoked",
+        "host",
+        "hostDelta",
+        "originalMac2Preparation"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-01/PREPARED.json",
+      "sha256": "394fad689a90949a4318cf2f0cb7c017b4cf55a4e1cca90dc3f6f3cdfb9dc127",
+      "bytes": 5743,
+      "keys": [
+        "state",
+        "directory",
+        "packet",
+        "packetBytes",
+        "packetSHA256",
+        "scriptHostDeltas",
+        "stageSHA256",
+        "sourceManifestSHA256",
+        "commands"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-01/COMMANDS.json",
+      "sha256": "c4f1051e1c40fc8cd92e79190205ef20bc1c109274b58cbcd9421542ae256373",
+      "bytes": 4349,
+      "keys": [
+        "schema",
+        "status",
+        "sourceSHA",
+        "sourceManifest",
+        "sourceManifestSHA256",
+        "executionDirectory",
+        "buildOnlyDispatch",
+        "testOnlyDispatch",
+        "originalBuildCommand",
+        "originalDiscoveryCommand",
+        "originalNativeCommand",
+        "freshAllocationFile",
+        "allocationPresent",
+        "originalAllocationKeys",
+        "allocationMaximumAgeSeconds",
+        "expectedCases",
+        "testOnlyRequiresVerifiedBuild",
+        "noGuiPlistOrLaunch",
+        "host",
+        "sshAlias"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-01/MAC1-PRESTAGE.json",
+      "sha256": "faca88bd02383269680ca20b9b53d485c91abbecec1f251e69b24498eb678992",
+      "bytes": 214,
+      "keys": [
+        "at",
+        "exitCode",
+        "stdout",
+        "stderr"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-01/MAC1-PRESTAGE-02.json",
+      "sha256": "2fbaa0eb5aba6933f8a030fd1f23327a05701773a3b25b6775d81c3ffe894303",
+      "bytes": 348,
+      "keys": [
+        "at",
+        "exitCode",
+        "stdout",
+        "stderr"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-01/MAC1-STAGING-SUMMARY.json",
+      "sha256": "6746a6207bcd7a80f43e31124eef27db4568df38e51247f220266887190f4efa",
+      "bytes": 800,
+      "keys": [
+        "at",
+        "exitCode",
+        "stdout",
+        "stderr"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-01/storage-plan.json",
+      "sha256": "b8d73ab035c900e191175ec2f774f61b6c3204bd9d5cc25317faae45ebd10d12",
+      "bytes": 536,
+      "keys": [
+        "workspace",
+        "workspace_lock_key",
+        "project",
+        "profile",
+        "job_key",
+        "package_key",
+        "derived",
+        "sources",
+        "packages"
+      ]
+    }
+  ],
+  "retainedControlReferences": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/PROVENANCE.json",
+      "sha256": "3380b4fda59af1dde6c66a9d13c9faafe5aa910a1428b0e4cb11543f47a8e722",
+      "bytes": 6738,
+      "keys": [
+        "schema",
+        "project",
+        "conversationID",
+        "agentID",
+        "sourceSHA",
+        "baseSHA",
+        "sourceCommits",
+        "branch",
+        "writeScope",
+        "review",
+        "localization",
+        "unchanged",
+        "acceptance",
+        "supersededPreparation",
+        "retention",
+        "recordedAt",
+        "diffCheck",
+        "actualChangedPaths",
+        "updatedAt",
+        "reviewHistory",
+        "nativeBuildAttempts",
+        "nextNativeAttempt",
+        "ownerContractHandoffs"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/PROVENANCE-18ab-staged.json",
+      "sha256": "b853fb040e0aee31098faf60523301890804a6ca1caebcfc4282cf0955dc64be",
+      "bytes": 4196,
+      "keys": [
+        "schema",
+        "project",
+        "conversationID",
+        "agentID",
+        "sourceSHA",
+        "baseSHA",
+        "sourceCommits",
+        "branch",
+        "writeScope",
+        "review",
+        "localization",
+        "unchanged",
+        "acceptance",
+        "supersededPreparation",
+        "retention",
+        "recordedAt",
+        "diffCheck",
+        "actualChangedPaths"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-01/stage_b5d41fe.py",
+      "sha256": "834ebd1f4ad7fda5d6362ed0b29dd793bcc6d1ff34a26ebb360ee8c0eef73902",
+      "bytes": 13194
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/native01/runner.py",
+      "sha256": "8896abbf289da3a5c400ba6443a65e7cf31b2c6625262b181c0fea3a97b706e9",
+      "bytes": 6610
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/native02/runner.py",
+      "sha256": "de8cfad89dc8adf5456c6cd202f29281819df0b8dc1d730cbd5280d54653f93e",
+      "bytes": 6618
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac2-warm-transfer/producer.py",
+      "sha256": "59dd328d2ebd92fbb29cb6cacba19fab963309d26758456e1027d08fd5873056",
+      "bytes": 7105
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac2-warm-transfer/importer.py",
+      "sha256": "317ecb1f649f745396a74f221926abad81bf7db1b4b02dd919e30e0c240d72f6",
+      "bytes": 10911
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/inputs/PACKET.json",
+      "sha256": "a28b8243b6bda2ba3c26654b69de069cdf39f0c682f4d548928e1747a2effcf0",
+      "bytes": 835,
+      "keys": [
+        "sourceSHA",
+        "packet",
+        "packetSHA256",
+        "packetBytes",
+        "sourceFileCount",
+        "sourceBytes",
+        "manifestSHA256",
+        "runnerSHA256",
+        "originalRunnerSHA256",
+        "helperSHA256",
+        "expectedTests",
+        "nativeStatus",
+        "scope"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac2-route-readonly/MAC1-WARM-INPUTS.json",
+      "sha256": "ac48b7b1ef7f1b1598e3a6a7f6b0cebb1f3b2bd6d0625b3380331ec0a80b6551",
+      "bytes": 6256405,
+      "keys": [
+        "schema",
+        "observedAt",
+        "host",
+        "sourceSHA",
+        "sourceManifestSHA256",
+        "records",
+        "summary",
+        "metadataDrift",
+        "verifiedCacheOrigins",
+        "cacheRoot",
+        "packageRoot",
+        "macStorageHelperSHA256",
+        "readOnly"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac2-warm-transfer/FROZEN-WARM-INPUTS.json",
+      "sha256": "26e5ebd69c27b91f4fb16a9390ca9bd5bfbf355fc772dbdef0087f40e274683c",
+      "bytes": 6256405,
+      "keys": [
+        "schema",
+        "observedAt",
+        "host",
+        "sourceSHA",
+        "sourceManifestSHA256",
+        "records",
+        "summary",
+        "metadataDrift",
+        "verifiedCacheOrigins",
+        "cacheRoot",
+        "packageRoot",
+        "macStorageHelperSHA256",
+        "readOnly"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac2-warm-transfer/FROZEN-RECEIPT.json",
+      "sha256": "0a1008c669e7f6d2aaa369344f3ee784b1832f3ca7d114c2e76c90beada7fa02",
+      "bytes": 1080,
+      "keys": [
+        "at",
+        "path",
+        "sha256",
+        "bytes",
+        "sourceSHA",
+        "summary",
+        "sameRecordsAsPriorReadonlyQualification",
+        "metadataDrift"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac2-warm-transfer/PHYSICAL-CLOSURE.json",
+      "sha256": "cd8f656476a8efb003bcd2f11444f53bc50109798b0565de17e0375000fe126d",
+      "bytes": 2865,
+      "keys": [
+        "at",
+        "status",
+        "controllerPID",
+        "controllerPGID",
+        "controllerSamples",
+        "remoteClosures",
+        "mac2Readback",
+        "nativeStarted",
+        "compilerStarted",
+        "sourceAndOriginalCacheRetained"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac2-warm-transfer/RESULT.json",
+      "sha256": "0a7eb4d15b27847d354c2bf7056bab0bb3760bf31f72f5ad23a04e3869f74100",
+      "bytes": 9034,
+      "keys": [
+        "schema",
+        "tag",
+        "pid",
+        "pgid",
+        "startedAt",
+        "sourceSHA",
+        "phases",
+        "nativeStarted",
+        "compilerStarted",
+        "resolverStarted",
+        "discoveryStarted",
+        "originalSourceRetained",
+        "status",
+        "archive",
+        "archiveBytes",
+        "archiveSHA256",
+        "peakRSSBytes",
+        "target",
+        "endedAt",
+        "controllerClosure"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac2-warm-transfer/PRODUCER-RESULT.json",
+      "sha256": "7bd509d28d32ba9e0203411750bc90a4f87449dce90dd84c6cf30ec725a4e16a",
+      "bytes": 1356,
+      "keys": [
+        "name",
+        "sshPID",
+        "sshPGID",
+        "startedAt",
+        "elapsedSeconds",
+        "outputBytes",
+        "coordinatorPeakRSSBytes",
+        "exitCode",
+        "durationSeconds",
+        "outputSHA256",
+        "remoteResult",
+        "remoteClosure",
+        "sshPGClosedSamples"
+      ]
+    }
+  ],
+  "exactRecoveredStorageCommand": [
+    "/Users/m1/.local/bin/mac-storage",
+    "plan",
+    "--workspace",
+    "/Users/m1/builds/notebook-miniapp-close-010da439/source",
+    "--project",
+    "Notebook",
+    "--profile",
+    "macOS-NotebookEmbeddedContentClose-Debug",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-miniapp-close-010da439/source/Packages/NotebookKit/Package.resolved"
+  ],
+  "findings": [
+    "Accepted b46/a145 build/test source acquires only the original execution-directory .run.lock internally.",
+    "Original stage834e and warm importer317e invoke mac-storage plan; their retained source/receipts do not establish managed lease or lock creation.",
+    "Original transfer physical return cd8f records source/cache retained on 10 December, not current cache existence.",
+    "The exact recovered setup chain supplies no authenticated later retirement receipt explaining today's absent workspace/job locks.",
+    "Neither an intentional-retirement claim nor a new-source-key requirement can be inferred from a plan alone.",
+    "A future shared-Mac build still needs authentic original storage ownership/preparation and a fitting current source/cache/resource admission. No further Mac operation is authorized by this report."
+  ],
+  "originalPlan": {
+    "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+    "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/storage-plan.json",
+    "sha256": "b8d73ab035c900e191175ec2f774f61b6c3204bd9d5cc25317faae45ebd10d12",
+    "bytes": 536,
+    "record": {
+      "workspace": "/Users/m1/builds/notebook-miniapp-close-010da439/source",
+      "workspace_lock_key": "dde899df3714561f81316351.workspace.lock",
+      "project": "Notebook",
+      "profile": "macOS-NotebookEmbeddedContentClose-Debug",
+      "job_key": "55bc72f51ba5154daa176d47",
+      "package_key": "e4c21eb7ee12213e52f381db",
+      "derived": "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47",
+      "sources": "/Users/m1/caches/managed/sources/55bc72f51ba5154daa176d47",
+      "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+    }
+  }
+}

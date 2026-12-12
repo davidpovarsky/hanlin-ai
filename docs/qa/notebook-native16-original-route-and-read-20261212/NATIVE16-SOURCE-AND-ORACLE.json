@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "kind": "ORIGINAL_NATIVE16_SOURCE_AND_ROUTE_HANDOFF",
+  "sourceCommit": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+  "sourceRepository": "Notebook",
+  "currentNativeStatus": "NOT_RUN",
+  "testCount": 16,
+  "selectors": [
+    "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testCanonicalAppAndPayloadFormatCannotBeRelabelled",
+    "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testHeldOriginalAtomicSaveAndReopenRetainMixedFormats",
+    "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testLegacyRichEnvelopeRetainsItsExactSerializedContract",
+    "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testMixedOriginalFormatsRoundTripWithoutReencodingTheirPayloads",
+    "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testNativeCASReplayAndOriginalCommitPreserveTheChosenFormat",
+    "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testNativeDuplicatePreservesBothFormatsAndCreatesIndependentIdentities",
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests/testAppliedReceiptSurvivesSynchronousRetirementAndCancellation",
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests/testAuthoritativeRestoreAndSameByteReloadRevokeCapturedAccess",
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests/testFactoryCannotIssueAccessOutsideOriginalActivation",
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests/testFailedFactoryCannotRetainNativeStageAuthority",
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests/testFullReferenceCASAndCurrentOperationReplayUseOriginalCommit",
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests/testInputFrontierStagesOnceAndOnlyOuterNativeFlushPersistsItsCommit",
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests/testLegacyVoidCallbackPreservesNoOpAndUsesOriginalStaging",
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests/testOriginalAppKitEditRefusalDoesNotReturnPreparedCommitAsApplied",
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests/testReentrantLaterStageRetainsBothEffectsWithoutOverwritingLatestReceipt",
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests/testWorkspaceFactoryBindsEachActualEditorWithTheSameNativeReference"
+  ],
+  "testSource": [
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentPayloadFormatTests.swift",
+      "sha256": "31d2d7b7564a98e237758af7d60f4708166f3869348e38a1ae02153bcf4977d9",
+      "bytes": 12684,
+      "classes": [
+        "NotebookEmbeddedContentPayloadFormatTests"
+      ],
+      "methods": [
+        "testLegacyRichEnvelopeRetainsItsExactSerializedContract",
+        "testMixedOriginalFormatsRoundTripWithoutReencodingTheirPayloads",
+        "testCanonicalAppAndPayloadFormatCannotBeRelabelled",
+        "testNativeCASReplayAndOriginalCommitPreserveTheChosenFormat",
+        "testNativeDuplicatePreservesBothFormatsAndCreatesIndependentIdentities",
+        "testHeldOriginalAtomicSaveAndReopenRetainMixedFormats"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift",
+      "sha256": "0a40591898d254aa02dfbc66047f0b881feb91df841951d47ecff55e9ba22be6",
+      "bytes": 26141,
+      "classes": [
+        "NotebookEmbeddedContentStagingTests"
+      ],
+      "methods": [
+        "testFullReferenceCASAndCurrentOperationReplayUseOriginalCommit",
+        "testAuthoritativeRestoreAndSameByteReloadRevokeCapturedAccess",
+        "testAppliedReceiptSurvivesSynchronousRetirementAndCancellation",
+        "testReentrantLaterStageRetainsBothEffectsWithoutOverwritingLatestReceipt",
+        "testOriginalAppKitEditRefusalDoesNotReturnPreparedCommitAsApplied",
+        "testInputFrontierStagesOnceAndOnlyOuterNativeFlushPersistsItsCommit",
+        "testFactoryCannotIssueAccessOutsideOriginalActivation",
+        "testFailedFactoryCannotRetainNativeStageAuthority",
+        "testWorkspaceFactoryBindsEachActualEditorWithTheSameNativeReference",
+        "testLegacyVoidCallbackPreservesNoOpAndUsesOriginalStaging"
+      ]
+    }
+  ],
+  "graph": [
+    {
+      "path": "Packages/NotebookKit/Package.swift",
+      "sha256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+      "bytes": 2885,
+      "byteExactAgainstAcceptedClose11": true
+    },
+    {
+      "path": "Packages/NotebookKit/Package.resolved",
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "bytes": 1203,
+      "byteExactAgainstAcceptedClose11": true
+    },
+    {
+      "path": "Packages/NotesSyncKit/Package.swift",
+      "sha256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483",
+      "bytes": 940,
+      "byteExactAgainstAcceptedClose11": true
+    },
+    {
+      "path": "Packages/NotesSyncKit/Package.resolved",
+      "sha256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+      "bytes": 387,
+      "byteExactAgainstAcceptedClose11": true
+    }
+  ],
+  "affectedProduction": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "sha256": "3cc450f1e6e2363b370fdb429b2a32d0e676ba90e894da53527ac312c9eb6a02",
+      "bytes": 44597
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+      "sha256": "f2d3e645ea2ec41e7685337595ea7798bf5ea8ecd20beb202e23d047f9b07302",
+      "bytes": 22087
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent.swift",
+      "sha256": "866a45b40d8ee1c121a40d243bf176bf639d0b3c4264b1f97e201b10f4c888c0",
+      "bytes": 19923
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent+Duplicate.swift",
+      "sha256": "438ce6baa8e3ba2fa57bfd174fbde5ecfe9b1f97cf9b6129825acfc9bd9a85b6",
+      "bytes": 3480
+    }
+  ],
+  "exactResolvedPins": {
+    "originHash": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+    "pins": [
+      {
+        "identity": "beautiful-mermaid-swift",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+        "state": {
+          "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+          "version": "1.0.4"
+        }
+      },
+      {
+        "identity": "elk-swift",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/lukilabs/elk-swift",
+        "state": {
+          "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+          "version": "1.0.2"
+        }
+      },
+      {
+        "identity": "swiftmath",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/mgriebling/SwiftMath",
+        "state": {
+          "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+          "version": "1.7.3"
+        }
+      },
+      {
+        "identity": "swiftsoup",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/scinfu/SwiftSoup.git",
+        "state": {
+          "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+          "version": "2.14.4"
+        }
+      }
+    ],
+    "version": 3
+  },
+  "originalAcceptedSource": "b032809446cb046d011f75062256b1eb9068168a",
+  "originalEvidenceCommit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+  "originalDrivers": [
+    {
+      "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/build_only.py",
+      "sha256": "b46ed60f39084bc229aa39b34833134521ecd86667577006abb9a7b4cb641e9a",
+      "bytes": 6205
+    },
+    {
+      "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/test_only.py",
+      "sha256": "a145698c692eae68fdb7f71f4f03695a880ced78497860291d5d8871c6f018e0",
+      "bytes": 7967
+    }
+  ],
+  "originalReceipts": [
+    {
+      "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/BUILD-ALLOCATION.json",
+      "sha256": "950eab60f54ee48a4a0fd7782f74570c0f1e6787666dc2be5772af0a19ab8596",
+      "bytes": 197
+    },
+    {
+      "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/EXECUTION-ALLOCATION.json",
+      "sha256": "a3c00a7dc26fda921cf838ef1e9f134579940a61e130f2df37d6d36bc2270e37",
+      "bytes": 196
+    },
+    {
+      "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/BUILD-RESULT.json",
+      "sha256": "713fd5aa96a5dc28d8d1640c411a56dd102433822929624f94d58c21cab98d21",
+      "bytes": 2663
+    },
+    {
+      "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/RESULT.json",
+      "sha256": "246a9eca7717bb06bc758dcd512b2c0c60c91e2e85c4cd55221878a26e4149ab",
+      "bytes": 6483
+    },
+    {
+      "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/BUILD-COMPILER-CLOSURE.json",
+      "sha256": "524bdfb96c363361e007e81c608d735a8a3a2e5e53129c16694fb09a36bfc2a1",
+      "bytes": 432
+    },
+    {
+      "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/NATIVE-PHYSICAL-CLOSURE.json",
+      "sha256": "9f95662b7aa74e38f3ac79479790abfdd52cc47e9384f9f62b32a1beacd63b6c",
+      "bytes": 2799
+    },
+    {
+      "commit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/storage-plan.json",
+      "sha256": "b8d73ab035c900e191175ec2f774f61b6c3204bd9d5cc25317faae45ebd10d12",
+      "bytes": 536
+    }
+  ],
+  "originalOuterDispatch": [
+    {
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/BUILD-DISPATCH.json",
+      "sha256": "647595d8292fd3b347635812067c34244766c10d4fd184995651fabfbcce3939",
+      "bytes": 1024,
+      "record": {
+        "at": "2026-12-10T18:54:43.633652+00:00",
+        "memoryFreePercent": 44,
+        "availableRAMBytes": 7559142440.96,
+        "pressure": 1,
+        "freeBytes": 9417076736,
+        "ownRAMForecastBytes": 2147483648,
+        "peerRAMForecastBytes": 2469606195.2,
+        "OSRAMMarginBytes": 2147483648,
+        "sourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
+        "buildTimeoutSeconds": 900,
+        "state": "DISPATCHED",
+        "exitCode": 0,
+        "stdout": "com.notebook.qa.1e6.close11-b032809-mac1-build-02\n",
+        "stderr": "",
+        "command": [
+          "/opt/homebrew/bin/python3.12",
+          "/Users/m1/builds/notebook-miniapp-close-010da439/native11-02/submit_gui_job.py",
+          "close11-b032809-mac1-build-02",
+          "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+          "/Users/m1/builds/notebook-miniapp-close-010da439/native11-02/build_only.py"
+        ],
+        "allocation": {
+          "coordinatedAtEpoch": 1796928883.633846,
+          "ownIncrementalBytes": 1207959552,
+          "ownTransientBytes": 402653184,
+          "peerRemainingBytes": 4294967296,
+          "operatingSystemMarginBytes": 2147483648
+        }
+      }
+    },
+    {
+      "path": "Documentation/Validation/MiniApp-Close-Transitions-20261210/raw/TEST-DISPATCH.json",
+      "sha256": "a10dc27d5d42bd77c74ada327d80b005630187ba9bc83882207438eda7826b4f",
+      "bytes": 1071,
+      "record": {
+        "at": "2026-12-10T18:57:57.014245+00:00",
+        "memoryFreePercent": 44,
+        "availableRAMBytes": 7559142440.96,
+        "pressure": 1,
+        "freeBytes": 9301417984,
+        "ownRAMForecastBytes": 2147483648,
+        "peerRAMForecastBytes": 2469606195.2,
+        "OSRAMMarginBytes": 2147483648,
+        "sourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
+        "nativeCases": 11,
+        "discoveryBoundSeconds": 60,
+        "nativeBoundSeconds": 300,
+        "state": "DISPATCHED",
+        "exitCode": 0,
+        "stdout": "com.notebook.qa.1e6.close11-b032809-mac1-test-02\n",
+        "stderr": "",
+        "command": [
+          "/opt/homebrew/bin/python3.12",
+          "/Users/m1/builds/notebook-miniapp-close-010da439/native11-02/submit_gui_job.py",
+          "close11-b032809-mac1-test-02",
+          "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+          "/Users/m1/builds/notebook-miniapp-close-010da439/native11-02/test_only.py"
+        ],
+        "allocation": {
+          "coordinatedAtEpoch": 1796929077.014789,
+          "ownIncrementalBytes": 134217728,
+          "ownTransientBytes": 134217728,
+          "peerRemainingBytes": 4294967296,
+          "operatingSystemMarginBytes": 2147483648
+        }
+      }
+    }
+  ],
+  "originalBuildSeconds": 900,
+  "originalListSeconds": 60,
+  "originalTestSeconds": 300,
+  "originalJobs": 2,
+  "commandCommon": [
+    "--jobs",
+    "2",
+    "--package-path",
+    "<actual source>/Packages/NotebookKit",
+    "--scratch-path",
+    "<actual owned derived>",
+    "--cache-path",
+    "<actual owned package cache>",
+    "--disable-automatic-resolution",
+    "--skip-update"
+  ],
+  "originalCommandForms": [
+    [
+      "/usr/bin/swift",
+      "build",
+      "<commandCommon>",
+      "--build-tests"
+    ],
+    [
+      "/usr/bin/swift",
+      "test",
+      "<commandCommon>",
+      "list",
+      "--skip-build"
+    ],
+    [
+      "/usr/bin/swift",
+      "test",
+      "<commandCommon>",
+      "--skip-build",
+      "--filter",
+      "NotebookEmbeddedContentStagingTests|NotebookEmbeddedContentPayloadFormatTests"
+    ]
+  ],
+  "oracle": [
+    "Discovery selected set equals all sixteen exact names.",
+    "Each exact selected native case appears once with status passed.",
+    "No missing, failed, skipped, duplicate or unexpected native case.",
+    "Native process returns zero.",
+    "The skip-build phase authenticates its current successful build receipt, exact commands, log hash and built executables; historical build cannot satisfy it.",
+    "Original source hashes/modes and all four exact clean resolved revisions remain unchanged before/after."
+  ],
+  "originalToolchain": {
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "gui": "Original accepted route uses Aqua manager / UID501 via original GUI submitter; CI is a separately owned environment adaptation."
+  },
+  "originalResources": {
+    "workRAMBytes": 2147483648,
+    "osRAMMarginBytes": 2147483648,
+    "minimumRAMBeforePeers": 4294967296,
+    "buildPersistentBytes": 1207959552,
+    "buildTransientBytes": 402653184,
+    "totalNewBuildBytes": 1610612736,
+    "currentMacOSDiskMarginBytes": 4294967296,
+    "currentOrdinaryDiskBytes": 536870912,
+    "minimumDiskBeforePeers": 6442450944,
+    "noCurrentWarmCacheProof": true,
+    "sourceStagingPeakIsNotCompilerPeak": true
+  },
+  "native7MeasuredAllocation": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-presentation-010da439/native01/GROWTH-OBSERVED.json",
+    "sha256": "268ec3e8374f132e774935827a4908ae62e4177f3103135c56f6981081a2dfcc",
+    "bytes": 235,
+    "record": {
+      "recordedAt": "2026-12-10T15:51:44.046597+00:00",
+      "newDerivedBytes": 932724736,
+      "persistentBudgetBytes": 1207959552,
+      "withinPersistentForecast": true,
+      "globalFreeNotAttributedToThisJob": true,
+      "native7Status": "PASSED"
+    }
+  },
+  "boundaries": [
+    "Original accepted native7/11/31 are not rerun or relabelled.",
+    "Native10 plus format6 at731a remain NOT_RUN.",
+    "Hanlin consumer5 and TextStudio adapter8 are separate scopes.",
+    "Root alone owns any new CI infrastructure/dispatch; this handoff is read-only source evidence."
+  ]
+}
