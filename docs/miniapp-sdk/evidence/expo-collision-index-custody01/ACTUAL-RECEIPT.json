@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_CORRECTED_THIRD_INDEX_EXPORT_CUSTODY_AND_CLOSURE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "executionOwner": "/root/shortcuts_source",
+  "grantOwner": "/root",
+  "status": "OBSERVED_PASS_RECONSTRUCTED_GZIP_CUSTODY_FULL_READBACK_AND_KNOWN_SCOPE_CLOSED",
+  "reviewBoundary": "Execution evidence is offered for Root/independent acceptance. This executor did not retire, delete or acquire any source or payload tree.",
+  "source": {
+    "role": "exporter",
+    "gitBlob": "342deacb12e78c3bfa9dde09eeb72a13040db551",
+    "bytes": 16636,
+    "sha256": "07ddd1c9e7bab442b7b1db8363a2f51eeea9cf10852fe7cf5771f7189eb874bc"
+  },
+  "originalAuthorInputs": {
+    "role": "inputs",
+    "gitBlob": "0868ffccf55efc2233b8e521c9e9c49b15a4413b",
+    "bytes": 11870,
+    "sha256": "f847e6e802878e332c2b8dddcbf3d1594440fe8521e4d3d44914c54429abb577"
+  },
+  "separatelyBoundInput": {
+    "gitBlob": "32182ec058e3930f2e900a1d755f2d9408bfd872",
+    "bytes": 20520,
+    "sha256": "767ce49803116ac399a61d43d3713f2a6963701a342a48d90583a5c6398a70c5",
+    "fullReadbackExact": true,
+    "onlyAddedKey": "currentRootExecutionBinding",
+    "removingThatKeyAndOriginalSerializationRestoresWholeOriginal": true,
+    "originalAuthorityAndProposalFlagsUnchanged": true,
+    "executionStateAtPublication": "NOT_YET_LAUNCHED",
+    "thisRecordSuppliesLaterActualState": true
+  },
+  "grant": {
+    "kind": "NEW_EXPLICIT_ROOT_GRANT_AFTER_REAL_CAPACITY_CHANGE",
+    "p2CapacityMessage": "msg-6ac88cc15403415bbede4db8323b0896",
+    "notReuseOfEarlierRefusedOrFailedGrant": true,
+    "permittedAttempts": 1,
+    "actualAttempts": 1,
+    "permittedExporterPOST": 1,
+    "permittedExporterGET": 1,
+    "actualExporterPOST": 1,
+    "actualExporterGET": 1,
+    "automaticRetry": false,
+    "bridgePeerPrerequisite": "99c492eb162695db5fbe54836bfcc6dda82af8d7"
+  },
+  "connectedPresence": {
+    "computedGit": "dba1e103deb75459e97ab166c2705c09339050d3",
+    "outcome": "404_NOT_FOUND_BEFORE_WRITE",
+    "providerRetainedInBoundInput": true,
+    "gcpExporterApiBudgetConsumed": 0
+  },
+  "originalAdmission": {
+    "source": {
+      "gitBlob": "a6071459c4328c7008a709b57d4198cbdea9629e",
+      "bytes": 4618,
+      "sha256": "50d642e914d8565e434818a00205c2cdfb5d8bb305df801730e3b9028705ae2e"
+    },
+    "sourceOrigin": "Exact unchanged admissionSource from prior refusal f3f8b241ab5718dd1be111cfffaa43aacb1d6f63",
+    "sampleCount": 2,
+    "sourceReturncode": 0,
+    "sourceSeconds": 0.41,
+    "minimumRAM": 1073741824,
+    "minimumPrimaryFree": 125829120,
+    "primaryReserveMiB": {
+      "base": 96,
+      "ours": 16,
+      "peer": 8
+    },
+    "observedRAM": [
+      3511554048,
+      3511549952
+    ],
+    "observedPrimary": [
+      183693312,
+      183701504
+    ],
+    "observedTmpfs": [
+      753418240,
+      753418240
+    ],
+    "atUTC": [
+      "2026-12-12T04:42:37.208344+00:00",
+      "2026-12-12T04:42:37.521663+00:00"
+    ],
+    "launchCheckAgeSeconds": 53.79162907600403,
+    "actualProducerFirstFrameAgeSeconds": 56.111,
+    "fullRawStdoutPreservedInBoundInput": true,
+    "unsafeNsIntegersNotReserialized": true,
+    "indexIdentityExact": true,
+    "noKnownActiveComparisonOrExporter": true,
+    "noVisibleScopedReferences": true,
+    "deniedVisibilityRetained": [
+      [
+        {
+          "pid": 730455,
+          "pgid": 730455,
+          "startTicks": "7869327",
+          "kind": "cwd"
+        },
+        {
+          "pid": 730455,
+          "pgid": 730455,
+          "startTicks": "7869327",
+          "kind": "fd-directory"
+        }
+      ],
+      [
+        {
+          "pid": 730455,
+          "pgid": 730455,
+          "startTicks": "7869327",
+          "kind": "cwd"
+        },
+        {
+          "pid": 730455,
+          "pgid": 730455,
+          "startTicks": "7869327",
+          "kind": "fd-directory"
+        }
+      ]
+    ],
+    "notGlobalIdleClaim": true
+  },
+  "originalInvocation": {
+    "linkId": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "hostId": "host_d9371d7904a92eba",
+    "hostname": "development-server",
+    "uid": 999,
+    "interpreter": "python3",
+    "filename": "corrected-index-gzip-export-one.py",
+    "args": [],
+    "sudo": false,
+    "background": true,
+    "outerSeconds": 70,
+    "cleanupRequested": true,
+    "submittedContentExactlySource": true,
+    "contentBytes": 16636,
+    "noSourceWrapperOrEdit": true
+  },
+  "execution": {
+    "job": "job_b730b82a9b8b",
+    "status": "succeeded",
+    "exitCode": 0,
+    "startedUTC": "2026-12-12T04:43:33.244765+00:00",
+    "finishedUTC": "2026-12-12T04:43:39.156991+00:00",
+    "providerSeconds": 5.91,
+    "producerSeconds": 5.824610127019696,
+    "outputTruncated": false,
+    "controller": {
+      "pid": 1576096,
+      "pgid": 1576096,
+      "startTicks": null
+    },
+    "startTicksNotCapturedByOriginalController": true,
+    "childIdentities": [
+      {
+        "pid": 1576101,
+        "expectedPGID": 1576101,
+        "pgid": 1576101,
+        "startTicks": "99010366"
+      },
+      {
+        "pid": 1576107,
+        "expectedPGID": 1576107,
+        "pgid": 1576107,
+        "startTicks": "99010487"
+      }
+    ],
+    "commandCount": 2,
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "--method",
+          "POST",
+          "repos/davidpovarsky/hanlin-ai/git/blobs",
+          "--input",
+          "-"
+        ],
+        "identity": {
+          "pid": 1576101,
+          "expectedPGID": 1576101,
+          "pgid": 1576101,
+          "startTicks": "99010366"
+        },
+        "exit": 0,
+        "seconds": 1.2133180839009583,
+        "failure": null,
+        "stdinBytesExpected": 1898858,
+        "stdinBytesWritten": 1898858,
+        "stdinBrokenPipe": false,
+        "stdinPipeClosed": true,
+        "stdoutBytes": 162,
+        "stdoutSHA256": "103659bd1c97f7a56d914143b01125a430af541e4fc0451f95490293046e0bc8",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ownClosureSamples": [
+          {
+            "atUTC": "2026-12-12T04:43:37.905007+00:00",
+            "knownPIDExists": false,
+            "ownedGroupMembers": []
+          },
+          {
+            "atUTC": "2026-12-12T04:43:38.010448+00:00",
+            "knownPIDExists": false,
+            "ownedGroupMembers": []
+          }
+        ]
+      },
+      {
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "repos/davidpovarsky/hanlin-ai/git/blobs/dba1e103deb75459e97ab166c2705c09339050d3"
+        ],
+        "identity": {
+          "pid": 1576107,
+          "expectedPGID": 1576107,
+          "pgid": 1576107,
+          "startTicks": "99010487"
+        },
+        "exit": 0,
+        "seconds": 0.9393030949868262,
+        "failure": null,
+        "stdinBytesExpected": 0,
+        "stdinBytesWritten": 0,
+        "stdinBrokenPipe": false,
+        "stdinPipeClosed": null,
+        "stdoutBytes": 1962412,
+        "stdoutSHA256": "6c2b4ec21a447681bd8cf3e79560bb7fdb6974fad8220494561718077eaa0985",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ownClosureSamples": [
+          {
+            "atUTC": "2026-12-12T04:43:38.849746+00:00",
+            "knownPIDExists": false,
+            "ownedGroupMembers": []
+          },
+          {
+            "atUTC": "2026-12-12T04:43:38.954466+00:00",
+            "knownPIDExists": false,
+            "ownedGroupMembers": []
+          }
+        ]
+      }
+    ],
+    "wholeHardSeconds": 60,
+    "workSeconds": 55,
+    "apiSeconds": 12,
+    "TERMSeconds": 3,
+    "KILLSeconds": 2,
+    "sampledInclusiveRSSLimit": 134217728,
+    "observedSampledInclusivePeak": 82059264,
+    "notHardOrInstantaneousRssQuota": true
+  },
+  "actualCustody": {
+    "gzip": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "encoding": "gzip",
+      "compressionLevel": 9,
+      "mtime": 0,
+      "headerHex": "1f8b0800000000000203",
+      "bytes": 1424118,
+      "sha256": "fd81ff3cfbdbbae58655b089383f973d41ccb6e2cc4faa9943554a9cd5b3b614",
+      "gitBlob": "dba1e103deb75459e97ab166c2705c09339050d3",
+      "fullReadbackExact": true
+    },
+    "rowStream": {
+      "computedGitBlob": "04707ee936fefd4cc1ff4c11d3e600503e07a434",
+      "bytes": 5106811,
+      "sha256": "ab13e39e8f5832c25f5f95d1c858636b5a8cb0e8876837fd20d2dbe3493f2668",
+      "fileRows": 28872,
+      "directoryRows": 4399,
+      "directBlobPublished": false,
+      "decompressedReadbackExact": true
+    },
+    "totalRows": 33271,
+    "uncompressedLogicalPayloadBytes": 357835652,
+    "index": {
+      "bytes": 8975700,
+      "sha256": "9ead7745c52a7db251cfe4289263c44ecea98bb8aac7567ac3a1500671f39cee",
+      "gitBlob": "e07506df28d6949b60d251f2edaecf03b0e96f31",
+      "metadata": {
+        "device": 26,
+        "inode": 244641,
+        "uid": 999,
+        "gid": 991,
+        "mode": 384,
+        "bytes": 8975700,
+        "nlink": 1,
+        "mtimeNS": "1797013292054881892",
+        "ctimeNS": "1797013292054881892"
+      },
+      "fullStatPreserved": true
+    },
+    "finalIndexFullStatPreserved": true,
+    "rawRowGitIsComputedNotSeparatelyPublished": true,
+    "fullOriginalGetAndGzipDecompressionVerifiedByUnchangedSource": true,
+    "sourceReadOnlyIndexAndNoPayloadTreeRecheck": true
+  },
+  "independentKnownClosure": {
+    "receipt": {
+      "role": "closure",
+      "gitBlob": "d72c8f1bb471df17963121746f8121cfb4bb81ce",
+      "bytes": 13594,
+      "sha256": "b90fa18daa1f12395ecde831b2b9a281fe2e1d7c4bccdd4c540fe4bc146facbf"
+    },
+    "observerSource": {
+      "gitBlob": "98a85a47ee2cc50ed10ed0eb17624bd12b3a9100",
+      "bytes": 2253,
+      "sha256": "4be33c6ad5f6cc77322fcf2cba9f3e85c77efd4d7001a9b0ca3035a4b938627e"
+    },
+    "twoDataOnlyOriginalObserverGroups": [
+      {
+        "before": "known=[{\"role\":\"controller\",\"pid\":1561107,\"pgid\":1561107,\"startTicks\":None},{\"role\":\"positive-receiver\",\"pid\":1561114,\"pgid\":1561114,\"startTicks\":\"98734853\"},{\"role\":\"negative-output-bound-receiver\",\"pid\":1561115,\"pgid\":1561115,\"startTicks\":\"98734905\"}]\n",
+        "after": "known=[{\"role\":\"controller\",\"pid\":1576096,\"pgid\":1576096,\"startTicks\":None},{\"role\":\"original-gh-post\",\"pid\":1576101,\"pgid\":1576101,\"startTicks\":\"99010366\"},{\"role\":\"original-gh-get\",\"pid\":1576107,\"pgid\":1576107,\"startTicks\":\"99010487\"}]\n"
+      },
+      {
+        "before": "ACTUAL_SYNTHETIC_STDIN_INDEPENDENT_KNOWN_PROCESS_CLOSURE",
+        "after": "ACTUAL_INDEX_EXPORT_INDEPENDENT_KNOWN_PROCESS_CLOSURE"
+      }
+    ],
+    "wholeInverseExact": true,
+    "providerSeconds": 0.34,
+    "providerExitCode": 0,
+    "observations": [
+      {
+        "atUTC": "2026-12-12T04:45:00.014626+00:00",
+        "known": [
+          {
+            "role": "controller",
+            "pid": 1576096,
+            "pgid": 1576096,
+            "startTicks": null,
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-post",
+            "pid": 1576101,
+            "pgid": 1576101,
+            "startTicks": "99010366",
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-get",
+            "pid": 1576107,
+            "pgid": 1576107,
+            "startTicks": "99010487",
+            "PIDExists": false
+          }
+        ],
+        "visibleOwnedGroupMembers": [],
+        "ownedProcessesInspected": 46,
+        "foreignProcessesNotInspected": 165,
+        "deniedVisibility": []
+      },
+      {
+        "atUTC": "2026-12-12T04:45:00.269972+00:00",
+        "known": [
+          {
+            "role": "controller",
+            "pid": 1576096,
+            "pgid": 1576096,
+            "startTicks": null,
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-post",
+            "pid": 1576101,
+            "pgid": 1576101,
+            "startTicks": "99010366",
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-get",
+            "pid": 1576107,
+            "pgid": 1576107,
+            "startTicks": "99010487",
+            "PIDExists": false
+          }
+        ],
+        "visibleOwnedGroupMembers": [],
+        "ownedProcessesInspected": 46,
+        "foreignProcessesNotInspected": 165,
+        "deniedVisibility": []
+      }
+    ],
+    "allKnownPIDsAndVisibleOwnedGroupsAbsentTwice": true,
+    "noSignals": true,
+    "foreignUIDsNotInspected": true,
+    "arbitraryDetachedDescendantsNotProvenAbsent": true,
+    "observerOwnIndependentClosureNotClaimed": true,
+    "postClosureRAM": 3571609600,
+    "postClosurePrimaryFree": 182870016,
+    "postClosureTmpfsFree": 753418240
+  },
+  "evidence": [
+    {
+      "role": "stdout",
+      "gitBlob": "7683e6f4a2ffc4862cd0c770774ee7ddbd6e4850",
+      "bytes": 26970,
+      "sha256": "737b1491503dba06308891e862909c79375d759e1cb5ced52d570b8920afdde6",
+      "fullGitReadbackExact": true
+    },
+    {
+      "role": "provider",
+      "gitBlob": "c664b4ccebf42f444ea3464498074c98b9ac0708",
+      "bytes": 31520,
+      "sha256": "72f261c75403b2b75892401062a085343c0285ac158284bb5aeb2754ce91415a",
+      "fullGitReadbackExact": true
+    },
+    {
+      "role": "closure",
+      "gitBlob": "d72c8f1bb471df17963121746f8121cfb4bb81ce",
+      "bytes": 13594,
+      "sha256": "b90fa18daa1f12395ecde831b2b9a281fe2e1d7c4bccdd4c540fe4bc146facbf",
+      "fullGitReadbackExact": true
+    }
+  ],
+  "history": {
+    "priorRawExporterFailure": {
+      "receipt": "c2ea2380f2ab724ae9a03355012c399e9540aa40",
+      "raw": "c056c48cc666448ecb9f32d97640215c65b5ef7f",
+      "job": "job_de9181ade015",
+      "exitCode": 1,
+      "seconds": 17.03,
+      "postSeconds": 12.004902571905404,
+      "stdoutBytes": 161,
+      "stdoutSHA256": "0e47a9f1508db7a6c412458ef61b8e01e561c1e3fa8ec9dc012efc3fa25242ae",
+      "stderrBytes": 160,
+      "stderrSHA256": "a15f1ebf2deb86c7e35d27a6aecf038b2a990ed75f4fcb804d522c8cef07965a",
+      "childResponseBodiesRetained": false,
+      "causeEstablishedBeyondDeadline": false,
+      "replayToRecoverOldBodies": false
+    },
+    "priorGzipExporterFailure": {
+      "receipt": "347073363253ed8bcdf31289dcca4e2a62528859",
+      "raw": "ff4a6e87ed95d26f78c11e907d40cf5548651a78",
+      "job": "job_f0742aecb517",
+      "exitCode": 1,
+      "providerSeconds": 16.08,
+      "postSeconds": 12.004800283932127,
+      "stdoutBytes": 161,
+      "stdoutSHA256": "0e47a9f1508db7a6c412458ef61b8e01e561c1e3fa8ec9dc012efc3fa25242ae",
+      "stderrBytes": 160,
+      "stderrSHA256": "a15f1ebf2deb86c7e35d27a6aecf038b2a990ed75f4fcb804d522c8cef07965a",
+      "actualHTTPStatus": 400,
+      "actualStdinBytesSent": null,
+      "actualRootCauseProven": false,
+      "computedGzipGit": "dba1e103deb75459e97ab166c2705c09339050d3",
+      "gzipPublicationAccepted": false,
+      "independentClosure": "9047c369738dfc1469e486eb46f8a9f1585579ef",
+      "readOnlyLookup404": "071dda1b211d0523e4c383112bf877b209acd9b3",
+      "newPOSTOrRetryAuthorized": false
+    },
+    "priorEntryRefusal": {
+      "role": "priorRefusal",
+      "gitBlob": "f3f8b241ab5718dd1be111cfffaa43aacb1d6f63",
+      "bytes": 19094,
+      "sha256": "70267fc506315526a6ee7641818b870ade32e69bf4dc6ef570dd264806af12e1"
+    },
+    "firstTwoFailedPOSTsRemainFailures": true,
+    "priorLowSpaceRefusalNotReclassified": true,
+    "syntheticFixturesNotReplayed": true,
+    "correctedSyntheticActual": "c6803f650b67f23ae30731d26e6c5b707b272747",
+    "correctedSyntheticClosure": "a98f16e295858891d2c8287a39774b95e337f226",
+    "sourcePeer": "7a037 (Root accepted exact 342de/92afd source; prefix retained only, no full identity invented)",
+    "thisSuccessDoesNotProvePriorHTTP400Cause": true
+  },
+  "effects": {
+    "producerPayloadTreeReads": 0,
+    "producerNewHostPayloadOrOutputFiles": 0,
+    "extractions": 0,
+    "deletions": 0,
+    "retirementAuthorized": false,
+    "sourceAcquisition": false,
+    "archive": false,
+    "native": false,
+    "newGlobalConfiguration": false,
+    "sourceAndIndexRetained": true,
+    "temporarySentinelControlFileCleanupRequestedButNotIndependentlyStatObserved": true
+  },
+  "capacity": {
+    "sampledRSSFuture128MiB": "RETURNED",
+    "ownPrimaryFuture16MiB": "NO_PAYLOAD_OUTPUT_ALLOCATION_CREATED",
+    "noActiveKnownExporterProcessCharge": true,
+    "retainedHostPayloads": "ALL_RETAINED",
+    "nextRetirementRequiresSeparateRootReview": true
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_PENDING_ROOT_ADMISSION_AND_INDEPENDENT_REVIEW",
+  "purpose": "Recover complete prior matched-path JSONL custody from the authentic original index, without rereading payloads",
+  "executionSource": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "342deacb12e78c3bfa9dde09eeb72a13040db551",
+    "bytes": 16636,
+    "sha256": "07ddd1c9e7bab442b7b1db8363a2f51eeea9cf10852fe7cf5771f7189eb874bc"
+  },
+  "actualComparisonReceipt": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "17f12efa27a836e765b1f431d3fd348f6a730a94",
+    "bytes": 17342,
+    "sha256": "269c9a765330568d5f6409f7052c43ef7e901a9dbe6a0ec9484cb3be47b39e54"
+  },
+  "actualComparisonJob": "job_4d4c110bd58d",
+  "comparisonNaturalExit": 0,
+  "index": {
+    "path": "/dev/shm/shortcuts-host48824027610-nested-3be487f3-01/nested-archive-index.json",
+    "bytes": 8975700,
+    "sha256": "9ead7745c52a7db251cfe4289263c44ecea98bb8aac7567ac3a1500671f39cee",
+    "gitBlob": "e07506df28d6949b60d251f2edaecf03b0e96f31",
+    "expectedMetadata": {
+      "device": 26,
+      "inode": 244641,
+      "uid": 999,
+      "gid": 991,
+      "mode": 384,
+      "bytes": 8975700,
+      "nlink": 1,
+      "mtimeNS": "1797013292054881892",
+      "ctimeNS": "1797013292054881892"
+    },
+    "fullStatBeforeAfterRequired": true,
+    "noAtime": true,
+    "noFollow": true
+  },
+  "rowStream": {
+    "sha256": "ab13e39e8f5832c25f5f95d1c858636b5a8cb0e8876837fd20d2dbe3493f2668",
+    "fileRows": 28872,
+    "directoryRows": 4399,
+    "totalRows": 33271,
+    "logicalFileBytes": 357835652,
+    "bytes": 5106811,
+    "gitBlob": "04707ee936fefd4cc1ff4c11d3e600503e07a434",
+    "format": "UTF-8 JSONL; original ensure_ascii=False and compact separators; original file order, then sorted derived directory paths",
+    "gitIdentityMeaning": "Computed uncompressed identity from the actual failed exporter; this raw blob is not known published."
+  },
+  "proposedLimits": {
+    "wholeHardSeconds": 60,
+    "workSeconds": 55,
+    "eachOriginalGhAPITimeoutSeconds": 12,
+    "termSeconds": 3,
+    "killSeconds": 2,
+    "sampledInclusiveRSSBytes": 134217728,
+    "apiGroupSampleIntervalSeconds": 0.1,
+    "readChunkBytes": 65536,
+    "rowBufferMaximumBytes": 8388608,
+    "stdoutCaptureMaximumBytes": 16777216,
+    "stderrCaptureMaximumBytes": 65536,
+    "hostPayloadOrOutputFileAllocationBytes": 0,
+    "apiCallsMaximum": 2,
+    "noRetries": true,
+    "diagnosticBodyPrefixMaximumBytes": 8192
+  },
+  "commands": {
+    "read": "Only exact fixed retained index via O_RDONLY|O_NOFOLLOW|O_NOATIME",
+    "publish": [
+      "/usr/bin/gh",
+      "api",
+      "--method",
+      "POST",
+      "repos/davidpovarsky/hanlin-ai/git/blobs",
+      "--input",
+      "-"
+    ],
+    "fullReadback": [
+      "/usr/bin/gh",
+      "api",
+      "repos/davidpovarsky/hanlin-ai/git/blobs/<computed-gzip-custody-Git-SHA>"
+    ],
+    "credentialRoute": "Existing original /usr/bin/gh API environment only; no credential/config contents read or printed and no new credentials"
+  },
+  "genuineRouteProvenance": {
+    "originalAPIPublisher": {
+      "repository": "davidpovarsky/iTorahShortcutsKit",
+      "gitBlob": "6d490c86563caaf25abb60740281cd7fd240847c"
+    },
+    "originalLifecycle": {
+      "repository": "davidpovarsky/iTorahShortcutsKit",
+      "gitBlob": "675f9aef228437e84b600d08de170ad53ca8f028"
+    },
+    "originalExactParser": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "f7097c3d4458cc6e0e6b0c845bde5d4926701330"
+    }
+  },
+  "authority": {
+    "rootGrantedExecution": false,
+    "currentOwnerCapacityQualified": false,
+    "comparisonGrantReused": false,
+    "deletionAuthorized": false,
+    "sourceAcquisitionAuthorized": false
+  },
+  "actual": {
+    "executed": false,
+    "processIdentities": null,
+    "rowsGitBlob": null,
+    "fullReadback": null,
+    "closure": null,
+    "storedGzipCustodyGitBlob": null
+  },
+  "scopeLimits": [
+    "Reconstruction gives exactly the prior row stream only if its SHA256 matches the successful terminal. It is not a new payload hash comparison.",
+    "Inclusive RSS is sampled for the exporter and its currently visible owned API process group; it is not a kernel quota or a global detached-descendant proof.",
+    "Root separately verifies the exporter and known API identities after termination.",
+    "A timed-out POST can have created the deterministic blob; no automatic retry or fallback.",
+    "No host output file, payload tree traversal, extraction, deletion, local Git repository command, credential change or index modification.",
+    "Only gzip custody bytes are stored remotely. Raw JSONL remains a computed identity and must be reproduced exactly by decompressing the verified stored object.",
+    "Bounded new stdout/stderr body diagnostics suppress the whole prefix if any protocol/header or sensitive line is detected; they do not recover the lost original161/160-byte bodies.",
+    "Compression is a prospective reduction in request size, not a proven diagnosis or a guarantee of completion within the unchanged12s limit."
+  ],
+  "custodyObject": {
+    "encoding": "gzip",
+    "compressionLevel": 9,
+    "mtime": 0,
+    "headerHex": null,
+    "bytes": null,
+    "gitBlob": null,
+    "sha256": null,
+    "smallerThanCheckedRowsRequired": true,
+    "fullCompressedReadbackRequired": true,
+    "decompressionToExactRowsAndAb13Required": true,
+    "originalMechanism": "gzip.compress(data,mtime=0) from6d490; explicit level9 equals that original default",
+    "determinismScope": "Fixed qualified Python/zlib runtime, fixed level and mtime; actual10-byte gzip header is retained. No cross-version byte-identity prediction."
+  },
+  "priorFailedExecution": {
+    "receipt": "c2ea2380f2ab724ae9a03355012c399e9540aa40",
+    "raw": "c056c48cc666448ecb9f32d97640215c65b5ef7f",
+    "job": "job_de9181ade015",
+    "exitCode": 1,
+    "seconds": 17.03,
+    "postSeconds": 12.004902571905404,
+    "stdoutBytes": 161,
+    "stdoutSHA256": "0e47a9f1508db7a6c412458ef61b8e01e561c1e3fa8ec9dc012efc3fa25242ae",
+    "stderrBytes": 160,
+    "stderrSHA256": "a15f1ebf2deb86c7e35d27a6aecf038b2a990ed75f4fcb804d522c8cef07965a",
+    "childResponseBodiesRetained": false,
+    "causeEstablishedBeyondDeadline": false,
+    "replayToRecoverOldBodies": false
+  },
+  "freshExternalAdmission": {
+    "owner": "/root",
+    "sampleMaximumAgeSeconds": 120,
+    "minimumMemAvailableBytes": 1073741824,
+    "minimumPrimaryFreeBytes": 125829120,
+    "primaryReserveMiB": {
+      "base": 96,
+      "ours": 16,
+      "peer": 8
+    },
+    "indexIdentityUnchangedRequired": true,
+    "noActiveOwnComparisonOrExporterRequired": true,
+    "currentAdmission": false
+  },
+  "communicationCorrection": {
+    "scope": "Existing command() only, plus select/selectors imports; no extra child or thread, API operation, credential route or lifecycle manager.",
+    "mechanism": "One continuous selector operation, pending stdin retained across readiness waits; PIPE_BUF-bounded writes, bounded output reads and <=.1-second waits.",
+    "oldFailure": "Repeated communicate(.1) supplied input=None after its first timeout, leaving pending input unregistered in the qualified installed CPython source.",
+    "installedPythonObservation": "856b5ce638a33ce180c84fd8017bbd7d16bdf1df",
+    "implementationHasBeenExecuted": false,
+    "stdinProgressMeaning": "Number of bytes accepted by the local pipe write calls, not proof of the CLI or remote service consuming them. Existing returned Git and full GET checks remain mandatory.",
+    "privatePopenStateMutated": false,
+    "all17OriginalFunctionNamesPreserved": true,
+    "unchangedOriginalFunctionBodies": 16,
+    "closedStdinCleanupContract": "Keep a reference to the original public stdin stream for diagnostics; after closure, detach only that closed public p.stdin reference so original communicate-based TERM3/KILL2 cleanup does not flush a closed stream. No private Popen state is changed."
+  },
+  "priorFailedGzipExecution": {
+    "receipt": "347073363253ed8bcdf31289dcca4e2a62528859",
+    "raw": "ff4a6e87ed95d26f78c11e907d40cf5548651a78",
+    "job": "job_f0742aecb517",
+    "exitCode": 1,
+    "providerSeconds": 16.08,
+    "postSeconds": 12.004800283932127,
+    "stdoutBytes": 161,
+    "stdoutSHA256": "0e47a9f1508db7a6c412458ef61b8e01e561c1e3fa8ec9dc012efc3fa25242ae",
+    "stderrBytes": 160,
+    "stderrSHA256": "a15f1ebf2deb86c7e35d27a6aecf038b2a990ed75f4fcb804d522c8cef07965a",
+    "actualHTTPStatus": 400,
+    "actualStdinBytesSent": null,
+    "actualRootCauseProven": false,
+    "computedGzipGit": "dba1e103deb75459e97ab166c2705c09339050d3",
+    "gzipPublicationAccepted": false,
+    "independentClosure": "9047c369738dfc1469e486eb46f8a9f1585579ef",
+    "readOnlyLookup404": "071dda1b211d0523e4c383112bf877b209acd9b3",
+    "newPOSTOrRetryAuthorized": false
+  },
+  "actualSyntheticStdinRegression": {
+    "source": "04d9ecebd5ee4e3210eb6c746812cd7cb170cabb",
+    "sourcePeer": "740d835e4111f2ce095bacbe6f114bfbfa721217",
+    "receipt": "122117430b8d62f031692a56eac29e713730d1e3",
+    "raw": "de4abaa2a52decf51831a1fdd83e4e009c9f6034",
+    "closure": "096baac55878c1f89a6e7a607a24aed542185ee2",
+    "job": "job_08d334eb2663",
+    "naturalExit": 0,
+    "seconds": 3.8,
+    "payloadBytes": 174798,
+    "baselineWrittenReceivedBytes": 69632,
+    "baselineCalls": 31,
+    "baselineExit": 3,
+    "referenceWrittenReceivedBytes": 174798,
+    "referenceCalls": 1,
+    "referenceExit": 0,
+    "actualConditionalFailureReproduced": true,
+    "correctedExporterNotYetExecuted": true,
+    "actualHTTP400CauseProven": false
+  },
+  "proposedCorrectedCommandFixture": {
+    "source": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "92afd2919751342950e679ef767a2cbda407cc5e",
+      "bytes": 14159,
+      "sha256": "b6388dc3cb6bbd51b54273917aa87c3780316dbfeb719074de44cd17cc853a52"
+    },
+    "originalFixture": "04d9ecebd5ee4e3210eb6c746812cd7cb170cabb",
+    "selection": "Exactly two new corrected-command cases: original slow receiver positive; then full-input receiver exceeding the original stderr cap, requiring the exact output-bound failure and the first SIGTERM cleanup tail in the recorded command output.",
+    "exactCorrectedCommandBytes": 4386,
+    "exactCorrectedCommandSHA256": "3326f66e4c9d9283fad711f213252a8f7447f0aa36f8d2e6b36e62b1644e63bf",
+    "receiverBytes": 1172,
+    "receiverSHA256": "22d33ef8954dce5e673b57f527f431da337d39a8632a28f0a2cc471cf7abc2b1",
+    "priorAcceptedArmsReplayed": false,
+    "executed": false,
+    "rootGrant": false,
+    "expectedOutcome": "Positive complete174798-byte JSON request with decoded131072 bytes and EOF; negative original command output bounds AssertionError after full stdin, return0 from its TERM handler, original stderr cap+1 bytes and exact recorded STDIN_CLEANUP_TERM_TAIL. Both are expected only, not observed.",
+    "negativeReceiver": {
+      "bytes": 709,
+      "sha256": "6f624e0152ddc7fb63d6aa8b940d10124f66b014469f3b6e16253982fefd5822",
+      "stderrBytes": 65537,
+      "terminalTail": "STDIN_CLEANUP_TERM_TAIL\n",
+      "childAlarmSeconds": 4,
+      "readsRecordedCommandOutputBeforeOuterFailureHandler": true,
+      "negativeInternalClosureSamplesExpectedEmpty": true
+    }
+  },
+  "independentClosedStdinCorrection": {
+    "blocker": "598a6dd90d989d611af16e5f553ee08c6be9736f",
+    "priorUnexecutedExporter": "c1df88730a37eb70773af51839ec5960cee34521",
+    "priorUnexecutedFixture": "b194f15aa46eb514127a4a10528f18710297f7f9",
+    "diagnosis": "Original _communicate flushes self.stdin on its first call. A closed stream reference caused ValueError before the first cleanup drain. No observed process leak is asserted.",
+    "resolution": "Only closed public stdin references are detached; retained-stream diagnostics and the original stop_owned helper stay effective.",
+    "sourceOnly": true,
+    "execution": false
+  }
+}
