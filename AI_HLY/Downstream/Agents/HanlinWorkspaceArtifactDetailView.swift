@@ -303,6 +303,7 @@ private struct HanlinWorkspaceArtifactExportView: View {
             ToolbarItem(placement: .cancellationAction) { Button(text("workspace.close")) { dismiss() } }
             ToolbarItem(placement: .confirmationAction) {
                 Button(text("workspace.export")) {
+                    guard !exporting else { return }
                     exporting = true
                     let selectedName = fileName, originalPresentation = presentationID
                     Task { @MainActor in
