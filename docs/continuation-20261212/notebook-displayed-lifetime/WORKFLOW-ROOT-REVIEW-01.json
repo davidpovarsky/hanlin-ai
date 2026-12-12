@@ -1,0 +1,19 @@
+{
+  "status": "SOURCE_CLEAR_PENDING_ORIGINAL_APP_COMPILE_AND_NATIVE_TESTS",
+  "atUTC": "2026-12-12T03:52:16.422673+00:00",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "candidate": "c562d56414396a6a9696235006627e9817796dbc",
+  "candidateDiffSHA256": "76fef95f36cead45f86e58f5fcffaeaa8853d8e47c25b071dcec7945d575ad1e",
+  "independentTestReviewSHA256": "748460f6a8fb939ff7d157f9c3ed7195e2fead50811b56fe5577f13ce19fd6f4",
+  "findings": [
+    "Same-token synchronous revocation; only captured original task/API producer/owner invalidation/diagnostics/metadata/projection tails are joined",
+    "Capture exact original groupBeginMessage/chatRecord queued initialization before suspension and at terminal boundary; no successor queue/global failure adoption",
+    "Workflow View source identity, displayed live-root/owner validation and direct approval/source checks preserved",
+    "Registration-failure cleanup uses original controller token captured before validator reentrancy",
+    "Original actual save/projection/snapshot/owner failures retained independently of normal refusal/cancellation; existing effect-state receipts retained",
+    "No replacement controller, Session, runtime, store or task producer"
+  ],
+  "methodsWritten": 9,
+  "nativeTestsRun": 0,
+  "compileRun": false
+}

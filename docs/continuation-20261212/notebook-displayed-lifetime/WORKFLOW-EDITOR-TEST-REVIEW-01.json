@@ -1,0 +1,93 @@
+{
+  "schema": "notebook.independent-workflow-test-source-review.v1",
+  "recordedAtUTC": "2026-12-12T03:51:09.680373+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "scope": "Only new workflow test file and bounded original API/seam/cleanup validation; root retains production review. No edits to reviewed worktree.",
+  "classification": "SOURCE_CLEAR; original compiler and native execution pending",
+  "reviewedTest": {
+    "worktree": "/mnt/development/projects/hanlin-lifetime-workflow-5d1c1ec6",
+    "path": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+    "sha256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+    "bytes": 20718,
+    "lines": 390,
+    "methods": [
+      "unmountedOrRetiredSourceCannotCreateAStandaloneConversation",
+      "originalChildTargetKeepsItsOwnConversationAndCanonicalWorkflow",
+      "oldRequestRetirementCannotCancelAReplacementOnTheSameController",
+      "reentrantCenterRegistrationFailureStopsOnlyItsCapturedOriginalToken",
+      "actualOriginalProjectionWriteFailureSurvivesCompletionAndTerminalDrain",
+      "ordinaryAdmissionRefusalDoesNotBecomeATerminalWriteFailure",
+      "terminalBeforeOriginalTaskEntryStillJoinsThatTaskAndDoesNotDispatch",
+      "closedPanelRejectsControlAndExportWithoutRewritingOriginalReceipts",
+      "rootOwnerCheckDoesNotRetargetARecordedWorkflowChild"
+    ]
+  },
+  "originalAPIs": [
+    {
+      "path": "AI_HLY/Model/APIKeys.swift",
+      "base": "8f1a87b73abe2fb700b4926447b3481a5b6b834d",
+      "sha256": "9a43d1c5e4d9f4fb60d8badc3f151a3c68c7ef82cde4a9891e4906b458e5003d"
+    },
+    {
+      "path": "AI_HLY/Model/AllModels.swift",
+      "base": "8f1a87b73abe2fb700b4926447b3481a5b6b834d",
+      "sha256": "b77c996e18d68ece9120929adcf244bd8d08c6d798b06c252d732d2d598c3adb"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "base": "8f1a87b73abe2fb700b4926447b3481a5b6b834d",
+      "sha256": "75843da438fd01a8a816a64c33f68efcb2164075b630c427359f33a48f6d9d88"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinConversationStreamProjection.swift",
+      "base": "8f1a87b73abe2fb700b4926447b3481a5b6b834d",
+      "sha256": "b1e50279c6d59ebd5f3cd6a2ddd394096fa6be9f6049477e64ba31d47ad3c73c"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentWorkflow.swift",
+      "base": "8f1a87b73abe2fb700b4926447b3481a5b6b834d",
+      "sha256": "b65cd8e2abb5e12c2cedf7f0f4a99027e4345e6bad680248c6a251a5fb4a084f"
+    }
+  ],
+  "currentInterfacesRead": [
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowRunCenter.swift",
+      "sha256": "64e533e79c01f11d9d6fb796bb478d090fbe613492d18462de5cfca88771f869"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "sha256": "a90ffdd89f6b56edcfaa5f2bb5695f70c65238f6ff2ee9b12eaa2c166cf49278"
+    }
+  ],
+  "findings": [
+    {
+      "area": "Fixture and type signatures",
+      "finding": "All exact original model, profile, workflow step/definition, original app creation/controller and current center/controller labels used by the nine methods exist and match their source call sites. The saved unique profile/base/provider rows use the original registered ModelContext. The assign step is a Host-only workflow; original creation explicitly permits requiresProvider=false and no test invokes a provider API."
+    },
+    {
+      "area": "Token replacement",
+      "finding": "The original controller begin assigns lastRequestID synchronously and schedules the actual operation on the original MainActor Task. Tests capture old/replacement tokens in that same actor turn before later admission callbacks. Later stop(ifCurrent:) is intentionally invoked with the retained old token while the replacement is active."
+    },
+    {
+      "area": "Center registration reentrancy",
+      "finding": "The hook waits until the center holds its actual controller and begin has assigned a token; it clears itself before invalidating the old lifetime and creating the replacement. It exercises the existing source-validation call before center consumer registration, without a new injected Session, store or execution Task."
+    },
+    {
+      "area": "Real writer failure versus ordinary refusal",
+      "finding": "The projection test temporarily changes the actual original assistant inverse to another owned row and calls original finish. Original mutate validates that inverse and retains failure; defer restores it. The separate invalidArguments admission case never calls that writer and requires repeated terminal join to succeed."
+    },
+    {
+      "area": "Cleanup",
+      "finding": "On the asserted paths, only exact retained controller tokens are stopped; every recorded lifetime is joined before own child/root/profile/base/provider rows are deleted. The center reentrancy callback is cleared before teardown. Original-consumer Task completion is explicitly awaited in the replacement case. Expected retained writer failures are checked in the case before cleanup tolerates them."
+    }
+  ],
+  "limitations": [
+    "No Swift compiler/typecheck/native execution was performed; all nine test cases remain NOT_RUN.",
+    "This review does not independently approve the three production deltas or replace root integration review.",
+    "The tests depend on the legitimate original registered app host and its normal native setup."
+  ],
+  "testsExecuted": 0,
+  "compilerInvocations": 0,
+  "macOperations": 0,
+  "sourceEdits": 0
+}

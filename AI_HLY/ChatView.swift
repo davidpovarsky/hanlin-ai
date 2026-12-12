@@ -893,7 +893,8 @@ struct ChatView: View {
             NavigationStack {
                 HanlinAgentWorkspaceBrowserView(conversation: chatRecord, conversationID: effectiveChatSessionID,
                     owner: agentSessionOwner, modelContext: context,
-                    temporary: TemporaryRecord || sessionBridge?.isTemporaryChat(effectiveChatSessionID) == true)
+                    temporary: TemporaryRecord || sessionBridge?.isTemporaryChat(effectiveChatSessionID) == true,
+                    lifetime: conversationLifetime)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button(HanlinWorkspaceText.value("workspace.close")) { showsAgentWorkspace = false }
@@ -907,7 +908,7 @@ struct ChatView: View {
             if let profileID = workflowPanelProfileID {
                 NavigationStack {
                     HanlinAgentWorkflowRunsView(profileID: profileID, conversationID: chatRecord.id,
-                        liveOwner: agentSessionOwner, temporary: TemporaryRecord)
+                        liveOwner: agentSessionOwner, temporary: TemporaryRecord, lifetime: conversationLifetime)
                         .toolbar {
                             ToolbarItem(placement: .cancellationAction) {
                                 Button(HanlinAgentEditorText.string("Done")) { workflowPanelProfileID = nil }

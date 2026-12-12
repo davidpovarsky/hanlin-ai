@@ -1,0 +1,31 @@
+{
+  "status": "SOURCE_CLEAR_PENDING_ORIGINAL_APP_COMPILE_AND_NATIVE_TESTS",
+  "atUTC": "2026-12-12T03:47:42.188277+00:00",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "head": "0b37105c479991aa072c9e301a0e31d49f62ab54",
+  "base": "8f1a87b73abe2fb700b4926447b3481a5b6b834d",
+  "reviewedCommits": [
+    "f5c6c8fef613c84536158d0000340a8c42534fc7",
+    "0b37105c479991aa072c9e301a0e31d49f62ab54"
+  ],
+  "manualFindings": [
+    "Same source/owner/root binding is composed with existing target workspace authority at resolve and precommit; released source cannot become defaultnil or adopt replacement",
+    "Historical target is distinct from displayed root and keeps original authority; live owner identity remains exact",
+    "Original file effect receipts survive later index/source failure and cannot trigger implicit write replay",
+    "Each opt-in direct original stream pull is counted through existing withOriginalOperation, same consumer task/one original iterator; defaultnil returns original stream",
+    "Original reader close/cancellation path and before/after authority validation are unchanged; source refusal releases the forwarding iterator",
+    "No additional producer, Session, store, transport or durable writer"
+  ],
+  "newMethods": 9,
+  "newDeclaredCases": 12,
+  "testsExecutedByThisReview": 0,
+  "MacAction": false,
+  "files": {
+    "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift": "58ccd4eee15efc0af5e0bcc9ac4e6cb918a2932d9b5dacc0965d8383879d442c",
+    "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift": "82cfa06f098c813a0e2e1e68299789cc73fecde9532f2fa36c569636d860429c",
+    "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift": "9a47e805f1f6b251b7da28add2effd3d33285c5909ca98b2b5818c53fa891f71",
+    "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816"
+  },
+  "originalFileReaderAndStoreUnchanged": true,
+  "allPriorTestInputsByteAndModeIdentical": 449
+}
