@@ -1,0 +1,25 @@
+{
+  "status": "SOURCE_IMPLEMENTED_TESTS_NOT_RUN",
+  "atUTC": "2026-12-12T03:34:12.601922+00:00",
+  "base": "8f1a87b73abe2fb700b4926447b3481a5b6b834d",
+  "owner": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "need": "Reusable original controller presentation may admit a new request before an old request drains; global mutable queue must not adopt its newer work.",
+  "implementation": [
+    "Capture exact existing PendingSnapshotWrite objects and prior failure synchronously",
+    "Record completion/result inside the original existing DispatchQueue callback",
+    "Join all captured original entries despite first error; preserve original identity/permit checks",
+    "Do not retire reusable presentation, create Tasks, write new state or refresh authority"
+  ],
+  "tests": {
+    "new": 2,
+    "totalDisplayedLifetimeWritten": 13,
+    "actualRun": false,
+    "legacyTestsUnmodified": true
+  },
+  "syntaxParserReceiptScope": "Prior ebee parser does not include this change or 8f1 successor",
+  "files": {
+    "AI_HLY/Downstream/ChatPresentation/HanlinOpenUIPresentation.swift": "d05d2913196489e35bbde5d0d61058203c98b79663b41bf8d7761958cf137930",
+    "AI_HLYTests/HanlinConversationLifetimeTests.swift": "1527c1c66cfe8ca7949adff31df4be46d49ca16bd1d18ae69ed7e67a3426f0f6"
+  },
+  "localEditingIncident": "Initial GCP edit wrote production file then chown expression raised AttributeError; completed only remaining ownership/test edits without repeating production edit; no Apple operation."
+}

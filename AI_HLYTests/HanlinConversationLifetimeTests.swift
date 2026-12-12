@@ -461,4 +461,55 @@ struct HanlinConversationTerminalSnapshotTests {
             #expect(!f.presentation.hasPendingSnapshotWrites)
         }
     }
+
+    @Test
+    func capturedSnapshotJoinDoesNotAdoptASuccessorWriteFailure() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let state = try f.state()
+            state.set(.string("original"), for: "field")
+            let originalJoin = f.presentation.captureSnapshotWritesForDrain()
+            try await originalJoin()
+            let originalBytes = try #require(try f.durableBytes())
+            #expect(!f.presentation.hasPendingSnapshotWrites)
+
+            f.authority.invalidate()
+            state.set(.string("unadmitted successor"), for: "field")
+            do {
+                try await f.presentation.drainSnapshotWrites()
+                Issue.record("A successor write reused an expired original permit")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+
+            try await originalJoin()
+            #expect(try f.durableBytes() == originalBytes)
+        }
+    }
+
+    @Test
+    func capturedSnapshotJoinRetainsTheOriginalFailureAfterAValidSuccessor() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let state = try f.state()
+            state.set(.string("old queued"), for: "field")
+            let originalJoin = f.presentation.captureSnapshotWritesForDrain()
+            f.authority.invalidate()
+            do {
+                try await originalJoin()
+                Issue.record("A captured old writer reported a successful revoked write")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(!f.presentation.hasPendingSnapshotWrites)
+
+            try await f.admit()
+            state.set(.string("new admitted"), for: "field")
+            // The original global first failure remains sticky by design.
+            try? await f.presentation.drainSnapshotWrites()
+            let bytes = try #require(try f.durableBytes())
+            let saved = try JSONDecoder().decode(MessagePresentationSnapshot.self, from: bytes)
+            #expect(saved.values["field"] == .string("new admitted"))
+            do {
+                try await originalJoin()
+                Issue.record("A later successful writer erased the captured old failure")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+        }
+    }
 }

@@ -77,6 +77,23 @@ final class HanlinAppRichPresentation {
         let scope: HanlinApplicationLegacyWriteAuthority.MutationScope
         var shouldSave: Bool
         var retirementSnapshot: MessagePresentationSnapshot?
+        private var completion: Result<Void, any Error>?
+        private var completionWaiters: [CheckedContinuation<Void, Never>] = []
+
+        func finish(_ result: Result<Void, any Error>) {
+            guard completion == nil else { return }
+            completion = result
+            let waiters = completionWaiters
+            completionWaiters.removeAll()
+            for waiter in waiters { waiter.resume() }
+        }
+
+        func drain() async throws {
+            while completion == nil {
+                await withCheckedContinuation { completionWaiters.append($0) }
+            }
+            try completion?.get()
+        }
 
         init(store: MessageOpenUIStateStore, message: ChatMessages, conversation: ChatRecords,
              context: ModelContext, scope: HanlinApplicationLegacyWriteAuthority.MutationScope,
@@ -122,6 +139,23 @@ final class HanlinAppRichPresentation {
         }
         // Keep the first failure even if a later state or profile succeeds.
         if let writeFailure { throw writeFailure }
+    }
+
+    /// Capture only the original writes already queued at this synchronous
+    /// request boundary. A reusable controller may admit a successor while the
+    /// returned join is awaited; its new writes and failures are not adopted.
+    /// This does not retire the presentation, enqueue a write, or refresh a permit.
+    func captureSnapshotWritesForDrain() -> @MainActor () async throws -> Void {
+        let originalWrites = Array(pendingSnapshotSaves.values)
+        let originalFailure = writeFailure
+        return {
+            var firstFailure = originalFailure
+            for queued in originalWrites {
+                do { try await queued.drain() }
+                catch { firstFailure = firstFailure ?? error }
+            }
+            if let firstFailure { throw firstFailure }
+        }
     }
 
     private func recordWriteFailure(_ failure: any Error) {
@@ -249,7 +283,11 @@ final class HanlinAppRichPresentation {
             temporary: temporary, temporaryBinding: temporaryBinding, save: save)
         pendingSnapshotSaves[identity] = queued
         DispatchQueue.main.async { [weak self, queued] in
-            guard let self else { return }
+            guard let self else {
+                queued.finish(.failure(HanlinHostError.staleContext))
+                return
+            }
+            var result: Result<Void, any Error> = .success(())
             defer {
                 if self.pendingSnapshotSaves[identity] === queued {
                     self.pendingSnapshotSaves.removeValue(forKey: identity)
@@ -259,6 +297,7 @@ final class HanlinAppRichPresentation {
                     self.snapshotDrainWaiters.removeAll()
                     waiters.forEach { $0.resume() }
                 }
+                queued.finish(result)
             }
             do {
                 // Explicit close cancels this exact queued ephemeral writer.
@@ -322,7 +361,10 @@ final class HanlinAppRichPresentation {
                         if queued.shouldSave && !temporary { try save() }
                     }
                 }
-            } catch { self.recordWriteFailure(error) }
+            } catch {
+                result = .failure(error)
+                self.recordWriteFailure(error)
+            }
         }
     }
 
