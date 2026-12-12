@@ -265,3 +265,137 @@ test('the checked-in host key is bound to GitHub official Ed25519 fingerprint', 
   assert.equal(GITHUB_HOST_FINGERPRINT, 'SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU');
   assert.doesNotThrow(() => verifyPublishedHostKey());
 });
+
+
+test('explicit SDK target preserves the original default configuration and unknown targets refuse before writes', t => {
+  for (const target of [undefined, '', 'itorah-shortcuts-sdk']) {
+    const f = fixture(t);
+    if (target !== undefined) f.env.INPUT_TARGET = target;
+    const { directory } = prepare(f);
+    const exported = entries(f.environmentFile);
+    assert.equal(exported.GIT_CONFIG_COUNT, '3');
+    assert.equal(exported.GIT_CONFIG_KEY_0, 'url.ssh://git@' + SDK_SSH_ALIAS + '/davidpovarsky/iTorahShortcutsKit.insteadOf');
+    assert.equal(exported.GIT_CONFIG_VALUE_0, SDK_HTTPS_URL);
+    assert.equal(exported.HANLIN_PRIVATE_DEPENDENCY_READ_TARGET, undefined);
+    assert.equal(entries(f.stateFile)[STATE_DIRECTORY_VARIABLE], directory);
+    cleanup(postEnv(f, directory));
+    assert.equal(fs.existsSync(directory), false);
+  }
+  for (const target of ['other', 'task-visualization-kit-other', ' task-visualization-kit',
+    'https://github.com/davidpovarsky/task-visualization-kit', '__proto__', 'constructor', null, 1]) {
+    const f = fixture(t);
+    assert.throws(() => setup({ ...f.env, INPUT_TARGET: target }, () => assert.fail('unknown target must not inspect Git')),
+      /TARGET_REJECTED/);
+    assert.deepEqual(fs.readdirSync(f.root).sort(), ['environment', 'state']);
+    assert.equal(fs.readFileSync(f.environmentFile, 'utf8'), '');
+    assert.equal(fs.readFileSync(f.stateFile, 'utf8'), '');
+  }
+});
+
+test('TaskVisualizationKit uses the same owned transport and post cleanup with an explicit fixed target', t => {
+  const f = fixture(t);
+  f.env.INPUT_TARGET = 'task-visualization-kit';
+  f.env.GIT_CONFIG_COUNT = '1';
+  f.env.GIT_CONFIG_KEY_0 = 'example.original';
+  f.env.GIT_CONFIG_VALUE_0 = 'unchanged';
+  const before = { ...f.env };
+  const { directory } = prepare(f);
+  assert.deepEqual(f.env, before);
+  const exported = entries(f.environmentFile);
+  assert.equal(exported.HANLIN_PRIVATE_DEPENDENCY_READ_TARGET, 'task-visualization-kit');
+  assert.equal(exported.GIT_CONFIG_COUNT, '4');
+  assert.equal(exported.GIT_CONFIG_KEY_0, undefined);
+  assert.equal(exported.GIT_CONFIG_KEY_1, 'url.ssh://git@hanlin-task-visualization-kit/davidpovarsky/task-visualization-kit.insteadOf');
+  assert.equal(exported.GIT_CONFIG_VALUE_1, 'https://github.com/davidpovarsky/task-visualization-kit');
+  assert.equal(exported.GIT_CONFIG_KEY_2, 'core.sshCommand');
+  assert.equal(exported.GIT_CONFIG_KEY_3, 'ssh.variant');
+  assert.equal(exported.GIT_CONFIG_VALUE_3, 'ssh');
+  assert.equal(exported[AUTH_DIRECTORY_VARIABLE], directory);
+  assert.equal(entries(f.stateFile)[STATE_DIRECTORY_VARIABLE], directory);
+  assert.equal(path.dirname(directory), f.root);
+  assert.ok(path.basename(directory).startsWith(DIRECTORY_PREFIX));
+  assert.equal(fs.lstatSync(directory).mode & 0o777, 0o700);
+  assert.deepEqual(fs.readdirSync(directory).sort(), ['identity', 'known_hosts']);
+  for (const name of ['identity', 'known_hosts']) {
+    const stat = fs.lstatSync(path.join(directory, name));
+    assert.equal(stat.uid, process.getuid());
+    assert.equal(stat.nlink, 1);
+    assert.equal(stat.mode & 0o777, 0o600);
+  }
+  assert.equal(fs.readFileSync(path.join(directory, 'identity'), 'utf8'), FORMAT_ONLY_KEY);
+  assert.equal(fs.readFileSync(path.join(directory, 'known_hosts'), 'utf8'), GITHUB_KNOWN_HOST);
+  for (const filename of [f.environmentFile, f.stateFile]) {
+    assert.equal(fs.readFileSync(filename, 'utf8').includes(FORMAT_ONLY_KEY.trim()), false);
+    assert.equal(fs.readFileSync(filename, 'utf8').includes('OPENSSH PRIVATE KEY'), false);
+    assert.equal(fs.readFileSync(filename, 'utf8').includes('INPUT_READ_KEY'), false);
+  }
+  const invocationEnv = { ...f.env, ...exported };
+  for (const repository of [
+    'davidpovarsky/task-visualization-kit', 'davidpovarsky/task-visualization-kit.git',
+    '/davidpovarsky/task-visualization-kit', '/davidpovarsky/task-visualization-kit.git',
+  ]) {
+    const read = "git-upload-pack '" + repository + "'";
+    for (const options of [[], ['-o', 'SendEnv=GIT_PROTOCOL'], ['-oSendEnv=GIT_PROTOCOL'], ['-p', '22']]) {
+      const args = [...options, 'git@hanlin-task-visualization-kit', read];
+      assert.deepEqual(classifySSH(args, 'task-visualization-kit'), { sdk: true, command: read });
+      const command = sshCommand(args, invocationEnv);
+      assert.equal(command.executable, '/usr/bin/ssh');
+      assert.equal(command.sdk, true);
+      assert.deepEqual(command.args.slice(0, 2), ['-F', '/dev/null']);
+      assert.deepEqual(command.args.slice(-2), ['git@github.com', read]);
+      for (const option of [
+        'IdentityFile=' + path.join(directory, 'identity'),
+        'UserKnownHostsFile=' + path.join(directory, 'known_hosts'),
+        'GlobalKnownHostsFile=/dev/null', 'StrictHostKeyChecking=yes',
+        'HostKeyAlias=github.com', 'HostKeyAlgorithms=ssh-ed25519',
+        'IdentityAgent=none', 'IdentitiesOnly=yes', 'PasswordAuthentication=no',
+        'KbdInteractiveAuthentication=no', 'ForwardAgent=no', 'ClearAllForwardings=yes',
+        'ProxyCommand=none', 'ProxyJump=none', 'ControlPath=none',
+      ]) assert.ok(command.args.includes(option), option);
+    }
+  }
+  cleanup(postEnv(f, directory));
+  assert.equal(fs.existsSync(directory), false);
+  assert.doesNotThrow(() => cleanup(postEnv(f, directory)));
+});
+
+test('TaskVisualizationKit rejects cross-target reads, write commands and inherited transport before credential use', t => {
+  const f = fixture(t);
+  const targetEnv = { ...f.env, INPUT_TARGET: 'task-visualization-kit' };
+  for (const name of ['GIT_SSH', 'GIT_SSH_COMMAND', 'GIT_SSH_VARIANT', 'GIT_CONFIG_PARAMETERS',
+    AUTH_DIRECTORY_VARIABLE, 'HANLIN_PRIVATE_DEPENDENCY_READ_TARGET']) {
+    assert.throws(() => setup({ ...targetEnv, [name]: 'preexisting' }, () => {}),
+      /EXISTING_TRANSPORT_CONFIGURATION/);
+    assert.deepEqual(fs.readdirSync(f.root).sort(), ['environment', 'state']);
+    assert.equal(fs.readFileSync(f.environmentFile, 'utf8'), '');
+    assert.equal(fs.readFileSync(f.stateFile, 'utf8'), '');
+  }
+  assert.throws(() => setup({ ...targetEnv, INPUT_READ_KEY: '' }, () => assert.fail('missing key must not inspect Git')),
+    /TASK_VISUALIZATION_KIT_READ_KEY/);
+  const read = "git-upload-pack '/davidpovarsky/task-visualization-kit'";
+  assert.throws(() => classifySSH(['git@hanlin-task-visualization-kit', read]), /TARGET_MISMATCH/);
+  assert.throws(() => classifySSH(['git@' + SDK_SSH_ALIAS, "git-upload-pack '/davidpovarsky/iTorahShortcutsKit'"],
+    'task-visualization-kit'), /TARGET_MISMATCH/);
+  const env = { HANLIN_PRIVATE_DEPENDENCY_READ_TARGET: 'task-visualization-kit' };
+  for (const command of [
+    "git-receive-pack '/davidpovarsky/task-visualization-kit'",
+    "git-upload-pack '/davidpovarsky/task-visualization-kitOther'",
+    "git-upload-pack '/davidpovarsky/task-visualization-kit.git/extra'",
+    "git-upload-pack '/davidpovarsky/task-visualization-kit/../other'",
+    "git-upload-pack '/other/task-visualization-kit'",
+    "git-upload-pack '/davidpovarsky/iTorahShortcutsKit'",
+    "git-upload-pack '/davidpovarsky/task-visualization-kit'; echo wrong",
+  ]) {
+    assert.throws(() => sshCommand(['git@hanlin-task-visualization-kit', command], env),
+      /REPOSITORY_OR_OPERATION_REJECTED/);
+  }
+  assert.throws(() => sshCommand(['git@hanlin-task-visualization-kit-other', read], env), /REPOSITORY_OR_OPERATION_REJECTED/);
+  assert.throws(() => sshCommand(['-p', '2222', 'git@hanlin-task-visualization-kit', read], env), /SSH_OPTIONS_REJECTED/);
+  assert.throws(() => sshCommand(['-o', 'StrictHostKeyChecking=no', 'git@hanlin-task-visualization-kit', read], env),
+    /SSH_OPTIONS_REJECTED/);
+  assert.throws(() => sshCommand(['git@hanlin-task-visualization-kit', read, 'extra'], env), /REPOSITORY_OR_OPERATION_REJECTED/);
+  assert.throws(() => sshCommand(['git@hanlin-task-visualization-kit', read],
+    { HANLIN_PRIVATE_DEPENDENCY_READ_TARGET: 'other' }), /TARGET_REJECTED/);
+  const foreign = ['git@example.test', "git-upload-pack 'public/project'"];
+  assert.deepEqual(sshCommand(foreign, env), { sdk: false, executable: '/usr/bin/ssh', args: foreign });
+});

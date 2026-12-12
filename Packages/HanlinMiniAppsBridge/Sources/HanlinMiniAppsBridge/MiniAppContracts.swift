@@ -28,11 +28,13 @@ public struct MiniAppCatalogItem: Codable, Hashable, Identifiable, Sendable {
 
     public func title(locale: Locale) -> String {
         localizedTitles[locale.identifier] ??
+        localizedTitles[locale.identifier.replacingOccurrences(of: "_", with: "-")] ??
         localizedTitles[locale.language.languageCode?.identifier ?? ""] ?? title
     }
 
     public func subtitle(locale: Locale) -> String? {
         localizedSubtitles?[locale.identifier] ??
+        localizedSubtitles?[locale.identifier.replacingOccurrences(of: "_", with: "-")] ??
         localizedSubtitles?[locale.language.languageCode?.identifier ?? ""] ?? subtitle
     }
 

@@ -21,10 +21,48 @@ const READ_COMMANDS = new Set([
   "git-upload-pack '/davidpovarsky/iTorahShortcutsKit.git'",
 ]);
 
+// Both targets use this one transport, custody and post-cleanup implementation.
+// The original SDK namespace is retained for compatibility; only one target may
+// be configured in a job, enforced by the original transport-conflict checks.
+const TARGET_VARIABLE = 'HANLIN_PRIVATE_DEPENDENCY_READ_TARGET';
+const READ_TARGETS = Object.freeze({
+  'itorah-shortcuts-sdk': Object.freeze({
+    name: 'itorah-shortcuts-sdk',
+    httpsURL: SDK_HTTPS_URL,
+    sshAlias: SDK_SSH_ALIAS,
+    repository: 'davidpovarsky/iTorahShortcutsKit',
+    secretName: 'ITORAH_SHORTCUTS_SDK_READ_KEY',
+    readCommands: READ_COMMANDS,
+    configuredMessage: 'Configured Git read transport for the pinned iTorahShortcutsKit repository.',
+  }),
+  'task-visualization-kit': Object.freeze({
+    name: 'task-visualization-kit',
+    httpsURL: 'https://github.com/davidpovarsky/task-visualization-kit',
+    sshAlias: 'hanlin-task-visualization-kit',
+    repository: 'davidpovarsky/task-visualization-kit',
+    secretName: 'TASK_VISUALIZATION_KIT_READ_KEY',
+    readCommands: new Set([
+      "git-upload-pack 'davidpovarsky/task-visualization-kit'",
+      "git-upload-pack 'davidpovarsky/task-visualization-kit.git'",
+      "git-upload-pack '/davidpovarsky/task-visualization-kit'",
+      "git-upload-pack '/davidpovarsky/task-visualization-kit.git'",
+    ]),
+    configuredMessage: 'Configured Git read transport for the pinned TaskVisualizationKit repository.',
+  }),
+});
+
 function fail(code) {
   const error = new Error(code);
   error.name = 'SDKReadAccessError';
   throw error;
+}
+
+function readTarget(name = 'itorah-shortcuts-sdk') {
+  const selected = name === '' ? 'itorah-shortcuts-sdk' : name;
+  if (typeof selected !== 'string' || !Object.hasOwn(READ_TARGETS, selected)) {
+    fail('SDK_READ_ACCESS_TARGET_REJECTED');
+  }
+  return READ_TARGETS[selected];
 }
 
 function singleLine(value) {
@@ -113,9 +151,10 @@ function ownFile(filename) {
 }
 
 export function setup(env = process.env, inspectSSH = assertDefaultSSHConfiguration) {
+  const target = readTarget(env.INPUT_TARGET);
   const supplied = env.INPUT_READ_KEY;
   if (typeof supplied !== 'string' || supplied.length === 0) {
-    fail('SDK_READ_KEY_MISSING: approved ITORAH_SHORTCUTS_SDK_READ_KEY secret is required');
+    fail('SDK_READ_KEY_MISSING: approved ' + target.secretName + ' secret is required');
   }
   if (Buffer.byteLength(supplied, 'utf8') > 16384 || supplied.includes('\0')) fail('SDK_READ_KEY_FORMAT_INVALID');
   const key = supplied.replace(/\r\n/g, '\n').trim() + '\n';
@@ -125,7 +164,7 @@ export function setup(env = process.env, inspectSSH = assertDefaultSSHConfigurat
   // Never export or save the private input in GITHUB_ENV, GITHUB_STATE or a log.
   const cleanEnv = { ...env };
   delete cleanEnv.INPUT_READ_KEY;
-  for (const name of ['GIT_SSH', 'GIT_SSH_COMMAND', 'GIT_SSH_VARIANT', 'GIT_CONFIG_PARAMETERS', AUTH_DIRECTORY_VARIABLE]) {
+  for (const name of ['GIT_SSH', 'GIT_SSH_COMMAND', 'GIT_SSH_VARIANT', 'GIT_CONFIG_PARAMETERS', AUTH_DIRECTORY_VARIABLE, TARGET_VARIABLE]) {
     if (cleanEnv[name]) fail('SDK_READ_ACCESS_EXISTING_TRANSPORT_CONFIGURATION');
   }
   const count = inheritedConfigCount(cleanEnv);
@@ -143,14 +182,15 @@ export function setup(env = process.env, inspectSSH = assertDefaultSSHConfigurat
     fs.writeFileSync(path.join(directory, 'known_hosts'), GITHUB_KNOWN_HOST, { mode: 0o600, flag: 'wx' });
     const entries = [
       [AUTH_DIRECTORY_VARIABLE, directory],
-      ['GIT_CONFIG_KEY_' + count, 'url.ssh://git@' + SDK_SSH_ALIAS + '/davidpovarsky/iTorahShortcutsKit.insteadOf'],
-      ['GIT_CONFIG_VALUE_' + count, SDK_HTTPS_URL],
+      ['GIT_CONFIG_KEY_' + count, 'url.ssh://git@' + target.sshAlias + '/' + target.repository + '.insteadOf'],
+      ['GIT_CONFIG_VALUE_' + count, target.httpsURL],
       ['GIT_CONFIG_KEY_' + (count + 1), 'core.sshCommand'],
       ['GIT_CONFIG_VALUE_' + (count + 1), shellQuote(process.execPath) + ' ' + shellQuote(MODULE_PATH) + ' ssh'],
       ['GIT_CONFIG_KEY_' + (count + 2), 'ssh.variant'],
       ['GIT_CONFIG_VALUE_' + (count + 2), 'ssh'],
       ['GIT_CONFIG_COUNT', String(count + 3)],
     ];
+    if (target.name !== 'itorah-shortcuts-sdk') entries.push([TARGET_VARIABLE, target.name]);
     // Git insteadOf is prefix-based. classifySSH below is the exact-repository
     // and read-operation boundary, including lookalike/suffix/path rejection.
     fs.appendFileSync(environmentFile, entries.map(([name, value]) => name + '=' + singleLine(value) + '\n').join(''));
@@ -170,11 +210,17 @@ export function cleanup(env = process.env) {
   // HOME, SSH agent, repository, package URL or lock file was changed.
 }
 
-export function classifySSH(args) {
+export function classifySSH(args, targetName = 'itorah-shortcuts-sdk') {
+  const target = readTarget(targetName);
   if (!Array.isArray(args) || args.some(value => typeof value !== 'string' || /[\0\r\n]/.test(value))) {
     fail('SDK_READ_ACCESS_INVALID_SSH_ARGUMENTS');
   }
-  if (!args.some(value => value.includes(SDK_SSH_ALIAS))) return { sdk: false };
+  if (!args.some(value => value.includes(target.sshAlias))) {
+    if (args.some(value => Object.values(READ_TARGETS).some(other => value.includes(other.sshAlias)))) {
+      fail('SDK_READ_ACCESS_TARGET_MISMATCH');
+    }
+    return { sdk: false };
+  }
   let index = 0;
   while (index < args.length && args[index].startsWith('-')) {
     if (args[index] === '-o' && args[index + 1] === 'SendEnv=GIT_PROTOCOL') index += 2;
@@ -182,14 +228,14 @@ export function classifySSH(args) {
     else if (args[index] === '-p' && args[index + 1] === '22') index += 2;
     else fail('SDK_READ_ACCESS_SSH_OPTIONS_REJECTED');
   }
-  if (args[index] !== 'git@' + SDK_SSH_ALIAS || args.length !== index + 2 || !READ_COMMANDS.has(args[index + 1])) {
+  if (args[index] !== 'git@' + target.sshAlias || args.length !== index + 2 || !target.readCommands.has(args[index + 1])) {
     fail('SDK_READ_ACCESS_REPOSITORY_OR_OPERATION_REJECTED');
   }
   return { sdk: true, command: args[index + 1] };
 }
 
 export function sshCommand(args, env = process.env) {
-  const invocation = classifySSH(args);
+  const invocation = classifySSH(args, env[TARGET_VARIABLE]);
   if (!invocation.sdk) return { sdk: false, executable: '/usr/bin/ssh', args: [...args] };
   const directory = env[AUTH_DIRECTORY_VARIABLE];
   ownDirectory(directory, env);
@@ -255,7 +301,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === MODULE_PATH) {
     if (process.argv[2] === 'ssh') process.exitCode = runSSH(process.argv.slice(3));
     else if (process.argv.length === 2) {
       setup();
-      console.log('Configured Git read transport for the pinned iTorahShortcutsKit repository.');
+      console.log(readTarget(process.env.INPUT_TARGET).configuredMessage);
     } else fail('SDK_READ_ACCESS_ARGUMENTS_REJECTED');
   } catch (error) {
     reportFailure(error);

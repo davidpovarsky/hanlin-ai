@@ -1,9 +1,13 @@
-name: Read the pinned iTorah Shortcuts SDK
-description: Job-local SSH read access to the single private SDK repository.
+name: Read a pinned Hanlin private dependency
+description: Job-local SSH read access to one explicitly allowlisted private repository.
 inputs:
   read_key:
-    description: Approved read-only iTorahShortcutsKit deploy key from the dedicated Actions secret.
+    description: Approved read-only deploy key for the selected repository from its dedicated Actions secret.
     required: true
+  target:
+    description: Explicit allowlisted target, itorah-shortcuts-sdk or task-visualization-kit.
+    required: false
+    default: itorah-shortcuts-sdk
 runs:
   using: node24
   main: read-access.mjs

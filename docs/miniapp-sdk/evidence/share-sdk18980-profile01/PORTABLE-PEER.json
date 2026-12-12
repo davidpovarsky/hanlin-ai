@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "kind": "IndependentOriginalShareSDK18980PortableRunnerSourceReview",
+  "status": "CLEAR_SOURCE_ONLY_ACTUAL_PORTABLE_EXECUTION_PENDING",
+  "reviewer": "/root/shortcuts_source",
+  "sourceAuthor": "/root/miniapps_share",
+  "verdict": {
+    "correctionRequired": false,
+    "scope": "Exact original runner derivative and final packet membership only. Prior product semantics remain in the separately sealed product peer.",
+    "executionPerformedByReviewer": false
+  },
+  "fixedBase": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+  "original": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "role": "authentic original portable runner",
+    "gitBlob": "370688fb3489245c76f7ced3c391de7913e817c3",
+    "bytes": 34217,
+    "sha256": "b1ba8795ad9d9eb1ff6e5bf6de3f58afef0bb9e6330e10d15c02c4829b00ddff",
+    "fullRemoteReadback": true
+  },
+  "sourceProductPeer": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "role": "independent two-path product review",
+    "gitBlob": "d9b115cc16385664e7f5bb2eee0918903844a54b",
+    "bytes": 33821,
+    "sha256": "300131c19d436ac4f05a5d6d733797986404cfcf6578c7f2289b53639384c35e",
+    "fullRemoteReadback": true
+  },
+  "sourceProductReceipt": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "ca83e03f9c940e4832ae6fd072cda99296138f52"
+  },
+  "packet": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "runner",
+      "gitBlob": "1c809f9014889ade4511e3d4ea064e05bb946cf9",
+      "bytes": 26667,
+      "sha256": "e0199db06aa2d5155686c49a8665c521962b506df82e3c0fe876857ad00b28fd",
+      "fullRemoteReadback": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "runnerInputs",
+      "gitBlob": "8439190d9385303289369f6d49b055c231fa7da7",
+      "bytes": 22701,
+      "sha256": "6f8494c725bb661338c07862abc494296c7342f4407ba7858aef2c5beb96ca0e",
+      "fullRemoteReadback": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "runnerPatch",
+      "gitBlob": "9b04c4437b011a4d2d388f87ae51f85850b3cfba",
+      "bytes": 54396,
+      "sha256": "49812f1f9afedea92e4c0ea13c603ff30b2e1a23acf19f11ea22828871d31f2e",
+      "fullRemoteReadback": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "runnerReceipt",
+      "gitBlob": "d43ef97565e242912fc0fb3ea41919e52d138f6c",
+      "bytes": 86825,
+      "sha256": "3bb953116942f58936f56da85b0b40c0cf602926eb586ec2d97bc3348266e760",
+      "fullRemoteReadback": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "runnerReadback",
+      "gitBlob": "c7653f1d2b81b24d0309932f3154acba1534f73e",
+      "bytes": 2270,
+      "sha256": "8c783083f9cd7f20268807a2e283976885c7c968a76efc34f25de36e18a2638a",
+      "fullRemoteReadback": true
+    }
+  ],
+  "packetMembership": {
+    "objects": 5,
+    "payloadObjects": 4,
+    "payloadBytes": 190589,
+    "allObjectBytes": 192859,
+    "allCompleteBodiesIndependentlyReadAndHashed": true,
+    "authorReadbackRowsExact": true,
+    "sourceReceiptMembersExact": true,
+    "originalAndProductPeerExact": true
+  },
+  "inverseProof": {
+    "sequentialGroups": 9,
+    "completeGroupBytesRetainedIn": "d43ef97565e242912fc0fb3ea41919e52d138f6c",
+    "groups": [
+      {
+        "number": 1,
+        "label": "current-authentic-inputs-and-two-complete-inverses",
+        "characterOffset": 77,
+        "byteOffset": 77,
+        "beforeBytes": 29220,
+        "afterBytes": 21540,
+        "beforeSHA256": "60762e45a84d07beb9ecabc858732535a94f1a4e9eaa4d514ba3993f32d38ca7",
+        "afterSHA256": "8db35be59cc971ea9a0c69975dd863fa41f357cacb33a90a66311cca2a7edb14",
+        "parentWhole": {
+          "git": "370688fb3489245c76f7ced3c391de7913e817c3",
+          "bytes": 34217,
+          "sha256": "b1ba8795ad9d9eb1ff6e5bf6de3f58afef0bb9e6330e10d15c02c4829b00ddff"
+        },
+        "candidateWhole": {
+          "git": "ce66ea3b7ffb40dc08633cc7b7b70d91e8f8275a",
+          "bytes": 26537,
+          "sha256": "3d095474e748e9b5f83702107ecdfe2578195c2d56c83b016895c4b32b711573"
+        },
+        "independentForwardAndReverseExact": true
+      },
+      {
+        "number": 2,
+        "label": "fresh-proposed-owned-namespace",
+        "characterOffset": 21618,
+        "byteOffset": 21618,
+        "beforeBytes": 91,
+        "afterBytes": 66,
+        "beforeSHA256": "fd8341343980f469c497a258a28fed46cb18fe3c0ba2ee6b173f227f5ad8658e",
+        "afterSHA256": "75e7b4814ac67cdece754b1a7c320571cd60c9ce8ee80dee92ab2dc89e847e52",
+        "parentWhole": {
+          "git": "ce66ea3b7ffb40dc08633cc7b7b70d91e8f8275a",
+          "bytes": 26537,
+          "sha256": "3d095474e748e9b5f83702107ecdfe2578195c2d56c83b016895c4b32b711573"
+        },
+        "candidateWhole": {
+          "git": "c2a2c95e8463ebbed785de9f52581653984ae635",
+          "bytes": 26512,
+          "sha256": "85253dd6c623081b5e48b722fee8a59b01d54301e63098d1f054df3d5a8a5f22"
+        },
+        "independentForwardAndReverseExact": true
+      },
+      {
+        "number": 3,
+        "label": "original-entry-floor-on-allocation-filesystem",
+        "characterOffset": 21709,
+        "byteOffset": 21709,
+        "beforeBytes": 47,
+        "afterBytes": 39,
+        "beforeSHA256": "a78857226c667e769e81fef65b743949942b261a12e1c3dc8f3c6907ffdbb02e",
+        "afterSHA256": "aab248c677af242108c48b2e92c843327a8f6928206e6d3f5a9bc68146bf7388",
+        "parentWhole": {
+          "git": "c2a2c95e8463ebbed785de9f52581653984ae635",
+          "bytes": 26512,
+          "sha256": "85253dd6c623081b5e48b722fee8a59b01d54301e63098d1f054df3d5a8a5f22"
+        },
+        "candidateWhole": {
+          "git": "b8bf4a45bd99e70367ec9279f0051b32ca5b3b5b",
+          "bytes": 26504,
+          "sha256": "51efc6f936372b32988d614404656986a9d05a59acb88cb9464ec9137d234023"
+        },
+        "independentForwardAndReverseExact": true
+      },
+      {
+        "number": 4,
+        "label": "actual-current-source-receipt",
+        "characterOffset": 23655,
+        "byteOffset": 23655,
+        "beforeBytes": 58,
+        "afterBytes": 58,
+        "beforeSHA256": "1facf3d5b0ffd4645dd9a2a294142911e99952c53d312056910f15869c9df621",
+        "afterSHA256": "b4a519f31bb6db80cb61055cc022d1ee295b27f35179580cf7db06e61381fe1a",
+        "parentWhole": {
+          "git": "b8bf4a45bd99e70367ec9279f0051b32ca5b3b5b",
+          "bytes": 26504,
+          "sha256": "51efc6f936372b32988d614404656986a9d05a59acb88cb9464ec9137d234023"
+        },
+        "candidateWhole": {
+          "git": "c3732d817b759165305f2000ff12be92dec46685",
+          "bytes": 26504,
+          "sha256": "f1eda30e0e18e4d1f76776279cabb9be25ed9adfe33fa40ac45f3a78caafb974"
+        },
+        "independentForwardAndReverseExact": true
+      },
+      {
+        "number": 5,
+        "label": "actual-current-product-peer",
+        "characterOffset": 23714,
+        "byteOffset": 23714,
+        "beforeBytes": 56,
+        "afterBytes": 56,
+        "beforeSHA256": "49641240e05296efcbeb6a55892b1e459ee8422617588baccb642c0652cc618d",
+        "afterSHA256": "63b68f84db6d808cfa44d608e601fc811b0996e1e5f5e27f8bdf4801c3914da3",
+        "parentWhole": {
+          "git": "c3732d817b759165305f2000ff12be92dec46685",
+          "bytes": 26504,
+          "sha256": "f1eda30e0e18e4d1f76776279cabb9be25ed9adfe33fa40ac45f3a78caafb974"
+        },
+        "candidateWhole": {
+          "git": "21e6b741814d37f00fd79fc41a98e907a1242e67",
+          "bytes": 26504,
+          "sha256": "ea3d13b37d2251d36c07c4ea5fafd03a6a0f1a281859e32be2358f08841fc10b"
+        },
+        "independentForwardAndReverseExact": true
+      },
+      {
+        "number": 6,
+        "label": "fixed-current-Hanlin-source",
+        "characterOffset": 23771,
+        "byteOffset": 23771,
+        "beforeBytes": 54,
+        "afterBytes": 54,
+        "beforeSHA256": "f5991e5f977f89066541a58dd6a73421c2b1999fba48b865ae6379d2d0bcd49c",
+        "afterSHA256": "956e81284788d914d8c114a8335ea4f5453df849b24c5478de0f4c8c40046732",
+        "parentWhole": {
+          "git": "21e6b741814d37f00fd79fc41a98e907a1242e67",
+          "bytes": 26504,
+          "sha256": "ea3d13b37d2251d36c07c4ea5fafd03a6a0f1a281859e32be2358f08841fc10b"
+        },
+        "candidateWhole": {
+          "git": "5db1b1a8292cbf7ef8b2e241e685571eaf2aec95",
+          "bytes": 26504,
+          "sha256": "ee9c76e1ac565c77da6dda743c07265d9fb49da82f7fb86bcecda4a384320e34"
+        },
+        "independentForwardAndReverseExact": true
+      },
+      {
+        "number": 7,
+        "label": "truthful-asymmetric-selected-scope",
+        "characterOffset": 24042,
+        "byteOffset": 24042,
+        "beforeBytes": 111,
+        "afterBytes": 147,
+        "beforeSHA256": "04bd14620aa460e6f9901a10b65798d866a02b32c7601aea731f274cf2cd7ecf",
+        "afterSHA256": "ec98b5dc7c9f4716428e4fb3920317f7219ca5cf14e79017579d94f9b11315fc",
+        "parentWhole": {
+          "git": "5db1b1a8292cbf7ef8b2e241e685571eaf2aec95",
+          "bytes": 26504,
+          "sha256": "ee9c76e1ac565c77da6dda743c07265d9fb49da82f7fb86bcecda4a384320e34"
+        },
+        "candidateWhole": {
+          "git": "45b542eef8804951ecf513674a279bd539f91dea",
+          "bytes": 26540,
+          "sha256": "09f449bfac814f352dc1e765b04c25632ab6d1b87bb283ab124fe9de9692bb49"
+        },
+        "independentForwardAndReverseExact": true
+      },
+      {
+        "number": 8,
+        "label": "fixed-role-specific-original-test-selector",
+        "characterOffset": 24797,
+        "byteOffset": 24797,
+        "beforeBytes": 124,
+        "afterBytes": 259,
+        "beforeSHA256": "9fabff85492c9217b4e98af4d70c217ec5869fd5013e5c7f33c2719d20d947ff",
+        "afterSHA256": "fcd40509931216ebfe9f637def9ecc5402cde8faf77da43d95299e613105363a",
+        "parentWhole": {
+          "git": "45b542eef8804951ecf513674a279bd539f91dea",
+          "bytes": 26540,
+          "sha256": "09f449bfac814f352dc1e765b04c25632ab6d1b87bb283ab124fe9de9692bb49"
+        },
+        "candidateWhole": {
+          "git": "e888f6570527feedf777ef9449d91073eaf2eaca",
+          "bytes": 26675,
+          "sha256": "ec2a4c2e154a2e23f9a73e36841c4606ec565220f2d05ed167a812e3905d3f58"
+        },
+        "independentForwardAndReverseExact": true
+      },
+      {
+        "number": 9,
+        "label": "original-exit-space-observation-on-allocation-filesystem",
+        "characterOffset": 26285,
+        "byteOffset": 26285,
+        "beforeBytes": 63,
+        "afterBytes": 55,
+        "beforeSHA256": "3d56d7958e534b2a663bfa1577c521176f9785619e8005b7b371da186208c155",
+        "afterSHA256": "4e1ecba8fa17e2ebf903caed71601912066c246a29f3e120325759063c4d25c5",
+        "parentWhole": {
+          "git": "e888f6570527feedf777ef9449d91073eaf2eaca",
+          "bytes": 26675,
+          "sha256": "ec2a4c2e154a2e23f9a73e36841c4606ec565220f2d05ed167a812e3905d3f58"
+        },
+        "candidateWhole": {
+          "git": "1c809f9014889ade4511e3d4ea064e05bb946cf9",
+          "bytes": 26667,
+          "sha256": "e0199db06aa2d5155686c49a8665c521962b506df82e3c0fe876857ad00b28fd"
+        },
+        "independentForwardAndReverseExact": true
+      }
+    ],
+    "everyIntermediateGitBlobByteCountAndSHA256Exact": true,
+    "wholeForwardToCandidateExact": true,
+    "wholeReverseToOriginalExact": true,
+    "strictPatchHunks": 4,
+    "strictPatchForwardAndReverseWholeBodiesExact": true,
+    "changedPhysicalLines": [
+      2,
+      3,
+      5,
+      41,
+      51,
+      71
+    ],
+    "unchangedNonemptyPhysicalLines": 68,
+    "unchangedTerminalEmptyLine": true,
+    "originalHelperBodies": [
+      {
+        "name": "remaining",
+        "bytes": 153,
+        "sha256": "0ee5c6798b4d09fc938195f122856a9179b98ba839dc9481e909725106a8544b",
+        "exact": true
+      },
+      {
+        "name": "fetch",
+        "bytes": 482,
+        "sha256": "2670e12a0cbd5352750b289627efac035c55dc7e0d2caf77c3608b5a9c0abd11",
+        "exact": true
+      },
+      {
+        "name": "check",
+        "bytes": 96,
+        "sha256": "29e4b2bd6945fc99639b628ca18b46e1bfde1e335553d57a0fbb4525b5a60ac9",
+        "exact": true
+      }
+    ],
+    "protectedSpans": [
+      {
+        "start": "objects={}",
+        "end": "receipt={",
+        "bytes": 1786,
+        "sha256": "ed5e08955da3baad1f41e49b14570f2fef7e4c1032fc92b533753bbe25b639b7",
+        "wholeExact": true,
+        "independentExact": true
+      },
+      {
+        "start": "for role in [\"baseline\",\"candidate\"]:",
+        "end": " argv=",
+        "bytes": 606,
+        "sha256": "16935fc2597784b641e25d9c39e5da86afcd647ee790f1c111c42192c195c60b",
+        "wholeExact": true,
+        "independentExact": true
+      },
+      {
+        "start": " started=datetime.datetime",
+        "end": "receipt[\"completedAt\"]",
+        "bytes": 1148,
+        "sha256": "fdb95690404093dbadd020b04bbe9424664724a27ed7bc228668d5abbcf6a927",
+        "wholeExact": true,
+        "independentExact": true
+      },
+      {
+        "start": "receipt[\"ownedBytes\"]",
+        "end": "print(",
+        "bytes": 159,
+        "sha256": "172c569c9f2f5e51d2633e0a6adef23bc414bb0b0a953f9803ea599782a864e9",
+        "wholeExact": true,
+        "independentExact": true
+      }
+    ]
+  },
+  "inputClosure": {
+    "originalSchemaAndNestedPathFieldsExact": true,
+    "standaloneInputJSONEqualsEmbeddedJSON": true,
+    "rowsPerArm": 13,
+    "baselineBytes": 350827,
+    "candidateBytes": 351433,
+    "onlyArmSourceDifference": "prepare_actions_lab.py: original d8be3f302cbfa7d9f76805591a424667e1e3dd47 versus current 88b0af44114601c62ac2aec5dad2a3f11ca79df1.",
+    "sameFinalTestBothArms": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "final existing test module",
+      "gitBlob": "8f01057f215581345df792e5f2ca1ae2bfe56e16",
+      "bytes": 68217,
+      "sha256": "5813dd6577670a56d30d9451135a7926a723828b7b45d48092ce7f6c62905bc9",
+      "fullRemoteReadback": true
+    },
+    "completeOriginalProductInverses": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "groups": 5,
+        "forwardExact": true,
+        "reverseExact": true,
+        "before": {
+          "gitBlob": "d8be3f302cbfa7d9f76805591a424667e1e3dd47",
+          "bytes": 17492,
+          "sha256": "c1b0ff30d85606c17b8a76da0e6c5d4e899aec9e01e1b199efd74e9ff1c2331b"
+        },
+        "after": {
+          "gitBlob": "88b0af44114601c62ac2aec5dad2a3f11ca79df1",
+          "bytes": 18098,
+          "sha256": "53d9d1540a233ec8bc010a909053bad90026f19e9ce5821c0e4fbef7a6d3fde3"
+        }
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "groups": 1,
+        "forwardExact": true,
+        "reverseExact": true,
+        "before": {
+          "gitBlob": "115d79b8b7269a6c86218aa7eefb61fad24532ff",
+          "bytes": 58938,
+          "sha256": "338520adb2df0d23c420893b744503b3574b2f2a31726ef6b9131c3c855a3662"
+        },
+        "after": {
+          "gitBlob": "8f01057f215581345df792e5f2ca1ae2bfe56e16",
+          "bytes": 68217,
+          "sha256": "5813dd6577670a56d30d9451135a7926a723828b7b45d48092ce7f6c62905bc9"
+        }
+      }
+    ],
+    "rootInverseMetadata": "Original rootInverse schema retained; exact original/current tuples and 5/1 group counts join the full source inverses.",
+    "uniqueExecutionBodies": 14,
+    "additionalOriginalTestBodyForFullInverse": 1,
+    "uniqueFetchedBodies": 15,
+    "uniqueFetchedBodyBytes": 427863,
+    "largestFetchedBodyBytes": 68217,
+    "allFifteenBodiesPreviouslyIndependentlyFullReadAndHashJoined": true,
+    "originalModeBoundary": "Tracked modes remain exact provenance in the input receipt. The unchanged runner deliberately materializes every fixture file as 0644; installer/generator files are imported/read as required, not invoked as executables.",
+    "sourceReadsetLocation": {
+      "receipt": "ca83e03f9c940e4832ae6fd072cda99296138f52",
+      "runnerReceipt": "d43ef97565e242912fc0fb3ea41919e52d138f6c",
+      "standaloneInputs": "8439190d9385303289369f6d49b055c231fa7da7",
+      "independentProductPeer": "d9b115cc16385664e7f5bb2eee0918903844a54b"
+    }
+  },
+  "branching": {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "noArbitrarySelectorInterface": true,
+    "baseline": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "OptionalSystemSharePreparationTests.test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+        "-v"
+      ],
+      "expected": {
+        "methods": 1,
+        "passed": 0,
+        "failures": 0,
+        "errors": 1,
+        "returncode": 1
+      },
+      "expectedFailure": "ValueError: Unsupported or incomplete original SDK input profile",
+      "expectedFailureRoute": "Final test line 1257 calls the original public prepare_actions_lab API with seven genuine SDK18980 inputs; the old adapter rejects that profile at its existing line 156 guard. No newly added constant/helper/import is required to reach the error."
+    },
+    "candidate": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "OptionalSystemSharePreparationTests",
+        "-v"
+      ],
+      "expected": {
+        "methods": 10,
+        "passed": 10,
+        "failures": 0,
+        "errors": 0,
+        "returncode": 0
+      },
+      "selectedMethodNames": [
+        "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+        "test_optional_preparation_binds_original_targets_storage_and_producers",
+        "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources",
+        "test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+        "test_optional_preparation_accepts_complete_sdk580_profile",
+        "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+        "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+        "test_optional_preparation_binds_complete_sdk12_qa_profile",
+        "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+        "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects"
+      ]
+    },
+    "fullModuleMethods": 15,
+    "fiveOtherModuleMethodsUnselected": true,
+    "newMethodSubtestsDoNotIncreaseUnittestMethodCount": true,
+    "statuses": "All results above are source-derived expectations. No actual run is claimed in this review. Natural runner exit 0 alone does not establish either expected test result."
+  },
+  "allocationPathBinding": {
+    "proposedRoot": "/dev/shm/shortcuts-share-sdk18980-3be487f3-01",
+    "rootObservedAbsentByReviewer": null,
+    "twoDiskUsageCalls": "Both original observations now use /dev/shm, matching the proposed root's allocation filesystem.",
+    "entryFreeBytesStrictlyGreaterThan": 536870912,
+    "rootCreationMode": "0700",
+    "rootExistOk": false,
+    "uid": 999,
+    "currentCapacityOrOwnershipGrant": null,
+    "finalSpaceObservationHasNoNewFloor": true
+  },
+  "preservedExecutionContract": {
+    "exactPythonVersion": "Python 3.12.3",
+    "exactPythonExecutable": "/usr/bin/python3",
+    "originalGitVersionCommandMustSucceed": true,
+    "ghRepositoryReadRoute": "repos/davidpovarsky/hanlin-ai/git/blobs/<oid>",
+    "wholeRemainingWindowSeconds": 50,
+    "fetchSecondsMaximum": 12,
+    "toolVersionSecondsMaximum": 5,
+    "childCommunicateSecondsMaximum": 15,
+    "termWaitSeconds": 2,
+    "killWaitSeconds": 2,
+    "blobBytesStrictlyLessThan": 1000000,
+    "inputGitObjectLengthSHA256ChecksExact": true,
+    "safeRelativePathChecksExact": true,
+    "sourceWholeInversesNotBypassedOrEmptied": true,
+    "ownedTmpdirAndBytecodeControlsExact": true,
+    "originalPopenSessionAndTimeoutCleanupExact": true,
+    "rawStdoutStderrReturncodeAndDurationReportingExact": true,
+    "afterArmSourceHashesExact": true,
+    "tmpEntriesAndOriginalProcessGroupProbeRecorded": true,
+    "originalReceiptAndOwnedLogicalByteAccountingExact": true
+  },
+  "retainedLimits": [
+    "The original 50-second mechanism is a remaining-time calculation, not a whole-body SIGALRM or hard process-lifetime limit. Fixed TERM/KILL cleanup may extend the interval.",
+    "A built-in TimeoutError raised by remaining() after Popen is outside the original TimeoutExpired cleanup branch. External interruption can likewise bypass parts of cleanup. Root's finite outer and independent known-process closure remain necessary; this source review grants no execution.",
+    "The unchanged runner only performs one post-arm process-group probe and records TMP contents. Root must independently assess the saved raw results, source preservation, temporary-directory state, and known PID/PG closure. No arbitrary detached-descendant closure is claimed.",
+    "The runner has no newly introduced RSS or aggregate allocation cap. The >512 MiB entry floor remains strict; final free space is an observation.",
+    "Failure before final RESULT.json can leave partial files or no completed receipt. Successful runner completion alone does not assert expected test counts or statuses.",
+    "No package installation, compiler, producer, native UI, Shortcuts, device, Apple acceptance, ref mutation, credential change, manager/lock operation, or new namespace admission occurs in this review."
+  ],
+  "sourceReviewMethods": [
+    "Authenticated full Git blob reads",
+    "Pure in-memory UTF-8/Git blob/SHA256 validation",
+    "Complete sequential inverse and strict patch reconstruction",
+    "Exact static source/selector and receipt membership comparisons"
+  ],
+  "currentActual": {
+    "hostCalls": 0,
+    "executedTests": 0,
+    "producerRuns": 0,
+    "nativeRuns": 0,
+    "workflowDispatches": 0,
+    "refChanges": 0,
+    "resourceGrant": null,
+    "rootAdmission": null,
+    "portableResults": null,
+    "physicalClosure": null
+  }
+}

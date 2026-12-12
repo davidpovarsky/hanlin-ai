@@ -1,0 +1,44 @@
+diff --git a/HOST-METADATA-CUSTODY.py b/HOST-METADATA-CUSTODY.py
+--- a/HOST-METADATA-CUSTODY.py
++++ b/HOST-METADATA-CUSTODY.py
+@@ -112,7 +112,7 @@
+  r["ownedAllocationPeak"]=max(r["ownedAllocationPeak"],owned+controls)
+  assert owned+CONTROL_LIMIT+reserve+planned<=OWNED_LIMIT,"4MiB inclusive owned/control reservation"
+  assert free-reserve-planned>=RESIDUAL_FREE,"128MiB primary filesystem residual"
+- assert tmpfs_free>=TMPFS_RESIDUAL_FREE,"512MiB shared tmpfs residual; this reader writes none"
++ r["tmpfsPlannedAllocationBytes"]=0;r["tmpfsFreeObservationOnly"]=True
+  return {"metadataAllocated":owned,"controlsAllocated":controls,"controlReservation":CONTROL_LIMIT,"receiptAndDiagnosticReserve":reserve,"free":free,"tmpfsFree":tmpfs_free,"planned":planned}
+ 
+ def write_owned(path,raw,role):
+@@ -191,7 +191,7 @@
+  for line in pathlib.Path("/proc/meminfo").read_text().splitlines():
+   k,v=line.split(":",1);mem[k]=int(v.strip().split()[0])*1024
+  r["initialAvailableRAM"]=mem["MemAvailable"]
+- assert before>=RESIDUAL_FREE+OWNED_LIMIT and r["initialTmpfsFreeBytes"]>=TMPFS_RESIDUAL_FREE and mem["MemAvailable"]>=BASELINE_RAM+MEMORY_LIMIT
++ assert before>=RESIDUAL_FREE+OWNED_LIMIT and mem["MemAvailable"]>=BASELINE_RAM+MEMORY_LIMIT
+  assert 0<d["artifact"]["size_in_bytes"]<ARCHIVE_LIMIT
+  assert len(d["expectedPaths"])==17 and set(OMITTED_BODIES).issubset(d["expectedPaths"])
+  memory_check(True);disk_check(os.statvfs(root.parent).f_frsize)
+@@ -284,7 +284,7 @@
+  if archive is not None:archive.close();r["volatileZIPBufferReleased"]=True
+  r["finishedAtUTC"]=now();r["rootCreated"]=created
+  r["downloadDiagnosticBytes"]=len(diagnostic);r["downloadStderr"]=diagnostic.decode("utf-8","replace")
+- r["enforcedBounds"]={"binaryPipeBytes":ARCHIVE_LIMIT,"diagnosticBytes":DIAGNOSTIC_LIMIT,"retained14RawMetadataBytes":RETAINED_LIMIT,"receiptBytes":RECEIPT_LIMIT,"ownedAllocatedIncludingControls":OWNED_LIMIT,"controlReservationBytes":CONTROL_LIMIT,"inclusiveSampledRSS":MEMORY_LIMIT,"primaryFilesystemResidual":RESIDUAL_FREE,"sharedTmpfsResidual":TMPFS_RESIDUAL_FREE,"availableRAMBaseline":BASELINE_RAM,"stdoutBytes":STDOUT_LIMIT}
++ r["enforcedBounds"]={"binaryPipeBytes":ARCHIVE_LIMIT,"diagnosticBytes":DIAGNOSTIC_LIMIT,"retained14RawMetadataBytes":RETAINED_LIMIT,"receiptBytes":RECEIPT_LIMIT,"ownedAllocatedIncludingControls":OWNED_LIMIT,"controlReservationBytes":CONTROL_LIMIT,"inclusiveSampledRSS":MEMORY_LIMIT,"primaryFilesystemResidual":RESIDUAL_FREE,"tmpfsPlannedAllocationBytes":0,"tmpfsFreeObservationOnly":True,"availableRAMBaseline":BASELINE_RAM,"stdoutBytes":STDOUT_LIMIT}
+  r["timingScope"]="Original80s work alarm is disarmed before finalization; GET60s and ownTERM2/KILL2 retained. No all-path kernel hard-exit or global descendant claim."
+  try:
+   if created:
+diff --git a/INPUTS.json b/INPUTS.json
+--- a/INPUTS.json
++++ b/INPUTS.json
+@@ -44,8 +44,8 @@
+   ],
+   "controlReservationBytes": 262144,
+   "collector": {
+-    "bytes": 21189,
+-    "sha256": "90db61b4629e17a61f2b9a2718b9ad2c7d394bdc5de540df1833fb8a95e24683"
++    "bytes": 21134,
++    "sha256": "f77e3cab2a6f3c6911d9dc10d9c3df98590853066b8df4a34fb071927a3433a3"
+   },
+   "metadataParentChain": [
+     {

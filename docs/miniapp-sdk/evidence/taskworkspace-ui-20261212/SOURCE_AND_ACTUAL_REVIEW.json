@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_TASKWORKSPACE_MOUNTED_UI_FAILURE_DIAGNOSIS_AND_BOUNDED_ARTIFACT_CUSTODY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "ACTUAL_INFRASTRUCTURE_FAILURE_AT_PRIVATE_TASKVISUALIZATIONKIT_PACKAGE_RESOLUTION_ZERO_UI_TESTS",
+  "authority": {
+    "rootGrantedExactlyOneArtifactGET": true,
+    "artifactGETExecuted": 1,
+    "retries": 0,
+    "redispatches": 0,
+    "sourceOrWorkflowEdits": 0,
+    "credentialOrSecretReads": 0,
+    "noAdditionalExecutionAuthorizedByThisReceipt": true
+  },
+  "exactRun": {
+    "id": 48948741841,
+    "workflow": 310046367,
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "head": "3657b16492ab3309b52c689d56a984369c449c11",
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "status": "completed",
+    "conclusion": "failure",
+    "startedAt": "2026-12-12T07:46:44Z",
+    "updatedAt": "2026-12-12T07:48:53Z",
+    "job": {
+      "id": 150550670334,
+      "name": "Verify original media lifecycle controls on current native sources",
+      "startedAt": "2026-12-12T07:46:50Z",
+      "completedAt": "2026-12-12T07:48:53Z",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T07:46:50Z",
+          "completed_at": "2026-12-12T07:46:51Z"
+        },
+        {
+          "name": "Run actions/checkout@v7.0.1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T07:46:51Z",
+          "completed_at": "2026-12-12T07:47:12Z"
+        },
+        {
+          "name": "Execute selected original media replay controls",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 3,
+          "started_at": "2026-12-12T07:47:12Z",
+          "completed_at": "2026-12-12T07:48:47Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7.0.2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T07:48:47Z",
+          "completed_at": "2026-12-12T07:48:48Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7.0.1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T07:48:48Z",
+          "completed_at": "2026-12-12T07:48:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T07:48:49Z",
+          "completed_at": "2026-12-12T07:48:51Z"
+        }
+      ]
+    },
+    "otherJobs": {
+      "count": 28,
+      "skipped": 28
+    }
+  },
+  "originalSource": {
+    "readiness": "4567264043f92dc82be41a21792cf655bf2ce629",
+    "exact21InputCandidateJoin": "b16f8efcad3cce8529a042fbb66b4bb3b35d286d",
+    "workflow": {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "git": "0db884a7fcf4e5da8687bc52e48947276dc30b8d"
+    },
+    "runner": {
+      "path": "docs/a2ui/run_media_replay_ui.sh",
+      "git": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+      "bytes": 9701,
+      "sha256": "cbc03cabbee8b851e2ccdb6cc99282ad39a91b54cba81eaac256dd082636f2dd"
+    },
+    "preparer": {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "git": "d15d2bba827033a33e6ebb7b4cb5dd45eda8cbe3"
+    },
+    "mountedTests": {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "git": "2bd865e450069757e922e218e1a973f03c6f0401"
+    },
+    "selectedCases": [
+      "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+      "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+      "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+      "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+      "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    ]
+  },
+  "actualFailure": {
+    "phase": "resolution",
+    "originalCommand": "xcodebuild -resolvePackageDependencies -project <owned scratch>/host/MediaReplay.xcodeproj -scheme MediaReplay",
+    "originalExit": 74,
+    "processStatus": {
+      "status": "INFRA_ERROR",
+      "exit_code": 74,
+      "executed_cases": 0,
+      "system_failure_nodes": 0,
+      "xcresult_archive_exists": false,
+      "scope": "actual SwiftUI component UI; full app/provider/playback/physical NOT_RUN"
+    },
+    "dependency": {
+      "name": "TaskVisualizationKit",
+      "url": "https://github.com/davidpovarsky/task-visualization-kit",
+      "revision": "c26ea9b07345e0950d2849830bb6e8883016d626",
+      "actualRepositoryMetadata": {
+        "private": true,
+        "visibility": "private",
+        "archived": false,
+        "full_name": "davidpovarsky/task-visualization-kit"
+      }
+    },
+    "exactDiagnostic": "fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+    "completeResolveLog": {
+      "git": "829e8551c25a803e890aa64205cc496f54515993",
+      "bytes": 1415,
+      "sha256": "aaf9e491123c328bf861506d0b59f2a444c3c3cda14f028cd42f3360bd09cdca"
+    },
+    "authenticationScope": "This run could not read the pinned private TaskVisualizationKit repository. No secret inventory, absent-credential assertion, token entitlement, or new read grant follows.",
+    "sourceFlowEvidence": "The original set -e runner stops at package resolution. Actual project generation log is complete; resolve.log and resolution-duration exist. No resolved-before.json, pin-validation.json, xcodebuild.log, tests.json, or xcresult archive is present.",
+    "phaseSeconds": {
+      "preflight": 24,
+      "preparation": 2,
+      "resolution": 63,
+      "diagnostics": 6,
+      "totalReportedActive": 95
+    },
+    "testCounts": {
+      "selected": 6,
+      "executed": 0,
+      "frameworkPassFailSkipCounts": null,
+      "meaning": "No XCTest invocation or result was reached. These are six NOT_RUN selectors, not six failed or skipped XCTest cases."
+    },
+    "toolchain": {
+      "Xcode": "27.2",
+      "XcodeBuild": "27B52",
+      "Swift": "6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+      "macOS": "27.0.1 (26A434)",
+      "architecture": "arm64",
+      "simulatorSDK": "27.2",
+      "XcodeGen": "2.48.0"
+    },
+    "performanceCaveat": "ci-performance-report report_status COMPLETE describes report construction, not test success; its build/test timings are NOT_MEASURED and executed_count is 0. Estimated time-savings are not accepted measurements.",
+    "simulatorBoundary": "Original owned-device and selected-device UUID bytes match. No independent boot, shutdown, deletion, or simulator closure acceptance is claimed."
+  },
+  "exactArtifact": {
+    "id": 16605932804,
+    "name": "a2ui-media-replay-ui-48948741841",
+    "run": 48948741841,
+    "head": "3657b16492ab3309b52c689d56a984369c449c11",
+    "bytes": 156556,
+    "sha256": "2a7542973b66c50ec8d3833d48f152113b815cc0b38bab5b51aa0a6afd3463ea",
+    "computedGitBlobOnly": "56e882fd6b6e027704593276ea206d2b51122227",
+    "zipDurablyPublished": false,
+    "memberCount": 23,
+    "expandedBytes": 781727,
+    "allMembersWholeSizeSHA256GitCRCChecked": true,
+    "retainedRawPathCount": 18,
+    "retainedRawBytes": 10826,
+    "retainedUniqueGitBlobs": 17,
+    "durableRawMembers": [
+      {
+        "path": "ci-performance-report.json",
+        "gitBlob": "337cb2024349a3de6ef2d3710372d4f9fb154b59",
+        "bytes": 2382,
+        "sha256": "50972366950e1585585fbc270a36f8db8b81327910234037370ebf9fddc2d9c1"
+      },
+      {
+        "path": "diagnostics-duration-seconds.txt",
+        "gitBlob": "1e8b314962144c26d5e0e50fd29d2ca327864913",
+        "bytes": 2,
+        "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7"
+      },
+      {
+        "path": "disk.txt",
+        "gitBlob": "c224da0a5c22ac9fd38949ee9451525408dc65e7",
+        "bytes": 164,
+        "sha256": "7e02d30bd700f9faa7e1d58aedf0d7bfbe8673522dd22482e98a9afd39676bb3"
+      },
+      {
+        "path": "owned-device.txt",
+        "gitBlob": "6a16f226e9b7cb0652a44370352c915107a43b0d",
+        "bytes": 37,
+        "sha256": "6bba863be56face295110f8f897df507896f5172e43ff99a282557072185636e"
+      },
+      {
+        "path": "preflight-duration-seconds.txt",
+        "gitBlob": "a45fd52cc5891570d6299fab38643103c3955474",
+        "bytes": 3,
+        "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+      },
+      {
+        "path": "preflight.txt",
+        "gitBlob": "f6b7bd472d12c2f07643ebe37e5202d8b1e221d5",
+        "bytes": 946,
+        "sha256": "8e3257de49575e781696980941d13a1cc87ea42ada84d26382187c797f64efb4"
+      },
+      {
+        "path": "preparation-duration-seconds.txt",
+        "gitBlob": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+        "bytes": 2,
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      {
+        "path": "process-status.json",
+        "gitBlob": "11b4a6e200799eaa202b967667f7e9c86477bc1d",
+        "bytes": 223,
+        "sha256": "4869ffd99c617d56254244e3f86ba1161df6becfb6daa4b396b743e8afdd38dc"
+      },
+      {
+        "path": "project.json",
+        "gitBlob": "42e2748bce4b62cbbb2bc0b2b3bfc571b9ab47a0",
+        "bytes": 3003,
+        "sha256": "1537ef5e775ad60b4de2c23ecf7384404da1f861af5af33a7a5c0bfbab96d53d"
+      },
+      {
+        "path": "resolution-duration-seconds.txt",
+        "gitBlob": "4b9026d8e2aa237955be84bd9e06954bdd343190",
+        "bytes": 3,
+        "sha256": "eecd262c3ecab667b61ebb70835f3b181a1d1530d3ebc0ef99a3a8dc3d5b193f"
+      },
+      {
+        "path": "resolve.log",
+        "gitBlob": "829e8551c25a803e890aa64205cc496f54515993",
+        "bytes": 1415,
+        "sha256": "aaf9e491123c328bf861506d0b59f2a444c3c3cda14f028cd42f3360bd09cdca"
+      },
+      {
+        "path": "selected-cases.txt",
+        "gitBlob": "ba1cd5946d627c9b07f0353df3229cddde1ffe27",
+        "bytes": 382,
+        "sha256": "dd41e0cf75b7862d49c0e43db3dfb10a3ce51afcb347633128e49c196b6fe8b6"
+      },
+      {
+        "path": "selected-device.txt",
+        "gitBlob": "6a16f226e9b7cb0652a44370352c915107a43b0d",
+        "bytes": 37,
+        "sha256": "6bba863be56face295110f8f897df507896f5172e43ff99a282557072185636e"
+      },
+      {
+        "path": "selection.json",
+        "gitBlob": "05b7d6abcc444dd1c95fa9ff142101351937807f",
+        "bytes": 1665,
+        "sha256": "71666c86f234c0611c2557a4f635aef568e467ae89e273aedb13780ed140148a"
+      },
+      {
+        "path": "source-sha.txt",
+        "gitBlob": "50c9443cdc3640c64afd9ebb67abedf2bb027c1c",
+        "bytes": 41,
+        "sha256": "e6887398180b133760746eebb3860e32ecbc1a72e0296c034808bb9277428124"
+      },
+      {
+        "path": "xcodegen-install.log",
+        "gitBlob": "618d98268e412c3973e3a58bf24f9a52ca7cc8f5",
+        "bytes": 325,
+        "sha256": "a12a7c732fc3abac34fb69a2db995306254e33135b95d35fae6ba45e3a958e65"
+      },
+      {
+        "path": "xcodegen-version.txt",
+        "gitBlob": "e85c034f07a4274c77f43cc084acce0746c3e21a",
+        "bytes": 16,
+        "sha256": "91fa40cac456d258f02e326002784c66bb64a66ab9067e11647491cf221d29ad"
+      },
+      {
+        "path": "xcodegen.log",
+        "gitBlob": "2d2643037a4c01bc4680c5b2cc96aa8cd11e411c",
+        "bytes": 180,
+        "sha256": "e0158835722d823d25d9edff2199b82863b70758c5a04c57aabcbda91d42c466"
+      }
+    ],
+    "hashOnlyMembers": [
+      {
+        "path": "devices.json",
+        "kind": "file",
+        "bytes": 22084,
+        "sha256": "3de6b145ea038577555a4343b7319738434342f298a672780dc2b438793b4a67",
+        "gitBlob": "14f9f63ecef3e5bde26b0176a3385ab29e587503",
+        "CRC32": 1402272776,
+        "fullCRCVerifiedByZipfile": true,
+        "rawRetained": false,
+        "rawOmission": "large proof inventory or binary; complete byte/hash/CRC row only"
+      },
+      {
+        "path": "preparation.json",
+        "kind": "file",
+        "bytes": 334415,
+        "sha256": "754af45384956e9b52700acaf82f7750c0feb0facccf15aa7a88b7c4eaff5c69",
+        "gitBlob": "5dfd9d08b36ca8b5bba2c2b3ab65107ba4804ec0",
+        "CRC32": 4248495301,
+        "fullCRCVerifiedByZipfile": true,
+        "rawRetained": false,
+        "rawOmission": "large proof inventory or binary; complete byte/hash/CRC row only"
+      },
+      {
+        "path": "proof-inputs.json",
+        "kind": "file",
+        "bytes": 334415,
+        "sha256": "754af45384956e9b52700acaf82f7750c0feb0facccf15aa7a88b7c4eaff5c69",
+        "gitBlob": "5dfd9d08b36ca8b5bba2c2b3ab65107ba4804ec0",
+        "CRC32": 4248495301,
+        "fullCRCVerifiedByZipfile": true,
+        "rawRetained": false,
+        "rawOmission": "large proof inventory or binary; complete byte/hash/CRC row only"
+      },
+      {
+        "path": "runtimes.json",
+        "kind": "file",
+        "bytes": 60604,
+        "sha256": "98c85285a4d1f588632082ac671813648cf8bec18aa505494fb2ef880b7215b4",
+        "gitBlob": "a371b7493c410cd28048a4228d2cf43edc1e4c5f",
+        "CRC32": 1774033933,
+        "fullCRCVerifiedByZipfile": true,
+        "rawRetained": false,
+        "rawOmission": "large proof inventory or binary; complete byte/hash/CRC row only"
+      },
+      {
+        "path": "verified-environment.json",
+        "kind": "file",
+        "bytes": 19383,
+        "sha256": "97b667e4248b9b034efc6bfc44505f1d402da42ace1705dd28e0767b27601ce1",
+        "gitBlob": "827e17f9ff1a9339e8f37102e342a1a12e66d3bf",
+        "CRC32": 2133861892,
+        "fullCRCVerifiedByZipfile": true,
+        "rawRetained": false,
+        "rawOmission": "complete body omitted to preserve finite response"
+      }
+    ],
+    "hashOnlyLimit": "Five path bodies are not preserved by this receipt: devices.json, runtimes.json, verified-environment.json, preparation.json and proof-inputs.json. Their whole hashes/bytes/CRC were observed. Preparation and proof-inputs had identical bytes. No full per-path prepared inventory or environment-body custody is claimed.",
+    "truncation": "The tool preview was output-limited after the complete response had been stored. The complete original two-line stdout is 20,413 UTF-8 bytes, fully parsed and durably published. No Sentinel raw stdout truncation or JSON repair occurred."
+  },
+  "readerExecution": {
+    "source": {
+      "git": "6923a5a1c87b43e59be660fba58a00118df6718f",
+      "bytes": 6759,
+      "sha256": "ba37f7086d61d85af91a861e8634aad74b3d543ae7e3388b0a4a9df816d76d86"
+    },
+    "input": {
+      "git": "fdc6304a584f4f002f7671898f69c06a2f009a11",
+      "bytes": 221,
+      "sha256": "125f3ce0c2b0204990f510d107ea375d6be49955ef126378035e2965f4b986a6"
+    },
+    "parent": {
+      "git": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+    },
+    "command": "python3 <Sentinel owned control>/read_taskworkspace_failure.py <one exact JSON artifact row>",
+    "returncode": 0,
+    "durationSeconds": 0.79,
+    "admission": {
+      "atUTC": "2026-12-12T08:09:08.587559+00:00",
+      "MemAvailable": 2987159552,
+      "primaryFree": 252772352,
+      "tmpfsFree": 153104384,
+      "pid": 1631777,
+      "pgid": 1631777,
+      "sourceBytes": 6759,
+      "sourceSHA256": "ba37f7086d61d85af91a861e8634aad74b3d543ae7e3388b0a4a9df816d76d86"
+    },
+    "postReadUsage": {
+      "selfMaxRSSKiB": 158528,
+      "reapedChildrenMaxRSSKiB": 44360,
+      "note": "reported high-water statistics, not a live inclusive limit or global closure"
+    },
+    "filesWrittenByReader": 0,
+    "extractedToFilesystem": false,
+    "SentinelTemporaryControlSeparate": true,
+    "SentinelCleanupRequested": true,
+    "subprocessDownloadReturncode": 0,
+    "knownControllerPID": 1631777,
+    "knownControllerPGID": 1631777,
+    "ghPIDCaptured": false,
+    "independentPIDAbsenceSamples": [],
+    "closureBoundary": "Original subprocess.run returned natural 0 and Sentinel reported natural 0. The original reader does not capture gh PID/PG; no descendant/global absence or independent physical closure claim is made.",
+    "bounds": {
+      "wholeSeconds": 35,
+      "artifactGETSeconds": 12,
+      "zipExpectedBytes": 156556,
+      "maximumMembers": 64,
+      "maximumExpandedBytes": 8388608,
+      "maximumMemberBytes": 4194304,
+      "terminalUTF8Bytes": 24576
+    },
+    "newControls": "Exact one-row binding, fresh UID999/host/512MiB MemAvailable and125829120B primary-free admission, source hash, fixed source-derived output paths, at most64 members/8MiB expanded/4MiB member, at most24KiB terminal. The original35s alarm and12s GET remain unchanged. These member/output/admission extensions are explicit new controls, not inherited b72 limits.",
+    "memoryBoundary": "Original capture_output is retained. No live inclusive RSS sampler, RLIMIT_AS or kernel memory limit was introduced; reported high-water values are not current RSS or a claimed limit."
+  },
+  "evidence": {
+    "originalConsole": {
+      "git": "363674c296dc1e3fdc91ad7c609ff3004d08278f",
+      "bytes": 23319,
+      "sha256": "de64f3e601a956ecf79a118a25972835c88696f5df4cad8597e3d205aca98888"
+    },
+    "originalProvider": {
+      "git": "2981ebeb6ef073af23a75aebc1a92f11ad982a86",
+      "bytes": 280867,
+      "sha256": "768ac1dedcca3bcfb4ce6f86037c400abd47df72743a418c74ff2f24f423e262"
+    },
+    "published": [
+      {
+        "key": "provider",
+        "git": "071802122e8068b6699fe189da34a5909b2a56a7",
+        "bytes": 50717,
+        "sha256": "603244d7c8bbe2e4163c5dd13d369b4878145cc8a819c97b570603ddb6c0bff5"
+      },
+      {
+        "key": "stdout",
+        "git": "290d77a9bbdf676ba9f75a16eb8c6c72885fe1e9",
+        "bytes": 20413,
+        "sha256": "429ae231a7633fb627faa7eb8edf4d3997aafedaabd8893e038f8f83cb0b059c"
+      },
+      {
+        "key": "result",
+        "git": "dfadf3fe80315ef93eb1bf930e9bdba66818721b",
+        "bytes": 22801,
+        "sha256": "5f4aff929a62531afa3e0006c1e1ee2ad113518e78eed766215f81fe748f501d"
+      },
+      {
+        "key": "patch",
+        "git": "abdd1342229163869722ea59b3fb43b3a3ee2605",
+        "bytes": 8774,
+        "sha256": "5b51c88a9e28ab9aa26e9bb5f9a1239ad36b09be6b19189e17cd92bdf605770f"
+      },
+      {
+        "key": "repoMetadata",
+        "git": "2a1f32e845691dbcb42126fd76387507831517ac",
+        "bytes": 14241,
+        "sha256": "961e91a9feab03948c61b2479cdbea521934f499bfd5dbe6709dbe89fb7e4c21"
+      }
+    ]
+  },
+  "completeReaderInverse": {
+    "offsetUTF8": 0,
+    "before": "import subprocess,json,sys,hashlib,io,zipfile,datetime,os,signal\nrows=json.loads(sys.argv[1])\nsignal.signal(signal.SIGALRM,lambda n,f:(_ for _ in ()).throw(TimeoutError(\"artifact read deadline\")))\nsignal.alarm(35)\nresult={\"kind\":\"EXACT_TWO_GITHUB_WIDGET_ARTIFACTS_READ_ONLY\",\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"hostname\":os.uname().nodename,\"uid\":os.getuid(),\"filesWritten\":0,\"extractedToFilesystem\":False,\"artifacts\":[]}\nfor a in rows:\n p=subprocess.run([\"/usr/bin/gh\",\"api\",\"--method\",\"GET\",\"repos/davidpovarsky/hanlin-ai/actions/artifacts/\"+str(a[\"id\"])+\"/zip\"],capture_output=True,timeout=12)\n assert p.returncode==0,{\"artifact\":a[\"id\"],\"code\":p.returncode,\"error\":p.stderr.decode(errors=\"replace\")[:1000]}\n raw=p.stdout\n assert len(raw)==a[\"bytes\"] and hashlib.sha256(raw).hexdigest()==a[\"sha256\"],\"artifact size/hash\"\n z=zipfile.ZipFile(io.BytesIO(raw))\n assert len(z.infolist())==3 and sum(x.file_size for x in z.infolist())<1048576,\"original three small evidence files\"\n members=[]\n for info in z.infolist():\n  assert not info.is_dir() and info.filename in (\"javascript-tests.log\",\"package-tests.log\",\"toolchain.log\"),info.filename\n  assert not info.flag_bits&1,\"unexpected encrypted ZIP member\"\n  data=z.read(info)\n  text=data.decode(\"utf-8\")\n  members.append({\"path\":info.filename,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"CRC32\":info.CRC,\"raw\":text})\n result[\"artifacts\"].append({\"id\":a[\"id\"],\"run\":a[\"run\"],\"head\":a[\"head\"],\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest(),\"members\":members,\"downloadReturncode\":p.returncode})\nsignal.alarm(0)\nprint(json.dumps(result,ensure_ascii=False))\n",
+    "after": "import subprocess,json,sys,hashlib,io,zipfile,datetime,os,signal,stat,resource\nfrom pathlib import Path,PurePosixPath\nrows=json.loads(sys.argv[1])\nassert rows==[{\"id\":16605932804,\"run\":48948741841,\"head\":\"3657b16492ab3309b52c689d56a984369c449c11\",\"name\":\"a2ui-media-replay-ui-48948741841\",\"bytes\":156556,\"sha256\":\"2a7542973b66c50ec8d3833d48f152113b815cc0b38bab5b51aa0a6afd3463ea\"}],\"one authenticated artifact only\"\nsignal.signal(signal.SIGALRM,lambda n,f:(_ for _ in ()).throw(TimeoutError(\"artifact read deadline\")))\nsignal.alarm(35)\nassert os.getuid()==999 and os.uname().nodename==\"development-server\",\"qualified normal-user host\"\nmem={p[0].rstrip(\":\"):int(p[1])*1024 for p in (x.split() for x in Path(\"/proc/meminfo\").read_text().splitlines()) if len(p)>=3 and p[2]==\"kB\"}\nv=os.statvfs(\"/mnt/development/projects\")\nt=os.statvfs(\"/dev/shm\")\nsource=Path(__file__).read_bytes()\nadmission={\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"MemAvailable\":mem[\"MemAvailable\"],\"primaryFree\":v.f_bavail*v.f_frsize,\"tmpfsFree\":t.f_bavail*t.f_frsize,\"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"sourceBytes\":len(source),\"sourceSHA256\":hashlib.sha256(source).hexdigest()}\nassert admission[\"MemAvailable\"]>=512*1024**2 and admission[\"primaryFree\"]>=125829120,\"fresh tiny-reader admission\"\nprint(json.dumps({\"kind\":\"READ_ONLY_ARTIFACT_ENTRY\",\"admission\":admission}),flush=True)\nallowed=set([\"MediaReplay.xcresult.tar.gz\",\"Package.resolved\",\"attachment-export.log\",\"build-and-test-duration-seconds.txt\",\"ci-performance-report.json\",\"devices.json\",\"diagnostics-duration-seconds.txt\",\"disk.txt\",\"final.png\",\"owned-device.txt\",\"pin-validation.json\",\"preflight-duration-seconds.txt\",\"preflight.txt\",\"preparation-duration-seconds.txt\",\"preparation.json\",\"process-status.json\",\"project.json\",\"proof-inputs.json\",\"raw-result-status.json\",\"resolution-duration-seconds.txt\",\"resolve.log\",\"resolved-before.json\",\"result-validation.json\",\"result-verification-duration-seconds.txt\",\"runtimes.json\",\"selected-cases.txt\",\"selected-device.txt\",\"selection.json\",\"source-sha.txt\",\"step-summary.md\",\"tests.json\",\"verified-environment.json\",\"xcodebuild.log\",\"xcodegen-install.log\",\"xcodegen-version.txt\",\"xcodegen.log\"])\npriority=[\"resolve.log\",\"process-status.json\",\"source-sha.txt\",\"resolution-duration-seconds.txt\",\"selection.json\",\"selected-cases.txt\",\"preflight.txt\",\"xcodegen-version.txt\",\"xcodegen.log\",\"xcodegen-install.log\",\"preflight-duration-seconds.txt\",\"preparation-duration-seconds.txt\",\"diagnostics-duration-seconds.txt\",\"ci-performance-report.json\",\"pin-validation.json\",\"raw-result-status.json\",\"result-validation.json\",\"xcodebuild.log\",\"attachment-export.log\",\"step-summary.md\",\"project.json\",\"verified-environment.json\",\"disk.txt\",\"owned-device.txt\",\"selected-device.txt\"]\nresult={\"kind\":\"EXACT_ONE_TASKWORKSPACE_FAILURE_ARTIFACT_READ_ONLY\",\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"hostname\":os.uname().nodename,\"uid\":os.getuid(),\"filesWritten\":0,\"extractedToFilesystem\":False,\"admission\":admission,\"limits\":{\"wholeSeconds\":35,\"artifactGETSeconds\":12,\"zipExpectedBytes\":156556,\"maximumMembers\":64,\"maximumExpandedBytes\":8388608,\"maximumMemberBytes\":4194304,\"terminalUTF8Bytes\":24576},\"provenance\":{\"readerParent\":\"b72b036723dbc593de2f56c7c5ba89b1d8620d8a\",\"originalRunner\":\"f2199933a76f7d2dfbd942515fe7e9e4ffa14d87\",\"memberAndOutputCapsAreNew\":True,\"ZIPDurablyPublished\":False,\"ghPIDCaptured\":False,\"globalProcessClosureClaimed\":False,\"liveRSSSamplerOrKernelRSSLimit\":False},\"artifacts\":[]}\nfor a in rows:\n p=subprocess.run([\"/usr/bin/gh\",\"api\",\"--method\",\"GET\",\"repos/davidpovarsky/hanlin-ai/actions/artifacts/\"+str(a[\"id\"])+\"/zip\"],capture_output=True,timeout=12)\n assert p.returncode==0,{\"artifact\":a[\"id\"],\"code\":p.returncode,\"error\":p.stderr.decode(errors=\"replace\")[:1000]}\n raw=p.stdout\n assert len(raw)==a[\"bytes\"] and hashlib.sha256(raw).hexdigest()==a[\"sha256\"],\"artifact size/hash\"\n z=zipfile.ZipFile(io.BytesIO(raw))\n infos=z.infolist()\n assert 1<=len(infos)<=64 and sum(x.file_size for x in infos)<=8388608,\"bounded original evidence members\"\n assert len({x.filename for x in infos})==len(infos),\"unique ZIP names\"\n members=[]; texts={}\n for info in infos:\n  path=PurePosixPath(info.filename)\n  assert not path.is_absolute() and \"..\" not in path.parts and \".\" not in path.parts and \"\\\\\" not in info.filename,\"relative canonical path\"\n  assert str(path)==info.filename.rstrip(\"/\"),info.filename\n  assert info.filename in allowed or path.parts[0]==\"attachments\",info.filename\n  assert not info.flag_bits&1 and 0<=info.file_size<=4194304,\"member encryption/size\"\n  mode=info.external_attr>>16\n  assert stat.S_IFMT(mode) in (0,stat.S_IFREG,stat.S_IFDIR),\"not a regular original member\"\n  data=z.read(info)\n  assert len(data)==info.file_size,\"whole member\"\n  row={\"path\":info.filename,\"kind\":\"directory\" if info.is_dir() else \"file\",\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"CRC32\":info.CRC,\"fullCRCVerifiedByZipfile\":True,\"rawRetained\":False}\n  if info.is_dir(): assert not data\n  elif info.filename in priority:\n   try: texts[info.filename]=data.decode(\"utf-8\")\n   except UnicodeDecodeError: row[\"rawOmission\"]=\"non-UTF8\"\n  else: row[\"rawOmission\"]=\"large proof inventory or binary; complete byte/hash/CRC row only\"\n  members.append(row)\n artifact={\"id\":a[\"id\"],\"run\":a[\"run\"],\"head\":a[\"head\"],\"name\":a[\"name\"],\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"gitBlob\":hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest(),\"members\":members,\"downloadReturncode\":p.returncode}\n result[\"artifacts\"].append(artifact)\n for name in priority:\n  if name not in texts: continue\n  row=next(x for x in members if x[\"path\"]==name)\n  row[\"raw\"]=texts[name];row[\"rawRetained\"]=True\n  if len(json.dumps(result,ensure_ascii=False).encode(\"utf-8\"))>22528:\n   del row[\"raw\"];row[\"rawRetained\"]=False;row[\"rawOmission\"]=\"complete body omitted to preserve finite response\"\n   if name in (\"resolve.log\",\"xcodebuild.log\",\"xcodegen-install.log\"):\n    selected=[line for line in texts[name].splitlines() if any(s in line.lower() for s in (\"error:\",\"failed\",\"could not\",\"fatal:\",\"unable\",\"unsupported\"))]\n    row[\"diagnosticExcerptOnly\"]=\"\\n\".join(selected).encode(\"utf-8\")[:2048].decode(\"utf-8\",errors=\"ignore\")\n result[\"postReadUsage\"]={\"selfMaxRSSKiB\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\"reapedChildrenMaxRSSKiB\":resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,\"note\":\"reported high-water statistics, not a live inclusive limit or global closure\"}\nsignal.alarm(0)\nterminal=json.dumps(result,ensure_ascii=False)\nassert len(terminal.encode(\"utf-8\"))<=24576,\"finite complete terminal\"\nprint(terminal)\n",
+    "parent": {
+      "git": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+    },
+    "candidate": {
+      "git": "6923a5a1c87b43e59be660fba58a00118df6718f",
+      "bytes": 6759,
+      "sha256": "ba37f7086d61d85af91a861e8634aad74b3d543ae7e3388b0a4a9df816d76d86"
+    },
+    "forwardExact": true,
+    "reverseExact": true
+  },
+  "strictWholePatch": {
+    "git": "abdd1342229163869722ea59b3fb43b3a3ee2605",
+    "bytes": 8774,
+    "sha256": "5b51c88a9e28ab9aa26e9bb5f9a1239ad36b09be6b19189e17cd92bdf605770f",
+    "hunks": 1,
+    "forwardAndReverseExact": true,
+    "originalLines": 22,
+    "candidateLines": 60
+  },
+  "nextPrerequisite": {
+    "owner": "Root and original TaskVisualizationKit repository owners",
+    "action": "Join an existing explicitly authorized cross-repository read route for this pinned private dependency, including any required transitive private dependencies, before considering another unchanged original mounted gate.",
+    "noSourceFixEstablished": true,
+    "SDK580Separate": "The actual generated project has A2UI, SwiftSoup, TaskVisualizationKit and local HanlinPresentationSDK. No iTorahShortcutsKit entry or unconditional main-app private-SDK step was run; PR61 SDK access approval cannot be treated as the TaskVisualizationKit grant.",
+    "noRetryGrant": true
+  },
+  "acceptanceBoundaries": {
+    "mountedUISix": "NOT_RUN",
+    "fullApp": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "realShortcutsOrShare": "NOT_RUN",
+    "priorPackageTestsNotPromoted": true,
+    "SDKOptionalRuntimeProposal0eb23": "NOT_CLEARED"
+  },
+  "readback": {
+    "allReaderInputsAndRawMemberBodiesFetchedAgainExact": true,
+    "rawMemberPathCount": 18,
+    "hashOnlyCount": 5
+  },
+  "earlierProgressCorrection": "An initial progress message mistakenly said six hash-only members. Exact result is18 retained and5 hash-only, and Root received the correction."
+}

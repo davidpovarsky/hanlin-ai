@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "kind": "NOTEBOOK_ORIGINAL_FACTORY_MEDIA_EXPORT_OWNER_COMPANION_ADDENDUM",
+  "status": "SOURCE_PROVENANCE_JOINED_COMPOSITION_AND_EXPORT_PENDING",
+  "author": "/root/shortcuts_source",
+  "previousReview": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "e3ca8f65def2e287e08a55018e36673cb70716cd",
+    "bytes": 27000,
+    "sha256": "8cf745688f45bd461e6f0fabfe503427960f147182c84a8a98e2534b94113ac7"
+  },
+  "requestMessage": "msg-ec52aa9b67494c1d8c90a4747aa9aa7c",
+  "sourceScope": "Complete the previously missing owner source/profile/installer identities. Preserve the separate b318 media-policy, e5d factory, bf17 mounted-host and d130 public-consumer vectors. No product edit, repin or execution.",
+  "ownerSource": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commits": {
+      "originalSource": {
+        "sha": "3e5cc5b40f366642dcd5180199f07542c330bd15",
+        "tree": "c4d745668c995de59bcc924d78212940c2a6093d",
+        "parents": [
+          "20529f6696486e6de9336677805ece0addc663a1"
+        ]
+      },
+      "preparationEvidence": {
+        "sha": "bf17a6822d3dd2967bad902ff174fa8ac744f4ba",
+        "tree": "efde4dfeda1345d49797035aef24376e37473c9b",
+        "parents": [
+          "3e5cc5b40f366642dcd5180199f07542c330bd15"
+        ]
+      },
+      "publicConsumerProposal": {
+        "sha": "d1302d1f704674cf4981fe35f85d9b70cc75dbb4",
+        "tree": "42eceecc3aab117809d95a3a2a3db70f609bb3dd",
+        "parents": [
+          "bf17a6822d3dd2967bad902ff174fa8ac744f4ba"
+        ]
+      },
+      "unionLockCarrier": {
+        "sha": "d05dee0927c1aad56a152f84bc54c4be0be3e16b",
+        "tree": "d3f8d5079285ad4910432586f4bae6ace2ece30a",
+        "parents": [
+          "77973955509d8f3f6aa677d1480e69e3410f3e5d"
+        ]
+      }
+    },
+    "exactChain": [
+      "3e5cc5b40f366642dcd5180199f07542c330bd15",
+      "bf17a6822d3dd2967bad902ff174fa8ac744f4ba",
+      "d1302d1f704674cf4981fe35f85d9b70cc75dbb4"
+    ],
+    "evidenceOnlyChange": {
+      "base": "3e5cc5b40f366642dcd5180199f07542c330bd15",
+      "head": "bf17a6822d3dd2967bad902ff174fa8ac744f4ba",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "files": [
+        {
+          "path": "Verification/NotebookMountedMiniAppsNativeHost/Evidence/SDKBinding-B318-Preparation-01.json",
+          "gitBlob": "7386dbfbcc48f2e7495813e8466cd6fa40424ea0",
+          "status": "added"
+        }
+      ]
+    },
+    "publicProposalChanges": [
+      {
+        "path": "Packages/NotebookHanlinMiniApps/HOST-INTEGRATION-20261209.md",
+        "gitBlob": "2e1228ac16ea114722c79f55fb36ccce6275d1e8",
+        "status": "modified"
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift",
+        "gitBlob": "1c18790ed7c5b9f3b2bbd98e3a58e1805ad1f810",
+        "status": "modified"
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineMiniAppsTests.swift",
+        "gitBlob": "5c90575ed888abd376c43069de95496be21b13ba",
+        "status": "modified"
+      },
+      {
+        "path": "Verification/NotebookMountedMiniAppsNativeHost/Evidence/Public-Consumer-Source-20261211.json",
+        "gitBlob": "e3f7f2be86dc22921e1edd29f670ea0f777178da",
+        "status": "added"
+      },
+      {
+        "path": "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift",
+        "gitBlob": "3b6475937ae0f3a1db13d34e73e56aa89923fcf3",
+        "status": "modified"
+      },
+      {
+        "path": "Verification/NotebookMountedMiniAppsNativeHost/prepare.py",
+        "gitBlob": "a945f4bb77e2a5b929963a1f51d91e11a7ee95a4",
+        "status": "modified"
+      }
+    ],
+    "packageUnchangedAtD130": true,
+    "prepareAtSource": {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Verification/NotebookMountedMiniAppsNativeHost/prepare.py",
+      "ref": "3e5cc5b40f366642dcd5180199f07542c330bd15",
+      "gitBlob": "69de336cb4d344c58ff305b3e9f7239aa32fcb3a",
+      "bytes": 22433,
+      "sha256": "800566de3ab7c0ca0448bea29e19d10b615bbb7d6ae4f9bab43b613a2a5c6ca8",
+      "fullBodyHashVerified": true
+    },
+    "prepareAtD130": {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Verification/NotebookMountedMiniAppsNativeHost/prepare.py",
+      "ref": "d1302d1f704674cf4981fe35f85d9b70cc75dbb4",
+      "gitBlob": "a945f4bb77e2a5b929963a1f51d91e11a7ee95a4",
+      "bytes": 23248,
+      "sha256": "fb90c2ac253238b4b185cd0b3a004d24d36343c52bae2df404d4b5d48b60748c",
+      "fullBodyHashVerified": true
+    },
+    "prepareDistinction": "d130 changes the real original prepare.py to bind its positive factory case and renamed public-mounted class. It is not the original69de/bf17 prepared host. No d130 generated host/native result is inferred from bf17.",
+    "originalAuthorityUnchangedByD130Compare": [
+      "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift"
+    ]
+  },
+  "exactSelectedProfile": {
+    "lockSource": {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Verification/NotebookHanlinAppComposition/RuntimeB318/HanlinSDK.lock.json",
+      "ref": "d05dee0927c1aad56a152f84bc54c4be0be3e16b",
+      "gitBlob": "6b921a4b2360b9f34cf41a97e03e7ff9c43cc11d",
+      "bytes": 345,
+      "sha256": "407178ca68c7afaec62d505ce52cdcc0ccad8264ddf3be9fd041f99654d40725",
+      "fullBodyHashVerified": true
+    },
+    "lock": {
+      "revision": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "products": [
+        "HanlinMiniAppsBridge",
+        "HanlinMiniAppsPicker",
+        "HanlinPresentationKit",
+        "HanlinRichUI",
+        "HanlinChatUI",
+        "HanlinExternalBridge",
+        "HanlinExternalBridgeUI",
+        "HanlinAgentCore",
+        "HanlinHostContracts",
+        "HanlinPlatformContracts"
+      ]
+    },
+    "productCount": 10,
+    "originalReceiptSHA256": "bcbcd0a26a7acf2a65e1c9df90a853ae3f18b05b3ead7ace5e23b5e60d2fcd99",
+    "originalGeneratedPackageSHA256": "8e7b2c94dd8d4a32baaba1148bc570f028fffe23a2c866d6eba7fa97b3d6bc52",
+    "originalGeneratedManifestSHA256": "927bedfe188e7b74e41c5ac348dbde584f477c77b58f103d32fc7d33bf7bc64f",
+    "originalResolverSeedSHA256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+    "selectedSourceOwnerLocator": {
+      "root": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-b318-install-fresh-restore",
+      "path": "union-profile-02/SELECTED-SOURCE-736.json",
+      "sha256": "4a7e499edd2e2cd37f38781204ee8882a792313bb9f8a9ef169af4faaecc332f",
+      "status": "OWNER_REPORTED_LOCATOR_NOT_READ_FROM_HOST_IN_THIS_REVIEW"
+    },
+    "receiptBoundary": "The exact profile lock body is fully fetched. Installation/generated/resolver digests are joined between both original prepare sources and owner's immutable preparation record; their remote physical payloads were not independently read here.",
+    "unchangedHardBindings": [
+      "SDK_LOCK_SHA407178",
+      "SDK_RECEIPT_SHAbcbcd0",
+      "SDK_APP_LOCK_SHA1aa054"
+    ],
+    "meaningfulImplication": "The original mounted preparation cannot silently accept a new composed source or application-expanded product set. Its exact profile, receipt and resolver seed bindings must obtain genuine new owner-reviewed identities before reuse.",
+    "notExplicitlySelectedProductNames": [
+      "HanlinApplication",
+      "HanlinMiniAppsUI"
+    ],
+    "applicationModuleNeededForFactory": "AI_Hanlin",
+    "selectionScope": "These are public-product selections, not an assertion that every unselected product's target is absent transitively. The existing full application export remains absent from this UI/Bridge product selection."
+  },
+  "packageSelection": {
+    "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+    "source": {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+      "ref": "3e5cc5b40f366642dcd5180199f07542c330bd15",
+      "gitBlob": "b1aa5ba9165df839d99e66936be009e8ebb51baf",
+      "bytes": 5414,
+      "sha256": "add929d0eeb1483abf2fffd326e03db1459e28078edea233851f9cfc99af7fe3",
+      "fullBodyHashVerified": true
+    },
+    "unifiedEnvironment": "NOTEBOOK_HANLIN_SDK_ROOT",
+    "rootContract": "Absolute actual existing Package.swift root, canonicalized through symlinks. If nested Bridge or Presentation overrides are also supplied, they must resolve to the same unified root's matching Packages directory.",
+    "oneOwner": "One .package(name: HanlinSDK,path:root) supplies all selected products; no dual producer revisions are added.",
+    "targetProducts": {
+      "NotebookHanlinMiniApps": [
+        "HanlinMiniAppsBridge"
+      ],
+      "NotebookEditorMiniApps": [
+        "HanlinMiniAppsPicker"
+      ],
+      "NotebookInlineMiniApps": [
+        "HanlinPresentationKit",
+        "HanlinRichUI",
+        "HanlinChatUI"
+      ],
+      "NotebookMiniAppsHost": [
+        "HanlinPresentationKit",
+        "HanlinRichUI",
+        "HanlinChatUI"
+      ]
+    },
+    "noApplicationProduct": true,
+    "fallback": "Without the explicit unified root the original nested Bridge/Presentation package selection remains unchanged. This is not a new factory export."
+  },
+  "installerProvenance": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+    "tree": "15fa0d9f4d303e779f01225b9f20cb8774123e0d",
+    "parent": "17449361a75d9baf9232efad31a4158041e12f04",
+    "commitMessage": "fix(sdk): retain NativeScript support manifest in sparse bootstrap",
+    "path": "Scripts/SDK/install.py",
+    "body": {
+      "gitBlob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "fullBodyHashVerified": true
+    },
+    "objectKind": "commit/ref, not blob",
+    "retainedDiagnostics": [
+      {
+        "operation": "fetch_blob in davidpovarsky/hanlin-ai",
+        "object": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "result": 404,
+        "meaning": "Wrong object-kind lookup; not source absence."
+      },
+      {
+        "operation": "fetch_blob in davidpovarsky/notebook-hebrew",
+        "object": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "result": 404,
+        "meaning": "Wrong repository/object-kind lookup; no fallback source promoted."
+      }
+    ],
+    "exactDeltaFromPreviouslyReadB318Installer": {
+      "originalBlob": "019f556042a1bc44a934657a7def750649e7022d",
+      "newBlob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+      "originalBytes": 27917,
+      "newBytes": 28012,
+      "change": "One95-byte insertion in BOOTSTRAP_PATTERNS adds /Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift.",
+      "wholeReverseExact": true,
+      "allOtherBytesEqual": true
+    },
+    "originalCommands": {
+      "install": [
+        "python3",
+        "<authenticated6315 installer>/Scripts/SDK/install.py",
+        "--host-root",
+        "<owner-selected host>",
+        "--lock",
+        "<genuine immutable composition lock>",
+        "--destination",
+        "<owner-selected SDK destination>",
+        "--cache",
+        "<owner-selected native-artifact cache>",
+        "--source-cache",
+        "<owner-selected existing Git mirror>"
+      ],
+      "check": [
+        "python3",
+        "<same authenticated installer>/Scripts/SDK/install.py",
+        "--host-root",
+        "<same host>",
+        "--lock",
+        "<same lock>",
+        "--destination",
+        "<same SDK destination>",
+        "--check"
+      ]
+    },
+    "enforcedProducerSequence": [
+      "Read immutable40-hex revision and exact unique public product names from the owner lock.",
+      "Use the original owned checkout/revision/generated-output fences; materialize canonical manifests through the original sparse bootstrap including NativeScript support.",
+      "Invoke the pinned source's original generate_manifest.py --products, then actual swift package dump-package; require exact requested product set.",
+      "Compute the genuine selected package/source/native graph and materialize only its original selected source paths.",
+      "When AI_Hanlin is selected, run the same original profile generator again after source materialization and require identical graph.",
+      "Verify original AppIntents resources if selected, install the exact managed native closure through original native_artifacts.py and catalog, then record state installed.",
+      "Original --check joins revision/HEAD, products, generated hashes, selected graph and actual managed artifact records/paths; it does not build or download."
+    ],
+    "executionStatus": "NOT_RUN_BY_THIS_REVIEW"
+  },
+  "publicConsumerBoundary": {
+    "source": {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift",
+      "ref": "d1302d1f704674cf4981fe35f85d9b70cc75dbb4",
+      "gitBlob": "1c18790ed7c5b9f3b2bbd98e3a58e1805ad1f810",
+      "bytes": 12966,
+      "sha256": "b22efb7339443254d9f00c20f39d1676e997eca393b0048e977aaa23ff1e77c6",
+      "fullBodyHashVerified": true
+    },
+    "proposal": "d1302d1f704674cf4981fe35f85d9b70cc75dbb4",
+    "function": "NotebookInlineMiniApps.factory",
+    "behavior": "Calls the existing validated presentation function, which creates NotebookInlineMiniAppSession and renders original HanlinRichDocumentView with configuration(.bundledOnly), original controller/identity/profile validation, deny-by-default actions, generation/revocation fences and NoteDocument staging callbacks.",
+    "distinctFactory": "This function is not HanlinMiniAppsServices.connectedToHanlin(). It imports Presentation/RichUI/ChatUI, not AI_Hanlin, and creates no Hanlin runtime/store/constructor. Its public-inline path can remain separately owned.",
+    "selectedMediaRequired": "This exact public view initializer exists at b318 and is absent from the separate e5d RichDocumentView; neither producer is silently substituted.",
+    "candidateCases": [
+      {
+        "selector": "NotebookInlineMiniAppsTests/testPublicFactoryCreatesOriginalPresentationsAndFencesOnlyTheRevokedInstance",
+        "reason": "Public construction, exact identity, no synthetic stage, and per-instance revocation lifecycle",
+        "status": "NOT_RUN"
+      },
+      {
+        "selector": "NotebookMountedPublicMiniAppsTests/testTwoOriginalInlineInputsPersistBetweenParagraphsAndReopenWithIndependentState",
+        "originalBodySHA256": "7400a36a5efd874bf4a97466653ce49f06209d779531a7b71d51c8d3da349741",
+        "originalBodyUnchanged": true,
+        "reason": "Same real UIKit input, original NoteDocument persistence/reopen/full-screen assertions; different PUBLIC factory entry",
+        "status": "NOT_RUN"
+      },
+      {
+        "selector": "NotebookMountedPublicMiniAppsTests/testOriginalMountedInputsRemainIsolatedAcrossNativeDocumentsAndWindows",
+        "originalBodySHA256": "9e5c1496e718ea03c598924c63a57a743e7efec0296a0ee59ebb225f7ada7cbd",
+        "originalBodyUnchanged": true,
+        "reason": "Same real UIKit input, original NoteDocument persistence/reopen/full-screen assertions; different PUBLIC factory entry",
+        "status": "NOT_RUN"
+      },
+      {
+        "selector": "NotebookMountedPublicMiniAppsTests/testOriginalFullScreenRouteCommitsInputAndReturnsToTheSamePersistedInstance",
+        "originalBodySHA256": "122164f6151a57259b123fc3bc832229ff56d34ec397c7cb15db5d0710610641",
+        "originalBodyUnchanged": true,
+        "reason": "Same real UIKit input, original NoteDocument persistence/reopen/full-screen assertions; different PUBLIC factory entry",
+        "status": "NOT_RUN"
+      }
+    ],
+    "unchangedControlsCount": 10,
+    "retiredNegative": "testFactoryRefusesBeforeMountUntilOriginalLiveMediaPolicyExists remains historical; it is not a positive public-factory result.",
+    "old14AndNew14": "Old original11+mounted3 and new unchanged10+positive1+public-mounted3 total14 each but are distinct source/entry/receipt vectors. The old prepared graph is not reused as the new graph.",
+    "allNewNativeCases": "NOT_RUN",
+    "futureReleaseBoundary": [
+      "Original59 actual native acceptance",
+      "Factory10 actual original producer acceptance and compatible export",
+      "Frozen original mounted14 actual acceptance",
+      "All four affected public-consumer cases plus authenticated ten-control evidence",
+      "Remaining product scenarios including Undo/Redo, attachments and complete catalog/runtime integration"
+    ]
+  },
+  "historicalPreparationRecord": {
+    "source": {
+      "gitBlob": "7386dbfbcc48f2e7495813e8466cd6fa40424ea0",
+      "bytes": 7055,
+      "sha256": "6a9ef6f8638f17f8d9fb911b2644feb3964ef9f4a2e1b21fb1cdbb9a350a7cd2",
+      "fullBodyHashVerified": true
+    },
+    "statusInOwnerRecord": "EXECUTED_PASS_PREPARATION_ONLY",
+    "sourceCommit": "3e5cc5b40f366642dcd5180199f07542c330bd15",
+    "selectedProducer": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+    "describedResult": {
+      "invocations": 1,
+      "prepareSeconds": 0.0830582089984091,
+      "compilerInvoked": false,
+      "sdkGenerated": false,
+      "nativeCases": 0,
+      "verifiedMembers": 518
+    },
+    "statusAttribution": "Read/hash-verified immutable owner's evidence record, not a new independent physical acceptance. Its stated resolver/BFT/native14 and public factory gates remain open.",
+    "noFactoryAcceptance": true,
+    "noOriginal59Acceptance": true
+  },
+  "minimalCompositionUpdated": {
+    "ownerProductsNowKnown": true,
+    "sourceSelection": "Retain the selected b318 media-policy/UI/resources/pins. Producer owner must reconcile the existing e5d factory delta as described in e3ca; provider/test preimages match directly, platform/external-session preimages do not.",
+    "oneNewProducerIdentityRequired": true,
+    "existingExportProduct": "HanlinApplication",
+    "existingModule": "AI_Hanlin",
+    "existingProductListIfFullApplicationChosen": [
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinAgentCore",
+      "HanlinHostContracts",
+      "HanlinPlatformContracts",
+      "HanlinApplication"
+    ],
+    "candidateProductListStatus": "Source-supported future choice only, not a new lock/installed profile. It intentionally expands to the existing full application/native closure; no new lightweight adapter is asserted.",
+    "installerChoice": "Use the exact owner's6315 installer proven above, with the composition revision and reviewed products. Its pinned generator is read from that selected source, not substituted from another branch.",
+    "profileNotReusable": "The exact existing407178 union10 lock and its owner-recorded installation/generated digests do not certify the future application-expanded closure. The selected-source736 file is an owner-reported locator not physically read in this source review.",
+    "hostSelection": "A consumer requiring connectedToHanlin must select existing HanlinApplication/AI_Hanlin in its intended integration target and use one configured original application owner. Keep d130's separate UI-only consumer target unchanged unless the owner deliberately changes its scope.",
+    "runtimeContract": "Before per-note connectedToHanlin, retain original HanlinApplicationContext.prepareApplication() and its original services/model-container ownership, runtime resources, HostServicesProbe and genuine native preparations. build-probe is build-time fixture generation, not the public process bootstrap.",
+    "doNotReplace": [
+      "b318 RichDocumentView/Editor configuration and mediaPolicy",
+      "NoteDocument atomic-save authority",
+      "original Bridge contracts",
+      "shared store/runtime/analyzer/bundler owner",
+      "original native resource and runtime lock checks"
+    ],
+    "noNewConstructor": true,
+    "noNewStore": true,
+    "noNewEngine": true,
+    "noPinChanged": true
+  },
+  "remainingInputs": [
+    "Owner-approved one-revision producer composition with the two nonmatching factory preimages reconciled.",
+    "Explicit host owner acceptance of the existing HanlinApplication closure and process-configuration ownership.",
+    "Actual new selected graph/profile/generated outputs/installed receipt/native-resource and resolver identities for that composition.",
+    "Independent original59, factory10, frozen original mounted14 and d130 four-positive/ten-control native acceptance; do not combine historical vectors."
+  ],
+  "readset": [
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+      "ref": "3e5cc5b40f366642dcd5180199f07542c330bd15",
+      "gitBlob": "b1aa5ba9165df839d99e66936be009e8ebb51baf",
+      "bytes": 5414,
+      "sha256": "add929d0eeb1483abf2fffd326e03db1459e28078edea233851f9cfc99af7fe3",
+      "fullBodyHashVerified": true
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Verification/NotebookMountedMiniAppsNativeHost/prepare.py",
+      "ref": "3e5cc5b40f366642dcd5180199f07542c330bd15",
+      "gitBlob": "69de336cb4d344c58ff305b3e9f7239aa32fcb3a",
+      "bytes": 22433,
+      "sha256": "800566de3ab7c0ca0448bea29e19d10b615bbb7d6ae4f9bab43b613a2a5c6ca8",
+      "fullBodyHashVerified": true
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+      "ref": "d1302d1f704674cf4981fe35f85d9b70cc75dbb4",
+      "gitBlob": "b1aa5ba9165df839d99e66936be009e8ebb51baf",
+      "bytes": 5414,
+      "sha256": "add929d0eeb1483abf2fffd326e03db1459e28078edea233851f9cfc99af7fe3",
+      "fullBodyHashVerified": true
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Verification/NotebookMountedMiniAppsNativeHost/prepare.py",
+      "ref": "d1302d1f704674cf4981fe35f85d9b70cc75dbb4",
+      "gitBlob": "a945f4bb77e2a5b929963a1f51d91e11a7ee95a4",
+      "bytes": 23248,
+      "sha256": "fb90c2ac253238b4b185cd0b3a004d24d36343c52bae2df404d4b5d48b60748c",
+      "fullBodyHashVerified": true
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift",
+      "ref": "d1302d1f704674cf4981fe35f85d9b70cc75dbb4",
+      "gitBlob": "1c18790ed7c5b9f3b2bbd98e3a58e1805ad1f810",
+      "bytes": 12966,
+      "sha256": "b22efb7339443254d9f00c20f39d1676e997eca393b0048e977aaa23ff1e77c6",
+      "fullBodyHashVerified": true
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "path": "Verification/NotebookHanlinAppComposition/RuntimeB318/HanlinSDK.lock.json",
+      "ref": "d05dee0927c1aad56a152f84bc54c4be0be3e16b",
+      "gitBlob": "6b921a4b2360b9f34cf41a97e03e7ff9c43cc11d",
+      "bytes": 345,
+      "sha256": "407178ca68c7afaec62d505ce52cdcc0ccad8264ddf3be9fd041f99654d40725",
+      "fullBodyHashVerified": true
+    },
+    {
+      "gitBlob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "fullBodyHashVerified": true
+    },
+    {
+      "gitBlob": "7386dbfbcc48f2e7495813e8466cd6fa40424ea0",
+      "bytes": 7055,
+      "sha256": "6a9ef6f8638f17f8d9fb911b2644feb3964ef9f4a2e1b21fb1cdbb9a350a7cd2",
+      "fullBodyHashVerified": true
+    },
+    {
+      "gitBlob": "e3f7f2be86dc22921e1edd29f670ea0f777178da",
+      "bytes": 8045,
+      "sha256": "fee7131bea5e68bce8a40260071fb6365820d36e32b65cd7fee22b3a5cda72c3",
+      "fullBodyHashVerified": true
+    }
+  ],
+  "operations": {
+    "gitReads": true,
+    "immutableEvidencePublication": true,
+    "host": false,
+    "producer": false,
+    "compiler": false,
+    "tests": false,
+    "imports": false,
+    "refWrites": false,
+    "sourceEdits": false,
+    "repin": false,
+    "nativeGrant": false
+  }
+}

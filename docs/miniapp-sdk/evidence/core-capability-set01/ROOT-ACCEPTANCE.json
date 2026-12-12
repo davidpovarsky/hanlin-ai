@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_CORE_CAPABILITY_SET_SELECTED_ACCEPTANCE",
+  "root": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "ACCEPTED_SELECTED_PACKAGE_SOURCE_ONLY_APP_HOST_GATE_OPEN",
+  "integrationBase": {
+    "commit": "63951e51c24a7ae3239e77dc619ca3634892037e",
+    "tree": "8da5e121d690ff1575943982664ef59a0cc84d1f",
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "PR": 60
+  },
+  "tested": {
+    "commit": "154cecc8d5dfde79f8f9972e39a7f104576fa889",
+    "tree": "0ef15b269d07abb797080407f531e75ae72fbee5",
+    "platformTree": "2bb177799107e615677e22f62e139b2a528174c0",
+    "run": 48931640615,
+    "job": 150495085927,
+    "event": "workflow_dispatch",
+    "attempt": 1,
+    "conclusion": "success",
+    "workflowID": 360824688,
+    "workflowBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+    "scope": "widget-package",
+    "filter": "brokerCapabilitySet|HanlinMiniAppResponseValidationTests",
+    "nodePass": 9,
+    "methods": 11,
+    "expandedCases": 22,
+    "oldResponseCases": 19,
+    "newFactoryCases": 2,
+    "donorFrameworkCases": 1,
+    "donorInternalOutcomes": 7,
+    "buildSeconds": 335.1,
+    "warningLines": 70
+  },
+  "ownerDonor": "68929dfb44b2b3a6d786bd8db8bb9da169a2f4a5",
+  "sourceJoins": {
+    "core": "msg-a3041ca36949481b8949d8a432977ed6",
+    "main": "msg-f61c5d888c8c4a32bc25a2e7c1740525",
+    "authorityBoundary": "Path-specific no-writer joins; not Main merge or host/native authorization."
+  },
+  "source": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "mode": "100644",
+      "preimage": "a2f42f728596a6a922dbde70761ea0d27f70c84d",
+      "gitBlob": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+      "bytes": 10577,
+      "sha256": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d",
+      "deltaBytes": 975,
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "mode": "100644",
+      "preimage": "035411e01503547e7aa0506ac8286b4795a227fd",
+      "gitBlob": "040e4fd169cc7621f014f218154d929dc60164c1",
+      "bytes": 23370,
+      "sha256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99",
+      "deltaBytes": 33,
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+      "mode": "100644",
+      "preimage": "3d208736a8f4132a5b654359f44bd4aa55efd34c",
+      "gitBlob": "e8c30eada8938857e0f87e6312d170db15659cd3",
+      "bytes": 15161,
+      "sha256": "96085bcb3ed1e91610ef16508e81cf5a93f5fe00669be61347daa233c718fe0c",
+      "deltaBytes": 2734,
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "mode": "100644",
+      "preimage": "d0b6e8f5299b26bbbc9b74761ecdfbfe0bfce33f",
+      "gitBlob": "143e7461d54c91dd013b952e12b533cda4467cb1",
+      "bytes": 13882,
+      "sha256": "5798e177fd165cf31c59236f3be1c5d1192d039cc88e4e4f35f0e96133e8f931",
+      "deltaBytes": 1975,
+      "created": true,
+      "fullReadback": true
+    }
+  ],
+  "independentSourcePeer": "d989ac3730a8690c5cac2e503532dedc61a62813",
+  "rootMechanicalVerification": {
+    "head": "154cecc8d5dfde79f8f9972e39a7f104576fa889",
+    "run": 48931640615,
+    "methods": 11,
+    "expandedCases": 22,
+    "argumentStarts": 18,
+    "ordinaryMethods": 4,
+    "node": 9,
+    "oldResponseCases": 19,
+    "members": [
+      {
+        "path": "javascript-tests.log",
+        "bytes": 922,
+        "sha256": "ccf37b7963c81a1c45f3e2160bc10d16f23a95e47bdbf4ea8acc8dd050af67f5",
+        "git": "0897450b4d4266832bb58012fc04659fa6e1aea5",
+        "CRC32": 760855502,
+        "wholeConsoleMatch": true,
+        "exception": "Exactly one interleaved swift-driver version: 1.168.6 line, including its trailing space, removed from bounded console span; member bytes unchanged."
+      },
+      {
+        "path": "package-tests.log",
+        "bytes": 60083,
+        "sha256": "47adaeae1be9dabd571d649dcb9a500f82039ee59937e4c006e5ee6006109a1f",
+        "git": "60293b3f8acabf22eba7a619526f819a6767150f",
+        "CRC32": 3634175057,
+        "wholeConsoleMatch": true,
+        "exception": null
+      },
+      {
+        "path": "toolchain.log",
+        "bytes": 129,
+        "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+        "git": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+        "CRC32": 419297184,
+        "wholeConsoleMatch": true,
+        "exception": null
+      }
+    ],
+    "compilerSeconds": 335.1,
+    "compilerWarningLines": 70,
+    "sourceSixGroups": {
+      "checks": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+          "preimage": "a2f42f728596a6a922dbde70761ea0d27f70c84d",
+          "output": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+          "forward": true,
+          "inverse": true,
+          "groups": 3
+        },
+        {
+          "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+          "preimage": "035411e01503547e7aa0506ac8286b4795a227fd",
+          "output": "040e4fd169cc7621f014f218154d929dc60164c1",
+          "forward": true,
+          "inverse": true,
+          "groups": 1
+        },
+        {
+          "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+          "preimage": "3d208736a8f4132a5b654359f44bd4aa55efd34c",
+          "output": "e8c30eada8938857e0f87e6312d170db15659cd3",
+          "forward": true,
+          "inverse": true,
+          "groups": 1
+        },
+        {
+          "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+          "preimage": "d0b6e8f5299b26bbbc9b74761ecdfbfe0bfce33f",
+          "output": "143e7461d54c91dd013b952e12b533cda4467cb1",
+          "forward": true,
+          "inverse": true,
+          "groups": 1
+        }
+      ],
+      "sourcePeer": "d989ac3730a8690c5cac2e503532dedc61a62813",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    "packageDependencies": "HanlinPlatform Package.swift2a948 has no local Bridge dependency; exact Platform package tree will be compared at integration."
+  },
+  "semanticAcceptance": {
+    "setMembership": "Exact donor method executed and passed: both admitted alternatives retained their own request/value, third capability and unauthorized caller were rejected, singleton registration replaced the whole route/handler, and unregister removed it.",
+    "factoryCompatibility": "Both actual selectedCapability arguments executed the new test body. Each valid request retained its exact ID and value; the same registered validator then rejected invalid output as the original ResponseContractFailure.rejected. Two request-specific audit outcomes were required: success and redacted failure: action_failed.",
+    "oldContracts": "All19 current response cases executed under the original singleton API: preparation before handler, response-size order, timed/untimed paths, authorization, cancellation/reuse, captured contract during route replacement, and redacted generic errors.",
+    "sourceAndResultJoin": "Meaning derives from the immutable exact selected test bodies plus the actual pass/argument rows. No surrogate test engine, changed assertion or reduced test selection was introduced."
+  },
+  "actualArtifact": {
+    "id": 16598690807,
+    "bytes": 10431,
+    "sha256": "84d31d5b8b0423cc650e5f0ac723ca30f4567604a3875dd3ae4f33293875ff43",
+    "members": [
+      {
+        "path": "javascript-tests.log",
+        "gitBlob": "0897450b4d4266832bb58012fc04659fa6e1aea5",
+        "bytes": 922,
+        "sha256": "ccf37b7963c81a1c45f3e2160bc10d16f23a95e47bdbf4ea8acc8dd050af67f5",
+        "CRC32": 760855502,
+        "fullReadback": true
+      },
+      {
+        "path": "package-tests.log",
+        "gitBlob": "60293b3f8acabf22eba7a619526f819a6767150f",
+        "bytes": 60083,
+        "sha256": "47adaeae1be9dabd571d649dcb9a500f82039ee59937e4c006e5ee6006109a1f",
+        "CRC32": 3634175057,
+        "fullReadback": true
+      },
+      {
+        "path": "toolchain.log",
+        "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+        "bytes": 129,
+        "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+        "CRC32": 419297184,
+        "fullReadback": true
+      }
+    ],
+    "reader": "5c1509106620eb251a75507dc0792df53f672251",
+    "actualJob": "job_0122cb83e0d3",
+    "exit": 0,
+    "seconds": 0.67,
+    "filesWritten": 0,
+    "readReview": "fb24494f9f1a749baaae6c3f81bca37d75de9e54"
+  },
+  "cohortEquivalence": {
+    "check": "Complete HanlinPlatform tree at integration must equal2bb177799107e615677e22f62e139b2a528174c0. Host file is exact040e but not compiled by package tests.",
+    "interveningCommit": "63951 changes Bridge, its evidence, existing ledger and existing workflow. HanlinPlatform has no local Bridge dependency and no package/lock change.",
+    "workflow": "The integrated9467 focused job still maps widget-package to literal Packages/HanlinPlatform, the same filter/Node/toolchain/cache/evidence behavior. Its Bridge extension was tested separately. The Core execution remains truthfully bound to actuald977; no fresh integrated-head workflow run is claimed."
+  },
+  "remainingGates": [
+    "The app HanlinMiniAppHost change is source-reviewed but not compiled/executed by this SwiftPM run.",
+    "Installed script.json currently reads singular capability. Its plural parser/audit and the existing real Host fixture extension are separate pending source/acceptance work; no new alternative route is introduced.",
+    "No configured app, iOS simulator/device, real Shortcuts/Share/Snippet, standalone Shortcuts SDK native/runtime/System, signing or TestFlight acceptance is inferred.",
+    "No baseline absent-API compilation run was dispatched. Unselected older Core/other suites are neither reaccepted nor labeled skipped.",
+    "Original CI does not provide an independent post-run lock/worktree diff or physical runner PID/PG closure. Source changes at commit are exact; broader physical claims are not made.",
+    "All3 ZIP members are durable; the compressed ZIP was verified in memory and remains on GitHub Actions, not separately archived."
+  ],
+  "evidenceFiles": [
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b18d5f2294cec22afda578a5483c95dfef44f11d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/SOURCE-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d989ac3730a8690c5cac2e503532dedc61a62813"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/SOURCE.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "826ae3bd999c7d142f91d2237b1cc066d6f09fcc"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/SOURCE-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "891bca5ee17b3968c1db371ff30d861c74761dfc"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/ACTUAL-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "337c080cd50d7a4ecbd2761518262e11ce74cce7"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/ARTIFACT-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb24494f9f1a749baaae6c3f81bca37d75de9e54"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/JOB.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0405b0fbb3d29548e25fd2a3e337aafbd91c266c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53435a9743178cf3ac49aa4c49e989542d25507c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/ARTIFACT-CUSTODY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ce668889896cc1d3724947ca8cf90549585f478"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/ARTIFACT-TERMINAL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5906f22e77e81bcc5e7ff2bf5727982e5d73ec57"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/package-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60293b3f8acabf22eba7a619526f819a6767150f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/javascript-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0897450b4d4266832bb58012fc04659fa6e1aea5"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/toolchain.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/READ.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c1509106620eb251a75507dc0792df53f672251"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/READ-SOURCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cd54214c6fb45424f9cfd4a91435f725a1b873e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/DISPATCH.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "571fafa2786090d43f9bd7782fd083f3f24b2d49"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/DISPATCH-PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78200ed9db936d1e049af0e14cdc8ec2d349519a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/APP-HOST-ROUTE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b63e0f0b284c29811c0a29e6ac22b59af98d532f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/core-capability-set01/INSTALLED-CONTRACT-GAP.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1166e640bf3b78083a3cf96767333f83cd83e4b"
+    }
+  ]
+}

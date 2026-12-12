@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_ACTUAL_CORE6_NODE9_ACCEPTANCE",
+  "status": "PASS_SELECTED_SCOPE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": {
+    "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "producer": {
+    "commit": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "tree": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+    "workflowID": 360824688,
+    "runID": 48967267567,
+    "jobID": 150609795700,
+    "attempt": 1
+  },
+  "independentPeer": {
+    "gitBlob": "4c2b8a55e64b668fef807a34c58c7cb16af1e8f0",
+    "bytes": 50323,
+    "sha256": "ff6210e21589c9582a7cbff0970a7d4951434de94992733a51627bacc67bfe1b"
+  },
+  "evidence": [
+    {
+      "name": "CORE-JOB.log",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "cf7000310363dc8556541f7b6ba947ef1cafe123",
+      "bytes": 94085,
+      "sha256": "252de7bb699287670a673ef76ac5207fa02d5fc85d60cdd893b71f9537d6da0d"
+    },
+    {
+      "name": "RUN.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "02f2a49f13b3a74f862e93c2cf3e726f813d6a31",
+      "bytes": 13634,
+      "sha256": "ddcd9f6ae4d751850a061f96e63b11ab956f212cf3f18b454f03f78d92c486e1"
+    },
+    {
+      "name": "JOBS.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "b5bbd0a781fb4a8856bdacb70e20b1e3b0d9915e",
+      "bytes": 5002,
+      "sha256": "93dd3bbc525d8699238dbf466d6ce4da440119eb38624a9b7314da0111f09b62"
+    },
+    {
+      "name": "ARTIFACTS.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "213fa58d5f19b9186d28783087eae1b83f2d74e5",
+      "bytes": 780,
+      "sha256": "42c185352440ef17ea88bfc5ac6b6a23b3e16d50ea341d5394dbefe4d714dcaf"
+    },
+    {
+      "name": "WATCHER-PROVIDER.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "0841a6da8ff2a9cf9e8ea706a1bd84c0b72b0c02",
+      "bytes": 6820,
+      "sha256": "aaaeaf9f2dd57426c60928cd8859bfa046b05df3968f2b03d8040402638bf18f"
+    }
+  ],
+  "rootFullBodiesReadback": true,
+  "actualCore": {
+    "framework": "Swift Testing",
+    "packagePath": "Packages/HanlinPlatform",
+    "libraryModule": "HanlinMiniAppCore",
+    "contractsModule": "HanlinPlatformContracts",
+    "testModule": "HanlinMiniAppCoreTests",
+    "suiteType": "HanlinMiniAppInstancePortTests",
+    "suiteDisplayName": "Native document MiniApp instance port",
+    "suiteActor": "MainActor",
+    "started": 6,
+    "passed": 6,
+    "failedObserved": 0,
+    "skippedObserved": 0,
+    "cancelledOutcomesObserved": 0,
+    "completeUniqueNameSetMatchesSource": true,
+    "parameterizedCases": 0,
+    "independentAggregateSkipCancelTodoCountersPrinted": false,
+    "countBasis": "Six unique named starts and six corresponding named PASS lines, plus the actual six-test/one-suite PASS summary; no unexpected selected name or issue/failure marker.",
+    "methods": [
+      {
+        "name": "forwardsExactNativeReferencePayloadAndOperationID",
+        "sourceLine": 15,
+        "conditional": "unconditional",
+        "purpose": "Forwards exact opaque native reference, payload, replacement, fallback summary and operation ID; preserves supplied commit/durability and forwards export bytes.",
+        "started": {
+          "name": "forwardsExactNativeReferencePayloadAndOperationID",
+          "line": 828
+        },
+        "passed": {
+          "name": "forwardsExactNativeReferencePayloadAndOperationID",
+          "seconds": 0.002,
+          "line": 833
+        },
+        "actualResult": "PASS"
+      },
+      {
+        "name": "appliedNativeCommitSurvivesSourceRetirement",
+        "sourceLine": 43,
+        "conditional": "unconditional",
+        "purpose": "Preserves a supplied applied result when the recording owner retires during the operation; later calls are not entered.",
+        "started": {
+          "name": "appliedNativeCommitSurvivesSourceRetirement",
+          "line": 827
+        },
+        "passed": {
+          "name": "appliedNativeCommitSurvivesSourceRetirement",
+          "seconds": 0.002,
+          "line": 834
+        },
+        "actualResult": "PASS"
+      },
+      {
+        "name": "appliedNativeCommitSurvivesLateTaskCancellation",
+        "sourceLine": 62,
+        "conditional": "unconditional",
+        "purpose": "Self-cancels the real operation task after recording-owner entry; preserves its supplied commit and reports requestCancelled.",
+        "started": {
+          "name": "appliedNativeCommitSurvivesLateTaskCancellation",
+          "line": 831
+        },
+        "passed": {
+          "name": "appliedNativeCommitSurvivesLateTaskCancellation",
+          "seconds": 0.003,
+          "line": 838
+        },
+        "actualResult": "PASS"
+      },
+      {
+        "name": "expiredIssuedAccessNeverBecomesStandaloneOrALookalike",
+        "sourceLine": 79,
+        "conditional": "unconditional",
+        "purpose": "Releases the weak original owner, refuses closed access and never redirects to a same-identity lookalike.",
+        "started": {
+          "name": "expiredIssuedAccessNeverBecomesStandaloneOrALookalike",
+          "line": 829
+        },
+        "passed": {
+          "name": "expiredIssuedAccessNeverBecomesStandaloneOrALookalike",
+          "seconds": 0.002,
+          "line": 835
+        },
+        "actualResult": "PASS"
+      },
+      {
+        "name": "inconsistentOwnerReceiptIsPreservedWithoutBeingQualified",
+        "sourceLine": 97,
+        "conditional": "unconditional",
+        "purpose": "Preserves the original mismatched receipt bytes and reports inconsistentNativeReceipt rather than qualifying it as current.",
+        "started": {
+          "name": "inconsistentOwnerReceiptIsPreservedWithoutBeingQualified",
+          "line": 830
+        },
+        "passed": {
+          "name": "inconsistentOwnerReceiptIsPreservedWithoutBeingQualified",
+          "seconds": 0.002,
+          "line": 836
+        },
+        "actualResult": "PASS"
+      },
+      {
+        "name": "mountedHandleUsesActualPresentationCallbacksAndRevokesBeforeRelease",
+        "sourceLine": 114,
+        "conditional": "#if canImport(SwiftUI)",
+        "purpose": "Calls the supplied presentation drain/replacement callbacks; revokes the context before one revoke/release pair; refuses later calls.",
+        "started": {
+          "name": "mountedHandleUsesActualPresentationCallbacksAndRevokesBeforeRelease",
+          "line": 832
+        },
+        "passed": {
+          "name": "mountedHandleUsesActualPresentationCallbacksAndRevokesBeforeRelease",
+          "seconds": 0.003,
+          "line": 837
+        },
+        "actualResult": "PASS"
+      }
+    ],
+    "executionOrder": "Swift Testing starts are not source-ordered; comparison is by the complete unique names and terminal outcomes.",
+    "unconditionalMethodsPassed": 5,
+    "conditionalSwiftUIMethodPassed": 1,
+    "summary": {
+      "line": 840,
+      "text": "✔ Test run with 6 tests in 1 suite passed after 0.003 seconds."
+    },
+    "suiteSummary": {
+      "line": 839,
+      "text": "✔ Suite \"Native document MiniApp instance port\" passed after 0.003 seconds."
+    },
+    "reportedSuiteSeconds": 0.003
+  },
+  "actualNode": {
+    "command": "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log",
+    "counts": {
+      "tests": 9,
+      "suites": 0,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 337.702375
+    },
+    "callbackSourceIdentity": {
+      "gitBlob": "ad74e2ada783452522ef2a748a44f956a714deee",
+      "bytes": 8677,
+      "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+    },
+    "exactNamesAndOrderMatch": true,
+    "callbacks": [
+      {
+        "name": "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+        "milliseconds": 39.490791,
+        "line": 307,
+        "sourceLine": 26
+      },
+      {
+        "name": "P3-09: original Expo JSX preserves named slot and nested text nodes",
+        "milliseconds": 14.559334,
+        "line": 308,
+        "sourceLine": 38
+      },
+      {
+        "name": "P3-08: separate executions cannot retain another package global",
+        "milliseconds": 27.120083,
+        "line": 309,
+        "sourceLine": 45
+      },
+      {
+        "name": "P3-15: the widget module closure excludes an unrelated foreground bundle",
+        "milliseconds": 16.169416,
+        "line": 310,
+        "sourceLine": 49
+      },
+      {
+        "name": "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+        "milliseconds": 13.296917,
+        "line": 311,
+        "sourceLine": 56
+      },
+      {
+        "name": "ScriptWidget starts an independent original compile budget for every Babel operation",
+        "milliseconds": 38.854,
+        "line": 312,
+        "sourceLine": 75
+      },
+      {
+        "name": "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+        "milliseconds": 3.574584,
+        "line": 313,
+        "sourceLine": 116
+      },
+      {
+        "name": "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+        "milliseconds": 8.548583,
+        "line": 314,
+        "sourceLine": 122
+      },
+      {
+        "name": "P3-26: Expo fixture contracts match the exact embedded native widget versions",
+        "milliseconds": 0.226334,
+        "line": 315,
+        "sourceLine": 130
+      }
+    ],
+    "summaryAnchors": [
+      {
+        "line": 316,
+        "text": "ℹ tests 9"
+      },
+      {
+        "line": 317,
+        "text": "ℹ suites 0"
+      },
+      {
+        "line": 318,
+        "text": "ℹ pass 9"
+      },
+      {
+        "line": 319,
+        "text": "ℹ fail 0"
+      },
+      {
+        "line": 320,
+        "text": "ℹ cancelled 0"
+      },
+      {
+        "line": 321,
+        "text": "ℹ skipped 0"
+      },
+      {
+        "line": 322,
+        "text": "ℹ todo 0"
+      },
+      {
+        "line": 323,
+        "text": "ℹ duration_ms 337.702375"
+      }
+    ]
+  },
+  "toolchain": {
+    "runnerVersion": "2.338.2",
+    "image": "xcode-27-arm64",
+    "imageVersion": "20261123.0387.2",
+    "operatingSystem": "macOS 27.0.1",
+    "operatingSystemBuild": "26A434",
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcode": "27.2",
+    "xcodeBuild": "27B52",
+    "swift": "6.4.2",
+    "swiftCompiler": "swiftlang-6.4.2.1.9",
+    "clang": "2100.4.1.1",
+    "swiftDriver": "1.168.6",
+    "swiftTarget": "arm64-apple-macosx27.0.0",
+    "testingLibraryVersion": "2403",
+    "testingReportedTargetPlatform": "arm64e-apple-macos14.0",
+    "reportedTestingTargetIsNotRewrittenToMatchHost": true,
+    "node": "v24.5.0",
+    "anchors": [
+      {
+        "line": 1,
+        "text": "﻿2026-12-12T11:12:37.5851830Z Current runner version: '2.338.2'"
+      },
+      {
+        "line": 12,
+        "text": "macOS"
+      },
+      {
+        "line": 13,
+        "text": "27.0.1"
+      },
+      {
+        "line": 14,
+        "text": "26A434"
+      },
+      {
+        "line": 17,
+        "text": "Image: xcode-27-arm64"
+      },
+      {
+        "line": 18,
+        "text": "Version: 20261123.0387.2"
+      },
+      {
+        "line": 250,
+        "text": "node: v24.5.0"
+      },
+      {
+        "line": 278,
+        "text": "  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer"
+      },
+      {
+        "line": 303,
+        "text": "Xcode 27.2"
+      },
+      {
+        "line": 304,
+        "text": "Build version 27B52"
+      },
+      {
+        "line": 305,
+        "text": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+      },
+      {
+        "line": 306,
+        "text": "Target: arm64-apple-macosx27.0.0"
+      },
+      {
+        "line": 324,
+        "text": "swift-driver version: 1.168.6 "
+      },
+      {
+        "line": 824,
+        "text": "↳ Testing Library Version: 2403"
+      },
+      {
+        "line": 825,
+        "text": "↳ Target Platform: arm64e-apple-macos14.0"
+      }
+    ]
+  },
+  "dependencyAndBuild": {
+    "committedGraph": {
+      "manifest": {
+        "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+      },
+      "lock": {
+        "gitBlob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+        "bytes": 1771,
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+      },
+      "directRemoteDependencies": 4,
+      "committedPins": [
+        {
+          "repository": "open-telemetry/opentelemetry-swift-core",
+          "identity": "opentelemetry-swift-core",
+          "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+          "state": {
+            "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+            "version": "2.6.0"
+          }
+        },
+        {
+          "repository": "davidpovarsky/swift-ai-sdk",
+          "identity": "swift-ai-sdk",
+          "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+          "state": {
+            "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+          }
+        },
+        {
+          "repository": "apple/swift-argument-parser",
+          "identity": "swift-argument-parser",
+          "location": "https://github.com/apple/swift-argument-parser",
+          "state": {
+            "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+            "version": "1.8.2"
+          }
+        },
+        {
+          "repository": "apple/swift-atomics",
+          "identity": "swift-atomics",
+          "location": "https://github.com/apple/swift-atomics.git",
+          "state": {
+            "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+            "version": "1.3.1"
+          }
+        },
+        {
+          "repository": "SwiftyJSON/SwiftyJSON",
+          "identity": "swiftyjson",
+          "location": "https://github.com/SwiftyJSON/SwiftyJSON.git",
+          "state": {
+            "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+            "version": "5.0.1"
+          }
+        },
+        {
+          "repository": "weichsel/ZIPFoundation",
+          "identity": "zipfoundation",
+          "location": "https://github.com/weichsel/ZIPFoundation.git",
+          "state": {
+            "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+            "version": "0.9.19"
+          }
+        }
+      ],
+      "previouslyObservedPublicRepositories": 6,
+      "privateSDKDeclared": false,
+      "privateTaskVizDeclared": false,
+      "localPackageDependencyDeclared": false,
+      "packageToolVersion": "6.2",
+      "languageMode": "6",
+      "platforms": [
+        "macOS26",
+        "iOS27"
+      ],
+      "boundary": "The filter selects tests, not package graph resolution/compilation. Fresh actual toolchain and resolution failures must still be distinguished from test failures."
+    },
+    "committedGraphAuthority": "The exact manifest/lock, public-repository metadata, target discovery and package dependencies were joined in the prior route and source peers. This actual receipt does not claim new independent downloads or revision-by-revision verification of the restored dependency checkout.",
+    "actualCache": {
+      "path": "Packages/HanlinPlatform/.build",
+      "exactHit": true,
+      "key": "widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a",
+      "restoredBytes": 672941323,
+      "restoreSucceeded": true,
+      "cacheSaveSkipped": true,
+      "anchors": [
+        {
+          "line": 268,
+          "text": "  path: Packages/HanlinPlatform/.build"
+        },
+        {
+          "line": 269,
+          "text": "  key: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a"
+        },
+        {
+          "line": 280,
+          "text": "Cache hit for: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a"
+        },
+        {
+          "line": 285,
+          "text": "Received 672941323 of 672941323 (100.0%), 135.9 MBs/sec"
+        },
+        {
+          "line": 286,
+          "text": "Cache Size: ~642 MB (672941323 B)"
+        },
+        {
+          "line": 288,
+          "text": "Cache restored successfully"
+        },
+        {
+          "line": 289,
+          "text": "Cache restored from key: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a"
+        }
+      ]
+    },
+    "build": {
+      "completed": true,
+      "reportedSeconds": 254.61,
+      "anchor": {
+        "line": 822,
+        "text": "Build complete! (254.61 sec)"
+      }
+    },
+    "packageFilterDoesNotLimitPackageCompilationToCore": true,
+    "noFreshDependencyDownloadAcceptance": true,
+    "noPrivateSDKOrTaskVizAccessClaim": true
+  },
+  "diagnostics": {
+    "fatalDiagnosticMarkersObserved": 0,
+    "wholeLogFailureSearchFalsePositives": [
+      {
+        "line": 501,
+        "meaning": "A rendered source line calls finish(.failure(...)); not an executed failure."
+      },
+      {
+        "line": 678,
+        "meaning": "A rendered source line contains an exception-handler function named failed; not a reported test failure."
+      }
+    ],
+    "warningCountingDefinition": "After ANSI OSC/CSI and timestamp normalization, count primary location-bearing .swift/.m/.h:line:column: warning: lines separately from macro-expansion headers and duplicate caret/source excerpts. Do not interpret warning-containing line count as distinct diagnostics.",
+    "warningContainingLines": 68,
+    "primaryLocationHeaderOccurrences": 32,
+    "distinctPrimaryLocationHeaders": 31,
+    "distinctRepositoryLocationHeaders": 29,
+    "distinctDependencyLocationHeaders": 2,
+    "macroExpansionPrimaryHeaders": [
+      {
+        "line": 612,
+        "text": "macro expansion #expect:2:7: warning: result of call to 'contains' is unused [#NoUsage]"
+      },
+      {
+        "line": 627,
+        "text": "macro expansion #expect:1:60: warning: left side of nil coalescing operator '??' has non-optional type 'String?', so the right side is never used"
+      }
+    ],
+    "distinctLocationHeaders": [
+      {
+        "line": 338,
+        "text": "warning: 'zipfoundation': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]",
+        "dependency": true
+      },
+      {
+        "line": 347,
+        "text": "warning: 'opentelemetry-swift-core': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]",
+        "dependency": true
+      },
+      {
+        "line": 401,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift:81:18: warning: weak variable 'original' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]",
+        "dependency": false
+      },
+      {
+        "line": 437,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:33:59: warning: will never be executed",
+        "dependency": false
+      },
+      {
+        "line": 446,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:34:60: warning: will never be executed",
+        "dependency": false
+      },
+      {
+        "line": 457,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSoundAnalysisService.swift:319:38: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]",
+        "dependency": false
+      },
+      {
+        "line": 479,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:75:28: warning: 'CLGeocoder' was deprecated in macOS 26.0: Use MapKit [#DeprecatedDeclaration]",
+        "dependency": false
+      },
+      {
+        "line": 487,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:77:51: warning: 'cancelGeocode()' was deprecated in macOS 26.0: Use MKGeocodingRequest [#DeprecatedDeclaration]",
+        "dependency": false
+      },
+      {
+        "line": 495,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:78:22: warning: 'reverseGeocodeLocation(_:completionHandler:)' was deprecated in macOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]",
+        "dependency": false
+      },
+      {
+        "line": 553,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift:31:24: warning: static property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state [#MutableGlobalVariable]",
+        "dependency": false
+      },
+      {
+        "line": 564,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift:232:16: warning: value 'commit' was defined but never used; consider replacing with boolean test [#NoUsage]",
+        "dependency": false
+      },
+      {
+        "line": 573,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:98:13: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 581,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:129:13: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 594,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:155:15: warning: 'catch' block is unreachable because no errors are thrown in 'do' block",
+        "dependency": false
+      },
+      {
+        "line": 602,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:299:27: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]",
+        "dependency": false
+      },
+      {
+        "line": 642,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift:386:17: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 652,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:93:69: warning: '#require(_:_:)' is redundant because 'context.objectForKeyedSubscript(\"__captured\")' never equals 'nil' (from macro 'require')",
+        "dependency": false
+      },
+      {
+        "line": 660,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:123:16: warning: result of call to 'onJavaScriptQueue' is unused [#NoUsage]",
+        "dependency": false
+      },
+      {
+        "line": 668,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:127:16: warning: result of call to 'onJavaScriptQueue' is unused [#NoUsage]",
+        "dependency": false
+      },
+      {
+        "line": 677,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:368:53: warning: '#require(_:_:)' is redundant because 'HanlinOriginalScriptWidgetSession.supportScript(\"util.js\")' never equals 'nil' (from macro 'require')",
+        "dependency": false
+      },
+      {
+        "line": 685,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1488:13: warning: variable 'toggle' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 693,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1538:17: warning: variable 'restored' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 701,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1543:17: warning: variable 'restoredToggle' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 709,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1550:13: warning: variable 'oversized' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 717,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1555:13: warning: variable 'malformed' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 725,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1586:25: warning: '#require(_:_:)' is redundant because 'NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])' never equals 'nil' (from macro 'require')",
+        "dependency": false
+      },
+      {
+        "line": 733,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:310:21: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 741,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:374:13: warning: variable 'ordinary' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 749,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift:383:17: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 757,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift:396:13: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      },
+      {
+        "line": 765,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift:577:21: warning: variable 'intent' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]",
+        "dependency": false
+      }
+    ],
+    "warningOnChangedSource": [
+      {
+        "line": 401,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift:81:18: warning: weak variable 'original' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]"
+      }
+    ],
+    "fixtureWarningRetained": "The exact tested new fixture has weak variable original never mutated at source line 81:18. It is nonfatal; no warning cleanup or source change was made.",
+    "baselineWarningComparisonNotPerformed": true,
+    "noClaimAllWarningsPredateComposition": true
+  },
+  "artifactMetadata": {
+    "id": 16613599002,
+    "node_id": "MDg6QXJ0aWZhY3QxNjYxMzU5OTAwMg==",
+    "name": "widget-package-evidence-48967267567",
+    "size_in_bytes": 8617,
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16613599002",
+    "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16613599002/zip",
+    "expired": false,
+    "digest": "sha256:f56dc73758d33e0e1ec537434e8e7a223171773e2807ec8c2b6acd43a933c8ae",
+    "created_at": "2026-12-12T11:18:31Z",
+    "updated_at": "2026-12-12T11:18:31Z",
+    "expires_at": "2026-12-26T11:18:30Z",
+    "workflow_run": {
+      "id": 48967267567,
+      "repository_id": 1295277723,
+      "head_repository_id": 1295277723,
+      "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+      "head_sha": "11d4778d203e714c67e3e0de3c890fd9768e5416"
+    },
+    "uploadLogFileCount": 3,
+    "uploadLogAnchors": [
+      {
+        "line": 857,
+        "text": "With the provided path, there will be 3 files uploaded"
+      },
+      {
+        "line": 862,
+        "text": "Uploaded bytes 8617"
+      },
+      {
+        "line": 864,
+        "text": "SHA256 digest of uploaded artifact is f56dc73758d33e0e1ec537434e8e7a223171773e2807ec8c2b6acd43a933c8ae"
+      },
+      {
+        "line": 866,
+        "text": "Artifact widget-package-evidence-48967267567 successfully finalized. Artifact ID 16613599002"
+      },
+      {
+        "line": 867,
+        "text": "Artifact widget-package-evidence-48967267567 has been successfully uploaded! Final size is 8617 bytes. Artifact ID is 16613599002"
+      },
+      {
+        "line": 868,
+        "text": "Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/48967267567/artifacts/16613599002"
+      }
+    ],
+    "providerAndUploadIDSizeDigestJoined": true,
+    "downloadedByThisLane": false,
+    "zipBytesHashIndependentlyVerified": false,
+    "rawMemberBodiesAccepted": false,
+    "memberCRCChecked": false,
+    "expectedDirectory": "build-logs/widgets",
+    "retentionDays": 14,
+    "laterBoundedGETWouldBeSeparateAuthorization": true,
+    "durableZIPRetainedByThisLane": false
+  },
+  "watcher": {
+    "identity": {
+      "gitBlob": "0841a6da8ff2a9cf9e8ea706a1bd84c0b72b0c02",
+      "bytes": 6820,
+      "sha256": "aaaeaf9f2dd57426c60928cd8859bfa046b05df3968f2b03d8040402638bf18f"
+    },
+    "provider": {
+      "jobID": "job_39470d389225",
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationSeconds": 280.13,
+      "startedAt": "2026-12-12T11:14:16.554071+00:00",
+      "finishedAt": "2026-12-12T11:18:56.682123+00:00",
+      "timeoutSeconds": 590,
+      "outputTruncated": false
+    },
+    "observation": {
+      "kind": "ONE_ORIGINAL_GH_CORE_WORKFLOW_WATCH",
+      "run": 48967267567,
+      "head": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+      "controllerPID": 1678674,
+      "controllerPGID": 1678674,
+      "watchPID": 1678675,
+      "argv": [
+        "/usr/bin/gh",
+        "run",
+        "watch",
+        "48967267567",
+        "--exit-status",
+        "--compact",
+        "--interval",
+        "30",
+        "--repo",
+        "davidpovarsky/hanlin-ai"
+      ],
+      "startedUTC": "2026-12-12T11:14:16.613127+00:00",
+      "finishedUTC": "2026-12-12T11:18:56.669190+00:00",
+      "returncode": 0,
+      "boundedObservationExpired": false,
+      "watchChildReaped": true,
+      "stdoutBytes": 4947,
+      "stdoutSHA256": "39afd7af21cce4d3eee7545ba868b563bad652a090e76f187e58bf308dc68670",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputOmittedIfOversize": false,
+      "noWorkflowCancellation": true,
+      "testAcceptance": false
+    },
+    "nestedFullStdoutAndStderrRehashed": true,
+    "onlyStatusObservation": true,
+    "independentControllerOrGroupAbsenceEvidenceProvided": false,
+    "hostedJobPostActionsAreNotPhysicalPIDClosureProof": true,
+    "noNewWatcherOrPollingByReviewer": true
+  },
+  "scope": {
+    "recordedOwner": "The six fixtures call the real Core facade through an explicitly recording owner returning supplied native outcomes. They do not implement or exercise a real native CAS store.",
+    "opaqueMarkers": "Native reference/commit and export bytes are opaque test markers, not real persisted Editor revisions.",
+    "lateCancellation": "One actual task cancellation exercises forwarding disposition; it does not prove native process closure or storage atomicity.",
+    "SwiftUIPresentation": "The conditional test actually passed, but uses AnyView(EmptyView()) and direct in-process presentation callbacks. This is not production-app or real-editor mounted UI acceptance.",
+    "nativeEditorAdapter": "Unfinished/NOT_RUN; real persistence, reopen, export and document CAS are outside this selected route.",
+    "factory": {
+      "originalMethods": 13,
+      "newOwnerMethods": 10,
+      "totalAppFactoryMethods": 23,
+      "selectedByThisCoreFilter": 0,
+      "newNames": [
+        "miniAppSessionsFollowCurrentServicesWithoutQueuingAnotherPublication",
+        "miniAppSessionCannotReplaceOwnerConfigurationAndPublishesThroughOwner",
+        "miniAppSessionsShareTheOriginalStoreAndBalancedTransferAccounting",
+        "miniAppPreviewKeepsOriginalTransferLifetimeUntilDiscardAndSessionRelease",
+        "miniAppSessionsObserveOriginalStoreInstallAndEnablementMutations",
+        "disablingOriginalExpoPackageShutsDownBothLiveMiniAppSessions",
+        "miniAppSessionRestoreAndDismissLeaveTheOwnersDurableQueueUntouched",
+        "miniAppNotificationIngressStaysWithOwnerAcrossUnavailableStorageAndChildRestore",
+        "miniAppSessionCreationPreservesTheExistingForegroundContinuation",
+        "miniAppSessionAdmissionAndCallbacksStayIndependent"
+      ],
+      "originalFixtureRequirement": "The factory cases retain original HostServicesProbe.bundle / ExpoSwiftUIProbeA.hanlinExpo, Metro and original AI_HLY app-host prerequisites. A current compatible native build remains required."
+    },
+    "scriptedDelivery": "No scripted snapshot/input-drain or exact deliveryID ACK E2E acceptance is created by these six recording-owner cases.",
+    "full29AffectedMethods": "Not inferred from Core6.",
+    "mountedTaskWorkspaceSix": "Distinct route; not covered.",
+    "ShortcutsAndPhysicalDevice": "NOT_RUN",
+    "actualQualification": "Actual native macOS package execution of the Core facade and its recording-owner tests, plus the original nine Node prerequisites.",
+    "sourceProvider": "The real HanlinCompiledMiniAppProvider Core facade is exercised; supplied outcomes come from the test's recording Owner. This does not establish real native persistence, CAS, reopen or export.",
+    "fullPackageSuiteExecuted": false,
+    "factory10Executed": false,
+    "all23AppFactoryMethodsSelected": 0,
+    "full29AffectedMethodsExecuted": false,
+    "realNativeEditorAdapterQualified": false,
+    "scriptedSnapshotInputDrainDeliveryIDAckE2EQualified": false,
+    "ShareShortcutsFlowQualified": false,
+    "TaskWorkspaceMountedUIQualified": false,
+    "SDKHostedRuntimeQualified": false,
+    "signingReleaseQualified": false
+  },
+  "scopeDecision": "Accept only six selected original Core facade methods with their recording native owner, plus nine mandatory original Node cases. Do not transfer these results to app-host, real Editor persistence/CAS, Share, Shortcuts, SDK runtime, physical device, mounted TaskWorkspace or release.",
+  "evidenceRetention": "New evidence paths on the PR61 refresh retain this exact earlier producer result. Adding evidence on a successor commit does not assert tests reran on that successor.",
+  "sourceChangedByThisRecord": false
+}

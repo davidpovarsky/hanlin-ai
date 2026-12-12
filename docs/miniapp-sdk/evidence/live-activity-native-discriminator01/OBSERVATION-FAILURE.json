@@ -1,0 +1,12 @@
+{
+  "source": {
+    "gitBlob": "d6dbe09a875dc1f30cbf261064bcc634ec05c2fd",
+    "bytes": 6400,
+    "sha256": "99999958ec07d9aaea85f4784146580f8aa2fe66bb1bb266338ce0889e3c2bf8"
+  },
+  "ok": false,
+  "returncode": 1,
+  "duration": 0.5,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0d1513164fab4146adacef071bafc403/script.py\", line 91, in <module>\n    assert set(os.listdir(ROOT))=={\"baseline\",\"candidate\",\"logs\",\"tmp\",\"RESULT.json\"}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "scope": "Read-only observer failed because ROOT inventory omitted original EVENTS.jsonl. Original runner531ddd explicitly creates EVENTS.jsonl. No tests replayed, no files modified; no FULL receipt claimed."
+}

@@ -1,0 +1,1777 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_FOCUSED_NODE_RUNNER_DONOR_PAIR_DATA_SUCCESSOR",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_NOT_EXECUTED_NO_HOST_ADMISSION_OR_GRANT",
+  "parent": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "name": "runner",
+    "gitBlob": "7b0e206296d726062d1399322317ffdfa5566ea9",
+    "bytes": 62169,
+    "sha256": "b59a545a3ebe54ef47803e75cb87656cb14889f91d17f031279a558b09cec766"
+  },
+  "parentSourceReceipt": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "name": "sourceReceipt",
+    "gitBlob": "a3d384113e90d9e872d334470954ec3e87672e98",
+    "bytes": 122098,
+    "sha256": "ca9a13a61c3325ee8fb1f4c8341f07d6e9f0ff207bec550c43fa7d1954394633"
+  },
+  "candidate": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "name": "SOURCE.py",
+    "gitBlob": "2ffe9e134e3fd861c4d0b50223ea4e9d8e568ae4",
+    "bytes": 52226,
+    "sha256": "d80f754e8a653a047d77335ed952c48332b38663f6cae7cf690b8044aee88e86",
+    "actualCreated": true,
+    "fullReadbackExact": true
+  },
+  "rootAuthority": "Root authorized a data-only successor of 7b0e for the two original donor callbacks and the complete twelve-file closure, with a proposed fresh tmpfs root. Root alone owns current admission, execution and evidence acceptance.",
+  "product": {
+    "fixedBase": "cbec99b2e6d94b7706eb9ac031ac80d739b0b43a",
+    "sourceReceipt": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "name": "SOURCE-RECEIPT.json",
+      "gitBlob": "cd837f084bed095ef5633980f8cc5963fb45e05c",
+      "bytes": 65099,
+      "sha256": "16d8e5aa40ce2df3c481492d7164c5d7ee3f69921eb4ce9a87036d3d74b7c66d",
+      "actualCreated": true,
+      "fullReadbackExact": true
+    },
+    "authorReadback": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "name": "AUTHOR-READBACK.json",
+      "gitBlob": "0bd0f032626265bef77246d4f16887a69af9864b",
+      "bytes": 2392,
+      "sha256": "2d406899b36a35d430a97085a7cfdd884d5d1be81e2a0c44d4098c83f1b697e9",
+      "actualCreated": true,
+      "fullReadbackExact": true
+    },
+    "independentProductPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "8bc5f0f1de5636c2a73bafef6df5d4d45d13cd45",
+      "bytes": 52948,
+      "sha256": "77b49ec6c2501fbdaa163d93c80b832308a994a3e77072b533edeedfef852c73",
+      "fullReadbackExact": true,
+      "verdict": "CLEAR_SOURCE_ONLY_COMPOSED_EXECUTION_PENDING",
+      "runnerOrExecutionAcceptance": false
+    },
+    "production": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "name": "production",
+      "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+      "bytes": 105742,
+      "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+      "actualCreated": true,
+      "fullReadbackExact": true
+    },
+    "tests": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "name": "tests",
+      "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+      "bytes": 71272,
+      "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+      "actualCreated": true,
+      "fullReadbackExact": true
+    }
+  },
+  "proposedNamespace": {
+    "root": "/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01",
+    "filesystemProbePath": "/dev/shm",
+    "observedOrCreated": false,
+    "relocationExecuted": false,
+    "mountAction": false,
+    "rootUID": 999,
+    "originalRootMkdir": "mode=0o700, exist_ok=False",
+    "phaseNames": [
+      "baseline",
+      "candidate"
+    ],
+    "existingNamespaceModification": false,
+    "resourceGrant": false
+  },
+  "exactOriginalCommand": {
+    "argv": [
+      "/usr/local/bin/node",
+      "--test",
+      "--test-name-pattern=^(?:NativeScript retains packages resolved through a genuine runtime loader|NativeScript includes explicit SDK declaration roots for ESM and CommonJS types)$",
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+    ],
+    "cwd": "root/<baseline|candidate>",
+    "environment": "Original inherited environment plus TMPDIR, PYTHONDONTWRITEBYTECODE=1, HANLIN_AUTHORING_TMP and unchanged HANLIN_AUTHORING_TYPESCRIPT.",
+    "HANLIN_AUTHORING_TYPESCRIPT": "file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js",
+    "selectedNames": [
+      "NativeScript retains packages resolved through a genuine runtime loader",
+      "NativeScript includes explicit SDK declaration roots for ESM and CommonJS types"
+    ],
+    "selectedCount": 2,
+    "declaredCallbacks": 43,
+    "unselectedCurrentCallbacks": 41
+  },
+  "inputClosure": {
+    "rows": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+          "bytes": 105489,
+          "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+          "bytes": 105742,
+          "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+          "bytes": 71272,
+          "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+          "bytes": 71272,
+          "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+          "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+          "bytes": 15917,
+          "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+          "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+          "bytes": 15917,
+          "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+          "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+          "bytes": 4700,
+          "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+          "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+          "bytes": 4700,
+          "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+          "bytes": 5106,
+          "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+          "bytes": 5106,
+          "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+          "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+          "bytes": 3884,
+          "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+          "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+          "bytes": 3884,
+          "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+          "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+          "bytes": 11252,
+          "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+          "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+          "bytes": 11252,
+          "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+          "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+          "bytes": 8268,
+          "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+          "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+          "bytes": 8268,
+          "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+          "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+          "bytes": 27975,
+          "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+          "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+          "bytes": 27975,
+          "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+          "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+          "bytes": 12333,
+          "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+          "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+          "bytes": 12333,
+          "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+          "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+          "bytes": 20761,
+          "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+          "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+          "bytes": 20761,
+          "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+          "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+          "bytes": 14657,
+          "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+          "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+          "bytes": 14657,
+          "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8",
+          "mode": "100644"
+        }
+      }
+    ],
+    "paths": 12,
+    "baselineBytes": 301614,
+    "candidateBytes": 301867,
+    "sameFinalTestInBothPhases": true,
+    "originalModeWriting": "Unchanged out.chmod(0o644); original optional per-row metadata shape is retained.",
+    "relativeImportEdges": 17,
+    "completeSourceAuthority": "cd837f084bed095ef5633980f8cc5963fb45e05c",
+    "uniqueBlobsFetchedIncludingOriginalTestForInverse": 14,
+    "productWholeInverses": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "before": {
+          "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+          "bytes": 105489,
+          "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed"
+        },
+        "after": {
+          "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+          "bytes": 105742,
+          "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac"
+        },
+        "edits": [
+          {
+            "beforeOffset": 20009,
+            "beforeText": "file.endsWith('.d.ts')",
+            "afterText": "ts.isDeclarationFileName(file)",
+            "afterOffset": 20009
+          },
+          {
+            "beforeOffset": 47685,
+            "beforeText": "",
+            "afterText": "\n            || ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'resolve'\n              && ts.isIdentifier(node.expression.expression) && isRuntimeRequire(node.expression.expression)",
+            "afterOffset": 47693
+          },
+          {
+            "beforeOffset": 53554,
+            "beforeText": "file.endsWith('.d.ts')",
+            "afterText": "parsed.program.getSourceFile(file)?.isDeclarationFile",
+            "afterOffset": 53776
+          }
+        ]
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "before": {
+          "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+          "bytes": 64785,
+          "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d"
+        },
+        "after": {
+          "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+          "bytes": 71272,
+          "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8"
+        },
+        "edits": [
+          {
+            "beforeOffset": 64767,
+            "afterOffset": 64767,
+            "beforeText": "",
+            "afterText": "\ntest('NativeScript retains packages resolved through a genuine runtime loader', async t => {\n  const {root, project, entry, run} = await fixture(t);\n  const packageName = 'fixture-loader-resolve';\n  const installed = path.join(project, 'node_modules', packageName);\n  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});\n  const runtimeSource = 'module.exports = {answer: 42};\\n';\n  await fs.mkdir(installed, {recursive: true});\n  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);\n  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);\n  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));\n  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);\n  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);\n  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));\n  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({\n    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']\n  }));\n  await fs.rm(entry);\n  const source = [\n    \"import {createRequire} from 'node:module';\",\n    'const loadPackage = createRequire(import.meta.url);',\n    \"export const resolved = loadPackage.resolve('fixture-loader-resolve');\",\n    'export const answer = loadPackage(resolved).answer;',\n    'const localResolver = {resolve: value => value};',\n    \"export const localValue = localResolver.resolve('ordinary-resolve-data');\"\n  ].join('\\n') + '\\n';\n  await fs.writeFile(path.join(project, 'index.js'), source);\n  const inputs = new Map(await Promise.all([\n    'index.js', 'tsconfig.json', 'hanlin.authoring.json', 'package.json',\n    'node_modules/' + packageName + '/package.json', 'node_modules/' + packageName + '/index.cjs'\n  ].map(async name => [name, await fs.readFile(path.join(project, name), 'utf8')])));\n  // A sibling output cannot resolve the original project's node_modules by ancestry.\n  const output = path.join(root, 'prepared-loader-resolve');\n  const report = await run('build', {outputDirectory: output});\n  for (const [name, bytes] of inputs)\n    assert.equal(await fs.readFile(path.join(project, name), 'utf8'), bytes);\n  assert.equal(report.succeeded, true, JSON.stringify({report}));\n  assert.equal(report.preparedPackagePath, output);\n  const app = path.join(output, 'nativescript', 'app');\n  const copied = path.join(app, 'node_modules', packageName);\n  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {\n    if (error.code === 'ENOENT') return false;\n    throw error;\n  });\n  assert.equal(manifestExists, true, JSON.stringify({marker: 'RESOLVED_RUNTIME_PACKAGE_NOT_COPIED', report}));\n  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);\n  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);\n  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);\n  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);\n  assert.equal(loaded.answer, 42);\n  assert.equal(loaded.resolved, await fs.realpath(path.join(copied, 'index.cjs')));\n  assert.equal(loaded.localValue, 'ordinary-resolve-data');\n});\n\ntest('NativeScript includes explicit SDK declaration roots for ESM and CommonJS types', async t => {\n  const f = await fixture(t);\n  const sdkConfigPath = path.join(f.sdk, 'original', 'tsconfig.sdk-roots.json');\n  const declarations = new Map([\n    ['sdk-legacy.d.ts', 'type SdkExplicitLegacyValue = 0;\\n'],\n    ['sdk-esm.d.mts', 'export {};\\ndeclare global { type SdkExplicitESMValue = 20; }\\n'],\n    ['sdk-common.d.cts', 'export {};\\ndeclare global { type SdkExplicitCommonJSValue = 22; }\\n']\n  ]);\n  for (const [name, text] of declarations)\n    await fs.writeFile(path.join(f.sdk, 'original', name), text);\n  await fs.writeFile(sdkConfigPath, JSON.stringify({files: [...declarations.keys()]}));\n  const sdkManifestPath = path.join(f.sdk, 'miniapp-sdk.json');\n  const sdkManifest = JSON.parse(await fs.readFile(sdkManifestPath, 'utf8'));\n  sdkManifest.engines.nativescript.tsconfigPath = 'original/tsconfig.sdk-roots.json';\n  await fs.writeFile(sdkManifestPath, JSON.stringify(sdkManifest));\n  const source = [\n    'const esm: SdkExplicitESMValue = 20;',\n    'const common: SdkExplicitCommonJSValue = 22;',\n    'const legacy: SdkExplicitLegacyValue = 0;',\n    'export const answer = esm + common + legacy;'\n  ].join('\\n') + '\\n';\n  await fs.writeFile(f.entry, source);\n  const projectInputs = ['index.ts', 'tsconfig.json', 'package.json', 'hanlin.authoring.json'];\n  const sdkInputs = [sdkManifestPath, sdkConfigPath,\n    ...[...declarations.keys()].map(name => path.join(f.sdk, 'original', name))];\n  for (const filename of sdkInputs)\n    assert.equal(path.relative(f.project, filename).startsWith('..' + path.sep), true);\n  const snapshots = new Map(await Promise.all([\n    ...projectInputs.map(name => path.join(f.project, name)), ...sdkInputs\n  ].map(async filename => [filename, await fs.readFile(filename, 'utf8')])));\n  const validation = await f.run('validate');\n  for (const [filename, bytes] of snapshots)\n    assert.equal(await fs.readFile(filename, 'utf8'), bytes);\n  assert.equal(validation.succeeded, true, JSON.stringify({marker: 'SDK_DECLARATION_ROOTS_NOT_INCLUDED', validation}));\n  const output = path.join(f.root, 'sdk-explicit-declaration-roots');\n  const build = await f.run('build', {outputDirectory: output});\n  for (const [filename, bytes] of snapshots)\n    assert.equal(await fs.readFile(filename, 'utf8'), bytes);\n  if (!build.succeeded) await assert.rejects(fs.stat(output), {code: 'ENOENT'});\n  assert.equal(build.succeeded, true, JSON.stringify({validation, build}));\n  assert.equal(build.preparedPackagePath, output);\n  for (const name of projectInputs)\n    assert.equal(await fs.readFile(path.join(output, 'source', name), 'utf8'),\n      snapshots.get(path.join(f.project, name)));\n  const emitted = await import(pathToFileURL(path.join(output, 'nativescript/app/modules/index.mjs')).href);\n  assert.equal(emitted.answer, 42);\n});\n"
+          }
+        ]
+      }
+    ],
+    "productInverseSummary": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "groups": 3,
+        "before": {
+          "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+          "bytes": 105489,
+          "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed"
+        },
+        "after": {
+          "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+          "bytes": 105742,
+          "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac"
+        },
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "groups": 1,
+        "before": {
+          "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+          "bytes": 64785,
+          "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d"
+        },
+        "after": {
+          "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+          "bytes": 71272,
+          "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8"
+        },
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      }
+    ],
+    "inverseOffsetMeaning": "Offsets are Python Unicode-code-point indices for the original decode()/slice() checker. Both original and final full UTF-8 bodies were reconstructed exactly in pure metadata review. The two adjacent original test appends are represented as one combined append for this unchanged runner; both raw donor spans remain exact.",
+    "productSourceEditedByThisTask": false
+  },
+  "dataOnlySourceInverse": {
+    "originalEmbeddedSerialization": "The unchanged second-line grammar is data=json.loads(JSON.stringify(JSON.stringify(data))) as produced by JavaScript. The old parsed object serializes back to the exact original second line, including key order. No Python evaluation or compilation was used.",
+    "exhaustiveJSONChanges": 43,
+    "groups": [
+      {
+        "path": [
+          "rows",
+          "0",
+          "baseline",
+          "gitBlob"
+        ],
+        "before": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "after": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "index": 1,
+        "sourcePreimage": {
+          "gitBlob": "7b0e206296d726062d1399322317ffdfa5566ea9",
+          "bytes": 62169,
+          "sha256": "b59a545a3ebe54ef47803e75cb87656cb14889f91d17f031279a558b09cec766"
+        },
+        "jsonPreimageSHA256": "881cebf8d36c24ec1f31b71e2d9a867d882c9b4a5b6755842e84cc39a39a984d",
+        "jsonSuccessorSHA256": "e7445c76161f6b2964f22b1a2856cd5da29e9d81ad0633928054023a610d3ede",
+        "sourceSuccessor": {
+          "gitBlob": "2e53d908341ef127fa11179c144baa35506f8fa4",
+          "bytes": 62169,
+          "sha256": "453eb73c4f05207fb7d6c900dc3edeaeb66bd3e6729cc9ec7057df2ada264306"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "0",
+          "baseline",
+          "bytes"
+        ],
+        "before": 102252,
+        "after": 105489,
+        "index": 2,
+        "sourcePreimage": {
+          "gitBlob": "2e53d908341ef127fa11179c144baa35506f8fa4",
+          "bytes": 62169,
+          "sha256": "453eb73c4f05207fb7d6c900dc3edeaeb66bd3e6729cc9ec7057df2ada264306"
+        },
+        "jsonPreimageSHA256": "e7445c76161f6b2964f22b1a2856cd5da29e9d81ad0633928054023a610d3ede",
+        "jsonSuccessorSHA256": "96547aac515b947f51fc38ff2edebc52d65dbd39a1c0b7faec16997d5c0c9f4e",
+        "sourceSuccessor": {
+          "gitBlob": "d8cf03440b57debf26ec7d06ac5b1224d01a05cf",
+          "bytes": 62169,
+          "sha256": "344ede773915940910bc8560266ef73a5994ff7a1404ab65117cba203d7485b5"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "0",
+          "baseline",
+          "sha256"
+        ],
+        "before": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+        "after": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+        "index": 3,
+        "sourcePreimage": {
+          "gitBlob": "d8cf03440b57debf26ec7d06ac5b1224d01a05cf",
+          "bytes": 62169,
+          "sha256": "344ede773915940910bc8560266ef73a5994ff7a1404ab65117cba203d7485b5"
+        },
+        "jsonPreimageSHA256": "96547aac515b947f51fc38ff2edebc52d65dbd39a1c0b7faec16997d5c0c9f4e",
+        "jsonSuccessorSHA256": "f3b084e5179dc22e04c52bf4bf8d8cc173009b2cd0f8b6c2030dd25f08621ee1",
+        "sourceSuccessor": {
+          "gitBlob": "f37e45f94af3e6b9bba933db06b29576d857771e",
+          "bytes": 62169,
+          "sha256": "074736f1755bccf02523687268908b88e2f8bf1f2177013b3ad8da5c72a24612"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "0",
+          "candidate",
+          "gitBlob"
+        ],
+        "before": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "after": "b941d413b9b5016bddf4a430de34d846b6071130",
+        "index": 4,
+        "sourcePreimage": {
+          "gitBlob": "f37e45f94af3e6b9bba933db06b29576d857771e",
+          "bytes": 62169,
+          "sha256": "074736f1755bccf02523687268908b88e2f8bf1f2177013b3ad8da5c72a24612"
+        },
+        "jsonPreimageSHA256": "f3b084e5179dc22e04c52bf4bf8d8cc173009b2cd0f8b6c2030dd25f08621ee1",
+        "jsonSuccessorSHA256": "4e45cab8e43d5ee208624c74d01d21d62ee81d9fd3331982f9e70c601bb0602d",
+        "sourceSuccessor": {
+          "gitBlob": "90345ae6403ac05f755db4469c2b5b431626ad7a",
+          "bytes": 62169,
+          "sha256": "723faed28685c9e5181635f3d9f8b77d7d8d8759d9daaa98cf288dc112ec329b"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "0",
+          "candidate",
+          "bytes"
+        ],
+        "before": 105489,
+        "after": 105742,
+        "index": 5,
+        "sourcePreimage": {
+          "gitBlob": "90345ae6403ac05f755db4469c2b5b431626ad7a",
+          "bytes": 62169,
+          "sha256": "723faed28685c9e5181635f3d9f8b77d7d8d8759d9daaa98cf288dc112ec329b"
+        },
+        "jsonPreimageSHA256": "4e45cab8e43d5ee208624c74d01d21d62ee81d9fd3331982f9e70c601bb0602d",
+        "jsonSuccessorSHA256": "3cc6a3988960c84565b1cdafbacdbfa1a55de2e2410a846f6c2805deb3c49306",
+        "sourceSuccessor": {
+          "gitBlob": "1f8b97b152894f637c0247db5076a2cd275f9893",
+          "bytes": 62169,
+          "sha256": "b4494179cadce332c9f261d997be7e2a2a76f50c09cecdd25a61954b8643769f"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "0",
+          "candidate",
+          "sha256"
+        ],
+        "before": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+        "after": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+        "index": 6,
+        "sourcePreimage": {
+          "gitBlob": "1f8b97b152894f637c0247db5076a2cd275f9893",
+          "bytes": 62169,
+          "sha256": "b4494179cadce332c9f261d997be7e2a2a76f50c09cecdd25a61954b8643769f"
+        },
+        "jsonPreimageSHA256": "3cc6a3988960c84565b1cdafbacdbfa1a55de2e2410a846f6c2805deb3c49306",
+        "jsonSuccessorSHA256": "0f605c095e6d5ead2acf3e1ed2ce1164a5edb4a798e1cad6f3c10cb41176fd84",
+        "sourceSuccessor": {
+          "gitBlob": "09c9a90e0e6c5eda43e23cf915cb7ee241ff7d4a",
+          "bytes": 62169,
+          "sha256": "033150652f4998cf6fcda9eeceaff9a988bc0cf321bd78c0bef898e3976eb31c"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "1",
+          "baseline",
+          "gitBlob"
+        ],
+        "before": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "after": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+        "index": 7,
+        "sourcePreimage": {
+          "gitBlob": "09c9a90e0e6c5eda43e23cf915cb7ee241ff7d4a",
+          "bytes": 62169,
+          "sha256": "033150652f4998cf6fcda9eeceaff9a988bc0cf321bd78c0bef898e3976eb31c"
+        },
+        "jsonPreimageSHA256": "0f605c095e6d5ead2acf3e1ed2ce1164a5edb4a798e1cad6f3c10cb41176fd84",
+        "jsonSuccessorSHA256": "8cc693b43329ec36bdc6d3e976706f40ab8c1a2ef64079d22ce7a29486b55144",
+        "sourceSuccessor": {
+          "gitBlob": "60b1bb9520f18393372560384abbe2cd61b67b2d",
+          "bytes": 62169,
+          "sha256": "2eee07ef7f8d3e130716d004020ec2ec7cb16993d96dc827c98284391b7b3390"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "1",
+          "baseline",
+          "bytes"
+        ],
+        "before": 64785,
+        "after": 71272,
+        "index": 8,
+        "sourcePreimage": {
+          "gitBlob": "60b1bb9520f18393372560384abbe2cd61b67b2d",
+          "bytes": 62169,
+          "sha256": "2eee07ef7f8d3e130716d004020ec2ec7cb16993d96dc827c98284391b7b3390"
+        },
+        "jsonPreimageSHA256": "8cc693b43329ec36bdc6d3e976706f40ab8c1a2ef64079d22ce7a29486b55144",
+        "jsonSuccessorSHA256": "56e8ab0cf26022bfb044faa8e03b8691849e3c691987280b560dbdf7c118bcd3",
+        "sourceSuccessor": {
+          "gitBlob": "9d29843905a2711ce439523884b2f7b14ab03126",
+          "bytes": 62169,
+          "sha256": "3be3d6305ae05da5abfe98d0fa20a16735d1f39af30b6ff0f4e562bbc61a0426"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "1",
+          "baseline",
+          "sha256"
+        ],
+        "before": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+        "after": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+        "index": 9,
+        "sourcePreimage": {
+          "gitBlob": "9d29843905a2711ce439523884b2f7b14ab03126",
+          "bytes": 62169,
+          "sha256": "3be3d6305ae05da5abfe98d0fa20a16735d1f39af30b6ff0f4e562bbc61a0426"
+        },
+        "jsonPreimageSHA256": "56e8ab0cf26022bfb044faa8e03b8691849e3c691987280b560dbdf7c118bcd3",
+        "jsonSuccessorSHA256": "f281cf31ddfe4160b3b291230757757268f07b7bc4bba14f1ff15278e03ae8bd",
+        "sourceSuccessor": {
+          "gitBlob": "a2799e3b57cd88c5efcf8da44effa0ccb7e96553",
+          "bytes": 62169,
+          "sha256": "2d708a6a1c13adb1876f0892bba82aa1bdcd9247554d67b91ce383e6ec3d9643"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "1",
+          "candidate",
+          "gitBlob"
+        ],
+        "before": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "after": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+        "index": 10,
+        "sourcePreimage": {
+          "gitBlob": "a2799e3b57cd88c5efcf8da44effa0ccb7e96553",
+          "bytes": 62169,
+          "sha256": "2d708a6a1c13adb1876f0892bba82aa1bdcd9247554d67b91ce383e6ec3d9643"
+        },
+        "jsonPreimageSHA256": "f281cf31ddfe4160b3b291230757757268f07b7bc4bba14f1ff15278e03ae8bd",
+        "jsonSuccessorSHA256": "a1a6e8c1bb40b067eba507a51e570c015ededbbb91aa71ec29bfecce92b89f57",
+        "sourceSuccessor": {
+          "gitBlob": "53b7c58bf7b1774ee7178901de1074002b3cab11",
+          "bytes": 62169,
+          "sha256": "54d582146212b1f3ed8e0755f033cecc9327e4a770ce81caad7a8322eaa88412"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "1",
+          "candidate",
+          "bytes"
+        ],
+        "before": 64785,
+        "after": 71272,
+        "index": 11,
+        "sourcePreimage": {
+          "gitBlob": "53b7c58bf7b1774ee7178901de1074002b3cab11",
+          "bytes": 62169,
+          "sha256": "54d582146212b1f3ed8e0755f033cecc9327e4a770ce81caad7a8322eaa88412"
+        },
+        "jsonPreimageSHA256": "a1a6e8c1bb40b067eba507a51e570c015ededbbb91aa71ec29bfecce92b89f57",
+        "jsonSuccessorSHA256": "103c5190b1246848f4110b4347cd10e2f56e110cd1a4099b6719973ceeed316d",
+        "sourceSuccessor": {
+          "gitBlob": "c240e9a40ee59e175fbcfef3293c3f80affb7f24",
+          "bytes": 62169,
+          "sha256": "08cffa7dfc5ef81e431a59a2110ab1362cae96a5217b01c21559efdad95dbf0f"
+        }
+      },
+      {
+        "path": [
+          "rows",
+          "1",
+          "candidate",
+          "sha256"
+        ],
+        "before": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+        "after": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+        "index": 12,
+        "sourcePreimage": {
+          "gitBlob": "c240e9a40ee59e175fbcfef3293c3f80affb7f24",
+          "bytes": 62169,
+          "sha256": "08cffa7dfc5ef81e431a59a2110ab1362cae96a5217b01c21559efdad95dbf0f"
+        },
+        "jsonPreimageSHA256": "103c5190b1246848f4110b4347cd10e2f56e110cd1a4099b6719973ceeed316d",
+        "jsonSuccessorSHA256": "20b2ed3a70b1907b3e2b2731e93bc6e91b21c5d2fd7955a0d455bf3d4902361c",
+        "sourceSuccessor": {
+          "gitBlob": "e6b7ae624a940e3205e49a5ab2b0e71a3db825d6",
+          "bytes": 62169,
+          "sha256": "b06f8e2656038934c37546e7c1b51ce3292fee0b6980f65a3a75de42eae227c3"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "0",
+          "before",
+          "gitBlob"
+        ],
+        "before": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "after": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "index": 13,
+        "sourcePreimage": {
+          "gitBlob": "e6b7ae624a940e3205e49a5ab2b0e71a3db825d6",
+          "bytes": 62169,
+          "sha256": "b06f8e2656038934c37546e7c1b51ce3292fee0b6980f65a3a75de42eae227c3"
+        },
+        "jsonPreimageSHA256": "20b2ed3a70b1907b3e2b2731e93bc6e91b21c5d2fd7955a0d455bf3d4902361c",
+        "jsonSuccessorSHA256": "3fc8829afe939d2008a7b7ad6ecdbab0b7feb73e5f1ed0df7334a1205ded8f04",
+        "sourceSuccessor": {
+          "gitBlob": "e7170c6f7425129f21440a7e337c99d699e3a9c5",
+          "bytes": 62169,
+          "sha256": "6595dca7045e8ccdcda0656ad9ab2139841b13371e780390ab9f46c645599c0a"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "0",
+          "before",
+          "bytes"
+        ],
+        "before": 102252,
+        "after": 105489,
+        "index": 14,
+        "sourcePreimage": {
+          "gitBlob": "e7170c6f7425129f21440a7e337c99d699e3a9c5",
+          "bytes": 62169,
+          "sha256": "6595dca7045e8ccdcda0656ad9ab2139841b13371e780390ab9f46c645599c0a"
+        },
+        "jsonPreimageSHA256": "3fc8829afe939d2008a7b7ad6ecdbab0b7feb73e5f1ed0df7334a1205ded8f04",
+        "jsonSuccessorSHA256": "925c70d71cafbdd9670014f1b30500fc1564717fb45ea188a095813a70fc1d03",
+        "sourceSuccessor": {
+          "gitBlob": "8c14af0aaa065c3089a4ea0c434d3e20d5453be6",
+          "bytes": 62169,
+          "sha256": "6c0994f256b456f5ab1b29cda8c0a1b3361288f4353f4c4d4dcdb8f0d6e53c8b"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "0",
+          "before",
+          "sha256"
+        ],
+        "before": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+        "after": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+        "index": 15,
+        "sourcePreimage": {
+          "gitBlob": "8c14af0aaa065c3089a4ea0c434d3e20d5453be6",
+          "bytes": 62169,
+          "sha256": "6c0994f256b456f5ab1b29cda8c0a1b3361288f4353f4c4d4dcdb8f0d6e53c8b"
+        },
+        "jsonPreimageSHA256": "925c70d71cafbdd9670014f1b30500fc1564717fb45ea188a095813a70fc1d03",
+        "jsonSuccessorSHA256": "bad877397294bb61b0061b42cb6b1b7cc0381d1e890824eefe0714d9ee404627",
+        "sourceSuccessor": {
+          "gitBlob": "654206c59d4e9d37b1623452e6a6d35d5ad8a391",
+          "bytes": 62169,
+          "sha256": "7c5e14011252318923b21196abcb09eda8de5057d0eadb2ffb56d6d8e5404d1c"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "0",
+          "after",
+          "gitBlob"
+        ],
+        "before": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "after": "b941d413b9b5016bddf4a430de34d846b6071130",
+        "index": 16,
+        "sourcePreimage": {
+          "gitBlob": "654206c59d4e9d37b1623452e6a6d35d5ad8a391",
+          "bytes": 62169,
+          "sha256": "7c5e14011252318923b21196abcb09eda8de5057d0eadb2ffb56d6d8e5404d1c"
+        },
+        "jsonPreimageSHA256": "bad877397294bb61b0061b42cb6b1b7cc0381d1e890824eefe0714d9ee404627",
+        "jsonSuccessorSHA256": "85052f16f541a7e6c47ec714e50a21c6c127c767f9867b165ef17cbf58f3ecb0",
+        "sourceSuccessor": {
+          "gitBlob": "cf71306dc8b54242b5abe81e1d6bd39323286202",
+          "bytes": 62169,
+          "sha256": "a7bf35dabf9cc86877f0ba0ea4866b32a3811828a709ace4df255597b5133e97"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "0",
+          "after",
+          "bytes"
+        ],
+        "before": 105489,
+        "after": 105742,
+        "index": 17,
+        "sourcePreimage": {
+          "gitBlob": "cf71306dc8b54242b5abe81e1d6bd39323286202",
+          "bytes": 62169,
+          "sha256": "a7bf35dabf9cc86877f0ba0ea4866b32a3811828a709ace4df255597b5133e97"
+        },
+        "jsonPreimageSHA256": "85052f16f541a7e6c47ec714e50a21c6c127c767f9867b165ef17cbf58f3ecb0",
+        "jsonSuccessorSHA256": "506d7a3b25978df03353232eb4d71bffc1262aceca1d16d0144db318f8094949",
+        "sourceSuccessor": {
+          "gitBlob": "2f815b1c4b7dd7f047d9df80e8309038ec14ad22",
+          "bytes": 62169,
+          "sha256": "6729248daeade138e676bca2502b774cadab7e15b1eed71f53a786808c73b95d"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "0",
+          "after",
+          "sha256"
+        ],
+        "before": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+        "after": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+        "index": 18,
+        "sourcePreimage": {
+          "gitBlob": "2f815b1c4b7dd7f047d9df80e8309038ec14ad22",
+          "bytes": 62169,
+          "sha256": "6729248daeade138e676bca2502b774cadab7e15b1eed71f53a786808c73b95d"
+        },
+        "jsonPreimageSHA256": "506d7a3b25978df03353232eb4d71bffc1262aceca1d16d0144db318f8094949",
+        "jsonSuccessorSHA256": "7ddfb8ef0e0917e2240407998388b1f518f03929b1d9638e35b26d76812888f8",
+        "sourceSuccessor": {
+          "gitBlob": "e95a750aa326a1ac3a427e55bb94fee909da043e",
+          "bytes": 62169,
+          "sha256": "e462519195df8d5e6652aea13a1f5bc7f92f5292c46b65ca37fa7c9c753da316"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "0",
+          "edits"
+        ],
+        "before": [
+          {
+            "beforeOffset": 43728,
+            "afterOffset": 43728,
+            "beforeText": "function runtimeImports(ts, emittedSources) {\n  const packages = new Set();\n  for (const [file, source] of emittedSources) {\n    const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);\n    const add = literal => {\n      if (literal && ts.isStringLiteralLike(literal)) {\n        const name = runtimePackageName(literal.text);\n        if (name) packages.add(name);\n      }\n    };\n    const visit = node => {\n      if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);\n      if (ts.isCallExpression(node) &&\n          (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression) && node.expression.text === 'require')) add(node.arguments[0]);\n      ts.forEachChild(node, visit);\n    };\n    visit(ast);\n  }\n  return packages;\n}\n",
+            "afterText": "function runtimeImports(ts, emittedSources) {\n  const packages = new Set();\n  const sources = new Map([...emittedSources].map(([file, source]) =>\n    [slash(file), ts.createSourceFile(slash(file), source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)]));\n  const host = {\n    getSourceFile: file => sources.get(file), getDefaultLibFileName: () => '', writeFile: () => {},\n    getCurrentDirectory: () => slash(process.cwd()), getDirectories: () => [],\n    fileExists: file => sources.has(file), readFile: file => sources.get(file)?.text,\n    getCanonicalFileName: file => file, useCaseSensitiveFileNames: () => true, getNewLine: () => '\\n'\n  };\n  const program = ts.createProgram([...sources.keys()],\n    {allowJs: true, noLib: true, noResolve: true, noEmit: true, target: ts.ScriptTarget.Latest}, host);\n  const checker = program.getTypeChecker();\n  for (const ast of sources.values()) {\n    // Separate emitted scripts can share a TypeScript global symbol. Only a\n    // declaration in this actual emitted AST can shadow this file's require.\n    const declarations = node => (checker.getSymbolAtLocation(node)?.declarations ?? [])\n      .filter(declaration => declaration.getSourceFile() === ast);\n    const importsModule = declaration => {\n      let parent = declaration.parent;\n      while (parent && !ts.isImportDeclaration(parent) && !ts.isSourceFile(parent)) parent = parent.parent;\n      return parent && ts.isImportDeclaration(parent) && ts.isStringLiteralLike(parent.moduleSpecifier)\n        && ['node:module', 'module'].includes(parent.moduleSpecifier.text);\n    };\n    const isCreateRequire = (node, seen = new Set()) => {\n      if (ts.isParenthesizedExpression(node)) return isCreateRequire(node.expression, seen);\n      if (ts.isPropertyAccessExpression(node) && node.name.text === 'createRequire' && ts.isIdentifier(node.expression))\n        return declarations(node.expression).some(declaration =>\n          (ts.isNamespaceImport(declaration) || ts.isImportClause(declaration)) && importsModule(declaration));\n      if (!ts.isIdentifier(node)) return false;\n      const symbol = checker.getSymbolAtLocation(node);\n      if (!symbol || seen.has(symbol)) return false;\n      const visited = new Set(seen).add(symbol);\n      return declarations(node).some(declaration =>\n        ts.isImportSpecifier(declaration) && (declaration.propertyName ?? declaration.name).text === 'createRequire' && importsModule(declaration)\n        || ts.isVariableDeclaration(declaration) && declaration.initializer && isCreateRequire(declaration.initializer, visited));\n    };\n    const isRuntimeRequire = (node, seen = new Set()) => {\n      const local = declarations(node);\n      if (local.length === 0 && node.text === 'require') return true;\n      const symbol = checker.getSymbolAtLocation(node);\n      if (!symbol || seen.has(symbol)) return false;\n      const visited = new Set(seen).add(symbol);\n      // Follow initializer aliases of genuine loaders within this emitted AST.\n      return local.some(declaration => {\n        if (!ts.isVariableDeclaration(declaration) || !declaration.initializer) return false;\n        let initializer = declaration.initializer;\n        while (ts.isParenthesizedExpression(initializer)) initializer = initializer.expression;\n        return ts.isIdentifier(initializer) ? isRuntimeRequire(initializer, visited)\n          : ts.isCallExpression(initializer) && isCreateRequire(initializer.expression);\n      });\n    };\n    const add = literal => {\n      if (literal && ts.isStringLiteralLike(literal)) {\n        const name = runtimePackageName(literal.text);\n        if (name) packages.add(name);\n      }\n    };\n    const visit = node => {\n      if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);\n      if (ts.isCallExpression(node) &&\n          (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression)\n            && isRuntimeRequire(node.expression))) add(node.arguments[0]);\n      ts.forEachChild(node, visit);\n    };\n    visit(ast);\n  }\n  return packages;\n}\n"
+          }
+        ],
+        "after": [
+          {
+            "beforeOffset": 20009,
+            "beforeText": "file.endsWith('.d.ts')",
+            "afterText": "ts.isDeclarationFileName(file)",
+            "afterOffset": 20009
+          },
+          {
+            "beforeOffset": 47685,
+            "beforeText": "",
+            "afterText": "\n            || ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'resolve'\n              && ts.isIdentifier(node.expression.expression) && isRuntimeRequire(node.expression.expression)",
+            "afterOffset": 47693
+          },
+          {
+            "beforeOffset": 53554,
+            "beforeText": "file.endsWith('.d.ts')",
+            "afterText": "parsed.program.getSourceFile(file)?.isDeclarationFile",
+            "afterOffset": 53776
+          }
+        ],
+        "index": 19,
+        "sourcePreimage": {
+          "gitBlob": "e95a750aa326a1ac3a427e55bb94fee909da043e",
+          "bytes": 62169,
+          "sha256": "e462519195df8d5e6652aea13a1f5bc7f92f5292c46b65ca37fa7c9c753da316"
+        },
+        "jsonPreimageSHA256": "7ddfb8ef0e0917e2240407998388b1f518f03929b1d9638e35b26d76812888f8",
+        "jsonSuccessorSHA256": "6dcef6bac9e8610b81cfa3a18c91481617cc91c67ad97ecdbb36ca2d4f7c58ee",
+        "sourceSuccessor": {
+          "gitBlob": "8ebf03a7671bc67161455e045c476412862c96a9",
+          "bytes": 57606,
+          "sha256": "7d20132f955f6af4ce193cd5c16e9d1e518659d8bc70ebe9c07aed026a7ff2b3"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "1",
+          "before",
+          "gitBlob"
+        ],
+        "before": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+        "after": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "index": 20,
+        "sourcePreimage": {
+          "gitBlob": "8ebf03a7671bc67161455e045c476412862c96a9",
+          "bytes": 57606,
+          "sha256": "7d20132f955f6af4ce193cd5c16e9d1e518659d8bc70ebe9c07aed026a7ff2b3"
+        },
+        "jsonPreimageSHA256": "6dcef6bac9e8610b81cfa3a18c91481617cc91c67ad97ecdbb36ca2d4f7c58ee",
+        "jsonSuccessorSHA256": "a526b5213bcb3676d86eabc6e376572e72dd1c701b845e206fcaeee589875e19",
+        "sourceSuccessor": {
+          "gitBlob": "551451298f80653022b2dc3d5e6d16116ca3a9b1",
+          "bytes": 57606,
+          "sha256": "03716eb53cdcb8036753c05969f49aff0767812352e4067045dd7f38f2358012"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "1",
+          "before",
+          "bytes"
+        ],
+        "before": 53432,
+        "after": 64785,
+        "index": 21,
+        "sourcePreimage": {
+          "gitBlob": "551451298f80653022b2dc3d5e6d16116ca3a9b1",
+          "bytes": 57606,
+          "sha256": "03716eb53cdcb8036753c05969f49aff0767812352e4067045dd7f38f2358012"
+        },
+        "jsonPreimageSHA256": "a526b5213bcb3676d86eabc6e376572e72dd1c701b845e206fcaeee589875e19",
+        "jsonSuccessorSHA256": "208497db8352752e79e8412c166a099e2a42517c70d0e332ae994eb5f684ba51",
+        "sourceSuccessor": {
+          "gitBlob": "ce05940ea482f8afd80dc85503a625f2b6983c9d",
+          "bytes": 57606,
+          "sha256": "cd4cede812f2779aa13ce8dd3cd554300cbe79dcb2290fc832c69c7d6bd20a64"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "1",
+          "before",
+          "sha256"
+        ],
+        "before": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a",
+        "after": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+        "index": 22,
+        "sourcePreimage": {
+          "gitBlob": "ce05940ea482f8afd80dc85503a625f2b6983c9d",
+          "bytes": 57606,
+          "sha256": "cd4cede812f2779aa13ce8dd3cd554300cbe79dcb2290fc832c69c7d6bd20a64"
+        },
+        "jsonPreimageSHA256": "208497db8352752e79e8412c166a099e2a42517c70d0e332ae994eb5f684ba51",
+        "jsonSuccessorSHA256": "230adcb84f0791793ad2aef0b90624b2a0400de450189a1bd3cda4fc922bd981",
+        "sourceSuccessor": {
+          "gitBlob": "77627bd8a9cf246f5e15ec60469c36960b38c79b",
+          "bytes": 57606,
+          "sha256": "de3e2f380a15e008623e20152e536e9300231e335733fec02cd879b071cf28d5"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "1",
+          "after",
+          "gitBlob"
+        ],
+        "before": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "after": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+        "index": 23,
+        "sourcePreimage": {
+          "gitBlob": "77627bd8a9cf246f5e15ec60469c36960b38c79b",
+          "bytes": 57606,
+          "sha256": "de3e2f380a15e008623e20152e536e9300231e335733fec02cd879b071cf28d5"
+        },
+        "jsonPreimageSHA256": "230adcb84f0791793ad2aef0b90624b2a0400de450189a1bd3cda4fc922bd981",
+        "jsonSuccessorSHA256": "38f90d25a760f0cddcb597d60086de79c7821cc8f78d1c30d962636deeec0ca5",
+        "sourceSuccessor": {
+          "gitBlob": "23723b398cfda6c91010cbd153de7b9c6f44b2fa",
+          "bytes": 57606,
+          "sha256": "c9d55dbdf225616ea72b70b86dc4d7a1005d319717dfcb104a24f98b81bb04d9"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "1",
+          "after",
+          "bytes"
+        ],
+        "before": 64785,
+        "after": 71272,
+        "index": 24,
+        "sourcePreimage": {
+          "gitBlob": "23723b398cfda6c91010cbd153de7b9c6f44b2fa",
+          "bytes": 57606,
+          "sha256": "c9d55dbdf225616ea72b70b86dc4d7a1005d319717dfcb104a24f98b81bb04d9"
+        },
+        "jsonPreimageSHA256": "38f90d25a760f0cddcb597d60086de79c7821cc8f78d1c30d962636deeec0ca5",
+        "jsonSuccessorSHA256": "816171d2d558c2dea998638f87aab223d668c6caf0aee30ab247c0afe0032c62",
+        "sourceSuccessor": {
+          "gitBlob": "cc8389c250a9f61db3c538facb2c90162aab2205",
+          "bytes": 57606,
+          "sha256": "b0f168d18cee898ab601b651ff8f0d8c244139a881aa42478e43502863d90250"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "1",
+          "after",
+          "sha256"
+        ],
+        "before": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+        "after": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+        "index": 25,
+        "sourcePreimage": {
+          "gitBlob": "cc8389c250a9f61db3c538facb2c90162aab2205",
+          "bytes": 57606,
+          "sha256": "b0f168d18cee898ab601b651ff8f0d8c244139a881aa42478e43502863d90250"
+        },
+        "jsonPreimageSHA256": "816171d2d558c2dea998638f87aab223d668c6caf0aee30ab247c0afe0032c62",
+        "jsonSuccessorSHA256": "c4c52ad52a677981c2a39fd94de69e4555e33b665704dbb3e87178bcd6c8f05f",
+        "sourceSuccessor": {
+          "gitBlob": "6e79b72182dd9437b83c454a99032f6aba289eb7",
+          "bytes": 57606,
+          "sha256": "f7acae2f5137c6170c69223485ebda7dd48a739651087613d319e0c21d7ed92a"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "1",
+          "edits",
+          "0",
+          "beforeOffset"
+        ],
+        "before": 53414,
+        "after": 64767,
+        "index": 26,
+        "sourcePreimage": {
+          "gitBlob": "6e79b72182dd9437b83c454a99032f6aba289eb7",
+          "bytes": 57606,
+          "sha256": "f7acae2f5137c6170c69223485ebda7dd48a739651087613d319e0c21d7ed92a"
+        },
+        "jsonPreimageSHA256": "c4c52ad52a677981c2a39fd94de69e4555e33b665704dbb3e87178bcd6c8f05f",
+        "jsonSuccessorSHA256": "a26df9c5435de5b6b22997f5c2d979f78730e9aa8f4e6820c9680b91a65b7e8e",
+        "sourceSuccessor": {
+          "gitBlob": "80f72df3ba234317c1c3631534bf94b15bdfc22a",
+          "bytes": 57606,
+          "sha256": "dfa23f98e221873d309d7dbb69feeaf0c5f61ea823d522a32dc8ceeec4083c94"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "1",
+          "edits",
+          "0",
+          "afterOffset"
+        ],
+        "before": 53414,
+        "after": 64767,
+        "index": 27,
+        "sourcePreimage": {
+          "gitBlob": "80f72df3ba234317c1c3631534bf94b15bdfc22a",
+          "bytes": 57606,
+          "sha256": "dfa23f98e221873d309d7dbb69feeaf0c5f61ea823d522a32dc8ceeec4083c94"
+        },
+        "jsonPreimageSHA256": "a26df9c5435de5b6b22997f5c2d979f78730e9aa8f4e6820c9680b91a65b7e8e",
+        "jsonSuccessorSHA256": "a3bfa45145bdf838a5f011f6658116e5e850a1a609666119456264b2a56b681f",
+        "sourceSuccessor": {
+          "gitBlob": "c4d0746e5060568d16b9e0e8fe3598506bcc40c0",
+          "bytes": 57606,
+          "sha256": "39462e6ab10099c5d96890ab1796e223a440182209bb52f646d124222c24b033"
+        }
+      },
+      {
+        "path": [
+          "inverses",
+          "1",
+          "edits",
+          "0",
+          "afterText"
+        ],
+        "before": "\ntest('NativeScript ignores local require bindings without hiding unbound packages in another emitted file', async t => {\n  const f = await fixture(t);\n  const source = 'export const values: string[] = [require(\"local data\")];\\n'\n    + 'function require(value: string): string { return value; }\\n'\n    + 'function throughParameter(require: (value: string) => string): string { return require(\"local data\"); }\\n'\n    + 'values.push(throughParameter(value => value));\\n'\n    + '{ const require = (value: string): string => value; values.push(require(\"local data\")); }\\n';\n  const shadowSource = 'function require(value) { return value; }\\nrequire(\"local data\");\\n';\n  const unboundSource = 'module.exports = require(\"fixture-unbound-runtime\");\\n';\n  const packageSource = 'module.exports = {answer: 42};\\n';\n  await fs.writeFile(f.entry, source);\n  await fs.writeFile(path.join(f.project, 'shadow.js'), shadowSource);\n  await fs.writeFile(path.join(f.project, 'unbound.js'), unboundSource);\n  const configPath = path.join(f.project, 'tsconfig.json');\n  const config = JSON.parse(await fs.readFile(configPath));\n  Object.assign(config.compilerOptions, {allowJs: true, checkJs: false});\n  config.include = ['*.ts', '*.js'];\n  await fs.writeFile(configPath, JSON.stringify(config));\n  const packageRoot = path.join(f.project, 'node_modules/fixture-unbound-runtime');\n  await fs.mkdir(packageRoot, {recursive: true});\n  await fs.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({name: 'fixture-unbound-runtime', version: '1.0.0', main: 'index.cjs'}));\n  await fs.writeFile(path.join(packageRoot, 'index.cjs'), packageSource);\n  assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.project, 'package.json'))).dependencies ?? {}, {});\n\n  const report = await f.run('build');\n  assert.equal(report.succeeded, true, JSON.stringify(report));\n  const stage = report.preparedPackagePath;\n  const app = path.join(stage, 'nativescript/app');\n  assert.equal(await fs.readFile(path.join(stage, 'source/index.ts'), 'utf8'), source);\n  assert.equal(await fs.readFile(path.join(stage, 'source/shadow.js'), 'utf8'), shadowSource);\n  assert.equal(await fs.readFile(path.join(stage, 'source/unbound.js'), 'utf8'), unboundSource);\n  assert.equal(await fs.readFile(path.join(app, 'node_modules/fixture-unbound-runtime/index.cjs'), 'utf8'), packageSource);\n  const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);\n  assert.deepEqual(module.values, ['local data', 'local data', 'local data']);\n  const unboundPath = path.join(app, 'modules/unbound.js');\n  const context = {module: {exports: {}}, require: createRequire(pathToFileURL(unboundPath))};\n  runInNewContext(await fs.readFile(unboundPath, 'utf8'), context);\n  assert.equal(context.module.exports.answer, 42);\n});\n\ntest('NativeScript retains undeclared packages loaded by a genuine createRequire binding', async t => {\n  const f = await fixture(t);\n  await fs.rm(f.entry);\n  const source = 'import {createRequire as makeRequire} from \"node:module\";\\n'\n    + 'const require = makeRequire(import.meta.url);\\n'\n    + 'export const answer = require(\"fixture-created-runtime\").answer;\\n';\n  const packageSource = 'module.exports = {answer: 42};\\n';\n  await fs.writeFile(path.join(f.project, 'index.js'), source);\n  const authoringPath = path.join(f.project, 'hanlin.authoring.json');\n  const authoring = JSON.parse(await fs.readFile(authoringPath));\n  authoring.entry = 'index.js';\n  await fs.writeFile(authoringPath, JSON.stringify(authoring));\n  const configPath = path.join(f.project, 'tsconfig.json');\n  const config = JSON.parse(await fs.readFile(configPath));\n  Object.assign(config.compilerOptions, {allowJs: true, checkJs: false});\n  config.include = ['*.ts', '*.js'];\n  await fs.writeFile(configPath, JSON.stringify(config));\n  const packageRoot = path.join(f.project, 'node_modules/fixture-created-runtime');\n  await fs.mkdir(packageRoot, {recursive: true});\n  await fs.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({name: 'fixture-created-runtime', version: '1.0.0', main: 'index.cjs'}));\n  await fs.writeFile(path.join(packageRoot, 'index.cjs'), packageSource);\n  assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.project, 'package.json'))).dependencies ?? {}, {});\n\n  const report = await f.run('build');\n  assert.equal(report.succeeded, true, JSON.stringify(report));\n  const app = path.join(report.preparedPackagePath, 'nativescript/app');\n  assert.equal(await fs.readFile(path.join(report.preparedPackagePath, 'source/index.js'), 'utf8'), source);\n  assert.equal(await fs.readFile(path.join(app, 'node_modules/fixture-created-runtime/index.cjs'), 'utf8'), packageSource);\n  const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);\n  assert.equal(module.answer, 42);\n});\n\ntest('NativeScript retains packages loaded through a renamed createRequire binding', async t => {\n  const {root, project, entry, run} = await fixture(t);\n  const packageName = 'fixture-renamed-runtime-loader';\n  const installed = path.join(project, 'node_modules', packageName);\n  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});\n  const runtimeSource = 'module.exports = {answer: 42};\\n';\n  await fs.mkdir(installed, {recursive: true});\n  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);\n  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);\n\n  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));\n  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);\n  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);\n  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));\n  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({\n    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']\n  }));\n  await fs.rm(entry);\n  const source = [\n    \"import {createRequire as makeLoader} from 'node:module';\",\n    'const loadPackage = makeLoader(import.meta.url);',\n    'const localLabel = value => value;',\n    \"export const answer = loadPackage('fixture-renamed-runtime-loader').answer;\",\n    \"export const localValue = localLabel('ordinary-local-data');\",\n    \"export const globalValue = String('ordinary-global-data');\"\n  ].join('\\n') + '\\n';\n  await fs.writeFile(path.join(project, 'index.js'), source);\n\n  // A sibling output cannot resolve the original project's node_modules by ancestry.\n  const output = path.join(root, 'prepared-renamed-loader');\n  const report = await run('build', {outputDirectory: output});\n  assert.equal(report.succeeded, true, JSON.stringify(report));\n  const app = path.join(output, 'nativescript', 'app');\n  const copied = path.join(app, 'node_modules', packageName);\n  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {\n    if (error.code === 'ENOENT') return false;\n    throw error;\n  });\n  assert.equal(manifestExists, true, 'RENAMED_CREATE_REQUIRE_PACKAGE_NOT_COPIED');\n  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);\n  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);\n  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);\n  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);\n  assert.equal(loaded.answer, 42);\n  assert.equal(loaded.localValue, 'ordinary-local-data');\n  assert.equal(loaded.globalValue, 'ordinary-global-data');\n});\n\ntest('NativeScript retains packages loaded through an alias of a genuine loader', async t => {\n  const {root, project, entry, run} = await fixture(t);\n  const packageName = 'fixture-loader-alias';\n  const installed = path.join(project, 'node_modules', packageName);\n  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});\n  const runtimeSource = 'module.exports = {answer: 42};\\n';\n  await fs.mkdir(installed, {recursive: true});\n  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);\n  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);\n  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));\n  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);\n  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);\n  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));\n  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({\n    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']\n  }));\n  await fs.rm(entry);\n  const source = [\n    \"import {createRequire as makeLoader} from 'node:module';\",\n    'const loadPackage = makeLoader(import.meta.url);',\n    'const alias = (loadPackage);',\n    'const localLabel = value => value;',\n    'const localAlias = (localLabel);',\n    \"export const answer = alias('fixture-loader-alias').answer;\",\n    \"export const localValue = localAlias('ordinary-alias-data');\"\n  ].join('\\n') + '\\n';\n  await fs.writeFile(path.join(project, 'index.js'), source);\n  const inputs = new Map(await Promise.all(['index.js', 'tsconfig.json', 'hanlin.authoring.json', 'package.json'].map(async name =>\n    [name, await fs.readFile(path.join(project, name), 'utf8')])));\n  // A sibling output cannot resolve the original project's node_modules by ancestry.\n  const output = path.join(root, 'prepared-loader-alias');\n  const report = await run('build', {outputDirectory: output});\n  for (const [name, bytes] of inputs)\n    assert.equal(await fs.readFile(path.join(project, name), 'utf8'), bytes);\n  assert.equal(report.succeeded, true, JSON.stringify({report}));\n  assert.equal(report.preparedPackagePath, output);\n  const app = path.join(output, 'nativescript', 'app');\n  const copied = path.join(app, 'node_modules', packageName);\n  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {\n    if (error.code === 'ENOENT') return false;\n    throw error;\n  });\n  assert.equal(manifestExists, true, JSON.stringify({marker: 'ALIASED_CREATE_REQUIRE_PACKAGE_NOT_COPIED', report}));\n  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);\n  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);\n  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);\n  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);\n  assert.equal(loaded.answer, 42);\n  assert.equal(loaded.localValue, 'ordinary-alias-data');\n});\n",
+        "after": "\ntest('NativeScript retains packages resolved through a genuine runtime loader', async t => {\n  const {root, project, entry, run} = await fixture(t);\n  const packageName = 'fixture-loader-resolve';\n  const installed = path.join(project, 'node_modules', packageName);\n  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});\n  const runtimeSource = 'module.exports = {answer: 42};\\n';\n  await fs.mkdir(installed, {recursive: true});\n  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);\n  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);\n  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));\n  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);\n  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);\n  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));\n  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({\n    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']\n  }));\n  await fs.rm(entry);\n  const source = [\n    \"import {createRequire} from 'node:module';\",\n    'const loadPackage = createRequire(import.meta.url);',\n    \"export const resolved = loadPackage.resolve('fixture-loader-resolve');\",\n    'export const answer = loadPackage(resolved).answer;',\n    'const localResolver = {resolve: value => value};',\n    \"export const localValue = localResolver.resolve('ordinary-resolve-data');\"\n  ].join('\\n') + '\\n';\n  await fs.writeFile(path.join(project, 'index.js'), source);\n  const inputs = new Map(await Promise.all([\n    'index.js', 'tsconfig.json', 'hanlin.authoring.json', 'package.json',\n    'node_modules/' + packageName + '/package.json', 'node_modules/' + packageName + '/index.cjs'\n  ].map(async name => [name, await fs.readFile(path.join(project, name), 'utf8')])));\n  // A sibling output cannot resolve the original project's node_modules by ancestry.\n  const output = path.join(root, 'prepared-loader-resolve');\n  const report = await run('build', {outputDirectory: output});\n  for (const [name, bytes] of inputs)\n    assert.equal(await fs.readFile(path.join(project, name), 'utf8'), bytes);\n  assert.equal(report.succeeded, true, JSON.stringify({report}));\n  assert.equal(report.preparedPackagePath, output);\n  const app = path.join(output, 'nativescript', 'app');\n  const copied = path.join(app, 'node_modules', packageName);\n  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {\n    if (error.code === 'ENOENT') return false;\n    throw error;\n  });\n  assert.equal(manifestExists, true, JSON.stringify({marker: 'RESOLVED_RUNTIME_PACKAGE_NOT_COPIED', report}));\n  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);\n  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);\n  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);\n  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);\n  assert.equal(loaded.answer, 42);\n  assert.equal(loaded.resolved, await fs.realpath(path.join(copied, 'index.cjs')));\n  assert.equal(loaded.localValue, 'ordinary-resolve-data');\n});\n\ntest('NativeScript includes explicit SDK declaration roots for ESM and CommonJS types', async t => {\n  const f = await fixture(t);\n  const sdkConfigPath = path.join(f.sdk, 'original', 'tsconfig.sdk-roots.json');\n  const declarations = new Map([\n    ['sdk-legacy.d.ts', 'type SdkExplicitLegacyValue = 0;\\n'],\n    ['sdk-esm.d.mts', 'export {};\\ndeclare global { type SdkExplicitESMValue = 20; }\\n'],\n    ['sdk-common.d.cts', 'export {};\\ndeclare global { type SdkExplicitCommonJSValue = 22; }\\n']\n  ]);\n  for (const [name, text] of declarations)\n    await fs.writeFile(path.join(f.sdk, 'original', name), text);\n  await fs.writeFile(sdkConfigPath, JSON.stringify({files: [...declarations.keys()]}));\n  const sdkManifestPath = path.join(f.sdk, 'miniapp-sdk.json');\n  const sdkManifest = JSON.parse(await fs.readFile(sdkManifestPath, 'utf8'));\n  sdkManifest.engines.nativescript.tsconfigPath = 'original/tsconfig.sdk-roots.json';\n  await fs.writeFile(sdkManifestPath, JSON.stringify(sdkManifest));\n  const source = [\n    'const esm: SdkExplicitESMValue = 20;',\n    'const common: SdkExplicitCommonJSValue = 22;',\n    'const legacy: SdkExplicitLegacyValue = 0;',\n    'export const answer = esm + common + legacy;'\n  ].join('\\n') + '\\n';\n  await fs.writeFile(f.entry, source);\n  const projectInputs = ['index.ts', 'tsconfig.json', 'package.json', 'hanlin.authoring.json'];\n  const sdkInputs = [sdkManifestPath, sdkConfigPath,\n    ...[...declarations.keys()].map(name => path.join(f.sdk, 'original', name))];\n  for (const filename of sdkInputs)\n    assert.equal(path.relative(f.project, filename).startsWith('..' + path.sep), true);\n  const snapshots = new Map(await Promise.all([\n    ...projectInputs.map(name => path.join(f.project, name)), ...sdkInputs\n  ].map(async filename => [filename, await fs.readFile(filename, 'utf8')])));\n  const validation = await f.run('validate');\n  for (const [filename, bytes] of snapshots)\n    assert.equal(await fs.readFile(filename, 'utf8'), bytes);\n  assert.equal(validation.succeeded, true, JSON.stringify({marker: 'SDK_DECLARATION_ROOTS_NOT_INCLUDED', validation}));\n  const output = path.join(f.root, 'sdk-explicit-declaration-roots');\n  const build = await f.run('build', {outputDirectory: output});\n  for (const [filename, bytes] of snapshots)\n    assert.equal(await fs.readFile(filename, 'utf8'), bytes);\n  if (!build.succeeded) await assert.rejects(fs.stat(output), {code: 'ENOENT'});\n  assert.equal(build.succeeded, true, JSON.stringify({validation, build}));\n  assert.equal(build.preparedPackagePath, output);\n  for (const name of projectInputs)\n    assert.equal(await fs.readFile(path.join(output, 'source', name), 'utf8'),\n      snapshots.get(path.join(f.project, name)));\n  const emitted = await import(pathToFileURL(path.join(output, 'nativescript/app/modules/index.mjs')).href);\n  assert.equal(emitted.answer, 42);\n});\n",
+        "index": 28,
+        "sourcePreimage": {
+          "gitBlob": "c4d0746e5060568d16b9e0e8fe3598506bcc40c0",
+          "bytes": 57606,
+          "sha256": "39462e6ab10099c5d96890ab1796e223a440182209bb52f646d124222c24b033"
+        },
+        "jsonPreimageSHA256": "a3bfa45145bdf838a5f011f6658116e5e850a1a609666119456264b2a56b681f",
+        "jsonSuccessorSHA256": "d159b96faa359293f6bda4b5fb7d02193af2a668e6b09fe637c5c968a19f83ea",
+        "sourceSuccessor": {
+          "gitBlob": "3449045b89431d755ad30797440d5fc5d97b790b",
+          "bytes": 52503,
+          "sha256": "70b394b189afb11b53e5639897a42fafe7c359884ab77d72a2b7effb0b99d09b"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "0",
+          "groups"
+        ],
+        "before": 1,
+        "after": 3,
+        "index": 29,
+        "sourcePreimage": {
+          "gitBlob": "3449045b89431d755ad30797440d5fc5d97b790b",
+          "bytes": 52503,
+          "sha256": "70b394b189afb11b53e5639897a42fafe7c359884ab77d72a2b7effb0b99d09b"
+        },
+        "jsonPreimageSHA256": "d159b96faa359293f6bda4b5fb7d02193af2a668e6b09fe637c5c968a19f83ea",
+        "jsonSuccessorSHA256": "2627c7e15c9ad2e78854f0f71de4105c1450bc1200351832f2584a3a33103793",
+        "sourceSuccessor": {
+          "gitBlob": "6c8e05cd3fd6dd8e9da8722511060a5f51aa52cd",
+          "bytes": 52503,
+          "sha256": "06f8cccfc23a72228a08915767f7be2a3f6c6db7e73ce52e7f49abd0f085afdf"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "0",
+          "before",
+          "gitBlob"
+        ],
+        "before": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "after": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "index": 30,
+        "sourcePreimage": {
+          "gitBlob": "6c8e05cd3fd6dd8e9da8722511060a5f51aa52cd",
+          "bytes": 52503,
+          "sha256": "06f8cccfc23a72228a08915767f7be2a3f6c6db7e73ce52e7f49abd0f085afdf"
+        },
+        "jsonPreimageSHA256": "2627c7e15c9ad2e78854f0f71de4105c1450bc1200351832f2584a3a33103793",
+        "jsonSuccessorSHA256": "d246d30e202c1aa778580e804bc0f172772d139be7b35edcb2f174d7afc537c2",
+        "sourceSuccessor": {
+          "gitBlob": "753e36a94b515f4ea08fce93f7b3e08a174cecf4",
+          "bytes": 52503,
+          "sha256": "8a9228143647585cfb289d83e7364ad85f1fc1798898e51e1113f8db9626974e"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "0",
+          "before",
+          "bytes"
+        ],
+        "before": 102252,
+        "after": 105489,
+        "index": 31,
+        "sourcePreimage": {
+          "gitBlob": "753e36a94b515f4ea08fce93f7b3e08a174cecf4",
+          "bytes": 52503,
+          "sha256": "8a9228143647585cfb289d83e7364ad85f1fc1798898e51e1113f8db9626974e"
+        },
+        "jsonPreimageSHA256": "d246d30e202c1aa778580e804bc0f172772d139be7b35edcb2f174d7afc537c2",
+        "jsonSuccessorSHA256": "92c7bed7ea54e880bf44dd98f3649990c9b719883a50d8da7d69e50ba6c4b27c",
+        "sourceSuccessor": {
+          "gitBlob": "994320d54e71164a4f008cf8e6ab89d992032c12",
+          "bytes": 52503,
+          "sha256": "a10f5d647eb0d17123f49e8f28f744eaba59858207de5820ba9415b0f7e0804d"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "0",
+          "before",
+          "sha256"
+        ],
+        "before": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+        "after": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+        "index": 32,
+        "sourcePreimage": {
+          "gitBlob": "994320d54e71164a4f008cf8e6ab89d992032c12",
+          "bytes": 52503,
+          "sha256": "a10f5d647eb0d17123f49e8f28f744eaba59858207de5820ba9415b0f7e0804d"
+        },
+        "jsonPreimageSHA256": "92c7bed7ea54e880bf44dd98f3649990c9b719883a50d8da7d69e50ba6c4b27c",
+        "jsonSuccessorSHA256": "b7ac11ea5779ea0604241796538af38e01a4b266e64f7694f47a5618d85982d0",
+        "sourceSuccessor": {
+          "gitBlob": "49eee232301a451f15f38645181d1d667f048dfb",
+          "bytes": 52503,
+          "sha256": "c7e4871345975883e3246fc00e8fe2507142911c523656b31642c3e6d588f953"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "0",
+          "after",
+          "gitBlob"
+        ],
+        "before": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "after": "b941d413b9b5016bddf4a430de34d846b6071130",
+        "index": 33,
+        "sourcePreimage": {
+          "gitBlob": "49eee232301a451f15f38645181d1d667f048dfb",
+          "bytes": 52503,
+          "sha256": "c7e4871345975883e3246fc00e8fe2507142911c523656b31642c3e6d588f953"
+        },
+        "jsonPreimageSHA256": "b7ac11ea5779ea0604241796538af38e01a4b266e64f7694f47a5618d85982d0",
+        "jsonSuccessorSHA256": "9392dfba85290835243c8f298747860801a4fb11069727479222e7ddd6f0b24f",
+        "sourceSuccessor": {
+          "gitBlob": "47007ef5986de0c2c34051c20ea09e889c207ec3",
+          "bytes": 52503,
+          "sha256": "ee89ae5c7ef1b01c292667622520a22cc8d3c1976464a335c4e7d58046dd38a4"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "0",
+          "after",
+          "bytes"
+        ],
+        "before": 105489,
+        "after": 105742,
+        "index": 34,
+        "sourcePreimage": {
+          "gitBlob": "47007ef5986de0c2c34051c20ea09e889c207ec3",
+          "bytes": 52503,
+          "sha256": "ee89ae5c7ef1b01c292667622520a22cc8d3c1976464a335c4e7d58046dd38a4"
+        },
+        "jsonPreimageSHA256": "9392dfba85290835243c8f298747860801a4fb11069727479222e7ddd6f0b24f",
+        "jsonSuccessorSHA256": "b65cb413008cd7a854c264817634ccd458731e38f054d253d1e2028bfb7dc7fb",
+        "sourceSuccessor": {
+          "gitBlob": "d9c7243f53e164667f63743d6fc0949699eb9ada",
+          "bytes": 52503,
+          "sha256": "81bb6df56c99267df3d48295dc0ffe450276c494385fdba00b3f5cbd80c3f8e5"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "0",
+          "after",
+          "sha256"
+        ],
+        "before": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+        "after": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+        "index": 35,
+        "sourcePreimage": {
+          "gitBlob": "d9c7243f53e164667f63743d6fc0949699eb9ada",
+          "bytes": 52503,
+          "sha256": "81bb6df56c99267df3d48295dc0ffe450276c494385fdba00b3f5cbd80c3f8e5"
+        },
+        "jsonPreimageSHA256": "b65cb413008cd7a854c264817634ccd458731e38f054d253d1e2028bfb7dc7fb",
+        "jsonSuccessorSHA256": "4e4f81658b47c71e58939300c6b1bbdc3cac07f42b352564c4d3446ab9ae4740",
+        "sourceSuccessor": {
+          "gitBlob": "c794a637fece57d70e031b7aa238447386add568",
+          "bytes": 52503,
+          "sha256": "9112422f780e231d14b0c4502f8abc249e7809f01c4702d08dcc9a184dc06a6d"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "1",
+          "before",
+          "gitBlob"
+        ],
+        "before": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+        "after": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "index": 36,
+        "sourcePreimage": {
+          "gitBlob": "c794a637fece57d70e031b7aa238447386add568",
+          "bytes": 52503,
+          "sha256": "9112422f780e231d14b0c4502f8abc249e7809f01c4702d08dcc9a184dc06a6d"
+        },
+        "jsonPreimageSHA256": "4e4f81658b47c71e58939300c6b1bbdc3cac07f42b352564c4d3446ab9ae4740",
+        "jsonSuccessorSHA256": "f0b4261a9e39064d361995f7904b66d8baf1d1d05c687a214124fe48544a43ac",
+        "sourceSuccessor": {
+          "gitBlob": "0b68d42886ab0935785f8e2e5e933c7086949183",
+          "bytes": 52503,
+          "sha256": "c5db2d98eb3c0a8040bbb3e6335f43d23965448bccd26da33b01b890feb4c018"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "1",
+          "before",
+          "bytes"
+        ],
+        "before": 53432,
+        "after": 64785,
+        "index": 37,
+        "sourcePreimage": {
+          "gitBlob": "0b68d42886ab0935785f8e2e5e933c7086949183",
+          "bytes": 52503,
+          "sha256": "c5db2d98eb3c0a8040bbb3e6335f43d23965448bccd26da33b01b890feb4c018"
+        },
+        "jsonPreimageSHA256": "f0b4261a9e39064d361995f7904b66d8baf1d1d05c687a214124fe48544a43ac",
+        "jsonSuccessorSHA256": "6805cee7f662e68f4ad62ee827650963efb9fd0d37f6b82313598b9d4478cd23",
+        "sourceSuccessor": {
+          "gitBlob": "6d875cb7cd525e15ad4f6d0fc00ae7b20f43f06d",
+          "bytes": 52503,
+          "sha256": "2ea013604de8b1e24f4df28bd53a49269f6e1ec01ea39844cc79fd0a581ffef2"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "1",
+          "before",
+          "sha256"
+        ],
+        "before": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a",
+        "after": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+        "index": 38,
+        "sourcePreimage": {
+          "gitBlob": "6d875cb7cd525e15ad4f6d0fc00ae7b20f43f06d",
+          "bytes": 52503,
+          "sha256": "2ea013604de8b1e24f4df28bd53a49269f6e1ec01ea39844cc79fd0a581ffef2"
+        },
+        "jsonPreimageSHA256": "6805cee7f662e68f4ad62ee827650963efb9fd0d37f6b82313598b9d4478cd23",
+        "jsonSuccessorSHA256": "e09c82bdc8ef9e319a5a33c8d845bb64b3934264b974e520867d0f47f4bdb1e7",
+        "sourceSuccessor": {
+          "gitBlob": "25ffbb6963c6fabde80020e6d362f79f8a34d120",
+          "bytes": 52503,
+          "sha256": "6933eb3e533c8bafcc02ac01c96718741021c3cb40b9118f55c7498161d9717a"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "1",
+          "after",
+          "gitBlob"
+        ],
+        "before": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "after": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+        "index": 39,
+        "sourcePreimage": {
+          "gitBlob": "25ffbb6963c6fabde80020e6d362f79f8a34d120",
+          "bytes": 52503,
+          "sha256": "6933eb3e533c8bafcc02ac01c96718741021c3cb40b9118f55c7498161d9717a"
+        },
+        "jsonPreimageSHA256": "e09c82bdc8ef9e319a5a33c8d845bb64b3934264b974e520867d0f47f4bdb1e7",
+        "jsonSuccessorSHA256": "c1ffe20093740a63fed2466652b16ce5b1a26962ed4fa546fce8717bcf103fe9",
+        "sourceSuccessor": {
+          "gitBlob": "f42fae358163885d7fb25182afdf5adf55a00e27",
+          "bytes": 52503,
+          "sha256": "fc8c8bcfcbb76b28e5684dd1a9f2ca4a4b4265f1d1b1f99ea42ecf904cf8457c"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "1",
+          "after",
+          "bytes"
+        ],
+        "before": 64785,
+        "after": 71272,
+        "index": 40,
+        "sourcePreimage": {
+          "gitBlob": "f42fae358163885d7fb25182afdf5adf55a00e27",
+          "bytes": 52503,
+          "sha256": "fc8c8bcfcbb76b28e5684dd1a9f2ca4a4b4265f1d1b1f99ea42ecf904cf8457c"
+        },
+        "jsonPreimageSHA256": "c1ffe20093740a63fed2466652b16ce5b1a26962ed4fa546fce8717bcf103fe9",
+        "jsonSuccessorSHA256": "d6c9e2c49854e05d80b84e940f77f73457dccada9d0b761312cc80099cbae131",
+        "sourceSuccessor": {
+          "gitBlob": "8259e9954981126cfcd11c0da01fff3ca0bdbeac",
+          "bytes": 52503,
+          "sha256": "609e099bffaeadb98d91d01f916f62fa7a4e1331956cd7afca773c8092b1b5fc"
+        }
+      },
+      {
+        "path": [
+          "rootInverse",
+          "1",
+          "after",
+          "sha256"
+        ],
+        "before": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+        "after": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+        "index": 41,
+        "sourcePreimage": {
+          "gitBlob": "8259e9954981126cfcd11c0da01fff3ca0bdbeac",
+          "bytes": 52503,
+          "sha256": "609e099bffaeadb98d91d01f916f62fa7a4e1331956cd7afca773c8092b1b5fc"
+        },
+        "jsonPreimageSHA256": "d6c9e2c49854e05d80b84e940f77f73457dccada9d0b761312cc80099cbae131",
+        "jsonSuccessorSHA256": "eac1cd425f50c596486b012d5aaf0c17526463b4e8b3b8058b6f122bdb841485",
+        "sourceSuccessor": {
+          "gitBlob": "fc16285525c83975dd87a375c93e0716881567ad",
+          "bytes": 52503,
+          "sha256": "7370821433637313feda1875ac42e5642c3c476cd161ff855e9943ea2a5c620e"
+        }
+      },
+      {
+        "path": [
+          "sourceReceipt"
+        ],
+        "before": "443b52ea33858cccb9b686b6daf78915f19d5994",
+        "after": "cd837f084bed095ef5633980f8cc5963fb45e05c",
+        "index": 42,
+        "sourcePreimage": {
+          "gitBlob": "fc16285525c83975dd87a375c93e0716881567ad",
+          "bytes": 52503,
+          "sha256": "7370821433637313feda1875ac42e5642c3c476cd161ff855e9943ea2a5c620e"
+        },
+        "jsonPreimageSHA256": "eac1cd425f50c596486b012d5aaf0c17526463b4e8b3b8058b6f122bdb841485",
+        "jsonSuccessorSHA256": "32db2b9296e3933d8f23467e47036d81f7bbcd4cdf078463b5f4914245ee10b4",
+        "sourceSuccessor": {
+          "gitBlob": "604d579743ede1fbe488428023dc1e4ff30db6b5",
+          "bytes": 52503,
+          "sha256": "591b242de21532eefefbb719cdb07b33a481e7a9dc3261914f1a389cd1f5ad35"
+        }
+      },
+      {
+        "path": [
+          "peerReceipt"
+        ],
+        "before": "24a1b24984004294518cc7224c6132ddfdb3e001",
+        "after": "8bc5f0f1de5636c2a73bafef6df5d4d45d13cd45",
+        "index": 43,
+        "sourcePreimage": {
+          "gitBlob": "604d579743ede1fbe488428023dc1e4ff30db6b5",
+          "bytes": 52503,
+          "sha256": "591b242de21532eefefbb719cdb07b33a481e7a9dc3261914f1a389cd1f5ad35"
+        },
+        "jsonPreimageSHA256": "32db2b9296e3933d8f23467e47036d81f7bbcd4cdf078463b5f4914245ee10b4",
+        "jsonSuccessorSHA256": "8f9ec075c48cb97fb70a66804bdecba018459277e351afc8ceca63e304fd86da",
+        "sourceSuccessor": {
+          "gitBlob": "a8bd16ae73ed1bd2419b01c626f87c62ec664265",
+          "bytes": 52503,
+          "sha256": "799520b9fbedc433176dcc5f28e86182322086f00a16ae4d4e41b7d7f70bf21d"
+        }
+      }
+    ],
+    "embeddedDataFinalOriginalBodyIdentity": {
+      "gitBlob": "a8bd16ae73ed1bd2419b01c626f87c62ec664265",
+      "bytes": 52503,
+      "sha256": "799520b9fbedc433176dcc5f28e86182322086f00a16ae4d4e41b7d7f70bf21d"
+    },
+    "outsideJSONLiteralChanges": 8,
+    "literalGroups": [
+      {
+        "index": 1,
+        "label": "proposedOwnedRoot",
+        "characterOffset": 45022,
+        "byteOffset": 45022,
+        "before": "root=pathlib.Path(\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01\")",
+        "after": "root=pathlib.Path(\"/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01\")",
+        "preimage": {
+          "gitBlob": "a8bd16ae73ed1bd2419b01c626f87c62ec664265",
+          "bytes": 52503,
+          "sha256": "799520b9fbedc433176dcc5f28e86182322086f00a16ae4d4e41b7d7f70bf21d"
+        },
+        "successor": {
+          "gitBlob": "0f050408f6d13db46fc83dad1ec15edab2b9b611",
+          "bytes": 52445,
+          "sha256": "08706e8b04e71be567a9b8ee197410602be7b6b2f6f733124de47c6e0f0023e4"
+        }
+      },
+      {
+        "index": 2,
+        "label": "admissionFilesystemOnly",
+        "characterOffset": 45118,
+        "byteOffset": 45118,
+        "before": "free=shutil.disk_usage(\"/mnt/development\").free",
+        "after": "free=shutil.disk_usage(\"/dev/shm\").free",
+        "preimage": {
+          "gitBlob": "0f050408f6d13db46fc83dad1ec15edab2b9b611",
+          "bytes": 52445,
+          "sha256": "08706e8b04e71be567a9b8ee197410602be7b6b2f6f733124de47c6e0f0023e4"
+        },
+        "successor": {
+          "gitBlob": "f13928052280c3c7c2b2e91440b6c8b912ecd132",
+          "bytes": 52437,
+          "sha256": "34cec9f93a89fecdd88487bdb952b0e8ce58cee5034acd62d4d9c5d993acb43b"
+        }
+      },
+      {
+        "index": 3,
+        "label": "sourceReceipt",
+        "characterOffset": 48982,
+        "byteOffset": 48982,
+        "before": "\"sourceReceipt\":\"443b52ea33858cccb9b686b6daf78915f19d5994\"",
+        "after": "\"sourceReceipt\":\"cd837f084bed095ef5633980f8cc5963fb45e05c\"",
+        "preimage": {
+          "gitBlob": "f13928052280c3c7c2b2e91440b6c8b912ecd132",
+          "bytes": 52437,
+          "sha256": "34cec9f93a89fecdd88487bdb952b0e8ce58cee5034acd62d4d9c5d993acb43b"
+        },
+        "successor": {
+          "gitBlob": "b26fcf66ea91a20c65566a0cff6bb10605a76812",
+          "bytes": 52437,
+          "sha256": "3b34ded5ab5385daa4301a39fcec5032ea3ba7669959ad340f5bd3a7e5cbc99a"
+        }
+      },
+      {
+        "index": 4,
+        "label": "actualSourcePeerReceipt",
+        "characterOffset": 49041,
+        "byteOffset": 49041,
+        "before": "\"peerReceipt\":\"24a1b24984004294518cc7224c6132ddfdb3e001\"",
+        "after": "\"peerReceipt\":\"8bc5f0f1de5636c2a73bafef6df5d4d45d13cd45\"",
+        "preimage": {
+          "gitBlob": "b26fcf66ea91a20c65566a0cff6bb10605a76812",
+          "bytes": 52437,
+          "sha256": "3b34ded5ab5385daa4301a39fcec5032ea3ba7669959ad340f5bd3a7e5cbc99a"
+        },
+        "successor": {
+          "gitBlob": "9bda4632ce7b627cb33b671c0faaf96575a450a6",
+          "bytes": 52437,
+          "sha256": "a797df01ee3907018e93a95dd983c55c03bd95bb72b640221948d8f5a0eaf711"
+        }
+      },
+      {
+        "index": 5,
+        "label": "fixedCurrentBase",
+        "characterOffset": 49098,
+        "byteOffset": 49098,
+        "before": "\"fixedBase\":\"09ae5206b01f9b85043398ca3df9391fa64843dc\"",
+        "after": "\"fixedBase\":\"cbec99b2e6d94b7706eb9ac031ac80d739b0b43a\"",
+        "preimage": {
+          "gitBlob": "9bda4632ce7b627cb33b671c0faaf96575a450a6",
+          "bytes": 52437,
+          "sha256": "a797df01ee3907018e93a95dd983c55c03bd95bb72b640221948d8f5a0eaf711"
+        },
+        "successor": {
+          "gitBlob": "dcfc59cd1e88d1e4c8d09625ce9b9f66f8cc8928",
+          "bytes": 52437,
+          "sha256": "f019ad83394cd5bcd7449426adca555e8a7d3d817dfea25570f5610559459c53"
+        }
+      },
+      {
+        "index": 6,
+        "label": "acceptanceScope",
+        "characterOffset": 49390,
+        "byteOffset": 49390,
+        "before": "\"Original four NativeScript authoring classifier callbacks only; original37 callbacks excluded; no Apple/native/UI/Shortcuts execution.\"",
+        "after": "\"Original two donor MiniApps callbacks only; current41 callbacks excluded; no Apple/native/UI/Shortcuts execution.\"",
+        "preimage": {
+          "gitBlob": "dcfc59cd1e88d1e4c8d09625ce9b9f66f8cc8928",
+          "bytes": 52437,
+          "sha256": "f019ad83394cd5bcd7449426adca555e8a7d3d817dfea25570f5610559459c53"
+        },
+        "successor": {
+          "gitBlob": "edf0fbb0a9125910cbdbf83650fadb8011fe145c",
+          "bytes": 52416,
+          "sha256": "014b4cd4406ad6d3dad99c77105f02bc87fd1c98e1ffb580a425cadea151d24f"
+        }
+      },
+      {
+        "index": 7,
+        "label": "exactOriginalTwoNameSelection",
+        "characterOffset": 50209,
+        "byteOffset": 50209,
+        "before": " argv=[\"/usr/local/bin/node\",\"--test\",\"--test-name-pattern=^(?:NativeScript ignores local require bindings without hiding unbound packages in another emitted file|NativeScript retains undeclared packages loaded by a genuine createRequire binding|NativeScript retains packages loaded through a renamed createRequire binding|NativeScript retains packages loaded through an alias of a genuine loader)$\",\"AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\"]",
+        "after": " argv=[\"/usr/local/bin/node\",\"--test\",\"--test-name-pattern=^(?:NativeScript retains packages resolved through a genuine runtime loader|NativeScript includes explicit SDK declaration roots for ESM and CommonJS types)$\",\"AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\"]",
+        "preimage": {
+          "gitBlob": "edf0fbb0a9125910cbdbf83650fadb8011fe145c",
+          "bytes": 52416,
+          "sha256": "014b4cd4406ad6d3dad99c77105f02bc87fd1c98e1ffb580a425cadea151d24f"
+        },
+        "successor": {
+          "gitBlob": "e4e8e5c0d41823b67bedb5f4a13e6a0fdc9a2ba6",
+          "bytes": 52234,
+          "sha256": "c8d25fdc06f8454c9c135a20d8390a8ee6b7bd41f3b0c2e8310528cc8f6d7b49"
+        }
+      },
+      {
+        "index": 8,
+        "label": "observationFilesystemOnly",
+        "characterOffset": 51844,
+        "byteOffset": 51844,
+        "before": "receipt[\"freeAfter\"]=shutil.disk_usage(\"/mnt/development\").free",
+        "after": "receipt[\"freeAfter\"]=shutil.disk_usage(\"/dev/shm\").free",
+        "preimage": {
+          "gitBlob": "e4e8e5c0d41823b67bedb5f4a13e6a0fdc9a2ba6",
+          "bytes": 52234,
+          "sha256": "c8d25fdc06f8454c9c135a20d8390a8ee6b7bd41f3b0c2e8310528cc8f6d7b49"
+        },
+        "successor": {
+          "gitBlob": "2ffe9e134e3fd861c4d0b50223ea4e9d8e568ae4",
+          "bytes": 52226,
+          "sha256": "d80f754e8a653a047d77335ed952c48332b38663f6cae7cf690b8044aee88e86"
+        }
+      }
+    ],
+    "forwardRule": "Replay the 43 exhaustive JSON leaf/array changes on the old data in order, verifying each intermediate serialized object/source identity. Replace only the original second line with the same grammar. Then replay the eight exact literal groups in order.",
+    "reverseRule": "Reverse the eight literal groups and verify their complete source identities. Parse the unchanged json.loads line as nested JSON, reverse the 43 recorded changes in reverse order, reserialize with the same exact grammar and restore the original line. The entire result equals 7b0e byte-for-byte.",
+    "completeForwardVerified": true,
+    "completeReverseVerified": true,
+    "allIntermediateHashesVerified": true,
+    "unexpectedStructuralChanges": 0,
+    "sourceLogicAdded": false,
+    "sourceFunctionsChanged": false,
+    "sourceBranchesChanged": false
+  },
+  "preservedControls": {
+    "uid": 999,
+    "strictInitialFreeFloorBytes": 536870912,
+    "floorExpression": "free>512*1024*1024",
+    "floorValueUnchanged": true,
+    "filesystemChange": "Only both disk_usage location literals change from /mnt/development to the proposed /dev/shm filesystem. Numeric floor and observation order are unchanged.",
+    "deadlineSeconds": 50,
+    "deadlinePlacement": "Original deadline starts after successful exclusive root.mkdir.",
+    "fetchTimeoutSeconds": 12,
+    "probeTimeoutSeconds": 5,
+    "childTimeoutSeconds": 15,
+    "terminationWaitSeconds": 2,
+    "killWaitSeconds": 2,
+    "remainingSharedAcrossAllWork": true,
+    "importsExact": true,
+    "originalFunctions": [
+      {
+        "name": "remaining",
+        "bytes": 153,
+        "sha256": "0ee5c6798b4d09fc938195f122856a9179b98ba839dc9481e909725106a8544b",
+        "wholeExact": true
+      },
+      {
+        "name": "fetch",
+        "bytes": 482,
+        "sha256": "2670e12a0cbd5352750b289627efac035c55dc7e0d2caf77c3608b5a9c0abd11",
+        "wholeExact": true
+      },
+      {
+        "name": "check",
+        "bytes": 96,
+        "sha256": "29e4b2bd6945fc99639b628ca18b46e1bfde1e335553d57a0fbb4525b5a60ac9",
+        "wholeExact": true
+      },
+      {
+        "name": "runtime_inputs",
+        "bytes": 1608,
+        "sha256": "e26874eaef3a4cd25dcb32a0b85fc6f7a119233525d39f8bf3d732bc41d0fb9f",
+        "wholeExact": true
+      }
+    ],
+    "processAndObservationSpans": [
+      {
+        "name": "childProcess",
+        "bytes": 425,
+        "sha256": "3588d348bc9ec592d2fb0e3832b5e8af02560924c505aabf1580d4a659e19756",
+        "wholeExact": true
+      },
+      {
+        "name": "sourceAndTemporaryObservation",
+        "bytes": 399,
+        "sha256": "832798c57e12ff521f2111424a62d72c0865079b32c6858b2a5085e5cb3e911a",
+        "wholeExact": true
+      },
+      {
+        "name": "productInverseLoop",
+        "bytes": 759,
+        "sha256": "72b443b9b04a37804ed83e006ea626420f97c1baa3c72b061166f06bd8ae34e0",
+        "wholeExact": true
+      }
+    ],
+    "runtimeDataWholeExact": [
+      {
+        "key": "node",
+        "sha256": "5d47db9ea37d913a02e886cbfc6dd2d1265501732b91e288d335dd8f9c2555df",
+        "wholeSerializedValueExact": true
+      },
+      {
+        "key": "compilerRoot",
+        "sha256": "96bcb3f4f389ad0497d3a673d97f299bd5103973ba127cb2e34078d5cfb0b142",
+        "wholeSerializedValueExact": true
+      },
+      {
+        "key": "compilerRows",
+        "sha256": "ff72bc0047f6507faa179bc7a2969ab9252609c29d535dc6dccdc11c64d9fdeb",
+        "wholeSerializedValueExact": true
+      },
+      {
+        "key": "compilerFileURL",
+        "sha256": "1a6b5fb4e60192940a2d8b44ad28cde7fed40a58416eaa59f23e56de251c3f07",
+        "wholeSerializedValueExact": true
+      },
+      {
+        "key": "compilerQualificationGit",
+        "sha256": "00cc6266a7f13da21a42c58d09576785c8a822f7ff83e005961edf12b35adf21",
+        "wholeSerializedValueExact": true
+      }
+    ],
+    "nodeAndCompilerChecks": "Original actual Node resolution/size/hash/stable-read metadata/version; all 146 regular, non-symlink canonical compiler paths, exact sizes/SHA256 and declared total 24,357,235 bytes. Original runtime_inputs call before and after each phase remains exact.",
+    "sourceChecks": "Original Git blob/header-SHA, declared size/SHA256, relative path/no-parent-traversal checks, full source inverses before staging, and every written input byte checked again after each child.",
+    "temporaryAndGroupObservation": "Original run tmpRemaining enumeration and one process-group absence observation per phase are unchanged. These are recorded observations for Root acceptance, not newly added in-run assertions.",
+    "timeoutAndClosure": "Original child starts its own session. Only the known child's process group receives TERM, then KILL if still required; communicate/reaping and raw output capture remain exact.",
+    "noInventedBudgets": "The parent has no RSS admission limit, owned-byte admission cap or output-capture size cap. None is added or inferred. The original terminal ownedBytes measurement remains a measurement.",
+    "inheritedLimitations": "The shared remaining() checks do not interrupt a synchronous hash read midway; timeout cleanup retains its original separate two-second waits. Original exceptions outside the captured test path can precede RESULT.json. This successor does not introduce a new hard wall-clock or all-path-finalizer claim."
+  },
+  "priorRuntimeQualification": {
+    "currentBoundNode": {
+      "path": "/usr/local/bin/node",
+      "resolvedPath": "/opt/nodejs/bin/node",
+      "bytes": 126816376,
+      "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "version": "v24.22.0"
+    },
+    "compilerRoot": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+    "compilerFiles": 146,
+    "compilerBytes": 24357235,
+    "compilerFileURL": "file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js",
+    "originalCompilerQualificationGitUnchanged": "1b80c3b88ae3ae8ba804f4664af6d68811907e37",
+    "independentLaterActualQualification": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "6aa1945f8e41a4f0595f8eacc21d6549355fcf52",
+      "bytes": 84578,
+      "sha256": "8ce222230dbd24ad671d893b725a00fa3c46ae8256718ce90342659906e8d83c",
+      "atUTC": "2026-12-11T15:43:44.551844+00:00",
+      "all146SameExpectedPathSizeSHA256Rows": true,
+      "nodeAllBoundFieldsSame": true,
+      "fullBodyFetchedAndHashed": true
+    },
+    "priorQualificationIsNotFreshHostAdmission": true,
+    "freshPhysicalSourceCompilerNodeTmpfsAndRAMChecks": "Remain Root-owned and unperformed by this lane.",
+    "installs": 0,
+    "compilerWrites": 0,
+    "hostCalls": 0
+  },
+  "expectedOutcomes": {
+    "status": "SOURCE_EXPECTATIONS_ONLY_NOT_ACTUAL_RESULTS",
+    "baseline": {
+      "source": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+      "sameFinalTest": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+      "selected": 2,
+      "pass": 0,
+      "fail": 2,
+      "intendedMarkers": [
+        "RESOLVED_RUNTIME_PACKAGE_NOT_COPIED",
+        "SDK_DECLARATION_ROOTS_NOT_INCLUDED"
+      ],
+      "exactTypeScriptDiagnosticCodeNotInvented": true
+    },
+    "candidate": {
+      "source": "b941d413b9b5016bddf4a430de34d846b6071130",
+      "sameFinalTest": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+      "selected": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    "unselected41NotReaccepted": true,
+    "acceptanceLocation": "The original runner records raw stdout/stderr, exit code, timeout and custody observations. It does not itself parse/assert TAP pass counts. Root's separate original acceptance review must verify both intended baseline failures and the actual two-case candidate result, unchanged inputs/compiler and process/TMP closure.",
+    "currentTimingQualification": null,
+    "priorTimingBoundary": "Neither the previously accepted four-case root run nor the two independently accepted owner leaves establishes timing or acceptance for this composed two-case run. Keep any actual timeout/refusal/failure; no automatic retry or limit increase.",
+    "actualBaseline": null,
+    "actualCandidate": null,
+    "physicalClosure": null
+  },
+  "artifactCustody": {
+    "candidateCreatedAndFullReadback": true,
+    "productBodiesAndPeerExact": true,
+    "sourceDeltaBeyondLiteralOrData": false,
+    "newRunnerFramework": false,
+    "newHarness": false,
+    "namespaceNotTouched": true,
+    "noNpmMetroInstallOrDownloadAdded": true,
+    "originalGitSourceFetchMechanismUnchanged": true
+  },
+  "operations": {
+    "pureMetadataJSONAndTextInverses": true,
+    "PythonOrNodeExecution": 0,
+    "productImports": 0,
+    "ASTOrCompilerRuns": 0,
+    "tests": 0,
+    "hostCalls": 0,
+    "CI": 0,
+    "refs": 0,
+    "credentials": 0,
+    "grants": 0,
+    "gitWriteScope": "Unreferenced immutable source/proof blobs only."
+  },
+  "requiredNext": [
+    "Independent peer of this exact original-runner data successor.",
+    "Root fresh resource/ownership/current source-tool/compiler and proposed filesystem qualification.",
+    "Root original execution and independent actual-result acceptance; source peer alone gives no execution credit."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_NODE_DONOR_PAIR_RUNNER_AUTHOR_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "payloads": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "name": "SOURCE.py",
+      "gitBlob": "2ffe9e134e3fd861c4d0b50223ea4e9d8e568ae4",
+      "bytes": 52226,
+      "sha256": "d80f754e8a653a047d77335ed952c48332b38663f6cae7cf690b8044aee88e86",
+      "actualCreated": true,
+      "fullReadbackExact": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "name": "SOURCE-RECEIPT.json",
+      "gitBlob": "d7878ba7f4b0335b283b2af3f13d2685b5de4f78",
+      "bytes": 102957,
+      "sha256": "54c786cbd411ce200e0a8088fadda068ffe28ef2251979a11a50e3c3c3b78ddf",
+      "actualCreated": true,
+      "fullReadbackExact": true
+    }
+  ],
+  "payloadCount": 2,
+  "payloadBytes": 155183,
+  "parent": "7b0e206296d726062d1399322317ffdfa5566ea9",
+  "exactProductPeer": "8bc5f0f1de5636c2a73bafef6df5d4d45d13cd45",
+  "checks": {
+    "fullRemoteByteReadbacks": true,
+    "exhaustiveJSONChanges": 43,
+    "literalChanges": 8,
+    "fullSourceForwardReverse": true,
+    "unchangedFunctions": 4,
+    "productInputPaths": 12,
+    "sourceBlobObjectsIncludingInverse": 14,
+    "compilerRowsUnchanged": 146,
+    "sourceExpectedSelected": 2,
+    "sourceExpectedUnselected": 41
+  },
+  "runnerPeer": null,
+  "hostCalls": 0,
+  "tests": 0,
+  "namespaceCreated": false,
+  "refs": 0,
+  "actualResults": null
+}

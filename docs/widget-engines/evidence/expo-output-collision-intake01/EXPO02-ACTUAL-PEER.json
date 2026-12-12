@@ -1,0 +1,780 @@
+{
+  "schemaVersion": 1,
+  "kind": "EXPO02_ORIGINAL_CALLBACK_INDEPENDENT_ACTUAL_ACCEPTANCE",
+  "reviewer": "/root/presentation_sdk",
+  "executionAndIntegrationOwner": "/root",
+  "verdict": "CLEAR_ACTUAL_FOCUSED_EXPO_RESOURCE_COLLISION_RED_GREEN",
+  "correctionsRequested": [],
+  "primaryEvidence": [
+    {
+      "role": "completeOriginalResult",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "6b7bfef7271a54354ecb8939efbc99ab44fd4965",
+      "bytes": 50090,
+      "sha256": "66ebfdd4dcf0cb12d7a5e4341fcdaca2de4aa8adf130a1f228dbd38146517e9e"
+    },
+    {
+      "role": "completeRawSentinelAndIndependentPhysicalClosure",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b72031a5a099433a2a15367f4d5594f8c18389b5",
+      "bytes": 62424,
+      "sha256": "074b1bcdabee564bf0b82f771f05aae876d4ae5824e8c9b25400c94ad18120f7"
+    }
+  ],
+  "exactReviewedSources": {
+    "runner": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "5fb69f0c8587ef9f782dad9ac0f938311d9adb61",
+      "bytes": 69679,
+      "sha256": "92d43ea7acbba591291d1b0bd3c20e7f7d850280f0dc6c2246342951a926983f"
+    },
+    "standaloneInputs": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "646b7f4e05f328330013df2609b87724d7b9bc37",
+      "bytes": 54362,
+      "sha256": "00caca0d83c8a5b3855e25e55e3d3ee4f8ca660a634f8c17fffb668cc45daab3"
+    },
+    "runnerCadenceSourcePeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "10ab9fa6f4dd01527303269d7af73c8fa81f4d6e",
+      "bytes": 13693,
+      "sha256": "5af31a541609880e81d560724f15e04768f6564656db4c60b7a3c5261275c450"
+    },
+    "runnerSourceReceipt": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "89b10a2de8b79bcd3637e7fdeb094f8e0f82f8a9",
+      "bytes": 22713,
+      "sha256": "ab57065d2114c4946ec445f3414d6a563b6a30d0a82f2cee69fdb8b9ebdbd942"
+    },
+    "productSourceReceiptGit": "7da8c719c86412d2cc7ec169a4370142ef88ef22",
+    "productIndependentSourcePeerGit": "00a88fd3736dfe5e5b3f39aca4baa146b81c71ac",
+    "fixedProductBase": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+    "baselineProduction": {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+      "bytes": 105742,
+      "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+      "mode": "100644"
+    },
+    "candidateProduction": {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "mode": "100644",
+      "gitBlob": "d0850731aa7360fe40c22646ae57ab132d59165d",
+      "bytes": 106417,
+      "sha256": "d5002c82603d8f352a4c1266ac6682a5aead3725669222d35d41a5bcbeb7db5b"
+    },
+    "sameFinalTest": {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "mode": "100644",
+      "gitBlob": "13c94798f9b41240240c171418aaf0a706ca4057",
+      "bytes": 74009,
+      "sha256": "f0b74ae1e2fbcbe8078d8d0a01774b9aad048454d30d22b86b8d251b277abff3"
+    },
+    "all43PreviousCallbackBytesUnchanged": true,
+    "declaredTopLevelCallbacks": 44,
+    "exactAppendedCallbackSourceReviewed": true,
+    "sourceAndDataExecutedIdentity": "The saved source tuple, exact executable embedded data, standalone input body, actual source rows and recorded inverse checks all agree."
+  },
+  "acceptance": {
+    "selectedCallback": "Expo resources cannot replace generated bundles or source maps",
+    "selectedTopLevelCallbacksPerArm": 1,
+    "earlierTopLevelCallbacksUnselected": 43,
+    "earlierCallbacksReaccepted": false,
+    "actualSkipCountEachArm": 0,
+    "actualCancelledCountEachArm": 0,
+    "actualTodoCountEachArm": 0,
+    "baseline": {
+      "acceptedAs": "Expected failing control",
+      "counts": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "marker": "EXPO_RESOURCE_OVERWROTE_GENERATED_OUTPUT",
+      "failingResource": "bundle.js",
+      "actualOverwrittenBytes": "globalThis.__authoredResourceSentinel = 99;\n",
+      "reportSucceeded": true,
+      "diagnostics": [],
+      "actualCompilerVersion": "6.0.3",
+      "actualDescriptorSHA256": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3",
+      "actualTypecheck": {
+        "strict": true,
+        "checkJs": false,
+        "skipLibCheck": false,
+        "dependencyDeclarationsChecked": true
+      },
+      "originalAssertionLocation": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:1206",
+      "secondCaseReached": false,
+      "secondCaseBoundary": "The first bundle.js assertion stops this callback. No baseline source-map-case result is claimed."
+    },
+    "candidate": {
+      "acceptedAs": "The unchanged genuine Expo callback passed",
+      "counts": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sequentialResources": [
+        "bundle.js",
+        "bundle.js.map"
+      ],
+      "assertionScope": [
+        "For each resource, preserve all seven original fixture input-file contents.",
+        "Build through the original Expo operation with the genuine extracted SDK and qualified TypeScript compiler.",
+        "Require report.succeeded to be false.",
+        "Require MINIAPP_RESOURCE_OUTPUT_COLLISION for the exact authored resource filename.",
+        "Require preparedPackagePath to be undefined.",
+        "Require the proposed output directory to be absent with ENOENT."
+      ],
+      "twoCaseBasis": "This is a source-derived implication of the actual one-callback PASS: the unchanged callback awaits both cases sequentially and all assertions in each. The two cases are not two separately reported Node tests.",
+      "actualTypeScriptAndMetroFixtureWork": true,
+      "fullSDKHostPipelineOrNativeProducerExecuted": false
+    },
+    "noPassInferredFromExitCodesAlone": true
+  },
+  "executions": {
+    "originalResultStatus": "TWO_NATURAL_ARMS_COMPLETED_RAW_ASSERTION_AND_COUNT_REVIEW_REQUIRED",
+    "controller": {
+      "pid": 1441708,
+      "pgid": 1441708,
+      "startedAt": "2026-12-11T21:00:37.773199+00:00",
+      "finishedAt": "2026-12-11T21:02:11.825062+00:00",
+      "durationSeconds": 94.05197178898379,
+      "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02"
+    },
+    "provider": {
+      "id": "job_a23f3e091af1",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exitCode": 0,
+      "startedAt": "2026-12-11T21:00:37.670751+00:00",
+      "finishedAt": "2026-12-11T21:02:13.565599+00:00",
+      "durationSeconds": 95.89,
+      "outputTruncated": false,
+      "error": null,
+      "timeoutSeconds": 1230
+    },
+    "timingBoundary": "94.05197178898379 seconds is the original controller's duration; 95.89 seconds is the saved Sentinel operation. These are distinct clocks/intervals.",
+    "actualArms": [
+      {
+        "role": "baseline",
+        "production": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+          "bytes": 105742,
+          "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+          "mode": "100644"
+        },
+        "sameFinalTest": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "mode": "100644",
+          "gitBlob": "13c94798f9b41240240c171418aaf0a706ca4057",
+          "bytes": 74009,
+          "sha256": "f0b74ae1e2fbcbe8078d8d0a01774b9aad048454d30d22b86b8d251b277abff3"
+        },
+        "sourceInputFiles": 12,
+        "argv": [
+          "/usr/local/bin/node",
+          "--test",
+          "--test-name-pattern=^Expo resources cannot replace generated bundles or source maps$",
+          "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+        ],
+        "cwd": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/baseline",
+        "pid": 1441963,
+        "pgid": 1441963,
+        "startedAt": "2026-12-11T21:01:17.086217+00:00",
+        "finishedAt": "2026-12-11T21:01:25.438633+00:00",
+        "durationSeconds": 8.352357023977675,
+        "returncode": 1,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "actualNodeCounts": {
+          "tests": 1,
+          "suites": 0,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "allInputBytesUnchanged": true,
+        "tmpRemaining": [],
+        "logs": [
+          {
+            "stream": "stdout",
+            "path": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/logs/baseline.stdout",
+            "bytes": 2346,
+            "sha256": "3a1eefaeee5afccdbc846e02c4a9808e97aef327f0ce5a2ec2ea5a32e17a47a7",
+            "computedGitBlob": "0f075fa218eff37981c88a5b1d714653e87d7569",
+            "fullTextEmbeddedInActualResult": true,
+            "independentPhysicalRehashMatches": true,
+            "separateRemoteLogPublicationClaim": false
+          },
+          {
+            "stream": "stderr",
+            "path": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/logs/baseline.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "computedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "fullTextEmbeddedInActualResult": true,
+            "independentPhysicalRehashMatches": true,
+            "separateRemoteLogPublicationClaim": false
+          }
+        ]
+      },
+      {
+        "role": "candidate",
+        "production": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "mode": "100644",
+          "gitBlob": "d0850731aa7360fe40c22646ae57ab132d59165d",
+          "bytes": 106417,
+          "sha256": "d5002c82603d8f352a4c1266ac6682a5aead3725669222d35d41a5bcbeb7db5b"
+        },
+        "sameFinalTest": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "mode": "100644",
+          "gitBlob": "13c94798f9b41240240c171418aaf0a706ca4057",
+          "bytes": 74009,
+          "sha256": "f0b74ae1e2fbcbe8078d8d0a01774b9aad048454d30d22b86b8d251b277abff3"
+        },
+        "sourceInputFiles": 12,
+        "argv": [
+          "/usr/local/bin/node",
+          "--test",
+          "--test-name-pattern=^Expo resources cannot replace generated bundles or source maps$",
+          "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+        ],
+        "cwd": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/candidate",
+        "pid": 1442009,
+        "pgid": 1442009,
+        "startedAt": "2026-12-11T21:01:30.495434+00:00",
+        "finishedAt": "2026-12-11T21:01:41.677473+00:00",
+        "durationSeconds": 11.182014844031073,
+        "returncode": 0,
+        "timedOut": false,
+        "processGroupAbsent": true,
+        "actualNodeCounts": {
+          "tests": 1,
+          "suites": 0,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "allInputBytesUnchanged": true,
+        "tmpRemaining": [],
+        "logs": [
+          {
+            "stream": "stdout",
+            "path": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/logs/candidate.stdout",
+            "bytes": 201,
+            "sha256": "37698aa508f30702a133693fe3a1eaafc7692df5df319fc947c13240ef796ce4",
+            "computedGitBlob": "6e52337095ccccc6a6370892aa50a85bda4ca756",
+            "fullTextEmbeddedInActualResult": true,
+            "independentPhysicalRehashMatches": true,
+            "separateRemoteLogPublicationClaim": false
+          },
+          {
+            "stream": "stderr",
+            "path": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/logs/candidate.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "computedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "fullTextEmbeddedInActualResult": true,
+            "independentPhysicalRehashMatches": true,
+            "separateRemoteLogPublicationClaim": false
+          }
+        ]
+      }
+    ],
+    "exactOperationOrder": [
+      {
+        "label": "extract-outer",
+        "pid": 1441709,
+        "pgid": 1441709,
+        "returncode": 0,
+        "durationSeconds": 0.20742320595309138,
+        "timedOut": false,
+        "processGroupAbsent": true
+      },
+      {
+        "label": "extract-inner",
+        "pid": 1441710,
+        "pgid": 1441710,
+        "returncode": 0,
+        "durationSeconds": 5.773138624033891,
+        "timedOut": false,
+        "processGroupAbsent": true
+      },
+      {
+        "label": "baseline-before-node-version",
+        "pid": 1441951,
+        "pgid": 1441951,
+        "returncode": 0,
+        "durationSeconds": 0.10891235596500337,
+        "timedOut": false,
+        "processGroupAbsent": true
+      },
+      {
+        "label": "baseline",
+        "pid": 1441963,
+        "pgid": 1441963,
+        "returncode": 1,
+        "durationSeconds": 8.352357023977675,
+        "timedOut": false,
+        "processGroupAbsent": true
+      },
+      {
+        "label": "baseline-after-node-version",
+        "pid": 1442007,
+        "pgid": 1442007,
+        "returncode": 0,
+        "durationSeconds": 0.10818634100724012,
+        "timedOut": false,
+        "processGroupAbsent": true
+      },
+      {
+        "label": "candidate-before-node-version",
+        "pid": 1442008,
+        "pgid": 1442008,
+        "returncode": 0,
+        "durationSeconds": 0.10751463798806071,
+        "timedOut": false,
+        "processGroupAbsent": true
+      },
+      {
+        "label": "candidate",
+        "pid": 1442009,
+        "pgid": 1442009,
+        "returncode": 0,
+        "durationSeconds": 11.182014844031073,
+        "timedOut": false,
+        "processGroupAbsent": true
+      },
+      {
+        "label": "candidate-after-node-version",
+        "pid": 1442264,
+        "pgid": 1442264,
+        "returncode": 0,
+        "durationSeconds": 0.10796505899634212,
+        "timedOut": false,
+        "processGroupAbsent": true
+      }
+    ],
+    "originalStdlibExtractionCommands": [
+      [
+        "/usr/bin/python3",
+        "-m",
+        "zipfile",
+        "-e",
+        "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/runtime-host-validation-48824027610-1.zip",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/outer"
+      ],
+      [
+        "/usr/bin/python3",
+        "-m",
+        "zipfile",
+        "-e",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/outer/build/runtime-host/RuntimeHostResources.zip",
+        "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked"
+      ]
+    ],
+    "noAutomaticRetry": true,
+    "immediateIdentityEvents": 8,
+    "immediateControllerStartRecord": true,
+    "eachChildRecordedBeforeWorkerWaitOrSignal": true,
+    "completeRawTerminalJSONRecords": 19,
+    "completeTerminalReceiptEqualsFetchedResult": true,
+    "completeRawLogHashAndSizeChecks": true
+  },
+  "genuineSDKReuse": {
+    "toolingArchiveSourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+    "toolingArchiveRun": 48824027610,
+    "outer": {
+      "path": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/runtime-host-validation-48824027610-1.zip",
+      "bytes": 86463024,
+      "sha256": "eb876d2d2973839a32a890f5a903f81b455ffa74eaf11eef84eb3b985a93e9b5"
+    },
+    "inner": {
+      "member": "build/runtime-host/RuntimeHostResources.zip",
+      "bytes": 82073467,
+      "sha256": "e7f19bd66dc600e2ab068df310e81d2b0bb99200ad5c81d0a053f4ae18a3b7d2"
+    },
+    "expectedNestedIndex": {
+      "path": "/dev/shm/shortcuts-host48824027610-nested-3be487f3-01/nested-archive-index.json",
+      "bytes": 8975700,
+      "sha256": "9ead7745c52a7db251cfe4289263c44ecea98bb8aac7567ac3a1500671f39cee",
+      "computedGitBlob": "e07506df28d6949b60d251f2edaecf03b0e96f31"
+    },
+    "extractedOuterBefore": {
+      "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/outer",
+      "files": 17,
+      "bytes": 86459774,
+      "allSHA256Exact": true,
+      "noExtraFilesOrDirectories": true
+    },
+    "extractedOuterAfter": {
+      "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/outer",
+      "files": 17,
+      "bytes": 86459774,
+      "allSHA256Exact": true,
+      "noExtraFilesOrDirectories": true
+    },
+    "extractedInnerBefore": {
+      "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked",
+      "files": 28872,
+      "bytes": 357835652,
+      "allSHA256Exact": true,
+      "noExtraFilesOrDirectories": true
+    },
+    "extractedInnerAfter": {
+      "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked",
+      "files": 28872,
+      "bytes": 357835652,
+      "allSHA256Exact": true,
+      "noExtraFilesOrDirectories": true
+    },
+    "sdkContract": {
+      "descriptorSHA256": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3",
+      "inputSHA256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+      "sourceInputRows": 466,
+      "payloadRows": 25759,
+      "fullPayloadMembershipExact": true,
+      "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+      "installedGraphReverified": false
+    },
+    "sdkEnvironmentDerivedFromExactExecutedSource": {
+      "HANLIN_AUTHORING_EXPO_SDK": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK",
+      "HANLIN_AUTHORING_TYPESCRIPT": "file:///dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked/MiniAppSDK/expo/node_modules/typescript/lib/typescript.js"
+    },
+    "compilerQualificationGit": "6aa1945f8e41a4f0595f8eacc21d6549355fcf52",
+    "node": {
+      "path": "/usr/local/bin/node",
+      "resolvedPath": "/opt/nodejs/bin/node",
+      "bytes": 126816376,
+      "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "version": "v24.22.0"
+    },
+    "compilerFiles": 146,
+    "compilerBytes": 24357235,
+    "compilerRowsAndNodeCheckedBeforeAndAfterEachArm": true,
+    "fourNodeVersionCommandsNaturalAndExact": true,
+    "actualCompilerVersion": "6.0.3",
+    "packageVersionLiteralBoundary": "The baseline report retains the SDK catalog's typescript packageVersions value 6.0.2 while its actual compilerVersion is 6.0.3. The 146 qualified compiler/package files are unchanged; this is not silently relabelled as a different package graph.",
+    "noFreshF191SDKFingerprint": true,
+    "installedGraphReverified": false,
+    "noSDKOrHostStagingOrNativeProducerRun": true,
+    "noNpmInstallOrNetworkProducerByThisRunner": true,
+    "physicalObserverDidNotRepeatFullSDKTreeHash": false,
+    "fullTreeVerificationBasis": "The exact reviewed runner verified both complete extraction trees before and after both arms, including all SDK descriptor membership. The later physical observer rehashed the 14 immutable external inputs, four focused logs and result; it did not repeat the full SDK tree traversal."
+  },
+  "inputPreservation": {
+    "sourceRowsPerArm": 12,
+    "sameFinalTestBothArms": true,
+    "onlyDifferenceBetweenActualArms": "miniapp-authoring.mjs baseline b941d413 versus candidate d0850731; the other 11 rows are identical.",
+    "bothSourceArmsUnchanged": true,
+    "allExternalInputsUnchanged": true,
+    "externalInputs": 14,
+    "externalComposition": "12 authentic closed-donor source files + held7c outer archive + its complete nested index.",
+    "independentPhysicalRehashAll14": true,
+    "originalSourceRowMetadataRetained": true,
+    "tempDirectoriesEmptyEachArm": true,
+    "allOriginalFourInverseGroupsVerifiedBeforeMaterialization": true
+  },
+  "physicalClosure": {
+    "fullEvidence": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b72031a5a099433a2a15367f4d5594f8c18389b5",
+      "bytes": 62424,
+      "sha256": "074b1bcdabee564bf0b82f771f05aae876d4ae5824e8c9b25400c94ad18120f7"
+    },
+    "receiptRow": {
+      "path": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/RESULT.json",
+      "device": 26,
+      "inode": 484004,
+      "bytes": 50090,
+      "mtimeNS": "1797022932600141967",
+      "uid": 999,
+      "mode": 384,
+      "sha256": "66ebfdd4dcf0cb12d7a5e4341fcdaca2de4aa8adf130a1f228dbd38146517e9e",
+      "gitBlob": "6b7bfef7271a54354ecb8939efbc99ab44fd4965"
+    },
+    "knownIdentities": [
+      {
+        "pid": 1441708,
+        "pgid": 1441708
+      },
+      {
+        "pid": 1441709,
+        "pgid": 1441709
+      },
+      {
+        "pid": 1441710,
+        "pgid": 1441710
+      },
+      {
+        "pid": 1441951,
+        "pgid": 1441951
+      },
+      {
+        "pid": 1441963,
+        "pgid": 1441963
+      },
+      {
+        "pid": 1442007,
+        "pgid": 1442007
+      },
+      {
+        "pid": 1442008,
+        "pgid": 1442008
+      },
+      {
+        "pid": 1442009,
+        "pgid": 1442009
+      },
+      {
+        "pid": 1442264,
+        "pgid": 1442264
+      }
+    ],
+    "observations": [
+      {
+        "atUTC": "2026-12-11T21:08:11.288108+00:00",
+        "identities": [
+          {
+            "pid": 1441708,
+            "pgid": 1441708,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441709,
+            "pgid": 1441709,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441710,
+            "pgid": 1441710,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441951,
+            "pgid": 1441951,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441963,
+            "pgid": 1441963,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442007,
+            "pgid": 1442007,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442008,
+            "pgid": 1442008,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442009,
+            "pgid": 1442009,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442264,
+            "pgid": 1442264,
+            "pidPresent": false,
+            "processGroupPresent": false
+          }
+        ],
+        "ownedScope": []
+      },
+      {
+        "atUTC": "2026-12-11T21:08:11.692806+00:00",
+        "identities": [
+          {
+            "pid": 1441708,
+            "pgid": 1441708,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441709,
+            "pgid": 1441709,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441710,
+            "pgid": 1441710,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441951,
+            "pgid": 1441951,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441963,
+            "pgid": 1441963,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442007,
+            "pgid": 1442007,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442008,
+            "pgid": 1442008,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442009,
+            "pgid": 1442009,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442264,
+            "pgid": 1442264,
+            "pidPresent": false,
+            "processGroupPresent": false
+          }
+        ],
+        "ownedScope": []
+      }
+    ],
+    "allNineKnownPIDsAndGroupsAbsentTwice": true,
+    "bothOwnedScopeScansEmpty": true,
+    "originalProducerReexecutedByObserver": false,
+    "observerMutations": [],
+    "retainedAllocatedBytes": 527392768,
+    "retainedFiles": 28931,
+    "retainedDirectories": 4430,
+    "noDeletionClaim": true,
+    "scopeLimit": "Known controller and eight directly recorded child PID/PG identities, plus the saved owned-scope scans. No global process-idle or arbitrary detached-process proof is inferred."
+  },
+  "resources": {
+    "unchangedLimits": {
+      "wholeSeconds": 1200,
+      "workSeconds": 1190,
+      "focusedArmSeconds": 300,
+      "extractSeconds": 180,
+      "ownedBytes": 1073741824,
+      "availableRAMFloor": 1073741824,
+      "tmpfsFreeFloor": 536870912,
+      "entryAvailableRAM": 3221225472,
+      "entryTmpfsFree": 1610612736,
+      "forecastNewRAM": 2147483648,
+      "singleFileBytes": 104857600,
+      "logBytesPerStream": 4194304,
+      "receiptBytes": 1048576,
+      "cleanupTermSeconds": 2,
+      "cleanupKillSeconds": 2
+    },
+    "entry": {
+      "tmpfsFreeBytes": 1684381696,
+      "availableRAM": 4524089344,
+      "ownedAllocatedBytes": 0,
+      "sampledOwnedRSSBytes": 19734528
+    },
+    "preCreation": {
+      "tmpfsFreeBytes": 1684381696,
+      "availableRAM": 4494807040,
+      "ownedAllocatedBytes": 0,
+      "sampledOwnedRSSBytes": 52051968
+    },
+    "inheritedFileSizeLimit": [
+      -1,
+      -1
+    ],
+    "effectiveChildFileSizeCeiling": 104857600,
+    "finalBeforeReceipt": {
+      "tmpfsFreeBytes": 1157042176,
+      "availableRAM": 3871084544,
+      "ownedAllocatedBytes": 527339520,
+      "sampledOwnedRSSBytes": 79753216
+    },
+    "retainedBeforeReceipt": {
+      "ownedAllocatedBytes": 527339520,
+      "tmpfsFreeBytes": 1157042176,
+      "availableRAM": 3879440384,
+      "sampledPeakOwnedRSSBytes": 741519360,
+      "sampledPeakOwnedAllocatedBytes": 528044032
+    },
+    "actualAfterReceipt": {
+      "ownedAllocatedBytes": 527392768,
+      "tmpfsFreeBytes": 1156988928,
+      "availableRAM": 3927080960,
+      "sampledPeakOwnedRSSBytes": 741519360,
+      "sampledPeakOwnedAllocatedBytes": 528044032
+    },
+    "postReceiptResourceChecksPassed": true,
+    "independentClosureAvailable": {
+      "tmpfsFreeBytes": 1156988928,
+      "memAvailableBytes": 3938717696
+    },
+    "entryAndFinalFloorsAndReceiptReservationPassed": true,
+    "sampledPeakOwnedRSSBytes": 741519360,
+    "sampledPeakOwnedAllocationBytes": 528044032,
+    "sampledMemoryBoundary": "RSS is a sampled owned-process observation, not a continuous or combined tmpfs-plus-process physical-memory quota. The recorded allocation/free/RAM predicates passed; no future capacity or execution grant follows."
+  },
+  "historicalFailure": {
+    "priorInterruptedReview": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "e59a5735ebddc851904869fa51bfd160b7c53b0b",
+      "bytes": 6898,
+      "sha256": "6808f2759d2466034824af0fdee66f1555155181d37e814602c715a4bb78aa04"
+    },
+    "oldNamespace": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-01",
+    "originalInterruptedResultGit": "cd69ff53a78b32844992c0433003d44125597662",
+    "old532SecondAttemptHadNoNodeArms": true,
+    "noTestReplayOfThatAttempt": true,
+    "priorFailureNotRelabelledAsSuccess": true,
+    "cooldownSourceCorrection": "The reviewed successor changes last_budget to time.monotonic() after the measured allocation scan and uses a new -02 namespace. All original limits and test/source commands remain exact."
+  },
+  "verification": {
+    "pureDataComparisonsPassed": 130,
+    "allFullPrimaryGitBlobByteLengthAndSHA256ChecksPassed": true,
+    "productAndRunnerCodeExecutedByReviewer": false,
+    "hostOperationsByReviewer": 0,
+    "binaryDownloadsByReviewer": 0,
+    "testOrProducerReplaysByReviewer": 0,
+    "refOrSourceChangesByReviewer": 0
+  },
+  "integrationBoundary": {
+    "exactFocusedProductPair": "ACCEPTED_FOR_THIS_RECORDED_GENUINE_EXPO_REGRESSION",
+    "fullCombinedHostCI": "STILL_REQUIRED_AFTER_D085_13C947_AND_931E_INTEGRATION",
+    "producer931eActualExecution": "NOT_ACCEPTED_BY_THIS_FOCUSED_RUN",
+    "previousF191FullHost355Pass": "DOES_NOT_ACCEPT_THE_NEW_44TH_CALLBACK_OR_NEW_PRODUCER",
+    "AppleNativeDeviceOrSystemSurfaces": "NOT_RUN_BY_THIS_REVIEWED_ROUTE",
+    "Notebook473Compatibility": "NOT_INFERRED",
+    "newResourceOrNativeAuthority": "NOT_GRANTED"
+  }
+}

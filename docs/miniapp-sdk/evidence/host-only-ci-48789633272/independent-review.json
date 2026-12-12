@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "ACCEPT_ACTUAL_UBUNTU_HOST_AND_STATIC_GUIDE_ARTIFACT_ONLY",
+  "scope": "Independent source and saved actual-output review of original Host-only run 48789633272 at exact commit 510cb49d05aa4d5a4e31366de9fab3fca373fb59. No execution, test replay, host access, ref change or credential operation by this reviewer.",
+  "source": {
+    "commit": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+    "tree": "1bd5622b1f8be3524161eb3140e57383caab7278",
+    "parent": "b3367c5d8f447a5bc0648be983656dfb95118aa7",
+    "workflow": {
+      "path": ".github/workflows/build-runtime-bundle.yml",
+      "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+      "bytes": 51230,
+      "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb"
+    },
+    "readset": [
+      {
+        "path": "Scripts/Runtime/prepare-runtime-host.sh",
+        "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+        "bytes": 5553,
+        "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+      },
+      {
+        "path": "Scripts/Runtime/runtime_host_archive.py",
+        "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+        "bytes": 13467,
+        "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a"
+      },
+      {
+        "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+        "gitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+        "bytes": 18028,
+        "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6"
+      },
+      {
+        "path": "Scripts/MiniApps/authoring-examples.json",
+        "gitBlob": "12001153b5a61ede6d9e4d13cddc988540995eff",
+        "bytes": 5459,
+        "sha256": "d8469b87a409b1a627ee2883215a06d83ac7776e9f95dc0e9187559fcbd6a6c3"
+      },
+      {
+        "path": "RuntimeDependencies.lock.json",
+        "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+        "bytes": 7967,
+        "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+      },
+      {
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+      },
+      {
+        "path": "Scripts/MiniApps/install-tooling.mjs",
+        "gitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+        "bytes": 10914,
+        "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120"
+      },
+      {
+        "path": "Scripts/Expo/prepare-types.mjs",
+        "gitBlob": "1375ddf6c60c384585a5cfa7af77646831852154",
+        "bytes": 7527,
+        "sha256": "29ee92b2d9fef04f1d6b364c59ee03d787abc05b629f931809733c23b054e778"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "bytes": 102252,
+        "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+        "gitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+        "bytes": 816,
+        "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+        "gitBlob": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+        "bytes": 74848,
+        "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/host-dependency-patches.json",
+        "gitBlob": "980f895de5dc13d60f01b564458f89261c2efb0c",
+        "bytes": 43725,
+        "sha256": "adff17c32c653f0e3b99db277f42718218fb1a19c03a0c158079fceee873fba8"
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift",
+        "gitBlob": "d1fea903b3ef96ce2f42180d2ee4adc1beab659a",
+        "bytes": 14831,
+        "sha256": "8de104715db099ce1087971032575e3a29d42f0feb940b5a70765ab72d44e9b5"
+      }
+    ],
+    "directoryMetadataJoins": [
+      {
+        "role": "hostDirectory",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/AI_HLY/Downstream/RuntimeCore/Node/Host?ref=510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+        "bytes": 62908,
+        "sha256": "04b5bd7b7e726caaec735bc3355b45c402a85eeb7f7a58f37ac522cfa8238022",
+        "entries": 49
+      },
+      {
+        "role": "sdkDocsDirectory",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/docs/miniapp-sdk?ref=510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+        "bytes": 34296,
+        "sha256": "aacbfc153a1005493209d93882c172becca8c4e9235b585c8c3306d1864c09aa",
+        "entries": 29
+      },
+      {
+        "role": "rootDocsDirectory",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/docs?ref=510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+        "bytes": 55723,
+        "sha256": "f0c251c088732dbec834e1a7841b66e2c4f7c3ec5648565a9ff9882e157ff31e",
+        "entries": 59
+      }
+    ]
+  },
+  "actualProvider": {
+    "runID": 48789633272,
+    "head": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+    "workflow": ".github/workflows/build-runtime-bundle.yml",
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "successful": [
+      {
+        "id": 149998963020,
+        "name": "Validate current Host and shipping SDK documentation",
+        "head": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+        "status": "completed",
+        "conclusion": "success",
+        "runner": "GitHub Actions 1000031904",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "started_at": "2026-12-11T13:11:57Z",
+        "completed_at": "2026-12-11T13:16:32Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Checkout exact validation source",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Read pinned host Node version",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Set up pinned host Node",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Prepare and test current runtime host",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Validate exact shipping SDK documentation",
+            "conclusion": "success"
+          },
+          {
+            "number": 7,
+            "name": "Preserve Host validation evidence",
+            "conclusion": "success"
+          },
+          {
+            "number": 8,
+            "name": "Upload Host validation evidence",
+            "conclusion": "success"
+          },
+          {
+            "number": 15,
+            "name": "Post Set up pinned host Node",
+            "conclusion": "success"
+          },
+          {
+            "number": 16,
+            "name": "Post Checkout exact validation source",
+            "conclusion": "success"
+          },
+          {
+            "number": 17,
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "skipped": [
+      {
+        "id": 149998965204,
+        "name": "prepare-runtime-host",
+        "conclusion": "skipped",
+        "steps": 0,
+        "runner_id": null
+      },
+      {
+        "id": 149998965428,
+        "name": "build-node-${{ matrix.artifact_suffix }}",
+        "conclusion": "skipped",
+        "steps": 0,
+        "runner_id": null
+      },
+      {
+        "id": 149998965681,
+        "name": "Plan immutable runtime bundle",
+        "conclusion": "skipped",
+        "steps": 0,
+        "runner_id": null
+      },
+      {
+        "id": 149998965859,
+        "name": "assemble-runtime-bundle",
+        "conclusion": "skipped",
+        "steps": 0,
+        "runner_id": null
+      },
+      {
+        "id": 149998965957,
+        "name": "prepare-python-runtime",
+        "conclusion": "skipped",
+        "steps": 0,
+        "runner_id": null
+      },
+      {
+        "id": 149998967594,
+        "name": "publish-runtime-release",
+        "conclusion": "skipped",
+        "steps": 0,
+        "runner_id": null
+      }
+    ]
+  },
+  "evidence": {
+    "fullGitBodies": 23,
+    "totalBytes": 17291312,
+    "allFullReadbacksAndIdentitiesExact": true,
+    "objects": [
+      {
+        "role": "full-provider-raw",
+        "gitBlob": "81d5b21b9bc808bc32ab696f50d735bcb0e0badc",
+        "bytes": 86714,
+        "sha256": "edb5bf6f0e1ce7f984c2f0c494e8fed9016f11ef7c9cec478fd4a55030669dbd"
+      },
+      {
+        "role": "provider-run-jobs-artifacts",
+        "gitBlob": "d39729dfb3c4f9e2274771330d35badf277b5f22",
+        "bytes": 28477,
+        "sha256": "7cc70f61df23db7f431d3b95afe3e730f93fdfef481d9e4dfa70e9518dc6887f"
+      },
+      {
+        "role": "outer-artifact-publication",
+        "gitBlob": "69b4e66820366bf75d5f127b471de9f9a0a850c5",
+        "bytes": 10253,
+        "sha256": "3e25da13e8a7c827cf35b28d0c9d7ae84ed66d1bcf2a9b11c569c78c1e16034c"
+      },
+      {
+        "role": "build/runtime-host/host-metadata.json",
+        "gitBlob": "3de7dda1438cc2c6bb4d5e9016217d8ce9a1094b",
+        "bytes": 358,
+        "sha256": "46af0cddd120ae987b17494cd9024da624d43652360fbd68e407f26fa24cc731"
+      },
+      {
+        "role": "build/runtime-host/runtime-host.sha256",
+        "gitBlob": "5fadfbb81bd9cf0425fa5be29910689f77309936",
+        "bytes": 91,
+        "sha256": "9e337267f56990c99c61768e247620cf2c09df99c82288c187bae8fc1336e561"
+      },
+      {
+        "role": "build/runtime-host-validation/actual-source-commit.txt",
+        "gitBlob": "a075097244108900921c29327542778aedb66114",
+        "bytes": 41,
+        "sha256": "5c8dca4f230548b79d13fc44279f5001923013400ea9f79dc764d6f79b127795"
+      },
+      {
+        "role": "build/runtime-host-validation/disk-usage.txt",
+        "gitBlob": "88dc2e9c9fad95733413671b12d2f45792d851f6",
+        "bytes": 797,
+        "sha256": "90234c70a103f3a161280f9d4a86aaafaae15090d29b570629fb7a34c0a1eacb"
+      },
+      {
+        "role": "build/runtime-host-validation/documentation-check.log",
+        "gitBlob": "4457f4268114df5599a37e570bafebd292b06640",
+        "bytes": 701,
+        "sha256": "2b514da0d7a0245c28edeb23be8765de13b084d85cfbd79453df906ee4907e40"
+      },
+      {
+        "role": "build/runtime-host-validation/input-hashes.txt",
+        "gitBlob": "f04a4656d36104d81d37297148396ddf26de97ba",
+        "bytes": 945,
+        "sha256": "a54a2952ea238100828fd6623103dea00a09a81044e71dca767010d8fa4af9bb"
+      },
+      {
+        "role": "build/runtime-host-validation/miniapp-documentation-snippets.json",
+        "gitBlob": "e1b9334f87813185ed46d4b392a2321580792df7",
+        "bytes": 21475,
+        "sha256": "58e1710eced5097218baa75e918c418cbaad8c0eeea74370f2d85292c2eece28"
+      },
+      {
+        "role": "build/runtime-host-validation/node-version.txt",
+        "gitBlob": "13bbaed213cc275ed305da4967fd80497031c8a5",
+        "bytes": 8,
+        "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a"
+      },
+      {
+        "role": "build/runtime-host-validation/npm-version.txt",
+        "gitBlob": "326ba189b4705d73b0ef34ce129b7e1291422da9",
+        "bytes": 7,
+        "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b"
+      },
+      {
+        "role": "build/runtime-host-validation/prepare-host.log",
+        "gitBlob": "e510910d86f38e7830e06e8dd66a331d02f85b35",
+        "bytes": 43426,
+        "sha256": "6af2dfffe43f0d460e7750a8d5778aa6578f20b82a99cd1a93fe94293695fc4c"
+      },
+      {
+        "role": "build/runtime-host-validation/run-identity.txt",
+        "gitBlob": "18087faf151697e667feaf803050c894a934e3b4",
+        "bytes": 123,
+        "sha256": "e2aa64243167a31158ce25b47dd890d5f62ae37ee06155bdb15970335a0c1492"
+      },
+      {
+        "role": "build/runtime-host-validation/source-changes.patch",
+        "gitBlob": "3db275f367def6a6aece200bbf6215f78db1c606",
+        "bytes": 2288,
+        "sha256": "c971f52414d6c995f383831cf732502eefd3314a3750e8a8f52ef4ff76668959"
+      },
+      {
+        "role": "build/runtime-host-validation/source-status.txt",
+        "gitBlob": "ac4fa0f2c4f2fddc6218b9d539ac3361f76f4a2d",
+        "bytes": 136,
+        "sha256": "62f0b79897964b1febc4cd57e3d032dda823cb929a1b0bc39e22e4ffe470a31b"
+      },
+      {
+        "role": "build/acceptance/expo-type-declarations/corrections.json",
+        "gitBlob": "b1ae37a9280f9215026534f3370008b392cfc096",
+        "bytes": 3600,
+        "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82"
+      },
+      {
+        "role": "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json",
+        "gitBlob": "2b9e24da663bdfcb1fe6d9bb48beaecd3250c106",
+        "bytes": 978744,
+        "sha256": "8ca9177907e3f6e52dadfca45dd795473617097ae66c97d4e44d3a0187754678"
+      },
+      {
+        "role": "full-expo-installer-receipt",
+        "gitBlob": "32f9a88a88d4790a8030adeda06b2435fd6d81eb",
+        "bytes": 3296888,
+        "sha256": "a3052e39629847cda298be610fd57e7fdb5133c128b9834d857880bde179c2da"
+      },
+      {
+        "role": "nestedReceipt",
+        "gitBlob": "b2040155745361741eabe365c54090c1185cca80",
+        "bytes": 29270,
+        "sha256": "de437e0db521b67223fd286dad3eea19ad53a1893b2ca8eb6e74054c9cf5d5b3"
+      },
+      {
+        "role": "descriptor",
+        "gitBlob": "0b81ae84aa44863766ca4c62ed390be68750c375",
+        "bytes": 5291613,
+        "sha256": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f"
+      },
+      {
+        "role": "sourceInputs",
+        "gitBlob": "43b8567ec84ef48375adfb378286ab71d2e60411",
+        "bytes": 78357,
+        "sha256": "a06f86ed9eb99541673e17c5faa7757757e3d1d55e0aa57db8064d32afa4549d"
+      },
+      {
+        "role": "nestedIndex",
+        "gitBlob": "cc33b3e356dfcbf27b8566358d3c2e1d92e98bbb",
+        "bytes": 7417000,
+        "sha256": "aa4441938f357473ec974484c91fe3bf9d54ab62161e0cd100b8b3fb2c8ae5fb"
+      }
+    ]
+  },
+  "sourceExecution": {
+    "commands": [
+      "bash Scripts/Runtime/prepare-runtime-host.sh",
+      "node Scripts/MiniApps/check-authoring-examples.mjs --sdk-archive build/runtime-host/RuntimeHostResources.zip --require-sdk-docs --report build/runtime-host-validation/miniapp-documentation-snippets.json"
+    ],
+    "freshOutputFence": "The original successful job executes test ! -e build/runtime-host before prepare. The full raw log shows original fresh installation/staging/npm tests/packing/validation/smoke, not a reuse-only return.",
+    "host": {
+      "tests": 350,
+      "pass": 349,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "durationMilliseconds": 179376.744983,
+      "soleSkipped": "actual Node job crosses 300 seconds with no hidden deadline",
+      "sourceRecipe": "Original Host package.json npm test is node --test Tests/*.test.mjs.",
+      "actualTerminalRecords": {
+        "count": 350,
+        "bytes": 36786,
+        "sha256": "ba0ec0aaadc3e2e9bbe2dee9a19c69090d47020a99c0097c632c2ea0810027a1",
+        "encoding": "JSON.stringify in actual log order; full original log retained",
+        "skipped": [
+          "﹣ actual Node job crosses 300 seconds with no hidden deadline (0.094472ms) # SKIP"
+        ]
+      },
+      "canonicalPathRegressionPassed": "the same original service restores exact source and version after accepted failed and cancelled proposal analysis"
+    },
+    "producerSubsteps": {
+      "expoInstall": {
+        "files": 19598,
+        "packages": 645
+      },
+      "nativeScriptInstall": {
+        "files": 5969,
+        "packages": 142
+      },
+      "scriptWidgetComponentDeclarations": 29,
+      "sourceInventory": {
+        "sources": 104,
+        "exports": 223
+      },
+      "reachabilityCells": 100,
+      "stage": {
+        "engines": [
+          "expo",
+          "nativescript",
+          "scriptwidget"
+        ],
+        "payloadFiles": 25759
+      },
+      "npmWarningsRetained": true
+    },
+    "jitlessSmoke": {
+      "passed": true,
+      "fetchImplementation": "node-fetch@3.3.2+native-web-api",
+      "webAssemblyAvailable": false,
+      "contracts": [
+        "GET",
+        "Request POST Unicode",
+        "redirect",
+        "HTTP error",
+        "ReadableStream",
+        "clone",
+        "gzip",
+        "multipart File",
+        "abort",
+        "HEAD",
+        "204"
+      ]
+    },
+    "rawSubsequenceJoin": {
+      "prepareExactRawSubsequence": true,
+      "documentationExactRawSubsequence": true,
+      "method": "Exact preserved prepare-host.log and documentation-check.log are contiguous byte-equivalent UTF-8 strings inside the raw GitHub log after stripping only per-line GitHub timestamps and its leading BOM. Original raw bytes and terminal escapes remain untouched."
+    }
+  },
+  "archive": {
+    "providerArtifact": {
+      "id": 16524498400,
+      "name": "runtime-host-validation-48789633272-1",
+      "bytes": 86425458,
+      "digest": "sha256:90fd1299790d22dfa62efd62c9221428f48d29ba7b5a5c3f7c7e7d103b60fe7a",
+      "expired": false,
+      "created_at": "2026-12-11T13:16:29Z",
+      "expires_at": "2026-12-25T13:16:27Z",
+      "workflow_run": {
+        "id": 48789633272,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+        "head_sha": "510cb49d05aa4d5a4e31366de9fab3fca373fb59"
+      }
+    },
+    "outer": {
+      "bytes": 86425458,
+      "sha256": "90fd1299790d22dfa62efd62c9221428f48d29ba7b5a5c3f7c7e7d103b60fe7a",
+      "entries": 17,
+      "allEntriesRegular": true
+    },
+    "inner": {
+      "bytes": 82072580,
+      "sha256": "cd6aab3399a1c72cb5872ffd2187c360facd54a2c559df0eed6dce327990fb6c",
+      "entries": 28872,
+      "expandedBytes": 357832407,
+      "allEntryCRCsAndHashesRead": true
+    },
+    "rootBinaryCustody": "Root performed the single provider download, full outer SHA/CRC/index and complete inner byte/CRC/SHA reads. Reviewer did not duplicate the binary fetch; it independently full-fetched and hashed every published record and compared all metadata rows.",
+    "descriptor": {
+      "gitBlob": "0b81ae84aa44863766ca4c62ed390be68750c375",
+      "bytes": 5291613,
+      "sha256": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+      "schemaVersion": 1,
+      "inputSHA256": "a06f86ed9eb99541673e17c5faa7757757e3d1d55e0aa57db8064d32afa4549d",
+      "engines": [
+        "expo",
+        "nativescript",
+        "scriptwidget"
+      ],
+      "nativeBinaries": "Native host binaries are installed by the host build. This SDK contains original JavaScript and declaration sources."
+    },
+    "sourceInputs": {
+      "gitBlob": "43b8567ec84ef48375adfb378286ab71d2e60411",
+      "bytes": 78357,
+      "sha256": "a06f86ed9eb99541673e17c5faa7757757e3d1d55e0aa57db8064d32afa4549d",
+      "rows": 466,
+      "uniquePaths": 466,
+      "exactJSONSerialization": true,
+      "digestRecomputed": true,
+      "limit": "No new full-body fetch of all 466 source inputs is claimed. Exact provider checkout, recorded source patch and critical source hashes establish provenance; all ordered input rows are preserved completely."
+    },
+    "index": {
+      "gitBlob": "cc33b3e356dfcbf27b8566358d3c2e1d92e98bbb",
+      "bytes": 7417000,
+      "sha256": "aa4441938f357473ec974484c91fe3bf9d54ab62161e0cd100b8b3fb2c8ae5fb",
+      "rows": 28872,
+      "uniqueCanonicalPaths": 28872,
+      "expandedBytes": 357832407,
+      "invalidPathsOrHashRows": 0,
+      "regularModes": [
+        33188,
+        33261
+      ]
+    },
+    "payloadChecks": {
+      "declaredSDKFiles": 25759,
+      "SDKFilesWithDescriptor": 25760,
+      "sizeOrHashMismatches": 0,
+      "unexpectedSDKFiles": 0,
+      "installerFilesCompared": 25567,
+      "installerMismatches": 0,
+      "compilerAndConfigPaths": [
+        {
+          "engine": "expo",
+          "typescriptPath": "expo/node_modules/typescript/lib/typescript.js",
+          "configPath": "expo/tsconfig.json",
+          "bothExist": true,
+          "compilerIdentity": {
+            "packageName": "@typescript/typescript6",
+            "packageVersion": "6.0.2",
+            "compilerVersion": "6.0.3"
+          }
+        },
+        {
+          "engine": "nativescript",
+          "typescriptPath": "nativescript/node_modules/typescript/lib/typescript.js",
+          "configPath": "nativescript/tsconfig.json",
+          "bothExist": true,
+          "compilerIdentity": {
+            "packageName": "typescript",
+            "packageVersion": "5.9.3",
+            "compilerVersion": "5.9.3"
+          }
+        },
+        {
+          "engine": "scriptwidget",
+          "typescriptPath": "expo/node_modules/typescript/lib/typescript.js",
+          "configPath": "scriptwidget/tsconfig.json",
+          "bothExist": true,
+          "compilerIdentity": {
+            "packageName": "@typescript/typescript6",
+            "packageVersion": "6.0.2",
+            "compilerVersion": "6.0.3"
+          }
+        }
+      ],
+      "TestsIntentionallyRemoved": true,
+      "buildOnlyPegjsFiles": 0
+    },
+    "hostSource": {
+      "count": 48,
+      "completeSetExact": true,
+      "allDirectoryGitAndIndexIdentitiesExact": true,
+      "mapping": "Archive root *.mjs plus package.json, package-lock.json, runtime-dependency-overrides.json, host-dependency-patches.json, UNICODE-LICENSE.txt and PEGJS-LICENSE.txt map to the same names under AI_HLY/Downstream/RuntimeCore/Node/Host/ at 510.",
+      "dependencyPatchHashes": [
+        {
+          "path": "node_modules/@yarnpkg/shell/lib/index.js",
+          "expected": "778e241389156a5165ea64e40a5f26b05a718ff7d87cfbc30605031a95590dfd",
+          "actual": "778e241389156a5165ea64e40a5f26b05a718ff7d87cfbc30605031a95590dfd",
+          "exact": true
+        },
+        {
+          "path": "node_modules/@yarnpkg/shell/lib/index.d.ts",
+          "expected": "3e28fdc88f00ea6fb811697dc58e34244f08788d241e9122a54e27d0ef248ef7",
+          "actual": "3e28fdc88f00ea6fb811697dc58e34244f08788d241e9122a54e27d0ef248ef7",
+          "exact": true
+        },
+        {
+          "path": "node_modules/@yarnpkg/parsers/lib/shell.js",
+          "expected": "35d8582e121e974a0bd611fd2e628f5ea7c992ada05fc584b8eb1be57c575e85",
+          "actual": "35d8582e121e974a0bd611fd2e628f5ea7c992ada05fc584b8eb1be57c575e85",
+          "exact": true
+        },
+        {
+          "path": "node_modules/@yarnpkg/parsers/lib/grammars/shell.pegjs",
+          "expected": "7471bb6efa3ffc8cafeeb73ae5443121d8f98fd55c12e04e3d2595f3ff25024f",
+          "actual": "7471bb6efa3ffc8cafeeb73ae5443121d8f98fd55c12e04e3d2595f3ff25024f",
+          "exact": true
+        },
+        {
+          "path": "node_modules/@yarnpkg/parsers/lib/grammars/shell.js",
+          "expected": "cc894ae3938649fc62037e0a574ad3cded99c9771e4e042a2d893185789a47ef",
+          "actual": "cc894ae3938649fc62037e0a574ad3cded99c9771e4e042a2d893185789a47ef",
+          "exact": true
+        }
+      ],
+      "licenseHashes": [
+        {
+          "path": "UNICODE-LICENSE.txt",
+          "expected": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+          "actual": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+          "exact": true
+        },
+        {
+          "path": "PEGJS-LICENSE.txt",
+          "expected": "e56890ff38a31e1adc0617f57c23056289dd27a9ff6263eaf6137dacd1253d9d",
+          "actual": "e56890ff38a31e1adc0617f57c23056289dd27a9ff6263eaf6137dacd1253d9d",
+          "exact": true
+        }
+      ],
+      "orderedSourceMapping": {
+        "rows": 48,
+        "sha256": "a73a847d2f90aaf1bb44ec4c19982c9351cc3a70dd011293a9d09234ed844d06",
+        "encoding": "JSON.stringify of path/archivePath/gitBlob/bytes/sha256/gitDirectoryExact/indexExact records in nested receipt order; all rows are independently joined to exact 510 Git directory metadata and preserved in b204's archivedHostSourceRows."
+      }
+    },
+    "guides": {
+      "rows": 27,
+      "unchangedCurrentGit": 26,
+      "allIndexIdentitiesExact": true,
+      "onlyGeneratedGuide": [
+        {
+          "path": "docs/miniapp-sdk/extension-reachability.md",
+          "gitBlob": "96124eb62a7b7ba3ac21a36e51a4b738691c269d",
+          "indexExact": true,
+          "gitDirectoryExact": false,
+          "declaredGenerated": true,
+          "generatedExact": true
+        }
+      ]
+    },
+    "collectionClosure": [
+      {
+        "atUTC": "2026-12-11T13:54:41.793764+00:00",
+        "pid": 1282205,
+        "pidPresent": false,
+        "pg": 1282205,
+        "pgPresent": false
+      },
+      {
+        "atUTC": "2026-12-11T13:54:42.794050+00:00",
+        "pid": 1282205,
+        "pidPresent": false,
+        "pg": 1282205,
+        "pgPresent": false
+      }
+    ],
+    "durableArchiveLimit": {
+      "providerExpiryUTC": "2026-12-25T13:16:27Z",
+      "rootOwnedLocalArtifactRetained": true,
+      "encryptedArchive": "NOT_YET_UPLOADED_OR_RESTORED"
+    }
+  },
+  "installers": {
+    "receipts": [
+      {
+        "engine": "expo",
+        "gitBlob": "32f9a88a88d4790a8030adeda06b2435fd6d81eb",
+        "inputs": {
+          "schemaVersion": 1,
+          "packageSHA256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+          "lockSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "policySHA256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+          "node": "24.5.0",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "packageHashExact": true,
+        "lockHashExact": true,
+        "policyHashExact": true,
+        "packages": 645,
+        "files": 19598,
+        "packageRowsUnique": true,
+        "fileRowsUnique": true,
+        "fileSyntaxValid": true,
+        "packageGraphMismatches": [],
+        "contentSHA256": "8b67f9dc25408ef7294bf7a25e38d0157f9aeabce81ca8421880cd9b24a783a6",
+        "command": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--prefix",
+          "/home/runner/work/hanlin-ai/hanlin-ai/Scripts/Expo"
+        ]
+      },
+      {
+        "engine": "nativescript",
+        "gitBlob": "2b9e24da663bdfcb1fe6d9bb48beaecd3250c106",
+        "inputs": {
+          "schemaVersion": 1,
+          "packageSHA256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b",
+          "lockSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "policySHA256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+          "node": "24.5.0",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "packageHashExact": true,
+        "lockHashExact": true,
+        "policyHashExact": true,
+        "packages": 142,
+        "files": 5969,
+        "packageRowsUnique": true,
+        "fileRowsUnique": true,
+        "fileSyntaxValid": true,
+        "packageGraphMismatches": [],
+        "contentSHA256": "8d43f75c06f7402781e73d28a7994592ea2816a8b88255abd964184e9e780ea3",
+        "command": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--prefix",
+          "/home/runner/work/hanlin-ai/hanlin-ai/Scripts/NativeScript"
+        ]
+      }
+    ],
+    "descriptorJoins": [
+      {
+        "engine": "expo",
+        "descriptorInputExact": true,
+        "descriptorFileCountExact": true,
+        "descriptorContentHashExact": true,
+        "commandExact": true
+      },
+      {
+        "engine": "nativescript",
+        "descriptorInputExact": true,
+        "descriptorFileCountExact": true,
+        "descriptorContentHashExact": true,
+        "commandExact": true
+      }
+    ],
+    "allOriginalInstallationFilesMatchNestedIndex": true,
+    "originalDeclarationCorrections": [
+      {
+        "path": "node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts",
+        "bytes": 1275,
+        "sha256": "aed96d9f0b4b196eb342fdc5c0e952025cdcbb894179360d00319bc9c2b37b4c",
+        "correctedSHA256": "aed96d9f0b4b196eb342fdc5c0e952025cdcbb894179360d00319bc9c2b37b4c",
+        "exact": true
+      },
+      {
+        "path": "node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts",
+        "bytes": 1011,
+        "sha256": "51500c381dc135aba8268f7af110fb2cc657a0db9c823ec8555f0b9231de0272",
+        "correctedSHA256": "51500c381dc135aba8268f7af110fb2cc657a0db9c823ec8555f0b9231de0272",
+        "exact": true
+      },
+      {
+        "path": "node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts",
+        "bytes": 4098,
+        "sha256": "9f09899132976f3110b403314e07e1a0157459e9f2194259df42094e4114dbaf",
+        "correctedSHA256": "9f09899132976f3110b403314e07e1a0157459e9f2194259df42094e4114dbaf",
+        "exact": true
+      },
+      {
+        "path": "node_modules/@nativescript/react-native/types/ios/Runtime.d.ts",
+        "bytes": 1268130,
+        "sha256": "0ec1d58c4bc38f66f8ff77bf03240c304f5e74b5ac17b923de8976f45a68f0cc",
+        "correctedSHA256": "0ec1d58c4bc38f66f8ff77bf03240c304f5e74b5ac17b923de8976f45a68f0cc",
+        "exact": true
+      },
+      {
+        "path": "node_modules/@nativescript/react-native/types/ios/UIKit.d.ts",
+        "bytes": 831181,
+        "sha256": "fde14e711cf6a496d48ba026cc022808df3bce202eec8a0d5521efc72f23d837",
+        "correctedSHA256": "fde14e711cf6a496d48ba026cc022808df3bce202eec8a0d5521efc72f23d837",
+        "exact": true
+      }
+    ],
+    "mappingSource": {
+      "gitBlob": "1375ddf6c60c384585a5cfa7af77646831852154",
+      "bytes": 7527,
+      "sha256": "29ee92b2d9fef04f1d6b364c59ee03d787abc05b629f931809733c23b054e778"
+    }
+  },
+  "documentation": {
+    "report": {
+      "gitBlob": "e1b9334f87813185ed46d4b392a2321580792df7",
+      "bytes": 21475,
+      "sha256": "58e1710eced5097218baa75e918c418cbaad8c0eeea74370f2d85292c2eece28"
+    },
+    "status": "EXECUTED_PASS",
+    "sdk": {
+      "manifestSHA256": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+      "inputSHA256": "a06f86ed9eb99541673e17c5faa7757757e3d1d55e0aa57db8064d32afa4549d"
+    },
+    "sourceBlocks": 14,
+    "jsonBlocks": 7,
+    "excludedBlocks": 10,
+    "all31ExactBlockIdentities": true,
+    "documents": [
+      {
+        "path": "docs/hanlin-expo-runtime.md",
+        "gitBlob": "1fdbe98aecc198f29e8305e8f8a28efc581bc7d2",
+        "sha256": "14ba327519fd1b16c72f398eefcbbb4058eaf7682ba98f267807a5c462939808",
+        "archiveExact": true,
+        "descriptorExact": true
+      },
+      {
+        "path": "docs/hanlin-nativescript-guide.md",
+        "gitBlob": "e6b42029ea2770ca5463f42e731eeed89daece36",
+        "sha256": "5545b69b00e47508121c2d80a7b44241b854a7abad4019cc70696d6c0da8d1c6",
+        "archiveExact": true,
+        "descriptorExact": true
+      },
+      {
+        "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+        "gitBlob": "db3c6b94cb54fb5522c33fb883606d4077c9c47a",
+        "sha256": "ad60d1d40ce5f6e01aebb626687e6269cfc29b19944eb850af1a2a5d4a64ce55",
+        "archiveExact": true,
+        "descriptorExact": true
+      },
+      {
+        "path": "docs/miniapp-sdk/SCRIPTWIDGET_CONTROLS.md",
+        "gitBlob": "c614711916c6f09351e81a0600029e134ffec019",
+        "sha256": "1a22bcd767f2747a6e522fae41c4ef245594ad43ecacf85bed768c1912f34064",
+        "archiveExact": true,
+        "descriptorExact": true
+      },
+      {
+        "path": "docs/miniapp-sdk/AUTHORING_WORKFLOW.md",
+        "gitBlob": "45b2b02fbce73d7cf29825f40bdac0c1217c70c3",
+        "sha256": "51963f2477e3933e8ed1a4b68969b2ad07ca763ec2bfc10471859c8dcc44dd28",
+        "archiveExact": true,
+        "descriptorExact": true
+      },
+      {
+        "path": "docs/miniapp-sdk/README.md",
+        "gitBlob": "655df7d6e01de6b53051d8368db02294d37e7df8",
+        "sha256": "490fcfd05965cbebb7334169bece0391481425e6c5d1b8cda41b8b5e1017f329",
+        "archiveExact": true,
+        "descriptorExact": true
+      }
+    ],
+    "checkerInputs": [
+      {
+        "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+        "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6"
+      },
+      {
+        "path": "Scripts/MiniApps/authoring-examples.json",
+        "sha256": "d8469b87a409b1a627ee2883215a06d83ac7776e9f95dc0e9187559fcbd6a6c3"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      }
+    ],
+    "originalScaffoldHashes": {
+      "count": 10,
+      "allExact": true,
+      "sha256": "fa49a80fe96e75bb824c21ddf1e29de8f1e2cf5ebfc7dfb6ddc69e3e380966d0",
+      "identityVector": "JSON.stringify of name/contexts as compared from unchanged checker literal definitions; full actual rows remain in guide report."
+    },
+    "projects": [
+      {
+        "name": "expo-guide",
+        "engine": "expo",
+        "succeeded": true,
+        "diagnostics": [],
+        "typecheck": {
+          "strict": true,
+          "checkJs": false,
+          "skipLibCheck": false,
+          "dependencyDeclarationsChecked": true
+        },
+        "compilerVersion": "6.0.3",
+        "manifestSHA256": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+        "snippets": [
+          "expo.app",
+          "expo.registration",
+          "expo.script",
+          "workflow.descriptor"
+        ]
+      },
+      {
+        "name": "nativescript-guide",
+        "engine": "nativescript",
+        "succeeded": true,
+        "diagnostics": [],
+        "typecheck": {
+          "strict": true,
+          "checkJs": true,
+          "skipLibCheck": true,
+          "dependencyDeclarationsChecked": false
+        },
+        "compilerVersion": "5.9.3",
+        "manifestSHA256": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+        "snippets": [
+          "ns.construction",
+          "ns.initializers",
+          "ns.factories",
+          "ns.properties",
+          "ns.callbacks",
+          "ns.presentation",
+          "ns.tabs",
+          "ns.swiftui-provider",
+          "ns.tsconfig",
+          "ns.script",
+          "ns.package",
+          "readme.descriptor"
+        ]
+      },
+      {
+        "name": "scriptwidget-guide",
+        "engine": "scriptwidget",
+        "succeeded": true,
+        "diagnostics": [],
+        "typecheck": {
+          "strict": true,
+          "checkJs": true,
+          "skipLibCheck": false,
+          "dependencyDeclarationsChecked": true
+        },
+        "compilerVersion": "6.0.3",
+        "manifestSHA256": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+        "snippets": [
+          "widget.services",
+          "widget.http",
+          "widget.presentation"
+        ]
+      },
+      {
+        "name": "scriptwidget-controls",
+        "engine": "scriptwidget",
+        "succeeded": true,
+        "diagnostics": [],
+        "typecheck": {
+          "strict": true,
+          "checkJs": true,
+          "skipLibCheck": false,
+          "dependencyDeclarationsChecked": true
+        },
+        "compilerVersion": "6.0.3",
+        "manifestSHA256": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+        "snippets": [
+          "controls.manifest",
+          "controls.handler"
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "id": "expo.architecture",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "expo.inventory-flow",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "expo.host-delegate",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "expo.host-modifier",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "expo.layout",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "ns.layout",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "widget.regeneration-commands",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "widget.snippet-result",
+        "status": "NOT_RUN",
+        "sha256": "9bcfd3cfb80e6e211dfbfb3484cb48ac2ce38b0f1659e660e4cc8b06c1032a0a",
+        "reason": "Contextual ScriptWidget native-presentation result call. Assigned to the original scriptwidget-services.test.mjs compiler fixture, which extracts this exact labelled guide body; not independently typechecked or executed by the guide checker."
+      },
+      {
+        "id": "widget.expo-result-effect",
+        "status": "NOT_RUN",
+        "sha256": "8d43ec0334b9aee96f95b2813a2c2645f4990cd43ad038fb753922e8b862a657",
+        "reason": "Return-body excerpt from an existing Expo Widgets callback whose props and value are supplied by that callback. Assigned to the original scriptwidget-services.test.mjs compiler fixture with the actual NativePresentationPropsEffect and WidgetActionJSON types; not independently typechecked or executed by the guide checker."
+      },
+      {
+        "id": "workflow.commands",
+        "status": "NOT_RUN"
+      }
+    ],
+    "registration": {
+      "expectedName": "main",
+      "registrations": [
+        "main"
+      ],
+      "nativeSessionSHA256": "8de104715db099ce1087971032575e3a29d42f0feb940b5a70765ab72d44e9b5",
+      "mode": "source-contract-check",
+      "nativeLaunch": "NOT_RUN",
+      "nativePath": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift"
+    },
+    "boundary": {
+      "code": "Original TypeScript semantic checking through the public authoring validator; source is not executed.",
+      "json": "Descriptors and compiler config are consumed by the production authoring path. Script/package metadata excerpts are parsed loader fields, not a full native prepared-package validation. Only widget.json runs the exported original manifest semantic validator.",
+      "shells": "Repository commands and path placeholders are classified instructions, not executed shell examples.",
+      "nativeLaunch": "NOT_RUN",
+      "deviceOperations": "NOT_RUN",
+      "networkCalls": "NOT_RUN"
+    },
+    "contextualResultExamples": "The two exact labelled result fragments are deliberately excluded by this checker. Their separate focused compiler evidence 1bacf4855f572f06fb7f526c7c314da9d79a0c51 remains a distinct one-case result and is not counted here.",
+    "dependencyPolicy": "NativeScript retains strict source/checkJs with skipLibCheck:true and dependencyDeclarationsChecked:false. Expo and ScriptWidget retain skipLibCheck:false. No claim that NativeScript dependency declaration bodies were revalidated.",
+    "blockIdentityVector": {
+      "rows": 31,
+      "sha256": "2b1af501f6e5a1f7ca3c051823bd9310d6b0f64ffcf113974699dcb075994518",
+      "encoding": "JSON.stringify of independently extracted id/document/language/kind/bytes/sha256 in original inventory order; complete actual per-block identities remain in guide report."
+    }
+  },
+  "generatedSourceChanges": {
+    "recordedStatus": "Exactly docs/miniapp-sdk/extension-reachability.json, extension-reachability.md and source-inventory.json are modified.",
+    "exactChange": "Each complete file differs from exact current Git only by its single sourceCommit value 2aae6add681965db0d03fed5c6da608e669ffa13 -> 510cb49d05aa4d5a4e31366de9fab3fca373fb59. The full bodies were reconstructed only for identity checking; their hashes match both actual nested payload index and ordered sourceInputs.",
+    "records": [
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "computedGit": "fd858d5e31474555a07d2728d486f44b355a3384",
+        "expectedSHA": "e668aaa77949e223a3b9791d56bbc5baa6963480db4c993d5550b9f4bb24e098",
+        "archivePresent": true,
+        "archiveSHA": "e668aaa77949e223a3b9791d56bbc5baa6963480db4c993d5550b9f4bb24e098",
+        "archiveExact": true,
+        "inputPresent": true,
+        "inputSHA": "e668aaa77949e223a3b9791d56bbc5baa6963480db4c993d5550b9f4bb24e098",
+        "inputExact": true
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "computedGit": "bc9648a7b12261d2ced2e579e435501669faac04",
+        "expectedSHA": "ff3336a7bd6dd3cfaf56f9efa2472d330b84e278e3e69289e589078334db5d69",
+        "archivePresent": true,
+        "archiveSHA": "ff3336a7bd6dd3cfaf56f9efa2472d330b84e278e3e69289e589078334db5d69",
+        "archiveExact": true,
+        "inputPresent": true,
+        "inputSHA": "ff3336a7bd6dd3cfaf56f9efa2472d330b84e278e3e69289e589078334db5d69",
+        "inputExact": true
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "computedGit": "96124eb62a7b7ba3ac21a36e51a4b738691c269d",
+        "expectedSHA": "165782dd41484671c2b4ad64d9752d9b525d58c6b49cafb650c0da91d6e7e880",
+        "archivePresent": true,
+        "archiveSHA": "165782dd41484671c2b4ad64d9752d9b525d58c6b49cafb650c0da91d6e7e880",
+        "archiveExact": true,
+        "inputPresent": true,
+        "inputSHA": "165782dd41484671c2b4ad64d9752d9b525d58c6b49cafb650c0da91d6e7e880",
+        "inputExact": true
+      }
+    ],
+    "cleanWorktreeClaim": false
+  },
+  "hostFingerprint": {
+    "recordedSourceInputsHash": "bc16d2ffabfd436ea053909d3b910ff3ff4affaa51fc443c1e1ff45220a60eb8",
+    "originalRecipe": "SHA256 starts with sorted JSON of actual Node versions/platform/arch, then SDK input SHA, complete Host tree excluding node_modules/.git/.DS_Store, four original build scripts, two HostGrammarTools inputs and RuntimeNetworkFixtures.",
+    "independentRecomputeOfFullNodeFingerprint": false,
+    "reason": "The original actual producer computed this hash and validated the packed archive. Published host-metadata retains the hash; no complete process.versions JSON or independent refetch of the entire Host test input closure is added by this review."
+  },
+  "acceptanceLimits": [
+    "Accepted: this exact Ubuntu x64 Node 24.5.0 Host cohort, original packed JITless smoke, complete three-engine SDK artifact byte/provenance joins, and four static authoring-guide projects.",
+    "The six original native/planner/publisher jobs are actually skipped. No Apple build, Swift compiler, simulator, app, OS UI, native engine execution, rich Snippet or Share roundtrip is accepted.",
+    "The one greater-than-300-second Host case is skipped. No long-duration claim.",
+    "TypeScript guide checking does not execute guide app code; metadata excerpts are loader-field/config checks, and only widget.json uses the original manifest semantic validator.",
+    "This Ubuntu Host-only job/artifact cannot satisfy the unchanged restore_host_proof.py Mac miniapps job/required-step/app-split artifact/toolchain gates. Native reuse remains subject to exact original source, SDK, Node, artifact and platform fingerprints.",
+    "Root reported an intermediate optional archive-helper metadata permission failure after Expo publication. Its completed publication is valid; that earlier whole collector is not promoted to success. The final nested receipt is separate and successful.",
+    "No direct binary re-download, product execution, source modification, credential access or ref operation was performed by this reviewer. The only planned write is this unreferenced review blob."
+  ],
+  "findings": [],
+  "requestedSourceCorrection": null
+}

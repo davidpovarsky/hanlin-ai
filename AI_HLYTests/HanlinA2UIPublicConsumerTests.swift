@@ -1,6 +1,7 @@
 #if HANLIN_A2UI_POC
 import AI_Hanlin
 import A2UICore
+import A2UIJSON
 import A2UISwiftUI
 import AISDKProvider
 import BasicCatalogSwiftUI
@@ -37,7 +38,7 @@ enum A2UICatalogConfigurationFixture {
             "id":{"type":"string","maxLength":128},
             "component":{"const":\(quotedName)},
             "label":{"type":"string"},
-            "value":{"anyOf":[
+            "value":{"$ref":"https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString","anyOf":[
               {"type":"string"},
               {"type":"object","properties":{"@path":{"type":"string"}},
                "required":["@path"],"additionalProperties":false}
@@ -46,7 +47,7 @@ enum A2UICatalogConfigurationFixture {
           "required":["component","label","value"],
           "additionalProperties":false
         }
-        """))
+        """, remoteSchemas: A2UICommonSchema.allSchemas))
         return ComponentImplementation(api: api) { node in
             onBuild(node)
             return A2UITextField(node: node)

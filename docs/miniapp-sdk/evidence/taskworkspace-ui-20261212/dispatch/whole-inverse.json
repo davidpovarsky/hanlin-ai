@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "OriginalMountedTaskWorkspaceDispatchSourceProposal",
+  "verdict": "SOURCE_ONLY_ONE_PROPOSED_POST_NO_HOST_OR_DISPATCH",
+  "repository": "davidpovarsky/hanlin-ai",
+  "source": {
+    "git": "99d847a47ab5ff6ba51140421686bab2e84b8d14",
+    "bytes": 2398,
+    "sha256": "56b200495f7ea31598399edcf9f2de65dc8d399e65729fa0938cf561cfb26421"
+  },
+  "inputs": {
+    "git": "6bc394e6e1473cf968fbb2a35d4855cc8e5629fc",
+    "bytes": 7570,
+    "sha256": "6815dafc1d79c7a8b6158efb6fa90be4918f9291f1dec87fb6d20a967af8302e"
+  },
+  "strictPatch": {
+    "git": "527be0091863ca4d931f4d853bbc127f20c76e6e",
+    "bytes": 3897,
+    "sha256": "e11f8faf170c09f96ed196c500fdf11d7e91397ef7b27a0184c7043981599cb4"
+  },
+  "inputJoin": {
+    "git": "b16f8efcad3cce8529a042fbb66b4bb3b35d286d",
+    "bytes": 16592,
+    "sha256": "52af62af7259991a152264ccbd508b2b1235b049ff5d14d5a74bf1e7f91dd1ff"
+  },
+  "originalDispatcher": {
+    "git": "d3dba93a70063f5c7162872144c3d0cf730ab4b3",
+    "bytes": 1404,
+    "sha256": "1c2ed2dfa90f4046330d8574cc16a4d4d729ed70e78d4fd14139eb254c96fefb"
+  },
+  "delta": {
+    "completeSequentialGroups": [
+      {
+        "label": "One fixed candidate source identity",
+        "offsetUTF8": 117,
+        "before": "EXPECTED=json.loads(\"{\\\"baseline\\\":{\\\"arm\\\":\\\"baseline\\\",\\\"branch\\\":\\\"qa/bridge-locale-baseline-20261212-3be487f3\\\",\\\"sha\\\":\\\"876ee907ec14455088314f87cf5fb57f99beba46\\\"},\\\"candidate\\\":{\\\"arm\\\":\\\"candidate\\\",\\\"branch\\\":\\\"qa/bridge-locale-candidate-20261212-3be487f3\\\",\\\"sha\\\":\\\"234980f87b764bc800878c82f8d0009799a9cc04\\\"}}\")",
+        "after": "EXPECTED=json.loads(\"{\\\"candidate\\\":{\\\"arm\\\":\\\"candidate\\\",\\\"branch\\\":\\\"fix/coherent-widget-runtime-20261211-3be487f3\\\",\\\"sha\\\":\\\"3657b16492ab3309b52c689d56a984369c449c11\\\"}}\")",
+        "beforeDocument": {
+          "git": "d3dba93a70063f5c7162872144c3d0cf730ab4b3",
+          "bytes": 1404,
+          "sha256": "1c2ed2dfa90f4046330d8574cc16a4d4d729ed70e78d4fd14139eb254c96fefb"
+        },
+        "afterDocument": {
+          "git": "5b4e3a03880ecc65cbbc22103a082bfb7fd4e53e",
+          "bytes": 1257,
+          "sha256": "f2cfc50eb8ab37d8b21f002ebaea5000ca06c8dffad3278cb880df2ac568aa0d"
+        }
+      },
+      {
+        "label": "Exactly one original dispatch item",
+        "offsetUTF8": 294,
+        "before": "items=json.loads(sys.argv[1])\n",
+        "after": "items=json.loads(sys.argv[1])\nassert items==[EXPECTED[\"candidate\"]]\n",
+        "beforeDocument": {
+          "git": "5b4e3a03880ecc65cbbc22103a082bfb7fd4e53e",
+          "bytes": 1257,
+          "sha256": "f2cfc50eb8ab37d8b21f002ebaea5000ca06c8dffad3278cb880df2ac568aa0d"
+        },
+        "afterDocument": {
+          "git": "50196f149e4b2b596ad76089ea3271024499d8e4",
+          "bytes": 1295,
+          "sha256": "054dabd351b9fe0919ed2bf3e7b9187b39571279f115f713f3139ae74cd870af"
+        }
+      },
+      {
+        "label": "Original workflow's complete declared input map",
+        "offsetUTF8": 417,
+        "before": " request={\"ref\":item[\"branch\"],\"inputs\":{\"validation_scope\":\"bridge-package\",\"package_test_filter\":\"MiniAppCatalogLocaleIdentifierTests\",\"simulator_suite\":\"all\",\"simulator_tests\":\"\"}}",
+        "after": " request={\"ref\":item[\"branch\"],\"inputs\":{\"composer_validation_only\":\"false\",\"composer_expected_sha\":\"\",\"nativescript_metadata_validation_only\":\"false\",\"runtime_job_foundation_only\":\"false\",\"markdown_renderer_validation_only\":\"false\",\"code_fence_webkit_validation_only\":\"false\",\"diagnostics_capture_validation_only\":\"false\",\"scripting_package_test_filter\":\"\",\"testflight_upload\":\"false\",\"testflight_existing_build_number\":\"\",\"testflight_audience_source_build\":\"\",\"runtime_bundle_only\":\"false\",\"runtime_bundle_artifact_run_id\":\"\",\"runtime_publish_release\":\"false\",\"runtime_reuse_artifacts_run_id\":\"\",\"phase1_validation_only\":\"false\",\"fast_validation_only\":\"false\",\"nativescript_poc_only\":\"false\",\"force_clean_build\":\"false\",\"measure_warm_rebuild\":\"false\",\"simulator_e2e_only\":\"false\",\"full_validation\":\"false\",\"compare_base_sha\":\"\",\"target_validation_group\":\"a2ui_media_replay_ui\",\"exact_test_selector\":\"testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding,testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure,testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority,testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions,testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner,testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction\"}}",
+        "beforeDocument": {
+          "git": "50196f149e4b2b596ad76089ea3271024499d8e4",
+          "bytes": 1295,
+          "sha256": "054dabd351b9fe0919ed2bf3e7b9187b39571279f115f713f3139ae74cd870af"
+        },
+        "afterDocument": {
+          "git": "822a394883e9f88a1e1025970a05340fd7c96bde",
+          "bytes": 2398,
+          "sha256": "dcbb6c59aa9bbd386d8fe202df4e18d6d2292a6a3d30f21bf3326fc1070f9a90"
+        }
+      },
+      {
+        "label": "Original mounted workflow ID in API endpoint",
+        "offsetUTF8": 1856,
+        "before": "actions/workflows/360824688/dispatches",
+        "after": "actions/workflows/310046367/dispatches",
+        "beforeDocument": {
+          "git": "822a394883e9f88a1e1025970a05340fd7c96bde",
+          "bytes": 2398,
+          "sha256": "dcbb6c59aa9bbd386d8fe202df4e18d6d2292a6a3d30f21bf3326fc1070f9a90"
+        },
+        "afterDocument": {
+          "git": "49fd39993d2ecb6d1a909a22a73b941495ce4088",
+          "bytes": 2398,
+          "sha256": "d3332c22803803a65ecacd6d0b501a349c45ab4526b43c115c145eaa3e33a861"
+        }
+      },
+      {
+        "label": "Same original workflow ID in terminal record",
+        "offsetUTF8": 2074,
+        "before": "\"workflow\":360824688",
+        "after": "\"workflow\":310046367",
+        "beforeDocument": {
+          "git": "49fd39993d2ecb6d1a909a22a73b941495ce4088",
+          "bytes": 2398,
+          "sha256": "d3332c22803803a65ecacd6d0b501a349c45ab4526b43c115c145eaa3e33a861"
+        },
+        "afterDocument": {
+          "git": "99d847a47ab5ff6ba51140421686bab2e84b8d14",
+          "bytes": 2398,
+          "sha256": "56b200495f7ea31598399edcf9f2de65dc8d399e65729fa0938cf561cfb26421"
+        }
+      }
+    ],
+    "allFiveForwardAndReverse": true,
+    "wholeParentRecovered": true,
+    "wholeStrictPatch": {
+      "hunks": 1,
+      "beforeLines": 11,
+      "afterLines": 12,
+      "forward": true,
+      "reverse": true
+    }
+  },
+  "scope": [
+    "Only the fixed candidate row, exact original workflow ID and its complete25-input data replace the former two-arm Bridge dispatch data.",
+    "One explicit input-list equality assertion is an additional narrow multiplicity guard; this is not described as literal-only.",
+    "Original UID999/hostname guards, /usr/bin/gh stdin subprocess.run timeout15, terminal fields,2000-character stdout/stderr slices and nonzero exit behavior are retained.",
+    "45-second outer maximum is the prospective original Root route, not an alarm implemented by this script.",
+    "No internal fresh ref GET exists in the original source. Root must supply the actual freshly read candidate identity before invocation and join the provider's actual checkout afterward.",
+    "No POST/host/ref/CI test invocation occurred during authoring; source/input/patch and input-join evidence were published as immutable Git blobs only."
+  ],
+  "exactCandidate": {
+    "commit": "3657b16492ab3309b52c689d56a984369c449c11",
+    "tree": "a75fb189391e45edbce1edaa90fc5bfbd1df34b0",
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3"
+  },
+  "sourceReadback": {
+    "source": true,
+    "inputs": true,
+    "strictPatch": true,
+    "inputJoin": true
+  },
+  "acceptance": {
+    "dispatchAuthorized": false,
+    "dispatchAccepted": false,
+    "runID": null,
+    "testsExecuted": 0,
+    "wholePackagesEqualityClaimed": false
+  }
+}

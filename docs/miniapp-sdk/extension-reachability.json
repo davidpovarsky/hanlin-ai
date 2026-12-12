@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "2aae6add681965db0d03fed5c6da608e669ffa13",
+  "sourceCommit": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
   "uncommittedSourcePaths": [],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
@@ -32,7 +32,7 @@
     },
     {
       "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
-      "sha256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07"
+      "sha256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99"
     },
     {
       "path": "AI_HLY/Downstream/NativeScript/HanlinNativeServicesBridge.swift",
@@ -48,7 +48,7 @@
     },
     {
       "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-      "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      "sha256": "d5002c82603d8f352a4c1266ac6682a5aead3725669222d35d41a5bcbeb7db5b"
     },
     {
       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
@@ -180,7 +180,7 @@
     },
     {
       "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
-      "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432"
+      "sha256": "bb06fc8a54ede28f13c226ac9d67ee5a9cf12bc998ee45d2073c4e234f4a20c5"
     },
     {
       "path": "Packages/HanlinExpoUI/src/widget-types.ts",
@@ -216,11 +216,11 @@
     },
     {
       "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
-      "sha256": "21521b61e9497e0f85394c938e7232035f913f577e8393c805de24a04b573b7b"
+      "sha256": "3ea0d9218fd204b3849fbe9bdbecf417946ac98b7314f900569b9612852e5882"
     },
     {
       "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
-      "sha256": "5f6c50bc664c6c3c97694c79849218b9d4dd81e8f3416b59aa9d34bc23cef801"
+      "sha256": "3360f2f12400cc912730c6fc0cb8720bbe0204668a6f9d87173ab3b7041e20b3"
     },
     {
       "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
@@ -228,7 +228,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
-      "sha256": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281"
+      "sha256": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
@@ -284,7 +284,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
-      "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e"
+      "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetControls.swift",
@@ -320,7 +320,7 @@
     },
     {
       "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
-      "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5"
+      "sha256": "75898b59cfa2fe827077e85bc3bc727e8a15df7bfddedca85eb172715e9e3cf0"
     },
     {
       "path": "Scripts/Audit/miniapp-runtime-contract.mjs",
@@ -771,7 +771,7 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
       "line": 53,
       "anchor": "public func perform()",
-      "sha256": "3d7607cc245162f60963e9c718e3638744c8bfb01602b5a997069d28d688ada4"
+      "sha256": "be0804084f741109e0cb98b3acca8ae48c9cc5006f5d08f28da291d6f4072dd0"
     },
     "extensionQueue": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
@@ -967,9 +967,9 @@
     },
     "requestBroker": {
       "file": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
-      "line": 164,
+      "line": 187,
       "anchor": "public func request(",
-      "sha256": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281"
+      "sha256": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d"
     },
     "nativeBridge": {
       "file": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeServicesBridge.h",
@@ -1191,7 +1191,7 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
       "line": 6,
       "anchor": "public struct HanlinGetInvocationResultIntent",
-      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891"
+      "sha256": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d"
     },
     "nativeExactReceipt": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "kind": "TASKWORKSPACE_FAILURE_AUTHOR_FULL_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receipt": "6b718ed6d6702a72073050fdba1d6aaf98a51569",
+  "allPublishedAndFetchedAgainWholeExact": true,
+  "pathAndObjectRows": [
+    {
+      "role": "reader",
+      "git": "6923a5a1c87b43e59be660fba58a00118df6718f",
+      "bytes": 6759,
+      "sha256": "ba37f7086d61d85af91a861e8634aad74b3d543ae7e3388b0a4a9df816d76d86"
+    },
+    {
+      "role": "input",
+      "git": "fdc6304a584f4f002f7671898f69c06a2f009a11",
+      "bytes": 221,
+      "sha256": "125f3ce0c2b0204990f510d107ea375d6be49955ef126378035e2965f4b986a6"
+    },
+    {
+      "role": "provider",
+      "git": "071802122e8068b6699fe189da34a5909b2a56a7",
+      "bytes": 50717,
+      "sha256": "603244d7c8bbe2e4163c5dd13d369b4878145cc8a819c97b570603ddb6c0bff5"
+    },
+    {
+      "role": "stdout",
+      "git": "290d77a9bbdf676ba9f75a16eb8c6c72885fe1e9",
+      "bytes": 20413,
+      "sha256": "429ae231a7633fb627faa7eb8edf4d3997aafedaabd8893e038f8f83cb0b059c"
+    },
+    {
+      "role": "result",
+      "git": "dfadf3fe80315ef93eb1bf930e9bdba66818721b",
+      "bytes": 22801,
+      "sha256": "5f4aff929a62531afa3e0006c1e1ee2ad113518e78eed766215f81fe748f501d"
+    },
+    {
+      "role": "patch",
+      "git": "abdd1342229163869722ea59b3fb43b3a3ee2605",
+      "bytes": 8774,
+      "sha256": "5b51c88a9e28ab9aa26e9bb5f9a1239ad36b09be6b19189e17cd92bdf605770f"
+    },
+    {
+      "role": "repoMetadata",
+      "git": "2a1f32e845691dbcb42126fd76387507831517ac",
+      "bytes": 14241,
+      "sha256": "961e91a9feab03948c61b2479cdbea521934f499bfd5dbe6709dbe89fb7e4c21"
+    },
+    {
+      "role": "receipt",
+      "git": "6b718ed6d6702a72073050fdba1d6aaf98a51569",
+      "bytes": 29740,
+      "sha256": "385b77412928c962797a58c9e24de1a39404d4893d29a9e10cb6276d6aea7835"
+    },
+    {
+      "role": "raw-member",
+      "path": "ci-performance-report.json",
+      "git": "337cb2024349a3de6ef2d3710372d4f9fb154b59",
+      "bytes": 2382,
+      "sha256": "50972366950e1585585fbc270a36f8db8b81327910234037370ebf9fddc2d9c1"
+    },
+    {
+      "role": "raw-member",
+      "path": "diagnostics-duration-seconds.txt",
+      "git": "1e8b314962144c26d5e0e50fd29d2ca327864913",
+      "bytes": 2,
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7"
+    },
+    {
+      "role": "raw-member",
+      "path": "disk.txt",
+      "git": "c224da0a5c22ac9fd38949ee9451525408dc65e7",
+      "bytes": 164,
+      "sha256": "7e02d30bd700f9faa7e1d58aedf0d7bfbe8673522dd22482e98a9afd39676bb3"
+    },
+    {
+      "role": "raw-member",
+      "path": "owned-device.txt",
+      "git": "6a16f226e9b7cb0652a44370352c915107a43b0d",
+      "bytes": 37,
+      "sha256": "6bba863be56face295110f8f897df507896f5172e43ff99a282557072185636e"
+    },
+    {
+      "role": "raw-member",
+      "path": "preflight-duration-seconds.txt",
+      "git": "a45fd52cc5891570d6299fab38643103c3955474",
+      "bytes": 3,
+      "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+    },
+    {
+      "role": "raw-member",
+      "path": "preflight.txt",
+      "git": "f6b7bd472d12c2f07643ebe37e5202d8b1e221d5",
+      "bytes": 946,
+      "sha256": "8e3257de49575e781696980941d13a1cc87ea42ada84d26382187c797f64efb4"
+    },
+    {
+      "role": "raw-member",
+      "path": "preparation-duration-seconds.txt",
+      "git": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+      "bytes": 2,
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "role": "raw-member",
+      "path": "process-status.json",
+      "git": "11b4a6e200799eaa202b967667f7e9c86477bc1d",
+      "bytes": 223,
+      "sha256": "4869ffd99c617d56254244e3f86ba1161df6becfb6daa4b396b743e8afdd38dc"
+    },
+    {
+      "role": "raw-member",
+      "path": "project.json",
+      "git": "42e2748bce4b62cbbb2bc0b2b3bfc571b9ab47a0",
+      "bytes": 3003,
+      "sha256": "1537ef5e775ad60b4de2c23ecf7384404da1f861af5af33a7a5c0bfbab96d53d"
+    },
+    {
+      "role": "raw-member",
+      "path": "resolution-duration-seconds.txt",
+      "git": "4b9026d8e2aa237955be84bd9e06954bdd343190",
+      "bytes": 3,
+      "sha256": "eecd262c3ecab667b61ebb70835f3b181a1d1530d3ebc0ef99a3a8dc3d5b193f"
+    },
+    {
+      "role": "raw-member",
+      "path": "resolve.log",
+      "git": "829e8551c25a803e890aa64205cc496f54515993",
+      "bytes": 1415,
+      "sha256": "aaf9e491123c328bf861506d0b59f2a444c3c3cda14f028cd42f3360bd09cdca"
+    },
+    {
+      "role": "raw-member",
+      "path": "selected-cases.txt",
+      "git": "ba1cd5946d627c9b07f0353df3229cddde1ffe27",
+      "bytes": 382,
+      "sha256": "dd41e0cf75b7862d49c0e43db3dfb10a3ce51afcb347633128e49c196b6fe8b6"
+    },
+    {
+      "role": "raw-member",
+      "path": "selected-device.txt",
+      "git": "6a16f226e9b7cb0652a44370352c915107a43b0d",
+      "bytes": 37,
+      "sha256": "6bba863be56face295110f8f897df507896f5172e43ff99a282557072185636e"
+    },
+    {
+      "role": "raw-member",
+      "path": "selection.json",
+      "git": "05b7d6abcc444dd1c95fa9ff142101351937807f",
+      "bytes": 1665,
+      "sha256": "71666c86f234c0611c2557a4f635aef568e467ae89e273aedb13780ed140148a"
+    },
+    {
+      "role": "raw-member",
+      "path": "source-sha.txt",
+      "git": "50c9443cdc3640c64afd9ebb67abedf2bb027c1c",
+      "bytes": 41,
+      "sha256": "e6887398180b133760746eebb3860e32ecbc1a72e0296c034808bb9277428124"
+    },
+    {
+      "role": "raw-member",
+      "path": "xcodegen-install.log",
+      "git": "618d98268e412c3973e3a58bf24f9a52ca7cc8f5",
+      "bytes": 325,
+      "sha256": "a12a7c732fc3abac34fb69a2db995306254e33135b95d35fae6ba45e3a958e65"
+    },
+    {
+      "role": "raw-member",
+      "path": "xcodegen-version.txt",
+      "git": "e85c034f07a4274c77f43cc084acce0746c3e21a",
+      "bytes": 16,
+      "sha256": "91fa40cac456d258f02e326002784c66bb64a66ab9067e11647491cf221d29ad"
+    },
+    {
+      "role": "raw-member",
+      "path": "xcodegen.log",
+      "git": "2d2643037a4c01bc4680c5b2cc96aa8cd11e411c",
+      "bytes": 180,
+      "sha256": "e0158835722d823d25d9edff2199b82863b70758c5a04c57aabcbda91d42c466"
+    }
+  ],
+  "uniqueObjects": 25,
+  "uniqueBytes": 164455,
+  "actualArtifactGETs": 1,
+  "retries": 0,
+  "selectedUIExecuted": 0,
+  "hashOnlyMembers": 5,
+  "noZIPOrHashOnlyBodyPublicationClaim": true,
+  "knownClosureLimitation": "Original b72 transport does not capture the gh child PID/PG. Natural producer return is retained; no independent absence/global closure claim.",
+  "finalSourceChangedAfterExecution": false
+}

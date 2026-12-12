@@ -68,7 +68,7 @@ readonly SOURCE_INPUTS_HASH="$(python3 "${SCRIPT_DIR}/runtime_host_archive.py" f
   node apply-host-dependency-patches.mjs
   node "${SCRIPT_DIR}/generate-yarn-unicode-patch.mjs" --root "${WORK_ROOT}"
   node "${SCRIPT_DIR}/generate-yarn-multiline-patch.mjs" --root "${WORK_ROOT}" --compiler-root "${GRAMMAR_TOOL_ROOT}"
-  npm test
+  HANLIN_AUTHORING_EXPO_SDK="${WORK_ROOT}/MiniAppSDK" npm test
   rm -rf Tests
   find . -type f -print | LC_ALL=C sort | zip -X -q "${OUTPUT_ROOT}/RuntimeHostResources.zip" -@
 )

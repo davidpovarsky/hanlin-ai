@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "kind": "CURRENT_HOST_OUTER_INDEPENDENT_PHYSICAL_CLOSURE",
+  "atUTC": "2026-12-11T21:34:10.081841+00:00",
+  "sourceCommit": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+  "root": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01",
+  "receipt": {
+    "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/RESULT.json",
+    "bytes": 8141,
+    "sha256": "81441a42576f8885930303ed059c0875733c3f3a3f1f8ec499e0075392fc126f",
+    "gitBlob": "e57c5b531aff05366950122a206855896ceca6cd",
+    "uid": 999,
+    "mode": 420,
+    "device": 26,
+    "inode": 484221,
+    "mtimeNS": "1797024732947382194"
+  },
+  "archive": {
+    "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/runtime-host-validation-48878622324-1.zip",
+    "bytes": 86463616,
+    "sha256": "0d2bbe7b8175e5cbc9f59e90ef0530bd0be1686375868b5dc9a01c9f92dc91a0",
+    "gitBlob": "a90e8437a0b6c6c425e77492d607daf666cb5f43",
+    "uid": 999,
+    "mode": 384,
+    "device": 26,
+    "inode": 484192,
+    "mtimeNS": "1797024732255738249"
+  },
+  "retainedRows": [
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host/host-metadata.json",
+      "bytes": 358,
+      "sha256": "aa057eef52949de60e0bbe9f63d419ba5e4b928eb2e67ab20d6d8a678bc4d279",
+      "gitBlob": "4f6d6480f277cb00dcb1ab32a780d718fdfa5101",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484197,
+      "mtimeNS": "1797024732915661197"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host/runtime-host.sha256",
+      "bytes": 91,
+      "sha256": "01c0e5790794d4504cf6d3b4b40717b1eac41ce483547112085539a4b48fd20a",
+      "gitBlob": "877cae32d90629cd54c8f68b97bd9fcc402d7734",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484198,
+      "mtimeNS": "1797024732915906152"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/actual-source-commit.txt",
+      "bytes": 41,
+      "sha256": "13c076a68fa278f899553b4f3de98262ec3c45d428b309c6e62e9de0d28d7245",
+      "gitBlob": "97dfbaed736feb6147349d8bc0a94548e69bdd6d",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484200,
+      "mtimeNS": "1797024732916068113"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/disk-usage.txt",
+      "bytes": 797,
+      "sha256": "90234c70a103f3a161280f9d4a86aaafaae15090d29b570629fb7a34c0a1eacb",
+      "gitBlob": "88dc2e9c9fad95733413671b12d2f45792d851f6",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484201,
+      "mtimeNS": "1797024732916252696"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/documentation-check.log",
+      "bytes": 701,
+      "sha256": "c84a1594a0a40f76d34132163f78a4dc5fbebe4a4ab3e8a8ad7e42cd213de1ae",
+      "gitBlob": "6787042b76771fb5e4370cfab1c24a0190d22a46",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484202,
+      "mtimeNS": "1797024732916447800"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/input-hashes.txt",
+      "bytes": 945,
+      "sha256": "8db36e5b10908e18b4934fdb42dd65d3751036238cb77ee923b700f7c350aed6",
+      "gitBlob": "41e27c144327c42d48072160dbad39a02354f1ca",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484203,
+      "mtimeNS": "1797024732916596136"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "bytes": 21475,
+      "sha256": "e71414fcb88ac799966ec660cd55401ee476a589e92929f5ececb1a73f1be2e7",
+      "gitBlob": "aabde1ec15e6184ce2a0ad4869c7f5decedc497e",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484204,
+      "mtimeNS": "1797024732916815259"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/node-version.txt",
+      "bytes": 8,
+      "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a",
+      "gitBlob": "13bbaed213cc275ed305da4967fd80497031c8a5",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484205,
+      "mtimeNS": "1797024732916965699"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/npm-version.txt",
+      "bytes": 7,
+      "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+      "gitBlob": "326ba189b4705d73b0ef34ce129b7e1291422da9",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484206,
+      "mtimeNS": "1797024732917115507"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/prepare-host.log",
+      "bytes": 44129,
+      "sha256": "0b846c6ccaea31b18e1fc56eb10737c3bd9118f01afaa6d67b33657e9a461fd1",
+      "gitBlob": "880d0fa4635775db96af560d497923e82eea8c21",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484207,
+      "mtimeNS": "1797024732917436752"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/run-identity.txt",
+      "bytes": 123,
+      "sha256": "9a997a8a309adf4f386c5fbbf32243f9387fa70fb10638910a497bd26c681414",
+      "gitBlob": "256555eaad11ab92acbcc40c5c65abb5ff814097",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484208,
+      "mtimeNS": "1797024732917639381"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/source-changes.patch",
+      "bytes": 38501,
+      "sha256": "d45f082157d08f9c6465ddc5c25b6577857732c7543f6fcd975b0b70faf33f3d",
+      "gitBlob": "0c2c77f24187ace786f1b88ed233732505b2ca81",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484209,
+      "mtimeNS": "1797024732917911144"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/source-status.txt",
+      "bytes": 178,
+      "sha256": "b7ae89778e11be0b7cd5ce864d95419acbabe62ccb5a8a2fb9314dd17b3a1174",
+      "gitBlob": "97ffc95847fa6cc48430d034b1b552276a37c412",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484210,
+      "mtimeNS": "1797024732918091070"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+      "bytes": 3296888,
+      "sha256": "a3052e39629847cda298be610fd57e7fdb5133c128b9834d857880bde179c2da",
+      "gitBlob": "32f9a88a88d4790a8030adeda06b2435fd6d81eb",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484214,
+      "mtimeNS": "1797024732934621443"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/acceptance/expo-type-declarations/corrections.json",
+      "bytes": 3600,
+      "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+      "gitBlob": "b1ae37a9280f9215026534f3370008b392cfc096",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484217,
+      "mtimeNS": "1797024732940934582"
+    },
+    {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json",
+      "bytes": 978744,
+      "sha256": "8ca9177907e3f6e52dadfca45dd795473617097ae66c97d4e44d3a0187754678",
+      "gitBlob": "2b9e24da663bdfcb1fe6d9bb48beaecd3250c106",
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484220,
+      "mtimeNS": "1797024732944908293"
+    }
+  ],
+  "observations": [
+    {
+      "atUTC": "2026-12-11T21:34:09.675385+00:00",
+      "identities": [
+        {
+          "pid": 1450052,
+          "pgid": 1450052,
+          "pidPresent": false,
+          "processGroupPresent": false
+        },
+        {
+          "pid": 1450053,
+          "pgid": 1450053,
+          "pidPresent": false,
+          "processGroupPresent": false
+        }
+      ],
+      "ownedScope": []
+    },
+    {
+      "atUTC": "2026-12-11T21:34:10.080400+00:00",
+      "identities": [
+        {
+          "pid": 1450052,
+          "pgid": 1450052,
+          "pidPresent": false,
+          "processGroupPresent": false
+        },
+        {
+          "pid": 1450053,
+          "pgid": 1450053,
+          "pidPresent": false,
+          "processGroupPresent": false
+        }
+      ],
+      "ownedScope": []
+    }
+  ],
+  "ownedAllocatedBytesAfterReceipt": 90906624,
+  "tmpfsFreeBytes": 939241472,
+  "memAvailableBytes": 3605188608,
+  "mutations": [],
+  "testsReexecuted": false,
+  "nativeExecuted": false,
+  "originalReaderGit": "39a06f6993948b02dcff156245e84901b31dae90",
+  "originalInputGit": "9a6606af0d11540a55ce15965ca34d716ec99373",
+  "sourcePeerGit": "273fb2082f54d6e067ccb29e52277f0e967d1eec",
+  "actualJob": {
+    "id": "job_dd28e97c3e1d",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797024725.9073017,
+    "started_at": "2026-12-11T21:32:05.934164+00:00",
+    "finished_at": "2026-12-11T21:32:12.958705+00:00",
+    "duration_s": 7.02,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 100,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"kind\": \"artifact_custody_controller\", \"pid\": 1450052, \"pgid\": 1450052, \"root\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01\"}\n{\"kind\": \"artifact_get_child\", \"pid\": 1450053, \"pgid\": 1450053, \"atUTC\": \"2026-12-11T21:32:06.011677+00:00\"}\n{\"schemaVersion\": 1, \"kind\": \"CURRENT_HOST_PROVIDER_ARTIFACT_CUSTODY\", \"sourceCommit\": \"2aa25b2182455c22522e241fa133ac0a2bcbf285\", \"run\": 48878622324, \"job\": 150313930354, \"artifact\": 16571680888, \"root\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01\", \"pid\": 1450052, \"pgid\": 1450052, \"startedAtUTC\": \"2026-12-11T21:32:06.009802+00:00\", \"uid\": 999, \"index\": [{\"path\": \"build/runtime-host/RuntimeHostResources.zip\", \"bytes\": 82073780, \"sha256\": \"4a37b248e5af31b1399025e1edf8308c4ac8bdad8b4cb8dbbbd1cfbf5fba1ec8\", \"crc32\": 4249574112, \"compressedBytes\": 82073780}, {\"path\": \"build/runtime-host/host-metadata.json\", \"bytes\": 358, \"sha256\": \"aa057eef52949de60e0bbe9f63d419ba5e4b928eb2e67ab20d6d8a678bc4d279\", \"crc32\": 2997480759, \"compressedBytes\": 358, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host/host-metadata.json\"}, {\"path\": \"build/runtime-host/runtime-host.sha256\", \"bytes\": 91, \"sha256\": \"01c0e5790794d4504cf6d3b4b40717b1eac41ce483547112085539a4b48fd20a\", \"crc32\": 2859858277, \"compressedBytes\": 91, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host/runtime-host.sha256\"}, {\"path\": \"build/runtime-host-validation/actual-source-commit.txt\", \"bytes\": 41, \"sha256\": \"13c076a68fa278f899553b4f3de98262ec3c45d428b309c6e62e9de0d28d7245\", \"crc32\": 2683089797, \"compressedBytes\": 41, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/actual-source-commit.txt\"}, {\"path\": \"build/runtime-host-validation/disk-usage.txt\", \"bytes\": 797, \"sha256\": \"90234c70a103f3a161280f9d4a86aaafaae15090d29b570629fb7a34c0a1eacb\", \"crc32\": 1267139178, \"compressedBytes\": 797, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/disk-usage.txt\"}, {\"path\": \"build/runtime-host-validation/documentation-check.log\", \"bytes\": 701, \"sha256\": \"c84a1594a0a40f76d34132163f78a4dc5fbebe4a4ab3e8a8ad7e42cd213de1ae\", \"crc32\": 404527526, \"compressedBytes\": 701, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/documentation-check.log\"}, {\"path\": \"build/runtime-host-validation/input-hashes.txt\", \"bytes\": 945, \"sha256\": \"8db36e5b10908e18b4934fdb42dd65d3751036238cb77ee923b700f7c350aed6\", \"crc32\": 2732209126, \"compressedBytes\": 945, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/input-hashes.txt\"}, {\"path\": \"build/runtime-host-validation/miniapp-documentation-snippets.json\", \"bytes\": 21475, \"sha256\": \"e71414fcb88ac799966ec660cd55401ee476a589e92929f5ececb1a73f1be2e7\", \"crc32\": 2795653470, \"compressedBytes\": 21475, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/miniapp-documentation-snippets.json\"}, {\"path\": \"build/runtime-host-validation/node-version.txt\", \"bytes\": 8, \"sha256\": \"2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a\", \"crc32\": 458136399, \"compressedBytes\": 8, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/node-version.txt\"}, {\"path\": \"build/runtime-host-validation/npm-version.txt\", \"bytes\": 7, \"sha256\": \"de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b\", \"crc32\": 4043421984, \"compressedBytes\": 7, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/npm-version.txt\"}, {\"path\": \"build/runtime-host-validation/prepare-host.log\", \"bytes\": 44129, \"sha256\": \"0b846c6ccaea31b18e1fc56eb10737c3bd9118f01afaa6d67b33657e9a461fd1\", \"crc32\": 532106479, \"compressedBytes\": 44129, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/prepare-host.log\"}, {\"path\": \"build/runtime-host-validation/run-identity.txt\", \"bytes\": 123, \"sha256\": \"9a997a8a309adf4f386c5fbbf32243f9387fa70fb10638910a497bd26c681414\", \"crc32\": 1412909541, \"compressedBytes\": 123, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/run-identity.txt\"}, {\"path\": \"build/runtime-host-validation/source-changes.patch\", \"bytes\": 38501, \"sha256\": \"d45f082157d08f9c6465ddc5c25b6577857732c7543f6fcd975b0b70faf33f3d\", \"crc32\": 1141666160, \"compressedBytes\": 38501, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/source-changes.patch\"}, {\"path\": \"build/runtime-host-validation/source-status.txt\", \"bytes\": 178, \"sha256\": \"b7ae89778e11be0b7cd5ce864d95419acbabe62ccb5a8a2fb9314dd17b3a1174\", \"crc32\": 2453494561, \"compressedBytes\": 178, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/runtime-host-validation/source-status.txt\"}, {\"path\": \"Scripts/Expo/node_modules/.hanlin-miniapp-install.json\", \"bytes\": 3296888, \"sha256\": \"a3052e39629847cda298be610fd57e7fdb5133c128b9834d857880bde179c2da\", \"crc32\": 1494786761, \"compressedBytes\": 3296888, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/Scripts/Expo/node_modules/.hanlin-miniapp-install.json\"}, {\"path\": \"build/acceptance/expo-type-declarations/corrections.json\", \"bytes\": 3600, \"sha256\": \"c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82\", \"crc32\": 1728260212, \"compressedBytes\": 3600, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/build/acceptance/expo-type-declarations/corrections.json\"}, {\"path\": \"Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json\", \"bytes\": 978744, \"sha256\": \"8ca9177907e3f6e52dadfca45dd795473617097ae66c97d4e44d3a0187754678\", \"crc32\": 2557603082, \"compressedBytes\": 978744, \"retainedPath\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/retained/Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json\"}], \"sourceExecution\": false, \"nativeExecution\": false, \"wrapper\": \"Alternative bounded tmpfs data-only custody; original gh GET and byte/path checks retained; explicit volatile storage, not durable archive or test replay\", \"initialFreeBytes\": 1030148096, \"storage\": \"VOLATILE_TMPFS_NOT_ENCRYPTED_ARCHIVE\", \"primaryDiskFreeBytes\": 236265472, \"namespaceParent\": {\"path\": \"/dev/shm\", \"uid\": 0, \"mode\": 1023}, \"initialAvailableRAM\": 3884584960, \"command\": [\"/usr/bin/gh\", \"api\", \"repos/davidpovarsky/hanlin-ai/actions/artifacts/16571680888/zip\", \"--allow-escape-sequences\"], \"childPID\": 1450053, \"childPGID\": 1450053, \"downloadExit\": 0, \"downloadStderr\": \"\", \"archive\": {\"path\": \"/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/runtime-host-validation-48878622324-1.zip\", \"bytes\": 86463616, \"sha256\": \"0d2bbe7b8175e5cbc9f59e90ef0530bd0be1686375868b5dc9a01c9f92dc91a0\", \"providerDigestExact\": true, \"uid\": 999, \"mode\": 384, \"device\": 26, \"inode\": 484192, \"mtimeNS\": \"1797024732255738249\"}, \"childGroupAbsent\": true, \"retainedMetadataBytes\": 4386586, \"ownedAllocatedBytes\": 90898432, \"freeAfterBytes\": 939249664, \"finalAvailableRAM\": 3708743680, \"status\": \"OUTER_ARCHIVE_DIGEST_EXACT_ALL17_MEMBERS_CRC_SHA_VERIFIED\", \"finishedAtUTC\": \"2026-12-11T21:32:12.946986+00:00\", \"rootCreated\": true}"
+  }
+}

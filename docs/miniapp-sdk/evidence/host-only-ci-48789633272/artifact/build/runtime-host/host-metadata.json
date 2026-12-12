@@ -1,0 +1,8 @@
+{
+  "nodeVersion": "v24.5.0",
+  "archiveSha256": "cd6aab3399a1c72cb5872ffd2187c360facd54a2c559df0eed6dce327990fb6c",
+  "sourceInputsHash": "bc16d2ffabfd436ea053909d3b910ff3ff4affaa51fc443c1e1ff45220a60eb8",
+  "jitlessArchiveSmoke": "passed",
+  "npmInstall": "npm ci --omit=dev --ignore-scripts --workspaces=false --no-audit --no-fund",
+  "tests": "passed"
+}

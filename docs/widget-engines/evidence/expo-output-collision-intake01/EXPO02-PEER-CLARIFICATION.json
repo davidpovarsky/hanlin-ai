@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "kind": "APPEND_ONLY_EXPO02_PHYSICAL_OBSERVER_BOOLEAN_CLARIFICATION",
+  "reviewer": "/root/presentation_sdk",
+  "status": "CONFIRMED_DESCRIPTIVE_NEGATION_CORRECTION_NO_EXECUTION_CHANGE",
+  "originalEvidencePreserved": true,
+  "originalPeer": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "5b9cee19c047e99d7377d8dce5acfd9526908e35",
+    "bytes": 28630,
+    "sha256": "052417a02459819807fafc6857312e4ed2b3a55aa6cda25eaf6ea0a7468d7050"
+  },
+  "actualPhysicalEnvelope": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "b72031a5a099433a2a15367f4d5594f8c18389b5",
+    "bytes": 62424,
+    "sha256": "074b1bcdabee564bf0b82f771f05aae876d4ae5824e8c9b25400c94ad18120f7"
+  },
+  "actualFocusedResult": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "6b7bfef7271a54354ecb8939efbc99ab44fd4965",
+    "bytes": 50090,
+    "sha256": "66ebfdd4dcf0cb12d7a5e4341fcdaca2de4aa8adf130a1f228dbd38146517e9e"
+  },
+  "correction": {
+    "jsonPointer": "/genuineSDKReuse/physicalObserverDidNotRepeatFullSDKTreeHash",
+    "recordedValue": false,
+    "factuallyCorrectValue": true,
+    "positiveForm": {
+      "physicalObserverRepeatedFullSDKTreeHash": false
+    },
+    "nature": "One descriptive Boolean in the peer has the wrong value for its negated field name. This supplement clarifies that value; the immutable original peer and all underlying actual receipts remain unchanged.",
+    "exactContradiction": {
+      "originalSamePeerExplanation": "The exact reviewed runner verified both complete extraction trees before and after both arms, including all SDK descriptor membership. The later physical observer rehashed the 14 immutable external inputs, four focused logs and result; it did not repeat the full SDK tree traversal.",
+      "actualPhysicalField": {
+        "jsonPointer": "/sdkTreeRehashedAgain",
+        "value": false
+      }
+    }
+  },
+  "unchangedActualBasis": {
+    "runnerVerification": "The original reviewed Expo02 runner reported complete outer and inner extracted-tree verification before and after the focused two-arm execution, including exact SDK payload membership.",
+    "outerBefore": {
+      "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/outer",
+      "files": 17,
+      "bytes": 86459774,
+      "allSHA256Exact": true,
+      "noExtraFilesOrDirectories": true
+    },
+    "outerAfter": {
+      "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/outer",
+      "files": 17,
+      "bytes": 86459774,
+      "allSHA256Exact": true,
+      "noExtraFilesOrDirectories": true
+    },
+    "innerBefore": {
+      "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked",
+      "files": 28872,
+      "bytes": 357835652,
+      "allSHA256Exact": true,
+      "noExtraFilesOrDirectories": true
+    },
+    "innerAfter": {
+      "root": "/dev/shm/shortcuts-miniapps-expo-collision-3be487f3-02/unpacked",
+      "files": 28872,
+      "bytes": 357835652,
+      "allSHA256Exact": true,
+      "noExtraFilesOrDirectories": true
+    },
+    "SDKContract": {
+      "descriptorSHA256": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3",
+      "inputSHA256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+      "sourceInputRows": 466,
+      "payloadRows": 25759,
+      "fullPayloadMembershipExact": true,
+      "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+      "installedGraphReverified": false
+    },
+    "laterPhysicalObserver": "The separate observer rehashed fourteen immutable external inputs, four raw focused logs and the actual result, and recorded repeated process closure. It did not repeat the full extracted SDK tree hash.",
+    "externalInputs": 14,
+    "rawLogs": 4,
+    "physicalObservations": [
+      {
+        "atUTC": "2026-12-11T21:08:11.288108+00:00",
+        "identities": [
+          {
+            "pid": 1441708,
+            "pgid": 1441708,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441709,
+            "pgid": 1441709,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441710,
+            "pgid": 1441710,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441951,
+            "pgid": 1441951,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441963,
+            "pgid": 1441963,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442007,
+            "pgid": 1442007,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442008,
+            "pgid": 1442008,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442009,
+            "pgid": 1442009,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442264,
+            "pgid": 1442264,
+            "pidPresent": false,
+            "processGroupPresent": false
+          }
+        ],
+        "ownedScope": []
+      },
+      {
+        "atUTC": "2026-12-11T21:08:11.692806+00:00",
+        "identities": [
+          {
+            "pid": 1441708,
+            "pgid": 1441708,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441709,
+            "pgid": 1441709,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441710,
+            "pgid": 1441710,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441951,
+            "pgid": 1441951,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1441963,
+            "pgid": 1441963,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442007,
+            "pgid": 1442007,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442008,
+            "pgid": 1442008,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442009,
+            "pgid": 1442009,
+            "pidPresent": false,
+            "processGroupPresent": false
+          },
+          {
+            "pid": 1442264,
+            "pgid": 1442264,
+            "pidPresent": false,
+            "processGroupPresent": false
+          }
+        ],
+        "ownedScope": []
+      }
+    ],
+    "focusedAcceptance": "The original baseline failed the intended first bundle.js collision assertion. The candidate passed one counted callback containing both sequential bundle.js and bundle.js.map cases. Forty-three older callbacks were unselected. The clarification changes no raw test result, source identity, process observation or resource record.",
+    "toolingSourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+    "noFreshF191SDKFingerprint": true,
+    "installedGraphReverified": false
+  },
+  "separateLaterCurrentCI": {
+    "evidence": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "e547541007e857fae8eb41130833d10394f158d8",
+      "bytes": 27503,
+      "sha256": "e5f8623b921a2de1c1e8c40121e4b30c143848402a5cf1eb2b718bfeaadf7a2e"
+    },
+    "run": 48878622324,
+    "job": 150313930354,
+    "sourceCommit": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "sourceTree": "bda71f14320b42c1eaf05993eef01096ab610703",
+    "actualHostCounts": {
+      "tests": 357,
+      "pass": 356,
+      "fail": 0,
+      "skip": 1,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "all44AuthoringCallbacksPassed": true,
+    "soleSkippedCase": "actual Node job crosses 300 seconds with no hidden deadline",
+    "newExpoCallback": "Expo resources cannot replace generated bundles or source maps",
+    "documentation": {
+      "sourceExamples": 14,
+      "jsonExamples": 7,
+      "projects": 4,
+      "diagnostics": 0
+    },
+    "allSixOtherJobsSkipped": true,
+    "distinction": "This later full original CI execution is independently scoped to exact2aa. It neither changes what the earlier physical observer did nor supplies a retrospective full-tree observation for Expo02."
+  },
+  "reviewerActions": {
+    "immutableGitTextReads": true,
+    "pureDataChecks": true,
+    "appendOnlyBlobPublication": true,
+    "fullSDKTreeHashReplay": false,
+    "testReplay": false,
+    "host": false,
+    "sourceEdit": false,
+    "refChange": false,
+    "nativeAcceptance": false,
+    "originalPeerOverwrite": false
+  },
+  "requestedUse": "Anchor this supplement beside the original5b9 peer when publishing the existing evidence. Interpret only the named negated Boolean as true; retain all original actual receipts, historical scopes and remaining limits."
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "BRIDGE_INSERT_ANCHOR_ACTUAL_AUTHOR_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "review": {
+    "gitBlob": "050942f723e56994083830c20614b60846620346",
+    "bytes": 39025,
+    "sha256": "5e549c5082b405947d68174e299e2673e21f3175a247bf864417a8b3d0e5ce12"
+  },
+  "verdict": "CLEAR_ACTUAL_MEANINGFUL_BASELINE_FAILURE_AND_CANDIDATE_FIVE_METHOD_PASS",
+  "sourcePeer": {
+    "gitBlob": "8472c96fe5061db1f2ab9bf699002abca77ee448",
+    "bytes": 16057,
+    "sha256": "549ef108b1e6b80cea42a29ee228fd2042c4656b381f861ea3c4f2b2f8443f72",
+    "fullFetchAndHashExact": true
+  },
+  "rows": [
+    {
+      "role": "ACTUAL-REVIEW.json",
+      "gitBlob": "050942f723e56994083830c20614b60846620346",
+      "bytes": 39025,
+      "sha256": "5e549c5082b405947d68174e299e2673e21f3175a247bf864417a8b3d0e5ce12"
+    },
+    {
+      "role": "baselineCompleteLog",
+      "gitBlob": "a82f73e44b84df5e1e9edb3c60da8a4c9ea37863",
+      "bytes": 37026,
+      "sha256": "af28ae10fedfa0f29d4e634d4f03deca47e69b74e24add4edb55efec35d969a4"
+    },
+    {
+      "role": "candidateCompleteLog",
+      "gitBlob": "fbb35d2e0a403ab029dfca6d6820c1ac703c9fcc",
+      "bytes": 35817,
+      "sha256": "407f5dc550b75174502282da31da365d72b75c2641ca6b380d98f99a77a6f4b8"
+    },
+    {
+      "role": "completeProvider",
+      "gitBlob": "c35f019fd9a2d3da117f284da3becf6379f68085",
+      "bytes": 60256,
+      "sha256": "1d755e8ce6f813ccb57bae15196115d4bfdfb94933bb5f4f02137ebec27eeb60"
+    },
+    {
+      "role": "readerProvider",
+      "gitBlob": "0916d33347656ccddcc37de0095e4e53a33ac45b",
+      "bytes": 11874,
+      "sha256": "b7990f0ab064c29abf2c55eca55bcd76a7158544988ee2c04355efddf115426f"
+    },
+    {
+      "role": "readerOutput",
+      "gitBlob": "7b3ed870aa42b278d3ea497a7fa37ebb4e9f377b",
+      "bytes": 10742,
+      "sha256": "7ffa200d15ba4d38638e7aee7891711ead2ebf304ceb3a4c8568e0a4160a6322"
+    },
+    {
+      "role": "ARTIFACT-READER.py",
+      "gitBlob": "b72b036723dbc593de2f56c7c5ba89b1d8620d8a",
+      "bytes": 1816,
+      "sha256": "84499edd706b23bc70f309f377a9cc998e030a2e1f6e3012267eb18acbba0a96"
+    },
+    {
+      "role": "ARTIFACT-INPUTS.json",
+      "gitBlob": "ea624a1e7872ed988c98f4e1d73002ff8f9fe046",
+      "bytes": 427,
+      "sha256": "c29da8feb4627456b083d56095c5e34ce2e6fcc86ad3be1e77b14b4071902ddf"
+    },
+    {
+      "role": "48944394059/package-tests.log",
+      "gitBlob": "61445dc67c185d6ac8112348c49e25334f3f6524",
+      "bytes": 3626,
+      "sha256": "b8f3c33963969cf48186af5032b62a505e92d9874fdfb48e2fee78b366d9cb21"
+    },
+    {
+      "role": "48944394059/toolchain.log",
+      "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6"
+    },
+    {
+      "role": "48944394059/javascript-tests.log",
+      "gitBlob": "ccfa64e4a45b554fd824055f5d0c00530d7a2e1d",
+      "bytes": 924,
+      "sha256": "ccd30e629d250feb98907e1ccddcf04aab1d3d3c231d6663892ccfb223411648"
+    },
+    {
+      "role": "48944395958/javascript-tests.log",
+      "gitBlob": "2d4bb1c5ef4a82671afe820c42508590e0b9ebe4",
+      "bytes": 923,
+      "sha256": "d6ac4a88d2743be376a8f6949de1b82d738689000f8e60bb79de2b6da8d9d923"
+    },
+    {
+      "role": "48944395958/package-tests.log",
+      "gitBlob": "d03123ca697cddb58779e1bb5dc315a2a4bad0f5",
+      "bytes": 2765,
+      "sha256": "a6ec71f099649c97072a3e10b2ffbe73c8c394a0f7dec23f26dec2387b64290a"
+    },
+    {
+      "role": "48944395958/toolchain.log",
+      "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6"
+    }
+  ],
+  "roleCount": 14,
+  "uniquePayloadObjects": 13,
+  "uniquePayloadBytes": 205350,
+  "allPayloadsFullyFetchedAndHashExact": true,
+  "reviewFullRemoteReadbackExact": true,
+  "sharedMember": "The same 129-byte toolchain.log blob occurs in both artifacts; counted once in unique payload bytes.",
+  "evidenceLimits": {
+    "artifactGETs": 2,
+    "noRetry": true,
+    "readerWholeBodyUnchanged": true,
+    "baselineIssues": 2,
+    "baselineFailedMethods": 1,
+    "candidatePassedMethods": 5,
+    "node9PassedBoth": true,
+    "baselineNodeConsoleInterleave": "Raw console line285 is swift-driver version: 1.168.6; all 17 actual Node artifact lines match in order. The other five members match contiguous timestamp-normalized console spans.",
+    "naturalReaderExit0": true,
+    "independentPIDPGClosure": false,
+    "reason": "The unchanged original b72 reader records no PID/PG identity. No process-absence or peak-RSS claim is added.",
+    "binaryZIPsPublished": false,
+    "installedHostOrNativeAppAcceptance": false
+  },
+  "publication": "Git blobs only; no branch/ref or workflow mutation."
+}

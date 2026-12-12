@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ORIGINAL_FOCUSED_NODE_RUNNER_DONOR_PAIR_PEER",
+  "reviewer": "/root/presentation_sdk",
+  "verdict": "CLEAR_SOURCE_ONLY_PENDING_ROOT_FRESH_ADMISSION_AND_ACTUAL_RESULTS",
+  "correctionRequested": false,
+  "subjects": {
+    "runner": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "2ffe9e134e3fd861c4d0b50223ea4e9d8e568ae4",
+      "bytes": 52226,
+      "sha256": "d80f754e8a653a047d77335ed952c48332b38663f6cae7cf690b8044aee88e86"
+    },
+    "parent": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "7b0e206296d726062d1399322317ffdfa5566ea9",
+      "bytes": 62169,
+      "sha256": "b59a545a3ebe54ef47803e75cb87656cb14889f91d17f031279a558b09cec766"
+    },
+    "sourceReceipt": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d7878ba7f4b0335b283b2af3f13d2685b5de4f78",
+      "bytes": 102957,
+      "sha256": "54c786cbd411ce200e0a8088fadda068ffe28ef2251979a11a50e3c3c3b78ddf"
+    },
+    "authorReadback": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "01552f5a91b7de3aa56c7b9b11a83f8c0a1ec0db",
+      "bytes": 1513,
+      "sha256": "e281a6871e786b805a0fcc7716761cd867cf744cf11616bc191c55e6e0dfe175"
+    },
+    "actualPriorQualification": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "6aa1945f8e41a4f0595f8eacc21d6549355fcf52",
+      "bytes": 84578,
+      "sha256": "8ce222230dbd24ad671d893b725a00fa3c46ae8256718ce90342659906e8d83c"
+    },
+    "composedProductPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "8bc5f0f1de5636c2a73bafef6df5d4d45d13cd45",
+      "bytes": 52948,
+      "sha256": "77b49ec6c2501fbdaa163d93c80b832308a994a3e77072b533edeedfef852c73",
+      "fullReadbackExact": true
+    }
+  },
+  "independentChecks": {
+    "allFiveSubjectBodiesFullyFetchedAndHashVerified": true,
+    "packetPayloadCount": 2,
+    "packetPayloadBytes": 155183,
+    "packetWithAuthorBytes": 156696,
+    "wholeForwardAndReverse": true,
+    "typedJSONGroups": 43,
+    "externalLiteralGroups": 8,
+    "everyIntermediateSourceGitByteSHA256": true,
+    "everyIntermediateJSONSHA256": true,
+    "originalEmbeddedSerializationExact": true,
+    "lineComparison": {
+      "splitLinesIncludingTrailingEmpty": 98,
+      "exact": 92,
+      "changedLines": [
+        2,
+        3,
+        5,
+        63,
+        73,
+        94
+      ]
+    },
+    "functions": [
+      {
+        "name": "remaining",
+        "bytes": 153,
+        "sha256": "0ee5c6798b4d09fc938195f122856a9179b98ba839dc9481e909725106a8544b",
+        "wholeExact": true,
+        "independentlyExact": true
+      },
+      {
+        "name": "fetch",
+        "bytes": 482,
+        "sha256": "2670e12a0cbd5352750b289627efac035c55dc7e0d2caf77c3608b5a9c0abd11",
+        "wholeExact": true,
+        "independentlyExact": true
+      },
+      {
+        "name": "check",
+        "bytes": 96,
+        "sha256": "29e4b2bd6945fc99639b628ca18b46e1bfde1e335553d57a0fbb4525b5a60ac9",
+        "wholeExact": true,
+        "independentlyExact": true
+      },
+      {
+        "name": "runtime_inputs",
+        "bytes": 1608,
+        "sha256": "e26874eaef3a4cd25dcb32a0b85fc6f7a119233525d39f8bf3d732bc41d0fb9f",
+        "wholeExact": true,
+        "independentlyExact": true
+      }
+    ],
+    "processAndInverseSpans": [
+      {
+        "name": "childProcess",
+        "bytes": 425,
+        "sha256": "3588d348bc9ec592d2fb0e3832b5e8af02560924c505aabf1580d4a659e19756",
+        "wholeExact": true,
+        "independentlyExact": true
+      },
+      {
+        "name": "sourceAndTemporaryObservation",
+        "bytes": 399,
+        "sha256": "832798c57e12ff521f2111424a62d72c0865079b32c6858b2a5085e5cb3e911a",
+        "wholeExact": true,
+        "independentlyExact": true
+      },
+      {
+        "name": "productInverseLoop",
+        "bytes": 759,
+        "sha256": "72b443b9b04a37804ed83e006ea626420f97c1baa3c72b061166f06bd8ae34e0",
+        "wholeExact": true,
+        "independentlyExact": true
+      }
+    ],
+    "productCodepointInverses": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "groups": 3,
+        "before": {
+          "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+          "bytes": 105489,
+          "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed"
+        },
+        "after": {
+          "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+          "bytes": 105742,
+          "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac"
+        },
+        "unicodeCodepointForward": true,
+        "unicodeCodepointReverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "groups": 1,
+        "before": {
+          "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+          "bytes": 64785,
+          "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d"
+        },
+        "after": {
+          "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+          "bytes": 71272,
+          "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8"
+        },
+        "unicodeCodepointForward": true,
+        "unicodeCodepointReverse": true
+      }
+    ]
+  },
+  "dataBinding": {
+    "fixedBase": "cbec99b2e6d94b7706eb9ac031ac80d739b0b43a",
+    "sourceReceipt": "cd837f084bed095ef5633980f8cc5963fb45e05c",
+    "peerReceipt": "8bc5f0f1de5636c2a73bafef6df5d4d45d13cd45",
+    "bothOriginalProvenanceLocationsExact": true,
+    "rows": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+          "bytes": 105489,
+          "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+          "bytes": 105742,
+          "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+          "bytes": 71272,
+          "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "gitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+          "bytes": 71272,
+          "sha256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+          "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+          "bytes": 15917,
+          "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+          "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+          "bytes": 15917,
+          "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+          "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+          "bytes": 4700,
+          "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+          "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+          "bytes": 4700,
+          "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+          "bytes": 5106,
+          "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+          "bytes": 5106,
+          "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+          "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+          "bytes": 3884,
+          "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+          "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+          "bytes": 3884,
+          "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+          "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+          "bytes": 11252,
+          "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+          "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+          "bytes": 11252,
+          "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+          "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+          "bytes": 8268,
+          "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+          "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+          "bytes": 8268,
+          "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+          "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+          "bytes": 27975,
+          "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+          "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+          "bytes": 27975,
+          "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+          "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+          "bytes": 12333,
+          "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+          "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+          "bytes": 12333,
+          "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+          "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+          "bytes": 20761,
+          "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+          "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+          "bytes": 20761,
+          "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+        "baseline": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+          "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+          "bytes": 14657,
+          "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8",
+          "mode": "100644"
+        },
+        "candidate": {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+          "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+          "bytes": 14657,
+          "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8",
+          "mode": "100644"
+        },
+        "exactProductPeerJoin": true
+      }
+    ],
+    "files": 12,
+    "baselineBytes": 301614,
+    "candidateBytes": 301867,
+    "uniqueFetchedSourceObjectsIncludingOriginalInverseTest": 14,
+    "sameFinalTestInBothPhases": true,
+    "nodeAndCompilerDataUnchanged": true,
+    "nodeQualificationExact": true,
+    "compilerQualificationExact": true,
+    "qualificationProjection": "actual absolute path == compilerRoot/relativePath; compare ordered relative path, bytes and SHA256 only; preserve additional physical metadata in original qualification",
+    "compilerFiles": 146,
+    "compilerBytes": 24357235,
+    "originalCompilerQualificationGit": "1b80c3b88ae3ae8ba804f4664af6d68811907e37",
+    "originalProvenancePreserved": true
+  },
+  "selection": {
+    "argv": [
+      "/usr/local/bin/node",
+      "--test",
+      "--test-name-pattern=^(?:NativeScript retains packages resolved through a genuine runtime loader|NativeScript includes explicit SDK declaration roots for ESM and CommonJS types)$",
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+    ],
+    "names": [
+      "NativeScript retains packages resolved through a genuine runtime loader",
+      "NativeScript includes explicit SDK declaration roots for ESM and CommonJS types"
+    ],
+    "declaredCallbacks": 43,
+    "selected": 2,
+    "unselected": 41,
+    "baseline": {
+      "production": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+      "test": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+      "expectedPass": 0,
+      "expectedFail": 2,
+      "expectedMarkers": [
+        "RESOLVED_RUNTIME_PACKAGE_NOT_COPIED",
+        "SDK_DECLARATION_ROOTS_NOT_INCLUDED"
+      ],
+      "status": "SOURCE_INFERENCE_NOT_ACTUAL"
+    },
+    "candidate": {
+      "production": "b941d413b9b5016bddf4a430de34d846b6071130",
+      "test": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+      "expectedPass": 2,
+      "expectedFail": 0,
+      "status": "SOURCE_INFERENCE_NOT_ACTUAL"
+    },
+    "noExactTypeScriptDiagnosticCodeAssumption": true
+  },
+  "preservedExecutionContract": [
+    "Only embedded source identities/inverses/provenance and the eight recorded outside-data literal sites change. Imports and all four original functions are whole-byte exact.",
+    "UID 999 and exclusive mode-0700 root creation remain. Only the owned root plus initial/final disk_usage path literals move to the proposed /dev/shm filesystem. No mount, existing namespace or unrelated filesystem is changed by this source review.",
+    "The original strict initial floor is free > 512 MiB. freeAfter is an observation, not an additional in-run floor assertion. Root must assess the actual final observation separately.",
+    "The shared 50-second deadline starts after exclusive root creation. Original remaining(12) Git fetch, remaining(5) probes and remaining(15) child wait remain exact, with original TERM two seconds then KILL two seconds for the known child process group only.",
+    "The original Git fetch checks the returned Git identity, actual Git blob/header hash and the one-million-byte input bound; the original size/SHA256 check and source inverse interpreter are unchanged.",
+    "The source inverse interpreter uses Python Unicode code-point offsets. Reviewer reconstructed both directions using code-point arrays over the complete authenticated product bodies, including the combined authentic test append.",
+    "Both phases use the same new test and unchanged ten dependencies. The initial original test body is fetched only to validate the source append inverse. The baseline uses old7437 and candidate uses b941.",
+    "Node path/resolved target/full executable hash/version and all 146 compiler rows are checked before and after each phase. The bound values match the genuine 6aa record; its extra physical metadata is preserved in that record, not silently treated as a fresh observation.",
+    "Raw stdout/stderr, child return code/timeout, source rehashes, tmp contents and process-group absence are recorded. No new pass-count parser, all-path finalizer, output-capture bound, owned-byte admission cap, RSS bound or RAM guard is present or claimed."
+  ],
+  "inheritedLimits": [
+    "The runner is an evidence recorder. Its outer natural return does not establish the expected baseline failures or candidate success; Root must independently read both actual test reports.",
+    "A recorded nonempty TMP or live group is not converted into acceptance by this review. Root retains independent physical closure and scope admission.",
+    "Synchronous reads are not interrupted midway by remaining(); the cleanup waits retain their separate original durations. This is not a new hard whole-process deadline.",
+    "Exceptions before the normal receipt path can leave no RESULT.json. This source successor retains the original behavior; no all-path cleanup guarantee is inferred.",
+    "No new RSS, memory, output-capture or owned-byte cap is inferred from relocation to tmpfs. Root must join current available RAM, tmpfs ownership/free space, other owners' future growth and tool/source custody before dispatch.",
+    "The prior four-case timing and separately reported owner leaf timings do not establish the composed two-case timing. Actual timeout/refusal/failure must be retained.",
+    "Neither the source peer nor an eventual two-case result accepts the other 41 callbacks, the full Host cohort, native/device/Shortcuts/Snippet/Share behavior, or any new branch."
+  ],
+  "actual": {
+    "runnerExecutedByReviewer": false,
+    "baseline": null,
+    "candidate": null,
+    "namespaceCreated": false,
+    "hostResourceGrant": false,
+    "physicalClosure": null
+  },
+  "operations": {
+    "sourceAndMetadataReads": true,
+    "pureJSHashJSONTextChecks": true,
+    "productOrRunnerExecution": 0,
+    "PythonOrNodeOrASTExecution": 0,
+    "hostCalls": 0,
+    "CI": 0,
+    "refWrites": 0,
+    "credentials": 0,
+    "grants": 0,
+    "writeScope": "One unreferenced immutable peer blob with complete readback."
+  }
+}

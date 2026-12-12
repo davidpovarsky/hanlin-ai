@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_INSTALLED_EXPO_HOST_EXECUTION_READINESS",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_ROUTE_IDENTIFIED_PRIVATE_SDK_ACCESS_UNQUALIFIED_COMBINED_INPUTS_PENDING_HOST_NOT_RUN",
+  "snapshotUTC": "2026-12-12 06:01:56 UTC",
+  "scope": "Read-only original source, repository/PR/workflow metadata and parent/ARCH task review. This record does not authorize or execute a native workflow, package fetch, credential grant, host operation or ref update.",
+  "conclusion": {
+    "originalSelectedRouteExists": true,
+    "newWorkflowRequired": false,
+    "privateSDKPrerequisiteStillAppliesToCurrentSelectedGraph": true,
+    "currentCrossRepositoryCredentialOrCacheAvailability": "NOT_QUALIFIED",
+    "noLaterAccessApprovalFoundInRetrievedEvidence": true,
+    "nextOwner": "Root, with explicit repository/user access approval if using the existing PR61 proposal",
+    "hostPacketStatus": "97dab3 remains AUTHORED_NOT_RUN",
+    "noNewSourceDefectOrSourceCorrectionIdentified": true,
+    "limits": "The exact current workflow retains full project dependency resolution. This is a current source prerequisite plus a retained actual failure, not a new observed failure or a proof that an unknown current cache/credential is absent."
+  },
+  "currentSource": {
+    "pr": 60,
+    "url": "https://github.com/davidpovarsky/hanlin-ai/pull/60",
+    "head": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+    "tree": "180ef537e01c74796600d45c05d412edaeff0772",
+    "state": "open",
+    "draft": true,
+    "updated_at": "2026-12-12T05:18:31Z",
+    "selectedPackageQA": "ec68159d150384a8243412db04764737ab00b8d8",
+    "packageQAEquivalence": "f9719096a6909ee14774b5489a5ded70d695eaa4 proves ten untruncated divergent-tree joins: same bc1b parent, final f88 tests, and parser-only difference between QA arms. The app workflow, project, dependency binding and app fixture/test remain unchanged in those QA trees.",
+    "currentPositiveHostFixtureNotIntegrated": true,
+    "freshReadset": [
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "bytes": 229248,
+        "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+        "freshWholeBodyRead": true
+      },
+      {
+        "path": "Scripts/Expo/build-probe.mjs",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "beed016ccc35094bc6f2b8a4415b0ac1879d9907",
+        "bytes": 7556,
+        "sha256": "cdead47d9914543725e0e3160a14a13d91b31b2d584b737f0eb95c1b5539618c",
+        "freshWholeBodyRead": true
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+        "bytes": 341932,
+        "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2",
+        "freshWholeBodyRead": true
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+        "bytes": 11500,
+        "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+        "fullBodyGitVerified": true
+      },
+      {
+        "path": "Scripts/SDK/miniapps_shortcuts.json",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "54eb018dc1236b251e9a78725667f6294a4d6b95",
+        "bytes": 447,
+        "sha256": "e267e26a25b99b4b28e01de9bbd5c4841743bea81c7a7dea85cea5c6fc9343e9",
+        "fullBodyGitVerified": true
+      },
+      {
+        "path": "Scripts/CI/plan_affected_validation.py",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+        "bytes": 87769,
+        "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+        "fullBodyGitVerified": true
+      },
+      {
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+        "bytes": 30267,
+        "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3",
+        "fullBodyGitVerified": true
+      },
+      {
+        "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "302c176a916e371ba743979f6b5dfe11d89e319b",
+        "bytes": 1639,
+        "sha256": "12d5c8abf129dbe22ea6a4a2e8746de2c2224261ec11cf386943626674a63fbf",
+        "fullBodyGitVerified": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "136298d243a36274977f58f93a822417ecd555db",
+        "bytes": 18534,
+        "sha256": "b9d463b6fdddd37feb857a077d739ea87ff668be7f2e28b57c8bd557609ec0f0",
+        "fullBodyGitVerified": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+        "bytes": 18734,
+        "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e",
+        "fullBodyGitVerified": true
+      }
+    ],
+    "lockPrecision": "Current Package.resolved0710 contains44 pins and no iTorahShortcutsKit pin. The unchanged private SDK revision is explicitly present in project5c824 and Scripts/SDK/miniapps_shortcuts.json54eb; this receipt does not invent a lock entry."
+  },
+  "requiredCombinedSource": {
+    "futureExecutionRef": null,
+    "compareBaseSHA": null,
+    "rule": "Root must bind one immutable combined source that contains the reviewed current Core Host/broker, parser, audit, genuine fixture/test and required generated-reference outputs. No old source/fixture artifact is adopted.",
+    "products": [
+      {
+        "path": "Fixtures/ExpoSwiftUIProbe/script.json",
+        "preimage": "302c176a916e371ba743979f6b5dfe11d89e319b",
+        "candidate": "022af3cadea135e244f1a8d000b6177bf4db4218"
+      },
+      {
+        "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+        "preimage": "136298d243a36274977f58f93a822417ecd555db",
+        "candidate": "fb4674bce03f0403deb4ea0e7f5ce9b900085f71"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "preimage": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+        "candidate": "2a20c40f7d362c7c2b880b09b8b52bac93af235d"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+        "preimage": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+        "candidate": "f88ddd6b09d1373408d434b1f44458612d13d596"
+      },
+      {
+        "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+        "preimage": "722e830c34603a11062d02c897de1465eb67a050",
+        "candidate": "4171e5c60f2433197e5f9eefe915f5b8bfe55ad0"
+      },
+      {
+        "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+        "preimage": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+        "candidate": "a9ec65572e30381767c07a121355649ce593d037"
+      }
+    ],
+    "originalAuditProducer": "220d656c9fa68d39a8b8cc9fe6298accc006f039; Root owns original write/check and generated artifacts. The Node audit tests alone do not run that producer.",
+    "historicalCompareBaseIn97": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee was the original proposal base; this readiness record deliberately does not reuse it automatically for Root's later combined ref."
+  },
+  "originalWorkflow": {
+    "registry": {
+      "id": 310046367,
+      "node_id": "W_kwDOTTRem84Seu6f",
+      "name": "Build iOS 26 Unsigned IPA",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "state": "active",
+      "created_at": "2026-07-09T17:02:57.000+03:00",
+      "updated_at": "2026-07-09T17:02:57.000+03:00",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/workflows/310046367",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/blob/main/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "badge_url": "https://github.com/davidpovarsky/hanlin-ai/workflows/Build%20iOS%2026%20Unsigned%20IPA/badge.svg"
+    },
+    "source": {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "freshWholeBodyRead": true
+    },
+    "inputs": {
+      "target_validation_group": "exact_test_selector",
+      "exact_test_selector": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests/testInstalledExpoActionsReturnActualReplyAndFailure",
+      "full_validation": false,
+      "simulator_e2e_only": false,
+      "nativescript_poc_only": false,
+      "runtime_publish_release": false,
+      "compare_base_sha": null,
+      "ref": null
+    },
+    "otherInputs": "Preserve original defaults. No dispatch body or execution reference is generated here.",
+    "plan": {
+      "source": {
+        "path": "Scripts/CI/plan_affected_validation.py",
+        "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+        "gitBlob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+        "bytes": 87769,
+        "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+        "fullBodyGitVerified": true
+      },
+      "guardLines": [
+        691,
+        725
+      ],
+      "outputLines": [
+        732,
+        785
+      ],
+      "simulatorUnit": true,
+      "runSimulatorJob": true,
+      "stageScriptUIFixtures": true,
+      "configuration": "Debug",
+      "fullDeviceAndIPARoutes": false,
+      "hostRebuild": "Original runtimecore_host selection stays dependent on actual changed-file mapping; source preparation/package steps remain in the app job."
+    },
+    "job": "full-app-simulator-smoke",
+    "runnerLabel": "xcode-27",
+    "timeoutMinutes": 240,
+    "project": "AI_HLY.xcodeproj",
+    "scheme": "AI_HLY",
+    "deploymentTarget": "27.0",
+    "packageResolver": [
+      "xcodebuild",
+      "-project",
+      "AI_HLY.xcodeproj",
+      "-scheme",
+      "AI_HLY",
+      "-resolvePackageDependencies",
+      "-clonedSourcePackagesDirPath",
+      "build/SourcePackages",
+      "-skipPackagePluginValidation",
+      "-skipMacroValidation"
+    ],
+    "packageResolverConditional": false,
+    "originalCache": "SourcePackages cache is keyed by runner/toolchain and original lock inputs; resolver still executes unconditionally after preparation. No cache hit/current SDK object availability was probed or adopted.",
+    "testGate": {
+      "lines": [
+        2986,
+        3044
+      ],
+      "argvShape": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<original admitted current xctestrun>",
+        "-destination",
+        "platform=iOS Simulator,id=<original selected simulator>",
+        "-resultBundlePath",
+        "<original log directory>/DownstreamTestsResult.xcresult",
+        "-parallel-testing-enabled",
+        "NO",
+        "-test-timeouts-enabled",
+        "YES",
+        "-maximum-test-execution-time-allowance",
+        "<original simulator_test_allowance.py>",
+        "-only-testing:<each exact selector>"
+      ],
+      "executionAllowanceSeconds": 300,
+      "individualExpoFixtureAllowanceSeconds": 240,
+      "fixtureAcknowledgementWaitSeconds": 60
+    },
+    "nonemptyExecutionGuard": {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "body": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "meaning": "Requires actual executed XCResult case nodes for each requested selector, including the original Swift Testing identity treatment; xcodebuild still owns failure. Exit0/suite headings alone are insufficient."
+    },
+    "sourceSelectedMethods": 1,
+    "actualHostMethodsExecuted": 0,
+    "concurrency": "Original exact_test_selector workflow_dispatch key includes github.run_id; no current run or capacity was queried.",
+    "evidence": [
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "blob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "lines": [
+          135,
+          137
+        ],
+        "text": "permissions:\n  actions: read\n  contents: read"
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "blob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "lines": [
+          2212,
+          2225
+        ],
+        "text": "  full-app-simulator-smoke:\n    needs: plan-affected-validation\n    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_simulator_job == 'true'))) ) }}\n    name: Launch full app on iPad Simulator\n    runs-on: xcode-27\n    timeout-minutes: 240\n\n    env:\n      PROJECT_PATH: AI_HLY.xcodeproj\n      SCHEME_NAME: AI_HLY\n      CONFIGURATION: ${{ needs.plan-affected-validation.outputs.simulator_configuration || ((inputs.fast_validation_only || inputs.nativescript_poc_only) && 'Debug' || 'Release') }}\n      DERIVED_DATA_PATH: build/SimulatorDerivedData\n      CLONED_PACKAGES_PATH: build/SourcePackages\n      LOG_DIR: simulator-logs"
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "blob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "lines": [
+          2329,
+          2339
+        ],
+        "text": "      - name: Resolve current original MiniApp sources and exact build graph\n        shell: bash\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          set -euo pipefail\n          mkdir -p \"$LOG_DIR\" build/acceptance/miniapp-upstreams\n          trap 'cp build/acceptance/miniapp-upstreams/resolution.json \"$LOG_DIR/miniapp-upstream-resolution.json\" 2>/dev/null || true; git diff --binary > \"$LOG_DIR/miniapp-upstream-inputs.patch\"' EXIT\n          node Scripts/MiniApps/resolve-upstreams.mjs --apply --cache=\"$RUNNER_TEMP/hanlin-miniapp-upstreams\" 2>&1 | tee \"$LOG_DIR/miniapp-upstream-resolution.log\"\n          node Scripts/Widgets/build-sample-packages.mjs\n          tar -czf build/acceptance/miniapp-upstreams/adapted-native-source-inputs.tar.gz -C \"$RUNNER_TEMP/hanlin-miniapp-upstreams/candidate-inputs\" Packages"
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "blob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "lines": [
+          2352,
+          2364
+        ],
+        "text": "      - name: Prepare declaration-only metadata tool\n        uses: ./.github/actions/prepare-nativescript-metadata-tool\n\n      - name: Prepare resolved original MiniApp native dependencies\n        run: |\n          set -euxo pipefail\n          mkdir -p \"$LOG_DIR\"\n          node Scripts/MiniApps/install-tooling.mjs --engine=nativescript --ignore-scripts\n          npm run prepare:ios-dependencies --prefix Scripts/NativeScript\n          node Scripts/MiniApps/install-tooling.mjs --engine=expo\n          node Scripts/Expo/prepare-ios-dependencies.mjs\n          node Scripts/Expo/prepare-types.mjs\n          node Scripts/Expo/build-probe.mjs"
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "blob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "lines": [
+          2479,
+          2499
+        ],
+        "text": "      - name: Prepare verified embedded RuntimeCore\n        env:\n          GH_TOKEN: ${{ github.token }}\n          RUNTIME_CORE_ARTIFACT_RUN_ID: ${{ inputs.runtime_bundle_artifact_run_id }}\n        run: |\n          set -euxo pipefail\n          bash Scripts/Runtime/prepare-runtime-core.sh 2>&1 | tee \"$LOG_DIR/02-prepare-runtime-core.log\"\n          grep -Fq \"Prepared verified RuntimeCore $(node Scripts/Runtime/compute-runtime-dependency-hash.mjs RuntimeDependencies.lock.json)\" \"$LOG_DIR/02-prepare-runtime-core.log\"\n\n      - name: Package current RuntimeCore host resources\n        run: |\n          set -euxo pipefail\n          bash Scripts/Runtime/prepare-runtime-host.sh 2>&1 | tee \"$LOG_DIR/03-package-runtime-host.log\"\n          cp build/runtime-host/RuntimeHostResources.zip AI_HLY/RuntimeHostResources.zip\n          find build/SimulatorDerivedData -name \"RuntimeHostResources.zip\" -path \"*/AI_Hanlin.app/*\" -delete || true\n\n      - name: Run RuntimeCore preflight\n        if: ${{ needs.plan-affected-validation.outputs.run_runtimecore_host == 'true' || needs.plan-affected-validation.outputs.run_full_validation == 'true' }}\n        run: |\n          set -euxo pipefail\n          bash Scripts/Runtime/preflight-runtime-core.sh 2>&1 | tee \"$LOG_DIR/04-runtime-preflight.log\""
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "blob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "lines": [
+          2501,
+          2534
+        ],
+        "text": "      # Exactly one original Apple job retains the complete prepared SDK input.\n      # Export reuses the verified RuntimeCore and prepared Expo/NativeScript trees.\n      - name: Export original prepared Hanlin SDK native artifacts\n        id: sdk-native-export\n        run: |\n          set -euo pipefail\n          python3 Scripts/SDK/native_artifacts.py export \\\n            --root . --output build/hanlin-sdk-native-prepared \\\n            2>&1 | tee \"$LOG_DIR/sdk-native-export.log\"\n          python3 Scripts/SDK/native_artifacts.py verify \\\n            --catalog build/hanlin-sdk-native-prepared/native-artifacts.json \\\n            --assets build/hanlin-sdk-native-prepared \\\n            2>&1 | tee \"$LOG_DIR/sdk-native-verify.log\"\n\n      - name: Retain prepared Hanlin SDK native artifacts\n        uses: actions/upload-artifact@v7.0.2\n        with:\n          name: hanlin-sdk-native-prepared\n          path: build/hanlin-sdk-native-prepared\n          if-no-files-found: error\n          compression-level: 0\n          retention-days: 30\n\n      - name: Resolve Swift Package dependencies\n        run: |\n          set -euxo pipefail\n          xcodebuild \\\n            -project \"$PROJECT_PATH\" \\\n            -scheme \"$SCHEME_NAME\" \\\n            -resolvePackageDependencies \\\n            -clonedSourcePackagesDirPath \"$CLONED_PACKAGES_PATH\" \\\n            -skipPackagePluginValidation \\\n            -skipMacroValidation \\\n            2>&1 | tee \"$LOG_DIR/05-resolve-packages.log\""
+      },
+      {
+        "path": "Scripts/CI/plan_affected_validation.py",
+        "blob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+        "lines": [
+          732,
+          785
+        ],
+        "text": "        step_outputs: Dict[str, Any] = {\n            \"run_full_validation\": False,\n            \"run_phase1\": False,\n            \"run_ci_router\": False,\n            \"run_scripting_reference\": False,\n            \"run_scripting_compiler\": False,\n            \"run_platform_contracts\": False,\n            \"run_nativescript_dependencies\": False,\n            \"run_nativescript_runtime\": False,\n            \"run_runtimecore_bundle\": False,\n            \"run_runtimecore_host\": False,\n            \"run_device_build\": False,\n            \"run_ipa_packaging\": False,\n            \"run_simulator_job\": True,\n            \"run_simulator_unit\": is_unit,\n            \"simulator_unit_filter\": \",\".join(unit_selectors),\n            \"run_simulator_scripting_acceptance\": False,\n            \"run_simulator_targeted_ui\": is_ui,\n            \"simulator_ui_filter\": \",\".join(ui_selectors),\n            \"stage_scriptui_fixtures\": any(part.split(\"/\")[1].startswith(\n                (\"HanlinExpo\", \"Expo\", \"HanlinScriptUI\", \"ScriptUI\")) for part in selectors),\n            \"run_simulator_shell_acceptance\": False,\n            \"run_simulator_mcp_acceptance\": False,\n            \"run_simulator_smoke_launch\": False,\n            \"run_simulator_nativescript_poc\": False,\n            \"run_runtime_tooling_full_acceptance\": False,\n            \"exact_test_selector\": exact_test_selector,\n            \"base_sha\": base_sha,\n            \"head_sha\": head_sha,\n            \"changed_files_count\": len(changed_files),\n        }\n\n        if is_ui:\n            selected_groups[\"simulator_targeted_ui\"].append(f\"exact selector: {exact_test_selector}\")\n            if \"HanlinNativeScriptProductionE2ETests\" in exact_test_selector:\n                selected_groups[\"nativescript_runtime\"].append(\"required for NativeScript UI tests\")\n                selected_groups[\"nativescript_dependencies\"].append(\"required for NativeScript UI tests\")\n                step_outputs[\"run_nativescript_dependencies\"] = True\n                step_outputs[\"run_nativescript_runtime\"] = True\n                step_outputs[\"run_phase1\"] = True\n        if is_unit:\n            selected_groups[\"app_unit_tests\"].append(f\"exact selector: {exact_test_selector}\")\n\n        # Exact test selection narrows execution, not its bundled implementation inputs.\n        # A changed Host archive must be rebuilt before those app tests consume it.\n        if any(\"runtimecore_host\" in matches for matches in file_to_components.values()):\n            step_outputs[\"run_runtimecore_host\"] = True\n            selected_groups[\"runtimecore_host\"].append(\"changed original Host/resource inputs required by the selected app tests\")\n\n        step_outputs[\"selected_groups\"] = \",\".join(sorted(selected_groups.keys()))\n\n        sim_config = \"Release\" if \"HanlinNativeScriptProductionE2ETests\" in exact_test_selector else \"Debug\"\n        step_outputs[\"simulator_configuration\"] = sim_config\n        step_outputs[\"simulator_build_for_testing_args\"] = \" \".join(f\"-only-testing:{part}\" for part in selectors)"
+      }
+    ]
+  },
+  "genuineFixtureProducer": {
+    "source": {
+      "path": "Scripts/Expo/build-probe.mjs",
+      "ref": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+      "gitBlob": "beed016ccc35094bc6f2b8a4415b0ac1879d9907",
+      "bytes": 7556,
+      "sha256": "cdead47d9914543725e0e3160a14a13d91b31b2d584b737f0eb95c1b5539618c",
+      "freshWholeBodyRead": true
+    },
+    "argv": [
+      "node",
+      "Scripts/Expo/build-probe.mjs"
+    ],
+    "preparationInWorkflow": [
+      "node Scripts/MiniApps/resolve-upstreams.mjs --apply --cache=\"$RUNNER_TEMP/hanlin-miniapp-upstreams\"",
+      "node Scripts/MiniApps/install-tooling.mjs --engine=nativescript --ignore-scripts",
+      "npm run prepare:ios-dependencies --prefix Scripts/NativeScript",
+      "node Scripts/MiniApps/install-tooling.mjs --engine=expo",
+      "node Scripts/Expo/prepare-ios-dependencies.mjs",
+      "node Scripts/Expo/prepare-types.mjs",
+      "node Scripts/Expo/build-probe.mjs"
+    ],
+    "input": "Actual combined Fixtures/ExpoSwiftUIProbe source, unchanged original JS Echo handler adee4d3d725fff5463a49f17792e807ea7c32867, installed Metro/tooling and original type checks.",
+    "metro": "Original @react-native-community/cli/build/bin.js bundle --platform ios --dev false --max-workers2 with the original config.",
+    "originalArchive": "AI_HLYTests/Fixtures/HostServicesProbe.bundle/ExpoSwiftUIProbeA.hanlinExpo",
+    "outputCustody": "Original deterministicZip creates the genuine variant-A archive and places it in the existing test bundle. Fixture source is not a replacement ZIP; the native test imports through the unchanged original installedFixture function.",
+    "widgetsOnlyNotAdmissible": "The original --widgets-only branch returns at line124 before buildVariant(A/B), so it cannot produce this HostServices fixture.",
+    "retainedActualInputs": "The workflow saves its original resolution.json, upstream-inputs patch and adapted native source inputs. Fresh resolver writes and native build results must be attributed to the actual run, not inferred from the static source packet.",
+    "currentFixtureBuild": "NOT_RUN",
+    "preparedArchive": null,
+    "compiledApp": null,
+    "currentXCTestRun": null
+  },
+  "privateSDKAccess": {
+    "URL": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+    "revision": "580beb56669020ad9771ee669d3dd78df8c791a9",
+    "projectLines": [
+      7421,
+      7422
+    ],
+    "sourceBinding": "54eb018dc1236b251e9a78725667f6294a4d6b95",
+    "currentWorkflowPermissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "currentCheckout": "actions/checkout@v7.0.1, no additional token input in this job.",
+    "currentSDKReadActionOccurrences": 0,
+    "currentSDKSecretNameOccurrences": 0,
+    "consequence": "The original Hanlin checkout and scoped github.token uses in upstream/runtime steps are not evidence of a private-SDK grant. Selected app tests still reach the unchanged full-project resolver. This record has no permission/secret inventory reads.",
+    "retainedActualFailure": {
+      "review": {
+        "gitBlob": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60",
+        "bytes": 17639,
+        "sha256": "2375ccada3fcb82e1948a5287085ca7f99ba998fd058f2f4a588143a58591134"
+      },
+      "run": 48766231204,
+      "job": 149918737878,
+      "source": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+      "workflow": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "project": "5c8241616dc2e74f223537818196c88b46fc508c",
+      "step": 23,
+      "exitCode": 74,
+      "diagnostic": "fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+      "observedHost": "349PASS/0FAIL/1SKIP before resolver; build-for-testing/native cases NOT_RUN.",
+      "sourceMatch": "Current workflow, project and SDK580 binding are byte-identical to the historical failure's route inputs. Later Host/docs/package passes do not prove this private clone."
+    },
+    "existingReviewedHandoff": {
+      "pr": 61,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/pull/61",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "branch": "fix/ci-shortcuts-sdk-read-access-20261211-3be487f3",
+      "base": "c6c72ef61a434078dc9b91b3620ea273405e7b61",
+      "updated_at": "2026-12-11T12:11:39Z",
+      "commentsRead": 0,
+      "reviewsRead": 0,
+      "sourceReceipt": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+      "sourcePeer": "46369db23986ea0eb966add45aeb01a559bb5ed0",
+      "priorActualNineTestReceipt": "bf6a8c7aadbec502011159804019e510da7d8351",
+      "applicationWorkflowPreimage": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "reviewedApplicationWorkflow": "bb1b2866ad5413346be02f01079387fc09ffd551",
+      "exactPlacement": "214-byte insertion immediately before the original Resolve Swift Package dependencies step; the current parent is still exact.",
+      "sharedActionSources": [
+        {
+          "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+          "gitBlob": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+          "bytes": 11716,
+          "sha256": "ddb7bdaf13c2ee1a358b67779760e2f5f51703cd0483ba7e3d57a84139f20f54"
+        },
+        {
+          "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+          "gitBlob": "79f58e91d2194de45a97949f8bd8a839e610b954",
+          "bytes": 346,
+          "sha256": "9771e45bc0c3a8969bd94716553028407d4ded9993e22206b8fa25b8d6435df5"
+        },
+        {
+          "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+          "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+          "bytes": 124,
+          "sha256": "7242b49089dc7ecc460ee1ca1d5c484ed70b498635f29d46a3ea4abdd26eb4ee"
+        }
+      ],
+      "proposedSecretName": "ITORAH_SHORTCUTS_SDK_READ_KEY",
+      "proposedReadRepository": "davidpovarsky/iTorahShortcutsKit",
+      "authority": "Historical and live PR text reserve new read-only deploy-key and encrypted Hanlin secret approval/creation to Root/user. No approval/grant is made or inferred here.",
+      "scope": "Existing proposal grants read access to the whole private SDK repository, not only580; no write/API grant and no automatic key expiry. Original URL/pin/locks/build selectors stay unchanged.",
+      "actualTransportGate": "After explicit approval and source integration, the unchanged xcodebuild -resolvePackageDependencies is the real Xcode/SwiftPM transport gate. The nine existing local tests only establish owned files/config/cleanup and argument behavior.",
+      "body": "## Why this change is needed\n\nThe original App6 run at `e862548` passed the mandatory Host suite (349 passed,0 failed,1 skipped) and then failed to fetch the private iTorahShortcutsKit repository during the original Swift package-resolution step. The current Notebook factory run independently reached the same authentication blocker. Neither result accepts native tests.\n\n## Proposed behavior\n\nBoth existing workflows call the same local action. It prepares a temporary identity for the exact SDK Git read operation, verifies GitHub's pinned host key, preserves existing command-scope Git entries and rejects incompatible preexisting SSH configuration. It registers post cleanup before writing key material and removes the owned directory on setup failure or the normal always-post path.\n\nThe existing package URL, revision `580beb56669020ad9771ee669d3dd78df8c791a9`, locks, original commands, selectors, resource limits and deadlines remain unchanged. The two workflow changes are exact insertions of214 and264 bytes; the signing-preflight-only route stays excluded.\n\nThis draft contains six source files and eight evidence files on top of accepted Share-profile commit `c6c72ef61a434078dc9b91b3620ea273405e7b61` (PR60).\n\n## Verified\n\n- Nine local Node24.22 tests passed, with0 failures/skips/cancellations.\n- Both input bodies remained exact; temporary directories were empty; the child process group was absent twice.\n- The independent source review covers all six bodies, both whole-workflow inverses, the initial `ssh.variant` finding and its exact correction.\n- These tests use an unusable format fixture. They create no credential and perform no SSH/private-repository/native operation.\n- SDK deploy-key metadata was empty at12:05:46UTC. No secret values were retrieved.\n\n## Separate owner approval required before creating access\n\n**No credential, deploy-key grant or encrypted secret has been created.**\n\nThe proposed grant is one **read-only deploy key for the whole private `davidpovarsky/iTorahShortcutsKit` repository**, with its private half installed as encrypted Actions secret **`ITORAH_SHORTCUTS_SDK_READ_KEY`** in public `davidpovarsky/hanlin-ai`. It grants no repository write or GitHub API access. It does allow reading SDK history beyond the pinned commit and does not expire automatically; Root owns later revocation.\n\nThe actual unchanged `xcodebuild -resolvePackageDependencies` command remains the acceptance gate for Xcode/SwiftPM consuming this transport. The local tests do not prove successful package retrieval. Native and device gates remain open. Normal ephemeral-runner teardown remains necessary if the runner is lost before post cleanup.\n\n## Evidence\n\n[Complete proposal, source peer, actual nine-test result and original App6 failure](https://github.com/davidpovarsky/hanlin-ai/tree/11e8959096a59f603e17e8dbec507a867e4d4ec8/docs/miniapp-sdk/evidence/private-sdk-read-access01)\n\nSource receipt `dd323840e6cce7f74d200efed0b0acc933a941fc`; peer `46369db23986ea0eb966add45aeb01a559bb5ed0`; actual local result `bf6a8c7aadbec502011159804019e510da7d8351`.\n\nDraft only; no merge, access grant, native acceptance or distribution.\n"
+    },
+    "priorMetadataOnly": "PR61 records an empty SDK key-metadata inventory at2026-12-11T12:05:46Z. This review does not update or generalize that historical snapshot.",
+    "noAlternativeAuthorizedCredentialRetained": true,
+    "ownerCoordination": "Presentation confirmed in this task that no later explicit approval or applied SDK-read grant is retained. The original proposal remains its existing owner handoff; no new credential mechanism is proposed."
+  },
+  "ownerAndTaskEvidence": {
+    "sourceOwnerJoins": [
+      {
+        "owners": "Core Root/H/M/B",
+        "messageID": "msg-bff7cc5a7ee74186b9f43d053847e62f"
+      },
+      {
+        "owners": "Main/A/B/C",
+        "messageID": "msg-ab2096799a734606bf2b776bf6bec7ac"
+      }
+    ],
+    "parserAuditJoins": {
+      "main": "msg-08a6c22b910b4b6083073e06a10511cc",
+      "core": "Root-relayed msg-38eb3d11 (prefix retained only)"
+    },
+    "sourceAuthorityIsNotCredentialOrExecutionAuthority": true,
+    "parent": {
+      "task": "1221079871767235",
+      "modified_at": "2026-12-12T05:08:39.869Z",
+      "commentsRequested": 50
+    },
+    "arch": {
+      "task": "1221233946586333",
+      "modified_at": "2026-12-12T05:08:41.616Z",
+      "commentsRequested": 50
+    },
+    "latestExplicitPR61ParentCommentRetrieved": [
+      {
+        "task": "1221079871767235",
+        "gid": "1221429504572679",
+        "created_at": "2026-12-11T18:48:40.497Z",
+        "text": "עדכון ביצוע מאומת — חותמות מערכת הפיתוח 11.12.2026, 18:47 UTC; conv-3be487f3, Root agent-d14b8a6.\n\nHanlin PR60 עודכן בפועל ל־f191d0ee5689491b3fb939112cd395a1cb3c0b16, tree c00553073b4a5274603de5b2595099c6e50f43f5, אב יחיד cbec99. בדיוק שני קובצי מקור/בדיקות השתנו ועוד31 קובצי ראיות. התקבלו שני תיקוני המקור של הבעלים9c19 יחד עם prerequisite המקורי485533: חבילות שה־loader המקורי פותר באמצעות resolve נשמרות, ושורשי הצהרה מפורשים .d.ts/.d.mts/.d.cts נשמרים גם בזמן build. כל41 callbacks הקודמים נשמרו במדויק; נוספו רק שני המקוריים שנמסרו.\n\nבדיקה ממוקדת אמיתית18:27:44–18:28:08: אותו קובץ בדיקות בשני הצדדים. בסיס0PASS/2FAIL עם שני הסמנים הצפויים ו־TS2552/TS2304; מועמד2PASS/0FAIL. אפס דילוגים/ביטולים/todo;41callbacks לא נבחרו ולא קיבלו קבלה חדשה.12קלטים בכל צד ו־Node/146קובצי compiler נשארו זהים לפני/אחרי, TMP ריק. סיום PID/PG1391866/1391917 ושתי תצפיות command/CWD עצמאיות נשמרו; PID הבקר לא נלכד ולא הומצא. RESULTa4efd8, סיום92919, peer151ff67.\nhttps://github.com/davidpovarsky/hanlin-ai/tree/f191d0ee5689491b3fb939112cd395a1cb3c0b16/docs/widget-engines/evidence/native-resolve-sdk-roots-intake01\n\nקבלת CI קודמת הושלמה לתוצר7c651 בלבד:353PASS/0FAIL/1SKIP מתוך354, כל41authoringPASS ותיעוד14source+7JSON/4projects. קריאה אמיתית של הארכיון אימתה28,872קבצים,25,759SDKpayloads ללא חסר/עודף,466שורות מקור,48Host/27guides/4מסמכים נגזרים. כל תקציבי הקריאה והסיום עברו; peerdb36. הראיות עוגנו באותו commit בלי העברת קבלה למקור החדש.\nhttps://github.com/davidpovarsky/hanlin-ai/tree/f191d0ee5689491b3fb939112cd395a1cb3c0b16/docs/widget-engines/evidence/host-docs-7c651-ci01\n\nCI חדש נשלח פעם אחת ב־18:46:10 באמצעות workflow/producer/checker המקוריים: run48850931167 עלf191. כרגע in_progress; אין PASS מוקדם. host_only_validation=true,publish_release=false,ללא שימוש חוזר בתוצר ישן.\nhttps://github.com/davidpovarsky/hanlin-ai/actions/runs/48850931167\n\nSDK PR16 קפוא על18980ee; ענפי QA9f7e/e37d פורסמו ונבדקו מול44קבצי המקור.31default/32Spotlight+isolation הן ספירות מקור בלבד, nativeNOT_RUN. רף >1GiB נשמר; בדיסק הראשי נמדדו כ191MB. נבדק carrier Git זמני נפרד ב־tmpfs; ה־Git2.43promisor הקיים אינו נחשב חסום באמצעות משתנה סביבה בלבד. אין העברה/בנייה/הרשאת Mac חדשה. SDK pin580 וה־locks בצרכן נשמרו. Share/Snippet בתוך Shortcuts, מכשיר פיזי, חתימה/TestFlight ו־PR61read-key נשארים שערים פתוחים.\nGmail191 נשלח ואומת18:31:34UTC. שלושת תתי־הסוכנים עובדים בפועל; העבודה ממשיכה."
+      }
+    ],
+    "archExplicitPendingAuthComment": {
+      "gid": "1221416531826457",
+      "created_at": "2026-12-11T13:36:20.762Z",
+      "meaning": "PR61 read-only deploy-key approval remains pending; no key or secret created."
+    },
+    "latestRetrievedARCHUpdate": {
+      "gid": "1221437000486440",
+      "created_at": "2026-12-12T05:08:41.615Z",
+      "meaning": "Core package actual acceptance remains separate from the outside-package installed Host/parser/fixture route."
+    },
+    "currentPR60AccessStatement": "This draft does not claim that the Ubuntu artifact qualifies for the unchanged Mac importer, or that static guide compilation runs native apps. Current standalone SDK/iOS-host build acceptance, real Shortcuts→Snippet/Share→next-action output, physical-device validation and release acceptance remain open. The original greater-than-300-second Host case is skipped. The full provider ZIP remains locally retained; encrypted archival PUT/GET is pending. Private-SDK CI read access remains the separate ungranted [PR61 proposal](https://github.com/davidpovarsky/hanlin-ai/pull/61). No signing, TestFlight, consumer repin or competing distribution occurs here.",
+    "coverageLimit": "These are the retrieved latest50-comment windows and live PR snapshots, not a universal audit of every channel or credential."
+  },
+  "acceptanceBoundaries": {
+    "HostSourcePacket": "97dab3e3af023b354850516ccf4cea2fa5443d38 AUTHORED_NOT_RUN; unchanged.",
+    "CorePackage": "154cecc8 original package11methods/22cases plusNode9, retained337c080cd50d7a4ecbd2761518262e11ce74cce7 andfb24494f9f1a749baaae6c3f81bca37d75de9e54; no installed app Host acceptance.",
+    "parserPackage": "f9719096a6909ee14774b5489a5ded70d695eaa4 candidate30methods/79cases plusNode9; no app build, installed fixture or private SDK access proved.",
+    "auditNode": "Source's df64da9df858a5cadfe6819a80c0c331f0b33eb6 reports candidate3PASS. Root owns its independent acceptance and the original full producer.",
+    "installedHost": "NOT_RUN",
+    "actualFixtureBuild": "NOT_RUN",
+    "actualPrivateRead": "NOT_RUN",
+    "actualNativeOrPhysical": "NOT_RUN",
+    "noShortcutShareSnippetOrDeviceAcceptance": true,
+    "noOldArtifactsOrQAHostSubstitution": true
+  },
+  "concreteNextBindings": [
+    "Root binds its reviewed six-source combined ref and generated audit outputs; keep current Core and exact unchanged JS/producer.",
+    "Root resolves the documented PR61 approval/access prerequisite through its existing reviewed handoff. No current access grant is asserted by this readiness task.",
+    "After access/source/resource authority is real, Root uses original workflow310046367 with exact_test_selector and the one named original method; all original preparation/resolver/provenance/fixture/test-count gates remain.",
+    "Retain current resolver success, genuine rebuilt archive/installed descriptor, full native raw/XCResult and selected-test verification as actual evidence. A package-only pass cannot close this gate."
+  ],
+  "operations": {
+    "hostCalls": 0,
+    "productEdits": 0,
+    "generatedEdits": 0,
+    "credentialReads": 0,
+    "secretMetadataReads": 0,
+    "credentialsCreated": 0,
+    "grants": 0,
+    "refChanges": 0,
+    "workflowDispatches": 0,
+    "nativeRuns": 0,
+    "archiveFabrication": false,
+    "GitEvidenceBlobPublicationOnly": true
+  }
+}

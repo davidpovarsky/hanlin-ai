@@ -302,7 +302,7 @@ async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, usePr
         : undefined;
     });
   const rootNames = [...new Set([...parsed.fileNames, input.entryFile, ...input.assistantTools.map(tool => tool.sourceFile),
-    ...(base.fileNames ?? []).filter(file => file.endsWith('.d.ts'))])];
+    ...(base.fileNames ?? []).filter(file => ts.isDeclarationFileName(file))])];
   const program = ts.createProgram({rootNames, options, host: compilerHost, projectReferences: parsed.projectReferences});
   const diagnostics = [...base.errors, ...(sourceConfig.error ? [sourceConfig.error] : []),
     ...parsed.errors, ...(collectDiagnostics ? ts.getPreEmitDiagnostics(program) : [])];
@@ -675,8 +675,56 @@ function runtimePackageName(specifier) {
 }
 function runtimeImports(ts, emittedSources) {
   const packages = new Set();
-  for (const [file, source] of emittedSources) {
-    const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+  const sources = new Map([...emittedSources].map(([file, source]) =>
+    [slash(file), ts.createSourceFile(slash(file), source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)]));
+  const host = {
+    getSourceFile: file => sources.get(file), getDefaultLibFileName: () => '', writeFile: () => {},
+    getCurrentDirectory: () => slash(process.cwd()), getDirectories: () => [],
+    fileExists: file => sources.has(file), readFile: file => sources.get(file)?.text,
+    getCanonicalFileName: file => file, useCaseSensitiveFileNames: () => true, getNewLine: () => '\n'
+  };
+  const program = ts.createProgram([...sources.keys()],
+    {allowJs: true, noLib: true, noResolve: true, noEmit: true, target: ts.ScriptTarget.Latest}, host);
+  const checker = program.getTypeChecker();
+  for (const ast of sources.values()) {
+    // Separate emitted scripts can share a TypeScript global symbol. Only a
+    // declaration in this actual emitted AST can shadow this file's require.
+    const declarations = node => (checker.getSymbolAtLocation(node)?.declarations ?? [])
+      .filter(declaration => declaration.getSourceFile() === ast);
+    const importsModule = declaration => {
+      let parent = declaration.parent;
+      while (parent && !ts.isImportDeclaration(parent) && !ts.isSourceFile(parent)) parent = parent.parent;
+      return parent && ts.isImportDeclaration(parent) && ts.isStringLiteralLike(parent.moduleSpecifier)
+        && ['node:module', 'module'].includes(parent.moduleSpecifier.text);
+    };
+    const isCreateRequire = (node, seen = new Set()) => {
+      if (ts.isParenthesizedExpression(node)) return isCreateRequire(node.expression, seen);
+      if (ts.isPropertyAccessExpression(node) && node.name.text === 'createRequire' && ts.isIdentifier(node.expression))
+        return declarations(node.expression).some(declaration =>
+          (ts.isNamespaceImport(declaration) || ts.isImportClause(declaration)) && importsModule(declaration));
+      if (!ts.isIdentifier(node)) return false;
+      const symbol = checker.getSymbolAtLocation(node);
+      if (!symbol || seen.has(symbol)) return false;
+      const visited = new Set(seen).add(symbol);
+      return declarations(node).some(declaration =>
+        ts.isImportSpecifier(declaration) && (declaration.propertyName ?? declaration.name).text === 'createRequire' && importsModule(declaration)
+        || ts.isVariableDeclaration(declaration) && declaration.initializer && isCreateRequire(declaration.initializer, visited));
+    };
+    const isRuntimeRequire = (node, seen = new Set()) => {
+      const local = declarations(node);
+      if (local.length === 0 && node.text === 'require') return true;
+      const symbol = checker.getSymbolAtLocation(node);
+      if (!symbol || seen.has(symbol)) return false;
+      const visited = new Set(seen).add(symbol);
+      // Follow initializer aliases of genuine loaders within this emitted AST.
+      return local.some(declaration => {
+        if (!ts.isVariableDeclaration(declaration) || !declaration.initializer) return false;
+        let initializer = declaration.initializer;
+        while (ts.isParenthesizedExpression(initializer)) initializer = initializer.expression;
+        return ts.isIdentifier(initializer) ? isRuntimeRequire(initializer, visited)
+          : ts.isCallExpression(initializer) && isCreateRequire(initializer.expression);
+      });
+    };
     const add = literal => {
       if (literal && ts.isStringLiteralLike(literal)) {
         const name = runtimePackageName(literal.text);
@@ -686,7 +734,10 @@ function runtimeImports(ts, emittedSources) {
     const visit = node => {
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);
       if (ts.isCallExpression(node) &&
-          (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression) && node.expression.text === 'require')) add(node.arguments[0]);
+          (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression)
+            && isRuntimeRequire(node.expression)
+            || ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'resolve'
+              && ts.isIdentifier(node.expression.expression) && isRuntimeRequire(node.expression.expression))) add(node.arguments[0]);
       ts.forEachChild(node, visit);
     };
     visit(ast);
@@ -796,7 +847,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
   host.resolveModuleNames = parsed.compilerHost.resolveModuleNames;
   host.resolveTypeReferenceDirectives = parsed.compilerHost.resolveTypeReferenceDirectives;
   const program = ts.createProgram({rootNames: [...sourceFiles.map(file => file.fileName),
-    ...parsed.program.getRootFileNames().filter(file => file.endsWith('.d.ts'))], options, host});
+    ...parsed.program.getRootFileNames().filter(file => parsed.program.getSourceFile(file)?.isDeclarationFile)], options, host});
   const diagnostics = ts.getPreEmitDiagnostics(program);
   if (diagnostics.some(item => item.category === ts.DiagnosticCategory.Error))
     return diagnostics.map(item => normalizedDiagnostic(ts, item, input.sourceRoot));
@@ -916,6 +967,7 @@ async function buildExpo(input, parsed, stage, sdkEngine) {
   // maxWorkers=1 also keeps both compiler worker pools inside the existing Node process.
   config.resolver.unstable_enablePackageExports = true;
   await fs.mkdir(config.fileMapCacheDirectory, {recursive: true});
+  const outputOwners = new Set();
   const bundle = async (entryFile, output) => {
     await fs.mkdir(output, {recursive: true});
     const result = await metro.runBuild(config, {
@@ -930,6 +982,8 @@ async function buildExpo(input, parsed, stage, sdkEngine) {
       const saveAssets = requireSDK(path.join(pluginRoot, 'dist/commands/bundle/saveAssets.js')).default;
       await saveAssets(result.assets, 'ios', output);
     }
+    outputOwners.add(path.resolve(output, 'bundle.js'));
+    outputOwners.add(path.resolve(output, 'bundle.js.map'));
   };
   await bundle(input.entryFile, stage);
   const wrappers = path.join(stage, '.assistant-tool-sources');
@@ -941,7 +995,15 @@ async function buildExpo(input, parsed, stage, sdkEngine) {
   }
   await fs.rm(path.join(stage, '.metro-cache'), {recursive: true, force: true});
   await fs.rm(wrappers, {recursive: true, force: true});
-  await copyResources(input, stage);
+  await copyResources(input, stage, undefined, stage, (relative, _bytes, target) => {
+    if (outputOwners.has(target)) throw Object.assign(
+      new Error('Resource ' + JSON.stringify(relative) + ' would overwrite an emitted runtime module: '
+        + slash(path.relative(stage, target)) + '.'), {
+        miniAppCode: 'MINIAPP_RESOURCE_OUTPUT_COLLISION', filename: path.join(input.sourceRoot, relative),
+        remediation: 'Move this resource to a path that does not replace an emitted runtime module, then build again.'
+      });
+    return true;
+  });
   await writeJSON(path.join(stage, 'script.json'), {...input.script, entry: 'bundle.js', runInApp: true, hanlinRuntime: 'hanlin-expo'});
   const contract = sdkEngine.hostContract;
   const dependencies = Object.fromEntries(Object.entries(input.pkg.dependencies ?? {}).map(([name, version]) =>

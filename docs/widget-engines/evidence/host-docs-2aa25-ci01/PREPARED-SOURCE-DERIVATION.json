@@ -1,0 +1,801 @@
+{
+  "schema": "current-host-prepared-documents-source-vector-derivation-v1",
+  "status": "DERIVED_CURRENT_SOURCE_BYTES_NOT_YET_NESTED_ARCHIVE_ACCEPTANCE",
+  "author": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "currentSource": {
+    "commit": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "tree": "bda71f14320b42c1eaf05993eef01096ab610703",
+    "soleParent": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+    "completeCompare": {
+      "ahead": 1,
+      "behind": 0,
+      "commits": 1,
+      "paths": 14,
+      "productPaths": 3,
+      "documentationPaths": 2,
+      "evidencePaths": 9
+    }
+  },
+  "actualInputs": {
+    "outerResult": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "e57c5b531aff05366950122a206855896ceca6cd",
+      "bytes": 8141,
+      "sha256": "81441a42576f8885930303ed059c0875733c3f3a3f1f8ec499e0075392fc126f",
+      "fullRemoteReadback": true
+    },
+    "outerPhysical": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "cecdbf0fe495d33d960236862fe017cfb6c873ea",
+      "bytes": 17691,
+      "sha256": "d8210e297155168ccf8e9796f5c289d8073b189e733340dabde5d1e2363a8752",
+      "fullRemoteReadback": true
+    },
+    "outerSourcePeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "273fb2082f54d6e067ccb29e52277f0e967d1eec",
+      "bytes": 9598,
+      "sha256": "a8cd17d0f543de29b27774d4a46f8a600a2df27655c7cb9224ea478c8bae13dd",
+      "fullRemoteReadback": true
+    },
+    "currentCIPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "e547541007e857fae8eb41130833d10394f158d8",
+      "bytes": 27503,
+      "sha256": "e5f8623b921a2de1c1e8c40121e4b30c143848402a5cf1eb2b718bfeaadf7a2e",
+      "fullRemoteReadback": true
+    },
+    "members": [
+      {
+        "role": "actualPatch",
+        "path": "build/runtime-host-validation/source-changes.patch",
+        "gitBlob": "0c2c77f24187ace786f1b88ed233732505b2ca81",
+        "bytes": 38501,
+        "sha256": "d45f082157d08f9c6465ddc5c25b6577857732c7543f6fcd975b0b70faf33f3d",
+        "outerIndexExact": true
+      },
+      {
+        "role": "sourceStatus",
+        "path": "build/runtime-host-validation/source-status.txt",
+        "gitBlob": "97ffc95847fa6cc48430d034b1b552276a37c412",
+        "bytes": 178,
+        "sha256": "b7ae89778e11be0b7cd5ce864d95419acbabe62ccb5a8a2fb9314dd17b3a1174",
+        "outerIndexExact": true
+      },
+      {
+        "role": "inputHashes",
+        "path": "build/runtime-host-validation/input-hashes.txt",
+        "gitBlob": "41e27c144327c42d48072160dbad39a02354f1ca",
+        "bytes": 945,
+        "sha256": "8db36e5b10908e18b4934fdb42dd65d3751036238cb77ee923b700f7c350aed6",
+        "outerIndexExact": true
+      },
+      {
+        "role": "docsLog",
+        "path": "build/runtime-host-validation/documentation-check.log",
+        "gitBlob": "6787042b76771fb5e4370cfab1c24a0190d22a46",
+        "bytes": 701,
+        "sha256": "c84a1594a0a40f76d34132163f78a4dc5fbebe4a4ab3e8a8ad7e42cd213de1ae",
+        "outerIndexExact": true
+      },
+      {
+        "role": "docsReport",
+        "path": "build/runtime-host-validation/miniapp-documentation-snippets.json",
+        "gitBlob": "aabde1ec15e6184ce2a0ad4869c7f5decedc497e",
+        "bytes": 21475,
+        "sha256": "e71414fcb88ac799966ec660cd55401ee476a589e92929f5ececb1a73f1be2e7",
+        "outerIndexExact": true
+      }
+    ]
+  },
+  "method": "Pure UTF-8 text application of the saved current Git unified patch to authenticated exact current Git source bodies. Every context/removal line and both line positions/counts checked; no fuzzy application. Full reverse application restores all four parents. No generator, fingerprint, compiler, host, shell or test execution.",
+  "patch": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "0c2c77f24187ace786f1b88ed233732505b2ca81",
+    "bytes": 38501,
+    "sha256": "d45f082157d08f9c6465ddc5c25b6577857732c7543f6fcd975b0b70faf33f3d",
+    "fullRemoteReadback": true
+  },
+  "documents": [
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "preimage": {
+        "gitBlob": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+        "bytes": 151631,
+        "sha256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86",
+        "ref": "2aa25b2182455c22522e241fa133ac0a2bcbf285"
+      },
+      "derivedPostimage": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "49a3577fa9407a79c8afa30cd06d197940a432a1",
+        "bytes": 151635,
+        "sha256": "c0f9d912bb3bbee14acce40605c231057138ba58ac34ff9d83265bceb549ede4",
+        "fullRemoteReadback": true
+      },
+      "patchPostimagePrefix": "49a3577f",
+      "strictHunkCount": 6,
+      "hunks": [
+        {
+          "oldStart": 147,
+          "oldCount": 7,
+          "newStart": 147,
+          "newCount": 7,
+          "oldSpanSHA256": "e46a078a41e5013103e12c61c2464f0883f6f076aa2573ace9befc73d275881d",
+          "newSpanSHA256": "45d5e2eb9b67d29d5a4b225b63fad0fa15af6b017d2820493f61c3fa1efc0d95"
+        },
+        {
+          "oldStart": 160,
+          "oldCount": 7,
+          "newStart": 160,
+          "newCount": 7,
+          "oldSpanSHA256": "3855b3a4cc686d8dedfec82d580d17dbbbb7132b0eabebd68a4e167fc5c5d190",
+          "newSpanSHA256": "89678dd8a486a8532b3848544e12381521e51788c950ddf312f3691c3f40b579"
+        },
+        {
+          "oldStart": 170,
+          "oldCount": 7,
+          "newStart": 170,
+          "newCount": 7,
+          "oldSpanSHA256": "d5a22115e8a3e4dc0b4d3b33d7fb146aa45b41447922f297827abc5ec1630f53",
+          "newSpanSHA256": "cb49bff7488105107f4210d3abf3ec945ba44bda78cc2c1205a9a5dc1ebe8248"
+        },
+        {
+          "oldStart": 179,
+          "oldCount": 9,
+          "newStart": 179,
+          "newCount": 9,
+          "oldSpanSHA256": "f007ca5eff66b680f80cd77988813a3c7d6bd13f4508f242f6ad65975441ccba",
+          "newSpanSHA256": "e77c951ddcb61b84558bca533144d621065f85fd0f05d03d328c33dd44057ac4"
+        },
+        {
+          "oldStart": 209,
+          "oldCount": 10,
+          "newStart": 209,
+          "newCount": 10,
+          "oldSpanSHA256": "1ad84fd86a38818592bfdff58b878e3525212e19a0c60d5e43fc7347d69db257",
+          "newSpanSHA256": "3f5bf0885376183638ecb85860ff64d39ceb60fb93f6966fb50d0a8b485007cf"
+        },
+        {
+          "oldStart": 226,
+          "oldCount": 18,
+          "newStart": 226,
+          "newCount": 18,
+          "oldSpanSHA256": "93cc2ddcbfd1b2be8e3a6554397daee61b04d20b06669bbf09eadf81fe18f59d",
+          "newSpanSHA256": "2405d6a62099f80fc4e7ef845057877903bff39338cc34579cbaa1b628de77f9"
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "preimage": {
+        "gitBlob": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+        "bytes": 244753,
+        "sha256": "abff65480b635ea22745a8ff8dcf1fa980166cedeff97abd5ed43806efc33a33",
+        "ref": "2aa25b2182455c22522e241fa133ac0a2bcbf285"
+      },
+      "derivedPostimage": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "a3c41bfedbc0f956cde879d00cda1e119c62d02d",
+        "bytes": 244753,
+        "sha256": "95ae75a9f087d0cd2fc1baa637b41ccfbf6b3e9ab7fbf75650bdc6bcd1705ff0",
+        "fullRemoteReadback": true
+      },
+      "patchPostimagePrefix": "a3c41bfe",
+      "strictHunkCount": 2,
+      "hunks": [
+        {
+          "oldStart": 1,
+          "oldCount": 6,
+          "newStart": 1,
+          "newCount": 6,
+          "oldSpanSHA256": "542e4b831990a506c45e40770492c9abd15cc20deb2d0dcfff455ec018ad5cd3",
+          "newSpanSHA256": "33602411bc0bc73586785d33c22e2c4a226e1159062ef456dbb3c9d069e0b0c2"
+        },
+        {
+          "oldStart": 48,
+          "oldCount": 7,
+          "newStart": 48,
+          "newCount": 7,
+          "oldSpanSHA256": "d5faf898499d51f30b3860e0e73ae064e5a788e7b7feb95cd03005894a111d7f",
+          "newSpanSHA256": "29e495aeed3dc8bee9bd844278be4beeb99776df4388181ec393d36c0dd5b2fc"
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "preimage": {
+        "gitBlob": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+        "bytes": 57099,
+        "sha256": "b6d409e6935f4e9ba07309024a3a4a7354631f7a580d8c23a33d18499061cece",
+        "ref": "2aa25b2182455c22522e241fa133ac0a2bcbf285"
+      },
+      "derivedPostimage": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "21a3b6d43056d3cb9e602d59981c655b1fa257b9",
+        "bytes": 57099,
+        "sha256": "cb9a5e5c29c07e3fbcceb804a7d7142f75046f5a6f3f8c26d433747ec6ae1805",
+        "fullRemoteReadback": true
+      },
+      "patchPostimagePrefix": "21a3b6d4",
+      "strictHunkCount": 1,
+      "hunks": [
+        {
+          "oldStart": 2,
+          "oldCount": 7,
+          "newStart": 2,
+          "newCount": 7,
+          "oldSpanSHA256": "2900baeb28d9dcea258c32e93830ad8fe7526416d71368a6a38e05e6625fa66a",
+          "newSpanSHA256": "9074edee5839c7345446094f2c1e55fd2b8ccb91415fbb0d828cc3e5b2eac170"
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "preimage": {
+        "gitBlob": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+        "bytes": 605146,
+        "sha256": "f4dc4e9ef31c2de5812a4e0757e2c0b5d6dc5c6000cd16f545a4e92fbc61360b",
+        "ref": "2aa25b2182455c22522e241fa133ac0a2bcbf285"
+      },
+      "derivedPostimage": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "2a60a9c683e5df74009a6cabfdcddc80878ba735",
+        "bytes": 605150,
+        "sha256": "c2c0075aca5088121aa2d35c58632483ce23eca223884dcca6e98e12db99db1f",
+        "fullRemoteReadback": true
+      },
+      "patchPostimagePrefix": "2a60a9c6",
+      "strictHunkCount": 34,
+      "hunks": [
+        {
+          "oldStart": 1,
+          "oldCount": 5,
+          "newStart": 1,
+          "newCount": 5,
+          "oldSpanSHA256": "fcaffa6d1bba9dc8ec8fadb18c390f1915018817345f04f97a48fc86bf219efe",
+          "newSpanSHA256": "4b9c2d1a422d76d7771ca77b27947edb4a2c9ee0aeaf7bb5a4fbb8e58186dd2f"
+        },
+        {
+          "oldStart": 10034,
+          "oldCount": 8,
+          "newStart": 10034,
+          "newCount": 8,
+          "oldSpanSHA256": "b8b8e8a0fb9fcae576e194bff2234a5dc147f5d0d2774bca10ef2a2af66fb838",
+          "newSpanSHA256": "ed09b78717f11e0249179b69eb3cbe3b1b7d501c1215a6e4f14bc150f735cf9e"
+        },
+        {
+          "oldStart": 10226,
+          "oldCount": 8,
+          "newStart": 10226,
+          "newCount": 8,
+          "oldSpanSHA256": "b02ad49d8b22a8aa5bd0a14f72a496240bd2c83344d28f35768ba73359bb26cf",
+          "newSpanSHA256": "0bbc1575c01b0077141e68b3c331c42f43777c2218f6ef422e6277197455831d"
+        },
+        {
+          "oldStart": 10268,
+          "oldCount": 8,
+          "newStart": 10268,
+          "newCount": 8,
+          "oldSpanSHA256": "a1aaf5c93dc0b0af889b4bd773c6728f9ef53a964c2d42259a325b0090453cf8",
+          "newSpanSHA256": "e1bd0835f1d8a4bf58289ea372ad20bda05b7723d4a6a0afd8aa622c4ab49bc5"
+        },
+        {
+          "oldStart": 10399,
+          "oldCount": 8,
+          "newStart": 10399,
+          "newCount": 8,
+          "oldSpanSHA256": "5d5f26fa4884685cbb98def8336689a1cea9a96e6f0c35d55e6a5834f385fd50",
+          "newSpanSHA256": "3f2b4c115effb18c8cddc7c31ee4ef5151be833bc31a467372a328791afefc8d"
+        },
+        {
+          "oldStart": 10413,
+          "oldCount": 8,
+          "newStart": 10413,
+          "newCount": 8,
+          "oldSpanSHA256": "5d5f26fa4884685cbb98def8336689a1cea9a96e6f0c35d55e6a5834f385fd50",
+          "newSpanSHA256": "3f2b4c115effb18c8cddc7c31ee4ef5151be833bc31a467372a328791afefc8d"
+        },
+        {
+          "oldStart": 10427,
+          "oldCount": 8,
+          "newStart": 10427,
+          "newCount": 8,
+          "oldSpanSHA256": "5d5f26fa4884685cbb98def8336689a1cea9a96e6f0c35d55e6a5834f385fd50",
+          "newSpanSHA256": "3f2b4c115effb18c8cddc7c31ee4ef5151be833bc31a467372a328791afefc8d"
+        },
+        {
+          "oldStart": 10649,
+          "oldCount": 7,
+          "newStart": 10649,
+          "newCount": 7,
+          "oldSpanSHA256": "34ca28ee1e3a21b135cb81cbcabf9924651f00d1021d80be06dd5380511f2eed",
+          "newSpanSHA256": "ea75b7c3bb80b26ed46fd9a01011492bede18033c749eb1959fcd387f848c064"
+        },
+        {
+          "oldStart": 10663,
+          "oldCount": 7,
+          "newStart": 10663,
+          "newCount": 7,
+          "oldSpanSHA256": "34ca28ee1e3a21b135cb81cbcabf9924651f00d1021d80be06dd5380511f2eed",
+          "newSpanSHA256": "ea75b7c3bb80b26ed46fd9a01011492bede18033c749eb1959fcd387f848c064"
+        },
+        {
+          "oldStart": 10677,
+          "oldCount": 7,
+          "newStart": 10677,
+          "newCount": 7,
+          "oldSpanSHA256": "8b7e04db99ce56946340d1ecdc82bda14f7e4af8f4fb7d4b1f44bda380b7e41b",
+          "newSpanSHA256": "71d135de3497465053154ed6daf3dc9530f807eadf143b8735619c61f7366e56"
+        },
+        {
+          "oldStart": 10691,
+          "oldCount": 7,
+          "newStart": 10691,
+          "newCount": 7,
+          "oldSpanSHA256": "942a96547f11150f60c2b389ae402b88e164cc191bb1e8e8f240b2ebfda10941",
+          "newSpanSHA256": "5fca16bb3daf92bed125f0af1ddb137d2ddbac74568cfa7ab25c0565c518f8b4"
+        },
+        {
+          "oldStart": 10705,
+          "oldCount": 7,
+          "newStart": 10705,
+          "newCount": 7,
+          "oldSpanSHA256": "6928e80e8e638bf5ba61ad19ac6d3e81d38fa00212d690ee42d41f44594e866d",
+          "newSpanSHA256": "cf71dd619e3e36297911fdb4bcd908802dc36451210d1db5fcaeefd32bfec543"
+        },
+        {
+          "oldStart": 10719,
+          "oldCount": 7,
+          "newStart": 10719,
+          "newCount": 7,
+          "oldSpanSHA256": "54f4907e10d88a48220bd324b02d2a4b18d1f7b35b3b13b1b899bec9202e6a16",
+          "newSpanSHA256": "29976a34dd61f453040b966b46704c021251e9dcdce3cca5a200815c773efc7a"
+        },
+        {
+          "oldStart": 10733,
+          "oldCount": 13,
+          "newStart": 10733,
+          "newCount": 13,
+          "oldSpanSHA256": "ce666570672e42e69be2d2cc78fe30d3cbd435eeb6f075feaa3a5ed4447473c0",
+          "newSpanSHA256": "7d36e56077c3804f0f6020e80d9a8943aa740cb6fd24a2d944112ed383402d8e"
+        },
+        {
+          "oldStart": 10752,
+          "oldCount": 13,
+          "newStart": 10752,
+          "newCount": 13,
+          "oldSpanSHA256": "ce666570672e42e69be2d2cc78fe30d3cbd435eeb6f075feaa3a5ed4447473c0",
+          "newSpanSHA256": "7d36e56077c3804f0f6020e80d9a8943aa740cb6fd24a2d944112ed383402d8e"
+        },
+        {
+          "oldStart": 10771,
+          "oldCount": 13,
+          "newStart": 10771,
+          "newCount": 13,
+          "oldSpanSHA256": "ce666570672e42e69be2d2cc78fe30d3cbd435eeb6f075feaa3a5ed4447473c0",
+          "newSpanSHA256": "7d36e56077c3804f0f6020e80d9a8943aa740cb6fd24a2d944112ed383402d8e"
+        },
+        {
+          "oldStart": 10790,
+          "oldCount": 13,
+          "newStart": 10790,
+          "newCount": 13,
+          "oldSpanSHA256": "ce666570672e42e69be2d2cc78fe30d3cbd435eeb6f075feaa3a5ed4447473c0",
+          "newSpanSHA256": "7d36e56077c3804f0f6020e80d9a8943aa740cb6fd24a2d944112ed383402d8e"
+        },
+        {
+          "oldStart": 10809,
+          "oldCount": 7,
+          "newStart": 10809,
+          "newCount": 7,
+          "oldSpanSHA256": "31f6e80c9e59fe9fb69922b36c06e0a71c5f090e00baa49ce930931d6bce1940",
+          "newSpanSHA256": "37469da5f52c822d1647cee4882f1b19fca4764c39e66ad50a1ab570e9a212f7"
+        },
+        {
+          "oldStart": 10823,
+          "oldCount": 7,
+          "newStart": 10823,
+          "newCount": 7,
+          "oldSpanSHA256": "31f6e80c9e59fe9fb69922b36c06e0a71c5f090e00baa49ce930931d6bce1940",
+          "newSpanSHA256": "37469da5f52c822d1647cee4882f1b19fca4764c39e66ad50a1ab570e9a212f7"
+        },
+        {
+          "oldStart": 10837,
+          "oldCount": 7,
+          "newStart": 10837,
+          "newCount": 7,
+          "oldSpanSHA256": "1923db5dfc133a05cb8a7b80dae7adc6d69604f58c626057dc074fcad0415666",
+          "newSpanSHA256": "0084036b7afb65f20c9fa646363a3e7f85f70807f50749ad11b923534354c8e2"
+        },
+        {
+          "oldStart": 10851,
+          "oldCount": 7,
+          "newStart": 10851,
+          "newCount": 7,
+          "oldSpanSHA256": "292e015d96d1751637dbd45a2dab43b1810be5a5720794791921b860a8f117b2",
+          "newSpanSHA256": "dc09dbba0e5ba79ac87136ca1bf45fb23c5517213e16bd3cd224c9cf03cbcb53"
+        },
+        {
+          "oldStart": 10881,
+          "oldCount": 8,
+          "newStart": 10881,
+          "newCount": 8,
+          "oldSpanSHA256": "d76286e852e6117639afead4f0bc98f2fd51d8ad3d26d3a706c84a09a400613a",
+          "newSpanSHA256": "28a79c0b3846890cbddf9e1c47030142389887f4aa1d7746a32b2fceecc0f820"
+        },
+        {
+          "oldStart": 10895,
+          "oldCount": 8,
+          "newStart": 10895,
+          "newCount": 8,
+          "oldSpanSHA256": "d76286e852e6117639afead4f0bc98f2fd51d8ad3d26d3a706c84a09a400613a",
+          "newSpanSHA256": "28a79c0b3846890cbddf9e1c47030142389887f4aa1d7746a32b2fceecc0f820"
+        },
+        {
+          "oldStart": 10909,
+          "oldCount": 8,
+          "newStart": 10909,
+          "newCount": 8,
+          "oldSpanSHA256": "954dfe8036d0de0fb25c2da8e06c7a5262d4466100e10cce2f966aab314197f3",
+          "newSpanSHA256": "03e2315e507128bd750a995d3233afaafc3917ba70199947d3b4e40863615bc7"
+        },
+        {
+          "oldStart": 10923,
+          "oldCount": 8,
+          "newStart": 10923,
+          "newCount": 8,
+          "oldSpanSHA256": "954dfe8036d0de0fb25c2da8e06c7a5262d4466100e10cce2f966aab314197f3",
+          "newSpanSHA256": "03e2315e507128bd750a995d3233afaafc3917ba70199947d3b4e40863615bc7"
+        },
+        {
+          "oldStart": 10937,
+          "oldCount": 8,
+          "newStart": 10937,
+          "newCount": 8,
+          "oldSpanSHA256": "954dfe8036d0de0fb25c2da8e06c7a5262d4466100e10cce2f966aab314197f3",
+          "newSpanSHA256": "03e2315e507128bd750a995d3233afaafc3917ba70199947d3b4e40863615bc7"
+        },
+        {
+          "oldStart": 10951,
+          "oldCount": 8,
+          "newStart": 10951,
+          "newCount": 8,
+          "oldSpanSHA256": "ba0db9061269116dcb637ee76b3322bc10a48f939df34e70c35cee4f1002ee99",
+          "newSpanSHA256": "987e444218aaea2c707ab4ae542fcc2b707843de3b46c19039d541ba19027ab2"
+        },
+        {
+          "oldStart": 10965,
+          "oldCount": 8,
+          "newStart": 10965,
+          "newCount": 8,
+          "oldSpanSHA256": "ba0db9061269116dcb637ee76b3322bc10a48f939df34e70c35cee4f1002ee99",
+          "newSpanSHA256": "987e444218aaea2c707ab4ae542fcc2b707843de3b46c19039d541ba19027ab2"
+        },
+        {
+          "oldStart": 10979,
+          "oldCount": 8,
+          "newStart": 10979,
+          "newCount": 8,
+          "oldSpanSHA256": "d76286e852e6117639afead4f0bc98f2fd51d8ad3d26d3a706c84a09a400613a",
+          "newSpanSHA256": "28a79c0b3846890cbddf9e1c47030142389887f4aa1d7746a32b2fceecc0f820"
+        },
+        {
+          "oldStart": 10993,
+          "oldCount": 8,
+          "newStart": 10993,
+          "newCount": 8,
+          "oldSpanSHA256": "d76286e852e6117639afead4f0bc98f2fd51d8ad3d26d3a706c84a09a400613a",
+          "newSpanSHA256": "28a79c0b3846890cbddf9e1c47030142389887f4aa1d7746a32b2fceecc0f820"
+        },
+        {
+          "oldStart": 11007,
+          "oldCount": 8,
+          "newStart": 11007,
+          "newCount": 8,
+          "oldSpanSHA256": "8a66cf69bc1394a84517c7a34ae1f6334a28ce0999f56fbe76f94a84b9860a02",
+          "newSpanSHA256": "ba176dea154aba860cf754887073231313cb9f709d3e8ccb27ef0498d53fe168"
+        },
+        {
+          "oldStart": 11021,
+          "oldCount": 8,
+          "newStart": 11021,
+          "newCount": 8,
+          "oldSpanSHA256": "efe0b2e2983cc74eec2976dcac747289a655a67a18da5391dca2ab0400b0a9a9",
+          "newSpanSHA256": "853b81325fdd92a54a908db0c34bc986936c96c7d70e0ac401315e800ce9b905"
+        },
+        {
+          "oldStart": 11035,
+          "oldCount": 8,
+          "newStart": 11035,
+          "newCount": 8,
+          "oldSpanSHA256": "f299b4413a081d1718becfaa66fc09fec89721c19c5051f8379b9697cbbd297f",
+          "newSpanSHA256": "776374c95c7cd82169f78ce6eaf2f7735e9a04bdcfa84c02b32e76657d9c115e"
+        },
+        {
+          "oldStart": 16605,
+          "oldCount": 7,
+          "newStart": 16605,
+          "newCount": 7,
+          "oldSpanSHA256": "d5faf898499d51f30b3860e0e73ae064e5a788e7b7feb95cd03005894a111d7f",
+          "newSpanSHA256": "29e495aeed3dc8bee9bd844278be4beeb99776df4388181ec393d36c0dd5b2fc"
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "totalStrictHunks": 43,
+  "sourceStatusExactlyTheSameFourPaths": true,
+  "auditSourceJoins": {
+    "sourceCommit": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "inventorySourceCount": 104,
+    "inventoryDirty": [],
+    "reachDirty": [],
+    "currentHostAuthoringSourceRow": {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "sha256": "d5002c82603d8f352a4c1266ac6682a5aead3725669222d35d41a5bcbeb7db5b"
+    }
+  },
+  "sourceVector": {
+    "parent": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "9afc4c44ce092a751e880a88db93738336e5138a",
+      "bytes": 78357,
+      "sha256": "6a9d079c97fd1b921bfba6621be4012594356ddad4edb32c3960d89e6a2a88eb",
+      "fullRemoteReadback": true
+    },
+    "current": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "9a58908a68f43832c24cc6c52c86192661887f30",
+      "bytes": 78357,
+      "sha256": "afdc6ab8fa6eaecf3838c2c792d16d5094b20149f50080b06d7f556ca6d7b1d0",
+      "fullRemoteReadback": true
+    },
+    "format": "Original ordered compact JSON.stringify array, no final newline; each of466 rows has only path and sha256 in that order.",
+    "rows": 466,
+    "bytes": 78357,
+    "changes": [
+      {
+        "index": 22,
+        "path": "docs/miniapp-sdk/AUTHORING_WORKFLOW.md",
+        "before": "51963f2477e3933e8ed1a4b68969b2ad07ca763ec2bfc10471859c8dcc44dd28",
+        "after": "bf5295845e5a978ca6d857dc8eeb89f2673e569dd2bbdc00827ddbcf5e0a5b91"
+      },
+      {
+        "index": 32,
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "before": "dfdbe728a25b872d9add6624dd8fff4d1beeac6e1576ba4edd0c0c4cda1a0396",
+        "after": "c0f9d912bb3bbee14acce40605c231057138ba58ac34ff9d83265bceb549ede4"
+      },
+      {
+        "index": 28,
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "before": "4fe180c6fb85bffb694a092e5414baa507fe97d476453a48b8f603ffd03284d9",
+        "after": "95ae75a9f087d0cd2fc1baa637b41ccfbf6b3e9ab7fbf75650bdc6bcd1705ff0"
+      },
+      {
+        "index": 29,
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "before": "62cffc2ceb657ab01bf846ee569524b2d5e7e26265d826acde294caebbd426bc",
+        "after": "cb9a5e5c29c07e3fbcceb804a7d7142f75046f5a6f3f8c26d433747ec6ae1805"
+      },
+      {
+        "index": 47,
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "before": "749c63b6fc2f791cce9301e0f3fa3ac8013200a10bf09e4efc1ad7342f436068",
+        "after": "c2c0075aca5088121aa2d35c58632483ce23eca223884dcca6e98e12db99db1f"
+      }
+    ],
+    "unchangedRows": 461,
+    "wholeReverseExact": true,
+    "currentSHAEqualsSavedCurrentDocumentationLog": true,
+    "actualNestedDescriptorComparison": "PENDING"
+  },
+  "sourceDelta": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "oldGitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+      "newGitBlob": "d0850731aa7360fe40c22646ae57ab132d59165d",
+      "oldBytes": 105742,
+      "newBytes": 106417,
+      "oldSHA256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+      "newSHA256": "d5002c82603d8f352a4c1266ac6682a5aead3725669222d35d41a5bcbeb7db5b",
+      "inVector466": -1,
+      "inHost48": true,
+      "inGuide27": false
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "oldGitBlob": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+      "newGitBlob": "13c94798f9b41240240c171418aaf0a706ca4057",
+      "oldBytes": 71272,
+      "newBytes": 74009,
+      "oldSHA256": "6fde8514f2d4c22b856086f1d4afb6a982ef58549a016e5a9bcd7ca3051824d8",
+      "newSHA256": "f0b74ae1e2fbcbe8078d8d0a01774b9aad048454d30d22b86b8d251b277abff3",
+      "inVector466": -1,
+      "inHost48": false,
+      "inGuide27": false
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "oldGitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "newGitBlob": "931e72cd806ddd1157bea6eeb813042c66920161",
+      "oldBytes": 5553,
+      "newBytes": 5605,
+      "oldSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+      "newSHA256": "d4328bba81ca1c117f3515d689b3b31b9eb484e65838799ac5b4f033a89cfb91",
+      "inVector466": -1,
+      "inHost48": false,
+      "inGuide27": false
+    },
+    {
+      "path": "docs/miniapp-sdk/AUTHORING_WORKFLOW.md",
+      "oldGitBlob": "45b2b02fbce73d7cf29825f40bdac0c1217c70c3",
+      "newGitBlob": "8d8c51543c4e1097cbc0a76b06325f9928c4f325",
+      "oldBytes": 14572,
+      "newBytes": 14850,
+      "oldSHA256": "51963f2477e3933e8ed1a4b68969b2ad07ca763ec2bfc10471859c8dcc44dd28",
+      "newSHA256": "bf5295845e5a978ca6d857dc8eeb89f2673e569dd2bbdc00827ddbcf5e0a5b91",
+      "inVector466": 22,
+      "inHost48": false,
+      "inGuide27": true
+    },
+    {
+      "path": "docs/widget-engines/CI_AND_DEVICE_RESULTS.md",
+      "oldGitBlob": "a99f182f4834e9ff29040ec99e93a56078043bde",
+      "newGitBlob": "175d1e8029632ed8b00155ee58948a1f6875c796",
+      "oldBytes": 53551,
+      "newBytes": 56043,
+      "oldSHA256": "824f7eb7cff4714f8a4276d2bd7d8c41d6141677c85b29d190ac916c74eda7f3",
+      "newSHA256": "debecd908592217aaad0a16d76e042b4dafa43fec2080c8d5c77a6ba0fab66a1",
+      "inVector466": -1,
+      "inHost48": false,
+      "inGuide27": false
+    }
+  ],
+  "archiveExpectedSets": {
+    "host48": {
+      "directCurrentReplacement": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "other47": "Unchanged by the complete f191..2aa Git compare."
+    },
+    "guides27": {
+      "directCurrentReplacement": "docs/miniapp-sdk/AUTHORING_WORKFLOW.md",
+      "preparedMarkdownPaths": [
+        "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "docs/miniapp-sdk/extension-reachability.md"
+      ],
+      "other24": "Unchanged by the complete Git compare and current four-file preparation patch."
+    },
+    "preparedDocuments4": [
+      "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "docs/miniapp-sdk/extension-reachability.json",
+      "docs/miniapp-sdk/extension-reachability.md",
+      "docs/miniapp-sdk/source-inventory.json"
+    ],
+    "sdkSourceInputs466": {
+      "directRow": 22,
+      "preparedRows": [
+        28,
+        29,
+        32,
+        47
+      ],
+      "other461": "Preserved in exact order and SHA; complete five-row reversal restores prior9afc vector."
+    }
+  },
+  "originalProducer": {
+    "paths": [
+      {
+        "path": "Scripts/Runtime/prepare-runtime-host.sh",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "931e72cd806ddd1157bea6eeb813042c66920161",
+        "bytes": 5605,
+        "sha256": "d4328bba81ca1c117f3515d689b3b31b9eb484e65838799ac5b4f033a89cfb91",
+        "fullRemoteReadback": true
+      },
+      {
+        "path": "Scripts/Runtime/runtime_host_archive.py",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+        "bytes": 13467,
+        "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a",
+        "fullRemoteReadback": true
+      },
+      {
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3",
+        "fullRemoteReadback": true
+      },
+      {
+        "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+        "bytes": 22009,
+        "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+        "fullRemoteReadback": true
+      },
+      {
+        "path": "Scripts/Audit/audit_miniapp_reachability.py",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "75a095b78a420ee64cc1ebb43edc8781e12e0313",
+        "bytes": 78914,
+        "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+        "fullRemoteReadback": true
+      },
+      {
+        "path": ".github/workflows/build-runtime-bundle.yml",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "30ccd93f18152ad0a645ba4311228de3f6769222",
+        "bytes": 51230,
+        "sha256": "3391096f3bb93877213295955e9105a3f9c33c81877015064b6b91d62df3edcb",
+        "fullRemoteReadback": true
+      }
+    ],
+    "sequence": "Original prepare-types/component check, audit write/check and reachability write/check precede reuse/fingerprint. Fresh Host job requires absent producer output. Stage SDK defaults to all three engines. Current931e supplies the genuine staged SDK to the original complete Host npm tests; original archive validator and packed JITless smoke remain.",
+    "distinctFingerprint": "Original runtime_host_archive.input_hash includes Host test sources and current prepare-runtime-host.sh separately from the466 SDK input rows. This derivation computes only source-vector metadata from exact bytes; it does not execute or claim the Host fingerprint producer.",
+    "provenance": "Audit write records current HEAD and source hashes. Audit --check ignores recorded commit metadata appropriately; reachability --check restores its recorded commit for Markdown comparison. Current saved patch, not old03da, determines these four current postimages."
+  },
+  "futureNestedInputs": {
+    "outer": {
+      "path": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01/runtime-host-validation-48878622324-1.zip",
+      "bytes": 86463616,
+      "sha256": "0d2bbe7b8175e5cbc9f59e90ef0530bd0be1686375868b5dc9a01c9f92dc91a0",
+      "providerDigestExact": true,
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 484192,
+      "mtimeNS": "1797024732255738249"
+    },
+    "inner": {
+      "path": "build/runtime-host/RuntimeHostResources.zip",
+      "bytes": 82073780,
+      "sha256": "4a37b248e5af31b1399025e1edf8308c4ac8bdad8b4cb8dbbbd1cfbf5fba1ec8",
+      "crc32": 4249574112,
+      "compressedBytes": 82073780
+    },
+    "descriptorSHA256": "908d6180528aa3fe0b598f87ba37e68dd9949eb783b06b14610b10469b41d4d6",
+    "inputSHA256": "afdc6ab8fa6eaecf3838c2c792d16d5094b20149f50080b06d7f556ca6d7b1d0",
+    "sourceCommit": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "sourceTree": "bda71f14320b42c1eaf05993eef01096ab610703",
+    "run": 48878622324,
+    "artifact": 16571680888,
+    "sourceReaderParent": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3c7c5cec5de9cd21ba6f9c02e8a7f8cec93dd6e9",
+      "bytes": 10846,
+      "sha256": "6807bf68eb3d29f23e80449b3fcf59aa168d786b0a106b24ba7f1599beb6737c",
+      "fullRemoteReadback": true
+    },
+    "inputParent": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "674fc394ae6abf561596dcd0adcdc1963f3aa7a3",
+      "bytes": 36496,
+      "sha256": "b0d00db0d81ca094cce831e6553a027e68bce37be5099f371fc18980610d2417",
+      "fullRemoteReadback": true
+    }
+  },
+  "boundaries": {
+    "currentPreparedBodiesPublishedAndReadBack": true,
+    "currentFourDocsYetObservedInsideNestedArchive": false,
+    "currentDescriptorBytesObservedByAuthor": false,
+    "currentVectorDerivedFromActualPatchAndExactSources": true,
+    "priorF191FingerprintsNotReused": true,
+    "hostExecutionByAuthor": false,
+    "sourceExecution": false,
+    "testReplay": false,
+    "nativeExecution": false,
+    "refWrites": false,
+    "entryGrant": false
+  }
+}

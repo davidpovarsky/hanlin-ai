@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "kind": "EXISTING_EXPO_VALIDATION_WORKFLOW_BRIDGE_PACKAGE_SOURCE_EXTENSION",
+  "status": "SOURCE_ONLY_NOT_DISPATCHED_ROOT_WRITER_JOIN_AND_QA_INTAKE_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "path": ".github/workflows/validate-expo-runtime-spike.yml",
+  "mode": "100644",
+  "fixedBase": "a2244476f5633f3972fe569c6705160839985d19",
+  "preimage": {
+    "git": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+    "bytes": 34832,
+    "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295"
+  },
+  "candidate": {
+    "name": "validate-expo-runtime-spike.yml",
+    "git": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+    "bytes": 35337,
+    "sha256": "57a0c71c62185469435c3928537115306773bfe5c816140e3eae3f70ec09dc3c",
+    "fullReadback": true
+  },
+  "patch": {
+    "name": "SOURCE.patch",
+    "git": "9e5647fca50205e932924290981e0862bec73120",
+    "bytes": 2744,
+    "sha256": "74e2d7e20d1000ead2259ca7f40f2fe297fc68c3e8216ae8cff4f098ae30c156",
+    "fullReadback": true
+  },
+  "deltaBytes": 505,
+  "groups": [
+    {
+      "group": 1,
+      "reason": "Append the new scope; preserve all existing choices and default.",
+      "before": "        options: [full, widget-package, widget-native-subset]\n",
+      "after": "        options: [full, widget-package, widget-native-subset, bridge-package]\n",
+      "offsetInSequentialPreimage": 237,
+      "preimageGit": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "postimageGit": "291d0bdc173c5aa6e1df723753ad0e64e01a948e"
+    },
+    {
+      "group": 2,
+      "reason": "Reuse the existing focused job for the new scope only.",
+      "before": "  validate-widget-package:\n    if: inputs.validation_scope == 'widget-package'\n",
+      "after": "  validate-widget-package:\n    if: inputs.validation_scope == 'widget-package' || inputs.validation_scope == 'bridge-package'\n",
+      "offsetInSequentialPreimage": 3875,
+      "preimageGit": "291d0bdc173c5aa6e1df723753ad0e64e01a948e",
+      "postimageGit": "98b107c9cd6677aa25dd137dd1e2c3e1052a43c3"
+    },
+    {
+      "group": 3,
+      "reason": "Select between two literal package paths; no free-form package path.",
+      "before": "      WIDGET_PACKAGE_TEST_FILTER: ${{ inputs.package_test_filter }}\n",
+      "after": "      WIDGET_PACKAGE_TEST_FILTER: ${{ inputs.package_test_filter }}\n      WIDGET_PACKAGE_TEST_PATH: ${{ inputs.validation_scope == 'bridge-package' && 'Packages/HanlinMiniAppsBridge' || 'Packages/HanlinPlatform' }}\n",
+      "offsetInSequentialPreimage": 4211,
+      "preimageGit": "98b107c9cd6677aa25dd137dd1e2c3e1052a43c3",
+      "postimageGit": "61d80f9f6458f7c903ca4039db4b6ec64d8086fb"
+    },
+    {
+      "group": 4,
+      "reason": "Retain the existing Platform cache exclusively for the existing Platform scope.",
+      "before": "      - uses: actions/cache/restore@v6.1.0\n        id: widget-spm-cache\n",
+      "after": "      - uses: actions/cache/restore@v6.1.0\n        if: inputs.validation_scope == 'widget-package'\n        id: widget-spm-cache\n",
+      "offsetInSequentialPreimage": 5148,
+      "preimageGit": "61d80f9f6458f7c903ca4039db4b6ec64d8086fb",
+      "postimageGit": "d5897ebad148f548a7e63e5e477c0bf4585a40b8"
+    },
+    {
+      "group": 5,
+      "reason": "Require the exact locale filter for the Bridge path; run the original SwiftPM command on the selected literal package.",
+      "before": "          swift test --package-path Packages/HanlinPlatform --filter \"$WIDGET_PACKAGE_TEST_FILTER\" 2>&1 | tee build-logs/widgets/package-tests.log\n",
+      "after": "          if [[ \"$WIDGET_PACKAGE_TEST_PATH\" == 'Packages/HanlinMiniAppsBridge' ]]; then\n            test \"$WIDGET_PACKAGE_TEST_FILTER\" = 'MiniAppCatalogLocaleIdentifierTests'\n          fi\n          swift test --package-path \"$WIDGET_PACKAGE_TEST_PATH\" --filter \"$WIDGET_PACKAGE_TEST_FILTER\" 2>&1 | tee build-logs/widgets/package-tests.log\n",
+      "offsetInSequentialPreimage": 6160,
+      "preimageGit": "d5897ebad148f548a7e63e5e477c0bf4585a40b8",
+      "postimageGit": "3cb982db2b4c021e13e908743793031e80d74935"
+    },
+    {
+      "group": 6,
+      "reason": "The original Platform cache-save condition remains exact for widget-package; Bridge never saves it.",
+      "before": "        if: success() && steps.widget-spm-cache.outputs.cache-hit != 'true'\n",
+      "after": "        if: success() && inputs.validation_scope == 'widget-package' && steps.widget-spm-cache.outputs.cache-hit != 'true'\n",
+      "offsetInSequentialPreimage": 6539,
+      "preimageGit": "3cb982db2b4c021e13e908743793031e80d74935",
+      "postimageGit": "9467c6d1a1d01cb4faa5da5372f3398f8355e803"
+    }
+  ],
+  "groupOffsetUnit": "JavaScript UTF-16 offsets in each exact sequential preimage; all changed spans occur in the ASCII prefix before existing non-ASCII full-job labels.",
+  "wholeForwardExact": true,
+  "wholeReverseExact": true,
+  "strictPatchForwardExact": true,
+  "strictPatchReverseExact": true,
+  "strictHunks": 4,
+  "preimageJoins": [
+    {
+      "commit": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+      "role": "Previously accepted combined-suite run head",
+      "git": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "wholeBodyExact": true
+    },
+    {
+      "commit": "a2244476f5633f3972fe569c6705160839985d19",
+      "role": "Fixed current source assessment base",
+      "git": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "wholeBodyExact": true
+    },
+    {
+      "commit": "814765dba644b9b1c20b8d7b229750479d3bffc2",
+      "role": "Existing locale baseline",
+      "git": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "wholeBodyExact": true
+    },
+    {
+      "commit": "68261637f1bd6aef7b1d3e7ae26f3ca6154d1f54",
+      "role": "Existing locale candidate",
+      "git": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "wholeBodyExact": true
+    }
+  ],
+  "baseModeCustody": {
+    "githubTree": "ffe0afe279f5277f98da3d38c9ea2013da1a83ff",
+    "workflowTree": "62db384dd90fb0684e5a859062b83ba79036a855",
+    "bothTreesUntruncated": true,
+    "fileRow": {
+      "path": "validate-expo-runtime-spike.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "size": 34832
+    }
+  },
+  "providerRead": {
+    "workflow": {
+      "id": 360824688,
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "name": "Validate Expo Runtime Spike",
+      "state": "active"
+    },
+    "historicalRun": {
+      "id": 48913081955,
+      "workflowID": 360824688,
+      "head": "0cc5a010e113cbf44a68fcca433768708b8995cf",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "scope": "Provider identity read only; historical counts and Bridge acceptance not newly inferred."
+    }
+  },
+  "preserved": [
+    {
+      "label": "permissions",
+      "bytes": 47,
+      "sha256": "7117616f41ddb13031e399e1c2ed12c418d06b52eae61bf4c55670c3387c04dd",
+      "wholeExact": true
+    },
+    {
+      "label": "widget-native-subset",
+      "bytes": 2818,
+      "sha256": "93a2fcb281cedc18b5828032d61d8ec973d3f0aef63804a7a88053840c0729ca",
+      "wholeExact": true
+    },
+    {
+      "label": "full-app-simulator",
+      "bytes": 28338,
+      "sha256": "05162923804e4406e773e74abb9bb75569d17fa68515949aa4357a4c69263dea",
+      "wholeExact": true
+    },
+    {
+      "label": "focused-checkout-node",
+      "bytes": 123,
+      "sha256": "c1b326d9518311f85e4d34d560ab6e9a4e7df00c0082cdfd32bc8cfe65e6d90f",
+      "wholeExact": true
+    },
+    {
+      "label": "focused-toolchain",
+      "bytes": 588,
+      "sha256": "0fd4a5604d15075d6eb1ab4a6d7f6e6d34611d025ec30626ec6e5d985331dc1f",
+      "wholeExact": true
+    },
+    {
+      "label": "original-node-fixture",
+      "bytes": 408,
+      "sha256": "75f9b0ab410dc0d3846a1a8d3e57f2e88289733f56d84a0b0673915c5a5dfffc",
+      "wholeExact": true
+    },
+    {
+      "label": "focused-evidence-upload",
+      "bytes": 205,
+      "sha256": "c27b4789d2ee977f03b5227d0bec36d0f8b25d72e6d4ba799d62444bb9ac53cd",
+      "wholeExact": true
+    }
+  ],
+  "defaultsUnchanged": {
+    "validation_scope": "full",
+    "simulator_suite": "all",
+    "package_test_filter": "HanlinDualWidgetEnginesTests|HanlinOriginalScriptWidgetRenderingTests|HanlinScriptExtensionStoreTests|HanlinScriptAnalyzerTests",
+    "simulator_tests": ""
+  },
+  "originalScopeOptionsRemainOrdered": [
+    "full",
+    "widget-package",
+    "widget-native-subset"
+  ],
+  "newScopeAppended": "bridge-package",
+  "controlFlow": [
+    {
+      "scope": "full (also the unchanged configured default)",
+      "focusedJob": false,
+      "fullJob": true,
+      "nativeSubsetJob": false,
+      "packagePath": "Original full-job behavior, byte-identical",
+      "cache": "Original full-job behavior, byte-identical",
+      "effect": "No change."
+    },
+    {
+      "scope": "widget-package",
+      "focusedJob": true,
+      "fullJob": false,
+      "nativeSubsetJob": false,
+      "packagePath": "Packages/HanlinPlatform",
+      "filter": "Same original package_test_filter value; the new Bridge guard does not execute.",
+      "cacheRestore": true,
+      "cacheSave": "Exactly old success() && cache-hit != true condition once the scope is known to be widget-package.",
+      "limits": "Same xcode-27/30min, checkout, Node24.5, toolchain, Node prerequisite and artifact.",
+      "effect": "The quoted selector expands to the exact old package argument; old effective behavior retained."
+    },
+    {
+      "scope": "widget-native-subset",
+      "focusedJob": false,
+      "fullJob": false,
+      "nativeSubsetJob": true,
+      "effect": "Complete original subset job is byte-identical."
+    },
+    {
+      "scope": "bridge-package with exact MiniAppCatalogLocaleIdentifierTests filter",
+      "focusedJob": true,
+      "fullJob": false,
+      "nativeSubsetJob": false,
+      "packagePath": "Packages/HanlinMiniAppsBridge",
+      "filter": "MiniAppCatalogLocaleIdentifierTests",
+      "cacheRestore": false,
+      "cacheSave": false,
+      "limits": "Same existing focused job xcode-27/30min and original Node prerequisite.",
+      "effect": "Executes genuine swift test on the existing Bridge package. No compile-only substitute or Platform cache reuse."
+    },
+    {
+      "scope": "bridge-package with any other filter, including the unchanged Platform default",
+      "focusedJob": true,
+      "fullJob": false,
+      "nativeSubsetJob": false,
+      "cacheRestore": false,
+      "cacheSave": false,
+      "effect": "Original setup and Node prerequisite may run; exact-filter test fails under set -e before swift test. No zero-match Bridge acceptance."
+    },
+    {
+      "scope": "Any unrecognized scope supplied outside the choice UI",
+      "focusedJob": false,
+      "fullJob": false,
+      "nativeSubsetJob": false,
+      "effect": "Same exact-scope no-job behavior; the package path expression is not evaluated in a running focused job."
+    }
+  ],
+  "selectorSafety": {
+    "twoLiteralPathsOnly": [
+      "Packages/HanlinPlatform",
+      "Packages/HanlinMiniAppsBridge"
+    ],
+    "freeFormPackageInputAdded": false,
+    "packageFilterPassedAsQuotedSingleArgument": true,
+    "newBridgeFilterExact": true,
+    "defaultFilterUnchanged": true,
+    "originalSetEuoPipefailAndTeePathPreserved": true,
+    "existingPlatformCachePathKeysAndRestoreKeysUnchanged": true,
+    "bridgeCacheInteraction": "Both original Platform cache actions are skipped; ordinary SwiftPM .build inside the selected Bridge package is used.",
+    "permissionsUnchanged": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "concurrencyDirectiveAdded": false,
+    "existingConcurrencyDirectiveCount": 0,
+    "trigger": "Only the unchanged workflow_dispatch trigger; source publication/ref creation itself is not a dispatch."
+  },
+  "originalInputs": {
+    "platformManifest": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+    "platformHasBridgeTargetOrDependency": false,
+    "bridgeManifest": "927b2801029268b21f42b663452ee4a9f6f2876b",
+    "bridgeExternalPackageDependencies": 0,
+    "bridgeSwiftTools": "6.2",
+    "bridgeTestTarget": "HanlinMiniAppsBridgeTests",
+    "nodeFixture": "ad74e2ada783452522ef2a748a44f956a714deee",
+    "nodeFixtureCommand": "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+    "nativeSubsetAndAppRoutesUnchanged": true
+  },
+  "localeSourceHandoff": {
+    "git": "c4febc0526461d70ba8b2912ce7745c7f80e65d3",
+    "baseline": "814765dba644b9b1c20b8d7b229750479d3bffc2",
+    "candidate": "68261637f1bd6aef7b1d3e7ae26f3ca6154d1f54",
+    "sameFinalTest": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+    "baselineContract": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+    "candidateContract": "3012590cafa556107fe7ad830e39043b323d14cc",
+    "methods": [
+      {
+        "name": "canonicalLocaleKeysResolveBeforeLanguageFallback(_:)",
+        "arguments": [
+          "en_GB",
+          "zh_Hans",
+          "sr_Latn_RS"
+        ],
+        "sourceExpandedCases": 3
+      },
+      {
+        "name": "originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias()",
+        "arguments": null,
+        "sourceExpandedCases": 1
+      }
+    ],
+    "sourceMethodCount": 2,
+    "sourceExpandedCaseCount": 4,
+    "actualNewMethodCount": null,
+    "actualNewCaseCount": null,
+    "meaning": "Selected SwiftPM tests and full original package compilation, not UI/AppGroup/cross-app execution."
+  },
+  "futureDispatchInputs": {
+    "validation_scope": "bridge-package",
+    "simulator_suite": "all",
+    "package_test_filter": "MiniAppCatalogLocaleIdentifierTests",
+    "simulator_tests": ""
+  },
+  "remainingRootSteps": [
+    "Complete Root's Main/9c19 exact-workflow writer join before ref changes.",
+    "Place the same workflow successor on both appropriate locale QA descendants while preserving their accepted source/test maps.",
+    "Use the existing workflow360824688 only after Root source/integration review and actual provider/runner admission.",
+    "Independently inspect baseline/candidate full raw results and all2 selected methods/4 argument cases; no execution credit is supplied by this source packet."
+  ],
+  "ownership": {
+    "sourceAuthorLane": "presentation_sdk",
+    "workflowRefAndExecutionOwner": "Root",
+    "externalWriterJoin": "Root requested bounded Main/9c19 coordination; no completed join is asserted here.",
+    "localeTask": "1220820444062560",
+    "publishedDonorStory": "1221391176341054",
+    "final05OwnershipPreserved": true
+  },
+  "validation": {
+    "sourceAndByteComparisonsOnly": true,
+    "fullGitReadbacks": true,
+    "pythonOrYAMLExecution": false,
+    "hostCalls": false,
+    "dispatch": false,
+    "refChange": false,
+    "permissionChange": false,
+    "packageOrServiceCreated": false,
+    "newWorkflow": false,
+    "newHelper": false,
+    "toolchainInstall": false,
+    "testsRun": false,
+    "native49Replay": false
+  },
+  "sourceOnlyBoundary": "A workflow source proposal is not a GitHub run or acceptance result. The blocked local Foundation route and excluded compile-only authority probe were not rerun or weakened."
+}

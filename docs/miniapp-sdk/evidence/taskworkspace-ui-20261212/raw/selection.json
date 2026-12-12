@@ -1,0 +1,30 @@
+{
+  "selected_cases": [
+    "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+    "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+    "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+    "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+    "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+    "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+  ],
+  "all_fixture_cases": [
+    "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+    "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+    "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+    "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+    "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+    "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+    "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+    "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+    "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+    "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+    "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+    "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl",
+    "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+    "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+    "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+    "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+    "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+    "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+  ]
+}

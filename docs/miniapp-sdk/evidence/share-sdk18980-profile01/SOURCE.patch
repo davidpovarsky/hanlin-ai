@@ -1,0 +1,220 @@
+diff --git a/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py
+index d8be3f302cbfa7d9f76805591a424667e1e3dd47..88b0af44114601c62ac2aec5dad2a3f11ca79df1 100644
+--- a/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py
++++ b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py
+@@ -42,6 +42,11 @@
+     "Examples/ActionsLab/generate.py": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+     "Examples/ActionsLab/project.yml": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+ }
++# Exact product18980 preparation inputs; the Spotlight QA project variants are excluded.
++SDK16_INPUTS = {
++    **SDK12_INPUTS,
++    "Examples/ActionsLab/Sources/ActionsLabApp.swift": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
++}
+ SDK12_QA_BINDING = {
+     "appBundleIdentifier": "il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+     "appGroupIdentifier": "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+@@ -56,6 +61,7 @@
+         "Examples/ActionsLab/project.yml": "a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185",
+     },
+     SDK12_INPUTS,
++    SDK16_INPUTS,
+ )
+ FIXTURE_INPUTS = {
+     "HanlinSystemShareLab.swift": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+@@ -78,6 +84,8 @@
+           b"                systemShareFixtureView\n            } else"),
+     (2041, b"    }\n        "),
+ )
++# The product18980 launch branch shifts only the original closing insertion.
++SDK16_APP_INSERTIONS = (*APP_INSERTIONS[:2], (2227, APP_INSERTIONS[2][1]))
+ 
+ 
+ def git(root: Path, *arguments: str) -> bytes:
+@@ -162,8 +170,12 @@
+             raise ValueError("Unsupported or missing canonical fixture: " + relative)
+ 
+     fixture = hanlin_root / FIXTURE
++    sdk16 = all(
++        sdk_inputs.get(relative, {}).get("sha256") == expected
++        for relative, expected in SDK16_INPUTS.items()
++    )
+     app = (lab / "Sources/ActionsLabApp.swift").read_bytes()
+-    for offset, insertion in reversed(APP_INSERTIONS):
++    for offset, insertion in reversed(SDK16_APP_INSERTIONS if sdk16 else APP_INSERTIONS):
+         app = app[:offset] + insertion + app[offset:]
+     qa_info = plistlib.loads((fixture / "HanlinMiniAppsQA/Info.plist").read_bytes())
+     host_info = plistlib.loads((lab / "Info.plist").read_bytes())
+@@ -173,7 +185,7 @@
+         "StorageNamespace": "SystemShareQA/3be487f3",
+     } or "HanlinExtensionHost" in host_info:
+         raise ValueError("The original host/extension storage binding differs")
+-    sdk12_qa = all(
++    sdk12_qa = sdk16 or all(
+         sdk_inputs.get(relative, {}).get("sha256") == expected
+         for relative, expected in SDK12_INPUTS.items()
+     )
+diff --git a/Scripts/SDK/tests/test_miniapp_share_adapter.py b/Scripts/SDK/tests/test_miniapp_share_adapter.py
+index 115d79b8b7269a6c86218aa7eefb61fad24532ff..8f01057f215581345df792e5f2ca1ae2bfe56e16 100644
+--- a/Scripts/SDK/tests/test_miniapp_share_adapter.py
++++ b/Scripts/SDK/tests/test_miniapp_share_adapter.py
+@@ -1193,6 +1193,159 @@
+                 self.assertFalse(arguments["output"].exists())
+                 self.assertFalse((arguments["sdk_root"] / "Examples/ActionsLab/Generated").exists())
+ 
++    def test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects(self):
++        # Exact product18980 app; the other six inputs are unchanged SDK12 bytes.
++        app_path = "Examples/ActionsLab/Sources/ActionsLabApp.swift"
++        project_path = "Examples/ActionsLab/project.yml"
++        profile = {
++            **SDK12_PREPARATION_FIXTURE,
++            app_path: r'''import SwiftUI
++import iTorahShortcutsActions
+ 
++@main struct ActionsLabApp:App {
++    @State private var status="Ready"
++    @State private var started=false
++    var body:some Scene {
++        WindowGroup {
++            NavigationStack {
++                List {
++                    Section("Shared native actions"){
++                        ForEach(["Mixed Menu","Unified native items","Searchable catalog","Native data and rich links","Interactive snippets","Share / Compose","Spotlight / Quick Look","Device snapshots","Diagnostics"],id:\.self){Text($0)}
++                    }
++                    Section("Verification"){
++                        Text(status)
++                        Button("Seed sample searchable catalog"){
++                            do{try NativePickerCatalog.replace(json:ActionsChecks.catalogJSON);status="Catalog ready"}
++                            catch{status=error.localizedDescription}
++                        }
++                        Button("Run SDK checks"){
++                            Task{@MainActor in status="Running";await ActionsChecks.run();status="Report saved"}
++                        }
++                    }
++                }.navigationTitle("iTorah Actions Lab")
++                .task {
++                    guard !started else{return}
++                    started=true
++                    let args=ProcessInfo.processInfo.arguments
++                    if args.contains("--actions-spotlight-pre-cancel"){
++                        await ActionsChecks.run(includeSpotlightPreCancellation:true);status="Report saved"
++                    }else if let i=args.firstIndex(of:"--actions-isolation"),args.indices.contains(i+1){
++                        await ActionsChecks.isolation(foreign:args[i+1]);status="Isolation report saved"
++                    }else if args.contains("--actions-checks"){
++                        await ActionsChecks.run();status="Report saved"
++                    }else if ProcessInfo.processInfo.arguments.contains("--seed-catalog"){
++                        do{try NativePickerCatalog.replace(json:ActionsChecks.catalogJSON);status="Catalog ready"}
++                        catch{status=error.localizedDescription}
++                    }
++                }
++            }
++        }
++    }
++}
++''',
++        }
++        original_app = profile[app_path].encode()
++        self.assertEqual(hashlib.sha256(original_app).hexdigest(),
++                         "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8")
++        self.assertEqual(original_app[158:178], b"var body:some Scene ")
++        self.assertEqual(original_app[199:202], b" {\n")
++        self.assertEqual(original_app[2227:], b"}\n    }\n}\n")
++        arguments = self.make_fixture()
++        self.commit_sdk_inputs(arguments, profile)
++        sdk, hanlin, output = (arguments[name] for name in ("sdk_root", "hanlin_root", "output"))
++        before = (self.tracked_bytes(sdk), self.tracked_bytes(hanlin))
++        receipt = self.adapter.prepare_actions_lab(**arguments)
++        self.assertEqual(
++            {name: row["sha256"] for name, row in receipt["sdkInputs"].items()},
++            {name: hashlib.sha256(text.encode()).hexdigest() for name, text in profile.items()},
++        )
++        app = (output / "ActionsLabApp.swift").read_bytes()
++        self.assertEqual(hashlib.sha256(app).hexdigest(),
++                         "8d9f79f083f6c6cb1242e2b15221cd7564ef2addd746575274c01d1cec5db011")
++        # Independently pinned augmented ranges restore every original app byte,
++        # including the Spotlight flag, isolation, normal checks and catalog path.
++        restored = app
++        for start, end in ((2546, 2560), (376, 518), (158, 335)):
++            restored = restored[:start] + restored[end:]
++        self.assertEqual(restored, original_app)
++        configuration = {
++            "AppGroupIdentifier": "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
++            "StorageNamespace": "SystemShareQA/3be487f3",
++        }
++        for name in ("Info.plist", "HanlinMiniAppsQA-Info.plist"):
++            self.assertEqual(plistlib.loads((output / name).read_bytes())["HanlinExtensionHost"],
++                             configuration)
++        bundle = "il.itorah.shortcuts.qa.sdkpr5.s3be487f3"
++        overlay = json.loads((output / "project.json").read_text())
++        qa = overlay["targets"]["HanlinMiniAppsQA"]["settings"]["base"]
++        ui = overlay["targets"]["HanlinShareSystemTests"]
++        self.assertEqual(qa["PRODUCT_BUNDLE_IDENTIFIER"], bundle + ".hanlinshare")
++        self.assertEqual(qa["ITORAH_APP_GROUP"], configuration["AppGroupIdentifier"])
++        self.assertEqual(qa["INFOPLIST_FILE"], str(output / "HanlinMiniAppsQA-Info.plist"))
++        self.assertEqual(ui["settings"]["base"]["PRODUCT_BUNDLE_IDENTIFIER"], bundle + ".shareuitests")
++        self.assertEqual(ui["sources"], [str(output / "HanlinShareSystemTests.swift")])
++        original_ui = (hanlin / self.adapter.FIXTURE
++                       / "HanlinShareSystemTests/HanlinShareSystemTests.swift").read_bytes()
++        bound_ui = (output / "HanlinShareSystemTests.swift").read_bytes()
++        old_literal, new_literal = b'"com.itorah.shortcuts.kit.actionslab"', ('"' + bundle + '"').encode()
++        self.assertEqual(bound_ui.count(new_literal), 3)
++        self.assertEqual(bound_ui.replace(new_literal, old_literal), original_ui)
++        lab = sdk / "Examples/ActionsLab"
++        installer = str(hanlin / "Scripts/SDK/install.py")
++        common = [sys.executable, installer, "--host-root", str(output),
++                  "--lock", str(output / "HanlinSDK.lock.json"), "--destination", "Vendor/HanlinSDK"]
++        self.assertEqual(receipt["commands"], [
++            {"argv": [*common, "--cache", str(arguments["native_cache"]),
++                      "--source-cache", str(hanlin)], "cwd": str(hanlin)},
++            {"argv": [*common, "--check"], "cwd": str(hanlin)},
++            {"argv": [sys.executable, str(lab / "generate.py")], "cwd": str(lab)},
++            {"argv": ["xcodegen", "generate", "--spec", str(output / "project.json"),
++                      "--project", str(lab)], "cwd": str(lab)},
++        ])
++        self.assertEqual((self.tracked_bytes(sdk), self.tracked_bytes(hanlin)), before)
++        self.assertEqual(receipt, json.loads((output / "PREPARATION.json").read_text()))
++        for name in ("producerExecuted", "buildExecuted", "systemTestsExecuted"):
++            self.assertFalse(receipt[name])
++        self.assertEqual({path.name for path in output.iterdir()}, {
++            "ActionsLabApp.swift", "Info.plist", "project.json", "HanlinSDK.lock.json",
++            "HanlinMiniAppsQA-Info.plist", "HanlinShareSystemTests.swift", "PREPARATION.json",
++        })
++        self.assertFalse((output / "Vendor").exists())
++        self.assertFalse(arguments["native_cache"].exists())
++        self.assertFalse((lab / "Generated/Host").exists())
++
++        # Reconstruct both authentic QA project bodies, then bind their full hashes.
++        # Neither the 9f7e candidate nor e37d baseline is the product18980 profile.
++        variants = [("mixed-SDK580-generator", {
++            **profile, "Examples/ActionsLab/generate.py":
++                SDK580_PREPARATION_FIXTURE["Examples/ActionsLab/generate.py"],
++        })]
++        for variant, expected_sha in (
++            ("candidate", "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499"),
++            ("baseline", "9373ed8cab54cd4938fd4473b01ef2c70e17d32af35f8a43d9f18927cb4c1d4f"),
++        ):
++            project = profile[project_path].replace(
++                "ITORAH_HOST_NAMESPACE: sdkpr5-s3be487f3-",
++                "ITORAH_HOST_NAMESPACE: spotlightcancel-s3be487f3-" + variant + "-",
++            ).replace(
++                "PRODUCT_BUNDLE_IDENTIFIER: il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
++                "PRODUCT_BUNDLE_IDENTIFIER: il.itorah.shortcuts.qa.spotlightcancel.s3be487f3." + variant,
++            )
++            self.assertEqual(hashlib.sha256(project.encode()).hexdigest(), expected_sha)
++            variants.append(("QA-" + variant, {**profile, project_path: project}))
++        for name, rejected in variants:
++            with self.subTest(profile=name):
++                arguments = self.make_fixture()
++                self.commit_sdk_inputs(arguments, rejected)
++                before = (self.tracked_bytes(arguments["sdk_root"]),
++                          self.tracked_bytes(arguments["hanlin_root"]))
++                with self.assertRaisesRegex(ValueError, "Unsupported or incomplete original SDK input profile"):
++                    self.adapter.prepare_actions_lab(**arguments)
++                self.assertEqual((self.tracked_bytes(arguments["sdk_root"]),
++                                  self.tracked_bytes(arguments["hanlin_root"])), before)
++                self.assertFalse(arguments["output"].exists())
++                self.assertFalse((arguments["sdk_root"] / "Examples/ActionsLab/Generated").exists())
++
++
+ if __name__ == "__main__":
+     unittest.main()

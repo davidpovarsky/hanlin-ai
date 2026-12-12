@@ -29,3 +29,23 @@ async function restorePackagedArtifact(reference: string, expectedLatestVersion:
   return {operation, effect, savedPath, version, notAnArtifact};
 }
 void restorePackagedArtifact;
+
+// Check the same Live Activity contract through the shipped package entry.
+import type {NativeSurfaceNode} from '../../../../Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services';
+const packagedActivityRoot: NativeSurfaceNode = {
+  kind: 'liveActivityUI',
+  children: [
+    {kind: 'liveActivityContent', children: [{kind: 'text', properties: {text: 'Live Activity'}}]},
+    {kind: 'liveActivityCompactLeading', children: [{kind: 'text', properties: {text: '3'}}]},
+    {kind: 'liveActivityCompactTrailing', children: [{kind: 'text', properties: {text: 'tasks'}}]},
+    {kind: 'liveActivityMinimal', children: [{kind: 'text', properties: {text: '3'}}]},
+  ],
+};
+void host.liveActivities.start({root: packagedActivityRoot, state: 3});
+void host.liveActivities.start({scriptWidgetEntrypointID: 'scriptWidget', state: {count: 3}});
+const packagedMixedEntrypoint = {root: packagedActivityRoot, scriptWidgetEntrypointID: 'scriptWidget', state: 3};
+// @ts-expect-error The shipped facade must not admit scalar state through a mixed entrypoint request.
+void host.liveActivities.start(packagedMixedEntrypoint);
+const packagedMixedInstance = {root: packagedActivityRoot, widgetInstanceID: 'scriptWidget-instance', state: 3};
+// @ts-expect-error The shipped facade must not admit scalar state through a mixed instance request.
+void host.liveActivities.start(packagedMixedInstance);

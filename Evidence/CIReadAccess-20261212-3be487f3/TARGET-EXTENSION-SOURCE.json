@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 1,
+  "kind": "CANONICAL_ALLOWLISTED_PRIVATE_DEPENDENCY_ACTION_SOURCE_CANDIDATE",
+  "verdict": "AUTHORED_SOURCE_ONLY_REQUIRES_INDEPENDENT_REVIEW_NO_TEST_OR_ACCESS_AUTHORITY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": {
+    "commit": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+    "workflowPreimage": {
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml"
+    },
+    "actionDirectoryEntries": [
+      {
+        "name": "prepare-nativescript-metadata-tool",
+        "path": ".github/actions/prepare-nativescript-metadata-tool",
+        "gitBlob": "45958bf686e67e2dee47e003e11fa97d3052c40f",
+        "type": "dir"
+      }
+    ],
+    "testDirectoryEntryCount": 72,
+    "canonicalActionAndTestAbsent": true
+  },
+  "parentTask": "Root requested one canonical PR61 implementation with explicit allowlisted TaskVisualizationKit configuration, preserving original SDK default semantics; actual candidate/inverses only, no access grant, local test, host or dispatch.",
+  "priorProposal": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "fbeddc8d8170f3a9e3c06f83770a0b9ac3f539e9",
+    "bytes": 26950,
+    "sha256": "1eca831236be44f39d1888fea7d5118a9056a543b4729dce6f927abecb0298db",
+    "status": "Source/permission diagnosis remains current. Its proposed parallel TaskViz helper paths are superseded by this single canonical implementation; it was never implemented or executed."
+  },
+  "donor": {
+    "pr": 61,
+    "head": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+    "sourceReceipt": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+    "sourcePeer": "46369db23986ea0eb966add45aeb01a559bb5ed0",
+    "actualHistoricalLocalTestResult": "bf6a8c7aadbec502011159804019e510da7d8351",
+    "grantStatus": "Pending separate SDK approval; not inherited, re-requested or changed."
+  },
+  "sourceRows": [
+    {
+      "role": "action",
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+      "mode": "100644",
+      "gitBlob": "20c78dc55d1fdb73e1cff8f5a9f4ca112a10d1ad",
+      "bytes": 528,
+      "sha256": "181724b135094ffbb172b17420ef44bae72a4f87bfee2da154f3e7d050b35b18"
+    },
+    {
+      "role": "helper",
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      "mode": "100644",
+      "gitBlob": "b3ea7560c930f7051fe42e4bbf384fb5790c464f",
+      "bytes": 13847,
+      "sha256": "c59054d9a05ecdae5e372e4ef4aafca377c188112816b5e395277228371ef1c6"
+    },
+    {
+      "role": "cleanup",
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+      "mode": "100644",
+      "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+      "bytes": 124,
+      "sha256": "7242b49089dc7ecc460ee1ca1d5c484ed70b498635f29d46a3ea4abdd26eb4ee"
+    },
+    {
+      "role": "tests",
+      "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "mode": "100644",
+      "gitBlob": "9296129902058a36bfd5c731c7fc58187909d3c8",
+      "bytes": 21588,
+      "sha256": "f9e7f54cbfa5317d88dfa961d7599469baaa053b0f098ab680e6b919cc601e80"
+    },
+    {
+      "role": "workflow",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "mode": "100644",
+      "gitBlob": "64d271f11ea0cdc57eaf8b427397f6e4f61cf2da",
+      "bytes": 229507,
+      "sha256": "f200049ba9fdb65e7dd8b6ad6789e295c968c8ee63424366c25b3dbed5668133"
+    }
+  ],
+  "sourceBytes": 265594,
+  "treeScope": {
+    "addedPaths": [
+      ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+      ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+      "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs"
+    ],
+    "modifiedPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "workflowInsertionBytes": 259,
+    "workflowInsertionLines": 5,
+    "totalAddedSourceBytesAgainstCurrent7004": 36346,
+    "noOtherWorkflowInsertion": true,
+    "validateAppSplitUnchanged": true,
+    "SDKGrantNotEnabledByThisTree": true,
+    "productSourceManifestLockAndPinsUnchanged": true,
+    "noTreeOrRefCreated": true
+  },
+  "composition": {
+    "oneCanonicalHelperPath": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+    "oneCanonicalCleanupEntryPath": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+    "oneCanonicalTestPath": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+    "actionInput": {
+      "name": "target",
+      "required": false,
+      "default": "itorah-shortcuts-sdk",
+      "allowed": [
+        "itorah-shortcuts-sdk",
+        "task-visualization-kit"
+      ],
+      "unknownAndPrototypeNames": "refused before filesystem or Git inspection"
+    },
+    "SDKDefault": {
+      "originalConstantsPrefix": "import fs from 'node:fs';\nimport path from 'node:path';\nimport crypto from 'node:crypto';\nimport { spawnSync } from 'node:child_process';\nimport { fileURLToPath } from 'node:url';\n\nexport const SDK_HTTPS_URL = 'https://github.com/davidpovarsky/iTorahShortcutsKit';\nexport const SDK_SSH_ALIAS = 'hanlin-itorah-shortcuts-sdk';\nexport const AUTH_DIRECTORY_VARIABLE = 'ITORAH_SHORTCUTS_SDK_AUTH_DIRECTORY';\nexport const STATE_DIRECTORY_VARIABLE = 'itorahSdkReadDirectory';\nexport const DIRECTORY_PREFIX = 'hanlin-itorah-sdk-read-';\n// GitHub's published Ed25519 host key; changes require a reviewed source update.\n// https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints\nexport const GITHUB_KNOWN_HOST = 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl\\n';\nexport const GITHUB_HOST_FINGERPRINT = 'SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU';\nconst MODULE_PATH = fileURLToPath(import.meta.url);\nconst READ_COMMANDS = new Set([\n  \"git-upload-pack 'davidpovarsky/iTorahShortcutsKit'\",\n  \"git-upload-pack 'davidpovarsky/iTorahShortcutsKit.git'\",\n  \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit'\",\n  \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit.git'\",\n]);\n",
+      "correspondingCandidatePrefixBeforeConfig": "import fs from 'node:fs';\nimport path from 'node:path';\nimport crypto from 'node:crypto';\nimport { spawnSync } from 'node:child_process';\nimport { fileURLToPath } from 'node:url';\n\nexport const SDK_HTTPS_URL = 'https://github.com/davidpovarsky/iTorahShortcutsKit';\nexport const SDK_SSH_ALIAS = 'hanlin-itorah-shortcuts-sdk';\nexport const AUTH_DIRECTORY_VARIABLE = 'ITORAH_SHORTCUTS_SDK_AUTH_DIRECTORY';\nexport const STATE_DIRECTORY_VARIABLE = 'itorahSdkReadDirectory';\nexport const DIRECTORY_PREFIX = 'hanlin-itorah-sdk-read-';\n// GitHub's published Ed25519 host key; changes require a reviewed source update.\n// https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints\nexport const GITHUB_KNOWN_HOST = 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl\\n';\nexport const GITHUB_HOST_FINGERPRINT = 'SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU';\nconst MODULE_PATH = fileURLToPath(import.meta.url);\nconst READ_COMMANDS = new Set([\n  \"git-upload-pack 'davidpovarsky/iTorahShortcutsKit'\",\n  \"git-upload-pack 'davidpovarsky/iTorahShortcutsKit.git'\",\n  \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit'\",\n  \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit.git'\",\n]);\n",
+      "prefixWholeEqual": true,
+      "defaultTarget": "itorah-shortcuts-sdk",
+      "emptyOrOmittedInput": "same default SDK target",
+      "originalHTTPSURL": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+      "originalAlias": "hanlin-itorah-shortcuts-sdk",
+      "originalOwnedDirectoryVariable": "ITORAH_SHORTCUTS_SDK_AUTH_DIRECTORY",
+      "originalStateVariable": "itorahSdkReadDirectory",
+      "originalDirectoryPrefix": "hanlin-itorah-sdk-read-",
+      "originalFourReadCommandsUnchanged": true,
+      "defaultGitConfigCountDelta": 3,
+      "defaultNewTargetMarkerExported": false,
+      "originalMissingKeyMessageUnchanged": true,
+      "originalSuccessMessageUnchanged": true,
+      "originalSetupReturnShapeUnchanged": true,
+      "originalPublicSSHCommandShapeUnchanged": true,
+      "knownTaskVizAliasWithoutExplicitTarget": "new intentional refusal",
+      "otherUnmanagedSSHCommands": "original /usr/bin/ssh passthrough",
+      "originalSDKTestsWholePrefixBytes": 13469,
+      "originalSDKTestsWholePrefixExact": true
+    },
+    "taskVizBinding": {
+      "input": "task-visualization-kit",
+      "url": "https://github.com/davidpovarsky/task-visualization-kit",
+      "alias": "hanlin-task-visualization-kit",
+      "dedicatedSecret": "TASK_VISUALIZATION_KIT_READ_KEY",
+      "GitHubJobMarker": "HANLIN_PRIVATE_DEPENDENCY_READ_TARGET=task-visualization-kit",
+      "exactReadCommands": [
+        "git-upload-pack 'davidpovarsky/task-visualization-kit'",
+        "git-upload-pack 'davidpovarsky/task-visualization-kit.git'",
+        "git-upload-pack '/davidpovarsky/task-visualization-kit'",
+        "git-upload-pack '/davidpovarsky/task-visualization-kit.git'"
+      ]
+    },
+    "noArbitraryRepositoryInput": true,
+    "sharedCustody": "The original SDK-named temporary directory, state and environment names are intentionally reused by the one implementation. The original conflict guard rejects a second setup, including inherited target context. No two-key or simultaneous-target machinery was added.",
+    "commandBoundary": "Each SSH invocation selects one fixed target from the job-local marker, defaulting to SDK. The other managed alias is rejected; target alias, four read commands, option allowlist, lookalike/suffix/write checks precede credential file use.",
+    "childSSHEnvironment": "Original runSSH body remains exact: private input removed, approved-target subprocess inherits only the original seven environment names, original fixed /usr/bin/ssh arguments unchanged.",
+    "cleanup": "Original cleanup function and full 124-byte cleanup.mjs are exact. Setup still registers state before key writes, uses exclusive 0600 files inside owned 0700 directory, rolls back on setup failure and registers always-post cleanup.",
+    "SDKInternalNames": "Existing exported constants, error class/prefix and sdk boolean result property are preserved for compatibility. They also describe the approved TaskViz transport internally; the selected target determines repository/secret/log text.",
+    "noSourceExecution": true
+  },
+  "sourceVerification": {
+    "completeSequentialGroupCount": 16,
+    "groupsByRole": {
+      "action": 2,
+      "helper": 12,
+      "tests": 1,
+      "workflow": 1
+    },
+    "completeInverse": {
+      "gitBlob": "24d325266e3b2cd6bbf909f702fb8c208fed67e5",
+      "bytes": 28297,
+      "sha256": "99eb52307eeef5547f040625eaa85c1f7bf410cc64f9e2ef70f9a68f38c9ae34"
+    },
+    "wholeForwardReverseAndEveryIntermediateGitBytesSHA": "EXACT",
+    "strictCurrentBasePatch": {
+      "gitBlob": "59b5a84c9ce0e1af866b4e7e73f865a368fb0993",
+      "bytes": 38658,
+      "sha256": "53ee352318c43569cd4a081cdc766783d64264956bc05e741daa38fb706468af"
+    },
+    "strictFiveHunks": [
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "oldStart": 0,
+        "oldCount": 0,
+        "newStart": 1,
+        "newCount": 15
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "oldStart": 0,
+        "oldCount": 0,
+        "newStart": 1,
+        "newCount": 309
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+        "oldStart": 0,
+        "oldCount": 0,
+        "newStart": 1,
+        "newCount": 7
+      },
+      {
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "oldStart": 0,
+        "oldCount": 0,
+        "newStart": 1,
+        "newCount": 401
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "oldStart": 290,
+        "oldCount": 6,
+        "newStart": 290,
+        "newCount": 11
+      }
+    ],
+    "strictPatchForward": "All five candidate bodies exact, no fuzz.",
+    "strictPatchReverse": "Exact current 229,248-byte workflow plus absence of all four imported canonical action/test paths.",
+    "unchangedOriginalFunctions": 13,
+    "originalFunctionCount": 16,
+    "newFunction": "readTarget",
+    "changedOriginalFunctions": [
+      "setup",
+      "classifySSH",
+      "sshCommand"
+    ],
+    "functionIdentities": [
+      {
+        "name": "fail",
+        "before": {
+          "gitBlob": "6408c9262d32bcb3883ea67c8298ceb4d693565e",
+          "bytes": 108,
+          "sha256": "0fabb217d8f0594c6657c94557018574729987f73708a5e49aada5476099401f"
+        },
+        "after": {
+          "gitBlob": "6408c9262d32bcb3883ea67c8298ceb4d693565e",
+          "bytes": 108,
+          "sha256": "0fabb217d8f0594c6657c94557018574729987f73708a5e49aada5476099401f"
+        },
+        "exact": true
+      },
+      {
+        "name": "singleLine",
+        "before": {
+          "gitBlob": "88ae6fdfe061bb896342aed770a0ecb0a75fca50",
+          "bytes": 158,
+          "sha256": "257b9267f75e940fa20d7fdc698ca352271b74c14f35a35d9a8ff8cdd2ea75ce"
+        },
+        "after": {
+          "gitBlob": "88ae6fdfe061bb896342aed770a0ecb0a75fca50",
+          "bytes": 158,
+          "sha256": "257b9267f75e940fa20d7fdc698ca352271b74c14f35a35d9a8ff8cdd2ea75ce"
+        },
+        "exact": true
+      },
+      {
+        "name": "shellQuote",
+        "before": {
+          "gitBlob": "c0e549dac1cb258ec1ef476c33cfc537d3553e01",
+          "bytes": 95,
+          "sha256": "6416fb66df27d799ab9f49a1605eaa1f65bcda67eb5f000045e7ba5f24daa5d7"
+        },
+        "after": {
+          "gitBlob": "c0e549dac1cb258ec1ef476c33cfc537d3553e01",
+          "bytes": 95,
+          "sha256": "6416fb66df27d799ab9f49a1605eaa1f65bcda67eb5f000045e7ba5f24daa5d7"
+        },
+        "exact": true
+      },
+      {
+        "name": "verifyPublishedHostKey",
+        "before": {
+          "gitBlob": "099119470d12d6301bb838300612068b7bc00535",
+          "bytes": 385,
+          "sha256": "1714491ef4e30aea6221028176506d3a4ae6acd3c4bbd7a43829d0f2bf2c485d"
+        },
+        "after": {
+          "gitBlob": "099119470d12d6301bb838300612068b7bc00535",
+          "bytes": 385,
+          "sha256": "1714491ef4e30aea6221028176506d3a4ae6acd3c4bbd7a43829d0f2bf2c485d"
+        },
+        "exact": true
+      },
+      {
+        "name": "inheritedConfigCount",
+        "before": {
+          "gitBlob": "abf3a6f9bd8242d18451f1ab5fd6ad2770bfd24f",
+          "bytes": 501,
+          "sha256": "f8640cb69d64e4283d4db6f251f00102a9df150a1217d764bc98481da2e55130"
+        },
+        "after": {
+          "gitBlob": "abf3a6f9bd8242d18451f1ab5fd6ad2770bfd24f",
+          "bytes": 501,
+          "sha256": "f8640cb69d64e4283d4db6f251f00102a9df150a1217d764bc98481da2e55130"
+        },
+        "exact": true
+      },
+      {
+        "name": "assertDefaultSSHConfiguration",
+        "before": {
+          "gitBlob": "821a83abb905cf0f0d18bddc1389fbae95d24f61",
+          "bytes": 711,
+          "sha256": "71ab48fcaf66e7ecae75dea3a0ed9ec08f20fb0dda64cd744a9e043f7657149b"
+        },
+        "after": {
+          "gitBlob": "821a83abb905cf0f0d18bddc1389fbae95d24f61",
+          "bytes": 711,
+          "sha256": "71ab48fcaf66e7ecae75dea3a0ed9ec08f20fb0dda64cd744a9e043f7657149b"
+        },
+        "exact": true
+      },
+      {
+        "name": "runnerDirectory",
+        "before": {
+          "gitBlob": "ad8dcc84ff32b6c143efee74dd909fd000df22ce",
+          "bytes": 195,
+          "sha256": "983ec9f92fd9b82086ec054515d4a4b6e88e6337aa017a6ac7c846e4a2af8fb7"
+        },
+        "after": {
+          "gitBlob": "ad8dcc84ff32b6c143efee74dd909fd000df22ce",
+          "bytes": 195,
+          "sha256": "983ec9f92fd9b82086ec054515d4a4b6e88e6337aa017a6ac7c846e4a2af8fb7"
+        },
+        "exact": true
+      },
+      {
+        "name": "commandFile",
+        "before": {
+          "gitBlob": "27c33ad396f122f569a5730f2e38242a01d08096",
+          "bytes": 379,
+          "sha256": "42552c66e1d4cf8aa68f495250a16d8e1cf59467343b0937fe845a832d65db96"
+        },
+        "after": {
+          "gitBlob": "27c33ad396f122f569a5730f2e38242a01d08096",
+          "bytes": 379,
+          "sha256": "42552c66e1d4cf8aa68f495250a16d8e1cf59467343b0937fe845a832d65db96"
+        },
+        "exact": true
+      },
+      {
+        "name": "ownDirectory",
+        "before": {
+          "gitBlob": "238fadd4c2bb2b9b29d55c5f178dfcbf4603144f",
+          "bytes": 812,
+          "sha256": "24d0d677f946bdd8fcbbd74eee827660b60e5e453e3da3ecd7f1061373375418"
+        },
+        "after": {
+          "gitBlob": "238fadd4c2bb2b9b29d55c5f178dfcbf4603144f",
+          "bytes": 812,
+          "sha256": "24d0d677f946bdd8fcbbd74eee827660b60e5e453e3da3ecd7f1061373375418"
+        },
+        "exact": true
+      },
+      {
+        "name": "ownFile",
+        "before": {
+          "gitBlob": "2c6b05881623ea1244ef999d7e205c132514796c",
+          "bytes": 256,
+          "sha256": "da72b9d775233d270feee0f03d19ad7c7d28fae7ddc5f4b8a83ec91b74c3f01f"
+        },
+        "after": {
+          "gitBlob": "2c6b05881623ea1244ef999d7e205c132514796c",
+          "bytes": 256,
+          "sha256": "da72b9d775233d270feee0f03d19ad7c7d28fae7ddc5f4b8a83ec91b74c3f01f"
+        },
+        "exact": true
+      },
+      {
+        "name": "setup",
+        "before": {
+          "gitBlob": "b146a5f2809f850afd5bc3e014980bb5477ab7a7",
+          "bytes": 2753,
+          "sha256": "0b8bcc734fd55796364da4794f6b8a1135fb2f5c690f3aa5ce924f8f026a19bf"
+        },
+        "after": {
+          "gitBlob": "b3ee1bba3ff93148a3e9fcc9765a152f31f6252d",
+          "bytes": 2904,
+          "sha256": "2252ec1577153c07c134f625223b0bf586d8f0b044eeafb392e5d36cdfa6d54b"
+        },
+        "exact": false
+      },
+      {
+        "name": "cleanup",
+        "before": {
+          "gitBlob": "6af91e8f5b1d98c828c935be43323b8c1555856e",
+          "bytes": 445,
+          "sha256": "a24f2e942951469c396c5f009ffebfe5805b3a969fef7f0838482cf99ac427bd"
+        },
+        "after": {
+          "gitBlob": "6af91e8f5b1d98c828c935be43323b8c1555856e",
+          "bytes": 445,
+          "sha256": "a24f2e942951469c396c5f009ffebfe5805b3a969fef7f0838482cf99ac427bd"
+        },
+        "exact": true
+      },
+      {
+        "name": "classifySSH",
+        "before": {
+          "gitBlob": "9c55200de0e6887c8a732dac9f1f15052c03aa77",
+          "bytes": 879,
+          "sha256": "873e44637d159ef60ca29d3c04f34d0efccf7b601f25e22b58f2c48f1ac4807d"
+        },
+        "after": {
+          "gitBlob": "115b83c00630cbcce8cde6f8a9a8757738d76af4",
+          "bytes": 1135,
+          "sha256": "ff79c5613a63e1d6a335a9d41d592fab125cc1ee10404f8f75d3227ebc30f279"
+        },
+        "exact": false
+      },
+      {
+        "name": "sshCommand",
+        "before": {
+          "gitBlob": "9bd7cbaf36a9de2f4b08ce9f1b8447156f2300b6",
+          "bytes": 1609,
+          "sha256": "bb2ab4356b8577aee803e09bf85128475742608efd1dd908b97e166f1c6ec2c4"
+        },
+        "after": {
+          "gitBlob": "6e80f5262fca80d49fe9a586faeb91d546ac3bd4",
+          "bytes": 1631,
+          "sha256": "b45e13d7e4606233c790116d2c5635740d41e179720a6f851d09f6d10dce741c"
+        },
+        "exact": false
+      },
+      {
+        "name": "runSSH",
+        "before": {
+          "gitBlob": "883d20d04879ed1acbe666f2e1cd88b7ba89413c",
+          "bytes": 542,
+          "sha256": "209affdbc6b2577767f3a9a99086ee6152eaf00be7ca09aade18fbdb01898546"
+        },
+        "after": {
+          "gitBlob": "883d20d04879ed1acbe666f2e1cd88b7ba89413c",
+          "bytes": 542,
+          "sha256": "209affdbc6b2577767f3a9a99086ee6152eaf00be7ca09aade18fbdb01898546"
+        },
+        "exact": true
+      },
+      {
+        "name": "reportFailure",
+        "before": {
+          "gitBlob": "95dd708390b9c7d53f1ade070d747ff7c44fbd39",
+          "bytes": 162,
+          "sha256": "e23f148fde7b011f52779f9d785bcefa218bf17f5df41ff2e633a3c6dd323cf0"
+        },
+        "after": {
+          "gitBlob": "95dd708390b9c7d53f1ade070d747ff7c44fbd39",
+          "bytes": 162,
+          "sha256": "e23f148fde7b011f52779f9d785bcefa218bf17f5df41ff2e633a3c6dd323cf0"
+        },
+        "exact": true
+      }
+    ],
+    "allOriginalHelperImportsUnchanged": true,
+    "originalNineTestsPrefixBytes": 13469,
+    "originalNineTestsPrefixExact": true,
+    "appendBytes": 8119,
+    "newTestDeclarations": 3,
+    "totalTestDeclarations": 12,
+    "assertions": "The new tests use the same original format-only noncredential fixture and existing fixture/prepare/entries/postEnv helpers. They call setup, classifySSH, sshCommand and cleanup; no runSSH, SSH/GitHub/native operation.",
+    "testsAndSyntax": "NOT_RUN; mechanical string/byte/inverse verification is not Node parsing or test execution."
+  },
+  "newRegressionScopes": [
+    {
+      "name": "explicit SDK target preserves the original default configuration and unknown targets refuse before writes",
+      "scope": "omitted/blank/explicit default; exact original URL/alias/config count/state, no new default marker, cleanup; eight invalid target variants rejected before inspection/writes"
+    },
+    {
+      "name": "TaskVisualizationKit uses the same owned transport and post cleanup with an explicit fixed target",
+      "scope": "inherited Git entry preservation; exact target marker/URL/config indices; owner/mode/nlink/contents/no-key-export; all four exact read paths and original allowed protocol/port forms; original hardened SSH argv; exact original cleanup and idempotence"
+    },
+    {
+      "name": "TaskVisualizationKit rejects cross-target reads, write commands and inherited transport before credential use",
+      "scope": "all original transport conflicts plus inherited target marker; truthful missing-key diagnostic; both cross-target directions; write/suffix/traversal/wrong-repo/shell-tail/options/extra-arg rejection; unknown active marker refusal; unmanaged SSH passthrough retained"
+    }
+  ],
+  "selectedJob": {
+    "workflowId": 310046367,
+    "job": "a2ui-media-replay-ui",
+    "runsOn": "xcode-27",
+    "timeoutMinutes": 35,
+    "newStep": {
+      "uses": "./.github/actions/itorah-shortcuts-sdk-read-access",
+      "with": {
+        "target": "task-visualization-kit",
+        "read_key": "${{ secrets.TASK_VISUALIZATION_KIT_READ_KEY }}"
+      }
+    },
+    "placement": "After original checkout, before the unchanged Execute selected original media replay controls step.",
+    "existingCondition": "workflow_dispatch && target_validation_group == a2ui_media_replay_ui && !testflight_upload",
+    "originalRunner": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "docs/a2ui/run_media_replay_ui.sh",
+      "gitBlob": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+      "bytes": 9701,
+      "sha256": "cbc03cabbee8b851e2ccdb6cc99282ad39a91b54cba81eaac256dd082636f2dd"
+    },
+    "originalPreparer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "gitBlob": "d15d2bba827033a33e6ebb7b4cb5dd45eda8cbe3",
+      "bytes": 9340,
+      "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40"
+    },
+    "exactPin": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "selectedCases": [
+      "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+      "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+      "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+      "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+      "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    ],
+    "originalResolution": "Unchanged xcodebuild -resolvePackageDependencies and original lock verification must demonstrate real Xcode/SwiftPM transport use.",
+    "acceptance": "All six mounted UI selectors remain NOT_RUN here. The original actual failure run 48948741841 exit74 is preserved; no retry or result reclassification."
+  },
+  "credentialDecision": {
+    "status": "UNGRANTED; source candidate only",
+    "TaskVizProposedGrant": {
+      "proposedRepository": "davidpovarsky/task-visualization-kit",
+      "proposedDeployKeyAccess": "read-only; write access disabled",
+      "proposedSecretRepository": "davidpovarsky/hanlin-ai",
+      "proposedSecretName": "TASK_VISUALIZATION_KIT_READ_KEY",
+      "state": "PROPOSED_NAME_ONLY; no key, secret, repository permission or access was created or discovered",
+      "accessBreadth": "Whole TaskVisualizationKit repository and its reachable Git history, beyond the pinned c26 commit. The c26 lock is a consumer verification, not a credential scope.",
+      "expiry": "A deploy key has no automatic expiration; revocation ownership and intended lifetime must be explicit in the approval.",
+      "repositorySecretBoundary": "The proposed repository Actions secret is wired only into this selected manual job by reviewed source. A repository secret is not cryptographically restricted to one job or commit; trusted workflow authors and same-UID code are part of the existing trust boundary.",
+      "noOtherAccess": "No repository write, GitHub API permission, account credential, SDK-read grant or other private-repository grant.",
+      "credentialReuse": "GitHub deploy keys are single-repository credentials; the pending SDK key cannot be assumed reusable for TaskVisualizationKit.",
+      "currentGITHUB_TOKEN": "The workflow token is limited to Hanlin. Changing same-repository permissions cannot grant private TaskVisualizationKit access.",
+      "separateDecision": "This is a separate TaskVisualizationKit proposal. It neither repeats nor changes the pending PR61 iTorahShortcutsKit approval request."
+    },
+    "noKeyGeneration": true,
+    "noCredentialOrSecretRead": true,
+    "noKeyOrSecretCreation": true,
+    "noRepositoryPermissionChange": true,
+    "originalPR61": "Still pending independently. No SDK workflow insertion from PR61 was copied into another job by this candidate.",
+    "repoSecretScope": "Reviewed wiring is one selected manual job; a repository Actions secret is still available to trusted workflows under normal repository policy, not cryptographically limited to one job/commit.",
+    "operationalLimits": "No credential grant alone proves transport compatibility. Same-UID code and abrupt runner teardown limitations from the original helper remain unchanged."
+  },
+  "supportingReadset": [
+    {
+      "role": "selectedWorkflow",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml"
+    },
+    {
+      "role": "runScript",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "docs/a2ui/run_media_replay_ui.sh",
+      "gitBlob": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+      "bytes": 9701,
+      "sha256": "cbc03cabbee8b851e2ccdb6cc99282ad39a91b54cba81eaac256dd082636f2dd"
+    },
+    {
+      "role": "prepare",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "gitBlob": "d15d2bba827033a33e6ebb7b4cb5dd45eda8cbe3",
+      "bytes": 9340,
+      "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40"
+    },
+    {
+      "role": "presentationManifest",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+    },
+    {
+      "role": "platformManifest",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    {
+      "role": "agentManifest",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "gitBlob": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+      "bytes": 3867,
+      "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71"
+    },
+    {
+      "role": "taskVizManifest",
+      "repository": "davidpovarsky/task-visualization-kit",
+      "ref": "c26ea9b07345e0950d2849830bb6e8883016d626",
+      "path": "Package.swift",
+      "gitBlob": "e06cce25d517dc301648d4713617b01cf90ef1bf",
+      "bytes": 1112,
+      "sha256": "664c3ecaf1909ae8fc93f55df1697b79c0e8ec5981d3c8b3daf749587817ab67"
+    },
+    {
+      "role": "swiftFlowManifest",
+      "repository": "davidpovarsky/SwiftFlow",
+      "ref": "b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280",
+      "path": "Package.swift",
+      "gitBlob": "0c90ad224cbc2eeacf550a730c2f6fe16485b40a",
+      "bytes": 537,
+      "sha256": "66ea66d470e933350743c7dcd3cf34d21f4ed175b55bbc618ef496f09a3ff271"
+    },
+    {
+      "role": "advancedKanbanManifest",
+      "repository": "NerdSnipe-Inc/AdvancedKanban",
+      "ref": "17c093670ca6198c9b86ed22cf9c7b0d5f527df9",
+      "path": "Package.swift",
+      "gitBlob": "004b33740ad7b883621b34087d11acd0e6b3a3e0",
+      "bytes": 682,
+      "sha256": "465e59c30b895f538355dbb9e736aa844d4183908613d69a6ffa332397cd6707"
+    },
+    {
+      "role": "forceGraphManifest",
+      "repository": "ianleon/ForceGraph",
+      "ref": "55354c76d179a3ebbe58199544442d5f5f10765c",
+      "path": "Package.swift",
+      "gitBlob": "4aabaa45905a73de782063ac8f2360da655f5a0f",
+      "bytes": 573,
+      "sha256": "e54f107357edb8ba19abd27d1e21fb8ac0fccc381d71c679f0ee286cf476b148"
+    },
+    {
+      "role": "pinPreparer",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "path": "docs/a2ui/prepare_exact_pin_proof.py",
+      "gitBlob": "535922286f4bf20c57555609ec66f931fac89507",
+      "bytes": 21695,
+      "sha256": "9ca1d52d75d51db676af512e5f49e71735ba8c1c85979a687b4b4cc2a4bd3606"
+    },
+    {
+      "role": "pr61Action",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+      "gitBlob": "79f58e91d2194de45a97949f8bd8a839e610b954",
+      "bytes": 346,
+      "sha256": "9771e45bc0c3a8969bd94716553028407d4ded9993e22206b8fa25b8d6435df5"
+    },
+    {
+      "role": "pr61Helper",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      "gitBlob": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+      "bytes": 11716,
+      "sha256": "ddb7bdaf13c2ee1a358b67779760e2f5f51703cd0483ba7e3d57a84139f20f54"
+    },
+    {
+      "role": "pr61Cleanup",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+      "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+      "bytes": 124,
+      "sha256": "7242b49089dc7ecc460ee1ca1d5c484ed70b498635f29d46a3ea4abdd26eb4ee"
+    },
+    {
+      "role": "pr61Tests",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "gitBlob": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+      "bytes": 13469,
+      "sha256": "dc6847ad3ab551f13223ca07c97b67103de6666398009fdd5bfe60ac8ad931a8"
+    },
+    {
+      "role": "pr61Readme",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+      "gitBlob": "21b73c6d0ee29152c3f97c513a90891d361b816f",
+      "bytes": 4041,
+      "sha256": "3a0a2a157f9784d2e1c8eb39ff61772e379454963c0550218769352dafaac4b2"
+    },
+    {
+      "role": "resolve",
+      "gitBlob": "829e8551c25a803e890aa64205cc496f54515993",
+      "bytes": 1415,
+      "sha256": "aaf9e491123c328bf861506d0b59f2a444c3c3cda14f028cd42f3360bd09cdca"
+    },
+    {
+      "role": "failure",
+      "gitBlob": "6b718ed6d6702a72073050fdba1d6aaf98a51569",
+      "bytes": 29740,
+      "sha256": "385b77412928c962797a58c9e24de1a39404d4893d29a9e10cb6276d6aea7835"
+    }
+  ],
+  "currentDependencyBranch": {
+    "package": {
+      "role": "taskVizManifest",
+      "repository": "davidpovarsky/task-visualization-kit",
+      "ref": "c26ea9b07345e0950d2849830bb6e8883016d626",
+      "path": "Package.swift",
+      "gitBlob": "e06cce25d517dc301648d4713617b01cf90ef1bf",
+      "bytes": 1112,
+      "sha256": "664c3ecaf1909ae8fc93f55df1697b79c0e8ec5981d3c8b3daf749587817ab67"
+    },
+    "dependencies": [
+      {
+        "repository": "davidpovarsky/SwiftFlow",
+        "url": "https://github.com/davidpovarsky/SwiftFlow.git",
+        "revision": "b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280",
+        "manifest": {
+          "role": "swiftFlowManifest",
+          "repository": "davidpovarsky/SwiftFlow",
+          "ref": "b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280",
+          "path": "Package.swift",
+          "gitBlob": "0c90ad224cbc2eeacf550a730c2f6fe16485b40a",
+          "bytes": 537,
+          "sha256": "66ea66d470e933350743c7dcd3cf34d21f4ed175b55bbc618ef496f09a3ff271"
+        },
+        "additionalRemotePackagesDeclared": 0
+      },
+      {
+        "repository": "NerdSnipe-Inc/AdvancedKanban",
+        "url": "https://github.com/NerdSnipe-Inc/AdvancedKanban.git",
+        "revision": "17c093670ca6198c9b86ed22cf9c7b0d5f527df9",
+        "manifest": {
+          "role": "advancedKanbanManifest",
+          "repository": "NerdSnipe-Inc/AdvancedKanban",
+          "ref": "17c093670ca6198c9b86ed22cf9c7b0d5f527df9",
+          "path": "Package.swift",
+          "gitBlob": "004b33740ad7b883621b34087d11acd0e6b3a3e0",
+          "bytes": 682,
+          "sha256": "465e59c30b895f538355dbb9e736aa844d4183908613d69a6ffa332397cd6707"
+        },
+        "additionalRemotePackagesDeclared": 0
+      },
+      {
+        "repository": "ianleon/ForceGraph",
+        "url": "https://github.com/ianleon/ForceGraph.git",
+        "revision": "55354c76d179a3ebbe58199544442d5f5f10765c",
+        "manifest": {
+          "role": "forceGraphManifest",
+          "repository": "ianleon/ForceGraph",
+          "ref": "55354c76d179a3ebbe58199544442d5f5f10765c",
+          "path": "Package.swift",
+          "gitBlob": "4aabaa45905a73de782063ac8f2360da655f5a0f",
+          "bytes": 573,
+          "sha256": "e54f107357edb8ba19abd27d1e21fb8ac0fccc381d71c679f0ee286cf476b148"
+        },
+        "additionalRemotePackagesDeclared": 0
+      }
+    ],
+    "repositoryMetadata": [
+      {
+        "repository": "davidpovarsky/task-visualization-kit",
+        "id": 1470938077,
+        "private": true,
+        "visibility": "private",
+        "archived": false,
+        "readMethod": "existing connected GitHub GET repository metadata; no credential or deploy-key endpoint"
+      },
+      {
+        "repository": "davidpovarsky/SwiftFlow",
+        "id": 1477261352,
+        "private": false,
+        "visibility": "public",
+        "archived": false,
+        "readMethod": "existing connected GitHub GET repository metadata; no credential or deploy-key endpoint"
+      },
+      {
+        "repository": "NerdSnipe-Inc/AdvancedKanban",
+        "id": 1339213333,
+        "private": false,
+        "visibility": "public",
+        "archived": false,
+        "readMethod": "existing connected GitHub GET repository metadata; no credential or deploy-key endpoint"
+      },
+      {
+        "repository": "ianleon/ForceGraph",
+        "id": 1424826783,
+        "private": false,
+        "visibility": "public",
+        "archived": false,
+        "readMethod": "existing connected GitHub GET repository metadata; no credential or deploy-key endpoint"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-streaming-markdown",
+        "id": 1452177219,
+        "private": false,
+        "visibility": "public",
+        "archived": false,
+        "readMethod": "existing connected GitHub GET repository metadata; no credential or deploy-key endpoint"
+      },
+      {
+        "repository": "davidpovarsky/swift-ai-sdk",
+        "id": 1385655332,
+        "private": false,
+        "visibility": "public",
+        "archived": false,
+        "readMethod": "existing connected GitHub GET repository metadata; no credential or deploy-key endpoint"
+      }
+    ],
+    "conclusion": "The exact TaskVisualizationKit manifest branch needs one private-repository read grant. Its three pinned dependencies are public and their inspected Package.swift bodies declare no further remote packages.",
+    "limit": "This static branch/manifest check is not a complete successful SwiftPM graph resolution or native acceptance. Other original dependencies remain unchanged; any newly observed authentication failure must be reported, never covered by silently widening this grant."
+  },
+  "priorSourceOnlyProposalDoesNotAuthorizeTests": true,
+  "authority": {
+    "localTests": false,
+    "syntaxExecution": false,
+    "hostCalls": false,
+    "SSH": false,
+    "dependencyRetrieval": false,
+    "workflowDispatch": false,
+    "workflowRegistration": false,
+    "refMutation": false,
+    "credentialGrant": false,
+    "nativeAcceptance": false
+  },
+  "delivery": "Immutable Git source/evidence blobs only. Root owns independent review, any future local-test admission, source integration, separate credential decision and original native dispatch."
+}

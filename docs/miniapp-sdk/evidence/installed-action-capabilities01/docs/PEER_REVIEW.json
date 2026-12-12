@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ACTUAL_B9_GENERATED_DOC_STRICT_RECOVERY_PEER",
+  "verdict": "CLEAR_EXACT_CURRENT_FOUR_DOCUMENT_RECOVERY_NO_NEW_EXECUTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewOwner": "/root/miniapps_share",
+  "sourceCommit": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+  "scope": "Read-only independent recovery of the actual current artifact patch, current source/hash/line and capability semantics; no producer run, artifact GET, source mutation or acceptance expansion.",
+  "rootRecovery": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "eb284e1975a1caba8bd63f587a2d80fbbc227fe5",
+    "bytes": 5376,
+    "sha256": "2a6ba9cbc5bfb45457e60c8c9f32dc162661e976570185df631234d456cfdfc8"
+  },
+  "rootHelper": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "2edc0a1bc604d0eab08f07e2e3825ac36d5b27a7",
+    "bytes": 2794,
+    "sha256": "dfcd74ab2acb5177d123617d1b8ee5e3382b7a4f0c8740ac7c7e4ed0cbd74614"
+  },
+  "actualCustody": {
+    "review": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3e12d4f6e8001a3502d2b715b6f16ffcd849ba41",
+      "bytes": 23100,
+      "sha256": "0e8c5e7c1d0806d1b14d2fea87b16b083b7d6c706fa62e5a066af52f6eac814d"
+    },
+    "result": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "1a264c7cf1689e516f03ff567c7451bf40dfabcf",
+      "bytes": 11759,
+      "sha256": "aa801f881c62e8a7660cda2c2672378dd1eb9fcc26d8d9922c0f74e0d170980c"
+    },
+    "workflowRun": 48938887904,
+    "job": 150518786526,
+    "artifact": 16601438528,
+    "outerSHA256": "d331ec9c9a050e080aca35eb5f9d59ba0e0e171e9c428e622edcedfb893671f4",
+    "attribution": "P's separate actual custody review accepts one GET, all17 CRC/SHA rows and14 retained raw bodies. This review fully fetched and hash-joined that receipt and RESULT, and independently joined the three relevant raw member bodies below. No ZIP or nested SDK body is claimed retained.",
+    "members": [
+      {
+        "path": "build/runtime-host-validation/source-changes.patch",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "a5f4440a62f8587b97273d5e4527e8af175acc6f",
+        "bytes": 106493,
+        "sha256": "2c8035c8b3183e684721677265103006baa16f2d8b232c96e70ad99ad9805b35",
+        "crc32": 2527810067,
+        "wholeMemberHashAndCRCJoined": true
+      },
+      {
+        "path": "build/runtime-host-validation/source-status.txt",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "97ffc95847fa6cc48430d034b1b552276a37c412",
+        "bytes": 178,
+        "sha256": "b7ae89778e11be0b7cd5ce864d95419acbabe62ccb5a8a2fb9314dd17b3a1174",
+        "crc32": 2453494561,
+        "wholeMemberHashAndCRCJoined": true
+      },
+      {
+        "path": "build/runtime-host-validation/actual-source-commit.txt",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "b248ec38585a78ada3ae3b83985befa18184ed4e",
+        "bytes": 41,
+        "sha256": "2cc16546d434d77eae6eee33101bffa5fac18e741f42a3f418d29f3f2f204497",
+        "crc32": 3913560670,
+        "wholeMemberHashAndCRCJoined": true
+      }
+    ]
+  },
+  "strictRecovery": {
+    "algorithm": {
+      "parseAndApply": "Independently parsed each header and explicit old/new range, compared every context/removal line at exact indices, checked line counters and output positions, reconstructed whole UTF-8 postimages, then reversed every hunk against actual full postimages."
+    },
+    "files": [
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "mode": "100644",
+        "before": {
+          "git": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+          "bytes": 151631,
+          "sha256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86"
+        },
+        "after": {
+          "git": "44bbd92af7026d67566328761c6823b4ba384183",
+          "bytes": 152279,
+          "sha256": "62900ad7086c40c77f99d3b0331437bf92d3ed9cbbd74286fd71a168ec490e02"
+        },
+        "hunks": 8,
+        "additions": 43,
+        "removals": 42,
+        "allPositionsContextCountsExact": true,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "mode": "100644",
+        "before": {
+          "git": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+          "bytes": 244753,
+          "sha256": "abff65480b635ea22745a8ff8dcf1fa980166cedeff97abd5ed43806efc33a33"
+        },
+        "after": {
+          "git": "4e0f9d60c4c23d82f77e1667b8080608620bc88e",
+          "bytes": 244753,
+          "sha256": "30613236d78b70a1fbfac63ecd7cd7f6424651b922bdbf342e30822d108fa440"
+        },
+        "hunks": 11,
+        "additions": 13,
+        "removals": 13,
+        "allPositionsContextCountsExact": true,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "mode": "100644",
+        "before": {
+          "git": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+          "bytes": 57099,
+          "sha256": "b6d409e6935f4e9ba07309024a3a4a7354631f7a580d8c23a33d18499061cece"
+        },
+        "after": {
+          "git": "ee532e61463a0d8cac480c843a5a108ae08881a7",
+          "bytes": 57099,
+          "sha256": "38eebf71542b00a737fb85864b25e435fb3b5b88b1de51191c70e182190d4ab8"
+        },
+        "hunks": 2,
+        "additions": 4,
+        "removals": 4,
+        "allPositionsContextCountsExact": true,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "mode": "100644",
+        "before": {
+          "git": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+          "bytes": 605146,
+          "sha256": "f4dc4e9ef31c2de5812a4e0757e2c0b5d6dc5c6000cd16f545a4e92fbc61360b"
+        },
+        "after": {
+          "git": "fa7984c72dd6ab18021669a6cd07ae59faaf65ce",
+          "bytes": 606386,
+          "sha256": "7e293f67c776db205fb3393f2b120edc0e54841aaf280dc6b2f07fe44d4970d4"
+        },
+        "hunks": 74,
+        "additions": 152,
+        "removals": 126,
+        "allPositionsContextCountsExact": true,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      }
+    ],
+    "pathJoins": [
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "git": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+        "bytes": 151631,
+        "sha256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86",
+        "modeFromOriginalPatch": "100644"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "git": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+        "bytes": 244753,
+        "sha256": "abff65480b635ea22745a8ff8dcf1fa980166cedeff97abd5ed43806efc33a33",
+        "modeFromOriginalPatch": "100644"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "git": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+        "bytes": 57099,
+        "sha256": "b6d409e6935f4e9ba07309024a3a4a7354631f7a580d8c23a33d18499061cece",
+        "modeFromOriginalPatch": "100644"
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "git": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+        "bytes": 605146,
+        "sha256": "f4dc4e9ef31c2de5812a4e0757e2c0b5d6dc5c6000cd16f545a4e92fbc61360b",
+        "modeFromOriginalPatch": "100644"
+      }
+    ],
+    "totalFiles": 4,
+    "totalHunks": 95,
+    "hunksByFile": [
+      8,
+      11,
+      2,
+      74
+    ],
+    "additions": 212,
+    "removals": 185,
+    "onlyModifiedRegularFilesMode": "100644",
+    "sourceStatusMatchesExactlyFourPaths": true,
+    "currentSourceCommitMemberExact": true,
+    "limits": "Actual patch is106493B and95 hunks; historical43-hunk recovery is not reused. Full postimage Git/SHA256 hashes were independently computed, matched actual published postimages and the original Git diff's eight-character index prefixes. The patch contains no independent producer-side full postimage digest beyond those prefixes."
+  },
+  "semantics": {
+    "inventoryJSON": {
+      "keyedLeafDifferences": 129,
+      "hashLeaves": 71,
+      "lineLeaves": 51,
+      "otherLeaves": [
+        {
+          "path": "/sourceCommit",
+          "before": "2aae6add681965db0d03fed5c6da608e669ffa13",
+          "after": "b9b916126d4104a8d0b41cbeacede7c298dffa5c"
+        },
+        {
+          "path": "/expo/publicExports/{name=NativeSurfaceLiveActivityStart}/members/{name=scriptWidgetEntrypointID}",
+          "before": null,
+          "after": {
+            "name": "scriptWidgetEntrypointID",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "never"
+          }
+        },
+        {
+          "path": "/expo/publicExports/{name=NativeSurfaceLiveActivityStart}/members/{name=widgetInstanceID}",
+          "before": null,
+          "after": {
+            "name": "widgetInstanceID",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "never"
+          }
+        },
+        {
+          "path": "/manifests/{family=script.json}/fields/{field=actions[].capability}/semantics",
+          "before": "Metadata: defaults/falls back to inter-app.share, without a new grant gate.",
+          "after": "Metadata: used only when capabilities is absent; defaults/falls back to inter-app.share, without a new grant gate."
+        },
+        {
+          "path": "/manifests/{family=script.json}/fields/{field=actions[].capabilities}",
+          "before": null,
+          "after": {
+            "field": "actions[].capabilities",
+            "type": "HanlinCapabilityID[]",
+            "required": false,
+            "status": "partial",
+            "semantics": "Metadata: when present on a recognized action, overrides capability; every member must be a string accepted by the original HanlinCapabilityID initializer. Preserves declaration order, duplicates and an explicit empty array. Explicit null, non-array containers, non-string members and invalid identifiers fail registration; no fallback or additional grant.",
+            "sources": [
+              {
+                "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+                "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6",
+                "line": 259
+              }
+            ]
+          }
+        },
+        {
+          "path": "/manifests/{family=script.json}/coverage/fieldCount",
+          "before": 120,
+          "after": 121
+        },
+        {
+          "path": "/manifestCoverage/fieldCount",
+          "before": 422,
+          "after": 423
+        }
+      ],
+      "comparison": "Arrays aligned by unique family/field/path/name keys where present, rather than treating one inserted field as subsequent semantic changes."
+    },
+    "currentReadset": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+        "git": "040e4fd169cc7621f014f218154d929dc60164c1",
+        "bytes": 23370,
+        "sha256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "git": "d0850731aa7360fe40c22646ae57ab132d59165d",
+        "bytes": 106417,
+        "sha256": "d5002c82603d8f352a4c1266ac6682a5aead3725669222d35d41a5bcbeb7db5b"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+        "git": "f38d26366a54e19b0a03bffdf5fe42a628373dd5",
+        "bytes": 3555,
+        "sha256": "bb06fc8a54ede28f13c226ac9d67ee5a9cf12bc998ee45d2073c4e234f4a20c5"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+        "git": "bdb203f589657b7f7b3a2fae6b20908328a254e6",
+        "bytes": 8118,
+        "sha256": "3ea0d9218fd204b3849fbe9bdbecf417946ac98b7314f900569b9612852e5882"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+        "git": "a2e0499d785c93f2f279bd9f7626d1d1b022498e",
+        "bytes": 11433,
+        "sha256": "3360f2f12400cc912730c6fc0cb8720bbe0204668a6f9d87173ab3b7041e20b3"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "git": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+        "bytes": 10577,
+        "sha256": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "git": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+        "bytes": 20137,
+        "sha256": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+        "git": "4171e5c60f2433197e5f9eefe915f5b8bfe55ad0",
+        "bytes": 45960,
+        "sha256": "75898b59cfa2fe827077e85bc3bc727e8a15df7bfddedca85eb172715e9e3cf0"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+        "git": "f5f9e4f05bac7ae9eb0b139966f746b479ae6f3f",
+        "bytes": 3030,
+        "sha256": "be0804084f741109e0cb98b3acca8ae48c9cc5006f5d08f28da291d6f4072dd0"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "git": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8",
+        "bytes": 1498,
+        "sha256": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+        "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "git": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+        "bytes": 22009,
+        "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404"
+      }
+    ],
+    "sourceList": {
+      "before": 104,
+      "after": 104,
+      "samePaths": true,
+      "changedHashes": [
+        {
+          "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+          "before": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07",
+          "after": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "before": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+          "after": "d5002c82603d8f352a4c1266ac6682a5aead3725669222d35d41a5bcbeb7db5b"
+        },
+        {
+          "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+          "before": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432",
+          "after": "bb06fc8a54ede28f13c226ac9d67ee5a9cf12bc998ee45d2073c4e234f4a20c5"
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+          "before": "21521b61e9497e0f85394c938e7232035f913f577e8393c805de24a04b573b7b",
+          "after": "3ea0d9218fd204b3849fbe9bdbecf417946ac98b7314f900569b9612852e5882"
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+          "before": "5f6c50bc664c6c3c97694c79849218b9d4dd81e8f3416b59aa9d34bc23cef801",
+          "after": "3360f2f12400cc912730c6fc0cb8720bbe0204668a6f9d87173ab3b7041e20b3"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+          "before": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281",
+          "after": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+          "before": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e",
+          "after": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6"
+        },
+        {
+          "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+          "before": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+          "after": "75898b59cfa2fe827077e85bc3bc727e8a15df7bfddedca85eb172715e9e3cf0"
+        }
+      ],
+      "allEightChangedHashesJoinedToFixedB9Bodies": true,
+      "reachabilityUsesExactSame104Rows": true
+    },
+    "capabilityContract": {
+      "pluralField": "actions[].capabilities",
+      "pluralAnchor": 259,
+      "singularAnchor": 278,
+      "sourceGit": "2a20c40f7d362c7c2b880b09b8b52bac93af235d",
+      "auditMapGit": "4171e5c60f2433197e5f9eefe915f5b8bfe55ad0",
+      "rules": "Presence-sensitive plural overrides singular; original identifier initializer validates each string; preserves order, duplicates and empty array; null/container/member/identifier errors remain failures; absent plural retains complete singular fallback. No grant is created.",
+      "scriptFieldCountBefore": 120,
+      "scriptFieldCountAfter": 121,
+      "totalFieldCountBefore": 422,
+      "totalFieldCountAfter": 423
+    },
+    "otherNewTypeMetadata": {
+      "sourceGit": "f38d26366a54e19b0a03bffdf5fe42a628373dd5",
+      "type": "NativeSurfaceLiveActivityStart",
+      "fields": [
+        "scriptWidgetEntrypointID?: never",
+        "widgetInstanceID?: never"
+      ],
+      "currentSourceExact": true
+    },
+    "reachability": {
+      "changedLeafCount": 13,
+      "changes": [
+        {
+          "path": "/sourceCommit",
+          "before": "2aae6add681965db0d03fed5c6da608e669ffa13",
+          "after": "b9b916126d4104a8d0b41cbeacede7c298dffa5c"
+        },
+        {
+          "path": "/sdkSources/6/sha256",
+          "before": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07",
+          "after": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99"
+        },
+        {
+          "path": "/sdkSources/10/sha256",
+          "before": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+          "after": "d5002c82603d8f352a4c1266ac6682a5aead3725669222d35d41a5bcbeb7db5b"
+        },
+        {
+          "path": "/sdkSources/43/sha256",
+          "before": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432",
+          "after": "bb06fc8a54ede28f13c226ac9d67ee5a9cf12bc998ee45d2073c4e234f4a20c5"
+        },
+        {
+          "path": "/sdkSources/52/sha256",
+          "before": "21521b61e9497e0f85394c938e7232035f913f577e8393c805de24a04b573b7b",
+          "after": "3ea0d9218fd204b3849fbe9bdbecf417946ac98b7314f900569b9612852e5882"
+        },
+        {
+          "path": "/sdkSources/53/sha256",
+          "before": "5f6c50bc664c6c3c97694c79849218b9d4dd81e8f3416b59aa9d34bc23cef801",
+          "after": "3360f2f12400cc912730c6fc0cb8720bbe0204668a6f9d87173ab3b7041e20b3"
+        },
+        {
+          "path": "/sdkSources/55/sha256",
+          "before": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281",
+          "after": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d"
+        },
+        {
+          "path": "/sdkSources/69/sha256",
+          "before": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e",
+          "after": "c4f0bcbb87c8cbfd7166f7ce816cb0110064b2d96921e77f700b433c61fbfeb6"
+        },
+        {
+          "path": "/sdkSources/78/sha256",
+          "before": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+          "after": "75898b59cfa2fe827077e85bc3bc727e8a15df7bfddedca85eb172715e9e3cf0"
+        },
+        {
+          "path": "/sourceRefs/extensionIntent/sha256",
+          "before": "3d7607cc245162f60963e9c718e3638744c8bfb01602b5a997069d28d688ada4",
+          "after": "be0804084f741109e0cb98b3acca8ae48c9cc5006f5d08f28da291d6f4072dd0"
+        },
+        {
+          "path": "/sourceRefs/requestBroker/line",
+          "before": 164,
+          "after": 187
+        },
+        {
+          "path": "/sourceRefs/requestBroker/sha256",
+          "before": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281",
+          "after": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d"
+        },
+        {
+          "path": "/sourceRefs/nativeGetResult/sha256",
+          "before": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+          "after": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d"
+        }
+      ],
+      "matrixAndAcceptanceUnchanged": true,
+      "currentAcceptance": {
+        "fourExtensionCategoriesByTwoEnginesByFiveRuntimes": 40,
+        "additionalSurfaceCells": 60,
+        "canonicalHostRuntimeCells": 100,
+        "executedSurfaceE2EPasses": 0,
+        "signedPhysicalAcceptance": "NOT_RUN"
+      }
+    },
+    "producer": {
+      "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "git": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+      "sourceLoaderLines": "28-35",
+      "inventoryEmissionLine": 238,
+      "writeLines": "247-255",
+      "readOnlyCheckLines": "240-246",
+      "description": "Original loaded-source map emits path/SHA rows. --write uses actual Git HEAD and changed inventory inputs; --check compares complete inventory/reference after dropping only sourceCommit/uncommittedSourcePaths. No producer change or execution here."
+    }
+  },
+  "bridgeExclusion": {
+    "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+    "presentInInventory104": false,
+    "presentInReachabilitySDK104": false,
+    "mentionedInAnyFourPostimages": false,
+    "associatedExactPayloadTestsInInput104": false,
+    "meaning": "These generated-document input hashes do not cover MiniAppPreferences.swift or its new insert guard. Later Bridge acceptance must keep its own exact source/test/native evidence; it cannot inherit this document-generation or Host/docs claim. This is an exact-list exclusion, not a claim that the Bridge has no other consumers."
+  },
+  "preservedBoundaries": {
+    "inventoryStatus": "IN_PROGRESS_SOURCE_AUDIT",
+    "sourceCommit": "b9b916126d4104a8d0b41cbeacede7c298dffa5c",
+    "uncommittedSourcePaths": [],
+    "manifestNativeAcceptance": "NOT_INFERRED",
+    "physicalSignedAcceptance": "NOT_RUN",
+    "nativeHostPacket97dab": "AUTHORED_NOT_RUN",
+    "newSourceWrite": false,
+    "outputRewrite": false,
+    "artifactGET": false,
+    "producerOrTestRun": false,
+    "refOrCIAction": false,
+    "noNewInstalledGraphOrDurableZIPClaim": true
+  },
+  "corrections": []
+}

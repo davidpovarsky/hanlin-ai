@@ -1,0 +1,739 @@
+{
+  "schemaVersion": 1,
+  "kind": "CURRENT_HOST_METADATA_EXACT_STABLE_READ_EXPORT",
+  "source": "Existing stable-chunk mechanism from411e; only exact path, allowed offsets, length bound and SHA data are changed per immutable current file.",
+  "originalMechanism": {
+    "gitBlob": "411e0cbb7209c55675e1b9288cbbb7877130013a",
+    "readerSourceSHA256": "322e067d4afc7d79c75be46405e96f654c07ccfbd48dd5c412b1a18eb3114857"
+  },
+  "physicalObservation": {
+    "source": {
+      "gitBlob": "934264178fd534290ab4cea0a53921a4d8aea29d",
+      "bytes": 3847,
+      "sha256": "855b493c06c225fd787a16754131f5064b872c941fcfff7abc70800f81ea6e3d"
+    },
+    "raw": {
+      "gitBlob": "94263407371c5f521969226c082ccefaf311d805",
+      "bytes": 24883,
+      "sha256": "1499ee43238de3ff90dbddc192e792d602f0c8d698f0f4bc180349012e2cb824"
+    },
+    "provider": {
+      "gitBlob": "f7c2563a53ab841db2dc9ae83117f83c49bb7c6f",
+      "bytes": 32424,
+      "sha256": "c099b048a18210cc86e822ec52b6a208fa415082211c461c420995bcbdf15354"
+    }
+  },
+  "sixSmallBodiesAndPhysicalResult": "Read once by the bounded exact16-file physical observer, decoded strictly as UTF8, and joined independently against index+raw byte hashes+Git SHA before publication.",
+  "stableChunkFiles": [
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/source-changes.patch",
+      "reader": {
+        "gitBlob": "dec321442d8bf49c4121e4b64b6ea020527071ef",
+        "bytes": 1309,
+        "sha256": "ea5cad0e51e7af941e1b33858b0be86da1b2f073b54e93ecef387e737bd8fc96",
+        "fullReadbackExact": true
+      },
+      "completeSource": "import os,sys,json,stat,hashlib,base64,signal\nfrom pathlib import Path\nsignal.alarm(15)\np=Path(\"/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/source-changes.patch\")\nexpected=json.loads(sys.argv[1]);offset=int(sys.argv[2]);assert offset in (0,30000,60000,90000)\nassert os.getuid()==999 and str(p.resolve())==str(p)\ndef ident(s):return dict(device=s.st_dev,inode=s.st_ino,uid=s.st_uid,gid=s.st_gid,mode=stat.S_IMODE(s.st_mode),nlink=s.st_nlink,bytes=s.st_size,mtimeNS=str(s.st_mtime_ns),ctimeNS=str(s.st_ctime_ns))\nbefore=p.lstat();assert stat.S_ISREG(before.st_mode)\nfor k,v in ident(before).items():assert expected[k]==v,(k,v)\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n assert ident(os.fstat(fd))==ident(before)\n with os.fdopen(fd,\"rb\",closefd=False) as f:raw=f.read(106494)\n assert ident(os.fstat(fd))==ident(before)\nfinally:os.close(fd)\nassert ident(p.lstat())==ident(before)\nassert len(raw)==106493 and hashlib.sha256(raw).hexdigest()==\"2c8035c8b3183e684721677265103006baa16f2d8b232c96e70ad99ad9805b35\"\nchunk=raw[offset:offset+30000]\nprint(json.dumps({\"offset\":offset,\"bytes\":len(chunk),\"sha256\":hashlib.sha256(chunk).hexdigest(),\"base64\":base64.b64encode(chunk).decode(\"ascii\"),\"identity\":ident(before)},separators=(\",\",\":\")))\n",
+      "expectedIdentity": {
+        "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/source-changes.patch",
+        "device": 2049,
+        "inode": 2661533,
+        "uid": 999,
+        "gid": 1003,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 106493,
+        "mtimeNS": "1797058559009572313",
+        "ctimeNS": "1797058559009572313",
+        "sha256": "2c8035c8b3183e684721677265103006baa16f2d8b232c96e70ad99ad9805b35",
+        "gitBlob": "a5f4440a62f8587b97273d5e4527e8af175acc6f",
+        "allocated": 106496
+      },
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 30000,
+          "sha256": "46b1795d1efc4d51f565196be74f7f599b36ec590e1bea55337c629d29f04ea4",
+          "identity": {
+            "device": 2049,
+            "inode": 2661533,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 106493,
+            "mtimeNS": "1797058559009572313",
+            "ctimeNS": "1797058559009572313"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.07,
+          "decodedBytesAndSHAExact": true
+        },
+        {
+          "offset": 30000,
+          "bytes": 30000,
+          "sha256": "da01ae23c3332e8315eba4406ac9256dfce5087576935a0c99b7f9ab19916067",
+          "identity": {
+            "device": 2049,
+            "inode": 2661533,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 106493,
+            "mtimeNS": "1797058559009572313",
+            "ctimeNS": "1797058559009572313"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.07,
+          "decodedBytesAndSHAExact": true
+        },
+        {
+          "offset": 60000,
+          "bytes": 30000,
+          "sha256": "502c381bf85100c035116e0b9d9f0110f982bc4ba9abf79d8f87a07599944c66",
+          "identity": {
+            "device": 2049,
+            "inode": 2661533,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 106493,
+            "mtimeNS": "1797058559009572313",
+            "ctimeNS": "1797058559009572313"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.07,
+          "decodedBytesAndSHAExact": true
+        },
+        {
+          "offset": 90000,
+          "bytes": 16493,
+          "sha256": "7c611beff7ed6113e2c0cfc3bc3ec4c6544664e26b294d9c8b117b4b2afe65b0",
+          "identity": {
+            "device": 2049,
+            "inode": 2661533,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 106493,
+            "mtimeNS": "1797058559009572313",
+            "ctimeNS": "1797058559009572313"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.07,
+          "decodedBytesAndSHAExact": true
+        }
+      ],
+      "wholeFileSHAAndGitExact": true,
+      "fullRemoteBodyReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/disk-usage.txt",
+      "reader": {
+        "gitBlob": "96598fe65a11129ca943c57b807284014ebdd8a7",
+        "bytes": 1280,
+        "sha256": "dfce130427de908382593dd61696dec8d15574b27e31ebe180ee5cd74edd9a25",
+        "fullReadbackExact": true
+      },
+      "completeSource": "import os,sys,json,stat,hashlib,base64,signal\nfrom pathlib import Path\nsignal.alarm(15)\np=Path(\"/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/disk-usage.txt\")\nexpected=json.loads(sys.argv[1]);offset=int(sys.argv[2]);assert offset in (0,)\nassert os.getuid()==999 and str(p.resolve())==str(p)\ndef ident(s):return dict(device=s.st_dev,inode=s.st_ino,uid=s.st_uid,gid=s.st_gid,mode=stat.S_IMODE(s.st_mode),nlink=s.st_nlink,bytes=s.st_size,mtimeNS=str(s.st_mtime_ns),ctimeNS=str(s.st_ctime_ns))\nbefore=p.lstat();assert stat.S_ISREG(before.st_mode)\nfor k,v in ident(before).items():assert expected[k]==v,(k,v)\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n assert ident(os.fstat(fd))==ident(before)\n with os.fdopen(fd,\"rb\",closefd=False) as f:raw=f.read(785)\n assert ident(os.fstat(fd))==ident(before)\nfinally:os.close(fd)\nassert ident(p.lstat())==ident(before)\nassert len(raw)==784 and hashlib.sha256(raw).hexdigest()==\"89a2d3fa3c7818cf43702b8e97543f5ffde5b3e54228d6ee7c456c946beb1815\"\nchunk=raw[offset:offset+30000]\nprint(json.dumps({\"offset\":offset,\"bytes\":len(chunk),\"sha256\":hashlib.sha256(chunk).hexdigest(),\"base64\":base64.b64encode(chunk).decode(\"ascii\"),\"identity\":ident(before)},separators=(\",\",\":\")))\n",
+      "expectedIdentity": {
+        "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/disk-usage.txt",
+        "device": 2049,
+        "inode": 2661525,
+        "uid": 999,
+        "gid": 1003,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 784,
+        "mtimeNS": "1797058558989146449",
+        "ctimeNS": "1797058558989146449",
+        "sha256": "89a2d3fa3c7818cf43702b8e97543f5ffde5b3e54228d6ee7c456c946beb1815",
+        "gitBlob": "65215b144355aad1e209048a0f26cf687ff0fbf0",
+        "allocated": 4096
+      },
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 784,
+          "sha256": "89a2d3fa3c7818cf43702b8e97543f5ffde5b3e54228d6ee7c456c946beb1815",
+          "identity": {
+            "device": 2049,
+            "inode": 2661525,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 784,
+            "mtimeNS": "1797058558989146449",
+            "ctimeNS": "1797058558989146449"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.06,
+          "decodedBytesAndSHAExact": true
+        }
+      ],
+      "wholeFileSHAAndGitExact": true,
+      "fullRemoteBodyReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/documentation-check.log",
+      "reader": {
+        "gitBlob": "924e93ca390a26e0faa2e342360d21d5885aeeea",
+        "bytes": 1289,
+        "sha256": "2e0a14fdae61a5ea338d63dcca7a337d1436531fe33208432661e26f253efc0e",
+        "fullReadbackExact": true
+      },
+      "completeSource": "import os,sys,json,stat,hashlib,base64,signal\nfrom pathlib import Path\nsignal.alarm(15)\np=Path(\"/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/documentation-check.log\")\nexpected=json.loads(sys.argv[1]);offset=int(sys.argv[2]);assert offset in (0,)\nassert os.getuid()==999 and str(p.resolve())==str(p)\ndef ident(s):return dict(device=s.st_dev,inode=s.st_ino,uid=s.st_uid,gid=s.st_gid,mode=stat.S_IMODE(s.st_mode),nlink=s.st_nlink,bytes=s.st_size,mtimeNS=str(s.st_mtime_ns),ctimeNS=str(s.st_ctime_ns))\nbefore=p.lstat();assert stat.S_ISREG(before.st_mode)\nfor k,v in ident(before).items():assert expected[k]==v,(k,v)\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n assert ident(os.fstat(fd))==ident(before)\n with os.fdopen(fd,\"rb\",closefd=False) as f:raw=f.read(702)\n assert ident(os.fstat(fd))==ident(before)\nfinally:os.close(fd)\nassert ident(p.lstat())==ident(before)\nassert len(raw)==701 and hashlib.sha256(raw).hexdigest()==\"cfa9bf6c6e92e22f3eb4e3de224f6729a30ac6d0e0c7c907683cbed81bc6bd8f\"\nchunk=raw[offset:offset+30000]\nprint(json.dumps({\"offset\":offset,\"bytes\":len(chunk),\"sha256\":hashlib.sha256(chunk).hexdigest(),\"base64\":base64.b64encode(chunk).decode(\"ascii\"),\"identity\":ident(before)},separators=(\",\",\":\")))\n",
+      "expectedIdentity": {
+        "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/documentation-check.log",
+        "device": 2049,
+        "inode": 2661526,
+        "uid": 999,
+        "gid": 1003,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 701,
+        "mtimeNS": "1797058558990570432",
+        "ctimeNS": "1797058558990570432",
+        "sha256": "cfa9bf6c6e92e22f3eb4e3de224f6729a30ac6d0e0c7c907683cbed81bc6bd8f",
+        "gitBlob": "d66c0d90be46a37f1ec5d94a72a4c0f2c74771f1",
+        "allocated": 4096
+      },
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 701,
+          "sha256": "cfa9bf6c6e92e22f3eb4e3de224f6729a30ac6d0e0c7c907683cbed81bc6bd8f",
+          "identity": {
+            "device": 2049,
+            "inode": 2661526,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 701,
+            "mtimeNS": "1797058558990570432",
+            "ctimeNS": "1797058558990570432"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.06,
+          "decodedBytesAndSHAExact": true
+        }
+      ],
+      "wholeFileSHAAndGitExact": true,
+      "fullRemoteBodyReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "reader": {
+        "gitBlob": "3db6ef2d59675f88e9279ccdac5d97bc92401abe",
+        "bytes": 1305,
+        "sha256": "b94abcbd921e83f07f507b828ab7bf939676f0f626571d83ba76b25ad88b6069",
+        "fullReadbackExact": true
+      },
+      "completeSource": "import os,sys,json,stat,hashlib,base64,signal\nfrom pathlib import Path\nsignal.alarm(15)\np=Path(\"/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/miniapp-documentation-snippets.json\")\nexpected=json.loads(sys.argv[1]);offset=int(sys.argv[2]);assert offset in (0,)\nassert os.getuid()==999 and str(p.resolve())==str(p)\ndef ident(s):return dict(device=s.st_dev,inode=s.st_ino,uid=s.st_uid,gid=s.st_gid,mode=stat.S_IMODE(s.st_mode),nlink=s.st_nlink,bytes=s.st_size,mtimeNS=str(s.st_mtime_ns),ctimeNS=str(s.st_ctime_ns))\nbefore=p.lstat();assert stat.S_ISREG(before.st_mode)\nfor k,v in ident(before).items():assert expected[k]==v,(k,v)\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n assert ident(os.fstat(fd))==ident(before)\n with os.fdopen(fd,\"rb\",closefd=False) as f:raw=f.read(21476)\n assert ident(os.fstat(fd))==ident(before)\nfinally:os.close(fd)\nassert ident(p.lstat())==ident(before)\nassert len(raw)==21475 and hashlib.sha256(raw).hexdigest()==\"d11989d9747d940d445086cda9c3c888f0124c9714e484b0d6ecf2e4621d231a\"\nchunk=raw[offset:offset+30000]\nprint(json.dumps({\"offset\":offset,\"bytes\":len(chunk),\"sha256\":hashlib.sha256(chunk).hexdigest(),\"base64\":base64.b64encode(chunk).decode(\"ascii\"),\"identity\":ident(before)},separators=(\",\",\":\")))\n",
+      "expectedIdentity": {
+        "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/miniapp-documentation-snippets.json",
+        "device": 2049,
+        "inode": 2661528,
+        "uid": 999,
+        "gid": 1003,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 21475,
+        "mtimeNS": "1797058558995975824",
+        "ctimeNS": "1797058558995975824",
+        "sha256": "d11989d9747d940d445086cda9c3c888f0124c9714e484b0d6ecf2e4621d231a",
+        "gitBlob": "f9c5015eb0357bebc40b1fbe57b2144a2546c509",
+        "allocated": 24576
+      },
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 21475,
+          "sha256": "d11989d9747d940d445086cda9c3c888f0124c9714e484b0d6ecf2e4621d231a",
+          "identity": {
+            "device": 2049,
+            "inode": 2661528,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 21475,
+            "mtimeNS": "1797058558995975824",
+            "ctimeNS": "1797058558995975824"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.06,
+          "decodedBytesAndSHAExact": true
+        }
+      ],
+      "wholeFileSHAAndGitExact": true,
+      "fullRemoteBodyReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/node-version.txt",
+      "reader": {
+        "gitBlob": "a9ff49c7b2241dd7fe58cf397be2b0ea67beacf9",
+        "bytes": 1278,
+        "sha256": "be10946922acdeafd5e61bb38678b1a19ab417463c8313b93c32d74b529b935d",
+        "fullReadbackExact": true
+      },
+      "completeSource": "import os,sys,json,stat,hashlib,base64,signal\nfrom pathlib import Path\nsignal.alarm(15)\np=Path(\"/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/node-version.txt\")\nexpected=json.loads(sys.argv[1]);offset=int(sys.argv[2]);assert offset in (0,)\nassert os.getuid()==999 and str(p.resolve())==str(p)\ndef ident(s):return dict(device=s.st_dev,inode=s.st_ino,uid=s.st_uid,gid=s.st_gid,mode=stat.S_IMODE(s.st_mode),nlink=s.st_nlink,bytes=s.st_size,mtimeNS=str(s.st_mtime_ns),ctimeNS=str(s.st_ctime_ns))\nbefore=p.lstat();assert stat.S_ISREG(before.st_mode)\nfor k,v in ident(before).items():assert expected[k]==v,(k,v)\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n assert ident(os.fstat(fd))==ident(before)\n with os.fdopen(fd,\"rb\",closefd=False) as f:raw=f.read(9)\n assert ident(os.fstat(fd))==ident(before)\nfinally:os.close(fd)\nassert ident(p.lstat())==ident(before)\nassert len(raw)==8 and hashlib.sha256(raw).hexdigest()==\"2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a\"\nchunk=raw[offset:offset+30000]\nprint(json.dumps({\"offset\":offset,\"bytes\":len(chunk),\"sha256\":hashlib.sha256(chunk).hexdigest(),\"base64\":base64.b64encode(chunk).decode(\"ascii\"),\"identity\":ident(before)},separators=(\",\",\":\")))\n",
+      "expectedIdentity": {
+        "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/node-version.txt",
+        "device": 2049,
+        "inode": 2661529,
+        "uid": 999,
+        "gid": 1003,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 8,
+        "mtimeNS": "1797058558997571125",
+        "ctimeNS": "1797058558997571125",
+        "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a",
+        "gitBlob": "13bbaed213cc275ed305da4967fd80497031c8a5",
+        "allocated": 4096
+      },
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 8,
+          "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a",
+          "identity": {
+            "device": 2049,
+            "inode": 2661529,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 8,
+            "mtimeNS": "1797058558997571125",
+            "ctimeNS": "1797058558997571125"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.07,
+          "decodedBytesAndSHAExact": true
+        }
+      ],
+      "wholeFileSHAAndGitExact": true,
+      "fullRemoteBodyReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/npm-version.txt",
+      "reader": {
+        "gitBlob": "54d9e846d3a3282564c8cda8b59e0e110fcf2af8",
+        "bytes": 1277,
+        "sha256": "01cc240556207e0881ec8f7252301a5bfa382f57cd293047c163a73fb529ab90",
+        "fullReadbackExact": true
+      },
+      "completeSource": "import os,sys,json,stat,hashlib,base64,signal\nfrom pathlib import Path\nsignal.alarm(15)\np=Path(\"/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/npm-version.txt\")\nexpected=json.loads(sys.argv[1]);offset=int(sys.argv[2]);assert offset in (0,)\nassert os.getuid()==999 and str(p.resolve())==str(p)\ndef ident(s):return dict(device=s.st_dev,inode=s.st_ino,uid=s.st_uid,gid=s.st_gid,mode=stat.S_IMODE(s.st_mode),nlink=s.st_nlink,bytes=s.st_size,mtimeNS=str(s.st_mtime_ns),ctimeNS=str(s.st_ctime_ns))\nbefore=p.lstat();assert stat.S_ISREG(before.st_mode)\nfor k,v in ident(before).items():assert expected[k]==v,(k,v)\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n assert ident(os.fstat(fd))==ident(before)\n with os.fdopen(fd,\"rb\",closefd=False) as f:raw=f.read(8)\n assert ident(os.fstat(fd))==ident(before)\nfinally:os.close(fd)\nassert ident(p.lstat())==ident(before)\nassert len(raw)==7 and hashlib.sha256(raw).hexdigest()==\"de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b\"\nchunk=raw[offset:offset+30000]\nprint(json.dumps({\"offset\":offset,\"bytes\":len(chunk),\"sha256\":hashlib.sha256(chunk).hexdigest(),\"base64\":base64.b64encode(chunk).decode(\"ascii\"),\"identity\":ident(before)},separators=(\",\",\":\")))\n",
+      "expectedIdentity": {
+        "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/npm-version.txt",
+        "device": 2049,
+        "inode": 2661530,
+        "uid": 999,
+        "gid": 1003,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 7,
+        "mtimeNS": "1797058558999571323",
+        "ctimeNS": "1797058558999571323",
+        "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+        "gitBlob": "326ba189b4705d73b0ef34ce129b7e1291422da9",
+        "allocated": 4096
+      },
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 7,
+          "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+          "identity": {
+            "device": 2049,
+            "inode": 2661530,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 7,
+            "mtimeNS": "1797058558999571323",
+            "ctimeNS": "1797058558999571323"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.07,
+          "decodedBytesAndSHAExact": true
+        }
+      ],
+      "wholeFileSHAAndGitExact": true,
+      "fullRemoteBodyReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/prepare-host.log",
+      "reader": {
+        "gitBlob": "36b4d52a47f3968d1f7fce7cae5757a90d24fc31",
+        "bytes": 1292,
+        "sha256": "23479342ad6a9f9a32c1e573d4342e8fe159c3b59cae7c2f31d9536c9ba49800",
+        "fullReadbackExact": true
+      },
+      "completeSource": "import os,sys,json,stat,hashlib,base64,signal\nfrom pathlib import Path\nsignal.alarm(15)\np=Path(\"/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/prepare-host.log\")\nexpected=json.loads(sys.argv[1]);offset=int(sys.argv[2]);assert offset in (0,30000,)\nassert os.getuid()==999 and str(p.resolve())==str(p)\ndef ident(s):return dict(device=s.st_dev,inode=s.st_ino,uid=s.st_uid,gid=s.st_gid,mode=stat.S_IMODE(s.st_mode),nlink=s.st_nlink,bytes=s.st_size,mtimeNS=str(s.st_mtime_ns),ctimeNS=str(s.st_ctime_ns))\nbefore=p.lstat();assert stat.S_ISREG(before.st_mode)\nfor k,v in ident(before).items():assert expected[k]==v,(k,v)\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n assert ident(os.fstat(fd))==ident(before)\n with os.fdopen(fd,\"rb\",closefd=False) as f:raw=f.read(44161)\n assert ident(os.fstat(fd))==ident(before)\nfinally:os.close(fd)\nassert ident(p.lstat())==ident(before)\nassert len(raw)==44160 and hashlib.sha256(raw).hexdigest()==\"8dc7d68cf6a9a112025cfa85e8a748b137ca3de9819089c650c79b553d8a87b9\"\nchunk=raw[offset:offset+30000]\nprint(json.dumps({\"offset\":offset,\"bytes\":len(chunk),\"sha256\":hashlib.sha256(chunk).hexdigest(),\"base64\":base64.b64encode(chunk).decode(\"ascii\"),\"identity\":ident(before)},separators=(\",\",\":\")))\n",
+      "expectedIdentity": {
+        "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/prepare-host.log",
+        "device": 2049,
+        "inode": 2661531,
+        "uid": 999,
+        "gid": 1003,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 44160,
+        "mtimeNS": "1797058559002571620",
+        "ctimeNS": "1797058559002571620",
+        "sha256": "8dc7d68cf6a9a112025cfa85e8a748b137ca3de9819089c650c79b553d8a87b9",
+        "gitBlob": "1857931ef7aa172881842b90c53c47601a8fd94a",
+        "allocated": 45056
+      },
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 30000,
+          "sha256": "ac2b4f8c779a2981eb24d7723db2e56ae7ef8af0ad2491ea71150b96e6319281",
+          "identity": {
+            "device": 2049,
+            "inode": 2661531,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 44160,
+            "mtimeNS": "1797058559002571620",
+            "ctimeNS": "1797058559002571620"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.07,
+          "decodedBytesAndSHAExact": true
+        },
+        {
+          "offset": 30000,
+          "bytes": 14160,
+          "sha256": "a0932afb79c09b22e30d97f9b50375e6a91153392f619426d65d777175fa1e10",
+          "identity": {
+            "device": 2049,
+            "inode": 2661531,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 44160,
+            "mtimeNS": "1797058559002571620",
+            "ctimeNS": "1797058559002571620"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.06,
+          "decodedBytesAndSHAExact": true
+        }
+      ],
+      "wholeFileSHAAndGitExact": true,
+      "fullRemoteBodyReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/acceptance/expo-type-declarations/corrections.json",
+      "reader": {
+        "gitBlob": "3018155d8e3e086a3371567a88ffbffffe4019f8",
+        "bytes": 1294,
+        "sha256": "1b29b134e8045dc173c278920f911faee9ea8e0e8e02d9c2113529598fea059e",
+        "fullReadbackExact": true
+      },
+      "completeSource": "import os,sys,json,stat,hashlib,base64,signal\nfrom pathlib import Path\nsignal.alarm(15)\np=Path(\"/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/acceptance/expo-type-declarations/corrections.json\")\nexpected=json.loads(sys.argv[1]);offset=int(sys.argv[2]);assert offset in (0,)\nassert os.getuid()==999 and str(p.resolve())==str(p)\ndef ident(s):return dict(device=s.st_dev,inode=s.st_ino,uid=s.st_uid,gid=s.st_gid,mode=stat.S_IMODE(s.st_mode),nlink=s.st_nlink,bytes=s.st_size,mtimeNS=str(s.st_mtime_ns),ctimeNS=str(s.st_ctime_ns))\nbefore=p.lstat();assert stat.S_ISREG(before.st_mode)\nfor k,v in ident(before).items():assert expected[k]==v,(k,v)\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n assert ident(os.fstat(fd))==ident(before)\n with os.fdopen(fd,\"rb\",closefd=False) as f:raw=f.read(3601)\n assert ident(os.fstat(fd))==ident(before)\nfinally:os.close(fd)\nassert ident(p.lstat())==ident(before)\nassert len(raw)==3600 and hashlib.sha256(raw).hexdigest()==\"c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82\"\nchunk=raw[offset:offset+30000]\nprint(json.dumps({\"offset\":offset,\"bytes\":len(chunk),\"sha256\":hashlib.sha256(chunk).hexdigest(),\"base64\":base64.b64encode(chunk).decode(\"ascii\"),\"identity\":ident(before)},separators=(\",\",\":\")))\n",
+      "expectedIdentity": {
+        "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/acceptance/expo-type-declarations/corrections.json",
+        "device": 2049,
+        "inode": 2661537,
+        "uid": 999,
+        "gid": 1003,
+        "mode": 384,
+        "nlink": 1,
+        "bytes": 3600,
+        "mtimeNS": "1797058559032574589",
+        "ctimeNS": "1797058559032574589",
+        "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+        "gitBlob": "b1ae37a9280f9215026534f3370008b392cfc096",
+        "allocated": 4096
+      },
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 3600,
+          "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+          "identity": {
+            "device": 2049,
+            "inode": 2661537,
+            "uid": 999,
+            "gid": 1003,
+            "mode": 384,
+            "nlink": 1,
+            "bytes": 3600,
+            "mtimeNS": "1797058559032574589",
+            "ctimeNS": "1797058559032574589"
+          },
+          "providerReturnCode": 0,
+          "providerDurationSeconds": 0.06,
+          "decodedBytesAndSHAExact": true
+        }
+      ],
+      "wholeFileSHAAndGitExact": true,
+      "fullRemoteBodyReadbackExact": true
+    }
+  ],
+  "selectedMetadata": [
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host/host-metadata.json",
+      "device": 2049,
+      "inode": 2661521,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 358,
+      "mtimeNS": "1797058558980828962",
+      "ctimeNS": "1797058558980828962",
+      "sha256": "47195ff60745711b9ac52ab9edfc8658a9179b2b238dcfb8b53fe0638f840dd0",
+      "gitBlob": "b909d17252499000653d66a86b5dcb2e117b315c",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host/runtime-host.sha256",
+      "device": 2049,
+      "inode": 2661522,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 91,
+      "mtimeNS": "1797058558982569640",
+      "ctimeNS": "1797058558982569640",
+      "sha256": "33ef856b26e8385198936ecac731fd038915bf9af1bae15f552130dd1be41b9a",
+      "gitBlob": "b5dbde25e16fea1b15d520d3e2f50b76a27f5a07",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/actual-source-commit.txt",
+      "device": 2049,
+      "inode": 2661524,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 41,
+      "mtimeNS": "1797058558986915992",
+      "ctimeNS": "1797058558986915992",
+      "sha256": "2cc16546d434d77eae6eee33101bffa5fac18e741f42a3f418d29f3f2f204497",
+      "gitBlob": "b248ec38585a78ada3ae3b83985befa18184ed4e",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/disk-usage.txt",
+      "device": 2049,
+      "inode": 2661525,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 784,
+      "mtimeNS": "1797058558989146449",
+      "ctimeNS": "1797058558989146449",
+      "sha256": "89a2d3fa3c7818cf43702b8e97543f5ffde5b3e54228d6ee7c456c946beb1815",
+      "gitBlob": "65215b144355aad1e209048a0f26cf687ff0fbf0",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/documentation-check.log",
+      "device": 2049,
+      "inode": 2661526,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 701,
+      "mtimeNS": "1797058558990570432",
+      "ctimeNS": "1797058558990570432",
+      "sha256": "cfa9bf6c6e92e22f3eb4e3de224f6729a30ac6d0e0c7c907683cbed81bc6bd8f",
+      "gitBlob": "d66c0d90be46a37f1ec5d94a72a4c0f2c74771f1",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/input-hashes.txt",
+      "device": 2049,
+      "inode": 2661527,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 945,
+      "mtimeNS": "1797058558992570630",
+      "ctimeNS": "1797058558992570630",
+      "sha256": "8db36e5b10908e18b4934fdb42dd65d3751036238cb77ee923b700f7c350aed6",
+      "gitBlob": "41e27c144327c42d48072160dbad39a02354f1ca",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/miniapp-documentation-snippets.json",
+      "device": 2049,
+      "inode": 2661528,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 21475,
+      "mtimeNS": "1797058558995975824",
+      "ctimeNS": "1797058558995975824",
+      "sha256": "d11989d9747d940d445086cda9c3c888f0124c9714e484b0d6ecf2e4621d231a",
+      "gitBlob": "f9c5015eb0357bebc40b1fbe57b2144a2546c509",
+      "allocated": 24576,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/node-version.txt",
+      "device": 2049,
+      "inode": 2661529,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 8,
+      "mtimeNS": "1797058558997571125",
+      "ctimeNS": "1797058558997571125",
+      "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a",
+      "gitBlob": "13bbaed213cc275ed305da4967fd80497031c8a5",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/npm-version.txt",
+      "device": 2049,
+      "inode": 2661530,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 7,
+      "mtimeNS": "1797058558999571323",
+      "ctimeNS": "1797058558999571323",
+      "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+      "gitBlob": "326ba189b4705d73b0ef34ce129b7e1291422da9",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/prepare-host.log",
+      "device": 2049,
+      "inode": 2661531,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 44160,
+      "mtimeNS": "1797058559002571620",
+      "ctimeNS": "1797058559002571620",
+      "sha256": "8dc7d68cf6a9a112025cfa85e8a748b137ca3de9819089c650c79b553d8a87b9",
+      "gitBlob": "1857931ef7aa172881842b90c53c47601a8fd94a",
+      "allocated": 45056,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/run-identity.txt",
+      "device": 2049,
+      "inode": 2661532,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 123,
+      "mtimeNS": "1797058559005571917",
+      "ctimeNS": "1797058559005571917",
+      "sha256": "967610464348524b28fe6d276b80c2a78c055614b1ea8c3d913c4a82bae953a4",
+      "gitBlob": "2726d671be1e681e8157678d3f3fc402c92162b1",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/source-changes.patch",
+      "device": 2049,
+      "inode": 2661533,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 106493,
+      "mtimeNS": "1797058559009572313",
+      "ctimeNS": "1797058559009572313",
+      "sha256": "2c8035c8b3183e684721677265103006baa16f2d8b232c96e70ad99ad9805b35",
+      "gitBlob": "a5f4440a62f8587b97273d5e4527e8af175acc6f",
+      "allocated": 106496,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/runtime-host-validation/source-status.txt",
+      "device": 2049,
+      "inode": 2661534,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 178,
+      "mtimeNS": "1797058559012572610",
+      "ctimeNS": "1797058559012572610",
+      "sha256": "b7ae89778e11be0b7cd5ce864d95419acbabe62ccb5a8a2fb9314dd17b3a1174",
+      "gitBlob": "97ffc95847fa6cc48430d034b1b552276a37c412",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/retained/build/acceptance/expo-type-declarations/corrections.json",
+      "device": 2049,
+      "inode": 2661537,
+      "uid": 999,
+      "gid": 1003,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 3600,
+      "mtimeNS": "1797058559032574589",
+      "ctimeNS": "1797058559032574589",
+      "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+      "gitBlob": "b1ae37a9280f9215026534f3370008b392cfc096",
+      "allocated": 4096,
+      "fullReadbackExact": true
+    }
+  ],
+  "physicalResult": {
+    "path": "/mnt/development/projects/evidence/shortcuts-host48938887904-metadata-3be487f3-01/RESULT.json",
+    "device": 2049,
+    "inode": 2661539,
+    "uid": 999,
+    "gid": 1003,
+    "mode": 384,
+    "nlink": 1,
+    "bytes": 11759,
+    "mtimeNS": "1797058559066577955",
+    "ctimeNS": "1797058559066577955",
+    "sha256": "aa801f881c62e8a7660cda2c2672378dd1eb9fcc26d8d9922c0f74e0d170980c",
+    "gitBlob": "1a264c7cf1689e516f03ff567c7451bf40dfabcf",
+    "allocated": 12288,
+    "fullReadbackExact": true
+  },
+  "all14RawBytes": 178964,
+  "all14RawBodiesPublished": true,
+  "outputEncoding": "Raw UTF8 Git blobs; no JSON roundtrip of the original file bodies. Base64 was transport for exact bounded chunks only.",
+  "noZIPOrInstallerBodiesExported": true,
+  "noAdditionalArtifactGET": true,
+  "noSourceTestOrNativeExecution": true,
+  "noTargetWrites": true,
+  "ownReaderProcessOrGlobalDescendantClosureClaim": false
+}

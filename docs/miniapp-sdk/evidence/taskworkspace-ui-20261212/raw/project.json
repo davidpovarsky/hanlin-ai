@@ -1,0 +1,126 @@
+{
+  "name": "MediaReplay",
+  "options": {
+    "deploymentTarget": {
+      "iOS": "27.0"
+    }
+  },
+  "settings": {
+    "base": {
+      "GENERATE_INFOPLIST_FILE": "YES",
+      "SWIFT_VERSION": "6.0",
+      "CODE_SIGNING_ALLOWED": "NO",
+      "TARGETED_DEVICE_FAMILY": "1,2",
+      "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) DEBUG HANLIN_A2UI_POC"
+    }
+  },
+  "packages": {
+    "A2UI": {
+      "url": "https://github.com/a2ui-project/a2ui",
+      "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+    },
+    "SwiftSoup": {
+      "url": "https://github.com/scinfu/SwiftSoup.git",
+      "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+    },
+    "TaskVisualizationKit": {
+      "url": "https://github.com/davidpovarsky/task-visualization-kit",
+      "revision": "c26ea9b07345e0950d2849830bb6e8883016d626"
+    },
+    "HanlinPresentationSDK": {
+      "path": "Packages/HanlinPresentationSDK"
+    }
+  },
+  "targets": {
+    "MediaReplay": {
+      "type": "application",
+      "platform": "iOS",
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "ai.hanlin.media-replay-proof",
+          "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
+          "INFOPLIST_KEY_UILaunchScreen_Generation": "YES"
+        }
+      },
+      "sources": [
+        {
+          "path": "App/App.swift"
+        },
+        {
+          "path": "App/A2UIReplayMedia.jsonl",
+          "buildPhase": "resources"
+        }
+      ],
+      "dependencies": [
+        {
+          "package": "A2UI",
+          "product": "A2UISwiftCore"
+        },
+        {
+          "package": "A2UI",
+          "product": "A2UISwiftUI"
+        },
+        {
+          "package": "A2UI",
+          "product": "BasicCatalog"
+        },
+        {
+          "package": "A2UI",
+          "product": "BasicCatalogSwiftUI"
+        },
+        {
+          "package": "SwiftSoup",
+          "product": "SwiftSoup"
+        },
+        {
+          "package": "TaskVisualizationKit",
+          "product": "TaskVisualizationKit"
+        },
+        {
+          "package": "HanlinPresentationSDK",
+          "product": "HanlinA2UI"
+        },
+        {
+          "package": "HanlinPresentationSDK",
+          "product": "HanlinPresentationKit"
+        },
+        {
+          "package": "HanlinPresentationSDK",
+          "product": "HanlinTaskVisualizationUI"
+        }
+      ]
+    },
+    "MediaReplayUITests": {
+      "type": "bundle.ui-testing",
+      "platform": "iOS",
+      "sources": [
+        "UITests"
+      ],
+      "dependencies": [
+        {
+          "target": "MediaReplay"
+        }
+      ],
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "ai.hanlin.media-replay-proof.uitests",
+          "TEST_TARGET_NAME": "MediaReplay"
+        }
+      }
+    }
+  },
+  "schemes": {
+    "MediaReplay": {
+      "build": {
+        "targets": {
+          "MediaReplay": "all"
+        }
+      },
+      "test": {
+        "targets": [
+          "MediaReplayUITests"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "schema": "ORIGINAL_NATIVE_LOADER_ALIAS_EXACT_COMMIT_INTEGRATION_REVIEW_1",
+  "reviewer": "/root/presentation_sdk",
+  "integrationOwner": "/root",
+  "status": "CLEAR_INTEGRATION_ONLY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidateCommit": "d02ebe5014fa32c21993e8863f16c85ebbf011b9",
+  "candidateTree": "4f2191005019ce7729451c7bca689cf7dfead16c",
+  "soleParent": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+  "parentTree": "739ef566224ab647efd0951b2e8914f51991e0e0",
+  "finding": "No blocking integration defect. The immutable candidate contains exactly the two previously reviewed product/test blobs and the nineteen explicitly named evidence additions. Every other path retains its original mode/type/object identity, directly or through an equal subtree. No source changes, test replay, ref mutation or publication are performed by this review.",
+  "commitRead": {
+    "endpoint": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/d02ebe5014fa32c21993e8863f16c85ebbf011b9",
+    "parentEndpoint": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/09ae5206b01f9b85043398ca3df9391fa64843dc",
+    "candidateIsSingleDirectDescendant": true,
+    "parentCount": 1,
+    "compare": {
+      "base": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+      "head": "d02ebe5014fa32c21993e8863f16c85ebbf011b9",
+      "status": "ahead",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "totalCommits": 1,
+      "changedPaths": 21,
+      "exactlyMatchesCompleteTreeComparison": true
+    },
+    "commitMessageScope": "The actual message identifies the original donor function and four original callbacks, preserves the old37 and declares that focused acceptance does not imply full Host or native Apple acceptance."
+  },
+  "treeVerification": {
+    "method": "Fetched complete nonrecursive Git tree objects only along changed paths. Reconstructed each raw Git tree serialization from mode/name/object bytes and recomputed its SHA-1. Equal subtree or blob identities fence all untouched descendants; no full-repository source enumeration is claimed.",
+    "complete": true,
+    "truncatedTrees": false,
+    "recomputedTreeObjects": 21,
+    "treeObjects": [
+      {
+        "sha": "739ef566224ab647efd0951b2e8914f51991e0e0",
+        "rows": 56,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "4f2191005019ce7729451c7bca689cf7dfead16c",
+        "rows": 56,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "ddf3b0ffffab070511884a31f2825af30fed0e1e",
+        "rows": 23,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "254ceeaa15885b150b1a9918ae90f0f3ef9416cb",
+        "rows": 59,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "f7f099ecc5a2d55e78b0a6b5ea5b6e64dc13624c",
+        "rows": 59,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "fe09b632ba778dce34e7c02e40b667eb865a6485",
+        "rows": 23,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "bf578d96d802e3b90b045fbbe908dd1df1092fdf",
+        "rows": 18,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "bb42312f0bef1d26f6054d4d8a91ea3de7af151c",
+        "rows": 25,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "0ffb8f197023254db722e602849b7e7d55e45646",
+        "rows": 18,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "95676b99c77f8514df60e26f04e0b478523224e8",
+        "rows": 25,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "9e37b3275c9f45ccfef32be3cf091c03d7eda902",
+        "rows": 6,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "f3078fe95473b8ff20077a1a82f1f86c9101c703",
+        "rows": 13,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "1eb841b5a06b7f01699acbf387d45731a646fb44",
+        "rows": 7,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "bed6a4cc25434ac14da1e121e598eadf09aab4fb",
+        "rows": 13,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "7dbda544a79f8b9e2baac3c5561a0ee7a87ebcc2",
+        "rows": 19,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "abacd0c39c21a3155edbea5ee0df5b607cd576e3",
+        "rows": 8,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "d2e5a27816263dddc8f17c1610af31b9d81380ad",
+        "rows": 8,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "0dc80cdadaf2bf0b405762fb152a12bc26d3361f",
+        "rows": 49,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "130d7dc783a68bdef6335a226b2a4f9681726504",
+        "rows": 49,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "eeda5fc2eee75b1d19104e56181c0e56e78bdb30",
+        "rows": 50,
+        "recomputedGitExact": true
+      },
+      {
+        "sha": "d5db4825f2e6e65fdb2d125ebf8b6f13c299a3d8",
+        "rows": 50,
+        "recomputedGitExact": true
+      }
+    ],
+    "unchangedComparisonFrontierRows": 296,
+    "unchangedFrontierCanonicalJSONSHA256": "75fb76b9f428d7ff338d27bb296954aaae8d86b5368937e1f2d6b68b44dfd40c",
+    "allOtherPathsPreserved": true,
+    "noDeletions": true,
+    "noRenames": true,
+    "noModeChanges": true,
+    "modifiedProductPaths": 2,
+    "addedEvidencePaths": 19,
+    "criticalPreservedRows": [
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ffe0afe279f5277f98da3d38c9ea2013da1a83ff"
+      },
+      {
+        "path": "Packages",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "74783dbed1a930469e245ca79500446d18fda6e8"
+      },
+      {
+        "path": "Scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "77519ccf1481e32d9a98d151d5fb83a3065a7090"
+      },
+      {
+        "path": "Package.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc366432493d261f81fec5e35cfabc90b06b2615"
+      },
+      {
+        "path": "RuntimeDependencies.lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+      },
+      {
+        "path": "package-lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+      },
+      {
+        "path": "AI_HLY.xcodeproj",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f688f9cc70c6fbac2925ab57e1b333eded88143c"
+      },
+      {
+        "path": "HanlinMiniAppsTests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "05112702d2fab461922426c523942f3ddb8df89e"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37a539d83cc91716ea585fd1eb443a987c2b92b4"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ccea3044b5412094f6305cd1cb93e18116cc3224"
+      }
+    ]
+  },
+  "sourceMembership": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "status": "modified",
+      "before": {
+        "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 102252
+      },
+      "after": {
+        "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 105489
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "status": "modified",
+      "before": {
+        "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 53432
+      },
+      "after": {
+        "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 64785
+      }
+    }
+  ],
+  "sourceBodyIdentityVerification": {
+    "method": "The complete previously fetched parent and candidate bodies were rehashed in this review; tree path/mode/blob/size rows match exactly. The full source semantic/inverse review remains the previously sealed source peer, not repeated execution.",
+    "rows": [
+      {
+        "role": "parent",
+        "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "bytes": 102252,
+        "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "role": "candidate",
+        "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "bytes": 105489,
+        "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed"
+      },
+      {
+        "role": "parentTests",
+        "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+        "bytes": 53432,
+        "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+      },
+      {
+        "role": "tests",
+        "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "bytes": 64785,
+        "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d"
+      }
+    ],
+    "sourcePeer": {
+      "gitBlob": "24a1b24984004294518cc7224c6132ddfdb3e001",
+      "bytes": 28203,
+      "sha256": "6cf2c7fa512110b36b7232a75cb124e51f3c5b06bc6f747caeb6f80215296171"
+    },
+    "runnerPeer": {
+      "gitBlob": "8740c05153f7434f10bfff61268ba4beb935d4e4",
+      "bytes": 16961,
+      "sha256": "0ca7458ceb1231b8e1dd3549d6a92208ef76c431c3a068d3ff85158c7a939273"
+    },
+    "unchangedProductionOutsideRuntimeImports": true,
+    "wholeOldTestPrefixPreserved": true,
+    "priorCallbacks": 37,
+    "appendedOriginalCallbacks": 4,
+    "totalCurrentCallbacks": 41,
+    "noDonorWholeFileTransplant": true,
+    "noLoaderResolveOrDeclarationRootChange": true
+  },
+  "evidenceDirectory": "docs/widget-engines/evidence/native-loader-alias-intake01",
+  "evidenceMembership": [
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/AUTHOR-READBACK.json",
+      "gitBlob": "ef1e0fd53b3c8a7091b58aaa3544ba2b2240281b",
+      "mode": "100644",
+      "bytes": 2259,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/BASELINE.stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "bytes": 0,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/BASELINE.stdout.log",
+      "gitBlob": "a72d0fcfb1679c2ab27b5ee3646d2071d617189b",
+      "mode": "100644",
+      "bytes": 4637,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/CANDIDATE.stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "bytes": 0,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/CANDIDATE.stdout.log",
+      "gitBlob": "9ea98c59f0c9d5bf96b1b02cfcaf4d96042d8e37",
+      "mode": "100644",
+      "bytes": 531,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PEER-ACTUAL.json",
+      "gitBlob": "15573488086771c6e6bea8aa9407eaa3a6ac2f04",
+      "mode": "100644",
+      "bytes": 22391,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PEER-RUNNER.json",
+      "gitBlob": "8740c05153f7434f10bfff61268ba4beb935d4e4",
+      "mode": "100644",
+      "bytes": 16961,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PEER-SOURCE.json",
+      "gitBlob": "24a1b24984004294518cc7224c6132ddfdb3e001",
+      "mode": "100644",
+      "bytes": 28203,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PHYSICAL.json",
+      "gitBlob": "9e9ee3f29c257574f80e99c4426f31a5280be044",
+      "mode": "100644",
+      "bytes": 25106,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PROVIDER.json",
+      "gitBlob": "b9ccb78e91746ee0bf1243bedba3c31f57e915ae",
+      "mode": "100644",
+      "bytes": 17599,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/README.md",
+      "gitBlob": "f1e2cf3e1df073fad1815cc9f3fe427c16044342",
+      "mode": "100644",
+      "bytes": 4452,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/RESULT.json",
+      "gitBlob": "414e0d3d0105b612d90e2c6c4a28d38e3f96cce8",
+      "mode": "100644",
+      "bytes": 18087,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/ROOT-ACCEPTANCE.json",
+      "gitBlob": "6bf1cf6023ebaeacb83f13e7b183ca5215ec14e7",
+      "mode": "100644",
+      "bytes": 7338,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/RUN.py",
+      "gitBlob": "7b0e206296d726062d1399322317ffdfa5566ea9",
+      "mode": "100644",
+      "bytes": 62169,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/RUNNER-NODE-BINDING.json",
+      "gitBlob": "86ba06144ef3f3154345b848ed0dae357309f2cf",
+      "mode": "100644",
+      "bytes": 6753,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/RUNNER-SOURCE.json",
+      "gitBlob": "a3d384113e90d9e872d334470954ec3e87672e98",
+      "mode": "100644",
+      "bytes": 122098,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/RUNTIME-QUALIFICATION.json",
+      "gitBlob": "6aa1945f8e41a4f0595f8eacc21d6549355fcf52",
+      "mode": "100644",
+      "bytes": 84578,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/SOURCE-RECEIPT.json",
+      "gitBlob": "443b52ea33858cccb9b686b6daf78915f19d5994",
+      "mode": "100644",
+      "bytes": 64976,
+      "addedOnly": true
+    },
+    {
+      "path": "docs/widget-engines/evidence/native-loader-alias-intake01/SOURCE.patch",
+      "gitBlob": "7f6ec8f630fe2dc97e460696e8648e7a4f74af40",
+      "mode": "100644",
+      "bytes": 17283,
+      "addedOnly": true
+    }
+  ],
+  "evidenceBodyReview": {
+    "newlyCompleteFetchedBodies": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "15573488086771c6e6bea8aa9407eaa3a6ac2f04",
+        "bytes": 22391,
+        "sha256": "96907e58d375cd3a84764a529017566c9b143ff1068b93791d9a2ab674656eee",
+        "role": "Independent actual-result peer"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "6bf1cf6023ebaeacb83f13e7b183ca5215ec14e7",
+        "bytes": 7338,
+        "sha256": "6115ef97dffc9003ec087c165c4c1783e34744748a2191dbbdc2c19f66bff3f5",
+        "role": "Root prepublication acceptance"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "f1e2cf3e1df073fad1815cc9f3fe427c16044342",
+        "bytes": 4452,
+        "sha256": "3948ae3fb036ce285368f9e053245f6777fc77c0841270287973dadce45e9506",
+        "role": "Evidence README"
+      }
+    ],
+    "membershipIsExact": true,
+    "savedActualArtifacts": "The nineteen tree rows match the full object IDs declared by Root. The actual raw output/provider/physical object identities and byte/SHA tuples in Root acceptance also match the complete independent actual-result peer. This narrow integration check reuses that review and does not claim a second host observation or duplicate full raw-evidence analysis.",
+    "sameFinalFourCallbackFixtureInBothArms": true,
+    "actualResultScope": {
+      "executionOwner": "/root",
+      "independentActualReviewer": "/root/shortcuts_source",
+      "peer": "15573488086771c6e6bea8aa9407eaa3a6ac2f04",
+      "job": "job_1956dae678b2",
+      "baseline": {
+        "tests": 4,
+        "pass": 1,
+        "fail": 3,
+        "skipped": 0,
+        "cancelled": 0,
+        "returnCode": 1,
+        "timedOut": false
+      },
+      "candidate": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "returnCode": 0,
+        "timedOut": false
+      },
+      "knownPIDsAndGroupsAbsentTwiceRecorded": true,
+      "original37Reaccepted": false,
+      "fullHost350Accepted": false,
+      "AppleNativeAccepted": false,
+      "node": "v24.22.0",
+      "compiler": "6.0.3",
+      "aliasPackage": "6.0.2",
+      "CI24_5ExecutionClaimed": false
+    },
+    "rootAcceptanceAndREADME": "Both retain original selected-case scope, existing runner limits and known cleanup/result limitations. No new engine, SDK pin, package lock, native/system/device, signing or TestFlight result is asserted.",
+    "rootAcceptanceWasPreparedBeforePublication": true,
+    "noRetroactiveFutureHeadRewrite": true
+  },
+  "preservedBoundaries": {
+    "workflowsAndSharedScriptsUnchanged": true,
+    "dependencyAndSDKPinsUnchanged": true,
+    "packageManifestsAndLocksUnchanged": true,
+    "appleProjectAndTestSelectorsUnchanged": true,
+    "canonicalOwner": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+    "donorCommit": "dc55fddc1e3904077cc6b1ca919fa1ef4b081156",
+    "separatePreparedRichSnippetBoundaryUnchanged": true,
+    "noGeneralDataflowOrReassignmentClaim": true,
+    "noNativeOrRuntimeAuthorityGranted": true,
+    "branchHeadOrFreshLeaseVerificationByThisPeer": false,
+    "rootSoleRefWriter": true
+  },
+  "execution": {
+    "hostCalls": 0,
+    "sourceExecuted": false,
+    "testsReplayed": 0,
+    "compilerRun": false,
+    "CI": false,
+    "refsMutated": false,
+    "credentialsAccessed": false,
+    "resourceReserved": false
+  },
+  "handoff": "The exact immutable candidate is clear for Root's existing integration procedure. Root remains responsible for a fresh expected-head lease and any ref update. The receipt is an unreferenced review object and does not assert that the candidate has been published."
+}

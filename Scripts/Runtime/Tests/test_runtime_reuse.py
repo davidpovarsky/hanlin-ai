@@ -198,6 +198,92 @@ class RuntimeReuseWorkflowTests(unittest.TestCase):
         self.assertIn("!result.descriptorOwnership", assembly)
         self.assertIn("!result.wasmEvidence?.refArrayBounds", assembly)
 
+    def test_manual_host_validation_keeps_original_producer_and_cannot_publish(self):
+        import yaml
+        root = Path(__file__).parents[3]
+        workflow = yaml.safe_load((root / ".github/workflows/build-runtime-bundle.yml").read_text(encoding="utf-8"))
+        events = workflow.get("on", workflow.get(True))
+        manual = events["workflow_dispatch"]["inputs"]["host_only_validation"]
+        self.assertEqual(manual["type"], "boolean")
+        self.assertIs(manual["default"], False)
+        self.assertIs(manual["required"], False)
+        self.assertNotIn("host_only_validation", events["workflow_call"]["inputs"])
+        self.assertIs(events["workflow_dispatch"]["inputs"]["publish_release"]["default"], True)
+        self.assertEqual(workflow["concurrency"], {
+            "group": "runtime-core-bundle-${{ github.ref }}", "cancel-in-progress": False,
+        })
+
+        jobs = workflow["jobs"]
+        self.assertEqual(set(jobs), {
+            "plan-runtime", "build-node", "prepare-python-runtime", "prepare-runtime-host",
+            "assemble-runtime-bundle", "publish-runtime-release", "validate-runtime-host",
+        })
+        mode = "github.event_name == 'workflow_dispatch' && inputs.host_only_validation == true"
+        self.assertEqual(jobs["plan-runtime"]["if"].strip(), "${{ !(" + mode + ") }}")
+        self.assertEqual(jobs["publish-runtime-release"]["if"].strip(),
+                         "${{ always() && !(" + mode + ") }}")
+        for name in ("build-node", "prepare-python-runtime", "prepare-runtime-host"):
+            self.assertEqual(jobs[name]["needs"], "plan-runtime")
+            self.assertNotIn("always(", jobs[name]["if"])
+        self.assertIn("needs.plan-runtime.result == 'success'", jobs["assemble-runtime-bundle"]["if"])
+
+        host = jobs["validate-runtime-host"]
+        self.assertEqual(host["if"].strip(), "${{ " + mode + " }}")
+        self.assertNotIn("needs", host)
+        self.assertEqual(host["runs-on"], "ubuntu-latest")
+        self.assertEqual(host["timeout-minutes"], 20)
+        self.assertEqual(host["permissions"], {"contents": "read"})
+        steps = host["steps"]
+        checkout = next(step for step in steps if step.get("id") == "checkout")
+        self.assertEqual(checkout["with"]["ref"], "${{ github.sha }}")
+        self.assertIs(checkout["with"]["persist-credentials"], False)
+        lock = next(step for step in steps if step.get("id") == "lock")
+        self.assertIn('require("./RuntimeDependencies.lock.json").node.version', lock["run"])
+        setup = next(step for step in steps if step.get("uses", "").startswith("actions/setup-node@"))
+        self.assertEqual(setup["with"]["node-version"], "${{ steps.lock.outputs.node_version }}")
+
+        prepare = next(step for step in steps if step.get("id") == "prepare")
+        documentation = next(step for step in steps if step.get("id") == "documentation")
+        self.assertLess(steps.index(prepare), steps.index(documentation))
+        for step in (prepare, documentation):
+            self.assertNotIn("continue-on-error", step)
+            self.assertNotIn("if", step)
+            self.assertIn("set -euo pipefail", step["run"])
+        self.assertIn("test ! -e build/runtime-host", prepare["run"].splitlines())
+        self.assertIn("bash Scripts/Runtime/prepare-runtime-host.sh 2>&1 | tee", prepare["run"])
+        self.assertIn("node Scripts/MiniApps/check-authoring-examples.mjs", documentation["run"])
+        self.assertIn("--sdk-archive build/runtime-host/RuntimeHostResources.zip", documentation["run"])
+        self.assertIn("--require-sdk-docs", documentation["run"])
+        self.assertIn("--report build/runtime-host-validation/miniapp-documentation-snippets.json",
+                      documentation["run"])
+        self.assertIn("| tee build/runtime-host-validation/documentation-check.log", documentation["run"])
+
+        preserve = next(step for step in steps if step.get("name") == "Preserve Host validation evidence")
+        upload = next(step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@"))
+        self.assertEqual(preserve["if"], "always()")
+        self.assertEqual(upload["if"], "always()")
+        for identity in ("$GITHUB_RUN_ID", "$GITHUB_RUN_ATTEMPT", "$GITHUB_SHA",
+                         "steps.prepare.outcome", "steps.documentation.outcome"):
+            self.assertIn(identity, preserve["run"])
+        self.assertIn("git diff --binary HEAD", preserve["run"])
+        self.assertEqual(upload["with"]["name"],
+                         "runtime-host-validation-${{ github.run_id }}-${{ github.run_attempt }}")
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
+        self.assertIs(upload["with"]["include-hidden-files"], True)
+        for output in (
+            "build/runtime-host/", "build/runtime-host-validation/",
+            "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+            "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json",
+            "build/acceptance/expo-type-declarations/corrections.json",
+        ):
+            self.assertIn(output, upload["with"]["path"].splitlines())
+        for forbidden in (
+            "gh release", "git push", "actions/download-artifact", "actions/cache",
+            "prepare-runtime-core.sh", "assemble-runtime-bundle.sh", "reuse_artifacts_run_id",
+            "secrets.", "GH_TOKEN",
+        ):
+            self.assertNotIn(forbidden, str(host))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -42,6 +42,11 @@ SDK12_INPUTS = {
     "Examples/ActionsLab/generate.py": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
     "Examples/ActionsLab/project.yml": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
 }
+# Exact product18980 preparation inputs; the Spotlight QA project variants are excluded.
+SDK16_INPUTS = {
+    **SDK12_INPUTS,
+    "Examples/ActionsLab/Sources/ActionsLabApp.swift": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
+}
 SDK12_QA_BINDING = {
     "appBundleIdentifier": "il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
     "appGroupIdentifier": "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
@@ -56,6 +61,7 @@ SDK_INPUT_PROFILES = (
         "Examples/ActionsLab/project.yml": "a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185",
     },
     SDK12_INPUTS,
+    SDK16_INPUTS,
 )
 FIXTURE_INPUTS = {
     "HanlinSystemShareLab.swift": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
@@ -78,6 +84,8 @@ APP_INSERTIONS = (
           b"                systemShareFixtureView\n            } else"),
     (2041, b"    }\n        "),
 )
+# The product18980 launch branch shifts only the original closing insertion.
+SDK16_APP_INSERTIONS = (*APP_INSERTIONS[:2], (2227, APP_INSERTIONS[2][1]))
 
 
 def git(root: Path, *arguments: str) -> bytes:
@@ -162,8 +170,12 @@ def prepare_actions_lab(*, sdk_root: Path, sdk_revision: str,
             raise ValueError("Unsupported or missing canonical fixture: " + relative)
 
     fixture = hanlin_root / FIXTURE
+    sdk16 = all(
+        sdk_inputs.get(relative, {}).get("sha256") == expected
+        for relative, expected in SDK16_INPUTS.items()
+    )
     app = (lab / "Sources/ActionsLabApp.swift").read_bytes()
-    for offset, insertion in reversed(APP_INSERTIONS):
+    for offset, insertion in reversed(SDK16_APP_INSERTIONS if sdk16 else APP_INSERTIONS):
         app = app[:offset] + insertion + app[offset:]
     qa_info = plistlib.loads((fixture / "HanlinMiniAppsQA/Info.plist").read_bytes())
     host_info = plistlib.loads((lab / "Info.plist").read_bytes())
@@ -173,7 +185,7 @@ def prepare_actions_lab(*, sdk_root: Path, sdk_revision: str,
         "StorageNamespace": "SystemShareQA/3be487f3",
     } or "HanlinExtensionHost" in host_info:
         raise ValueError("The original host/extension storage binding differs")
-    sdk12_qa = all(
+    sdk12_qa = sdk16 or all(
         sdk_inputs.get(relative, {}).get("sha256") == expected
         for relative, expected in SDK12_INPUTS.items()
     )

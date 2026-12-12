@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "kind": "Root original exporter actual custody acceptance",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "reviewedAtUTC": "2026-12-12T05:17:46Z",
+  "status": "ACCEPTED_ACTUAL_EXPORT_AND_KNOWN_CLOSURE_ONLY",
+  "source": {
+    "role": "exporter",
+    "gitBlob": "342deacb12e78c3bfa9dde09eeb72a13040db551",
+    "bytes": 16636,
+    "sha256": "07ddd1c9e7bab442b7b1db8363a2f51eeea9cf10852fe7cf5771f7189eb874bc"
+  },
+  "authorInputs": {
+    "role": "inputs",
+    "gitBlob": "0868ffccf55efc2233b8e521c9e9c49b15a4413b",
+    "bytes": 11870,
+    "sha256": "f847e6e802878e332c2b8dddcbf3d1594440fe8521e4d3d44914c54429abb577"
+  },
+  "boundInput": {
+    "gitBlob": "32182ec058e3930f2e900a1d755f2d9408bfd872",
+    "bytes": 20520,
+    "sha256": "767ce49803116ac399a61d43d3713f2a6963701a342a48d90583a5c6398a70c5",
+    "fullReadbackExact": true,
+    "onlyAddedKey": "currentRootExecutionBinding",
+    "removingThatKeyAndOriginalSerializationRestoresWholeOriginal": true,
+    "originalAuthorityAndProposalFlagsUnchanged": true,
+    "executionStateAtPublication": "NOT_YET_LAUNCHED",
+    "thisRecordSuppliesLaterActualState": true
+  },
+  "fullObjectsIndependentlyRead": [
+    {
+      "sha": "25907449ebf7700b96b0fe2e1839a707ae6e5caf",
+      "bytes": 16355,
+      "sha256": "fbf0791bbc9442d0e210504f070e50e38f597885af37d54ce8491e6cee403d7b"
+    },
+    {
+      "sha": "f688c5aafeb20bb96ef2e1997597920b5e8b2adc",
+      "bytes": 3126,
+      "sha256": "2b7806fae216f16df0b2f9364ce6f9d0b6e3bd6fad51965703f63bdbe529759e"
+    },
+    {
+      "sha": "7683e6f4a2ffc4862cd0c770774ee7ddbd6e4850",
+      "bytes": 26970,
+      "sha256": "737b1491503dba06308891e862909c79375d759e1cb5ced52d570b8920afdde6"
+    },
+    {
+      "sha": "c664b4ccebf42f444ea3464498074c98b9ac0708",
+      "bytes": 31520,
+      "sha256": "72f261c75403b2b75892401062a085343c0285ac158284bb5aeb2754ce91415a"
+    },
+    {
+      "sha": "d72c8f1bb471df17963121746f8121cfb4bb81ce",
+      "bytes": 13594,
+      "sha256": "b90fa18daa1f12395ecde831b2b9a281fe2e1d7c4bccdd4c540fe4bc146facbf"
+    },
+    {
+      "sha": "32182ec058e3930f2e900a1d755f2d9408bfd872",
+      "bytes": 20520,
+      "sha256": "767ce49803116ac399a61d43d3713f2a6963701a342a48d90583a5c6398a70c5"
+    }
+  ],
+  "mechanicalChecks": {
+    "providerExactStdout": true,
+    "providerExactStdoutIgnoringOneTerminalLF": true,
+    "jobIdentity": true,
+    "actualStatus": true,
+    "custody": true,
+    "rowstream": true,
+    "index": true,
+    "twoCommands": true,
+    "postStdin": true,
+    "limits": true,
+    "noPayloadMutation": true,
+    "independentKnownClosure": true,
+    "bytesHashes": true,
+    "inputWholeInverse": true
+  },
+  "execution": {
+    "job": "job_b730b82a9b8b",
+    "status": "succeeded",
+    "exitCode": 0,
+    "startedUTC": "2026-12-12T04:43:33.244765+00:00",
+    "finishedUTC": "2026-12-12T04:43:39.156991+00:00",
+    "providerSeconds": 5.91,
+    "producerSeconds": 5.824610127019696,
+    "outputTruncated": false,
+    "controller": {
+      "pid": 1576096,
+      "pgid": 1576096,
+      "startTicks": null
+    },
+    "startTicksNotCapturedByOriginalController": true,
+    "childIdentities": [
+      {
+        "pid": 1576101,
+        "expectedPGID": 1576101,
+        "pgid": 1576101,
+        "startTicks": "99010366"
+      },
+      {
+        "pid": 1576107,
+        "expectedPGID": 1576107,
+        "pgid": 1576107,
+        "startTicks": "99010487"
+      }
+    ],
+    "commandCount": 2,
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "--method",
+          "POST",
+          "repos/davidpovarsky/hanlin-ai/git/blobs",
+          "--input",
+          "-"
+        ],
+        "identity": {
+          "pid": 1576101,
+          "expectedPGID": 1576101,
+          "pgid": 1576101,
+          "startTicks": "99010366"
+        },
+        "exit": 0,
+        "seconds": 1.2133180839009583,
+        "failure": null,
+        "stdinBytesExpected": 1898858,
+        "stdinBytesWritten": 1898858,
+        "stdinBrokenPipe": false,
+        "stdinPipeClosed": true,
+        "stdoutBytes": 162,
+        "stdoutSHA256": "103659bd1c97f7a56d914143b01125a430af541e4fc0451f95490293046e0bc8",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ownClosureSamples": [
+          {
+            "atUTC": "2026-12-12T04:43:37.905007+00:00",
+            "knownPIDExists": false,
+            "ownedGroupMembers": []
+          },
+          {
+            "atUTC": "2026-12-12T04:43:38.010448+00:00",
+            "knownPIDExists": false,
+            "ownedGroupMembers": []
+          }
+        ]
+      },
+      {
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "repos/davidpovarsky/hanlin-ai/git/blobs/dba1e103deb75459e97ab166c2705c09339050d3"
+        ],
+        "identity": {
+          "pid": 1576107,
+          "expectedPGID": 1576107,
+          "pgid": 1576107,
+          "startTicks": "99010487"
+        },
+        "exit": 0,
+        "seconds": 0.9393030949868262,
+        "failure": null,
+        "stdinBytesExpected": 0,
+        "stdinBytesWritten": 0,
+        "stdinBrokenPipe": false,
+        "stdinPipeClosed": null,
+        "stdoutBytes": 1962412,
+        "stdoutSHA256": "6c2b4ec21a447681bd8cf3e79560bb7fdb6974fad8220494561718077eaa0985",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ownClosureSamples": [
+          {
+            "atUTC": "2026-12-12T04:43:38.849746+00:00",
+            "knownPIDExists": false,
+            "ownedGroupMembers": []
+          },
+          {
+            "atUTC": "2026-12-12T04:43:38.954466+00:00",
+            "knownPIDExists": false,
+            "ownedGroupMembers": []
+          }
+        ]
+      }
+    ],
+    "wholeHardSeconds": 60,
+    "workSeconds": 55,
+    "apiSeconds": 12,
+    "TERMSeconds": 3,
+    "KILLSeconds": 2,
+    "sampledInclusiveRSSLimit": 134217728,
+    "observedSampledInclusivePeak": 82059264,
+    "notHardOrInstantaneousRssQuota": true
+  },
+  "custody": {
+    "gzip": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "encoding": "gzip",
+      "compressionLevel": 9,
+      "mtime": 0,
+      "headerHex": "1f8b0800000000000203",
+      "bytes": 1424118,
+      "sha256": "fd81ff3cfbdbbae58655b089383f973d41ccb6e2cc4faa9943554a9cd5b3b614",
+      "gitBlob": "dba1e103deb75459e97ab166c2705c09339050d3",
+      "fullReadbackExact": true
+    },
+    "rowStream": {
+      "computedGitBlob": "04707ee936fefd4cc1ff4c11d3e600503e07a434",
+      "bytes": 5106811,
+      "sha256": "ab13e39e8f5832c25f5f95d1c858636b5a8cb0e8876837fd20d2dbe3493f2668",
+      "fileRows": 28872,
+      "directoryRows": 4399,
+      "directBlobPublished": false,
+      "decompressedReadbackExact": true
+    },
+    "totalRows": 33271,
+    "uncompressedLogicalPayloadBytes": 357835652,
+    "index": {
+      "bytes": 8975700,
+      "sha256": "9ead7745c52a7db251cfe4289263c44ecea98bb8aac7567ac3a1500671f39cee",
+      "gitBlob": "e07506df28d6949b60d251f2edaecf03b0e96f31",
+      "metadata": {
+        "device": 26,
+        "inode": 244641,
+        "uid": 999,
+        "gid": 991,
+        "mode": 384,
+        "bytes": 8975700,
+        "nlink": 1,
+        "mtimeNS": "1797013292054881892",
+        "ctimeNS": "1797013292054881892"
+      },
+      "fullStatPreserved": true
+    },
+    "finalIndexFullStatPreserved": true,
+    "rawRowGitIsComputedNotSeparatelyPublished": true,
+    "fullOriginalGetAndGzipDecompressionVerifiedByUnchangedSource": true,
+    "sourceReadOnlyIndexAndNoPayloadTreeRecheck": true
+  },
+  "independentClosure": {
+    "receipt": {
+      "role": "closure",
+      "gitBlob": "d72c8f1bb471df17963121746f8121cfb4bb81ce",
+      "bytes": 13594,
+      "sha256": "b90fa18daa1f12395ecde831b2b9a281fe2e1d7c4bccdd4c540fe4bc146facbf"
+    },
+    "observerSource": {
+      "gitBlob": "98a85a47ee2cc50ed10ed0eb17624bd12b3a9100",
+      "bytes": 2253,
+      "sha256": "4be33c6ad5f6cc77322fcf2cba9f3e85c77efd4d7001a9b0ca3035a4b938627e"
+    },
+    "twoDataOnlyOriginalObserverGroups": [
+      {
+        "before": "known=[{\"role\":\"controller\",\"pid\":1561107,\"pgid\":1561107,\"startTicks\":None},{\"role\":\"positive-receiver\",\"pid\":1561114,\"pgid\":1561114,\"startTicks\":\"98734853\"},{\"role\":\"negative-output-bound-receiver\",\"pid\":1561115,\"pgid\":1561115,\"startTicks\":\"98734905\"}]\n",
+        "after": "known=[{\"role\":\"controller\",\"pid\":1576096,\"pgid\":1576096,\"startTicks\":None},{\"role\":\"original-gh-post\",\"pid\":1576101,\"pgid\":1576101,\"startTicks\":\"99010366\"},{\"role\":\"original-gh-get\",\"pid\":1576107,\"pgid\":1576107,\"startTicks\":\"99010487\"}]\n"
+      },
+      {
+        "before": "ACTUAL_SYNTHETIC_STDIN_INDEPENDENT_KNOWN_PROCESS_CLOSURE",
+        "after": "ACTUAL_INDEX_EXPORT_INDEPENDENT_KNOWN_PROCESS_CLOSURE"
+      }
+    ],
+    "wholeInverseExact": true,
+    "providerSeconds": 0.34,
+    "providerExitCode": 0,
+    "observations": [
+      {
+        "atUTC": "2026-12-12T04:45:00.014626+00:00",
+        "known": [
+          {
+            "role": "controller",
+            "pid": 1576096,
+            "pgid": 1576096,
+            "startTicks": null,
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-post",
+            "pid": 1576101,
+            "pgid": 1576101,
+            "startTicks": "99010366",
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-get",
+            "pid": 1576107,
+            "pgid": 1576107,
+            "startTicks": "99010487",
+            "PIDExists": false
+          }
+        ],
+        "visibleOwnedGroupMembers": [],
+        "ownedProcessesInspected": 46,
+        "foreignProcessesNotInspected": 165,
+        "deniedVisibility": []
+      },
+      {
+        "atUTC": "2026-12-12T04:45:00.269972+00:00",
+        "known": [
+          {
+            "role": "controller",
+            "pid": 1576096,
+            "pgid": 1576096,
+            "startTicks": null,
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-post",
+            "pid": 1576101,
+            "pgid": 1576101,
+            "startTicks": "99010366",
+            "PIDExists": false
+          },
+          {
+            "role": "original-gh-get",
+            "pid": 1576107,
+            "pgid": 1576107,
+            "startTicks": "99010487",
+            "PIDExists": false
+          }
+        ],
+        "visibleOwnedGroupMembers": [],
+        "ownedProcessesInspected": 46,
+        "foreignProcessesNotInspected": 165,
+        "deniedVisibility": []
+      }
+    ],
+    "allKnownPIDsAndVisibleOwnedGroupsAbsentTwice": true,
+    "noSignals": true,
+    "foreignUIDsNotInspected": true,
+    "arbitraryDetachedDescendantsNotProvenAbsent": true,
+    "observerOwnIndependentClosureNotClaimed": true,
+    "postClosureRAM": 3571609600,
+    "postClosurePrimaryFree": 182870016,
+    "postClosureTmpfsFree": 753418240
+  },
+  "history": {
+    "originalComparisonSource": "f7097c3d4458cc6e0e6b0c845bde5d4926701330",
+    "comparisonReceipt": "17f12efa27a836e765b1f431d3fd348f6a730a94",
+    "comparisonClosure": "4d20eda76983fbb92ecff24c0d3fafeb99a145e6",
+    "originalTruncatedOutputRemainsTruncated": true,
+    "missingCompleteRowsNowDurableFromOriginalIndex": true,
+    "rowstreamMatchesOriginalTerminalSHA256": true,
+    "earlierFailedAttemptsRemainFailures": true,
+    "earlierEntryRefusalRemainsRefusal": true
+  },
+  "boundaries": {
+    "noExporterReplay": true,
+    "noSecondGzipDownload": true,
+    "noPayloadComparisonReplay": true,
+    "noRetirementAuthorization": true,
+    "noNativeOrProductTestClaim": true,
+    "sourceIndexAndPayloadRetained": true,
+    "arbitraryDetachedClosureNotProven": true,
+    "automaticBackupStillRequiredForSeparateRetirement": true
+  },
+  "integration": {
+    "base": "9f15033310f8f0828d95ce6bf8afe4afa303cfb8",
+    "intendedEvidenceDirectory": "docs/miniapp-sdk/evidence/expo-collision-index-custody01",
+    "productSourcesUnchanged": true
+  }
+}

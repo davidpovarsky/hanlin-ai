@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_BRIDGE_INSERT_BYTE_EXACT_SELECTION_SOURCE_PEER",
+  "verdict": "CLEAR_SOURCE_ONLY_NATIVE_NOT_RUN",
+  "reviewer": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "scope": "Independent source review of exactly two product/test blobs and their strict patch, inverses and author membership. No source changes, syntax invocation, tests, host, ref or CI action by this reviewer.",
+  "base": {
+    "exact": true,
+    "commit": "bc1b05757edf45c215a20bb420c8320130ea1ad7",
+    "root": "180ef537e01c74796600d45c05d412edaeff0772",
+    "packages": "5f67b4309e25141377461dca6c75bc4b2cd5df75",
+    "bridge": "b1fc85dd20e09d4444202c397ad31c2e2eca5e24",
+    "completeBridgeEntries": 31,
+    "rows": [
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "927b2801029268b21f42b663452ee4a9f6f2876b",
+        "size": 711,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/927b2801029268b21f42b663452ee4a9f6f2876b",
+        "relativePath": "Package.swift"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3012590cafa556107fe7ad830e39043b323d14cc",
+        "size": 9475,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3012590cafa556107fe7ad830e39043b323d14cc",
+        "relativePath": "Sources/HanlinMiniAppsBridge/MiniAppContracts.swift"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+        "size": 4280,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+        "relativePath": "Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec",
+        "size": 7956,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4ab087c720ba65de6abd4bd7e4ae1f35fab83aec",
+        "relativePath": "Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift"
+      }
+    ]
+  },
+  "operative": {
+    "production": {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+      "mode": "100644",
+      "gitBlob": "8cfb037614ae61303805bd4553d821a78afa13b5",
+      "bytes": 4405,
+      "sha256": "1275bb0e02cc800335b328e90b7c0ddf7dd79fee70cbe7d1afba5ba791a82f1f"
+    },
+    "tests": {
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+      "mode": "100644",
+      "gitBlob": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+      "bytes": 11398,
+      "sha256": "82a662bd511bd1852b7b4ad255fe398f8d5b94613d455de0d3f1ef9a206b7309"
+    },
+    "patch": {
+      "gitBlob": "f599fe3325f7b28488f58a9b96a8429fd9f94374",
+      "bytes": 5015,
+      "sha256": "71ad59cc9b3162b8c0e38168bf645910ffa1de1bbfce94f6eb2cf87b2b196228"
+    },
+    "sourceReceipt": {
+      "gitBlob": "a59ebbf684251673cf8fec2b54395dc7c762dab2",
+      "bytes": 16870,
+      "sha256": "ce534a2c2edc619aba99e33b8a21fdb0a3c0599ad82c4c2c880b29c5e97dcc6f"
+    },
+    "authorReadback": {
+      "gitBlob": "5b55b75c1e288f289ce88d5d8a15daaae4b0cab2",
+      "bytes": 1821,
+      "sha256": "63f56bafc85b30630899cf4905ef4a735352fa4868da3441f19e07572b66a823"
+    }
+  },
+  "fullReadset": [
+    {
+      "role": "production",
+      "gitBlob": "8cfb037614ae61303805bd4553d821a78afa13b5",
+      "bytes": 4405,
+      "sha256": "1275bb0e02cc800335b328e90b7c0ddf7dd79fee70cbe7d1afba5ba791a82f1f"
+    },
+    {
+      "role": "tests",
+      "gitBlob": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+      "bytes": 11398,
+      "sha256": "82a662bd511bd1852b7b4ad255fe398f8d5b94613d455de0d3f1ef9a206b7309"
+    },
+    {
+      "role": "patch",
+      "gitBlob": "f599fe3325f7b28488f58a9b96a8429fd9f94374",
+      "bytes": 5015,
+      "sha256": "71ad59cc9b3162b8c0e38168bf645910ffa1de1bbfce94f6eb2cf87b2b196228"
+    },
+    {
+      "role": "receipt",
+      "gitBlob": "a59ebbf684251673cf8fec2b54395dc7c762dab2",
+      "bytes": 16870,
+      "sha256": "ce534a2c2edc619aba99e33b8a21fdb0a3c0599ad82c4c2c880b29c5e97dcc6f"
+    },
+    {
+      "role": "readback",
+      "gitBlob": "5b55b75c1e288f289ce88d5d8a15daaae4b0cab2",
+      "bytes": 1821,
+      "sha256": "63f56bafc85b30630899cf4905ef4a735352fa4868da3441f19e07572b66a823"
+    },
+    {
+      "role": "oldProduction",
+      "gitBlob": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+      "bytes": 4280,
+      "sha256": "3d70231249f4429c430bc5d442aac87d817896633da2177f1439be6ec647ef28"
+    },
+    {
+      "role": "oldTests",
+      "gitBlob": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec",
+      "bytes": 7956,
+      "sha256": "7df0bc183e28ee4b280f018096dd425698b4e796735c0f4f7c8b5ed3db4287bf"
+    },
+    {
+      "role": "contracts",
+      "gitBlob": "3012590cafa556107fe7ad830e39043b323d14cc",
+      "bytes": 9475,
+      "sha256": "d1626e6b1e50f696444c3fa9a44567c7decdb7689168829762e9b518db6f20b8"
+    },
+    {
+      "role": "package",
+      "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "bytes": 711,
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e"
+    }
+  ],
+  "fullReadsetBytes": 61931,
+  "mechanical": {
+    "groups": [
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+        "byteOffset": 3180,
+        "characterOffset": 3180,
+        "insertedBytes": 125,
+        "fullForwardReverseExact": true,
+        "beforeGit": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+        "afterGit": "8cfb037614ae61303805bd4553d821a78afa13b5"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+        "byteOffset": 7956,
+        "characterOffset": 7897,
+        "insertedBytes": 3442,
+        "fullForwardReverseExact": true,
+        "beforeGit": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec",
+        "afterGit": "1dc45110a679f621b4c157a9947aaab8ded2d85a"
+      }
+    ],
+    "strictFiles": 2,
+    "strictHunks": 2,
+    "strictIndexHashesAndModesExact": true,
+    "wholeForwardReverseExact": true,
+    "completeOldTestPrefixBytes": 7956,
+    "oldTestPrefixSHA256": "7df0bc183e28ee4b280f018096dd425698b4e796735c0f4f7c8b5ed3db4287bf",
+    "testAppendBytes": 3442,
+    "oldMethodNames": [
+      "canonicallyEquivalentDifferentRequestCannotReuseDurableIdentity",
+      "canonicallyEquivalentDifferentResultCannotAcknowledgeAnotherPayload",
+      "byteChangedSelectionWithSameUTF16RangeIsRejected",
+      "exactRetriesPreserveFractionalDateTypedValuesAndDictionaryOrderIndependence"
+    ],
+    "newMethodNames": [
+      "canonicallyEquivalentDifferentRequestCannotReuseDurableIdentity",
+      "canonicallyEquivalentDifferentResultCannotAcknowledgeAnotherPayload",
+      "byteChangedSelectionWithSameUTF16RangeIsRejected",
+      "exactRetriesPreserveFractionalDateTypedValuesAndDictionaryOrderIndependence",
+      "insertRejectsChangedSelectionBytesAndPreservesExistingAdmission"
+    ],
+    "oldExpectMacroSites": 26,
+    "newExpectMacroSites": 38,
+    "countsAreSourceOnly": true,
+    "originalReplaceSelectionGuardReused": true,
+    "errorOrderingPreserved": true,
+    "payloadBytes": 37688,
+    "totalFiveObjectBytes": 39509
+  },
+  "privateRangeHelper": {
+    "exact": true,
+    "bytes": 500,
+    "sha256": "3553b266ae0d0bdecc437d06c9ee0523c01d83d26ee9c29cd4ac243eb38d3515"
+  },
+  "semanticReview": {
+    "publicAPI": "MiniAppTextEditing.applying(_:to:selection:)",
+    "problemConfirmedFromOriginalSource": "The original insert branch validated only the supplied UTF-16 range and inserted at its upper bound; unlike replaceSelection, it did not compare the captured selection bytes with the current range. A stale selection of the same UTF-16 length was therefore admitted by this pure helper.",
+    "patchScope": "A single125-byte guard inside insert reuses the exact existing UTF-8 elementsEqual comparison and original selectionChanged error. Nothing else in production changes.",
+    "ordering": [
+      "Non-success status returns the original text before entering the operation switch.",
+      "For successful insert with a selection, original range validation runs first and still throws invalidSelection for invalid ranges.",
+      "Only after a valid range exists does the new byte comparison throw selectionChanged.",
+      "Only a matching captured selection reaches the original range.upperBound insertion.",
+      "Nil selection retains the original end-of-document position.",
+      "All other operations and every MiniAppPreferences method remain byte-exact."
+    ],
+    "unicode": "The comparison is explicitly UTF-8 byte equality rather than Swift canonical String equality. This matches the adjacent existing replaceSelection contract and the original suite's combining-mark fixtures.",
+    "outputAndHostBoundary": "The public helper returns a value. It does not mutate the host document, store a revision, ACK transport, commit a request receipt or implement a transaction. Hosts remain responsible for current document/revision checks and atomic commit.",
+    "noAPIOrEngineChange": true
+  },
+  "regressionReview": {
+    "suite": "MiniAppBridgeExactPayloadTests",
+    "newMethod": "insertRejectsChangedSelectionBytesAndPreservesExistingAdmission",
+    "construction": "One same-file extension of the existing suite, with the existing Foundation/Testing imports, public MiniAppResult/MiniAppContent/MiniAppTextSelection values and the actual original public applying helper. No injected store, alternative editing implementation, sleeps, concurrency or new fixture engine.",
+    "oldPrefixWholeExact": true,
+    "cases": [
+      {
+        "case": "same_length_hebrew_stale_selection",
+        "meaning": "The changed range remains valid and has the same UTF-16 length as the captured selection; the public helper must throw selectionChanged rather than insert into changed text."
+      },
+      {
+        "case": "canonical_equal_but_byte_different_stale_selection",
+        "meaning": "Reuses original private first/reordered fixtures. Explicit preconditions require Swift canonical equality, equal UTF-16 lengths and distinct UTF-8 bytes; successful insert must reject the changed bytes."
+      },
+      {
+        "case": "unchanged_hebrew_selection",
+        "meaning": "Exact resulting bytes equal prefix + original selected text + insertion + suffix."
+      },
+      {
+        "case": "unchanged_combining_mark_selection",
+        "meaning": "Exact original combining-mark bytes survive insertion at the selected upper bound."
+      },
+      {
+        "case": "nil_selection",
+        "meaning": "Original append-to-end behavior is retained."
+      },
+      {
+        "case": "empty_caret",
+        "meaning": "Zero-length selection with empty captured text still inserts at the existing UTF-16 boundary."
+      },
+      {
+        "case": "invalid_range_precedence",
+        "meaning": "Negative location with mismatched captured text must yield invalidSelection, before byte-comparison admission."
+      },
+      {
+        "case": "cancelled_and_error_statuses",
+        "meaning": "Both original statuses return unchanged exact current text for both stale and invalid selections; four loop iterations through one source assertion site."
+      }
+    ],
+    "baselineMeaningful": "Using the same final test with old0432 production reaches the public insert implementation. The Hebrew and canonical-byte negative #expect(throws:) assertions are expected to record two issues because the old branch returns normally. This is source inference only; no observed baseline or test count is invented.",
+    "candidateExpectation": "The new test's stale selections are rejected and its original-admission controls remain valid. The five-method suite is expected to pass, subject to actual discovery/build/execution on the original route.",
+    "sourceCounts": {
+      "oldDeclaredMethods": 4,
+      "finalDeclaredMethods": 5,
+      "newDeclaredMethods": 1,
+      "oldExpectMacroSites": 26,
+      "finalExpectMacroSites": 38,
+      "newExpectMacroSites": 12,
+      "parameterizedMethodAdded": false,
+      "actualTestsRun": null,
+      "actualIssues": null
+    },
+    "countBoundary": "Macro sites and loop iterations are source facts. They are not independently reported native test passes or parameterized cases."
+  },
+  "swiftCompilePlausibility": {
+    "qualification": "Source-level plausibility only; no Swift compiler or test invocation.",
+    "package": "Exact original927b uses swift-tools-version6.2, Swift6 language mode, iOS27/macOS26 and the existing HanlinMiniAppsBridgeTests target.",
+    "selection": "Actual3012 MiniAppTextSelection has Int location/length, String text and the exact public initializer used by the new fixture; UTF-16 offsets are documented by the original type.",
+    "result": "Actual3012 MiniAppResult defaults to success and accepts the exact requestID/status/operation/items arguments. Existing public text derives from the same single text item used by the regression.",
+    "errors": "MiniAppBridgeError is Error, LocalizedError, Equatable and Sendable and declares both invalidSelection and selectionChanged, compatible with the original #expect(throws:) usage.",
+    "extension": "The new non-parameterized @Test method is in a same-file extension of the existing suite and accesses its existing private first/reordered properties; no new stored properties, access-level changes, imports or async isolation are introduced.",
+    "fixturePositions": "The Hebrew strings have matching selection length. The emoji is before the range and prefix.utf16.count supplies the original NSRange coordinate convention. The combining-mark fixtures use their complete existing UTF-16 ranges.",
+    "noKnownCompileSourceBlocker": true
+  },
+  "ownershipAndRoute": {
+    "scopeAuthority": "Root assigned this isolated source peer after its current Main/A/B/C/Mini no-writer coordination. Those external replies were not fetched by this reviewer; this peer does not manufacture a historical owner release.",
+    "originalDonorReply": "PENDING, as retained by the source receipt; no reply/release is claimed.",
+    "workflowOutsideProductPacket": true,
+    "rootReportedSeparateFilterReview": {
+      "sourcePrefix": "067f",
+      "peerPrefix": "6f525",
+      "independentlyReviewedHere": false
+    },
+    "originalRoute": {
+      "workflowID": 360824688,
+      "scope": "bridge-package",
+      "packagePath": "Packages/HanlinMiniAppsBridge",
+      "packageTestFilter": "MiniAppBridgeExactPayloadTests",
+      "simulatorSuite": "all",
+      "simulatorTests": "",
+      "runnerLabel": "xcode-27"
+    },
+    "sameFinalFixtureCohorts": {
+      "baseline": {
+        "production": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+        "tests": "1dc45110a679f621b4c157a9947aaab8ded2d85a"
+      },
+      "candidate": {
+        "production": "8cfb037614ae61303805bd4553d821a78afa13b5",
+        "tests": "1dc45110a679f621b4c157a9947aaab8ded2d85a"
+      }
+    },
+    "rootOwns": "Exact current integration/preimage checks, workflow-filter intake, any QA commits/refs, native dispatch, actual evidence and acceptance."
+  },
+  "findings": [],
+  "statusBoundaries": {
+    "authoredSource": true,
+    "sourceReviewComplete": true,
+    "compile": false,
+    "syntaxRun": false,
+    "testRun": false,
+    "nativeAcceptance": false,
+    "configuredHostAcceptance": false,
+    "physicalDeviceAcceptance": false,
+    "realShortcutsAcceptance": false,
+    "workflowMutation": false,
+    "refMutation": false,
+    "executionGrant": false
+  }
+}

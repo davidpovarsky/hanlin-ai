@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ACTUAL_CURRENT_7C_HOST_NESTED_ARTIFACT_PEER",
+  "reviewer": "/root/presentation_sdk",
+  "verdict": "CLEAR_ACTUAL_CURRENT_7C_UBUNTU_HOST_DOCS_AND_NESTED_BYTE_JOIN",
+  "subject": {
+    "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+    "sourceTree": "d92293ba23fcf096f4fa9a16693290964ef1872d",
+    "runID": 48824027610,
+    "jobID": 150120269089,
+    "workflowID": 449313138,
+    "artifactID": 16544421348,
+    "collectorJob": "job_dbbd2b483f79",
+    "collectorPID": 1389855,
+    "collectorPGID": 1389855
+  },
+  "actualEvidence": {
+    "originalCollectorResult": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "fb17c630c3f3116b5ac3894164f87ff26a712fe0",
+      "bytes": 39577,
+      "sha256": "9bd0b1362b33e624a7274df1c812a1e88c19bab7ccfdbe21a0e10408d31a7c88"
+    },
+    "independentPhysicalReadback": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "cb912fbfe67beae5f1190c389e70bffa4e7d87ec",
+      "bytes": 1863,
+      "sha256": "83f8cf38198b159b98b352d4c69dc8df2613d276e143058b5ef330be6f54eda5"
+    },
+    "ciRaw": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "7ca517e3a6cef88970f6f7adcc391a0c679cd8d1",
+      "bytes": 87298,
+      "sha256": "728b13f477eb6c68a2ee834b207bdb8e3dad50214637bece3f66395302a88f49"
+    },
+    "ciProvider": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "c2bbd5daf3a52d32acdc346db32a824a0d3250a6",
+      "bytes": 8202,
+      "sha256": "be99585f6521f4f257e286adcab3b31dd0afa72699fe289b30a57e5934fb8c20"
+    },
+    "shippingGuideReport": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "47c7678ec75986c27a9be56cc3b8f79f71b3e78e",
+      "bytes": 21475,
+      "sha256": "88e7b4bda6b4e001f6b823ff8c301c47451fe4ca2c9e5bf60fb3cc60e469981f"
+    },
+    "outerCustodyPeer": {
+      "gitBlob": "5a52f18c37b6183f742c86668cd5471b9e588ce9",
+      "bytes": 16732,
+      "sha256": "02a8d2a3aa383f5933d314eaf5b81c492386d01f4c4e8b1b8b3a135238fad260"
+    }
+  },
+  "sourceBasis": {
+    "collector": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "61ca5cf240ddf620d45813822fbd0b14c8d7ab01",
+      "bytes": 10846,
+      "sha256": "312dac61b61f14124697cfc80da282dac2f8dfb47575a67541d2911f7a4813c3"
+    },
+    "inputs": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "cd501be9e2d719eba4762b918d1a95e627b21047",
+      "bytes": 36052,
+      "sha256": "27d5e9ab0b62ec1fa624705b24e89c5a91eb7bbac27247970283f2ad82f2490e"
+    },
+    "collectorPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "86a613925f636393edad7f2a8f61c35041b82e93",
+      "bytes": 8160,
+      "sha256": "76f38127da810d7b69eebeaa289dfc14259ea5e51202b404b116c8faece1000f",
+      "fullReadbackExact": true
+    },
+    "mapping": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3578d79f5a9a1f64a340f7094326df2fb25b60fa",
+      "bytes": 33773,
+      "sha256": "f27dc5a89ea12c91be95297cd166f2745826bad05574579aef8a2d6d2e30596a"
+    },
+    "completeDerivation": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "1b03cfd62dda28f67947af7edae6d374e8ad57f9",
+      "bytes": 42022,
+      "sha256": "00243d6d6466493f31cb2fd58b96790823fc180aa32a4fd0c7c3e9ca3475672d"
+    },
+    "canonicalExpectedAndActualVector": {
+      "gitBlob": "2bc34333e6ea313534ce1ccacf908e4356ac81b8",
+      "bytes": 78357,
+      "sha256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+      "publicationBoundary": "Preexisting fully-readback derived Git body; actual collector and subsequent physical readback now match its entire canonical bytes/hash identity."
+    },
+    "actualPreparedSourcePatch": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "f9c76dbac63283e99262bd448b2eee20d93209cf",
+      "bytes": 38501,
+      "sha256": "39f1778a91b553d36a39b81b40a6772e8fb2a8efa080ef868f9ed8a4df2b774d"
+    }
+  },
+  "exactActualJoin": {
+    "checks": {
+      "sameSource": true,
+      "sameRun": true,
+      "sameCollectorRoot": true,
+      "outerExpectedExact": true,
+      "outerPriorPhysicalIdentityExact": true,
+      "innerExpectedExact": true,
+      "allEntriesRegular": true,
+      "expandedBytesExact": true,
+      "sourceAndDescriptorExpectedExact": true,
+      "descriptorGateExact": true,
+      "threeEnginesExact": true,
+      "successStatus": true,
+      "outerUnchanged": true,
+      "noProductReplay": true,
+      "initialFreeFloor": true,
+      "initialRAM": true,
+      "finalSpace": true,
+      "finalRAM": true,
+      "allocatedReserve": true,
+      "finalRSS": true,
+      "allReportedBudgets": true,
+      "resultSizeWithinCap": true,
+      "closureNatural0": true,
+      "closureSource": true,
+      "closureResult": true,
+      "closureTwoAbsent": true,
+      "finalAllocationExact": true,
+      "retainedExplicit": true
+    },
+    "outer": {
+      "path": "/dev/shm/shortcuts-host48824027610-custody-3be487f3-01/runtime-host-validation-48824027610-1.zip",
+      "bytes": 86463024,
+      "sha256": "eb876d2d2973839a32a890f5a903f81b455ffa74eaf11eef84eb3b985a93e9b5",
+      "inode": 131593,
+      "mtimeNS": "1797009737824694066"
+    },
+    "inner": {
+      "bytes": 82073467,
+      "sha256": "e7f19bd66dc600e2ab068df310e81d2b0bb99200ad5c81d0a053f4ae18a3b7d2",
+      "entries": 28872,
+      "regularFiles": 28872,
+      "expandedBytes": 357835652,
+      "allCRCsAndSHA256Read": true
+    },
+    "descriptor": {
+      "bytes": 5291613,
+      "sha256": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3",
+      "inputSHA256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+      "sourceInputRows": 466,
+      "sourceInputCanonicalBytes": 78357,
+      "sourceInputExpectedExact": true,
+      "declaredPayloadRows": 25759,
+      "payloadBytesAndSHAExact": true,
+      "noUnexpectedSDKPayloads": true,
+      "engines": [
+        "expo",
+        "nativescript",
+        "scriptwidget"
+      ]
+    },
+    "sourceComparison": {
+      "hostFiles": 48,
+      "topLevelMjs": 42,
+      "guides": 27,
+      "preparedDocuments": 4,
+      "comparedRows": 79,
+      "allExpectedByteSHA256GitAndSourcePathFieldsExact": true,
+      "canonicalComparisonRowsSHA256": "daa0a224f4176e0318774b0393eda165abe912f5f7e1afc0dfecdd21deb1fa35",
+      "comparisonRowsSource": "The complete 79 observed rows are in fb17; expected rows are in 3578. Reviewer independently compared every row, including sourceKind and the executed exactness flags.",
+      "currentAuthoring": {
+        "kind": "host",
+        "archivePath": "miniapp-authoring.mjs",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "bytes": 105489,
+        "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+        "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "expectedExact": true
+      },
+      "preparedRows": [
+        {
+          "kind": "prepared",
+          "archivePath": "MiniAppSDK/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+          "sourcePath": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+          "bytes": 151635,
+          "sha256": "74dc1beb01754a35295b538224b99465ac278b3fd5a073a20a5ccc8dae7feef6",
+          "gitBlob": "882ab0a0ee9de4e1112de7e3259db75be45ff9f9",
+          "expectedExact": true
+        },
+        {
+          "kind": "prepared",
+          "archivePath": "MiniAppSDK/docs/miniapp-sdk/extension-reachability.json",
+          "sourcePath": "docs/miniapp-sdk/extension-reachability.json",
+          "bytes": 244753,
+          "sha256": "8a1747ed047422159a0973a5512113df7d092efda9ea07b8641a578ff6023cba",
+          "gitBlob": "ebab05bec7d443bb6e8ab8ea2f9869cba8c3d1e0",
+          "expectedExact": true
+        },
+        {
+          "kind": "prepared",
+          "archivePath": "MiniAppSDK/docs/miniapp-sdk/extension-reachability.md",
+          "sourcePath": "docs/miniapp-sdk/extension-reachability.md",
+          "bytes": 57099,
+          "sha256": "5cf4fb70965f1f35f4ba0fbd14869299ec268b4b02f6499cecbc2c8ab877acd7",
+          "gitBlob": "fc092cf88c47d96f30e85d6c97f52290df9447ce",
+          "expectedExact": true
+        },
+        {
+          "kind": "prepared",
+          "archivePath": "MiniAppSDK/docs/miniapp-sdk/source-inventory.json",
+          "sourcePath": "docs/miniapp-sdk/source-inventory.json",
+          "bytes": 605150,
+          "sha256": "21f600c7a7d3f7f55e0ed0f0bab51aa301de129d9632bc21eaf00eb339932655",
+          "gitBlob": "fb569199375f43fbeb316ea5770aedef5a7549fe",
+          "expectedExact": true
+        }
+      ]
+    },
+    "objects": [
+      {
+        "file": "miniapp-sdk.json",
+        "path": "/dev/shm/shortcuts-host48824027610-nested-3be487f3-01/miniapp-sdk.json",
+        "bytes": 5291613,
+        "sha256": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3",
+        "gitBlob": "da8d135728b4bb5d2ce807a7f6b174c4812612fe",
+        "independentPhysicalReadbackExact": true
+      },
+      {
+        "file": "sdk-source-inputs.json",
+        "path": "/dev/shm/shortcuts-host48824027610-nested-3be487f3-01/sdk-source-inputs.json",
+        "bytes": 78357,
+        "sha256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+        "gitBlob": "2bc34333e6ea313534ce1ccacf908e4356ac81b8",
+        "independentPhysicalReadbackExact": true
+      },
+      {
+        "file": "nested-archive-index.json",
+        "path": "/dev/shm/shortcuts-host48824027610-nested-3be487f3-01/nested-archive-index.json",
+        "bytes": 8975700,
+        "sha256": "9ead7745c52a7db251cfe4289263c44ecea98bb8aac7567ac3a1500671f39cee",
+        "gitBlob": "e07506df28d6949b60d251f2edaecf03b0e96f31",
+        "independentPhysicalReadbackExact": true
+      },
+      {
+        "file": "prepared-documents.json",
+        "path": "/dev/shm/shortcuts-host48824027610-nested-3be487f3-01/prepared-documents.json",
+        "bytes": 1131939,
+        "sha256": "158915ea198fc1e0f2979e3ddc235a4468da6af366a214c8bc31921473737a5a",
+        "gitBlob": "aa95203dda59b06528aca33a2af492a5e3ffdead",
+        "independentPhysicalReadbackExact": true
+      }
+    ]
+  },
+  "objectPublicationBoundary": {
+    "unpublishedPhysicalIdentities": [
+      "da8d135728b4bb5d2ce807a7f6b174c4812612fe",
+      "e07506df28d6949b60d251f2edaecf03b0e96f31",
+      "aa95203dda59b06528aca33a2af492a5e3ffdead"
+    ],
+    "meaning": "Descriptor, full index and prepared-documents envelope Git identities are computed over actual retained files and are not currently published Git blobs. Reviewer does not claim remote full-body fetches for those three objects. The complete executed result and later independent file-hash readback are actual fetched evidence. No large-object publication is required to reinterpret this distinction.",
+    "separatelyPublishedDerivedDocumentBodiesNowMatched": [
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "gitBlob": "882ab0a0ee9de4e1112de7e3259db75be45ff9f9",
+        "bytes": 151635,
+        "sha256": "74dc1beb01754a35295b538224b99465ac278b3fd5a073a20a5ccc8dae7feef6"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "gitBlob": "ebab05bec7d443bb6e8ab8ea2f9869cba8c3d1e0",
+        "bytes": 244753,
+        "sha256": "8a1747ed047422159a0973a5512113df7d092efda9ea07b8641a578ff6023cba"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "gitBlob": "fc092cf88c47d96f30e85d6c97f52290df9447ce",
+        "bytes": 57099,
+        "sha256": "5cf4fb70965f1f35f4ba0fbd14869299ec268b4b02f6499cecbc2c8ab877acd7"
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "gitBlob": "fb569199375f43fbeb316ea5770aedef5a7549fe",
+        "bytes": 605150,
+        "sha256": "21f600c7a7d3f7f55e0ed0f0bab51aa301de129d9632bc21eaf00eb339932655"
+      }
+    ],
+    "expoPointerMetadata": "Only the three engine names and original engine TypeScript/config path-membership gates are available in the current compact receipts. Detailed Expo pointer metadata is pending Root's bounded read-only extraction; no native binary, fixture or cross-source compatibility is inferred."
+  },
+  "physicalAndResourceJoin": {
+    "naturalExit": 0,
+    "jobStartedUTC": "2026-12-11T18:21:26.130030+00:00",
+    "jobFinishedUTC": "2026-12-11T18:21:32.523760+00:00",
+    "resultStartedUTC": "2026-12-11T18:21:26.206280+00:00",
+    "resultFinishedUTC": "2026-12-11T18:21:32.421197+00:00",
+    "observations": [
+      {
+        "atUTC": "2026-12-11T18:24:11.643399+00:00",
+        "pidAbsent": true,
+        "processGroupAbsent": true
+      },
+      {
+        "atUTC": "2026-12-11T18:24:12.043735+00:00",
+        "pidAbsent": true,
+        "processGroupAbsent": true
+      }
+    ],
+    "observerPID": 1390581,
+    "sourceHasNoSubprocessCreation": true,
+    "initialTmpfsFreeBytes": 2289938432,
+    "initialAvailableRAM": 5146013696,
+    "maxRSSBytes": 216735744,
+    "metadataWrittenBytes": 15477609,
+    "allocatedBeforeReceipt": 15486976,
+    "receiptBytes": 39577,
+    "receiptAllocationBytes": 40960,
+    "physicalAllocatedAfterReceipt": 15527936,
+    "finalTmpfsFreeBeforeReceipt": 2274451456,
+    "finalAvailableRAM": 4988698624,
+    "closureTmpfsFree": 2760757248,
+    "allOriginalBudgetChecks": {
+      "allocatedWithMaxReceiptWithin64MiB": true,
+      "freeWithMaxReceiptAtLeast512MiB": true,
+      "availableRAMAtLeast1GiB": true,
+      "maxRSSWithin512MiB": true
+    },
+    "root": "/dev/shm/shortcuts-host48824027610-nested-3be487f3-01",
+    "retainedCustodyNotFreed": true,
+    "closureScope": "The actual envelope attributes two absent PID/PG observations to this linked collector result/job. Reviewer made no host observation. Current system free-space movements are not attributed solely to this collector."
+  },
+  "ciAndGuideJoin": {
+    "rawAndProviderSourceExact": true,
+    "fullHost": {
+      "tests": 354,
+      "pass": 353,
+      "fail": 0,
+      "skipped": 1,
+      "exactSkip": "actual Node job crosses 300 seconds with no hidden deadline",
+      "rawCountsExact": true
+    },
+    "existingAuthoringCallbacks": [
+      {
+        "name": "real TypeScript reports semantic errors with original source locations",
+        "passRecordPresent": true
+      },
+      {
+        "name": "validation uses actual original package declarations from the supplied SDK",
+        "passRecordPresent": true
+      },
+      {
+        "name": "NativeScript package emits a runnable ESM graph and retains exact editable sources",
+        "passRecordPresent": true
+      },
+      {
+        "name": "NativeScript preserves authored CommonJS JavaScript and its source-map mode",
+        "passRecordPresent": true
+      },
+      {
+        "name": "import rechecks retained source and ignores a stale successful report",
+        "passRecordPresent": true
+      },
+      {
+        "name": "ScriptWidget keeps original source and its explicit ABI declaration",
+        "passRecordPresent": true
+      },
+      {
+        "name": "failed typecheck emits no package",
+        "passRecordPresent": true
+      },
+      {
+        "name": "a requested existing output directory is preserved",
+        "passRecordPresent": true
+      },
+      {
+        "name": "SDK discovery reads its real manifest and requested documentation",
+        "passRecordPresent": true
+      },
+      {
+        "name": "bundle-only imports do not receive a fabricated source typecheck pass",
+        "passRecordPresent": true
+      },
+      {
+        "name": "modified compiled output is rejected even when retained TypeScript is still valid",
+        "passRecordPresent": true
+      },
+      {
+        "name": "the real CLI archives and revalidates retained source, diagnostics and output identity",
+        "passRecordPresent": true
+      },
+      {
+        "name": "compiler-used sources named build or dist survive source retention and archive revalidation",
+        "passRecordPresent": true
+      },
+      {
+        "name": "NativeScript preserves the original npm runtime package rather than leaving an unresolved bare import",
+        "passRecordPresent": true
+      },
+      {
+        "name": "dedicated assistant build preserves the app entry without executing it and validates named exports",
+        "passRecordPresent": true
+      },
+      {
+        "name": "widget Host metadata validates both app engines and preserves ordinary JSON or explicit null through build",
+        "passRecordPresent": true
+      },
+      {
+        "name": "invalid widget Host declarations return structured diagnostics and never create a package",
+        "passRecordPresent": true
+      },
+      {
+        "name": "the exported system-surface declaration is checked by the real TypeScript compiler",
+        "passRecordPresent": true
+      },
+      {
+        "name": "prepared capture and Spotlight actions validate against each containing app engine",
+        "passRecordPresent": true
+      },
+      {
+        "name": "invalid prepared capture actions stop packaging with actionable source diagnostics",
+        "passRecordPresent": true
+      },
+      {
+        "name": "system native presentations require keyboard and notification source declarations",
+        "passRecordPresent": true
+      },
+      {
+        "name": "custom output inside the source project is excluded from retained authoring sources",
+        "passRecordPresent": true
+      },
+      {
+        "name": "retained source rejects a link outside the authored project and cleans only its new output",
+        "passRecordPresent": true
+      },
+      {
+        "name": "retained source materializes internal relative links without collecting aliased build output",
+        "passRecordPresent": true
+      },
+      {
+        "name": "resource selection excludes the whole canonical package output from source and runtime resources",
+        "passRecordPresent": true
+      },
+      {
+        "name": "authoring build receipt failure cannot publish success or keep its partial package",
+        "passRecordPresent": true
+      },
+      {
+        "name": "authoring build receipt success agrees with the returned package and survives revalidation",
+        "passRecordPresent": true
+      },
+      {
+        "name": "OpenUI native presentations preserve original source and exact profile through authoring",
+        "passRecordPresent": true
+      },
+      {
+        "name": "OpenUI native declarations reject invalid profile pins and widget-only fields",
+        "passRecordPresent": true
+      },
+      {
+        "name": "OpenUI native sources retain original path containment and reject invalid text envelopes",
+        "passRecordPresent": true
+      },
+      {
+        "name": "native widget presentation discriminators preserve legacy declarations and reject unknown types",
+        "passRecordPresent": true
+      },
+      {
+        "name": "OpenUI package copies refuse generated files and directory or ancestor conflicts",
+        "passRecordPresent": true
+      },
+      {
+        "name": "OpenUI package copies preserve retained sources and future authoring receipts",
+        "passRecordPresent": true
+      },
+      {
+        "name": "OpenUI final resource copying cannot replace a prepared package manifest",
+        "passRecordPresent": true
+      },
+      {
+        "name": "OpenUI copies preserve identical resources and ordinary sibling names",
+        "passRecordPresent": true
+      },
+      {
+        "name": "OpenUI protected paths use the original archive collision identity",
+        "passRecordPresent": true
+      },
+      {
+        "name": "OpenUI archive identity comparison preserves raw ordinary sibling paths",
+        "passRecordPresent": true
+      },
+      {
+        "name": "NativeScript ignores local require bindings without hiding unbound packages in another emitted file",
+        "passRecordPresent": true
+      },
+      {
+        "name": "NativeScript retains undeclared packages loaded by a genuine createRequire binding",
+        "passRecordPresent": true
+      },
+      {
+        "name": "NativeScript retains packages loaded through a renamed createRequire binding",
+        "passRecordPresent": true
+      },
+      {
+        "name": "NativeScript retains packages loaded through an alias of a genuine loader",
+        "passRecordPresent": true
+      }
+    ],
+    "mainJobSuccess": true,
+    "sixOtherJobsSkipped": true,
+    "providerArchiveTupleExact": true,
+    "guide": {
+      "status": "EXECUTED_PASS",
+      "sourceBlocks": 14,
+      "jsonBlocks": 7,
+      "excludedBlocks": 10,
+      "registeredBlocks": 31,
+      "projects": 4,
+      "allEarlierExactGuideJoinChecks": {
+        "all31UniqueRows": true,
+        "allInventoryIds": true,
+        "counts14Source7JSON10Excluded": true,
+        "all4ProjectsPass": true,
+        "SDKReportHashJoin": true,
+        "sourceControlsExact": true,
+        "allSixSourceGuideHashesHistoricalExact": true,
+        "all31SnippetAndContextHashesHistoricalExact": true,
+        "exclusionsAndNativeBoundaryExact": true
+      },
+      "sdk": {
+        "manifestSHA256": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3",
+        "inputSHA256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2"
+      },
+      "scope": "Static authoring examples in the six inventoried current public guides"
+    },
+    "originalCIOnly": true,
+    "noTestReplay": true
+  },
+  "acceptanceScope": [
+    "The original run on exact 7c produced 354 Host tests: 353 passed, zero failed, and the one named greater-than-300-second opt-in test remained skipped. All 41 existing authoring callbacks have actual PASS lines.",
+    "The original shipping-document checker passed its 14 source snippets, seven JSON examples and four projects. Its ten exclusions and existing NativeScript declaration-check limitation remain as recorded.",
+    "The actual artifact provider digest matches the unchanged retained outer ZIP; the exact inner ZIP was fully streamed by the independently reviewed new collector.",
+    "All 28872 actual inner entries are regular files, eliminating a directory-content ambiguity for this observed archive. Their expanded total is 357835652 bytes. The executed CRC/SHA/Git scan, descriptor hash, all 25759 payload rows and exact no-extra set gate passed.",
+    "The actual ordered 466-row source vector matches the full canonical derivation. All 48 archived Host files, 27 guides and four prepared documents match the source and exact-patch expectations.",
+    "This closes the current Ubuntu Host/docs and nested byte/source-evidence join. It does not turn the data collector into an original producer or a freshly executed source fingerprint."
+  ],
+  "preservedLimits": [
+    "No source/test/native code or archive contents were executed by this review or the data-only collector.",
+    "The collector is newly explicit and separately reviewed; the unrecovered old inspection-wrapper text is neither reused nor required for this acceptance.",
+    "The complete 510-to-7c source delta and actual four-document patch support the canonical expected vector. The earlier proof did not independently fetch every unarchived input body, and this review does not claim otherwise.",
+    "No fresh runtime_host_archive.py validation or stage-sdk.mjs fingerprint process was run. The original product validator and its source contract remain unchanged.",
+    "Host resource metadata, original installer provenance, native catalog/pins and Node package platform constraints retain their original separate meanings. No Mac importer eligibility or native build/device/UI/Shortcuts/Snippet/Share result is accepted.",
+    "The artifact belongs to 7c, not Notebook473 or its later callback-audit descendant. It does not supply a matching Notebook package or repair that owner's resource pipeline.",
+    "The newly composed b941/1ae donor pair is separate and is not qualified by these 41 existing callback results.",
+    "The ZIP and large collector metadata remain retained volatile tmpfs custody, not durable encrypted archive storage. Actual retained bytes remain accounted for."
+  ],
+  "operations": {
+    "gitMetadataAndUTF8EvidenceReads": true,
+    "independentPureJSComparisons": true,
+    "hostCalls": 0,
+    "binaryDownloads": 0,
+    "archiveExtraction": 0,
+    "productOrFingerprintExecution": 0,
+    "testReplay": 0,
+    "refs": 0,
+    "grants": 0,
+    "writeScope": "One immutable unreferenced actual peer with exact full readback."
+  }
+}
