@@ -263,10 +263,17 @@ import HanlinLocalization
                 } else { unavailable }
             case "MotionCheck":
                 if let checked = p["checked"]?.bool {
+                    let label = text("label").flatMap { $0.isEmpty ? nil : $0 }
                     HStack(spacing: 12) {
                         AnimatedCheckmark(isChecked: checked).frame(width: 40, height: 40)
-                        caption(text("label"))
+                        caption(label)
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(label.map { Text(verbatim: $0) }
+                        ?? Text("Status", bundle: HanlinLocalization.bundle))
+                    .accessibilityValue(checked
+                        ? Text("Completed", bundle: HanlinLocalization.bundle)
+                        : Text("Not completed", bundle: HanlinLocalization.bundle))
                 } else { unavailable }
             case "MotionBoard":
                 if let value = text("text", maxLength: 12), !value.isEmpty {
