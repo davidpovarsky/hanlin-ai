@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent source-only review",
+  "reviewer": "editor_ud_recovery / agent-be124d18093f4c47ba0bcb1781de807a",
+  "verdict": "SOURCE_CLEAR",
+  "scope": "Root's sole original78de transport adaptation for the exact seven closed35bc source-bare retirement controller451b. This review does not admit or execute a Mac operation.",
+  "transport": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control/TRANSPORT-CONDITIONAL-TEMPLATE.py",
+    "sha256": "fde4e88f75c1cefb7fb6790fac15fd32b4dfd4891eede0a65bd011daae2c2440",
+    "bytes": 6962,
+    "bindingSHA256": "3d250c648138972a405c0890b8e9bbad2c54a79ece7fc112cb244d8df2989399",
+    "diffSHA256": "39ef6b9670b28816915e44dc7813c7f4ada6639b1f95dbce23fb49edaa7f3336"
+  },
+  "original": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/TRANSPORT-QUALIFY.py",
+    "sha256": "78de414314d654bbc4836b9e7e3559bd57473800d28a3473b2ff89971176fe35",
+    "bytes": 6577
+  },
+  "mechanical": {
+    "completeUnifiedDiffByteExact": true,
+    "functions": {
+      "save": {
+        "equal": true,
+        "originalSHA256": "0edac65bd20876f528f049e22e386460e23e14091fdb83389787702d32e5f487",
+        "candidateSHA256": "0edac65bd20876f528f049e22e386460e23e14091fdb83389787702d32e5f487"
+      },
+      "notice": {
+        "equal": false,
+        "originalSHA256": "507034df42a52711792795bc9426aaa349b889a73f999f21d67c495c7b134345",
+        "candidateSHA256": "d73b661b7ae85a776a6509a150de18bf6afc905aee4899eba76a13ab8b21a62f"
+      },
+      "call": {
+        "equal": true,
+        "originalSHA256": "efc449dd090958966500a042034e6fd1c4b07556fa97649399ec2255cb806b16",
+        "candidateSHA256": "efc449dd090958966500a042034e6fd1c4b07556fa97649399ec2255cb806b16"
+      }
+    },
+    "noticeChange": "Only actual sending owner changes from Inspector to Root; operation-specific message text changes at the original call sites."
+  },
+  "controller": {
+    "sha256": "451b369f33bf417ab343688601e5a99315809ab495188c1920bfb45575aca932",
+    "reviewSHA256": "d65510868d8de7e8235b3fb5dc487814df345357c03f64dd355d78a3dd45c38d",
+    "reviewPublication": "c05b27ff58d4178621450106b1a6b20bdd54683c",
+    "sourcePublication": "339203e32c1f72bd823ae17cf823e03007073f43"
+  },
+  "findings": [
+    {
+      "area": "Identity and scope",
+      "result": "The local worker source is authenticated before staging. The fixed evidence and native paths name only owned35bc-source-bare-retirement-01. Staging requires the existing owned parent and a new evidence directory. The exact controller performs all five original lock and protected-source/lease/APP20 checks."
+    },
+    {
+      "area": "Actual peer admission",
+      "result": "The external peer file must be a regular non-symlink input, observed within180 seconds and before its explicit startByEpoch. Owner, operation scope, .5GiB RAM,16MiB NEW and nonempty actual disposition/custody receipt are checked. The saved exact JSON SHA is sent to the original worker; worker still enforces OS/ordinary floors and actual-peer capacity. UNBOUND source metadata is not an actual admission."
+    },
+    {
+      "area": "Clock and original custody",
+      "result": "One180-second wall-clock deadline starts before staging and reaches the worker and --close unchanged. The reviewed worker derives active_deadline=deadline-35. Original private-process-group stream, timeout signals, wait/reap,12-second physical call and8-second raw mirror are unchanged. No clock reset or longer child limit is introduced."
+    },
+    {
+      "area": "Entry and return",
+      "result": "The entry notice follows an actual worker entry line. After worker terminal/reap, the original automatic close is invoked regardless of the worker's exit code. FULL requires closer exit0 and state PHYSICALLY_CLOSED; that closer independently checks PID/privatePG absence twice, five lock availability, protected bytes and retained canonical/borrower metadata."
+    },
+    {
+      "area": "Truthful disposition",
+      "result": "Physical return is not reclassified as retirement success. qualificationStatus is carried from actual RESULT, so refused/no-eligible/partial states remain distinguishable. RawMirrorExit is retained separately and a failed mirror is not silently labeled successful. Any unproved physical return remains NOT_RETURNED_UNLESS_PHYSICAL_PROVED. No freed-byte or native-test claim is added."
+    }
+  ],
+  "limits": {
+    "macOperation": "NOT_RUN_BY_REVIEWER",
+    "runtimeEligibility": "NOT_ESTABLISHED",
+    "actualPeakOrReclaim": "NOT_ESTABLISHED",
+    "tests": "NOT_RUN",
+    "currentPeerBinding": "REQUIRED_BEFORE_ROOT_EXECUTION",
+    "unchangedOriginalTransportLimit": "This source review does not promise that any finite deadline will succeed. A timeout or incomplete closer must retain its actual refusal/unknown state."
+  },
+  "actionsByReviewer": [
+    "Read frozen candidate/delta/binding and authenticated original source on GCP.",
+    "Recomputed complete unified diff and function identities without executing controller or transport.",
+    "Published only this review on the existing owned evidence branch."
+  ],
+  "reviewedAt": "2026-12-12T10:30:58.119516+00:00"
+}
