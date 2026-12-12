@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "state": "SOURCE_CLEAR_TESTS_NOT_RUN",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "scope": "Independent review of only two new Torah declaration tests and the original APIs/fixture they invoke. Production leaf review belongs to root.",
+  "base": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+  "worktree": "/mnt/development/projects/hanlin-torah-declaration-api-5d1c1ec6",
+  "sources": [
+    {
+      "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolDeclarationTests.swift",
+      "sha256": "ffe62acb69d9b4130bad41c04e0687db0f5a412d31e6a3f532403a5f2b05a661",
+      "bytes": 4317
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/TorahToolsFixtures.swift",
+      "sha256": "9da72f07d5ecd16ee2d4e1dd770d6d0d7f4ecdddede761cf6a73f962e55ba53b",
+      "bytes": 9989
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift",
+      "sha256": "92fd387ceb81fb3d42fae9117ca3cc12bd4c34d65642f492eae86abe391951f9",
+      "bytes": 6468
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolContributor.swift",
+      "sha256": "50226c8fa0a84a0f6e52f19c51d5e103146b6bdeffda9c5b45962c10db9a78d7"
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+      "sha256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c"
+    }
+  ],
+  "cases": [
+    {
+      "name": "declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork",
+      "finding": "Calls the public declaration accessor before constructing the existing domain fixture. The original fixture has text access and a real registered synthetic search capability plus native insertion callback; the original contributor therefore admits all four routes. Count, alias set, logical route, descriptor, write guarantee and complete original schema Data are compared. Search callback records a test failure if entered; actor reads/nativeCalls remain zero."
+    },
+    {
+      "name": "declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority",
+      "finding": "The original fixture without search/native writer admits only read/cite despite the public declarations. Actual direct original quote execution returns notDispatched/operationUnavailable, and after deny(), original catalog throws denied while actual read execution returns notDispatched/permissionDenied. Both actor counters remain zero."
+    }
+  ],
+  "apiChecks": [
+    "New test file uses ordinary import HanlinTorahTools for the new public API. Existing fixture's original @testable helper remains unchanged.",
+    "Public declaration(for:) returns the same HanlinHostTool from existing HanlinTorahToolDefinition; allCases and original operation values are used.",
+    "Original tools(for:alongside:) independently reads catalogAccess twice, verifies context/capabilities/native anchor, and admits only available operations.",
+    "Original execute path checks nativeQuoteInsertion, native anchor and expected revision before entering registry.citation. This is why the missing-writer test's zero-read assertion is meaningful.",
+    "Original requireAccess invokes the fixture's denied authority before provider entry; failure mapping retains permissionDenied and notDispatched.",
+    "Original existing tests already use the same Swift Testing async throws-value expectation syntax.",
+    "No Task, continuation, external file, network/native runtime or manually retained child is added by these two tests; awaited original fixture operations finish within each test."
+  ],
+  "concreteBlockers": [],
+  "limits": [
+    "These are explicitly synthetic domain-boundary tests, not physical corpus, registered production Application, native editor, signed app or live provider acceptance.",
+    "The missing-search-provider negative is a catalog admission assertion, not an exhaustive direct search-execution cohort.",
+    "Provider zero-work assertions cover the installed fixture callbacks; they are not a global network counter.",
+    "No import/execution, Swift parser/compiler, unit/native test, Mac or CI probe was performed by this reviewer."
+  ],
+  "sealedAtUTC": "2026-12-12T13:09:50.391444+00:00"
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "at": "2026-12-12T13:04:14.229216+00:00",
+  "reviewStatus": "PENDING_INDEPENDENT_SOURCE_REVIEW",
+  "worktree": "/mnt/development/projects/hanlin-torah-declaration-api-5d1c1ec6",
+  "branch": "feat/original-torah-declarations-20261212-5d1c1ec6",
+  "parent": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+  "parentTree": "45b7103e6429c25eb706424239f0d260a6c480a6",
+  "parentParent": "05bc8f601ee15f647218a09008711f1a462ad503",
+  "originalSchema": {
+    "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift",
+    "gitBlob": "ef9892904b27259766a68b3bc9d9ae7d4eae0643",
+    "sha256": "38ffee4715602ff30e8fc0bd1613d5f14c3f68fb1e3dac36d6de24a9eb33dfdb",
+    "bytes": 5966
+  },
+  "files": [
+    {
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift",
+      "sha256": "92fd387ceb81fb3d42fae9117ca3cc12bd4c34d65642f492eae86abe391951f9",
+      "gitBlob": "c44caa31c97249b41bfb4ad038ae7d220ad54b00",
+      "bytes": 6468
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolDeclarationTests.swift",
+      "sha256": "ffe62acb69d9b4130bad41c04e0687db0f5a412d31e6a3f532403a5f2b05a661",
+      "gitBlob": "f7ff8586426ef39a0ac9eaefc53ad7a57a581a7d",
+      "bytes": 4317
+    },
+    {
+      "path": "docs/continuation-20261212/original-torah-declaration-api/README.md",
+      "sha256": "dba7ad0496bfcff5f9a1dea749fed87bab6d5225b8ece862cbe673d5bf6b6dac",
+      "gitBlob": "d20c0a0785c712aa638e75991c2210f30dfe1860",
+      "bytes": 3198
+    }
+  ],
+  "unchangedOriginalPackageFiles": [
+    {
+      "path": "Packages/HanlinTorahTools/Package.swift",
+      "sha256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+      "bytes": 1727,
+      "unchanged": true
+    },
+    {
+      "path": "Packages/HanlinTorahTools/README.md",
+      "sha256": "37d8248538537af89d11a58b74b73b15cc1a7b50e24c0ed77b793256f3c24e1b",
+      "bytes": 8913,
+      "unchanged": true
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahHostAuthority.swift",
+      "sha256": "0c692364c905ad69aebd1ab1567a09d400d7df579c48d48a1e585da2ed273a90",
+      "bytes": 4109,
+      "unchanged": true
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolContributor.swift",
+      "sha256": "50226c8fa0a84a0f6e52f19c51d5e103146b6bdeffda9c5b45962c10db9a78d7",
+      "bytes": 18613,
+      "unchanged": true
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+      "sha256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c",
+      "bytes": 11573,
+      "unchanged": true
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/TorahToolsFixtures.swift",
+      "sha256": "9da72f07d5ecd16ee2d4e1dd770d6d0d7f4ecdddede761cf6a73f962e55ba53b",
+      "bytes": 9989,
+      "unchanged": true
+    }
+  ],
+  "publicAPI": "HanlinTorahToolSchema.declaration(for: HanlinTorahOperation) throws -> HanlinHostTool",
+  "sourceDelta": "Public visibility of the existing schema enum plus one metadata accessor calling the unchanged original definition. Original definition/data/metadata bodies byte-exact.",
+  "inverseReproducesOriginalSchema": true,
+  "newTestMethods": 2,
+  "originalTestMethods": 13,
+  "compiler": "NOT_RUN",
+  "nativeTests": "NOT_RUN",
+  "macActions": 0,
+  "ciActions": 0,
+  "diff": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-torah-declaration-api-01/SOURCE-CANDIDATE01.diff",
+    "sha256": "f58fe45bba52f8c2ed63b0607144fdfca6544e25f16e0af0410a4d248cba9828",
+    "bytes": 9579
+  },
+  "sourceWhitespace": "CLEAR",
+  "executionAuthority": "Unchanged original contributor/provider/Host/dispatcher/consent/native-anchor gates. Declaration alone grants none.",
+  "producerIntegration": "H owns actual pre-session prepare/refresh selection and ten existing application paths; this leaf does not implement migration or repin Notebook."
+}
