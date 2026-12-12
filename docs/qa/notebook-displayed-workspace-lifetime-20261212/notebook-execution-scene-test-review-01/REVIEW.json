@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CLEAR_TEST_AND_FIXTURE_REVIEW_NATIVE_PENDING",
+  "reviewer": "editor_ud_recovery",
+  "scope": "Independent bounded read of the four new execution-scene tests and fixture migration. Parent owns production review.",
+  "candidate": {
+    "worktree": "/mnt/development/projects/notebook-hanlin-lifetime-intake-5d1c1ec6",
+    "base": "6fece4444f8951033d8b451ed31f0e0b0f829d84",
+    "sourceBindingSHA256": "7925142c405ac6e7dbbb54308047d34c29a4ae18fde656901a7bf1f23b60d192",
+    "diffSHA256": "34f8e46d70f9f79d7b6db9e2beeae1030b7d88625e70a101b83df8babcfe124e",
+    "testSHA256": "2ff596be16c000ac9a1e9024c63602a19f45b77dfcf21395e745a001a0b2e21b",
+    "files": [
+      {
+        "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+        "bytes": 15005,
+        "sha256": "344477be8f4bad37060ae3aaade0f6aef9990fb9a59b2abe3ad51f68419a39e8",
+        "indexByteIdentical": true
+      },
+      {
+        "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+        "bytes": 5012,
+        "sha256": "13668dba4d88d09e04d294e4d45dab4e6277a0d6883f79fef893e497d860b24a",
+        "indexByteIdentical": true
+      },
+      {
+        "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinExecutionScene.swift",
+        "bytes": 1453,
+        "sha256": "812d443d003118a7da71bf3864a478bf6760e58a284c7b5083fb7c9a8a8ef5ee",
+        "indexByteIdentical": true
+      },
+      {
+        "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+        "bytes": 26351,
+        "sha256": "2ff596be16c000ac9a1e9024c63602a19f45b77dfcf21395e745a001a0b2e21b",
+        "indexByteIdentical": true
+      }
+    ]
+  },
+  "baseline": {
+    "notebook": "5a4424bcc6974643e8229cdf5fd3268e8f999ea2",
+    "testSHA256": "dceaf022bebe8a11ba5ebc6d8a3c300c34a12fc664a94d2ef7315a6ee4ac50e0",
+    "producer": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+    "originalSceneAPI": {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAIReceivingWindowRoot.swift",
+      "sha256": "0fea8dffebffd8b16b92bb440c9a7effe2f6259da6efd594212a4382f6a6c65e",
+      "symbol": "View.hanlinAIExecutionScene(_:)"
+    }
+  },
+  "mechanical": {
+    "allSevenOriginalMethodBodiesByteIdentical": true,
+    "methodExtraction": "From the four-space-indented func declaration through its four-space-indented closing brace; excludes trailing whitespace outside the method.",
+    "comparisons": [
+      {
+        "name": "testOneSuppliedLifetimeCannotBeClaimedByTwoInstallationsBeforeMount",
+        "byteIdentical": true,
+        "bytes": 826,
+        "sha256": "7b83dafea6388e4c715acaf570a440fe4561bb5d423c12137288c72134a05d02"
+      },
+      {
+        "name": "testRealConversationChildCoverPreservesOwnerUntilKitRetires",
+        "byteIdentical": true,
+        "bytes": 1505,
+        "sha256": "249a160a1e21d02e2521a1cc0534e2f6a1af9690c0ec5226c6db96bfacd17f9e"
+      },
+      {
+        "name": "testFactoryReplacementWaitsForExactDisplayedOwnerAndHostServices",
+        "byteIdentical": true,
+        "bytes": 1030,
+        "sha256": "b1ed1344fc8f65486c05d884b8adb3a28f5260c908e84975c95b710df0b94481"
+      },
+      {
+        "name": "testTerminalJoinRetainsOriginalFailureAndStillDrainsTaskAndServices",
+        "byteIdentical": true,
+        "bytes": 2666,
+        "sha256": "55ef269b6d952957109d38c4c4d2256543c1a976f32b6c4a9deb9f4e5c3a6103"
+      },
+      {
+        "name": "testLateFactoryCompletionAfterKitRetirementDrainsWithoutMounting",
+        "byteIdentical": true,
+        "bytes": 1168,
+        "sha256": "ef3a2197cf5d826489c281e6c963c703147fd61fe3541ac7a6171fa6aecdf43a"
+      },
+      {
+        "name": "testRetiredNativeBindingRemainsDeniedBySuppliedLifetimeAndInstallation",
+        "byteIdentical": true,
+        "bytes": 469,
+        "sha256": "12de014feb31216c7c8250279c1c951460e014a162e5b56eb0590ad50cf66590"
+      },
+      {
+        "name": "testDeletedCanonicalConversationCannotBeReplacedByItsIdentifier",
+        "byteIdentical": true,
+        "bytes": 738,
+        "sha256": "cb9ad4f758f2a294040728c56f26baabce2888cb0a128f7d8e41babe77819a93"
+      }
+    ],
+    "originalCount": 7,
+    "currentCount": 11,
+    "diffByteIdenticalToIndex": true,
+    "allFourSourceAndIndexHashesMatchBinding": true,
+    "gitDiffCheck": true
+  },
+  "newCases": [
+    {
+      "name": "testFactoryWaitsForRealSceneAndBindsSameOriginalExecutionIdentity",
+      "observations": "Factory remains unentered while the mounted root supplies no scene identity. Supplying the retained native conversation-window UUID issues exactly that scope once, binds the original lifetime and preserves binding/window association; it explicitly differs from the captured selection identifier."
+    },
+    {
+      "name": "testSuppliedLifetimeForAnotherSceneIsDrainedWithoutMounting",
+      "observations": "A supplier returning the fixture's lifetime for another scene is claimed then rejected and drained once; it never binds. The canonical conversation and native binding remain readable."
+    },
+    {
+      "name": "testMountedSceneReplacementRetiresOnlyTheOriginalDisplayedOwner",
+      "observations": "Changing the mounted root scene invalidates and drains only the retained original lifetime, refuses later mounted validation and creates no second supplier entry. The note remains unchanged."
+    },
+    {
+      "name": "testSceneReplacementDuringFactoryWaitDrainsWithoutAdoptingItsCompletion",
+      "observations": "The supplier is suspended by the existing Signal. After changing the root scene, the test waits for the captured original scope validator to reject before releasing the supplier; its completion is drained without binding, with one revocation and no successor. No new timing-only delay or replacement producer is introduced."
+    }
+  ],
+  "apiAndCleanupFindings": [
+    "The SceneState UUID is allocated and retained by the fixture's actual conversation window, then passed by the public Notebook modifier to both consumer scene environment and the original Hanlin execution-scene modifier.",
+    "The original registered HanlinApplicationContext and required hostServices configuration remain mandatory; the fixture creates no replacement context, principal or provider runtime.",
+    "The four new tests and callback closures remain MainActor-isolated and use existing public/internal APIs under the unchanged original imports and conditional target gate.",
+    "The same existing native Workspace, original captured binding, Kit lifetime/callback, canonical conversation row and HanlinConversationLifetime remain in use.",
+    "The pending supplier test registers its release Signal with existing cleanup and also uses defer; teardown still fires all gates, retires and joins the original host and installation, restores windows, closes the note and removes only fixture-owned row/files.",
+    "No concrete API/type/lifecycle/cleanup blocker was found in this bounded source read."
+  ],
+  "limits": [
+    "Source clearance only. No Swift import, parsing, compilation, tests, Mac probe or native execution was performed by this reviewer.",
+    "The full original Application native host, its genuine registered context and configured hostServices, and the same AI_Hanlin module/context owner are still required for actual semantic/native acceptance.",
+    "Production root/host lifetime correctness remains independently reviewed by the parent; reading the specific modifier and preparation/retirement seams here does not replace that review.",
+    "The original seven methods are preserved but their fixture now receives the genuine execution scene; their prior source-only status is not upgraded to acceptance.",
+    "No source files, original tests, pins, current24 input, or Mac state were changed by this review."
+  ],
+  "reviewedAtUTC": "2026-12-12T05:51:17.417344+00:00"
+}
