@@ -22,7 +22,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider","MotionPoint","MotionReorder","MotionHoldConfirm","MotionReadingProgress"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider","MotionPoint","MotionReorder","MotionHoldConfirm","MotionReadingProgress","MotionStackingCards"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -380,6 +380,29 @@ import HanlinLocalization
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 } else { unavailable }
+            case "MotionStackingCards":
+                if let deck = stackingCardsConfiguration {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: deck.label)
+                            .font(HanlinTypography.subheadline)
+                            .accessibilityAddTraits(.isHeader)
+                        GeometryReader { viewport in
+                            ScrollView {
+                                VStack(spacing: 16) {
+                                    ForEach(deck.cards) { card in
+                                        StackingCardSurface(card: card, elementID: element.id,
+                                                            viewport: viewport.size)
+                                    }
+                                }
+                                .padding(16)
+                            }
+                            .scrollDisabled(!element.isEnabled)
+                            .accessibilityIdentifier("hanlin-motion-stacking-\(element.id)")
+                        }
+                        .frame(height: deck.height)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else { unavailable }
             default: unavailable
             }
         }
@@ -405,6 +428,120 @@ import HanlinLocalization
             height = 240
         }
         return ReadingProgressConfiguration(label: label, paragraphs: paragraphs, height: CGFloat(height))
+    }
+
+    private struct StackingCard: Identifiable {
+        let key: String
+        let title: String
+        let body: String
+        // Match JavaScript's exact IDs rather than Swift's canonical-equivalent
+        // String equality. This is identity only, not another state owner.
+        var id: Data { Data(key.utf8) }
+    }
+
+    private struct StackingCardsConfiguration {
+        let label: String
+        let cards: [StackingCard]
+        let height: CGFloat
+    }
+
+    private var stackingCardsConfiguration: StackingCardsConfiguration? {
+        func literal(_ value: PresentationValue?, limit: Int) -> String? {
+            guard let text = value?.string, !text.isEmpty,
+                  text.utf16.count <= limit else { return nil }
+            return text
+        }
+        guard let label = literal(p["label"], limit: 160),
+              let values = p["cards"]?.array, (1...12).contains(values.count) else { return nil }
+        var cards: [StackingCard] = []
+        for value in values {
+            guard let row = value.object,
+                  let key = literal(row["id"], limit: 80),
+                  let title = literal(row["title"], limit: 160),
+                  let body = literal(row["body"], limit: 1000) else { return nil }
+            cards.append(StackingCard(key: key, title: title, body: body))
+        }
+        guard Set(cards.map(\.id)).count == cards.count else { return nil }
+        let height: Double
+        if let supplied = p["height"], supplied != .null {
+            guard let value = bounded(supplied.number, 120...480) else { return nil }
+            height = value
+        } else {
+            height = 240
+        }
+        return StackingCardsConfiguration(label: label, cards: cards, height: CGFloat(height))
+    }
+
+    /// The original pin effect assumes a card fits in its viewport. Tall text
+    /// must keep ordinary scrolling so no lower lines become unreachable.
+    /// This measurement is transient layout state local to the stable card.
+    private struct StackingCardSurface: View {
+        let card: StackingCard
+        let elementID: String
+        let viewport: CGSize
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+        @Environment(\.layoutDirection) private var layoutDirection
+        @Environment(\.locale) private var locale
+        @State private var measurement: Measurement?
+
+        private struct Layout: Equatable {
+            let title: Data
+            let body: Data
+            let width: CGFloat
+            let dynamicTypeSize: DynamicTypeSize
+            let layoutDirection: LayoutDirection
+            let localeIdentifier: String
+        }
+
+        private struct Measurement: Equatable {
+            let layout: Layout
+            let height: CGFloat
+        }
+
+        private var layout: Layout {
+            Layout(title: Data(card.title.utf8), body: Data(card.body.utf8),
+                   width: viewport.width, dynamicTypeSize: dynamicTypeSize,
+                   layoutDirection: layoutDirection, localeIdentifier: locale.identifier)
+        }
+
+        private var fitsViewport: Bool {
+            guard viewport.width.isFinite, viewport.width > 0,
+                  viewport.height.isFinite, viewport.height > 32,
+                  let measurement, measurement.layout == layout,
+                  measurement.height.isFinite, measurement.height > 0 else { return false }
+            return measurement.height <= viewport.height - 32
+        }
+
+        @ViewBuilder var body: some View {
+            if fitsViewport {
+                measuredContent.stackingCard()
+            } else {
+                measuredContent
+            }
+        }
+
+        private var measuredContent: some View {
+            let currentLayout = layout
+            return VStack(alignment: .leading, spacing: 8) {
+                Text(verbatim: card.title)
+                    .font(HanlinTypography.body.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+                Text(verbatim: card.body)
+                    .font(HanlinTypography.body)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(16)
+            .frame(maxWidth: .infinity, minHeight: 180, alignment: .topLeading)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
+            .overlay { RoundedRectangle(cornerRadius: 20).strokeBorder(.secondary.opacity(0.18)) }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("hanlin-motion-stacking-card-\(elementID)-\(card.key)")
+            .onGeometryChange(for: Measurement.self) { proxy in
+                Measurement(layout: currentLayout, height: proxy.size.height)
+            } action: { next in
+                measurement = next.height.isFinite && next.height > 0 ? next : nil
+            }
+        }
     }
 
     #if canImport(Reorderable)

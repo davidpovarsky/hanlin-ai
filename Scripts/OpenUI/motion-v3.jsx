@@ -115,6 +115,25 @@ export const motionReadingProgressProps = z.object({
   height: z.number().min(120).max(480).optional(),
 });
 
+// Original stacking effect over a live, bounded plain-text deck. Stable IDs
+// preserve native card identity through the existing data owner; no field or
+// selected-card action is registered. Explicit length checks use UTF-16 units.
+export const motionStackingCardsProps = z.object({
+  label: z.string().min(1).max(160)
+    .refine(value => value.length <= 160, { message: 'Label exceeds 160 UTF-16 code units' }),
+  cards: z.array(z.object({
+    id: z.string().min(1).max(80)
+      .refine(value => value.length <= 80, { message: 'Card ID exceeds 80 UTF-16 code units' }),
+    title: z.string().min(1).max(160)
+      .refine(value => value.length <= 160, { message: 'Card title exceeds 160 UTF-16 code units' }),
+    body: z.string().min(1).max(1000)
+      .refine(value => value.length <= 1000, { message: 'Card body exceeds 1000 UTF-16 code units' }),
+  })).min(1).max(12)
+    .refine(cards => new Set(cards.map(card => card.id)).size === cards.length,
+      { message: 'Card IDs must be unique' }),
+  height: z.number().min(120).max(480).optional(),
+});
+
 // Native-only registration over the original parser and reactive store.
 // LiquidToggleStyle remains the provenance-pinned SwiftUI implementation.
 export const motionV3Definitions = [
@@ -204,6 +223,12 @@ export const motionV3Definitions = [
     name: 'MotionReadingProgress',
     description: 'Original packaged MIT MotionLibrary ReadingProgressScrollView with its existing RTL bar anchoring. Supply a localized visible label and 1..16 plain-text paragraphs, each 1..800 UTF-16 code units; Markdown, HTML, URLs and code remain literal text. Optional viewport height is 120..480 points, default 240; the original 4-point bar is unchanged. Progress is derived from the actual native vertical scroll geometry, not a model-supplied percentage or application field. Existing Set/Reset and hydration may update paragraph data through the original owner. There is no read-completion action, link navigation, persistent reading position or new state store. Streaming/disabled content stays visible with native scrolling disabled. Native scroll interaction, progress pixels, large text, RTL and spoken accessibility remain separate acceptance obligations.',
     props: motionReadingProgressProps,
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionStackingCards',
+    description: 'Original MIT MotionLibrary Stacking Cards as a scrollable live plain-text deck. Supply a localized visible label and 1..12 cards with unique stable IDs, localized titles and literal bodies. Bounds are UTF-16 code units: label/title 1..160, ID 1..80, body 1..1000. Optional viewport height is a finite 120..480 points, default 240. The exact original modifier pins, dims and scales cards that actually fit the native viewport; not-yet-measured or taller cards use ordinary scrolling so all text remains reachable at large Dynamic Type sizes. Text inherits host language, leading direction and theme; the original modifier honors Reduce Motion. Existing Set/Reset and hydration update card data and viewport through the shared owner, preserving exact stable IDs without normalization. There is no swipe, selection, completion action, field, Markdown/HTML rendering, link navigation or new application state store. Disabled/streaming cards remain readable with native scrolling disabled. Native scroll, card-update geometry, overlap pixels and spoken accessibility require separate acceptance.',
+    props: motionStackingCardsProps,
     component: () => null,
   }),
 ];

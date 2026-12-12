@@ -7163,7 +7163,12 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV3Types": [
+        "MotionStackingCards"
+      ],
+      "openUIV3Status": "sourceOnly",
+      "openUIV3Notes": "Exact MIT StackingCards.swift SHA-256 cc9a0ceb95da578d1576d3d4a863f0b53c40ccb8aaf76225b870e94c83a049aa is preserved byte-for-byte from packaged source and pinned upstream541f258. MotionStackingCards adapts bounded stable-ID literal text cards in an original native vertical ScrollView. The unchanged stackingCard modifier applies only after a finite actual card measurement fits the viewport; taller or unmeasured cards scroll normally so lower text remains reachable. Existing Set/Reset and hydration retain the shared data owner; no swipe, selection, action, field or new application store. Native scrolling, data-update geometry, large text, RTL, overlap pixels and spoken accessibility remain NOT_RUN."
     },
     {
       "id": "ML-204",
