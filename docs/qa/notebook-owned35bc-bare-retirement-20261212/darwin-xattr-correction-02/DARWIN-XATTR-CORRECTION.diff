@@ -1,0 +1,60 @@
+--- actual01/retire_owned35bc_bares.py
++++ corrected02/retire_owned35bc_bares.py
+@@ -8,10 +8,10 @@
+ """
+ from pathlib import Path
+ from urllib.parse import urlsplit
+-import base64, configparser, datetime, fcntl, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, time
++import base64, configparser, ctypes, datetime, fcntl, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, time
+ 
+ ROOT = Path("/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6")
+-E = ROOT / "owned35bc-source-bare-retirement-01"
++E = ROOT / "owned35bc-source-bare-retirement-02"
+ D = Path("/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3")
+ SOURCE = Path("/Users/m1/caches/managed/sources/35bc46f414164281a2585ee3")
+ CANONICAL = Path("/Users/m1/caches/managed/packages/384e31e70e439aa2cde56b91")
+@@ -141,6 +141,35 @@
+     assert p.resolve() == p and s.st_uid == 501 and s.st_gid == 20, "Directory custody mismatch: "+str(p)
+     return s
+ 
++_darwin_listxattr = None
++
++def list_xattrs_nofollow(path):
++    """One bounded public Darwin read; unknown/error metadata never becomes empty."""
++    global _darwin_listxattr
++    encoded = os.fsencode(path)
++    assert b"\0" not in encoded, "NUL in metadata path"
++    if _darwin_listxattr is None:
++        function = ctypes.CDLL("/usr/lib/libSystem.B.dylib",use_errno=True).listxattr
++        function.argtypes = [ctypes.c_char_p,ctypes.c_void_p,ctypes.c_size_t,ctypes.c_int]
++        function.restype = ctypes.c_ssize_t
++        _darwin_listxattr = function
++    names_buffer = ctypes.create_string_buffer(64*1024)
++    ctypes.set_errno(0)
++    # Public sys/xattr.h: NOFOLLOW=0x0001; SHOWCOMPRESSION=0x0020.
++    # Include compression metadata; never request authorization bypass.
++    size = _darwin_listxattr(encoded,names_buffer,len(names_buffer),0x0001 | 0x0020)
++    if size < 0:
++        code = ctypes.get_errno()
++        raise OSError(code,os.strerror(code),os.fspath(path))
++    assert size <= len(names_buffer), "Extended-attribute name list exceeded bounded buffer"
++    if size == 0:
++        return []
++    raw = names_buffer.raw[:size]
++    assert raw.endswith(b"\0"), "Incomplete extended-attribute name list"
++    names = raw[:-1].split(b"\0")
++    assert all(names) and len(names)==len(set(names)), "Invalid extended-attribute name list"
++    return [name.decode("utf-8") for name in names]
++
+ def retained_metadata(path):
+     p = Path(path)
+     s = p.lstat()
+@@ -151,7 +180,7 @@
+             "bytes":s.st_size,"allocatedBytes":s.st_blocks*512,"links":s.st_nlink,
+             "mtime_ns":s.st_mtime_ns,"ctime_ns":s.st_ctime_ns,"flags":getattr(s,"st_flags",0),
+             "kind":"directory" if stat.S_ISDIR(s.st_mode) else "file",
+-            "xattrs":sorted(os.listxattr(p,follow_symlinks=False))}
++            "xattrs":sorted(list_xattrs_nofollow(p))}
+ 
+ def hash_stream(path, expected):
+     """Bounded one-MiB buffer; never use the inherited read_bytes SHA for packs."""

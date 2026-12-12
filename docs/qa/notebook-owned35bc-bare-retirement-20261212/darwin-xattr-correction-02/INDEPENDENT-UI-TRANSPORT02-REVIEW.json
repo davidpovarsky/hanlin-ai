@@ -1,0 +1,37 @@
+{
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "at": "2026-12-12T10:48:52.596333+00:00",
+  "disposition": "SOURCE_CLEAR",
+  "scope": "Narrow root transport02 correction against actually executed fde4; no Mac action or new test execution",
+  "original": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control/TRANSPORT-CONDITIONAL-TEMPLATE.py",
+    "sha256": "fde4e88f75c1cefb7fb6790fac15fd32b4dfd4891eede0a65bd011daae2c2440"
+  },
+  "current": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control/TRANSPORT-CONDITIONAL02.py",
+    "sha256": "65d305e438b784a02604aa42282a7f536393828dcc6af43584ccfd5292bf1498"
+  },
+  "delta": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control/TRANSPORT-CONDITIONAL02.diff",
+    "sha256": "f8fe009ac501d98aba780891e668b111763fc989211e34293ee36a4f1b175dbb",
+    "entireHunksIndependentlyReproduced": true
+  },
+  "preservedFunctionBytes": [
+    "save",
+    "notice",
+    "call"
+  ],
+  "findings": [
+    "Exact source and full delta read; only pwd import, actual worker b1bc, fresh local A02/native E02, newly-created local mirror ownership and truthful notification wording changed.",
+    "A02 is exclusively created with exist_ok=False; native child is exclusively created by mkdir before chown. Existing actual01 cannot be overwritten by this transport.",
+    "pwd resolves the same d_povarsky account already used by original SCP. chown follows no symlink and verifies resulting UID/GID. Its sole target is the freshly created GCP receipt directory, not any Mac path/source/cache.",
+    "Logical peer.scope remains original owned35bc-source-bare-retirement-01, matching the unchanged worker admission contract; new native E02 is only evidence identity.",
+    "Original save/notice/call definitions are byte-identical; whole180, child/group close, worker timeout, exact normal native closure and bounded mirror remain unchanged.",
+    "Physical return wording reports actual qualification status and recorded preservation checks without claiming all candidate metadata was qualified before a refusal.",
+    "No current Main/Mac2 installer grant or capacity claim is created by this read. Root remains sole Mac1 dispatcher and must obtain fresh authentic P2 join and original admission."
+  ],
+  "limitations": [
+    "Source review does not constitute actual SCP write, metadata retirement, reclaimed space or native acceptance.",
+    "Original Mac1 actual01 refusal and FULL5eac remain historical; corrected operation is NOT_RUN."
+  ]
+}

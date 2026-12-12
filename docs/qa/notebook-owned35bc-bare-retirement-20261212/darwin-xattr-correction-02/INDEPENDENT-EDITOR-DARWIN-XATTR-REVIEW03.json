@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "Independent source and public Darwin ABI review",
+  "disposition": "SOURCE_CLEAR",
+  "reviewedAtUTC": "2026-12-12T10:49:41.744102+00:00",
+  "reviewer": "/root/editor_ud_recovery",
+  "owner": "/root/ui_upstream_recovery",
+  "operator": "/root",
+  "sourceDirectory": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/owned35bc-source-bare-retirement-01-control",
+  "inputs": [
+    {
+      "name": "retire_owned35bc_bares.py",
+      "sha256": "b1bc27934ff130338a4c225cb106547e8cdbd0f2bc8215cb3f6834d03bb9cdc6",
+      "bytes": 42821
+    },
+    {
+      "name": "DARWIN-XATTR-CORRECTION.diff",
+      "sha256": "a34a9c16af3b0936ec0dedaff51530e2e60bce25e47fbf82b29849f5ea3065ce",
+      "bytes": 2945
+    },
+    {
+      "name": "DARWIN-XATTR-CORRECTION.json",
+      "sha256": "31b5aff7ef37f54e2069ecac7c12c7c4aad2da8cb6bbf7f134b3f174e7232cb3",
+      "bytes": 4530
+    }
+  ],
+  "preservedOriginal": {
+    "name": "retire_owned35bc_bares.ACTUAL01-451b.py",
+    "sha256": "451b369f33bf417ab343688601e5a99315809ab495188c1920bfb45575aca932"
+  },
+  "exactDelta": {
+    "completeDiffExact": true,
+    "oldSHA256": "451b369f33bf417ab343688601e5a99315809ab495188c1920bfb45575aca932",
+    "newSHA256": "b1bc27934ff130338a4c225cb106547e8cdbd0f2bc8215cb3f6834d03bb9cdc6",
+    "same": [
+      "now",
+      "sha",
+      "save",
+      "metadata",
+      "acquire",
+      "run_read",
+      "budget",
+      "save_proof",
+      "real_directory",
+      "hash_stream",
+      "allowed_git_path",
+      "inventory_bare",
+      "assert_inventory_unchanged",
+      "git_read",
+      "bare_contract",
+      "no_open_holders",
+      "checkouts_and_borrowers",
+      "verify_checkouts",
+      "verify_retention",
+      "protected_unchanged",
+      "retire_qualified",
+      "close_worker"
+    ],
+    "changed": [
+      "retained_metadata"
+    ],
+    "added": [
+      "list_xattrs_nofollow"
+    ]
+  },
+  "review": [
+    "The full announced diff independently reconstructs b1bc from the preserved 451b source. It adds ctypes and one public Darwin listxattr helper, replaces only the original retained_metadata xattr-name call, and places this attempt in a new native evidence directory ending retirement-02.",
+    "The retained Apple XNU header and manual declare ssize_t listxattr(const char *, char *, size_t, int). The ctypes argument and return types match these widths and signed error semantics.",
+    "The single 65536-byte output buffer uses XATTR_NOFOLLOW (0x0001) and XATTR_SHOWCOMPRESSION (0x0020). It does not use XATTR_NOSECURITY. The call neither follows a final symbolic link nor deliberately hides compression metadata.",
+    "A negative result raises OSError using captured errno. An oversized result, absent final NUL, empty or repeated names, or invalid UTF-8 refuses the operation. The helper does not retry, resize, filter names, suppress errors or convert failure to an empty result. Dynamic binding failure also refuses.",
+    "A zero result means no accessible extended-attribute names under the public API. The review does not claim privileged access to hidden metadata or runtime availability on the installed Mac.",
+    "The original retained_metadata no-xattr condition therefore remains a refusal gate. No file value, authority, borrower graph, canonical-byte comparison, target selection, deletion, or preservation rule was relaxed.",
+    "All twenty-two other top-level definitions are byte-identical. The existing five locks, seven targets, original source/Products/checkouts/canonical retention, 180-second whole limit, 35-second closure reserve, 0.5-GiB RAM and 16-MiB new-disk bounds remain unchanged.",
+    "The native evidence path is retirement-02, while the worker's logical peer.scope intentionally remains owned35bc-source-bare-retirement-01. The operator must supply the literal scope expected by the unchanged worker and may separately identify the fresh attempt and evidence path."
+  ],
+  "primaryContracts": [
+    {
+      "name": "APPLE-XNU-XATTR.h",
+      "sha256": "13712c213662a486d337337bb38008e2c1b48b611123285d0d7cb7c22e4125ed",
+      "bytes": 4088
+    },
+    {
+      "name": "APPLE-XNU-listxattr.2",
+      "sha256": "594f9ad47b6163468bd40696e2466b5ea099e20e1920de10e637f47dabcd8dde",
+      "bytes": 5252
+    }
+  ],
+  "primaryContractURLs": [
+    "https://api.github.com/repos/apple-oss-distributions/xnu/contents/bsd/sys/xattr.h?ref=main",
+    "https://api.github.com/repos/apple-oss-distributions/xnu/contents/bsd/man/man2/listxattr.2?ref=main"
+  ],
+  "existingOwnerControls": {
+    "source": "92f77f3c8334cc0e97f23193542e8cb6fadb4ecdac2daa1271077c5f8ba1c1c9",
+    "result": "a58baebc0feb91b72a44d30185ff1fa8dcea73118d70940950f1d0eab941c428",
+    "rawSHA256": "60acb569f8353109c342dd4d94b8781c3ee2fb376a9fbdd4d086ae7a39e51b60",
+    "recorded": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "attribution": "Existing owner-performed GCP ctypes/refusal controls; not rerun by this reviewer and not Darwin native execution."
+  },
+  "priorActualFailure": {
+    "resultSHA256": "5902cc1b959bb77e1b2d04400e582254b98560de96eb68dfe3126010670f1445",
+    "physicalClosureSHA256": "5eac3d2db6ca33432515d717f3b77830438be55416c5168f2705a62ef962e3ca",
+    "attribution": "Reported by the root operator and pinned in the correction binding; not independently re-executed or collected by this review.",
+    "boundary": "The original attempt failed before candidates or deletion because os.listxattr was unavailable. Its result and closure remain separate and unchanged."
+  },
+  "limitations": [
+    "Source clearance is not native eligibility, admission, measured peak, retirement success or reclaimed-byte evidence.",
+    "No Mac command, probe, test, source mutation, deletion or execution of this controller occurred in this review.",
+    "Fresh actual peer, resource, lock and process-custody admission remains the operator's responsibility. Root owns the independent GCP raw-output directory ownership correction."
+  ]
+}

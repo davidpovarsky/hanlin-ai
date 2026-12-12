@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-12T10:50:30.147203+00:00",
+  "parent": "339203e32c1f72bd823ae17cf823e03007073f43",
+  "scope": "Actual Darwin listxattr compatibility correction only; original actual01 remains refused and physically returned. Corrected Mac02 NOT_RUN.",
+  "sourceReview": {
+    "editorReceipt": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/INDEPENDENT-EDITOR-DARWIN-XATTR-REVIEW03.json",
+    "sha256": "5c11d6f4e4888706d2645e92fbfd807a3e9e20921b7979f63d5f9e03e6269c96",
+    "disposition": "SOURCE_CLEAR",
+    "source": "b1bc27934ff130338a4c225cb106547e8cdbd0f2bc8215cb3f6834d03bb9cdc6",
+    "rootAlsoReviewed": true
+  },
+  "gcpControlVerdict": "14/14 PASS,0 FAIL,0 SKIP; ctypes callback/public ABI/original refusal statement only, not Darwin execution.",
+  "nativeAcceptance": "NOT_RUN",
+  "macAllocation": 0,
+  "records": [
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/retire_owned35bc_bares.py",
+      "bytes": 42821,
+      "sha256": "b1bc27934ff130338a4c225cb106547e8cdbd0f2bc8215cb3f6834d03bb9cdc6"
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/DARWIN-XATTR-CORRECTION.diff",
+      "bytes": 2945,
+      "sha256": "a34a9c16af3b0936ec0dedaff51530e2e60bce25e47fbf82b29849f5ea3065ce"
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/DARWIN-XATTR-CORRECTION.json",
+      "bytes": 4530,
+      "sha256": "31b5aff7ef37f54e2069ecac7c12c7c4aad2da8cb6bbf7f134b3f174e7232cb3"
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/CHECK-DARWIN-XATTR-CONTRACT.py",
+      "bytes": 5701,
+      "sha256": "92f77f3c8334cc0e97f23193542e8cb6fadb4ecdac2daa1271077c5f8ba1c1c9"
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/DARWIN-XATTR-CONTRACT-GCP.log",
+      "bytes": 2094,
+      "sha256": "60acb569f8353109c342dd4d94b8781c3ee2fb376a9fbdd4d086ae7a39e51b60"
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/DARWIN-XATTR-CONTRACT-GCP-RESULT.json",
+      "bytes": 792,
+      "sha256": "a58baebc0feb91b72a44d30185ff1fa8dcea73118d70940950f1d0eab941c428"
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/APPLE-XNU-XATTR.h",
+      "bytes": 4088,
+      "sha256": "13712c213662a486d337337bb38008e2c1b48b611123285d0d7cb7c22e4125ed"
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/APPLE-XNU-listxattr.2",
+      "bytes": 5252,
+      "sha256": "594f9ad47b6163468bd40696e2466b5ea099e20e1920de10e637f47dabcd8dde"
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/INDEPENDENT-UI-TRANSPORT02-REVIEW.json",
+      "bytes": 2724,
+      "sha256": "19de1442049be0c592520f6ca8bc3807da806ebe0dadbf20cd2067448b007077"
+    },
+    {
+      "path": "docs/qa/notebook-owned35bc-bare-retirement-20261212/darwin-xattr-correction-02/INDEPENDENT-EDITOR-DARWIN-XATTR-REVIEW03.json",
+      "bytes": 6016,
+      "sha256": "5c11d6f4e4888706d2645e92fbfd807a3e9e20921b7979f63d5f9e03e6269c96"
+    }
+  ],
+  "publicationPreparation": "Initial ordinary git add refused before commit because these exact new files lie outside the sparse projection; resumed using explicit git add --sparse paths without expanding checkout or changing source."
+}
