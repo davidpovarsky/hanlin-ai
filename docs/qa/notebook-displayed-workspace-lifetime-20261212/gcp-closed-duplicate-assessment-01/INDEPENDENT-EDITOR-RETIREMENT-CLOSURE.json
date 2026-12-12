@@ -1,0 +1,189 @@
+{
+  "MacActions": 0,
+  "atUTC": "2026-12-12T06:17:47.573298+00:00",
+  "deletedByReviewer": [],
+  "independentCurrentFreeBytes": 270331904,
+  "independentProcessInventoryRepeated": false,
+  "normalOwnLock": {
+    "identity": {
+      "bytes": 0,
+      "ctimeNs": 1797056135815745749,
+      "device": 2049,
+      "gid": 991,
+      "inode": 2659979,
+      "mode": 420,
+      "mtimeNs": 1797056135815745749,
+      "uid": 0
+    },
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/gcp-closed-duplicate-assessment-01/root-retirement.lock",
+    "recreated": false
+  },
+  "notExclusiveReclaimOrPeakClaim": true,
+  "original01ActualCodeCurrentlyNotInAttemptDirectory": true,
+  "original01FailurePreserved": true,
+  "originalProducerReportedGlobalDeltaBytes": 118190080,
+  "otherEvidenceOrSourceModified": false,
+  "producer02DirectoryCountEqualsOriginalQualification": true,
+  "producerAttemptFiles": [
+    {
+      "bytes": 544,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/gcp-closed-duplicate-assessment-01/retire-decoded-duplicates-01/RESULT.json",
+      "relativePath": "retire-decoded-duplicates-01/RESULT.json",
+      "sha256": "dd09f1dd016f031e1b1bcd46c8ccc83928769409350ce3c08c8e845a6e9b892b"
+    },
+    {
+      "bytes": 456,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/gcp-closed-duplicate-assessment-01/retire-decoded-duplicates-01/DIAGNOSIS.json",
+      "relativePath": "retire-decoded-duplicates-01/DIAGNOSIS.json",
+      "sha256": "46bd02280214ed43dca8cd0bf72fe4feccc7be3bc6a0f991e7b67c63db635e8c"
+    },
+    {
+      "bytes": 2549,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/gcp-closed-duplicate-assessment-01/retire-decoded-duplicates-02/DELETE-INTENT.json",
+      "relativePath": "retire-decoded-duplicates-02/DELETE-INTENT.json",
+      "sha256": "3cfb655fa0027e4df8e1881c19ec0c527b52ace759618d9c6e39c750b8993a7d"
+    },
+    {
+      "bytes": 6538,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/gcp-closed-duplicate-assessment-01/retire-decoded-duplicates-02/EXECUTED-CONTROL.py",
+      "relativePath": "retire-decoded-duplicates-02/EXECUTED-CONTROL.py",
+      "sha256": "56ee748577ba9447678210df516226d680d4b3d82ce43033dceaf2d4c840141f"
+    },
+    {
+      "bytes": 1127,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/gcp-closed-duplicate-assessment-01/retire-decoded-duplicates-02/RESULT.json",
+      "relativePath": "retire-decoded-duplicates-02/RESULT.json",
+      "sha256": "be96039f0aff56d2c3f791ff46538a894f1233304f1d9bd53e67bbadf3376d2c"
+    }
+  ],
+  "producerHolderScan": "Retained original intent reports 215 processes, no selected holders or permission errors; not relabeled as a second scan.",
+  "protectedFiles": {
+    "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/EDITOR-HOST-UIKIT01-COMPLETE-RECEIPT.json": {
+      "identity": {
+        "bytes": 6207,
+        "ctimeNs": 1796963888189772910,
+        "device": 2049,
+        "gid": 999,
+        "inode": 8988489,
+        "mode": 420,
+        "mtimeNs": 1796963888189772910,
+        "uid": 999
+      },
+      "sha256": "feba4a8b0e069628b4d98108d7a631fd8cb1bae2ab4ba9852a3e1ad47bbb9c5f"
+    },
+    "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/EDITOR-HOST-UIKIT01-RAW-AND-PRODUCT-COMPLETE.tar.gz": {
+      "identity": {
+        "bytes": 16214758,
+        "ctimeNs": 1796963888124766476,
+        "device": 2049,
+        "gid": 999,
+        "inode": 8988476,
+        "mode": 420,
+        "mtimeNs": 1796963887961750341,
+        "uid": 999
+      },
+      "sha256": "43005edae438b532b0f9c57e08e35102ae0f484dd89140f3e3e98ad0d9faa1d2"
+    },
+    "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/UIKIT-HOST01-ARCHIVE-HISTORY.json": {
+      "identity": {
+        "bytes": 767,
+        "ctimeNs": 1796964148285054338,
+        "device": 2049,
+        "gid": 999,
+        "inode": 8989027,
+        "mode": 420,
+        "mtimeNs": 1796964148285054338,
+        "uid": 999
+      },
+      "sha256": "8b59a5edf0918ea73eacc64443cc08517bb373720baa7a17ab572b9f76f567dd"
+    },
+    "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/UIKIT-HOST01-GCP-COMPLETE-READBACK.json": {
+      "identity": {
+        "bytes": 1627,
+        "ctimeNs": 1796963890308982657,
+        "device": 2049,
+        "gid": 999,
+        "inode": 8988568,
+        "mode": 420,
+        "mtimeNs": 1796963890308982657,
+        "uid": 999
+      },
+      "sha256": "32d02c6035360d0cef33e3df3be3d0402ef51cbc4515640e5082b24e17478ca0"
+    },
+    "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/actual-bft-native01/GCP-FRESH-RESTORE.json": {
+      "identity": {
+        "bytes": 940,
+        "ctimeNs": 1797020910032849156,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 3528709,
+        "mode": 420,
+        "mtimeNs": 1797020910032849156,
+        "uid": 0
+      },
+      "sha256": "bd12a731a03221eeaf948c679e001970fe2d8b412be2de139d3d835756512c6a"
+    },
+    "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/actual-bft-native01/ORIGINAL-BFT-NATIVE01-RAW.tar.gz": {
+      "identity": {
+        "bytes": 55440796,
+        "ctimeNs": 1797020907148157240,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 3528708,
+        "mode": 420,
+        "mtimeNs": 1797020907148157240,
+        "uid": 0
+      },
+      "sha256": "d6a69b0296b5c41723ad85b5812355d6613b10198769981bbe778368dad0f1e7"
+    },
+    "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/actual-bft-native01/fresh-restore/SOURCE-RAW-MANIFEST.json": {
+      "identity": {
+        "bytes": 547158,
+        "ctimeNs": 1797020907810222768,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 4046655,
+        "mode": 420,
+        "mtimeNs": 0,
+        "uid": 0
+      },
+      "sha256": "8184664ed6d1191fc1bad1b8912c1202c38d245f45b470eca3eeeaec0d65e735"
+    },
+    "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/gcp-closed-duplicate-assessment-01/QUALIFICATION.json": {
+      "identity": {
+        "bytes": 6317,
+        "ctimeNs": 1797056071506432837,
+        "device": 2049,
+        "gid": 991,
+        "inode": 2659977,
+        "mode": 436,
+        "mtimeNs": 1797056071506432837,
+        "uid": 999
+      },
+      "sha256": "629af5346dde0369a8dd6ad09a0900c43e5649ced1d2adb5e956d4edc729510d"
+    }
+  },
+  "qualificationSHA256": "629af5346dde0369a8dd6ad09a0900c43e5649ced1d2adb5e956d4edc729510d",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "samples": [
+    {
+      "atUTC": "2026-12-12T06:17:47.094200+00:00",
+      "exactPathsAbsent": [
+        "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/actual-bft-native01/fresh-restore/native-uikit4-test-01/Tests.xcresult",
+        "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/uikit-host01-complete-product/libNotebookKit.dylib"
+      ],
+      "existingOwnLockAvailableAndReleased": true
+    },
+    {
+      "atUTC": "2026-12-12T06:17:47.344665+00:00",
+      "exactPathsAbsent": [
+        "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/actual-bft-native01/fresh-restore/native-uikit4-test-01/Tests.xcresult",
+        "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/uikit-host01-complete-product/libNotebookKit.dylib"
+      ],
+      "existingOwnLockAvailableAndReleased": true
+    }
+  ],
+  "schema": "NotebookGCPDecodedDuplicateIndependentClosure.v1",
+  "status": "EXACT_TWO_ABSENT_PROTECTED_HASHES_UNCHANGED_ORIGINAL_OWN_LOCK_FREE",
+  "testsRun": 0
+}

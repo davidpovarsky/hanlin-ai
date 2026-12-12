@@ -1,0 +1,27 @@
+{
+  "status": "TWO_RELEASED_DECODED_DUPLICATES_RETIRED",
+  "startedAt": "2026-12-12T06:16:20.819818+00:00",
+  "deleted": [
+    "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/actual-bft-native01/fresh-restore/native-uikit4-test-01/Tests.xcresult",
+    "/mnt/development/projects/evidence/notebook-editor-host-identity-5d1c1ec6/uikit-host01-complete-product/libNotebookKit.dylib"
+  ],
+  "MacActions": 0,
+  "signalsToOtherProcesses": 0,
+  "correctedGate": "Original qualified directoryCount=2 INCLUDING root; initial01 incorrectly expected3, its failed evidence retained.",
+  "freeBeforeBytes": 152289280,
+  "freeImmediatelyAfterBytes": 270479360,
+  "observedGlobalFreeDelta": 118190080,
+  "qualifiedAllocatedBytes": 118194176,
+  "noExclusiveReclaimClaim": true,
+  "allProtectedArchivesProofsUnchanged": true,
+  "currentHolderCheck": {
+    "processes": 215,
+    "method": "proc fd cwd root maps exact path only",
+    "holders": [],
+    "permissionErrors": []
+  },
+  "otherPathsDeleted": false,
+  "endedAt": "2026-12-12T06:16:22.241401+00:00",
+  "seconds": 1.4215873020002618,
+  "freeBytes": 270479360
+}

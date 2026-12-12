@@ -1,0 +1,51 @@
+{
+  "appendOnly": true,
+  "atUTC": "2026-12-12T06:18:36.558623+00:00",
+  "attempt01ExecutedCode": "Not present in retained attempt01 directory at intake; not reconstructed or labeled byte-identical. An authentic retained controller may be appended separately.",
+  "authenticAttempt02CodePreservedByteExact": true,
+  "files": [
+    {
+      "bytes": 544,
+      "relativePath": "retire-decoded-duplicates-01/RESULT.json",
+      "sha256": "dd09f1dd016f031e1b1bcd46c8ccc83928769409350ce3c08c8e845a6e9b892b",
+      "sourceMode": "0o644"
+    },
+    {
+      "bytes": 456,
+      "relativePath": "retire-decoded-duplicates-01/DIAGNOSIS.json",
+      "sha256": "46bd02280214ed43dca8cd0bf72fe4feccc7be3bc6a0f991e7b67c63db635e8c",
+      "sourceMode": "0o644"
+    },
+    {
+      "bytes": 2549,
+      "relativePath": "retire-decoded-duplicates-02/DELETE-INTENT.json",
+      "sha256": "3cfb655fa0027e4df8e1881c19ec0c527b52ace759618d9c6e39c750b8993a7d",
+      "sourceMode": "0o644"
+    },
+    {
+      "bytes": 6538,
+      "relativePath": "retire-decoded-duplicates-02/EXECUTED-CONTROL.py",
+      "sha256": "56ee748577ba9447678210df516226d680d4b3d82ce43033dceaf2d4c840141f",
+      "sourceMode": "0o644"
+    },
+    {
+      "bytes": 1127,
+      "relativePath": "retire-decoded-duplicates-02/RESULT.json",
+      "sha256": "be96039f0aff56d2c3f791ff46538a894f1233304f1d9bd53e67bbadf3376d2c",
+      "sourceMode": "0o644"
+    },
+    {
+      "bytes": 7781,
+      "relativePath": "INDEPENDENT-EDITOR-RETIREMENT-CLOSURE.json",
+      "sha256": "2e8157012ace0589f606922f50bc36b001033964924377f1b18e3068a83a5281",
+      "sourceMode": "0o664"
+    }
+  ],
+  "independentClosureSHA256": "2e8157012ace0589f606922f50bc36b001033964924377f1b18e3068a83a5281",
+  "noNewDeletion": true,
+  "noTestsOrMacActions": true,
+  "originalAttempt01FailureAndDiagnosisPreserved": true,
+  "qualificationSHA256": "629af5346dde0369a8dd6ad09a0900c43e5649ced1d2adb5e956d4edc729510d",
+  "schema": "NotebookDecodedRetirementAppendOnlyIntake.v1",
+  "sourceRoot": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/gcp-closed-duplicate-assessment-01"
+}
