@@ -414,11 +414,13 @@ struct HanlinCompactChatWorkspace: View {
     // MARK: - Navigation Root (ContentView.swift lines 349-380)
 
     private func navigationRoot(availableHeight: CGFloat) -> some View {
+        // NavigationStack can report its top exclusion in both the content origin
+        // and safe-area inset. Reserve that boundary once in workspace coordinates.
         NavigationStack(path: guardedPath) {
             compactHomeScreen(availableHeight: availableHeight)
                 .onGeometryChange(for: CGFloat.self) { proxy in
                     path.isEmpty
-                        ? proxy.frame(in: .named(workspaceCoordinates)).minY + proxy.safeAreaInsets.top
+                        ? max(proxy.frame(in: .named(workspaceCoordinates)).minY, proxy.safeAreaInsets.top)
                         : 0
                 } action: { top in
                     if path.isEmpty { observeNavigationContentTop(top) }
@@ -456,7 +458,7 @@ struct HanlinCompactChatWorkspace: View {
                     destinationView(for: route)
                         .onGeometryChange(for: CGFloat.self) { proxy in
                             path.last == route
-                                ? proxy.frame(in: .named(workspaceCoordinates)).minY + proxy.safeAreaInsets.top
+                                ? max(proxy.frame(in: .named(workspaceCoordinates)).minY, proxy.safeAreaInsets.top)
                                 : 0
                         } action: { top in
                             if path.last == route { observeNavigationContentTop(top) }
