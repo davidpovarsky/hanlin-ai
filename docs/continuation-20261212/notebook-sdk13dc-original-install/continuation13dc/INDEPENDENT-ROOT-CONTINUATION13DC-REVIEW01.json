@@ -1,0 +1,56 @@
+{
+  "actual_source": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+  "all_five_git_objects_and_five_archive_members_verified": true,
+  "at": "2026-12-12T17:04:21.171462+00:00",
+  "canonical_path_set_unchanged": true,
+  "canonical_records": 808,
+  "closerSHA256": "7b4724a390038b95ab36e8bcad2efd44fdd2864eb1385260b4f46f851b909f05",
+  "controllerSHA256": "bcf6958e725906cd885f32cd5b32099f500ac387a46cb18c6c25dbe7e83a431e",
+  "deltaArchiveSHA256": "6bd42e840e2c7e13239611725715f28c3906e2db7a8275a466c2046426481885",
+  "freshNamespace": "union-profile-13dc-02",
+  "preserved_original_limits": "180 whole installer;130 install;20 check;40 independent closer (15+25);sameRAM/disk/peer admission,process identity,owned lock and two absence samples.",
+  "prior_source": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+  "products_and_source_paths_unchanged": true,
+  "retainedFailedNamespace": "union-profile-9ab-01",
+  "review_findings": [
+    "Genuine prior e160 failed result and39bac independent FULL required before continuation.",
+    "Original canonical cache and old helpers/pack/lock are retained; new fixed installer is adjacent, five authenticated Git objects are additive.",
+    "Original installer performs the update and unchanged dirty/generated/source checks; no force-reset or duplicate runtime.",
+    "Only808-record installer metadata changes;736 native runtime/source files,10 products,15 owners and8e7/927 generated outputs stay exact.",
+    "Complete intake and success are independently reverified; partial failed intake is not relabeled complete.",
+    "Fresh finite A/Main peer disposition and original admission remain required at actual entry; review itself allocates no Mac resources."
+  ],
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "scope": "Source binding clearance for already-authorized actual installation plus original check; NOT installation/native acceptance. UI sole executor; no new user permission required.",
+  "sole_changed_canonical_record": [
+    {
+      "new": {
+        "bytes": 28012,
+        "mode": "100755",
+        "oid": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+        "path": "Scripts/SDK/install.py",
+        "selectedSource": false
+      },
+      "old": {
+        "bytes": 27917,
+        "mode": "100755",
+        "oid": "019f556042a1bc44a934657a7def750649e7022d",
+        "path": "Scripts/SDK/install.py",
+        "selectedSource": false
+      },
+      "path": "Scripts/SDK/install.py"
+    }
+  ],
+  "state": "SOURCE_AND_EXECUTION_BINDING_CLEAR",
+  "unchanged_original_functions": {
+    "closer": [
+      "work_timeout",
+      "read_git",
+      "verify_selected_sources"
+    ],
+    "installer": [
+      "save",
+      "invoke"
+    ]
+  }
+}

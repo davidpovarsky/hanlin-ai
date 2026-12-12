@@ -1,0 +1,30 @@
+{
+  "all_26_definitions_identical": true,
+  "candidate_identical_to_historical_revision": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+  "candidate_sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+  "canonical_manifest_sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+  "causal_findings": [
+    "Original generate_manifest.get_manifests parses all top-level default-profile manifests before selected-product pruning.",
+    "Original generate lines280-298 invokes filesystem_dependency, retaining strict canonical path and manifest-existence checks.",
+    "Original prepare_checkout materializes BOOTSTRAP_PATTERNS before generate_profile, so missing nested metadata causes the observed real failure.",
+    "Readonly pinned-source lexical audit:21 included top-level manifests,24 literal local edges,exactly this one uncovered canonical manifest; optional Torah local override is removed by original get_manifests.",
+    "Pattern adds one original manifest only; no NativeScript runtime/artifact subtree, generator change, security relaxation, target/oracle change or alternate implementation."
+  ],
+  "diff_sha256": "0112075493aebde2ab7c7cc9f9dfd2edb455c3ff3b54fc98a2719288d8f5557d",
+  "exact_one_added_manifest_pattern": true,
+  "file": "Scripts/SDK/install.py",
+  "inverse_restores_old_bytes": true,
+  "limits": [
+    "GCP has no Swift; original13 end-to-end installer tests were not run here.",
+    "Corrected genuine install/check and subsequent native59 remain NOT_RUN.",
+    "This review does not certify resource admission, physical staging, test acceptance or full SDK application composition."
+  ],
+  "observed_at": "2026-12-12T16:43:44.392822+00:00",
+  "old_sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+  "only_modified_path": "Scripts/SDK/install.py",
+  "original_generator_sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "source_base": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+  "staged_and_worktree_identical": true,
+  "state": "SOURCE_CLEAR"
+}

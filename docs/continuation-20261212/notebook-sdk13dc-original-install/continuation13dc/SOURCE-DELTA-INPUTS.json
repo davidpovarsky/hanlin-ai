@@ -1,0 +1,64 @@
+{
+  "sourceRevision": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+  "baseSourceRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+  "originalSourcePacketSHA256": "c4d6c80e6c6dfafdc8cd58c4bea56a990e15d0fdd8c694349cac49fe0155acd2",
+  "originalNestedManifestAlreadyRetained": true,
+  "nestedManifestGitBlob": "35bd6eb631b8c634faa3fead828b721082b6ba64",
+  "originalObjectCount": 4568,
+  "deltaObjects": [
+    "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+    "3c08c6ce68cf1948df7b7b5e297243354b43542b",
+    "512d33a8dc005281bc1b5c8e6a554a3a55b50f42",
+    "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+    "9aff9f07426e31746abfd19205608bc13bf0823d"
+  ],
+  "deltaObjectCount": 5,
+  "packID": "d42ab9bbc6e3204930bca3c39af25b9dea300789",
+  "archiveSHA256": "6bd42e840e2c7e13239611725715f28c3906e2db7a8275a466c2046426481885",
+  "archiveBytes": 49412,
+  "members": {
+    "pack-d42ab9bbc6e3204930bca3c39af25b9dea300789.pack": {
+      "bytes": 11239,
+      "mode": 292,
+      "sha256": "da4323586cd59763250b64453449914bb73c3b28dc14b0a365ee52876c6e1684"
+    },
+    "pack-d42ab9bbc6e3204930bca3c39af25b9dea300789.idx": {
+      "bytes": 1212,
+      "mode": 292,
+      "sha256": "8f1e00c05e4f046e11becef65db93f48f02c5beea802174e6b8bd91cfd7c9efc"
+    },
+    "CANONICAL-SELECTED-OBJECTS13DC.json": {
+      "bytes": 211018,
+      "mode": 420,
+      "sha256": "982295a48b4e7f471607424a9c225b743fadd60e07be69fcb740ed9dc5a5bf2d"
+    },
+    "HanlinSDK13DC.lock.json": {
+      "bytes": 345,
+      "mode": 420,
+      "sha256": "a8d121e6433b11f220aa82d55b3702c72eea4f836cb0041590ce4ad14e74e4be"
+    },
+    "install-source13dc.py": {
+      "bytes": 28012,
+      "mode": 493,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+    }
+  },
+  "canonicalRecords": 808,
+  "selectedOriginalSourceFiles": 736,
+  "selectedOriginalRecordsByteSemanticEqual": true,
+  "products": [
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinAgentCore",
+    "HanlinHostContracts",
+    "HanlinPlatformContracts"
+  ],
+  "newInstallerGitBlob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+  "allRuntimeTestAndResourcePathsUnchangedFrom9ab": true,
+  "sourceControlOnly": "No native runtime/artifact/download/compile/test; source-intake payload is not installation acceptance."
+}

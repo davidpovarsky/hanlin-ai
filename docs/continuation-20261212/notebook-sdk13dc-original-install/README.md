@@ -1,0 +1,11 @@
+# Original selected SDK installer failure and corrected continuation
+
+The original 9ab installation entered on Mac2 at 2026-12-12 16:35:13 UTC. Worktree creation and sparse bootstrap completed, but the original installer failed because the canonical NativeScriptCoreSupport package manifest was not materialized by its bootstrap patterns. No compiler build or native tests entered. The original physical closer verified all four recorded processes and private groups absent twice and the own operation lock free at 16:36:30 UTC.
+
+`actual-install-01/native` preserves all 15 original files, 47,661 bytes, byte-for-byte. This is a byte-preservation statement; it is not a filesystem ownership, mode, ACL, or xattr restore claim. The native originals remain retained.
+
+The product correction is immutable Hanlin commit `13dcbbf42c4d30126716c17632b8866a6dc2ccee`, directly from 9ab. It adds one exact bootstrap manifest pattern. The corrected installer is byte-identical to the original installer at 6315f47e8c49c544e35c591d1b8a98a9257cd377. The canonical generator and all 736 selected implementation/resource inputs remain unchanged. The existing 13 installer tests were not run on GCP because Swift is unavailable; no substitute acceptance is claimed.
+
+`continuation13dc` contains the reviewed original-controller and physical-closer adaptation, with a 49,412-byte five-file source delta. Only five missing Git objects are added to the original owned canonical cache; the original installer performs its own source update and dirty-source checks. The old failed namespace and original input bytes remain protected. The new namespace is `union-profile-13dc-02` under the same original app9ab root. All original 180-second installer, 130-second installation, 20-second check, 25-second cleanup reserve, 40-second physical-close, resource, identity, lock, and source/profile gates remain.
+
+The corrected installation is **NOT_RUN** at this evidence snapshot. Root's independent source/execution-binding review clears the frozen controls; it does not grant a shared-Mac interval or establish installation/native acceptance. A fresh current-owner boundary and unchanged same-script admission are required. The selected SDK remains pinned to 13dc; the separately published recipe-only 4ace59ad commit is not the SDK pin.

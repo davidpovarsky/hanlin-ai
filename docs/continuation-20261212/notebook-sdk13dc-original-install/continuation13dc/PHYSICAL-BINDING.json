@@ -1,0 +1,24 @@
+{
+  "status": "SOURCE_CANDIDATE_REVIEW_REQUIRED_NOT_RUN",
+  "controllerSHA256": "bcf6958e725906cd885f32cd5b32099f500ac387a46cb18c6c25dbe7e83a431e",
+  "originalPhysicalSHA256": "06bfe3c596c6740f4582724650351e539cef0747bb13dc993919022c98ad8e8a",
+  "physicalSHA256": "7b4724a390038b95ab36e8bcad2efd44fdd2864eb1385260b4f46f851b909f05",
+  "physicalBytes": 18637,
+  "diffSHA256": "46aad389c0449ae9caa54d6a024b698eb11401374fc62b03e216b0cf26a482b0",
+  "sourceRevision": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+  "sourceReadyPredecessor": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+  "originalFunctionDefinitionsExact": [
+    "read_git",
+    "verify_selected_sources",
+    "work_timeout"
+  ],
+  "wholeSeconds": 40,
+  "readSeconds": 15,
+  "cleanupReserveSeconds": 25,
+  "originalTwoAbsentSamplesAndOwnNormalLockRetained": true,
+  "newIntakeReverifiedOnlyAfterControllerIssuedCompletion": true,
+  "partialFailedIntakeRemainsPreservedWithoutSourceAcceptance": true,
+  "originalFailedResultAndFullRechecked": true,
+  "original736SourceAndGraphOraclesUnchanged": true,
+  "installOrNativeInvoked": false
+}

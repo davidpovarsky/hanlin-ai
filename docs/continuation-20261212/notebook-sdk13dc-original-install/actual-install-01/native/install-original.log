@@ -1,0 +1,10 @@
+Hanlin SDK installation: Traceback (most recent call last):
+  File "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK/Scripts/SDK/generate_manifest.py", line 461, in <module>
+    text,receipt=generate(selection, profile=args.profile)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK/Scripts/SDK/generate_manifest.py", line 296, in generate
+    item = filesystem_dependency(dep, folder)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK/Scripts/SDK/generate_manifest.py", line 61, in filesystem_dependency
+    raise ValueError("Missing canonical package manifest: " + str(resolved))
+ValueError: Missing canonical package manifest: /Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport

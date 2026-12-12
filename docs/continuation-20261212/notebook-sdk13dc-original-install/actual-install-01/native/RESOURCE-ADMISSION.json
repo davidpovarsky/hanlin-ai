@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-12T16:35:13.251347+00:00",
+  "memory": {
+    "physicalBytes": 17179869184,
+    "pressureLevel": 1,
+    "freePercent": 62,
+    "availableEstimateBytes": 10651518894
+  },
+  "freeBytes": 11668631552,
+  "ownRAMGiB": 0.75,
+  "ownNewDiskGiB": 0.25,
+  "joinedCurrentPeers": {
+    "agentID": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+    "host": "Mac2",
+    "scope": "original-sdk9ab-install",
+    "startByEpoch": 1797093509.602,
+    "otherRAMBytes": 1207959552,
+    "otherNEWBytes": 18874368,
+    "currentOwnerMessage": "msg-59224a8ba23744e7b341600f08228d46",
+    "ownerDecisionPath": "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/finite-ui220-after-sizing9fc0-v1/DECISION.55be45c1.A.json",
+    "ownerDecisionSHA256": "fba001edb48bc3229a2538b392c2d36e2d14aae6a71832f0d41111560442b9e0",
+    "actualPhysicalReturnSHA256": "9fc0fa150c43f8eae250c1d38dc05550c51a72f6f959a2d76db2af9946cf7bd3",
+    "originalWholeSeconds": 220,
+    "maximumEntries": 1,
+    "peerAllowances": [
+      {
+        "scope": "historical-Mini-UNKNOWN",
+        "status": "UNKNOWN_PRESERVED",
+        "RAMBytes": 268435456,
+        "NEWBytes": 4194304
+      },
+      {
+        "scope": "historical-SDK-UNKNOWN",
+        "status": "UNKNOWN_PRESERVED",
+        "RAMBytes": 268435456,
+        "NEWBytes": 4194304
+      },
+      {
+        "scope": "Mini30",
+        "status": "PENDING_ALLOWANCE_RETAINED",
+        "RAMBytes": 134217728,
+        "NEWBytes": 2097152
+      },
+      {
+        "scope": "root45-50-60-read",
+        "status": "FORTHCOMING_EXPLICIT_ALLOWANCE",
+        "RAMBytes": 268435456,
+        "NEWBytes": 4194304
+      },
+      {
+        "scope": "A-current-ordinary",
+        "status": "RETAIN_UNTIL_PHYSICAL_RETURN",
+        "RAMBytes": 268435456,
+        "NEWBytes": 4194304
+      }
+    ],
+    "builtInOwnAndOrdinaryExcluded": true,
+    "noSuccessorAdmission": true
+  },
+  "ordinaryRAMGiB": 0.5,
+  "ordinaryNewDiskGiB": 0.5,
+  "osRAMGiB": 2.5,
+  "originalOSDiskGiB": 2,
+  "coordinatedOSDiskGiB": 6,
+  "originalRAMFloorGiB": 6,
+  "requiredRAMBytes": 6442450944,
+  "requiredDiskBytes": 7266631680,
+  "actualBuildOrNativeHold": false,
+  "headerBinding": {
+    "usr/include/sys/sysctl.h": "d6d627d3353607f4078079051e09ea0e9a3b32a6771934be1ac5d89fbe93b1c7",
+    "usr/include/sys/proc.h": "593af71b2740ba6248995691280bcb15f8900d46b1d9868f7345084aa0692949",
+    "usr/include/sys/_types/_timeval.h": "f723018fec267200e915777897515b5d7ed20901bcb294873f94b1d835f9ae45",
+    "usr/include/sys/_types/_pid_t.h": "052a6dbbec8e30623c2d33dd373992f6c5d0c57c57ed4949d2b48c4ab0976487"
+  }
+}

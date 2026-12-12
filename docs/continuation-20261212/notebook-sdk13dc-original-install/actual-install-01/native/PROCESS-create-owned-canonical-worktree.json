@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-12T16:35:13.263398+00:00",
+  "phase": "create-owned-canonical-worktree",
+  "identity": {
+    "pid": 44925,
+    "ppid": 44921,
+    "pgid": 44925,
+    "birth": [
+      1797093313,
+      260535
+    ]
+  },
+  "runnerPID": 44921,
+  "command": [
+    "/usr/bin/git",
+    "--git-dir",
+    "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/canonical-9ab.git",
+    "worktree",
+    "add",
+    "--detach",
+    "--no-checkout",
+    "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+    "9ab2e541f0b1ceba0e49608c790949515b65a5d6"
+  ],
+  "timeoutSeconds": 15
+}

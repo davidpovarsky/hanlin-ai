@@ -1,0 +1,130 @@
+{
+  "at": "2026-12-12T16:36:30.990954+00:00",
+  "status": "PHYSICALLY_CLOSED_INSTALLATION_FAILED",
+  "adapter": "new source-bound adapter of actual0ab273 protocol; not recovered original executable",
+  "protocolReceiptSHA256": "0ab273c10fc9a40a7ca16fb9922f52f2ca176b03d850952d725e914851d62082",
+  "adapterSHA256": "06bfe3c596c6740f4582724650351e539cef0747bb13dc993919022c98ad8e8a",
+  "resultSHA256": "e160846666ada03ffae1a4889fd289e175856664d261a09b55e8fdf26d87c9bd",
+  "originalResult": "FAIL",
+  "controllerSHA256": "1d2f12c98ef569679682b0779bec0f775bd119ebd97a39e7b59d968280fb2cf2",
+  "knownPIDs": [
+    44921,
+    44925,
+    44926,
+    44933
+  ],
+  "knownPrivateGroups": [
+    44921,
+    44925,
+    44926,
+    44933
+  ],
+  "controllerPrivateGroupQualified": true,
+  "samples": [
+    {
+      "at": "2026-12-12T16:36:29.852157+00:00",
+      "pids": {
+        "44921": null,
+        "44925": null,
+        "44926": null,
+        "44933": null
+      },
+      "groups": {
+        "44921": false,
+        "44925": false,
+        "44926": false,
+        "44933": false
+      }
+    },
+    {
+      "at": "2026-12-12T16:36:30.963772+00:00",
+      "pids": {
+        "44921": null,
+        "44925": null,
+        "44926": null,
+        "44933": null
+      },
+      "groups": {
+        "44921": false,
+        "44925": false,
+        "44926": false,
+        "44933": false
+      }
+    }
+  ],
+  "normalOwnLockFree": true,
+  "allOriginalRecordedChildrenClosed": true,
+  "immutableStagedInputsPreserved": [
+    "CANONICAL-SELECTED-OBJECTS.json",
+    "HanlinSDK.lock.json",
+    "SOURCE-PACKET-PROOF.json",
+    "STAGING-OWNER.json",
+    "host-source/Packages/HanlinPresentationSDK/Package.swift",
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift",
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.pbxproj",
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj/xcshareddata/xcschemes/HanlinReviewedMediaPolicyNativeHost.xcscheme",
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/INPUTS.json",
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/README.md",
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/prepare.py",
+    "host-source/Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
+    "host-source/Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/project.pbxproj",
+    "host-source/Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/xcshareddata/xcschemes/ComposerNativeHost.xcscheme",
+    "host-source/Scripts/CI/IntegrationValidation/extract_target.py",
+    "host-source/Scripts/CI/IntegrationValidation/project_graph.py",
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission/EnumA.swiftinterface",
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission/EnumB.swiftinterface",
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission/OptionSetA.swiftinterface",
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission/OptionSetB.swiftinterface",
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission/PublicClient.swift",
+    "installer-source-783e/Scripts/SDK/Fixtures/ModelSelection/PublicClient.swift",
+    "installer-source-783e/Scripts/SDK/Fixtures/RichDocument/catalog-template.json",
+    "installer-source-783e/Scripts/SDK/application_products.json",
+    "installer-source-783e/Scripts/SDK/check_bridge_input_boundary.py",
+    "installer-source-783e/Scripts/SDK/check_registry_identity_boundary.py",
+    "installer-source-783e/Scripts/SDK/generate_app_intents_resources.py",
+    "installer-source-783e/Scripts/SDK/generate_manifest.py",
+    "installer-source-783e/Scripts/SDK/install.py",
+    "installer-source-783e/Scripts/SDK/materialize_application_profile.py",
+    "installer-source-783e/Scripts/SDK/native_artifacts.py",
+    "installer-source-783e/Scripts/SDK/rich_document.mjs",
+    "installer-source-783e/Scripts/SDK/tests/rich_document.test.mjs",
+    "installer-source-783e/Scripts/SDK/tests/test_app_intents_install.py",
+    "installer-source-783e/Scripts/SDK/tests/test_application_external_packages.py",
+    "installer-source-783e/Scripts/SDK/tests/test_application_profile.py",
+    "installer-source-783e/Scripts/SDK/tests/test_bundle_resources.py",
+    "installer-source-783e/Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+    "installer-source-783e/Scripts/SDK/tests/test_host_link_ownership.py",
+    "installer-source-783e/Scripts/SDK/tests/test_install.py",
+    "installer-source-783e/Scripts/SDK/tests/test_manifest_receipt.py",
+    "installer-source-783e/Scripts/SDK/tests/test_miniapps_hosted_link_ownership.py",
+    "installer-source-783e/Scripts/SDK/tests/test_native_artifacts.py",
+    "installer-source-783e/Scripts/SDK/tests/test_native_authoring_provenance.py",
+    "installer-source-783e/Scripts/SDK/tests/test_native_provenance.py",
+    "installer-source-783e/Scripts/SDK/tests/test_platform_dependencies.py",
+    "installer-source-783e/Scripts/SDK/tests/test_system_extension_targets.py",
+    "installer-source-783e/Scripts/SDK/tests/test_widget_cxx_imports.py",
+    "installer-source-783e/Scripts/SDK/update_project.py",
+    "installer-source-783e/Scripts/SDK/verify_bundle_resources.py",
+    "installer-source-783e/Scripts/SDK/verify_miniapps_source_preservation.py",
+    "original-control-f871/EXPECTED-HEADERS.json",
+    "original-control-f871/run_union10_native_host.py"
+  ],
+  "mutableGitAdministrationNotClaimedUnchanged": true,
+  "sourceProfile": {
+    "completeSelectedSourceReverified": false,
+    "sdkExists": true
+  },
+  "physicalCommands": [],
+  "allOwnRAMGiBReturned": 0.75,
+  "allOwnNewDiskGiBReturned": 0.25,
+  "activeNativeOrBuildClaim": false,
+  "nativeAcceptance": false,
+  "automaticSuccessor": false,
+  "freeBytes": 11640827904,
+  "adapterWholeSeconds": 40,
+  "seconds": 1.15321054199012
+}

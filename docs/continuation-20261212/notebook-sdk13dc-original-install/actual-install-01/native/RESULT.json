@@ -1,0 +1,204 @@
+{
+  "state": "FAIL",
+  "startedAt": "2026-12-12T16:35:13.235708+00:00",
+  "controllerPID": 44921,
+  "wholeSeconds": 180,
+  "sourceRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+  "originalInstallerRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+  "originalCustodySHA256": "f8714617ac9e4a61a58756ec0be7191b254c72afbe2f6f1cac3a7ccce793eb68",
+  "nativeTestsInvoked": false,
+  "compilerBuildInvoked": false,
+  "sourceProfileOnly": true,
+  "commands": [
+    {
+      "phase": "create-owned-canonical-worktree",
+      "command": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/canonical-9ab.git",
+        "worktree",
+        "add",
+        "--detach",
+        "--no-checkout",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+        "9ab2e541f0b1ceba0e49608c790949515b65a5d6"
+      ],
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-12T16:35:13.282186+00:00",
+        "phase": "create-owned-canonical-worktree",
+        "identity": {
+          "pid": 44925,
+          "ppid": 44921,
+          "pgid": 44925,
+          "birth": [
+            1797093313,
+            260535
+          ]
+        },
+        "pid": 44925,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.021852375008165836,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "02d5d42262365ffc10392679c94c53d4fc3b63c41db2b8997bb3f411ac18ebce"
+      }
+    },
+    {
+      "phase": "original-bootstrap-sparse-checkout",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-c",
+        "from pathlib import Path\nimport importlib.util\noriginal_path=Path(\"/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/installer-source-783e/Scripts/SDK/install.py\")\nspec=importlib.util.spec_from_file_location(\"original6315_source_preparation\",original_path)\noriginal=importlib.util.module_from_spec(spec);spec.loader.exec_module(original)\nsdk=Path(\"/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK\")\noriginal.sparse_checkout(sdk,original.BOOTSTRAP_PATTERNS,materialize=False)\noriginal.git(sdk,\"checkout\",\"--detach\",\"9ab2e541f0b1ceba0e49608c790949515b65a5d6\")\nassert original.git(sdk,\"status\",\"--porcelain=v1\",\"--untracked-files=normal\")==\"\"\nassert original.git(sdk,\"rev-parse\",\"HEAD\")==\"9ab2e541f0b1ceba0e49608c790949515b65a5d6\"\nprint(\"Original6315 bootstrap sparse helper: clean canonical selected9ab checkout\")\n"
+      ],
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-12T16:35:13.607638+00:00",
+        "phase": "original-bootstrap-sparse-checkout",
+        "identity": {
+          "pid": 44926,
+          "ppid": 44921,
+          "pgid": 44926,
+          "birth": [
+            1797093313,
+            282970
+          ]
+        },
+        "pid": 44926,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.3248880830069538,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "3c04c662bcc6eb546f428e56474e8126bb1fa8bc8e2cf1c05e1ab6b6b180e990"
+      }
+    },
+    {
+      "phase": "install-original",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/installer-source-783e/Scripts/SDK/install.py",
+        "--host-root",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6",
+        "--lock",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/HanlinSDK.lock.json",
+        "--source-cache",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/canonical-9ab.git"
+      ],
+      "exitCode": 1,
+      "closure": {
+        "at": "2026-12-12T16:35:25.178089+00:00",
+        "phase": "install-original",
+        "identity": {
+          "pid": 44933,
+          "ppid": 44921,
+          "pgid": 44933,
+          "birth": [
+            1797093313,
+            608678
+          ]
+        },
+        "pid": 44933,
+        "returncode": 1,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 11.569671208009822,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "a510adb2849f71cd4bdf8adbb64f61e4c48e9724efd570f1829c9a4dbe690b5e"
+      }
+    }
+  ],
+  "admission": {
+    "at": "2026-12-12T16:35:13.251347+00:00",
+    "memory": {
+      "physicalBytes": 17179869184,
+      "pressureLevel": 1,
+      "freePercent": 62,
+      "availableEstimateBytes": 10651518894
+    },
+    "freeBytes": 11668631552,
+    "ownRAMGiB": 0.75,
+    "ownNewDiskGiB": 0.25,
+    "joinedCurrentPeers": {
+      "agentID": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+      "host": "Mac2",
+      "scope": "original-sdk9ab-install",
+      "startByEpoch": 1797093509.602,
+      "otherRAMBytes": 1207959552,
+      "otherNEWBytes": 18874368,
+      "currentOwnerMessage": "msg-59224a8ba23744e7b341600f08228d46",
+      "ownerDecisionPath": "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/finite-ui220-after-sizing9fc0-v1/DECISION.55be45c1.A.json",
+      "ownerDecisionSHA256": "fba001edb48bc3229a2538b392c2d36e2d14aae6a71832f0d41111560442b9e0",
+      "actualPhysicalReturnSHA256": "9fc0fa150c43f8eae250c1d38dc05550c51a72f6f959a2d76db2af9946cf7bd3",
+      "originalWholeSeconds": 220,
+      "maximumEntries": 1,
+      "peerAllowances": [
+        {
+          "scope": "historical-Mini-UNKNOWN",
+          "status": "UNKNOWN_PRESERVED",
+          "RAMBytes": 268435456,
+          "NEWBytes": 4194304
+        },
+        {
+          "scope": "historical-SDK-UNKNOWN",
+          "status": "UNKNOWN_PRESERVED",
+          "RAMBytes": 268435456,
+          "NEWBytes": 4194304
+        },
+        {
+          "scope": "Mini30",
+          "status": "PENDING_ALLOWANCE_RETAINED",
+          "RAMBytes": 134217728,
+          "NEWBytes": 2097152
+        },
+        {
+          "scope": "root45-50-60-read",
+          "status": "FORTHCOMING_EXPLICIT_ALLOWANCE",
+          "RAMBytes": 268435456,
+          "NEWBytes": 4194304
+        },
+        {
+          "scope": "A-current-ordinary",
+          "status": "RETAIN_UNTIL_PHYSICAL_RETURN",
+          "RAMBytes": 268435456,
+          "NEWBytes": 4194304
+        }
+      ],
+      "builtInOwnAndOrdinaryExcluded": true,
+      "noSuccessorAdmission": true
+    },
+    "ordinaryRAMGiB": 0.5,
+    "ordinaryNewDiskGiB": 0.5,
+    "osRAMGiB": 2.5,
+    "originalOSDiskGiB": 2,
+    "coordinatedOSDiskGiB": 6,
+    "originalRAMFloorGiB": 6,
+    "requiredRAMBytes": 6442450944,
+    "requiredDiskBytes": 7266631680,
+    "actualBuildOrNativeHold": false,
+    "headerBinding": {
+      "usr/include/sys/sysctl.h": "d6d627d3353607f4078079051e09ea0e9a3b32a6771934be1ac5d89fbe93b1c7",
+      "usr/include/sys/proc.h": "593af71b2740ba6248995691280bcb15f8900d46b1d9868f7345084aa0692949",
+      "usr/include/sys/_types/_timeval.h": "f723018fec267200e915777897515b5d7ed20901bcb294873f94b1d835f9ae45",
+      "usr/include/sys/_types/_pid_t.h": "052a6dbbec8e30623c2d33dd373992f6c5d0c57c57ed4949d2b48c4ab0976487"
+    }
+  },
+  "error": "AssertionError(('install-original', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_1b917a745e6540bc814eb00f06be6d79/ORIGINAL-INSTALL-CONTROLLER9AB.py\", line 67, in <module>\n    install=json.loads(invoke(command,\"install-original\",130))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_1b917a745e6540bc814eb00f06be6d79/ORIGINAL-INSTALL-CONTROLLER9AB.py\", line 25, in invoke\n    assert code==0,(phase,code)\n           ^^^^^^^\nAssertionError: ('install-original', 1)\n",
+  "finishedAt": "2026-12-12T16:35:25.181987+00:00",
+  "seconds": 11.955993917013984,
+  "physicalClosure": "INDEPENDENT_VERIFICATION_REQUIRED"
+}

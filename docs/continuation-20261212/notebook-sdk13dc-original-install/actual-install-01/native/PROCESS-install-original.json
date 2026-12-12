@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-12T16:35:13.610557+00:00",
+  "phase": "install-original",
+  "identity": {
+    "pid": 44933,
+    "ppid": 44921,
+    "pgid": 44933,
+    "birth": [
+      1797093313,
+      608678
+    ]
+  },
+  "runnerPID": 44921,
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/installer-source-783e/Scripts/SDK/install.py",
+    "--host-root",
+    "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6",
+    "--lock",
+    "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/HanlinSDK.lock.json",
+    "--source-cache",
+    "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/canonical-9ab.git"
+  ],
+  "timeoutSeconds": 130
+}

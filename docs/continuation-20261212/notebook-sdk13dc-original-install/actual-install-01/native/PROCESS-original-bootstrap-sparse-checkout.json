@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-12T16:35:13.284805+00:00",
+  "phase": "original-bootstrap-sparse-checkout",
+  "identity": {
+    "pid": 44926,
+    "ppid": 44921,
+    "pgid": 44926,
+    "birth": [
+      1797093313,
+      282970
+    ]
+  },
+  "runnerPID": 44921,
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-c",
+    "from pathlib import Path\nimport importlib.util\noriginal_path=Path(\"/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/installer-source-783e/Scripts/SDK/install.py\")\nspec=importlib.util.spec_from_file_location(\"original6315_source_preparation\",original_path)\noriginal=importlib.util.module_from_spec(spec);spec.loader.exec_module(original)\nsdk=Path(\"/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK\")\noriginal.sparse_checkout(sdk,original.BOOTSTRAP_PATTERNS,materialize=False)\noriginal.git(sdk,\"checkout\",\"--detach\",\"9ab2e541f0b1ceba0e49608c790949515b65a5d6\")\nassert original.git(sdk,\"status\",\"--porcelain=v1\",\"--untracked-files=normal\")==\"\"\nassert original.git(sdk,\"rev-parse\",\"HEAD\")==\"9ab2e541f0b1ceba0e49608c790949515b65a5d6\"\nprint(\"Original6315 bootstrap sparse helper: clean canonical selected9ab checkout\")\n"
+  ],
+  "timeoutSeconds": 20
+}

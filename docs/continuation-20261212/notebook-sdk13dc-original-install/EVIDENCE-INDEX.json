@@ -1,0 +1,154 @@
+{
+  "at": "2026-12-12T17:18:22.052455+00:00",
+  "sourceCommit": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+  "original9ab": "ACTUAL_INSTALLATION_FAILED_PHYSICALLY_CLOSED",
+  "corrected13dc": "NOT_RUN",
+  "files": [
+    {
+      "path": "actual-install-01/native/CONTROLLER-IDENTITY.json",
+      "bytes": 96,
+      "sha256": "75495175a7f66c0fa11a9f994b3fd0d4695a47d115d2baef2ff6b09fec3197d9"
+    },
+    {
+      "path": "actual-install-01/native/CONTROLLER.py",
+      "bytes": 11667,
+      "sha256": "1d2f12c98ef569679682b0779bec0f775bd119ebd97a39e7b59d968280fb2cf2"
+    },
+    {
+      "path": "actual-install-01/native/OWNED-PHASE-EXIT-create-owned-canonical-worktree.json",
+      "bytes": 602,
+      "sha256": "99db1932715093d837efaa4e7c4c0053b83e40c80e0ef801f19d2c3fda8c2dc7"
+    },
+    {
+      "path": "actual-install-01/native/OWNED-PHASE-EXIT-install-original.json",
+      "bytes": 585,
+      "sha256": "20ce3c4f8082a3b5961853ebb18c4b168d68a43edf9e97b8ddc38e23b9b66583"
+    },
+    {
+      "path": "actual-install-01/native/OWNED-PHASE-EXIT-original-bootstrap-sparse-checkout.json",
+      "bytes": 603,
+      "sha256": "ada871784f628669fd4bf3643a9b68ca56b86c36bf4591052c2fec15c9b7f63d"
+    },
+    {
+      "path": "actual-install-01/native/PHYSICAL-CLOSURE.json",
+      "bytes": 6596,
+      "sha256": "39bac090d7498f3ecceeb47a4bbd376a594f99479c51f162c8dfa581cc2c0c0c"
+    },
+    {
+      "path": "actual-install-01/native/PROCESS-create-owned-canonical-worktree.json",
+      "bytes": 583,
+      "sha256": "0a6d621146521d35256bb8207d3489c4007a1ccc1c0e43ec708af677c4beb0f3"
+    },
+    {
+      "path": "actual-install-01/native/PROCESS-install-original.json",
+      "bytes": 671,
+      "sha256": "dbd4cc2265389075c96c9fdf0ac99e4a10223fb84b0a3a3ce47116b7ae8e2bf6"
+    },
+    {
+      "path": "actual-install-01/native/PROCESS-original-bootstrap-sparse-checkout.json",
+      "bytes": 1211,
+      "sha256": "a77ec76d86f6628b1eff368c6c569b446762813e629e38f377a90f163c75a3b4"
+    },
+    {
+      "path": "actual-install-01/native/RESOURCE-ADMISSION.json",
+      "bytes": 2583,
+      "sha256": "ba98bcbf9e50b92ad6477d25a3360ad899085feb230260e7a72e585e0c898e57"
+    },
+    {
+      "path": "actual-install-01/native/RESULT.json",
+      "bytes": 8278,
+      "sha256": "e160846666ada03ffae1a4889fd289e175856664d261a09b55e8fdf26d87c9bd"
+    },
+    {
+      "path": "actual-install-01/native/create-owned-canonical-worktree.log",
+      "bytes": 43,
+      "sha256": "02d5d42262365ffc10392679c94c53d4fc3b63c41db2b8997bb3f411ac18ebce"
+    },
+    {
+      "path": "actual-install-01/native/install-original.log",
+      "bytes": 939,
+      "sha256": "a510adb2849f71cd4bdf8adbb64f61e4c48e9724efd570f1829c9a4dbe690b5e"
+    },
+    {
+      "path": "actual-install-01/native/original-bootstrap-sparse-checkout.log",
+      "bytes": 75,
+      "sha256": "3c04c662bcc6eb546f428e56474e8126bb1fa8bc8e2cf1c05e1ab6b6b180e990"
+    },
+    {
+      "path": "actual-install-01/native/physical-install9ab-01/CONTROLLER.py",
+      "bytes": 13129,
+      "sha256": "06bfe3c596c6740f4582724650351e539cef0747bb13dc993919022c98ad8e8a"
+    },
+    {
+      "path": "bootstrap-correction/ONE-PATTERN.diff",
+      "bytes": 670,
+      "sha256": "0112075493aebde2ab7c7cc9f9dfd2edb455c3ff3b54fc98a2719288d8f5557d"
+    },
+    {
+      "path": "bootstrap-correction/SOURCE-CHECKS.json",
+      "bytes": 2075,
+      "sha256": "f6a2c24b7ab55c1908d7bc6305e8d58dde11297a189853cababdc8484e42e496"
+    },
+    {
+      "path": "bootstrap-correction/INDEPENDENT-ROOT-BOOTSTRAP-CORRECTION-REVIEW01.json",
+      "bytes": 2135,
+      "sha256": "d6d5a92aaaa2a2a7ec50c1cadaad81519dfc63005b53e32b37bfe692d51ef92d"
+    },
+    {
+      "path": "bootstrap-correction/SOURCE-PUBLISHED.json",
+      "bytes": 938,
+      "sha256": "baeeb02c4332caea1e3ba2124285af397e872c47dc1bc5f8ea70deabf26cdf6b"
+    },
+    {
+      "path": "continuation13dc/SOURCE-DELTA13DC.tar.gz",
+      "bytes": 49412,
+      "sha256": "6bd42e840e2c7e13239611725715f28c3906e2db7a8275a466c2046426481885"
+    },
+    {
+      "path": "continuation13dc/SOURCE-DELTA-INPUTS.json",
+      "bytes": 2401,
+      "sha256": "cbbdb0f2a1f291a9196f944f06021bea1c29db9d59e0cd4a95de75749ea248bc"
+    },
+    {
+      "path": "continuation13dc/ORIGINAL-INSTALL-CONTROLLER13DC.py",
+      "bytes": 17069,
+      "sha256": "bcf6958e725906cd885f32cd5b32099f500ac387a46cb18c6c25dbe7e83a431e"
+    },
+    {
+      "path": "continuation13dc/CONTROLLER-BINDING.diff",
+      "bytes": 16103,
+      "sha256": "4984420ded6db6ea66e43bbfe792342c8451cc23f21d63a2ca94a31b056d7c6b"
+    },
+    {
+      "path": "continuation13dc/CONTROLLER-BINDING.json",
+      "bytes": 1573,
+      "sha256": "132b29e34a1d7f34fb52e598a3d487af193c7433b2457118f68b3fb486f24ce8"
+    },
+    {
+      "path": "continuation13dc/VERIFY-INSTALL13DC-PHYSICAL-02.py",
+      "bytes": 18637,
+      "sha256": "7b4724a390038b95ab36e8bcad2efd44fdd2864eb1385260b4f46f851b909f05"
+    },
+    {
+      "path": "continuation13dc/PHYSICAL-BINDING.diff",
+      "bytes": 12160,
+      "sha256": "46aad389c0449ae9caa54d6a024b698eb11401374fc62b03e216b0cf26a482b0"
+    },
+    {
+      "path": "continuation13dc/PHYSICAL-BINDING.json",
+      "bytes": 1096,
+      "sha256": "0851d734359d268d6d429ebae23b87db11f25a10c0b86d35d18a1a019952565d"
+    },
+    {
+      "path": "continuation13dc/INDEPENDENT-ROOT-CONTINUATION13DC-REVIEW01.json",
+      "bytes": 2698,
+      "sha256": "c8082ef9ba83f25bbde7fef0712f66ce436ee094f0d6ff8028ce58058f24d9fa"
+    }
+  ],
+  "literalDiffArtifactWhitespace": {
+    "fullGitDiffCheckExit": 2,
+    "findings": "docs/continuation-20261212/notebook-sdk13dc-original-install/continuation13dc/PHYSICAL-BINDING.diff:11: trailing whitespace.\n+ \ndocs/continuation-20261212/notebook-sdk13dc-original-install/continuation13dc/PHYSICAL-BINDING.diff:37: trailing whitespace.\n+ \n",
+    "meaning": "Two unchanged unified-diff blank context markers are preserved byte-exact; all other staged files pass the ordinary whitespace check.",
+    "allOtherStagedFilesDiffCheckExit": 0
+  }
+}

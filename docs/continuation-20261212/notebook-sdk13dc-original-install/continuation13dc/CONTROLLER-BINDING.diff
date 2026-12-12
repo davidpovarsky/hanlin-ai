@@ -1,0 +1,165 @@
+--- actual-original1d2.py
++++ original-source13dc-continuation02.py
+@@ -4,7 +4,7 @@
+ from pathlib import Path
+ import datetime,fcntl,hashlib,importlib.util,json,re,shutil,stat,subprocess,tarfile,time,traceback
+ ROOT=Path("/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6")
+-EV=ROOT/"union-profile-9ab-01"
++EV=ROOT/"union-profile-13dc-02"
+ EV.mkdir(exist_ok=False)
+ (EV/"CONTROLLER.py").write_bytes(Path(__file__).read_bytes())
+ started=time.monotonic();whole=180
+@@ -13,8 +13,15 @@
+ spec=importlib.util.spec_from_file_location("original_f871_installer_custody",control)
+ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+ module.EV=EV;module.PHASE="original-union10-install";module.WHOLE_DEADLINE=started+whole
+-result=dict(state="FAIL",startedAt=module.utc(),controllerPID=os.getpid(),wholeSeconds=whole,sourceRevision="9ab2e541f0b1ceba0e49608c790949515b65a5d6",originalInstallerRevision="9ab2e541f0b1ceba0e49608c790949515b65a5d6",originalCustodySHA256=module.sha(control),nativeTestsInvoked=False,compilerBuildInvoked=False,sourceProfileOnly=True,commands=[])
++result=dict(state="FAIL",startedAt=module.utc(),controllerPID=os.getpid(),wholeSeconds=whole,sourceRevision="13dcbbf42c4d30126716c17632b8866a6dc2ccee",originalInstallerRevision="13dcbbf42c4d30126716c17632b8866a6dc2ccee",originalCustodySHA256=module.sha(control),nativeTestsInvoked=False,compilerBuildInvoked=False,sourceProfileOnly=True,commands=[])
+ lock=None;protected=[]
++
++BASE_SOURCE='9ab2e541f0b1ceba0e49608c790949515b65a5d6'
++PREVIOUS=ROOT/"union-profile-9ab-01"
++INPUT_ARCHIVE=Path("/Users/m1/sentinelx/uploads/SDK13DC-CONTINUATION02-5d1c1ec6.tar.gz")
++INPUT_SHA256='6bd42e840e2c7e13239611725715f28c3906e2db7a8275a466c2046426481885'
++INPUT_BYTES=49412
++INPUT_SPEC={'pack-d42ab9bbc6e3204930bca3c39af25b9dea300789.pack': {'bytes': 11239, 'mode': 292, 'sha256': 'da4323586cd59763250b64453449914bb73c3b28dc14b0a365ee52876c6e1684'}, 'pack-d42ab9bbc6e3204930bca3c39af25b9dea300789.idx': {'bytes': 1212, 'mode': 292, 'sha256': '8f1e00c05e4f046e11becef65db93f48f02c5beea802174e6b8bd91cfd7c9efc'}, 'CANONICAL-SELECTED-OBJECTS13DC.json': {'bytes': 211018, 'mode': 420, 'sha256': '982295a48b4e7f471607424a9c225b743fadd60e07be69fcb740ed9dc5a5bf2d'}, 'HanlinSDK13DC.lock.json': {'bytes': 345, 'mode': 420, 'sha256': 'a8d121e6433b11f220aa82d55b3702c72eea4f836cb0041590ce4ad14e74e4be'}, 'install-source13dc.py': {'bytes': 28012, 'mode': 493, 'sha256': '5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301'}}
+ def save(name,value):
+     module.save(name,value)
+ def invoke(command,phase,limit):
+@@ -27,7 +34,7 @@
+ try:
+     assert os.getuid()==501 and os.uname().nodename=="b9c3396a-d75c-4700-870e-9cb7387c97ae"
+     owner=json.loads((ROOT/"STAGING-OWNER.json").read_text())
+-    assert owner["agentID"]=="agent-12ad56289a0a4cf98defcf62e1a38c4e" and owner["source"]==result["sourceRevision"]
++    assert owner["agentID"]=="agent-12ad56289a0a4cf98defcf62e1a38c4e" and owner["source"]==BASE_SOURCE
+     headers=json.loads((ROOT/"original-control-f871/EXPECTED-HEADERS.json").read_text())
+     sdkheaders=Path("/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk").resolve(strict=True)
+     actualheaders={name:module.sha(sdkheaders/name) for name in headers}
+@@ -36,7 +43,7 @@
+     memory=module.memory_state();free=shutil.disk_usage("/System/Volumes/Data").free
+     peers=json.loads((ROOT/"CURRENT-PEERS.json").read_text())
+     assert peers["agentID"]=="agent-12ad56289a0a4cf98defcf62e1a38c4e" and peers["host"]=="Mac2"
+-    assert peers["scope"]=="original-sdk9ab-install" and time.time()<=peers["startByEpoch"]
++    assert peers["scope"]=="original-sdk13dc-install" and time.time()<=peers["startByEpoch"]
+     other_ram=peers["otherRAMBytes"];other_new=peers["otherNEWBytes"]
+     assert type(other_ram) is int and type(other_new) is int and other_ram>=0 and other_new>=0
+     required_ram=max(6*module.GIB,int((.75+2.5+.5)*module.GIB)+other_ram)
+@@ -52,23 +59,89 @@
+     packet=ROOT/"ORIGINAL-SDK9AB-SOURCE.tar.gz"
+     assert module.sha(packet)=="c4d6c80e6c6dfafdc8cd58c4bea56a990e15d0fdd8c694349cac49fe0155acd2"
+     staging=json.loads((ROOT/"SOURCE-STAGING.json").read_text())
+-    assert staging["state"]=="PASS_ORIGINAL_SOURCE_STAGING" and staging["sourceRevision"]==result["sourceRevision"]
++    assert staging["state"]=="PASS_ORIGINAL_SOURCE_STAGING" and staging["sourceRevision"]==BASE_SOURCE
+     assert staging["packetSHA256"]=="c4d6c80e6c6dfafdc8cd58c4bea56a990e15d0fdd8c694349cac49fe0155acd2"
+     assert staging["freshOwnedRoot"]==str(ROOT) and staging["priorDestinationAbsent"] is True
+-    installer=ROOT/"installer-source-783e/Scripts/SDK/install.py"
+-    assert module.sha(installer)=="783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076"
++    # Continue only the authentic, physically closed source-ready failure.
++    assert module.sha(PREVIOUS/"RESULT.json")=="e160846666ada03ffae1a4889fd289e175856664d261a09b55e8fdf26d87c9bd"
++    assert module.sha(PREVIOUS/"PHYSICAL-CLOSURE.json")=="39bac090d7498f3ecceeb47a4bbd376a594f99479c51f162c8dfa581cc2c0c0c"
++    prior=json.loads((PREVIOUS/"RESULT.json").read_text())
++    prior_full=json.loads((PREVIOUS/"PHYSICAL-CLOSURE.json").read_text())
++    assert prior["state"]=="FAIL" and prior["sourceRevision"]==BASE_SOURCE
++    assert prior_full["status"]=="PHYSICALLY_CLOSED_INSTALLATION_FAILED" and prior_full["resultSHA256"]==module.sha(PREVIOUS/"RESULT.json")
++    assert prior_full["normalOwnLockFree"] is True and prior_full["allOriginalRecordedChildrenClosed"] is True
++    # Retain the original staged installer and all its canonical sibling helpers.
++    intake=ROOT/"INTAKE-MEMBERS.json"
++    assert module.sha(intake)=="4b91d7a18e2964581a0a4e4b670db7f12364926a964be48c3e7e34442d16bb10"
++    original_inputs=json.loads(intake.read_text())
++    for name,expected in original_inputs["files"].items():
++        if not name.startswith("installer-source-783e/"):continue
++        path=ROOT/name;s=path.lstat()
++        assert stat.S_ISREG(s.st_mode) and path.resolve(strict=True)==path and s.st_uid==501
++        assert stat.S_IMODE(s.st_mode)==expected["mode"] and s.st_size==expected["bytes"] and module.sha(path)==expected["sha256"]
+     sourcecache=ROOT/"canonical-9ab.git"
+-    assert not (sourcecache/"objects/info/alternates").exists()
++    assert sourcecache.resolve(strict=True)==sourcecache and not (sourcecache/"objects/info/alternates").exists()
+     sdk=ROOT/"Vendor/HanlinSDK"
+-    assert not sdk.exists(),"Preserve any existing SDK source"
+-    invoke(["/usr/bin/git","--git-dir",str(sourcecache),"worktree","add","--detach","--no-checkout",str(sdk),result["sourceRevision"]],"create-owned-canonical-worktree",15)
+-    invoke(["/opt/homebrew/bin/python3.12","-c","from pathlib import Path\nimport importlib.util\noriginal_path=Path(\"/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/installer-source-783e/Scripts/SDK/install.py\")\nspec=importlib.util.spec_from_file_location(\"original6315_source_preparation\",original_path)\noriginal=importlib.util.module_from_spec(spec);spec.loader.exec_module(original)\nsdk=Path(\"/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK\")\noriginal.sparse_checkout(sdk,original.BOOTSTRAP_PATTERNS,materialize=False)\noriginal.git(sdk,\"checkout\",\"--detach\",\"9ab2e541f0b1ceba0e49608c790949515b65a5d6\")\nassert original.git(sdk,\"status\",\"--porcelain=v1\",\"--untracked-files=normal\")==\"\"\nassert original.git(sdk,\"rev-parse\",\"HEAD\")==\"9ab2e541f0b1ceba0e49608c790949515b65a5d6\"\nprint(\"Original6315 bootstrap sparse helper: clean canonical selected9ab checkout\")\n"],"original-bootstrap-sparse-checkout",20)
+-    command=["/opt/homebrew/bin/python3.12",str(installer),"--host-root",str(ROOT),"--lock",str(ROOT/"HanlinSDK.lock.json"),"--source-cache",str(sourcecache)]
++    assert stat.S_ISDIR(sdk.lstat().st_mode) and sdk.resolve(strict=True)==sdk,"Preserve the actual retained SDK worktree"
++    assert invoke(["/usr/bin/git","-C",str(sdk),"rev-parse","HEAD"],"verify-failed-sdk-head",8).strip()==BASE_SOURCE
++    old_receipt=sdk/".hanlin-sdk/installation.json";old_receipt_bytes=old_receipt.read_bytes()
++    recorded=json.loads(old_receipt_bytes)
++    assert recorded["revision"]==BASE_SOURCE and recorded["state"]=="source-ready"
++    assert recorded["products"]==json.loads((ROOT/"HanlinSDK.lock.json").read_text())["products"]
++    (EV/"PRESERVED-FAILED-SDK-INSTALLATION.json").write_bytes(old_receipt_bytes)
++    # Exact five-file source delta; no full runtime, checkout, or old receipt replacement.
++    archive_stat=INPUT_ARCHIVE.lstat()
++    assert stat.S_ISREG(archive_stat.st_mode) and INPUT_ARCHIVE.resolve(strict=True)==INPUT_ARCHIVE
++    assert archive_stat.st_uid==501 and archive_stat.st_nlink==1 and archive_stat.st_size==INPUT_BYTES
++    assert module.sha(INPUT_ARCHIVE)==INPUT_SHA256
++    incoming=EV/"source-inputs";incoming.mkdir(exist_ok=False)
++    with tarfile.open(INPUT_ARCHIVE,"r:gz") as archive:
++        members=archive.getmembers()
++        assert len(members)==len(INPUT_SPEC) and {m.name for m in members}==set(INPUT_SPEC)
++        for member in members:
++            expected=INPUT_SPEC[member.name]
++            assert member.isfile() and not member.issym() and not member.islnk()
++            assert "/" not in member.name and member.size==expected["bytes"] and member.mode==expected["mode"]
++            data=archive.extractfile(member).read(expected["bytes"]+1)
++            assert len(data)==expected["bytes"] and hashlib.sha256(data).hexdigest()==expected["sha256"]
++            destination=incoming/member.name
++            with destination.open("xb") as stream:stream.write(data)
++            destination.chmod(expected["mode"])
++    new_meta=incoming/"CANONICAL-SELECTED-OBJECTS13DC.json"
++    selected_lock=incoming/"HanlinSDK13DC.lock.json"
++    assert json.loads(new_meta.read_text())["revision"]==result["sourceRevision"]
++    assert json.loads(selected_lock.read_text())["revision"]==result["sourceRevision"]
++    packdir=sourcecache/"objects/pack"
++    assert stat.S_ISDIR(packdir.lstat().st_mode) and packdir.resolve(strict=True)==packdir and packdir.stat().st_uid==501
++    installed_packs=[]
++    for name in sorted(INPUT_SPEC):
++        if not name.startswith("pack-"):continue
++        destination=packdir/name
++        assert not destination.exists() and not destination.is_symlink(),"Preserve any existing canonical pack"
++        with destination.open("xb") as stream:stream.write((incoming/name).read_bytes())
++        destination.chmod(INPUT_SPEC[name]["mode"])
++        assert module.sha(destination)==INPUT_SPEC[name]["sha256"]
++        installed_packs.append(str(destination))
++    ancestry=invoke(["/usr/bin/git","--git-dir",str(sourcecache),"rev-parse",result["sourceRevision"]+"^{commit}",result["sourceRevision"]+"^"],"verify-canonical-successor",8).splitlines()
++    assert ancestry==[result["sourceRevision"],BASE_SOURCE]
++    installer=ROOT/"installer-source-783e/Scripts/SDK/install-source13dc.py"
++    assert installer.parent.resolve(strict=True)==installer.parent and not installer.exists() and not installer.is_symlink()
++    with installer.open("xb") as stream:stream.write((incoming/"install-source13dc.py").read_bytes())
++    installer.chmod(0o755)
++    assert module.sha(installer)=="5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
++    continuation=dict(sourceRevision=result["sourceRevision"],baseSourceRevision=BASE_SOURCE,priorResultSHA256=module.sha(PREVIOUS/"RESULT.json"),priorFullSHA256=module.sha(PREVIOUS/"PHYSICAL-CLOSURE.json"),
++      archive=str(INPUT_ARCHIVE),archiveSHA256=INPUT_SHA256,archiveBytes=INPUT_BYTES,members=INPUT_SPEC,
++      canonicalPacksAdded=installed_packs,canonicalAncestry=ancestry,installer=str(installer),installerSHA256=module.sha(installer),
++      selectedMetadata=str(new_meta),selectedLock=str(selected_lock),preservedFailedSDKReceiptSHA256=module.sha(EV/"PRESERVED-FAILED-SDK-INSTALLATION.json"),
++      originalUpdateAndDirtySourceChecksUnchanged=True,oldPacketAndFailedPhasePreserved=True)
++    save("SOURCE-CONTINUATION13DC.json",continuation)
++    result["sourceContinuationSHA256"]=module.sha(EV/"SOURCE-CONTINUATION13DC.json")
++    command=["/opt/homebrew/bin/python3.12",str(installer),"--host-root",str(ROOT),"--lock",str(selected_lock),"--source-cache",str(sourcecache)]
+     install=json.loads(invoke(command,"install-original",130))
+-    check=json.loads(invoke(["/opt/homebrew/bin/python3.12",str(installer),"--host-root",str(ROOT),"--lock",str(ROOT/"HanlinSDK.lock.json"),"--check"],"check-original",20))
++    check=json.loads(invoke(["/opt/homebrew/bin/python3.12",str(installer),"--host-root",str(ROOT),"--lock",str(selected_lock),"--check"],"check-original",20))
+     assert install==check and check["state"]=="installed" and check["revision"]==result["sourceRevision"]
+     assert check["binaryTargets"]==[] and check["managedNativeTargets"]==[] and check["filesystemPackages"]==[]
+-    meta=json.loads((ROOT/"CANONICAL-SELECTED-OBJECTS.json").read_text())
++    meta=json.loads(new_meta.read_text())
+     assert check["products"]==meta["products"] and check["sourcePaths"]==meta["sourcePaths"] and len(check["targetOwners"])==15
+     assert module.sha(sdk/"Package.swift")=="8e7b2c94dd8d4a32baaba1148bc570f028fffe23a2c866d6eba7fa97b3d6bc52"
+     assert module.sha(sdk/"docs/agent-sdk/unified-package-manifest.json")=="927bedfe188e7b74e41c5ac348dbde584f477c77b58f103d32fc7d33bf7bc64f"
+@@ -99,15 +172,15 @@
+         protected.append(record)
+     protection=dict(at=module.utc(),agentID="agent-12ad56289a0a4cf98defcf62e1a38c4e",sourceRevision=result["sourceRevision"],directories=protected,
+       reason="Owned frozen original selected resources; original source/read-only compiler compatibility80d2653e; no runtime/source bytes or mode changes",
+-      reviewByUTC="2026-12-12T08:00:00Z",restoreOnlyAddedFlags=True,scope="Original selected9ab host preparation and next separately admitted native build")
++      reviewByUTC="2026-12-13T08:00:00Z",restoreOnlyAddedFlags=True,scope="Original selected9ab host preparation and next separately admitted native build")
+     save("SOURCE-PROTECTION.json",protection)
+-    pin=dict(agentID="agent-12ad56289a0a4cf98defcf62e1a38c4e",conversationID="conv-5d1c1ec613fe40c59493eafc1452cfdb",source=result["sourceRevision"],createdAt=module.utc(),reviewByUTC="2026-12-12T08:00:00Z",reason="Original selected9ab source/cache retained for actual host preparation and next separately admitted build",activeComputeClaim=False,protectionReceipt=str(EV/"SOURCE-PROTECTION.json"))
++    pin=dict(agentID="agent-12ad56289a0a4cf98defcf62e1a38c4e",conversationID="conv-5d1c1ec613fe40c59493eafc1452cfdb",source=result["sourceRevision"],createdAt=module.utc(),reviewByUTC="2026-12-13T08:00:00Z",reason="Original selected9ab source/cache retained for actual host preparation and next separately admitted build",activeComputeClaim=False,protectionReceipt=str(EV/"SOURCE-PROTECTION.json"))
+     (ROOT/".storage-pin").write_text(json.dumps(pin,indent=2)+"\n")
+     assert time.monotonic()-started<whole
+     assert free-shutil.disk_usage("/System/Volumes/Data").free<(.25+.5)*module.GIB+other_new,"Declared aggregate metadata disk growth exceeded"
+     result.update(state="PASS_ORIGINAL_UNION10_INSTALL_CHECK",products=check["products"],selectedTargets=15,selectedSourceFiles=736,
+       manifestSHA256=module.sha(sdk/"Package.swift"),generatedManifestSHA256=module.sha(sdk/"docs/agent-sdk/unified-package-manifest.json"),
+-      lockSHA256=module.sha(ROOT/"HanlinSDK.lock.json"),receiptSHA256=module.sha(sdk/".hanlin-sdk/installation.json"),
++      lockSHA256=module.sha(selected_lock),receiptSHA256=module.sha(sdk/".hanlin-sdk/installation.json"),
+       selectedSourceSHA256=module.sha(EV/"SELECTED-SOURCE-736.json"),protectionSHA256=module.sha(EV/"SOURCE-PROTECTION.json"),
+       freeAfterBytes=shutil.disk_usage("/System/Volumes/Data").free,protectionReviewByUTC=protection["reviewByUTC"])
+ except BaseException as error:
