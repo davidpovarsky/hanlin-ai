@@ -8,7 +8,7 @@ import vm from "node:vm";
 const repositoryRoot = path.resolve(import.meta.dirname, "../../..");
 const swift = fs.readFileSync(path.join(
   repositoryRoot,
-  "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingApplicationSession.swift",
+  "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingApplicationScript.swift",
 ), "utf8");
 const marker = `static let bootstrap = #${'"'.repeat(3)}`;
 const start = swift.indexOf(marker) + marker.length;

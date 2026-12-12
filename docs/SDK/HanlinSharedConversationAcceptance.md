@@ -225,4 +225,4 @@ The root runner uses the existing development archive workflow. Archive manifest
 
 The machine-readable source/receipt join is [HanlinSharedConversationsNative-20261202.json](Evidence/HanlinSharedConversationsNative-20261202.json). The concrete original-owner activation/cutover handoff remains [Asana 1221080523101007](https://app.asana.com/0/0/1221080523101007).
 
-For API usage, compatibility and the migration sequence, see `Docs/SDK/HanlinSharedConversationsV1.md`. This acceptance record supplies the evidence and the open gates; it does not replace the contract guide.
+For API usage, compatibility and the migration sequence, see `docs/SDK/HanlinSharedConversationsV1.md`. This acceptance record supplies the evidence and the open gates; it does not replace the contract guide.
