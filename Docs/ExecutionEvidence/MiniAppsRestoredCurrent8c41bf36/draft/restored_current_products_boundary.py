@@ -164,10 +164,15 @@ def authenticate_restored_current(authority_row, fresh_context, expected, deadli
     for key in ("sourceManifest", "sourcePeer", "sourcePlan"):
         _require(state[key] == expected[key], "Unbound state input: " + key)
     _require(state["status"] == "RESTORED_CURRENT_PRODUCTS_FIXED_AD0F"
+             and state["phase"] == "restore"
              and state["source"] == SOURCE and state["tree"] == TREE,
              "Restoration state is not successful")
-    _require("error" not in state and "activeCommand" not in state,
+    _require("error" not in state and "activeCommand" not in state
+             and not state.get("unsettledCaptures")
+             and state["allCommandGroupsClosed"] is True
+             and state["allInternalCommandsClosed"] is True,
              "Restoration state contains an unsettled command")
+    _require(state["executorOwner"] == expected["executorOwner"], "Restoration owner mismatch")
     _require(state["originalFreshCustodyAuthority"] == fresh_context["authorityRef"]
              and state["historicalSourcePhysicalBoundary"] == historical,
              "Restoration rewrote its historical evidence")
@@ -198,6 +203,7 @@ def authenticate_restored_current(authority_row, fresh_context, expected, deadli
         _ref(row, RUNTIME / (label + ".json"))
         _require(row["sha256"] == FIXED and row["bytes"] == FIXED_BYTES,
                  "A restoration manifest adopted a new baseline")
+        saved_bytes(row, deadline)
     _require(closed["savedManifests"] == manifests
              and authority["savedManifests"] == manifests, "Closed manifest references diverge")
 

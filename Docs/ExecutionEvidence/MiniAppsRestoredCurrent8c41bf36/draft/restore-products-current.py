@@ -213,7 +213,9 @@ def capture(args,label,limit):
   if p.is_file():
    r=json.loads(p.read_text());safe=r.get('termination',{}).get('owned_process_group_empty') is True
    state['stages'].append({'label':label,'receipt':str(p),'sha256':sha(p),'exitCode':r['exit_code'],'group':r.get('owned_process_group'),'groupEmpty':safe,'timedOut':r['timed_out'],'stdoutSHA256':r['stdout_sha256'],'stderrSHA256':r['stderr_sha256']})
-  else:safe=False
+  else:
+   safe=False
+   state.setdefault('unsettledCaptures',[]).append({'label':label,'expectedReceipt':str(p),'reason':'Original capture returned or raised without a saved process receipt','closure':'UNKNOWN'})
   state.pop('activeCommand',None);save()
 
 
@@ -417,7 +419,7 @@ def resource_sample():
 
 lock=None;sourceBoundary=None;preservedBoundary=None;derivedFD=None;buildFD=None
 try:
- state.update(sourceManifest=SUCCESSOR['grant']['sourceManifest'],sourcePeer=SUCCESSOR['grant']['sourcePeer'],
+ state.update(tree=binding['tree'],sourceManifest=SUCCESSOR['grant']['sourceManifest'],sourcePeer=SUCCESSOR['grant']['sourcePeer'],
               sourcePlan=SUCCESSOR['grant']['sourcePlan'],executorOwner=SUCCESSOR['grant']['executorOwner'],
               originalFreshCustodyAuthority=diagnosticPlan['freshCustodyAuthority'],
               workspaceLock=P['roots']['workspaceLock'],workspaceLockHeldDuringMutation=False,
@@ -458,14 +460,16 @@ try:
  margin=512*1024**2
  requiredDisk=max(boundBytes+margin,limits['newBytes']+margin+diagnosticCoord['remainingFutureDiskBytes']+observedDisk)
  physical=int(subprocess.check_output(['/usr/sbin/sysctl','-n','hw.memsize'],text=True,timeout=10))
- requiredMemory=math.ceil(physical*30/100)+diagnosticCoord['remainingFutureRSSBytes']+observedSwap
+ assert diagnosticCoord['remainingAllocationsScope']=='OTHER_OWNERS_ONLY'
+ requiredMemory=math.ceil(physical*30/100)+limits['rssBytes']+diagnosticCoord['remainingFutureRSSBytes']+observedSwap
  assert samples[-1]['freeBytes']>=requiredDisk and samples[-1]['memoryAvailableEstimateBytes']>=requiredMemory
  writers=writer_observation()
  assert shutil.disk_usage(B).free>=requiredDisk
  state['restorationAdmission']={'source':'Original measured predicates plus new finite Root allocation',
   'cloneMetadataBoundBytes':boundBytes,'requestedNewBytes':limits['newBytes'],'requestedRSSBytes':limits['rssBytes'],
   'actualFreeBytes':shutil.disk_usage(B).free,'requiredDiskBytes':requiredDisk,
-  'requiredMemoryHeadroomBytes':requiredMemory,'observedDiskGrowthReserveBytes':observedDisk,
+  'requiredMemoryHeadroomBytes':requiredMemory,'ownRSSReservationBytes':limits['rssBytes'],
+  'otherOwnersRSSReservationBytes':diagnosticCoord['remainingFutureRSSBytes'],'observedDiskGrowthReserveBytes':observedDisk,
   'observedSwapGrowthReserveBytes':observedSwap,'writerObservation':writers,
   'allocationIsMeasuredUse':False,'perProcessRSSMeasuredHere':False};save()
  diagnostic_stage('workspace-lock-acquisition')
@@ -561,7 +565,7 @@ try:
  assert all(row['sha256']=='ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450'and row['bytes']==6977823 for row in state['savedManifests'].values())
  assert shutil.disk_usage(B).free>=margin+diagnosticCoord['remainingFutureDiskBytes']+observedDisk
  state.update(status='RESTORED_CURRENT_PRODUCTS_FIXED_AD0F',custodySHA256=sha(custodyPath),
-  allInternalCommandsClosed=all(row['groupEmpty']and not row['timedOut']for row in state['stages']),
+  allInternalCommandsClosed=safe and not state.get('unsettledCaptures') and 'activeCommand'not in state and all(row['groupEmpty']and not row['timedOut']for row in state['stages']),
   historicalPhysicalBoundaryRetained=True,liveUIAcceptanceGranted=False)
 except BaseException as error:
  # The unchanged clone may raise before returning its result. Retain only actual
@@ -581,7 +585,7 @@ finally:
  if buildFD is not None:os.close(buildFD)
  if derivedFD is not None:os.close(derivedFD)
  if lock is not None:fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
- state['allCommandGroupsClosed']=all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
+ state['allCommandGroupsClosed']=safe and not state.get('unsettledCaptures') and 'activeCommand'not in state and all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
  if not state['allCommandGroupsClosed']:state['statusBeforeClosureFailure']=state['status'];state['status']='FAILED_PRESERVED'
  state['endedAtUTC']=utc();save();print(json.dumps(state))
 sys.exit(0 if state['status']=='RESTORED_CURRENT_PRODUCTS_FIXED_AD0F'else 1)

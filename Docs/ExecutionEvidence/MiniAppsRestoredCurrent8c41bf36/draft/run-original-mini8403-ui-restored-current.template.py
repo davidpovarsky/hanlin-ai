@@ -56,7 +56,7 @@ assert consumerPeer['currentCacheAuthoritySHA256']==consumer['currentCacheAuthor
 assert plan['currentPackageCacheAuthority']==phaseProof['currentPackageCacheAuthority']==consumer['currentPackageCacheAuthority']
 assert plan['freshCustodyAuthority']==phaseProof['freshCustodyAuthority']==consumer['freshCustodyAuthority']
 assert consumerPeer['freshCustodyAuthoritySHA256']==consumer['freshCustodyAuthoritySHA256']==consumer['freshCustodyAuthority']['sha256']
-from current_cache_authority import authenticate_current_cache,require_current_cache
+sys.path.insert(0,str(consumerRoot));from current_cache_authority import authenticate_current_cache,require_current_cache
 CURRENT_CACHE=None
 assert pathlib.Path(__file__)==b/'run-original-mini8403-ui-restored-current.py'
 sys.path.insert(0,str(productsRoot));from closed_build_receipts import verify_closed_build,read_bound
@@ -71,7 +71,7 @@ assert pathlib.Path(__file__).read_text()==expectedRuntime
 if (e/'state.json').exists():raise RuntimeError('Refusing to overwrite an existing original runtime receipt; bind the successor to a new frozen candidate directory')
 entry=fresh_entry(SUCCESSOR)
 with (e/'CONSUMER-ENTRY.json').open('x')as entry_file:entry_file.write(json.dumps(entry,indent=2,sort_keys=True)+'\n')
-state={'python':sys.version,'producerSHA256':raw_sha(__file__),'procedureManifestSHA256':raw_sha(procedureRoot/'MANIFEST.json'),'status':'STARTING','owner':'/root/miniapps_release','source':plan['source'],'device':plan['device'],'selection':plan['selection'],'started':datetime.datetime.now(datetime.timezone.utc).isoformat(),'commands':[]}
+state={'python':sys.version,'producerSHA256':raw_sha(__file__),'procedureManifestSHA256':raw_sha(procedureRoot/'MANIFEST.json'),'status':'STARTING','owner':SUCCESSOR['grant']['executorOwner'],'source':plan['source'],'device':plan['device'],'selection':plan['selection'],'started':datetime.datetime.now(datetime.timezone.utc).isoformat(),'commands':[]}
 state['restoredCurrentAuthority']=phaseProof['restoredCurrentAuthority'];state['successorGrant']=SUCCESSOR['grantRef'];state['successorSource']={key:SUCCESSOR['grant'][key]for key in ('sourceManifest','sourcePeer','sourcePlan')}
 state['postBuildConsumer']=consumerBinding;state['uiConsumerManifestSHA256']=phaseProof['uiConsumerManifestSHA256'];state['uiConsumerPeerSHA256']=phaseProof['uiConsumerPeerSHA256']
 def digest(p):

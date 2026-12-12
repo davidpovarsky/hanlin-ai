@@ -1,0 +1,56 @@
+{
+  "schema": "HANLIN_MINI_RESTORED_CURRENT_SOURCE_PACKET_V1",
+  "status": "UNREVIEWED_SOURCE_ONLY",
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+  "planSHA256": "1bbff6949041b94bfb45ba09a936897722d3a815b0564f25353ee2d08fa3558a",
+  "files": [
+    {
+      "file": "restored_current_products_boundary.py",
+      "bytes": 14380,
+      "sha256": "844f40dcecb602fac09b68978979675ebab4a4d49a7b34638767549b0f7d4e03"
+    },
+    {
+      "file": "successor_packet.py",
+      "bytes": 10010,
+      "sha256": "e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52"
+    },
+    {
+      "file": "restore-products-current.py",
+      "bytes": 47251,
+      "sha256": "8087749e20148d5ac4fe4ba1d79761149f239143b8dbc4a05c2d2e83b39c81d4"
+    },
+    {
+      "file": "verify-products-restored-current.py",
+      "bytes": 39953,
+      "sha256": "3385ef08d0013a90564222888c750ff0d21328710eaa2b0563acb5115cf6d543"
+    },
+    {
+      "file": "restored_products_gate_receipts.py",
+      "bytes": 25325,
+      "sha256": "5b337f27439aba5195829d6ad7aa6cc03800c9b330c6dadfd3056657f903691d"
+    },
+    {
+      "file": "run-original-mini8403-ui-restored-current.template.py",
+      "bytes": 27339,
+      "sha256": "71a108678f2b73731e6993581fa655ca75da6769de388ebef4a35b1925aa8a3d"
+    },
+    {
+      "file": "admit-original-mini8403-ui-restored-current.py",
+      "bytes": 30608,
+      "sha256": "2ef8823f424ea7be900f99e1e4816e8d2f14bf078f51312c13f30128673a8d21"
+    },
+    {
+      "file": "manage-original-mini8403-fixtures-restored-current.py",
+      "bytes": 22335,
+      "sha256": "0b247c8d7f213c21dbc252bc77c72b5d880539fb6dbab6102792a5f878735243"
+    },
+    {
+      "file": "prepare_restored_consumer.py",
+      "bytes": 11905,
+      "sha256": "2f553761d9fb8037d44d61cf0f209bb011c34746ec7a60a2f687d8579972a1a6"
+    }
+  ],
+  "runtime": "NOT_RUN",
+  "sourceOnly": true
+}

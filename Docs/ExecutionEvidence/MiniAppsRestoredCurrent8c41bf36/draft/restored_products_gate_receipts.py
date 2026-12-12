@@ -17,6 +17,7 @@ F = B / 'evidence/mini8403-products13-fresh-custody-runtime01'
 A = B / 'evidence/mini8403-products13-fresh-custody01-actual-closure01'
 SOURCE = '22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3'
 TREE = 'b9f96d9a621b12306c191abe453993d93960984c'
+HISTORICAL_SUCCESS = 'FIXED_AD0F_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED'
 SUCCESS = 'FIXED_AD0F_RESTORED_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED'
 # Bound only when the verifier packet and genuine ROOT peer exist.
 MANIFEST_SHA = 'b1f8a8c4d697defbbff04134d437ca0938f7b62a74f02bf1be50cac7a651944f'
@@ -138,7 +139,7 @@ def products_gate_context(consumer, phase, plan, deadline):
     assert descriptor['invocationMode'] == 'ONCE_AS_UI17_MANDATORY_INITIAL_PRODUCTS_GATE'
     assert descriptor['innerSeconds'] == 170 and descriptor['uiChildSeconds'] == 180
     assert descriptor['currentExpectedSHA256'] == descriptor['preservedExpectedSHA256'] == CURRENT_SHA == PRESERVED_SHA
-    assert descriptor['successStatus'] == SUCCESS and descriptor['bothSidesUseOneFixedCompleteManifest'] is True
+    assert descriptor['successStatus'] == HISTORICAL_SUCCESS and descriptor['bothSidesUseOneFixedCompleteManifest'] is True
     assert descriptor['dynamicBaselineAdoptionAllowed'] is False and descriptor['filesystemTimestampWritesAllowed'] is False
     assert authority['schema'] == 'HANLIN_MINI_FRESH_COMPLETE_PRODUCTS_CUSTODY_AUTHORITY_V1'
     assert authority['status'] == 'ACTUAL_CLOSED_FRESH_COMPLETE_PRODUCTS_CUSTODY_AUTHORITY' and authority['source'] == SOURCE

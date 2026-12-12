@@ -24,8 +24,10 @@ for row in procedure['procedureFiles']:
 SUCCESSOR_ROOT=B/'evidence/mini8403-restored-current-source01'
 assert sha(SUCCESSOR_ROOT/'successor_packet.py')=='e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52'
 sys.path.insert(0,str(SUCCESSOR_ROOT))
-from successor_packet import load_packet
+from successor_packet import load_packet,require_phase_binding
 SUCCESSOR=load_packet(binding['restoredCurrentConsumerBindingSHA256'],'consumer','admission',time.monotonic()+30)
+successorPlan=json.loads((B/'evidence/mini8403-original-ui12-restored-current-runtime01/plan.json').read_text())
+require_phase_binding(SUCCESSOR,binding,successorPlan)
 assert Path(__file__)==SUCCESSOR_ROOT/'admit-original-mini8403-ui-restored-current.py'
 assert sha(__file__)==SUCCESSOR['files']['admit-original-mini8403-ui-restored-current.py']['sha256']
 consumerRoot=B/'evidence/mini8403-ui17-fresh-custody-source07'
@@ -133,7 +135,9 @@ def capture(args,label,limit):
   if p.is_file():
    r=json.loads(p.read_text());safe=r.get('termination',{}).get('owned_process_group_empty') is True
    state['stages'].append({'label':label,'receipt':str(p),'sha256':sha(p),'exitCode':r['exit_code'],'group':r.get('owned_process_group'),'groupEmpty':safe,'timedOut':r['timed_out'],'stdoutSHA256':r['stdout_sha256'],'stderrSHA256':r['stderr_sha256']})
-  else:safe=False
+  else:
+   safe=False
+   state.setdefault('unsettledCaptures',[]).append({'label':label,'expectedReceipt':str(p),'reason':'Original capture returned or raised without a saved process receipt','closure':'UNKNOWN'})
   state.pop('activeCommand',None);save()
 
 
@@ -326,7 +330,8 @@ try:
  requiredDisk=max(floor,ownIncremental+originalMargin+coord['remainingFutureDiskBytes']+observedDisk)
  physical=int(subprocess.check_output(['/usr/sbin/sysctl','-n','hw.memsize'],text=True,timeout=10))
  originalMemoryHeadroom=math.ceil(physical*30/100)
- requiredMemory=originalMemoryHeadroom+coord['remainingFutureRSSBytes']+observedSwap
+ assert coord['remainingAllocationsScope']=='OTHER_OWNERS_ONLY'
+ requiredMemory=originalMemoryHeadroom+SUCCESSOR['grant']['limits']['rssBytes']+coord['remainingFutureRSSBytes']+observedSwap
  current=samples[-1]
  assert current['freeBytes']>=requiredDisk,{'actualFreeBytes':current['freeBytes'],'requiredDiskBytes':requiredDisk,'phase':phase}
  assert current['memoryAvailableEstimateBytes']>=requiredMemory,{'actualAvailableMemoryEstimateBytes':current['memoryAvailableEstimateBytes'],'requiredMemoryHeadroomBytes':requiredMemory}
@@ -341,10 +346,10 @@ try:
   assert len(matches)==1 and matches[0][0]==plan['device']['runtime'] and matches[0][1]['name']==plan['device']['name']
   assert matches[0][1]['state']==('Shutdown'if phase=='runtime-preboot'else'Booted')
  state['currentCacheWitnesses']['after']=require_current_cache(CURRENT_CACHE,deadlineAll-5);save()
- state.update(status='MEASURED_ORIGINAL_NATIVE_PHASE_ADMITTED',originalDiskFloorBytes=floor,ownPhaseIncrementalEstimateBytes=ownIncremental,originalMarginBytes=originalMargin,actualFreeBytes=actualFree,requiredDiskBytes=requiredDisk,originalMemoryMinimumFreePercent=30,originalMemoryHeadroomBytes=originalMemoryHeadroom,requiredMemoryHeadroomBytes=requiredMemory,observedDiskGrowthReserveBytes=observedDisk,observedSwapGrowthReserveBytes=observedSwap,knownConcurrentRemainingDiskBytes=coord['remainingFutureDiskBytes'],knownConcurrentRemainingRSSBytes=coord['remainingFutureRSSBytes'],planningSeconds=planning,writerObservation=writers,processReserve=max(266,writers['processReserve']),memoryBudgetScope='Original 30 percent headroom retained; no per-process RSS measurement is claimed')
+ state.update(status='MEASURED_ORIGINAL_NATIVE_PHASE_ADMITTED',originalDiskFloorBytes=floor,ownPhaseIncrementalEstimateBytes=ownIncremental,originalMarginBytes=originalMargin,actualFreeBytes=actualFree,requiredDiskBytes=requiredDisk,originalMemoryMinimumFreePercent=30,originalMemoryHeadroomBytes=originalMemoryHeadroom,requiredMemoryHeadroomBytes=requiredMemory,observedDiskGrowthReserveBytes=observedDisk,observedSwapGrowthReserveBytes=observedSwap,knownConcurrentRemainingDiskBytes=coord['remainingFutureDiskBytes'],knownConcurrentRemainingRSSBytes=coord['remainingFutureRSSBytes'],planningSeconds=planning,writerObservation=writers,processReserve=max(266,writers['processReserve']),memoryBudgetScope='Original 30 percent headroom plus this consumer RSS allocation once plus other-owner remaining allocations and swap reserve; no per-process RSS measurement is claimed')
 except BaseException as error:state.update(status='FAILED_PRESERVED',error=repr(error))
 finally:
- state['allCommandGroupsClosed']=all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
+ state['allCommandGroupsClosed']=safe and not state.get('unsettledCaptures') and 'activeCommand'not in state and all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
  if not state['allCommandGroupsClosed']:state['statusBeforeClosureFailure']=state['status'];state['status']='FAILED_PRESERVED'
  state['endedAtUTC']=utc();save();print(json.dumps({k:v for k,v in state.items()if k not in {'resourceSamples','stages','writerObservation'}}))
 sys.exit(0 if state['status']=='MEASURED_ORIGINAL_NATIVE_PHASE_ADMITTED'else 1)

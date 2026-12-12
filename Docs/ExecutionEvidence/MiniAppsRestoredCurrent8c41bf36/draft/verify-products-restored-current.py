@@ -214,7 +214,9 @@ def capture(args,label,limit):
   if p.is_file():
    r=json.loads(p.read_text());safe=r.get('termination',{}).get('owned_process_group_empty') is True
    state['stages'].append({'label':label,'receipt':str(p),'sha256':sha(p),'exitCode':r['exit_code'],'group':r.get('owned_process_group'),'groupEmpty':safe,'timedOut':r['timed_out'],'stdoutSHA256':r['stdout_sha256'],'stderrSHA256':r['stderr_sha256']})
-  else:safe=False
+  else:
+   safe=False
+   state.setdefault('unsettledCaptures',[]).append({'label':label,'expectedReceipt':str(p),'reason':'Original capture returned or raised without a saved process receipt','closure':'UNKNOWN'})
   state.pop('activeCommand',None);save()
 
 
@@ -420,7 +422,7 @@ finally:
  if preservedBoundary is not None:preservedBoundary.close()
  if sourceBoundary is not None:sourceBoundary.close()
  if lock is not None:fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
- state['allCommandGroupsClosed']=all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
+ state['allCommandGroupsClosed']=safe and not state.get('unsettledCaptures') and 'activeCommand'not in state and all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
  if not state['allCommandGroupsClosed']:state['statusBeforeClosureFailure']=state['status'];state['status']='FAILED_PRESERVED'
  state['endedAtUTC']=utc();save();print(json.dumps({k:v for k,v in state.items()if k!='stages'}))
 sys.exit(0 if state['status']in {'ACTUAL_ORIGINAL_PRODUCTS_CUSTODY_VERIFIED','FIXED_AD0F_RESTORED_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED'}else 1)

@@ -1,0 +1,246 @@
+{
+  "schema": "HANLIN_MINI_RESTORED_CURRENT_IMPLEMENTATION_PLAN_V1",
+  "status": "SOURCE_ONLY_UNREVIEWED_NO_EXECUTION_AUTHORITY",
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+  "purpose": "Faithfully restore the missing original Build/Products from the existing preserved Products, close a new physical boundary, then admit one original 12-selector consumer separately.",
+  "workspaceLock": "/Users/m1/.local/state/mac-storage/locks/4ea2051dd05c608a53531aca.workspace.lock",
+  "originalContent": {
+    "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+    "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+    "buildReceiptSHA256": "d785f7ca85759335da08f81dd3031cd9f53031f4b4ee6c167499c432dab5ff92",
+    "custodySHA256": "6f3efb68c4a9354676c5fc0804e6f260d1778130abbadc534494078c3aa8e73a",
+    "manifestSHA256": "ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450",
+    "manifestBytes": 6977823,
+    "entries": 18978,
+    "files": 16112,
+    "logicalBytes": 3278085369
+  },
+  "originalRuntimePlan": {
+    "buildReceiptSHA256": "d785f7ca85759335da08f81dd3031cd9f53031f4b4ee6c167499c432dab5ff92",
+    "closedBuildAuthority": {
+      "bytes": 4765,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-bft13-closed-build-authority01/CLOSED-BUILD-AUTHORITY.json",
+      "sha256": "7a5afff59824a60273520ef58ec3607df394f04b473330f89372a7cfa426381a"
+    },
+    "closedBuildClosure": {
+      "bytes": 496383,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-bft13-actual-closure01/CLOSURE.json",
+      "sha256": "d97ce5c02158c1193f652dddfbc9ac16b929cbe9453e9beca13307a4a8eacb97"
+    },
+    "currentPackageCacheAuthority": {
+      "bytes": 3865,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-package-cache-reconstruction01-actual-closure01/CURRENT-PACKAGE-CACHE-AUTHORITY.json",
+      "sha256": "b2a9ba896f999dabd6cc7e091e3856227f12f930c44aa60d1c41b1ae0d6d052d"
+    },
+    "dependencyQualificationSHA256": "349cff28b897a52b8037d745f55383333838cfe1ce4786ab2e628b1dceb8bac8",
+    "device": {
+      "createdByThisProcedure": true,
+      "creationOccurredInAttempt": "fresh-owned-resources-source06",
+      "creationOccurredInThisAttempt": false,
+      "name": "Hanlin-MiniApps-8c41bf36-8403-Recovery12-iPhone",
+      "ownershipReceiptSHA256": "9bd0a85d40908b6d3b2c26d52eda5594076241b84a1a20ffe26a82e342739265",
+      "resourcesQualificationSHA256": "c2af6d486a285acc2f76c2e331d3ee27e33e8838f30fee87c6b7b60f3224590f",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+      "type": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+      "udid": "8E443079-9A78-4C1D-A6CA-4BF51401E4F5"
+    },
+    "freshCustodyAuthority": {
+      "bytes": 8853,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody01-actual-closure01/FRESH-PRODUCTS-CUSTODY-AUTHORITY.json",
+      "sha256": "852eb174595594735ed6a6718d8e3dd8a38c4dcac0b110f79879e7cd2ae76863"
+    },
+    "inputs": {
+      "AI_HLY.xcodeproj/project.pbxproj": "ffd06e8e61bae0e884977391c01c655575fafd95c33a13b280d5e24529b257dd",
+      "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "566b5ed30851c6fa1f04a9fc791b118abb4583fe1f3180adf006a72f5e6e07f4",
+      "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "AI_HLYUITests/HanlinPackagePickerSupport.swift": "41ff96996b46157b28b48f2c02d0c7ee3654a2a72dd1eb15a3ddde3eeb1f2c8c",
+      "HanlinMiniAppsApp/HanlinMiniApps.entitlements": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e",
+      "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift": "fd030503b563630ce852d3e15a337c2901380f208e21f60c6d509072364ea082",
+      "Package.swift": "9f22b4bd487359c21af664900333647a3790582bf86490e091e3a909bb81a19e",
+      "Scripts/CI/SimulatorAcceptance/execution.py": "5f3f616d9a468a97f3b1dcc74f124b4d33abe8ade23ab705b82ac6eebee7d146",
+      "Scripts/CI/SimulatorAcceptance/scaleway_release.py": "b5f114648483c8651e25733632204f0f652176cf0ae5cc11234583174ccf708a",
+      "Scripts/CI/stage_a2ui_schemas.py": "dbd8d4f9ec21c113ba2dbb23c05959d10d0ded75ce7bfa302221a711d2bae8b1",
+      "Scripts/CI/verify_selected_tests.py": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5",
+      "Scripts/ProductSplit/audit_release_resources.py": "e503d4f38a928c43fbc944511190e9fb4cd346998f8bdf85cb5146d2579a5d5b",
+      "Scripts/ProductSplit/prepare_signed_products.py": "f87dfdd59c5719578f6962efeac2d2304521c593106acfe80bbb0c5211c26127",
+      "Scripts/ProductSplit/simulator_entitlements.py": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8",
+      "Scripts/SDK/native_artifacts.py": "fad044e7a60c72a40c59795a83b4394dc163715122282054c8713c29265d9e3b",
+      "docs/product-split/target-membership.json": "255a56c47008ea05dbb0ff6ac03b25e8bb02d6e808b98f980a6f1f09d9f15163"
+    },
+    "postBuildConsumerManifestSHA256": "0e27650764724d4affa425e0b48c1b1b5e692086c99117e1cf1c7d5ae612f231",
+    "postBuildConsumerPeerSHA256": "22be3fd3fe1e012dd9d327a908773b188d1504a81a58328b711754b8a09d86dc",
+    "productsClosure": {
+      "bytes": 101549,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody01-actual-closure01/CLOSURE.json",
+      "sha256": "3a787b32b50210c912ec1bcc2feec05fe5a2dc58d6f08d22b0632958e63d5c57"
+    },
+    "productsCustodySHA256": "6f3efb68c4a9354676c5fc0804e6f260d1778130abbadc534494078c3aa8e73a",
+    "resolveQualificationSHA256": "d26334a421d0c1d4fc62a3bb165310f4630dc00a725aca7ad40d9b15a6c21852",
+    "selection": {
+      "excludedCurrentMethods": 28,
+      "expectedTests": 12,
+      "newMethods": 2,
+      "original10Plan": {
+        "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/native-p0-iphone/plan.json",
+        "sha256": "329b997e380e14e9d34946ee29fe350744c44aec826c4b34aadffeafddf1d98d"
+      },
+      "originalMethods": 10,
+      "originalNameKeptWithNewOwnerContract": "testOriginalCardMenuHideRestoreAndSearch retains its historical method name; current owner no-hide assertions are executed unchanged",
+      "selectors": [
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testStandaloneCatalogOpensRealCompiledApp",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testPackageImportUsesExistingPreviewScreen",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testHebrewDirectPackagePickerCancelReturnsToCatalog",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testInstalledScriptUIAppearsAndRunsAfterRestart",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testOriginalCardMenuHideRestoreAndSearch",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testStudioComponentReferencePreservesDraftWithoutSubmitting",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testHebrewStudioComponentReferencePreservesDraftWithoutSubmitting",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testStudioGalleryFiltersOriginalSDKExamplesAndCancelsSourceImport",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testSharedItemsRemovalRequiresConfirmationAndSurvivesRelaunch",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testWidgetOnlyImportOpensOriginalPackageInformation",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testVisualIconPickerCancelCommitAndColdRelaunch",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests/testStudioNativeValueAlternativesPersistThroughOriginalBuildAndRuntime"
+      ],
+      "strictVerification": "Original verify_selected_tests.py exact selected names, xcode exit0, all12 Passed, failures/skips/expectedFailures all0; genuine individual passes preserved if strict run fails"
+    },
+    "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+    "sourcePlanSHA256": "798a5020203346d90f3bba88b66d49f2b45338d5a08af54674fb4ab2567e77fc",
+    "sourceProcedureManifestSHA256": "5e9404c26f968cdb956adeb439a8d58dbd3029e26abe47ab5326476af91a4450",
+    "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+    "uiConsumerManifestSHA256": "b5b99ee5beef9712d0054372fd0aab488e7c8c6f282103178aed7084f869e1af",
+    "uiConsumerPeerSHA256": "5b70f79d5c5080eb76c24bc012c5c4129fe723efded4c61d5dc4df7a460100db"
+  },
+  "originalRuntimePlanRef": {
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-original-ui12-runtime17/plan.json",
+    "bytes": 7081,
+    "sha256": "3569ae8d687c398dbc4671f93600481eca00fcf8da01e7d5758f9d16f28ecd7f"
+  },
+  "roots": {
+    "restore": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-restored-current-runtime01",
+    "verify": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-restored-current-verifier-runtime01",
+    "ui": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-original-ui12-restored-current-runtime01",
+    "runtimeProgram": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/run-original-mini8403-ui-restored-current.py"
+  },
+  "paths": {
+    "packet": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-restored-current-source01",
+    "closure": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-restored-current-actual-closure01",
+    "current": "/Users/m1/caches/managed/derived/2161a5230c399ca602d47aa6/Build/Products",
+    "preserved": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody-runtime01/Products"
+  },
+  "physicalIdentityPolicy": {
+    "historicalIdentityPrefix": [
+      "device",
+      "inode",
+      "mode",
+      "uid",
+      "gid"
+    ],
+    "replacementPrefixFields": [
+      "parent.inode",
+      "source.inode"
+    ],
+    "liveNativeTupleRule": "ALL_10_FIELDS_STABLE_WITHIN_EACH_GUARDED_OPERATION",
+    "historicalDirectoryTimesSizeLinksFlagsEqual": false,
+    "contentMetadataRule": "The complete fixed manifest still requires the recorded file/directory mode, ownership, mtime, flags, xattrs, symlink target and file bytes. No timestamp normalization or baseline repin."
+  },
+  "requestedLimits": {
+    "restore": {
+      "workSeconds": 600,
+      "cleanupSeconds": 60,
+      "outerSeconds": 660,
+      "newBytes": 536870912,
+      "rssBytes": 1073741824,
+      "evidenceBytes": 33554432,
+      "cloneSeconds": 110
+    },
+    "consumer": {
+      "workSeconds": 3300,
+      "cleanupSeconds": 240,
+      "outerSeconds": 3600,
+      "newBytes": 5368709120,
+      "rssBytes": 4294967296,
+      "uiTestSeconds": 1800,
+      "verifierWorkSeconds": 170,
+      "verifierChildSeconds": 180,
+      "prebootFloorBytes": 9663676416,
+      "postbootFloorBytes": 7516192768
+    }
+  },
+  "resourceModel": {
+    "status": "REQUEST_ONLY_NO_ALLOCATION",
+    "cloneMetadataBoundBytes": 378044416,
+    "cloneDataCopyFallbackAllowed": false,
+    "restoreOSMarginBytes": 536870912,
+    "restorationCompleteManifestLogicalReadBytes": 9834256107,
+    "consumerCompleteManifestLogicalReadBytes": 6556170738,
+    "additionalCriticalFileReads": "2 * len(original custody.files) for each producer; original UI also retains its initial critical-file checks.",
+    "memoryMinimumFreePercent": 30,
+    "samples": 4,
+    "intervalSeconds": 10,
+    "concurrentGrowth": "Retain the original observed disk/swap growth reserve and known other-owner remaining allocations. Allocation figures are requested ceilings, not measured RSS or granted current resources.",
+    "currentOwner": "Root 8c41 Mac scope remains zero. Active original UI46 and its original owner take precedence; no capacity or schedule is inferred.",
+    "remainingAllocationsScope": "OTHER_OWNERS_ONLY",
+    "ownRSSAccounting": "Restoration adds its own 1 GiB exactly once to OS30% headroom + other-owner remaining RSS + observed swap. Consumer admission adds its own 4 GiB exactly once; the verifier, pre/postboot admissions and fixture children are included in that consumer allocation, not additional allocations.",
+    "consumerDiskAccounting": "Original preboot5GiB and postboot3GiB own incremental estimates plus4GiB margin remain; other-owner remaining disk and observed growth are additional. Restoration uses its separate512MiB request. No previous scope allocation is reused."
+  },
+  "predecessor": {
+    "ui17": "Historical failed UI17 and its closure remain unchanged. It ran zero selected cases. No original UI17 budget is reused.",
+    "currentAbsence": "Root file API observed the exact Build directory missing. No Camera-only repair or still-live absence is assumed at future entry.",
+    "preserved": "Named preserved Camera exists by metadata only; complete preserved integrity must pass the original fixed manifest before mutation."
+  },
+  "prerequisites": [
+    "Actual source peer must read the complete packet and bind PLAN/MANIFEST/every source file; no fabricated REVIEW.json.",
+    "Original source/device/lock owner must join and issue fresh resource coordination. Current sibling/native phases must be closed or explicitly serialized; no budget borrowing.",
+    "Hash-bound, separately issued Root RESTORE-BINDING with <=15-minute entry interval, actual owner, exact source set and zero previous calls.",
+    "Original source, dependency, build, fresh custody, cache, marker, parent and workspace-lock guards must pass; Build and Products must both be absent.",
+    "Original native clone source and exact function are reused. No data-copy fallback, overwrite, deletion, timestamp normalization or partial-tree cleanup.",
+    "Original outer capture/finish_owned machinery must save all streams and establish process closure; Root/A must independently close the actual result and record a separate post-release caller ACK.",
+    "Only after actual closed restoration may a distinct consumer grant bind the restored authority, exact new plan, fresh verifier/runtime coordination and the original device/12 selectors."
+  ],
+  "sequence": [
+    "Review this source-only packet and preserve it in isolated evidence. Install its immutable source files exclusively in the new packet namespace only after owner approval.",
+    "Root/A creates genuine review and restoration coordination/binding inputs. An original captured process invokes restore-products-current.py once in a new runtime namespace.",
+    "Producer samples resources, verifies source/cache/old custody, acquires the exact existing workspace lock, hashes preserved-before, creates only missing Build, runs the exact clone once, verifies restored-current and preserved-after against fixed ad0f, retains partial effects on failure.",
+    "External original capture settles and releases its writer. A read-only closure checks full state/streams, original internal process records and all three saved manifests. A separate observed caller ACK precedes a Root-accepted RESTORED-CURRENT-AUTHORITY.",
+    "The pure recipe returns the new runtime-plan bytes by adding only the actual restored authority to the exact original plan.",
+    "Root/A supplies new verifier/runtime coordination and a separate consumer binding. The pure recipe creates the actual phase binding and four-token runtime bytes without executing or installing them.",
+    "The original owner exclusively installs those exact bytes and invokes the original 12-selector consumer once under a fresh finite outer capture.",
+    "The consumer preserves original critical checks, one required full Products verifier, app/descriptor/entitlement checks, device ownership, pre/postboot resource admissions, 23 fixture flow, exact 12 selectors, strict result verification, cleanup and closure. No accepted test is replayed outside that selected gate."
+  ],
+  "commandTemplates": {
+    "restore": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-restored-current-source01/restore-products-current.py",
+      "--phase",
+      "restore",
+      "--custody-sha",
+      "6f3efb68c4a9354676c5fc0804e6f260d1778130abbadc534494078c3aa8e73a",
+      "--consumer-manifest-sha",
+      "0e27650764724d4affa425e0b48c1b1b5e692086c99117e1cf1c7d5ae612f231",
+      "--consumer-peer-sha",
+      "22be3fd3fe1e012dd9d327a908773b188d1504a81a58328b711754b8a09d86dc",
+      "--diagnostic-manifest-sha",
+      "b1f8a8c4d697defbbff04134d437ca0938f7b62a74f02bf1be50cac7a651944f",
+      "--diagnostic-peer-sha",
+      "45d0b46d75c92a527a526c8f42050e3940b80d4a06a4fdfa8fc3ba2c0e918c98",
+      "--coordination-sha",
+      "$ACTUAL_RESTORE_COORDINATION_SHA256",
+      "--successor-binding-sha",
+      "$ACTUAL_RESTORE_BINDING_SHA256"
+    ],
+    "consumer": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/run-original-mini8403-ui-restored-current.py"
+    ]
+  },
+  "lockSemantics": "Restoration and its separate verifier use the exact original exclusive workspace lock. Do not hold a new parent exclusive lock across the verifier child, which would conflict with its own acquisition. Original UI dispatch/owner coordination and device ownership remain necessary.",
+  "failure": "Consume an entered scope even on failure; keep full actual streams, state, partial destination and uncertainty. No automatic retry, deletion, compensating copy, new namespace, rebuild or baseline substitution.",
+  "implementationStatus": "All new Python is source-only and NOT_RUN. No syntax/compiler/runtime test is claimed. New producer/consumer execution is separately gated and unentered.",
+  "sourceOnlyActions": {
+    "hostProcesses": 0,
+    "payloadReads": 0,
+    "payloadHashes": 0,
+    "copies": 0,
+    "native": 0
+  }
+}
