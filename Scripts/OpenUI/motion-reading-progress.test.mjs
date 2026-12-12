@@ -146,14 +146,15 @@ test('the registered production schema bounds actual text and viewport inputs', 
   assert.equal(motionReadingProgressProps.safeParse({ ...valid, height: 240.5 }).success, true);
   assert.equal(motionReadingProgressProps.safeParse({ label: '🙂'.repeat(80), paragraphs: ['🙂'.repeat(400)], height: 480 }).success, true);
   assert.equal(motionReadingProgressProps.safeParse({ label: 'A', paragraphs: Array(16).fill('A'.repeat(800)), height: 120 }).success, true);
-  for (const bad of [
+  for (const [index, bad] of [
     { ...valid, label: '' }, { ...valid, label: '🙂'.repeat(81) },
     { ...valid, paragraphs: [] }, { ...valid, paragraphs: Array(17).fill('a') },
     { ...valid, paragraphs: [''] }, { ...valid, paragraphs: ['🙂'.repeat(401)] },
     { ...valid, paragraphs: [4] }, { ...valid, paragraphs: [{ text: 'Not a plain string' }] },
     ...[119, 481, NaN, Infinity, -Infinity, '240'].map(height => ({ ...valid, height })),
-  ]) {
-    assert.equal(motionReadingProgressProps.safeParse(bad).success, false);
+  ].entries()) {
+    assert.equal(motionReadingProgressProps.safeParse(bad).success, false,
+      'Invalid schema fixture ' + index + ': ' + JSON.stringify(bad));
   }
   const parsed = motionReadingProgressProps.parse({ ...valid, progress: 1, action: 'unregistered' });
   assert.deepEqual(parsed, valid, 'Undeclared percentage/action fields must not enter the registered props');

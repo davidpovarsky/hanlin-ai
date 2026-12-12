@@ -105,8 +105,13 @@ export const motionReorderProps = z.object({
 // Original scroll-derived progress over bounded plain text. The reader owns
 // only its native scroll offset; it has no application field or action.
 export const motionReadingProgressProps = z.object({
-  label: z.string().min(1).max(160),
-  paragraphs: z.array(z.string().min(1).max(800)).min(1).max(16),
+  // The pinned Zod 4.6.7 max check counts Unicode code points. Keep its
+  // documented max plus the same UTF-16 unit bound used by the native view.
+  label: z.string().min(1).max(160)
+    .refine(value => value.length <= 160, { message: 'Label exceeds 160 UTF-16 code units' }),
+  paragraphs: z.array(z.string().min(1).max(800)
+    .refine(value => value.length <= 800, { message: 'Paragraph exceeds 800 UTF-16 code units' }))
+    .min(1).max(16),
   height: z.number().min(120).max(480).optional(),
 });
 
