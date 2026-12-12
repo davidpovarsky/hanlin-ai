@@ -46,11 +46,14 @@ struct KnowledgeWritingView: View {
     @State private var showCameraPicker = false // 控制相机
     
     @State private var isDocument: Bool = false
+    @State private var activeDocumentImport: (id: UUID, url: URL?)? = nil
     @State private var documented: Bool = false
     @State private var selectedDocumentURL: URL?
     @State private var showDocumentPicker: Bool = false
     
     @State private var isWeb: Bool = false
+    @State private var activeWebImportID: UUID? = nil
+    @State private var importsArePresented = false
     @State private var webDocumented: Bool = false
     @State private var webInput: String = ""
     @State private var showWebInput: Bool = false
@@ -180,6 +183,7 @@ struct KnowledgeWritingView: View {
         // MARK: — 生命周期 & 导航
         .onAppear {
             bindCurrentKnowledgePresentation()
+            importsArePresented = true
             estimatedTokens = estimateTokens(for: message)
             NotificationCenter.default.post(name: .hideTabBar, object: true)
             isEditMode = message.isEmpty
@@ -199,6 +203,8 @@ struct KnowledgeWritingView: View {
             cancelPendingDraftSave()
             cancelEmbeddingRun()
             if presentedBinding == knowledgeBinding {
+                importsArePresented = false
+                retireKnowledgeImports()
                 retireTextTransformation()
             }
             _ = saveVisibleDraft(showFailure: false)
@@ -611,8 +617,13 @@ struct KnowledgeWritingView: View {
             SingleDocumentPicker(selectedDocumentURL: $selectedDocumentURL)
         }
         .onChange(of: selectedDocumentURL) { oldValue, newValue in
+            if let request = activeDocumentImport, request.url != selectedDocumentURL {
+                activeDocumentImport = nil
+                isDocument = false
+            }
             // 当 URL 变化且不为 nil 时，自动触发处理（解决首次不解析问题）
-            if newValue != nil && newValue != oldValue && !documented && !isDocument {
+            if newValue != nil && newValue != oldValue && selectedDocumentURL == newValue &&
+                !documented && !isDocument {
                 processDocument()
             }
         }
@@ -677,90 +688,130 @@ struct KnowledgeWritingView: View {
     
     // MARK: 网页解析
     private func processWeb() {
-        guard !isWeb else { return }
+        guard activeWebImportID == nil, !isWeb else { return }
+        let binding = knowledgeBinding
+        guard isCurrentImportPresentation(binding: binding) else { return }
+        let requestID = UUID()
         let input = webInput
+        let exactInput = KnowledgeSnapshot.ExactText(input)
+        activeWebImportID = requestID
         isWeb = true
-        Task {
-            defer { isWeb = false }
+        Task { @MainActor in
+            defer {
+                if activeWebImportID == requestID {
+                    activeWebImportID = nil
+                    isWeb = false
+                }
+            }
+            guard isCurrentWebImport(requestID, binding: binding) else { return }
             guard !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 errorMessage = "请输入有效的网页 URL"
                 showErrorAlert = true
                 return
             }
-            original = message
             // 支持多 URL 输入：按空格或换行分隔
             let urls = input.components(separatedBy: CharacterSet.whitespacesAndNewlines).filter { !$0.isEmpty }
             let webPages = await fetchWebPageContent(from: urls)
+            guard isCurrentWebImport(requestID, binding: binding) else { return }
             var webContentCombined = ""
             for webPage in webPages {
                 webContentCombined.append("\(webPage.content.trimmingCharacters(in: .whitespacesAndNewlines))")
             }
+            // Imports append to the live draft; Undo must preserve intervening edits.
+            original = message
             message.append("\n" + webContentCombined)
             webDocumented = true
             
-            webInput = ""
+            if KnowledgeSnapshot.ExactText(webInput) == exactInput {
+                webInput = ""
+            }
         }
     }
     
     // MARK: 文档解析
     private func processDocument() {
-        guard !isDocument else { return }
+        guard activeDocumentImport == nil, !isDocument else { return }
+        let binding = knowledgeBinding
+        guard isCurrentImportPresentation(binding: binding) else { return }
+        let requestID = UUID()
         let selectedURL = selectedDocumentURL
+        activeDocumentImport = (id: requestID, url: selectedURL)
         isDocument = true
-        Task {
+        Task { @MainActor in
             defer {
-                Task { @MainActor in
+                if activeDocumentImport?.id == requestID {
+                    activeDocumentImport = nil
                     isDocument = false
                 }
             }
+            guard isCurrentDocumentImport(requestID, binding: binding, url: selectedURL) else { return }
 
             guard let fileURL = selectedURL else {
-                await MainActor.run {
-                    errorMessage = "请先选择文件"
-                    showErrorAlert = true
-                }
+                errorMessage = "请先选择文件"
+                showErrorAlert = true
                 return
             }
 
             // 检查文件大小（防止超大文件导致崩溃）
             guard let fileSize = try? FileManager.default
                 .attributesOfItem(atPath: fileURL.path)[.size] as? Int64 else {
-                await MainActor.run {
-                    errorMessage = "无法读取文件信息"
-                    showErrorAlert = true
-                }
+                errorMessage = "无法读取文件信息"
+                showErrorAlert = true
                 return
             }
 
             let maxFileSize: Int64 = 10 * 1024 * 1024  // 10MB 限制
             if fileSize > maxFileSize {
                 let sizeMB = Double(fileSize) / 1024.0 / 1024.0
-                await MainActor.run {
-                    errorMessage = String(format: "文件过大（%.1fMB），最大支持 10MB", sizeMB)
-                    showErrorAlert = true
-                }
+                errorMessage = String(format: "文件过大（%.1fMB），最大支持 10MB", sizeMB)
+                showErrorAlert = true
                 return
             }
 
-            await MainActor.run {
-                documented = false
-                original = message
-            }
+            documented = false
 
             do {
                 let documentContent = try await extractContent(from: fileURL)
-                await MainActor.run {
-                    message.append("\n" + documentContent)
-                    documented = true
-                    selectedDocumentURL = nil  // 清空已处理的 URL
-                }
+                guard isCurrentDocumentImport(requestID, binding: binding, url: selectedURL) else { return }
+                original = message
+                message.append("\n" + documentContent)
+                documented = true
+                selectedDocumentURL = nil  // 清空已处理的 URL
             } catch {
-                await MainActor.run {
-                    errorMessage = error.localizedDescription
-                    showErrorAlert = true
-                }
+                guard isCurrentDocumentImport(requestID, binding: binding, url: selectedURL) else { return }
+                errorMessage = error.localizedDescription
+                showErrorAlert = true
             }
         }
+    }
+
+    private func isCurrentImportPresentation(binding: KnowledgeSnapshot.Binding) -> Bool {
+        !Task.isCancelled &&
+            importsArePresented &&
+            presentedBinding == binding &&
+            knowledgeBinding == binding &&
+            hasLiveKnowledgeRecord
+    }
+
+    private func isCurrentWebImport(_ requestID: UUID, binding: KnowledgeSnapshot.Binding) -> Bool {
+        activeWebImportID == requestID && isCurrentImportPresentation(binding: binding)
+    }
+
+    private func isCurrentDocumentImport(
+        _ requestID: UUID,
+        binding: KnowledgeSnapshot.Binding,
+        url: URL?
+    ) -> Bool {
+        activeDocumentImport?.id == requestID &&
+            selectedDocumentURL == url &&
+            isCurrentImportPresentation(binding: binding)
+    }
+
+    private func retireKnowledgeImports() {
+        activeWebImportID = nil
+        activeDocumentImport = nil
+        isWeb = false
+        isDocument = false
     }
 
     // MARK: - 文本优化
@@ -1072,6 +1123,7 @@ struct KnowledgeWritingView: View {
         // Old task and disappear captures cannot claim a newer presentation.
         clearPendingDraftSave()
         clearEmbeddingRun()
+        retireKnowledgeImports()
         retireTextTransformation()
         presentedBinding = binding
     }
