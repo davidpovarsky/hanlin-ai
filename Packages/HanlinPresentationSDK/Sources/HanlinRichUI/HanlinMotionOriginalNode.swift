@@ -321,10 +321,20 @@ import HanlinLocalization
                 } else { unavailable }
             case "MotionDownload":
                 if let label = text("label", maxLength: 30), p["progress"] == .null || number("progress", in: 0...1) != nil {
-                    DownloadButton(label, progress: number("progress", in: 0...1)) {
+                    let progress = number("progress", in: 0...1)
+                    DownloadButton(label, progress: progress) {
                         guard element.isEnabled, p["hasAction"] == .bool(true) else { return }
                         actions.performAction()
                     }
+                    // Keep the host's action name while the original button
+                    // morphs; progress belongs in its localized value.
+                    .accessibilityLabel(Text(verbatim: label))
+                    .accessibilityValue(progress.map { value in
+                        value >= 1
+                            ? Text("Completed", bundle: HanlinLocalization.bundle)
+                            : Text(verbatim: (Double(Int(value * 100)) / 100)
+                                .formatted(.percent.precision(.fractionLength(0)).locale(locale)))
+                    } ?? Text(verbatim: ""))
                     .disabled(!element.isEnabled || p["hasAction"] != .bool(true))
                 } else { unavailable }
             case "MotionProgressRing":

@@ -423,6 +423,153 @@ struct OpenUILocalPreviewTests {
         }
     }
 
+    @Test(arguments: ["en", "he"])
+    func nativeMotionDownloadKeepsItsCaptionThroughOriginalProgressAndCompletion(_ language: String) async throws {
+        let label = language == "he" ? "הורדת מקור 📥" : "Download source 📥"
+        let wireLabel = String(decoding: try JSONEncoder().encode(label), as: UTF8.self)
+        let program = """
+        $progress = null
+        download = MotionDownload(\(wireLabel),$progress,@Set($progress,0))
+        quarter = Button("Set quarter",@Set($progress,0.25))
+        almost = Button("Almost complete",@Set($progress,0.999))
+        complete = Button("Complete",@Set($progress,1))
+        reset = Button("Reset",@Reset($progress))
+        root = Stack([download,quarter,almost,complete,reset])
+        """
+        let fixture = try fixture(program, motion: true), recorder = Recorder()
+        let locale = Locale(identifier: language)
+        let formatter = NumberFormatter()
+        formatter.locale = locale
+        formatter.numberStyle = .percent
+        formatter.maximumFractionDigits = 0
+        formatter.roundingMode = .down
+        let zero = try #require(formatter.string(from: NSNumber(value: 0)))
+        let quarter = try #require(formatter.string(from: NSNumber(value: 0.25)))
+        let almost = try #require(formatter.string(from: NSNumber(value: 0.999)))
+        let completed = language == "he" ? "הושלם" : "Completed"
+        let content = block(fixture, configuration: .bundled, recorder: recorder)
+            .environment(\.locale, locale)
+            .environment(\.layoutDirection, language == "he" ? .rightToLeft : .leftToRight)
+        try await withHost(content) { host in
+            _ = try await readyWebView(in: host.view)
+            try await eventually {
+                fixture.state.values["$progress"] == .null
+                    && motionDownloadButton(label: label, in: host.view) != nil
+            }
+            let idle = try #require(motionDownloadButton(label: label, in: host.view))
+            #expect((idle.accessibilityValue ?? "").isEmpty)
+            #expect(!idle.accessibilityTraits.contains(.notEnabled))
+            try #require(idle.accessibilityActivate(), "Use the original idle button's public action.")
+            try await eventually {
+                fixture.state.values["$progress"] == .number(0)
+                    && motionDownloadButton(label: label, in: host.view)?.accessibilityValue == zero
+            }
+
+            // These public original controls supply explicit local progress.
+            // They do not simulate a network download or native task result.
+            for (controlLabel, progress, value) in [
+                ("Set quarter", 0.25, quarter),
+                ("Almost complete", 0.999, almost),
+                ("Complete", 1.0, completed)
+            ] {
+                let control = try #require(findGalleryElement(label: controlLabel, button: true, in: host.view))
+                try #require(control.accessibilityActivate())
+                try await eventually {
+                    fixture.state.values["$progress"] == .number(progress)
+                        && motionDownloadButton(label: label, in: host.view)?.accessibilityValue == value
+                }
+                let download = try #require(motionDownloadButton(label: label, in: host.view))
+                #expect(download.accessibilityFrame.width > 0 && download.accessibilityFrame.height > 0)
+                #expect(!download.accessibilityTraits.contains(.notEnabled),
+                        "The wrapper must not replace the original button's phase/action policy.")
+                #expect(!motionDownloadAccessibilityObjects(in: host.view).contains {
+                    $0.accessibilityLabel == "Downloading" || $0.accessibilityLabel == "Downloaded"
+                }, "Generic vendor statuses must not replace or duplicate the host's action name.")
+                _ = download.accessibilityActivate()
+                try await Task.sleep(for: .milliseconds(100))
+                #expect(fixture.state.values["$progress"] == .number(progress),
+                        "Loading and completed activation must retain the original idle-only action gate.")
+                #expect(recorder.production.isEmpty && recorder.preview.isEmpty)
+            }
+
+            let reset = try #require(findGalleryElement(label: "Reset", button: true, in: host.view))
+            try #require(reset.accessibilityActivate())
+            try await eventually {
+                fixture.state.values["$progress"] == .null
+                    && motionDownloadButton(label: label, in: host.view).map { ($0.accessibilityValue ?? "").isEmpty } == true
+            }
+            let restored = try #require(motionDownloadButton(label: label, in: host.view))
+            try #require(restored.accessibilityActivate())
+            try await eventually { fixture.state.values["$progress"] == .number(0) }
+            #expect(recorder.production.isEmpty && recorder.preview.isEmpty)
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func nativeMotionDownloadStreamingKeepsTheOriginalDisabledBoundary(_ loading: Bool) async throws {
+        let label = "הורדת מקור 📥"
+        let wireLabel = String(decoding: try JSONEncoder().encode(label), as: UTF8.self)
+        let initial = loading ? "0.25" : "null"
+        let program = """
+        $progress = \(initial)
+        root = MotionDownload(\(wireLabel),$progress,@Set($progress,1))
+        """
+        let fixture = try fixture(program, motion: true, complete: false), recorder = Recorder()
+        let initialValue: PresentationValue = loading ? .number(0.25) : .null
+        let formatter = NumberFormatter()
+        formatter.locale = Locale(identifier: "he")
+        formatter.numberStyle = .percent
+        formatter.maximumFractionDigits = 0
+        let quarter = try #require(formatter.string(from: NSNumber(value: 0.25)))
+        let expectedValue = loading ? quarter : ""
+        let content = block(fixture, configuration: .bundled, recorder: recorder)
+            .environment(\.locale, Locale(identifier: "he"))
+            .environment(\.layoutDirection, .rightToLeft)
+        try await withHost(content) { host in
+            _ = try await readyWebView(in: host.view)
+            try await eventually {
+                fixture.state.values["$progress"] == initialValue
+                    && motionDownloadButton(label: label, in: host.view)?.accessibilityTraits.contains(.notEnabled) == true
+            }
+            let download = try #require(motionDownloadButton(label: label, in: host.view))
+            #expect((download.accessibilityValue ?? "") == expectedValue)
+            #expect(download.accessibilityFrame.width > 0 && download.accessibilityFrame.height > 0)
+            _ = download.accessibilityActivate()
+            try await Task.sleep(for: .milliseconds(100))
+            #expect(fixture.state.values["$progress"] == initialValue)
+            #expect(motionDownloadButton(label: label, in: host.view)?.accessibilityTraits.contains(.notEnabled) == true)
+            #expect(recorder.production.isEmpty && recorder.preview.isEmpty)
+        }
+    }
+
+    private func motionDownloadAccessibilityObjects(in view: UIView) -> [NSObject] {
+        var visited: Set<ObjectIdentifier> = []
+        var objects: [NSObject] = []
+        func visit(_ object: NSObject) {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return }
+            if object.isAccessibilityElement { objects.append(object) }
+            if let view = object as? UIView {
+                for child in view.subviews { visit(child) }
+            }
+            for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = child as? NSObject { visit(child) }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject { visit(child) }
+                }
+            }
+        }
+        visit(view)
+        return objects
+    }
+
+    private func motionDownloadButton(label: String, in view: UIView) -> NSObject? {
+        let matches = motionDownloadAccessibilityObjects(in: view).filter { $0.accessibilityLabel == label }
+        return matches.count == 1 && matches[0].accessibilityTraits.contains(.button) ? matches[0] : nil
+    }
+
     private struct GalleryParent: View {
         let block: OpenUIBlock?
         var body: some View { if let block { block } }
@@ -573,15 +720,16 @@ struct OpenUILocalPreviewTests {
         return find(view)
     }
 
-    private func fixture(_ program: String, target: OpenUIRenderTarget = .swiftui) throws -> Fixture {
-        let host = try OpenUICatalogs.host(appID: "openui-preview-tests", capabilities: ["original-host-actions"])
+    private func fixture(_ program: String, target: OpenUIRenderTarget = .swiftui,
+                         motion: Bool = false, complete: Bool = true) throws -> Fixture {
+        let host = try OpenUICatalogs.host(appID: "openui-preview-tests", capabilities: ["original-host-actions"], motion: motion)
         let identity = PresentationMessageIdentity(appID: host.appID, conversationID: UUID(), messageID: UUID())
         let profile = try ProfileResolver.resolve(host: host, conversationID: identity.conversationID,
             assignment: .init(conversationID: identity.conversationID, profile: host.defaultProfile))
         let state = MessageOpenUIStateStore(snapshot: .init(identity: identity, profile: profile))
         let part = MessageRichPart(id: "preview-part", identity: identity, streamOrder: 0,
             catalogVersions: profile.catalogs.map(\.reference),
-            payload: .openUI(program: program, target: target), isComplete: true)
+            payload: .openUI(program: program, target: target), isComplete: complete)
         return .init(part: part, state: state)
     }
 
