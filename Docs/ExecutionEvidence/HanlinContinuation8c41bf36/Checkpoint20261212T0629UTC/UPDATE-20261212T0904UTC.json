@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "preparedAtUTC": "2026-12-12 09:06:18 UTC",
+  "previousEvidenceCommit": "9464e6664dc9d491f68cff55e6e355e2a506384f",
+  "previousEvidenceTree": "8c2b2f7f3638ac6a2db0507a1c26502212cfa55e",
+  "purpose": "Preserve complete actual source publications and independent reviews while continuous product, build, signing and TestFlight work continues.",
+  "priorEvidenceFilesUnchanged": 25,
+  "newCapsules": [
+    {
+      "file": "WORKFLOW-DISPLAYED-SOURCE-CANDIDATE02.json",
+      "gitBlob": "2e8dc0cc24f6676563b9a4ddb6fad324a2e8ab97",
+      "bytes": 528337,
+      "sha256": "bea66fcb01b83cd926d16919452636c50ceca71a1ce3f4251933742dd9957ccc",
+      "scope": "Complete corrected four-file source candidate and six parent/mode providers. Original proposal01 remains correction-required; this successor resolves all three independently reviewed findings."
+    },
+    {
+      "file": "WORKFLOW-DISPLAYED-SOURCE-PUBLICATION.json",
+      "gitBlob": "677f991e0a9b7aa7db863c4491ff7073dbc711f9",
+      "bytes": 572531,
+      "sha256": "f9d11eaad526da77da526422b19dafab1f07fdec6e9015a7ae082f6a24784b1b",
+      "scope": "Actual d502231 publication, all11 calls and independent M review/API handoff; references original input and candidate capsules without duplicating them."
+    },
+    {
+      "file": "PLUGIN03-DIAGNOSTICS-AND-REDACTOR-PROPOSAL.json",
+      "gitBlob": "b535a9e8884aba42fc36ea6f43295958677bfddc",
+      "bytes": 1030376,
+      "sha256": "cfcab365ce746907071152942d216729385323759018ae860d56e5d01936d0a4",
+      "scope": "Actual closed8dd467 Diagnostics publication and comment, plus complete original/proposed redactor source, new fixture, independent peers and then-unentered source publication plan."
+    },
+    {
+      "file": "PLUGIN03-REDACTOR-PUBLICATION.json",
+      "gitBlob": "45d27cf799d68165cf1527c64ea4bad3461a6db9",
+      "bytes": 116570,
+      "sha256": "0073ae6a3ba5c1c273c5824a54e627e643b29dfe9a6b28fa029ea8e1d502fc49",
+      "scope": "All10 actual d72ab931 publication calls, release/later ACK and exact original Plugin03 task comment. References b535 for source and peer inputs."
+    },
+    {
+      "file": "APPLE02-TABULAR-FILTER-SOURCE-PROPOSAL.json",
+      "gitBlob": "14d33976932287a16e7ebaeaad3a13082ec7961b",
+      "bytes": 461778,
+      "sha256": "2caf8cc35d3b6f8a7c335ce72c2c18138e378fb2c6f81d0ae43c4f2528794f48",
+      "scope": "Complete original/proposed catalog, public decoder and new regression, exact minimal patch and actual d502 current parent/leaf qualification. Historical AA absence is not substituted for the current107-row test leaf."
+    },
+    {
+      "file": "APPLE02-TABULAR-FILTER-PUBLICATION.json",
+      "gitBlob": "25545b8625a61658a39be861d5ae4ceedbd6368c",
+      "bytes": 334579,
+      "sha256": "63cba32c66558c8305fe7b702df9e30e1cdf416c7034c48f6bcd701c0d5554ec",
+      "scope": "Actual20e86ba9 source publication, all9 providers, complete B peer, original task intake and exact Apple02 discussion. References original proposal14d339."
+    },
+    {
+      "file": "MINIAPP-INSTANCE-PRODUCER-INTAKE.json",
+      "gitBlob": "3d3ed59455acd4b7a8447246145fbcf3e1133ece",
+      "bytes": 853978,
+      "sha256": "7c7345726c5903d5fea915de8737a948b6689a569e257d1f30a86043cf78670f",
+      "scope": "All10 current d502 source bodies and14 actual bounded read/locator providers, historical B source attribution, findings and nonproduction API discussion. No instance producer implementation, durable backend or native acceptance is claimed."
+    }
+  ],
+  "publishedProductSources": [
+    {
+      "commit": "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7",
+      "tree": "9d3092f90be2f91451aa073c5195fb901bb89936",
+      "parent": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+      "branch": "hanlin/original-displayed-source-provenance-8c41bf36",
+      "files": 4,
+      "additions": 641,
+      "deletions": 3,
+      "releaseUTC": "2026-12-12T08:24:02.091Z",
+      "laterACKUTC": "2026-12-12T08:24:09.025Z",
+      "peer": "M CLEAR for exact corrected candidate02; all three original findings resolved",
+      "newTestMethods": 7,
+      "testStatus": "AUTHORED_NOT_RUN",
+      "api": "Final Request displayedSource optional/defaulted argument; MainActor originalDisplayedLifetime(for:) getter. Original binding retained past EOF, with exact actual request identity.",
+      "mainAdoption": false
+    },
+    {
+      "commit": "8dd46753eeaa1917313135181dfbf0d131abc0cd",
+      "tree": "dd2bdc10d9cacc54499ccbc64c328bbec0abeca7",
+      "parent": "144139d526bd17df03dbd011e1fe8ce11eb94914",
+      "branch": "hanlin/plugin03-global-enable-feedback-8c41bf36",
+      "files": 1,
+      "additions": 41,
+      "deletions": 11,
+      "releaseUTC": "2026-12-12T08:17:45.553Z",
+      "laterACKUTC": "2026-12-12T08:18:10.883Z",
+      "task": "1221194469175870",
+      "comment": "1221437383042461",
+      "status": "SOURCE_PUBLISHED_NOT_COMPILED_NOT_RUN",
+      "scope": "Committed-state preload control and request-local failure, installed-server-only UI; original preloadOnLaunch/autoStart persistence alias was already correct."
+    },
+    {
+      "commit": "d72ab931eb233fc0cc9f676180769a5be0b36eaa",
+      "tree": "a1ddc9a6ea276df1a3e19de5bfcb7305e0e844ad",
+      "parent": "8dd46753eeaa1917313135181dfbf0d131abc0cd",
+      "branch": "hanlin/plugin03-global-enable-feedback-8c41bf36",
+      "files": 2,
+      "additions": 30,
+      "deletions": 5,
+      "releaseUTC": "2026-12-12T08:46:32.681Z",
+      "laterACKUTC": "2026-12-12T08:47:17.787Z",
+      "task": "1221194469175870",
+      "comment": "1221437571892323",
+      "newTestMethods": 1,
+      "syntheticInputs": 4,
+      "testStatus": "AUTHORED_NOT_RUN",
+      "scope": "Run original specific Bearer masking before generic key masking; all patterns/keys/replacements preserved. No live-secret occurrence or general-format claim."
+    },
+    {
+      "commit": "20e86ba9ef6629a4b02952e4c9bf83914e68b31d",
+      "tree": "01cba2804ec1d44c210a67c883285d8790cfcfee",
+      "parent": "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7",
+      "branch": "hanlin/tabular-filter-value-schema-8c41bf36",
+      "files": 2,
+      "additions": 69,
+      "deletions": 1,
+      "releaseUTC": "2026-12-12T08:56:21.621Z",
+      "laterACKUTC": "2026-12-12T08:56:27.950Z",
+      "task": "1221037366220835",
+      "comment": "1221437508613754",
+      "newTestMethods": 1,
+      "decoderInputs": 18,
+      "testStatus": "AUTHORED_NOT_RUN",
+      "scope": "Original filter schema matches existing public decoder value presence, preserving omitted versus empty. All16 original methods and other10 operation schemas remain unchanged."
+    }
+  ],
+  "externalOwnerSourceComposition": {
+    "commit": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+    "tree": "4b9d9c508a21a0af314f1affa995002e03445569",
+    "parents": [
+      "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+      "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7"
+    ],
+    "ownerMessage": "msg-4f9d5fdb3fcd42b699044932adf0717a",
+    "scope": "Original Main owner composed both isolated SDK sources; all H4 blobs exact, one ChatView3+/1− capture-and-forward adjustment. B independently reviews actual current composition, with one full197022-byte ChatView body already held.",
+    "chatViewSHA256": "cd03bed652dda52940cf897036eb41d7f448c7e505e2da43d5c08c84bba94dae",
+    "status": "SOURCE_PUBLISHED_COMPILER_NATIVE_NOT_RUN",
+    "main740bAdoption": false
+  },
+  "mainNativeEvidence": {
+    "source": "740b frozen original Main source; distinct from new isolated producer publications",
+    "job": "job_41863bf8ebc4",
+    "startedUTC": "2026-12-12T08:17:23.896116Z",
+    "initialCollectorTerminalUTC": "2026-12-12T08:19:52.897105Z",
+    "originalXcodeExit": 0,
+    "originalVerifierExit": 0,
+    "secondaryCollectorInitial": "FAILED 49/55; original failed receipt eabd retained unchanged",
+    "reconciliation": "Original owner346c40bd retained-result reconciliation confirms55/55 and14 negative verifier controls; no native rerun",
+    "attribution": [
+      "msg-9827f6b4223b408e9daa033c61f61c1a",
+      "msg-32d3815dd0a2460ea9e1e599e9c4fc11",
+      "msg-d58eaa14cd6549309d0877083d93450f"
+    ],
+    "nativePhysicalFULL": "69cacebbbaccfd2dac934b95912b8e5c997fac256e8324a3944fdc735b2dee12",
+    "reconciliationPhysicalFULL": "0fc1d1bed853f354a430e790e5e4b3f172b03692ba946a17bbd79157f1a342fa",
+    "newTestFlightVerified": false
+  },
+  "originalUISourceStage": {
+    "status": "ACTUAL_SOURCE_STAGE_PASS_AND_PHYSICAL_FULL",
+    "source": "9ab",
+    "resultSHA256": "cf18244c203fbfc69c187a02636fdd8a150a09ec5ceda07bb729e0a612d9f414",
+    "physicalSHA256": "b474c600a3fda1470abab27ce1b5c4c764d3b3f6a8a81fde6ccb631bc1400b54",
+    "physicalUTC": "2026-12-12T08:48:38.004244Z",
+    "sourceFiles": 87,
+    "directories": 38,
+    "retainedAllocatedBytes": 20684800,
+    "ownerMessage": "msg-982c332bfac9401f9a792517e0da7c7f",
+    "installerNativeSuccessor": "NOT_STARTED; no automatic successor"
+  },
+  "miniRelease": {
+    "newInputInstallerEntries": 0,
+    "originalRestoreEntries": 0,
+    "originalFrozenSources": 12,
+    "unknownHistoricalOperation": "hreq_d6d1b8bd810d4289 remains UNKNOWN, charged0.25GiBRAM/4MiBNEW; no elapsed-time closure",
+    "next": "Original bounded installer then independent FULL then original restore, only on genuine ordered finite scope; original source/guards/margins/prepared inputs remain unchanged.",
+    "signingInputs": "Current version reservation, chosen identity/ASC/profile tuple still requires original-owner evidence; historical149301/8401 and149202/8402 do not substitute."
+  },
+  "currentIndependentWork": {
+    "H": "Tabular publication complete; next canonical original host/catalog/execution contributor seam intake from6515936 on coherentf91; initial3 current ownership joins pending, no source edit.",
+    "M": "Canonical instance producer intake complete; initial4 producer paths joined. Two actual Host/context paths additionally requested. Owner-backed state/CAS/replay draft remains nonproduction, native NoteDocument contract being read.",
+    "B": "Redactor publication complete; independent currentf91 source-consumer review, then additional product work.",
+    "Root": "Original release coordination and durable evidence. AGENT06 current task/source intake found originalb86 preview ownership fix already present. Browser source-scope concern has no confirmed separate live-caller defect yet; no edit or accepted-test replay."
+  },
+  "communication": {
+    "gmail": {
+      "id": "1a2696e6550b6ee3",
+      "thread": "1a2696e6550b6ee3",
+      "sentAtUTC": "2026-12-12T08:46:11.000Z",
+      "nextDueUTC": "2026-12-12T09:16:11.000Z",
+      "exactToSubjectBody": true,
+      "bodyPin": {
+        "bytes": 5593,
+        "sha256": "e518fa9b1b4a4c3c445b96b685398a3477054ac33f6f7f7dcf00f3813be65629"
+      }
+    },
+    "asana": {
+      "id": "1221437572809922",
+      "createdAtUTC": "2026-12-12T09:02:04.799Z",
+      "exactText": true
+    },
+    "heartbeat": "root2585-heartbeat-provider: working, actual08:51:44UTC",
+    "context": "sentinelx_context_sxc_26T2NE9M revision99 pending next updated checkpoint"
+  },
+  "limits": [
+    "Published source does not imply compiled or native acceptance.",
+    "Reconciliation of retained55 results is not a duplicate native run;14 negative checks are verifier controls.",
+    "All UI Lab905844 experimental branches remain separate pending user application approval.",
+    "Evidence capsules are referenced by original complete blobs; no prior evidence file or product path is changed by this append.",
+    "Current unfinished source or resource scopes continue; this checkpoint does not end the task."
+  ]
+}
