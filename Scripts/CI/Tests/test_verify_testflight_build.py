@@ -20,7 +20,7 @@ class TestFlightReadinessTests(unittest.TestCase):
     def run_states(self, states, internal="IN_BETA_TESTING", expired=False,
                    audience=None, previous_groups=None, current_groups=None,
                    expected_build_id=None, build_count=1, group_states=None,
-                   internal_states=None):
+                   internal_states=None, bundle_id=None, expected_app_id=None):
         pending = iter(states)
         calls = []
         assigned = set(current_groups or [])
@@ -58,11 +58,13 @@ class TestFlightReadinessTests(unittest.TestCase):
         arguments = [str(SCRIPT), "91801", "--source-sha", source_sha]
         if audience:
             arguments += ["--reuse-internal-audience-from", audience]
+        if bundle_id is not None:
+            arguments += ["--bundle-id", bundle_id]
         with patch.dict(sys.modules, jwt=fake_jwt), \
              patch.dict("os.environ", {"ASC_ISSUER_ID": "test", "ASC_KEY_ID": "test",
                                        "ASC_KEY_PATH": "unused", "BUILD_DIR": "",
                                        "HANLIN_EXPECTED_ASC_BUILD_ID": expected_build_id or "",
-                                       "HANLIN_EXPECTED_ASC_APP_ID": ""}), \
+                                       "HANLIN_EXPECTED_ASC_APP_ID": expected_app_id or ""}), \
              patch.object(sys, "argv", arguments), \
              patch("pathlib.Path.read_bytes", return_value=b"test-only"), \
              patch("urllib.request.urlopen", side_effect=urlopen), \
@@ -192,6 +194,48 @@ class TestFlightReadinessTests(unittest.TestCase):
         result, _, _, _ = self.run_states(["VALID"])
         self.assertEqual(result, 0)
         self.assertEqual(set(self.last_methods), {"GET"})
+
+    def test_default_product_selects_hanlin_ai(self):
+        result, calls, _, _ = self.run_states(["VALID"])
+        self.assertEqual(result, 0)
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(calls[0]).query)
+        self.assertEqual(query["filter[bundleId]"], ["com.itorah.chavrusachat"])
+
+    def test_miniapps_build_and_audience_use_the_selected_app(self):
+        groups = [{"id": "owner", "attributes": {"isInternalGroup": True}}]
+        result, calls, _, output = self.run_states(
+            ["VALID"], bundle_id="com.itorah.hanlinminiapps",
+            expected_app_id="app", audience="89401",
+            previous_groups=groups, current_groups=["owner"])
+        self.assertEqual(result, 0)
+        app_query = urllib.parse.parse_qs(urllib.parse.urlsplit(calls[0]).query)
+        self.assertEqual(app_query["filter[bundleId]"], ["com.itorah.hanlinminiapps"])
+        build_queries = [urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+                         for url in calls if "/v1/builds?" in url]
+        self.assertEqual(len(build_queries), 2)
+        self.assertEqual([query["filter[app]"] for query in build_queries],
+                         [["app"], ["app"]])
+        self.assertEqual([query["filter[version]"] for query in build_queries],
+                         [["91801"], ["89401"]])
+        self.assertIn('"internalBetaGroupIDs": ["owner"]', output)
+        self.assertEqual(set(self.last_methods), {"GET"})
+
+    def test_selected_product_keeps_authenticated_app_id_guard(self):
+        result, calls, sleeps, _ = self.run_states(
+            ["VALID"], bundle_id="com.itorah.hanlinminiapps",
+            expected_app_id="different-app")
+        self.assertIn("authenticated UI release proof", result)
+        self.assertEqual(len(calls), 1)
+        self.assertIn("/v1/apps?", calls[0])
+        self.assertEqual(sleeps, 0)
+
+    def test_unknown_product_is_rejected_before_asc(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            result, calls, sleeps, _ = self.run_states(
+                ["VALID"], bundle_id="com.example.unrelated")
+        self.assertEqual(result, 2)
+        self.assertEqual(calls, [])
+        self.assertEqual(sleeps, 0)
 
 
 if __name__ == "__main__":

@@ -75,6 +75,9 @@ def groups_for_build(build_id: str) -> list[dict]:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build_number")
+    parser.add_argument("--bundle-id", default=BUNDLE_ID,
+                        choices=(BUNDLE_ID, "com.itorah.hanlinminiapps"),
+                        help="App bundle identifier; defaults to Hanlin AI")
     parser.add_argument("--reuse-internal-audience-from", dest="audience_source")
     parser.add_argument("--source-sha", help="Actual committed source; required outside genuine GitHub Actions")
     args = parser.parse_args(argv)
@@ -88,10 +91,10 @@ def main(argv=None):
     audience_source = args.audience_source
     expected_build_id = os.environ.get("HANLIN_EXPECTED_ASC_BUILD_ID")
     expected_app_id = os.environ.get("HANLIN_EXPECTED_ASC_APP_ID")
-    app_query = urllib.parse.urlencode({"filter[bundleId]": BUNDLE_ID, "limit": 1})
+    app_query = urllib.parse.urlencode({"filter[bundleId]": args.bundle_id, "limit": 1})
     apps = get(f"/v1/apps?{app_query}").get("data", [])
     if len(apps) != 1:
-        raise SystemExit(f"Expected one App Store Connect app for {BUNDLE_ID}")
+        raise SystemExit(f"Expected one App Store Connect app for {args.bundle_id}")
     if expected_app_id and apps[0]["id"] != expected_app_id:
         raise SystemExit("App Store Connect app ID differs from authenticated UI release proof")
 
