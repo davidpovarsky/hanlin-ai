@@ -1261,18 +1261,26 @@ final class HanlinScriptingPlatform {
     }
 
     func rollback(_ id: HanlinInstalledPackageID, to generation: UInt64) async {
-        guard !isTransferringProductData else { return }
+        _ = await rollbackWithAcknowledgement(id, to: generation)
+    }
+
+    /// True means the original version-change and refresh sequence returned normally.
+    /// False may follow a committed version change; it does not imply restoration.
+    func rollbackWithAcknowledgement(_ id: HanlinInstalledPackageID, to generation: UInt64) async -> Bool {
+        guard !isTransferringProductData else { return false }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
-        guard let store else { return }
+        guard let store else { return false }
         do {
             try invalidateExtensionWidgets(for: id)
             if activeApplicationID == id { dismissActiveApplication() }
             _ = try await store.rollback(id, to: generation)
             installedPackages = try await store.snapshots()
             try await refreshExtensionSnapshot()
+            return true
         } catch {
             activity = .failed(Self.safeMessage(error))
+            return false
         }
     }
 

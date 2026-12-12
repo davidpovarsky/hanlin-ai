@@ -379,6 +379,8 @@ struct ScriptingInstalledPackageDetailView: View {
     @State private var widgetStatusText = ""
     @State private var isUninstalling = false
     @State private var uninstallWasNotAcknowledged = false
+    @State private var isChangingVersion = false
+    @State private var unacknowledgedVersionChangePackageID: HanlinInstalledPackageID?
 
     var body: some View {
         Group {
@@ -401,6 +403,20 @@ struct ScriptingInstalledPackageDetailView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(.background)
                     .accessibilityIdentifier("hanlin-package-uninstall-error")
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if unacknowledgedVersionChangePackageID == packageID {
+                Label(String(localized:
+                    "The version change did not finish. The package may already use the selected version. Check its current state before trying again.",
+                    table: "MiniAppPackageLifecycle", bundle: HanlinLocalization.bundle),
+                    systemImage: "exclamationmark.triangle")
+                    .font(HanlinTypography.footnote)
+                    .foregroundStyle(.red)
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(.background)
+                    .accessibilityIdentifier("hanlin-package-version-change-error")
             }
         }
         .task(id: packageID) {
@@ -567,7 +583,16 @@ struct ScriptingInstalledPackageDetailView: View {
                 Section(hanlin: "Versions") {
                     ForEach(package.availableGenerations.reversed(), id: \.self) { generation in
                         Button {
-                            Task { await platform.rollback(packageID, to: generation) }
+                            guard !isChangingVersion else { return }
+                            isChangingVersion = true
+                            unacknowledgedVersionChangePackageID = nil
+                            let selectedPackageID = packageID
+                            Task { @MainActor in
+                                defer { isChangingVersion = false }
+                                if !(await platform.rollbackWithAcknowledgement(selectedPackageID, to: generation)) {
+                                    unacknowledgedVersionChangePackageID = selectedPackageID
+                                }
+                            }
                         } label: {
                             HStack {
                                 Text("Generation \(generation)", bundle: HanlinLocalization.bundle)
@@ -578,7 +603,7 @@ struct ScriptingInstalledPackageDetailView: View {
                                 }
                             }
                         }
-                        .disabled(generation == package.record.activeGeneration)
+                        .disabled(generation == package.record.activeGeneration || isChangingVersion)
                     }
                 }
             }
