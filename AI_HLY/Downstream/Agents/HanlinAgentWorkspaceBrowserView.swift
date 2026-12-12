@@ -14,29 +14,42 @@ struct HanlinAgentWorkspaceBrowserView: View {
     let profileID: UUID?
     let original: HanlinWorkspaceConversationOrigin?
     private let recordedRun: HanlinWorkspaceRecordedRun?
+    private let lifetime: HanlinConversationLifetime?
+    private struct Scope: Hashable {
+        let run: HanlinWorkspaceRecordedRun?
+        let lifetime: ObjectIdentifier?
+    }
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @State private var center: HanlinWorkspaceBrowserCenter?
     @State private var initializationError: String?
 
-    init(profileID: UUID) { self.profileID = profileID; original = nil; recordedRun = nil }
+    init(profileID: UUID, lifetime: HanlinConversationLifetime? = nil) {
+        self.profileID = profileID; original = nil; recordedRun = nil
+        self.lifetime = lifetime
+    }
     init(conversation: ChatRecords, conversationID: UUID, owner: HanlinAppAgentSessionOwner,
-         modelContext: ModelContext, temporary: Bool) {
+         modelContext: ModelContext, temporary: Bool,
+         lifetime: HanlinConversationLifetime? = nil) {
         profileID = nil; recordedRun = nil
+        self.lifetime = lifetime
         original = .init(conversation: conversation, conversationID: conversationID, owner: owner,
             modelContext: modelContext, temporary: temporary)
     }
 
     /// Use a run actually returned by the current application's agentWorkspaceRuns.
     /// Discovery and open revalidate the exact persisted root/run on every refresh.
-    init(rootConversationID: UUID, runID: UUID) {
+    init(rootConversationID: UUID, runID: UUID, lifetime: HanlinConversationLifetime? = nil) {
         profileID = nil; original = nil
+        self.lifetime = lifetime
         recordedRun = .init(rootConversationID: rootConversationID, runID: runID)
     }
 
     var body: some View {
         Group {
-            if let center, center.recordedRun == recordedRun { HanlinWorkspaceLibrary(center: center) }
+            if let center, center.recordedRun == recordedRun, center.matches(lifetime: lifetime) {
+                HanlinWorkspaceLibrary(center: center)
+            }
             else if let initializationError {
                 ContentUnavailableView(HanlinWorkspaceText.value("workspace.unavailable"),
                     systemImage: "folder.badge.questionmark", description: Text(initializationError))
@@ -44,16 +57,19 @@ struct HanlinAgentWorkspaceBrowserView: View {
         }
         .navigationTitle(HanlinWorkspaceText.value("workspace.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: recordedRun) {
-            if let center, center.recordedRun == recordedRun { return }
+        .task(id: Scope(run: recordedRun, lifetime: lifetime.map(ObjectIdentifier.init))) {
+            if let center, center.recordedRun == recordedRun, center.matches(lifetime: lifetime) { return }
             center = nil; initializationError = nil
             guard let application = HanlinApplicationContextRegistry.context(for: modelContext.container) else {
                 initializationError = HanlinWorkspaceText.value("workspace.contextUnavailable")
                 return
             }
             let value = HanlinWorkspaceBrowserCenter(application: application, profileID: profileID,
-                original: original, recordedRun: recordedRun)
+                original: original, recordedRun: recordedRun, lifetime: lifetime)
             center = value; value.refresh()
+        }
+        .onChange(of: lifetime?.isInvalidated ?? false) { _, invalidated in
+            if invalidated { center?.refresh() }
         }
         .onChange(of: scenePhase) { _, phase in if phase == .active { center?.refresh() } }
     }

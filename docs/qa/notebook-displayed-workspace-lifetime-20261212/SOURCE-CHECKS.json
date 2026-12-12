@@ -1,0 +1,2238 @@
+{
+  "schema": "notebook.workspace-lifetime-source-checks.v1",
+  "recordedAtUTC": "2026-12-12T03:32:34.604826+00:00",
+  "base": "8f1a87b73abe2fb700b4926447b3481a5b6b834d",
+  "branch": "fix/notebook-lifetime-workspace-20261212-5d1c1ec6",
+  "worktree": "/mnt/development/projects/hanlin-lifetime-workspace-5d1c1ec6",
+  "authorization": {
+    "mainRootABCClearance": "26f86005",
+    "sdkFourLanes": "cf81f984",
+    "rootDelegation": "three workspace files + new tests, same original operation helper; no Mac"
+  },
+  "source": [
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift",
+      "bytes": 12643,
+      "sha256": "58ccd4eee15efc0af5e0bcc9ac4e6cb918a2932d9b5dacc0965d8383879d442c"
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "bytes": 28226,
+      "sha256": "82cfa06f098c813a0e2e1e68299789cc73fecde9532f2fa36c569636d860429c"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "bytes": 37486,
+      "sha256": "c1acf2ebf5627b20da63c3d31428170a8ecc67e1d5a9f203d6b34be5b275cb90"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+      "bytes": 15531,
+      "sha256": "46d951f6c323a4d81057c526ad7fe2750124f69fdc49bb529a53ea3c31c1613c"
+    }
+  ],
+  "diff": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/displayed-workspace-implementation-01/CANDIDATE01.diff",
+    "sha256": "a5a436cd1f10285ecd8249c9053684294e1c02f1f42cc773f95f23bf281f143d",
+    "bytes": 74565
+  },
+  "preservedOriginalDefinitions": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "private func requireContext(",
+      "comparison": "byte-identical original body",
+      "sha256": "d5468bf8ee9a43cd5036e25391d309510856965a00b55a936e4ad8131de784ba"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "private var validateAuthority:",
+      "comparison": "byte-identical original body",
+      "sha256": "fdd6976389a6c63a026c86c1e72fb4c71ae1f7e671b256a4a8fc0214f4af5c01"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "public func artifacts(",
+      "comparison": "byte-identical original body",
+      "sha256": "d5283d19ff8521552f92a544efa25f99fea5eb477dfaf1747d823580f21a5496"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "public func artifact(",
+      "comparison": "byte-identical original body",
+      "sha256": "b5aadb40c5a3187ef4b379f2c21ab4b1a2b503646f20c3d1707babf0804e020b"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "public func update(",
+      "comparison": "byte-identical original body",
+      "sha256": "248888aa828ad2d895ab74270af8babc2b4a57d60c450bcc8136cebe2bf3e565"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "public func forget(",
+      "comparison": "byte-identical original body",
+      "sha256": "8a82a5f77a1f628b57a49c2389d7d13b81616f39e57b0ef9aaee76827b10ac66"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "public func cleanUpExpiredCache(",
+      "comparison": "byte-identical original body",
+      "sha256": "a2b30db54119b9894ae80c5f80e279bb13ec252af6c81d17228222d43add9425"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "private func registerPublication(",
+      "comparison": "byte-identical original body",
+      "sha256": "f8de839a36c5410ce2f27b91d826badbb8da8a3a456f7d208e96be3561069d5a"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "private func requireArtifact(",
+      "comparison": "byte-identical original body",
+      "sha256": "8d432c270fcb095092bffb882c24372047f3c69de69067fb8727362cae2253fb"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "private func workspaceJSON<",
+      "comparison": "byte-identical original body",
+      "sha256": "9053f805a038a46f340df22d7d935374c235b1b177448776891cfc36e93fccb0"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "func agentWorkspaceRuns(conversationID:",
+      "comparison": "byte-identical original body",
+      "sha256": "2b0c472f3c3bc641266bef28f9b6515ba73c7f01545b116e6c0a5a87d8ceb54c"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "private func originalArtifactContext(",
+      "comparison": "byte-identical original body",
+      "sha256": "78767edb5bdab00f26440a621abc6cfb6d10937ad1b99c4ac0edd7278c595145"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "static func originalContext(",
+      "comparison": "byte-identical original body",
+      "sha256": "15bead4414ce1e965c96d994af0eb5ac42c061ab975ad11975e61b30f84a247a"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "static func runChoices(",
+      "comparison": "byte-identical original body",
+      "sha256": "b0ce5f7c3c408256e0f1346046451f7a3327e0135fc0e8f9a69bd08bcd06ab1d"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "private static func originalRuns(",
+      "comparison": "byte-identical original body",
+      "sha256": "19fa0e1de37039e15f316e449ab52ec98576ecd1ead9e0f9eddbb2f2bf0d5b4d"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "func agentWorkspaceRuns(conversation:",
+      "comparison": "byte-identical original body",
+      "sha256": "2eeefb0761f7e31e7f611096aa65dd931c5bb05477a53b379cd0bf5b03c15ac5"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "definition": "private func originalWorkspaceContext(",
+      "comparison": "byte-identical original body",
+      "sha256": "0c4d315874c7c427534a619d5572a119a99fbfc18a09b895a4d71b7375b2d788"
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "definition": "enum HanlinWorkspaceArtifactPresentation",
+      "comparison": "byte-identical original body",
+      "sha256": "5276a3fb5b5d1396bacd8382b3c010ee1a490493d5cfbc90b8f0c001458a76a7"
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "definition": "struct HanlinWorkspaceImportedFile:",
+      "comparison": "byte-identical original body",
+      "sha256": "83c7ed432b7bedc3c81fa79af81913f9ef46fc72b52eb7c69686403273f85cd6"
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "definition": "nonisolated final class HanlinWorkspacePreviewCopy:",
+      "comparison": "byte-identical original body",
+      "sha256": "1cd7be5e661bee8092e8d325fbd89095a33c67d8a61e6414e1993402c11ef34b"
+    }
+  ],
+  "wrappedOriginalBodies": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "method": "read",
+      "originalBodySHA256": "f7ef374211e91c8fc27a80c6328a2d9f0198323a5b7cfe51be54b8e705d38c5b",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "method": "stream",
+      "originalBodySHA256": "ac3f9a3f591c0dab18c229e8b4b2832f30114e5aa7f09d5ce81630e132bb03bf",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "method": "resolvePreview",
+      "originalBodySHA256": "c8c4f9168b065341c5760a6b1fba99d4a6875f90a5f6fe4d20bc06be9ed67b07",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "method": "create",
+      "originalBodySHA256": "36b95c545c0d2c533b1141369c03f1446b3fbfb6ce191a79018009335d21ba62",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "method": "register",
+      "originalBodySHA256": "822913994b64c3981f6fcdd6adbbfe43990e46882aa0c9b7fee5dc81e7944f91",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "method": "importFile",
+      "originalBodySHA256": "90306bf4e5f76a158b1baaad8994466912f0ce4b6b73f567df5291ad29301b27",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "method": "export",
+      "originalBodySHA256": "9630494aead63e70247adae4706143487e4c7b490556c8c7ca22fee8903ccc3b",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "method": "restore",
+      "originalBodySHA256": "f4bc01bd9ec95db7cfff26a291b8ab12b6f4867be8547ece1484aaa1679bf47e",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "method": "invokeWorkspace",
+      "originalBodySHA256": "5f205276e4a6d83ee80d88af951c6c0f3d96cbb934bea68f4d7648dcc4b66787",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "method": "executeWorkspace",
+      "originalBodySHA256": "f6cdc0ced8fab40bac3a7a2defc83a26d179082ab082ea8dfeaa7a7204c8b4a6",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": false
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "method": "read",
+      "originalBodySHA256": "9286536257c3ece711889d9cbc671ddde86969274eadd82596fa37532d106dc0",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "method": "previewCopy",
+      "originalBodySHA256": "e3dc13bfd1038c05f0ef493f80f8e6206d8d56232d309bf0a73d715a231442b7",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "method": "export",
+      "originalBodySHA256": "b0cf67a2f75f8fecf5d482c79071fdd8dd7d984bc88f074d32e784298c3b4296",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "method": "restore",
+      "originalBodySHA256": "907e0b62ad7b0f8e1a65c166fde43b1f10ce7e841e0e12be01998f75c7130e09",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "method": "create",
+      "originalBodySHA256": "7c8dd89d7731619422c6c25cdaceb55bf59186f64f7591bfb2224f6d56e9795e",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "method": "importFile",
+      "originalBodySHA256": "2c9cec16f6e4c35bc331b85d7868fa7c6bb811d3a892eaa41cf10db48c1a3d65",
+      "bodyPreservedAfterRemovingOnlyTrackingWrapper": true,
+      "entryTimeHandleCapturedBeforeAwait": true
+    }
+  ],
+  "originalTestFilesByteIdentical": 387,
+  "originalTestInputLedger": [
+    {
+      "path": "AI_HLYTests/A2UIFixtures/form.jsonl",
+      "gitBlob": "98c3a48d98d73077dddfca053cd98343c8c3699a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/A2UIFixtures/invalid-components.jsonl",
+      "gitBlob": "4d2b67ba1e383758f6494978b80e2eb2174d97d5",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/A2UIFixtures/malformed.txt",
+      "gitBlob": "b891444e2507c69932bd12acb480f275b45fc6a5",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/A2UIFixtures/rtl.jsonl",
+      "gitBlob": "926a1ff71c6a79677bb4c911bc3983f3e3380eb6",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/A2UIFixtures/unknown-function.jsonl",
+      "gitBlob": "e18a0b521d59326ef6fa3c4eaeb8124f79c4b3fa",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/A2UIFixtures/unknown.jsonl",
+      "gitBlob": "b44c25a0671a02669655b07009a34b6ceaa4f65f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/A2UIFixtures/update.jsonl",
+      "gitBlob": "9f523bb32916aab20d56197d59899995d8fdddfb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/A2UITests.swift",
+      "gitBlob": "11e0e5843ad956d2b7ed3d4eb1e8fec70af7c608",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentActivityHeaderPhaseTests.swift",
+      "gitBlob": "3ec42bccbb409acbe4304e665f28132993ec7223",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentDiagnosticsExportOwnershipTests.swift",
+      "gitBlob": "fe9a8119510d64e82890c6c1e134ade2b691c0a1",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentDiagnosticsExportTests.swift",
+      "gitBlob": "9a63f97caf8bd5c5ca5f6bd63c79563df1e4100b",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentDiagnosticsJournalTests.swift",
+      "gitBlob": "2e1c6899b50b2a6cc4400c55fae1abee2a5d790f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentDiagnosticsKnownCredentialJournalTests.swift",
+      "gitBlob": "15ec9dbd59687ce1c3e5186cb0b32916523c56d4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentDiagnosticsKnownCredentialRecorderTests.swift",
+      "gitBlob": "5530da7b95eb7b3b2b7bc473ca8dadd18920d22f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentDiagnosticsRawReviewTests.swift",
+      "gitBlob": "7e7fbc0357dad6c8e65b5baca9ac2a13a39e7e55",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentDiagnosticsRecorderPersistenceTests.swift",
+      "gitBlob": "16e796bc80c8bd65e624df04d60c8516e1c0a01f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentDiagnosticsRefusalReviewTests.swift",
+      "gitBlob": "1543a006f53e4058f5b84912da028a57d1199f93",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentDiagnosticsSessionPersistenceTests.swift",
+      "gitBlob": "04354ed5c7feae323227b1377f1ba9695497f716",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentRoundPresentationTests.swift",
+      "gitBlob": "b84d85a1c425d89f7b7b13f2051b66de77afac6c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentRunReadCacheTests.swift",
+      "gitBlob": "0334ff78f9858c58cf6baa3ce2395592030dec5f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentRuntimeConversationAcceptanceTests.swift",
+      "gitBlob": "83e48e5a37cd53b2c05ccb57ad77cc53452cc6d8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentSkillsExposureTests.swift",
+      "gitBlob": "43bd0f8f6bec5059254414630a010c5faf78aef4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AgentTokenUsageCacheTests.swift",
+      "gitBlob": "4c4f9c11ea5652bc6b673fa9f3734c358696fa80",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AppleLocalProvidersTests.swift",
+      "gitBlob": "5a467410f51b80ea286ff52183ffc600d6f44acc",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AutomaticWebSearchCacheTests.swift",
+      "gitBlob": "a63165a9b72721e30b227823ffa6b493be74ec24",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AutomaticWebSearchCancellationHealthTests.swift",
+      "gitBlob": "04e421a8f3265763927d1ec3ebe6246ce9271406",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/AutomaticWebSearchTests.swift",
+      "gitBlob": "bc9b50a4f95a31fa41b09ca79b178e7200651948",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/CalendarToolTests.swift",
+      "gitBlob": "837dbc50c1c389406fc71826f5879d41034863ff",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/CanonicalAdapterTests.swift",
+      "gitBlob": "d210633a574e0e08b080396b08381f2697df7f22",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "gitBlob": "9eb5b2856763a89c332cc44b2a73ae9534963433",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/CanonicalShadowCoordinatorTests.swift",
+      "gitBlob": "05759f75c9eb453543f9c8d7a9cf475825f212c9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/CanonicalToolAuthorityTests.swift",
+      "gitBlob": "ebefd047a23c7553597a45e9b197e2cd229731e4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ChatAutoFollowTests.swift",
+      "gitBlob": "6ea844380327a127e174f095ed38d9ece93433eb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ChatCanonicalPresentationSurvivalTests.swift",
+      "gitBlob": "e7e88142af68c11a43bd6af1e07903c1a31778c3",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ChatCodeFenceTests.swift",
+      "gitBlob": "ce09e8163801c6cda68d5dd6ac98fcfd62d535dc",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ChatMarkdownViewLifetimeTests.swift",
+      "gitBlob": "c34ad7422391b5d266e2142162d2e68d1f6ede42",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ChatPresentationTests.swift",
+      "gitBlob": "12f9886bff645bc6feea3efaa0029bf59e917a08",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ChatScrollViewHandleTests.swift",
+      "gitBlob": "ad2e0f75f296eedc39399d03c098c36164a2744c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ClassicChatRestorationTests.swift",
+      "gitBlob": "7132a00f93ba850d355299d63a880ca19508fe03",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/CurrentLocationToolTests.swift",
+      "gitBlob": "a52e49e0cc533f69ad55cde619e27216b993a9bf",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+      "gitBlob": "1e60386a68ca4094e699bc3ead875e4c00346a95",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ExpoPreparedEntrypointTests.swift",
+      "gitBlob": "4dbc59e097c9ae9ca1c80beaa15b8fb5bb1ffc99",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/HostServicesProbe.bundle/README.txt",
+      "gitBlob": "c2779fe5b5e5d543097135781be1515701845e77",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/README.md",
+      "gitBlob": "355dda18cd306562b71fa45bba2f191eb3bb5455",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/corpus.json",
+      "gitBlob": "21671c995b770c590b83dc95e7d453fc603d1e3e",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/hanlin/cairo-genizah-research/SKILL.md",
+      "gitBlob": "b1ce5b3e7e0d503153ee6044c803d97a64474fdb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/hanlin/cairo-genizah-research/scripts/browse.py",
+      "gitBlob": "1936b80e12b6470664f83efedc0ea52b6c0918ba",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/hanlin/cairo-genizah-research/scripts/search.py",
+      "gitBlob": "bea59f8a7fb447af1a8b21c082b86e56c1929ad4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/hanlin/torah-photo-study/SKILL.md",
+      "gitBlob": "d843cafb521a66cac7b8912923e13d524b0b33fd",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/hanlin/torah-photo-study/agents/openai.yaml",
+      "gitBlob": "f6dd4015e399bc9312cea2e1ccdb1a8073e80275",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/hanlin/torah-photo-study/hanlin.json",
+      "gitBlob": "6540f159f78464badf910e15a9703a0cedbb4ade",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/hanlin/torah-photo-study/references/identity-and-ambiguity.md",
+      "gitBlob": "53c0b74c7eb00db1ea7a23756279b9cd9486a256",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/hanlin/torah-photo-study/references/privacy-and-providers.md",
+      "gitBlob": "1271b3557760b3427cc006e75971bb8edc51579f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/hanlin/torah-photo-study/references/tools-and-results.md",
+      "gitBlob": "73b2fce92a214558acf5a1dde9e9896121601f88",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/hanlin/yochai-study/SKILL.md",
+      "gitBlob": "4a5c86d457ea3b38ad3cb25283c0a475ec398b2a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/licenses/Hanlin-MIT.txt",
+      "gitBlob": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/licenses/OpenClaw-MIT.txt",
+      "gitBlob": "ed064819ab537575d0cad902f7e5af4a3488b1d0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/apple-notes/SKILL.md",
+      "gitBlob": "57740cad85399b3603568734207c1ad5b382d5d3",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/apple-reminders/SKILL.md",
+      "gitBlob": "ecb0220c22863c11a612f6c2d30b356536b140ce",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/control-ui/SKILL.md",
+      "gitBlob": "f0e0b4f5f5f08e8f6ad44515a213e5758e312a43",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/control-ui/references/dashboards.md",
+      "gitBlob": "d98cb618d21a0d1d05f4fdd62589c486bec7b6ae",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/control-ui/references/hosting.md",
+      "gitBlob": "b71d4d886c5ff109b23c53c97d10434f5c521569",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/diagram-maker/SKILL.md",
+      "gitBlob": "006329dece78763d72231f1829de8480983648a4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/diagram-maker/references/excalidraw-patterns.md",
+      "gitBlob": "91b4dd1c88f68f8b70751e86d7c4b5d407913a0c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/diagram-maker/references/svg-template.md",
+      "gitBlob": "9c0ad6ea8a75bbf8e028d7aed21a745ad5fcc146",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/github/SKILL.md",
+      "gitBlob": "36336dadd380dfb06a71c382fffaa3e7b4962419",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/gog/SKILL.md",
+      "gitBlob": "49b445a53acd36f40e0ba57e00bee6e74c19d1a9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/healthcheck/SKILL.md",
+      "gitBlob": "699d1a6aa35d266bc69e5716a032165b0c5dd037",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/himalaya/SKILL.md",
+      "gitBlob": "56a721720dbe3759394b0419425ad12bdc1ddaa2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/himalaya/references/configuration.md",
+      "gitBlob": "005a657d5294af48ca89edb95fed6d4fcd7dd2c6",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/himalaya/references/message-composition.md",
+      "gitBlob": "2dbd7a99d481092b0c1217e2975585677cadae6f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/meme-maker/SKILL.md",
+      "gitBlob": "71582843a7b4c0870c2d4711dbd422e82fd942b3",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/meme-maker/references/templates.json",
+      "gitBlob": "fdb08bb6a2b043bc6e111cb94de94036b9fd48c3",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/meme-maker/scripts/meme.mjs",
+      "gitBlob": "eb33081c598ad9b9b3b04b2d2c94735c234155a1",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/model-usage/SKILL.md",
+      "gitBlob": "eca1c6dd6403c0cea5b2896eb2cb0f83280a2e79",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/model-usage/references/codexbar-cli.md",
+      "gitBlob": "e418631b49af202f84fc772ed574ebd000d346c4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/model-usage/scripts/model_usage.py",
+      "gitBlob": "ba6851735c9e3a7b0f7efa2ca9a18deddf895cb2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/model-usage/scripts/test_model_usage.py",
+      "gitBlob": "ad7497d8396131cf95972777d79d462540d9445a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/node-connect/SKILL.md",
+      "gitBlob": "8976d6d8383599b6588415400003bf974865c35e",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/node-inspect-debugger/SKILL.md",
+      "gitBlob": "39238796ed0a4a1f253bf746dcbba11e8c7170d0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/notion/SKILL.md",
+      "gitBlob": "e4bf37af84b0097d9b075765c22b1304efee1595",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/openai-whisper-api/SKILL.md",
+      "gitBlob": "bed6c3b63efba7015a52c6d75a83f412409cb701",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/openai-whisper-api/scripts/transcribe.sh",
+      "gitBlob": "03025b604b1ccca41dbaa495166f7844aa2f894b",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/python-debugpy/SKILL.md",
+      "gitBlob": "8d02ff3a0b467799ac72f8df18c2aaabd5af9a03",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/skill-creator/SKILL.md",
+      "gitBlob": "cc0d1d7abe5eeb9f91d1a308affe577d6b71ee54",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/skill-creator/license.txt",
+      "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/skill-creator/scripts/package_skill.py",
+      "gitBlob": "a5442a463937680a5c9d14c245a451646ebc26f7",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/skill-creator/scripts/quick_validate.py",
+      "gitBlob": "6b04c4d715fcd00f36f3b8013875aa3ec58d8da2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/skill-creator/scripts/test_package_skill.py",
+      "gitBlob": "a994a79dd1f70130cb49bf5388099d7a7eba558a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/skill-creator/scripts/test_quick_validate.py",
+      "gitBlob": "1289745137110fc028456199fa14741c1c7dd1d9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/tmux/SKILL.md",
+      "gitBlob": "854644bcaeb66e7eb8530f4e5e841882914d85b5",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/tmux/scripts/find-sessions.sh",
+      "gitBlob": "57f664fe0717d0270ce39a09113df146d8e679eb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/tmux/scripts/wait-for-text.sh",
+      "gitBlob": "05e754edf25459b256c86ddc1ca4cd6f457552b8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/trello/SKILL.md",
+      "gitBlob": "e87e918c1af03f72ca2a185d1127bf1f83649591",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/visualize/SKILL.md",
+      "gitBlob": "e14b09f97d5f1cd423dedcd5d535aceacc68db8c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/MaintainedSkillCorpus.bundle/openclaw/weather/SKILL.md",
+      "gitBlob": "e84bbea68bae7416d27eede03154b7acd29b3559",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/RuntimeNetworkFixtures.bundle/probe.mjs",
+      "gitBlob": "bc6f8a1d5beca904d619f37920f62e5f51f288f2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/RuntimeNetworkFixtures.bundle/tls-fixture.json",
+      "gitBlob": "db75578850559f95ab833bbd97b4ee232c2683bd",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/MalformedManifest/malformed-hanlin-script.json",
+      "gitBlob": "b8cb7724cbb0398fc70514bc8d0b2f655e5a1078",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/PhysicalIPad/smart-eating-normalized.zip",
+      "gitBlob": "a83155b385f412f168d6565686097ed46bf5eff4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/InvalidBareImport/compiler-acceptance.json",
+      "gitBlob": "d41114f60b236ae0aa770287a8c62b25e7100c4d",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/InvalidBareImport/index.ts",
+      "gitBlob": "79b50a4d5c6453a061c0239ee4a57e777d7fbf9a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/InvalidBareImport/script.json",
+      "gitBlob": "fcea11a5e9c5b2270289ebb2b4330c44362731bf",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/InvalidDOMGlobal/compiler-acceptance.json",
+      "gitBlob": "d12d41736b8d853f9dd228ec5ac2618a5628d9dd",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/InvalidDOMGlobal/index.ts",
+      "gitBlob": "8052b56e74081b319c8be9a0a74ebca1aa20f95c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/InvalidDOMGlobal/script.json",
+      "gitBlob": "6223e7878b110c3f1fe5bb817472e99d1b7ea424",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/InvalidScriptingAPI/compiler-acceptance.json",
+      "gitBlob": "816e350db87c2353ef1df03f146257190a70b606",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/InvalidScriptingAPI/index.ts",
+      "gitBlob": "24bbf20c5d804939f01c59c0c6477b6b4d7a5350",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/InvalidScriptingAPI/script.json",
+      "gitBlob": "eba2d10d71b7e972ebf17190015be20774221999",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/ValidScriptUI/compiler-acceptance.json",
+      "gitBlob": "0d4639074b02f73e52a32684893b23d1aac824c0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/ValidScriptUI/index.tsx",
+      "gitBlob": "1761e975012ed468d5dc08066838716775c6d214",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/ValidScriptUI/script.json",
+      "gitBlob": "f49a1a4496b84d5dde5dfa2fc892faabec661ca8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/ValidStorageModules/compiler-acceptance.json",
+      "gitBlob": "0d4639074b02f73e52a32684893b23d1aac824c0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/ValidStorageModules/index.ts",
+      "gitBlob": "d9037f9f7108ea9191de20effb8e4cba1cf3ea36",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/ValidStorageModules/payload.json",
+      "gitBlob": "a64f08a1e9e7e6ceadc0ccc2d40d61d1d728cd99",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/ValidStorageModules/script.json",
+      "gitBlob": "48440c359ad97b3554e273f2c1e2b6f1cc1dbae0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ProductionCompilerCorpus/ValidStorageModules/value.ts",
+      "gitBlob": "307a8bb8c247e14c0555f20a2c3ebefcd5b95b63",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ValidEcho/assistant_tool.js",
+      "gitBlob": "ffff9ff5c129f280ff71c97b303d23c9bdb5a211",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ValidEcho/assistant_tool.ts",
+      "gitBlob": "b2d4cee965eb7f0878dfc78678c3d9d5e3b0f9f3",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ValidEcho/fixture-definition.json",
+      "gitBlob": "a1bddc0922a1699fd2453ee23ba45a0e1b383f32",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/ScriptingFixtures.bundle/ValidEcho/hanlin-script.json",
+      "gitBlob": "04ee24d39f24d1c5fa0bd95aa96ac5dad9488aa2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Counter.hanlinExpo",
+      "gitBlob": "939b67f0349c3fa1c772b2c8d55643def1cdfd77",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+      "gitBlob": "d33a16935bbfb64216183568b97e660dddd6086d",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Visuals.hanlinExpo",
+      "gitBlob": "c7d3f6d00440987240d377e6fa889afb57c89e0c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Mixed-Native-Widget.hanlinExpo",
+      "gitBlob": "234e4b0b1bf6535f681ad1d2cf9dcbb5d1494512",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-ScriptWidget-Actions.scripting",
+      "gitBlob": "60b75892d301552659e5de4b7df6813186b527e7",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-ScriptWidget-Dashboard.scripting",
+      "gitBlob": "6f64a02b3f7d355e6452b1b753b1e42c79f0d81d",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Widget-Invalid-Cases.hanlinExpo",
+      "gitBlob": "9ffea1e09848037430647c1fb80ac321f396fcb4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Widget-Legacy-Regression.scripting",
+      "gitBlob": "31bd2a33d7d078d70b54d1861e3c74cad766fcba",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/FoundationJSONShadowAdapterTests.swift",
+      "gitBlob": "c30d3329cedd0a4ed5f0f707a176e63b13ac1c90",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIAgentPresentationTests.swift",
+      "gitBlob": "8c9f0527c4259698aad3edb1cf631bcab4659d06",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIAppCatalogActivationTests.swift",
+      "gitBlob": "9e25e7582161c30674d434bd9d70a8cf16d07993",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIChartCatalogTests.swift",
+      "gitBlob": "0768a7bf31d691e04b3be4531936965d338f1dab",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICompleteBatchValidatorTests.swift",
+      "gitBlob": "9c0be1f8232b0dbe814c7dfcc9c6c93fa5ec5892",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIMapCatalogTests.swift",
+      "gitBlob": "f2832118f818a39ac749b9e561eba914cafc9d88",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIMapProfileTests.swift",
+      "gitBlob": "0b9e45c1815cdf510bac052f855517643c1929b2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIProductPerformanceTests.swift",
+      "gitBlob": "b3b100068ee54ff9d696d02f3fb8b435d360328b",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "gitBlob": "b6f63e715eaf63f54b1e37f8276dce0a9828e56c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIRichCatalogTests.swift",
+      "gitBlob": "ff77eafb4c6612689d10fb73254ff91d3add2765",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentAppleOperationEditingTests.swift",
+      "gitBlob": "85f95f47af306589f81ff8ad7fb1fa02dabd62d0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentArtifactStoreTests.swift",
+      "gitBlob": "364ffde38631948f2482548b739dc5578158e3f8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentChildPersistenceTests.swift",
+      "gitBlob": "868cf732672d0bc1e64604a35b6311abca176a29",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentCreationReviewTests.swift",
+      "gitBlob": "c4ddf4f724426b61b19ec1ac836b0c25431aeb55",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentCreationSummaryPrivacyTests.swift",
+      "gitBlob": "4af37c7657aea1cc08bc8d4863c6a49adba153ec",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentCreatorPrivacyTests.swift",
+      "gitBlob": "0c29aad952f22db70ec4e7cb1952fb5207599675",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentDelegationActivityTests.swift",
+      "gitBlob": "b72eac8ff7cd0b6370c9bbb428fc98adfa2dc185",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentEditorTests.swift",
+      "gitBlob": "faedb3c8a0096a1764400ca0465840aff5531224",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentHomeFactoryTests.swift",
+      "gitBlob": "0f1be0ca8cfae51382aeea635760e386bb9abd1d",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentHomeLiveMountTests.swift",
+      "gitBlob": "d1a8ee7902d05844e7aac3f056a4c1e1c13a6706",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentMemoryScopeTests.swift",
+      "gitBlob": "dc0c4e00868af0de6eff7e61569b32b1392d11ac",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentPromptAutofillTests.swift",
+      "gitBlob": "afc8013e8a05ae543fe3bdf03f48791a57ed2909",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentSchemaEditingTests.swift",
+      "gitBlob": "90a0f730de7f9845391b36fbb10ced5d62587603",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentTemplateSelectionTests.swift",
+      "gitBlob": "7d6e45c2dfac5f32d7062ca975c44c1da41edf72",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentTestingPresentationTests.swift",
+      "gitBlob": "a7a901781634802d384954ee946b47f139d869f1",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentToolReuseEditingTests.swift",
+      "gitBlob": "0352a90969f2fca5949c7b8c6c787ad638846adf",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentTriggerPersistenceTests.swift",
+      "gitBlob": "880ef4ab0b8468855315c048a58a0b80546b6977",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentVersionPersistenceTests.swift",
+      "gitBlob": "902452c6a047f0890605fe696e120ee74eafe3cc",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentWorkflowAppTests.swift",
+      "gitBlob": "b58c14265f11f49e6951f54b6716511d5bd5e19f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentWorkflowWireTests.swift",
+      "gitBlob": "424c7dcafea1769ed22469935af21ba4c847ad0b",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentWorkspaceAccessTests.swift",
+      "gitBlob": "88f9dd44154d89dee4e1880df0b81badecf4da24",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentWorkspaceBindingTests.swift",
+      "gitBlob": "dcc9571e72957beb6ad34ad7a748400ca74e0528",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAgentWorkspaceUITests.swift",
+      "gitBlob": "0a863c51f9db1a758a37cae7369a2f795438db47",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+      "gitBlob": "f823bf6f4fcb12a4b6e03f52e1fcaf4980931037",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppHistoryRouteTests.swift",
+      "gitBlob": "21a763195b17d393c15714a0c4fb1444486a5daa",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppLiveInterventionAttachmentTests.swift",
+      "gitBlob": "4d7c28e21edc789548a33a2fbbb87ec3fedd01aa",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppSplitOriginTests.swift",
+      "gitBlob": "1a4196f0768aba93503f1e41c4705a6d0981131a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleAccessorySetupHostTests.swift",
+      "gitBlob": "b831bfc6927f59c034fecee31bea8e998ae3f3fb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleAccessorySetupToolIntegrationTests.swift",
+      "gitBlob": "c0aae3fc4b73223d0aeedba7b970482de27950a9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleAlarmActivityTests.swift",
+      "gitBlob": "286078fa3ad7852aec7a5d9038474ef97a365d9f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleAlarmManagerTests.swift",
+      "gitBlob": "3a6d29e1198ad8c083f383850cee828749c53f8a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleAttachmentStreamingTests.swift",
+      "gitBlob": "c540a3b7302567de22f7e6d34fd04b88af2a9e3f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleBluetoothAccessorySetupNativeAppTests.swift",
+      "gitBlob": "17df8d026e507ab66f7dadd86ac407b0e43c4316",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleBluetoothHostTests.swift",
+      "gitBlob": "8c322de94a80888e637960987be6d9743a24facf",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleBluetoothNativeAppTests.swift",
+      "gitBlob": "2988088c424e2a96a9556f244c0a194dfc258d4e",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleBluetoothPresentationRestorationTests.swift",
+      "gitBlob": "e1ec957511e26e874e3953ddf8358e95f804bfea",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleBluetoothToolIntegrationTests.swift",
+      "gitBlob": "8f3a6c60eab8a30a3df8d2751feb57d0d0113a31",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleCloudHostBridgeTests.swift",
+      "gitBlob": "68407aea662b4ee5b9eb16ac5810aab4ec764662",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleContactsNativeAppTests.swift",
+      "gitBlob": "de9339316683527a91645ca4ed7388211373654b",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleDataDetectionToolIntegrationTests.swift",
+      "gitBlob": "ce0d3ed585a165c19ea12db77c7030c2c7c43c78",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleDiscoveryHostBridgeTests.swift",
+      "gitBlob": "33d26823077172b07242731fa8d9527da36aa9e9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleHapticsToolTests.swift",
+      "gitBlob": "5bbf23f39f75d4dd7a1ba3dde773c1f41b3d9dd0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleHealthHostBridgeTests.swift",
+      "gitBlob": "828cc5227e4507e597964afa66e5360680da8783",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleInputPrivacyTests.swift",
+      "gitBlob": "57f66d68de61b314929927ec2f7c799e938c08f7",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMapsPresentationTests.swift",
+      "gitBlob": "b7eda1c0bfbd8a7361f6867603965832972a1f43",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMediaAudioConversionHostTests.swift",
+      "gitBlob": "04f281090080c923a9d63138c0e336fa876174ee",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMediaAudioConversionToolTests.swift",
+      "gitBlob": "00791e66de905a568f0abf66072c7c6dc0d893dc",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMediaHostBridgeTests.swift",
+      "gitBlob": "1fbe5b459dafc37b4b3bff74a2af816e032d0d58",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMediaOutputBindingTests.swift",
+      "gitBlob": "4e9670182f6c4a12af1f4255c911f71e53c64bbe",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMediaVideoCodecHostTests.swift",
+      "gitBlob": "e3213121326e79c7c10a65bfad87d36ef276e750",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMediaVideoCodecToolTests.swift",
+      "gitBlob": "f3b75c2cb94cc35e0d1f3a7e12431ddc6cd0c567",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMessageComposeNativeAppTests.swift",
+      "gitBlob": "0f67254e531fd1da7d87584b6e650bf0f21d8a68",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMessageComposeToolIntegrationTests.swift",
+      "gitBlob": "1c5f3d5a7f431e76cc736bf63233d8f6d37fae99",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMotionHostBridgeTests.swift",
+      "gitBlob": "f6ab18d8dceeaa8d3e3e47cca9254a29dc891af9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMotionInputAdmissionHostTests.swift",
+      "gitBlob": "aa13a24ae8ec37d0c6f5cbbada7e7593d00f36de",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMotionResultDecodingTests.swift",
+      "gitBlob": "66102b982fac9b9c9b5b6a5040dfb500e725af34",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMusicDiscoveryToolTests.swift",
+      "gitBlob": "37c17c94e3321da8d5742a4d735de76ff455ed24",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleMusicNativeAppTests.swift",
+      "gitBlob": "5de6d7bb52c34174644d0833f0465e481922a93e",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleNFCHostBridgeTests.swift",
+      "gitBlob": "03729b4f9a6bb58fbbbcfa91053533fad7dea9ed",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleNFCNativeAppTests.swift",
+      "gitBlob": "36f51af97a19da5bf5c176822663805e3fae246e",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleNFCPresentationRestorationTests.swift",
+      "gitBlob": "cbdbe472204418879c720cfffda8671d03f7d648",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleNFCToolIntegrationTests.swift",
+      "gitBlob": "849fb9ee664ad9957fdb004d8e008c9046f38043",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleNativeContinuationTests.swift",
+      "gitBlob": "125a74a6bdaa73bc0eba07fd6f82a2288fec1bcb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleNaturalLanguageToolTests.swift",
+      "gitBlob": "629e42b0904062a601b04336b1486aa431955c80",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleNetworkInformationToolTests.swift",
+      "gitBlob": "b78faa9d94ae1050a565fd2ea953605802692007",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplePDFToolTests.swift",
+      "gitBlob": "3980808066414efda0569b5855a91ce9f1d5b4f2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplePhotosHostTests.swift",
+      "gitBlob": "91daa7acbeac72d27927ab8de6bfc87956111ce5",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplePhotosToolTests.swift",
+      "gitBlob": "6fb2e7490f1b6fa67934fdd1e56f68ff0094fe0c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplePhotosUITests.swift",
+      "gitBlob": "e797797275ba5a908e4de493eee112be2e22db2a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplePlaygroundTests.swift",
+      "gitBlob": "5d4ecfeffbc5b728a87a87304bec10fa238c14df",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleRoomPlanHostTests.swift",
+      "gitBlob": "87a55bdc66378f9f9023a664e9f17d19ede9a9d4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleRoomPlanNativeAppTests.swift",
+      "gitBlob": "6e46712f5dbd9ddaa840ba4ec50ab7bb52d45034",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleRoomPlanToolIntegrationTests.swift",
+      "gitBlob": "7dc6ec0b3bf80d6d04e834bd6c16f3d530007565",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleScreenCaptureHostBridgeTests.swift",
+      "gitBlob": "201df1484cb80a55775dd80235cd5edc1e75faba",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleScreenCaptureResultDecodingTests.swift",
+      "gitBlob": "7e8f111f04109763181ba08708d41d5d54da37dd",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleSpeechStreamingToolTests.swift",
+      "gitBlob": "bada974f249cc7bda6615cdf8997576e70293919",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleSpeechSynthesisHostIntegrationTests.swift",
+      "gitBlob": "531b4fbb5c9d8a691fd8812dd8b7e487d5b217ff",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleSpeechToolTests.swift",
+      "gitBlob": "2cb8ad7ef731465cb87610f33270894c1f6dbd24",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleTabularHostIntegrationTests.swift",
+      "gitBlob": "956ad3afe5f79bee7e140e4be00b9e12021dd6c8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleTranslationNativeFixtures.swift",
+      "gitBlob": "e42a38e67e8f41fe4626d4db8e42d129b2271709",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleTranslationUITests.swift",
+      "gitBlob": "aab93e6cd9aa5dea75fc40b4720825e2b59e2428",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleVisionDocumentToolTests.swift",
+      "gitBlob": "17a5b97d6adbe7c02415b6204190cbfc698543c4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleVisionKitHostBridgeTests.swift",
+      "gitBlob": "57a98618ffcbf3e8fd3fd287d73a8e0aec189536",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleVisionKitNativeAppTests.swift",
+      "gitBlob": "e44df335d05380ecc0d6033b2cf2e1025988be21",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleVisionKitToolIntegrationTests.swift",
+      "gitBlob": "353d6729ddf2f714a41637173411f482b81bccd3",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleVisionToolTests.swift",
+      "gitBlob": "d00970a5fdd993b9a8e99d09d4a21f9bc3a1d9a3",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleVisionTrackingToolIntegrationTests.swift",
+      "gitBlob": "3b20ee84eae07313e315a0149ffe57967e4aed82",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleWeatherHistoryToolTests.swift",
+      "gitBlob": "0d477d4260ef0dcd9cb6a7d371742a01b80cf4bb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppleWeatherInputAdmissionHostTests.swift",
+      "gitBlob": "b12c7bcef55a066a041db8064d05264e68114f21",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationAgentHomeTests.swift",
+      "gitBlob": "5b0e6591125dd4499ad12ffe3bfb571ae4853b92",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationAgentTestingTests.swift",
+      "gitBlob": "2d16c4b382d9a12fbf71d97e2fa66c5ecfbfa6a7",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationBridgeMountTests.swift",
+      "gitBlob": "6182d55e969a09741e256e7ff1c4f1998270d965",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+      "gitBlob": "a19531923ac14444c18fcd3204e8f79ca0315b2d",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationSystemIntegrationTests.swift",
+      "gitBlob": "e0a329d52e05ee1f5585e29bc0532c363d233f83",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinArtifactReceiptTests.swift",
+      "gitBlob": "0e14c216f2ffa67abaa65e5a99e43ee1c5982e0b",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAskShortcutsTests.swift",
+      "gitBlob": "22288cd6e9aa5d6c8b640eaeba382fe63afe78c2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAuthorizedAttachmentFileTests.swift",
+      "gitBlob": "31f73528329fb46bb9f1218b0b5c3707018e3bda",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAutonomousRuntimeTests.swift",
+      "gitBlob": "0b032a8fb6e4110d2420c73be0fbc5b1443e2567",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinCapabilityObservationTests.swift",
+      "gitBlob": "a6530524efd686c3088950d7b4dac20693927e50",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinChatExecutionSceneTests.swift",
+      "gitBlob": "5de0c360dc582b8b5b0bd5c04637d9615dfd10fb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinCompactRoutingTests.swift",
+      "gitBlob": "5a764e02960f6369d852982633d694565378ee17",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinComponentKitConsumerTests.swift",
+      "gitBlob": "5e633ec7e75091691eb321fbc2c5503eb29c4399",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinComposerCapabilityIntegrationTests.swift",
+      "gitBlob": "a77658cf75e74a40810c24b4b4eac061ceffce80",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinComposerInputCommitTests.swift",
+      "gitBlob": "1cabe99662685d22de3367f395cc6a2cd3a3ec94",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+      "gitBlob": "862e379282460252bf0e62f5c108fa1f34695ac8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinConversationLiveInterventionTests.swift",
+      "gitBlob": "9b55a887b8a5a0aa763398d2657c4d8e064b7fe9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinConversationMetadataTests.swift",
+      "gitBlob": "29f7b35c9f30c63cfe861960b41b198ce72bbee6",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinConversationProfileStyleTests.swift",
+      "gitBlob": "9db31589ef08393f7a9aa84af757d148bedd59f3",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinConversationProjectionTests.swift",
+      "gitBlob": "753c72ebceb4e72e197116601b82ac4ad9d35cc7",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinConversationSharedDraftPresentationTests.swift",
+      "gitBlob": "1a4b68a9e6b44e1a1eb70d8a930c41846ef63075",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinCoreAICreationPolicyTests.swift",
+      "gitBlob": "1886e0113d8877619d3e990e68e5f1c9f1f78f06",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinCoreAIModelImportStateTests.swift",
+      "gitBlob": "aa4ab0332fec71c70a9d5f4bdb6577bada4fb051",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinCoreAIModelSelectionPresentationTests.swift",
+      "gitBlob": "ff7aaafdf5afb5e5a5446be7f4c2dff6c3a8e7d3",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinDraftPersistenceLifecycleTests.swift",
+      "gitBlob": "e64b451be6c738a8cf5d371fb0b599431d17bcdf",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinEmbeddedAppleBindingTests.swift",
+      "gitBlob": "67c739e86300f0cff27a29aff5e98466364deb14",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinEmbeddedResultSourceIdentityTests.swift",
+      "gitBlob": "cffb4c22fdc06ec4fdb2ddb0ed685b8f21e45d3f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+      "gitBlob": "136298d243a36274977f58f93a822417ecd555db",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinFileServiceStreamTests.swift",
+      "gitBlob": "18551451ead9ce4b67d3e0d60cbae7ab7e97f8c8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinHostCatalogEffectRevisionTests.swift",
+      "gitBlob": "37be141e36b917c6a294f7fb8aca91488fc3642c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinHostModelIdentityTests.swift",
+      "gitBlob": "752dfd60e2daf85b57242e0bed53eadd5b6586d7",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinKnowledgeChunkingTests.swift",
+      "gitBlob": "0476cd4fdc9523ac517b519f1b89b924c39e4e96",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinKnowledgeEmbeddingSnapshotTests.swift",
+      "gitBlob": "3b78cae72b375b25030735be1ed98d96c6485078",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinLegacyConversationExportTests.swift",
+      "gitBlob": "293fcf9ffd90e8532241c0eabf74ec47781c438f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinLegacyStreamProjectionAuthorityTests.swift",
+      "gitBlob": "53238902186ea195f353333519a47dd20469e27d",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinLegacyWriteAuthorityTests.swift",
+      "gitBlob": "4349e40d9e1b3e2d7d9eef23949014e21c4fd1c1",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinLocalAgentSessionTests.swift",
+      "gitBlob": "f7dcc2ec1b8fc730b8700bb76f4e54e25a845de9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinMCPEmbeddingTests.swift",
+      "gitBlob": "4e961c0e3db1a5b351c4db7ae6fae9ac76ca7342",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinMiniAppAssistantIntegrationTests.swift",
+      "gitBlob": "1dcaa57da015fc68500be09461bd33f71ac56559",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinMiniAppAssistantToolAcceptanceTests.swift",
+      "gitBlob": "af4840bb864fb1ba05d5a59a2b0e0352256b2b98",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinMiniAppAssistantToolTests.swift",
+      "gitBlob": "f0adc6de5b4ff5b5a5c12461fd5cb6d17db9e035",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinMiniAppDiscoveryAndCaptureTests.swift",
+      "gitBlob": "6f1b79e0e963e5a903da1f008b2c8b82c166c7eb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinMiniAppHostDiscoveryTests.swift",
+      "gitBlob": "dd4ab46294f44fa018c528c4a07ee0429695d6fe",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinMiniAppStorageCapacityTests.swift",
+      "gitBlob": "a67feb75eb35e25c2be713e48e15ed3155a9a733",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinModelDisplayNameTests.swift",
+      "gitBlob": "d4da0c4054c4f1ef7075ba015caffdee6b49cce2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinModelHostingEnvironmentTests.swift",
+      "gitBlob": "400edc046107df52bfb1bc6623bff650608bf347",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinModelPromptCachePersistenceTests.swift",
+      "gitBlob": "7b8bab5e5324528db072c810623536309335e498",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinMorphComposerTests.swift",
+      "gitBlob": "747482cf8f17602a026dc659f197f9a3bab18950",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativeCatalogPublicationTests.swift",
+      "gitBlob": "2441cecdc988e7798f3cdd54be571d4bd04b77eb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativeFileCapabilityProjectionTests.swift",
+      "gitBlob": "05c8b5cd8d20cbe0d4344236736823c4077f5429",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "gitBlob": "4e353a9b24fb442795aa8848b72b45cc8de45e76",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativeWidgetRendererTests.swift",
+      "gitBlob": "a31d74347f7b30bae32708022ba463eaa9bfa797",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinNewAgentDraftPersistenceTests.swift",
+      "gitBlob": "58f905100bbcbe5e6c478b0806688b9e593123da",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOpenUIBridgeTests.swift",
+      "gitBlob": "470839eb52d9f0ba8dba17f4c1022e51eaa211b2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOriginalExpoWidgetTests.swift",
+      "gitBlob": "96bc270c0029ef9168636c2ef7ecd265281aa2f4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOriginalScriptWidgetAPITests.swift",
+      "gitBlob": "fbf18da97effe1faebc4e9611b2f4428631bb296",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOriginalScriptWidgetControlTests.swift",
+      "gitBlob": "6d0c450c6f892b5fe67764a6efb68a98e62604c5",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOriginalScriptWidgetLiveActivityTests.swift",
+      "gitBlob": "8903395df9044c2be8c5420527e668926cb1c147",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOriginalToolExecutionTests.swift",
+      "gitBlob": "2283d54ac98f369e326fe14c72b92f110223265b",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinPresentationSnapshotWriteAuthorityTests.swift",
+      "gitBlob": "a9e71e209eef3569c8cf2eb56f2640a077825616",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinPromptAndSkillPresentationTests.swift",
+      "gitBlob": "67f412f235bc65a0b1fca6b2534e734945630fed",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinPromptCachingIntegrationTests.swift",
+      "gitBlob": "cdb1c2784b83b8acf2f053f331f418eff2374a70",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRemoteMediaURLTests.swift",
+      "gitBlob": "443456bd128512c31c52c46923bf865496d4558e",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRetryWriteAuthorityTests.swift",
+      "gitBlob": "617278ec9d9e817e32548c3dd5b57eb261561b97",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRichMediaImageLeaseTests.swift",
+      "gitBlob": "6c31e0cc10199758e99edb8e8710b6a0162a0246",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRichMediaMetadataTests.swift",
+      "gitBlob": "5327e2900de7a5b550549931e14efc0dceaf32f8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRichMediaMetadataTransactionTests.swift",
+      "gitBlob": "3356ebdf4995380d3bce2185b131bd90dff9c601",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRichMediaRetiredTransactionTests.swift",
+      "gitBlob": "d3f357aeb0b2a3b735ecf6620bfb877a13bc66a0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRichMediaStoreConcurrencyTests.swift",
+      "gitBlob": "d032fc1a0f531424c060fea2b5be0ef93e3f445c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRuntimeFixtureBootstrapTests.swift",
+      "gitBlob": "6b64e752545fa970c229045815f779bc721d67a8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRuntimePerformanceTests.swift",
+      "gitBlob": "51636ebe87bcacecdc93e56feba71612de98f832",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingAssistantProviderAdapterTests.swift",
+      "gitBlob": "4158352bca057f4853dcb2f413c9bdac8379ecc1",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingRuntimeTests.swift",
+      "gitBlob": "cd830daaabb69b5d9348c29c85c1ae807cbceba9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinSharedConversationTranscriptTests.swift",
+      "gitBlob": "f7bb2edc2a68299f100aac35c633c871bcee32ac",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinSharedHistoryInstallationTests.swift",
+      "gitBlob": "2a988503add031d73d1fa93bf529a586ee7a56e2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinSidebarGestureTests.swift",
+      "gitBlob": "b1cda2a93553ddf764e31c20c4fdadc0823cf435",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinTeamEditorTests.swift",
+      "gitBlob": "83952d4769b755786d08d5f059b0d1b5cf0ba56c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinTeamSchemaEditingTests.swift",
+      "gitBlob": "ebc632e3192f9af0ab9986f0420e2f3d35e72b44",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinTeamStandaloneAdmissionTests.swift",
+      "gitBlob": "8adb8d05a4f9cc08a6a2c857cd0c585663f26298",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinThinkingLevelPickerTests.swift",
+      "gitBlob": "b93b8970a148b31f41d3eb6ff7e13fefc5ba8245",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinToolApprovalStoreTests.swift",
+      "gitBlob": "9e4c197b1cc0f8a1e8c527bbb7966992e12a9a4d",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinTranslationProviderSessionTests.swift",
+      "gitBlob": "807826909cfa79148adf09b22dbde69690b10fd5",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinTriggerDeliveryUITests.swift",
+      "gitBlob": "a6e72216f775011b672c34141bb9b127ced1c96f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinTriggerEditorTests.swift",
+      "gitBlob": "c7367250f965fd7e559649572a44996fa59174fd",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinTriggerExpressionEditingTests.swift",
+      "gitBlob": "db4fe0ec6e193a399f5052f5c14cea346a5a4543",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinUnifiedHostServicesAgentAcceptanceTests.swift",
+      "gitBlob": "032e17b3ef84cd187efff88890839934e522dd77",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinUnifiedHostServicesE2ETests.swift",
+      "gitBlob": "1bd458ed773858db14dad1332bf9ab6e6ae81c60",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+      "gitBlob": "8f5fa35087e1dbe1b37e88b5cf9146b86debc971",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinVisionPresentationTests.swift",
+      "gitBlob": "a3985de8c8ddd96bcf07fb01ab406995832c0d9f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkflowEditorTests.swift",
+      "gitBlob": "879f274e7f473b5a06d3dcca30c8d56cb6aabbd2",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkflowExpressionEditingTests.swift",
+      "gitBlob": "5b0fd1b0a250d12146f90b4fd297d543e1f33176",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkflowInterfaceEditingTests.swift",
+      "gitBlob": "a2ce79a80a73880ebf85499a64f6a834ffab61ad",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkflowProtectedInputTests.swift",
+      "gitBlob": "267ed08c91ac1c4cd3673efb1cf9deddf31ad677",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkflowRunUITests.swift",
+      "gitBlob": "399d1742641357a70937b5a05d03360f73f46c30",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkspaceArtifactFiltersTests.swift",
+      "gitBlob": "cbb4d4845c830d4e1b34496194b6e76f645c1fe9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkspaceArtifactProvenanceTests.swift",
+      "gitBlob": "2b97da4e187186d799b3344ed2a15334113c847b",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkspaceArtifactTextLoadingTests.swift",
+      "gitBlob": "e78eb9f3497bf18948e77f2f164627e28db6d66a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkspaceHostBridgeTests.swift",
+      "gitBlob": "11297039995b7c2743e6e786b38b12edf28d7d28",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkspaceLayoutContinuityTests.swift",
+      "gitBlob": "9d5ea0fb635a7e5a68f985bf2b05d82eb8a83fc7",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkspacePreviewOwnershipTests.swift",
+      "gitBlob": "b0ee98e7fa84f4c4db4326fcaa64e1885873a85a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinYouTubePlayerLifecycleTests.swift",
+      "gitBlob": "0f8dfb6a2446a85bd7e0aa7c5585150ae053e540",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/HanlinYouTubePreviewTests.swift",
+      "gitBlob": "9ba7cefafb3a2fe2a6d3a99b9632d788739cff14",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/LegacyToolMigrationTests.swift",
+      "gitBlob": "477556d168c219923ea24449fd3308fd1414bb08",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MCPOriginalSchemaCaptureTests.swift",
+      "gitBlob": "d6742b2fd26bc3a6115b6235c11871af7851b3f0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MCPPackageGenerationTests.swift",
+      "gitBlob": "86984abfb7daebf2ec2ad3b81ca356c48a32ecca",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MCPRemoteCatalogOrderingTests.swift",
+      "gitBlob": "9921217c1ce5d38ae169a55cdbaf1ec89b30ba88",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+      "gitBlob": "96becaf662d6d0810bcb32a67c47d54e504a8989",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift",
+      "gitBlob": "424843a381dc174abd19ce056102f8b2d6875483",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+      "gitBlob": "ce8851d8ea53d4fa751df8608bab3343e67b39f5",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MCPResourcePromptTests.swift",
+      "gitBlob": "7140d9f4704fcedfb5506e17abc8881f6f22d6b0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+      "gitBlob": "794cf616199406bb198d04e4f5abf8770bcc00b1",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MaintainedSkillCorpusTests.swift",
+      "gitBlob": "1cc217069b383723c9148803c1eaa4e0ca575684",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MasterScenarioSemanticAcceptanceTests.swift",
+      "gitBlob": "2c548f2803937727bfead7d5370a6bf4fac6e0f8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+      "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/NativeComposerLineSizingTests.swift",
+      "gitBlob": "50c947fc89c3bb34fba1f20006b49648a83281bc",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/NativeScriptEnvironmentOwnershipTests.swift",
+      "gitBlob": "de9a1934ac75698850c8a729999953f13712ce1b",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/NativeScriptRuntimeWireTests.swift",
+      "gitBlob": "ab113355ec8b87b34bc07216806b08f005dc1c36",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+      "gitBlob": "cfca501b082f5e590aa90d166ff2e8b45a3e18ef",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/NativeScriptSharedModuleLinksTests.swift",
+      "gitBlob": "10831a8c576e5c0e8f208b181ac50f60930b22f8",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/NativeUIFilePresentationBindingTests.swift",
+      "gitBlob": "beb6d8f54399e46e9dab7303906b8677e7226831",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/NativeUIRetainedFileTests.swift",
+      "gitBlob": "a0da386d326460a42d386b983d0fe43d3ded0511",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/NodeHostHealthRecoveryTests.swift",
+      "gitBlob": "36d300b271d8073160cba8e71a9bdd9488a0a385",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/OriginalSourceFixtures.swift",
+      "gitBlob": "db6fee493fb2ed407fdc84d03a9b79f5e13584eb",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/PreparedRuntimeVersionGateTests.swift",
+      "gitBlob": "507f8456b669e10fe349787b70d4467e504ec3f6",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ProductionSystemSkillsTests.swift",
+      "gitBlob": "9b11de609ebc20b1f62eef2cab1c5647a3e075f3",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ProviderConformance/ProductionConformanceFixtures.swift",
+      "gitBlob": "79cd71f6db4fbdd98d254600b5b111d46c82110f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ProviderConformance/ProductionConformanceURLProtocol.swift",
+      "gitBlob": "c3e08ae00ec993543a085d9b9256e76bd7568658",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ProviderConformance/ProductionProviderConformanceTests.swift",
+      "gitBlob": "29750ec1d28abc8e051c785bebdafb0cc9fb850e",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ProviderModelCatalogResponseProvenanceTests.swift",
+      "gitBlob": "e59c5ac5c1a7042a1e6da26167d0c2d8f9add33d",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+      "gitBlob": "bfc9082952c58e5d4d1dc1c7722cd4c83c993316",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/RuntimeAutonomyV3Tests.swift",
+      "gitBlob": "086f4a64011c51034e0586bcc5d74d13a0d590a9",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/RuntimeExecutionInputArtifactTests.swift",
+      "gitBlob": "c3d57481dcc31c11ce8a200b8ea34a8541dd0945",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/RuntimeFetchConformanceTests.swift",
+      "gitBlob": "e2fe6abbcd02f960b2ffc1280b38420939e20d6f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/RuntimeJavaScriptCoreTests.swift",
+      "gitBlob": "9310603b5f83545c56ac4a474df73ab57248ff81",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/RuntimeJobInterruptionTests.swift",
+      "gitBlob": "1d254b7c277e8a944322528790c3e5c08b9d1d7a",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/RuntimeNativeInterruptionTests.swift",
+      "gitBlob": "1bacd97e667f9970e3e4d77a51ca9bc936691c33",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/RuntimePackageAcceptanceTests.swift",
+      "gitBlob": "c9b98e91bef6acef3c4ef779de8a1703a2ddd646",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/RuntimeToolContractTests.swift",
+      "gitBlob": "ce76706361c714a095692dac5763b2398b410081",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/RuntimeUserOperationTests.swift",
+      "gitBlob": "09a4e918f00c89203999f1cec47d1c607d8847a0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ScriptingCanonicalAuthorityTests.swift",
+      "gitBlob": "4aea7b60df4ffa0c1ca6b1b8da108023aa8934a7",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "gitBlob": "4b6dc97ff586628c9a1c86b5d49878f98d597cac",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillCenterCompatibilityPresentationTests.swift",
+      "gitBlob": "a8e0df8635683865b8678dbb517c7a857850293d",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillEditorSaveGuardTests.swift",
+      "gitBlob": "71c06de31bf9815fb944202b84a7dab1b95986e0",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillExecutionPlanSelectionTests.swift",
+      "gitBlob": "d69f4dcbca8f19d8b91a613df52c9219d89290a4",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillImportPresentationStateTests.swift",
+      "gitBlob": "ef67478d63bc8062630e26abc5ccaaa1a224403b",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillImportRequirementsSummaryTests.swift",
+      "gitBlob": "03528fb171c95faa16faead77fa521e810c2aa44",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillInvocationArgumentsTests.swift",
+      "gitBlob": "8ec82e5b55bc42d616fa4b90af2b463a0342c67f",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillOpenClawPolicyTests.swift",
+      "gitBlob": "d3f053287fe63b056bdee0a08dd685b09a68bf86",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillResourceDraftTests.swift",
+      "gitBlob": "b334622bb882f335d56850f0f4d0bde14966ddbe",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillResourceImportDraftTests.swift",
+      "gitBlob": "9a88f378d28a3bd4ed493f920680dc916c393004",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillRuntimeProductTests.swift",
+      "gitBlob": "c42add1698815db93d587efdb2d6be6ca685940c",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillStagedPackageCleanupTests.swift",
+      "gitBlob": "4db4b03375e14e8af0883852cf5f51448a965d78",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/SkillStoreAndImportTests.swift",
+      "gitBlob": "58ea6c81470d3c1ae8c434ba7b7f9883757b26a6",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/TorahEvidenceAttributionTests.swift",
+      "gitBlob": "32460ed51dbfd45cf1a173c76a877b87c0030c47",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/TorahPhotoStudyPresentationTests.swift",
+      "gitBlob": "d9c1772c1fc331e2addb01f59a7f6ce390870893",
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/VoiceRecordingLifecycleTests.swift",
+      "gitBlob": "e9af1bdfb6c09619ac130a375ed0c971b1e39628",
+      "mode": "100644"
+    }
+  ],
+  "newTests": {
+    "methods": 6,
+    "declaredInvocations": 8,
+    "status": "NOT_RUN",
+    "compiledDiscovery": "NOT_RUN"
+  },
+  "checksExecuted": [
+    "exact path/preimage checks",
+    "git diff --check",
+    "20 original definition body comparisons",
+    "16 operation-wrapper inverse comparisons",
+    "all original AI_HLYTests index blobs compared"
+  ],
+  "testsExecuted": 0,
+  "swiftCompilerInvocations": 0,
+  "macOperations": 0,
+  "identityContract": "Live-owner issuance checks the exact displayed root/owner/application. Historical/application/recorded-workflow issuance retains its original target conversation/run/session/workspace authority and adds same-application + current originating lifetime validation; no target-to-root ID substitution.",
+  "receiptContract": "Private registerPublication and wire effect semantics remain original; tracking wrapper has no new post-return authority throw. Center receipt append and defer/refresh remain inside the counted original body.",
+  "rootCallsite": "ChatView original workspace sheet: append lifetime: conversationLifetime. Inspector recorded WorkflowRunsView link: append lifetime: center.lifetime.",
+  "remaining": [
+    "Independent source review",
+    "Root callsite integration",
+    "Legitimate original Apple compiler/typecheck and native affected cases",
+    "No acceptance transfer from existing Notebook cohorts"
+  ]
+}
