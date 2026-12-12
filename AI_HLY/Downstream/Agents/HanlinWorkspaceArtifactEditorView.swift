@@ -168,6 +168,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
         }
         .onChange(of: usesFile) { _, _ in
             if usesFile { cancelTextLoading(); pendingTextReplacement = nil }
+            else { cancelImport() }
         }
         .onChange(of: TextLoading.ExactText(textContent)) { _, _ in
             let current = TextLoading.ExactText(textContent)
@@ -324,6 +325,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
 
     private func cancelImport() { importID = nil; importTask?.cancel(); importTask = nil }
     private func load(_ url: URL) {
+        guard usesFile else { return }
         cancelImport()
         let id = UUID()
         importID = id; error = nil; imported = nil
@@ -332,11 +334,11 @@ struct HanlinWorkspaceArtifactEditorView: View {
             do {
                 let selected = try await HanlinWorkspaceImportedFile.metadata(url)
                 try Task.checkCancellation()
-                guard importID == id else { return }
+                guard importID == id, usesFile else { return }
                 imported = selected; mimeType = selected.mimeType
                 if title.isEmpty { title = selected.name }
             } catch is CancellationError { }
-            catch { if importID == id { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) } }
+            catch { if importID == id, usesFile { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) } }
         }
     }
 }
