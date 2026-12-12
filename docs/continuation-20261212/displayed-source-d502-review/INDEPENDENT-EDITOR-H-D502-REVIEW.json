@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "reviewer": "/root/editor_ud_recovery",
+  "verdict": "SOURCE_CLEAR",
+  "scope": "Immutable H displayed-source producer d502 and compatibility with the actual Notebook service factory. Source review only; no producer edits, parser, build, tests or Mac operations.",
+  "repository": "davidpovarsky/hanlin-ai",
+  "commit": "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7",
+  "parent": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+  "reviewedFiles": [
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "baseSHA256": "0eb4660a22c969c5f11f520be7d24c8ed3ea481ddb6a9b6459786515eeadd178",
+      "sha256": "e200f0a104425ea7c88a520c3632ae66589bc8553b30ca1c156518cdc18df914",
+      "gitBlob": "d4a8d798cc63d2a83460e5523170be2bd90c5f2e",
+      "bytes": 138258
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "baseSHA256": "f31d3b1835d24c63e77ef28525deac9d901d0ad9f18f4a75f4252a44fb9219f9",
+      "sha256": "29bcc1a6042d6a1e03d6b70dbb7a82f1758528d78af6d4f07b447c82c96a7d5b",
+      "gitBlob": "08f9bceab82beb68e489eee4382f399c54727b0d",
+      "bytes": 13913
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "baseSHA256": "a90ffdd89f6b56edcfaa5f2bb5695f70c65238f6ff2ee9b12eaa2c166cf49278",
+      "sha256": "0f53cf18f3f8c6a08a0ef3930976c757f27ed4ad1546688205291904a8778b48",
+      "gitBlob": "159f71022d7a540ab445e87044c92a1469fc92d6",
+      "bytes": 49987
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationDisplayedSourceTests.swift",
+      "sha256": "10551798dd695984615bd09bd913e325a3ed44a8f6e196d8db7861c0cdafa2c6",
+      "gitBlob": "ba338a6cb01bff8a6c4e724a70b246ac48995ec6",
+      "bytes": 31105
+    }
+  ],
+  "actualConsumer": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+    "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift",
+    "sha256": "7c6ecf1515954155cae57cc17a3d424ae719c02dfdb21406c905c5d6a858da0a"
+  },
+  "findings": [
+    {
+      "area": "Exact issued-session accessor",
+      "conclusion": "originalDisplayedLifetime(for:) compares the complete originally issued HanlinHostSession before returning its producer-bound source. The binding is installed only by the original producer after issuing the root or child identity. Publicly constructed unbound services cannot manufacture producer provenance.",
+      "boundary": "The accessor is source provenance/currentness, not a separate target-session execution grant. The actual Notebook factory also validates original.host.context(for:) and rechecks its registered source."
+    },
+    {
+      "area": "Omitted versus released or retired source",
+      "conclusion": "The unchanged HanlinWorkspaceLifetimeBinding retains wasSupplied and a weak reference. An omitted binding returns nil; a supplied binding whose object is gone or whose mounted authority expired throws staleContext. matches compares actual surviving lifetime identity, so expiry or a replacement cannot become legacy nil."
+    },
+    {
+      "area": "Admission and reuse",
+      "conclusion": "Request and RequestScope retain the same captured binding. Admission, DataAccess, prepared-run checks, awaited engine/factory boundaries, replay and session reuse all revalidate it. The source additionally requires the same original ModelContainer. Same target and engine inputs alone cannot reuse a different originating source."
+    },
+    {
+      "area": "Root, child and workflow identities",
+      "conclusion": "The displayed source is an additional guard. Root target conversation, original namespace, target scene, delegated child conversation and original parent namespace remain the original request identities. The consumer resolves the actual source registration through origin.conversationID/executionSceneID while still checking the real target host context. No parent-ID substitution or target rebase was added."
+    },
+    {
+      "area": "Post-EOF intervention provenance",
+      "conclusion": "Final d502 retains lastRequestSource with the original begin token even after normal EOF removes activeDisplayedRequest. interventionRequest reconstructs the original request with that binding and original admission.uiRunID. requireInterventionRequest compares source identity as well as original token/record/run/row/scene/temporary fields, and original public receipt methods recheck after awaits. Replacement, retirement or release cannot be treated as omitted origin."
+    },
+    {
+      "area": "Cancellation and drain failure",
+      "conclusion": "Original stop, captured retirement, finish, intervention access, terminal drain and invalidation bodies are byte-identical. Existing failures stay on original retained tails and remain observable; the new source checks do not swallow final write/drain failures or introduce a new Task, Session or store."
+    },
+    {
+      "area": "Default behavior",
+      "conclusion": "Legacy Request initializers and Home requests still use an omitted source by default. The original Home and nonmounted routes, target guards, observer fields, concrete optional services and request interaction fields remain present."
+    },
+    {
+      "area": "Unexpected delegated child cleanup in the tests",
+      "conclusion": "makeDelegatedSession registers every returned child in childSessions. enqueueInvalidation captures all children, clears the registry and awaits each original child.invalidateAndDrain, collecting failures without skipping remaining children/root. The existing fixture owner drain therefore owns an unexpectedly returned child even when a negative test discards its local return value."
+    }
+  ],
+  "unchangedWeakBinding": {
+    "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+    "sha256": "9a47e805f1f6b251b7da28add2effd3d33285c5909ca98b2b5818c53fa891f71",
+    "gitBlob": "44fbf4cf8d85066bc3b496de04458c83a87bf43e"
+  },
+  "preservation": {
+    "comparison": "6c493 to d502 only; this does not mislabel the separately intentional composer test delta in Main f91 as unchanged.",
+    "originalTestAndUIEntries": 452,
+    "changedOld": [],
+    "added": [
+      "AI_HLYTests/HanlinApplicationDisplayedSourceTests.swift"
+    ],
+    "baseManifestSHA256": "b2b5847ba73c29494abf0f73e9fa44c0a21a5ad26fe2536ef38f2e7fe3482f4c",
+    "mechanicalDetailsFile": "MECHANICAL-PRESERVATION.json",
+    "originalBodyComparisons": [
+      {
+        "name": "stopAndCapturedRetirement",
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+        "baseBytes": 4046,
+        "headBytes": 4046,
+        "baseSHA256": "7865987194173337c2dee1b64bb30f841a3860eb28be71707c3091bb23cc6f7d",
+        "headSHA256": "7865987194173337c2dee1b64bb30f841a3860eb28be71707c3091bb23cc6f7d",
+        "byteEqual": true
+      },
+      {
+        "name": "retainsDisplayedOperationFailure",
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+        "baseBytes": 823,
+        "headBytes": 823,
+        "baseSHA256": "c3610f61f133497ad72c79637fe6339aebf64e585ecf0a92a3dc818bf35dd5fb",
+        "headSHA256": "c3610f61f133497ad72c79637fe6339aebf64e585ecf0a92a3dc818bf35dd5fb",
+        "byteEqual": true
+      },
+      {
+        "name": "originalRequireCurrent",
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+        "baseBytes": 308,
+        "headBytes": 308,
+        "baseSHA256": "c40ac332e356234ff3b69ca811745d17d7799311b77c355d61d5fe8a1ce0b75a",
+        "headSHA256": "c40ac332e356234ff3b69ca811745d17d7799311b77c355d61d5fe8a1ce0b75a",
+        "byteEqual": true
+      },
+      {
+        "name": "interventionAccessAndReceipts",
+        "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+        "baseBytes": 3800,
+        "headBytes": 3800,
+        "baseSHA256": "c2077030befc4d8bcd1f55519a7b2e17e1348e09e2d784cfd8c6845df2c0acea",
+        "headSHA256": "c2077030befc4d8bcd1f55519a7b2e17e1348e09e2d784cfd8c6845df2c0acea",
+        "byteEqual": true
+      },
+      {
+        "name": "originalTerminalDrain",
+        "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+        "baseBytes": 1032,
+        "headBytes": 1032,
+        "baseSHA256": "8ec3cb2b2619622a944693927925be7c59449134e7716b5aa71bf7f0d7ff5ded",
+        "headSHA256": "8ec3cb2b2619622a944693927925be7c59449134e7716b5aa71bf7f0d7ff5ded",
+        "byteEqual": true
+      },
+      {
+        "name": "originalInvalidation",
+        "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+        "baseBytes": 1634,
+        "headBytes": 1634,
+        "baseSHA256": "ac37b925d388b15d772c6fdef0e1ebb734b645c70d1a08fda6c536898170021b",
+        "headSHA256": "ac37b925d388b15d772c6fdef0e1ebb734b645c70d1a08fda6c536898170021b",
+        "byteEqual": true
+      }
+    ],
+    "preservedOriginals": [
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+        "base": "e821b3d4e89816707010e9b35de5c6e59db75663",
+        "H": "e821b3d4e89816707010e9b35de5c6e59db75663",
+        "composer": "e821b3d4e89816707010e9b35de5c6e59db75663"
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+        "base": "44fbf4cf8d85066bc3b496de04458c83a87bf43e",
+        "H": "44fbf4cf8d85066bc3b496de04458c83a87bf43e",
+        "composer": "44fbf4cf8d85066bc3b496de04458c83a87bf43e"
+      },
+      {
+        "path": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+        "base": "0803fab76cfed42207ab792e3b4e5f366607021a",
+        "H": "0803fab76cfed42207ab792e3b4e5f366607021a",
+        "composer": "0803fab76cfed42207ab792e3b4e5f366607021a"
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift",
+        "base": "4066d54a7aa9aa77ffca4db47611623c193ec30a",
+        "H": "4066d54a7aa9aa77ffca4db47611623c193ec30a",
+        "composer": "4066d54a7aa9aa77ffca4db47611623c193ec30a"
+      }
+    ]
+  },
+  "sevenTests": {
+    "methods": [
+      "issuedServicesRequireExactSessionAndPreserveOriginalPortsAndObservers",
+      "releasedSourceRemainsSuppliedInRequestScopeAndServices",
+      "admissionAndDataAccessKeepOriginDistinctFromTargetAndRejectSubstitution",
+      "sameTargetReusesOnlyTheSameLiveSourceAndReplaysOnReplacement",
+      "sourceRetirementDuringAwaitedEnginePreparationPreventsSessionPublication",
+      "delegatedIssuanceKeepsTargetIdentityAndRefusesChangedOrRetiredOrigin",
+      "completedControllerKeepsExactOriginForReceiptsAndRejectsReplacementAndRetirement"
+    ],
+    "sourceReview": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/hanlin-displayed-source-seven-tests-review-01/INDEPENDENT-UI-TEST-SOURCE-REVIEW.json",
+      "sha256": "38f9abce26d9968609b31213f156f0f0d5baa2e1dfe03239c55006274ac8f4a3",
+      "bytes": 6277
+    },
+    "independentReviewer": "/root/ui_upstream_recovery",
+    "status": "SOURCE_CLEAR",
+    "native": "NOT_RUN",
+    "ownershipQuestionResolvedBy": "Original producer childSessions capture and throwing drain, independently inspected in e200f0a1."
+  },
+  "actualComposition": {
+    "commit": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+    "status": "SEPARATELY_SOURCE_CLEAR",
+    "details": "F91-MOUNTED-REQUEST-FORWARDING-REVIEW.json",
+    "note": "The formerly pending ChatView forwarding is now present in the authenticated actual Main commit. All four H blobs remain exact."
+  },
+  "remainingAcceptance": {
+    "semanticCompilation": "NOT_RUN",
+    "sevenProducerMethods": "NOT_RUN",
+    "mountedComposerAndNotebookConsumer": "NOT_RUN",
+    "noExistingCohortAcceptanceTransferred": true
+  },
+  "sources": [
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/d502231ca302a2b2ce83fc4fc0eafab2918dc4b7/AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "gitBlob": "d4a8d798cc63d2a83460e5523170be2bd90c5f2e"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/d502231ca302a2b2ce83fc4fc0eafab2918dc4b7/AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "gitBlob": "08f9bceab82beb68e489eee4382f399c54727b0d"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/d502231ca302a2b2ce83fc4fc0eafab2918dc4b7/AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "gitBlob": "159f71022d7a540ab445e87044c92a1469fc92d6"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationDisplayedSourceTests.swift",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/d502231ca302a2b2ce83fc4fc0eafab2918dc4b7/AI_HLYTests/HanlinApplicationDisplayedSourceTests.swift",
+      "gitBlob": "ba338a6cb01bff8a6c4e724a70b246ac48995ec6"
+    }
+  ],
+  "sealedAt": "2026-12-12T08:47:37.632417+00:00"
+}

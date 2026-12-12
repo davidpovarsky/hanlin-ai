@@ -1,0 +1,28 @@
+{
+  "originalRunner": {
+    "sha256": "a288d1d0ec58719c300ce918ef663cc50208da0781230a3da04c71a2bb36436c",
+    "bytes": 10827
+  },
+  "closer": {
+    "sha256": "022da5d608372e49e77609565170452105c2b6b9c1e47caa42527a9d5e0ae61d",
+    "bytes": 9422
+  },
+  "functions": [
+    {
+      "name": "digest",
+      "exact": true,
+      "sha256": "57c3c84ea1f97bb2755535e417861d79b5ef3a8aa69104616bce0cc41e868c50",
+      "bytes": 75
+    },
+    {
+      "name": "verify",
+      "exact": true,
+      "sha256": "3c3a0368826461d63f4405e76ab4310319acababa4b44a435d0da83a1841ee5b",
+      "bytes": 755
+    }
+  ],
+  "originalRunBodyExact": true,
+  "originalRunBodySHA256": "29b51118bead8f82afc2c9ca3ff6eb491a0e88cee38a78a92d8a3b66f238bab9",
+  "dispatchOriginal": "d6b4d22242380a42fc48e014149ced7a3acaa4c7fc4246c367cdf4b03563d596",
+  "submitter": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca"
+}

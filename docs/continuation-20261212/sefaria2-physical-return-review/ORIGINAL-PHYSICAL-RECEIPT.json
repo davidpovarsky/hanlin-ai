@@ -1,0 +1,124 @@
+{
+  "at": "2026-12-11T01:02:02.848549+00:00",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+  "state": "PASSED_AND_PHYSICALLY_CLOSED",
+  "testCount": 15,
+  "failed": 0,
+  "skipped": 0,
+  "sourceMismatches": [],
+  "dependencies": 7,
+  "resultSHA256": "23ed98ca1d752a837ac4b055490586d79f45feffc38607056599651cc3a8e003",
+  "samples": [
+    {
+      "at": "2026-12-11T01:02:01.674637+00:00",
+      "observations": [
+        {
+          "kind": "pid",
+          "id": 30638,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "group",
+          "id": 30638,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "pid",
+          "id": 30672,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "group",
+          "id": 30672,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "pid",
+          "id": 37658,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "group",
+          "id": 37658,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "pid",
+          "id": 37679,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "group",
+          "id": 37679,
+          "state": "ABSENT"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T01:02:02.825141+00:00",
+      "observations": [
+        {
+          "kind": "pid",
+          "id": 30638,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "group",
+          "id": 30638,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "pid",
+          "id": 30672,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "group",
+          "id": 30672,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "pid",
+          "id": 37658,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "group",
+          "id": 37658,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "pid",
+          "id": 37679,
+          "state": "ABSENT"
+        },
+        {
+          "kind": "group",
+          "id": 37679,
+          "state": "ABSENT"
+        }
+      ]
+    }
+  ],
+  "locks": [
+    {
+      "name": "d23e592e545e6b56021efaf3.workspace.lock",
+      "state": "FREE_NORMALLY_ACQUIRED_AND_RELEASED"
+    },
+    {
+      "name": "531d350288f23d256d9f2e49.packages.lock",
+      "state": "FREE_NORMALLY_ACQUIRED_AND_RELEASED"
+    }
+  ],
+  "gui": {
+    "label": "com.notebook.qa.1e6.session15-recovery-5d1c1ec6-01",
+    "returncode": 0,
+    "fields": [
+      "state = not running",
+      "last exit code = 0",
+      "state = active",
+      "state = active"
+    ]
+  }
+}

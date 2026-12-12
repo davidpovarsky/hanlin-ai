@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "reviewer": "/root/editor_ud_recovery",
+  "verdict": "SOURCE_CLEAR",
+  "repository": "davidpovarsky/hanlin-ai",
+  "commit": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+  "parents": [
+    "6c1877b452b9a33775413ae4a57df789ebe4d53a",
+    "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7"
+  ],
+  "actualChatView": {
+    "path": "AI_HLY/ChatView.swift",
+    "sha256": "cd03bed652dda52940cf897036eb41d7f448c7e505e2da43d5c08c84bba94dae",
+    "gitBlob": "5568dcb4dd7e27c96183439ef882f0c51f4ceda7",
+    "bytes": 197022
+  },
+  "mechanicalComparison": {
+    "baseChatSHA256": "fad77722975e2ea20187d115875b111e27d537ee446d9ad9a36f5eed4ddb7226",
+    "actualMainChatGitBlob": "5568dcb4dd7e27c96183439ef882f0c51f4ceda7",
+    "actualMainChatSHA256": "cd03bed652dda52940cf897036eb41d7f448c7e505e2da43d5c08c84bba94dae",
+    "actualBytes": 197022,
+    "onlyTwoDeclaredReplacements": true,
+    "inversionRestoresBase": true,
+    "localCommitParentAvailable": true,
+    "parents": "f91adaddd263c096e7deab79b2c1ff407a9cd98e 6c1877b452b9a33775413ae4a57df789ebe4d53a d502231ca302a2b2ce83fc4fc0eafab2918dc4b7"
+  },
+  "preservedHFiles": [
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "blob": "d4a8d798cc63d2a83460e5523170be2bd90c5f2e",
+      "expectedBlob": "d4a8d798cc63d2a83460e5523170be2bd90c5f2e",
+      "equal": true,
+      "isError": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "blob": "08f9bceab82beb68e489eee4382f399c54727b0d",
+      "expectedBlob": "08f9bceab82beb68e489eee4382f399c54727b0d",
+      "equal": true,
+      "isError": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "blob": "159f71022d7a540ab445e87044c92a1469fc92d6",
+      "expectedBlob": "159f71022d7a540ab445e87044c92a1469fc92d6",
+      "equal": true,
+      "isError": false
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationDisplayedSourceTests.swift",
+      "blob": "ba338a6cb01bff8a6c4e724a70b246ac48995ec6",
+      "expectedBlob": "ba338a6cb01bff8a6c4e724a70b246ac48995ec6",
+      "equal": true,
+      "isError": false
+    }
+  ],
+  "sourceFindings": [
+    "Exactly two declared ChatView blocks differ from composer 6c187: capture HanlinWorkspaceLifetimeBinding(conversationLifetime) beside the original record/context/owner/scene, then forward that same value to the existing originalSDKRequest.",
+    "The capture and forwarding occur synchronously before the later asynchronous original API request work; no reread of a newer lifetime replaces the captured source.",
+    "The unchanged binding distinguishes omitted from released/retired source; nil Home/nonmounted behavior remains original.",
+    "No original composer endpoint, seed-if-empty behavior, model readiness, request/row/turn lease, writer authority, Session or store was replaced."
+  ],
+  "evidence": "CHATVIEW-FORWARDING.diff",
+  "notClaimed": [
+    "semantic compilation",
+    "mounted UI success",
+    "native tests",
+    "new Notebook source tool capability"
+  ],
+  "native": "NOT_RUN",
+  "sealedAt": "2026-12-12T08:47:37.632417+00:00"
+}

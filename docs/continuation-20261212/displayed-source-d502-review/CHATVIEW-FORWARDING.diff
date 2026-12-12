@@ -1,0 +1,18 @@
+@@ -2804,6 +2804,7 @@ struct ChatView: View {
+         let originalOwner = agentSessionOwner
+         let originalConversationID = effectiveChatSessionID
+         let originalSceneID = sessionScopeID
++        let originalDisplayedSource = HanlinWorkspaceLifetimeBinding(conversationLifetime)
+         let turnWriteScope = HanlinApplicationLegacyWriteAuthority.capture(for: originalRecord, in: originalContext)
+         let turnLease: HanlinConversationRunLease
+         do {
+@@ -2904,7 +2905,8 @@ struct ChatView: View {
+         if let conversationID = originalRecord.id {
+             originalSDKRequest = .init(conversation: originalRecord, conversationID: conversationID,
+                 sceneID: originalSceneID, rowID: assistantPlaceholder.id, uiRunID: agentCoordinator.runID,
+-                temporary: originalTemporary, interaction: nativeInteraction)
++                temporary: originalTemporary, interaction: nativeInteraction,
++                displayedSource: originalDisplayedSource)
+         } else { originalSDKRequest = nil }
+         let requestAPIManager = APIManager(context: originalContext, agentSessionOwner: originalOwner)
+         requestAPIManager.presentationInstructions = richPresentation.instructions(conversation: originalRecord, conversationID: originalConversationID)

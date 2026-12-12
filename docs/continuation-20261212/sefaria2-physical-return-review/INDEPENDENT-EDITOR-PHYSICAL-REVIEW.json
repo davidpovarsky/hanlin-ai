@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "reviewer": "/root/editor_ud_recovery",
+  "verdict": "SOURCE_CLEAR",
+  "scope": "Independent source review of only the new Sefaria2 physical-return adapter and its exact original process/GUI protocol. No controller execution, rehearsal, native test or Mac action.",
+  "source": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/physical_close.py",
+  "sha256": "022da5d608372e49e77609565170452105c2b6b9c1e47caa42527a9d5e0ae61d",
+  "bytes": 9422,
+  "bindingSHA256": "e468aa37dc6d774f915256ee7d3e029c973efa50fdc885df71990eb077012a27",
+  "provenance": {
+    "description": "New factual adapter of the retained accepted protocol. The standalone historical closer executable was not retained and is not claimed byte-identical.",
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "eaed71c20cece34c7a85f2ee760a755a4a4390b6",
+    "originalPhysical": {
+      "path": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/ROOT-INDEPENDENT-CLOSURE-5d1c1ec6.json",
+      "sha256": "aebdbcaee190cac77f0349828872930fa436e2e8414339f3c9af20fe67acd5b4",
+      "gitBlob": "d2f74a54331feabfadab5fcdb51a995bd0c62552"
+    },
+    "originalGUI": {
+      "path": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/RECOVERY-GUI-CLOSURE.json",
+      "sha256": "c8aa4dee25b0b7bd15de57e37b5963d8b8ddf5795cfe82b56d369177062bc61e",
+      "gitBlob": "d06b7c500fbf02149a6fba78865df59683782ae4"
+    },
+    "sourceEquivalence": {
+      "originalRunner": {
+        "sha256": "a288d1d0ec58719c300ce918ef663cc50208da0781230a3da04c71a2bb36436c",
+        "bytes": 10827
+      },
+      "closer": {
+        "sha256": "022da5d608372e49e77609565170452105c2b6b9c1e47caa42527a9d5e0ae61d",
+        "bytes": 9422
+      },
+      "functions": [
+        {
+          "name": "digest",
+          "exact": true,
+          "sha256": "57c3c84ea1f97bb2755535e417861d79b5ef3a8aa69104616bce0cc41e868c50",
+          "bytes": 75
+        },
+        {
+          "name": "verify",
+          "exact": true,
+          "sha256": "3c3a0368826461d63f4405e76ab4310319acababa4b44a435d0da83a1841ee5b",
+          "bytes": 755
+        }
+      ],
+      "originalRunBodyExact": true,
+      "originalRunBodySHA256": "29b51118bead8f82afc2c9ca3ff6eb491a0e88cee38a78a92d8a3b66f238bab9",
+      "dispatchOriginal": "d6b4d22242380a42fc48e014149ced7a3acaa4c7fc4246c367cdf4b03563d596",
+      "submitter": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca"
+    }
+  },
+  "custodyFindings": [
+    "Authenticates the exact runner, dispatcher, 594-entry source manifest, actual result and wrapper admission/exit before assigning any physical return.",
+    "Reconciles build/discovery/test PROCESS and EXIT key sets, includes each qualified private child PID/group and the wrapper, requires original childReaped/integer returncode, and checks the generic last-phase receipts agree. A missing or partial started-child receipt is never silently dropped.",
+    "Checks the exact two original storage locks and operation .run.lock with normal nonblocking exclusive acquisition; holds them through remaining checks, then closes every acquired descriptor.",
+    "Checks exact owned GUI label and ProgramArguments. It bootouts only after the original job is terminal, reports no PID and is not running; then requires actual launchctl absence.",
+    "Uses two real process-table samples one second apart to prove all recorded PIDs/private groups absent. No signal is sent to a process by this adapter.",
+    "Uses the exact original source digest/verify functions, then binds the unchanged seven-pin lock. A source mismatch cannot turn the result into native acceptance.",
+    "A failed original test result may still be physically closed only after actual custody proof. Successful original result reporting, physical return and current source qualification are separate fields; none substitutes for another."
+  ],
+  "originalErrorPaths": {
+    "observation": "The unchanged a288 run() records PROCESS immediately after Popen and EXIT only after actual wait/reaping. It has no authenticated negative-spawn receipt and no complete identity if recording fails immediately after spawn.",
+    "adapterBehavior": "Pre-spawn/partial receipt failures or exceptional source reads may remain CLOSURE_NOT_PROVEN; the adapter does not invent absence or release an unqualified child. Such a refusal would require actual bounded recovery evidence, not a test rerun or weakening this gate.",
+    "classifiedAs": "Conservative refusal limitation, not a false-success path."
+  },
+  "deadline": {
+    "physicalSeconds": 60,
+    "subcommandsBoundedByActualRemaining": true,
+    "sourceReadCheckedAgainstDeadlineAfterward": true
+  },
+  "operationalBoundary": "Current peer/capacity admission, actual native result, original GUI ownership and real physical observations are still required. This source review is not an entry grant or evidence of resource return.",
+  "native": "NOT_RUN",
+  "macAllocation": 0,
+  "sealedAt": "2026-12-12T08:47:37.632417+00:00"
+}
