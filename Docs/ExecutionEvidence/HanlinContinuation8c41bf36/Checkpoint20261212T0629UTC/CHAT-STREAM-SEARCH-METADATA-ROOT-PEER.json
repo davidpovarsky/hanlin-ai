@@ -1,0 +1,94 @@
+{
+  "schema": "ROOT_CHAT_STREAM_SEARCH_METADATA_SOURCE_PEER_V1",
+  "reviewer": "/root",
+  "status": "SOURCE_CLEAR_RUNTIME_NOT_RUN_FINAL_SDK_JOIN_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "proposal": {
+    "blob": "ab63b08de582c59348c936471aaa3e16771e0f80",
+    "bytes": 214602,
+    "sha256": "2b3b8c9c46a5d7cd66a3754edd00b82f5e5a522f77a4e3b2718891de962cd6fb",
+    "entries": 29
+  },
+  "correction": {
+    "blob": "0fe7295fb44d9a64373eecdadbee8d1828085477",
+    "bytes": 26822,
+    "sha256": "ba69fabbd5647386a2e2fca0ce774d2442fd6c1dbb0c51bbe708292257f2541e",
+    "entries": 8
+  },
+  "parent": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+  "parentTree": "31d236e27acf080b41004d8ef3f33945310694a7",
+  "branch": "hanlin/chat-stream-search-metadata-8c41bf36",
+  "files": [
+    "AI_HLY/Downstream/ChatPresentation/HanlinChatStreamBuffer.swift",
+    "AI_HLYTests/HanlinChatStreamBufferSearchMetadataTests.swift"
+  ],
+  "mechanical": {
+    "entries": 29,
+    "fullProductionForwardExact": true,
+    "fullProductionInverseExact": true,
+    "productionHunks": 1,
+    "productionAdds": 3,
+    "productionDels": 1,
+    "newFileLines": 134,
+    "newFileWholeExact": true,
+    "files": 2,
+    "adds": 137,
+    "dels": 1,
+    "before": {
+      "bytes": 3614,
+      "sha256": "6c49e0a006b64a47edd31a6a3085a8af43a10e0ddd7d77a419b31cba5ce91dfe"
+    },
+    "after": {
+      "bytes": 3780,
+      "sha256": "883ec9ae90e0bedfd1411d140d8cb6e670ac33a1697f7976f97dde482a1cbbe1"
+    },
+    "newFixture": {
+      "bytes": 5915,
+      "sha256": "5bdcecef4886c2a8db34ad9fec6537725f0303241cc65fccc5532e134bc81c60"
+    }
+  },
+  "fieldAccounting": {
+    "originalFields": 32,
+    "omittedFromOldPredicate": [
+      "searchActivityCallID",
+      "searchActivityQueries",
+      "searchActivityResources",
+      "isSearchResourceSnapshot"
+    ],
+    "omittedFromNewPredicate": []
+  },
+  "review": [
+    "The original buffer's same-kind merge keeps the first StreamData value and updates only content/reasoning. A later packet with one of the four omitted search fields can therefore lose that metadata. The new guard routes any supplied field or true snapshot marker through the original ordered immediate-publication path.",
+    "All existing field predicates, timer/deadline, append, flush and cancel behavior are unchanged. The entire production forward/inverse and the complete134-line new fixture are exact; the two-file delta is137+/1−, of which production is3+/1−.",
+    "The first test executes the actual buffer synchronously across eight field/kind cases, including empty supplied arrays. It establishes the pending plain tail, requires immediate separate ordered metadata delivery and confirms ordinary text still coalesces. It would fail the original predicate at its delivered-count requirement.",
+    "The second test feeds actual buffered packets into the real HanlinStreamEventAdapter. The original nonempty query triggers one canonical-ID search start/completion, and a later true resource snapshot must not create a second lifecycle. No fake provider, engine, Context or adapter is installed.",
+    "The synchronous MainActor methods use the existing interval parameter and explicit cancel, without sleeps, clock overrides or awaited scheduling. They do not claim physical task closure, deadline performance, populated resource fidelity or native rendering.",
+    "Root independently requalified the complete held actual APIManager body from62119 R05:328619/SHA97951aad3525543b22bf284f8d91379e3544709ea6515f6cf76bee766d2518c3/Gitbbdeb20088c23a4281896cd4f297bdb9f47faa95. The exact37-byte optional resource declaration,426-byte final snapshot slice and all22 source references match the correction."
+  ],
+  "producerQualification": {
+    "declaration": {
+      "text": "    var searchResources: [Resource]?\n",
+      "bytes": 37,
+      "sha256": "2abbfef8d93143652adec9fa52892daf7130c804e56fe57d57a7a949643f84ce"
+    },
+    "snapshot": {
+      "text": "                                    responseData.content = \"\"\n                                    responseData.resources = self.searchResources\n                                    responseData.isSearchResourceSnapshot = true\n                                    responseData.searchEngine = self.searchEngine\n                                    responseData.searchQueries = self.searchQueries.isEmpty ? nil : self.searchQueries\n",
+      "bytes": 426,
+      "sha256": "821a2f5438c7634b640f1e1f886f08af86672a8d7bed6e97b1544f7063f26f64"
+    },
+    "limit": "The original resource property is optional and copied as-is; only a packet with other already-excluded fields absent can enter the plain path. No actual lost final packet or visible card is observed. The raw contract and real adapter oracle are primary."
+  },
+  "evidenceCorrection": "ab63's original finish-snapshot exhibit was0 bytes because its extractor incorrectly expected a semicolon. Immutable history is retained;0fe729 corrects it without changing source/tests/plan. All eight correction entries qualify.",
+  "ownership": "Actual Main424c and PROffae3015 clear both precise paths. Exact SDK reply still pending; Main Controller/getter/H17 composition remains exclusively owned.",
+  "decision": "Publish the frozen original two-path child on its new branch after the final actual SDK no-overlap. Use the prepared bounded original plan with immutable tree/parent/compare/full source/ref qualification; no further peer needed if bytes remain unchanged. This grants source publication only, not native execution or Main adoption.",
+  "runtime": {
+    "methodsAuthored": 2,
+    "invocationsPlanned": 2,
+    "rawCasesWithinFirstMethod": 8,
+    "compiler": 0,
+    "executedTests": 0,
+    "native": 0
+  },
+  "privacy": "Repository source and authored findings only; no raw private task notes.",
+  "reviewedAtUTC": "2026-12-12 15:59:29 UTC"
+}

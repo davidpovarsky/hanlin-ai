@@ -1,0 +1,52 @@
+{
+  "schema": "ROOT_TEXTSTUDIO_UIKIT_WAIT_DIAGNOSTIC_SOURCE_PEER_V1",
+  "reviewer": "/root",
+  "status": "SOURCE_CLEAR_ONE_FAILED_CASE_DIAGNOSTIC_CONTINUATION_ALLOWED",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "blob": "15baf0f3f361444f68b8f673ae047a94ea0bcfc8",
+    "bytes": 433487,
+    "sha256": "be79efcfe0fbdd1cb35c2ebd752d00f7b0ae65e5b388fd31186dafe608cd8aaa",
+    "entries": 17
+  },
+  "sourceParent": "75a0b0faacf6a57e3e2ed3aa536b2296c2a2781c",
+  "branch": "hanlin/textstudio-native-tests-8c41bf36",
+  "path": "Packages/HanlinTextStudioMiniApp/Tests/HanlinTextStudioMiniAppTests/TextStudioInstanceInputTests.swift",
+  "beforeGit": "01c7d225cff64b478748c1810f97960f6ea2c01a",
+  "afterGit": "7e48bcdac5f1c821ee62913809dc4327770a4e25",
+  "mechanical": {
+    "fullForwardExact": true,
+    "fullInverseExact": true,
+    "hunks": 3,
+    "adds": 16,
+    "dels": 5,
+    "before": {
+      "bytes": 16937,
+      "sha256": "0a3429c2ed705c61b88ce38ec1d4a19b647ab01845679a4a8243b0aacc61c539"
+    },
+    "after": {
+      "bytes": 17963,
+      "sha256": "7ecca7892d6b3e6033cafc2d8ecf3730d7afce7685196414a7b25f6e3602562b"
+    },
+    "patch": {
+      "bytes": 3341,
+      "sha256": "9da306745aecfd7193b5db8798435678dc4aae6acee28f39bb88124adb95f0d6"
+    },
+    "entryCount": 17
+  },
+  "findings": [
+    "The one actual selected UIKit method failed at a shared assertion. The retained complete job log does not distinguish endpoint discovery, initial large-category/font, or the later category steps.",
+    "The one archive metadata read verified the artifact but returned an explicitly truncated central directory. Its complete intact suffix contains no decoded caller/stage; the original request, provider and precise limits are preserved in b89564f8. No repeat archive request is needed.",
+    "Only the existing helper's phase argument, its three call sites and read-only actual state observations at the same terminal assertion are changed. The 300 iterations, cancellation check, layout calls,10ms sleep, condition() predicates and existing assertions are exact.",
+    "The failure comment includes actual container/host/editor categories, actual font or absence, hierarchy membership and window attachment. It does not set a font, add a window, invoke the renderer manually or infer a cause.",
+    "The original root, product Views, Package.swift, workflow selector/gates and previously accepted AppKit methods remain exact. All17 entry hashes and whole forward/inverse were qualified."
+  ],
+  "limitations": [
+    "This is diagnostic-only source. No new product fix or completed test is claimed; missing UIWindow remains a hypothesis.",
+    "The prior selected run48991522408 stays FAILURE with one failed case; the earlier48988139428 stays zero-selected NOT_RUN.",
+    "No broader discovery, accepted AppKit replay, timeout expansion or gate weakening is authorized by this continuation."
+  ],
+  "decision": "Publish the exact one-path expected-head child on the existing owned branch with force:false and immutable source/ref qualification. Then Root may perform one source-bound dispatch of the same failed original UIKit case after checking for an existing run. Existing fixture ownership is unchanged; no new owner round. M remains the sole watcher after actual run correlation.",
+  "privacy": "Authorized repository/CI evidence and authored analysis only; no raw private task notes.",
+  "reviewedAtUTC": "2026-12-12 15:52:45 UTC"
+}

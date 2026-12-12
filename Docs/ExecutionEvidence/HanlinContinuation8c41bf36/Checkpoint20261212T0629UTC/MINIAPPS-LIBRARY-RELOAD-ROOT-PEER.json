@@ -1,0 +1,53 @@
+{
+  "schema": "ROOT_MINIAPPS_LIBRARY_RELOAD_SOURCE_PEER_V1",
+  "reviewer": "/root",
+  "result": "SOURCE_CLEAR_CURRENT_HUNK_OWNERSHIP_JOIN_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "gitBlob": "8616a3b9ea78093bc301ed362fba0154f14db34c",
+    "bytes": 62200,
+    "sha256": "2820f684ac0ce2e11990ebbdf1ebe035f6172e0d55e8c121ef90bdd2514ad67c"
+  },
+  "qualification": {
+    "capsule": {
+      "bytes": 62200,
+      "sha256": "2820f684ac0ce2e11990ebbdf1ebe035f6172e0d55e8c121ef90bdd2514ad67c"
+    },
+    "entries": 13,
+    "aggregate": 55137,
+    "forward": true,
+    "inverse": true,
+    "hunks": 2,
+    "adds": 11,
+    "dels": 2
+  },
+  "source": {
+    "parent": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+    "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsLibrary.swift",
+    "before": "643d6807e758855fbe3bc71078ffb7045002fda3",
+    "after": "47dcc71ab71e474e12aab6646f15ace49a8520a0",
+    "beforeBytes": 8192,
+    "afterBytes": 8626
+  },
+  "findings": [
+    "Read complete original Library and all five real reload triggers: task, refreshable, retry, transfer dismissal and presentation dismissal. Original MainActor services.catalog is an unrestricted async closure; the genuine provider awaits platform.restore and host.refresh. Configured producer checks application authority before/after, but does not impose reload-result ordering.",
+    "The new private request UUID is set synchronously before the existing await. Only the latest noncancelled request can publish returned items or error. An older completion cannot replace newer success/error or clear the newer loading flag.",
+    "Pre-cancelled invocations return before owning or superseding state. The owner-only defer releases its own loading flag even after cancellation; it cannot release a newer request's state. No task cancellation or termination of original provider work is claimed.",
+    "Whole-file forward/inverse and exact two-hunk11+/2− patch show the complete public initializer/onSelect overload, synchronous isOpening guard, real launch/transfer authority and all other original UI remain unchanged. Services/Provider/configured Context are context-only evidence, not modified.",
+    "The supplied original6f1 postimage attribution is explicit and coherent. fc6748fb is its SHA256 prefix;643d6807 is its Git blob, not two competing source versions. Current Main equivalence is not inferred from this isolated parent."
+  ],
+  "ownership": {
+    "author": "/root/miniapps_release",
+    "requests": {
+      "Main": "msg-5cace244bc184e4aabf98188697a8216",
+      "SDK": "msg-d313737658e34519a7cc1c8d241e1b84",
+      "PRO": "msg-1e91e1ba99834891895870c446e68331"
+    },
+    "scope": "Only private request state/reload method; actual current no-overlap replies still required, no old UIKit joins reopened."
+  },
+  "limits": [
+    "Static source/contract review; no compiler, UIKit race execution or performance measurement.",
+    "No duplicate suite or implementation-mirroring test added for this bounded reversible view correction.",
+    "After actual new-hunk joins, publish only the frozen coherent6f1 child with actual mode/parent/whole-postimage/finalref qualification; Main integration stays with its current owner."
+  ]
+}

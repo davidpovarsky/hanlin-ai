@@ -1,0 +1,60 @@
+{
+  "schema": "ROOT_TEXTSTUDIO_UIKIT_EXACT_SELECTOR_CORRECTION_PEER_V1",
+  "reviewer": "/root",
+  "result": "CLEAR_FOR_TWO_LITERAL_SOURCE_CORRECTION_AND_ONE_EXACT_UNEXECUTED_CASE_COMPLETION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parent": "9a12fa5e3d078ae195d8d8d9cef17d8cd7e28976",
+  "path": ".github/workflows/validate-expo-runtime-spike.yml",
+  "before": {
+    "gitBlob": "87af786a23365815105c89adaa7693ffb609adc1",
+    "bytes": 41025,
+    "sha256": "dbadc87690bf69f7f2000613e412f81b623eb087cc1c2a739f2a60fd4b074a82"
+  },
+  "after": {
+    "gitBlob": "5a40eb159c7c82ec6fbd5d7c97ef6d0fc2eb6c54",
+    "bytes": 41029,
+    "sha256": "021a18c6db7882e32e31636fa4f0f21c3a0aa8556b360ca24af639a459057ff8"
+  },
+  "patch": {
+    "gitBlob": "acddff33ec427556fc26346d65c47b37eeeae87d",
+    "bytes": 1612,
+    "sha256": "0589dfc3fb5a297dfdac3aa7ace99cd4ec9dd19c31876389983b11fcf7d44e43",
+    "text": "diff --git a/.github/workflows/validate-expo-runtime-spike.yml b/.github/workflows/validate-expo-runtime-spike.yml\nindex 87af786a23365815105c89adaa7693ffb609adc1..5a40eb159c7c82ec6fbd5d7c97ef6d0fc2eb6c54\n--- a/.github/workflows/validate-expo-runtime-spike.yml\n+++ b/.github/workflows/validate-expo-runtime-spike.yml\n@@ -14,7 +14,7 @@\n         default: all\n         options: [all, native-widgets]\n       package_test_filter:\n-        description: Swift test filter; textstudio-package requires TextStudioInstanceInputTests, textstudio-uikit requires TextStudioInstanceInputTests/mountedUIKitEditorScalesWithoutChangingTextOrSelection\n+        description: Swift test filter; textstudio-package requires TextStudioInstanceInputTests, textstudio-uikit requires TextStudioInstanceInputTests/mountedUIKitEditorScalesWithoutChangingTextOrSelection()\n         type: string\n         default: 'HanlinDualWidgetEnginesTests|HanlinOriginalScriptWidgetRenderingTests|HanlinScriptExtensionStoreTests|HanlinScriptAnalyzerTests'\n       simulator_tests:\n@@ -146,7 +146,7 @@\n         run: |\n           set -euo pipefail\n           test \"$WIDGET_PACKAGE_TEST_PATH\" = 'Packages/HanlinTextStudioMiniApp'\n-          test \"$WIDGET_PACKAGE_TEST_FILTER\" = 'TextStudioInstanceInputTests/mountedUIKitEditorScalesWithoutChangingTextOrSelection'\n+          test \"$WIDGET_PACKAGE_TEST_FILTER\" = 'TextStudioInstanceInputTests/mountedUIKitEditorScalesWithoutChangingTextOrSelection()'\n           LOG_DIR=\"$GITHUB_WORKSPACE/build-logs/widgets\"\n           RESULT_BUNDLE=\"$LOG_DIR/textstudio-uikit.xcresult\"\n           test ! -e \"$RESULT_BUNDLE\"\n"
+  },
+  "mechanical": {
+    "forward": true,
+    "inverse": true,
+    "hunks": 2,
+    "adds": 2,
+    "dels": 2,
+    "onlyTwoFixedLiteralsChanged": true
+  },
+  "actualFailure": {
+    "run": 48988139428,
+    "job": 150676275960,
+    "source": "9a12fa5e3d078ae195d8d8d9cef17d8cd7e28976",
+    "classification": "Compiled original iOS27 fixture and loaded suite, selected zero bodies; xcodebuild returned TEST SUCCEEDED but exact one-case gate failed. New case remains NOT_RUN, no product assertion/font PASS.",
+    "fullJobLogSHA256": "409464153cb85e8df7e6d2a15fa9ca3564d0897836a292befee2531a1c4ecd5c",
+    "exactArtifactCourier": "343f2c1013b1337bb5d0d5ff0768cfb0af7398be",
+    "archiveBytes": 83618,
+    "archiveSHA256": "ca866006eed32c231678eea1fe539de441d0e5005a72b7ee6656ea316c1b9e94"
+  },
+  "sourceReasoning": {
+    "primaryRepository": "swiftlang/swift-testing",
+    "primaryCommit": "354b907726a87a04d37698dd235f492326c63130",
+    "bindings": [
+      "TestDeclarationMacro passes functionDecl.completeName.trimmedDescription into Test.__function(named:).",
+      "FunctionDeclSyntaxAdditions defines completeName including parentheses, labels and colons, including an argument-name clause for the zero-argument method."
+    ],
+    "inference": "The exact zero-argument symbol name includes (). The prior fixed input omitted it; adding only () to that exact requested method is a source-backed correction. This does not assert equivalence between upstream source and Apple's exact bundled Testing2403 binary or guarantee a runtime pass."
+  },
+  "preservation": [
+    "The existing quoted xcodebuild selector forwarding and strict positive one-case/one-test gates remain byte-identical.",
+    "No fixture, product, manifest, toolchain, timeout, unrelated job, accepted AppKit3 or test-body change; no broadened selector or added test operation.",
+    "The current writer/operator joins cover this same original workflow step and same one-case operation; no new shared-Mac/resource claim."
+  ],
+  "next": {
+    "source": "M may publish the fixed one-workflow child of actual9a12 using current expected-head/no-force/full-postimage/finalref checks and preserve the entire first failure and artifact.",
+    "completion": "After actual source publication and a fresh source-qualified empty workflow_dispatch baseline, Root alone may issue one253-byte corrected dispatch body; M alone watches. The only test body selected is the same new UIKit case that has never executed. Unknown operations never retry."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "ROOT_UIKIT_OWNED_WINDOW_COMPONENT_SOURCE_PEER_V1",
+  "reviewer": "/root",
+  "status": "SOURCE_CLEAR_FOR_ONE_FAILED_CASE_CONTINUATION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "proposal": {
+    "blob": "9e26215b0c311ca489897ef2f16a31c739aa2ce2",
+    "bytes": 892767,
+    "sha256": "dfd0ef6f55fa77079597462868ebc31fcc5fdf4478b244a0877d94fbdeaa4cb1",
+    "entries": 29
+  },
+  "parent": "60ebc61a119132999e03631db2d8ac6005d41a53",
+  "branch": "hanlin/textstudio-native-tests-8c41bf36",
+  "path": "Packages/HanlinTextStudioMiniApp/Tests/HanlinTextStudioMiniAppTests/TextStudioInstanceInputTests.swift",
+  "afterGit": "98aa56d9bf8a3005a12c1a7798461cb98b135938",
+  "mechanical": {
+    "allEntries": 29,
+    "fullForwardExact": true,
+    "fullInverseExact": true,
+    "actual60ebBeforeExact": true,
+    "hunks": 2,
+    "adds": 9,
+    "dels": 0,
+    "before": {
+      "bytes": 17963,
+      "sha256": "7ecca7892d6b3e6033cafc2d8ecf3730d7afce7685196414a7b25f6e3602562b"
+    },
+    "after": {
+      "bytes": 18374,
+      "sha256": "2034e69ddd5861c2a435c1c6f954563517c628fa22ca1e45252edb3319ab9f3b"
+    },
+    "patch": {
+      "bytes": 1810,
+      "sha256": "bb08ba63ba79f959e87a46592fb1abb3a3ccb2e78cb99f8932ce4e465faaa4c5"
+    }
+  },
+  "review": [
+    "Actual diagnostic run48994415041 failed at 'mount original editor'; the exact retained full log reports editor absent and all container/host/editor window attachments false. No later font/text/selection assertion was reached.",
+    "The source adds one real UIKit window owned by this test, assigns the existing container as its root and makes only that window visible. It preserves the existing parent/child hierarchy, real Root and representable instead of invoking rendering or appearance callbacks manually.",
+    "Cleanup first executes the original session.revoke, then hides and detaches the owned window, followed by the unchanged host-child removal. No existing window lookup or mutation, key-window API or fabricated UIWindowScene is added.",
+    "Four additional identity assertions check that the existing container, host and discovered original editor belong to the owned window. All previous diagnostic waits, predicates, font transitions, text/selection/identity and old AppKit methods remain exact.",
+    "All29 capsule entry hashes and the complete forward/inverse were qualified. The contained separate B child-pin peer is received as independent M evidence; it is not used to qualify this window correction."
+  ],
+  "limitations": [
+    "The frame initializer's deprecation is retained in the candidate's primary-source notes; source review does not establish actual iOS27.2 runtime compatibility.",
+    "This is a component-mount correction, not evidence of a production font defect, foreground scene, keyboard interaction or full application acceptance.",
+    "Earlier run results remain separate: zero-selected48988139428 NOT_RUN, selected48991522408 shared-waitFAIL, diagnostic48994415041 mountFAIL. Accepted original AppKit3 must not replay."
+  ],
+  "decision": "Publish the exact one-fixture9+/0− child under the existing expected-head lease, with immutable body/tree/parent/ref qualification. Root may then perform one fresh source-bound dispatch of the same failed original UIKit case; M is sole watcher after correlation. Existing exact ownership remains valid; no new owner round or broadened test suite.",
+  "counts": {
+    "sourceWrites": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0
+  },
+  "privacy": "Authorized repository/CI/source peer evidence only; no raw private task notes.",
+  "reviewedAtUTC": "2026-12-12 16:21:26 UTC"
+}
