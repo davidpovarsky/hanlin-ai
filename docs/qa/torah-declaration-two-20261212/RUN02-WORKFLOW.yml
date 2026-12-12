@@ -1,0 +1,271 @@
+name: Original Torah declaration two
+run-name: Original Torah declaration two · ${{ github.sha }}
+
+on:
+  push:
+    branches: [ci/torah-declaration-two-20261212-5d1c1ec6]
+    paths: [.github/workflows/verify-torah-declaration-two.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: original-torah-declaration-two-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  declaration-two:
+    if: ${{ github.repository == 'davidpovarsky/hanlin-ai' && github.event.repository.private == false }}
+    runs-on: xcode-27
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+      LANG: en_US.UTF-8
+    steps:
+      - name: Start the finite original-package interval
+        shell: bash
+        run: echo "TORAH_DEADLINE_UNIX=$(( $(date +%s) + 1800 ))" >> "$GITHUB_ENV"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: |
+            Packages/HanlinTorahTools
+            Packages/HanlinAgentSDK
+            Packages/HanlinPlatform
+            .github/workflows
+      - name: Resolve, compile, list, and execute only the two original declarations
+        timeout-minutes: 29
+        shell: python3 {0}
+        run: |
+          import hashlib, json, os, re, shutil, signal, subprocess, sys, time
+          from pathlib import Path
+
+          BASE = "aa02dbe54abc369325ab98cf17238bf4b09d2b44"
+          CONTROL_PARENT = "d9fff005e1bb3ba95f7d5a353c1db65579d9d391"
+          WORKFLOW = ".github/workflows/verify-torah-declaration-two.yml"
+          PACKAGE = "Packages/HanlinTorahTools"
+          EXPECTED = (
+              "declarationsMatchTheOriginalAdmittedCatalogWithoutProviderWork",
+              "declarationsDoNotGrantMissingProviderWriterOrRevokedAuthority",
+          )
+          ROOT = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          OUT = Path(os.environ["RUNNER_TEMP"]) / ("torah-declaration-two-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+          OUT.mkdir(exist_ok=False)
+          SCRATCH = OUT / "swiftpm"
+          DEADLINE = int(os.environ["TORAH_DEADLINE_UNIX"])
+          records = []
+          result = {"source": os.environ["GITHUB_SHA"], "originalSource": BASE, "tests": list(EXPECTED), "status": "NOT_RUN"}
+
+          def report(name, value):
+              text = json.dumps(value, sort_keys=True)
+              (OUT / (name + ".json")).write_text(text + "\n")
+              print(name + ": " + text, flush=True)
+
+          def read(args):
+              return subprocess.check_output(args, cwd=ROOT, text=True, stderr=subprocess.STDOUT, timeout=15)
+
+          def processes():
+              rows = []
+              for line in read(["/bin/ps", "-axo", "pid=,pgid=,uid=,lstart=,comm="]).splitlines():
+                  p = line.split(None, 8)
+                  if len(p) == 9:
+                      rows.append({"pid": int(p[0]), "pgid": int(p[1]), "uid": int(p[2]), "start": " ".join(p[3:8]), "command": p[8]})
+              return rows
+
+          def birth(p):
+              return (p["pid"], p["pgid"], p["uid"], p["start"])
+
+          def group(pgid):
+              return [p for p in processes() if p["pgid"] == pgid]
+
+          def source():
+              assert read(["git", "rev-parse", "HEAD"]).strip() == os.environ["GITHUB_SHA"]
+              assert read(["git", "rev-parse", "HEAD^"]).strip() == CONTROL_PARENT
+              assert read(["git", "rev-parse", CONTROL_PARENT + "^"]).strip() == BASE
+              changed = read(["git", "diff", "--name-only", BASE, "HEAD"]).splitlines()
+              assert changed == [WORKFLOW], changed
+              paths = ["Packages/HanlinTorahTools", "Packages/HanlinAgentSDK", "Packages/HanlinPlatform"]
+              read(["git", "diff", "--exit-code", "HEAD", "--"] + paths)
+              entries = read(["git", "ls-tree", "-r", "HEAD", "--"] + paths)
+              for entry in entries.splitlines():
+                  metadata, path = entry.split("\t", 1)
+                  mode, kind, object_id = metadata.split()
+                  assert kind == "blob" and mode in ("100644", "100755"), entry
+                  data = (ROOT / path).read_bytes()
+                  assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == object_id, path
+              return {"head": os.environ["GITHUB_SHA"], "parent": CONTROL_PARENT, "originalSource": BASE, "changedPaths": changed,
+                      "packageEntries": len(entries.splitlines()), "gitManifestSHA256": hashlib.sha256(entries.encode()).hexdigest()}
+
+          def checkouts(pins, label):
+              state_path = SCRATCH / "workspace-state.json"
+              state_bytes = state_path.read_bytes()
+              state = json.loads(state_bytes)
+              rows = [row for row in state["object"]["dependencies"]
+                      if row["state"]["name"] == "sourceControlCheckout"]
+              expected = {pin["identity"]: pin for pin in pins}
+              assert len(expected) == len(pins) == len(rows)
+              assert {row["packageRef"]["identity"] for row in rows} == set(expected)
+              checked = []
+              checkout_root = (SCRATCH / "checkouts").resolve(strict=True)
+              for row in rows:
+                  ref = row["packageRef"]
+                  pin = expected[ref["identity"]]
+                  assert ref["kind"] == "remoteSourceControl"
+                  assert ref["location"] == pin["location"]
+                  assert row["state"]["checkoutState"]["revision"] == pin["state"]["revision"]
+                  path = (checkout_root / row["subpath"]).resolve(strict=True)
+                  assert path.parent == checkout_root, "Checkout escaped the original scratch directory"
+                  actual = read(["git", "-C", str(path), "rev-parse", "HEAD"]).strip()
+                  clean = read(["git", "-C", str(path), "status", "--porcelain=v1", "--untracked-files=all"])
+                  assert actual == pin["state"]["revision"] and not clean, (ref["identity"], actual, clean)
+                  checked.append({"identity": ref["identity"], "location": ref["location"],
+                                  "subpath": row["subpath"], "head": actual, "status": clean})
+              assert {p.name for p in checkout_root.iterdir()} == {row["subpath"] for row in rows}
+              report(label, {"workspaceStateSHA256": hashlib.sha256(state_bytes).hexdigest(),
+                             "workspaceStateVersion": state["version"], "checkouts": checked})
+
+          def capacity(label):
+              raw = {name: read(command) for name, command in (
+                  ("memory", ["/usr/sbin/sysctl", "-n", "hw.memsize"]),
+                  ("vm_stat", ["/usr/bin/vm_stat"]),
+                  ("pressure", ["/usr/bin/memory_pressure", "-Q"]),
+                  ("pressureLevel", ["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"]),
+              )}
+              raw["freeDiskBytes"] = shutil.disk_usage(OUT).free
+              page = int(re.search(r"page size of (\d+) bytes", raw["vm_stat"]).group(1))
+              counts = {k: int(v) for k, v in re.findall(r"^([^:\n]+):\s+(\d+)\.", raw["vm_stat"], re.M)}
+              raw["availableEstimateBytes"] = page * sum(counts[k] for k in ("Pages free", "Pages inactive", "Pages speculative"))
+              raw["policy"] = {"isolatedPublicVM": True, "workAllowanceBytes": 2 * 1024**3,
+                               "additionalMemoryReserveBytes": 512 * 1024**2,
+                               "coldDiskWorkAndReserveBytes": 6 * 1024**3, "jobs": 1,
+                               "hardMemoryCap": False, "measuredPeakClaim": False}
+              report(label, raw)
+              assert raw["availableEstimateBytes"] >= 2560 * 1024**2, "Isolated VM memory admission refused"
+              assert raw["freeDiskBytes"] >= 6 * 1024**3, "Cold package disk admission refused"
+              assert raw["pressureLevel"].strip() == "1", "Memory pressure is not normal"
+              assert re.search(r"System-wide memory free percentage:\s*(\d+)%", raw["pressure"]), "Unrecognized memory-pressure output"
+
+          def close_owned(process, record):
+              live = group(process.pid)
+              if live:
+                  known = {birth(p) for p in record["witnesses"]}
+                  if not any(birth(p) in known for p in live):
+                      raise RuntimeError("No matching original process birth; no signal sent")
+                  record["witnesses"] += live
+                  report(record["name"] + "-before-TERM", live)
+                  os.killpg(process.pid, signal.SIGTERM)
+                  try:
+                      process.wait(timeout=10)
+                  except subprocess.TimeoutExpired:
+                      pass
+                  live = group(process.pid)
+                  if live:
+                      known = {birth(p) for p in record["witnesses"]}
+                      assert any(birth(p) in known for p in live), "Original group identity lost before KILL"
+                      report(record["name"] + "-before-KILL", live)
+                      os.killpg(process.pid, signal.SIGKILL)
+              process.wait(timeout=10)
+              samples = []
+              for _ in range(2):
+                  samples.append(group(process.pid))
+                  time.sleep(0.2)
+              record.update(exitCode=process.returncode, reaped=True, absenceSamples=samples,
+                            physicallyClosed=all(not sample for sample in samples))
+              report(record["name"] + "-return", record)
+              assert record["physicallyClosed"], "Original private process group remains"
+
+          def run(name, arguments, seconds):
+              assert time.time() + seconds + 120 < DEADLINE, "Insufficient original phase and return budget"
+              record = {"name": name, "arguments": arguments, "timeoutSeconds": seconds, "witnesses": []}
+              records.append(record)
+              output = ""
+              with (OUT / (name + ".log")).open("w") as log:
+                  process = subprocess.Popen(arguments, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                                             text=True, start_new_session=True)
+                  record["pid"] = record["pgid"] = process.pid
+                  try:
+                      record["witnesses"] = group(process.pid)
+                      report(name + "-started", record)
+                      process.wait(timeout=seconds)
+                  finally:
+                      try:
+                          close_owned(process, record)
+                      finally:
+                          log.flush()
+                          output = (OUT / (name + ".log")).read_text(errors="replace")
+                          print("BEGIN ORIGINAL " + name + " LOG\n" + output + "END ORIGINAL " + name + " LOG", flush=True)
+              assert process.returncode == 0, name + " exited " + str(process.returncode)
+              return output
+
+          def cancelled(signum, frame):
+              raise KeyboardInterrupt("Workflow cancellation " + str(signum))
+
+          signal.signal(signal.SIGTERM, cancelled)
+          signal.signal(signal.SIGINT, cancelled)
+          try:
+              assert os.environ["GITHUB_REPOSITORY"] == "davidpovarsky/hanlin-ai"
+              assert os.environ["RUNNER_ENVIRONMENT"] == "github-hosted"
+              assert os.environ["RUNNER_OS"] == "macOS" and os.environ["RUNNER_ARCH"] == "ARM64"
+              assert read(["/usr/bin/uname", "-m"]).strip() == "arm64"
+              assert os.environ["GITHUB_EVENT_NAME"] == "push"
+              assert os.environ["GITHUB_REF"] == "refs/heads/ci/torah-declaration-two-20261212-5d1c1ec6"
+              assert not os.environ.get("TORAH_INSPECTOR_KIT_PATH"), "Original remote Kit requirement must remain active"
+              report("source-before", source())
+              toolchain = {name: read(command) for name, command in (
+                  ("xcode", ["/usr/bin/xcodebuild", "-version"]), ("swift", ["/usr/bin/xcrun", "swift", "--version"]),
+                  ("macOS", ["/usr/bin/sw_vers"]), ("architecture", ["/usr/bin/uname", "-m"]),
+              )}
+              report("toolchain", toolchain)
+              assert toolchain["xcode"].splitlines() == ["Xcode 27.0", "Build version 27A266a"]
+              assert tuple(map(int, re.search(r"Apple Swift version (\d+)\.(\d+)", toolchain["swift"]).groups())) >= (6, 2)
+              assert int(re.search(r"ProductVersion:\s*(\d+)", toolchain["macOS"]).group(1)) >= 26
+              capacity("capacity-before-resolve")
+              swift = ["/usr/bin/xcrun", "swift"]
+              common = ["--package-path", PACKAGE, "--scratch-path", str(SCRATCH), "--cache-path", str(OUT / "dependency-cache")]
+              run("resolve", swift + ["package"] + common + ["resolve"], 240)
+              lock = ROOT / PACKAGE / "Package.resolved"
+              pins_before = lock.read_bytes()
+              pins = json.loads(pins_before)["pins"]
+              pinned = {pin["identity"]: pin for pin in pins}
+              assert pinned["torahinspectorkit"]["state"]["revision"] == "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+              assert pinned["swift-ai-sdk"]["state"]["revision"] == "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+              report("resolved-original-pins", {"sha256": hashlib.sha256(pins_before).hexdigest(), "lock": json.loads(pins_before)})
+              checkouts(pins, "checkouts-before-build")
+              capacity("capacity-before-build")
+              frozen = common + ["--disable-automatic-resolution", "--skip-update"]
+              run("build", swift + ["build"] + frozen + ["--jobs", "1", "--build-tests"], 900)
+              listing = run("list", swift + ["test"] + frozen + ["list", "--skip-build"], 60)
+              selected = [line.strip() for line in listing.splitlines()
+                          if re.fullmatch(r"[A-Za-z0-9_.]*HanlinTorahToolDeclarationTests/(" + "|".join(EXPECTED) + r")\(\)", line.strip())]
+              assert len(selected) == 2 and len(set(selected)) == 2, selected
+              assert {line.split("/")[-1][:-2] for line in selected} == set(EXPECTED)
+              report("selected-original-two", selected)
+              pattern = "^(" + "|".join(re.escape(test) for test in selected) + r")(/|$)"
+              result["status"] = "ENTERED"
+              report("test-entry", result)
+              tested = run("test", swift + ["test"] + frozen + ["--skip-build", "--filter", pattern], 120)
+              passed = re.findall(r"^✔ Test ([A-Za-z0-9_]+)\(\) passed after .+$", tested, re.M)
+              assert len(passed) == 2 and set(passed) == set(EXPECTED), passed
+              assert re.search(r"^✔ Test run with 2 tests passed after .+$", tested, re.M)
+              assert not re.search(r"^[✘↷]|^.*(?:Test|test run).* (?:failed|skipped|cancelled)(?: |$)", tested, re.M)
+              assert lock.read_bytes() == pins_before, "Dependency lock changed after original resolve"
+              checkouts(pins, "checkouts-after-test")
+              report("source-after", source())
+              result.update(status="PASS", passed=passed, failed=0, skipped=0, extra=0)
+          except BaseException as error:
+              result.update(status="FAILED", error=repr(error))
+          finally:
+              result["phases"] = records
+              result["physicalReturn"] = bool(records) and all(r.get("physicallyClosed") for r in records)
+              report("RESULT", result)
+              try:
+                  capacity("capacity-at-return")
+              except BaseException as error:
+                  report("return-capacity-observation", {"error": repr(error)})
+          if result["status"] != "PASS" or not result["physicalReturn"]:
+              raise SystemExit(1)
