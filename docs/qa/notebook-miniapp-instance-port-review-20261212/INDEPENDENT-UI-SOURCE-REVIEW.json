@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "status": "NO_CONCRETE_PORT_MAPPING_MISMATCH_SOURCE_ONLY",
+  "scope": "Only the two requested M instance port declaration snippets and their native mapping, joined to the exact referenced original native authority contract. Not a review of the complete capsule, provider implementation, native adapter or current native execution.",
+  "sources": {
+    "INSTANCE-PORT05.swift": {
+      "path": "/mnt/development/projects/hanlin-lifetime-workspace-5d1c1ec6/docs/continuation-20261212/miniapp-instance-source-capsule/candidate/INSTANCE-PORT05.swift",
+      "bytes": 10200,
+      "sha256": "2ba719e47315873e0de529e94330be796029a9287b53e2a8d076501285b5644d"
+    },
+    "INSTANCE-PRESENTATION04.swift": {
+      "path": "/mnt/development/projects/hanlin-lifetime-workspace-5d1c1ec6/docs/continuation-20261212/miniapp-instance-source-capsule/candidate/INSTANCE-PRESENTATION04.swift",
+      "bytes": 3935,
+      "sha256": "cdf328da93a3a7c667a21ea07304a63b1f31a28227591f3800fe3f336a9734f6"
+    },
+    "NATIVE-PORT-MAPPING.json": {
+      "path": "/mnt/development/projects/hanlin-lifetime-workspace-5d1c1ec6/docs/continuation-20261212/miniapp-instance-source-capsule/candidate/NATIVE-PORT-MAPPING.json",
+      "bytes": 4952,
+      "sha256": "b314f7f442841cefa77c7e3ffb9a48e8dc30a11d8d197a2b3eaf2efc575b65f0"
+    }
+  },
+  "originalNativeAuthority": {
+    "commit": "65ee041fa7dd5f5ad39aff7163b38cb1663fa580",
+    "path": "docs/continuation-20261212/native-document-atomic-contract/NATIVE-DOCUMENT-ATOMIC-CONTRACT.json",
+    "bytes": 6882,
+    "sha256": "68aea71dcc84e42da9103d74d566c8be2e8afdc65d773892bc18f097bdd7b451",
+    "currentNotebookSource": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+    "originalSourceHashes": [
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent.swift",
+        "sha256": "360474af4877099d682e19ceffa1655f341f0e81ecf3c9bd0e4efdf4105750b2",
+        "bytes": 18594
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+        "sha256": "5a0c6005811c7659989d236b1646af7f0420a9af258511ecff7504855a728508",
+        "bytes": 32693
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+        "sha256": "81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419",
+        "bytes": 68635
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+        "sha256": "9d0a118a3e33c0b951055888fcd99842ac290276affcbb60c65e279a1c5b3953",
+        "bytes": 21166
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+        "sha256": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95"
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/FileOperations.swift",
+        "sha256": "08f70e2e9a6b3ca9fe5a23568ed2052cedf4ec7c7e93a3fcb4db2bc6e8c8a1de"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "topic": "Identity and snapshot",
+      "result": "The port carries original native document/instance UUIDs and canonical app principal, complete opaque native reference and exact payload. It does not generate a UnifiedDocuments logicalID, new runtime or durable store."
+    },
+    {
+      "topic": "Actual missing consumer seam",
+      "result": "The mapping accurately identifies the existing native Data/String throwing Void callback as insufficient for the new full expected-reference/operationID/actual-commit contract. The owner's minimal bound-editor extension remains required; the declaration is not an installed adapter."
+    },
+    {
+      "topic": "Staging and durability",
+      "result": "NativeOutcome keeps notApplied/applied/unresolved distinct. Applied carries the native commit and durability; post-await cancellation/retirement preserves the returned outcome and marks delivery rather than erasing an effect. A native input-frontier CAS must stage via the original native CAS/Undo path and report unconfirmed, without recursively flushing the frontier being drained."
+    },
+    {
+      "topic": "Undo/Redo",
+      "result": "The native owner must apply authoritative state first, then verify the exact full reference before presentation replacement. Existing native callback-generation rotation, revoke/remount and original receipt handling remain required; the producer replaceSnapshot port does not itself confer new authority."
+    },
+    {
+      "topic": "Fullscreen",
+      "result": "The same mounted instance handle is retained across inline/fullscreen transitions. Ordinary disappearance is not a new runtime or save/discard instruction. This does not remove native Undo/removal/close lifetime behavior."
+    },
+    {
+      "topic": "Native close and explicit retirement",
+      "result": "commitPendingChanges only drains/stages original runtime input. Native persistence remains the original flush/NoteDocument boundary. Revoke/invalidate do not claim durability or rollback; real native close must complete its original drain/flush before normal revoke."
+    },
+    {
+      "topic": "Payload and assets",
+      "result": "Current owner contract retains 128KiB native admission and the hanlin.rich-document envelope. Generic arbitrary MiniApp JSON is not admitted by this declaration. Opaque export defines no separate mutable asset/state transaction; immutable asset durability and Undo/reopen retention still need genuine owner guarantees."
+    }
+  ],
+  "concreteProducerCorrectionRequired": false,
+  "downstreamConditions": [
+    "Native adapter uses exact full-reference CAS and original current-operation replay rules, not numeric revision alone or a new replay table.",
+    "Native implementation preserves any actual applied commit across later native flush failure and retains original conflict/recovery decisions.",
+    "Snapshot validation and current source/editor/window/generation/permission checks must be real native checks, including any original generation rotation.",
+    "The original provider actually supplies its input frontier, authoritative replacement and revoke callbacks; no no-op ACK or makeRootView fallback.",
+    "Source snippets are not independently treated as compile-ready standalone files; their actual insertion/import/target wiring belongs to the producer integration review."
+  ],
+  "notClaimed": [
+    "Entire 180-member capsule revalidated",
+    "Producer/provider implementation accepted",
+    "Native adapter exists or compiles",
+    "Undo/fullscreen/native tests executed",
+    "Asset joint transaction",
+    "New native acceptance"
+  ],
+  "operations": {
+    "readOnlyGitAndThreeNamedFiles": true,
+    "sourceEdits": false,
+    "mac": false,
+    "tests": false,
+    "validatorExecution": false
+  },
+  "at": "2026-12-12T09:42:45.220093+00:00"
+}
