@@ -1,0 +1,58 @@
+diff --git a/Packages/HanlinPresentationSDK/Package.swift b/Packages/HanlinPresentationSDK/Package.swift
+index 9b4474bb1db7bf979898a2fad3b2daf6b1feb310..71b5d445871e6c1ef1502729147fc94effdb18db 100644
+--- a/Packages/HanlinPresentationSDK/Package.swift
++++ b/Packages/HanlinPresentationSDK/Package.swift
+@@ -29,7 +29,7 @@
+         .package(url: "https://github.com/davidpovarsky/task-visualization-kit",
+                  revision: "c26ea9b07345e0950d2849830bb6e8883016d626"),
+         .package(url: "https://github.com/scinfu/SwiftSoup",
+-                 revision: "bba848db50462894e7fc0891d018dfecad4ef11e"),
++                 exact: "2.14.4"),
+         .package(url: "https://github.com/e-suiss/uim-swift",
+                  revision: "c43082ca764fae39e3b4ebae644d93aa23a5070b"),
+         .package(url: "https://github.com/phosphor-icons/swift", exact: "2.1.0")
+diff --git a/Package.swift b/Package.swift
+index dc366432493d261f81fec5e35cfabc90b06b2615..d3c299a4eaaab0fb563572aa52f79d2c2ef89b48 100644
+--- a/Package.swift
++++ b/Package.swift
+@@ -85,7 +85,7 @@
+         .package(url: "https://github.com/apple/swift-log.git", revision: "96a2f8a0fa41e9e09af4585e2724c4e825410b91"),
+         .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", revision: "a0ae212ebf6eab5f754c3129608bc5557637e605"),
+         .package(url: "https://github.com/tree-sitter/swift-tree-sitter", revision: "08ef81eb8620617b55b08868126707ad72bf754f"),
+-        .package(url: "https://github.com/scinfu/SwiftSoup", revision: "bba848db50462894e7fc0891d018dfecad4ef11e"),
++        .package(url: "https://github.com/scinfu/SwiftSoup", exact: "2.14.4"),
+         .package(url: "https://github.com/SwiftyJSON/SwiftyJSON.git", exact: "5.0.1"),
+         .package(url: "https://github.com/davidpovarsky/task-visualization-kit", revision: "c26ea9b07345e0950d2849830bb6e8883016d626"),
+         .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git", revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"),
+@@ -193,7 +193,8 @@
+         .testTarget(
+             name: "HanlinMiniAppShareUITests",
+             dependencies: [.target(name: "HanlinMiniAppShareUI"), .target(name: "HanlinShareExtensionUI"), .target(name: "HanlinScriptStore"), .target(name: "HanlinScriptExtensions"), .target(name: "HanlinScriptContracts"), .target(name: "HanlinPlatformContracts"), .target(name: "HanlinRichUI"), .target(name: "HanlinPresentationKit")],
+-            path: "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests"
++            path: "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests",
++            exclude: ["SystemFixtures"]
+         ),
+         .target(
+             name: "HanlinCameraCaptureUI",
+diff --git a/docs/agent-sdk/unified-package-manifest.json b/docs/agent-sdk/unified-package-manifest.json
+index e422a995bdf520a425912b9d20ce7d99aa8a7463..6625a8af3051b9eea0bf9d5d7e61004f9c22de96 100644
+--- a/docs/agent-sdk/unified-package-manifest.json
++++ b/docs/agent-sdk/unified-package-manifest.json
+@@ -143,7 +143,7 @@
+   ],
+   "inputs": {
+     "Packages/HanlinAgentSDK/Package.swift": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+-    "Packages/HanlinAppExtensionsSDK/Package.swift": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
++    "Packages/HanlinAppExtensionsSDK/Package.swift": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+     "Packages/HanlinExpoNativeAPI/Package.swift": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+     "Packages/HanlinExpoRuntime/Package.swift": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+     "Packages/HanlinExpoWidgetSubset/Package.swift": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+@@ -152,7 +152,7 @@
+     "Packages/HanlinNativeScriptRuntime/Package.swift": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+     "Packages/HanlinParityMiniApp/Package.swift": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+     "Packages/HanlinPlatform/Package.swift": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+-    "Packages/HanlinPresentationSDK/Package.swift": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
++    "Packages/HanlinPresentationSDK/Package.swift": "226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b",
+     "Packages/HanlinProductSplit/Package.swift": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+     "Packages/HanlinQuickJS/Package.swift": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+     "Packages/HanlinSefariaMiniApp/Package.swift": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",

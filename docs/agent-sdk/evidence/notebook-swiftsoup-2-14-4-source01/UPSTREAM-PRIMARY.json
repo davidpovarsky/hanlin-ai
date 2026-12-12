@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_SWIFTSOUP_PRIMARY_MANIFEST_AND_TAG_REVIEW",
+  "reviewer": {
+    "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "repository": "scinfu/SwiftSoup",
+  "intendedScope": "Original Hanlin PresentationSDK isolated Notebook 4865 + Hanlin6f1 dependency proposal. No change to Main bba cohort.",
+  "fetchedAtUTC": "2026-12-12T13:37:38Z",
+  "consumerManifest": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+    "bytes": 6947,
+    "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+    "declaredURL": "https://github.com/scinfu/SwiftSoup",
+    "declaredRevision": "bba848db50462894e7fc0891d018dfecad4ef11e",
+    "swiftTools": "6.2",
+    "platforms": [
+      "iOS27",
+      "macOS26"
+    ]
+  },
+  "tag": {
+    "url": "https://api.github.com/repos/scinfu/SwiftSoup/git/ref/tags/2.14.4",
+    "completeRaw": "{\"ref\":\"refs/tags/2.14.4\",\"node_id\":\"MDM6UmVmNzQxNzQxNDM6cmVmcy90YWdzLzIuMTQuNA==\",\"url\":\"https://api.github.com/repos/scinfu/SwiftSoup/git/refs/tags/2.14.4\",\"object\":{\"sha\":\"8397a860c6955924b584c50c5265c6aac0970015\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/scinfu/SwiftSoup/git/commits/8397a860c6955924b584c50c5265c6aac0970015\"}}",
+    "verifiedCommit": "8397a860c6955924b584c50c5265c6aac0970015"
+  },
+  "manifests": [
+    {
+      "ref": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "path": "Package.swift",
+      "url": "https://raw.githubusercontent.com/scinfu/SwiftSoup/bba848db50462894e7fc0891d018dfecad4ef11e/Package.swift",
+      "gitBlob": "8f4bb421b2b8dac9a8d56c717203332bf27ac41b",
+      "bytes": 445,
+      "sha256": "a64283e21c57e035ecddda6671413c3e1985a218e93fb52138a08056546fcaa0",
+      "completeBody": "// swift-tools-version:5.9\n\nimport PackageDescription\n\nlet package = Package(\n    name: \"SwiftSoup\",\n    platforms: [.macOS(.v10_15), .iOS(.v13), .watchOS(.v6)],\n    products: [\n        .library(name: \"SwiftSoup\", targets: [\"SwiftSoup\"])\n    ],\n    targets: [\n        .target(\n            name: \"SwiftSoup\",\n            path: \"Sources\"),\n        .testTarget(\n            name: \"SwiftSoupTests\", \n            dependencies: [\"SwiftSoup\"])\n    ]\n)\n"
+    },
+    {
+      "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+      "path": "Package.swift",
+      "url": "https://raw.githubusercontent.com/scinfu/SwiftSoup/8397a860c6955924b584c50c5265c6aac0970015/Package.swift",
+      "gitBlob": "076d59cba1437ea1ede510e18da1f09e5db36be9",
+      "bytes": 761,
+      "sha256": "4490fa0b80195045fbea15b1d903b37deb622e179a3b0025fb04e6c99b7cff29",
+      "completeBody": "// swift-tools-version:6.0\n\nimport PackageDescription\n\nlet package = Package(\n    name: \"SwiftSoup\",\n    // Xcode 27's macOS SDK supports deployment targets starting at macOS 12.\n    platforms: [.macOS(.v12), .iOS(.v13), .tvOS(.v13), .watchOS(.v6)],\n    products: [\n        .library(name: \"SwiftSoup\", targets: [\"SwiftSoup\"]),\n        .executable(name: \"SwiftSoupProfile\", targets: [\"SwiftSoupProfile\"])\n    ],\n    targets: [\n        .target(\n            name: \"SwiftSoup\",\n            path: \"Sources\"),\n        .executableTarget(\n            name: \"SwiftSoupProfile\",\n            dependencies: [\"SwiftSoup\"],\n            path: \"Tools/SwiftSoupProfile\"),\n        .testTarget(\n            name: \"SwiftSoupTests\",\n            dependencies: [\"SwiftSoup\"])\n    ]\n)\n"
+    }
+  ],
+  "manifestDelta": {
+    "swiftTools": {
+      "before": "5.9",
+      "after": "6.0"
+    },
+    "macOSMinimum": {
+      "before": "10.15",
+      "after": "12"
+    },
+    "unchangedPlatformMinimums": {
+      "iOS": "13",
+      "watchOS": "6"
+    },
+    "addedPlatformMinimums": {
+      "tvOS": "13"
+    },
+    "retainedLibraryProduct": "SwiftSoup",
+    "retainedTarget": {
+      "name": "SwiftSoup",
+      "path": "Sources"
+    },
+    "addedProductAndTarget": "SwiftSoupProfile executable at Tools/SwiftSoupProfile",
+    "externalPackageDependencies": {
+      "before": [],
+      "after": []
+    }
+  },
+  "ancestryObservation": {
+    "url": "https://api.github.com/repos/scinfu/SwiftSoup/compare/bba848db50462894e7fc0891d018dfecad4ef11e...8397a860c6955924b584c50c5265c6aac0970015",
+    "completeRawBytes": 1992568,
+    "completeRawSHA256": "bae45b4b054179b955bf1cb26408a70142fdebf4cb78c09d7b67db501a4962cb",
+    "status": "ahead",
+    "aheadBy": 509,
+    "behindBy": 0,
+    "totalCommits": 509,
+    "mergeBase": "bba848db50462894e7fc0891d018dfecad4ef11e",
+    "returnedCommitRows": 250,
+    "returnedFileRows": 300,
+    "limitation": "GitHub compare returned 250 of 509 commits and a 300-row capped file collection. This is ancestry evidence only; not a complete API or behavior diff."
+  },
+  "assessment": [
+    "The exact tag points at the accepted 8397 commit; bba and 2.14.4 are different snapshots.",
+    "The new Swift tools/minimum macOS requirements do not exceed this inspected Hanlin PresentationSDK manifest's existing 6.2/macOS26 minimum. That does not validate the whole Notebook graph or deployment.",
+    "Consumed API, original generator consistency, resolver and meaningful original parser tests still require separate qualification."
+  ],
+  "actualExecution": {
+    "resolver": "NOT_RUN",
+    "compile": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "hostAllocation": 0,
+    "changedLocks": false,
+    "changedRefs": false
+  }
+}

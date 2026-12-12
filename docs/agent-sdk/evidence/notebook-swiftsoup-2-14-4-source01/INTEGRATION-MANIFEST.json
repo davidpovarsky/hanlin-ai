@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "kind": "ISOLATED_NOTEBOOK_SWIFTSOUP_SOURCE_INTEGRATION_MANIFEST",
+  "author": "/root/presentation_sdk",
+  "status": "DRAFT_SOURCE_ONLY_READY_FOR_ROOT_TREE_REVIEW",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": {
+    "commit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+    "tree": "45b7103e6429c25eb706424239f0d260a6c480a6",
+    "mustBeSoleParent": true
+  },
+  "evidenceDirectory": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01",
+  "entries": [
+    {
+      "path": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01/API-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50f4a32d7ed03ca496d5c9841108a7e6a167ce18",
+      "bytes": 56447,
+      "sha256": "78e03cc4c3cd941449ec8437d0503d62f2d2c348cef612cdfb99905fa6afbf96",
+      "change": "add",
+      "before": null,
+      "role": "API-REVIEW.json"
+    },
+    {
+      "path": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01/AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89156edbb9e19d9c6d9015eb5b3634e5978b9814",
+      "bytes": 2477,
+      "sha256": "2e6669e6234d44cba8f433ebdef07ebc62ea4a2e81d093c2c8c0ee664869714a",
+      "change": "add",
+      "before": null,
+      "role": "AUTHOR-READBACK.json"
+    },
+    {
+      "path": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01/COMPLETE-INVERSES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb98657c12792648cd9eb2afe426f25e71249d49",
+      "bytes": 7034,
+      "sha256": "b7c04ad8b8b53fd49013b7f7add7715eee5fdd9466e72972711eaeb66041e9ff",
+      "change": "add",
+      "before": null,
+      "role": "COMPLETE-INVERSES.json"
+    },
+    {
+      "path": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01/INDEPENDENT-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95f0eb4e82dfb2fef73909f090334a949e698171",
+      "bytes": 38230,
+      "sha256": "487804688aab6db1f89535687b0f167dd4595983ae6a822493f537c7d86ec140",
+      "change": "add",
+      "before": null,
+      "role": "INDEPENDENT-PEER.json"
+    },
+    {
+      "path": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01/PEER-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "647138cf2484dea86ff3d8988cf2aa952f77af25",
+      "bytes": 1473,
+      "sha256": "8c95132aec20a00d793dc99d1354c4f6a5855642130f71a6ff4ed67434cc6faf",
+      "change": "add",
+      "before": null,
+      "role": "PEER-READBACK.json"
+    },
+    {
+      "path": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ff8d2988b8480bbc1499369f51db43f5f99ff82",
+      "bytes": 11251,
+      "sha256": "0e8389377bbedc83b92119fd38b796e9440c801bdf61019545d875dfd410269a",
+      "change": "add",
+      "before": null,
+      "role": "intake README"
+    },
+    {
+      "path": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01/SOURCE-CHANGES.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "344833126d7f7ab2fafdff73ed85b54e74db5aa2",
+      "bytes": 4751,
+      "sha256": "a0a38b45e3924cffb44184f39cde2f81fa109003e99d7cbef29ff41e59ea8946",
+      "change": "add",
+      "before": null,
+      "role": "SOURCE-CHANGES.patch"
+    },
+    {
+      "path": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01/SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddb712b4b8ac12fdc6607c5a30cf9d8bec4ac000",
+      "bytes": 47971,
+      "sha256": "687804d7964fc7979c12e34f99a990cd5abd96b1a266da7f73f5a62f58b78e31",
+      "change": "add",
+      "before": null,
+      "role": "SOURCE-RECEIPT.json"
+    },
+    {
+      "path": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01/UPSTREAM-PRIMARY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dd2a9d4c9e2fb9f7e5aba1e7b236da5b7ae2c95",
+      "bytes": 5504,
+      "sha256": "fae18b4fd353ceecd1b1ba6d83c51c2b076d913679d4af068a116bd2ce507022",
+      "change": "add",
+      "before": null,
+      "role": "UPSTREAM-PRIMARY.json"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6625a8af3051b9eea0bf9d5d7e61004f9c22de96",
+      "bytes": 7409,
+      "sha256": "803dd5d937871448957333cd459a89ff8ea06997e182f1c35b8fbfb890fac422",
+      "change": "modify",
+      "before": {
+        "mode": "100644",
+        "sha": "e422a995bdf520a425912b9d20ce7d99aa8a7463",
+        "bytes": 7409,
+        "sha256": "dbc7e40894c86b6dd03ce90f5c16e0f4c005bb85031d03e67dd2f3e3b76b0aa8"
+      },
+      "role": "operative"
+    },
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3c299a4eaaab0fb563572aa52f79d2c2ef89b48",
+      "bytes": 105833,
+      "sha256": "c9803f630a2ff51057eb182b292df335ef943bf0461cb5a56f40324d3d8923d8",
+      "change": "modify",
+      "before": {
+        "mode": "100644",
+        "sha": "dc366432493d261f81fec5e35cfabc90b06b2615",
+        "bytes": 105829,
+        "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69"
+      },
+      "role": "operative"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71b5d445871e6c1ef1502729147fc94effdb18db",
+      "bytes": 6910,
+      "sha256": "226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b",
+      "change": "modify",
+      "before": {
+        "mode": "100644",
+        "sha": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+        "bytes": 6947,
+        "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+      },
+      "role": "operative"
+    }
+  ],
+  "selfAnchor": {
+    "path": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01/INTEGRATION-MANIFEST.json",
+    "mode": "100644",
+    "type": "blob",
+    "source": "The exact published bytes of this manifest. Root must use its independently read-back Git blob identity from the final handoff; it is intentionally outside entries to avoid a self-hash cycle.",
+    "before": null,
+    "change": "add"
+  },
+  "expectedDiff": {
+    "explicitRows": 12,
+    "includingSelfAnchor": 13,
+    "modified": 3,
+    "addedIncludingSelf": 10,
+    "deleted": 0,
+    "allModes": "100644",
+    "explicitPostimageBytes": 295290,
+    "selfBytesAdditional": true,
+    "oneNewDirectory": "docs/agent-sdk/evidence/notebook-swiftsoup-2-14-4-source01"
+  },
+  "rootIntegrationRequirements": [
+    "Create an isolated child of the exact base commit/tree above; no implicit rebase or adoption from Main/Notebook is included.",
+    "Before creating the tree, require all three existing path/mode/blob preimages to match; require the evidence directory to remain absent.",
+    "Apply exactly the twelve entries and the self-anchor. Preserve every unlisted path, mode and blob, including every lock, workflow, original generator, application_products and consumer/test body.",
+    "Root independently checks the actual final tree, parent and full path allowlist before publication. This manifest creates no tree, commit, ref or release.",
+    "Keep the source-only and NOT_RUN states of anchored historical evidence unchanged; new execution must get separate real receipts."
+  ],
+  "pathAbsenceProof": {
+    "baseAgentSDKTree": "d943e00093d41280043bb136125f3717ec09efb5",
+    "existingEvidenceTree": "c618c6560e022c0f24c730903fc45e9724ac4953",
+    "evidenceEntries": 151,
+    "truncated": false,
+    "proposedDirectoryAbsent": true
+  },
+  "sourceChange": {
+    "files": 3,
+    "groups": 5,
+    "strictHunks": 5,
+    "strictAdditions": 6,
+    "strictDeletions": 5,
+    "generatedProvenanceLeaves": 2,
+    "operativePostimageBytes": 120152,
+    "canonicalDependency": {
+      "url": "https://github.com/scinfu/SwiftSoup",
+      "before": {
+        "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+      },
+      "after": {
+        "exact": "2.14.4"
+      },
+      "authenticatedTagCommit": "8397a860c6955924b584c50c5265c6aac0970015"
+    },
+    "sharePropagation": "Existing canonical 29-byte SystemFixtures exclusion and its actual SHA256 are propagated into the generated root/provenance; no canonical Share source or test assertion changes.",
+    "originalGeneratorExecuted": false
+  },
+  "protectedReferences": [
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "mode": "100644",
+      "sha": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+      "bytes": 31443,
+      "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+    },
+    {
+      "path": "Scripts/SDK/application_products.json",
+      "mode": "100644",
+      "sha": "554e2c818a0917cd54eb9e40334aa332dc5b952b",
+      "bytes": 4850,
+      "sha256": "4c3c2fc46b489b6c79996e75edf3cbd1be7d18920509f14b4fc375fe8ef17fcd"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "mode": "100644",
+      "sha": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+      "bytes": 4990,
+      "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "mode": "100644",
+      "sha": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "retainedSwiftSoupRevision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+    }
+  ],
+  "allLocksPreservedByAllowlist": true,
+  "acceptance": {
+    "sourcePeer": "95f0eb4e82dfb2fef73909f090334a949e698171",
+    "apiReport": "50f4a32d7ed03ca496d5c9841108a7e6a167ce18",
+    "sourceDisposition": "CLEAR_SOURCE_ONLY",
+    "generatorWrite": "NOT_RUN",
+    "generatorCheck": "NOT_RUN",
+    "resolver": "NOT_RUN",
+    "consumerCompile": "NOT_RUN",
+    "parserTests": "NOT_RUN",
+    "native": "NOT_RUN",
+    "consumedPublicOperationsRetained": 15,
+    "hanlinUIKitMetadataMethods": 4,
+    "hanlinUIKitTransactionMethods": 5,
+    "notesExistingMethods": 9,
+    "notesParserMethods": 6,
+    "notesFormatStyleGuardMethods": 3,
+    "behaviorGaps": [
+      "XML declaration now selects XML in String parse; no inspected consumer fixture covers the declaration branch.",
+      "Element.data() includes Comment contents, relevant to original Notes style extraction.",
+      "Element.text(false) has changed traversal paths, relevant to exact preformatted whitespace."
+    ],
+    "notebookAlreadyPinsVersion": "2.14.4",
+    "sourceResourceMembership": {
+      "trackedSwiftSources": 761,
+      "resourceEntries": 37,
+      "trackedResourceBodies": 36,
+      "unconditionalGeneratedResource": "AI_HLY/RuntimeHostResources.zip",
+      "generatedResourcePresentInGit": false,
+      "currentGeneratedResourceAcceptance": false
+    },
+    "repoWideImportCompleteness": false,
+    "currentNotebookSourceJoin": {
+      "commit": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+      "tree": "878bc73a59570b2ba50bc620aabedd5e1ae040b1",
+      "affectedInputs": 6,
+      "identicalToReviewed4865": true,
+      "executionAcceptance": false
+    }
+  },
+  "originalProducer": {
+    "generatorBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+    "write": [
+      "python3",
+      "Scripts/SDK/generate_manifest.py"
+    ],
+    "check": [
+      "python3",
+      "Scripts/SDK/generate_manifest.py",
+      "--check"
+    ],
+    "notesTestSelection": [
+      "swift",
+      "test",
+      "--package-path",
+      "Packages/NotesSyncKit",
+      "--filter",
+      "NotesRichArchiveTests|NotesRichArchiveTableTests"
+    ],
+    "commandStatus": "SOURCE_DERIVED_NOT_EXECUTED",
+    "newGenerator": false,
+    "newHarness": false,
+    "prerequisites": "Actual original checkout/generator/helper/Swift manifest inputs, actual isolated resolution and toolchain, original generated ZIP materialization, and a UIKit-capable original route for Hanlin4+5. Admission belongs to Root/original owners."
+  },
+  "ownerHandoff": {
+    "taskId": "1221080523101007",
+    "taskName": "[HANDOFF][Unified PRO-01] Shared conversation factory and durable original-writer cutover",
+    "taskURL": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221080523101007",
+    "taskModifiedAt": "2026-12-11T10:22:57.071Z",
+    "taskCompleted": false,
+    "sourceStory": {
+      "gid": "1221410485283345",
+      "createdAt": "2026-12-11T10:22:57.070Z",
+      "text": "Notebook PRO-01 — current source boundary verified on 11 Dec2026; existing owner handoff only.\n\nI independently read the actual current Hanlin main candidate 3dcf15153a110e144d8e2f6b309a8038e84872dd, not only the historical26c/d005 audit. HanlinSharedHistoryInstallation.swift (311fb60d), HanlinConversationView.swift (1c239f1d), and HanlinAppAgentSessionOwner.swift (21c7ba45) remain byte-identical to26c. The real throwing SessionOwner.invalidateAndDrain() exists; it is not being described as absent. The original view still queries exactly one SwiftData ChatRecords row by UUID, and the owner still constructs HanlinAppConversationStore.\n\nThe current AI_HLY entry adds the original thinkingLevelControl to HanlinApplicationScene; its matching initializer still defaults sharedConversations and externalBridge to nil. This scoped current-source finding does not establish a canonical SQLite shared-history renderer, verified principal, or authenticated external deployment. The installation callback and canonical store/access primitives already exist.\n\nPlease provide the existing Session/Host owner's supported immutable composition for authenticated app/account/workspace, entitled conversation directory, fresh receiving-scene lease, original same-UUID canonical-store renderer/Session and revoke-before-await/throwing drain plus legacy-writer cutover, or identify the current isolated source owner handling that precise unfinished scope. No new factory/task/identity store, duplicate writable ChatRecords, guessed principal or issuer is introduced here. No unrelated release or accepted native gate is held by this request.\n\nExact source matrix: /mnt/development/projects/evidence/notebook-native59-recovery-5d1c1ec6/reviews/CURRENT-S-SHARED-FACTORY-BOUNDARY-20261211.json — SHA256 8d3fdb7e2c518d9eecfe73ff6ec66b1e58962385c75e84fd35e595689c871804.\n\nNotebook continues actual independent work: rich draft producer a648 originalAppKit11 passed and was handed to PRO02; originalHanlin b318 SDK install/check and59 fixture preparation passed, actual native59 still pending. Root agent agent-0e80c0871bea4a80bdf397acc3a9c03c / conv-5d1c1ec613fe40c59493eafc1452cfdb.",
+      "serializedRecordBytes": 2429,
+      "serializedRecordSHA256": "4957ee9dd8c0aa2f7fece62621c323cefe9fc4dde76718c5edc45771daffee57"
+    },
+    "owner": {
+      "agent": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+      "conversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb"
+    },
+    "claimBoundary": "The story is an existing owner/routing reference for the shared-factory handoff, not SwiftSoup compatibility or adoption approval. Its 3dcf15153a110e144d8e2f6b309a8038e84872dd explicitly refers to Hanlin, not Notebook.",
+    "reviewedNotebook": {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "4865dfb48e8311837b59f0d519ad08819304ab42"
+    },
+    "laterNotebookMovement": {
+      "reportedBy": "Root",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "completeCommit": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+      "tree": "878bc73a59570b2ba50bc620aabedd5e1ae040b1",
+      "parentCommits": [
+        "e27b1e47062e46c158a906f6b9f35abaa8d4414f"
+      ],
+      "commitMetadataURL": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/commits/3cf412b029096683e97e4bf7f0fb6e935770941d",
+      "commitMetadataFetched": true,
+      "ref": null,
+      "mutableCurrentHeadClaim": false,
+      "independentlyJoined": true,
+      "affectedInputs": [
+        {
+          "path": "Packages/NotesSyncKit/Package.swift",
+          "gitBlob": "aec65feb2c750999919962eecd6b2d220ba9f6cd",
+          "bytes": 940,
+          "sha256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483",
+          "equalsReviewed4865": true,
+          "currentProof": "Immutable contents API path metadata at 3cf412b029096683e97e4bf7f0fb6e935770941d; SHA256 from the already fully read identical Git blob in the sealed API report.",
+          "currentPayloadReread": false
+        },
+        {
+          "path": "Packages/NotesSyncKit/Package.resolved",
+          "gitBlob": "e2c583a0bca964ef26a95ae8af445e13d6494c0d",
+          "bytes": 387,
+          "sha256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+          "equalsReviewed4865": true,
+          "currentProof": "Immutable contents API path metadata at 3cf412b029096683e97e4bf7f0fb6e935770941d; SHA256 from the already fully read identical Git blob in the sealed API report.",
+          "currentPayloadReread": false
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesRichImport/NotesRichArchive.swift",
+          "gitBlob": "77906deb66609e5544b174ce7a4e110e6abf40a2",
+          "bytes": 31269,
+          "sha256": "2a4438d9cec2d03a5d35bc67e4afba5eee3ec260d5ec161cb7babd241e6f22f0",
+          "equalsReviewed4865": true,
+          "currentProof": "Immutable contents API path metadata at 3cf412b029096683e97e4bf7f0fb6e935770941d; SHA256 from the already fully read identical Git blob in the sealed API report.",
+          "currentPayloadReread": false
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesRichImport/RichMarkdownStyle.swift",
+          "gitBlob": "883b8447c48cee18d12d9b33d9d7ccff4d4e2d47",
+          "bytes": 6794,
+          "sha256": "18b661afa3f924aecb640c55c677004cbec3f922b3b8b0cbbd9f854a2024d114",
+          "equalsReviewed4865": true,
+          "currentProof": "Immutable contents API path metadata at 3cf412b029096683e97e4bf7f0fb6e935770941d; SHA256 from the already fully read identical Git blob in the sealed API report.",
+          "currentPayloadReread": false
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTests.swift",
+          "gitBlob": "0e161ecb2900a347ea935ddf2b61bd95c4c167a0",
+          "bytes": 5569,
+          "sha256": "e2225235bc3b592d83df722bf20ca59f54d79d7e922254fa0400ca31b0cf4401",
+          "equalsReviewed4865": true,
+          "currentProof": "Immutable contents API path metadata at 3cf412b029096683e97e4bf7f0fb6e935770941d; SHA256 from the already fully read identical Git blob in the sealed API report.",
+          "currentPayloadReread": false
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift",
+          "gitBlob": "aa4a5f0f3ba87f8102eaad25513ad23ae96ff7b5",
+          "bytes": 3647,
+          "sha256": "097f1d2d5b20186d45237b4fcb898ee9ee05f79a509057595d2d72a63d1c85ef",
+          "equalsReviewed4865": true,
+          "currentProof": "Immutable contents API path metadata at 3cf412b029096683e97e4bf7f0fb6e935770941d; SHA256 from the already fully read identical Git blob in the sealed API report.",
+          "currentPayloadReread": false
+        }
+      ],
+      "affectedInputCount": 6,
+      "affectedInputBytes": 48606,
+      "allSixEqualReviewed4865": true,
+      "currentPayloadRereads": 0,
+      "proofURLs": [
+        "https://api.github.com/repos/davidpovarsky/notebook-hebrew/contents/Packages/NotesSyncKit?ref=3cf412b029096683e97e4bf7f0fb6e935770941d",
+        "https://api.github.com/repos/davidpovarsky/notebook-hebrew/contents/Packages/NotesSyncKit/Sources/NotesRichImport?ref=3cf412b029096683e97e4bf7f0fb6e935770941d",
+        "https://api.github.com/repos/davidpovarsky/notebook-hebrew/contents/Packages/NotesSyncKit/Tests/NotesRichImportTests?ref=3cf412b029096683e97e4bf7f0fb6e935770941d"
+      ],
+      "inspectorEvidence": {
+        "repository": "davidpovarsky/notebook-hebrew",
+        "commit": "e2fd4336a5ea69c01fd0aaae7b99a55e13237705",
+        "path": "Documentation/Validation/Native-MiniApps-Acquisition-20261212/Main2eb-Instance-Compatibility/SOURCE-COMPATIBILITY.json",
+        "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/e2fd4336a5ea69c01fd0aaae7b99a55e13237705/Documentation/Validation/Native-MiniApps-Acquisition-20261212/Main2eb-Instance-Compatibility/SOURCE-COMPATIBILITY.json",
+        "bytes": 9869,
+        "sha256": "f6562a6973da06ed872075d75ad1a755f3dc908df2da193e015d68b8a4a899c9",
+        "computedGitBlob": "5961a42bd7cd4af2d0e8c36bd93980fe00e6d203",
+        "fullRawRead": true,
+        "consumer": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+        "producer": "2eb1dd9ec8ee02c20d4fb54b746ba8f084ba09ae",
+        "status": "FOUNDATION_API_COMPATIBLE_TEXTSTUDIO_INSTANCE_COMPOSITION_REQUIRED",
+        "scope": "Actual source/API compatibility only. No whole-producer re-review, dependency adoption, install, resolver, compiler, test, CI dispatch or watch.",
+        "separateMainTextStudioDisposition": "Do not adopt2eb as a complete Notebook TextStudio source vector. Existing Notebook3cf/26335 acquisition signatures need no compensating rewrite for the restored foundation. Main/SDK retain original composition and qualification.",
+        "usedAsSwiftSoupAcceptance": false,
+        "separatelyAnchoredInThisHanlinTree": false
+      },
+      "generator": "NOT_RUN",
+      "resolver": "NOT_RUN",
+      "compile": "NOT_RUN",
+      "parserTests": "NOT_RUN",
+      "adopted": false
+    },
+    "proposedHandoff": "Root should send the eventual isolated Hanlin commit/tree plus this exact manifest/evidence to the existing Notebook owner, including the reviewed 4865 and joined 3cf immutable snapshots and the six equal affected input rows. The owner should identify any later actual Notebook head/ref, rejoin changed affected inputs, and use the original generator/resolver/consumer test routes. No shared-factory or unrelated Main source is adopted by this proposal.",
+    "externalMessageSent": false
+  },
+  "publication": {
+    "tree": null,
+    "commit": null,
+    "branch": null,
+    "ref": null,
+    "published": false,
+    "owner": "Root"
+  },
+  "actionsPerformed": {
+    "gitBlobPreparationOnly": true,
+    "productEdits": 0,
+    "treeWrites": 0,
+    "commits": 0,
+    "refs": 0,
+    "hostCalls": 0,
+    "installs": 0,
+    "tests": 0,
+    "ciDispatches": 0,
+    "externalMessages": 0
+  }
+}

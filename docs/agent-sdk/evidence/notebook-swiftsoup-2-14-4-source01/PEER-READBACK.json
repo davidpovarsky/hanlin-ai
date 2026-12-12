@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "SWIFTSOUP_COMBINED_INDEPENDENT_REVIEW_FULL_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "objects": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "50f4a32d7ed03ca496d5c9841108a7e6a167ce18",
+      "bytes": 56447,
+      "sha256": "78e03cc4c3cd941449ec8437d0503d62f2d2c348cef612cdfb99905fa6afbf96",
+      "wholeBodyEqual": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "95f0eb4e82dfb2fef73909f090334a949e698171",
+      "bytes": 38230,
+      "sha256": "487804688aab6db1f89535687b0f167dd4595983ae6a822493f537c7d86ec140",
+      "wholeBodyEqual": true
+    }
+  ],
+  "fullObjectBytes": 94677,
+  "sourceProposalMembership": {
+    "sourceReceipt": "ddb712b4b8ac12fdc6607c5a30cf9d8bec4ac000",
+    "authorReadback": "89156edbb9e19d9c6d9015eb5b3634e5978b9814",
+    "objects": 7,
+    "bytes": 182385,
+    "fullReadAndHashJoined": true
+  },
+  "result": "CLEAR_SOURCE_ONLY_FOR_ISOLATED_THREE_FILE_PROPOSAL",
+  "keyLimits": [
+    "Actual generator/resolver/compiler/parser tests remain NOT_RUN.",
+    "XML declaration auto-detection is a confirmed upstream behavior change, with an uncovered consumer behavior boundary.",
+    "761 tracked source paths +36 tracked resource bodies +1 unconditional generated ZIP entry, absent from Git.",
+    "Main bba cohort, product consumers, locks and refs were not changed."
+  ],
+  "noNewExecution": true
+}

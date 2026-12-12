@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_SWIFTSOUP_ISOLATED_THREE_FILE_PROPOSAL_AND_CONSUMER_API_PEER",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root/shortcuts_source",
+  "verdict": "CLEAR_SOURCE_ONLY_FOR_ISOLATED_PROPOSAL_GENERATOR_RESOLVER_AND_BEHAVIOR_NOT_RUN",
+  "disposition": "The frozen three-file proposal is mechanically exact and consistent with the inspected original generator rules. No source correction is requested. Root may take it forward as an isolated candidate; generator/resolver/compiler/test acceptance remains separate and the concrete XML-declaration behavior gap must remain open.",
+  "base": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+    "tree": "45b7103e6429c25eb706424239f0d260a6c480a6",
+    "notebookCommit": "4865dfb48e8311837b59f0d519ad08819304ab42",
+    "oldSwiftSoup": "bba848db50462894e7fc0891d018dfecad4ef11e",
+    "proposedVersion": "2.14.4",
+    "newSwiftSoup": "8397a860c6955924b584c50c5265c6aac0970015"
+  },
+  "reviewedSourcePacket": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "sourceReceipt",
+      "gitBlob": "ddb712b4b8ac12fdc6607c5a30cf9d8bec4ac000",
+      "bytes": 47971,
+      "sha256": "687804d7964fc7979c12e34f99a990cd5abd96b1a266da7f73f5a62f58b78e31"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "sourceReadback",
+      "gitBlob": "89156edbb9e19d9c6d9015eb5b3634e5978b9814",
+      "bytes": 2477,
+      "sha256": "2e6669e6234d44cba8f433ebdef07ebc62ea4a2e81d093c2c8c0ee664869714a"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "patch",
+      "gitBlob": "344833126d7f7ab2fafdff73ed85b54e74db5aa2",
+      "bytes": 4751,
+      "sha256": "a0a38b45e3924cffb44184f39cde2f81fa109003e99d7cbef29ff41e59ea8946"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "inverse",
+      "gitBlob": "cb98657c12792648cd9eb2afe426f25e71249d49",
+      "bytes": 7034,
+      "sha256": "b7c04ad8b8b53fd49013b7f7add7715eee5fdd9466e72972711eaeb66041e9ff"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "presentation",
+      "gitBlob": "71b5d445871e6c1ef1502729147fc94effdb18db",
+      "bytes": 6910,
+      "sha256": "226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "rootManifest",
+      "gitBlob": "d3c299a4eaaab0fb563572aa52f79d2c2ef89b48",
+      "bytes": 105833,
+      "sha256": "c9803f630a2ff51057eb182b292df335ef943bf0461cb5a56f40324d3d8923d8"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "role": "provenance",
+      "gitBlob": "6625a8af3051b9eea0bf9d5d7e61004f9c22de96",
+      "bytes": 7409,
+      "sha256": "803dd5d937871448957333cd459a89ff8ea06997e182f1c35b8fbfb890fac422"
+    }
+  ],
+  "sourcePacketObjects": 7,
+  "sourcePacketBytes": 182385,
+  "separateAPIReport": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "role": "apiReport",
+    "gitBlob": "50f4a32d7ed03ca496d5c9841108a7e6a167ce18",
+    "bytes": 56447,
+    "sha256": "78e03cc4c3cd941449ec8437d0503d62f2d2c348cef612cdfb99905fa6afbf96"
+  },
+  "originalTreeAndModeJoins": [
+    {
+      "key": "rootTree",
+      "tree": "45b7103e6429c25eb706424239f0d260a6c480a6",
+      "path": "Package.swift",
+      "id": "dc366432493d261f81fec5e35cfabc90b06b2615",
+      "size": 105829,
+      "mode": "100644",
+      "verified": true
+    },
+    {
+      "key": "presentationTree",
+      "tree": "ed29b46ee899c8fc45192db8ec847c550b8bf799",
+      "path": "Package.swift",
+      "id": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "size": 6947,
+      "mode": "100644",
+      "verified": true
+    },
+    {
+      "key": "agentDocsTree",
+      "tree": "d943e00093d41280043bb136125f3717ec09efb5",
+      "path": "unified-package-manifest.json",
+      "id": "e422a995bdf520a425912b9d20ce7d99aa8a7463",
+      "size": 7409,
+      "mode": "100644",
+      "verified": true
+    },
+    {
+      "key": "shareTree",
+      "tree": "2313d2a377c50a220b572d77c3590ffed529dfdd",
+      "path": "Package.swift",
+      "id": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+      "size": 4990,
+      "mode": "100644",
+      "verified": true
+    }
+  ],
+  "changedPaths": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+        "bytes": 6947,
+        "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+      },
+      "after": {
+        "gitBlob": "71b5d445871e6c1ef1502729147fc94effdb18db",
+        "bytes": 6910,
+        "sha256": "226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b"
+      },
+      "groups": 1,
+      "fullForwardAndReverse": true,
+      "fullReadback": true
+    },
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+        "bytes": 105829,
+        "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69"
+      },
+      "after": {
+        "gitBlob": "d3c299a4eaaab0fb563572aa52f79d2c2ef89b48",
+        "bytes": 105833,
+        "sha256": "c9803f630a2ff51057eb182b292df335ef943bf0461cb5a56f40324d3d8923d8"
+      },
+      "groups": 2,
+      "fullForwardAndReverse": true,
+      "fullReadback": true
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "e422a995bdf520a425912b9d20ce7d99aa8a7463",
+        "bytes": 7409,
+        "sha256": "dbc7e40894c86b6dd03ce90f5c16e0f4c005bb85031d03e67dd2f3e3b76b0aa8"
+      },
+      "after": {
+        "gitBlob": "6625a8af3051b9eea0bf9d5d7e61004f9c22de96",
+        "bytes": 7409,
+        "sha256": "803dd5d937871448957333cd459a89ff8ea06997e182f1c35b8fbfb890fac422"
+      },
+      "groups": 2,
+      "fullForwardAndReverse": true,
+      "fullReadback": true
+    }
+  ],
+  "mechanical": {
+    "paths": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "mode": "100644",
+        "groups": [
+          {
+            "index": 0,
+            "label": "Align canonical Presentation dependency with original Notebook exact 2.14.4",
+            "byteOffset": 1799,
+            "beforeBytes": 52,
+            "afterBytes": 15,
+            "preimage": {
+              "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+              "bytes": 6947,
+              "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+            },
+            "postimage": {
+              "gitBlob": "71b5d445871e6c1ef1502729147fc94effdb18db",
+              "bytes": 6910,
+              "sha256": "226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b"
+            }
+          }
+        ],
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "path": "Package.swift",
+        "mode": "100644",
+        "groups": [
+          {
+            "index": 0,
+            "label": "Original source_dependency exact requirement rendering",
+            "byteOffset": 7172,
+            "beforeBytes": 52,
+            "afterBytes": 15,
+            "preimage": {
+              "gitBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+              "bytes": 105829,
+              "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69"
+            },
+            "postimage": {
+              "gitBlob": "848f38a30bf1c0b070368a10d64a42ce68a8a7c1",
+              "bytes": 105792,
+              "sha256": "ac426c70a4b10b1ede4b2ac27a16584bb98540f461c16b25bf1eb58f4d139a31"
+            }
+          },
+          {
+            "index": 1,
+            "label": "Propagate unchanged canonical Share SystemFixtures exclusion using original target() rendering",
+            "byteOffset": 13568,
+            "beforeBytes": 71,
+            "afterBytes": 112,
+            "preimage": {
+              "gitBlob": "848f38a30bf1c0b070368a10d64a42ce68a8a7c1",
+              "bytes": 105792,
+              "sha256": "ac426c70a4b10b1ede4b2ac27a16584bb98540f461c16b25bf1eb58f4d139a31"
+            },
+            "postimage": {
+              "gitBlob": "d3c299a4eaaab0fb563572aa52f79d2c2ef89b48",
+              "bytes": 105833,
+              "sha256": "c9803f630a2ff51057eb182b292df335ef943bf0461cb5a56f40324d3d8923d8"
+            }
+          }
+        ],
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "path": "docs/agent-sdk/unified-package-manifest.json",
+        "mode": "100644",
+        "groups": [
+          {
+            "index": 0,
+            "label": "Original generation receipt current Presentation input SHA256",
+            "byteOffset": 5366,
+            "beforeBytes": 114,
+            "afterBytes": 114,
+            "preimage": {
+              "gitBlob": "e422a995bdf520a425912b9d20ce7d99aa8a7463",
+              "bytes": 7409,
+              "sha256": "dbc7e40894c86b6dd03ce90f5c16e0f4c005bb85031d03e67dd2f3e3b76b0aa8"
+            },
+            "postimage": {
+              "gitBlob": "be2015ef870654c9c6be0c1e40a91c9d56b2c788",
+              "bytes": 7409,
+              "sha256": "abc9598cceecb40f2b42016f6f3017db8d1bac46333e88964f556204d3c1faf3"
+            }
+          },
+          {
+            "index": 1,
+            "label": "Repair pre-existing original generation receipt Share input SHA256",
+            "byteOffset": 4297,
+            "beforeBytes": 115,
+            "afterBytes": 115,
+            "preimage": {
+              "gitBlob": "be2015ef870654c9c6be0c1e40a91c9d56b2c788",
+              "bytes": 7409,
+              "sha256": "abc9598cceecb40f2b42016f6f3017db8d1bac46333e88964f556204d3c1faf3"
+            },
+            "postimage": {
+              "gitBlob": "6625a8af3051b9eea0bf9d5d7e61004f9c22de96",
+              "bytes": 7409,
+              "sha256": "803dd5d937871448957333cd459a89ff8ea06997e182f1c35b8fbfb890fac422"
+            }
+          }
+        ],
+        "wholeForward": true,
+        "wholeReverse": true
+      }
+    ],
+    "strictPatch": {
+      "files": 3,
+      "hunks": 5,
+      "additions": 6,
+      "deletions": 5,
+      "wholeForwardAndReverse": true
+    },
+    "provenanceTypedLeaves": [
+      {
+        "path": "/inputs/Packages~1HanlinAppExtensionsSDK~1Package.swift",
+        "before": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+        "after": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd"
+      },
+      {
+        "path": "/inputs/Packages~1HanlinPresentationSDK~1Package.swift",
+        "before": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+        "after": "226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b"
+      }
+    ]
+  },
+  "generator": {
+    "path": "Scripts/SDK/generate_manifest.py",
+    "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+    "bytes": 31443,
+    "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be",
+    "changed": false,
+    "executed": false,
+    "exactAuthorTraceSpansJoined": [
+      "source_dependency",
+      "duplicate requirement guard",
+      "Xcode lock fallback",
+      "target exclusion rendering",
+      "receipt input hashes",
+      "check_generated_outputs",
+      "original command-line write/check"
+    ],
+    "sourceFindings": [
+      "get_manifests uses the existing default package selection and real swift dump-package workers; no SwiftSoup-specific override was introduced.",
+      "source_dependency renders the existing exact requirement variant without changing the URL/product/target source path.",
+      "The duplicate-requirement guard remains; the current 26 full manifest bodies contain only the Presentation SwiftSoup declaration, and unchanged application_products has no second SwiftSoup version requirement.",
+      "The original Xcode lock fallback applies only to identities not already supplied by module/application declarations. The untouched app Xcode lock still pins bba; it is not a claimed 2.14.4 app acceptance.",
+      "target() emits the existing canonical SystemFixtures exclusion; the original generated root had omitted it.",
+      "The original read-only --check compares both complete generated text and semantic provenance; it is not replaced by this literal/source review."
+    ],
+    "originalCommands": {
+      "write": [
+        "python3",
+        "Scripts/SDK/generate_manifest.py"
+      ],
+      "check": [
+        "python3",
+        "Scripts/SDK/generate_manifest.py",
+        "--check"
+      ]
+    },
+    "executionPrerequisites": "Original complete checkout, project_graph import, current manifests/project metadata/lock, actual Swift toolchain accepting tools6.2 and original generated resources. No new runner or tool installation is proposed."
+  },
+  "inputHashChecks": {
+    "rows": [
+      {
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "originalBlob": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+        "originalBytes": 3867,
+        "originalSHA256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+        "proposedSHA256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "originalBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+        "originalBytes": 4990,
+        "originalSHA256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+        "beforeReceiptMatches": false,
+        "proposedBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+        "proposedSHA256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI/Package.swift",
+        "originalBlob": "208c283a036b8ae6312089a7946416f78de0c5c9",
+        "originalBytes": 1018,
+        "originalSHA256": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "208c283a036b8ae6312089a7946416f78de0c5c9",
+        "proposedSHA256": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Package.swift",
+        "originalBlob": "1c9df26718e8430f70f337569f381da515032f49",
+        "originalBytes": 10403,
+        "originalSHA256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "1c9df26718e8430f70f337569f381da515032f49",
+        "proposedSHA256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinExpoWidgetSubset/Package.swift",
+        "originalBlob": "05204c9073a8055af74e591fc1ecfa59f3e822af",
+        "originalBytes": 381,
+        "originalSHA256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "05204c9073a8055af74e591fc1ecfa59f3e822af",
+        "proposedSHA256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinExternalBridge/Package.swift",
+        "originalBlob": "2b6ac9028c44cbf46e91f3207115b3fbedd1e7ab",
+        "originalBytes": 1203,
+        "originalSHA256": "32b0070968a3bac9a501152401a545736f9f77e7730bbfbdb1e0a3b1be9330be",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "2b6ac9028c44cbf46e91f3207115b3fbedd1e7ab",
+        "proposedSHA256": "32b0070968a3bac9a501152401a545736f9f77e7730bbfbdb1e0a3b1be9330be",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+        "originalBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+        "originalBytes": 711,
+        "originalSHA256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+        "proposedSHA256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+        "originalBlob": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+        "originalBytes": 1217,
+        "originalSHA256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+        "proposedSHA256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinParityMiniApp/Package.swift",
+        "originalBlob": "f386bbb65ce30d87148590515b3f089b9b72480c",
+        "originalBytes": 865,
+        "originalSHA256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "f386bbb65ce30d87148590515b3f089b9b72480c",
+        "proposedSHA256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "originalBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "originalBytes": 11187,
+        "originalSHA256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "proposedSHA256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "originalBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+        "originalBytes": 6947,
+        "originalSHA256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "71b5d445871e6c1ef1502729147fc94effdb18db",
+        "proposedSHA256": "226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": [
+          {
+            "line": 31,
+            "text": "        .package(url: \"https://github.com/scinfu/SwiftSoup\","
+          },
+          {
+            "line": 85,
+            "text": "            .product(name: \"SwiftSoup\", package: \"SwiftSoup\")"
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinProductSplit/Package.swift",
+        "originalBlob": "7370c6ac9985a9d742f3480ba625e1bc357114a1",
+        "originalBytes": 1161,
+        "originalSHA256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "7370c6ac9985a9d742f3480ba625e1bc357114a1",
+        "proposedSHA256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinQuickJS/Package.swift",
+        "originalBlob": "6a990d95667d48623345b71c2d264ce134cb565f",
+        "originalBytes": 624,
+        "originalSHA256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "6a990d95667d48623345b71c2d264ce134cb565f",
+        "proposedSHA256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinSefariaMiniApp/Package.swift",
+        "originalBlob": "a5f480efe99f6391169adc2143d37d15d02ae3ee",
+        "originalBytes": 794,
+        "originalSHA256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "a5f480efe99f6391169adc2143d37d15d02ae3ee",
+        "proposedSHA256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinSkillFormat/Package.swift",
+        "originalBlob": "3d27a293e5864b3f13cb9b4d21503433a19bf5d7",
+        "originalBytes": 662,
+        "originalSHA256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "3d27a293e5864b3f13cb9b4d21503433a19bf5d7",
+        "proposedSHA256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+        "originalBlob": "daea340da811a55e1562077f0da7be130a09b231",
+        "originalBytes": 812,
+        "originalSHA256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "daea340da811a55e1562077f0da7be130a09b231",
+        "proposedSHA256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinTorahTools/Package.swift",
+        "originalBlob": "1388ecd98e8bf29d26543b1a85b8d8d60074197c",
+        "originalBytes": 1727,
+        "originalSHA256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "1388ecd98e8bf29d26543b1a85b8d8d60074197c",
+        "proposedSHA256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinWidgetSDK/Package.swift",
+        "originalBlob": "97b9cd8dfbfa28525ed03a6970ecea1eafd7b77b",
+        "originalBytes": 1591,
+        "originalSHA256": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "97b9cd8dfbfa28525ed03a6970ecea1eafd7b77b",
+        "proposedSHA256": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinWikipediaMiniApp/Package.swift",
+        "originalBlob": "4fccbd0f6bc6bd8b799f9753eaf9338246c68fe1",
+        "originalBytes": 806,
+        "originalSHA256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "4fccbd0f6bc6bd8b799f9753eaf9338246c68fe1",
+        "proposedSHA256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/IOSSystemLite/Package.swift",
+        "originalBlob": "892476c3903394cc69a26d7c2e088cd5757a8125",
+        "originalBytes": 2350,
+        "originalSHA256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "892476c3903394cc69a26d7c2e088cd5757a8125",
+        "proposedSHA256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/TorahLibraryKit/Package.swift",
+        "originalBlob": "87c22b244c378b1ad2583875f1e86a9ba7ad2412",
+        "originalBytes": 654,
+        "originalSHA256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "87c22b244c378b1ad2583875f1e86a9ba7ad2412",
+        "proposedSHA256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
+        "originalBlob": "ec5dbc65e9628a2b34e060d76cb4359157f2f185",
+        "originalBytes": 882,
+        "originalSHA256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "ec5dbc65e9628a2b34e060d76cb4359157f2f185",
+        "proposedSHA256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+        "originalBlob": "5b34d004d29c07bb5e54e274d5ac6e950a92d26e",
+        "originalBytes": 316,
+        "originalSHA256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "5b34d004d29c07bb5e54e274d5ac6e950a92d26e",
+        "proposedSHA256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+        "originalBlob": "36b77ae20959666bf2b714a08284e9fa3ce35a31",
+        "originalBytes": 6428,
+        "originalSHA256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "36b77ae20959666bf2b714a08284e9fa3ce35a31",
+        "proposedSHA256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+        "originalBlob": "35bd6eb631b8c634faa3fead828b721082b6ba64",
+        "originalBytes": 1439,
+        "originalSHA256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "35bd6eb631b8c634faa3fead828b721082b6ba64",
+        "proposedSHA256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      },
+      {
+        "path": "Vendor/NodeMobile/Package.swift",
+        "originalBlob": "698aeb439b713d6184c85c1f69f2d228aeba7e6f",
+        "originalBytes": 342,
+        "originalSHA256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+        "beforeReceiptMatches": true,
+        "proposedBlob": "698aeb439b713d6184c85c1f69f2d228aeba7e6f",
+        "proposedSHA256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+        "afterReceiptMatches": true,
+        "swiftSoupSourceLines": []
+      }
+    ],
+    "completeManifestBytes": 63377,
+    "baselineManifestMatches": 25,
+    "baselineManifestMismatches": [
+      "Packages/HanlinAppExtensionsSDK/Package.swift"
+    ],
+    "proposedManifestMatches": 26,
+    "applicationProductsSHA256": "4c3c2fc46b489b6c79996e75edf3cbd1be7d18920509f14b4fc375fe8ef17fcd",
+    "provenanceInputLeaves": 27,
+    "originalShareInsertion": {
+      "bytes": 29,
+      "fullReverseExact": true,
+      "currentSHA256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+      "oldSHA256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8"
+    },
+    "exactOriginalGeneratorTraceGroups": [
+      "sourceDependency",
+      "duplicateRequirementGuard",
+      "originalLockFallback",
+      "originalExcludeRendering",
+      "generatedReceiptInputHashes",
+      "originalReadOnlyGeneratedCheck",
+      "originalCommandLine"
+    ],
+    "generatorSwiftSoupLiteral": false,
+    "unchangedXcodeSwiftSoupPin": {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup",
+      "state": {
+        "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+      }
+    }
+  },
+  "appSourceAndResourceMembership": {
+    "appTree": "58ab343158d6d38cbe7aeed8e328b504deabd581",
+    "treeEntries": 1151,
+    "truncated": false,
+    "trackedSwiftSources": 761,
+    "resourceArrayEntries": 37,
+    "trackedResourceBodies": 36,
+    "trackedCombinedRows": 797,
+    "missingFromGit": [
+      "RuntimeHostResources.zip"
+    ],
+    "originalUnconditionalGeneratedResource": {
+      "path": "AI_HLY/RuntimeHostResources.zip",
+      "generatorLine": 435,
+      "inOriginalAndProposedManifest": true,
+      "materializationAccepted": false
+    },
+    "sourceListsExactToTreeRuleAndBothRootBodies": true,
+    "resourceListsExactToTreeRulePlusUnconditionalZIPAndBothRootBodies": true,
+    "sourceLine": {
+      "bytes": 46594,
+      "sha256": "bee41da3a7a775fc516943f83ba0b71d80f98e36f748b62023af541ca1d9a83f"
+    },
+    "resourceLine": {
+      "bytes": 2992,
+      "sha256": "2a84ee4a55a582a9893e597a1c30992e6be2bdbc260787752f40e52f40320a00"
+    },
+    "sourcePathVector": {
+      "bytes": 45812,
+      "sha256": "d7c217b45503d7b6f78d25ded9a0cf2e78541b9fbccdf6f701fed780571058e9"
+    },
+    "resourcePaths": [
+      "RuntimeHostResources.zip",
+      "Downstream/AgentDiagnostics/HanlinDiagnosticsBuildProvenance.json",
+      "Downstream/AgentSkills/Analysis/Resources/LICENSE.OpenClaw.JSON5.txt",
+      "Downstream/AgentSkills/Analysis/Resources/LICENSE.OpenClaw.Semver.txt",
+      "Downstream/AgentSkills/Analysis/Resources/LICENSE.OpenClaw.txt",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_native_contract.mjs",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_native_probe.mjs",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_policy.mjs",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_policy_native_contract.mjs",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_policy_native_probe.mjs",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_policy_probe.mjs",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_policy_provenance.json",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_policy_test_selection.json",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_policy_upstream_shim.mjs",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_policy_upstream_tests.mjs",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_provenance.json",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_requirements.js",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_openclaw_upstream_requirements_tests.js",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_python_ast.py",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_python_manifest.py",
+      "Downstream/AgentSkills/Analysis/Resources/hanlin_typescript_ast.mjs",
+      "Downstream/RuntimeCore/Python/Resources/HanlinPythonCACertificates.LICENSE.txt",
+      "Downstream/RuntimeCore/Python/Resources/HanlinPythonCACertificates.json",
+      "Downstream/RuntimeCore/Python/Resources/HanlinPythonCACertificates.pem",
+      "Downstream/RuntimeCore/Python/Resources/HanlinPythonExecution.py",
+      "Downstream/RuntimeCore/Python/Resources/HanlinPythonNativeExtensions.json",
+      "Downstream/RuntimeCore/Python/Resources/HanlinPythonPackaging.lock.json",
+      "Downstream/RuntimeCore/Python/Resources/HanlinPythonPackaging.py",
+      "Downstream/RuntimeCore/Python/Resources/Vendor/installer-1.1.0-py3-none-any.whl",
+      "Downstream/RuntimeCore/Python/Resources/Vendor/packaging-26.3-py3-none-any.whl",
+      "Downstream/RuntimeCore/Python/Resources/Vendor/pyproject_hooks-1.3.3-py3-none-any.whl",
+      "Downstream/RuntimeCore/Python/Resources/Vendor/resolvelib-1.2.1-py3-none-any.whl",
+      "Downstream/RuntimeCore/Python/Resources/hanlin_native-1.0.0-py3-none-any.whl",
+      "Downstream/RuntimeCore/Resources/RuntimeLinkDependencyNotices.txt",
+      "Downstream/RuntimeCore/Resources/RuntimeManifest.json",
+      "Resource/Refinement.json",
+      "Resource/UpdateNotes.json"
+    ],
+    "resourcePathVector": {
+      "bytes": 2673,
+      "sha256": "a29f32cc3a91a4bf602e5e3e20d96f6583ca573e01d984338ee8a8709f098b56"
+    },
+    "limitation": "Metadata membership and unchanged generated source/resource arrays only; no payload hash or actual generator/Swift evaluation of all797 tracked entries; no current RuntimeHostResources.zip acquisition or validation."
+  },
+  "shareConsistency": {
+    "canonicalBefore": "03e529d957542fc2952e69765d73a092a43a52dc",
+    "canonicalCurrent": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+    "canonicalCurrentModifiedByProposal": false,
+    "exactExistingInsertion": ", exclude: [\"SystemFixtures\"]",
+    "insertionBytes": 29,
+    "wholeCanonicalReverseExact": true,
+    "generatedExpansionBytes": 41,
+    "assessment": "This repairs a pre-existing generated-output inconsistency. It is not a newly introduced native/test exclusion and does not alter original test bodies or assertions. The corresponding old/current source SHA256 values were independently verified."
+  },
+  "APIAndBehavior": {
+    "noMissingConsumedPublicOperationsFound": 15,
+    "requiredPublicTypeRelationshipsPreserved": [
+      "Document: Element",
+      "Element: Node",
+      "Node: Equatable, Hashable",
+      "TextNode: Node",
+      "Elements: NSCopying"
+    ],
+    "actualHanlinTarget": "HanlinA2UI",
+    "actualHanlinConsumer": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinRichMediaStore.swift",
+    "notAcceptedAsParserCoverage": "HanlinComponentKitTests or a macOS-only build that compiles out UIKit-gated metadata tests.",
+    "importantChange": "SwiftSoup2.14.4 String parse overloads now select XML for a genuine XML declaration after optional leading BOM/whitespace. Old bba selected HTML unconditionally. This is confirmed source behavior, not an inferred equivalence.",
+    "affectedBoundary": "Hanlin accepts text/html and application/xhtml+xml. Notebook's original Converter requires doc.body(); XML-declared fragments without explicit body have a source-derived compatibility risk. Notebook already pins2.14.4, so this proposal does not newly upgrade that Notebook dependency.",
+    "additionalChangedImplementations": [
+      "Element.data() now includes descendant Comment contents, relevant to Notes style extraction.",
+      "Element.text(false) uses changed traversal/fast paths, relevant to exact preformatted whitespace."
+    ],
+    "existingOriginalSourceTests": {
+      "hanlinMetadataMethods": 4,
+      "hanlinMetadataTransactionMethods": 5,
+      "hanlinPlatformCondition": "canImport(UIKit)",
+      "notesRichImportMethods": 9,
+      "notesDirectParserMethods": 6,
+      "notesFormatStyleGuardMethods": 3,
+      "upstreamXMLFormatDetectionMethods": 5,
+      "allActualStatuses": "NOT_RUN"
+    },
+    "focusedGap": "No XML declaration fixture was found in the two inspected Hanlin metadata test files or the two NotesRichImport test files. The original owners must choose/assert the intended XHTML/fragment behavior; no consumer change or new test was authored here.",
+    "combinedGraphCompile": "NOT_RUN",
+    "dependencyResolution": "NOT_RUN",
+    "behaviorTests": "NOT_RUN",
+    "repositoryWideImportCompleteness": false
+  },
+  "originalTestAndGuidanceReadset": {
+    "receiptTests": {
+      "path": "Scripts/SDK/tests/test_manifest_receipt.py",
+      "gitBlob": "f4100435c07c2ea78894da111cc252eccebe6936",
+      "bytes": 3418,
+      "sha256": "e10bb9eb9af8dd9346567db6f17977dc07d89a48d17587723c6cf6f50dd38dda",
+      "declaredMethods": 5,
+      "actual": "NOT_RUN",
+      "scope": "Original provenance-check behavior; not SwiftSoup parser acceptance."
+    },
+    "AGENTS": {
+      "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013"
+    },
+    "projectGuidance": {
+      "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e"
+    }
+  },
+  "finalActionableSequence": [
+    "Root may integrate these exact three files into the already-scoped isolated Notebook/Hanlin candidate; preserve Main's bba cohort, all original consumer source, unrelated source owners and the untouched locks.",
+    "Use the existing original generator write/check and actual isolated resolver/compiler route; literal reconstruction is not an executed generator result.",
+    "Retain exact original consumer tests. Qualify the UIKit parser path separately from macOS-only compilation and resolve the XML-declaration test gap under the existing owner before claiming behavior compatibility.",
+    "Treat RuntimeHostResources.zip as the existing generated-resource prerequisite. The 37-entry resource list proves naming/unchanged generation, not presence or custody of all37 bodies."
+  ],
+  "noExecutionOrIntegration": {
+    "hostCalls": 0,
+    "sourceEdits": 0,
+    "dependencyInstallations": 0,
+    "tests": 0,
+    "trees": 0,
+    "commits": 0,
+    "refs": 0,
+    "locks": 0,
+    "ciDispatches": 0
+  },
+  "limits": [
+    "Full original generator/SWIFT manifest evaluation was not executed.",
+    "797 tracked app metadata entries were compared by path; their payloads were not all re-read. The original generated ZIP is absent from Git.",
+    "All three proposal bodies and every inverse/patch object were fully read and hash-joined; intermediate inverse identities are computed values, not asserted separately published blobs.",
+    "The old/new upstream comparison is capped and does not establish complete509-commit equivalence.",
+    "This peer is an independent source review; it grants no new host/native/ref authority."
+  ]
+}

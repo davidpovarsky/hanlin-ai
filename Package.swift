@@ -85,7 +85,7 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-log.git", revision: "96a2f8a0fa41e9e09af4585e2724c4e825410b91"),
         .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", revision: "a0ae212ebf6eab5f754c3129608bc5557637e605"),
         .package(url: "https://github.com/tree-sitter/swift-tree-sitter", revision: "08ef81eb8620617b55b08868126707ad72bf754f"),
-        .package(url: "https://github.com/scinfu/SwiftSoup", revision: "bba848db50462894e7fc0891d018dfecad4ef11e"),
+        .package(url: "https://github.com/scinfu/SwiftSoup", exact: "2.14.4"),
         .package(url: "https://github.com/SwiftyJSON/SwiftyJSON.git", exact: "5.0.1"),
         .package(url: "https://github.com/davidpovarsky/task-visualization-kit", revision: "c26ea9b07345e0950d2849830bb6e8883016d626"),
         .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git", revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"),
@@ -193,7 +193,8 @@ let package = Package(
         .testTarget(
             name: "HanlinMiniAppShareUITests",
             dependencies: [.target(name: "HanlinMiniAppShareUI"), .target(name: "HanlinShareExtensionUI"), .target(name: "HanlinScriptStore"), .target(name: "HanlinScriptExtensions"), .target(name: "HanlinScriptContracts"), .target(name: "HanlinPlatformContracts"), .target(name: "HanlinRichUI"), .target(name: "HanlinPresentationKit")],
-            path: "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests"
+            path: "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests",
+            exclude: ["SystemFixtures"]
         ),
         .target(
             name: "HanlinCameraCaptureUI",

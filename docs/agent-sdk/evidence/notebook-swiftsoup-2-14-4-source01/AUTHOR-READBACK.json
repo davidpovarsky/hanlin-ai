@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "ISOLATED_NOTEBOOK_SWIFTSOUP_SOURCE_PROPOSAL_AUTHOR_FULL_READBACK",
+  "author": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+  "status": "SOURCE_ONLY_GENERATOR_RESOLVER_TESTS_NOT_RUN",
+  "sourceReceipt": {
+    "gitBlob": "ddb712b4b8ac12fdc6607c5a30cf9d8bec4ac000",
+    "bytes": 47971,
+    "sha256": "687804d7964fc7979c12e34f99a990cd5abd96b1a266da7f73f5a62f58b78e31"
+  },
+  "objects": [
+    {
+      "role": "Packages/HanlinPresentationSDK/Package.swift",
+      "gitBlob": "71b5d445871e6c1ef1502729147fc94effdb18db",
+      "bytes": 6910,
+      "sha256": "226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b",
+      "wholeBodyMatch": true
+    },
+    {
+      "role": "Package.swift",
+      "gitBlob": "d3c299a4eaaab0fb563572aa52f79d2c2ef89b48",
+      "bytes": 105833,
+      "sha256": "c9803f630a2ff51057eb182b292df335ef943bf0461cb5a56f40324d3d8923d8",
+      "wholeBodyMatch": true
+    },
+    {
+      "role": "docs/agent-sdk/unified-package-manifest.json",
+      "gitBlob": "6625a8af3051b9eea0bf9d5d7e61004f9c22de96",
+      "bytes": 7409,
+      "sha256": "803dd5d937871448957333cd459a89ff8ea06997e182f1c35b8fbfb890fac422",
+      "wholeBodyMatch": true
+    },
+    {
+      "role": "strictPatch",
+      "gitBlob": "344833126d7f7ab2fafdff73ed85b54e74db5aa2",
+      "bytes": 4751,
+      "sha256": "a0a38b45e3924cffb44184f39cde2f81fa109003e99d7cbef29ff41e59ea8946",
+      "wholeBodyMatch": true
+    },
+    {
+      "role": "completeLiteralInverses",
+      "gitBlob": "cb98657c12792648cd9eb2afe426f25e71249d49",
+      "bytes": 7034,
+      "sha256": "b7c04ad8b8b53fd49013b7f7add7715eee5fdd9466e72972711eaeb66041e9ff",
+      "wholeBodyMatch": true
+    },
+    {
+      "role": "sourceReceipt",
+      "gitBlob": "ddb712b4b8ac12fdc6607c5a30cf9d8bec4ac000",
+      "bytes": 47971,
+      "sha256": "687804d7964fc7979c12e34f99a990cd5abd96b1a266da7f73f5a62f58b78e31",
+      "wholeBodyMatch": true
+    }
+  ],
+  "payloadCount": 6,
+  "payloadBytes": 179908,
+  "allSourceBodiesUnchangedAfterOperativePublication": true,
+  "strictForwardAndReverse": {
+    "paths": 3,
+    "groups": 5,
+    "hunks": 5
+  },
+  "independentPeer": "Not self-asserted. P owns separate consumed-API review; Root will sequence source peer.",
+  "operations": {
+    "host": 0,
+    "generator": 0,
+    "resolver": 0,
+    "tests": 0,
+    "tree": 0,
+    "commit": 0,
+    "ref": 0,
+    "lockEdit": 0
+  }
+}

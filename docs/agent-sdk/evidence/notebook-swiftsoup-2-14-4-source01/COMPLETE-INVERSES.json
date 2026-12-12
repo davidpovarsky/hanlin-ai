@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "kind": "ISOLATED_NOTEBOOK_SWIFTSOUP_ALIGNMENT_COMPLETE_LITERAL_INVERSES",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+  "tree": "45b7103e6429c25eb706424239f0d260a6c480a6",
+  "scope": "Source-only author derivation; no generator/resolver/build/test execution, commit/tree/ref mutation or lock edit.",
+  "offsets": "Zero-based UTF-8 byte offsets; characterOffset is separately recorded for the stored UTF-8 decoded strings.",
+  "paths": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+        "bytes": 6947,
+        "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+      },
+      "after": {
+        "gitBlob": "71b5d445871e6c1ef1502729147fc94effdb18db",
+        "bytes": 6910,
+        "sha256": "226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b"
+      },
+      "applyInOrder": [
+        {
+          "label": "Align canonical Presentation dependency with original Notebook exact 2.14.4",
+          "byteOffset": 1799,
+          "characterOffset": 1799,
+          "before": "revision: \"bba848db50462894e7fc0891d018dfecad4ef11e\"",
+          "after": "exact: \"2.14.4\"",
+          "beforeBytes": 52,
+          "afterBytes": 15,
+          "preimage": {
+            "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+            "bytes": 6947,
+            "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+          },
+          "postimage": {
+            "gitBlob": "71b5d445871e6c1ef1502729147fc94effdb18db",
+            "bytes": 6910,
+            "sha256": "226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b"
+          }
+        }
+      ],
+      "reverseOrder": [
+        0
+      ],
+      "wholeForwardAndReverseVerified": true
+    },
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+        "bytes": 105829,
+        "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69"
+      },
+      "after": {
+        "gitBlob": "d3c299a4eaaab0fb563572aa52f79d2c2ef89b48",
+        "bytes": 105833,
+        "sha256": "c9803f630a2ff51057eb182b292df335ef943bf0461cb5a56f40324d3d8923d8"
+      },
+      "applyInOrder": [
+        {
+          "label": "Original source_dependency exact requirement rendering",
+          "byteOffset": 7172,
+          "characterOffset": 7172,
+          "before": "revision: \"bba848db50462894e7fc0891d018dfecad4ef11e\"",
+          "after": "exact: \"2.14.4\"",
+          "beforeBytes": 52,
+          "afterBytes": 15,
+          "preimage": {
+            "gitBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+            "bytes": 105829,
+            "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69"
+          },
+          "postimage": {
+            "gitBlob": "848f38a30bf1c0b070368a10d64a42ce68a8a7c1",
+            "bytes": 105792,
+            "sha256": "ac426c70a4b10b1ede4b2ac27a16584bb98540f461c16b25bf1eb58f4d139a31"
+          }
+        },
+        {
+          "label": "Propagate unchanged canonical Share SystemFixtures exclusion using original target() rendering",
+          "byteOffset": 13568,
+          "characterOffset": 13568,
+          "before": "path: \"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests\"",
+          "after": "path: \"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests\",\n            exclude: [\"SystemFixtures\"]",
+          "beforeBytes": 71,
+          "afterBytes": 112,
+          "preimage": {
+            "gitBlob": "848f38a30bf1c0b070368a10d64a42ce68a8a7c1",
+            "bytes": 105792,
+            "sha256": "ac426c70a4b10b1ede4b2ac27a16584bb98540f461c16b25bf1eb58f4d139a31"
+          },
+          "postimage": {
+            "gitBlob": "d3c299a4eaaab0fb563572aa52f79d2c2ef89b48",
+            "bytes": 105833,
+            "sha256": "c9803f630a2ff51057eb182b292df335ef943bf0461cb5a56f40324d3d8923d8"
+          }
+        }
+      ],
+      "reverseOrder": [
+        1,
+        0
+      ],
+      "wholeForwardAndReverseVerified": true
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "e422a995bdf520a425912b9d20ce7d99aa8a7463",
+        "bytes": 7409,
+        "sha256": "dbc7e40894c86b6dd03ce90f5c16e0f4c005bb85031d03e67dd2f3e3b76b0aa8"
+      },
+      "after": {
+        "gitBlob": "6625a8af3051b9eea0bf9d5d7e61004f9c22de96",
+        "bytes": 7409,
+        "sha256": "803dd5d937871448957333cd459a89ff8ea06997e182f1c35b8fbfb890fac422"
+      },
+      "applyInOrder": [
+        {
+          "label": "Original generation receipt current Presentation input SHA256",
+          "byteOffset": 5366,
+          "characterOffset": 5366,
+          "before": "\"Packages/HanlinPresentationSDK/Package.swift\": \"a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586\"",
+          "after": "\"Packages/HanlinPresentationSDK/Package.swift\": \"226816a11fb31276944ca043be58d63e97f0f37fa9b2a577c32aa3f1bf21ea7b\"",
+          "beforeBytes": 114,
+          "afterBytes": 114,
+          "preimage": {
+            "gitBlob": "e422a995bdf520a425912b9d20ce7d99aa8a7463",
+            "bytes": 7409,
+            "sha256": "dbc7e40894c86b6dd03ce90f5c16e0f4c005bb85031d03e67dd2f3e3b76b0aa8"
+          },
+          "postimage": {
+            "gitBlob": "be2015ef870654c9c6be0c1e40a91c9d56b2c788",
+            "bytes": 7409,
+            "sha256": "abc9598cceecb40f2b42016f6f3017db8d1bac46333e88964f556204d3c1faf3"
+          }
+        },
+        {
+          "label": "Repair pre-existing original generation receipt Share input SHA256",
+          "byteOffset": 4297,
+          "characterOffset": 4297,
+          "before": "\"Packages/HanlinAppExtensionsSDK/Package.swift\": \"d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8\"",
+          "after": "\"Packages/HanlinAppExtensionsSDK/Package.swift\": \"d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd\"",
+          "beforeBytes": 115,
+          "afterBytes": 115,
+          "preimage": {
+            "gitBlob": "be2015ef870654c9c6be0c1e40a91c9d56b2c788",
+            "bytes": 7409,
+            "sha256": "abc9598cceecb40f2b42016f6f3017db8d1bac46333e88964f556204d3c1faf3"
+          },
+          "postimage": {
+            "gitBlob": "6625a8af3051b9eea0bf9d5d7e61004f9c22de96",
+            "bytes": 7409,
+            "sha256": "803dd5d937871448957333cd459a89ff8ea06997e182f1c35b8fbfb890fac422"
+          }
+        }
+      ],
+      "reverseOrder": [
+        1,
+        0
+      ],
+      "wholeForwardAndReverseVerified": true
+    }
+  ],
+  "strictPatch": {
+    "gitBlob": "344833126d7f7ab2fafdff73ed85b54e74db5aa2",
+    "bytes": 4751,
+    "sha256": "a0a38b45e3924cffb44184f39cde2f81fa109003e99d7cbef29ff41e59ea8946",
+    "hunks": 5,
+    "additions": 6,
+    "deletions": 5
+  }
+}

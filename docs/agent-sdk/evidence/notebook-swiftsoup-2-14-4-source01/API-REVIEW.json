@@ -1,0 +1,1241 @@
+{
+  "schemaVersion": 1,
+  "kind": "SWIFTSOUP_CONSUMED_API_AND_ORIGINAL_TEST_SOURCE_REVIEW",
+  "reviewer": "/root/presentation_sdk",
+  "verdict": "NO_MISSING_CONSUMED_PUBLIC_API_FOUND_BEHAVIOR_AND_BUILD_ACCEPTANCE_PENDING",
+  "authority": {
+    "scope": "Read-only source review for isolated Notebook/Hanlin dependency alignment. Main's bba cohort remains unchanged.",
+    "sourceAuthor": "/root/shortcuts_source",
+    "productSourceEdits": 0,
+    "refChanges": 0,
+    "lockChanges": 0,
+    "hostActions": 0,
+    "resolver": "NOT_RUN",
+    "compile": "NOT_RUN",
+    "tests": "NOT_RUN"
+  },
+  "cohorts": {
+    "hanlin": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "tree": "45b7103e6429c25eb706424239f0d260a6c480a6"
+    },
+    "notebook": {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "tree": "8178bc6a2151a09cf942fbf2d995958534e791a2"
+    },
+    "upstream": {
+      "repository": "scinfu/SwiftSoup",
+      "oldRevision": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "newTag": "2.14.4",
+      "newRevision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "rootPrimaryReceipt": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "4dd2a9d4c9e2fb9f7e5aba1e7b236da5b7ae2c95",
+        "bytes": 5504,
+        "sha256": "fae18b4fd353ceecd1b1ba6d83c51c2b076d913679d4af068a116bd2ce507022"
+      }
+    }
+  },
+  "manifestReadset": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "ref": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "path": "Packages/NotesSyncKit/Package.swift",
+      "gitBlob": "aec65feb2c750999919962eecd6b2d220ba9f6cd",
+      "bytes": 940,
+      "sha256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483"
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "ref": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "path": "Packages/NotesSyncKit/Package.resolved",
+      "gitBlob": "e2c583a0bca964ef26a95ae8af445e13d6494c0d",
+      "bytes": 387,
+      "sha256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77"
+    }
+  ],
+  "manifestAssessment": {
+    "correctHanlinConsumerTarget": "HanlinA2UI",
+    "correction": "HanlinComponentKitTests are not direct SwiftSoup parser acceptance. The canonical Presentation manifest assigns SwiftSoup to HanlinA2UI.",
+    "sourceDeclaredRequirements": {
+      "oldSwiftSoup": {
+        "tools": "5.9",
+        "macOS": "10.15",
+        "iOS": "13",
+        "watchOS": "6"
+      },
+      "newSwiftSoup": {
+        "tools": "6.0",
+        "macOS": "12",
+        "iOS": "13",
+        "watchOS": "6",
+        "tvOS": "13"
+      },
+      "hanlinPresentation": {
+        "tools": "6.2",
+        "macOS": "26",
+        "iOS": "27",
+        "swiftLanguageMode": "6"
+      },
+      "notebookNotesSyncKit": {
+        "tools": "6.0",
+        "macOS": "13",
+        "iOS": "16",
+        "swiftLanguageMode": "5 for listed targets"
+      }
+    },
+    "assessment": "The new dependency's source-declared tools/platform minima do not exceed these two inspected consuming manifests. This does not prove the complete combined graph resolves, compiles, or deploys.",
+    "retainedLibraryProductAndTarget": {
+      "name": "SwiftSoup",
+      "targetPath": "Sources",
+      "meaning": "Name/path identity only, not unchanged source contents."
+    },
+    "newProfileExecutable": "SwiftSoupProfile is added upstream; no consumer invocation is proposed.",
+    "externalUpstreamPackageDependencies": [],
+    "notebookPin": "Notebook already declares exact 2.14.4 and its inspected Package.resolved pins 8397a860c6955924b584c50c5265c6aac0970015. The proposed Hanlin alignment does not newly upgrade this Notebook pin.",
+    "limitedAncestryEvidence": "Root's compare reports ahead509 but returns250 commits and300 file rows. It is ancestry evidence, not complete API/behavior equivalence."
+  },
+  "scanScope": {
+    "hanlinA2UISwiftFiles": 28,
+    "completeWithinTarget": true,
+    "scopedSourcesTree": "b220d232f3461149fdab713a7994724d9992cdd3",
+    "actualDirectTargetConsumer": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinRichMediaStore.swift",
+    "notebookRichImportSourceFiles": 2,
+    "notebookOriginalTestFiles": 2,
+    "completePrimaryConsumerAndNotebookTestRows": 32,
+    "completePrimaryBytes": 203610,
+    "upstreamWholeSourceRows": 16,
+    "upstreamWholeSourceBytes": 452350,
+    "hanlinAppSupplementalFiles": 10,
+    "appScopedTree": "58ab343158d6d38cbe7aeed8e328b504deabd581",
+    "repositoryWideImportCompleteness": false,
+    "supplementalLimit": "Ten named app search/extraction candidates were fully read without a direct SwiftSoup import. The AI_Hanlin product assignment reported by Source is not cleared by this bounded target review. A default-branch code-search empty result is not fixed-6f1 completeness and is not used as such.",
+    "generatedRootManifestObservation": {
+      "attributedTo": "/root/shortcuts_source read-only handoff",
+      "gitBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+      "productAssignments": [
+        "HanlinA2UI at lines563-566",
+        "AI_Hanlin at line725"
+      ],
+      "applicationProducts": {
+        "path": "Scripts/SDK/application_products.json",
+        "gitBlob": "554e2c818a0917cd54eb9e40334aa332dc5b952b"
+      },
+      "notIndependentlyReviewedHere": "Generator/root consistency and Source's new five-group proposal."
+    }
+  },
+  "consumerReadset": [
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+      "bytes": 6063,
+      "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIContentLimits.swift",
+      "gitBlob": "b427ea9c59b8b7382914103a04b3d809095d5534",
+      "bytes": 328,
+      "sha256": "edb2bea244c8b95f676b98f44fbd492087269bb829f496b6a8d538a1cc686f72"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIFrameLifetime.swift",
+      "gitBlob": "efb206735a9bf4b9caf9fafed6656e94eb65016e",
+      "bytes": 1066,
+      "sha256": "0fe21ddac134899baedec4d656364ef8f29108b972f890b1cee06c87c1f77940"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift",
+      "gitBlob": "d5c95839ef4db32e044509a3b6b1b3073a9bec90",
+      "bytes": 5951,
+      "sha256": "a396b15bad93130e9853d2edbbeefba1cd843c4c774dbf3baa6adb88a7d38322"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UILocalMedia.swift",
+      "gitBlob": "5eea9fcd9c7ee1862472c21dca1491f00e8428bf",
+      "bytes": 1030,
+      "sha256": "492acbf8635e3049df17cdcbc737ade616d64e16a94225c7b7d8d906346884da"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift",
+      "gitBlob": "2a21d04be60607abdb34d2e98ef6dad39f9f9e60",
+      "bytes": 14380,
+      "sha256": "6ad4c82fe8b4038ebe84ad56c9b445cb116020192b4e54949efbd16e0c90eadc"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultProjectionSource.swift",
+      "gitBlob": "381f4640de03ef800fa270af19ece2d69f741149",
+      "bytes": 1582,
+      "sha256": "8b6da50e32d8e7ba2e15eafc3b77b51fa0eb98541592a361329c20e7eecdd3ab"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultView.swift",
+      "gitBlob": "ea8fc1fa172df7c75a2dd5634d741331588c752d",
+      "bytes": 1997,
+      "sha256": "a6e42ae91cf512c97a8c33520820dc41d4081be9184f02bc098ab1b960acf1b1"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UISession.swift",
+      "gitBlob": "308fff21307b6e526248f6ab5fe0a1161d16fda0",
+      "bytes": 11142,
+      "sha256": "5112a64aa5a2b4d45869f196348f6fce709345d62ba350d93e460344cf758d7d"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinChartCatalog.swift",
+      "gitBlob": "33e046c8c09344e15bed5ad74f4b254de79e121f",
+      "bytes": 4920,
+      "sha256": "834c8db5253102ec09cca8c589cb01245f9343e49902e87f731f17cc4ca8f6b0"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinChatContentProjection.swift",
+      "gitBlob": "c3bde0dd3f2535e0694ff6e1e600d505249168f6",
+      "bytes": 3586,
+      "sha256": "0bae6b919c4c5748f624944e637b02a1a8980af338b8ecb78fa94053f0638142"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinMapCatalog.swift",
+      "gitBlob": "fbe5842c2393e0fdba090b3e3c8c62cb562fb990",
+      "bytes": 5943,
+      "sha256": "a8524044cdf10d050a1fc93fd5bbc5e173c025d4786827b7a02f9c1c65e73eab"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinMediaCatalog.swift",
+      "gitBlob": "a30536b4ea66425e6f7d60f9e6dba4397282a44b",
+      "bytes": 4394,
+      "sha256": "6108621d78de614803ec9fb77f9effd4d89de5d71b4c51810047f47b4c116276"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinRichCatalog.swift",
+      "gitBlob": "c6448abca3dfa09b834c71d443190a0aaea1628a",
+      "bytes": 6406,
+      "sha256": "2df4ee05cf576cb7f62df03f831330d33da6ad31a737dc1566ef5b8348b16c66"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinA2UIMediaURLGate.swift",
+      "gitBlob": "ce17cce77780af8435bd22e3ea58a94ba58ab2b9",
+      "bytes": 3541,
+      "sha256": "45f28c080e1b300adc827285de82ae5a0781ab6004e430352a52177fc820c703"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinMediaAddressPolicy.swift",
+      "gitBlob": "429f70d0d96b88d396d81ecea3b86b85e06fefee",
+      "bytes": 1727,
+      "sha256": "007ae1313773d4232d763e7eae50cf459f2e5b01fb37fa46b10de85f53f102d1"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinMediaCatalogImplementation.swift",
+      "gitBlob": "561b8c28609b7ed4e2d1b00b46e2e0d50bb4a551",
+      "bytes": 2995,
+      "sha256": "caf80a136502e987f4ccbcea21110b2a6c45700ef0f60e1234240129577272e5"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinRemoteMediaURL.swift",
+      "gitBlob": "070d71cef695900241a4930603b7ab77b222bae4",
+      "bytes": 2202,
+      "sha256": "4d9fee9b710183ba3cbfa213b1b81b57fcdf8e024836a7f5a9894fc641f287ca"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinRichMediaStore.swift",
+      "gitBlob": "308fb2c4f8c211fabd7757220717636255e6090f",
+      "bytes": 21822,
+      "sha256": "8d26017863c4af5d85e0f8376bc46d77a379ba855bbdcf959fe91c791be98650"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinRichMediaViews.swift",
+      "gitBlob": "0d1725dcce9c33be1044377818756f2cd35d2b44",
+      "bytes": 16494,
+      "sha256": "2e925e17b445e484cac6ef2b7087876083829226b08bc0970d96781a833ff649"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinYouTubeDocument.swift",
+      "gitBlob": "efc550f56c093d5b1f0ada4203950112f3b25149",
+      "bytes": 2815,
+      "sha256": "87f70ec15cce329a397f1b81d13a6edb49d6d58ad9624dab9874aef497f951d3"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinYouTubePlayerView.swift",
+      "gitBlob": "c0aec57eb7d792868f5ed7c63166384a500268e5",
+      "bytes": 9743,
+      "sha256": "dbd82fbe26147da92a4a36cf4486b0d027e304db044f147913de2a294e220138"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinYouTubeVideo.swift",
+      "gitBlob": "a462d179346c77dbc1305345dbed105c417b5e8e",
+      "bytes": 3210,
+      "sha256": "24f6f96c6abe93ad399d3cee6408f44c401f352af5653a66c195ecae955b2e2e"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/RichCatalog/HanlinA2UIDataChart.swift",
+      "gitBlob": "b25de86704611e652e22289792c80dc8de049faf",
+      "bytes": 6137,
+      "sha256": "beaa41ee1c62208e3f60d3e8e92a9da0fcf24b2f06d2b7c4df4b47c2cdbfc04a"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/RichCatalog/HanlinA2UIDataTable.swift",
+      "gitBlob": "8f3d30c405fe3953bd9388c6bc9aada7a13e6953",
+      "bytes": 4163,
+      "sha256": "0f9c8d2eb3f26e704d9c652d63b1752a4097006b1ff8cde3cc403119dd82ad05"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/RichCatalog/HanlinA2UIMap.swift",
+      "gitBlob": "4061df5b0ad76a0f975d2c305b8a880a6b68d98d",
+      "bytes": 8664,
+      "sha256": "0da01be1c93faca9dbc8861917eff13ea3a2f081ef7a354f53fe890f89c1a9a3"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/RichCatalog/HanlinA2UIYouTubePreview.swift",
+      "gitBlob": "a9aae9113bb8b358e945e03649628a562b0d8aee",
+      "bytes": 1970,
+      "sha256": "63adb9d8d17a68be9a83770834a4db78e05c313eeb16df4dcbb2108550773935"
+    },
+    {
+      "role": "hanlinA2UI",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/RichCatalog/HanlinRichCatalogImplementation.swift",
+      "gitBlob": "934275ff53362b6f31b68e3603d55b5323e10272",
+      "bytes": 2060,
+      "sha256": "620835f9184236e7c5e94b3e95b594f4c212cbc2115e1e431e387522f5216e76"
+    },
+    {
+      "role": "notebook",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "ref": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "path": "Packages/NotesSyncKit/Sources/NotesRichImport/NotesRichArchive.swift",
+      "gitBlob": "77906deb66609e5544b174ce7a4e110e6abf40a2",
+      "bytes": 31269,
+      "sha256": "2a4438d9cec2d03a5d35bc67e4afba5eee3ec260d5ec161cb7babd241e6f22f0"
+    },
+    {
+      "role": "notebook",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "ref": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "path": "Packages/NotesSyncKit/Sources/NotesRichImport/RichMarkdownStyle.swift",
+      "gitBlob": "883b8447c48cee18d12d9b33d9d7ccff4d4e2d47",
+      "bytes": 6794,
+      "sha256": "18b661afa3f924aecb640c55c677004cbec3f922b3b8b0cbbd9f854a2024d114"
+    },
+    {
+      "role": "notebook",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "ref": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "path": "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift",
+      "gitBlob": "aa4a5f0f3ba87f8102eaad25513ad23ae96ff7b5",
+      "bytes": 3647,
+      "sha256": "097f1d2d5b20186d45237b4fcb898ee9ee05f79a509057595d2d72a63d1c85ef"
+    },
+    {
+      "role": "notebook",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "ref": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "path": "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTests.swift",
+      "gitBlob": "0e161ecb2900a347ea935ddf2b61bd95c4c167a0",
+      "bytes": 5569,
+      "sha256": "e2225235bc3b592d83df722bf20ca59f54d79d7e922254fa0400ca31b0cf4401"
+    }
+  ],
+  "upstreamReadset": [
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "side": "old",
+      "path": "Sources/SwiftSoup.swift",
+      "gitBlob": "8b8b9e053f8a54fa8b8dcced4bee001630a6adaf",
+      "bytes": 9860,
+      "sha256": "4dd834ca4a22269053af03204a978db6a281f710d7be168bee58b67dd5b1d63a"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "side": "old",
+      "path": "Sources/Document.swift",
+      "gitBlob": "7021ba486748d7479a0114575aa371163fac0b8e",
+      "bytes": 19544,
+      "sha256": "5ac23274573762df1463876b225316c5c3a53fca42e52c8f667bfa8f0517c6a7"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "side": "old",
+      "path": "Sources/Element.swift",
+      "gitBlob": "1a2f91fb6e8e51c2d434ea09145bb89271edb3ed",
+      "bytes": 54357,
+      "sha256": "912d73f617f99039b584727da6c2bfa87bc26c95122c05307c156f9ab1a6f628"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "side": "old",
+      "path": "Sources/Elements.swift",
+      "gitBlob": "00593fc411974783b2e2e8613db056e72225e3a5",
+      "bytes": 17167,
+      "sha256": "b01b3427a82183a107a43e6a5259a962db8408f5e6578e1e80cc3db62e37410a"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "side": "old",
+      "path": "Sources/Node.swift",
+      "gitBlob": "545c17db9b82614d06bb007a9154778d3551faa7",
+      "bytes": 32007,
+      "sha256": "f8379eb28613f9a0f7e45f4a909ea2ac69b3c00e4465b2c6980982616f5b7e56"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "side": "old",
+      "path": "Sources/TextNode.swift",
+      "gitBlob": "91ce38eba529e5f3a8b536f88601a9c2d0a7b8b2",
+      "bytes": 8559,
+      "sha256": "e0e05846d0c33b8658213a60cae6d402de9da93c16551d9f6e51992735dc712a"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+      "side": "new",
+      "path": "Sources/SwiftSoup.swift",
+      "gitBlob": "b0f97f0fd14cb4b4d5aabaacac3d9e6a5428cf50",
+      "bytes": 19217,
+      "sha256": "dd251e3ddd309351312ded4adbd2bbc231b11ee6bb97d69eaff4bfc9c2302489"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+      "side": "new",
+      "path": "Sources/Document.swift",
+      "gitBlob": "28b6c721a1d483c992a6bb48f6a9302cf83399c8",
+      "bytes": 35460,
+      "sha256": "3945f49b024700b6213c5f11f362737d1aba91506c52084a2d0cc4e5907b293d"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+      "side": "new",
+      "path": "Sources/Element.swift",
+      "gitBlob": "5c48f95892903240ba103ca57e94a12a7056995f",
+      "bytes": 133160,
+      "sha256": "0f46f14ceb405f2f31666e824aa28b4331d8ab6e73b4956b8a4ee1d33d949bb8"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+      "side": "new",
+      "path": "Sources/Elements.swift",
+      "gitBlob": "f8bd21d1557b8c2fc432e87245022a874bf47b0c",
+      "bytes": 24002,
+      "sha256": "ed5ae41af5175344802af90e21ceb57fcfdc6410f3682cd45e09c7f9fa2c1270"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+      "side": "new",
+      "path": "Sources/Node.swift",
+      "gitBlob": "e7c6d41307bf9a6e56393b9f445f2f209836044d",
+      "bytes": 50819,
+      "sha256": "89664fe3618044e683e63dd5a17070c7bed75e574ef782cc73f7c141f23caa90"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+      "side": "new",
+      "path": "Sources/TextNode.swift",
+      "gitBlob": "095d81ea48ce224c936c0633ad421e7f61b30b5a",
+      "bytes": 15935,
+      "sha256": "8748e3f880a2d9aef52006bcfd13b99aeec7b558ad13a7c1a6a33fa51c393027"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "side": "old",
+      "path": "Sources/Parser.swift",
+      "gitBlob": "6f9d78124e86b51367edf6bda61a078388effcd7",
+      "bytes": 7685,
+      "sha256": "5718b7197861a1d7892cfab51828b54479f235ae6da07f1d0828103eefe45f88"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "side": "old",
+      "path": "Sources/XmlTreeBuilder.swift",
+      "gitBlob": "d33a1402430abd5108a71f1ebcc9ff1ef7dae153",
+      "bytes": 5730,
+      "sha256": "904dfea63f6bbd92c3ad7e54e1829ef9d989aa78da2ab8c0db7b83ac2cbdd0bd"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+      "side": "new",
+      "path": "Sources/Parser.swift",
+      "gitBlob": "66ddaa0d1e2ca8a7212ce193d03f599cd26343b4",
+      "bytes": 10509,
+      "sha256": "c06d5640b27dac2ee2587e54430241215ec447ab4f2affb52b7677bceae91e0a"
+    },
+    {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+      "side": "new",
+      "path": "Sources/XmlTreeBuilder.swift",
+      "gitBlob": "3817e5ff27a56034fe15da5e3bbf573c526c8649",
+      "bytes": 8339,
+      "sha256": "da09795a97dcb50c0693fb1fa48a368d13f1696612ee9355150027fb35aec233"
+    }
+  ],
+  "apiMatrix": [
+    {
+      "name": "SwiftSoup.parse(_:_:)",
+      "file": "SwiftSoup.swift",
+      "oldLine": 19,
+      "newLine": 20,
+      "signature": "public func parse(_ html: String, _ baseUri: String) throws -> Document",
+      "consumers": [
+        "HanlinRichMediaStore.parseMetadata"
+      ],
+      "assessment": "Signature retained; default String parser changes to XML for a declaration prefix.",
+      "oldBlob": "8b8b9e053f8a54fa8b8dcced4bee001630a6adaf",
+      "newBlob": "b0f97f0fd14cb4b4d5aabaacac3d9e6a5428cf50",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/SwiftSoup.swift#L19",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/SwiftSoup.swift#L20"
+    },
+    {
+      "name": "SwiftSoup.parse(_:)",
+      "file": "SwiftSoup.swift",
+      "oldLine": 46,
+      "newLine": 103,
+      "signature": "public func parse(_ html: String) throws -> Document",
+      "consumers": [
+        "NotesRichArchive.Converter.init"
+      ],
+      "assessment": "Signature retained; new overload delegates to automatic String format detection.",
+      "oldBlob": "8b8b9e053f8a54fa8b8dcced4bee001630a6adaf",
+      "newBlob": "b0f97f0fd14cb4b4d5aabaacac3d9e6a5428cf50",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/SwiftSoup.swift#L46",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/SwiftSoup.swift#L103"
+    },
+    {
+      "name": "Element.select(_:)",
+      "file": "Element.swift",
+      "oldLine": 313,
+      "newLine": 827,
+      "signature": "public func select(_ cssQuery: String) throws -> Elements",
+      "consumers": [
+        "HanlinRichMediaStore.parseMetadata",
+        "NotesRichArchive.Converter"
+      ],
+      "assessment": "Signature retained; inherited by Document. Query/parser internals are not behaviorally qualified by this review.",
+      "oldBlob": "1a2f91fb6e8e51c2d434ea09145bb89271edb3ed",
+      "newBlob": "5c48f95892903240ba103ca57e94a12a7056995f",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Element.swift#L313",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Element.swift#L827"
+    },
+    {
+      "name": "Elements.first()",
+      "file": "Elements.swift",
+      "oldLine": 508,
+      "newLine": 643,
+      "signature": "open func first() -> Element?",
+      "consumers": [
+        "HanlinRichMediaStore.parseMetadata"
+      ],
+      "assessment": "Signature and first-or-nil intent retained; implementation changes to Array.first.",
+      "oldBlob": "00593fc411974783b2e2e8613db056e72225e3a5",
+      "newBlob": "f8bd21d1557b8c2fc432e87245022a874bf47b0c",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Elements.swift#L508",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Elements.swift#L643"
+    },
+    {
+      "name": "Node.attr(_:)",
+      "file": "Node.swift",
+      "oldLine": 132,
+      "newLine": 240,
+      "signature": "open func attr(_ attributeKey: String) throws -> String",
+      "consumers": [
+        "HanlinRichMediaStore.parseMetadata",
+        "NotesRichArchive.Converter"
+      ],
+      "assessment": "Signature retained; new Element override at line606 preserves the String signature. Storage/selection semantics require consumer coverage.",
+      "oldBlob": "545c17db9b82614d06bb007a9154778d3551faa7",
+      "newBlob": "e7c6d41307bf9a6e56393b9f445f2f209836044d",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Node.swift#L132",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Node.swift#L240"
+    },
+    {
+      "name": "Document.title()",
+      "file": "Document.swift",
+      "oldLine": 84,
+      "newLine": 124,
+      "signature": "public func title() throws -> String",
+      "consumers": [
+        "HanlinRichMediaStore.parseMetadata"
+      ],
+      "assessment": "Signature and the inspected title method body retained; delegated parser/text behavior can still change.",
+      "oldBlob": "7021ba486748d7479a0114575aa371163fac0b8e",
+      "newBlob": "28b6c721a1d483c992a6bb48f6a9302cf83399c8",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Document.swift#L84",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Document.swift#L124"
+    },
+    {
+      "name": "Document.body()",
+      "file": "Document.swift",
+      "oldLine": 76,
+      "newLine": 116,
+      "signature": "public func body() -> Element?",
+      "consumers": [
+        "NotesRichArchive.Converter.markdown"
+      ],
+      "assessment": "Signature and inspected findFirstElementByTagName body retained; XML parser need not synthesize a body.",
+      "oldBlob": "7021ba486748d7479a0114575aa371163fac0b8e",
+      "newBlob": "28b6c721a1d483c992a6bb48f6a9302cf83399c8",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Document.swift#L76",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Document.swift#L116"
+    },
+    {
+      "name": "Elements.array()",
+      "file": "Elements.swift",
+      "oldLine": 582,
+      "newLine": 719,
+      "signature": "open func array() -> Array<Element>",
+      "consumers": [
+        "NotesRichArchive.Converter"
+      ],
+      "assessment": "Signature and inspected return-this implementation retained.",
+      "oldBlob": "00593fc411974783b2e2e8613db056e72225e3a5",
+      "newBlob": "f8bd21d1557b8c2fc432e87245022a874bf47b0c",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Elements.swift#L582",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Elements.swift#L719"
+    },
+    {
+      "name": "Element.data()",
+      "file": "Element.swift",
+      "oldLine": 1137,
+      "newLine": 2276,
+      "signature": "public func data() -> String",
+      "consumers": [
+        "NotesRichArchive.Converter.init style extraction"
+      ],
+      "assessment": "Signature retained; new traversal adds descendant Comment contents to DataNode contents.",
+      "oldBlob": "1a2f91fb6e8e51c2d434ea09145bb89271edb3ed",
+      "newBlob": "5c48f95892903240ba103ca57e94a12a7056995f",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Element.swift#L1137",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Element.swift#L2276"
+    },
+    {
+      "name": "Element.tagName()",
+      "file": "Element.swift",
+      "oldLine": 73,
+      "newLine": 457,
+      "signature": "open func tagName() -> String",
+      "consumers": [
+        "NotesRichArchive.Converter"
+      ],
+      "assessment": "Signature retained; parser case/structure semantics remain material.",
+      "oldBlob": "1a2f91fb6e8e51c2d434ea09145bb89271edb3ed",
+      "newBlob": "5c48f95892903240ba103ca57e94a12a7056995f",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Element.swift#L73",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Element.swift#L457"
+    },
+    {
+      "name": "Node.getChildNodes()",
+      "file": "Node.swift",
+      "oldLine": 302,
+      "newLine": 436,
+      "signature": "open func getChildNodes() -> Array<Node>",
+      "consumers": [
+        "NotesRichArchive.Converter"
+      ],
+      "assessment": "Signature and inspected return-childNodes implementation retained.",
+      "oldBlob": "545c17db9b82614d06bb007a9154778d3551faa7",
+      "newBlob": "e7c6d41307bf9a6e56393b9f445f2f209836044d",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Node.swift#L302",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Node.swift#L436"
+    },
+    {
+      "name": "TextNode.getWholeText()",
+      "file": "TextNode.swift",
+      "oldLine": 79,
+      "newLine": 113,
+      "signature": "open func getWholeText() -> String",
+      "consumers": [
+        "NotesRichArchive.Converter"
+      ],
+      "assessment": "Signature retained; underlying text storage implementation differs.",
+      "oldBlob": "91ce38eba529e5f3a8b536f88601a9c2d0a7b8b2",
+      "newBlob": "095d81ea48ce224c936c0633ad421e7f61b30b5a",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/TextNode.swift#L79",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/TextNode.swift#L113"
+    },
+    {
+      "name": "Element.text(trimAndNormaliseWhitespace:)",
+      "file": "Element.swift",
+      "oldLine": 1011,
+      "newLine": 2003,
+      "signature": "public func text(trimAndNormaliseWhitespace: Bool = true) throws -> String",
+      "consumers": [
+        "NotesRichArchive.Converter preformatted-code rendering"
+      ],
+      "assessment": "Signature retained; new fast/raw traversal is not asserted byte-equivalent for whitespace or line boundaries.",
+      "oldBlob": "1a2f91fb6e8e51c2d434ea09145bb89271edb3ed",
+      "newBlob": "5c48f95892903240ba103ca57e94a12a7056995f",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Element.swift#L1011",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Element.swift#L2003"
+    },
+    {
+      "name": "Element.children()",
+      "file": "Element.swift",
+      "oldLine": 255,
+      "newLine": 771,
+      "signature": "open func children() -> Elements",
+      "consumers": [
+        "NotesRichArchive.Converter table rendering"
+      ],
+      "assessment": "Signature retained; meaningful table tests remain required.",
+      "oldBlob": "1a2f91fb6e8e51c2d434ea09145bb89271edb3ed",
+      "newBlob": "5c48f95892903240ba103ca57e94a12a7056995f",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Element.swift#L255",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Element.swift#L771"
+    },
+    {
+      "name": "Node.hasAttr(_:)",
+      "file": "Node.swift",
+      "oldLine": 167,
+      "newLine": 282,
+      "signature": "open func hasAttr(_ attributeKey: String) -> Bool",
+      "consumers": [
+        "NotesRichArchive.Converter"
+      ],
+      "assessment": "Signature retained; underlying attribute implementation differs.",
+      "oldBlob": "545c17db9b82614d06bb007a9154778d3551faa7",
+      "newBlob": "e7c6d41307bf9a6e56393b9f445f2f209836044d",
+      "oldSourceURL": "https://github.com/scinfu/SwiftSoup/blob/bba848db50462894e7fc0891d018dfecad4ef11e/Sources/Node.swift#L167",
+      "newSourceURL": "https://github.com/scinfu/SwiftSoup/blob/8397a860c6955924b584c50c5265c6aac0970015/Sources/Node.swift#L282"
+    }
+  ],
+  "preservedPublicTypes": [
+    "Document: Element",
+    "Element: Node",
+    "Node: Equatable, Hashable",
+    "TextNode: Node",
+    "Elements: NSCopying"
+  ],
+  "consumerBehavior": {
+    "hanlin": {
+      "sourceBlob": "308fb2c4f8c211fabd7757220717636255e6090f",
+      "parseLines": [
+        372,
+        392
+      ],
+      "mimeLines": [
+        324,
+        335
+      ],
+      "calls": "parse(String, baseURI), CSS select, first, attr and title",
+      "output": "Bounded Sendable metadata values; DOM is local to the original @concurrent parser function.",
+      "boundaries": [
+        "The entire file and direct metadata tests are conditional on canImport(UIKit).",
+        "The existing route admits text/html and application/xhtml+xml, so XHTML/XML-declaration semantics are relevant.",
+        "Approved source URL, relative-image URL admission, metadata size boundaries and original cancellation/lifetime logic are unchanged by a manifest-only proposal."
+      ]
+    },
+    "notebook": {
+      "sourceBlob": "77906deb66609e5544b174ce7a4e110e6abf40a2",
+      "parseLine": 150,
+      "styleDataLine": 154,
+      "requiredBodyLine": 499,
+      "preTextLine": 406,
+      "calls": "parse(String), Document/Element/Node/TextNode traversal, style-data extraction and table queries",
+      "output": "Private synchronous Converter owns DOM; public result uses value data.",
+      "bounds": "Original archive32MiB/HTML8MiB, node100000/depth128, CSS512KiB/2048rules and table512rows/64columns remain source-defined; not newly qualified by this review."
+    }
+  },
+  "findings": [
+    {
+      "id": "XML_FORMAT_DETECTION",
+      "severity": "Behavior acceptance prerequisite",
+      "sourceStatus": "Confirmed implementation change; affected consumer outcome is source-derived, not executed.",
+      "old": {
+        "file": "Sources/SwiftSoup.swift",
+        "blob": "8b8b9e053f8a54fa8b8dcced4bee001630a6adaf",
+        "lines": [
+          19,
+          47
+        ],
+        "behavior": "Both consumed String overloads call HTML Parser.parse directly."
+      },
+      "current": {
+        "file": "Sources/SwiftSoup.swift",
+        "blob": "b0f97f0fd14cb4b4d5aabaacac3d9e6a5428cf50",
+        "lines": [
+          20,
+          24,
+          103,
+          104,
+          235,
+          262
+        ],
+        "behavior": "For format detection, String parsing ignores one leading BOM and following Character.isWhitespace; it chooses XML for the case-sensitive <?xml prefix followed by end-of-input, space, tab, CR, LF, ? or >. The original input is still passed to the selected parser. Other xml-prefixed processing instructions do not qualify."
+      },
+      "builder": {
+        "blob": "3817e5ff27a56034fe15da5e3bbf573c526c8649",
+        "lines": [
+          11,
+          27,
+          48,
+          51
+        ],
+        "behavior": "XML builder preserves case and XML structure rather than applying HTML DOM normalization."
+      },
+      "consumerConsequence": "Hanlin now parses declaration-prefixed accepted HTML/XHTML using XML rules. NotesRichArchive requires doc.body(); a declaration-prefixed HTML fragment without an explicit body may no longer receive the implicit body HTML parsing supplied. Notebook already uses2.14.4, so this is an existing Notebook behavior boundary, not a new Notebook regression caused by Hanlin alignment.",
+      "existingCoverageGap": "No literal XML declaration fixture exists in the two inspected Hanlin metadata test files or the two NotesRichImport test files.",
+      "upstreamSourceTest": {
+        "repository": "scinfu/SwiftSoup",
+        "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+        "path": "Tests/SwiftSoupTests/XmlFormatDetectionTest.swift",
+        "gitBlob": "a721b58f925e211a4ae2e0130c3923ea35f63599",
+        "bytes": 2626,
+        "sha256": "fbb8fce9f14ee1e8c3f257f3e7724c73af16e7f69186c75606ffdc090f171028",
+        "declaredMethods": 5,
+        "methods": [
+          "testUtf8BomBeforeXmlDeclaration",
+          "testProcessingInstructionsWithXmlPrefixDoNotSelectXmlParser",
+          "testDeclarationWhitespaceAndToleratedEndings",
+          "testShortAndNonXmlBomInputStaysHtml",
+          "testExplicitHtmlStillOverridesBomAndXmlDeclaration"
+        ],
+        "actual": "NOT_RUN"
+      },
+      "decision": "Do not label all HTML parsing behavior equivalent. Preserve the original consumers unless their owner deliberately specifies HTML-only versus XML-aware input and adds/runs a focused regression in existing suites."
+    },
+    {
+      "id": "DESCENDANT_COMMENT_DATA",
+      "severity": "Targeted behavior coverage",
+      "sourceStatus": "Confirmed implementation change; Notes style effect depends on parsed node kinds.",
+      "old": {
+        "blob": "1a2f91fb6e8e51c2d434ea09145bb89271edb3ed",
+        "lines": [
+          1137,
+          1148
+        ],
+        "behavior": "data() concatenates DataNode content and recursively visited Element data."
+      },
+      "current": {
+        "blob": "5c48f95892903240ba103ca57e94a12a7056995f",
+        "lines": [
+          2276,
+          2293
+        ],
+        "behavior": "data() also appends Comment contents in descendant order."
+      },
+      "consumerConsequence": "NotesRichArchive builds CSS from selected style elements via data(). Existing ordinary style fixtures do not establish behavior for comment-wrapped CSS or every XML node representation."
+    },
+    {
+      "id": "TEXT_AND_QUERY_INTERNALS",
+      "severity": "No declaration break found; behavior not equivalent by inspection",
+      "sourceStatus": "The consumed signatures remain, implementations are substantially different.",
+      "consumerConsequence": "Notes preformatted code uses text(false), text-node traversal and table selection. Existing original table/rich-run tests are meaningful; preserve their expected bytes and separately cover pre whitespace if claiming byte-equivalence."
+    }
+  ],
+  "tests": {
+    "hanlin": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+        "path": "AI_HLYTests/HanlinRichMediaMetadataTests.swift",
+        "gitBlob": "5327e2900de7a5b550549931e14efc0dceaf32f8",
+        "bytes": 4190,
+        "sha256": "7f3f6372f863d5d9a708000606a6e396db3936744db7b8e56254deb4cf2ea77c",
+        "declaredMethods": 4,
+        "scope": "Direct metadata parser behavior; UIKit conditional",
+        "methods": [
+          "fetchedSiteNamePreservesUnicodeAndEntities",
+          "absentSiteNameDoesNotInventAttribution",
+          "siteNameHasCharacterBound",
+          "siteNameCannotSupplantApprovedSource"
+        ],
+        "coverage": [
+          "Unicode and decoded entities",
+          "Missing, blank and absent attribute semantics; no invented attribution",
+          "256-character site-name boundary",
+          "Original source URL and image URL admission; title fallback"
+        ],
+        "actual": "NOT_RUN"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+        "path": "AI_HLYTests/HanlinRichMediaMetadataTransactionTests.swift",
+        "gitBlob": "3356ebdf4995380d3bce2185b131bd90dff9c601",
+        "bytes": 14184,
+        "sha256": "388ce5b177c1be6d2832de23cb417bf4e33993ef81f19542115ed422b6eca94a",
+        "declaredMethods": 5,
+        "scope": "Original metadata transaction/lifetime seam; UIKit conditional",
+        "methods": [
+          "concurrentConsumersShareOneParsedDocument",
+          "cancellingOneConsumerPreservesSharedParsing",
+          "cancelledParserCannotPublishOrReleaseNewRequest",
+          "parsingRemainsInsideOriginalAdmissionLimit",
+          "parserFailureReleasesTransactionForRetry"
+        ],
+        "coverage": [
+          "Shared real parser and cache",
+          "One-consumer cancellation",
+          "Stale parser result exclusion",
+          "Original admission limit",
+          "Failure permits retry"
+        ],
+        "actual": "NOT_RUN"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+        "path": "AI_HLYTests/HanlinRichMediaStoreConcurrencyTests.swift",
+        "gitBlob": "d032fc1a0f531424c060fea2b5be0ef93e3f445c",
+        "bytes": 15024,
+        "sha256": "5503407bdb350132c8e93a807786e98af334ae9fdf425dd39d4b5bdc0ad627e8",
+        "declaredMethods": 6,
+        "scope": "Supporting existing image/document lifetime suite, not six direct parser behavior tests",
+        "methods": [
+          "concurrentConsumersShareOnePublishedImage",
+          "documentAndImageKindsDoNotSharePayloads",
+          "cancellingOneConsumerDoesNotCancelAnother",
+          "cancelledDecoderCannotPublishOrReleaseNewRequest",
+          "decodingRemainsInsideOriginalAdmissionLimit",
+          "decoderFailureReleasesTransactionForRetry"
+        ],
+        "coverage": [
+          "Only documentAndImageKindsDoNotSharePayloads is singled out here for its actual HTML-document fixture; no full-suite acceptance inferred"
+        ],
+        "actual": "NOT_RUN"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+        "path": "AI_HLYTests/HanlinRemoteMediaURLTests.swift",
+        "gitBlob": "443456bd128512c31c52c46923bf865496d4558e",
+        "bytes": 11412,
+        "sha256": "f124340512cfdafea22d239391d0ae63e71e0a5a5d21aa2f7d727ac3e3ab2b0d",
+        "declaredMethods": 9,
+        "scope": "Supporting original URL admission tests, not SwiftSoup parser acceptance",
+        "methods": [
+          "acceptsPublicHTTPS",
+          "rejectsCredentialsAndOtherSchemes",
+          "rejectsLiteralNetworkAddresses",
+          "rejectsLocalNamesAndAmbiguousHosts",
+          "boundsURLAndHostLabels",
+          "preservesOpaqueSourceBytes",
+          "nativePlayersRejectYouTubeWebPages",
+          "nativePlayersKeepDirectMediaAndOriginalAdmission",
+          "resolvedDestinationsRejectPrivateSpecialAndTranslatedLocalAddresses"
+        ],
+        "coverage": [
+          "Existing source and remote-media URL policies remain unchanged by a dependency proposal"
+        ],
+        "actual": "NOT_RUN"
+      }
+    ],
+    "notebook": [
+      {
+        "role": "notebook",
+        "repository": "davidpovarsky/notebook-hebrew",
+        "ref": "4865dfb48e8311837b59f0d519ad08819304ab42",
+        "path": "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTests.swift",
+        "gitBlob": "0e161ecb2900a347ea935ddf2b61bd95c4c167a0",
+        "bytes": 5569,
+        "sha256": "e2225235bc3b592d83df722bf20ca59f54d79d7e922254fa0400ca31b0cf4401",
+        "declaredMethods": 5,
+        "parserMethods": [
+          "testWholeArchivePreservesRichRunsAndEmbeddedBytes",
+          "testUnsafeHTMLAndResourceURLsNeverBecomeActive"
+        ],
+        "formatOrStyleMethods": [
+          "testRejectsCorruptAndConflictingResources",
+          "testBoundedDataOnlyMarker",
+          "testAppleMarkdownDirectionWrapperRetainsMarkdownAndLiteralCode"
+        ],
+        "coverage": [
+          "Rich styled runs, Hebrew/RTL, entities, tables, image/PDF bytes and original archive preservation",
+          "Unsafe scripts and resource/link URLs",
+          "The last three methods are archive/style guards and are not counted as three extra parser cases"
+        ],
+        "actual": "NOT_RUN"
+      },
+      {
+        "role": "notebook",
+        "repository": "davidpovarsky/notebook-hebrew",
+        "ref": "4865dfb48e8311837b59f0d519ad08819304ab42",
+        "path": "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift",
+        "gitBlob": "aa4a5f0f3ba87f8102eaad25513ad23ae96ff7b5",
+        "bytes": 3647,
+        "sha256": "097f1d2d5b20186d45237b4fcb898ee9ee05f79a509057595d2d72a63d1c85ef",
+        "declaredMethods": 4,
+        "parserMethods": [
+          "testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns",
+          "testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes",
+          "testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection",
+          "testMaximumSupportedTableRetainsEveryCellAndSourceArchive"
+        ],
+        "formatOrStyleMethods": [],
+        "coverage": [
+          "Cell/paragraph boundaries",
+          "RTL and attachment identity",
+          "Explicit oversized-table refusal",
+          "Maximum supported table and exact original source archive retention"
+        ],
+        "actual": "NOT_RUN"
+      }
+    ],
+    "notebookDeclaredMethods": 9,
+    "notebookDirectParserMethods": 6,
+    "notebookFormatOrStyleGuardMethods": 3,
+    "upstreamFormatDetection": {
+      "repository": "scinfu/SwiftSoup",
+      "ref": "8397a860c6955924b584c50c5265c6aac0970015",
+      "path": "Tests/SwiftSoupTests/XmlFormatDetectionTest.swift",
+      "gitBlob": "a721b58f925e211a4ae2e0130c3923ea35f63599",
+      "bytes": 2626,
+      "sha256": "fbb8fce9f14ee1e8c3f257f3e7724c73af16e7f69186c75606ffdc090f171028",
+      "declaredMethods": 5,
+      "methods": [
+        "testUtf8BomBeforeXmlDeclaration",
+        "testProcessingInstructionsWithXmlPrefixDoNotSelectXmlParser",
+        "testDeclarationWhitespaceAndToleratedEndings",
+        "testShortAndNonXmlBomInputStaysHtml",
+        "testExplicitHtmlStillOverridesBomAndXmlDeclaration"
+      ],
+      "actual": "NOT_RUN"
+    },
+    "allExecution": "NOT_RUN"
+  },
+  "acceptancePlan": {
+    "sourceOnlyResult": "All15 enumerated consumed public operations and the five required public type relationships remain available at the inspected refs; no declaration-level source break found.",
+    "resolver": "Root/Notebook owner must qualify the actual isolated combined dependency graph and lock resolution. The existing Notebook lock is provenance, not a new resolver result.",
+    "notebookOriginalCommand": {
+      "argv": [
+        "swift",
+        "test",
+        "--package-path",
+        "Packages/NotesSyncKit",
+        "--filter",
+        "NotesRichArchiveTests|NotesRichArchiveTableTests"
+      ],
+      "basis": "Original package test target and nine existing method declarations; standard SwiftPM selection only, not an executed or newly admitted route.",
+      "expectedSourceCount": 9
+    },
+    "hanlinOriginalSelection": {
+      "files": [
+        "AI_HLYTests/HanlinRichMediaMetadataTests.swift",
+        "AI_HLYTests/HanlinRichMediaMetadataTransactionTests.swift"
+      ],
+      "methods": 9,
+      "platform": "UIKit-capable original app/test route",
+      "routeQualified": false,
+      "limit": "A macOS-only Notebook build or HanlinComponentKitTests run does not execute these UIKit-gated parser tests."
+    },
+    "focusedFollowupCases": [
+      "Owner-defined expected behavior for genuine XML-declared XHTML with lower-case body/meta/title and for XML-declared HTML fragments without body.",
+      "BOM/leading-whitespace declaration, ordinary HTML and xml-stylesheet negative detection; preserve original source/title/entity/image expectations.",
+      "Notes preformatted text whitespace/line boundaries and comment-wrapped style data if equivalence is claimed."
+    ],
+    "noNewHarness": true,
+    "noTestAuthoringInThisReview": true,
+    "noOptionalReplay": true
+  },
+  "supplementalAppReadset": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "AI_HLY/Services/ChatServices/AutomaticSearch/AutomaticSearchMigration.swift",
+      "gitBlob": "7d74f7d3f64f902b614f59d2e50b86267ef090cb",
+      "bytes": 4353,
+      "sha256": "3101c3ea76352d842b1060da2bd23919e74aa9b980fb273da22ef32eb3bf2281",
+      "directSwiftSoupImportFound": false
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "AI_HLY/Services/ChatServices/AutomaticSearch/AutomaticWebSearchCoordinator.swift",
+      "gitBlob": "fb6446d6d5fddf9dddd5fd5c833af052510c2ced",
+      "bytes": 20859,
+      "sha256": "202956851c3e17a6a70561b5bf3694acfa6ade1cd9fca22ea9719b4fbaf1cd6b",
+      "directSwiftSoupImportFound": false
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "AI_HLY/Services/ChatServices/AutomaticSearch/KeenablePublicSearchAdapter.swift",
+      "gitBlob": "e510531f257c8f533adbde1cacfe1ba613390f3f",
+      "bytes": 4785,
+      "sha256": "96c88b7fcc0de48e6b30570850fbd80f82a679499eb339fcf53cd363d4de9c54",
+      "directSwiftSoupImportFound": false
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "AI_HLY/Services/ChatServices/AutomaticSearch/TavilyKeylessSearchAdapter.swift",
+      "gitBlob": "a3927637a284fd4a364333786a5e58a17cf16e9a",
+      "bytes": 4769,
+      "sha256": "8143549a517e6717c85fb64e903a27958fd61cba875899ec38d7fb10a1154a68",
+      "directSwiftSoupImportFound": false
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "AI_HLY/Services/ChatServices/AutomaticSearch/WebSearchProviderProtocol.swift",
+      "gitBlob": "546bb51c4d893fc08d7dbe2610ea8ed5c6e10656",
+      "bytes": 4628,
+      "sha256": "2cb061ddfdd1536a417d630c6f776cf3bb9ec95328452afbbf20dc08337ef537",
+      "directSwiftSoupImportFound": false
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "AI_HLY/Services/ChatServices/AutomaticSearch/WebSearchRelevanceEvaluator.swift",
+      "gitBlob": "b217839e453a1367d58edce1cd7428fb0c67af0c",
+      "bytes": 6600,
+      "sha256": "2ec1352dcce9a19ede76148c540caf98a36dc076f7c2740015395656192a4158",
+      "directSwiftSoupImportFound": false
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "AI_HLY/Services/ChatServices/AutomaticSearch/WebSearchResult.swift",
+      "gitBlob": "34d7db717173d40f894e47ed69d0286d57a04411",
+      "bytes": 4026,
+      "sha256": "d3b69274d06eb3403c44a2ec1d2a78399baef65bc875b8888bd8af1e3887e751",
+      "directSwiftSoupImportFound": false
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "AI_HLY/Services/ChatServices/AutomaticSearch/YouKeylessSearchAdapter.swift",
+      "gitBlob": "48a4fb1f4f5b4b79f95df9b0be91ea6219c2d034",
+      "bytes": 6063,
+      "sha256": "d07f829a5896928f43bbbf4b49fa16e10f98f4d76cd6a6862525cf4d02305520",
+      "directSwiftSoupImportFound": false
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "AI_HLY/Services/ChatServices/FileContentExtraction.swift",
+      "gitBlob": "3594f4cabeb79a71425c679554b122e31ea62956",
+      "bytes": 6905,
+      "sha256": "ac844b3e5d2886e158a4d220c2296d89eee95539b5ad382b40b5d4a3c60ec175",
+      "directSwiftSoupImportFound": false
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "path": "AI_HLY/Services/ChatServices/WebSearchTool.swift",
+      "gitBlob": "9c462de3a7ddfb121916abc0d38753ae0f459ae6",
+      "bytes": 24944,
+      "sha256": "435a550ab05ef7785113fb8849a0e8019e32427338591a8fd53428a8c19a854b",
+      "directSwiftSoupImportFound": false,
+      "pathBinding": "Complete AI_HLY scoped tree"
+    }
+  ],
+  "sourceProposalBoundary": {
+    "attributedOnly": true,
+    "sourceAuthor": "/root/shortcuts_source",
+    "proposalPresentationBlob": "71b5d445871e6c1ef1502729147fc94effdb18db",
+    "proposalRootBlob": "d3c299a4eaaab0fb563572aa52f79d2c2ef89b48",
+    "proposalProvenance": "6625a8af3051b9eea0bf9d5d7e61004f9c22de96",
+    "scope": "This API report does not independently approve those proposal inverses, generated changes or the pre-existing Share exclusion/hash propagation.",
+    "sourceReceipt": "ddb712b4b8ac12fdc6607c5a30cf9d8bec4ac000",
+    "authorReadback": "89156edbb9e19d9c6d9015eb5b3634e5978b9814"
+  },
+  "limitations": [
+    "No host, compiler, resolver, simulator, CI or test command was run.",
+    "No whole-repository SwiftSoup import absence is asserted.",
+    "No complete509-commit behavioral equivalence is asserted.",
+    "No Main bba cohort, consumer source, generator, lock or ref was changed.",
+    "Existing test names/counts are source declarations, not actual pass counts."
+  ]
+}
