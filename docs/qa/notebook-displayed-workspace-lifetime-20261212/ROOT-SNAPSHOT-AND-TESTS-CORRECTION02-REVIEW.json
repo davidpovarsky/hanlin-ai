@@ -1,0 +1,54 @@
+{
+  "schema": "notebook.independent-source-review.v1",
+  "status": "SOURCE_CLEAR_NATIVE_TESTS_NOT_RUN",
+  "sealedAtUTC": "2026-12-12T04:02:11.937811+00:00",
+  "reviewer": "editor_ud_recovery",
+  "reviewedCommit": "5671a474a58ae86152ceee5ffc4f200044f3e443",
+  "reviewedParent": "19cda64d0af61271c1feea76de2bcfae132edbd1",
+  "priorReview": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/integrated-root-snapshot-review-01/REVIEW.json",
+    "sha256": "9865e1eace69a751e7643dcf7be0b2e1857210a65e66164fedf872664c9c549b"
+  },
+  "testSource": {
+    "path": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+    "sha256": "7d1efe1b6395203a9dc413cd229319a325feff68cfffdb3dbee44ea400224d31",
+    "methods": [
+      "configuredSourceIsNotAMountedOwnerAndCannotBeAdoptedByAnotherOwner",
+      "cancellationDoesNotReportDrainBeforeTheOriginalTaskActuallyFinishes",
+      "reentrantOriginalTaskClosesAdmissionWithoutCachingASelfJoinFailure",
+      "unboundDraftObserverJoinsBothActualEntriesOfTheSameActivation",
+      "rejectedLateRegistrationCancelsItsExactTaskAndCannotReuseCachedSuccess",
+      "terminalBoundaryJoinsAnExistingOperationAndPreservesItsCompletedReceipt",
+      "capturedRequestRevokersRunOnceAndAllRealDrainsFinishAfterFailure",
+      "realConversationViewBindsTheDisplayedOwnerAndTerminallyClosesItsCallbacks",
+      "terminalSnapshotCannotBeReplacedByALateRetainedStoreOrCallback",
+      "originalFinalWriterCommitsMessageOnlyInitializationWithoutANewPermit",
+      "replacedAuthorityCannotBeRefreshedByTerminalSnapshotRetirement",
+      "capturedSnapshotJoinDoesNotAdoptASuccessorWriteFailure",
+      "capturedSnapshotJoinRetainsTheOriginalFailureAfterAValidSuccessor",
+      "exactMessageSnapshotJoinDoesNotAdoptAPredecessorsStickyFailure"
+    ],
+    "executed": 0
+  },
+  "mechanicalProof": {
+    "threeExactCorrectionsReproduceWholeDescendantTestBytes": true,
+    "everyAssertionPreserved": true,
+    "sameOriginalFixtureAuthorityStoreContext": true,
+    "permanentInvalidationOnlyNegativeRetained": true,
+    "changedPaths": [
+      "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+      "docs/continuation-20261212/notebook-displayed-lifetime/ORIGINAL-BINDING-TEST-CORRECTION-01.json"
+    ],
+    "productionPathsChanged": 0
+  },
+  "contractFindingResolved": "Each successor test now uses the original authority admitLegacyWrite to replace its per-conversation Binding before joining the captured old queue; no permanent authority or access lease is resurrected. The old captured scope remains bound to its original Binding and fails the original identity check. All assertions remain intact.",
+  "productionConclusions": "The previously read two exact queued-item snapshot APIs, original controller capture boundaries, and final original-writer drain retain the SOURCE_CLEAR conclusion from review01. No production edits were needed.",
+  "remaining": "Actual original-app semantic build and native execution remain required. This review does not execute or claim any of the 14 root methods / 35 combined declared cases.",
+  "operations": {
+    "compiler": false,
+    "tests": false,
+    "Mac": false,
+    "productionMutation": false
+  },
+  "reviewToolIncident": "First mechanical reader counted the fixture admit helper as a test and stopped before writing any receipt. Corrected method extraction requires the original @Test annotation; no source or test execution changed."
+}

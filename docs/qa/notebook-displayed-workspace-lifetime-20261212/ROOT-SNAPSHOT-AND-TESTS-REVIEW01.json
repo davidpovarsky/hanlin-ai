@@ -1,0 +1,73 @@
+{
+  "schema": "notebook.independent-source-review.v1",
+  "status": "PRODUCTION_SOURCE_CLEAR_WITH_THREE_ROOT_TEST_FIXTURE_BLOCKERS",
+  "reviewedCommit": "19cda64d0af61271c1feea76de2bcfae132edbd1",
+  "integrationReceiptSHA256": "5acb026fb43902a9c1634bc43fbe899b599e932bdedba2d4266e09b48e45c4bd",
+  "reviewer": "editor_ud_recovery",
+  "scope": "Bounded review of the two queued-snapshot capture APIs, all 14 root lifetime/snapshot test methods, and their actual original controller/final-draft-drain seams. No full producer re-audit.",
+  "inspectedFiles": {
+    "AI_HLY/Downstream/ChatPresentation/HanlinOpenUIPresentation.swift": "a9f234652d38eee12c708ee461da52303626712d30b7f7ed1ebe196a65fd4e04",
+    "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift": "8139715f13878992c8c78689c17c5ea72508427361914f2b01013d573067704f",
+    "AI_HLY/Downstream/SDK/HanlinConversationController.swift": "a90ffdd89f6b56edcfaa5f2bb5695f70c65238f6ff2ee9b12eaa2c166cf49278",
+    "AI_HLY/Downstream/SDK/HanlinConversationView.swift": "9f5c5f11aea4458ceb2a7f5ddbb65e83643537280e061d72a5d7f225a330170e",
+    "AI_HLY/ChatView.swift": "decb4a62a60e53f82f384eeaa94e3b5e40b4e90dd36436d909b0d7b59278ad18",
+    "AI_HLY/Downstream/ChatInput/HanlinDraftPersistence.swift": "c1adc317c4301caf73ce44a821290fddad60acb1ed0130dadc1a1fa2e7805d3f",
+    "AI_HLY/Downstream/ChatCore/HanlinConversationMutation.swift": "691fb16a3679b470ad20e6b846cd6b3052dc17d63e84a960a98f0fbb94c09822",
+    "AI_HLYTests/HanlinConversationLifetimeTests.swift": "5dbf06bbd079943bf36754b63caea5ca164bf93a03aa146888681b861c809c6e"
+  },
+  "originalAPIProof": {
+    "AI_HLY/Downstream/ChatCore/HanlinApplicationLegacyWriteAuthority.swift": "758a6eb7c85ccbd79250e177cb339d40b5eac21d88c7225c05d2abcf3718193d",
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore.swift": "ca24e7b8b43e67b23b13bab529f9eeab04c23a6eae4d874d9646a74c95865e4d",
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore+LegacyCutover.swift": "0a56fc7ffc416fecba7f0c0d4fe542d86bbbe62051f1eb8b79d5519a1cac8135"
+  },
+  "productionConclusions": [
+    "PendingSnapshotWrite is explicitly MainActor-isolated and retains its own immutable completion Result plus continuations; removal from the current queue cannot erase the captured result.",
+    "Whole-queue capture snapshots the current item objects and prior failure. Exact-message capture filters original message/conversation object identities and intentionally excludes a predecessor global sticky error.",
+    "Actual controller capture occurs immediately after original state(for:) and before the first await, using projection.groupBeginMessage; cancellation captures again before references are cleared or a successor admitted.",
+    "All captured writes are joined even after one fails. A later queue's success/failure is not adopted by an already-captured closure.",
+    "Terminal callbacks freeze the actual original queued snapshot and do not refresh its authority scope. MainActor queue completion does not yield between global-waiter resumption and item completion.",
+    "The terminal ChatView drain preserves original request/task/operation/draft joins, pending rich writes, diagnostics, source checks, and first error while attempting all required cleanup.",
+    "Message-only initialization is committed through the SAME captured draft writer and original scope. Managed-row checks remain; a detached temporary does not receive a new save route."
+  ],
+  "finding": {
+    "severity": "test-blocker",
+    "title": "Three successor tests permanently invalidate the authority they later try to reuse",
+    "exactCause": "Fixture.admit() always calls the same let authority. Original invalidate() sets isInvalidated=true, clears bindings and revokes the exact access; admitLegacyWrite guards !isInvalidated and the store access is also permanently revoked. These three tests therefore throw before their intended successor assertions.",
+    "affected": [
+      {
+        "method": "replacedAuthorityCannotBeRefreshedByTerminalSnapshotRetirement",
+        "invalidatesAt": 452,
+        "impossibleReadmitAt": 453
+      },
+      {
+        "method": "capturedSnapshotJoinRetainsTheOriginalFailureAfterAValidSuccessor",
+        "invalidatesAt": 495,
+        "impossibleReadmitAt": 502
+      },
+      {
+        "method": "exactMessageSnapshotJoinDoesNotAdoptAPredecessorsStickyFailure",
+        "invalidatesAt": 523,
+        "impossibleReadmitAt": 529
+      }
+    ],
+    "existingReplacementContract": "The original authority admitLegacyWrite constructs and installs a NEW per-conversation Binding before awaiting the SAME original store admission (lines121-131). An old captured MutationScope fails bindings[binding.key] === binding (line243). This gives genuine replacement without resurrecting a permanently invalidated authority or fabricating a store/permit.",
+    "proposedMinimalChanges": [
+      "First test: remove invalidate(); retain its existing immediate try await f.admit().",
+      "Second test: move its existing later try await f.admit() to the invalidate() site, before joining the old capture.",
+      "Third test: move its existing later try await f.admit() to the invalidate() site, before joining the old capture.",
+      "Keep all assertions, same authority/store/access/rows, and permanently invalidated authority negative cases unchanged."
+    ],
+    "productionChangeRequired": false,
+    "reviewerAppliedChange": false
+  },
+  "validationBoundary": {
+    "rootMethodsRead": 14,
+    "rootMethodsExecuted": 0,
+    "compilerInvocation": false,
+    "MacAction": false,
+    "sourceMutation": false,
+    "testAcceptance": "NOT_RUN",
+    "limitation": "This is source review, not semantic Swift compilation or native acceptance. The corrected three fixtures must be reviewed at their exact descendant before source clearance of the test vector."
+  },
+  "sealedAtUTC": "2026-12-12T04:00:56.550997+00:00"
+}
