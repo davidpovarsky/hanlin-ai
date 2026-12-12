@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "disposition": "SOURCE_CLEAR",
+  "reviewer": "/root/editor_ud_recovery",
+  "scope": "Only the seven new test methods, their invoked original API shapes and fixture ownership; production review remains with root.",
+  "worktree": "/mnt/development/projects/notebook-torah-tool-contribution-5d1c1ec6",
+  "test": {
+    "path": "/mnt/development/projects/notebook-torah-tool-contribution-5d1c1ec6/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinTorahContributionTests.swift",
+    "sha256": "9a9a5dce578df451ac33952eb4fd8e756ce31ac5c52af35e0ea5c77d0c436ccc",
+    "bytes": 23947
+  },
+  "binding": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/torah-original-tool-contribution-01/SOURCE-BINDING01.json",
+    "sha256": "a29f82f116c6e4647ab436c61a1ee811fa48c4dbae777fd87501f25cf69dee9c"
+  },
+  "candidateSHA256": "c412bc0c8bd79b3f786a0e9936d13cb78283bee4f9d69cccdca846d46debb2ae",
+  "producer": "53b1c4d4f8ef155fa7553cf06a0471e94ba2e0aa",
+  "apiSources": [
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "sha256": "c8d9fe61f0258c304f2c81e83b0420e3fdc035157339143ea01e5abff95969d8",
+      "bytes": 92959
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+      "sha256": "727b64baf8cef11b5703bc62733de1dc6477377410668ce74bac711fbee67c53",
+      "bytes": 24268
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift",
+      "sha256": "fd308d1d583a0205fb1305677b87878d6e82396b21eb20082ddd335981be2f6f",
+      "bytes": 8843
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+      "sha256": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124",
+      "bytes": 9826
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationToolContributionTests.swift",
+      "sha256": "b1a2a5ea6e346ed7c6505c233d98ba898362e689d383a4083802bfa0cb3ee807",
+      "bytes": 28360
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolContributor.swift",
+      "sha256": "50226c8fa0a84a0f6e52f19c51d5e103146b6bdeffda9c5b45962c10db9a78d7",
+      "bytes": 18613
+    }
+  ],
+  "observations": [
+    "The fixture uses the sole registered Application context, its actual configured creation policy and an original conversation record. It does not create a second ModelContainer, credentials, model provider or Application owner.",
+    "The Host/Store/Session construction and direct original dispatcher invocation match the original H53 HanlinApplicationToolContributionTests pattern. The native Workspace/selection, Kit source and mounted lifetime are real. This is a targeted contribution API fixture, not evidence that the production application factory has run or that an end-to-end model request succeeded.",
+    "The current H53 constructor labels, catalog API, dispatcher arguments, execution result/effect states, displayed-lifetime binding and declared error cases match the test calls. The original contributor's search JSON uses the asserted searchedProviderIDs and failures providerID/code fields.",
+    "The refusing witness implements the original TorahHTTPTransport protocol. It records the original Sefaria GET/POST requests and supplies no network success or substitute provider. The held POST is resumed before cleanup waits for its actual task; cancellation is then checked at the original transport boundary.",
+    "The tests preserve original network denial, exact displayed provider scope, explicit duplicate-alias refusal, original service owners and callback forwarding. owner.runtime() creates a different original repository for the runtime replacement case, so its stale-source assertion has an actual identity change.",
+    "Fixture close releases the HTTP gate, cancels and joins recorded task bodies, drains the original Session, retires Kit/renderer/installation, joins provider registration and original workspace links, closes actual windows/NoteDocument and awaits original writer completion before deleting only its own row/files.",
+    "An original drain failure intentionally stops subsequent destructive row/file cleanup. The review does not relabel such a failure as a completed drain or successful teardown. Preference preimages are restored by teardown even when a fixture close reports failure.",
+    "The direct PinkhaKit test dependency selects the same existing original UnifiedDocuments root as NotebookTorahIntegration. No additional provider, runtime or dependency graph root was introduced for the HTTP witness."
+  ],
+  "newMethods": [
+    "testOriginalServicesAndCatalogKeepTheirActualOwners",
+    "testSearchUsesOriginalDispatcherAndSefariaTransport",
+    "testOriginalNetworkPolicyCannotBeBroadenedByTheContribution",
+    "testOnlyTheDisplayedOriginalProviderIsAdmitted",
+    "testOriginalDuplicateContributionIsAnExplicitRefusal",
+    "testRuntimeReplacementClosesTheCapturedSourceBeforeAnotherRead",
+    "testKitRetirementWhileOriginalSearchWaitsSuppressesPublication"
+  ],
+  "expectedMethodCount": 7,
+  "limitations": [
+    "All seven methods remain uncompiled and NOT_RUN.",
+    "No Swift parser, compiler, test, Mac operation or source mutation was performed by this review.",
+    "Existing15 and7 test bodies must remain exact; their current hashes are rechecked while sealing.",
+    "Runtime exposure, actual application readiness, full native fixture execution and producer acceptance remain separate."
+  ],
+  "reviewedFiles": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Package.swift",
+      "sha256": "d4dbec2d0c598d0f763178a7848e1b4d8dae5e72b0ecd7dd07c03deaec882b19",
+      "bytes": 5655
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinTorahContribution.swift",
+      "sha256": "a884a23cf27fae709ff0b48060cf305e80b77f550d28bc93634b174c5bd7394b",
+      "bytes": 5456
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift",
+      "sha256": "2adcacba637aeeac493f52658eb0b9c40d8f1b192ef7571b03eee94b14a91bf6",
+      "bytes": 11516
+    }
+  ],
+  "oldInputs": [
+    {
+      "name": "NotebookHanlinDisplayedLifetimeTests.swift",
+      "sha256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0",
+      "unchanged": true
+    },
+    {
+      "name": "NotebookHanlinNativeSourceAssociationTests.swift",
+      "sha256": "09773a2a013e497f27517de6ee87c841fa6c5647c49ed9871c0b0d6cfb5e03ef",
+      "unchanged": true
+    }
+  ],
+  "reviewedAtUTC": "2026-12-12T11:06:31.116312+00:00"
+}
