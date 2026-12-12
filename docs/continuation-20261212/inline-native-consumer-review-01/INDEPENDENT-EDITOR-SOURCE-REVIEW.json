@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR",
+  "at": "2026-12-12T10:14:21.584570+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "scope": "Independent bounded review of five new real native original RichDocument consumer fixtures against exact candidate production/API. This is source review, not compilation, native execution or a full product acceptance.",
+  "baseCommit": "6140096e2846ee76b83d97e2f717e43ba7574c79",
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/notebook-inline-native-commit-5d1c1ec6/Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineNativeStagingTests.swift",
+      "sha256": "01bd40bf4f5fdb3f7d9f633b529b46fd3f9c3c71a24f1d6817be22717da5d015",
+      "bytes": 16192
+    },
+    {
+      "path": "/mnt/development/projects/notebook-inline-native-commit-5d1c1ec6/Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift",
+      "sha256": "159f4579d9f79d8990fe9de4ae5c96d5eac3a16f71a503fcda7d44bfa56118ee",
+      "bytes": 19416
+    },
+    {
+      "path": "/mnt/development/projects/notebook-inline-native-commit-5d1c1ec6/Packages/NotebookHanlinMiniApps/Sources/NotebookMiniAppsHost/NotebookMiniAppsHost.swift",
+      "sha256": "591b5255ee42e26ee054e28890690995819e9caed152934638a0f4c2f202a0be",
+      "bytes": 18346
+    },
+    {
+      "path": "/mnt/development/projects/notebook-inline-native-commit-5d1c1ec6/Packages/NotebookHanlinMiniApps/Package.swift",
+      "sha256": "97f6c973a48159cfda33466bdda4d8d5c66cf3b7762799e6bd674037406e7312",
+      "bytes": 5450
+    },
+    {
+      "path": "/mnt/development/projects/notebook-inline-native-commit-5d1c1ec6/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "sha256": "3cc450f1e6e2363b370fdb429b2a32d0e676ba90e894da53527ac312c9eb6a02",
+      "bytes": 44597
+    },
+    {
+      "path": "/mnt/development/projects/notebook-inline-native-commit-5d1c1ec6/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+      "sha256": "f2d3e645ea2ec41e7685337595ea7798bf5ea8ecd20beb202e23d047f9b07302",
+      "bytes": 22087
+    }
+  ],
+  "oldConsumerFixtures": [
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineMiniAppsTests.swift",
+      "sha256": "74b9a706a670759b6aa4eb3dbbe2acf7e0c9e07e33a16bc56a2022c0415cf0e6",
+      "bytes": 18706,
+      "baseExact": true
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppActionOwnershipTests.swift",
+      "sha256": "85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5",
+      "bytes": 20556,
+      "baseExact": true
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppWebLinkTests.swift",
+      "sha256": "e9ae005829c569365828faa59deca5d6cae06ef98208ef0a6d93c67fbec05b00",
+      "bytes": 5817,
+      "baseExact": true
+    }
+  ],
+  "methods": [
+    "testOriginalAuthoringStagesConsecutiveRevisionsAndOnlyOuterFlushPersists",
+    "testAuthoritativeNativeRestoreRetiresOriginalAuthoringAndMountsCurrentSnapshot",
+    "testAppliedNativeEffectSurvivesSynchronousCloseAndTaskCancellation",
+    "testActualAppKitRefusalRetainsDraftAndAllowsExactOwnerRetry",
+    "testPublicBoundFactoryRequiresActualNativeSnapshotAndRevokesWithItsOwner"
+  ],
+  "coverage": [
+    {
+      "method": "testOriginalAuthoringStagesConsecutiveRevisionsAndOnlyOuterFlushPersists",
+      "obligation": "Actual original authoring stages two consecutive native full-reference revisions and updates the current RichDocument. The original on-disk note stays unchanged before the outer flush. An actual NoteDocument beginMove save hold must throw notDurable while retaining the exact native staged receipt; releasing the hold permits only the original outer flush to save and clear staging."
+    },
+    {
+      "method": "testAuthoritativeNativeRestoreRetiresOriginalAuthoringAndMountsCurrentSnapshot",
+      "obligation": "An authoritative original native restore changes the source and remounts a new original session. The retained old authoring closure must refuse as revoked, and the newly mounted current snapshot can produce its own valid next revision."
+    },
+    {
+      "method": "testAppliedNativeEffectSurvivesSynchronousCloseAndTaskCancellation",
+      "obligation": "The same actual Task stages an edit whose original native text-change delegate synchronously retires the editor and cancels that Task. The returned native staging error must preserve applied content and original commit; the captured native binding retains that commit, disk bytes remain original, and the retired session must not adopt the successor document."
+    },
+    {
+      "method": "testActualAppKitRefusalRetainsDraftAndAllowsExactOwnerRetry",
+      "obligation": "An actual NSTextViewDelegate refusal prevents native editing and yields notApplied(readOnly). Original renderer state/source/staging remain unchanged; commitPendingChanges retains the refusal. Restoring the original delegate permits a real retry that stages revision1 without claiming durable persistence."
+    },
+    {
+      "method": "testPublicBoundFactoryRequiresActualNativeSnapshotAndRevokesWithItsOwner",
+      "obligation": "The genuine public boundFactory constructs the original presentation through the exact editor-issued capability. A foreign duplicated reference and a replacement payload absent from the native note are rejected. The current native snapshot remains unchanged; original retirement revokes both access and presentation commit."
+    }
+  ],
+  "fixtureReview": {
+    "nativeObjects": "A real owned NoteDocument, EditorController/TextKit view and NSWindow are constructed. The same original makeContent/authoring/session/controller/presentation and public boundFactory are used; no fake native receipt, replacement runtime or parallel state store is added.",
+    "APIAndTarget": "The existing package test target already declares NotebookInlineMiniApps, NotebookKit, HanlinPresentationKit and HanlinRichUI; actual authoring constructor shapes are also used by the unchanged original fixture. The file is wholly guarded by os(macOS), and the package retains its Swift6 mode and macOS27 platform.",
+    "cleanup": "The sole explicit reentrant Task is awaited by its test. tearDown removes the test delegate callback, retires each actual editor, releases any owned NoteDocument move hold, closes notes/windows, awaits original NoteDocument.allWritten, then removes only the unique fixture-owned directories. The refusal delegate is restored with defer.",
+    "restorationOrder": "The reviewed original native refresh validates the restored payload through the current same-generation capability before revoking and remounting the renderer. The new test checks both old-authoring rejection and successful operation of the new current session.",
+    "effectVersusDurability": "Applied draft effects and their native commit remain distinct from renderer delivery and disk persistence. No test treats a prepared Format result, callback success, read-only refusal, cancellation or physical file write request as a durable ACK."
+  },
+  "findings": [],
+  "limits": [
+    "Five methods remain NOT_RUN and uncompiled; Swift/Apple API and generated host compatibility still require the coordinated original build/native route.",
+    "These are macOS in-process native editor/consumer fixtures, not a supported cross-process UI click or mounted web runtime acceptance.",
+    "Fullscreen runtime retention, mini-app instance producer implementation, durable assets and whole-product source composition are separate obligations.",
+    "The existing three consumer test files are preserved byte-for-byte; no accepted historical suite was rerun or transferred to this new candidate."
+  ],
+  "reviewerSourceMutation": false,
+  "reviewerTestsRun": false,
+  "reviewerMacAllocation": 0
+}
