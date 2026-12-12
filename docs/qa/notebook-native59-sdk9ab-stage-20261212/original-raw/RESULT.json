@@ -1,0 +1,118 @@
+{
+  "state": "PASS_EXACT_ORIGINAL_SDK9AB_STAGING",
+  "startedAt": "2026-12-12T08:45:14.162035+00:00",
+  "wholeSeconds": 240,
+  "commands": [
+    {
+      "label": "mac-stage-admission",
+      "pid": 1641267,
+      "pgid": 1641267,
+      "timeout": 30,
+      "returncode": 0,
+      "reaped": true,
+      "groupAbsent": true
+    },
+    {
+      "label": "copy-exact-source-and-control",
+      "pid": 1641271,
+      "pgid": 1641271,
+      "timeout": 180,
+      "returncode": 0,
+      "reaped": true,
+      "groupAbsent": true
+    },
+    {
+      "label": "mac-stage-verification",
+      "pid": 1641302,
+      "pgid": 1641302,
+      "timeout": 30,
+      "returncode": 0,
+      "reaped": true,
+      "groupAbsent": true
+    }
+  ],
+  "remoteInput": "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6",
+  "admission": {
+    "agentID": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+    "sourceRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+    "at": "2026-12-12T08:45:15.724142+00:00",
+    "stageStartedEpoch": 1797065115.724328,
+    "stageIdentity": {
+      "pid": 65141,
+      "ppid": 65138,
+      "pgid": 65141,
+      "birth": [
+        1797065115,
+        475137
+      ]
+    },
+    "stagePID": 65141,
+    "stagePGID": 65141,
+    "freeBeforeBytes": 13157994496,
+    "memory": {
+      "physicalBytes": 17179869184,
+      "pressureLevel": 1,
+      "freePercent": 58,
+      "availableEstimateBytes": 9964324126
+    },
+    "ownTotalNEWGiB": 0.25,
+    "ownStageRAMGiB": 0.25,
+    "actualPeers": {
+      "agentID": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+      "host": "Mac2",
+      "scope": "original-sdk9ab-install",
+      "startByEpoch": 1797065289,
+      "otherRAMBytes": 268435456,
+      "otherNEWBytes": 4194304,
+      "boundAt": "2026-12-12T08:45:14.108537+00:00",
+      "grantMessage": "msg-d58eaa14cd6549309d0877083d93450f",
+      "precedingPhysicalReturnSHA256": "0fc1d1bed853f354a430e790e5e4b3f172b03692ba946a17bbd79157f1a342fa",
+      "peerEvidence": [
+        {
+          "owner": "Mini",
+          "request": "hreq_d6d1b8bd810d4289",
+          "state": "unresolved historical actual scope, conservatively retained",
+          "ramBytes": 268435456,
+          "newBytes": 4194304
+        }
+      ],
+      "futureMainP2MiniStagesAllocation": 0,
+      "onlySourceStageThenOriginalPhysicalClose": true
+    },
+    "requiredRAMBytes": 6442450944,
+    "requiredDiskBytes": 7251951616,
+    "originalInstallNotStarted": true,
+    "priorDestinationAbsent": true
+  },
+  "verification": {
+    "state": "PASS_ORIGINAL_SOURCE_STAGING",
+    "at": "2026-12-12T08:45:22.077317+00:00",
+    "sourceRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+    "files": 87,
+    "directories": 38,
+    "inputSHA256": "4b91d7a18e2964581a0a4e4b670db7f12364926a964be48c3e7e34442d16bb10",
+    "packetSHA256": "c4d6c80e6c6dfafdc8cd58c4bea56a990e15d0fdd8c694349cac49fe0155acd2",
+    "verifyIdentity": {
+      "pid": 65171,
+      "ppid": 65170,
+      "pgid": 65171,
+      "birth": [
+        1797065121,
+        848481
+      ]
+    },
+    "verifyPID": 65171,
+    "verifyPGID": 65171,
+    "newAllocatedBytes": 20684800,
+    "freeBeforeBytes": 13157994496,
+    "freeAfterBytes": 13136048128,
+    "originalInstallNotStarted": true,
+    "newAllocatedIncludesConservative32KiBReceiptAllowance": true,
+    "freshOwnedRoot": "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6",
+    "priorDestinationAbsent": true
+  },
+  "finishedAt": "2026-12-12T08:45:22.138498+00:00",
+  "seconds": 7.976505385013297,
+  "remoteInstallNotStarted": true,
+  "physicalClosure": "INDEPENDENT_CHECK_REQUIRED"
+}

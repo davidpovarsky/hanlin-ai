@@ -1,0 +1,24 @@
+{
+  "id": "job_400b61238f06",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "info",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1797065314.3007047,
+  "started_at": "2026-12-12T08:48:34.321120+00:00",
+  "finished_at": "2026-12-12T08:48:38.080570+00:00",
+  "duration_s": 3.76,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 55,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"dispatchAt\": \"2026-12-12T08:48:34.392337+00:00\", \"controller\": \"/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-original-sdk9ab-install-01/VERIFY-ORIGINAL-SDK9AB-STAGE-PHYSICAL.py\", \"sha256\": \"3883a80037744e6c70881d6c1bd1c56711e4f13ba268066935064e56e324d6fb\", \"originalPhysicalClosureOnly\": true}\n{\"readerTransport\": {\"label\": \"stage-physical-reader\", \"pid\": 1641721, \"pgid\": 1641721, \"timeout\": 23.999205747968517, \"returncode\": 0, \"reaped\": true, \"groupAbsent\": true}, \"physical\": {\"at\": \"2026-12-12T08:48:38.004244+00:00\", \"state\": \"PHYSICAL_FULL_ORIGINAL_SOURCE_STAGE\", \"sourceRevision\": \"9ab2e541f0b1ceba0e49608c790949515b65a5d6\", \"stageResultSHA256\": \"cf18244c203fbfc69c187a02636fdd8a150a09ec5ceda07bb729e0a612d9f414\", \"samples\": [{\"at\": \"2026-12-12T08:48:36.952412+00:00\", \"remaining\": []}, {\"at\": \"2026-12-12T08:48:37.962921+00:00\", \"remaining\": []}], \"recordedPIDs\": [65141, 65171], \"recordedPrivatePGIDs\": [65141, 65171], \"threeOriginalGCPTransportChildrenClosed\": true, \"normalOwnLockFree\": true, \"sourceFilesPreserved\": 87, \"directoriesPreserved\": 38, \"originalInstallerNotStarted\": true, \"returnedRAMGiB\": 0.25, \"returnedNEWReservationGiB\": 0.25, \"retainedSourceAllocationBytes\": 20684800, \"freeBytes\": 13123579904, \"noSignals\": true, \"noAutomaticSuccessor\": true, \"nativeAcceptance\": false}, \"physicalSHA256\": \"b474c600a3fda1470abab27ce1b5c4c764d3b3f6a8a81fde6ccb631bc1400b54\", \"path\": \"/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/SOURCE-STAGE-PHYSICAL-FULL.json\"}"
+}

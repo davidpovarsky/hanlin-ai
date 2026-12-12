@@ -1,0 +1,481 @@
+{
+  "packetSHA256": "c4d6c80e6c6dfafdc8cd58c4bea56a990e15d0fdd8c694349cac49fe0155acd2",
+  "sourceRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+  "files": {
+    "CANONICAL-SELECTED-OBJECTS.json": {
+      "bytes": 210968,
+      "sha256": "1ad4efaaaa8d5c0a0f061b1e63fd26db1a52a08ed788b118792429280aebdd46",
+      "mode": 420
+    },
+    "HanlinSDK.lock.json": {
+      "bytes": 345,
+      "sha256": "d5248e2318c0d3cb4baca8ffe5516f791dfb1ea1f2a0d5eaeca1b081b141a188",
+      "mode": 420
+    },
+    "SOURCE-PACKET-PROOF.json": {
+      "bytes": 6443,
+      "sha256": "025582a35f8b08da8adbd9a8035f18fa89189159c9925825c6c270e7bc5c6329",
+      "mode": 420
+    },
+    "STAGING-OWNER.json": {
+      "bytes": 354,
+      "sha256": "f11829a26e68d8e2ee6d4a65cd9dfa0d6fab7ef0bcbae7e930c4ab5f0737ac69",
+      "mode": 420
+    },
+    "canonical-9ab.git/HEAD": {
+      "bytes": 41,
+      "sha256": "924ec5345c1661cb2eee2e83670d51cef62e5a23df20b48e4d78f3a65698e234",
+      "mode": 420
+    },
+    "canonical-9ab.git/config": {
+      "bytes": 187,
+      "sha256": "9685124958e3c7828e335cf00a286493a31094fea413e517f17ab0704c296603",
+      "mode": 420
+    },
+    "canonical-9ab.git/description": {
+      "bytes": 73,
+      "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "mode": 420
+    },
+    "canonical-9ab.git/hooks/applypatch-msg.sample": {
+      "bytes": 478,
+      "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/commit-msg.sample": {
+      "bytes": 896,
+      "sha256": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/fsmonitor-watchman.sample": {
+      "bytes": 4726,
+      "sha256": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/post-update.sample": {
+      "bytes": 189,
+      "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/pre-applypatch.sample": {
+      "bytes": 424,
+      "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/pre-commit.sample": {
+      "bytes": 1643,
+      "sha256": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/pre-merge-commit.sample": {
+      "bytes": 416,
+      "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/pre-push.sample": {
+      "bytes": 1374,
+      "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/pre-rebase.sample": {
+      "bytes": 4898,
+      "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/pre-receive.sample": {
+      "bytes": 544,
+      "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/prepare-commit-msg.sample": {
+      "bytes": 1492,
+      "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/push-to-checkout.sample": {
+      "bytes": 2783,
+      "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/sendemail-validate.sample": {
+      "bytes": 2308,
+      "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "mode": 493
+    },
+    "canonical-9ab.git/hooks/update.sample": {
+      "bytes": 3650,
+      "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "mode": 493
+    },
+    "canonical-9ab.git/info/exclude": {
+      "bytes": 240,
+      "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "mode": 420
+    },
+    "canonical-9ab.git/objects/pack/pack-176375cdf1da9714f9e9591e0e6bbd8a6b93414a.idx": {
+      "bytes": 1968,
+      "sha256": "01e84dfa85551f66cf3b169498a5e5ad6880a8c2af91bef5a116bd60119d4706",
+      "mode": 292
+    },
+    "canonical-9ab.git/objects/pack/pack-176375cdf1da9714f9e9591e0e6bbd8a6b93414a.pack": {
+      "bytes": 46603,
+      "sha256": "784005dece99315fd230a6a45e879c519e3088ea230a9b31c0c0ee8d50610226",
+      "mode": 292
+    },
+    "canonical-9ab.git/objects/pack/pack-176375cdf1da9714f9e9591e0e6bbd8a6b93414a.rev": {
+      "bytes": 180,
+      "sha256": "257c0cfb929ee63fc644a5db98b3349cfab3b1518a4c92cae61760e198e411a9",
+      "mode": 292
+    },
+    "canonical-9ab.git/objects/pack/pack-a73e80c258d7d34631ae9bf707f45794e94446f0.idx": {
+      "bytes": 109376,
+      "sha256": "2c9542cf81fd5efee9176fce30130bdac17dea12a5b1935c439e256c6cb07bc1",
+      "mode": 420
+    },
+    "canonical-9ab.git/objects/pack/pack-a73e80c258d7d34631ae9bf707f45794e94446f0.pack": {
+      "bytes": 880680,
+      "sha256": "cf41684f56827f92215d19ee1fea29f6f67007a972fa31330bd96ac8dd0bd7d5",
+      "mode": 420
+    },
+    "canonical-9ab.git/objects/pack/pack-a73e80c258d7d34631ae9bf707f45794e94446f0.promisor": {
+      "bytes": 154,
+      "sha256": "fa7164f5ca754f89cfe4a36d657f8f792a4e476a33f1611744747da894a590b3",
+      "mode": 384
+    },
+    "canonical-9ab.git/objects/pack/pack-a73e80c258d7d34631ae9bf707f45794e94446f0.rev": {
+      "bytes": 15524,
+      "sha256": "91c94d8032bbfaf09283a52cb9aed4a7cdce320941e67fd0b7bee4bb6009d6e9",
+      "mode": 420
+    },
+    "canonical-9ab.git/objects/pack/pack-e94ea8a2354695589a3644d7a032fe2c1f01c0a5.idx": {
+      "bytes": 19776,
+      "sha256": "32915c8c8d2735674a90a406c58f63dc8aabac5b20d035dbae5a7df136b179e8",
+      "mode": 420
+    },
+    "canonical-9ab.git/objects/pack/pack-e94ea8a2354695589a3644d7a032fe2c1f01c0a5.pack": {
+      "bytes": 8349869,
+      "sha256": "2c8523585497a369020181a126dfc901e9f873f6f4f9609bf0899f7b6d074f47",
+      "mode": 420
+    },
+    "canonical-9ab.git/objects/pack/pack-e94ea8a2354695589a3644d7a032fe2c1f01c0a5.rev": {
+      "bytes": 2724,
+      "sha256": "6f8abf424168fc49932cefe79968bbf228aa410282e23690d7fde3e56c6c9747",
+      "mode": 420
+    },
+    "canonical-9ab.git/packed-refs": {
+      "bytes": 154,
+      "sha256": "778ff1886ec4379ab89e58e873a176c0c148d6138c7a8f58d59272c5e864b123",
+      "mode": 420
+    },
+    "canonical-9ab.git/shallow": {
+      "bytes": 41,
+      "sha256": "2f33104142fa2f56c522d5e9de505d807fe1a5b0aa32d989fba374d614e85ec3",
+      "mode": 420
+    },
+    "host-source/Packages/HanlinPresentationSDK/Package.swift": {
+      "bytes": 6427,
+      "sha256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c",
+      "mode": 436
+    },
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift": {
+      "bytes": 11451,
+      "sha256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b",
+      "mode": 436
+    },
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift": {
+      "bytes": 12010,
+      "sha256": "2e1872d07b08ca00101fb623d3bec769213ab4df62abc3770617ba63aeaa7287",
+      "mode": 436
+    },
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift": {
+      "bytes": 12172,
+      "sha256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88",
+      "mode": 436
+    },
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift": {
+      "bytes": 64151,
+      "sha256": "c6a745f159813b877fb6ffabc8f9e67818baf12f18d463f0f4d7797c5423f3b4",
+      "mode": 436
+    },
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift": {
+      "bytes": 26547,
+      "sha256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7",
+      "mode": 436
+    },
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.pbxproj": {
+      "bytes": 10995,
+      "sha256": "251758e5946a46ee6892d00ff43926bd52b3b1d692c340c57547ebd8d14a599a",
+      "mode": 436
+    },
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj/xcshareddata/xcschemes/HanlinReviewedMediaPolicyNativeHost.xcscheme": {
+      "bytes": 2143,
+      "sha256": "8f4d413fe96f176d6f6ba6f320a4e2d246fff2cebcfe43948ca3bfd85a76ddcc",
+      "mode": 436
+    },
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/INPUTS.json": {
+      "bytes": 4748,
+      "sha256": "26b5a970b7bd03a01237f31944352171c5dae7979eb9fb8f6e65a42b43ac6194",
+      "mode": 436
+    },
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/README.md": {
+      "bytes": 3252,
+      "sha256": "a547ff038173330ba962a288246dae78ee413ffd827fd04676b30ac2b8984462",
+      "mode": 436
+    },
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/prepare.py": {
+      "bytes": 19591,
+      "sha256": "ab9bb4286e182bd58d3462f4d9b8163a637d3e77fd71530a9234c2324413d794",
+      "mode": 436
+    },
+    "host-source/Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift": {
+      "bytes": 276,
+      "sha256": "5e927de5426a858fc6faebed0556a4b8ede949ef3eb689b1f6d7f6173bf1a20e",
+      "mode": 436
+    },
+    "host-source/Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/project.pbxproj": {
+      "bytes": 11285,
+      "sha256": "9443466ee77dac5545cc112957379ccd1ccc116673571eeac4d767e29b2773a4",
+      "mode": 436
+    },
+    "host-source/Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/xcshareddata/xcschemes/ComposerNativeHost.xcscheme": {
+      "bytes": 1880,
+      "sha256": "5c834a5ae4e67261dbe71a9a1afc7fc4328555e6296a1df31d8ac1784de91a97",
+      "mode": 436
+    },
+    "host-source/Scripts/CI/IntegrationValidation/extract_target.py": {
+      "bytes": 5770,
+      "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+      "mode": 436
+    },
+    "host-source/Scripts/CI/IntegrationValidation/project_graph.py": {
+      "bytes": 26057,
+      "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+      "mode": 436
+    },
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission/EnumA.swiftinterface": {
+      "bytes": 40,
+      "sha256": "78d6744da305f5d81514e448c4ce61a3e630ae85936f02848f9100fb823641ae",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission/EnumB.swiftinterface": {
+      "bytes": 39,
+      "sha256": "98385095b9185078fe893fbe9b385be0587213d59ead98782495a8ec79fb3386",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission/OptionSetA.swiftinterface": {
+      "bytes": 158,
+      "sha256": "97f41a9c0653f5499b9cd9572e56f7d57652f1e1359885186e7ebf718c7a12f5",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission/OptionSetB.swiftinterface": {
+      "bytes": 157,
+      "sha256": "4b5d7a72535bfd5c072649ccd84494751a478292fc2919418338b7fc880e62b6",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission/PublicClient.swift": {
+      "bytes": 2509,
+      "sha256": "313bd469434cbbbef8e8df914abf52b6aa53fa3f2e60a824c064f8957be4f620",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/Fixtures/ModelSelection/PublicClient.swift": {
+      "bytes": 1435,
+      "sha256": "83b202236acfdd4152f6dd470fa7b293244d9b583c0ee2a430fe04a814c67642",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/Fixtures/RichDocument/catalog-template.json": {
+      "bytes": 37866,
+      "sha256": "4eec4a3d3e8c719a95ee19d6ff568d7be595160e1596984ec1d720a879b34f9c",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/application_products.json": {
+      "bytes": 4855,
+      "sha256": "4b6456ae89317c0802fe3d3768c01955b4b03cec2edf711312e17c5bbf4eeb25",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/check_bridge_input_boundary.py": {
+      "bytes": 11902,
+      "sha256": "af4ef5402fb8f5c95adf519e26231cf2da03bcb0b51b81133c627aa4fc2cf552",
+      "mode": 493
+    },
+    "installer-source-783e/Scripts/SDK/check_registry_identity_boundary.py": {
+      "bytes": 12472,
+      "sha256": "654110c8b532777d992c3c27fa03f7573be60a02e54da7908cdec31f689cc44f",
+      "mode": 493
+    },
+    "installer-source-783e/Scripts/SDK/generate_app_intents_resources.py": {
+      "bytes": 8492,
+      "sha256": "422abf3c5367c70e0899bb6e01b919c234db009c5e21c3b60196a42a012924b3",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/generate_manifest.py": {
+      "bytes": 27167,
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/install.py": {
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "mode": 493
+    },
+    "installer-source-783e/Scripts/SDK/materialize_application_profile.py": {
+      "bytes": 27490,
+      "sha256": "103023920bab30c7e237ace9dca975689ac2c0bfe7e5adead978bac63e74dc49",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/native_artifacts.py": {
+      "bytes": 52494,
+      "sha256": "fad044e7a60c72a40c59795a83b4394dc163715122282054c8713c29265d9e3b",
+      "mode": 493
+    },
+    "installer-source-783e/Scripts/SDK/rich_document.mjs": {
+      "bytes": 11584,
+      "sha256": "1555c98ec07be074b8abb0402bc3dd6e2414d4e0b80f5e585310cfb3fa511eca",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/rich_document.test.mjs": {
+      "bytes": 7095,
+      "sha256": "37b916d7b5834597db2c422d7a656223cd670cb2ff398fbff93d18b422783fe6",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_app_intents_install.py": {
+      "bytes": 6824,
+      "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_application_external_packages.py": {
+      "bytes": 1661,
+      "sha256": "237bc65735aa3940706d0fcbf18e0add19850af6c66695f2a6983b27ef91f8f0",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_application_profile.py": {
+      "bytes": 25266,
+      "sha256": "46de41468dac07e2ca52b277e56649478284eeddc5dcd9497f1a0dc67d11c17b",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_bundle_resources.py": {
+      "bytes": 6591,
+      "sha256": "677e0dc6d170f4811545a03146570a85f654888b80a847041dbbe8b3c2218a02",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_dynamic_package_boundaries.py": {
+      "bytes": 18146,
+      "sha256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_host_link_ownership.py": {
+      "bytes": 19063,
+      "sha256": "23b8c2ed886fc5cf77a467acfb2da47556c08b4e728ebcd1bd95aae3dd274711",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_install.py": {
+      "bytes": 20286,
+      "sha256": "5d8e49dd0c35b27b7a20a3672b14e1f6da371adf334b5029e92d4c4ee7d1cea8",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_manifest_receipt.py": {
+      "bytes": 3418,
+      "sha256": "e10bb9eb9af8dd9346567db6f17977dc07d89a48d17587723c6cf6f50dd38dda",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_miniapps_hosted_link_ownership.py": {
+      "bytes": 6963,
+      "sha256": "c3fd41926000c883018dd180a9909010e64fc87d22cedf09e4e534b519bc74a8",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_native_artifacts.py": {
+      "bytes": 20481,
+      "sha256": "822fca3b8a6d3aaa8c57b7d8f361f4568a58a8b01fc3fcaea35dd5f50dd10a15",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_native_authoring_provenance.py": {
+      "bytes": 19608,
+      "sha256": "f7741598320c3e3e1cff90780f2aa6935afc54e8b9f4751db4624c0ac0273848",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_native_provenance.py": {
+      "bytes": 17336,
+      "sha256": "bd1a1694dbdae71ab89c951bbb97476d0758dd1a14b2076146c548f337b491eb",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_platform_dependencies.py": {
+      "bytes": 1259,
+      "sha256": "c7d70d1128949b9686b5d4be7058b752f4026232d9eed388fa54de8539a3e478",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_system_extension_targets.py": {
+      "bytes": 14930,
+      "sha256": "959f0d685856fb2a52987f1ab2efeb03541a4dfb5d9ed5475a4e4f6fee9cf0f8",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/tests/test_widget_cxx_imports.py": {
+      "bytes": 12213,
+      "sha256": "734bf9b5121a6d9f9070b2e384c170f7bc16e3ce2c19c01cb1bfd17ddcf4c41b",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/update_project.py": {
+      "bytes": 40873,
+      "sha256": "8a1abd31c6e750b7bd731dea4ef08cab528c5c266f0f39f2f935770d3471a70a",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/verify_bundle_resources.py": {
+      "bytes": 7440,
+      "sha256": "321fd8cf770b4461de8514394c1a1397539c483b893a96890a25f9a0c6f5bb5d",
+      "mode": 420
+    },
+    "installer-source-783e/Scripts/SDK/verify_miniapps_source_preservation.py": {
+      "bytes": 6504,
+      "sha256": "328b7fda8474270016448271e36ef7605876d80aa06d8a9dff4250e1964745e9",
+      "mode": 420
+    },
+    "original-control-f871/EXPECTED-HEADERS.json": {
+      "bytes": 409,
+      "sha256": "ea268fa2ea9bdcf1fa483378c47a0542c32c95eba2bcfd346af37e6de92df46b",
+      "mode": 420
+    },
+    "original-control-f871/run_union10_native_host.py": {
+      "bytes": 30319,
+      "sha256": "f8714617ac9e4a61a58756ec0be7191b254c72afbe2f6f1cac3a7ccce793eb68",
+      "mode": 420
+    }
+  },
+  "directories": {
+    "canonical-9ab.git": 493,
+    "canonical-9ab.git/branches": 493,
+    "canonical-9ab.git/hooks": 493,
+    "canonical-9ab.git/info": 493,
+    "canonical-9ab.git/objects": 493,
+    "canonical-9ab.git/objects/info": 493,
+    "canonical-9ab.git/objects/pack": 493,
+    "canonical-9ab.git/refs": 493,
+    "canonical-9ab.git/refs/heads": 493,
+    "canonical-9ab.git/refs/tags": 493,
+    "host-source": 493,
+    "host-source/Packages": 493,
+    "host-source/Packages/HanlinPresentationSDK": 493,
+    "host-source/Packages/HanlinPresentationSDK/Tests": 493,
+    "host-source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests": 493,
+    "host-source/Packages/HanlinPresentationSDK/Verification": 493,
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost": 493,
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj": 493,
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj/xcshareddata": 493,
+    "host-source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj/xcshareddata/xcschemes": 493,
+    "host-source/Scripts": 493,
+    "host-source/Scripts/CI": 493,
+    "host-source/Scripts/CI/ComposerValidation": 493,
+    "host-source/Scripts/CI/ComposerValidation/native_host": 493,
+    "host-source/Scripts/CI/ComposerValidation/native_host/review": 493,
+    "host-source/Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj": 493,
+    "host-source/Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/xcshareddata": 493,
+    "host-source/Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/xcshareddata/xcschemes": 493,
+    "host-source/Scripts/CI/IntegrationValidation": 493,
+    "installer-source-783e": 493,
+    "installer-source-783e/Scripts": 493,
+    "installer-source-783e/Scripts/SDK": 493,
+    "installer-source-783e/Scripts/SDK/Fixtures": 493,
+    "installer-source-783e/Scripts/SDK/Fixtures/BridgeInputAdmission": 493,
+    "installer-source-783e/Scripts/SDK/Fixtures/ModelSelection": 493,
+    "installer-source-783e/Scripts/SDK/Fixtures/RichDocument": 493,
+    "installer-source-783e/Scripts/SDK/tests": 493,
+    "original-control-f871": 493
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-12T08:52:39.931468+00:00",
+  "operator": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "sourceRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+  "sourceStage": "EXECUTED_PASS",
+  "physicalClosure": "FULL",
+  "nativeAcceptance": false,
+  "installer": "NOT_RUN",
+  "files": [
+    {
+      "path": "CURRENT-PEERS.json",
+      "bytes": 740,
+      "sha256": "7e0c5b5f9de07196585e0a131a04cbbaccce88cb6b590d644740a71a4cb38324"
+    },
+    {
+      "path": "INTAKE-MEMBERS.json",
+      "bytes": 20580,
+      "sha256": "4b91d7a18e2964581a0a4e4b670db7f12364926a964be48c3e7e34442d16bb10"
+    },
+    {
+      "path": "PROVIDER-PHYSICAL-TERMINAL.json",
+      "bytes": 2194,
+      "sha256": "601e1cfeeeba43748f10f7623e026432bf6d74c6fd788e92950c60fa97d1be18"
+    },
+    {
+      "path": "PROVIDER-STAGE-TERMINAL.json",
+      "bytes": 4167,
+      "sha256": "0a3d77fac3c01499835ad11c3fa1fd5c5273064a5f874a6824a9350e128ff9ab"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1982,
+      "sha256": "f7224f156f56a56a9a5a50db5d979b86015dd647b0d8ac77840e2c4518e2794a"
+    },
+    {
+      "path": "ROOT-ORIGINAL-STAGE-PHYSICAL-REVIEW.json",
+      "bytes": 1537,
+      "sha256": "858dab8beb7d09c1f143b623d35ef3efa341e2419f344df803f32ed0a47e380f"
+    },
+    {
+      "path": "ROOT-ORIGINAL-STAGE-REVIEW.json",
+      "bytes": 1597,
+      "sha256": "9a853281efb50f15cefb1c0c7bcb9b2cf2f4e04a097e51e6d9caf4f5473b34f9"
+    },
+    {
+      "path": "RUN-ORIGINAL-SDK9AB-STAGE.py",
+      "bytes": 10897,
+      "sha256": "7f74beca80cef26a4327a0cff816b46a8a8c73b63cb623fa08ff017bc50cbf05"
+    },
+    {
+      "path": "VERIFY-ORIGINAL-SDK9AB-STAGE-PHYSICAL.py",
+      "bytes": 6948,
+      "sha256": "3883a80037744e6c70881d6c1bd1c56711e4f13ba268066935064e56e324d6fb"
+    },
+    {
+      "path": "original-raw/PHYSICAL-RETURN.json",
+      "bytes": 1204,
+      "sha256": "935c6af7279e0fdabf872204efb91c1304623202bf2cf6209675e7d85ee17c4a"
+    },
+    {
+      "path": "original-raw/RESULT.json",
+      "bytes": 3553,
+      "sha256": "cf18244c203fbfc69c187a02636fdd8a150a09ec5ceda07bb729e0a612d9f414"
+    },
+    {
+      "path": "original-raw/copy-exact-source-and-control.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-raw/copy-exact-source-and-control.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-raw/mac-stage-admission.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-raw/mac-stage-admission.stdout",
+      "bytes": 1348,
+      "sha256": "b3a82d90f4fe85d902b27dc67ad8c56ca442e95b99870ed564700338f756d0aa"
+    },
+    {
+      "path": "original-raw/mac-stage-verification.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-raw/mac-stage-verification.stdout",
+      "bytes": 775,
+      "sha256": "7aadc11e142adeea8f52675db3cc9aa3b15bb51d0d0c6ba365cbd51dafd032e5"
+    },
+    {
+      "path": "original-raw/stage-physical-reader.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-raw/stage-physical-reader.stdout",
+      "bytes": 1014,
+      "sha256": "d3208f14a604be73693a8238e65fcc1644b23518204a61c01dfa0d9d6d85e72f"
+    }
+  ]
+}

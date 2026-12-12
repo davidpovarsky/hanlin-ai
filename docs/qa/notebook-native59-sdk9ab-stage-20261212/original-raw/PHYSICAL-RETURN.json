@@ -1,0 +1,40 @@
+{
+  "physical": {
+    "at": "2026-12-12T08:48:38.004244+00:00",
+    "state": "PHYSICAL_FULL_ORIGINAL_SOURCE_STAGE",
+    "sourceRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+    "stageResultSHA256": "cf18244c203fbfc69c187a02636fdd8a150a09ec5ceda07bb729e0a612d9f414",
+    "samples": [
+      {
+        "at": "2026-12-12T08:48:36.952412+00:00",
+        "remaining": []
+      },
+      {
+        "at": "2026-12-12T08:48:37.962921+00:00",
+        "remaining": []
+      }
+    ],
+    "recordedPIDs": [
+      65141,
+      65171
+    ],
+    "recordedPrivatePGIDs": [
+      65141,
+      65171
+    ],
+    "threeOriginalGCPTransportChildrenClosed": true,
+    "normalOwnLockFree": true,
+    "sourceFilesPreserved": 87,
+    "directoriesPreserved": 38,
+    "originalInstallerNotStarted": true,
+    "returnedRAMGiB": 0.25,
+    "returnedNEWReservationGiB": 0.25,
+    "retainedSourceAllocationBytes": 20684800,
+    "freeBytes": 13123579904,
+    "noSignals": true,
+    "noAutomaticSuccessor": true,
+    "nativeAcceptance": false
+  },
+  "physicalSHA256": "b474c600a3fda1470abab27ce1b5c4c764d3b3f6a8a81fde6ccb631bc1400b54",
+  "path": "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/SOURCE-STAGE-PHYSICAL-FULL.json"
+}

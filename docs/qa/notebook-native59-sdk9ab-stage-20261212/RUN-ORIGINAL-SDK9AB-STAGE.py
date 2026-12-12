@@ -1,0 +1,54 @@
+from pathlib import Path
+import subprocess,os,signal,time,json,hashlib,datetime,traceback
+BASE=Path("/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-original-sdk9ab-install-01")
+EV=BASE/"original-stage9ab-01"
+EV.mkdir(exist_ok=False)
+started=time.monotonic();deadline=started+240
+HOST="scaleway-mac-2"
+REMOTE="/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6"
+INPUT=REMOTE
+packet=Path("/dev/shm/notebook-native59-sdk9ab-source-5d1c1ec6.tar.gz")
+result={"state":"FAIL","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"wholeSeconds":240,"commands":[],"remoteInput":INPUT}
+def call(args,label,budget,data=None):
+    remaining=min(budget,deadline-time.monotonic()-15)
+    assert remaining>0,"Original staging whole budget exhausted"
+    p=subprocess.Popen(args,stdin=subprocess.PIPE if data is not None else subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+    item={"label":label,"pid":p.pid,"pgid":os.getpgid(p.pid),"timeout":remaining}
+    assert item["pgid"]==p.pid
+    try:
+        out,err=p.communicate(data,timeout=remaining)
+    except subprocess.TimeoutExpired:
+        if p.poll() is None and os.getpgid(p.pid)==p.pid:
+            os.killpg(p.pid,signal.SIGTERM)
+        try: out,err=p.communicate(timeout=5)
+        except subprocess.TimeoutExpired:
+            if p.poll() is None and os.getpgid(p.pid)==p.pid:os.killpg(p.pid,signal.SIGKILL)
+            out,err=p.communicate(timeout=5)
+        item["timedOut"]=True
+    (EV/(label+".stdout")).write_bytes(out);(EV/(label+".stderr")).write_bytes(err)
+    item["returncode"]=p.returncode;item["reaped"]=p.poll() is not None
+    try:os.killpg(p.pid,0);item["groupAbsent"]=False
+    except ProcessLookupError:item["groupAbsent"]=True
+    result["commands"].append(item)
+    assert p.returncode==0 and not item.get("timedOut") and item["groupAbsent"],item
+    return out.decode()
+
+def ssh(code,label,budget):
+    return call(["sudo","-n","-u","ubuntu","--","ssh","-oBatchMode=yes","-oConnectTimeout=5",HOST,"/opt/homebrew/bin/python3.12","-"],label,budget,code.encode())
+try:
+    assert packet.stat().st_size==9580437 and hashlib.sha256(packet.read_bytes()).hexdigest()=='c4d6c80e6c6dfafdc8cd58c4bea56a990e15d0fdd8c694349cac49fe0155acd2'
+    peer_text=(BASE/'CURRENT-PEERS.json').read_text();peers=json.loads(peer_text)
+    assert peers['agentID']=='agent-12ad56289a0a4cf98defcf62e1a38c4e' and time.time()<=peers['startByEpoch']
+    assert hashlib.sha256((BASE/'INTAKE-MEMBERS.json').read_bytes()).hexdigest()=='4b91d7a18e2964581a0a4e4b670db7f12364926a964be48c3e7e34442d16bb10'
+    bootstrap='PEER_TEXT='+repr(peer_text)+'\n'+"from pathlib import Path\nimport os,json,hashlib,shutil,fcntl,importlib.util,time,datetime,subprocess,re\nroot=Path('/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6')\nassert os.getuid()==501 and os.uname().nodename=='b9c3396a-d75c-4700-870e-9cb7387c97ae'\nassert not root.exists(),'Preserve any existing destination'\nhelper=Path('/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-closed-native11-7d8-mac2-ui12ad-01-control/run_uikit4.py')\nassert hashlib.sha256(helper.read_bytes()).hexdigest()=='6fd1f74ed5a78111368e8f1d8d15ebb58bf5f98a951faf5f4e1142b55c8a85ff'\ns=importlib.util.spec_from_file_location('original_stage_identity',helper);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nif os.getpgid(0)!=os.getpid():os.setpgid(0,0)\ndef memory_state():\n    physical = int(subprocess.check_output(['/usr/sbin/sysctl', '-n', 'hw.memsize'], text=True, timeout=10))\n    pressure = int(subprocess.check_output(['/usr/sbin/sysctl', '-n', 'kern.memorystatus_vm_pressure_level'], text=True, timeout=10))\n    report = subprocess.check_output(['/usr/bin/memory_pressure', '-Q'], text=True, timeout=10)\n    match = re.search(r'System-wide memory free percentage:\\s*(\\d+)%', report)\n    assert match, report\n    percent = int(match.group(1))\n    return dict(physicalBytes=physical, pressureLevel=pressure, freePercent=percent,\n                availableEstimateBytes=physical*percent//100)\npeers=json.loads(PEER_TEXT)\nassert peers['agentID']=='agent-12ad56289a0a4cf98defcf62e1a38c4e' and peers['host']=='Mac2'\nassert peers['scope']=='original-sdk9ab-install' and time.time()<=peers['startByEpoch']\nother_ram=peers['otherRAMBytes'];other_new=peers['otherNEWBytes']\nassert type(other_ram) is int and type(other_new) is int and other_ram>=0 and other_new>=0\nmemory=memory_state();free=shutil.disk_usage('/System/Volumes/Data').free\nrequired_ram=max(6*1024**3,int((.25+2.5+.5)*1024**3)+other_ram)\nrequired_disk=int((.25+6+.5)*1024**3)+other_new\nassert memory['pressureLevel']!=4 and memory['availableEstimateBytes']>=required_ram\nassert free>=required_disk,'Current complete source-stage disk join'\nrows=subprocess.check_output(['/bin/ps','-axo','pid,ppid,pgid,comm'],text=True,timeout=10).splitlines()[1:]\nheavy=[x for x in rows if len(x.strip().split(None,3))==4 and Path(x.strip().split(None,3)[3]).name in ('xcodebuild','swift-frontend','clang','clang++','simctl','rsync','scp')]\nassert not heavy,heavy\nroot.mkdir()\nwith (root/'operation.lock').open('a+') as lock:\n fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)\n receipt={'agentID':peers['agentID'],'sourceRevision':'9ab2e541f0b1ceba0e49608c790949515b65a5d6','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'stageStartedEpoch':time.time(),'stageIdentity':m.process_identity(os.getpid()),'stagePID':os.getpid(),'stagePGID':os.getpgid(0),'freeBeforeBytes':free,'memory':memory,'ownTotalNEWGiB':.25,'ownStageRAMGiB':.25,'actualPeers':peers,'requiredRAMBytes':required_ram,'requiredDiskBytes':required_disk,'originalInstallNotStarted':True,'priorDestinationAbsent':True}\n (root/'SOURCE-STAGE-ENTRY.json').write_text(json.dumps(receipt,indent=2)+'\\n')\n fcntl.flock(lock,fcntl.LOCK_UN)\nprint(json.dumps(receipt))\n"
+    result['admission']=json.loads(ssh(bootstrap,'mac-stage-admission',30))
+    call(['sudo','-n','-u','ubuntu','--','scp','-oBatchMode=yes','-oConnectTimeout=5',str(packet),str(BASE/'INTAKE-MEMBERS.json'),str(BASE/'ORIGINAL-INSTALL-CONTROLLER9AB.py'),str(BASE/'CURRENT-PEERS.json'),HOST+':'+INPUT+'/'],'copy-exact-source-and-control',180)
+    verify='MANIFEST_HASH='+repr('4b91d7a18e2964581a0a4e4b670db7f12364926a964be48c3e7e34442d16bb10')+'\nPEER_HASH='+repr(hashlib.sha256(peer_text.encode()).hexdigest())+'\n'+"from pathlib import Path,PurePosixPath\nimport os,json,hashlib,tarfile,shutil,fcntl,datetime,stat,importlib.util\nroot=Path('/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6')\nassert os.getuid()==501 and os.uname().nodename=='b9c3396a-d75c-4700-870e-9cb7387c97ae'\nif os.getpgid(0)!=os.getpid():os.setpgid(0,0)\np=root/'notebook-native59-sdk9ab-source-5d1c1ec6.tar.gz'\nassert hashlib.sha256(p.read_bytes()).hexdigest()=='c4d6c80e6c6dfafdc8cd58c4bea56a990e15d0fdd8c694349cac49fe0155acd2'\nmanifest_path=root/'INTAKE-MEMBERS.json'\nassert hashlib.sha256(manifest_path.read_bytes()).hexdigest()==MANIFEST_HASH\nmanifest=json.loads(manifest_path.read_text())\nassert hashlib.sha256((root/'ORIGINAL-INSTALL-CONTROLLER9AB.py').read_bytes()).hexdigest()=='1d2f12c98ef569679682b0779bec0f775bd119ebd97a39e7b59d968280fb2cf2'\nassert hashlib.sha256((root/'CURRENT-PEERS.json').read_bytes()).hexdigest()==PEER_HASH\nwith (root/'operation.lock').open('a+') as lock:\n fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)\n with tarfile.open(p) as t:\n  entries=t.getmembers()\n  names=[x.name for x in entries];assert len(names)==len(set(names))\n  assert set(names)==set(manifest['files'])|set(manifest['directories'])\n  for x in entries:\n   n=PurePosixPath(x.name);assert not n.is_absolute() and '..' not in n.parts and (x.isfile() or x.isdir())\n   assert x.isfile()==(x.name in manifest['files'])\n  for x in entries:\n   if x.isdir():\n    dest=root/x.name;assert not dest.exists();dest.mkdir(parents=True,exist_ok=False);dest.chmod(x.mode & 0o777)\n   else:\n    dest=root/x.name;assert not dest.exists();dest.parent.mkdir(parents=True,exist_ok=True)\n    data=t.extractfile(x).read();dest.write_bytes(data);dest.chmod(x.mode & 0o777)\n for name,item in manifest['files'].items():\n  fp=root/name;assert fp.is_file() and not fp.is_symlink();s=fp.stat()\n  assert s.st_size==item['bytes'] and stat.S_IMODE(s.st_mode)==item['mode'] and hashlib.sha256(fp.read_bytes()).hexdigest()==item['sha256'],name\n for name,mode in manifest['directories'].items():\n  fp=root/name;assert fp.is_dir() and not fp.is_symlink() and stat.S_IMODE(fp.stat().st_mode)==mode\n owner=json.loads((root/'STAGING-OWNER.json').read_text())\n assert owner['agentID']=='agent-12ad56289a0a4cf98defcf62e1a38c4e' and owner['source']==manifest['sourceRevision']\n assert not (root/'Vendor/HanlinSDK').exists()\n assert not (root/'canonical-9ab.git/objects/info/alternates').exists()\n control=root/'original-control-f871/run_union10_native_host.py'\n assert hashlib.sha256(control.read_bytes()).hexdigest()=='f8714617ac9e4a61a58756ec0be7191b254c72afbe2f6f1cac3a7ccce793eb68'\n spec=importlib.util.spec_from_file_location('original_verified_stage_custody',control);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\n entry=json.loads((root/'SOURCE-STAGE-ENTRY.json').read_text())\n allocation=sum(x.lstat().st_blocks*512 for x in [root,*root.rglob('*')])+32768\n assert allocation<.25*1024**3\n p.rename(root/'ORIGINAL-SDK9AB-SOURCE.tar.gz')\n result={'state':'PASS_ORIGINAL_SOURCE_STAGING','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceRevision':manifest['sourceRevision'],'files':len(manifest['files']),'directories':len(manifest['directories']),'inputSHA256':MANIFEST_HASH,'packetSHA256':manifest['packetSHA256'],'verifyIdentity':m.process_identity(os.getpid()),'verifyPID':os.getpid(),'verifyPGID':os.getpgid(0),'newAllocatedBytes':allocation,'freeBeforeBytes':entry['freeBeforeBytes'],'freeAfterBytes':shutil.disk_usage('/System/Volumes/Data').free,'originalInstallNotStarted':True,'newAllocatedIncludesConservative32KiBReceiptAllowance':True,'freshOwnedRoot':str(root),'priorDestinationAbsent':entry['priorDestinationAbsent']}\n (root/'SOURCE-STAGING.json').write_text(json.dumps(result,indent=2)+'\\n')\n fcntl.flock(lock,fcntl.LOCK_UN)\nprint(json.dumps(result))\n"
+    result['verification']=json.loads(ssh(verify,'mac-stage-verification',30))
+    result['state']='PASS_EXACT_ORIGINAL_SDK9AB_STAGING'
+except BaseException as e:
+    result["error"]=repr(e);result["traceback"]=traceback.format_exc()
+finally:
+    result.update(finishedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),seconds=time.monotonic()-started,remoteInstallNotStarted=True,physicalClosure="INDEPENDENT_CHECK_REQUIRED")
+    (EV/"RESULT.json").write_text(json.dumps(result,indent=2)+"\n");print(json.dumps(result))
+raise SystemExit(0 if result["state"]=="PASS_EXACT_ORIGINAL_SDK9AB_STAGING" else 1)
