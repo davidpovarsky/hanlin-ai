@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-12T04:54:38.929565+00:00",
+  "status": "SOURCE_ROUTE_IDENTIFIED; NO BUILD OR NATIVE EXECUTION",
+  "producerSource": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+  "consumerSource": "5a4424bcc6974643e8229cdf5fd3268e8f999ea2",
+  "sourceRecovery": [
+    {
+      "path": "original_28_current_product.py",
+      "bytes": 61531,
+      "sha256": "cc6c122d4cc7f3a5da9a07f740ca08ca842226b001da40d520663da6658af81d"
+    },
+    {
+      "path": "original_selected_composer.py",
+      "bytes": 65196,
+      "sha256": "bf0dfa802ffdb2afe5b51129fc7a71c3fca55011a1af0283cb5f7f09b7e8297e"
+    },
+    {
+      "path": "original_contract.json",
+      "bytes": 43112,
+      "sha256": "09987696479c780b4415b0938fef5b4f3624a0352d431dc7479fc4d0f7275bcf"
+    },
+    {
+      "path": "READ-RECEIPTS.json",
+      "bytes": 3292,
+      "sha256": "716afdccfc93cf07cf21e5e9faf314012f0f74540fca6403b6101e6d3b27a8b3"
+    },
+    {
+      "path": "INDEPENDENT-INSPECTOR-CONTRACT-REVIEW.json",
+      "bytes": 3610,
+      "sha256": "6870f55b1fb3494c9258a60db1a52684a52da8effcb5deb4e8558279291d4660"
+    }
+  ],
+  "originalRoute": {
+    "project": "AI_HLY.xcodeproj",
+    "scheme": "AI_HLY",
+    "configuration": "Debug",
+    "testTarget": "AI_HLYTests",
+    "testHost": "AI_Hanlin.app/AI_Hanlin",
+    "appModule": "HanlinApp",
+    "linkedProduct": "HanlinApplication",
+    "implementationModule": "AI_Hanlin",
+    "environment": "HANLIN_UNIT_TEST_HOST=1",
+    "membership": "The genuine synchronized AI_HLYTests root includes the three new files. AI_Hanlin explicit Package.swift membership is independently stale.",
+    "recommendedDonor": "original_selected_composer.py with narrowly reviewed source/contract/output/corpus binding",
+    "unitWorkspace": "/Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/source",
+    "excludedProductionWorkspace": "/Users/m1/builds/hanlin-ui-sdk-product-f0c3921f/source",
+    "ownedSourceCache": "/Users/m1/caches/managed/sources/b394a9edf68c6e507be59fea",
+    "toolchain": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "python": "/opt/homebrew/bin/python3.12",
+    "ownerGate": "Main/A must expressly release/admit the exact original workspace/cache with current peer and resource checks. Source retrieval is not admission."
+  },
+  "producer": {
+    "testFiles": [
+      {
+        "path": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "bytes": 30174,
+        "sha256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e"
+      },
+      {
+        "path": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+        "bytes": 23659,
+        "sha256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816"
+      },
+      {
+        "path": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+        "bytes": 20718,
+        "sha256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154"
+      }
+    ],
+    "testFramework": "Swift Testing",
+    "methods": 35,
+    "invocations": 38,
+    "selectors": [
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/realConversationRetirementUsesTheStillValidCanonicalFinalWriter()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func realConversationRetirementUsesTheStillValidCanonicalFinalWriter() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/realConversationRetirementRetainsARevokedCanonicalWriterFailure()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func realConversationRetirementRetainsARevokedCanonicalWriterFailure() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/realConversationWithoutSeparateAuthorityPreservesStrictSourceRetirement()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func realConversationWithoutSeparateAuthorityPreservesStrictSourceRetirement() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/configuredSourceIsNotAMountedOwnerAndCannotBeAdoptedByAnotherOwner()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func configuredSourceIsNotAMountedOwnerAndCannotBeAdoptedByAnotherOwner() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/cancellationDoesNotReportDrainBeforeTheOriginalTaskActuallyFinishes()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func cancellationDoesNotReportDrainBeforeTheOriginalTaskActuallyFinishes() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/reentrantOriginalTaskClosesAdmissionWithoutCachingASelfJoinFailure()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func reentrantOriginalTaskClosesAdmissionWithoutCachingASelfJoinFailure() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/unboundDraftObserverJoinsBothActualEntriesOfTheSameActivation()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func unboundDraftObserverJoinsBothActualEntriesOfTheSameActivation() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/rejectedLateRegistrationCancelsItsExactTaskAndCannotReuseCachedSuccess()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func rejectedLateRegistrationCancelsItsExactTaskAndCannotReuseCachedSuccess() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/terminalBoundaryJoinsAnExistingOperationAndPreservesItsCompletedReceipt()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func terminalBoundaryJoinsAnExistingOperationAndPreservesItsCompletedReceipt() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/capturedRequestRevokersRunOnceAndAllRealDrainsFinishAfterFailure()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func capturedRequestRevokersRunOnceAndAllRealDrainsFinishAfterFailure() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationLifetimeTests/realConversationViewBindsTheDisplayedOwnerAndTerminallyClosesItsCallbacks()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func realConversationViewBindsTheDisplayedOwnerAndTerminallyClosesItsCallbacks() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationTerminalSnapshotTests/terminalSnapshotCannotBeReplacedByALateRetainedStoreOrCallback()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func terminalSnapshotCannotBeReplacedByALateRetainedStoreOrCallback() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationTerminalSnapshotTests/originalFinalWriterCommitsMessageOnlyInitializationWithoutANewPermit()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func originalFinalWriterCommitsMessageOnlyInitializationWithoutANewPermit() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationTerminalSnapshotTests/replacedAuthorityCannotBeRefreshedByTerminalSnapshotRetirement()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func replacedAuthorityCannotBeRefreshedByTerminalSnapshotRetirement() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationTerminalSnapshotTests/capturedSnapshotJoinDoesNotAdoptASuccessorWriteFailure()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func capturedSnapshotJoinDoesNotAdoptASuccessorWriteFailure() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationTerminalSnapshotTests/capturedSnapshotJoinRetainsTheOriginalFailureAfterAValidSuccessor()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func capturedSnapshotJoinRetainsTheOriginalFailureAfterAValidSuccessor() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinConversationTerminalSnapshotTests/exactMessageSnapshotJoinDoesNotAdoptAPredecessorsStickyFailure()",
+        "sourcePath": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+        "sourceSHA256": "b61f3989869fc0434253691cf6a1492d52941bfea74d7a403842ba436fb0948e",
+        "declaration": "func exactMessageSnapshotJoinDoesNotAdoptAPredecessorsStickyFailure() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests/liveOwnerIssuanceRequiresTheMountedOriginalSourceAndOwner()",
+        "sourcePath": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+        "sourceSHA256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816",
+        "declaration": "func liveOwnerIssuanceRequiresTheMountedOriginalSourceAndOwner() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests/releasedSuppliedLifetimeCannotBecomeLegacyOrAdoptAReplacement()",
+        "sourcePath": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+        "sourceSHA256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816",
+        "declaration": "func releasedSuppliedLifetimeCannotBecomeLegacyOrAdoptAReplacement() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests/refreshKeepsTheSameLifetimeAndCannotDowngradeToAnUnboundHandle()",
+        "sourcePath": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+        "sourceSHA256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816",
+        "declaration": "func refreshKeepsTheSameLifetimeAndCannotDowngradeToAnUnboundHandle() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests/recordedTargetRetainsItsOwnAuthorityAlongsideADifferentDisplayedRoot()",
+        "sourcePath": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+        "sourceSHA256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816",
+        "declaration": "func recordedTargetRetainsItsOwnAuthorityAlongsideADifferentDisplayedRoot() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests/publishedFileReceiptSurvivesDisplayedRetirementAndRefresh(operation:)",
+        "sourcePath": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+        "sourceSHA256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816",
+        "declaration": "func publishedFileReceiptSurvivesDisplayedRetirementAndRefresh(operation: String) async throws {",
+        "annotation": "@Test(arguments: [\"import\", \"export\", \"restore\"])",
+        "argumentSignature": [
+          {
+            "name": "operation",
+            "swiftType": "Swift.String"
+          }
+        ],
+        "expectedArguments": [
+          [
+            "import"
+          ],
+          [
+            "export"
+          ],
+          [
+            "restore"
+          ]
+        ],
+        "expectedInvocations": 3
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests/directWireKeepsTheCommittedReceiptWhenLaterRegistrationIsRetired()",
+        "sourcePath": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+        "sourceSHA256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816",
+        "declaration": "func directWireKeepsTheCommittedReceiptWhenLaterRegistrationIsRetired() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests/directPullRetirementJoinsTheOriginalFileReaderBeforeCompleting()",
+        "sourcePath": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+        "sourceSHA256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816",
+        "declaration": "func directPullRetirementJoinsTheOriginalFileReaderBeforeCompleting() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests/directPullCancellationKeepsTheOriginalReaderCancellationAndClosesItsHandle()",
+        "sourcePath": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+        "sourceSHA256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816",
+        "declaration": "func directPullCancellationKeepsTheOriginalReaderCancellationAndClosesItsHandle() async throws {",
+        "annotation": "@Test",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests/issuedStreamKeepsSerialBytesAndNeverDowngradesItsSuppliedLifetime(reason:)",
+        "sourcePath": "AI_HLYTests/HanlinWorkspaceDisplayedLifetimeTests.swift",
+        "sourceSHA256": "4b36c5e35a01d5e3abcd15d072f0b35c4a9e1ee973dab1e94533879dffd85816",
+        "declaration": "func issuedStreamKeepsSerialBytesAndNeverDowngradesItsSuppliedLifetime(reason: String) async throws {",
+        "annotation": "@Test(arguments: [\"retired\", \"released\"])",
+        "argumentSignature": [
+          {
+            "name": "reason",
+            "swiftType": "Swift.String"
+          }
+        ],
+        "expectedArguments": [
+          [
+            "retired"
+          ],
+          [
+            "released"
+          ]
+        ],
+        "expectedInvocations": 2
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests/unmountedOrRetiredSourceCannotCreateAStandaloneConversation()",
+        "sourcePath": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+        "sourceSHA256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+        "declaration": "func unmountedOrRetiredSourceCannotCreateAStandaloneConversation() async throws {",
+        "annotation": "@Test(.timeLimit(.minutes(1)))",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests/originalChildTargetKeepsItsOwnConversationAndCanonicalWorkflow()",
+        "sourcePath": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+        "sourceSHA256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+        "declaration": "func originalChildTargetKeepsItsOwnConversationAndCanonicalWorkflow() async throws {",
+        "annotation": "@Test(.timeLimit(.minutes(1)))",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests/oldRequestRetirementCannotCancelAReplacementOnTheSameController()",
+        "sourcePath": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+        "sourceSHA256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+        "declaration": "func oldRequestRetirementCannotCancelAReplacementOnTheSameController() async throws {",
+        "annotation": "@Test(.timeLimit(.minutes(1)))",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests/reentrantCenterRegistrationFailureStopsOnlyItsCapturedOriginalToken()",
+        "sourcePath": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+        "sourceSHA256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+        "declaration": "func reentrantCenterRegistrationFailureStopsOnlyItsCapturedOriginalToken() async throws {",
+        "annotation": "@Test(.timeLimit(.minutes(1)))",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests/actualOriginalProjectionWriteFailureSurvivesCompletionAndTerminalDrain()",
+        "sourcePath": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+        "sourceSHA256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+        "declaration": "func actualOriginalProjectionWriteFailureSurvivesCompletionAndTerminalDrain() async throws {",
+        "annotation": "@Test(.timeLimit(.minutes(1)))",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests/ordinaryAdmissionRefusalDoesNotBecomeATerminalWriteFailure()",
+        "sourcePath": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+        "sourceSHA256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+        "declaration": "func ordinaryAdmissionRefusalDoesNotBecomeATerminalWriteFailure() async throws {",
+        "annotation": "@Test(.timeLimit(.minutes(1)))",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests/terminalBeforeOriginalTaskEntryStillJoinsThatTaskAndDoesNotDispatch()",
+        "sourcePath": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+        "sourceSHA256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+        "declaration": "func terminalBeforeOriginalTaskEntryStillJoinsThatTaskAndDoesNotDispatch() async throws {",
+        "annotation": "@Test(.timeLimit(.minutes(1)))",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests/closedPanelRejectsControlAndExportWithoutRewritingOriginalReceipts()",
+        "sourcePath": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+        "sourceSHA256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+        "declaration": "func closedPanelRejectsControlAndExportWithoutRewritingOriginalReceipts() async throws {",
+        "annotation": "@Test(.timeLimit(.minutes(1)))",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      },
+      {
+        "selector": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests/rootOwnerCheckDoesNotRetargetARecordedWorkflowChild()",
+        "sourcePath": "AI_HLYTests/HanlinWorkflowDisplayedLifetimeTests.swift",
+        "sourceSHA256": "46d62b2052e2523805ba005e114bf0b3947fbb11e96e34a3ec73f87a68da7154",
+        "declaration": "func rootOwnerCheckDoesNotRetargetARecordedWorkflowChild() async throws {",
+        "annotation": "@Test(.timeLimit(.minutes(1)))",
+        "argumentSignature": [],
+        "expectedArguments": [
+          []
+        ],
+        "expectedInvocations": 1
+      }
+    ],
+    "nativeStatus": "NOT_RUN",
+    "membershipProof": {
+      "source": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+      "packageSHA256": "c02935d93f271f1846a67d08bac20344e25fe98b94738f48ce12add805b803d5",
+      "generatorSHA256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+      "sourceListActualCount": 759,
+      "completeGitTrackedSourceCount": 760,
+      "missing": [
+        "Downstream/SDK/HanlinConversationLifetime.swift"
+      ],
+      "extra": [],
+      "orderingEqualForExistingEntries": true,
+      "lifetimeFileSHA256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798",
+      "productionCodeChangedByThisRead": false
+    },
+    "requiredBindingChanges": [
+      "Root alone regenerates Package.swift plus original receipt with unchanged generator and original --check from complete declared sources/resources.",
+      "Bind resulting immutable producer source and actual current contract file hashes; original 7c/740b contracts refuse it.",
+      "Bind exact 35 selectors/38 invocations and the two explicit Swift.String argument signatures; retain full original test-details device/configuration/duration/leaf checks.",
+      "Bind current original execution.py limits 1800 BFT/900 test/120 other; old controller planning prose 1200 test is historical.",
+      "Retain original manifest/project checks, strict pinned resolve, diagnostics producer, Debug headers/A2UI and same-source descriptor prepare/seal/admit."
+    ]
+  },
+  "consumer": {
+    "testFile": {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+      "bytes": 21228,
+      "sha256": "dceaf022bebe8a11ba5ebc6d8a3c300c34a12fc664a94d2ef7315a6ee4ac50e0"
+    },
+    "testFramework": "XCTest",
+    "methods": 7,
+    "invocations": 7,
+    "methodNames": [
+      "testOneSuppliedLifetimeCannotBeClaimedByTwoInstallationsBeforeMount",
+      "testRealConversationChildCoverPreservesOwnerUntilKitRetires",
+      "testFactoryReplacementWaitsForExactDisplayedOwnerAndHostServices",
+      "testTerminalJoinRetainsOriginalFailureAndStillDrainsTaskAndServices",
+      "testLateFactoryCompletionAfterKitRetirementDrainsWithoutMounting",
+      "testRetiredNativeBindingRemainsDeniedBySuppliedLifetimeAndInstallation",
+      "testDeletedCanonicalConversationCannotBeReplacedByItsIdentifier"
+    ],
+    "admittedTarget": null,
+    "nativeStatus": "NOT_RUN",
+    "reason": "Recovered original controller and current_unit_xctestrun.py admit only AI_HLYTests. This Hanlin graph/contract does not include NotebookHanlinIntegration or the seven test methods. They require genuine canonical Notebook context and configured hostServices; the ordinary .hanlin app context alone does not supply those.",
+    "requiredSuccessor": "Root/Inspector must provide the actual canonical Notebook bootstrap and original graph/test-target membership. Then bind that real descriptor plus exact separate seven-case results. No foreign selector graft, empty hostServices, replacement micro-host or Session15/Workspace14 inference.",
+    "independentReview": "INDEPENDENT-INSPECTOR-CONTRACT-REVIEW.json"
+  },
+  "currentHelpers": [
+    {
+      "path": "Scripts/CI/SimulatorAcceptance/execution.py",
+      "bytes": 16944,
+      "sha256": "5f3f616d9a468a97f3b1dcc74f124b4d33abe8ade23ab705b82ac6eebee7d146"
+    },
+    {
+      "path": "Scripts/CI/simulator_test_allowance.py",
+      "bytes": 670,
+      "sha256": "f2ce6df6635099b9b71f64ded12617a67b62f267f1e5502eecd0de8d49afc857"
+    },
+    {
+      "path": "Scripts/CI/current_unit_xctestrun.py",
+      "bytes": 21135,
+      "sha256": "271a7dedf2a7026f49efdbf7d5e7f0492d88d6ee90aee36d859a33f2221147a6"
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "bytes": 27167,
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448"
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "bytes": 40873,
+      "sha256": "8a1abd31c6e750b7bd731dea4ef08cab528c5c266f0f39f2f935770d3471a70a"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 291274,
+      "sha256": "a843add2917d329a12ffd8d6038eaefcb4fe9b14fa442fad5c0e5cf7899f44f9"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "bytes": 5513,
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+    },
+    {
+      "path": "AI_HLY/AI_HLY.swift",
+      "bytes": 2233,
+      "sha256": "98ddf98b3b2f5480294efc8f0eb734d25c35ac5befea0b83293ef90c77c1c4f5"
+    }
+  ],
+  "originalDeadlineDefinition": "def deadline(args):\n    # The original release gate's deadlines are deliberately unchanged.\n    return 1800 if \"build-for-testing\" in args else 900 if \"test-without-building\" in args else 120",
+  "selectedMethodAllowanceSeconds": 300,
+  "currentOriginalContractComparison": "CONTRACT-64eb-SOURCE-COMPARISON.json",
+  "coldInputs": {
+    "fullApplicationCompilationRequired": true,
+    "preparedPaths": [
+      "Config.xcconfig",
+      "AI_HLY/RuntimeHostResources.zip",
+      "build/nativescript-metadata-tool/provenance.json",
+      "build/nativescript-metadata-tool/bin/objc-metadata-generator",
+      "Scripts/NativeScript/node_modules/@nativescript/ios/package.json",
+      "Vendor/NodeMobile/NodeMobile.xcframework/Info.plist",
+      "Vendor/Python/Python.xcframework/Info.plist",
+      "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/Info.plist",
+      "Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework/Info.plist",
+      "Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework/Info.plist",
+      "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/Info.plist"
+    ],
+    "additionalInputs": [
+      "Original qualified Node24.5 binary",
+      "Original cache workspace-state and exact resolved lock",
+      "Full original app/package native source closure",
+      "Original current module imports, metadata, A2UI and headers",
+      "Full app/test Products, original descriptor, compiler/object/module outputs, logs/xcresult",
+      "Original owned fresh simulator for test phase"
+    ],
+    "ownerReportedNewGiB": 12,
+    "originalDiskMarginGiB": 6,
+    "aggregateBeforeAdditionalPeersBytes": 19327352832,
+    "forecastProvenance": "Main/A owner message 798fe236 at 2026-12-12 04:31:52 UTC; not our fresh measurement or an admission",
+    "sameSourceIncrementalReuseQualified": false,
+    "excludedAcceptanceInference": [
+      "P2 Notebook BFT02",
+      "Session15/Workspace14 hosts excluding AI_Hanlin",
+      "Root747 artifact installation/check",
+      "Historical AA/740b Products without exact source/input/owner proof"
+    ]
+  },
+  "productionChangesByThisRead": [],
+  "currentMacAllocations": {
+    "Mac1": 0,
+    "Mac2": 0
+  },
+  "scope": "Source mapping and exact intended original-case ledger only. No new native harness, executable controller, compiler invocation, acceptance or remote allocation."
+}

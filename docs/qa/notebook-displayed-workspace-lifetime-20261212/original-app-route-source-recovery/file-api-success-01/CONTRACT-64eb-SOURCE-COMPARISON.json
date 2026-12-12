@@ -1,0 +1,132 @@
+[
+  {
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "matchesOriginalContract": false,
+    "actualSHA256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56"
+  },
+  {
+    "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+    "matchesOriginalContract": true,
+    "actualSHA256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+  },
+  {
+    "path": "AI_HLYTests/AgentRuntimeConversationAcceptanceTests.swift",
+    "matchesOriginalContract": false,
+    "actualSHA256": "d26270284346c31b011b45aac482ac190fd43a54ec4ffa3ec6a437c7c9404c06"
+  },
+  {
+    "path": "AI_HLYTests/ChatMarkdownViewLifetimeTests.swift",
+    "matchesOriginalContract": false,
+    "actualSHA256": "23e549d14f5a13348baead1afc97edcc6fa5504f7dd901da3a2a2a554aadea3b"
+  },
+  {
+    "path": "AI_HLYTests/HanlinA2UIAppCatalogActivationTests.swift",
+    "matchesOriginalContract": false,
+    "actualSHA256": "1d23d3cac1fb5aadebc9af9b3f39eefc8951c0ce65f0ee4f1bedf2c87f129ebd"
+  },
+  {
+    "path": "AI_HLYTests/HanlinComposerCapabilityIntegrationTests.swift",
+    "matchesOriginalContract": false,
+    "actualSHA256": "d87f9637ae40195a5e2dbadbf5c1e88230df276847aa033c3163213d9aa51d55"
+  },
+  {
+    "path": "AI_HLYTests/HanlinConversationLiveInterventionTests.swift",
+    "matchesOriginalContract": false,
+    "actualSHA256": "cc8749829b73dd3caa650c93ce9b880d41c19a9856c7699ec106132384040399"
+  },
+  {
+    "path": "AI_HLYTests/HanlinPresentationSnapshotWriteAuthorityTests.swift",
+    "matchesOriginalContract": false,
+    "actualSHA256": "6e04b9bd97e508b0346ce64ddee4e599d494a645d34ee1c2d5af600b0fcec50e"
+  },
+  {
+    "path": "AI_HLYTests/HanlinThinkingLevelPickerTests.swift",
+    "matchesOriginalContract": false,
+    "actualSHA256": "dd3c6a87b0e23a87bd770aab74533fdcef4541479ff838d0c90115f398ab36da"
+  },
+  {
+    "path": "Scripts/CI/IntegrationValidation/native_metadata_tooling.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "d31881e250249d1345c0503a9d9b359eac06aca4f58ff6f7591b949dcecac0dc"
+  },
+  {
+    "path": "Scripts/CI/IntegrationValidation/run_cache_app_native.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "7986c794b56be33097dac333505c609ce3891bb8c480e386708d941c521503d5"
+  },
+  {
+    "path": "Scripts/CI/IntegrationValidation/verify_cache_app_tests.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "01edc92789d141e29ad88d4826809b648bd4c95357973f97699944e8c8d8a90c"
+  },
+  {
+    "path": "Scripts/CI/SimulatorAcceptance/execution.py",
+    "matchesOriginalContract": false,
+    "actualSHA256": "5f3f616d9a468a97f3b1dcc74f124b4d33abe8ade23ab705b82ac6eebee7d146"
+  },
+  {
+    "path": "Scripts/CI/current_unit_xctestrun.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "271a7dedf2a7026f49efdbf7d5e7f0492d88d6ee90aee36d859a33f2221147a6"
+  },
+  {
+    "path": "Scripts/CI/owned_simulator_receipts.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "3491c9c855aefd6e2bb5f5640eee8559d63f03cf0cbd68ab5cb79cd986a246fd"
+  },
+  {
+    "path": "Scripts/CI/prepare_calendar_acceptance.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "e449975b61ec027b7ce54d66f77bb376c8af6f3df2df8fbe170852b3f1e6094b"
+  },
+  {
+    "path": "Scripts/CI/select_installed_simulator.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "96c84db083361488c3feb79dfbc45a898fa48b6aed4cec9a76f90bf0ed8267d1"
+  },
+  {
+    "path": "Scripts/CI/simulator_test_allowance.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "f2ce6df6635099b9b71f64ded12617a67b62f267f1e5502eecd0de8d49afc857"
+  },
+  {
+    "path": "Scripts/CI/stage_a2ui_schemas.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "dbd8d4f9ec21c113ba2dbb23c05959d10d0ded75ce7bfa302221a711d2bae8b1"
+  },
+  {
+    "path": "Scripts/CI/stage_modular_headers.py",
+    "matchesOriginalContract": false,
+    "actualSHA256": "8fd290b0c1970f36394e6bf8e598241c1f2179c253a251d73852ae9ddc870273"
+  },
+  {
+    "path": "Scripts/CI/stage_simulator_fixtures.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "7b34752357bc8ad0f1d3cf5f64de3140967a15159748c9046bc11aac3c6ebb72"
+  },
+  {
+    "path": "Scripts/CI/verify_selected_tests.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+  },
+  {
+    "path": "Scripts/CI/write_diagnostics_build_provenance.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "089a7b6755eee4a679355c5c2204cb7e6a9902c1c41736e2bd99d5d973fb3c61"
+  },
+  {
+    "path": "Scripts/Runtime/runtime_host_archive.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a"
+  },
+  {
+    "path": "Scripts/SDK/generate_manifest.py",
+    "matchesOriginalContract": true,
+    "actualSHA256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448"
+  },
+  {
+    "path": "Scripts/SDK/update_project.py",
+    "matchesOriginalContract": false,
+    "actualSHA256": "8a1abd31c6e750b7bd731dea4ef08cab528c5c266f0f39f2f935770d3471a70a"
+  }
+]

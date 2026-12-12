@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "reviewedAt": "2026-12-12T04:52:46.477028+00:00",
+  "status": "ORIGINAL_APPLICATION_CONTRACT_SCOPE_CONFIRMED",
+  "scope": "Read only the recovered original_contract.json; original Python controllers and target/descriptor mechanics remain Editor-owned. No execution, compilation, source mutation, new host or native acceptance.",
+  "input": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-full-application-route-file-api-01/original_contract.json",
+    "sha256": "09987696479c780b4415b0938fef5b4f3624a0352d431dc7479fc4d0f7275bcf",
+    "bytes": 43112,
+    "source": "7c03877bdde8d2f77f9c1a54535579bf3e1b7f4f",
+    "nativeExecutionField": "NOT_RUN",
+    "sourceGuardCount": 26,
+    "originalScheme": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+    "schemeSHA256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+  },
+  "testSourceGuards": {
+    "AI_HLYTests/AgentRuntimeConversationAcceptanceTests.swift": "91cffc3e493fca5ad07eadc98827bab5835b68658b4e59991de6c028858db96f",
+    "AI_HLYTests/ChatMarkdownViewLifetimeTests.swift": "5692a24773046d44d4c8e898a422be7b062c2b4e896c4fdb413715048f9ac498",
+    "AI_HLYTests/HanlinA2UIAppCatalogActivationTests.swift": "97776262168b2c756aa7a9211cd172961a0be7854d3c8c6b4b2569f1e8b01fc5",
+    "AI_HLYTests/HanlinComposerCapabilityIntegrationTests.swift": "eec71a4d46cf0a7c8b2261f4b1b8d2a1b16adf5aa203cbe02ee20b2d8febe5eb",
+    "AI_HLYTests/HanlinConversationLiveInterventionTests.swift": "59340e1f4d2760f3ec850f950a10c86485154d2360cb9cbc1dfd4bd130a97224",
+    "AI_HLYTests/HanlinPresentationSnapshotWriteAuthorityTests.swift": "261a5e1e93b0feb902658fa00ffe4b44bc685737cea74b0999bc4e6719b2fbe0",
+    "AI_HLYTests/HanlinThinkingLevelPickerTests.swift": "db555314a9e2c3d130b5662600d5d64c9632abe4d18ffa8807a618033c2bd9ed"
+  },
+  "findings": [
+    "The record binds the genuine original Hanlin application scheme and original app-test contract, not a Notebook package-only host.",
+    "Its twenty-six guarded source paths contain no NotebookHanlinIntegration, NotebookTorahIntegration or NotebookKit consumer graph/source binding.",
+    "The successor binding expressly preserves the original native commands, selectors, deadlines and verifier. The seven Notebook displayed-lifetime consumer methods are therefore not added or accepted by this record.",
+    "Importer settings include ENABLE_TESTABILITY=YES, but that alone does not provide Notebook dependencies, test membership, a registered canonical context or genuine configured hostServices.",
+    "A truthful successor must bind the actual Notebook dependency graph and seven test sources to the original application host and reconcile their exact seven selected results while retaining the original production identity, native authority, fixture, signature and custody requirements. Actual project/descriptor mechanics are not inferred from this JSON."
+  ],
+  "consumer": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "source": "5a4424bcc6974643e8229cdf5fd3268e8f999ea2",
+    "testPath": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+    "testSHA256": "dceaf022bebe8a11ba5ebc6d8a3c300c34a12fc664a94d2ef7315a6ee4ac50e0",
+    "requiredSDK": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+    "methods": 7,
+    "compiled": false,
+    "native": "NOT_RUN"
+  },
+  "unchanged": {
+    "originalContract": true,
+    "NotebookSource": true,
+    "SDKSource": true,
+    "MacScope": 0
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-12T04:55:47.197116+00:00",
+  "kind": "Evidence-only publication; original source/controller files are retained as unexecuted source evidence",
+  "parent": "c035a2a3ada35c14b759e7f88acb8dce37f626a9",
+  "producerSource": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+  "consumerSource": "5a4424bcc6974643e8229cdf5fd3268e8f999ea2",
+  "recovery": "All three Mac2 owner-pinned original files recovered byte-exact through the native read-only file API; earlier Mac1 missing-file and Mac2 process-admission refusal remain immutable in the parent evidence.",
+  "findings": [
+    "Original full AI_HLY/AI_HLYTests app route exists and can be explicitly rebound to the intended 35 producer methods/38 invocations.",
+    "At 64eb the generated application manifest lists 759 sources versus 760 real sources; only HanlinConversationLifetime.swift is omitted. Root owns original regeneration/check.",
+    "Original AI_HLYTests graph does not include the seven Notebook XCTest methods or their canonical Notebook bootstrap/hostServices.",
+    "Filtering selectors retains the full original app/native dependency build. No same-source incremental reuse or heavy host admission is claimed."
+  ],
+  "nativeExecution": "NOT_RUN",
+  "productionEdits": [],
+  "currentMacAllocations": {
+    "Mac1": 0,
+    "Mac2": 0
+  },
+  "capacityReadForThisPublication": {
+    "gcpFreeBytes": 165191680,
+    "scope": "small evidence write only; no Apple-resource claim"
+  },
+  "files": [
+    {
+      "path": "original_28_current_product.py",
+      "bytes": 61531,
+      "sha256": "cc6c122d4cc7f3a5da9a07f740ca08ca842226b001da40d520663da6658af81d"
+    },
+    {
+      "path": "original_contract.json",
+      "bytes": 43112,
+      "sha256": "09987696479c780b4415b0938fef5b4f3624a0352d431dc7479fc4d0f7275bcf"
+    },
+    {
+      "path": "original_selected_composer.py",
+      "bytes": 65196,
+      "sha256": "bf0dfa802ffdb2afe5b51129fc7a71c3fca55011a1af0283cb5f7f09b7e8297e"
+    },
+    {
+      "path": "READ-RECEIPTS.json",
+      "bytes": 3292,
+      "sha256": "716afdccfc93cf07cf21e5e9faf314012f0f74540fca6403b6101e6d3b27a8b3"
+    },
+    {
+      "path": "CONTRACT-64eb-SOURCE-COMPARISON.json",
+      "bytes": 5069,
+      "sha256": "3910066402d5e6bf117890e50fc2cd6dae3f091834efaaf4f49beb7badccf46b"
+    },
+    {
+      "path": "MISSING-APPLICATION-SOURCE-MEMBERSHIP.json",
+      "bytes": 575,
+      "sha256": "dbf139fddf1fca1cb2659c3ab1084ea0171d0f1e20a44faabf5fa61cf6b15e0f"
+    },
+    {
+      "path": "GENERATOR-64eb-INPUT-CLOSURE.json",
+      "bytes": 231097,
+      "sha256": "bf759ccea93af70a829193bb20507d21e0467a3878537dc718f836948dd7fec3"
+    },
+    {
+      "path": "ORIGINAL-APPLICATION-LIFETIME-ROUTE.json",
+      "bytes": 31429,
+      "sha256": "c195c3bb4f42c2e8bd9dc3090dfa1396fe553ab1e3c057256767453ec2276efd"
+    },
+    {
+      "path": "INDEPENDENT-INSPECTOR-CONTRACT-REVIEW.json",
+      "bytes": 3610,
+      "sha256": "6870f55b1fb3494c9258a60db1a52684a52da8effcb5deb4e8558279291d4660"
+    },
+    {
+      "path": "original_28_current_product.py.API-RESPONSE.json",
+      "bytes": 64827,
+      "sha256": "6e502134deeba1c9455865a5d8312bfc7e8f9ee5950519bbcd29985fd43de7ed"
+    },
+    {
+      "path": "original_contract.json.API-RESPONSE.json",
+      "bytes": 45612,
+      "sha256": "a6f11c024b10c00b8ba15c04e2ac7f2df30603d98acff56323634c45fa54e192"
+    },
+    {
+      "path": "original_selected_composer.py.API-RESPONSE.json",
+      "bytes": 68590,
+      "sha256": "462d008e8ecb914d5d0e085d436eb0df644c655ea962badb16ebe9437f01ae83"
+    },
+    {
+      "path": "SOURCE-READ-OUTPUTS.json",
+      "bytes": 49989,
+      "sha256": "8a0f2d67dbfeb015636752635ffd205bf69040bccb4dad5e95de2dc4c048e303"
+    }
+  ]
+}
