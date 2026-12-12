@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "PRODUCER_PORT_MAPPING_TO_ORIGINAL_NATIVE_AUTHORITY",
+  "nativeOwnerContract": {
+    "commit": "65ee041fa7dd5f5ad39aff7163b38cb1663fa580",
+    "path": "docs/continuation-20261212/native-document-atomic-contract/NATIVE-DOCUMENT-ATOMIC-CONTRACT.json",
+    "pin": {
+      "bytes": 6882,
+      "sha256": "68aea71dcc84e42da9103d74d566c8be2e8afdc65d773892bc18f097bdd7b451",
+      "gitBlob": "e8290d3094713120415fc9e84ac020609b2b71fe"
+    }
+  },
+  "nativeSource": "davidpovarsky/notebook-hebrew/a6024783b645c246600ff46126ca26e433f5a6d8",
+  "currentOwnerSource": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+  "currentEquality": "The supplied owner contract pins match all three complete held original NativeEmbeddedContent / EditorController+EmbeddedContent / NoteDocument bodies. This is an attributed current-source identity join, not a fresh current source fetch.",
+  "mapping": [
+    {
+      "producer": "HanlinMiniAppInstanceIdentity",
+      "native": "NotebookEmbeddedContentReference.documentID/instanceID/appID",
+      "rule": "Exact native UUIDs and canonical app principal. No generated instance appID, file path or fabricated UnifiedDocuments logicalID."
+    },
+    {
+      "producer": "HanlinMiniAppInstanceSnapshot.nativeReference",
+      "native": "Complete NotebookEmbeddedContentReference",
+      "rule": "Owner-encoded complete reference includes revision/digest/title/summary. The producer does not interpret, normalize or reduce its bytes."
+    },
+    {
+      "producer": "HanlinMiniAppInstanceSnapshot.payload",
+      "native": "NotebookEmbeddedContent.payload",
+      "rule": "Exact <=128KiB native-admitted payload. Existing native envelope says hanlin.rich-document; arbitrary canonical MiniApp JSON is not silently admitted."
+    },
+    {
+      "producer": "HanlinMiniAppInstanceMutation",
+      "native": "NotebookEmbeddedContentFormat.replacing(in:expected:payload:fallbackSummary:operationID:syntax:)",
+      "rule": "Native adapter must use the existing full-reference CAS and current-operation replay. No independent mutable DataStore CAS or new replay table."
+    },
+    {
+      "producer": "HanlinMiniAppInstanceCommit",
+      "native": "NotebookEmbeddedContentCommit(reference, operationID)",
+      "rule": "Same actual native effect correlation, with no producer receipt store. The current native Commit type is not Codable; the owner must explicitly supply its representation for the opaque nativeCommit bytes. No existing public commit codec is claimed."
+    },
+    {
+      "producer": "HanlinMiniAppInstanceNativeOutcome",
+      "native": "Original native draft application plus NoteDocument.persistEmbeddedContent/flush result",
+      "rule": "After actual editor mutation, a later failure must return the applied commit with unconfirmed durability/native recovery or an unresolved outcome, not a bare thrown error that invites replay."
+    },
+    {
+      "producer": "HanlinMiniAppInstanceMutationResult",
+      "native": "Original attempted operation and returned effect",
+      "rule": "Always keeps the captured identity/operationID; post-await cancellation, retirement or mismatched native receipt accompanies the returned effect instead of replacing it."
+    },
+    {
+      "producer": "HanlinMiniAppInstanceAccess.requireSnapshot",
+      "native": "Current native editor full reference and original binding/generation",
+      "rule": "Native owner must validate the exact current snapshot before mount/replacement. CAS replay remains separately inside the original writer."
+    },
+    {
+      "producer": "HanlinMiniAppInstancePresentation",
+      "native": "NotebookEmbeddedContentPresentation lifecycle",
+      "rule": "Actual app-owned input frontier, authoritative snapshot replacement, revocation and pending-input query. Native close still drains and flushes before revoke; staging/frontier return is not disk durability."
+    }
+  ],
+  "concreteAdapterGap": "The current public NotebookEmbeddedContentChangeHandler takes only Data/String, mints its operationID internally and returns Void. It cannot accept expected reference/replay ID or return the original native commit. PRO01/Editor owns a minimal extension of the existing bound native editor, not a new backend.",
+  "reentrancy": "flushEmbeddedContent sets isFlushing before draining renderer input. A CAS called by that frontier stages the original native draft and returns unconfirmed; it must not recursively call flush. Only the original outer native persistence boundary can confirm durability.",
+  "assets": "Actual owner admission/export/Undo/reopen retention of immutable already-durable assets remains required. A separate .assets copy/move or mutable per-app state is not a joint transaction with the note.",
+  "originalRecovery": "Save failure retains staged source and original NoteDocument conflict/recovery decisions. No rollback, deletion or blind replay is performed by the producer.",
+  "sourceOnly": true
+}

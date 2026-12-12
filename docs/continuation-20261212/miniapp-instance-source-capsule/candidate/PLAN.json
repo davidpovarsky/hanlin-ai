@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "status": "COMPLETE_SOURCE_CANDIDATE_NOT_COMPILED_NOT_RUN_NOT_ADOPTED",
+  "task": "1221060611704925",
+  "namespace": "m-mini-instance-producer-composition01",
+  "ownership": {
+    "initialFour": "Root reports PRO01/Editor/Inspector/UI, Main/A/B/C and SDK joins complete.",
+    "additionalHostAndCore": "Root reports actual two-path extension joins complete, with SDK Host overlap requiring exact composition/peer.",
+    "newFixture": "Requested exact new path join; absent from complete seven-row original leaf. No ownership release inferred from absence.",
+    "rawOwnerProviders": "Held by Root; M preserves the exact attributed instructions, not invented provider bodies."
+  },
+  "candidateFiles": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "before": {
+        "bytes": 10087,
+        "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278",
+        "gitBlob": "c36f436651a4058454f848407c0334694e9b3796"
+      },
+      "after": {
+        "bytes": 12814,
+        "sha256": "1b96c0b5b79c1f067d362f8c2a2b7b585f2b5440f4a00cfd4158ae6258066dee",
+        "gitBlob": "98b845d15a202a419b04c902434ed615b34860cd"
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+      "before": {
+        "bytes": 1877,
+        "sha256": "0a0efd44f373f4069e39388b5a85a8b568943d8496abea6d121e246e9162f0db",
+        "gitBlob": "b30673fa4c3ab9232a6153a8894ed67f991ddc2b"
+      },
+      "after": {
+        "bytes": 2852,
+        "sha256": "9e3ab9abc5092953eb3ad7581f978cbe56c5b84eb28252e3927034e0e70dad0c",
+        "gitBlob": "9b90cf64100a4bd9ff136be8bb222466ec47a2de"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "before": {
+        "bytes": 23370,
+        "sha256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99",
+        "gitBlob": "040e4fd169cc7621f014f218154d929dc60164c1"
+      },
+      "after": {
+        "bytes": 25647,
+        "sha256": "a58e963be37e18c2516061084828c93dd930ee501bf3a19eec968ed30d6c4d07",
+        "gitBlob": "8208f8d5c8be769015f6f1d739feb43b272fb27b"
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "before": {
+        "bytes": 4344,
+        "sha256": "51e5059bb9e1ec6848024bd31e5e4be78774dff600ad25e2ae2bd01b9c29bab8",
+        "gitBlob": "521c6caa4882d5b0c2eca08ed7ce10f0ad0a0989"
+      },
+      "after": {
+        "bytes": 18183,
+        "sha256": "efb167a14c62fc07d59b3cd962fd862f7c0ff794255607ae942cf83e924b1c2a",
+        "gitBlob": "2b8ace62bab048adeb72c1ae59df973ff0476750"
+      }
+    }
+  ],
+  "newFixture": {
+    "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift",
+    "pin": {
+      "bytes": 11840,
+      "sha256": "ebc072d507b209c3e49f0cdc3c4d15c0f242e7dbf66ecfcd82104cbd6b38a4fa",
+      "gitBlob": "8fec0946c4aed5df077ddf54494f869cd9af7bbb"
+    },
+    "lines": 230,
+    "additions": 230,
+    "deletions": 0,
+    "newFileCompositionExact": true
+  },
+  "compilationAndTests": "No Swift syntax compile, module load, compiler, test, native or host operation has entered. Six methods authored; one is conditional on SwiftUI availability.",
+  "runtimeBehavior": [
+    "Native document owner creates/attaches the original instance and issues the exact access object. Producer creates no document/instance/app identifier.",
+    "Services.openInstance is explicit. Both original initializers retain their signatures and reject the new operation unless the composition root supplies it.",
+    "Provider captures the weak native context before any await, uses original makeMiniAppSession, validates actual catalog/launch admission/current snapshot and calls the original registered compiled provider's explicit instance method.",
+    "Host reuses the original canonical app storage and broker while passing the separate document capability; app-global storage is not promoted to note-state authority.",
+    "No ordinary root-view fallback. Existing apps must adopt the explicit instance protocol with their real lifecycle; this candidate supplies no production app conformance.",
+    "Returned mounted handle retains the one original presentation across inline/fullscreen changes. Actual native owner must drain/flush before normal close, and native Undo/reopen supplies authoritative replacement.",
+    "Runtime revocation happens before app cleanup and original owned-session release. It claims no native save, rollback, cancelled document transaction or all-descendant closure."
+  ],
+  "preserved": "Full default standalone/package launch, original HostContext/provider/registry, SDK response validation/capability regions and all untouched Library/DataStore/runtime/adapter files are byte-preserved.",
+  "sdkComposition": {
+    "hostOriginal": "d08395c6c41e3b7b7ee0017bbe1f3f4d1442f88c",
+    "sdkHost": "040e4fd169cc7621f014f218154d929dc60164c1",
+    "sdkPatch": "bf2213dc4901c21054e6e191a1bf6535af5b624d",
+    "integrationManifest": "790a8624ee6e208dc0fcd671b514d0956332c17e",
+    "ownerHead": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+    "product": "3657b16492ab3309b52c689d56a984369c449c11",
+    "publicationParent": null,
+    "rule": "Focused per-file composition only. Do not publish or cherry-pick the Host alone without SDK's complete Platform/Bridge/ScriptStore dependency graph and integration peer."
+  },
+  "validationPlan": [
+    "B source peer of six real-facade cases against the full exact production candidate; no native CAS algorithm is mirrored in fixtures.",
+    "SDK source peer of full Host composition and new public Core/Services declarations against its real dependency graph.",
+    "PRO01/Editor source peer of exact native callback/reference/commit/durability/asset adapter contract.",
+    "Only after a separate actual toolchain/resource authorization, compile the changed Core/UI/app target graph and execute only the new relevant cases. No accepted old methods are selected by this plan.",
+    "Real registered app conformance and native document adapter need their own original implementation and actual inline mount/use/save/reopen/cancel/UndoRedo/fullscreen/RTL/AX acceptance. Synthetic owner fixtures do not supply that."
+  ],
+  "unfinished": [
+    "Actual native bound-editor adapter and exact native commit representation.",
+    "Explicit existing canonical app adoption using its original renderer/input frontier.",
+    "Original scripted engine/app snapshot replacement and pending-input drain; inbound miniapps operation transport alone is insufficient.",
+    "Native state-format/immutable asset admission/export/retention and complete consent/revocation integration.",
+    "Source integration, current package graph compilation and original host native acceptance."
+  ],
+  "authority": {
+    "sourceProposal": true,
+    "sourcePublication": false,
+    "compiler": false,
+    "tests": false,
+    "native": false,
+    "host": false,
+    "documentAdapterWrites": false,
+    "resourceAdmission": false
+  }
+}

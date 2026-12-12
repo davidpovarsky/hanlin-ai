@@ -1,0 +1,734 @@
+diff --git a/AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift b/AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift
+index c36f436651a4058454f848407c0334694e9b3796..98b845d15a202a419b04c902434ed615b34860cd
+--- a/AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift
++++ b/AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift
+@@ -132,6 +132,53 @@
+         }
+     }
+ 
++    /// Opens one native-document-owned instance. The consumer keeps the returned
++    /// handle across inline/fullscreen presentation and owns native flush/cancel.
++    func openInstance(_ selected: HanlinMiniAppCatalogItem,
++                      access: any HanlinMiniAppInstanceAccess) async throws -> HanlinMiniAppMountedInstance {
++        let instance = try HanlinMiniAppInstanceContext(access: access)
++        guard instance.identity.appID == selected.id else { throw HanlinMiniAppInstanceError.foreignInstance }
++
++        // Use the actual configured owner's original session factory, never a
++        // new live initializer, registry, principal, data store or durable queue.
++        let session = platform.makeMiniAppSession()
++        session.externalMiniAppCanLaunch = { [weak instance] in
++            guard let instance else { return false }
++            do { try instance.requireCurrent(); return true } catch { return false }
++        }
++        let instanceProvider = HanlinMiniAppsProvider(host: host, platform: session)
++        var presentation: HanlinMiniAppInstancePresentation?
++        do {
++            try await instanceProvider.refreshCatalog()
++            try instance.requireCurrent()
++            try session.requireLaunchAdmission()
++            guard let item = host.items.first(where: { $0 == selected }) else { throw Failure.staleSelection }
++            // Scripted inbound operations alone do not supply an original input
++            // frontier or snapshot-replacement contract. Never invent a no-op one.
++            guard item.engine == .swift else { throw HanlinMiniAppInstanceError.unsupportedRuntime }
++            let snapshot = try await instance.readState()
++            try instance.requireSnapshot(snapshot)
++            try session.requireLaunchAdmission()
++            guard host.items.contains(where: { $0 == item }) else { throw Failure.staleSelection }
++            let opened = try host.compiledInstanceDestination(
++                for: item, instance: instance, snapshot: snapshot)
++            presentation = opened
++            try instance.requireCurrent()
++            return HanlinMiniAppMountedInstance(instance: instance, presentation: opened) {
++                session.externalMiniAppCanLaunch = { false }
++                session.externalMiniAppOperation = nil
++                session.dismissActiveApplication()
++            }
++        } catch {
++            instance.invalidate()
++            presentation?.revoke()
++            session.externalMiniAppCanLaunch = { false }
++            session.externalMiniAppOperation = nil
++            session.dismissActiveApplication()
++            throw error
++        }
++    }
++
+     func launch(packageID: HanlinInstalledPackageID) async throws -> AnyView {
+         guard !launching else { throw Failure.launchInProgress }
+         launching = true
+@@ -200,7 +247,8 @@
+     static func connected(to provider: HanlinMiniAppsProvider) -> Self {
+         Self(catalog: { try await provider.catalog() },
+              launch: { try await provider.launch($0) },
+-             packageManagement: { try provider.packageManagement() })
++             packageManagement: { try provider.packageManagement() },
++             openInstance: { try await provider.openInstance($0, access: $1) })
+     }
+ 
+ }
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift b/Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift
+index b30673fa4c3ab9232a6153a8894ed67f991ddc2b..9b90cf64100a4bd9ff136be8bb222466ec47a2de
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift
+@@ -11,6 +11,7 @@
+     public let catalog: () async throws -> [HanlinMiniAppCatalogItem]
+     public let launch: (HanlinMiniAppCatalogItem) async throws -> AnyView
+     public let packageManagement: () throws -> AnyView
++    public let openInstance: (HanlinMiniAppCatalogItem, any HanlinMiniAppInstanceAccess) async throws -> HanlinMiniAppMountedInstance
+ 
+     public enum IntegrationError: LocalizedError {
+         case unavailable
+@@ -32,12 +33,25 @@
+         let catalog = HanlinCanonicalMiniAppCatalog(discovery: discovery)
+         self.catalog = { try await catalog.items() }
+         self.launch = launch; self.packageManagement = packageManagement
++        self.openInstance = { _, _ in throw IntegrationError.unavailable }
+     }
+ 
+     public init(catalog: @escaping () async throws -> [HanlinMiniAppCatalogItem],
+                  launch: @escaping (HanlinMiniAppCatalogItem) async throws -> AnyView,
+                  packageManagement: @escaping () throws -> AnyView) {
+         self.catalog = catalog; self.launch = launch; self.packageManagement = packageManagement
++        self.openInstance = { _, _ in throw IntegrationError.unavailable }
+     }
++
++    /// A composition root explicitly supplies the document-instance route.
++    /// Existing initializers remain source-compatible and refuse this new operation.
++    public init(catalog: @escaping () async throws -> [HanlinMiniAppCatalogItem],
++                launch: @escaping (HanlinMiniAppCatalogItem) async throws -> AnyView,
++                packageManagement: @escaping () throws -> AnyView,
++                openInstance: @escaping (HanlinMiniAppCatalogItem, any HanlinMiniAppInstanceAccess) async throws -> HanlinMiniAppMountedInstance) {
++        self.catalog = catalog; self.launch = launch; self.packageManagement = packageManagement
++        self.openInstance = openInstance
++    }
+ }
++
+ #endif
+diff --git a/AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift b/AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift
+index 040e4fd169cc7621f014f218154d929dc60164c1..8208f8d5c8be769015f6f1d739feb43b272fb27b
+--- a/AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift
++++ b/AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift
+@@ -214,6 +214,53 @@
+     }
+ 
+ 
++    /// Explicit instance adoption on the original registered compiled app. This
++    /// never falls back to its ordinary app-global root view.
++    func compiledInstanceDestination(
++        for item: HanlinMiniAppCatalogItem,
++        instance: HanlinMiniAppInstanceContext,
++        snapshot: HanlinMiniAppInstanceSnapshot
++    ) throws -> HanlinMiniAppInstancePresentation {
++        try instance.requireSnapshot(snapshot)
++        guard instance.identity.appID == item.id else { throw HanlinMiniAppInstanceError.foreignInstance }
++        guard !HanlinScriptingPlatform.shared.isTransferringProductData else {
++            throw HanlinProductTransferError.busy
++        }
++        let plan = try HanlinMiniAppLaunchPlan(descriptor: item.descriptor)
++        guard plan.engine == .swift else { throw HanlinMiniAppInstanceError.unsupportedRuntime }
++        BuiltinCanonicalRegistrations.ensureRegistered()
++        guard let provider = HanlinCompiledMiniAppRegistry.shared.provider(for: item.id)
++                as? any HanlinCompiledInstanceMiniAppProvider else {
++            throw HanlinMiniAppInstanceError.unsupportedRuntime
++        }
++        // Reuse the original canonical app principal, store and request broker.
++        // App-scoped storage is not the document instance's state/commit authority.
++        let context = HanlinMiniAppHostContext(
++            appID: item.id,
++            storage: HanlinMiniAppStorageContext(appID: item.id, store: dataStore),
++            requestBroker: requestBroker,
++            network: Self.fetchStatus,
++            dismiss: {},
++            requestWidgetRefresh: {
++                Task { @MainActor in
++                    try? await HanlinScriptingPlatform.shared.refreshExtensionSnapshot()
++                }
++            }
++        )
++        HanlinScriptingPlatform.shared.recordCompiledMiniAppStorageUse()
++        let presentation = try provider.makeInstancePresentation(
++            context: context, instance: instance, snapshot: snapshot)
++        do {
++            // The original synchronous factory may itself replace/retire the note.
++            try instance.requireSnapshot(snapshot)
++        } catch {
++            instance.invalidate()
++            presentation.revoke()
++            throw error
++        }
++        return presentation
++    }
++
+     func swiftDestination(for item: HanlinMiniAppCatalogItem,
+                           sharedInput: HanlinValue? = nil,
+                           completeSharedRequest: (@MainActor @Sendable (HanlinValue) async throws -> Void)? = nil) throws -> SwiftDestination {
+diff --git a/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift b/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift
+index 521c6caa4882d5b0c2eca08ed7ce10f0ad0a0989..2b8ace62bab048adeb72c1ae59df973ff0476750
+--- a/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift
+@@ -10,6 +10,226 @@
+     case compact
+ }
+ 
++/// These IDs come from the native document. The app remains its canonical principal.
++/// A native document UUID is not a UnifiedDocuments logicalID or a filesystem path.
++public struct HanlinMiniAppInstanceIdentity: Equatable, Hashable, Sendable {
++    public let documentID: UUID
++    public let instanceID: UUID
++    public let appID: HanlinAppID
++
++    public init(documentID: UUID, instanceID: UUID, appID: HanlinAppID) {
++        self.documentID = documentID
++        self.instanceID = instanceID
++        self.appID = appID
++    }
++}
++
++/// A current native draft snapshot. Reading it makes no claim about disk durability.
++/// nativeReference carries the complete owner-encoded reference, including its
++/// revision, digest and metadata. The host must not reduce it to a numeric revision.
++/// payload is kept byte-for-byte; the native owner admits its actual format and assets.
++public struct HanlinMiniAppInstanceSnapshot: Sendable {
++    public let identity: HanlinMiniAppInstanceIdentity
++    public let nativeReference: Data
++    public let payload: Data
++
++    public init(identity: HanlinMiniAppInstanceIdentity, nativeReference: Data, payload: Data) {
++        self.identity = identity
++        self.nativeReference = nativeReference
++        self.payload = payload
++    }
++}
++
++/// One original native CAS operation. Reusing operationID is safe only under the
++/// owner's exact current-operation replay rules; this is not an unbounded replay log.
++public struct HanlinMiniAppInstanceMutation: Sendable {
++    public let expected: HanlinMiniAppInstanceSnapshot
++    public let replacementPayload: Data
++    public let fallbackSummary: String
++    public let operationID: UUID
++
++    public init(expected: HanlinMiniAppInstanceSnapshot, replacementPayload: Data,
++                fallbackSummary: String, operationID: UUID) {
++        self.expected = expected
++        self.replacementPayload = replacementPayload
++        self.fallbackSummary = fallbackSummary
++        self.operationID = operationID
++    }
++}
++
++/// The actual native commit, not a producer-generated receipt or a disk ACK.
++/// nativeCommit is the owner's exact encoding of its original commit type.
++public struct HanlinMiniAppInstanceCommit: Sendable {
++    public let identity: HanlinMiniAppInstanceIdentity
++    public let operationID: UUID
++    public let nativeCommit: Data
++
++    public init(identity: HanlinMiniAppInstanceIdentity, operationID: UUID, nativeCommit: Data) {
++        self.identity = identity
++        self.operationID = operationID
++        self.nativeCommit = nativeCommit
++    }
++}
++
++public enum HanlinMiniAppInstanceDurability: Sendable {
++    /// Only the original native persistence/receipt check may issue this value.
++    case confirmed
++    /// A staged draft or a held/failed/uncertain native save is not a rollback.
++    /// The native owner retains its recovery flow; the producer must not replay blindly.
++    case unconfirmed(nativeReason: String)
++}
++
++/// The native writer must preserve this outcome even if its later flush fails.
++/// An applied outcome also covers an exact current-operation replay that returns
++/// the original commit; it does not assert that another side effect was performed.
++public enum HanlinMiniAppInstanceNativeOutcome: Sendable {
++    case notApplied(nativeReason: String)
++    case applied(snapshot: HanlinMiniAppInstanceSnapshot, commit: HanlinMiniAppInstanceCommit,
++                 durability: HanlinMiniAppInstanceDurability)
++    case unresolved(lastKnownCommit: HanlinMiniAppInstanceCommit?, nativeReason: String)
++}
++
++public enum HanlinMiniAppInstanceDelivery: Sendable {
++    case current
++    case sourceRetired
++    case requestCancelled
++    case inconsistentNativeReceipt
++}
++
++/// A post-write lifetime or cancellation check never discards a returned native
++/// outcome. Consumers must resolve uncertain effects through the original owner.
++public struct HanlinMiniAppInstanceMutationResult: Sendable {
++    public enum Disposition: Sendable {
++        case notEntered
++        case returned(HanlinMiniAppInstanceNativeOutcome, delivery: HanlinMiniAppInstanceDelivery)
++    }
++
++    public let identity: HanlinMiniAppInstanceIdentity
++    public let operationID: UUID
++    public let disposition: Disposition
++
++    public init(identity: HanlinMiniAppInstanceIdentity, operationID: UUID, disposition: Disposition) {
++        self.identity = identity
++        self.operationID = operationID
++        self.disposition = disposition
++    }
++}
++
++/// Issued by the actual mounted document/consent owner for one exact instance.
++/// A conforming object is not proof of authority by itself: requireCurrent and
++/// every native writer must enforce the original permission, lifetime and CAS gates.
++@MainActor
++public protocol HanlinMiniAppInstanceAccess: AnyObject {
++    var identity: HanlinMiniAppInstanceIdentity { get }
++
++    func requireCurrent() throws
++    func readState() async throws -> HanlinMiniAppInstanceSnapshot
++    /// Validate this exact full reference against the current native editor before
++    /// mounting or applying an authoritative replacement. CAS replay remains in the writer.
++    func requireSnapshot(_ snapshot: HanlinMiniAppInstanceSnapshot) throws
++
++    /// Native implementation must use its original reference/operationID/commit,
++    /// preserve native logicalID/projection/unknown fields, and return the effect
++    /// plus durability/recovery outcome. Do not throw away an applied commit when
++    /// flush fails. Do not recursively flush from an input frontier being drained
++    /// by the native editor: that path stages the native draft and reports unconfirmed.
++    func compareAndSwapState(_ mutation: HanlinMiniAppInstanceMutation) async
++        -> HanlinMiniAppInstanceNativeOutcome
++
++    /// The owner supplies its original export representation and actual asset
++    /// retention guarantees. This port defines no independent asset transaction.
++    func exportInstance() async throws -> Data
++}
++
++public enum HanlinMiniAppInstanceError: Error, Equatable {
++    case closed
++    case foreignInstance
++    case unsupportedRuntime
++}
++
++/// Captures the exact issued access before suspension. Expiration never becomes
++/// the standalone app path, and a mounted runtime does not keep its note alive.
++@MainActor
++public final class HanlinMiniAppInstanceContext {
++    public let identity: HanlinMiniAppInstanceIdentity
++    private weak var access: (any HanlinMiniAppInstanceAccess)?
++    private var retired = false
++
++    public init(access: any HanlinMiniAppInstanceAccess) throws {
++        identity = access.identity
++        self.access = access
++        try requireCurrent()
++    }
++
++    public func requireCurrent() throws {
++        try Task.checkCancellation()
++        guard !retired, let access else { throw HanlinMiniAppInstanceError.closed }
++        guard access.identity == identity else { throw HanlinMiniAppInstanceError.foreignInstance }
++        try access.requireCurrent()
++        guard !retired, access.identity == identity else { throw HanlinMiniAppInstanceError.closed }
++    }
++
++    public func requireSnapshot(_ snapshot: HanlinMiniAppInstanceSnapshot) throws {
++        try requireCurrent()
++        guard snapshot.identity == identity else { throw HanlinMiniAppInstanceError.foreignInstance }
++        guard let access else { throw HanlinMiniAppInstanceError.closed }
++        try access.requireSnapshot(snapshot)
++        try requireCurrent()
++    }
++
++    public func readState() async throws -> HanlinMiniAppInstanceSnapshot {
++        try requireCurrent()
++        guard let access else { throw HanlinMiniAppInstanceError.closed }
++        let snapshot = try await access.readState()
++        try requireCurrent()
++        guard snapshot.identity == identity else { throw HanlinMiniAppInstanceError.foreignInstance }
++        return snapshot
++    }
++
++    public func compareAndSwapState(_ mutation: HanlinMiniAppInstanceMutation) async
++        -> HanlinMiniAppInstanceMutationResult {
++        func result(_ disposition: HanlinMiniAppInstanceMutationResult.Disposition)
++            -> HanlinMiniAppInstanceMutationResult {
++            .init(identity: identity, operationID: mutation.operationID, disposition: disposition)
++        }
++        do { try requireCurrent() } catch { return result(.notEntered) }
++        guard mutation.expected.identity == identity, let access else { return result(.notEntered) }
++        let outcome = await access.compareAndSwapState(mutation)
++
++        // Native application may have happened before cancellation or retirement.
++        // Preserve that exact outcome; do not convert the post-check into a throw.
++        let receiptMatches: Bool
++        switch outcome {
++        case .notApplied:
++            receiptMatches = true
++        case let .applied(snapshot, commit, _):
++            receiptMatches = snapshot.identity == identity && commit.identity == identity
++                && commit.operationID == mutation.operationID
++        case let .unresolved(commit, _):
++            receiptMatches = commit.map {
++                $0.identity == identity && $0.operationID == mutation.operationID
++            } ?? true
++        }
++        if !receiptMatches { return result(.returned(outcome, delivery: .inconsistentNativeReceipt)) }
++        if Task.isCancelled { return result(.returned(outcome, delivery: .requestCancelled)) }
++        do { try requireCurrent() }
++        catch { return result(.returned(outcome, delivery: .sourceRetired)) }
++        return result(.returned(outcome, delivery: .current))
++    }
++
++    public func exportInstance() async throws -> Data {
++        try requireCurrent()
++        guard let access else { throw HanlinMiniAppInstanceError.closed }
++        let result = try await access.exportInstance()
++        try requireCurrent()
++        return result
++    }
++
++    /// Retires only this runtime's access. It does not delete, roll back, flush or
++    /// claim persistence of the native document or any of its retained assets.
++    public func invalidate() { retired = true }
++}
++
+ public struct HanlinMiniAppHostContext: Sendable {
+     public let appID: HanlinAppID
+     public let storage: HanlinMiniAppStorageContext
+@@ -52,6 +272,102 @@
+     #endif
+ }
+ 
++#if canImport(SwiftUI)
++/// Original app-owned view and state lifecycle. Implementations must use their real
++/// input frontier and authoritative snapshot replacement, not no-op acknowledgments.
++/// Returning from commitPendingChanges stages input; only the native document flush
++/// can establish durability. Revocation never implies a save or native rollback.
++@MainActor
++public final class HanlinMiniAppInstancePresentation {
++    public let view: AnyView
++    public let commitPendingChanges: @MainActor () async throws -> Void
++    public let replaceSnapshot: @MainActor (HanlinMiniAppInstanceSnapshot) throws -> Void
++    public let revoke: @MainActor () -> Void
++    public let hasPendingChanges: @MainActor () -> Bool
++
++    public init(
++        view: AnyView,
++        commitPendingChanges: @escaping @MainActor () async throws -> Void,
++        replaceSnapshot: @escaping @MainActor (HanlinMiniAppInstanceSnapshot) throws -> Void,
++        revoke: @escaping @MainActor () -> Void,
++        hasPendingChanges: @escaping @MainActor () -> Bool
++    ) {
++        self.view = view
++        self.commitPendingChanges = commitPendingChanges
++        self.replaceSnapshot = replaceSnapshot
++        self.revoke = revoke
++        self.hasPendingChanges = hasPendingChanges
++    }
++}
++
++/// One original app presentation owned by a native document. Keep this handle
++/// across inline/fullscreen transitions; disappearing UI is not an instruction to
++/// create a second runtime or to save/discard the native draft.
++@MainActor
++public final class HanlinMiniAppMountedInstance {
++    public let identity: HanlinMiniAppInstanceIdentity
++    public var view: AnyView { presentation.view }
++    public var hasPendingChanges: Bool { !retired && presentation.hasPendingChanges() }
++
++    private let instance: HanlinMiniAppInstanceContext
++    private let presentation: HanlinMiniAppInstancePresentation
++    private let releaseRuntime: @MainActor () -> Void
++    private var retired = false
++
++    public init(instance: HanlinMiniAppInstanceContext,
++                presentation: HanlinMiniAppInstancePresentation,
++                releaseRuntime: @escaping @MainActor () -> Void) {
++        identity = instance.identity
++        self.instance = instance
++        self.presentation = presentation
++        self.releaseRuntime = releaseRuntime
++    }
++
++    public func commitPendingChanges() async throws {
++        try requireCurrent()
++        try await presentation.commitPendingChanges()
++        try requireCurrent()
++    }
++
++    /// The native owner first applies its authoritative Undo/Redo/reopen state.
++    /// This replaces only the original runtime's presentation of that snapshot.
++    public func replaceSnapshot(_ snapshot: HanlinMiniAppInstanceSnapshot) throws {
++        try requireCurrent()
++        try instance.requireSnapshot(snapshot)
++        try presentation.replaceSnapshot(snapshot)
++        try requireCurrent()
++    }
++
++    /// Native close must complete its original drain/flush before calling revoke.
++    /// Explicit retirement/cancel may revoke without a save, but is never a disk ACK.
++    public func revoke() {
++        guard !retired else { return }
++        retired = true
++        instance.invalidate()
++        presentation.revoke()
++        releaseRuntime()
++    }
++
++    private func requireCurrent() throws {
++        guard !retired else { throw HanlinMiniAppInstanceError.closed }
++        try instance.requireCurrent()
++    }
++
++    isolated deinit { revoke() }
++}
++
++/// Explicit adoption by the original registered app. Ordinary makeRootView is not
++/// an instance implementation and is never used as a fallback for this operation.
++public protocol HanlinCompiledInstanceMiniAppProvider: HanlinCompiledMiniAppProvider {
++    @MainActor
++    func makeInstancePresentation(
++        context: HanlinMiniAppHostContext,
++        instance: HanlinMiniAppInstanceContext,
++        snapshot: HanlinMiniAppInstanceSnapshot
++    ) throws -> HanlinMiniAppInstancePresentation
++}
++#endif
++
+ public protocol HanlinCompiledEmbeddedResultProvider: HanlinCompiledMiniAppProvider {
+     #if canImport(SwiftUI)
+     @MainActor
+diff --git a/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift b/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..8fec0946c4aed5df077ddf54494f869cd9af7bbb
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift
+@@ -0,0 +1,230 @@
++import Foundation
++import HanlinMiniAppCore
++import HanlinPlatformContracts
++import Testing
++#if canImport(SwiftUI)
++import SwiftUI
++#endif
++
++/// Tests the actual producer facade and lifecycle forwarding. The owner is a
++/// recording boundary that returns supplied native outcomes; it implements no
++/// second CAS algorithm, document store, renderer or native persistence policy.
++@MainActor
++@Suite("Native document MiniApp instance port")
++struct HanlinMiniAppInstancePortTests {
++    @Test func forwardsExactNativeReferencePayloadAndOperationID() async throws {
++        let owner = try Owner()
++        let context = try HanlinMiniAppInstanceContext(access: owner)
++        let read = try await context.readState()
++        try context.requireSnapshot(read)
++        #expect(read.nativeReference == owner.snapshot.nativeReference)
++        #expect(read.payload == owner.snapshot.payload)
++        #expect(owner.validatedReferences == [owner.snapshot.nativeReference])
++        let mutation = owner.mutation()
++        let result = await context.compareAndSwapState(mutation)
++        let forwarded = try #require(owner.mutations.first)
++        #expect(owner.mutations.count == 1)
++        #expect(forwarded.expected.identity == mutation.expected.identity)
++        #expect(forwarded.expected.nativeReference == mutation.expected.nativeReference)
++        #expect(forwarded.expected.payload == mutation.expected.payload)
++        #expect(forwarded.replacementPayload == mutation.replacementPayload)
++        #expect(forwarded.fallbackSummary == mutation.fallbackSummary)
++        #expect(forwarded.operationID == mutation.operationID)
++        #expect(result.identity == owner.identity && result.operationID == mutation.operationID)
++        guard case let .returned(.applied(snapshot, commit, .unconfirmed(reason)), .current) = result.disposition else {
++            Issue.record("The native draft result or its durability qualification was replaced"); return
++        }
++        #expect(snapshot.payload == owner.appliedSnapshot.payload)
++        #expect(commit.nativeCommit == owner.commit.nativeCommit)
++        #expect(commit.operationID == mutation.operationID && reason == "notDurable")
++        #expect(try await context.exportInstance() == owner.exportBytes)
++    }
++
++    @Test func appliedNativeCommitSurvivesSourceRetirement() async throws {
++        let owner = try Owner()
++        let context = try HanlinMiniAppInstanceContext(access: owner)
++        owner.beforeReturn = { [weak owner] in owner?.current = false }
++        let result = await context.compareAndSwapState(owner.mutation())
++        #expect(owner.mutations.count == 1)
++        #expect(result.operationID == owner.operationID)
++        guard case let .returned(.applied(_, commit, .unconfirmed(reason)), .sourceRetired) = result.disposition else {
++            Issue.record("Retirement erased a returned native effect or claimed durability"); return
++        }
++        #expect(commit.nativeCommit == owner.commit.nativeCommit && reason == "notDurable")
++        #expect(throws: HanlinMiniAppInstanceError.closed) { try context.requireCurrent() }
++        let later = await context.compareAndSwapState(owner.mutation())
++        guard case .notEntered = later.disposition else {
++            Issue.record("A retired context entered the native writer again"); return
++        }
++        #expect(owner.mutations.count == 1)
++    }
++
++    @Test func appliedNativeCommitSurvivesLateTaskCancellation() async throws {
++        let owner = try Owner()
++        let context = try HanlinMiniAppInstanceContext(access: owner)
++        // Cancel this actual operation task only after the native boundary has
++        // recorded entry. No timeout, sleep loop or substitute task controller.
++        owner.beforeReturn = { withUnsafeCurrentTask { $0?.cancel() } }
++        let operation = Task { @MainActor in
++            await context.compareAndSwapState(owner.mutation())
++        }
++        let result = await operation.value
++        #expect(owner.mutations.count == 1 && result.operationID == owner.operationID)
++        guard case let .returned(.applied(_, commit, .unconfirmed(reason)), .requestCancelled) = result.disposition else {
++            Issue.record("Late cancellation lost the actual native commit"); return
++        }
++        #expect(commit.nativeCommit == owner.commit.nativeCommit && reason == "notDurable")
++    }
++
++    @Test func expiredIssuedAccessNeverBecomesStandaloneOrALookalike() async throws {
++        var owner: Owner? = try Owner()
++        weak var original = owner
++        let mutation = try #require(owner).mutation()
++        let context = try HanlinMiniAppInstanceContext(access: #require(owner))
++        owner = nil
++        #expect(original == nil, "The runtime must not retain its native note owner")
++        let lookalike = try Owner()
++        #expect(lookalike.identity == context.identity)
++        #expect(throws: HanlinMiniAppInstanceError.closed) { try context.requireCurrent() }
++        let result = await context.compareAndSwapState(mutation)
++        guard case .notEntered = result.disposition else {
++            Issue.record("Expired issued access was rebound or treated as standalone"); return
++        }
++        #expect(result.identity == context.identity && result.operationID == mutation.operationID)
++        #expect(lookalike.mutations.isEmpty)
++    }
++
++    @Test func inconsistentOwnerReceiptIsPreservedWithoutBeingQualified() async throws {
++        let owner = try Owner()
++        let context = try HanlinMiniAppInstanceContext(access: owner)
++        let foreign = HanlinMiniAppInstanceCommit(identity: owner.identity,
++            operationID: UUID(), nativeCommit: Data("unexpected-original-receipt".utf8))
++        owner.outcome = .applied(snapshot: owner.appliedSnapshot, commit: foreign,
++                                 durability: .unconfirmed(nativeReason: "native-recovery"))
++        let result = await context.compareAndSwapState(owner.mutation())
++        guard case let .returned(.applied(_, actual, _), .inconsistentNativeReceipt) = result.disposition else {
++            Issue.record("An inconsistent native receipt was discarded or accepted as current"); return
++        }
++        #expect(actual.operationID == foreign.operationID)
++        #expect(actual.nativeCommit == foreign.nativeCommit)
++        #expect(result.operationID == owner.operationID)
++    }
++
++    #if canImport(SwiftUI)
++    @Test func mountedHandleUsesActualPresentationCallbacksAndRevokesBeforeRelease() async throws {
++        let owner = try Owner()
++        let context = try HanlinMiniAppInstanceContext(access: owner)
++        var events: [String] = []
++        var pending = true
++        var revocations = 0
++        var releases = 0
++        let presentation = HanlinMiniAppInstancePresentation(
++            view: AnyView(EmptyView()),
++            commitPendingChanges: { events.append("drain"); pending = false },
++            replaceSnapshot: { snapshot in
++                #expect(snapshot.nativeReference == owner.snapshot.nativeReference)
++                #expect(snapshot.payload == owner.snapshot.payload)
++                events.append("replace")
++            },
++            revoke: {
++                #expect(throws: HanlinMiniAppInstanceError.closed) { try context.requireCurrent() }
++                revocations += 1; events.append("revoke")
++            },
++            hasPendingChanges: { pending }
++        )
++        let mounted = HanlinMiniAppMountedInstance(instance: context, presentation: presentation) {
++            releases += 1; events.append("release")
++        }
++        #expect(mounted.identity == owner.identity && mounted.hasPendingChanges)
++        try await mounted.commitPendingChanges()
++        #expect(!mounted.hasPendingChanges)
++        try mounted.replaceSnapshot(owner.snapshot)
++        #expect(owner.validatedReferences == [owner.snapshot.nativeReference])
++        mounted.revoke()
++        mounted.revoke()
++        #expect(events == ["drain", "replace", "revoke", "release"])
++        #expect(revocations == 1 && releases == 1)
++        await #expect(throws: HanlinMiniAppInstanceError.closed) {
++            try await mounted.commitPendingChanges()
++        }
++        #expect(throws: HanlinMiniAppInstanceError.closed) {
++            try mounted.replaceSnapshot(owner.snapshot)
++        }
++        #expect(events == ["drain", "replace", "revoke", "release"])
++    }
++    #endif
++
++    @MainActor
++    private final class Owner: HanlinMiniAppInstanceAccess {
++        let identity: HanlinMiniAppInstanceIdentity
++        let operationID: UUID
++        let snapshot: HanlinMiniAppInstanceSnapshot
++        let appliedSnapshot: HanlinMiniAppInstanceSnapshot
++        let commit: HanlinMiniAppInstanceCommit
++        let exportBytes = Data([0, 0xff, 0x7b, 0x7d])
++        var mutations: [HanlinMiniAppInstanceMutation] = []
++        var validatedReferences: [Data] = []
++        var beforeReturn: () -> Void = {}
++        var outcome: HanlinMiniAppInstanceNativeOutcome
++        var current = true
++
++        init() throws {
++            let nativeIdentity = HanlinMiniAppInstanceIdentity(
++                documentID: UUID(uuidString: "10000000-0000-4000-8000-000000000001")!,
++                instanceID: UUID(uuidString: "10000000-0000-4000-8000-000000000002")!,
++                appID: try HanlinAppID(validating: "instance.fixture"))
++            // Opaque byte markers exercise transport, not a copied Notebook codec.
++            let initial = HanlinMiniAppInstanceSnapshot(identity: nativeIdentity,
++                nativeReference: Data("native-reference:\u{00e9}:revision-and-digest:unknown-metadata".utf8),
++                payload: Data(#"{"unknown":{"array":[2,1],"text":"שלום"},"assets":["durable-object-marker"]}"#.utf8))
++            let applied = HanlinMiniAppInstanceSnapshot(identity: nativeIdentity,
++                nativeReference: Data("actual-native-next-reference".utf8),
++                payload: Data(#"{"unknown":{"array":[2,1],"text":"חדש"},"assets":["durable-object-marker"]}"#.utf8))
++            let operation = UUID(uuidString: "10000000-0000-4000-8000-000000000003")!
++            let nativeCommit = HanlinMiniAppInstanceCommit(identity: nativeIdentity, operationID: operation,
++                nativeCommit: Data("actual-native-commit-marker:\u{00e9}".utf8))
++            identity = nativeIdentity
++            operationID = operation
++            snapshot = initial
++            appliedSnapshot = applied
++            commit = nativeCommit
++            outcome = .applied(snapshot: applied, commit: nativeCommit,
++                               durability: .unconfirmed(nativeReason: "notDurable"))
++        }
++
++        func requireCurrent() throws {
++            guard current else { throw HanlinMiniAppInstanceError.closed }
++        }
++
++        func readState() async throws -> HanlinMiniAppInstanceSnapshot {
++            try requireCurrent()
++            return snapshot
++        }
++
++        func requireSnapshot(_ snapshot: HanlinMiniAppInstanceSnapshot) throws {
++            try requireCurrent()
++            guard snapshot.identity == identity,
++                  snapshot.nativeReference == self.snapshot.nativeReference else {
++                throw HanlinMiniAppInstanceError.foreignInstance
++            }
++            validatedReferences.append(snapshot.nativeReference)
++        }
++
++        func compareAndSwapState(_ mutation: HanlinMiniAppInstanceMutation) async
++            -> HanlinMiniAppInstanceNativeOutcome {
++            mutations.append(mutation)
++            beforeReturn()
++            return outcome
++        }
++
++        func exportInstance() async throws -> Data {
++            try requireCurrent()
++            return exportBytes
++        }
++
++        func mutation() -> HanlinMiniAppInstanceMutation {
++            .init(expected: snapshot, replacementPayload: appliedSnapshot.payload,
++                  fallbackSummary: "native summary \u{00e9}", operationID: operationID)
++        }
++    }
++}
