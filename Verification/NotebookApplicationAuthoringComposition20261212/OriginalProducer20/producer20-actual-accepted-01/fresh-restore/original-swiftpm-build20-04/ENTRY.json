@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-11T20:27:46.361916+00:00",
+  "pid": 2655,
+  "pgid": 2655,
+  "sourceSHA": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+  "wholeSecondsIncludingClosure": 1200,
+  "originalBuildSeconds": 900,
+  "originalListSeconds": 60,
+  "nativeAutochain": false,
+  "resolverInvocations": 0,
+  "ownRAMBytes": 4294967296,
+  "ownNEWBytes": 3221225472,
+  "osRAMBytes": 2684354560,
+  "osNEWBytes": 2147483648,
+  "ordinaryRAMBytes": 536870912,
+  "ordinaryNEWBytes": 536870912,
+  "peerRAMBytes": 0,
+  "peerNEWBytes": 0,
+  "peerEvidence": "Actual P2 Settings FULL53d1618e and source03 ad650/284835 returned; editor native4 FULL347f7ae6 at20:24:57 returns all3RAM3NEW; original Gauge349 FULL46a770 at20:09:49 and exact40 FULL720e both returned. No current known peer allocation. Every phase joined by actual return, not a nominal deadline.",
+  "forecastEvidence": "Root accepts unchanged current3GiB NEW/4GiB RAM from measured SDK6 post-resolve growth2017275904B/smaller current graph/18samepins. Restore ACTUAL original SDK6 OS disk margin2GiB from authenticatedbd10 literal NEED_GIB,MARGIN_GIB=6,2; remove only our added0.5GiB, not the original margin. RAM OS2.5 and ordinary0.5 unchanged.",
+  "plan": {
+    "workspace": "/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source",
+    "workspace_lock_key": "424c3d66b87213f6c8298ba9.workspace.lock",
+    "project": "Hanlin",
+    "profile": "macOS-HanlinPresentation-OriginalCommitTests-Debug",
+    "job_key": "5ac85251f1ff18b5db02f17f",
+    "package_key": "a5dafbcf4b1ba5bafb9c4720",
+    "derived": "/Users/m1/caches/managed/derived/5ac85251f1ff18b5db02f17f",
+    "sources": "/Users/m1/caches/managed/sources/5ac85251f1ff18b5db02f17f",
+    "packages": "/Users/m1/caches/managed/packages/a5dafbcf4b1ba5bafb9c4720"
+  },
+  "nativeExecuted": 0
+}

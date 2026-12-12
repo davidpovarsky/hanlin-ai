@@ -1,0 +1,81 @@
+{
+  "outcome": "FULL_PHYSICAL_RETURN",
+  "at": "2026-12-11T20:46:09.412171+00:00",
+  "sourceSHA": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+  "resultSHA256": "a27cbd375188f53e25edadae3b55740ab3a777490a3a990e27af44b09579974e",
+  "controllerSHA256": "95dddf93698d198a6ac382598ac37e5bcfd03d97c3f9e1fa4f6714eeaaab784d",
+  "samples": [
+    {
+      "at": "2026-12-11T20:46:07.864053+00:00",
+      "knownPIDs": [
+        8844,
+        8950
+      ],
+      "privatePGs": [
+        8844,
+        8950
+      ],
+      "liveKnown": [],
+      "scopeArgvHolders": []
+    },
+    {
+      "at": "2026-12-11T20:46:09.060488+00:00",
+      "knownPIDs": [
+        8844,
+        8950
+      ],
+      "privatePGs": [
+        8844,
+        8950
+      ],
+      "liveKnown": [],
+      "scopeArgvHolders": []
+    }
+  ],
+  "normalLocksAvailableAndReleased": [
+    "/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/.operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/424c3d66b87213f6c8298ba9.workspace.lock"
+  ],
+  "leasePath": "/Users/m1/.local/state/mac-storage/leases/5ac85251f1ff18b5db02f17f.json",
+  "leaseSHA256": "5f4f6963d7ff795f2dc41a87f2485f680f8da8c71d669eac5702a0aaea317d5b",
+  "leaseState": "finished",
+  "sourceFilesVerified": 1561,
+  "pinCount": 20,
+  "lockSHA256": "47e5c7f4a5bd6277f7abffeaab2f9c60f879f05a3a2d6ec7a6603953a89c3f92",
+  "workspaceStateSHA256": "7ebc164e4fd1e8b3e4c274302da31a5ba96b9e711014521bce88dd4fd76928e5",
+  "originalDiscoverySHA256": "e9d4be5405a35b5ab8035157487345a6f30ff5052673da4d964a45e0e03ee8b9",
+  "originalNativeInvocation": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--jobs",
+    "2",
+    "--package-path",
+    "/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source/Packages/HanlinPresentationSDK",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/5ac85251f1ff18b5db02f17f",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/a5dafbcf4b1ba5bafb9c4720",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--skip-build",
+    "--filter",
+    "HanlinRichDocumentCommitTests"
+  ],
+  "builds": 0,
+  "lists": 0,
+  "resolverInvocations": 0,
+  "nativeExecuted": 20,
+  "passed": 20,
+  "failed": 0,
+  "skipped": 0,
+  "reconciliationSHA256": "63deefa5b3aa085794eb97b9b5f1363bf2b40de5a0ea91b0bae01776f8ead69f",
+  "logSHA256": "e8a0dc9f882ca5fe5aa145b6c68096438cd232a7d333ed4faf063c2854862190",
+  "actualSuiteSeconds": 0.131,
+  "releasedFutureRAMBytes": 4294967296,
+  "releasedFutureNEWBytes": 1073741824,
+  "retainedBuildBytesNotFreed": true,
+  "nextPhaseAllocation": 0,
+  "locksReleasedAt": "2026-12-11T20:46:09.413043+00:00",
+  "freeBytes": 4235210752
+}

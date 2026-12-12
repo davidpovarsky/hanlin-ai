@@ -1,0 +1,657 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: 'opentelemetry-swift-core': /Users/m1/caches/managed/derived/5ac85251f1ff18b5db02f17f/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+warning: 'hanlinpresentationsdk': dependency 'swift' is not used by any target
+warning: 'hanlinpresentationsdk': dependency 'swift' is not used by any target
+warning: 'hanlinpresentationsdk': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/Fixtures/rich-document-node-v1.json
+    /Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/Fixtures/rich-document-v1.json
+warning: 'hanlinagentsdk': failed to retrieve search paths with pkg-config; maybe pkg-config is not installed
+warning: 'hanlinagentsdk': couldn't find pc file for sqlite3
+Building for debugging...
+[Computing dependencies]
+[Provisioning 9 / 95]
+[Pre-planning 1 / 2117]
+[Planning 877 / 2117]
+[Planning deferred tasks]
+[Constructing 1 / 4980]
+[Constructing 4056 / 4980]
+[30 / 1253] OrderedJSON
+[93 / 1253] HanlinRichUI
+[193 / 1253] HanlinChatUI
+[219 / 1253] HanlinAgentTestingUI-product
+[253 / 1253] HanlinA2UIAgentPresentation-product
+[332 / 1253] EventSourceParser
+[378 / 1253] A2UISwiftUI
+[416 / 1253]
+[426 / 1253] HanlinPresentationSDK_HanlinRichUI
+[433 / 1253] HanlinPresentationSDK_HanlinLocalization
+[441 / 1253] HanlinPresentationSDK_HanlinLocalization
+[453 / 1253] HanlinPresentationSDK_HanlinLocalization
+[464 / 1253] HanlinPresentationSDK_HanlinLocalization
+[471 / 1253] HanlinPresentationSDK_HanlinLocalization
+[479 / 1253] HanlinPresentationSDK_HanlinLocalization
+[492 / 1253] HanlinPresentationSDK_HanlinLocalization
+[504 / 1253] HanlinPresentationSDK_HanlinLocalization
+[512 / 1253] HanlinPresentationSDK_HanlinLocalization
+[519 / 1253] HanlinPresentationSDK_HanlinLocalization
+[526 / 1253] HanlinPresentationSDK_HanlinLocalization
+[537 / 1253] HanlinPresentationSDK_HanlinLocalization
+[543 / 1253] HanlinPresentationSDK_HanlinLocalization
+[556 / 1253] HanlinPresentationSDK_HanlinLocalization
+[571 / 1253] HanlinPresentationSDK_HanlinLocalization
+[586 / 1253] HanlinPresentationSDK_HanlinLocalization
+[602 / 1253] HanlinPresentationSDK_HanlinLocalization
+[609 / 1253] HanlinPresentationSDK_HanlinLocalization
+[621 / 1253] HanlinPresentationSDK_HanlinLocalization
+[634 / 1253] HanlinPresentationSDK_HanlinLocalization
+[647 / 1253] HanlinPresentationSDK_HanlinLocalization
+[653 / 1253]
+[657 / 1257] OpenTelemetryApi
+[658 / 1302] JSON
+[659 / 1315] InternalCollectionsUtilities
+[659 / 1360] InternalCollectionsUtilities
+[662 / 1371]
+[664 / 1371]
+[665 / 1371]
+[668 / 1371]
+[669 / 1371]
+[670 / 1371]
+[671 / 1371]
+[672 / 1371]
+[673 / 1371]
+[674 / 1371]
+[675 / 1371]
+[676 / 1371]
+[677 / 1371] InternalCollectionsUtilities
+[679 / 1371] InternalCollectionsUtilities
+[681 / 1371] InternalCollectionsUtilities
+[687 / 1371]
+[688 / 1371]
+[690 / 1371]
+[691 / 1371]
+[694 / 1371]
+[697 / 1371]
+[698 / 1371] InternalCollectionsUtilities
+[700 / 1371]
+[703 / 1371]
+[705 / 1371]
+[708 / 1371]
+[710 / 1371] InternalCollectionsUtilities
+[712 / 1371] InternalCollectionsUtilities
+[716 / 1371]
+[718 / 1371]
+[720 / 1371]
+[722 / 1371]
+[725 / 1371]
+[727 / 1371]
+[729 / 1371]
+[731 / 1371]
+[734 / 1371]
+[735 / 1371]
+[738 / 1371] InternalCollectionsUtilities
+[741 / 1371]
+[742 / 1371] InternalCollectionsUtilities
+[743 / 1371]
+[744 / 1371] InternalCollectionsUtilities
+[747 / 1371] SwiftSoup
+[748 / 1371] OpenTelemetryApi
+[748 / 1371] SwiftSoup
+[751 / 1371] OpenTelemetryApi
+[768 / 1371] SwiftSoup
+[770 / 1371] SwiftSoup-product
+[771 / 1371] SwiftSoup-product
+[772 / 1371] SwiftSoup-product
+[774 / 1371] SwiftSoup
+[775 / 1371] SwiftSoup
+[776 / 1371] SwiftSoup
+[777 / 1371] OpenTelemetryApi
+[778 / 1371] OpenTelemetryApi
+[779 / 1371] OpenTelemetryApi
+[782 / 1371] OpenTelemetryApi
+[783 / 1371] OpenTelemetrySdk
+[784 / 1371] OpenTelemetrySdk
+[785 / 1371] OpenTelemetryApi-product
+[787 / 1371] OpenTelemetryApi
+[788 / 1371] JSON
+[789 / 1371] JSONRegexRuntime
+[790 / 1371] JSON
+[793 / 1371] JSON
+[794 / 1371] JSON
+[795 / 1371] JSON
+[796 / 1371] JSON
+[797 / 1371] JSON
+[798 / 1371] InternalCollectionsUtilities
+[799 / 1371] InternalCollectionsUtilities
+[800 / 1371] HanlinPresentationSDK_HanlinLocalization
+[809 / 1371]
+[814 / 1371] JSON
+[819 / 1373] HanlinPresentationSDK_HanlinRichUI
+[821 / 1384] OrderedCollections
+[822 / 1395] OpenTelemetrySdk
+[823 / 1395] OrderedCollections
+[825 / 1395] OrderedCollections
+[832 / 1395] OrderedCollections
+[834 / 1395] OrderedCollections
+[841 / 1395] OrderedCollections
+[842 / 1395] OrderedJSON
+[843 / 1395] OrderedCollections
+[844 / 1395] OrderedCollections
+[845 / 1395] OpenTelemetrySdk
+[848 / 1395] OpenTelemetrySdk
+[849 / 1395] OpenTelemetrySdk-product
+[850 / 1395] OpenTelemetrySdk-product
+[851 / 1395] OpenTelemetrySdk-product
+[853 / 1395] OpenTelemetrySdk
+[854 / 1395]
+[857 / 1397] HanlinPlatformContracts
+[857 / 1397] SwiftSoup-product
+[859 / 1404] SwiftSoup-product
+[860 / 1416] JSONRegexRuntime
+[862 / 1416] JSONRegexRuntime
+[863 / 1416] HanlinPlatformContracts
+[876 / 1416] JSONRegexRuntime
+[878 / 1416] JSONRegexRuntime
+[879 / 1416] JSONRegexRuntime
+[888 / 1416] HanlinPlatformContracts
+[890 / 1416] HanlinPlatformContracts
+[892 / 1416] HanlinPlatformContracts
+[893 / 1416] HanlinPlatformContracts
+[894 / 1416] HanlinPlatformContracts-product
+[895 / 1416] HanlinPresentationKit
+[896 / 1416] HanlinPresentationKit
+[898 / 1416] HanlinPlatformContracts
+[898 / 1416] HanlinMiniAppCore
+[902 / 1416] HanlinLocalization
+[908 / 1416] HanlinLocalization
+[916 / 1416] HanlinLocalization
+[921 / 1416] HanlinLocalization
+[928 / 1416] HanlinLocalization
+[935 / 1416] HanlinLocalization
+[938 / 1416] HanlinLocalization
+[942 / 1416] HanlinLocalization
+[947 / 1416] HanlinLocalization
+[953 / 1416] HanlinLocalization
+[955 / 1416] HanlinLocalization
+[961 / 1416] HanlinLocalization
+[967 / 1417]
+[969 / 1417] HanlinPresentationSDK_HanlinLocalization
+[974 / 1431] HanlinChatPresentation
+[976 / 1435] HanlinChatPresentation
+[984 / 1435] HanlinChatPresentation
+[990 / 1476] A2UISchemaGenerator-product
+[991 / 1480] EventSourceParser
+[992 / 1494] EventSourceParser
+[995 / 1494] A2UISchemaGenerator-product
+[1004 / 1494] AISDKProvider
+[1006 / 1494]
+[1007 / 1494]
+[1009 / 1494]
+[1011 / 1494]
+[1016 / 1494] AISDKProvider
+[1024 / 1494]
+[1026 / 1494]
+[1028 / 1494]
+[1029 / 1494]
+[1032 / 1494]
+[1034 / 1494]
+[1038 / 1494] OrderedJSON
+[1039 / 1494]
+[1043 / 1494] HanlinLocalization
+[1044 / 1494] OrderedJSON
+[1045 / 1494] OrderedJSON-product
+[1046 / 1494] OrderedJSON-product
+[1048 / 1494] OrderedJSON
+[1050 / 1494] HanlinLocalization
+[1057 / 1494] HanlinLocalization
+[1059 / 1494] HanlinLocalizationTests-product
+[1061 / 1494] HanlinLocalization
+[1062 / 1494] HanlinLocalization
+[1063 / 1494] HanlinChatPresentation
+[1065 / 1494] HanlinChatPresentation
+[1070 / 1494] HanlinChatPresentation
+[1071 / 1494] EventSourceParser
+[1075 / 1494] AISDKProvider
+[1077 / 1494] AISDKProvider
+[1078 / 1494] AISDKZodAdapter
+[1079 / 1494] AISDKZodAdapter
+[1080 / 1494] AISDKProvider-product
+[1082 / 1494] AISDKProvider
+[1083 / 1494] AISDKProvider
+[1084 / 1494] AISDKProvider
+[1085 / 1494]
+[1089 / 1494] JSON
+[1099 / 1495] InternalCollectionsUtilities
+[1100 / 1495] HanlinPresentationSDK_HanlinChatUI
+[1102 / 1495] JSONRegexRuntime
+[1107 / 1496] OrderedJSON-product
+[1109 / 1507] JSONSchema
+[1110 / 1518] HanlinPresentationKit
+[1123 / 1518] JSONSchema
+[1125 / 1518] JSONSchema
+[1126 / 1518] JSONSchema
+[1127 / 1518] JSONSchema
+[1128 / 1518] JSONSchema-product
+[1129 / 1518] JSONSchema-product
+[1132 / 1518] HanlinPresentationKit
+[1133 / 1518] HanlinPresentationKit
+[1135 / 1518] HanlinRichUI
+[1137 / 1518] HanlinPresentationKit
+[1138 / 1518] HanlinPresentationKit
+[1139 / 1518] HanlinPresentationKit
+[1140 / 1518] HanlinPresentationKit
+[1141 / 1518] HanlinPresentationKit
+[1142 / 1518] HanlinPresentationKit
+[1142 / 1518] HanlinAgentActivityCore
+[1144 / 1519] HanlinPresentationKit
+[1150 / 1520]
+[1152 / 1534] HanlinHostContracts
+[1153 / 1534] HanlinMiniAppCore
+[1154 / 1552] HanlinExactJSONSchema
+[1155 / 1563] HanlinHostContracts
+[1155 / 1563] HanlinExactJSONSchema
+[1158 / 1574] HanlinMiniAppCore
+[1164 / 1574]
+[1167 / 1574] HanlinHostContracts
+[1172 / 1574]
+[1173 / 1574]
+[1175 / 1574] HanlinMiniAppCore
+[1176 / 1574]
+[1177 / 1574] HanlinMiniAppCore
+[1179 / 1574] HanlinRichUI
+[1192 / 1574] HanlinRichUI
+[1194 / 1574] HanlinRichUI
+[1195 / 1574] HanlinRichUI
+[1196 / 1574] HanlinRichUI-product
+[1198 / 1574] HanlinRichUI
+[1199 / 1574] HanlinRichUI
+[1200 / 1574] HanlinRichUI
+[1201 / 1574] HanlinMiniAppCore
+[1202 / 1574] HanlinMiniAppCore-product
+[1203 / 1574] HanlinMiniAppCore-product
+[1204 / 1574] HanlinMiniAppsUI
+[1205 / 1574] HanlinMiniAppsUI
+[1206 / 1574] HanlinRichUI
+/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift:554:96: [1;33mwarning: [1;39m'weak' ownership of capture 'runtime' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m549 |[0;0m         let selection = $selectedGalleryImage
+[0;36m550 |[0;0m         return ScrollView(.horizontal) { HStack(alignment: .top) {
+[0;36m551 |[0;0m             ForEach(Array(array("images").enumerated()), id: \.offset) { index, item in
+    [0;36m|[0;0m                                                                        |- [1;39mnote: [1;39m'runtime' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                                                                        `- [1;39mnote: [1;39madd 'runtime' as a capture list item to silence[0;0m
+[0;36m552 |[0;0m                 let alt = item.object?["alt"]?.string ?? ""
+[0;36m553 |[0;0m                 image(url: item.object?["src"]?.string ?? "", alt: alt,
+[0;36m554 |[0;0m                       previewIdentifier: "openui-native-gallery-image-\(id)-\(index)") { [weak runtime] loadedImage in
+    [0;36m|[0;0m                                                                                                |- [1;33mwarning: [1;39m'weak' ownership of capture 'runtime' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                                                `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m555 |[0;0m                     // Retained native controls must belong to this source and
+[0;36m556 |[0;0m                     // this actual appearance, including an equal-source remount.
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[1208 / 1574] HanlinMiniAppCore
+[1210 / 1574] HanlinLocalization
+[1211 / 1574] HanlinHostContracts
+[1214 / 1574] HanlinHostContracts-product
+[1215 / 1574] HanlinHostContracts-product
+[1217 / 1574] HanlinHostContracts
+[1218 / 1574] HanlinHostContracts
+[1219 / 1574] HanlinHostContracts
+[1220 / 1574] HanlinHostContracts
+[1222 / 1574] HanlinExactJSONSchema
+[1223 / 1574] HanlinExactJSONSchema
+[1224 / 1574] HanlinExactJSONSchema
+[1227 / 1574] HanlinExactJSONSchema
+[1228 / 1574] HanlinExactJSONSchema
+[1229 / 1574] HanlinExactJSONSchema
+[1230 / 1574] HanlinExactJSONSchema
+[1231 / 1574] HanlinExactJSONSchema
+[1233 / 1574]
+[1234 / 1575]
+[1236 / 1579] AISDKZodAdapter
+[1238 / 1590] HanlinMiniAppsUI
+[1244 / 1590] HanlinMiniAppsUI
+[1245 / 1590] HanlinMiniAppsUI
+[1255 / 1590] AISDKZodAdapter
+[1256 / 1590] AISDKZodAdapter
+[1257 / 1590] AISDKZodAdapter
+[1259 / 1590] AISDKZodAdapter
+[1260 / 1590] AISDKZodAdapter
+[1261 / 1590] AISDKZodAdapter
+[1262 / 1590] AISDKZodAdapter
+[1263 / 1590] AISDKZodAdapter
+[1263 / 1590] AISDKProviderUtils
+[1267 / 1590] HanlinMiniAppCore
+[1269 / 1590] HanlinLocalization-product
+[1270 / 1590] HanlinLocalization-product
+[1272 / 1592] HanlinLocalizationTests-product
+[1273 / 1592] HanlinAgentActivityCore
+[1273 / 1599] HanlinAgentActivityCore
+[1274 / 1610]
+[1276 / 1610]
+[1277 / 1610] HanlinAgentActivityCore
+[1278 / 1610]
+[1285 / 1610] HanlinLocalizationTests-product
+[1287 / 1610] HanlinLocalizationTests-product
+[1290 / 1610] HanlinLocalizationTests-product
+[1297 / 1610] HanlinAgentActivityCore
+[1297 / 1610] HanlinLocalizationTests-product
+[1298 / 1610] HanlinAgentActivityCore
+[1299 / 1610] HanlinAgentActivityCoreTests-product
+[1300 / 1610] HanlinAgentActivityCoreTests-product
+[1302 / 1610] HanlinExactJSONSchema
+[1304 / 1610] HanlinAgentActivityCore
+[1305 / 1610] HanlinAgentActivityCore
+[1306 / 1610] HanlinAgentActivityCore
+[1307 / 1610] HanlinAgentActivityCore
+[1308 / 1610] A2UISchemaGenerator-product
+[1310 / 1610] HanlinPresentationKit-product
+[1319 / 1611] HanlinChatPresentation-product
+[1324 / 1611] HanlinChatUI
+[1326 / 1613] HanlinChatUI
+[1327 / 1624] HanlinPresentationKitTests-product
+[1327 / 1629] HanlinChatUI
+[1329 / 1651]
+[1343 / 1651]
+[1345 / 1651]
+[1347 / 1651] HanlinPresentationKitTests-product
+[1350 / 1651] HanlinPresentationKitTests-product
+[1352 / 1651] HanlinPresentationKitTests-product
+[1354 / 1651] HanlinPresentationKitTests-product
+[1356 / 1651] HanlinPresentationKitTests-product
+[1357 / 1651] HanlinChatUI
+[1357 / 1651] HanlinPresentationKitTests-product
+[1359 / 1651] HanlinPresentationKitTests-product
+[1361 / 1651] HanlinPresentationKitTests-product
+[1367 / 1651] HanlinPresentationKit-product
+[1368 / 1651] HanlinMiniAppsUI
+[1369 / 1651] HanlinPresentationKitTests-product
+[1372 / 1651] HanlinComponentKit
+[1373 / 1651] HanlinComponentKitTests-product
+[1374 / 1651] HanlinComponentKitTests-product
+[1375 / 1651] HanlinPresentationKitTests-product
+[1377 / 1651] HanlinChatUITests-product
+[1378 / 1651] HanlinChatUI
+[1379 / 1651] HanlinChatUI
+[1381 / 1651] HanlinChatUI
+[1382 / 1651] HanlinChatUI
+[1383 / 1651] HanlinChatUI
+[1384 / 1651] HanlinChatUI
+[1385 / 1651] HanlinChatUI
+[1385 / 1651] HanlinAgentActivityUI
+[1388 / 1652] HanlinPresentationKitTests-product
+[1395 / 1652] HanlinChatPresentationTests-product
+[1397 / 1659]
+[1405 / 1659] HanlinMiniAppsUI-product
+[1411 / 1660] HanlinComponentKitTests-product
+[1412 / 1660] HanlinChatPresentationTests-product
+[1423 / 1663] HanlinComponentKitTests-product
+[1424 / 1663] HanlinComponentKitTests-product
+[1424 / 1663] HanlinChatPresentationTests-product
+[1426 / 1663] HanlinComponentKitTests-product
+[1434 / 1663] HanlinChatPresentationTests-product
+[1437 / 1664] HanlinComponentKit-product
+[1439 / 1664] HanlinChatUI
+[1444 / 1665] AISDKProviderUtils
+[1447 / 1676] HanlinChatUITests-product
+[1459 / 1688] AISDKProviderUtils
+[1460 / 1688] HanlinChatUITests-product
+[1461 / 1688] HanlinChatUITests-product
+[1462 / 1688] HanlinChatUITests-product
+[1464 / 1688] HanlinChatUITests-product
+[1470 / 1688] HanlinChatUITests-product
+[1472 / 1688] HanlinChatUITests-product
+[1473 / 1688] HanlinChatUITests-product
+[1474 / 1688] HanlinChatUITests-product
+[1475 / 1688] HanlinChatUITests-product
+[1476 / 1688] AISDKProviderUtils
+[1477 / 1688] AISDKProviderUtils
+/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift:498:17: [1;33mwarning: [1;39m'current' mutated after capture by sendable closure[0;0m
+[0;36m487 |[0;0m         let original = session.document
+[0;36m488 |[0;0m         var bound = original
+[0;36m489 |[0;0m         var current = true
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mvariable defined here[0;0m
+[0;36m490 |[0;0m         let participant = Participant { await gate.pause() }
+[0;36m491 |[0;0m         controller.inputScope.attach(participant)
+[0;36m492 |[0;0m         let editor = HanlinRichDocumentEditor(document: Binding(get: { bound }, set: { bound = $0 }),
+[0;36m493 |[0;0m             controller: controller, validateBinding: {
+    [0;36m|[0;0m                                                      `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+[0;36m494 |[0;0m                 guard current else { throw OpenUICommitError.closed }
+    [0;36m|[0;0m                       `- [1;39mnote: [1;39mcapturing use[0;0m
+[0;36m495 |[0;0m             }, perform: { _ in .null })
+[0;36m496 |[0;0m         let pending = Task { @MainActor in try await editor.commitAuthoringInput() }
+[0;36m497 |[0;0m         await gate.entered()
+[0;36m498 |[0;0m         current = false
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39m'current' mutated after capture by sendable closure[0;0m
+[0;36m499 |[0;0m         gate.release()
+[0;36m500 |[0;0m         var rejected = false
+
+/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift:531:14: [1;33mwarning: [1;39m'held' mutated after capture by sendable closure[0;0m
+[0;36m510 |[0;0m         let revision = session.replacementRevision
+[0;36m511 |[0;0m         var bound = original
+[0;36m512 |[0;0m         var held = true
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mvariable defined here[0;0m
+[0;36m513 |[0;0m         var attempts = 0, writes = 0
+[0;36m514 |[0;0m         let binding = Binding(get: { bound }, set: { bound = $0 })
+[0;36m515 |[0;0m         let apply: @MainActor (HanlinRichDocument) throws -> Void = { next in
+    [0;36m|[0;0m                                                                     `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+[0;36m516 |[0;0m             attempts += 1
+[0;36m517 |[0;0m             if held { throw OpenUICommitError.invalidState("Held native stage") }
+    [0;36m|[0;0m                `- [1;39mnote: [1;39mcapturing use[0;0m
+[0;36m518 |[0;0m             writes += 1
+[0;36m519 |[0;0m             bound = next
+    [0;36m:[0;0m
+[0;36m529 |[0;0m         #expect(session.replacementRevision == revision)
+[0;36m530 |[0;0m         #expect(bound == original && session.document == original)
+[0;36m531 |[0;0m         held = false
+    [0;36m|[0;0m              `- [1;33mwarning: [1;39m'held' mutated after capture by sendable closure[0;0m
+[0;36m532 |[0;0m         try controller.applyAuthoredDocument(original, to: binding,
+[0;36m533 |[0;0m             validateBinding: {}, applyDocument: apply)
+[1478 / 1688] AISDKProviderUtils
+[1480 / 1688] AISDKProviderUtils
+[1481 / 1688] AISDKProviderUtils
+[1482 / 1688] OpenAIProvider
+[1483 / 1688] HanlinChatUITests-product
+[1485 / 1688] AISDKProviderUtils
+[1486 / 1688] AISDKJSONSchema
+[1487 / 1689]
+[1490 / 1702] HanlinAgentActivityUI
+[1491 / 1713] OpenAICompatibleProvider
+[1492 / 1718] HanlinAgentActivityUI
+[1493 / 1718] OpenAIProvider
+[1505 / 1718] OpenAIProvider
+[1506 / 1718] OpenAIProvider
+[1508 / 1718] OpenAIProvider
+[1515 / 1718] OpenAIProvider
+[1516 / 1718] OpenAIProvider
+[1518 / 1718] OpenAIProvider
+[1519 / 1718] OpenAIProvider
+[1521 / 1718] OpenAICompatibleProvider
+[1522 / 1718] OpenAICompatibleProvider
+[1523 / 1718] OpenAICompatibleProvider
+[1525 / 1718] OpenAICompatibleProvider
+[1527 / 1718] OpenAICompatibleProvider-product
+[1528 / 1718] OpenAICompatibleProvider-product
+[1530 / 1718] OpenAICompatibleProvider
+[1531 / 1718] OpenAICompatibleProvider
+[1532 / 1718] HanlinAgentActivityUI
+[1533 / 1718] OpenAICompatibleProvider
+[1534 / 1718] HanlinAgentActivityUI
+[1536 / 1718] HanlinAgentActivityUI-product
+[1540 / 1718] HanlinChatUITests-product
+[1547 / 1720] HanlinAgentActivityCoreTests-product
+[1549 / 1731] HanlinAgentActivityUI
+[1551 / 1736] HanlinAgentActivityUI
+[1553 / 1736] HanlinAgentActivityCoreTests-product
+[1564 / 1736] HanlinAgentActivityCoreTests-product
+[1566 / 1736] HanlinAgentActivityCoreTests-product
+[1567 / 1736] HanlinAgentActivityCoreTests-product
+[1570 / 1736] GoogleProvider
+[1571 / 1736] GoogleProvider
+[1574 / 1736] GoogleProvider
+[1575 / 1736] GoogleProvider-product
+[1576 / 1736] HanlinAgentActivityCoreTests-product
+[1577 / 1736] GoogleProvider-product
+[1579 / 1736] GoogleProvider
+[1580 / 1736] GoogleProvider
+[1581 / 1736] GoogleProvider
+[1583 / 1737]
+[1585 / 1738] HanlinAgentActivityCoreTests-product
+[1587 / 1750] AISDKJSONSchema
+[1588 / 1761] AnthropicProvider
+[1590 / 1765] GatewayProvider
+[1597 / 1765] GatewayProvider
+[1599 / 1765] GatewayProvider
+[1606 / 1765] GatewayProvider
+[1608 / 1765] GatewayProvider
+[1616 / 1765] GatewayProvider
+[1618 / 1765] AnthropicProvider
+[1619 / 1765] AnthropicProvider
+[1622 / 1765] AnthropicProvider
+[1623 / 1765] AnthropicProvider-product
+[1624 / 1765] AnthropicProvider-product
+[1625 / 1765] AnthropicProvider-product
+[1627 / 1765] AnthropicProvider
+[1628 / 1765] AnthropicProvider
+[1628 / 1765] AISDKJSONSchema
+[1629 / 1765] AISDKJSONSchema
+[1630 / 1765] SwiftAISDK
+[1631 / 1765]
+[1635 / 1766] HanlinAgentActivityCoreTests-product
+[1638 / 1766] AISDKProviderUtils
+[1645 / 1766] OpenAICompatibleProvider
+[1647 / 1777] SwiftAISDK
+[1649 / 1777] SwiftAISDK
+[1650 / 1777] SwiftAISDK
+[1651 / 1777] SwiftAISDK
+[1657 / 1777] SwiftAISDK
+[1658 / 1777] SwiftAISDK
+[1659 / 1777] SwiftAISDK-product
+[1660 / 1777] SwiftAISDK
+[1661 / 1777] SwiftAISDK
+[1662 / 1777] SwiftAISDK
+[1664 / 1777] GatewayProvider
+[1666 / 1777] AISDKJSONSchema
+sandbox_extension_issue_file failed for /Library/Managed Preferences/m1/A2UISchemaGenerator.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/ByHost/A2UISchemaGenerator.225B67B3-1508-555B-9F40-808D25382398.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/A2UISchemaGenerator.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Library/Managed Preferences/m1/.GlobalPreferences.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/ByHost/.GlobalPreferences.225B67B3-1508-555B-9F40-808D25382398.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/.GlobalPreferences.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/.GlobalPreferences_m.plist: 1 (Operation not permitted)
+[1667 / 1777] A2UIJSON
+[1668 / 1778] A2UIJSON
+[1669 / 1782] A2UIJSON
+[1670 / 1782] A2UIJSON
+[1672 / 1782] A2UIJSON
+[1678 / 1782] A2UIJSON
+[1681 / 1783] HanlinChatCore
+[1683 / 1794] HanlinChatCore
+[1683 / 1794] SwiftAISDK
+[1685 / 1794] HanlinChatCore
+[1693 / 1794] HanlinChatCore
+[1694 / 1794] HanlinChatCore
+[1695 / 1794] HanlinChatCore-product
+[1696 / 1794] HanlinChatCore
+[1698 / 1794] HanlinChatCore
+[1699 / 1794] HanlinChatCore
+[1699 / 1794] HanlinAgentCore
+[1702 / 1795] GoogleProvider
+[1705 / 1806] HanlinAgentCore
+[1705 / 1806] HanlinChatCore
+[1707 / 1806] HanlinAgentCore
+[1715 / 1806] HanlinChatCore
+[1716 / 1806] HanlinAgentCore
+[1717 / 1806] HanlinAgentCore
+[1718 / 1806] HanlinAgentCore-product
+[1719 / 1806] HanlinAgentTestingUI
+[1720 / 1806] HanlinAgentTestingUI
+[1721 / 1806] GoogleProvider-product
+[1722 / 1807] GatewayProvider
+[1723 / 1818] AnthropicProvider
+[1724 / 1818] A2UICore
+[1726 / 1818] HanlinAgentCore
+[1728 / 1818] A2UICore
+[1733 / 1818] AnthropicProvider-product
+[1735 / 1818] A2UICore
+[1736 / 1818] A2UICore
+[1738 / 1818] BasicCatalog
+[1739 / 1818] A2UISwiftCore-product
+[1741 / 1818] A2UICore
+[1741 / 1818]
+[1742 / 1819]
+[1745 / 1820] A2UICore
+[1747 / 1824] HanlinAgentTestingUI
+[1748 / 1835] A2UISwiftUI
+[1761 / 1835] HanlinAgentTestingUI
+[1762 / 1835] HanlinAgentTestingUITests-product
+[1764 / 1835] A2UISwiftUI
+[1765 / 1835] A2UISwiftUI
+[1766 / 1835] A2UISwiftUI
+[1767 / 1835] A2UISwiftUI-product
+[1768 / 1835] A2UISwiftUI-product
+[1769 / 1835] A2UISwiftUI
+[1772 / 1835] A2UISwiftUI
+[1773 / 1835] A2UISwiftUI
+[1773 / 1835]
+[1777 / 1835]
+sandbox_extension_issue_file failed for /Library/Managed Preferences/m1/A2UISchemaGenerator.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/ByHost/A2UISchemaGenerator.225B67B3-1508-555B-9F40-808D25382398.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/A2UISchemaGenerator.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Library/Managed Preferences/m1/.GlobalPreferences.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/ByHost/.GlobalPreferences.225B67B3-1508-555B-9F40-808D25382398.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/.GlobalPreferences.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/.GlobalPreferences_m.plist: 1 (Operation not permitted)
+[1781 / 1836]
+[1784 / 1836]
+[1786 / 1847] HanlinAgentTestingUI-product
+[1788 / 1847] BasicCatalog
+[1790 / 1847] BasicCatalog
+[1796 / 1847] BasicCatalog
+[1797 / 1847] BasicCatalog
+[1798 / 1847] BasicCatalogSwiftUI
+[1801 / 1847] BasicCatalog
+[1802 / 1848] BasicCatalog
+[1805 / 1848] HanlinAgentTestingUITests-product
+[1811 / 1849] BasicCatalog
+[1813 / 1852] HanlinAgentTestingUITests-product
+[1813 / 1852] BasicCatalogSwiftUI
+[1815 / 1865] HanlinAgentTestingUITests-product
+[1820 / 1865] HanlinAgentTestingUITests-product
+[1821 / 1865] BasicCatalog
+[1823 / 1865] BasicCatalogSwiftUI
+[1825 / 1865] HanlinAgentTestingUITests-product
+[1833 / 1865] HanlinAgentTestingUITests-product
+[1833 / 1865] BasicCatalogSwiftUI-product
+[1834 / 1865] BasicCatalogSwiftUI-product
+[1835 / 1865] HanlinAgentTestingUITests-product
+[1836 / 1865] HanlinA2UI
+[1838 / 1865] BasicCatalogSwiftUI
+[1840 / 1865] BasicCatalogSwiftUI
+[1840 / 1865]
+[1842 / 1866]
+[1843 / 1866] HanlinAgentTestingUITests-product
+[1845 / 1866] BasicCatalog-product
+[1847 / 1867] HanlinA2UI
+[1850 / 1877] HanlinA2UI
+[1852 / 1877] HanlinA2UI
+[1858 / 1877] HanlinA2UI
+[1859 / 1877] HanlinA2UIAgentPresentation
+[1860 / 1877] HanlinA2UIAgentPresentation
+[1863 / 1877] HanlinA2UI
+[1864 / 1877] HanlinA2UI
+[1864 / 1877]
+[1865 / 1878]
+[1868 / 1878] HanlinA2UI-product
+[1868 / 1878] HanlinA2UIAgentPresentation
+[1870 / 1882] HanlinA2UIAgentPresentation
+[1872 / 1882] HanlinA2UIAgentPresentation
+[1873 / 1882] HanlinA2UIAgentPresentation
+[1878 / 1882] HanlinA2UIAgentPresentation
+[1881 / 1882] HanlinA2UIAgentPresentation-product
+Build complete! (279,10 secs)

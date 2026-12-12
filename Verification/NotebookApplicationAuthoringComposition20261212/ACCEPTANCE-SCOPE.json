@@ -1,0 +1,227 @@
+{
+  "sourceCommit": "5eed67a87e2c3cc3cc38794fb1009497dd415ff4",
+  "originalProducer": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+  "originalNative20": {
+    "status": "REUSED_VERIFIED_PASS_IN_ORIGINAL_MACOS_ENVIRONMENT",
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "actualResult": "a27cbd375188f53e25edadae3b55740ab3a777490a3a990e27af44b09579974e",
+    "FULL": "847a5c8ceebc93227267120c9e85e1939af1c5de291db1d011a7be59d22024aa",
+    "reexecuted": false
+  },
+  "sourceClosure": {
+    "files": 1561,
+    "mismatches": 0,
+    "extra": 0,
+    "missing": 0
+  },
+  "compositionIndependentReview": "SOURCE_CLEAR",
+  "composedFullApplicationInstall": "NOT_RUN",
+  "composedFullApplicationBuild": "NOT_RUN",
+  "NotebookConsumer19": "NOT_RUN",
+  "native59": "FAILED_PREVIOUS_RESOURCE_ABORT_NEXT_NOT_RUN",
+  "productMerge": false,
+  "consumerRepin": false,
+  "originalProducerRawFiles": [
+    {
+      "path": "OriginalProducer20/ORIGINAL-SOURCE-TRANSPORT.json",
+      "bytes": 362471,
+      "sha256": "af432d08ce4ba4acef9b17af30be116976148961cce3cbebf1471f4950c8a092",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/original-swiftpm-resolve-04-actual/Package.resolved",
+      "bytes": 5410,
+      "sha256": "47e5c7f4a5bd6277f7abffeaab2f9c60f879f05a3a2d6ec7a6603953a89c3f92",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/original-swiftpm-resolve-04-actual/workspace-state.json",
+      "bytes": 11352,
+      "sha256": "7ebc164e4fd1e8b3e4c274302da31a5ba96b9e711014521bce88dd4fd76928e5",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/original-swiftpm-resolve-04-actual/PRISTINE-DEPENDENCIES.json",
+      "bytes": 9915,
+      "sha256": "c4fc0febbd7b0f41410b6410e126ea386d024534f2d077fa75ec145e8cb345fd",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/ACTUAL-COMPILE-ADMISSION.json",
+      "bytes": 715,
+      "sha256": "cce7d61464db88eda9e8a30ca4fe1863805322789d8211685d49a49490d87485",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/CONTROLLER.py",
+      "bytes": 16645,
+      "sha256": "dee64a58b4fbc9e67eefa27efce932d5db399b08f8f609a4838818f38564eecf",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/RESULT.json",
+      "bytes": 3079,
+      "sha256": "9257ca64e9265aea52119fb9cf867ef5f77cb95571d55faf92b98186413d00b9",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/swift-test-list.log",
+      "bytes": 25165,
+      "sha256": "e5372aa7c069a3d8fdb6e078a974f892e2ca79178143cef5cd6b5318d7fb5940",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/PROCESS-swift-test-list.json",
+      "bytes": 717,
+      "sha256": "468a936b87965682e968e7b951297c3a30a5257d0a9a1352454d4313a5d7917d",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/LEASE-START.json",
+      "bytes": 898,
+      "sha256": "ca76f473c8443cde16e2134628c354f1e5eafc53045a4cceae621866e87df5dd",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/ORIGINAL20-DISCOVERY.json",
+      "bytes": 4995,
+      "sha256": "e9d4be5405a35b5ab8035157487345a6f30ff5052673da4d964a45e0e03ee8b9",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/CHECKOUTS-AFTER.json",
+      "bytes": 4782,
+      "sha256": "536051607c1dcce80ef34f6adea23d01ffd45e94a56aac178f26290530ba01fe",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/ENTRY.json",
+      "bytes": 1785,
+      "sha256": "15dfda2c06a485e9c1f862e858865e54eb85b863358037061d0e0704bcec743a",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/PHYSICAL-CLOSURE.json",
+      "bytes": 3253,
+      "sha256": "821e9ac6c1ee64bbf9b7d2634c0013eca87b6ef2caf85bdeec7f21ec8eee593d",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/PROCESS-swift-build-tests.json",
+      "bytes": 710,
+      "sha256": "9cfd4a3e6e34f85ef65ab8cac1ebbb83601ac70059cedb295bb5cdd0c4d3a9df",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/FRESH-ADMISSION.json",
+      "bytes": 715,
+      "sha256": "dac96e99b3d67bbc3558848f463a23a48a1332dbdae570938e15fcb1d0b84019",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/swift-build-tests.log",
+      "bytes": 29253,
+      "sha256": "e6a6c476f1234c1cecb588a92e9cbe7196159aca75827f24c0736c5f726c919b",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/OWNED-PHASE-EXIT-swift-build-tests.json",
+      "bytes": 582,
+      "sha256": "e6b79c98dd3821525f6de9d34e896be672c6d02d925f460855026287c03b414b",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/CHECKOUTS-BEFORE.json",
+      "bytes": 4782,
+      "sha256": "536051607c1dcce80ef34f6adea23d01ffd45e94a56aac178f26290530ba01fe",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-build20-04/OWNED-PHASE-EXIT-swift-test-list.json",
+      "bytes": 579,
+      "sha256": "f55f46416da32c078eaff0b3c592815172e54531cf0dc18fde076e46dfac34cf",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/CONTROLLER.py",
+      "bytes": 17807,
+      "sha256": "95dddf93698d198a6ac382598ac37e5bcfd03d97c3f9e1fa4f6714eeaaab784d",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/RESULT.json",
+      "bytes": 2413,
+      "sha256": "a27cbd375188f53e25edadae3b55740ab3a777490a3a990e27af44b09579974e",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/LEASE-START.json",
+      "bytes": 901,
+      "sha256": "c3232b8d677cd6fbb5b64a6ae3e0608f01971942deeee3d22f6b04b47de6fc93",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/ACTUAL-NATIVE-ADMISSION.json",
+      "bytes": 715,
+      "sha256": "a3f3ac90377838fcbe3ba4233e10f2d84cb9b28e9d80b7b54239efa001cdc493",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/CHECKOUTS-AFTER.json",
+      "bytes": 4782,
+      "sha256": "536051607c1dcce80ef34f6adea23d01ffd45e94a56aac178f26290530ba01fe",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/swift-native20.log",
+      "bytes": 3944,
+      "sha256": "e8a0dc9f882ca5fe5aa145b6c68096438cd232a7d333ed4faf063c2854862190",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/ENTRY.json",
+      "bytes": 1779,
+      "sha256": "2514818d1932403dec3dc09b1e6cb4a869b239d9dab9087d8c4ef49ee91d6cef",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/OWNED-PHASE-EXIT-swift-native20.json",
+      "bytes": 578,
+      "sha256": "2cfd42b67fe4bad21b93fc82a16ac90244e1d579aa0c7dfea83180f00df8683c",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/PHYSICAL-CLOSURE.json",
+      "bytes": 2617,
+      "sha256": "847a5c8ceebc93227267120c9e85e1939af1c5de291db1d011a7be59d22024aa",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/FRESH-ADMISSION.json",
+      "bytes": 715,
+      "sha256": "b1912ac611563c811692079a03c282027a7ab0109e526f19b5ae009171b48ee1",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/NATIVE20-RECONCILIATION.json",
+      "bytes": 4249,
+      "sha256": "63deefa5b3aa085794eb97b9b5f1363bf2b40de5a0ea91b0bae01776f8ead69f",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/PROCESS-swift-native20.json",
+      "bytes": 757,
+      "sha256": "e5e48d62cec45153eb9118a03c8122012689498f4a98e6126145dbf34a16bc6e",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalProducer20/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/CHECKOUTS-BEFORE.json",
+      "bytes": 4782,
+      "sha256": "536051607c1dcce80ef34f6adea23d01ffd45e94a56aac178f26290530ba01fe",
+      "mode": "0o644"
+    }
+  ],
+  "originalProducerRawBytes": 533842
+}

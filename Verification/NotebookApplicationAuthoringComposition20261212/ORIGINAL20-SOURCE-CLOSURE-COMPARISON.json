@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-12T00:08:07.749325+00:00",
+  "targetSource": "5eed67a87e2c3cc3cc38794fb1009497dd415ff4",
+  "originalSource": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+  "status": "IDENTICAL_ORIGINAL1561_INPUTS",
+  "sourceInventorySHA256": "af432d08ce4ba4acef9b17af30be116976148961cce3cbebf1471f4950c8a092",
+  "originalSourceCount": 1561,
+  "paths": [
+    "Packages/HanlinPresentationSDK",
+    "Packages/HanlinPlatform",
+    "Packages/HanlinAgentSDK",
+    "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+    "Scripts/CI/select_stable_xcode.py"
+  ],
+  "mismatches": [],
+  "extraPaths": [],
+  "missingPaths": [],
+  "originalEvidence": {
+    "nativeResult": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/RESULT.json",
+      "sha256": "a27cbd375188f53e25edadae3b55740ab3a777490a3a990e27af44b09579974e"
+    },
+    "nativeFULL": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/PHYSICAL-CLOSURE.json",
+      "sha256": "847a5c8ceebc93227267120c9e85e1939af1c5de291db1d011a7be59d22024aa"
+    },
+    "nativeEntry": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/ENTRY.json",
+      "sha256": "2514818d1932403dec3dc09b1e6cb4a869b239d9dab9087d8c4ef49ee91d6cef"
+    },
+    "nativeController": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/CONTROLLER.py",
+      "sha256": "95dddf93698d198a6ac382598ac37e5bcfd03d97c3f9e1fa4f6714eeaaab784d"
+    },
+    "naturalLock": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/original-swiftpm-resolve-04-actual/Package.resolved",
+      "sha256": "47e5c7f4a5bd6277f7abffeaab2f9c60f879f05a3a2d6ec7a6603953a89c3f92"
+    },
+    "workspaceState": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/original-swiftpm-resolve-04-actual/workspace-state.json",
+      "sha256": "7ebc164e4fd1e8b3e4c274302da31a5ba96b9e711014521bce88dd4fd76928e5"
+    },
+    "pristine": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/original-swiftpm-resolve-04-actual/PRISTINE-DEPENDENCIES.json",
+      "sha256": "c4fc0febbd7b0f41410b6410e126ea386d024534f2d077fa75ec145e8cb345fd"
+    },
+    "checkoutBefore": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/CHECKOUTS-BEFORE.json",
+      "sha256": "536051607c1dcce80ef34f6adea23d01ffd45e94a56aac178f26290530ba01fe"
+    },
+    "checkoutAfter": {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/original-authoring-route-e56-01/producer20-actual-accepted-01/fresh-restore/original-swiftpm-native20-01/CHECKOUTS-AFTER.json",
+      "sha256": "536051607c1dcce80ef34f6adea23d01ffd45e94a56aac178f26290530ba01fe"
+    }
+  },
+  "nativeRawReconciliationSHA256": "63deefa5b3aa085794eb97b9b5f1363bf2b40de5a0ea91b0bae01776f8ead69f",
+  "nativeRawLogSHA256": "e8a0dc9f882ca5fe5aa145b6c68096438cd232a7d333ed4faf063c2854862190",
+  "originalExecuted": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0
+  },
+  "reexecution": false,
+  "environmentScope": "Original macOS native20 Xcode_27.2/arm64/source1561/natural20 pinned dependency contract only. Not iOS or full Application consumer acceptance.",
+  "fullApplicationConsumer": "NOT_RUN",
+  "notebookConsumer14plus5": "NOT_RUN"
+}

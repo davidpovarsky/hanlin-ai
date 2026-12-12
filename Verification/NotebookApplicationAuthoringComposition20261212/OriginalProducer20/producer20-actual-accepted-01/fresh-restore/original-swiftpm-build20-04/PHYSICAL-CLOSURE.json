@@ -1,0 +1,95 @@
+{
+  "outcome": "FULL_PHYSICAL_RETURN",
+  "at": "2026-12-11T20:43:43.675414+00:00",
+  "sourceSHA": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+  "resultSHA256": "9257ca64e9265aea52119fb9cf867ef5f77cb95571d55faf92b98186413d00b9",
+  "controllerSHA256": "dee64a58b4fbc9e67eefa27efce932d5db399b08f8f609a4838818f38564eecf",
+  "samples": [
+    {
+      "at": "2026-12-11T20:43:41.990662+00:00",
+      "knownPIDs": [
+        2655,
+        2812,
+        5642
+      ],
+      "privatePGs": [
+        2655,
+        2812,
+        5642
+      ],
+      "liveKnown": [],
+      "scopeArgvHolders": []
+    },
+    {
+      "at": "2026-12-11T20:43:43.332568+00:00",
+      "knownPIDs": [
+        2655,
+        2812,
+        5642
+      ],
+      "privatePGs": [
+        2655,
+        2812,
+        5642
+      ],
+      "liveKnown": [],
+      "scopeArgvHolders": []
+    }
+  ],
+  "normalLocksAvailableAndReleased": [
+    "/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/.operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/424c3d66b87213f6c8298ba9.workspace.lock"
+  ],
+  "leasePath": "/Users/m1/.local/state/mac-storage/leases/5ac85251f1ff18b5db02f17f.json",
+  "leaseSHA256": "36e981cc4fb4314890a356f523c8799dc4ace060ff684d5886b844a1de302112",
+  "leaseState": "finished",
+  "sourceFilesVerified": 1561,
+  "pinCount": 20,
+  "lockSHA256": "47e5c7f4a5bd6277f7abffeaab2f9c60f879f05a3a2d6ec7a6603953a89c3f92",
+  "workspaceStateSHA256": "7ebc164e4fd1e8b3e4c274302da31a5ba96b9e711014521bce88dd4fd76928e5",
+  "originalDiscoverySHA256": "e9d4be5405a35b5ab8035157487345a6f30ff5052673da4d964a45e0e03ee8b9",
+  "originalCompiledInvocation": [
+    "/usr/bin/xcrun",
+    "swift",
+    "build",
+    "--jobs",
+    "2",
+    "--package-path",
+    "/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source/Packages/HanlinPresentationSDK",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/5ac85251f1ff18b5db02f17f",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/a5dafbcf4b1ba5bafb9c4720",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--build-tests"
+  ],
+  "originalListedInvocation": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--jobs",
+    "2",
+    "--package-path",
+    "/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source/Packages/HanlinPresentationSDK",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/5ac85251f1ff18b5db02f17f",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/a5dafbcf4b1ba5bafb9c4720",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "list",
+    "--skip-build"
+  ],
+  "builds": 1,
+  "lists": 1,
+  "nativeExecuted": 0,
+  "payloadBinding": "The actual original list --skip-build discovered all20 using the identical package/scratch/cache and toolchain. No additional assumed-layout artifact gate is part of the original contract.",
+  "priorOptionalLookup": "Prior physical script proved process/locks/source but stopped on an optional guessed arm64-apple-macosx/debug path. No closure file was written; no compile/test/source mutation occurred.",
+  "releasedFutureRAMBytes": 4294967296,
+  "releasedFutureNEWBytes": 3221225472,
+  "retainedBuildBytesNotFreed": true,
+  "nextPhaseAllocation": 0,
+  "locksReleasedAt": "2026-12-11T20:43:43.675611+00:00",
+  "freeBytes": 4247461888
+}

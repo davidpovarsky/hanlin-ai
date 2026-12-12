@@ -1,0 +1,137 @@
+{
+  "at": "2026-12-12T00:09:32.348286+00:00",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "execution": "SUBAGENT /root/ui_upstream_recovery",
+  "scope": "Independent source-only composition review; root remains sole implementation writer; no source edits, builds, tests, Mac action, publication or consumer repin",
+  "source": "5eed67a87e2c3cc3cc38794fb1009497dd415ff4",
+  "base": "cbe93dbf7cd09c7ad1bdfcd4a44594f0b025201f",
+  "producer": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+  "sourceReceiptSHA256": "25de0fcbd77c7c952a4214a85c497e742c8cf0fd336d17012bb33258c7bf0a00",
+  "disposition": "SOURCE_CLEAR_EXACT_ORIGINAL_THREE_LEAF_COMPOSITION",
+  "concreteBlockers": [],
+  "comparison": {
+    "source": "5eed67a87e2c3cc3cc38794fb1009497dd415ff4",
+    "base": "cbe93dbf7cd09c7ad1bdfcd4a44594f0b025201f",
+    "producer": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+    "baseTracked": 22715,
+    "targetTracked": 22715,
+    "changedExactly": [
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift",
+      "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift"
+    ],
+    "otherTrackedEntriesByteModeIdentical": 22712,
+    "producerTrees": {
+      "Packages/HanlinMiniAppsBridge/": {
+        "equal": true,
+        "entries": 17,
+        "targetTree": "45ebc2b37f6687c4af6c502c9f7394ab1596f11c",
+        "producerTree": "45ebc2b37f6687c4af6c502c9f7394ab1596f11c"
+      },
+      "Packages/HanlinPlatform/": {
+        "equal": true,
+        "entries": 710,
+        "targetTree": "23ead9fe02ac7c538cf60dba8d06029e062df5ad",
+        "producerTree": "23ead9fe02ac7c538cf60dba8d06029e062df5ad"
+      },
+      "Packages/HanlinPresentationSDK/": {
+        "equal": true,
+        "entries": 625,
+        "targetTree": "abd29c0c4a3d91ccba234f28f85dfcc7fbb4a42b",
+        "producerTree": "abd29c0c4a3d91ccba234f28f85dfcc7fbb4a42b"
+      }
+    },
+    "allNativeInputsExact": [
+      {
+        "path": "RuntimeDependencies.lock.json",
+        "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+      },
+      {
+        "path": "Scripts/Expo/dependency-lock.json",
+        "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65"
+      },
+      {
+        "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+        "sha256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163"
+      },
+      {
+        "path": "Scripts/Expo/build-original-expo-source.mjs",
+        "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03"
+      },
+      {
+        "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+        "sha256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549"
+      },
+      {
+        "path": "Scripts/Expo/package-lock.json",
+        "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56"
+      },
+      {
+        "path": "Scripts/Expo/babel.config.cjs",
+        "sha256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba"
+      },
+      {
+        "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+        "sha256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768"
+      },
+      {
+        "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+        "sha256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1"
+      },
+      {
+        "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+        "sha256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd"
+      },
+      {
+        "path": "Scripts/NativeScript/dependency-lock.json",
+        "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+      },
+      {
+        "path": "Scripts/NativeScript/package-lock.json",
+        "sha256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173"
+      },
+      {
+        "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+        "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75"
+      },
+      {
+        "path": "Scripts/NativeScript/build-metadata-tool.py",
+        "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5"
+      },
+      {
+        "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+        "sha256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c"
+      },
+      {
+        "path": "Scripts/Runtime/prepare-runtime-core.sh",
+        "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+      }
+    ],
+    "catalogBlob": "100644 blob 53de8e31c691e8d862cfcc2764ecf79424bd7f50",
+    "installerBlob": "100755 blob 57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+    "nativeArtifactsBlob": "100755 blob d81e2d35c85ad410c56fb45e0852378d8601d98a"
+  },
+  "contractFindings": [
+    "Exactly the original e56 Controller/View/CommitTests blobs were copied without edits. All other22712 tracked entries and modes equal the complete cbe base. Entire PresentationSDK625, Platform710 and MiniAppsBridge17 entries equal e56, including their existing manifests and resources.",
+    "The original authoring flow validates the native host before and after its input frontier, crosses the host binding/apply callback before replacing controller sessions, verifies exact accepted readback and generation/session revisions, and preserves original rejection/Undo/same-value replacement and retry assertions. This composition introduces no new API design or parallel storage/runtime.",
+    "The original optional host hooks keep their e56 defaults and synchronous semantics. Success at applyDocument remains draft acceptance, never a persistence ACK. Existing native save/authorization must still be supplied by the consumer; no Notebook acceptance follows from this source composition.",
+    "Existing full Application installer, catalog, runtime preparation, source verification, Node/Expo/NativeScript support and all16 native preparation input bytes are identical to cbe. This review does not regenerate resources or rewrite accepted source fingerprints.",
+    "Original producer20 execution can be considered for reuse only against its own complete1561-input/native fixture/generated-resource/toolchain/runtime provenance. Equality of three package trees alone is not a complete transitive reuse result. Inspector/root retain that impact qualification.",
+    "The original full Application747 installation/check passed on its own base. Target source installation checks and affected full-Application/consumer integration remain separately required and must not be relabeled as executed here. Native59 and mounted14 are independent pending product gates."
+  ],
+  "instructionsRead": [
+    "AGENTS.md",
+    "PROJECT_AGENT_GUIDANCE.md",
+    "docs/ai-team/TEAM.md",
+    "docs/ai-team/PROJECT_ASSIGNMENTS.md",
+    "docs/ai-team/ASANA_POLICY.md",
+    ".agents/roles/roni.md",
+    "docs/continuation-20261117/OWNER_AUTHORIZATION_20261118.md",
+    "PROJECT_BOARD.md relevant source/acceptance sections"
+  ],
+  "nativeProducer20Reuse": "NOT_CLAIMED_BY_THIS_SOURCE_REVIEW",
+  "composedFullApplicationBuild": "NOT_RUN_BY_REVIEWER",
+  "consumerAcceptance": "NOT_CLAIMED",
+  "testsExecuted": 0,
+  "MacAllocation": 0
+}

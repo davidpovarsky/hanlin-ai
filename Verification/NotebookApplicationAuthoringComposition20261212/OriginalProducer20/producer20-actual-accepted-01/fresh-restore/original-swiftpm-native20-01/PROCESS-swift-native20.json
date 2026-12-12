@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-11T20:45:26.100067+00:00",
+  "phase": "swift-native20",
+  "identity": {
+    "pid": 8950,
+    "ppid": 8844,
+    "pgid": 8950,
+    "birth": [
+      1797021926,
+      93910
+    ]
+  },
+  "runnerPID": 8844,
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--jobs",
+    "2",
+    "--package-path",
+    "/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/source/Packages/HanlinPresentationSDK",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/5ac85251f1ff18b5db02f17f",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/a5dafbcf4b1ba5bafb9c4720",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--skip-build",
+    "--filter",
+    "HanlinRichDocumentCommitTests"
+  ],
+  "timeoutSeconds": 300
+}

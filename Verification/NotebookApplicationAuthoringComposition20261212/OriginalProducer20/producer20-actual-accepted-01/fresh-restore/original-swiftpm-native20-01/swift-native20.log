@@ -1,0 +1,48 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: 'hanlinpresentationsdk': dependency 'swift' is not used by any target
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite HanlinRichDocumentCommitTests started.
+◇ Test detachingPendingContentBeforeSaveStillBlocksFalseSuccess() started.
+◇ Test cancellationClosureReplacementAndLoadErrorsRejectAnUnreadySave() started.
+◇ Test authoredSameValueNativeFailureDoesNotAcknowledgeOrBlockRetry() started.
+◇ Test explicitReplacementWhileWaitingPreventsTheOldSave() started.
+◇ Test readinessSuccessCannotHideDetachmentBeforeTheSaveResumes() started.
+◇ Test expiredReadinessNeverEntersTheInterpreter() started.
+◇ Test rejectedAuthoredBindingNeverReplacesTheOriginalController() started.
+◇ Test onePresentationCommitsTaskAndIndependentReminderSessions() started.
+◇ Test reentrantHostActionsFailBeforeWaitingOnTheirOwnAcknowledgement() started.
+◇ Test cancellationOrUnmountCannotReportASuccessfulCommit() started.
+◇ Test firstMountWaitsForOriginalBridgeReadinessBeforeSaving() started.
+◇ Test readinessAndEveryInterpreterAcknowledgementShareOneDeadline() started.
+◇ Test readinessDeadlineRejectsLateMountAndAllowsANewExplicitSave() started.
+◇ Test sourceReplacementBeforeInitialReadinessCannotSaveTheOldDocument() started.
+◇ Test authoredBindingIsAcceptedBeforeTheOriginalControllerChanges() started.
+◇ Test firstMountWaitsForExpectedPartRegistrationBeforeSaving() started.
+◇ Test synchronousUndoAndSameValueReplacementRetireTheAuthoredWrite() started.
+◇ Test authoringRechecksItsHostAfterTheOriginalInputFrontier() started.
+◇ Test synchronousHostRetirementRejectsEvenAnIdenticalAcceptedValue() started.
+◇ Test commitReturnsOnlyAfterLatestDocumentCallbackAndAuthoringKeepsThatInput() started.
+✔ Test expiredReadinessNeverEntersTheInterpreter() passed after 0.017 seconds.
+✔ Test onePresentationCommitsTaskAndIndependentReminderSessions() passed after 0.023 seconds.
+✔ Test reentrantHostActionsFailBeforeWaitingOnTheirOwnAcknowledgement() passed after 0.023 seconds.
+✔ Test detachingPendingContentBeforeSaveStillBlocksFalseSuccess() passed after 0.027 seconds.
+✔ Test authoredBindingIsAcceptedBeforeTheOriginalControllerChanges() passed after 0.084 seconds.
+✔ Test synchronousHostRetirementRejectsEvenAnIdenticalAcceptedValue() passed after 0.084 seconds.
+✔ Test authoredSameValueNativeFailureDoesNotAcknowledgeOrBlockRetry() passed after 0.085 seconds.
+✔ Test rejectedAuthoredBindingNeverReplacesTheOriginalController() passed after 0.084 seconds.
+✔ Test synchronousUndoAndSameValueReplacementRetireTheAuthoredWrite() passed after 0.084 seconds.
+✔ Test explicitReplacementWhileWaitingPreventsTheOldSave() passed after 0.087 seconds.
+✔ Test firstMountWaitsForExpectedPartRegistrationBeforeSaving() passed after 0.087 seconds.
+✔ Test readinessAndEveryInterpreterAcknowledgementShareOneDeadline() passed after 0.087 seconds.
+✔ Test authoringRechecksItsHostAfterTheOriginalInputFrontier() passed after 0.087 seconds.
+✔ Test firstMountWaitsForOriginalBridgeReadinessBeforeSaving() passed after 0.087 seconds.
+✔ Test sourceReplacementBeforeInitialReadinessCannotSaveTheOldDocument() passed after 0.087 seconds.
+✔ Test commitReturnsOnlyAfterLatestDocumentCallbackAndAuthoringKeepsThatInput() passed after 0.088 seconds.
+✔ Test cancellationOrUnmountCannotReportASuccessfulCommit() passed after 0.090 seconds.
+✔ Test readinessSuccessCannotHideDetachmentBeforeTheSaveResumes() passed after 0.090 seconds.
+✔ Test cancellationClosureReplacementAndLoadErrorsRejectAnUnreadySave() passed after 0.093 seconds.
+✔ Test readinessDeadlineRejectsLateMountAndAllowsANewExplicitSave() passed after 0.130 seconds.
+✔ Suite HanlinRichDocumentCommitTests passed after 0.131 seconds.
+✔ Test run with 20 tests in 1 suite passed after 0.131 seconds.

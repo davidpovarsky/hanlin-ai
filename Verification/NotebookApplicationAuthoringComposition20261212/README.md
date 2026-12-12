@@ -1,0 +1,9 @@
+# Full SDK with the accepted original authoring API
+
+The full Application installation lineage lacked the original rich-document authoring callbacks used by Notebook. Source 5eed67a87e2c3cc3cc38794fb1009497dd415ff4 copies exactly three existing leaves from e56f8ef72f94cf532d12acf0b8f0256c279bad22 into cbe93dbf7cd09c7ad1bdfcd4a44594f0b025201f. It preserves native draft validation, throwing applyDocument, owner/revision checks, byte-faithful readback, Undo retirement and retry after rejection. No new runtime or storage layer is introduced.
+
+Independent review confirms the three producer blobs are exact and the other 22,712 tracked entries are unchanged. The complete 1,561-file source inventory of the accepted producer, including its original runners and package manifests, matches this candidate with no missing, additional or changed entries. The 20 original macOS authoring tests are therefore reused only in their authentic original Xcode_27.2, pinned-dependency environment; they were not rerun here. Their complete build/native raw receipts, logs, controllers, resolution and source inventory are retained under OriginalProducer20.
+
+The full 11-product Application install and --check passed earlier on source747, recorded in the parent Verification/NotebookApplication747OriginalInstall20261211. That installation is not relabeled as an execution of this composition. A full Application consumer build, the current Notebook consumer14+5 and the pending native59/mounted14 remain separate obligations. No Notebook dependency is repinned, no final product branch is merged and no release is performed by this change.
+
+Source writer: [MAIN_SESSION] agent-0e80c0871bea4a80bdf397acc3a9c03c. Independent reviewer: [SUBAGENT] agent-12ad56289a0a4cf98defcf62e1a38c4e. Final Notebook integration and TestFlight remain owned by PRO-02.

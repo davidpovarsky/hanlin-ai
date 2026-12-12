@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-12T00:06:16.236452+00:00",
+  "state": "SOURCE_COMPOSED_NOT_NATIVE_ACCEPTED",
+  "sourceCommit": "5eed67a87e2c3cc3cc38794fb1009497dd415ff4",
+  "base": "cbe93dbf7cd09c7ad1bdfcd4a44594f0b025201f",
+  "producer": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+  "branch": "fix/notebook-application-authoring-composition-20261212-5d1c1ec6",
+  "worktree": "/mnt/development/projects/hanlin-application-authoring-5d1c1ec6",
+  "exactLeafs": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift",
+      "gitBlob": "594cc7ee7ee10b61d6092c06ea16f6990d3bf867",
+      "sha256": "b9fbbfdacecc6afc76bd987b0d17a9af9f8f7756b49ab3521acfef74e5f3b803"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift",
+      "gitBlob": "b59b2b01a6df626e8c2758da7260b5367d3ec8f6",
+      "sha256": "ba316539e4734811486a9d03a8111e694023ac3cd4109214e499039122e1b7e8"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+      "gitBlob": "9f27312c83ce98f5e214523ee48c7c7910ad5b40",
+      "sha256": "66b9c07c2ebcce34b3bc707193cf2be623fb20bd702b062bf73f460b2c6659f4"
+    }
+  ],
+  "allPresentationPlatformMiniAppsBridgeTreeEqualProducer": true,
+  "only3SourcePathsChanged": true,
+  "composedFullApplicationBuild": "NOT_RUN",
+  "consumerRepinned": false,
+  "finalProductMerge": false,
+  "nativeProducer20": "ORIGINAL_EXECUTED_PASS; full transitive reuse qualification pending",
+  "fullApplicationInstall": "ORIGINAL_EXECUTED_PASS747; target source checks pending"
+}
