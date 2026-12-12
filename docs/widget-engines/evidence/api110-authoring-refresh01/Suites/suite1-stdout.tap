@@ -1,0 +1,44 @@
+✔ generated API inventory agrees with actual installed native exports and original catalog provenance (776.596914ms)
+✔ real TypeScript accepts typed original services, nullable results, native await and JSX (448.953047ms)
+✔ real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods (363.402065ms)
+✔ a new original native method cannot silently receive a fabricated result schema (115.067276ms)
+✔ actual presentation bindings preserve native context, regions, action values and diagnostics (709.687518ms)
+✔ freshly generated action parameters retain the real JSON typing contract (634.843889ms)
+✔ native action parameter bindings reject conversion, payload and registration drift (195.52303ms)
+✔ the original compiler checks explicit snippet results in both original engine surfaces (523.258645ms)
+✔ generated original context and public native context agree for Share without widening to arbitrary surfaces (539.906035ms)
+✔ new native surface kinds cannot silently leave exported authoring declarations stale (100.985474ms)
+✔ published ScriptWidget native selection example passes the original strict TypeScript compiler (258.360632ms)
+✔ OpenUI declarations preserve legacy widget typing and narrow the original shared manifest (250.796648ms)
+✔ OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations (1116.016197ms)
+✔ OpenUI documentation metadata is accepted by the original strict TypeScript compiler (220.256068ms)
+▶ file JSON reads preserve native undefined results
+  ✔ undefined is handled while object fields retain their original JSON type (225.814676ms)
+  ✔ unguarded object use receives the original strict compiler diagnostics (223.985011ms)
+  ✔ JSON null and arrays are not substituted for the native dictionary result (237.215481ms)
+✔ file JSON reads preserve native undefined results (688.666804ms)
+▶ unrefined optional synchronous native results require an explicit result schema
+  ✔ String? cannot become a non-optional result (31.240708ms)
+  ✔ String! cannot become a non-optional result (24.450696ms)
+  ✔ [String]? cannot become a non-optional result (19.531411ms)
+  ✔ [AnyHashable: Any]! cannot become a non-optional result (19.819578ms)
+  ✔ non-optional primitives retain the original fallback (264.954603ms)
+✔ unrefined optional synchronous native results require an explicit result schema (476.092963ms)
+✔ runtime 1.10 exports preserve native settings, audio nullability and catalog availability (227.287069ms)
+✔ runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio (232.162476ms)
+▶ settings declarations reject drift in the original lazy readonly resolver
+  ✔ lazy caching (28.800745ms)
+  ✔ root freezing (24.695928ms)
+  ✔ place freezing (23.866154ms)
+  ✔ immutable global (22.256883ms)
+  ✔ saved value resolution (21.522205ms)
+  ✔ private resolver removal (23.07749ms)
+✔ settings declarations reject drift in the original lazy readonly resolver (238.833415ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8665.207503

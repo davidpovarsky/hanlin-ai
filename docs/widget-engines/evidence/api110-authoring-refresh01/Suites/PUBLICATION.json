@@ -1,0 +1,88 @@
+{
+  "at": "2026-12-11T07:40:21.397328+00:00",
+  "status": "PASS_ORIGINAL_SERVICE_AND_MANIFEST_SUITES",
+  "topLevelTests": 31,
+  "actualNodeCases": 77,
+  "serviceTopLevel": 19,
+  "serviceCases": 33,
+  "manifestTopLevel": 12,
+  "manifestCases": 44,
+  "files": [
+    {
+      "path": "Completion02/RESULT.json",
+      "gitBlob": "a798a577a819bc86785cc4127c7c6eb6bd7b7289",
+      "bytes": 6046,
+      "sha256": "61927f2660f28dabe8b051158bc138ec0aa0f5f7ef11ae3d36c567c93b50e840",
+      "fullReadback": true
+    },
+    {
+      "path": "Completion02/manifest-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "Completion02/manifest-stdout.log",
+      "gitBlob": "fae5b9093de4af80b7d287e034c448ee2eda335f",
+      "bytes": 2620,
+      "sha256": "59cdac4a925b32ee1fc9844797647c890e205c4472d635be9ce214e7be31186a",
+      "fullReadback": true
+    },
+    {
+      "path": "Completion02/runner.py",
+      "gitBlob": "3070a775073c2dc40a666ff39bae480caccd10e6",
+      "bytes": 5428,
+      "sha256": "3cf23204d7a7a357a8b418824b0e9f2891ad23316e77b4cc61e53f23b565ec1c",
+      "fullReadback": true
+    },
+    {
+      "path": "DEPENDENCIES-BEFORE.json",
+      "gitBlob": "9335938188f5f94ba591c3626c12434bcff6c3fd",
+      "bytes": 42414,
+      "sha256": "c8edea55058e182a617eb0a43ef90860b10a54d93d7ae3dd4438daea642ac71b",
+      "fullReadback": true
+    },
+    {
+      "path": "EFFECTIVE-INPUTS.json",
+      "gitBlob": "5aca1e3ec9a6a29bc7aeb11699155a88314d8b67",
+      "bytes": 23910,
+      "sha256": "1f8028df34bb755f0900f53818467c21bbf4da6f8bd19e37e67b3795fb66375a",
+      "fullReadback": true
+    },
+    {
+      "path": "RESULT.json",
+      "gitBlob": "d13f5bd697a44550da3a6a856b35e73fcd824d75",
+      "bytes": 1958,
+      "sha256": "3571f5037ad58c8f08a81734d5faacc8ecd3d54b89da567273c09c7123885aed",
+      "fullReadback": true
+    },
+    {
+      "path": "runner.py",
+      "gitBlob": "52d18c57dc094abeac6c9078bf3d670049288d9b",
+      "bytes": 67515,
+      "sha256": "5d69af839edfdf2568e1647e22e1915401c3a0de465e1aedd6d758741048d40c",
+      "fullReadback": true
+    },
+    {
+      "path": "suite1-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "suite1-stdout.tap",
+      "gitBlob": "a8b2e6a506bf0253b67394fad81931687b3e1d3e",
+      "bytes": 3194,
+      "sha256": "da4e69ee60eb7ef1217c2658d0f74cfd05b2b2d277d1ed51dee9003820bc1b2d",
+      "fullReadback": true
+    }
+  ],
+  "sourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "suiteClosure": "d48d766288e07d390f42eac0bf9dbf98dff304ac",
+  "generatedReceipt": "168bec9aff2880251f640caf45dfc044e5661bc0",
+  "priorCollectorFailureRetained": true,
+  "sourceTestsRerun": false,
+  "nativeAcceptance": false
+}

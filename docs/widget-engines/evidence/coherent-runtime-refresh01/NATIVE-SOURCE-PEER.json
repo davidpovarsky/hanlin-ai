@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "status": "NO_BLOCKING_SCOPED_ACTUAL_NATIVE_SOURCE_FINDING",
+  "reviewer": "/root/presentation_sdk",
+  "scope": "Independent source and saved-output review of eleven actual native files from the original refresh03. No native execution, product mutation, host probe or ref operation by this reviewer.",
+  "immutableEvidence": {
+    "productIntake": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3b58938a02c4ce17da2618491c9c6fecf1c258e3",
+      "bytes": 15306,
+      "sha256": "692f43c6727b88f58bf3c6bea6b09d79dded32d112fb8d3de0c00e3f0377640a"
+    },
+    "completeOutputMap": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "222d4484030f6e4cb703d76bc6c1d35b572fa2df",
+      "bytes": 92437,
+      "sha256": "aeb94b83aba15ebd777807acf618d79ffabe035fce6b3ec256d4e9de52e9f475"
+    },
+    "originalRefreshResult": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "35829cd254b2c78c7671618910d433c2b7a79fc9",
+      "bytes": 94798,
+      "sha256": "2e840f11408917a8f487c81d5ffcd1484e0ffd340a302f260323d48ac2d67bbd"
+    },
+    "rootOperationResult": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "5d60f852963a0aaf808b47b081eb660fe73a6450",
+      "bytes": 1930,
+      "sha256": "3023f371a5e8edc39119d5a3bb5d29b56dd26e9576ba92269e0049c7d3b46789"
+    },
+    "acceptedInputClosure": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "02aca6991b12a109b25b3797dc43f75516a2b06e",
+      "bytes": 117917,
+      "sha256": "1f868e6f68627c2adf4eeb4f11feea8bdb028b4ee33b074a0a15317ec451e7ab"
+    },
+    "unchangedRefresher": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "25c88f07a76b964f6730121ae3268a196a7db729",
+      "bytes": 32216,
+      "sha256": "0617838b9c2286bfc46bf3888e0a8e41827375a6b5d73a4ffa2d1cd2eb562297"
+    }
+  },
+  "executionJoin": {
+    "sourceClosure": "02aca6991b12a109b25b3797dc43f75516a2b06e",
+    "refresher": "25c88f07a76b964f6730121ae3268a196a7db729",
+    "selectedHEAD": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+    "operation": {
+      "gitBlob": "5d60f852963a0aaf808b47b081eb660fe73a6450",
+      "bytes": 1930,
+      "sha256": "3023f371a5e8edc39119d5a3bb5d29b56dd26e9576ba92269e0049c7d3b46789"
+    },
+    "returncode": 0,
+    "stopReason": null,
+    "stderrEmpty": true,
+    "completeResultAndMap": true,
+    "nativeAcceptance": false,
+    "savedOperationGroupAbsent": true,
+    "independentPeerHostObservation": false,
+    "startedAt": "2026-12-11T06:25:27.118107+00:00",
+    "finishedAt": "2026-12-11T06:25:55.014738+00:00",
+    "durationSeconds": 27.896628436050378,
+    "peakObservedGroupRSSBytes": 141385728,
+    "ownedPeakObservedBytes": 58428847,
+    "qualification": "Facts are from the exact Root-published raw operation/result objects independently fetched here. The reviewer performed no host observation or replay. processGroupAbsent is the saved operation field; no additional retrospective process-custody claim is made."
+  },
+  "mapJoin": {
+    "actualMapResultWholeJSONRowsExact": true,
+    "mapRows": 266,
+    "mapBytes": 7726204,
+    "nativeFiles": 11,
+    "nativeBytes": 527337,
+    "applicationOnlySettingsViewAndRecordStoreAbsent": true
+  },
+  "reviewedNativeFiles": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift",
+      "gitBlob": "6716e713bf92a71d2ef4a769301d55ae8143118d",
+      "bytes": 86119,
+      "sha256": "bd359b4ec67d5f1d0c560970afb957b36962dcaf3e85eae3b5c72039539cf7ee",
+      "baseGitBlob": "f56fad2b848c939bd2dd02d0e72223b077499464",
+      "added": false,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift",
+      "gitBlob": "d5ed4187c43fc8c53f2a5b74fea3001ff8c60099",
+      "bytes": 13240,
+      "sha256": "e860b4d54bbc1cd653a83b917155dfeb8bc37dfe7469b70475ca4d01ccdc31e6",
+      "baseGitBlob": "5a1792bff2cf24c7d999f514daf939abb4afbcbc",
+      "added": false,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift",
+      "gitBlob": "16d77bbfba6499183d665579e24a109c857463c0",
+      "bytes": 18383,
+      "sha256": "e6fda88f2322a888bb1f94dc4f354290f137406205003fefb3413c62ffcb479c",
+      "baseGitBlob": "d6921e53de504bd20fc146b9757f2e1daa969df9",
+      "added": false,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+      "gitBlob": "23f1fac63e0d3c24e91ae1f2a35b5940ef649f98",
+      "bytes": 78356,
+      "sha256": "f2e7c7a7e230125531fd54a41afd3d8d76884ddc08280e6338fd446fbcabce86",
+      "baseGitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7",
+      "added": false,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
+      "gitBlob": "ef17b9b6dfd7459351189e5f2e7c4051f68e8f61",
+      "bytes": 87370,
+      "sha256": "78d3cb2f3e062b8afdf450f8a687e2a8d8e0cd2c4804640c26f45f381061a268",
+      "baseGitBlob": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef",
+      "added": false,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+      "gitBlob": "346472665b8c40b52adb849ce6023e99397a7a32",
+      "bytes": 39990,
+      "sha256": "663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc",
+      "baseGitBlob": "15f63ae5fc77f48bed625c07964edd2aca9c68ea",
+      "added": false,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+      "gitBlob": "170b0fffc76956b1fa3d75dd6e1f98670d6d7688",
+      "bytes": 102752,
+      "sha256": "6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465",
+      "baseGitBlob": "bdd5972d280698d1d75ae5af4d35ba72aad6d063",
+      "added": false,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageProfiles.swift",
+      "gitBlob": "54c1f1e8ba6eaf3c55c7c02aed8278217fec539e",
+      "bytes": 68785,
+      "sha256": "be79fab13007a56269c763d2d6278f0b4213099f4ad1b80b0bab83c8d82d3591",
+      "baseGitBlob": "f9c887773b3200df67a322718047b1ac03fbc7e5",
+      "added": false,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetDiagnosticLog.swift",
+      "gitBlob": "82cc58a300ee631600df114249a8faf59c5ca00c",
+      "bytes": 13436,
+      "sha256": "c68303b43000c1d960a3af3531a4c683cfde454ef5f7de3a1841ba643f4b537d",
+      "baseGitBlob": "b9557fa416d6e2c793912125413ee166de86921c",
+      "added": false,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "gitBlob": "ed84052156c5034109b493ee4d2c9e3b2946a4ff",
+      "bytes": 9630,
+      "sha256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902",
+      "baseGitBlob": null,
+      "added": true,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
+      "gitBlob": "b91219b175a736f6e74f2dec04b366ed851df822",
+      "bytes": 9276,
+      "sha256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41",
+      "baseGitBlob": null,
+      "added": true,
+      "actualOutputRowExact": true,
+      "fullBodyReadAndHashVerified": true
+    }
+  ],
+  "allNinePreexistingNativeFiles": [
+    {
+      "name": "ScriptWidgetStorageNamespaces.swift",
+      "local": {
+        "gitBlob": "f56fad2b848c939bd2dd02d0e72223b077499464",
+        "bytes": 83982,
+        "sha256": "54833459d4600b6500d3cbb5a54966ec411ad8f0d7307e0ff27d865635564397"
+      },
+      "previous": {
+        "gitBlob": "df286f710c9691606bdd0938a3cd574c27de74ef",
+        "bytes": 84035,
+        "sha256": "e80883a22b65045b35941b73dc190650ca63a11469ddd6b9c77f8da6f1d4b71a"
+      },
+      "upstream": {
+        "gitBlob": "c50d0609faa18dbcb195603e1e62c85d8d0b6118",
+        "bytes": 86172,
+        "sha256": "4d0b3af1846b7771a4d8ab1420b617f6c051ea65cc09dcf6725789eb78d12315"
+      },
+      "actual": {
+        "gitBlob": "6716e713bf92a71d2ef4a769301d55ae8143118d",
+        "bytes": 86119,
+        "sha256": "bd359b4ec67d5f1d0c560970afb957b36962dcaf3e85eae3b5c72039539cf7ee"
+      },
+      "upstreamDeltaGroups": 1,
+      "actualDeltaGroups": 1,
+      "exactWholeUpstreamChangeFragments": true,
+      "oldLocalAdaptationGroups": 1,
+      "newLocalAdaptationGroups": 1,
+      "exactWholeLocalAdaptationFragments": true
+    },
+    {
+      "name": "ScriptWidgetRunningState.swift",
+      "local": {
+        "gitBlob": "d6921e53de504bd20fc146b9757f2e1daa969df9",
+        "bytes": 18308,
+        "sha256": "7bab2b8325e10629442f54f770b7fdceb622fa54cab886417dd66ca651cb6eb1"
+      },
+      "previous": {
+        "gitBlob": "9bceec3b5b0c059afaf4c8601dcf5147516b1f3d",
+        "bytes": 16354,
+        "sha256": "d79aa9ea1a3d8493a8dace899c782a1f9a56e4e4b82abafffe04438682ec11d4"
+      },
+      "upstream": {
+        "gitBlob": "f2245cfe95c4d86dd3c203975c6273bde747dd08",
+        "bytes": 16429,
+        "sha256": "25222c101f6793f96a6b6fa46ac8e448c7e26b0068c0d8aa53e4b611a94ec8d4"
+      },
+      "actual": {
+        "gitBlob": "16d77bbfba6499183d665579e24a109c857463c0",
+        "bytes": 18383,
+        "sha256": "e6fda88f2322a888bb1f94dc4f354290f137406205003fefb3413c62ffcb479c"
+      },
+      "upstreamDeltaGroups": 1,
+      "actualDeltaGroups": 1,
+      "exactWholeUpstreamChangeFragments": true,
+      "oldLocalAdaptationGroups": 30,
+      "newLocalAdaptationGroups": 30,
+      "exactWholeLocalAdaptationFragments": true
+    },
+    {
+      "name": "ScriptMetadata.swift",
+      "local": {
+        "gitBlob": "15f63ae5fc77f48bed625c07964edd2aca9c68ea",
+        "bytes": 24769,
+        "sha256": "f1b202b4caef78877cad69700ff698350066066c12f7fcc5bf557810aa1234f9"
+      },
+      "previous": {
+        "gitBlob": "37a4fb37cbb73a43da3e505e675c185068476ea9",
+        "bytes": 25174,
+        "sha256": "27dada0499f2d5d3299bc4a8c7131f066ba148c4b89be6d5a48ce24224120075"
+      },
+      "upstream": {
+        "gitBlob": "482f7cae3ca1235441e8661d6af1ac1ea2f4c84e",
+        "bytes": 40395,
+        "sha256": "32029d80339ee98a645ef8b8e0e8c377350194ffd10a24a8a0b9d9bbcb9a022a"
+      },
+      "actual": {
+        "gitBlob": "346472665b8c40b52adb849ce6023e99397a7a32",
+        "bytes": 39990,
+        "sha256": "663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc"
+      },
+      "upstreamDeltaGroups": 5,
+      "actualDeltaGroups": 5,
+      "exactWholeUpstreamChangeFragments": true,
+      "oldLocalAdaptationGroups": 1,
+      "newLocalAdaptationGroups": 1,
+      "exactWholeLocalAdaptationFragments": true
+    },
+    {
+      "name": "ScriptWidgetPackage.swift",
+      "local": {
+        "gitBlob": "bdd5972d280698d1d75ae5af4d35ba72aad6d063",
+        "bytes": 102335,
+        "sha256": "ed53d29bcacb28363fecf58e829859218082fe6e6f3b6454b73496e361afb7af"
+      },
+      "previous": {
+        "gitBlob": "1f1618805504f99bed277caef347aa1bd1247515",
+        "bytes": 98619,
+        "sha256": "28c1619ce827b3a2ee0645550fcee427c497378b5891af54b41d428be56905f3"
+      },
+      "upstream": {
+        "gitBlob": "1e722a5f621636e31423710f178af21c5aa1b82e",
+        "bytes": 99036,
+        "sha256": "f08cbd01c135f1af8f7475bfae4bb6dcba860516e4dd72910c49df273ae6517e"
+      },
+      "actual": {
+        "gitBlob": "170b0fffc76956b1fa3d75dd6e1f98670d6d7688",
+        "bytes": 102752,
+        "sha256": "6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465"
+      },
+      "upstreamDeltaGroups": 3,
+      "actualDeltaGroups": 3,
+      "exactWholeUpstreamChangeFragments": true,
+      "oldLocalAdaptationGroups": 50,
+      "newLocalAdaptationGroups": 50,
+      "exactWholeLocalAdaptationFragments": true
+    },
+    {
+      "name": "ScriptWidgetStorageProfiles.swift",
+      "local": {
+        "gitBlob": "f9c887773b3200df67a322718047b1ac03fbc7e5",
+        "bytes": 63611,
+        "sha256": "a61b98d72597569fa5fbef1b2c323c52197a0f5224b01ee91fb6ff74fceb0ee5"
+      },
+      "previous": {
+        "gitBlob": "6669d5c55274bae64c0079576705e2b0c3098861",
+        "bytes": 64028,
+        "sha256": "03846662abc0079d4f605c9b6780d490eb906593c9183554b7018d2be8b08428"
+      },
+      "upstream": {
+        "gitBlob": "a0232dd6f8460e4b56c8a0394a758cea7f7e1702",
+        "bytes": 69202,
+        "sha256": "95ffe693a80adb14c1af98b19fb68f022121ff37a016f13f4b97191d5780bfc4"
+      },
+      "actual": {
+        "gitBlob": "54c1f1e8ba6eaf3c55c7c02aed8278217fec539e",
+        "bytes": 68785,
+        "sha256": "be79fab13007a56269c763d2d6278f0b4213099f4ad1b80b0bab83c8d82d3591"
+      },
+      "upstreamDeltaGroups": 22,
+      "actualDeltaGroups": 22,
+      "exactWholeUpstreamChangeFragments": true,
+      "oldLocalAdaptationGroups": 10,
+      "newLocalAdaptationGroups": 10,
+      "exactWholeLocalAdaptationFragments": true
+    },
+    {
+      "name": "ScriptWidgetRuntime.swift",
+      "local": {
+        "gitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7",
+        "bytes": 76687,
+        "sha256": "d60e840bb8bfa5f8ed637eaaacb8d881167b440aa1b8b4ff11a5bdf115ef6e2f"
+      },
+      "previous": {
+        "gitBlob": "1504079272e64447a0cba422492ab6a8313c80c9",
+        "bytes": 70509,
+        "sha256": "7040cab9a460f5845ee96114c396b7e27e46caf8c9e62614a717e25adb1af574"
+      },
+      "upstream": {
+        "gitBlob": "81ed68dd8bd2ada18624b624d45dcf69b1e19a15",
+        "bytes": 72178,
+        "sha256": "e124476df1ef145d80ca09ec876f8248b7e52a38c0d794775738da3ee1ba1e3f"
+      },
+      "actual": {
+        "gitBlob": "23f1fac63e0d3c24e91ae1f2a35b5940ef649f98",
+        "bytes": 78356,
+        "sha256": "f2e7c7a7e230125531fd54a41afd3d8d76884ddc08280e6338fd446fbcabce86"
+      },
+      "upstreamDeltaGroups": 4,
+      "actualDeltaGroups": 4,
+      "exactWholeUpstreamChangeFragments": true,
+      "oldLocalAdaptationGroups": 135,
+      "newLocalAdaptationGroups": 135,
+      "exactWholeLocalAdaptationFragments": true
+    },
+    {
+      "name": "ScriptManager.swift",
+      "local": {
+        "gitBlob": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef",
+        "bytes": 86253,
+        "sha256": "3f02e5259e3deb5c41858ba9a4f0392ef640827b251f90de206a4e19bd7aa277"
+      },
+      "previous": {
+        "gitBlob": "1f5c8257450a152370d9296b8de15dcb5fcf850a",
+        "bytes": 86266,
+        "sha256": "16d5521c70b797b9acd5c9890792fc29fb00eaedca404b460b5bca75caece5d6"
+      },
+      "upstream": {
+        "gitBlob": "be49b2207a93d6eaa0989034e8531f11259b9d53",
+        "bytes": 87383,
+        "sha256": "ca7e1b65826f4706aa1597e609a0a90d67203890215e93333109a7efd9dfbd66"
+      },
+      "actual": {
+        "gitBlob": "ef17b9b6dfd7459351189e5f2e7c4051f68e8f61",
+        "bytes": 87370,
+        "sha256": "78d3cb2f3e062b8afdf450f8a687e2a8d8e0cd2c4804640c26f45f381061a268"
+      },
+      "upstreamDeltaGroups": 11,
+      "actualDeltaGroups": 10,
+      "exactWholeUpstreamChangeFragments": false,
+      "oldLocalAdaptationGroups": 58,
+      "newLocalAdaptationGroups": 58,
+      "exactWholeLocalAdaptationFragments": true,
+      "exactSemanticDeltaIgnoringTrailingWhitespace": true,
+      "exactRetainedConflictCandidate": true
+    },
+    {
+      "name": "ScriptWidgetRuntimeSystem.swift",
+      "local": {
+        "gitBlob": "5a1792bff2cf24c7d999f514daf939abb4afbcbc",
+        "bytes": 4696,
+        "sha256": "9881cb0bab5bb255eb78d0fdce46ad79014a112af25f953d92850da7532aff35"
+      },
+      "previous": {
+        "gitBlob": "5a1792bff2cf24c7d999f514daf939abb4afbcbc",
+        "bytes": 4696,
+        "sha256": "9881cb0bab5bb255eb78d0fdce46ad79014a112af25f953d92850da7532aff35"
+      },
+      "upstream": {
+        "gitBlob": "d5ed4187c43fc8c53f2a5b74fea3001ff8c60099",
+        "bytes": 13240,
+        "sha256": "e860b4d54bbc1cd653a83b917155dfeb8bc37dfe7469b70475ca4d01ccdc31e6"
+      },
+      "actual": {
+        "gitBlob": "d5ed4187c43fc8c53f2a5b74fea3001ff8c60099",
+        "bytes": 13240,
+        "sha256": "e860b4d54bbc1cd653a83b917155dfeb8bc37dfe7469b70475ca4d01ccdc31e6"
+      },
+      "upstreamDeltaGroups": 4,
+      "actualDeltaGroups": 4,
+      "exactWholeUpstreamChangeFragments": true,
+      "oldLocalAdaptationGroups": 0,
+      "newLocalAdaptationGroups": 0,
+      "exactWholeLocalAdaptationFragments": true
+    },
+    {
+      "name": "ScriptWidgetDiagnosticLog.swift",
+      "local": {
+        "gitBlob": "b9557fa416d6e2c793912125413ee166de86921c",
+        "bytes": 13423,
+        "sha256": "a0caeb5028f04651e9a9b632827a04cde8bcbcafbf8182b5d37c741ad82bf59d"
+      },
+      "previous": {
+        "gitBlob": "b9557fa416d6e2c793912125413ee166de86921c",
+        "bytes": 13423,
+        "sha256": "a0caeb5028f04651e9a9b632827a04cde8bcbcafbf8182b5d37c741ad82bf59d"
+      },
+      "upstream": {
+        "gitBlob": "82cc58a300ee631600df114249a8faf59c5ca00c",
+        "bytes": 13436,
+        "sha256": "c68303b43000c1d960a3af3531a4c683cfde454ef5f7de3a1841ba643f4b537d"
+      },
+      "actual": {
+        "gitBlob": "82cc58a300ee631600df114249a8faf59c5ca00c",
+        "bytes": 13436,
+        "sha256": "c68303b43000c1d960a3af3531a4c683cfde454ef5f7de3a1841ba643f4b537d"
+      },
+      "upstreamDeltaGroups": 1,
+      "actualDeltaGroups": 1,
+      "exactWholeUpstreamChangeFragments": true,
+      "oldLocalAdaptationGroups": 0,
+      "newLocalAdaptationGroups": 0,
+      "exactWholeLocalAdaptationFragments": true
+    }
+  ],
+  "newNativeFiles": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "upstreamRepository": "everettjf/scriptwidget",
+      "upstreamCommit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+      "upstreamPath": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "actual": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "ed84052156c5034109b493ee4d2c9e3b2946a4ff",
+        "bytes": 9630,
+        "sha256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902"
+      },
+      "wholeBodyEqualsAuthenticatedUpstream": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
+      "upstreamRepository": "everettjf/scriptwidget",
+      "upstreamCommit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+      "upstreamPath": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetSystemAudio.swift",
+      "actual": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "b91219b175a736f6e74f2dec04b366ed851df822",
+        "bytes": 9276,
+        "sha256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41"
+      },
+      "wholeBodyEqualsAuthenticatedUpstream": true
+    }
+  ],
+  "preservationConclusions": {
+    "allRetainedLocalAdaptationGroups": 285,
+    "definition": "Complete before/after text groups of previous-upstream to local equal those of current-upstream to actual merged output. Counts include whitespace-only groups; they are not test counts.",
+    "runtime": "All135 local groups remain exact. Actual Runtime equals the independently reviewed23f1 retained-conflict resolution, including captured XML execution session, caller-selected limits, cancellation and existing API-install sequence. The four genuine upstream changes add API declarations/Bluetooth binding and the original lazy Settings getter without replacing the Hanlin runtime.",
+    "manager": "All58 local groups remain exact, including15 substantive adaptations. Actual Manager equals ef17 exactly, with its authentic one-conflict resolution. The whole snapshot class plus its following two-line immutable-reference comment remains the previously hashed3,182-byte lexical span. Exact archive/import prefix, ZIPFoundation, caller-selected snapshot/prepared-source bounds, container/iCloud/resource-bundle bindings remain.",
+    "managerDeltaGrouping": "Raw line diff splits previous-to-upstream into11 groups and local-to-actual into10 because the resolved blank separator has local trailing-space normalization. The prior full retained-conflict/positional inverse proof and equal substantive delta after trailing-space normalization resolve this grouping difference; it is not an ignored source mismatch.",
+    "runningState": "All30 local groups remain exact. The sole new75-byte upstream insertion is the DEBUG Bluetooth test-provider field; current execution session/cancellation/state guards are preserved.",
+    "metadata": "The one Hanlin domain-validation adaptation remains exact. All five genuine upstream insertions are present: Bluetooth permission, Settings property, permission-version validation, Settings validation call, and original Settings types/validation/resolution. The network-domain validator is not reverted.",
+    "package": "All50 local groups remain exact. The three genuine upstream groups change nativeRuntimeAPIVersion1.6 to1.10, admit the settings manifest key, and perform strict Settings/options key validation. Metadata256KiB, regular-file/no-symlink checks, path/case containment and caller-selected source/snapshot policies remain.",
+    "namespaces": "The one local container binding remains exact. The complete2,137-byte upstream adoptRestoredSource method is present and matches the current Manager delegator; original coordinated installation-journal/name/location/receipt/ready-index/checkpoint checks remain.",
+    "profiles": "All10 Hanlin environment substitutions remain exact. All22 genuine upstream groups are present, including presentation revalidation, timeline capture and coordinated restoration. New blocks introduce no alternate hardcoded storage container. The new original OSLog subsystem is diagnostic attribution, not namespace selection.",
+    "systemAndDiagnostic": "Both bodies equal the authenticated632 originals, as their pre-refresh local sources were byte-identical to previous upstream. Diagnostic adds the original projectList case; System adds the original CPU/network/audio/supports APIs.",
+    "excludedApplicationUI": "The complete actual266-row Map contains neither ScriptWidgetSettingsView nor ScriptWidgetRecordStore. This preserves the corrected original scanner boundary and avoids importing Settings UI with excluded app-store dependencies."
+  },
+  "platformAndCapabilityLimits": {
+    "bluetooth": "Source requires current valid execution/manifest and bluetooth permission, excludes projected timeline/live-activity access, and reuses original data-query/cancellation/callback-session gates. Native provider is macOS-only and explicitly rejects iPhone/iPad as unsupported_platform. It returns bounded sanitized read-only accessory battery data; no Apple device execution or hardware capability acceptance is inferred.",
+    "cpuAndNetwork": "Original System metrics are macOS-only; source explicitly rejects iPhone/iPad. The existing implementation reads cumulative counters with its own0.2-second sample window and1-second reuse. No real measurement or deadline behavior was executed here.",
+    "audio": "Original source conditionally supports macOS/iOS read-only default/current output. It reads AVAudioSession state on iOS without activating the session; unavailable/unsupported handling is retained. Actual route, values and hardware behavior remain untested.",
+    "settings": "The original lazy/frozen cached getter and storage resolution are source-reviewed only. The already-carried six-method real-session fixture is unchanged8d98; actual native compilation and execution remain pending."
+  },
+  "archiveMetadataJoin": [
+    {
+      "name": "@expo/ui",
+      "version": "58.0.29",
+      "bytes": 3022138,
+      "sha256": "559c84d9d72234fb5df033794e94dfb04cd6f99989f14685c3abbb397dc3f37c",
+      "integrity": "sha512-+zeaoDU1zS1rKe1afVsH8sh7+b+HNZyq93ZL0BRJ03RtrxZyYxKljqOcl78Q9NkX1oOO8CdQxzhFa8Dl6o52ug==",
+      "members": 1688,
+      "closureTupleEqual": true,
+      "physicalArchiveFetchedByPeer": false
+    },
+    {
+      "name": "expo-modules-core",
+      "version": "58.1.0",
+      "bytes": 35542840,
+      "sha256": "bb1bcaac52c1409fa58bb7268bae8eed9b472acb91c1653687013890e1a27524",
+      "integrity": "sha512-eXHOPyxHkDyTxUWnKEatC+Hx4tLoPWCPd5pCynAU4WkaBvAG/l5t/wu5jXiE5eh2CRr2NU4iAQePX2zUfNEVhA==",
+      "members": 987,
+      "closureTupleEqual": true,
+      "physicalArchiveFetchedByPeer": false
+    },
+    {
+      "name": "expo-widgets",
+      "version": "58.0.29",
+      "bytes": 121725,
+      "sha256": "438dec5be1800a7b2bc9dd6987f15a9226831a54aec94e1243a1075a8e1fa670",
+      "integrity": "sha512-iDq5M3+T5OXcldvHmUbedptclmMLeckMwSHa7KDdUeqy0l/EStNphANZB1QiCMwcDaxwDKQ0/47BkrQXv6EtOQ==",
+      "members": 219,
+      "closureTupleEqual": true,
+      "physicalArchiveFetchedByPeer": false
+    }
+  ],
+  "countInterpretation": {
+    "originalReturnedMap": 266,
+    "returnedBytes": 7726204,
+    "originalReceiptChangedNativeSources": 9,
+    "whyElevenBaseChangedNativeFiles": "Runtime23f1 and Manager ef17 were accepted input overlays already rebased to632, so they are unchanged during this successful export but differ from PR59. The receipt lists the other seven updated native bodies plus the two new providers.",
+    "currentBaseIntake": {
+      "commit": "82bb6f366f8782c6fe747dc0a677dc2fce1bdefd",
+      "tree": "cdee43ccf2efb581d7d2013b59654e3d40afe221",
+      "consideredProductFiles": 270,
+      "changedPaths": 18,
+      "unchangedPaths": 252,
+      "protectedStagedInputsUnchanged": 7
+    },
+    "baseMembershipBoundary": "The intake record is independently read. Source owns the separate complete PR59 tree/manifest/catalog/types join; this review does not duplicate or claim that whole-tree read.",
+    "typesBoundary": "Result truthfully records the original type generate/check as successful with5240-byte da341 output. Source independently reviews the actual TYPES object, declarations and base equality; native acceptance remains false."
+  },
+  "authenticFailureHistory": {
+    "initialArchiveAdmissionFailure": "Preserved first attempt stopped before export at Root's additional16MiB archive-input cap; archive was authentic. The later64MiB archive-input cap is not the unchanged16MiB merge-output cap.",
+    "runtimeAndManagerMergeFailures": "Exact actual retained conflict evidence and source repairs remain in their prior immutable packets. This successful third attempt does not replace or relabel them.",
+    "noPartialMapAppliedFromFailedAttempts": true
+  },
+  "priorSourceProofs": {
+    "runtime": "4003272bdda31034af8fcc7fcdd3c0b13a6dfd5a",
+    "correctedScannerClosure": "0745bd4e49a7bc507f8b59022194e9199dc5064e",
+    "managerAuthorReceipt": "e67205994524f3623973a39dc9a146eecc38d1dc",
+    "managerIndependentPeer": "9454eff663af7e12aa4009dc5ac22c010e191226",
+    "scope": "These are immutable historical source proofs. Actual output equality was checked again in this review; none supplies native test credit."
+  },
+  "reviewerActions": {
+    "newProductEdits": 0,
+    "hostCalls": 0,
+    "pythonOrAST": 0,
+    "compilerCalls": 0,
+    "nativeTestCalls": 0,
+    "refWrites": 0,
+    "sourceExecution": 0,
+    "readOnlyGitAndPureJSMetadataChecks": true
+  },
+  "conclusion": {
+    "nativeSourceIntegration": "CLEAR_IN_SCOPED_SOURCE_REVIEW",
+    "actualOriginalSourceRefresh": "Saved genuine successful result and complete output identities joined",
+    "completeManifestCatalogBaseGraphReview": "Separate Source peer",
+    "nativeBuild": "NOT_RUN",
+    "nativeTests": "NOT_RUN",
+    "hardwareBehavior": "NOT_RUN",
+    "recommendedNext": "Root may combine this source verdict with Source's complete manifest/catalog/base join for the owned integration. Actual existing native CI is still required before native acceptance."
+  }
+}

@@ -1,0 +1,1128 @@
+﻿2026-12-11T06:42:41.3270280Z Current runner version: '2.338.2'
+2026-12-11T06:42:41.3285000Z ##[group]Runner Image Provisioner
+2026-12-11T06:42:41.3285490Z Hosted Compute Agent
+2026-12-11T06:42:41.3285850Z Version: 20261111.635
+2026-12-11T06:42:41.3286240Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T06:42:41.3286680Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T06:42:41.3287100Z Worker ID: {e5ad7075-e3f6-4e33-ac7b-643986c01470}
+2026-12-11T06:42:41.3287560Z Region: westus
+2026-12-11T06:42:41.3287930Z Cloud: MacCloud
+2026-12-11T06:42:41.3288270Z ##[endgroup]
+2026-12-11T06:42:41.3289100Z ##[group]Operating System
+2026-12-11T06:42:41.3289480Z macOS
+2026-12-11T06:42:41.3289800Z 27.0.1
+2026-12-11T06:42:41.3290110Z 26A434
+2026-12-11T06:42:41.3290430Z ##[endgroup]
+2026-12-11T06:42:41.3290760Z ##[group]Runner Image
+2026-12-11T06:42:41.3291130Z Image: xcode-27-arm64
+2026-12-11T06:42:41.3291490Z Version: 20261123.0387.2
+2026-12-11T06:42:41.3292260Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261123.0387/images/macos/xcode-27-arm64-Readme.md
+2026-12-11T06:42:41.3293240Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387
+2026-12-11T06:42:41.3293860Z ##[endgroup]
+2026-12-11T06:42:41.3294730Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T06:42:41.3295660Z Actions: read
+2026-12-11T06:42:41.3296030Z Contents: read
+2026-12-11T06:42:41.3296460Z Metadata: read
+2026-12-11T06:42:41.3296870Z ##[endgroup]
+2026-12-11T06:42:41.3298510Z Secret source: Actions
+2026-12-11T06:42:41.3299180Z Cache mode: write
+2026-12-11T06:42:41.3299680Z Prepare workflow directory
+2026-12-11T06:42:41.3779180Z Prepare all required actions
+2026-12-11T06:42:41.3828030Z Getting action download info
+2026-12-11T06:42:41.6695500Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-11T06:42:41.9040470Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-11T06:42:42.0294570Z Download action repository 'actions/cache@v6.1.0' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-11T06:42:42.1087640Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-11T06:42:42.2352820Z Complete job name: Compile widget source and execute package regression tests
+2026-12-11T06:42:42.2812350Z ##[group]Run actions/checkout@v7.0.1
+2026-12-11T06:42:42.2812880Z with:
+2026-12-11T06:42:42.2813180Z   repository: davidpovarsky/hanlin-ai
+2026-12-11T06:42:42.2815560Z   token: ***
+2026-12-11T06:42:42.2815850Z   ssh-strict: true
+2026-12-11T06:42:42.2816140Z   ssh-user: git
+2026-12-11T06:42:42.2816440Z   persist-credentials: true
+2026-12-11T06:42:42.2816770Z   clean: true
+2026-12-11T06:42:42.2817070Z   sparse-checkout-cone-mode: true
+2026-12-11T06:42:42.2817420Z   fetch-depth: 1
+2026-12-11T06:42:42.2817710Z   fetch-tags: false
+2026-12-11T06:42:42.2818010Z   show-progress: true
+2026-12-11T06:42:42.2818310Z   lfs: false
+2026-12-11T06:42:42.2818590Z   submodules: false
+2026-12-11T06:42:42.2818910Z   set-safe-directory: true
+2026-12-11T06:42:42.2819260Z   allow-unsafe-pr-checkout: false
+2026-12-11T06:42:42.2819690Z env:
+2026-12-11T06:42:42.2820180Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-11T06:42:42.2820850Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests
+2026-12-11T06:42:42.2821300Z ##[endgroup]
+2026-12-11T06:42:42.7644090Z Syncing repository: davidpovarsky/hanlin-ai
+2026-12-11T06:42:42.7645490Z ##[group]Getting Git version info
+2026-12-11T06:42:42.7646000Z Working directory is '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-12-11T06:42:42.7646790Z [command]/opt/homebrew/bin/git version
+2026-12-11T06:42:42.7896990Z git version 2.56.1
+2026-12-11T06:42:42.7907890Z ##[endgroup]
+2026-12-11T06:42:42.7912950Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/81e815d4-4dec-4baa-84fc-dedcc6e45b06/.gitconfig'
+2026-12-11T06:42:42.7918270Z Temporarily overriding HOME='/Users/runner/work/_temp/81e815d4-4dec-4baa-84fc-dedcc6e45b06' before making global git config changes
+2026-12-11T06:42:42.7919850Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:42:42.7922190Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-11T06:42:42.8016120Z Deleting the contents of '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-12-11T06:42:42.8017530Z ##[group]Determining repository object format
+2026-12-11T06:42:42.8018350Z ##[endgroup]
+2026-12-11T06:42:42.8018900Z ##[group]Initializing the repository
+2026-12-11T06:42:42.8021740Z [command]/opt/homebrew/bin/git init /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-11T06:42:42.8216110Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T06:42:42.8217060Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T06:42:42.8217760Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T06:42:42.8218450Z hint: call:
+2026-12-11T06:42:42.8218780Z hint:
+2026-12-11T06:42:42.8219180Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T06:42:42.8219720Z hint:
+2026-12-11T06:42:42.8220240Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T06:42:42.8221000Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T06:42:42.8221680Z hint:
+2026-12-11T06:42:42.8222050Z hint: 	git branch -m <name>
+2026-12-11T06:42:42.8222570Z hint:
+2026-12-11T06:42:42.8223050Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T06:42:42.8223970Z Initialized empty Git repository in /Users/runner/work/hanlin-ai/hanlin-ai/.git/
+2026-12-11T06:42:42.8230160Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-12-11T06:42:42.8304570Z ##[endgroup]
+2026-12-11T06:42:42.8305350Z ##[group]Disabling automatic garbage collection
+2026-12-11T06:42:42.8305930Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-11T06:42:42.8367160Z ##[endgroup]
+2026-12-11T06:42:42.8367790Z ##[group]Setting up auth
+2026-12-11T06:42:42.8368210Z Removing SSH command configuration
+2026-12-11T06:42:42.8371400Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:42:42.8429590Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:42:42.9279270Z Removing HTTP extra header
+2026-12-11T06:42:42.9282780Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:42:42.9336260Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:42:42.9998240Z Removing includeIf entries pointing to credentials config files
+2026-12-11T06:42:43.0005270Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:42:43.0061560Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:42:43.0804780Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-e2e472ba-62ad-4340-854e-28a6e52082a7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T06:42:43.0860090Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path /Users/runner/work/_temp/git-credentials-e2e472ba-62ad-4340-854e-28a6e52082a7.config
+2026-12-11T06:42:43.0917950Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-e2e472ba-62ad-4340-854e-28a6e52082a7.config
+2026-12-11T06:42:43.0975100Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e2e472ba-62ad-4340-854e-28a6e52082a7.config
+2026-12-11T06:42:43.1030750Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e2e472ba-62ad-4340-854e-28a6e52082a7.config
+2026-12-11T06:42:43.1083860Z ##[endgroup]
+2026-12-11T06:42:43.1084520Z ##[group]Fetching the repository
+2026-12-11T06:42:43.1088610Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +457f9202488acc54f914d7513b21c25b665907d0:refs/remotes/origin/fix/coherent-widget-runtime-20261211-3be487f3
+2026-12-11T06:42:55.6447410Z From https://github.com/davidpovarsky/hanlin-ai
+2026-12-11T06:42:55.6449050Z  * [new ref]           457f9202488acc54f914d7513b21c25b665907d0 -> origin/fix/coherent-widget-runtime-20261211-3be487f3
+2026-12-11T06:42:55.6462270Z [command]/opt/homebrew/bin/git branch --list --remote origin/fix/coherent-widget-runtime-20261211-3be487f3
+2026-12-11T06:42:55.6536830Z   origin/fix/coherent-widget-runtime-20261211-3be487f3
+2026-12-11T06:42:55.6544920Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/fix/coherent-widget-runtime-20261211-3be487f3
+2026-12-11T06:42:55.6655340Z 457f9202488acc54f914d7513b21c25b665907d0
+2026-12-11T06:42:55.6657890Z ##[endgroup]
+2026-12-11T06:42:55.6658470Z ##[group]Determining the checkout info
+2026-12-11T06:42:55.6659060Z ##[endgroup]
+2026-12-11T06:42:55.6663940Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-11T06:42:55.6756160Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T06:42:55.6830590Z ##[group]Checking out the ref
+2026-12-11T06:42:55.6834260Z [command]/opt/homebrew/bin/git checkout --progress --force -B fix/coherent-widget-runtime-20261211-3be487f3 refs/remotes/origin/fix/coherent-widget-runtime-20261211-3be487f3
+2026-12-11T06:42:56.8435390Z Updating files:  16% (4453/27817)
+2026-12-11T06:42:56.8911110Z Updating files:  17% (4729/27817)
+2026-12-11T06:42:56.9307170Z Updating files:  18% (5008/27817)
+2026-12-11T06:42:56.9744030Z Updating files:  19% (5286/27817)
+2026-12-11T06:42:57.0297900Z Updating files:  20% (5564/27817)
+2026-12-11T06:42:57.0672910Z Updating files:  21% (5842/27817)
+2026-12-11T06:42:57.1079370Z Updating files:  22% (6120/27817)
+2026-12-11T06:42:57.1836450Z Updating files:  23% (6398/27817)
+2026-12-11T06:42:57.2456870Z Updating files:  24% (6677/27817)
+2026-12-11T06:42:57.3881840Z Updating files:  25% (6955/27817)
+2026-12-11T06:42:57.4782170Z Updating files:  26% (7233/27817)
+2026-12-11T06:42:57.5502930Z Updating files:  27% (7511/27817)
+2026-12-11T06:42:57.6079550Z Updating files:  28% (7789/27817)
+2026-12-11T06:42:57.6820100Z Updating files:  29% (8067/27817)
+2026-12-11T06:42:57.7302610Z Updating files:  30% (8346/27817)
+2026-12-11T06:42:57.7375650Z Updating files:  30% (8579/27817)
+2026-12-11T06:42:57.7838240Z Updating files:  31% (8624/27817)
+2026-12-11T06:42:57.8339400Z Updating files:  32% (8902/27817)
+2026-12-11T06:42:57.9077780Z Updating files:  33% (9180/27817)
+2026-12-11T06:42:57.9645900Z Updating files:  34% (9458/27817)
+2026-12-11T06:42:58.0254090Z Updating files:  35% (9736/27817)
+2026-12-11T06:42:58.1257150Z Updating files:  36% (10015/27817)
+2026-12-11T06:42:58.1993610Z Updating files:  37% (10293/27817)
+2026-12-11T06:42:58.2502050Z Updating files:  38% (10571/27817)
+2026-12-11T06:42:58.3047920Z Updating files:  39% (10849/27817)
+2026-12-11T06:42:58.3464100Z Updating files:  40% (11127/27817)
+2026-12-11T06:42:58.4060480Z Updating files:  41% (11405/27817)
+2026-12-11T06:42:58.4547510Z Updating files:  42% (11684/27817)
+2026-12-11T06:42:58.5357760Z Updating files:  43% (11962/27817)
+2026-12-11T06:42:58.6504210Z Updating files:  44% (12240/27817)
+2026-12-11T06:42:58.7307620Z Updating files:  45% (12518/27817)
+2026-12-11T06:42:58.7326480Z Updating files:  45% (12788/27817)
+2026-12-11T06:42:58.8409640Z Updating files:  46% (12796/27817)
+2026-12-11T06:42:58.9135420Z Updating files:  47% (13074/27817)
+2026-12-11T06:42:58.9867480Z Updating files:  48% (13353/27817)
+2026-12-11T06:42:59.0573960Z Updating files:  49% (13631/27817)
+2026-12-11T06:42:59.1278900Z Updating files:  50% (13909/27817)
+2026-12-11T06:42:59.1738790Z Updating files:  51% (14187/27817)
+2026-12-11T06:42:59.2376710Z Updating files:  52% (14465/27817)
+2026-12-11T06:42:59.3248310Z Updating files:  53% (14744/27817)
+2026-12-11T06:42:59.3679980Z Updating files:  54% (15022/27817)
+2026-12-11T06:42:59.4398390Z Updating files:  55% (15300/27817)
+2026-12-11T06:42:59.5019970Z Updating files:  56% (15578/27817)
+2026-12-11T06:42:59.5379250Z Updating files:  57% (15856/27817)
+2026-12-11T06:42:59.6721280Z Updating files:  58% (16134/27817)
+2026-12-11T06:42:59.7148250Z Updating files:  59% (16413/27817)
+2026-12-11T06:42:59.7352210Z Updating files:  60% (16691/27817)
+2026-12-11T06:42:59.7660480Z Updating files:  60% (16766/27817)
+2026-12-11T06:42:59.8064040Z Updating files:  61% (16969/27817)
+2026-12-11T06:42:59.8574890Z Updating files:  62% (17247/27817)
+2026-12-11T06:42:59.9337970Z Updating files:  63% (17525/27817)
+2026-12-11T06:43:00.0100640Z Updating files:  64% (17803/27817)
+2026-12-11T06:43:00.1068240Z Updating files:  65% (18082/27817)
+2026-12-11T06:43:00.1694260Z Updating files:  66% (18360/27817)
+2026-12-11T06:43:00.1939430Z Updating files:  67% (18638/27817)
+2026-12-11T06:43:00.2220270Z Updating files:  68% (18916/27817)
+2026-12-11T06:43:00.2706530Z Updating files:  69% (19194/27817)
+2026-12-11T06:43:00.3485310Z Updating files:  70% (19472/27817)
+2026-12-11T06:43:00.4179880Z Updating files:  71% (19751/27817)
+2026-12-11T06:43:00.5112340Z Updating files:  72% (20029/27817)
+2026-12-11T06:43:00.5864010Z Updating files:  73% (20307/27817)
+2026-12-11T06:43:00.7088460Z Updating files:  74% (20585/27817)
+2026-12-11T06:43:00.7305470Z Updating files:  75% (20863/27817)
+2026-12-11T06:43:00.8076420Z Updating files:  75% (20945/27817)
+2026-12-11T06:43:00.9207430Z Updating files:  76% (21141/27817)
+2026-12-11T06:43:00.9932130Z Updating files:  77% (21420/27817)
+2026-12-11T06:43:01.0555400Z Updating files:  78% (21698/27817)
+2026-12-11T06:43:01.0981710Z Updating files:  79% (21976/27817)
+2026-12-11T06:43:01.1357410Z Updating files:  80% (22254/27817)
+2026-12-11T06:43:01.1836480Z Updating files:  81% (22532/27817)
+2026-12-11T06:43:01.2698110Z Updating files:  82% (22810/27817)
+2026-12-11T06:43:01.3244260Z Updating files:  83% (23089/27817)
+2026-12-11T06:43:01.3601620Z Updating files:  84% (23367/27817)
+2026-12-11T06:43:01.4284320Z Updating files:  85% (23645/27817)
+2026-12-11T06:43:01.4723070Z Updating files:  86% (23923/27817)
+2026-12-11T06:43:01.5810270Z Updating files:  87% (24201/27817)
+2026-12-11T06:43:01.6312880Z Updating files:  88% (24479/27817)
+2026-12-11T06:43:01.7423020Z Updating files:  89% (24758/27817)
+2026-12-11T06:43:01.7536200Z Updating files:  89% (24933/27817)
+2026-12-11T06:43:01.8425240Z Updating files:  90% (25036/27817)
+2026-12-11T06:43:01.9093020Z Updating files:  91% (25314/27817)
+2026-12-11T06:43:02.0053640Z Updating files:  92% (25592/27817)
+2026-12-11T06:43:02.0595860Z Updating files:  93% (25870/27817)
+2026-12-11T06:43:02.1130810Z Updating files:  94% (26148/27817)
+2026-12-11T06:43:02.1504850Z Updating files:  95% (26427/27817)
+2026-12-11T06:43:02.1912670Z Updating files:  96% (26705/27817)
+2026-12-11T06:43:02.2412550Z Updating files:  97% (26983/27817)
+2026-12-11T06:43:02.2899260Z Updating files:  98% (27261/27817)
+2026-12-11T06:43:02.3906100Z Updating files:  99% (27539/27817)
+2026-12-11T06:43:02.3907180Z Updating files: 100% (27817/27817)
+2026-12-11T06:43:02.3909090Z Updating files: 100% (27817/27817), done.
+2026-12-11T06:43:02.4507390Z Switched to a new branch 'fix/coherent-widget-runtime-20261211-3be487f3'
+2026-12-11T06:43:02.4513830Z branch 'fix/coherent-widget-runtime-20261211-3be487f3' set up to track 'origin/fix/coherent-widget-runtime-20261211-3be487f3'.
+2026-12-11T06:43:02.4570310Z ##[endgroup]
+2026-12-11T06:43:02.4793960Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-11T06:43:02.4963660Z 457f9202488acc54f914d7513b21c25b665907d0
+2026-12-11T06:43:02.5460570Z ##[group]Run actions/setup-node@v7.1.0
+2026-12-11T06:43:02.5461080Z with:
+2026-12-11T06:43:02.5461340Z   node-version: 24.5.0
+2026-12-11T06:43:02.5461600Z   check-latest: false
+2026-12-11T06:43:02.5463830Z   token: ***
+2026-12-11T06:43:02.5464080Z   package-manager-cache: true
+2026-12-11T06:43:02.5464430Z env:
+2026-12-11T06:43:02.5464790Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-11T06:43:02.5465330Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests
+2026-12-11T06:43:02.5465700Z ##[endgroup]
+2026-12-11T06:43:02.7337450Z Attempting to download 24.5.0...
+2026-12-11T06:43:03.7891040Z Acquiring 24.5.0 - arm64 from https://github.com/actions/node-versions/releases/download/24.5.0-16666195981/node-24.5.0-darwin-arm64.tar.gz
+2026-12-11T06:43:04.4344960Z Extracting ...
+2026-12-11T06:43:04.4651550Z [command]/usr/bin/tar xz --strip 1 -C /Users/runner/work/_temp/fc1f8f82-edfc-4f9d-bdc0-78e5a6ccafed -f /Users/runner/work/_temp/5a04f314-2536-4183-ae42-ad954c419e58
+2026-12-11T06:43:06.1071390Z Adding to the cache ...
+2026-12-11T06:43:08.4172630Z ##[group]Environment details
+2026-12-11T06:43:08.6627590Z node: v24.5.0
+2026-12-11T06:43:08.6627970Z npm: 11.5.1
+2026-12-11T06:43:08.6630240Z yarn: 1.22.22
+2026-12-11T06:43:08.6630870Z ##[endgroup]
+2026-12-11T06:43:08.6750970Z ##[group]Run set -euo pipefail
+2026-12-11T06:43:08.6751250Z [36;1mset -euo pipefail[0m
+2026-12-11T06:43:08.6751770Z [36;1mselected_xcode="$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' -print | grep -E '/Xcode_27([._][0-9]+)*\.app$' | sort -V | tail -1)"[0m
+2026-12-11T06:43:08.6752280Z [36;1mtest -n "$selected_xcode"[0m
+2026-12-11T06:43:08.6752570Z [36;1mecho "DEVELOPER_DIR=$selected_xcode/Contents/Developer" >> "$GITHUB_ENV"[0m
+2026-12-11T06:43:08.6753150Z [36;1mecho "build=$(DEVELOPER_DIR="$selected_xcode/Contents/Developer" xcodebuild -version | sed -n '2s/^Build version //p')" >> "$GITHUB_OUTPUT"[0m
+2026-12-11T06:43:08.6803720Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T06:43:08.6804000Z env:
+2026-12-11T06:43:08.6804320Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-11T06:43:08.6804770Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests
+2026-12-11T06:43:08.6805120Z ##[endgroup]
+2026-12-11T06:43:11.9293370Z ##[group]Run actions/cache/restore@v6.1.0
+2026-12-11T06:43:11.9293730Z with:
+2026-12-11T06:43:11.9293940Z   path: Packages/HanlinPlatform/.build
+2026-12-11T06:43:11.9294440Z   key: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a
+2026-12-11T06:43:11.9294900Z   restore-keys: widget-spm-v1-macOS-ARM64-27B52-
+2026-12-11T06:43:11.9295210Z   enableCrossOsArchive: false
+2026-12-11T06:43:11.9295410Z   fail-on-cache-miss: false
+2026-12-11T06:43:11.9295590Z   lookup-only: false
+2026-12-11T06:43:11.9295780Z env:
+2026-12-11T06:43:11.9296080Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-11T06:43:11.9296540Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests
+2026-12-11T06:43:11.9296900Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-11T06:43:11.9297160Z ##[endgroup]
+2026-12-11T06:43:12.1130130Z Cache not found for input keys: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a, widget-spm-v1-macOS-ARM64-27B52-
+2026-12-11T06:43:12.1173060Z ##[group]Run set -euo pipefail
+2026-12-11T06:43:12.1173310Z [36;1mset -euo pipefail[0m
+2026-12-11T06:43:12.1173540Z [36;1mmkdir -p build-logs/widgets[0m
+2026-12-11T06:43:12.1173840Z [36;1mxcodebuild -version | tee build-logs/widgets/toolchain.log[0m
+2026-12-11T06:43:12.1174240Z [36;1mswift --version | tee -a build-logs/widgets/toolchain.log[0m
+2026-12-11T06:43:12.1174810Z [36;1mnode --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log[0m
+2026-12-11T06:43:12.1211390Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T06:43:12.1211670Z env:
+2026-12-11T06:43:12.1212000Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-11T06:43:12.1212450Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests
+2026-12-11T06:43:12.1212800Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-11T06:43:12.1213080Z ##[endgroup]
+2026-12-11T06:43:12.2369950Z Xcode 27.2
+2026-12-11T06:43:12.2370350Z Build version 27B52
+2026-12-11T06:43:15.5562980Z Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+2026-12-11T06:43:15.5563630Z Target: arm64-apple-macosx27.0.0
+2026-12-11T06:43:15.8938930Z ✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (37.838333ms)
+2026-12-11T06:43:15.8940110Z ✔ P3-09: original Expo JSX preserves named slot and nested text nodes (14.787833ms)
+2026-12-11T06:43:15.8944270Z ✔ P3-08: separate executions cannot retain another package global (22.233084ms)
+2026-12-11T06:43:15.8945120Z ✔ P3-15: the widget module closure excludes an unrelated foreground bundle (13.575958ms)
+2026-12-11T06:43:15.8946010Z ✔ P3-03/P3-24: ScriptWidget source functions preserve typed state (12.889708ms)
+2026-12-11T06:43:15.8946860Z ✔ ScriptWidget starts an independent original compile budget for every Babel operation (40.189583ms)
+2026-12-11T06:43:15.8947730Z ✔ P3-12: reserved guard identifiers and malformed JSX fail compilation (3.472625ms)
+2026-12-11T06:43:15.8948370Z ✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (5.553125ms)
+2026-12-11T06:43:15.8949020Z ✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (0.246167ms)
+2026-12-11T06:43:15.9012920Z ℹ tests 9
+2026-12-11T06:43:15.9013190Z ℹ suites 0
+2026-12-11T06:43:15.9013360Z ℹ pass 9
+2026-12-11T06:43:15.9013530Z ℹ fail 0
+2026-12-11T06:43:15.9013800Z ℹ cancelled 0
+2026-12-11T06:43:15.9013990Z ℹ skipped 0
+2026-12-11T06:43:15.9014150Z ℹ todo 0
+2026-12-11T06:43:15.9014360Z ℹ duration_ms 278.663458
+2026-12-11T06:43:15.9036550Z swift-driver version: 1.168.6 
+2026-12-11T06:43:15.9351160Z ##[group]Run set -euo pipefail
+2026-12-11T06:43:15.9351430Z [36;1mset -euo pipefail[0m
+2026-12-11T06:43:15.9351970Z [36;1mswift test --package-path Packages/HanlinPlatform --filter "$WIDGET_PACKAGE_TEST_FILTER" 2>&1 | tee build-logs/widgets/package-tests.log[0m
+2026-12-11T06:43:15.9396190Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T06:43:15.9396440Z env:
+2026-12-11T06:43:15.9396750Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-11T06:43:15.9397200Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests
+2026-12-11T06:43:15.9397550Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-11T06:43:15.9397830Z ##[endgroup]
+2026-12-11T06:43:22.7811710Z Fetching https://github.com/davidpovarsky/swift-ai-sdk.git
+2026-12-11T06:43:23.6653640Z [1/13492] Fetching swift-ai-sdk
+2026-12-11T06:43:24.2395150Z Fetched https://github.com/davidpovarsky/swift-ai-sdk.git (1.46s)
+2026-12-11T06:43:24.8315150Z Fetching https://github.com/weichsel/ZIPFoundation.git
+2026-12-11T06:43:24.8322230Z Fetching https://github.com/open-telemetry/opentelemetry-swift-core.git
+2026-12-11T06:43:25.7113940Z [1/15241] Fetching opentelemetry-swift-core
+2026-12-11T06:43:25.8278940Z [2/22950] Fetching opentelemetry-swift-core, zipfoundation
+2026-12-11T06:43:26.2951630Z Fetched https://github.com/weichsel/ZIPFoundation.git (1.46s)
+2026-12-11T06:43:26.2953210Z Fetched https://github.com/open-telemetry/opentelemetry-swift-core.git (1.46s)
+2026-12-11T06:43:26.3078900Z Fetching https://github.com/apple/swift-argument-parser
+2026-12-11T06:43:26.3079770Z Fetching https://github.com/SwiftyJSON/SwiftyJSON.git
+2026-12-11T06:43:27.0395350Z [1/6329] Fetching swiftyjson
+2026-12-11T06:43:27.1367270Z [761/25818] Fetching swiftyjson, swift-argument-parser
+2026-12-11T06:43:27.8306310Z Fetched https://github.com/SwiftyJSON/SwiftyJSON.git (1.52s)
+2026-12-11T06:43:27.8309520Z Fetched https://github.com/apple/swift-argument-parser (1.52s)
+2026-12-11T06:43:27.8310200Z Computing version for https://github.com/apple/swift-argument-parser
+2026-12-11T06:43:27.8483360Z Fetching https://github.com/apple/swift-atomics.git
+2026-12-11T06:43:28.4787570Z [1/1937] Fetching swift-atomics
+2026-12-11T06:43:28.7624770Z Fetched https://github.com/apple/swift-atomics.git (0.91s)
+2026-12-11T06:43:29.1310880Z Computed https://github.com/apple/swift-argument-parser at 1.8.2 (4.37s)
+2026-12-11T06:43:29.1312430Z Computing version for https://github.com/weichsel/ZIPFoundation.git
+2026-12-11T06:43:29.7760160Z warning: 'zipfoundation': /Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-11T06:43:29.7760780Z 21 |     name: "ZIPFoundation",
+2026-12-11T06:43:29.7761020Z 22 |     platforms: [
+2026-12-11T06:43:29.7761420Z 23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+2026-12-11T06:43:29.7762280Z    |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-11T06:43:29.7762850Z 24 |     ],
+2026-12-11T06:43:29.7763090Z 25 |     products: [
+2026-12-11T06:43:29.7763230Z 
+2026-12-11T06:43:29.7763680Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-11T06:43:29.7829560Z Computed https://github.com/weichsel/ZIPFoundation.git at 0.9.19 (0.65s)
+2026-12-11T06:43:29.7830670Z Computing version for https://github.com/open-telemetry/opentelemetry-swift-core.git
+2026-12-11T06:43:32.6836820Z warning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-11T06:43:32.6838310Z 11 |     .iOS(.v12),
+2026-12-11T06:43:32.6847000Z 12 |     .tvOS(.v12),
+2026-12-11T06:43:32.6847740Z 13 |     .watchOS(.v4),
+2026-12-11T06:43:32.6884520Z    |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-11T06:43:32.6885840Z 14 |     .visionOS(.v1),
+2026-12-11T06:43:32.6890670Z 15 |   ],
+2026-12-11T06:43:32.6891570Z 
+2026-12-11T06:43:32.6892220Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-11T06:43:32.6951360Z Computed https://github.com/open-telemetry/opentelemetry-swift-core.git at 2.6.0 (2.91s)
+2026-12-11T06:43:32.6952350Z Computing version for https://github.com/SwiftyJSON/SwiftyJSON.git
+2026-12-11T06:43:35.1562250Z Computed https://github.com/SwiftyJSON/SwiftyJSON.git at 5.0.1 (2.46s)
+2026-12-11T06:43:35.1563680Z Computing version for https://github.com/apple/swift-atomics.git
+2026-12-11T06:43:35.6537360Z Computed https://github.com/apple/swift-atomics.git at 1.3.1 (0.50s)
+2026-12-11T06:43:36.0568450Z Creating working copy for https://github.com/open-telemetry/opentelemetry-swift-core.git
+2026-12-11T06:43:36.4222610Z Working copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0
+2026-12-11T06:43:36.4767670Z Creating working copy for https://github.com/SwiftyJSON/SwiftyJSON.git
+2026-12-11T06:43:36.6479020Z Working copy of https://github.com/SwiftyJSON/SwiftyJSON.git resolved at 5.0.1
+2026-12-11T06:43:36.6928140Z Creating working copy for https://github.com/apple/swift-argument-parser
+2026-12-11T06:43:36.9120760Z Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+2026-12-11T06:43:36.9414100Z Creating working copy for https://github.com/apple/swift-atomics.git
+2026-12-11T06:43:37.0992720Z Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+2026-12-11T06:43:37.1312110Z Creating working copy for https://github.com/weichsel/ZIPFoundation.git
+2026-12-11T06:43:37.3702030Z Working copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.19
+2026-12-11T06:43:37.3919030Z Creating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git
+2026-12-11T06:43:38.1698900Z Working copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+2026-12-11T06:43:38.8460800Z warning: 'zipfoundation': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-11T06:43:38.8565960Z 21 |     name: "ZIPFoundation",
+2026-12-11T06:43:38.8644630Z 22 |     platforms: [
+2026-12-11T06:43:38.8666490Z 23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+2026-12-11T06:43:38.8672440Z    |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-11T06:43:38.8676840Z 24 |     ],
+2026-12-11T06:43:38.8678470Z 25 |     products: [
+2026-12-11T06:43:38.8679530Z 
+2026-12-11T06:43:38.8797660Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-11T06:43:39.0242470Z warning: 'opentelemetry-swift-core': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-11T06:43:39.0244020Z 11 |     .iOS(.v12),
+2026-12-11T06:43:39.0244600Z 12 |     .tvOS(.v12),
+2026-12-11T06:43:39.0245120Z 13 |     .watchOS(.v4),
+2026-12-11T06:43:39.0245810Z    |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+2026-12-11T06:43:39.0246550Z 14 |     .visionOS(.v1),
+2026-12-11T06:43:39.0246930Z 15 |   ],
+2026-12-11T06:43:39.0247100Z 
+2026-12-11T06:43:39.0247700Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-11T06:43:56.9648130Z Building for debugging...
+2026-12-11T06:43:56.9657180Z [Computing dependencies]
+2026-12-11T06:43:57.3202900Z [Provisioning 2 / 81]
+2026-12-11T06:43:58.5448130Z [Pre-planning 1 / 2020]
+2026-12-11T06:43:58.6634950Z [Planning 360 / 2020]
+2026-12-11T06:43:58.7828260Z [Planning 1023 / 2020]
+2026-12-11T06:43:58.8504020Z [Planning 1625 / 2020]
+2026-12-11T06:43:59.3012370Z [Planning deferred tasks]
+2026-12-11T06:43:59.5058360Z [Constructing 1 / 4464]
+2026-12-11T06:43:59.5161750Z [Constructing 4018 / 4464]
+2026-12-11T06:43:59.7521970Z [6 / 989]
+2026-12-11T06:43:59.8575630Z [75 / 989] HanlinScriptingSDKTests-product
+2026-12-11T06:43:59.9539530Z [196 / 989] HanlinScriptDeviceServicesTests-product
+2026-12-11T06:44:00.0518830Z [254 / 989] HanlinPlatform_HanlinScriptingSDK
+2026-12-11T06:44:00.1573500Z [344 / 989] HanlinChatCore-product
+2026-12-11T06:44:00.2626980Z [418 / 989] HanlinPlatform_HanlinWidgetCompiler
+2026-12-11T06:44:00.3660840Z [432 / 989] HanlinPlatform_HanlinScriptingSDK
+2026-12-11T06:44:00.4658470Z [445 / 989]
+2026-12-11T06:44:00.5661410Z [471 / 989]
+2026-12-11T06:44:08.1913200Z [481 / 989]
+2026-12-11T06:44:09.4635340Z [485 / 996] HanlinPlatformContracts
+2026-12-11T06:44:09.9663140Z [487 / 1038] EventSourceParser
+2026-12-11T06:44:10.0119010Z [488 / 1082] AISDKProvider
+2026-12-11T06:44:10.1649670Z [490 / 1125]
+2026-12-11T06:44:10.2832830Z [492 / 1162]
+2026-12-11T06:44:10.4218930Z [495 / 1162]
+2026-12-11T06:44:10.5323210Z [500 / 1170]
+2026-12-11T06:44:10.6434620Z [506 / 1170]
+2026-12-11T06:44:10.7422050Z [512 / 1170]
+2026-12-11T06:44:10.8489800Z [518 / 1170]
+2026-12-11T06:44:10.9781240Z [524 / 1170]
+2026-12-11T06:44:11.0851910Z [530 / 1170]
+2026-12-11T06:44:11.2084850Z [535 / 1170]
+2026-12-11T06:44:11.3545470Z [541 / 1170]
+2026-12-11T06:44:11.4560590Z [544 / 1170]
+2026-12-11T06:44:11.5961100Z [548 / 1170]
+2026-12-11T06:44:11.7088430Z [553 / 1170]
+2026-12-11T06:44:11.8266300Z [557 / 1170]
+2026-12-11T06:44:11.9276110Z [560 / 1170]
+2026-12-11T06:44:12.0357980Z [565 / 1170]
+2026-12-11T06:44:12.1868310Z [571 / 1170]
+2026-12-11T06:44:12.3387700Z [575 / 1170]
+2026-12-11T06:44:12.4736110Z [579 / 1170]
+2026-12-11T06:44:12.6399820Z [581 / 1170]
+2026-12-11T06:44:12.7313870Z [585 / 1170]
+2026-12-11T06:44:12.8317340Z [589 / 1170]
+2026-12-11T06:44:12.9376100Z [592 / 1170]
+2026-12-11T06:44:13.0406720Z [595 / 1170]
+2026-12-11T06:44:13.1553250Z [599 / 1170]
+2026-12-11T06:44:13.3045550Z [602 / 1170]
+2026-12-11T06:44:13.4416960Z [607 / 1170]
+2026-12-11T06:44:13.5633820Z [609 / 1170]
+2026-12-11T06:44:13.6986310Z [613 / 1170]
+2026-12-11T06:44:13.8646850Z [616 / 1170] AISDKProvider
+2026-12-11T06:44:13.9707960Z [620 / 1170] EventSourceParser
+2026-12-11T06:44:14.1139550Z [627 / 1170]
+2026-12-11T06:44:14.2267550Z [629 / 1170]
+2026-12-11T06:44:14.4176370Z [631 / 1170]
+2026-12-11T06:44:14.5637390Z [633 / 1170]
+2026-12-11T06:44:14.7505380Z [637 / 1170] AISDKProvider
+2026-12-11T06:44:14.8514050Z [644 / 1170] OpenTelemetryApi
+2026-12-11T06:44:15.0722840Z [645 / 1170]
+2026-12-11T06:44:15.4747060Z [646 / 1170]
+2026-12-11T06:44:15.9156240Z [647 / 1170] HanlinExtensionContracts
+2026-12-11T06:44:16.0520600Z [648 / 1170] ZIPFoundation
+2026-12-11T06:44:16.1920590Z [649 / 1170] SwiftyJSON
+2026-12-11T06:44:16.3243960Z [650 / 1170] OpenTelemetryApi
+2026-12-11T06:44:16.4247650Z [675 / 1170] ZIPFoundation
+2026-12-11T06:44:17.5645260Z [676 / 1170] ZIPFoundation-product
+2026-12-11T06:44:17.7402400Z [678 / 1170] ZIPFoundation-product
+2026-12-11T06:44:18.4055700Z [680 / 1170] HanlinPlatformContracts
+2026-12-11T06:44:18.8840660Z [689 / 1170] OpenTelemetryApi
+2026-12-11T06:44:19.2913330Z [690 / 1170] ZIPFoundation
+2026-12-11T06:44:19.7487580Z [692 / 1170] OpenTelemetrySdk
+2026-12-11T06:44:20.0252930Z [693 / 1170] OpenTelemetrySdk
+2026-12-11T06:44:20.1328470Z [694 / 1170] HanlinPlatformContracts
+2026-12-11T06:44:20.7992510Z [695 / 1170] HanlinScriptContracts
+2026-12-11T06:44:23.0238470Z [697 / 1170] OpenTelemetryApi
+2026-12-11T06:44:23.2209750Z [699 / 1170] HanlinExtensionContracts-product
+2026-12-11T06:44:23.3554410Z [703 / 1170] AISDKProvider
+2026-12-11T06:44:23.4567490Z [703 / 1170] EventSourceParser
+2026-12-11T06:44:24.0224360Z [705 / 1170] EventSourceParser
+2026-12-11T06:44:24.6040860Z [706 / 1170] AISDKZodAdapter
+2026-12-11T06:44:25.0714990Z [708 / 1170] HanlinPlatformContracts
+2026-12-11T06:44:25.4604360Z [710 / 1170] AISDKProvider
+2026-12-11T06:44:25.8652270Z [710 / 1170]
+2026-12-11T06:44:26.0000350Z [713 / 1170] ZIPFoundation
+2026-12-11T06:44:26.4316570Z [714 / 1171]
+2026-12-11T06:44:26.5845760Z [715 / 1172]
+2026-12-11T06:44:26.7495980Z [717 / 1179] HanlinPlatformContracts
+2026-12-11T06:44:27.0934370Z [719 / 1183] HanlinExtensionContracts
+2026-12-11T06:44:27.2381030Z [728 / 1183] OpenTelemetrySdk
+2026-12-11T06:44:27.4160440Z [728 / 1183] AISDKProvider
+2026-12-11T06:44:28.0833500Z [731 / 1183] OpenTelemetrySdk
+2026-12-11T06:44:28.5059280Z [736 / 1183] OpenTelemetrySdk
+2026-12-11T06:44:29.1059900Z [737 / 1183] OpenTelemetrySdk-product
+2026-12-11T06:44:29.2103560Z [739 / 1183] HanlinScriptContracts
+2026-12-11T06:44:29.8594080Z [739 / 1183] OpenTelemetrySdk-product
+2026-12-11T06:44:29.9683570Z [740 / 1183] HanlinScriptingSDK
+2026-12-11T06:44:30.0696200Z [744 / 1183] OpenTelemetrySdk
+2026-12-11T06:44:30.1801750Z [749 / 1183] OpenTelemetryApi-product
+2026-12-11T06:44:30.4704830Z [750 / 1184] OpenTelemetrySdk
+2026-12-11T06:44:30.6115920Z [751 / 1187] OpenTelemetrySdk
+2026-12-11T06:44:30.7813450Z [753 / 1187] HanlinScriptingSDK
+2026-12-11T06:44:30.9354770Z [763 / 1188]
+2026-12-11T06:44:31.3152340Z [766 / 1190] HanlinScriptServices
+2026-12-11T06:44:31.5952610Z [769 / 1196] HanlinScriptRuntime
+2026-12-11T06:44:31.8091990Z [771 / 1196] HanlinScriptServices
+2026-12-11T06:44:32.2329710Z [783 / 1196] HanlinScriptServicesTests-product
+2026-12-11T06:44:32.3858190Z [784 / 1196] HanlinMiniAppCore
+2026-12-11T06:44:32.5049700Z [785 / 1230]
+2026-12-11T06:44:32.6663230Z [789 / 1230]
+2026-12-11T06:44:32.7970430Z [792 / 1230]
+2026-12-11T06:44:32.9590270Z [796 / 1230]
+2026-12-11T06:44:33.1096020Z [799 / 1230]
+2026-12-11T06:44:33.2329260Z [803 / 1230]
+2026-12-11T06:44:33.3409110Z [806 / 1230]
+2026-12-11T06:44:33.4412450Z [815 / 1230] HanlinScriptContracts
+2026-12-11T06:44:33.6074860Z [819 / 1231]
+2026-12-11T06:44:33.7480910Z [820 / 1231]
+2026-12-11T06:44:33.8784450Z [822 / 1231]
+2026-12-11T06:44:34.1414110Z [823 / 1231]
+2026-12-11T06:44:34.9316600Z [826 / 1233] AISDKZodAdapter
+2026-12-11T06:44:35.2951340Z [827 / 1239]
+2026-12-11T06:44:35.5013660Z [829 / 1243]
+2026-12-11T06:44:35.6580860Z [832 / 1281] AISDKZodAdapter
+2026-12-11T06:44:35.8372590Z [842 / 1281]
+2026-12-11T06:44:35.9394320Z [850 / 1281] HanlinMiniAppCore
+2026-12-11T06:44:36.1349310Z [855 / 1281]
+2026-12-11T06:44:36.2676210Z [857 / 1281]
+2026-12-11T06:44:36.4306290Z [859 / 1281]
+2026-12-11T06:44:36.5634330Z [862 / 1281]
+2026-12-11T06:44:36.6711780Z [867 / 1281] HanlinPlatformContractsTests-product
+2026-12-11T06:44:36.7834740Z [872 / 1281] HanlinPlatformContractsTests-product
+2026-12-11T06:44:39.3475270Z [875 / 1281]
+2026-12-11T06:44:39.4536550Z [877 / 1281] HanlinMiniAppCore
+2026-12-11T06:44:39.6221310Z [879 / 1281]
+2026-12-11T06:44:40.1526960Z [881 / 1281] HanlinPlatformContractsTests-product
+2026-12-11T06:44:40.3267060Z [883 / 1281] HanlinPlatformContractsTests-product
+2026-12-11T06:44:41.0871880Z [884 / 1281]
+2026-12-11T06:44:41.2475070Z [885 / 1281]
+2026-12-11T06:44:41.4008350Z [885 / 1281] HanlinMiniAppCore
+2026-12-11T06:44:43.0431230Z [886 / 1281] HanlinScriptStore
+2026-12-11T06:44:45.1471580Z [887 / 1281] HanlinScriptStore
+2026-12-11T06:44:46.8826360Z [889 / 1281] HanlinScriptDeviceServices
+2026-12-11T06:44:50.7794780Z [890 / 1281] HanlinScriptDeviceServices
+2026-12-11T06:44:53.1790480Z [892 / 1281] HanlinScriptDeviceServices
+2026-12-11T06:44:53.8266470Z [897 / 1281] HanlinScriptDeviceServices
+2026-12-11T06:44:55.2836680Z [898 / 1281] HanlinScriptWidgetOriginal
+2026-12-11T06:44:59.1464100Z [899 / 1281] HanlinScriptWidgetOriginal
+2026-12-11T06:44:59.1569120Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:33:59: [1;33mwarning: [1;39mwill never be executed[0;0m
+2026-12-11T06:44:59.1702530Z  [0;36m31 |[0;0m             return .init(platformSupported: supported, configurationProvided: true,
+2026-12-11T06:44:59.1832700Z  [0;36m32 |[0;0m                          configuredProfileCount: configuration.profiles.count, configurationValid: true,
+2026-12-11T06:44:59.1946420Z  [0;36m33 |[0;0m                          configurationIssues: supported ? [] : ["physical_ios_18_required"],
+2026-12-11T06:44:59.2052440Z     [0;36m|[0;0m                                               |           `- [1;33mwarning: [1;39mwill never be executed[0;0m
+2026-12-11T06:44:59.2157800Z     [0;36m|[0;0m                                               `- [1;39mnote: [1;39mcondition always evaluates to false[0;0m
+2026-12-11T06:44:59.2182270Z  [0;36m34 |[0;0m                          configuredOperations: supported ? HanlinAppleAccessorySetupOperation.allCases : [.capabilities],
+2026-12-11T06:44:59.2183410Z  [0;36m35 |[0;0m                          configuredProfiles: summaries)
+2026-12-11T06:44:59.2183820Z 
+2026-12-11T06:44:59.2190660Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleBluetoothService+AccessorySetup.swift:34:60: [1;33mwarning: [1;39mwill never be executed[0;0m
+2026-12-11T06:44:59.2292990Z  [0;36m32 |[0;0m                          configuredProfileCount: configuration.profiles.count, configurationValid: true,
+2026-12-11T06:44:59.2398480Z  [0;36m33 |[0;0m                          configurationIssues: supported ? [] : ["physical_ios_18_required"],
+2026-12-11T06:44:59.2520650Z  [0;36m34 |[0;0m                          configuredOperations: supported ? HanlinAppleAccessorySetupOperation.allCases : [.capabilities],
+2026-12-11T06:44:59.2635910Z     [0;36m|[0;0m                                                |           `- [1;33mwarning: [1;39mwill never be executed[0;0m
+2026-12-11T06:44:59.2671360Z     [0;36m|[0;0m                                                `- [1;39mnote: [1;39mcondition always evaluates to false[0;0m
+2026-12-11T06:44:59.2685240Z  [0;36m35 |[0;0m                          configuredProfiles: summaries)
+2026-12-11T06:44:59.2694410Z  [0;36m36 |[0;0m         } catch {
+2026-12-11T06:44:59.5423210Z [900 / 1281] HanlinScriptDeviceServices
+2026-12-11T06:45:01.9132770Z [901 / 1281] HanlinScriptDeviceServices
+2026-12-11T06:45:02.5250690Z [902 / 1281] HanlinMiniAppCoreTests-product
+2026-12-11T06:45:02.7712400Z [904 / 1281] HanlinMiniAppCore
+2026-12-11T06:45:03.6495030Z [906 / 1281] AISDKZodAdapter
+2026-12-11T06:45:04.2698440Z [906 / 1281] AISDKProviderUtils
+2026-12-11T06:45:04.3707440Z [908 / 1281] HanlinPlatformContractsTests-product
+2026-12-11T06:45:04.4788010Z [913 / 1281] HanlinMiniAppCoreTests-product
+2026-12-11T06:45:06.2797760Z [916 / 1282]
+2026-12-11T06:45:06.5203440Z [917 / 1283]
+2026-12-11T06:45:07.1946310Z [919 / 1359]
+2026-12-11T06:45:07.3167190Z [920 / 1359]
+2026-12-11T06:45:07.4280180Z [921 / 1359]
+2026-12-11T06:45:07.6109610Z [922 / 1359]
+2026-12-11T06:45:07.7046450Z [924 / 1363]
+2026-12-11T06:45:08.1968890Z [925 / 1363]
+2026-12-11T06:45:08.4751980Z [927 / 1363]
+2026-12-11T06:45:08.6203720Z [929 / 1363] HanlinScriptStore
+2026-12-11T06:45:08.8676190Z [938 / 1363]
+2026-12-11T06:45:08.9792010Z [939 / 1363]
+2026-12-11T06:45:09.1299310Z [941 / 1363]
+2026-12-11T06:45:09.2290120Z [943 / 1363]
+2026-12-11T06:45:09.4532580Z [945 / 1363]
+2026-12-11T06:45:09.6593160Z [947 / 1363]
+2026-12-11T06:45:09.7853730Z [949 / 1363]
+2026-12-11T06:45:09.9461540Z [951 / 1363]
+2026-12-11T06:45:10.1059910Z [953 / 1363]
+2026-12-11T06:45:10.2375660Z [954 / 1363]
+2026-12-11T06:45:10.3407420Z [956 / 1363]
+2026-12-11T06:45:10.5087570Z [958 / 1363]
+2026-12-11T06:45:10.6878920Z [959 / 1363]
+2026-12-11T06:45:10.8205280Z [960 / 1363]
+2026-12-11T06:45:10.9669160Z [961 / 1363]
+2026-12-11T06:45:11.0606060Z [963 / 1363]
+2026-12-11T06:45:11.2075560Z [965 / 1363]
+2026-12-11T06:45:11.3044350Z [967 / 1363]
+2026-12-11T06:45:11.4521490Z [971 / 1363]
+2026-12-11T06:45:11.5619270Z [973 / 1363]
+2026-12-11T06:45:11.6928400Z [976 / 1363]
+2026-12-11T06:45:11.8424370Z [978 / 1363]
+2026-12-11T06:45:11.9511850Z [980 / 1363]
+2026-12-11T06:45:12.1470590Z [981 / 1363]
+2026-12-11T06:45:12.2546120Z [982 / 1363]
+2026-12-11T06:45:12.4069170Z [983 / 1363]
+2026-12-11T06:45:12.5066730Z [984 / 1363]
+2026-12-11T06:45:12.6161710Z [986 / 1363]
+2026-12-11T06:45:12.7406680Z [988 / 1363]
+2026-12-11T06:45:12.9453060Z [991 / 1363]
+2026-12-11T06:45:12.9561940Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSoundAnalysisService.swift:319:38: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+2026-12-11T06:45:12.9709630Z [0;36m314 |[0;0m     }
+2026-12-11T06:45:12.9837320Z [0;36m315 |[0;0m     func startFile() {
+2026-12-11T06:45:12.9962970Z [0;36m316 |[0;0m         queue.async {
+2026-12-11T06:45:13.0068360Z     [0;36m|[0;0m                     |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+2026-12-11T06:45:13.0191230Z     [0;36m|[0;0m                     `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+2026-12-11T06:45:13.0307000Z [0;36m317 |[0;0m             guard !self.finished, case .file(let analyzer) = self.native else { return }
+2026-12-11T06:45:13.0418270Z [0;36m318 |[0;0m             self.started = true
+2026-12-11T06:45:13.0550520Z [0;36m319 |[0;0m             analyzer.analyze { [weak self] reachedEOF in self?.fileEnded(reachedEOF) }
+2026-12-11T06:45:13.0681100Z     [0;36m|[0;0m                                      |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+2026-12-11T06:45:13.0789510Z     [0;36m|[0;0m                                      `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+2026-12-11T06:45:13.0902390Z [0;36m320 |[0;0m         }
+2026-12-11T06:45:13.1003790Z [0;36m321 |[0;0m     }
+2026-12-11T06:45:13.1104640Z 
+2026-12-11T06:45:13.1210720Z [#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+2026-12-11T06:45:13.1515260Z [994 / 1363] HanlinScriptStore
+2026-12-11T06:45:13.5304840Z [996 / 1363]
+2026-12-11T06:45:13.7108710Z [998 / 1363]
+2026-12-11T06:45:13.8318670Z [999 / 1363] HanlinScriptStoreTests-product
+2026-12-11T06:45:14.4386840Z [1001 / 1363] HanlinScriptWidgetOriginal
+2026-12-11T06:45:14.6092240Z [1002 / 1363] HanlinScriptWidgetOriginal
+2026-12-11T06:45:15.9031530Z [1003 / 1363] HanlinScriptWidgetOriginal
+2026-12-11T06:45:23.8351230Z [1004 / 1363] HanlinScriptWidgetOriginal
+2026-12-11T06:45:23.9234290Z [1006 / 1363]
+2026-12-11T06:45:24.4811220Z [1014 / 1364]
+2026-12-11T06:45:24.4929880Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:75:28: [1;33mwarning: [1;39m'CLGeocoder' was deprecated in macOS 26.0: Use MapKit[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-11T06:45:24.5032670Z  [0;36m73 |[0;0m                 return
+2026-12-11T06:45:24.5135630Z  [0;36m74 |[0;0m             }
+2026-12-11T06:45:24.5237800Z  [0;36m75 |[0;0m             let geocoder = CLGeocoder()
+2026-12-11T06:45:24.5340080Z     [0;36m|[0;0m                            `- [1;33mwarning: [1;39m'CLGeocoder' was deprecated in macOS 26.0: Use MapKit[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-11T06:45:24.5442920Z  [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+2026-12-11T06:45:24.5557820Z  [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+2026-12-11T06:45:24.5660570Z 
+2026-12-11T06:45:24.5770880Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:77:51: [1;33mwarning: [1;39m'cancelGeocode()' was deprecated in macOS 26.0: Use MKGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-11T06:45:24.5887990Z  [0;36m75 |[0;0m             let geocoder = CLGeocoder()
+2026-12-11T06:45:24.5995360Z  [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+2026-12-11T06:45:24.6097540Z  [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+2026-12-11T06:45:24.6206330Z     [0;36m|[0;0m                                                   `- [1;33mwarning: [1;39m'cancelGeocode()' was deprecated in macOS 26.0: Use MKGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-11T06:45:24.6314070Z  [0;36m78 |[0;0m             geocoder.reverseGeocodeLocation(CLLocation(latitude: value.coordinate.latitude, longitude: value.coordinate.longitude)) { places, error in
+2026-12-11T06:45:24.6419790Z  [0;36m79 |[0;0m                 cancellation.complete()
+2026-12-11T06:45:24.6533930Z 
+2026-12-11T06:45:24.6643590Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift:78:22: [1;33mwarning: [1;39m'reverseGeocodeLocation(_:completionHandler:)' was deprecated in macOS 26.0: Use MKReverseGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-11T06:45:24.6758900Z  [0;36m76 |[0;0m             let cancellation = ScriptWidgetQueryCancellation(session: context.state.executionSession)
+2026-12-11T06:45:24.6864460Z  [0;36m77 |[0;0m             guard cancellation.install({ geocoder.cancelGeocode() }) else { throw ScriptWidgetSystemServiceError.unavailable }
+2026-12-11T06:45:24.6967630Z  [0;36m78 |[0;0m             geocoder.reverseGeocodeLocation(CLLocation(latitude: value.coordinate.latitude, longitude: value.coordinate.longitude)) { places, error in
+2026-12-11T06:45:24.7070620Z     [0;36m|[0;0m                      `- [1;33mwarning: [1;39m'reverseGeocodeLocation(_:completionHandler:)' was deprecated in macOS 26.0: Use MKReverseGeocodingRequest[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-11T06:45:24.7172970Z  [0;36m79 |[0;0m                 cancellation.complete()
+2026-12-11T06:45:24.7297030Z  [0;36m80 |[0;0m                 guard error == nil else { finish(.failure(ScriptWidgetSystemServiceError.unavailable)); return }
+2026-12-11T06:45:24.7398200Z 
+2026-12-11T06:45:24.7499740Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-11T06:45:25.5826600Z [1016 / 1365] HanlinExtensionContracts-product
+2026-12-11T06:45:25.7187680Z [1018 / 1383]
+2026-12-11T06:45:25.8498820Z [1021 / 1383]
+2026-12-11T06:45:25.9986060Z [1025 / 1383]
+2026-12-11T06:45:26.1692570Z [1027 / 1383]
+2026-12-11T06:45:26.2754980Z [1029 / 1383]
+2026-12-11T06:45:26.4000310Z [1031 / 1383] HanlinScriptingSDK
+2026-12-11T06:45:26.7175080Z [1036 / 1383] HanlinWidgetCompiler
+2026-12-11T06:45:26.9097950Z [1037 / 1383] HanlinWidgetCompiler
+2026-12-11T06:45:27.0400090Z [1039 / 1383] HanlinWidgetCompiler
+2026-12-11T06:45:27.1508860Z [1045 / 1383] HanlinWidgetCompiler
+2026-12-11T06:45:27.6555570Z [1047 / 1383]
+2026-12-11T06:45:27.7650320Z [1051 / 1383]
+2026-12-11T06:45:28.0042320Z [1053 / 1384] HanlinScriptingSDKTests-product
+2026-12-11T06:45:28.1206100Z [1057 / 1384]
+2026-12-11T06:45:28.3978580Z [1060 / 1384]
+2026-12-11T06:45:28.6830360Z [1062 / 1388] HanlinScriptContractsTests-product
+2026-12-11T06:45:29.1660650Z [1065 / 1388] HanlinScriptingSDKTests-product
+2026-12-11T06:45:29.3653720Z [1069 / 1392] HanlinScriptingSDKTests-product
+2026-12-11T06:45:29.5767770Z [1071 / 1392] HanlinScriptContractsTests-product
+2026-12-11T06:45:29.7506040Z [1081 / 1392] HanlinScriptingSDKTests-product
+2026-12-11T06:45:30.0620940Z [1082 / 1392] HanlinScriptWidgetOriginal
+2026-12-11T06:45:30.3695210Z [1084 / 1392] HanlinScriptWidgetOriginal
+2026-12-11T06:45:30.5287870Z [1087 / 1394] AISDKProviderUtils
+2026-12-11T06:45:30.9320200Z [1087 / 1394] HanlinScriptingSDKTests-product
+2026-12-11T06:45:31.0676820Z [1089 / 1398] HanlinScriptServicesTests-product
+2026-12-11T06:45:31.2085290Z [1090 / 1403] HanlinScriptServicesTests-product
+2026-12-11T06:45:31.3533280Z [1098 / 1403] HanlinScriptServicesTests-product
+2026-12-11T06:45:31.5415410Z [1099 / 1403] HanlinScriptRuntime
+2026-12-11T06:45:31.8839960Z [1109 / 1403] AISDKProviderUtils
+2026-12-11T06:45:32.1152830Z [1109 / 1403] HanlinScriptContractsTests-product
+2026-12-11T06:45:32.8002710Z [1110 / 1403] OpenAIProvider
+2026-12-11T06:45:32.9425360Z [1112 / 1403] AISDKProviderUtils
+2026-12-11T06:45:33.2175270Z [1113 / 1403] OpenAIProvider
+2026-12-11T06:45:33.3968690Z [1116 / 1404] HanlinScriptServices-product
+2026-12-11T06:45:33.6922680Z [1119 / 1405] OpenAIProvider
+2026-12-11T06:45:34.0888990Z [1123 / 1413] OpenAICompatibleProvider
+2026-12-11T06:45:34.3921430Z [1124 / 1413] OpenAIProvider
+2026-12-11T06:45:34.8103830Z [1125 / 1413] OpenAICompatibleProvider
+2026-12-11T06:45:36.2198340Z [1137 / 1413] OpenAIProvider-product
+2026-12-11T06:45:36.7291510Z [1138 / 1413] OpenAIProvider-product
+2026-12-11T06:45:37.9802890Z [1139 / 1413] OpenAIProvider-product
+2026-12-11T06:45:38.2824990Z [1140 / 1413] OpenAICompatibleProvider-product
+2026-12-11T06:45:38.3898090Z [1145 / 1413]
+2026-12-11T06:45:38.7756820Z [1150 / 1414] HanlinScriptRuntimeTests-product
+2026-12-11T06:45:38.9096780Z [1153 / 1417] HanlinScriptRuntimeTests-product
+2026-12-11T06:45:39.3930360Z [1160 / 1417] HanlinScriptRuntimeTests-product
+2026-12-11T06:45:39.4969090Z [1161 / 1417]
+2026-12-11T06:45:39.6062500Z [1164 / 1417] HanlinScriptDeviceServicesTests-product
+2026-12-11T06:45:39.7892230Z [1168 / 1417] HanlinAppleCatalogExporter-product
+2026-12-11T06:45:40.1978600Z [1168 / 1417] HanlinScriptRuntimeTests-product
+2026-12-11T06:45:41.0354890Z [1171 / 1418] HanlinScriptDeviceServicesTests-product
+2026-12-11T06:45:41.1976180Z [1174 / 1418]
+2026-12-11T06:45:42.1546720Z [1177 / 1419] HanlinWidgetCompiler
+2026-12-11T06:45:42.4633440Z [1178 / 1431]
+2026-12-11T06:45:42.5718650Z [1179 / 1431]
+2026-12-11T06:45:42.7203830Z [1183 / 1435]
+2026-12-11T06:45:42.9531900Z [1186 / 1435] HanlinScriptCompiler
+2026-12-11T06:45:43.1444820Z [1187 / 1435]
+2026-12-11T06:45:43.3811700Z [1188 / 1435] HanlinScriptCompiler
+2026-12-11T06:45:43.9871710Z [1190 / 1435] HanlinScriptCompiler
+2026-12-11T06:45:44.4003320Z [1196 / 1435] HanlinScriptDeviceServicesTests-product
+2026-12-11T06:45:48.5924940Z [1197 / 1435] HanlinScriptDeviceServicesTests-product
+2026-12-11T06:45:59.3174030Z [1198 / 1435] HanlinScriptDeviceServicesTests-product
+2026-12-11T06:45:59.4187270Z [1199 / 1435] HanlinScriptDeviceServicesTests-product
+2026-12-11T06:46:06.5350390Z [1204 / 1435] HanlinScriptDeviceServicesTests-product
+2026-12-11T06:46:07.2330210Z [1205 / 1435] HanlinScriptCompilerTests-product
+2026-12-11T06:46:07.3378070Z [1207 / 1435] HanlinMiniAppCoreTests-product
+2026-12-11T06:46:07.4435140Z [1212 / 1435]
+2026-12-11T06:46:08.1747420Z [1213 / 1436] HanlinScriptStoreTests-product
+2026-12-11T06:46:08.8114010Z [1216 / 1440] HanlinScriptStoreTests-product
+2026-12-11T06:46:12.2866080Z [1217 / 1440] HanlinScriptStoreTests-product
+2026-12-11T06:46:13.0802340Z [1219 / 1440] HanlinScriptStoreTests-product
+2026-12-11T06:46:15.3970210Z [1224 / 1440] HanlinScriptStoreTests-product
+2026-12-11T06:46:15.5419890Z [1228 / 1440] HanlinScriptContractsTests-product
+2026-12-11T06:46:16.2112470Z [1233 / 1441] HanlinScriptCompiler
+2026-12-11T06:46:16.6933590Z [1235 / 1445] HanlinMiniAppCoreTests-product
+2026-12-11T06:46:19.0116730Z [1237 / 1445] HanlinMiniAppCoreTests-product
+2026-12-11T06:46:19.2247310Z [1239 / 1445] HanlinMiniAppCoreTests-product
+2026-12-11T06:46:21.4417570Z [1245 / 1445] HanlinScriptStoreTests-product
+2026-12-11T06:46:22.0004530Z [1245 / 1445]
+2026-12-11T06:46:22.1208890Z [1247 / 1445]
+2026-12-11T06:46:22.3030710Z [1250 / 1445]
+2026-12-11T06:46:22.6732740Z [1252 / 1448] GatewayProvider
+2026-12-11T06:46:22.9969240Z [1254 / 1452] GoogleProvider
+2026-12-11T06:46:23.4763110Z [1256 / 1460] AnthropicProvider
+2026-12-11T06:46:23.6446540Z [1269 / 1460] HanlinScriptCompiler-product
+2026-12-11T06:46:24.1380320Z [1270 / 1460] GoogleProvider
+2026-12-11T06:46:24.7308180Z [1273 / 1460] HanlinScriptDeviceServicesTests-product
+2026-12-11T06:46:25.2877840Z [1276 / 1460] AnthropicProvider
+2026-12-11T06:46:25.9795390Z [1282 / 1460] GatewayProvider
+2026-12-11T06:46:26.5335780Z [1282 / 1460] HanlinScriptDeviceServicesTests-product
+2026-12-11T06:46:27.3459200Z [1283 / 1460] GatewayProvider
+2026-12-11T06:46:27.4925330Z [1284 / 1460] GatewayProvider
+2026-12-11T06:46:29.8824720Z [1288 / 1460] GatewayProvider
+2026-12-11T06:46:30.5643160Z [1290 / 1461] HanlinScriptStoreTests-product
+2026-12-11T06:46:30.7561430Z [1292 / 1461] HanlinScriptCompilerTests-product
+2026-12-11T06:46:30.8429520Z [1296 / 1461] HanlinScriptCompilerTests-product
+2026-12-11T06:46:31.1535340Z [1301 / 1461]
+2026-12-11T06:46:31.5898670Z [1304 / 1462] HanlinScriptCompiler-product
+2026-12-11T06:46:31.7808630Z [1305 / 1466] HanlinMiniAppCoreTests-product
+2026-12-11T06:46:31.9699200Z [1307 / 1466] AISDKJSONSchema
+2026-12-11T06:46:32.5768460Z [1315 / 1470] HanlinScriptCompilerTests-product
+2026-12-11T06:46:32.9196250Z [1316 / 1470] HanlinScriptCompilerTests-product
+2026-12-11T06:46:33.7800480Z [1318 / 1470] HanlinScriptCompilerTests-product
+2026-12-11T06:46:33.9777190Z [1322 / 1470] AISDKJSONSchema
+2026-12-11T06:46:34.2328990Z [1323 / 1470] SwiftAISDK
+2026-12-11T06:46:34.6056170Z [1324 / 1470] SwiftAISDK
+2026-12-11T06:46:34.7567060Z [1329 / 1471]
+2026-12-11T06:46:34.8611380Z [1332 / 1471] AISDKProviderUtils
+2026-12-11T06:46:35.0343090Z [1333 / 1471] OpenAICompatibleProvider
+2026-12-11T06:46:35.1756040Z [1334 / 1471] OpenAIProvider
+2026-12-11T06:46:35.3390720Z [1337 / 1471] AISDKProviderUtils-product
+2026-12-11T06:46:36.2575570Z [1338 / 1471] SwiftAISDK
+2026-12-11T06:46:38.1374580Z [1341 / 1482] SwiftAISDK
+2026-12-11T06:46:39.2847930Z [1342 / 1482] SwiftAISDK
+2026-12-11T06:46:42.2945830Z [1343 / 1482] SwiftAISDK
+2026-12-11T06:46:43.8639510Z [1345 / 1482] SwiftAISDK
+2026-12-11T06:46:46.8390920Z [1350 / 1482] SwiftAISDK
+2026-12-11T06:46:47.0865570Z [1351 / 1482] SwiftAISDK-product
+2026-12-11T06:46:48.0630830Z [1352 / 1482] SwiftAISDK-product
+2026-12-11T06:46:48.9407180Z [1353 / 1482] SwiftAISDK-product
+2026-12-11T06:46:50.0059590Z [1355 / 1482] SwiftAISDK
+2026-12-11T06:46:50.8937250Z [1356 / 1482] HanlinScriptCompilerTests-product
+2026-12-11T06:46:51.1194880Z [1357 / 1482] HanlinChatCore
+2026-12-11T06:46:52.3556980Z [1358 / 1483]
+2026-12-11T06:46:53.2872540Z [1360 / 1487] HanlinChatCore
+2026-12-11T06:46:53.9935380Z [1360 / 1487] HanlinScriptCompilerTests-product
+2026-12-11T06:46:55.0976710Z [1362 / 1487] HanlinChatCore
+2026-12-11T06:46:56.4797420Z [1364 / 1487] HanlinChatCore
+2026-12-11T06:46:56.7040390Z [1369 / 1487] SwiftAISDK
+2026-12-11T06:46:57.1573780Z [1371 / 1487] HanlinChatCore
+2026-12-11T06:46:57.7254680Z [1374 / 1488] HanlinChatCoreTests-product
+2026-12-11T06:46:59.3076440Z [1377 / 1488] HanlinScriptUI
+2026-12-11T06:46:59.6988370Z [1378 / 1493]
+2026-12-11T06:47:00.5152920Z [1381 / 1493] HanlinScriptUI
+2026-12-11T06:47:02.5439160Z [1382 / 1493] HanlinScriptUI
+2026-12-11T06:47:02.6476560Z [1383 / 1493] HanlinScriptUI
+2026-12-11T06:47:03.2951120Z [1384 / 1493] HanlinScriptUI
+2026-12-11T06:47:04.4306070Z [1393 / 1495]
+2026-12-11T06:47:05.4427140Z [1395 / 1499] HanlinScriptingApplicationRuntime
+2026-12-11T06:47:06.1981790Z [1396 / 1499] HanlinScriptingApplicationRuntime
+2026-12-11T06:47:06.3093740Z [1402 / 1504] HanlinScriptingApplicationRuntime
+2026-12-11T06:47:09.2768690Z [1403 / 1504] HanlinScriptingApplicationRuntime
+2026-12-11T06:47:09.2898100Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift:31:24: [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+2026-12-11T06:47:09.3026250Z  [0;36m29 |[0;0m     /// True in the widget extension, where WidgetKit draws the elements.
+2026-12-11T06:47:09.3129630Z  [0;36m30 |[0;0m     static let isWidgetExtension = Bundle.main.bundleURL.pathExtension == "appex"
+2026-12-11T06:47:09.3266610Z  [0;36m31 |[0;0m     private static let effectType: (any Decodable.Type)? = {
+2026-12-11T06:47:09.3369730Z     [0;36m|[0;0m                        |- [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+2026-12-11T06:47:09.3486360Z     [0;36m|[0;0m                        |- [1;39mnote: [1;39madd '@MainActor' to make static property 'effectType' part of global actor 'MainActor'[0;0m
+2026-12-11T06:47:09.3608770Z     [0;36m|[0;0m                        `- [1;39mnote: [1;39mdisable concurrency-safety checks if accesses are protected by an external synchronization mechanism[0;0m
+2026-12-11T06:47:09.3717400Z  [0;36m32 |[0;0m         guard isWidgetExtension else { return nil }
+2026-12-11T06:47:09.3820050Z  [0;36m33 |[0;0m         guard let type = _typeByName("9WidgetKit24_ClockHandRotationEffectV") as? any Decodable.Type else {
+2026-12-11T06:47:09.3922000Z 
+2026-12-11T06:47:09.4035240Z [#MutableGlobalVariable]: <https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable>
+2026-12-11T06:47:09.4517080Z [1405 / 1504] HanlinScriptExtensions
+2026-12-11T06:47:09.5612770Z [1406 / 1504] HanlinScriptExtensions
+2026-12-11T06:47:09.8041620Z [1406 / 1504] HanlinScriptingApplicationRuntime
+2026-12-11T06:47:10.0890020Z [1412 / 1504] HanlinScriptExtensions
+2026-12-11T06:47:13.7538370Z [1414 / 1504] HanlinScriptingApplicationRuntime
+2026-12-11T06:47:13.9178690Z [1415 / 1504] HanlinScriptingApplicationRuntime
+2026-12-11T06:47:15.5885010Z [1415 / 1504] HanlinScriptExtensions
+2026-12-11T06:47:15.5988130Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:98:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:47:15.6096350Z  [0;36m96 |[0;0m     func validatedIntent() throws -> HanlinGenericWidgetActionIntent {
+2026-12-11T06:47:15.6190940Z  [0;36m97 |[0;0m         _ = try widgetExtensionCommand(commandJSON)
+2026-12-11T06:47:15.6292430Z  [0;36m98 |[0;0m         var intent = HanlinGenericWidgetActionIntent()
+2026-12-11T06:47:15.6394900Z     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:47:15.6497160Z  [0;36m99 |[0;0m         intent.commandJSON = commandJSON
+2026-12-11T06:47:15.6601170Z [0;36m100 |[0;0m         return intent
+2026-12-11T06:47:15.6699810Z 
+2026-12-11T06:47:15.6802590Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift:129:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:47:15.6903980Z [0;36m127 |[0;0m     func validatedIntent() throws -> HanlinSetWidgetValueIntent {
+2026-12-11T06:47:15.7005340Z [0;36m128 |[0;0m         _ = try widgetExtensionCommand(commandJSON)
+2026-12-11T06:47:15.7107400Z [0;36m129 |[0;0m         var intent = HanlinSetWidgetValueIntent()
+2026-12-11T06:47:15.7208790Z     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:47:15.7309800Z [0;36m130 |[0;0m         intent.commandJSON = commandJSON
+2026-12-11T06:47:15.7413070Z [0;36m131 |[0;0m         intent.value = value
+2026-12-11T06:47:15.7514870Z 
+2026-12-11T06:47:15.7616600Z [#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+2026-12-11T06:47:15.7718140Z [1418 / 1505] HanlinLegacyWidgetStoreFixture
+2026-12-11T06:47:17.2673900Z [1419 / 1505] HanlinScriptingApplicationRuntimeTests-product
+2026-12-11T06:47:17.5523210Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift:232:16: [1;33mwarning: [1;39mvalue 'commit' was defined but never used; consider replacing with boolean test[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-11T06:47:17.5626360Z  [0;36m230 |[0;0m         var summary = "Storage consistency verified."
+2026-12-11T06:47:17.5728220Z  [0;36m231 |[0;0m 
+2026-12-11T06:47:17.5829000Z  [0;36m232 |[0;0m         if let commit {
+2026-12-11T06:47:17.5933260Z      [0;36m|[0;0m                `- [1;33mwarning: [1;39mvalue 'commit' was defined but never used; consider replacing with boolean test[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-11T06:47:17.6031210Z  [0;36m233 |[0;0m             if let actual = actualRevPrefix, let expected = commitSnapPrefix, actual != expected {
+2026-12-11T06:47:17.6133640Z  [0;36m234 |[0;0m                 failingStage = "checkedRevision"
+2026-12-11T06:47:17.6235080Z 
+2026-12-11T06:47:17.6337110Z [#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+2026-12-11T06:47:17.6441530Z [1421 / 1508] HanlinScriptingApplicationRuntimeTests-product
+2026-12-11T06:47:17.6821350Z [1423 / 1508] HanlinLegacyWidgetStoreFixture
+2026-12-11T06:47:17.9608150Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift:31:24: [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+2026-12-11T06:47:17.9733620Z  [0;36m29 |[0;0m     /// True in the widget extension, where WidgetKit draws the elements.
+2026-12-11T06:47:17.9858180Z  [0;36m30 |[0;0m     static let isWidgetExtension = Bundle.main.bundleURL.pathExtension == "appex"
+2026-12-11T06:47:17.9962820Z  [0;36m31 |[0;0m     private static let effectType: (any Decodable.Type)? = {
+2026-12-11T06:47:18.0076680Z     [0;36m|[0;0m                        |- [1;33mwarning: [1;39mstatic property 'effectType' is not concurrency-safe because non-'Sendable' type '(any Decodable.Type)?' may have shared mutable state[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable\MutableGlobalVariable]8;;\]
+2026-12-11T06:47:18.0203800Z     [0;36m|[0;0m                        |- [1;39mnote: [1;39madd '@MainActor' to make static property 'effectType' part of global actor 'MainActor'[0;0m
+2026-12-11T06:47:18.0366190Z     [0;36m|[0;0m                        `- [1;39mnote: [1;39mdisable concurrency-safety checks if accesses are protected by an external synchronization mechanism[0;0m
+2026-12-11T06:47:18.0466340Z  [0;36m32 |[0;0m         guard isWidgetExtension else { return nil }
+2026-12-11T06:47:18.0577840Z  [0;36m33 |[0;0m         guard let type = _typeByName("9WidgetKit24_ClockHandRotationEffectV") as? any Decodable.Type else {
+2026-12-11T06:47:18.0679840Z 
+2026-12-11T06:47:18.0782080Z [#MutableGlobalVariable]: <https://docs.swift.org/compiler/documentation/diagnostics/mutable-global-variable>
+2026-12-11T06:47:18.0886940Z [1424 / 1508] HanlinLegacyWidgetStoreFixture
+2026-12-11T06:47:18.0989960Z [1425 / 1508] HanlinScriptExtensions
+2026-12-11T06:47:18.2455990Z [1434 / 1508] HanlinScriptUI
+2026-12-11T06:47:18.6518900Z [1437 / 1509] HanlinChatCoreTests-product
+2026-12-11T06:47:18.7784650Z [1440 / 1509] HanlinScriptUI-product
+2026-12-11T06:47:18.9349850Z [1440 / 1509] HanlinScriptingApplicationRuntime
+2026-12-11T06:47:19.1236740Z [1442 / 1509] HanlinLegacyWidgetStoreFixture
+2026-12-11T06:47:19.6246060Z [1444 / 1510] HanlinScriptUITests-product
+2026-12-11T06:47:20.2876790Z [1446 / 1514] HanlinScriptUITests-product
+2026-12-11T06:47:20.4315320Z [1451 / 1514] HanlinLegacyWidgetStoreFixture
+2026-12-11T06:47:22.5260720Z [1453 / 1518] HanlinScriptUITests-product
+2026-12-11T06:47:22.9571450Z [1454 / 1518] HanlinChatCoreTests-product
+2026-12-11T06:47:23.8681320Z [1465 / 1518] HanlinScriptUITests-product
+2026-12-11T06:47:24.1093780Z [1466 / 1518] HanlinScriptUITests-product
+2026-12-11T06:47:25.3012210Z [1466 / 1518] HanlinChatCoreTests-product
+2026-12-11T06:47:35.8234130Z [1468 / 1518] HanlinScriptUITests-product
+2026-12-11T06:47:36.8858640Z [1469 / 1518] HanlinScriptingApplicationRuntime
+2026-12-11T06:47:37.0569010Z [1471 / 1518]
+2026-12-11T06:47:37.4493320Z [1473 / 1519] HanlinScriptingApplicationRuntimeTests-product
+2026-12-11T06:47:37.5564510Z [1476 / 1519] HanlinScriptUI-product
+2026-12-11T06:47:37.6707730Z [1477 / 1519]
+2026-12-11T06:47:37.9876730Z [1478 / 1519]
+2026-12-11T06:47:38.4968360Z [1481 / 1519] HanlinScriptUITests-product
+2026-12-11T06:47:39.0016050Z [1484 / 1520] HanlinScriptingApplicationRuntimeTests-product
+2026-12-11T06:47:40.4006280Z [1487 / 1524] HanlinScriptingApplicationRuntimeTests-product
+2026-12-11T06:47:41.1577940Z [1487 / 1524] HanlinScriptExtensionsTests-product
+2026-12-11T06:47:41.3825110Z [1489 / 1530]
+2026-12-11T06:47:41.5798290Z [1495 / 1530] HanlinScriptingApplicationRuntimeTests-product
+2026-12-11T06:47:41.7799320Z [1496 / 1530] HanlinScriptExtensionsTests-product
+2026-12-11T06:47:42.2568020Z [1497 / 1530] HanlinScriptingApplicationRuntimeTests-product
+2026-12-11T06:47:46.6222230Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:155:15: [1;33mwarning: [1;39m'catch' block is unreachable because no errors are thrown in 'do' block[0;0m
+2026-12-11T06:47:46.6332830Z  [0;36m153 |[0;0m                 try output.seekToEnd()
+2026-12-11T06:47:46.6448140Z  [0;36m154 |[0;0m                 try output.write(contentsOf: bytes)
+2026-12-11T06:47:46.6544520Z  [0;36m155 |[0;0m             } catch {
+2026-12-11T06:47:46.6645110Z      [0;36m|[0;0m               `- [1;33mwarning: [1;39m'catch' block is unreachable because no errors are thrown in 'do' block[0;0m
+2026-12-11T06:47:46.6748300Z  [0;36m156 |[0;0m                 print("Original HTTP diagnostic could not record \(label)/\(phase): \(error)")
+2026-12-11T06:47:46.6853850Z  [0;36m157 |[0;0m             }
+2026-12-11T06:47:46.6950720Z 
+2026-12-11T06:47:46.7053320Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:299:27: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+2026-12-11T06:47:46.7157470Z  [0;36m297 |[0;0m             try program.validate(engine: .scriptwidget)
+2026-12-11T06:47:46.7269820Z  [0;36m298 |[0;0m             try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(program.javaScript)
+2026-12-11T06:47:46.7376650Z  [0;36m299 |[0;0m             let context = try #require(JSContext())
+2026-12-11T06:47:46.7482000Z      [0;36m|[0;0m                           `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+2026-12-11T06:47:46.7581980Z  [0;36m300 |[0;0m             let native = try HanlinOriginalScriptWidgetSession(context: context,
+2026-12-11T06:47:46.7684970Z  [0;36m301 |[0;0m                 root: root.appending(path: label), identity: UUID().uuidString,
+2026-12-11T06:47:46.7807660Z 
+2026-12-11T06:47:46.7909950Z [#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+2026-12-11T06:47:46.8012410Z [1505 / 1530] HanlinScriptExtensionsTests-product
+2026-12-11T06:47:46.9254450Z [1508 / 1530] HanlinScriptExtensionsTests-product
+2026-12-11T06:47:56.7971790Z macro expansion #expect:2:7: [1;33mwarning: [1;39mresult of call to 'contains' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-11T06:47:56.8079590Z `- /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetExecutionLimitTests.swift:94:83: [1;39mnote: [1;39mexpanded code originates here[0;0m
+2026-12-11T06:47:56.8177920Z  [0;36m92 |[0;0m         let encoded = String(decoding: try JSONEncoder().encode(source), as: UTF8.self)
+2026-12-11T06:47:56.8276630Z  [0;36m93 |[0;0m         context.evaluateScript("__scriptWidgetPrepareEval(\(encoded))")
+2026-12-11T06:47:56.8381780Z  [0;36m94 |[0;0m         [4;39m#expect((context.exception?.toString() ?? "").contains("caller-selected"))[0;0m
+2026-12-11T06:47:56.8484410Z     [0;36m|[0;0m         `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+2026-12-11T06:47:56.8588560Z [0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+2026-12-11T06:47:56.8689560Z [0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall((context.exception?.toString() ?? "").self,calling: {
+2026-12-11T06:47:56.8792250Z [0;36m    |[0;0m[0;36m2 |[0;0m   $0?.contains($1)
+2026-12-11T06:47:56.8899490Z [0;36m    |[0;0m  [0;36m|[0;0m       `- [1;33mwarning: [1;39mresult of call to 'contains' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-11T06:47:56.9042890Z [0;36m    |[0;0m[0;36m3 |[0;0m },"caller-selected",expression: .__fromFunctionCall(.__fromSyntaxNode(#"(context.exception?.toString() ?? "")"#),"contains",(nil,.__fromStringLiteral(#""caller-selected""#, "caller-selected"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+2026-12-11T06:47:56.9156130Z [0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+2026-12-11T06:47:56.9269050Z  [0;36m95 |[0;0m         let declaration = HanlinNativePresentationMetadata(engine: .scriptwidget, sourcePath: "view.jsx", sourceFormat: "jsx")
+2026-12-11T06:47:56.9389860Z  [0;36m96 |[0;0m         #expect(throws: (any Error).self) {
+2026-12-11T06:47:56.9499310Z 
+2026-12-11T06:47:56.9613580Z macro expansion #expect:1:60: [1;33mwarning: [1;39mleft side of nil coalescing operator '??' has non-optional type 'String?', so the right side is never used[0;0m
+2026-12-11T06:47:56.9739400Z `- /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetExecutionLimitTests.swift:94:83: [1;39mnote: [1;39mexpanded code originates here[0;0m
+2026-12-11T06:47:56.9852170Z  [0;36m92 |[0;0m         let encoded = String(decoding: try JSONEncoder().encode(source), as: UTF8.self)
+2026-12-11T06:47:56.9961830Z  [0;36m93 |[0;0m         context.evaluateScript("__scriptWidgetPrepareEval(\(encoded))")
+2026-12-11T06:47:57.0068380Z  [0;36m94 |[0;0m         [4;39m#expect((context.exception?.toString() ?? "").contains("caller-selected"))[0;0m
+2026-12-11T06:47:57.0172610Z     [0;36m|[0;0m         `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+2026-12-11T06:47:57.0274750Z [0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+2026-12-11T06:47:57.0373870Z [0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall(([4;39mcontext.exception?.toString()[0;0m ?? "").self,calling: {
+2026-12-11T06:47:57.0476450Z [0;36m    |[0;0m  [0;36m|[0;0m                                                            `- [1;33mwarning: [1;39mleft side of nil coalescing operator '??' has non-optional type 'String?', so the right side is never used[0;0m
+2026-12-11T06:47:57.0581840Z [0;36m    |[0;0m[0;36m2 |[0;0m   $0?.contains($1)
+2026-12-11T06:47:57.0688120Z [0;36m    |[0;0m[0;36m3 |[0;0m },"caller-selected",expression: .__fromFunctionCall(.__fromSyntaxNode(#"(context.exception?.toString() ?? "")"#),"contains",(nil,.__fromStringLiteral(#""caller-selected""#, "caller-selected"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+2026-12-11T06:47:57.0798020Z [0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+2026-12-11T06:47:57.0892650Z  [0;36m95 |[0;0m         let declaration = HanlinNativePresentationMetadata(engine: .scriptwidget, sourcePath: "view.jsx", sourceFormat: "jsx")
+2026-12-11T06:47:57.0994970Z  [0;36m96 |[0;0m         #expect(throws: (any Error).self) {
+2026-12-11T06:47:57.1094500Z 
+2026-12-11T06:47:57.1196740Z [#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+2026-12-11T06:47:57.1301820Z [1513 / 1530] HanlinScriptExtensionsTests-product
+2026-12-11T06:47:58.7860580Z [1515 / 1530] HanlinChatCoreTests-product
+2026-12-11T06:47:59.5334350Z [1516 / 1530] AllIncludingTests
+2026-12-11T06:47:59.9179880Z [1517 / 1530]
+2026-12-11T06:48:00.1743470Z [1519 / 1530] HanlinChatCoreTests-product
+2026-12-11T06:48:00.3766430Z [1522 / 1530]
+2026-12-11T06:48:00.4308500Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:93:69: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'context.objectForKeyedSubscript("__captured")' never equals 'nil' (from macro 'require')[0;0m
+2026-12-11T06:48:00.4312280Z  [0;36m91 |[0;0m                 context.setObject(begin, forKeyedSubscript: "__beginOriginalPromise" as NSString)
+2026-12-11T06:48:00.4314440Z  [0;36m92 |[0;0m                 context.evaluateScript("globalThis.__originalSettlements = []; globalThis.__captured = {token:'original'};")
+2026-12-11T06:48:00.4318150Z  [0;36m93 |[0;0m                 capturedObject = JSManagedValue(value: try #require([4;39mcontext.objectForKeyedSubscript("__captured")[0;0m))
+2026-12-11T06:48:00.4320770Z     [0;36m|[0;0m                                                                     `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'context.objectForKeyedSubscript("__captured")' never equals 'nil' (from macro 'require')[0;0m
+2026-12-11T06:48:00.4321780Z  [0;36m94 |[0;0m                 context.evaluateScript("""
+2026-12-11T06:48:00.4322480Z  [0;36m95 |[0;0m                     (async function(captured) {
+2026-12-11T06:48:00.4322810Z 
+2026-12-11T06:48:00.4324340Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:123:16: [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-11T06:48:00.4325520Z [0;36m121 |[0;0m 
+2026-12-11T06:48:00.4325980Z [0;36m122 |[0;0m     func resolve(_ value: String) {
+2026-12-11T06:48:00.4326880Z [0;36m123 |[0;0m         native.onJavaScriptQueue [4;39m{ autoreleasepool { operation.resolve?.call(withArguments: [value]) } }[0;0m
+2026-12-11T06:48:00.4328310Z     [0;36m|[0;0m                `- [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-11T06:48:00.4329160Z [0;36m124 |[0;0m     }
+2026-12-11T06:48:00.4329550Z [0;36m125 |[0;0m 
+2026-12-11T06:48:00.4329790Z 
+2026-12-11T06:48:00.4331240Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift:127:16: [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-11T06:48:00.4332390Z [0;36m125 |[0;0m 
+2026-12-11T06:48:00.4333530Z [0;36m126 |[0;0m     func reject(_ value: String) {
+2026-12-11T06:48:00.4334520Z [0;36m127 |[0;0m         native.onJavaScriptQueue [4;39m{ autoreleasepool { operation.reject?.call(withArguments: [value]) } }[0;0m
+2026-12-11T06:48:00.4335670Z     [0;36m|[0;0m                `- [1;33mwarning: [1;39mresult of call to 'onJavaScriptQueue' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-11T06:48:00.4336540Z [0;36m128 |[0;0m     }
+2026-12-11T06:48:00.4336920Z [0;36m129 |[0;0m 
+2026-12-11T06:48:00.4337200Z 
+2026-12-11T06:48:00.4337600Z [#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+2026-12-11T06:48:08.8998340Z [1524 / 1530] HanlinScriptExtensionsTests-product
+2026-12-11T06:48:08.9153840Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:368:53: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'HanlinOriginalScriptWidgetSession.supportScript("util.js")' never equals 'nil' (from macro 'require')[0;0m
+2026-12-11T06:48:08.9190070Z  [0;36m366 |[0;0m                 context.exceptionHandler = { _, error in failed(error?.toString() ?? "Native HTTP fixture exception") }
+2026-12-11T06:48:08.9294500Z  [0;36m367 |[0;0m                 context.evaluateScript("globalThis.$storage = {set: __httpTestStore};")
+2026-12-11T06:48:08.9488500Z  [0;36m368 |[0;0m                 context.evaluateScript(try #require([4;39mHanlinOriginalScriptWidgetSession.supportScript("util.js")[0;0m))
+2026-12-11T06:48:08.9645130Z      [0;36m|[0;0m                                                     `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'HanlinOriginalScriptWidgetSession.supportScript("util.js")' never equals 'nil' (from macro 'require')[0;0m
+2026-12-11T06:48:08.9747600Z  [0;36m369 |[0;0m                 context.evaluateScript(program.javaScript)
+2026-12-11T06:48:08.9856060Z  [0;36m370 |[0;0m                 recordStage(label, "evaluating")
+2026-12-11T06:48:08.9961530Z 
+2026-12-11T06:48:09.0089240Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1488:13: [1;33mwarning: [1;39mvariable 'toggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.0198720Z [0;36m1486 |[0;0m         let toggleCommand = HanlinWidgetActionCommand(context: context, actionID: "backup", desiredValue: false)
+2026-12-11T06:48:09.0717820Z [0;36m1487 |[0;0m         let toggleOriginal = try HanlinSetWidgetValueIntent(command: toggleCommand, value: false)
+2026-12-11T06:48:09.0820840Z [0;36m1488 |[0;0m         var toggle = try HanlinSetExtensionWidgetValueIntent(wrapping: toggleOriginal)
+2026-12-11T06:48:09.0925210Z      [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'toggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.1088950Z [0;36m1489 |[0;0m         for value in [true, true, false, false] {
+2026-12-11T06:48:09.1191190Z [0;36m1490 |[0;0m             // App Intents may restore the intended Boolean after initialization.
+2026-12-11T06:48:09.1293400Z 
+2026-12-11T06:48:09.1397100Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1538:17: [1;33mwarning: [1;39mvariable 'restored' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.1610800Z [0;36m1536 |[0;0m             // Exercise the real entry points with parameters restored by the OS,
+2026-12-11T06:48:09.1737850Z [0;36m1537 |[0;0m             // so initializer-only validation cannot admit a different context.
+2026-12-11T06:48:09.1860430Z [0;36m1538 |[0;0m             var restored = HanlinWidgetExtensionActionIntent()
+2026-12-11T06:48:09.1966780Z      [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'restored' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.2085340Z [0;36m1539 |[0;0m             restored.commandJSON = original.commandJSON
+2026-12-11T06:48:09.2189930Z [0;36m1540 |[0;0m             await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+2026-12-11T06:48:09.2317220Z 
+2026-12-11T06:48:09.2434990Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1543:17: [1;33mwarning: [1;39mvariable 'restoredToggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.2566740Z [0;36m1541 |[0;0m                 _ = try await restored.perform()
+2026-12-11T06:48:09.2676190Z [0;36m1542 |[0;0m             }
+2026-12-11T06:48:09.2677010Z [0;36m1543 |[0;0m             var restoredToggle = HanlinSetExtensionWidgetValueIntent()
+2026-12-11T06:48:09.2803710Z      [0;36m|[0;0m                 `- [1;33mwarning: [1;39mvariable 'restoredToggle' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.2923030Z [0;36m1544 |[0;0m             restoredToggle.commandJSON = originalToggle.commandJSON
+2026-12-11T06:48:09.3041730Z [0;36m1545 |[0;0m             restoredToggle.value = true
+2026-12-11T06:48:09.3118030Z 
+2026-12-11T06:48:09.3227420Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1550:13: [1;33mwarning: [1;39mvariable 'oversized' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.3365580Z [0;36m1548 |[0;0m             }
+2026-12-11T06:48:09.3515670Z [0;36m1549 |[0;0m         }
+2026-12-11T06:48:09.3630160Z [0;36m1550 |[0;0m         var oversized = HanlinWidgetExtensionActionIntent()
+2026-12-11T06:48:09.3736780Z      [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'oversized' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.3846350Z [0;36m1551 |[0;0m         oversized.commandJSON = String(repeating: " ", count: 256 * 1_024 + 1)
+2026-12-11T06:48:09.3948820Z [0;36m1552 |[0;0m         await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+2026-12-11T06:48:09.4062060Z 
+2026-12-11T06:48:09.4300050Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1555:13: [1;33mwarning: [1;39mvariable 'malformed' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.4413970Z [0;36m1553 |[0;0m             _ = try await oversized.perform()
+2026-12-11T06:48:09.4515490Z [0;36m1554 |[0;0m         }
+2026-12-11T06:48:09.4617220Z [0;36m1555 |[0;0m         var malformed = HanlinSetExtensionWidgetValueIntent()
+2026-12-11T06:48:09.4722660Z      [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'malformed' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.4830000Z [0;36m1556 |[0;0m         malformed.commandJSON = "{"
+2026-12-11T06:48:09.4933820Z [0;36m1557 |[0;0m         await #expect(throws: DecodingError.self) {
+2026-12-11T06:48:09.4949830Z 
+2026-12-11T06:48:09.5088740Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift:1586:25: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])' never equals 'nil' (from macro 'require')[0;0m
+2026-12-11T06:48:09.5150860Z [0;36m1584 |[0;0m     let image = try #require(renderer.cgImage)
+2026-12-11T06:48:09.5152820Z [0;36m1585 |[0;0m     #expect(image.width == 360 && image.height == 320)
+2026-12-11T06:48:09.5155170Z [0;36m1586 |[0;0m     return try #require([4;39mNSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])[0;0m)
+2026-12-11T06:48:09.5157280Z      [0;36m|[0;0m                         `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])' never equals 'nil' (from macro 'require')[0;0m
+2026-12-11T06:48:09.5160860Z [0;36m1587 |[0;0m }
+2026-12-11T06:48:09.5162730Z [0;36m1588 |[0;0m #endif
+2026-12-11T06:48:09.5163540Z 
+2026-12-11T06:48:09.5165340Z /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift:395:13: [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.5167870Z [0;36m393 |[0;0m     @Test(arguments: ["", "latest", "../ResumeQueue"])
+2026-12-11T06:48:09.5170760Z [0;36m394 |[0;0m     func cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value: String) async throws {
+2026-12-11T06:48:09.5175590Z [0;36m395 |[0;0m         var intent = HanlinCancelInvocationIntent()
+2026-12-11T06:48:09.5188400Z     [0;36m|[0;0m             `- [1;33mwarning: [1;39mvariable 'intent' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+2026-12-11T06:48:09.5194000Z [0;36m396 |[0;0m         intent.invocationID = value
+2026-12-11T06:48:09.5194530Z [0;36m397 |[0;0m         do {
+2026-12-11T06:48:09.5194840Z 
+2026-12-11T06:48:09.5196990Z [#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+2026-12-11T06:48:09.5198050Z [1525 / 1530] HanlinScriptExtensionsTests-product
+2026-12-11T06:48:11.7634070Z [1526 / 1530] HanlinScriptExtensionsTests-product
+2026-12-11T06:48:11.9383600Z [1527 / 1530] HanlinScriptExtensionsTests-product
+2026-12-11T06:48:12.2297290Z [1528 / 1530] HanlinScriptExtensionsTests-product
+2026-12-11T06:48:12.9657630Z Build complete! (257.22 sec)
+2026-12-11T06:48:19.2041070Z ◇ Test run started.
+2026-12-11T06:48:19.2045450Z ↳ Testing Library Version: 2403
+2026-12-11T06:48:19.2047190Z ↳ Target Platform: arm64e-apple-macos14.0
+2026-12-11T06:48:19.2049820Z ◇ Suite "Original widget execution ownership" started.
+2026-12-11T06:48:19.2051830Z ◇ Test consolePreservesCompleteLongUTF8EntriesBeyondFormerRetentionLimit() started.
+2026-12-11T06:48:19.2053800Z ◇ Test nativeCancellationCanReenterAndCompleteItsOriginalLease() started.
+2026-12-11T06:48:19.2055600Z ◇ Test concurrentNativeAndNetworkAdmissionsHaveNoProductQuota() started.
+2026-12-11T06:48:19.2057000Z ◇ Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() started.
+2026-12-11T06:48:19.2059140Z ◇ Test completionBeforeLeaseInstallationDoesNotRegisterAnOrphan() started.
+2026-12-11T06:48:19.2061570Z ◇ Test actualURLSessionTaskOwnershipCountsOnceAndCancelsActiveTasks() started.
+2026-12-11T06:48:19.2062990Z ✔ Test nativeCancellationCanReenterAndCompleteItsOriginalLease() passed after 0.001 seconds.
+2026-12-11T06:48:19.2066430Z ✔ Test completionBeforeLeaseInstallationDoesNotRegisterAnOrphan() passed after 0.001 seconds.
+2026-12-11T06:48:19.2067820Z ✔ Test concurrentNativeAndNetworkAdmissionsHaveNoProductQuota() passed after 0.001 seconds.
+2026-12-11T06:48:19.2069180Z ✔ Test consolePreservesCompleteLongUTF8EntriesBeyondFormerRetentionLimit() passed after 0.007 seconds.
+2026-12-11T06:48:19.2070280Z ✔ Test actualURLSessionTaskOwnershipCountsOnceAndCancelsActiveTasks() passed after 0.012 seconds.
+2026-12-11T06:48:19.2071680Z ✔ Test originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() passed after 0.175 seconds.
+2026-12-11T06:48:19.2072980Z ✔ Suite "Original widget execution ownership" passed after 0.175 seconds.
+2026-12-11T06:48:19.2073890Z ✔ Test run with 6 tests in 1 suite passed after 0.175 seconds.
+2026-12-11T06:48:19.3164040Z ##[group]Run actions/cache/save@v6.1.0
+2026-12-11T06:48:19.3164340Z with:
+2026-12-11T06:48:19.3164590Z   path: Packages/HanlinPlatform/.build
+2026-12-11T06:48:19.3165120Z   key: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a
+2026-12-11T06:48:19.3165670Z   enableCrossOsArchive: false
+2026-12-11T06:48:19.3166020Z env:
+2026-12-11T06:48:19.3166450Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-11T06:48:19.3166970Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests
+2026-12-11T06:48:19.3167440Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-11T06:48:19.3167750Z ##[endgroup]
+2026-12-11T06:48:19.9480520Z [command]/opt/homebrew/bin/gtar --posix -cf cache.tzst --exclude cache.tzst -P -C /Users/runner/work/hanlin-ai/hanlin-ai --files-from manifest.txt --delay-directory-restore --use-compress-program zstdmt
+2026-12-11T06:48:36.7708430Z Sent 0 of 672941323 (0.0%), 0.0 MBs/sec
+2026-12-11T06:48:37.7828530Z Sent 0 of 672941323 (0.0%), 0.0 MBs/sec
+2026-12-11T06:48:38.7675120Z Sent 0 of 672941323 (0.0%), 0.0 MBs/sec
+2026-12-11T06:48:39.7694450Z Sent 538723595 of 672941323 (80.1%), 127.8 MBs/sec
+2026-12-11T06:48:40.3830660Z Sent 672941323 of 672941323 (100.0%), 138.5 MBs/sec
+2026-12-11T06:48:40.4976410Z Cache saved with key: widget-spm-v1-macOS-ARM64-27B52-11eac769e543bc3973218089893f49e108a3750da65888da90887c441369da1a
+2026-12-11T06:48:40.5293940Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-11T06:48:40.5294330Z with:
+2026-12-11T06:48:40.5294680Z   name: widget-package-evidence-48730436179
+2026-12-11T06:48:40.5295180Z   path: build-logs/widgets
+2026-12-11T06:48:40.5295500Z   retention-days: 14
+2026-12-11T06:48:40.5295960Z   if-no-files-found: warn
+2026-12-11T06:48:40.5296210Z   compression-level: 6
+2026-12-11T06:48:40.5296620Z   overwrite: false
+2026-12-11T06:48:40.5296900Z   include-hidden-files: false
+2026-12-11T06:48:40.5297190Z   archive: true
+2026-12-11T06:48:40.5297450Z env:
+2026-12-11T06:48:40.5297900Z   HANLIN_WIDGET_EVIDENCE_DIR: /Users/runner/work/hanlin-ai/hanlin-ai/build-logs/widgets/rendered
+2026-12-11T06:48:40.5298680Z   WIDGET_PACKAGE_TEST_FILTER: HanlinOriginalWidgetSessionTests
+2026-12-11T06:48:40.5299300Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-11T06:48:40.5299690Z ##[endgroup]
+2026-12-11T06:48:40.8199990Z With the provided path, there will be 3 files uploaded
+2026-12-11T06:48:40.8201700Z Artifact name is valid!
+2026-12-11T06:48:40.8202190Z Root directory input is valid!
+2026-12-11T06:48:41.0618400Z Uploading artifact: widget-package-evidence-48730436179.zip
+2026-12-11T06:48:41.0735210Z Beginning upload of artifact content to blob storage
+2026-12-11T06:48:41.0938020Z Uploaded bytes 9423
+2026-12-11T06:48:41.1094380Z Finished uploading artifact content to blob storage!
+2026-12-11T06:48:41.1098360Z SHA256 digest of uploaded artifact is c6f3387b2f6d0a5fd48bf0831c1bbc267ab6f156e98f3497db1fb438cc9a5b62
+2026-12-11T06:48:41.1098990Z Finalizing artifact upload
+2026-12-11T06:48:41.4447760Z Artifact widget-package-evidence-48730436179 successfully finalized. Artifact ID 16494577999
+2026-12-11T06:48:41.4449170Z Artifact widget-package-evidence-48730436179 has been successfully uploaded! Final size is 9423 bytes. Artifact ID is 16494577999
+2026-12-11T06:48:41.4722850Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/48730436179/artifacts/16494577999
+2026-12-11T06:48:41.5017680Z Post job cleanup.
+2026-12-11T06:48:41.6411210Z Post job cleanup.
+2026-12-11T06:48:41.7577560Z [command]/opt/homebrew/bin/git version
+2026-12-11T06:48:41.8117060Z git version 2.56.1
+2026-12-11T06:48:41.8139480Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/a9cb058e-9d02-4b55-b189-332dd54e2566/.gitconfig'
+2026-12-11T06:48:41.8149130Z Temporarily overriding HOME='/Users/runner/work/_temp/a9cb058e-9d02-4b55-b189-332dd54e2566' before making global git config changes
+2026-12-11T06:48:41.8150160Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:48:41.8152170Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-11T06:48:41.8259950Z Removing SSH command configuration
+2026-12-11T06:48:41.8265340Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:48:41.8339470Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:48:41.9677200Z Removing HTTP extra header
+2026-12-11T06:48:41.9677990Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:48:41.9750430Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:48:42.0817320Z Removing includeIf entries pointing to credentials config files
+2026-12-11T06:48:42.0823160Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:48:42.0894190Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-12-11T06:48:42.0894890Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-12-11T06:48:42.0895440Z includeif.gitdir:/github/workspace/.git.path
+2026-12-11T06:48:42.0895890Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T06:48:42.0899980Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-12-11T06:48:42.0964610Z /Users/runner/work/_temp/git-credentials-e2e472ba-62ad-4340-854e-28a6e52082a7.config
+2026-12-11T06:48:42.0971090Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-e2e472ba\-62ad\-4340\-854e\-28a6e52082a7\.config
+2026-12-11T06:48:42.1050590Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-12-11T06:48:42.1126890Z /Users/runner/work/_temp/git-credentials-e2e472ba-62ad-4340-854e-28a6e52082a7.config
+2026-12-11T06:48:42.1133990Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-e2e472ba\-62ad\-4340\-854e\-28a6e52082a7\.config
+2026-12-11T06:48:42.1277720Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-11T06:48:42.1365750Z /github/runner_temp/git-credentials-e2e472ba-62ad-4340-854e-28a6e52082a7.config
+2026-12-11T06:48:42.1385770Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e2e472ba\-62ad\-4340\-854e\-28a6e52082a7\.config
+2026-12-11T06:48:42.1440420Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T06:48:42.1505140Z /github/runner_temp/git-credentials-e2e472ba-62ad-4340-854e-28a6e52082a7.config
+2026-12-11T06:48:42.1649060Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e2e472ba\-62ad\-4340\-854e\-28a6e52082a7\.config
+2026-12-11T06:48:42.1663130Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:48:42.2731190Z Removing credentials config '/Users/runner/work/_temp/git-credentials-e2e472ba-62ad-4340-854e-28a6e52082a7.config'
+2026-12-11T06:48:42.2830450Z Cleaning up orphan processes

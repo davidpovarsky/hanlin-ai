@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "CURRENT_HOST_METADATA_ENTRY_REFUSAL_AUTHOR_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "objects": [
+    {
+      "role": "rawProvider",
+      "gitBlob": "d3a053dcf493da8a1d8a4fad7e596b48bc7ae29e",
+      "bytes": 3718,
+      "sha256": "2ab70f253f97d85af374f23ea88a03df9eabaf6b97f92c7e5e6c2fe8d64071ad",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "rawStdout",
+      "gitBlob": "9872d380c4e9687502fe38b2a06f1778ce84dced",
+      "bytes": 3021,
+      "sha256": "8b0177c52513e00ade49ce12f156674203a03a47245abf03e2611221a16fe1eb",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "terminalReceipt",
+      "gitBlob": "e5ea09b5f97f10d5c402c19f2de6c9ce376cf15b",
+      "bytes": 2855,
+      "sha256": "55f415423169f975c0e6327126b00dfe85280d9a474a49de97988c7fa8e1cecc",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "closureProvider",
+      "gitBlob": "bb417fb56a109cd8c0e48f9d139601fdbeee717b",
+      "bytes": 1395,
+      "sha256": "ef634640b066c4e83b30eaa5848639ec5f95d8676601acdb9c9224d34a770b44",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "closureOutput",
+      "gitBlob": "0b5a01d91dae6cc2e919bf9c9bc4ae2304448fa2",
+      "bytes": 1078,
+      "sha256": "c0d6b2584015dcf44d5c7284d9a06d95e7cb5f526d140b9bdf8a680393c89806",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "closureSource",
+      "gitBlob": "cd50c56e5e5bbe14ae48cb74c583774391dc0288",
+      "bytes": 1728,
+      "sha256": "75d784f28d09a30d3988b233b08a4ce9904ec6e6928d5060bbc76a4d6c582908",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "actualRefusalReview",
+      "gitBlob": "53855d294b942fc76644c99dcb8de626c7a87caa",
+      "bytes": 7957,
+      "sha256": "fb608f11d85185c507b845a2f662f74ea4c1e9d5ded52d0dcce63456fb313b32",
+      "fullReadbackExact": true
+    }
+  ],
+  "objectCount": 7,
+  "totalBytes": 21752,
+  "actualCollectorJob": "job_e5b78368e2f9",
+  "actualConclusion": "FAILED_BEFORE_MKDIR_AND_GET; KNOWN_CONTROLLER_PID_AND_PG_ABSENT_TWICE; ROOT_ABSENT_TWICE",
+  "sourceOrTestReplay": false,
+  "artifactGetCountByThisCollectionAgent": 0,
+  "retainedMetadataObjectsRecovered": 0,
+  "reasonNoMetadataRecovery": "The attempted collector created no target root or payload, so metadata recovery was not entered."
+}

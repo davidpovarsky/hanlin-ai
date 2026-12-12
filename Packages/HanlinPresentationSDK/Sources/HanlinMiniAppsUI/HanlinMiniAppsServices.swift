@@ -11,6 +11,7 @@ public struct HanlinMiniAppsServices {
     public let catalog: () async throws -> [HanlinMiniAppCatalogItem]
     public let launch: (HanlinMiniAppCatalogItem) async throws -> AnyView
     public let packageManagement: () throws -> AnyView
+    public let openInstance: (HanlinMiniAppCatalogItem, any HanlinMiniAppInstanceAccess) async throws -> HanlinMiniAppMountedInstance
 
     public enum IntegrationError: LocalizedError {
         case unavailable
@@ -32,12 +33,25 @@ public struct HanlinMiniAppsServices {
         let catalog = HanlinCanonicalMiniAppCatalog(discovery: discovery)
         self.catalog = { try await catalog.items() }
         self.launch = launch; self.packageManagement = packageManagement
+        self.openInstance = { _, _ in throw IntegrationError.unavailable }
     }
 
     public init(catalog: @escaping () async throws -> [HanlinMiniAppCatalogItem],
                  launch: @escaping (HanlinMiniAppCatalogItem) async throws -> AnyView,
                  packageManagement: @escaping () throws -> AnyView) {
         self.catalog = catalog; self.launch = launch; self.packageManagement = packageManagement
+        self.openInstance = { _, _ in throw IntegrationError.unavailable }
+    }
+
+    /// A composition root explicitly supplies the document-instance route.
+    /// Existing initializers remain source-compatible and refuse this new operation.
+    public init(catalog: @escaping () async throws -> [HanlinMiniAppCatalogItem],
+                launch: @escaping (HanlinMiniAppCatalogItem) async throws -> AnyView,
+                packageManagement: @escaping () throws -> AnyView,
+                openInstance: @escaping (HanlinMiniAppCatalogItem, any HanlinMiniAppInstanceAccess) async throws -> HanlinMiniAppMountedInstance) {
+        self.catalog = catalog; self.launch = launch; self.packageManagement = packageManagement
+        self.openInstance = openInstance
     }
 }
+
 #endif

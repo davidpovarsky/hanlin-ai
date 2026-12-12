@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "CORRECTED_BRIDGE_LOCALE_ACTUAL_AUTHOR_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "receipt": "6dd4e64c8a107ab17b5d0407cc9272ef92189908",
+  "members": [
+    {
+      "role": "baseline",
+      "kind": "full-job-log",
+      "git": "7e38fb8da0c622b72345dbd70589b7191aa2869f",
+      "bytes": 36568,
+      "sha256": "4fe745f28367c9ed45a28635ad11446a5a6a0b677a2e27ae60d9babd353ed2fa",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "candidate",
+      "kind": "full-job-log",
+      "git": "f4f43bff0f6888cf7e41d830394e51d2cd859f2f",
+      "bytes": 34282,
+      "sha256": "7d7226666af188c90ae84da5dfd2eddbfc35f55b9756d6c20d5596ad14f0c944",
+      "fullReadbackExact": true
+    },
+    {
+      "name": "terminal-provider",
+      "git": "6670f2e616b9244bea05f583b693963f314e6435",
+      "bytes": 48766,
+      "sha256": "a9cdcf230378cbd0500d47d3877b77ae77f0aeb3ef2a34adf146539086b671ed",
+      "fullReadbackExact": true
+    },
+    {
+      "name": "artifact-raw-custody",
+      "git": "1fabacaf30f20d7692c6004b99dd5f2e274b871d",
+      "bytes": 10963,
+      "sha256": "9c85423ab8b8396560e1d466f6e2da6d623d4eddf403e8068cb2efff5fb26c94",
+      "fullReadbackExact": true
+    },
+    {
+      "name": "artifact-reader-terminal",
+      "git": "44483de360b68258a6bd11ce0ac7a87287500ada",
+      "bytes": 3039,
+      "sha256": "3b51fc51e2b353e9f252c9f0685335435ab3b8410a855b8efc58b376237e48db",
+      "fullReadbackExact": true
+    },
+    {
+      "git": "6dd4e64c8a107ab17b5d0407cc9272ef92189908",
+      "bytes": 32098,
+      "sha256": "9f6a55da990299bcaca4153f6cc3760f44d64589e077be44d16673d51f5f3986",
+      "fullReadbackExact": true,
+      "name": "actual-comparison-receipt"
+    }
+  ],
+  "totalPayloadBytes": 165716,
+  "verification": {
+    "eachPublishedAndFullyFetched": true,
+    "gitSha256AndUtf8LengthExact": true,
+    "allSixRawArtifactMemberBytesShaGitAndCrcExact": true,
+    "allSixWholeConsoleTimestampOnlyJoins": true,
+    "exactQAHeadsAndEventWorkflowAttemptJoined": true,
+    "normalExpectedShaRefUpdatesJoined": true,
+    "sameFinalFixtureAndOnlyProductionDifferenceJoined": true
+  },
+  "actual": {
+    "baseline": {
+      "run": 48931041235,
+      "head": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+      "result": "FAIL_EXPECTED_FOUR_LOOKUP_ISSUES"
+    },
+    "candidate": {
+      "run": 48931043256,
+      "head": "454832f1b8bab96d47abae82519f784a397955c2",
+      "result": "PASS_TWO_SELECTED_DECLARATIONS_THREE_PARAMETERIZED_CASES"
+    },
+    "bothNode": "PASS_9_FAIL_0_SKIP_0_CANCEL_0_TODO_0"
+  },
+  "originalFailures": {
+    "runs": [
+      48929206047,
+      48929208447
+    ],
+    "remainFailed": true
+  },
+  "independentPeer": "PENDING_SOURCE_AGENT",
+  "newDispatchBeyondAuthorizedPair": false,
+  "fullPackageOrDeviceAcceptance": false
+}

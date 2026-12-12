@@ -1,0 +1,95 @@
+{
+  "schema": "hanlin-contextual-snippet-guide-author-readback/v1",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedFailureBase": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+  "currentBase": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+  "allThreeCurrentPreimagesWholeExact": true,
+  "status": "SOURCE_ONLY_SEALED_PENDING_PEER_AND_ACTUAL_TEST",
+  "members": [
+    {
+      "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+      "gitBlob": "db3c6b94cb54fb5522c33fb883606d4077c9c47a",
+      "bytes": 14819,
+      "sha256": "ad60d1d40ce5f6e01aebb626687e6269cfc29b19944eb850af1a2a5d4a64ce55",
+      "mode": "100644",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/authoring-examples.json",
+      "gitBlob": "12001153b5a61ede6d9e4d13cddc988540995eff",
+      "bytes": 5459,
+      "sha256": "d8469b87a409b1a627ee2883215a06d83ac7776e9f95dc0e9187559fcbd6a6c3",
+      "mode": "100644",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "gitBlob": "0f6ea97f6a5700684c947b5ecd2774e358a68c60",
+      "bytes": 33826,
+      "sha256": "bc5b9c84ac73424152978f313efe67d3da0f65a73d919461d24bf4cdcd8cff16",
+      "mode": "100644",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "SOURCE.patch",
+      "gitBlob": "adcf65e312bec122db864415491ed531b5f0f0c7",
+      "bytes": 4738,
+      "sha256": "09d5bf0d03257616a80e2c8c42d37a54a6874a3024eaa9a816aa93e8f142fa77",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "INPUT-MANIFEST.json",
+      "gitBlob": "f1ea36be0a8aba998b36dcf7bc06cab865f23126",
+      "bytes": 5448,
+      "sha256": "0e2ed5305a556bcff57a61b78d1df9a4c9d954e55d78f39c5e0c1d08fd48540c",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "SOURCE-RECEIPT.json",
+      "gitBlob": "087d14923d9a5c591d91d378ac9d67ba76c30525",
+      "bytes": 37022,
+      "sha256": "630037fb926a1ab4fccd7ba2caaf6f4f71fd67d2c7b4b3c692a2476149ed1c69",
+      "fullReadbackExact": true
+    }
+  ],
+  "counts": {
+    "payloadObjects": 6,
+    "payloadBytes": 101312
+  },
+  "sourceChecks": {
+    "completeSequentialInverseGroups": 4,
+    "strictPatchFiles": 3,
+    "strictPatchHunks": 4,
+    "wholePatchForwardAndReverse": true,
+    "rawGuideFragmentsPreserved": {
+      "firstBytes": 69,
+      "secondBytes": 105
+    },
+    "originalServiceTestPrefixBytes": 31705,
+    "original19NamesAndBodiesPreserved": true,
+    "newTestCount": 20,
+    "checker840cWholeExact": true,
+    "focusedInputFiles": 10,
+    "focusedInputBytes": 170052
+  },
+  "compilerCustody": {
+    "receipt": {
+      "gitBlob": "1b80c3b88ae3ae8ba804f4664af6d68811907e37",
+      "bytes": 33731,
+      "sha256": "f62a057b25d419e71dabdef090c9cb0975c879e2e91ec33cb9e963e7ee3e47d6"
+    },
+    "descriptor": {
+      "path": "docs/widget-engines/evidence/api110-sdk-staging01/miniapp-sdk.json",
+      "gitBlob": "fb357d56202927a2b5e5607a826677dd8bc1cd79",
+      "bytes": 133547,
+      "sha256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d"
+    },
+    "all146CompilerRowsExactToDescriptor": true,
+    "freshPhysicalReadBy": "/root",
+    "sourceOnlyJoinBy": "/root/miniapps_share",
+    "compilerExecutionByAuthor": false
+  },
+  "peerAtSnapshot": "Presentation reports operative source-clear; final durable membership is pending and remains a separate object.",
+  "executionBoundary": "No host, compiler, test, AST/import, ref, workflow or credential action by this author. The two guide exclusions remain NOT_RUN in840c; the added canonical compiler test has its own original execution gate. No oldca9 staged archive is relabelled as new guide acceptance."
+}

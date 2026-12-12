@@ -166,6 +166,61 @@ struct HanlinMiniAppCoreTests {
         }
     }
 
+    @Test("A route accepts its declared capabilities and preserves authorization, replacement, and unregister")
+    func brokerCapabilitySet() async throws {
+        let caller = try HanlinAppID(validating: "demo.caller")
+        let target = try HanlinAppID(validating: "demo.target")
+        let action = try HanlinActionID(validating: "share.value")
+        let firstCapability = try HanlinCapabilityID(validating: "inter-app.share")
+        let secondCapability = try HanlinCapabilityID(validating: "inter-app.reply")
+        let broker = HanlinMiniAppRequestBroker(
+            limits: .personalHost,
+            authorizer: { $0.caller == caller && $0.target == target }
+        )
+        await broker.registerCapabilities(target: target, action: action,
+                              capabilities: [firstCapability, secondCapability]) { request in
+            .string(request.capability.rawValue)
+        }
+        let allowed = [firstCapability, secondCapability].map { capability in
+            HanlinMiniAppRequest(caller: caller, target: target, action: action,
+                                capability: capability, payload: .null)
+        }
+        for request in allowed {
+            let response = try await broker.request(request)
+            #expect(response.requestID == request.id)
+            #expect(response.value == .string(request.capability.rawValue))
+        }
+
+        let undeclared = HanlinMiniAppRequest(
+            caller: caller, target: target, action: action,
+            capability: try HanlinCapabilityID(validating: "inter-app.other"), payload: .null
+        )
+        await #expect(throws: HanlinMiniAppRequestError.capabilityMismatch) {
+            try await broker.request(undeclared)
+        }
+        let unauthorized = HanlinMiniAppRequest(
+            caller: try HanlinAppID(validating: "demo.other"), target: target, action: action,
+            capability: firstCapability, payload: .null
+        )
+        await #expect(throws: HanlinMiniAppRequestError.unauthorized) {
+            try await broker.request(unauthorized)
+        }
+
+        // The original single-capability API replaces the complete prior route.
+        await broker.register(target: target, action: action, capability: secondCapability) { _ in
+            .string("replacement")
+        }
+        await #expect(throws: HanlinMiniAppRequestError.capabilityMismatch) {
+            try await broker.request(allowed[0])
+        }
+        #expect(try await broker.request(allowed[1]).value == .string("replacement"))
+
+        await broker.unregister(target: target, action: action)
+        await #expect(throws: HanlinMiniAppRequestError.routeNotFound) {
+            try await broker.request(allowed[1])
+        }
+    }
+
     @Test("Per-entrypoint engine resolution works for hybrid descriptors")
     func hybridPerEntrypointResolution() throws {
         let appID = try HanlinAppID(validating: "demo.hybrid")

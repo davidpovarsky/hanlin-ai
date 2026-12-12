@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ACTUAL_ORIGINAL_DONOR_PAIR_RED_GREEN_AND_CUSTODY_REVIEW",
+  "reviewer": "/root/presentation_sdk",
+  "verdict": "CLEAR_ACTUAL_TWO_SELECTED_DONOR_REGRESSIONS",
+  "sourceCorrectionRequested": false,
+  "evidence": {
+    "originalResult": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "a4efd8bed1c06039844dba7498695cf672a2da56",
+      "bytes": 16104,
+      "sha256": "927ead0ce53ba12d582a9dafa9ee32432c1bee6b8df08b3c6acac5c02c50a7c6"
+    },
+    "independentPhysicalReadback": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "92919cee3368506eb6bf007cb9feb3318275c485",
+      "bytes": 2636,
+      "sha256": "3edeb18fa2b343b562e46fc1d732004d115bae77fc70adfa09cbf1c3c30c80ed"
+    },
+    "separateEnginePointerObservation": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b5b55298edadd984ec9c199c6a72d329f9eedb06",
+      "bytes": 12355,
+      "sha256": "eb044ae3142578db187b113835dd3f844ba8e14b0201060bebad9b1526ea1611"
+    },
+    "productPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "8bc5f0f1de5636c2a73bafef6df5d4d45d13cd45",
+      "bytes": 52948,
+      "sha256": "77b49ec6c2501fbdaa163d93c80b832308a994a3e77072b533edeedfef852c73",
+      "fullReadbackExact": true
+    },
+    "runnerPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "10c87eca8379e6f1ffa0c10847ab553d97aee1d1",
+      "bytes": 21096,
+      "sha256": "c2ada54b8842c8c476da9527b489008c178566f2e77535d156575dbb543c1341",
+      "fullReadbackExact": true
+    },
+    "sourceReceipt": "cd837f084bed095ef5633980f8cc5963fb45e05c",
+    "runnerGit": "2ffe9e134e3fd861c4d0b50223ea4e9d8e568ae4",
+    "runnerReceipt": "d7878ba7f4b0335b283b2af3f13d2685b5de4f78",
+    "priorActualQualification": "6aa1945f8e41a4f0595f8eacc21d6549355fcf52"
+  },
+  "executedScope": {
+    "fixedBase": "cbec99b2e6d94b7706eb9ac031ac80d739b0b43a",
+    "job": "job_e7396d85a8e5",
+    "jobStartedUTC": "2026-12-11T18:27:44.101911+00:00",
+    "jobFinishedUTC": "2026-12-11T18:28:08.564093+00:00",
+    "sentinelNaturalExit": 0,
+    "root": "/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01",
+    "uid": 999,
+    "python": "Python 3.12.3",
+    "git": "git version 2.43.0",
+    "sourceProductionBaseline": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+    "sourceProductionCandidate": "b941d413b9b5016bddf4a430de34d846b6071130",
+    "sameFinalTest": "1ae14fb6db4b8b0e34796b6c581db0e3e86d47ae",
+    "originalArgv": [
+      "/usr/local/bin/node",
+      "--test",
+      "--test-name-pattern=^(?:NativeScript retains packages resolved through a genuine runtime loader|NativeScript includes explicit SDK declaration roots for ESM and CommonJS types)$",
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+    ]
+  },
+  "independentActualChecks": {
+    "sourceReceipt": true,
+    "productPeer": true,
+    "fixedBase": true,
+    "rootExact": true,
+    "uid": true,
+    "initialFloor": true,
+    "recordedFinalFree": true,
+    "sourceInverseRows": true,
+    "naturalOuter": true,
+    "runner": true,
+    "resultReadback": true,
+    "all24SourceFilesRechecked": true,
+    "originalControllerLimitExplicit": true,
+    "twoClosureSamples": true,
+    "retainedEvidence": true,
+    "ownedLogicalExact": true,
+    "actualAllocationCoversLogical": true
+  },
+  "runs": [
+    {
+      "role": "baseline",
+      "pid": 1391866,
+      "returncode": 1,
+      "durationSeconds": 7.067031889106147,
+      "counts": {
+        "tests": 2,
+        "suites": 0,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "methodNames": [
+        "NativeScript retains packages resolved through a genuine runtime loader",
+        "NativeScript includes explicit SDK declaration roots for ESM and CommonJS types"
+      ],
+      "inputs": 12,
+      "sourceBytes": 301614,
+      "inputsOrderedExact": true,
+      "nodeBeforeAfterExact": true,
+      "compiler146BeforeAfterExact": true,
+      "tmpEmpty": true,
+      "processGroupAbsent": true,
+      "stdoutBytes": 3436,
+      "stdoutSHA256": "8f72ff2676935396c86856dc0b2c7ce131ebcae6e1bdf62e5ef3e9eee8738625",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "role": "candidate",
+      "pid": 1391917,
+      "returncode": 0,
+      "durationSeconds": 9.234545612009242,
+      "counts": {
+        "tests": 2,
+        "suites": 0,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "methodNames": [
+        "NativeScript retains packages resolved through a genuine runtime loader",
+        "NativeScript includes explicit SDK declaration roots for ESM and CommonJS types"
+      ],
+      "inputs": 12,
+      "sourceBytes": 301867,
+      "inputsOrderedExact": true,
+      "nodeBeforeAfterExact": true,
+      "compiler146BeforeAfterExact": true,
+      "tmpEmpty": true,
+      "processGroupAbsent": true,
+      "stdoutBytes": 306,
+      "stdoutSHA256": "5db9d345d60127a1b7e76a41d6e2c9f9c9eed8efb67ecf54849bf98e2ac1b709",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "failureClassification": [
+    {
+      "name": "NativeScript retains packages resolved through a genuine runtime loader",
+      "actual": "INTENDED_BASELINE_REGRESSION",
+      "marker": "RESOLVED_RUNTIME_PACKAGE_NOT_COPIED",
+      "reason": "The real baseline build succeeds with no diagnostics, then the unchanged assertion finds the package manifest missing from the sibling prepared output. This reaches the regression assertion rather than failing on setup, import or compilation.",
+      "sourceAssertionLine": 1109,
+      "sourceAssertion": "  assert.equal(manifestExists, true, JSON.stringify({marker: 'RESOLVED_RUNTIME_PACKAGE_NOT_COPIED', report}));",
+      "baselineReport": {
+        "schemaVersion": 1,
+        "engine": "nativescript",
+        "operation": "build",
+        "succeeded": true,
+        "diagnostics": [],
+        "sourceRoot": "/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01/baseline/tmp/hanlin-authoring-33LwZN/project",
+        "sdk": {
+          "packageVersions": {
+            "typescript": "6.0.3",
+            "@nativescript/core": "9.1.0",
+            "@nativescript/ios": "9.1.0"
+          },
+          "manifestSHA256": "4a0cf0466d4a7a626985c914d51a68aed8da0d72ff94334cbf88217cbfd23ebe",
+          "compilerVersion": "6.0.3"
+        },
+        "typecheck": {
+          "strict": true,
+          "checkJs": false,
+          "skipLibCheck": false,
+          "dependencyDeclarationsChecked": true
+        },
+        "preparedPackagePath": "/dev/shm/shortcuts-miniapps-donor-pair-3be487f3-01/baseline/tmp/hanlin-authoring-33LwZN/prepared-loader-resolve"
+      }
+    },
+    {
+      "name": "NativeScript includes explicit SDK declaration roots for ESM and CommonJS types",
+      "actual": "INTENDED_BASELINE_REGRESSION",
+      "marker": "SDK_DECLARATION_ROOTS_NOT_INCLUDED",
+      "reason": "The real baseline validation reports absent explicit SDK declarations. Actual diagnostics are TS2552 for the ESM type with a spelling suggestion and TS2304 for the CommonJS type. This is the intended missing-root failure; no particular diagnostic number had been required by the source peer.",
+      "sourceAssertionLine": 1152,
+      "sourceAssertion": "  assert.equal(validation.succeeded, true, JSON.stringify({marker: 'SDK_DECLARATION_ROOTS_NOT_INCLUDED', validation}));",
+      "diagnostics": [
+        {
+          "code": "TS2552",
+          "category": "error",
+          "message": "Cannot find name 'SdkExplicitESMValue'. Did you mean 'SdkExplicitLegacyValue'?",
+          "file": "index.ts",
+          "line": 1,
+          "column": 12,
+          "endLine": 1,
+          "endColumn": 31
+        },
+        {
+          "code": "TS2304",
+          "category": "error",
+          "message": "Cannot find name 'SdkExplicitCommonJSValue'.",
+          "file": "index.ts",
+          "line": 2,
+          "column": 15,
+          "endLine": 2,
+          "endColumn": 39
+        }
+      ]
+    }
+  ],
+  "candidateMeaning": {
+    "bothExactNamedCallbacksPass": true,
+    "callbackCoverage": [
+      "Runtime-loader .resolve package is discovered, copied exactly and loaded from the sibling output while an ordinary local .resolve remains ordinary data.",
+      "Explicit external SDK .d.ts/.d.mts/.d.cts declarations survive original validation and emission, preserve all input/source bytes and produce the expected runnable output."
+    ],
+    "selected": 2,
+    "sourceDeclared": 43,
+    "other41": "UNSELECTED; not skipped and not reaccepted",
+    "all43Accepted": false,
+    "fullHostAccepted": false
+  },
+  "inputAndRuntimeCustody": {
+    "sourceRowsPerPhase": 12,
+    "baselineSourceBytes": 301614,
+    "candidateSourceBytes": 301867,
+    "allOrderedPathGitByteSHAJoinsToReviewedRunner": true,
+    "independentSourceFilesRechecked": 24,
+    "sourceInputVectorSHA256": {
+      "baseline": "080bc2600dbac9ed65fbe70268491b1395cdaaad73d383d2a6320c2a7ba4e1ff",
+      "candidate": "0cba24b4223a7d0de356de1687ca54d48a9048be5de2126c6f403944b388dee9"
+    },
+    "sameTestAndTenDependencies": true,
+    "rootWholeInverseChecks": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "groups": 3,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "groups": 1,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      }
+    ],
+    "node": {
+      "path": "/usr/local/bin/node",
+      "resolvedPath": "/opt/nodejs/bin/node",
+      "bytes": 126816376,
+      "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "version": "v24.22.0"
+    },
+    "compiler": {
+      "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+      "files": 146,
+      "bytes": 24357235,
+      "originalProvenance": "1b80c3b88ae3ae8ba804f4664af6d68811907e37",
+      "actualChecks": "All rows exact before and after both phases; full runtime return records identical; the runner source supplying those checks is separately whole-byte reviewed."
+    },
+    "rawLogs": [
+      {
+        "role": "baseline",
+        "stream": "stdout",
+        "bytes": 3436,
+        "sha256": "8f72ff2676935396c86856dc0b2c7ce131ebcae6e1bdf62e5ef3e9eee8738625"
+      },
+      {
+        "role": "baseline",
+        "stream": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "candidate",
+        "stream": "stdout",
+        "bytes": 306,
+        "sha256": "5db9d345d60127a1b7e76a41d6e2c9f9c9eed8efb67ecf54849bf98e2ac1b709"
+      },
+      {
+        "role": "candidate",
+        "stream": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "physicalClosure": {
+    "observerPID": 1392237,
+    "atUTC": "2026-12-11T18:30:05.795699+00:00",
+    "observations": [
+      {
+        "atUTC": "2026-12-11T18:30:05.386974+00:00",
+        "knownChildren": [
+          {
+            "pid": 1391866,
+            "pidAbsent": true,
+            "processGroupAbsent": true
+          },
+          {
+            "pid": 1391917,
+            "pidAbsent": true,
+            "processGroupAbsent": true
+          }
+        ],
+        "exactControllerCommandMatches": [],
+        "ownedWorkingDirectoryProcessMatches": []
+      },
+      {
+        "atUTC": "2026-12-11T18:30:05.795654+00:00",
+        "knownChildren": [
+          {
+            "pid": 1391866,
+            "pidAbsent": true,
+            "processGroupAbsent": true
+          },
+          {
+            "pid": 1391917,
+            "pidAbsent": true,
+            "processGroupAbsent": true
+          }
+        ],
+        "exactControllerCommandMatches": [],
+        "ownedWorkingDirectoryProcessMatches": []
+      }
+    ],
+    "controllerPID": "NOT_CAPTURED; first independent exact-command scan at18:28:27 foundnone afternatural24.46s terminal",
+    "controllerBoundary": "No controller PID was captured before termination. The available record is Sentinel natural exit 0, subsequent absence of the exact controller command and owned-working-directory process matches, and two absent PID/PG samples for each of the two known test children. No numeric controller PID or stronger retrospective closure is invented.",
+    "retainedAllocatedBytes": 679936,
+    "retainedEvidenceNotFreed": true,
+    "forecastReturnRecorded": true
+  },
+  "resourceScope": {
+    "originalSharedDeadlineSeconds": 50,
+    "originalChildWaitSeconds": 15,
+    "originalTermWaitSeconds": 2,
+    "originalKillWaitSeconds": 2,
+    "bothNaturalChildrenBelowOriginalWait": true,
+    "freeBefore": 2760757248,
+    "freeAfterObserved": 2760093696,
+    "closureTmpfsFree": 2760077312,
+    "initialStrictFloorPassed": true,
+    "afterFreeIsObservationNotNewGuard": true,
+    "ownedLogicalBytesBeforeResult": 607223,
+    "resultBytes": 16104,
+    "logicalSourceAndLogsReconciledExactly": true,
+    "physicalAllocatedBytes": 679936,
+    "noPeakRSSClaim": true,
+    "noNewMemoryOrCaptureCapClaim": true,
+    "noTimingTransferToFutureRuns": true
+  },
+  "separateHostArtifactPointerAddendum": {
+    "previousActualHostPeer": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "db36c139711bfd79b66087e4fafbca1d55570a04",
+      "bytes": 24421,
+      "sha256": "c310ee0d90ba384b242afb4cc4f775a20d1ddc28d23679844267ba4e304dfba6",
+      "fullReadbackExact": true
+    },
+    "record": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b5b55298edadd984ec9c199c6a72d329f9eedb06",
+      "bytes": 12355,
+      "sha256": "eb044ae3142578db187b113835dd3f844ba8e14b0201060bebad9b1526ea1611"
+    },
+    "join": {
+      "checks": {
+        "descriptorPhysicalGitJoin": true,
+        "descriptorInputJoin": true,
+        "unpublishedExplicit": true,
+        "threeCurrentEngines": true,
+        "allEnginePointersRelative": true,
+        "priorStageOnlyScriptwidget": true,
+        "oldStageManifestIdentity": true,
+        "runCompilerRemainsOldQualifiedStage": true,
+        "noStagedCurrentExpoClaim": true
+      },
+      "record": "b5b55298edadd984ec9c199c6a72d329f9eedb06",
+      "descriptorGit": "da8d135728b4bb5d2ce807a7f6b174c4812612fe",
+      "inputSHA256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+      "currentArchiveEngines": {
+        "expo": {
+          "toolingRoot": "expo",
+          "tsconfigPath": "expo/tsconfig.json",
+          "typescriptPath": "expo/node_modules/typescript/lib/typescript.js",
+          "typescript": {
+            "packageName": "@typescript/typescript6",
+            "packageVersion": "6.0.2",
+            "compilerVersion": "6.0.3"
+          },
+          "installation": {
+            "inputs": {
+              "schemaVersion": 1,
+              "packageSHA256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+              "lockSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+              "policySHA256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+              "node": "24.5.0",
+              "platform": "linux",
+              "architecture": "x64"
+            },
+            "files": 19598,
+            "contentSHA256": "8b67f9dc25408ef7294bf7a25e38d0157f9aeabce81ca8421880cd9b24a783a6"
+          },
+          "typeCheckingPolicy": {
+            "strictSource": true,
+            "checkOriginalDeclarationBodies": true,
+            "explanation": "Original declarations and source are checked."
+          },
+          "systemSurfaceRuntime": "declarations-only",
+          "nativeHostRebuildRequired": true
+        },
+        "nativescript": {
+          "toolingRoot": "nativescript",
+          "tsconfigPath": "nativescript/tsconfig.json",
+          "typescriptPath": "nativescript/node_modules/typescript/lib/typescript.js",
+          "typescript": {
+            "packageName": "typescript",
+            "packageVersion": "5.9.3",
+            "compilerVersion": "5.9.3"
+          },
+          "installation": {
+            "inputs": {
+              "schemaVersion": 1,
+              "packageSHA256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b",
+              "lockSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+              "policySHA256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+              "node": "24.5.0",
+              "platform": "linux",
+              "architecture": "x64"
+            },
+            "files": 5969,
+            "contentSHA256": "8d43f75c06f7402781e73d28a7994592ea2816a8b88255abd964184e9e780ea3"
+          },
+          "typeCheckingPolicy": {
+            "strictSource": true,
+            "checkOriginalDeclarationBodies": false,
+            "explanation": "Original NativeScript consumer mode: source is strict; original declaration bodies are not revalidated. Set skipLibCheck:false for SDK declaration diagnostics."
+          },
+          "systemSurfaceRuntime": "declarations-only",
+          "nativeHostRebuildRequired": true
+        },
+        "scriptwidget": {
+          "toolingRoot": "scriptwidget",
+          "tsconfigPath": "scriptwidget/tsconfig.json",
+          "typescriptPath": "expo/node_modules/typescript/lib/typescript.js",
+          "typescript": {
+            "packageName": "@typescript/typescript6",
+            "packageVersion": "6.0.2",
+            "compilerVersion": "6.0.3"
+          },
+          "systemSurfaceRuntime": "declarations-only"
+        }
+      },
+      "priorStage": {
+        "root": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01",
+        "manifestBytes": 133547,
+        "manifestSHA256": "df5bdade6867f78f9cbcd85af7fa8fd6a01e07d9593303a861b22cc5588b856d",
+        "inputSHA256": "28e866d5ad5cfc530941ba755dc01fec271e4d9a25d1da1302cb636bb93e10bf",
+        "engines": [
+          "scriptwidget"
+        ],
+        "compilerPath": "scriptwidget/typescript/lib/typescript.js",
+        "typescript": {
+          "packageName": "@typescript/typescript6",
+          "packageVersion": "6.0.2",
+          "compilerVersion": "6.0.3"
+        },
+        "scope": "Path and manifest observation only; no fullSDK requalification or transfer grant"
+      }
+    },
+    "conclusions": [
+      "This closes the prior peer's pending detailed engine-pointer observation only. Current descriptor da8d and input4de remain tied to the verified7c CI archive and are not a newly hydrated source tree.",
+      "The current archive's Expo TypeScript path is MiniAppSDK/expo/node_modules/typescript/lib/typescript.js, with @typescript/typescript6 package6.0.2/compiler6.0.3. Its recorded original installation is Linux x64 using Node24.5.0. The current archive's ScriptWidget engine points to that same Expo compiler.",
+      "The current archive's NativeScript engine separately records its own TypeScript5.9.3 and its original source-strict/declaration-body consumer policy. These metadata do not change the compiler used by the two portable callbacks.",
+      "The previously owned API110 physical stage records only the ScriptWidget engine, input28e866 and descriptor df5bd. It has no staged Expo engine. Its genuine TypeScript6.0.3 compiler is the one authenticated before and after this portable run.",
+      "All system-surface runtime descriptors remain declarations-only and native dependency changes retain the rebuild requirement. Pointer availability is not native framework, fixture, UI, Shortcuts or Share execution.",
+      "No archive download, extraction, transfer grant or cross-source use for Notebook473 is inferred."
+    ]
+  },
+  "limits": [
+    "Reviewer independently read the complete immutable result, raw outputs embedded within it, closure envelope and engine-pointer record. Reviewer performed no host, compiler, test or archive operation.",
+    "The red/green conclusion comes from exact named raw assertions and the candidate report, not the outer wrapper's natural zero.",
+    "These are two original fixtures over the unreferenced composed pair on cbec. No entire new branch or full Host/native cohort is accepted.",
+    "The 41 existing callbacks remain unselected in this run. Current7c full Host evidence is a separate source/evidence scope.",
+    "Ownership/resources for later work must be freshly joined; retained evidence bytes remain allocated. No persistent grant or budget relaxation follows.",
+    "Root alone owns source integration, branch/ref updates and any original CI dispatch."
+  ],
+  "operations": {
+    "metadataAndUTF8EvidenceReads": true,
+    "pureJSComparisonOnly": true,
+    "hostCalls": 0,
+    "productExecution": 0,
+    "testReplay": 0,
+    "CI": 0,
+    "archiveDownloadOrExtraction": 0,
+    "refs": 0,
+    "grants": 0,
+    "writeScope": "One unreferenced immutable peer with full readback."
+  }
+}

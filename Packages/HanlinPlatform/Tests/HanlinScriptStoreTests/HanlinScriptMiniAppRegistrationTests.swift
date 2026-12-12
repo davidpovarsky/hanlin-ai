@@ -917,4 +917,195 @@ struct HanlinScriptMiniAppRegistrationTests {
             grantedCapabilities: [try .init(validating: "inter-app.share")], manifest: manifest)
     }
 
+    @Test("Plural action capabilities retain order, emptiness, duplicates, grants and contracts",
+          arguments: [HanlinRuntimeProfile.hanlinExpo, .hanlinNativeScript])
+    func preparedActionPluralCapabilitiesPreserveContracts(runtime: HanlinRuntimeProfile) async throws {
+        let bundle = runtime == .hanlinNativeScript ? "bundle.mjs" : "bundle.js"
+        let entries = [
+            HanlinPackageEntrypointDescriptor(
+                id: "app", kind: .app, sourcePath: "source/\(bundle)",
+                supportedContexts: [.mainApplication], runtimePolicyID: "foreground-app-v1",
+                runtimeProfile: runtime, compatibility: .supported),
+            HanlinPackageEntrypointDescriptor(
+                id: "hostServicesEcho", kind: .appIntent, sourcePath: "source/\(bundle)",
+                supportedContexts: [.appIntent, .mainApplication], runtimePolicyID: "prepared-foreground-action-v1",
+                runtimeProfile: runtime, compatibility: .supported)
+        ]
+        let input = try HanlinJSONValue.decodeCanonicalJSON(Data(
+            #"{"type":"object","properties":{"ordinal":{"type":"integer"}}}"#.utf8))
+        let output = try HanlinJSONValue.decodeCanonicalJSON(Data(
+            #"{"type":"object","properties":{"reference":{"const":9007199254740993}},"required":["reference"]}"#.utf8))
+        let declaredArrays: [[String]] = [
+            ["storage", "inter-app.share"], ["inter-app.share", "storage"],
+            [], ["storage", "storage", "inter-app.share"], [String(repeating: "a", count: 255)]
+        ]
+        for declared in declaredArrays {
+            let snapshot = try preparedActionSnapshot(entrypoints: entries, runtime: runtime, actions: [
+                .object(["id": .string("hostServicesEcho"), "handler": .string(bundle),
+                         "capabilities": .array(declared.map { .string($0) }),
+                         "inputSchema": input, "outputSchema": output])
+            ])
+            let descriptor = try snapshot.appDescriptor()
+            let catalog = HanlinCanonicalMiniAppCatalog(
+                discovery: HanlinScriptPackageDiscovery(snapshots: [snapshot]))
+            let items = try await catalog.items()
+            #expect(items.count == 1)
+            let item = try #require(items.first)
+            #expect(item.id == snapshot.appID)
+            let restored = try HanlinAppDescriptor.decodeAndValidate(descriptor.canonicalJSONData())
+            #expect(snapshot.grantedCapabilities.map(\.rawValue).sorted() == ["inter-app.share"])
+            for projected in [descriptor, item.descriptor, restored] {
+                #expect(projected.capabilities.map(\.id.rawValue) == ["inter-app.share"])
+                #expect(projected.supportedExposures == [.foregroundApp, .appIntent])
+                #expect(projected.entryPoints.map(\.handler) == ["source/\(bundle)", "source/\(bundle)"])
+                #expect(projected.entryPoints.compactMap(\.runtimeProfile) == [runtime, runtime])
+                #expect(projected.actions.count == 1)
+                let action = try #require(projected.actions.first)
+                #expect(action.id.rawValue == "hostServicesEcho")
+                #expect(action.capabilities.map(\.rawValue) == declared)
+                #expect(action.handler == "source/\(bundle)")
+                #expect(action.risk == .read)
+                #expect(try action.inputSchema.canonicalJSONData() == Data(
+                    #"{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"ordinal":{"type":"integer"}},"type":"object"}"#.utf8))
+                let actualOutput = try #require(action.outputSchema)
+                #expect(try actualOutput.canonicalJSONData() == Data(
+                    #"{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"reference":{"const":9007199254740993}},"required":["reference"],"type":"object"}"#.utf8))
+            }
+        }
+    }
+
+    @Test("Explicit plural capabilities override every legacy singular shape without union",
+          arguments: [#""network.fetch""#, #""Storage""#, "null", "true", "0", "[]", "{}"])
+    func preparedActionPluralCapabilitiesTakePrecedence(singularJSON: String) throws {
+        let singular = try HanlinJSONValue.decodeCanonicalJSON(Data(singularJSON.utf8))
+        for declared in [["storage", "inter-app.share"], []] {
+            let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
+                .object(["id": .string("hostServicesEcho"), "capability": singular,
+                         "capabilities": .array(declared.map { .string($0) })])
+            ])
+            let descriptor = try snapshot.appDescriptor()
+            let action = try #require(descriptor.actions.first)
+            #expect(action.capabilities.map(\.rawValue) == declared)
+            #expect(descriptor.capabilities.map(\.id.rawValue) == ["inter-app.share"])
+        }
+    }
+
+    @Test("Absent plural capabilities preserve valid legacy singleton identifiers",
+          arguments: ["storage", "inter-app.share", "network.fetch", String(repeating: "a", count: 255)])
+    func preparedActionLegacyCapabilitySingletonsRemainExact(capability: String) throws {
+        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
+            .object(["id": .string("hostServicesEcho"), "capability": .string(capability)])
+        ])
+        let descriptor = try snapshot.appDescriptor()
+        let action = try #require(descriptor.actions.first)
+        #expect(action.capabilities.map(\.rawValue) == [capability])
+        #expect(descriptor.capabilities.map(\.id.rawValue) == ["inter-app.share"])
+    }
+
+    @Test("Absent plural capabilities preserve all legacy missing, type and invalid-ID fallbacks",
+          arguments: ["absent", "null", "true", "0", "[]", "{}", #""""#, #""Storage""#,
+                      #"" storage""#, #""storage..read""#, #""תוכן""#,
+                      "\"" + String(repeating: "a", count: 256) + "\""])
+    func preparedActionLegacyCapabilityFallbacksRemainExact(singularJSON: String) throws {
+        var action: HanlinObject<HanlinJSONValue> = ["id": .string("hostServicesEcho")]
+        if singularJSON != "absent" {
+            action["capability"] = try HanlinJSONValue.decodeCanonicalJSON(Data(singularJSON.utf8))
+        }
+        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [.object(action)])
+        let descriptor = try snapshot.appDescriptor()
+        let registered = try #require(descriptor.actions.first)
+        #expect(registered.capabilities.map(\.rawValue) == ["inter-app.share"])
+        #expect(descriptor.capabilities.map(\.id.rawValue) == ["inter-app.share"])
+    }
+
+    @Test("Present non-array action capabilities reject registration even with a valid singular",
+          arguments: ["null", #""storage""#, "true", "0", "{}"])
+    func preparedActionPluralCapabilityContainersRejectMalformedValues(json: String) throws {
+        let value = try HanlinJSONValue.decodeCanonicalJSON(Data(json.utf8))
+        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
+            .null,
+            .object(["id": .string("invalid action"), "capabilities": .null]),
+            .object(["id": .string("hostServicesEcho"), "capability": .string("inter-app.share"),
+                     "capabilities": value])
+        ])
+        do {
+            _ = try snapshot.appDescriptor()
+            Issue.record("A present malformed plural field must not fall back to the singular capability")
+        } catch HanlinContractError.invalidManifest(let issues) {
+            #expect(issues.count == 1)
+            #expect(issues.first?.code == .invalidSchema)
+            #expect(issues.first?.path == "actions[2].capabilities")
+        }
+    }
+
+    @Test("Every plural capability member must be a string without partial-list recovery",
+          arguments: ["null", "true", "0", "{}", "[]"])
+    func preparedActionPluralCapabilityMembersRejectMalformedValues(json: String) throws {
+        let value = try HanlinJSONValue.decodeCanonicalJSON(Data(json.utf8))
+        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
+            .bool(false),
+            .object(["id": .string("hostServicesEcho"), "capability": .string("inter-app.share"),
+                     "capabilities": .array([.string("storage"), value])])
+        ])
+        do {
+            _ = try snapshot.appDescriptor()
+            Issue.record("An invalid member must reject the whole action instead of keeping valid members")
+        } catch HanlinContractError.invalidManifest(let issues) {
+            #expect(issues.count == 1)
+            #expect(issues.first?.code == .invalidSchema)
+            #expect(issues.first?.path == "actions[1].capabilities[1]")
+        }
+    }
+
+    @Test("Plural capability identifiers propagate the original typed error without normalization",
+          arguments: ["", "Storage", " storage", "storage ", "storage..read", ".storage", "storage-",
+                      "תוכן", String(repeating: "a", count: 256)])
+    func preparedActionPluralCapabilityIdentifiersPreserveErrors(capability: String) throws {
+        let expectedError: HanlinContractError
+        do {
+            _ = try HanlinCapabilityID(validating: capability)
+            Issue.record("The invalid identifier vector must be rejected by the original identifier type")
+            return
+        } catch let error as HanlinContractError {
+            expectedError = error
+        }
+        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
+            .object(["id": .string("hostServicesEcho"), "capability": .string("inter-app.share"),
+                     "capabilities": .array([.string("storage"), .string(capability)])])
+        ])
+        do {
+            _ = try snapshot.appDescriptor()
+            Issue.record("An invalid plural identifier must not become a legacy default or a partial list")
+        } catch let error as HanlinContractError {
+            #expect(error == expectedError)
+            guard case let .invalidIdentifier(kind, value, _) = error else {
+                Issue.record("The original capability identifier error must remain intact")
+                return
+            }
+            #expect(kind == "capability")
+            #expect(value == capability)
+        }
+    }
+
+    @Test("Ignored malformed action entries retain their original omission and valid action order")
+    func preparedActionIgnoredMalformedEntriesRemainIgnored() throws {
+        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
+            .object(["id": .string("hostServicesEcho"),
+                     "capabilities": .array([.string("storage"), .string("inter-app.share")])]),
+            .null, .bool(true), .array([]), .object([:]),
+            .object(["id": .null, "capabilities": .null]),
+            .object(["id": .integer(1), "capabilities": .bool(true)]),
+            .object(["id": .string("invalid action"), "capabilities": .null]),
+            .object(["id": .string(""), "capabilities": .object([:])]),
+            .object(["id": .string("hostServicesFail"), "capability": .string("inter-app.share"),
+                     "capabilities": .array([])])
+        ])
+        let descriptor = try snapshot.appDescriptor()
+        #expect(descriptor.actions.map(\.id.rawValue) == ["hostServicesEcho", "hostServicesFail"])
+        #expect(descriptor.actions.map { $0.capabilities.map(\.rawValue) } == [
+            ["storage", "inter-app.share"], []
+        ])
+        #expect(descriptor.capabilities.map(\.id.rawValue) == ["inter-app.share"])
+    }
+
 }

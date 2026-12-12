@@ -1,0 +1,23 @@
+{
+  "commands": [
+    [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/shortcuts-runtime-refresh-20261211-0553-3be487f3/source/Scripts/MiniApps/generate-scriptwidget-types.mjs"
+    ],
+    [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/shortcuts-runtime-refresh-20261211-0553-3be487f3/source/Scripts/MiniApps/generate-scriptwidget-types.mjs",
+      "--check"
+    ]
+  ],
+  "generateLog": "ScriptWidget catalog: 29 component declarations generated from original source.\n",
+  "checkLog": "ScriptWidget catalog: 29 component declarations generated from original source.\n",
+  "output": {
+    "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+    "mode": "100644",
+    "bytes": 5240,
+    "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651",
+    "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595"
+  },
+  "checkUnchanged": true
+}

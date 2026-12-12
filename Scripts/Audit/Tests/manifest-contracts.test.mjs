@@ -183,3 +183,52 @@ test('declared action schemas remain mapped to the original canonical reader and
   assert.match(script.fields.find(item => item.field === 'nativePresentations').semantics, /widget subtype/);
   assert.equal(coverage.nativeAcceptance, 'NOT_INFERRED');
 });
+
+test('plural action capabilities remain source-bound and reject plural or legacy reader drift', async () => {
+  const original = await actualSources();
+  const coverage = await auditManifestContracts({source: reader(original)});
+  const script = coverage.families.find(item => item.family === 'script.json');
+  const source = original.get(manifestSources.registration);
+  const plural = script.fields.find(item => item.field === 'actions[].capabilities');
+  const legacy = script.fields.find(item => item.field === 'actions[].capability');
+  for (const [item, name, type] of [
+    [plural, 'capabilities', 'HanlinCapabilityID[]'], [legacy, 'capability', 'HanlinCapabilityID'],
+  ]) {
+    assert(item, 'Both current capability readers must reach the original source map');
+    assert.equal(item.required, false);
+    assert.equal(item.type, type);
+    assert.equal(item.status, 'partial', 'Action metadata does not establish a grant or native acceptance');
+    assert.equal(item.sources.length, 1);
+    assert.equal(item.sources[0].path, manifestSources.registration);
+    assert.equal(item.sources[0].sha256, sha(source));
+    const anchor = 'actionObj["' + name + '"]';
+    assert(source.includes(anchor), 'The positive fixture uses the actual installed parser');
+    assert.equal(item.sources[0].line, source.slice(0, source.indexOf(anchor)).split('\n').length);
+  }
+  assert.match(plural.semantics, /when present on a recognized action, overrides capability/);
+  assert.match(plural.semantics, /every member must be a string accepted by the original HanlinCapabilityID initializer/);
+  assert.match(plural.semantics, /declaration order, duplicates and an explicit empty array/);
+  assert.match(plural.semantics, /Explicit null, non-array containers, non-string members and invalid identifiers fail registration/);
+  assert.match(plural.semantics, /no fallback or additional grant/);
+  assert.match(legacy.semantics, /used only when capabilities is absent/);
+  assert.match(legacy.semantics, /defaults\/falls back to inter-app.share, without a new grant gate/);
+  const section = manifestReferenceMarkdown(coverage).split('## script.json\n')[1]?.split('\n## ')[0];
+  assert(section, 'The original public reference must contain the scripting manifest family');
+  for (const item of [plural, legacy]) {
+    assert(section.includes('| ' + String.fromCharCode(96) + item.field + String.fromCharCode(96) + ' |'));
+    assert(section.includes(item.semantics));
+  }
+
+  const mutations = [
+    ['renamed plural reader', source.replaceAll('actionObj["capabilities"]', 'actionObj["futureCapabilities"]')],
+    ['removed plural reader', source.replaceAll('actionObj["capabilities"]', 'actionObj["capability"]')],
+    ['renamed legacy reader', source.replaceAll('actionObj["capability"]', 'actionObj["futureCapability"]')],
+  ];
+  for (const [label, changed] of mutations) {
+    assert.notEqual(changed, source, 'The negative mutation must change the actual parser: ' + label);
+    await assert.rejects(auditManifestContracts({source: reader(original,
+      new Map([[manifestSources.registration, changed]]))}),
+      /Unmapped manifest field drift: .*:actions\[\]\./, label);
+  }
+  assert.equal(coverage.nativeAcceptance, 'NOT_INFERRED');
+});

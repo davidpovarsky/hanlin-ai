@@ -1,0 +1,1123 @@
+{
+  "schema": "original-pr50-sqc-five-path-root-intake-v1",
+  "status": "SOURCE_ONLY_READY_FOR_INDEPENDENT_REVIEW",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "requestedBy": "/root",
+  "scope": "Apply only the missing original PR50 capability/source regression and SQC fixture corrections to fixed Root510. All five resulting bodies already exist in the authenticated original SQC source; no replacement catalog, renderer, registry, runtime, test engine or source workaround is authored.",
+  "ownerBoundaries": {
+    "originalSQCSourceOwner": "agent-be8b01af1f9f45a5ab208dc394e0a370",
+    "originalBranch": "sqc/hanlin-pr50-app-lock-059263eb",
+    "ownerSourceHead": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+    "originalPR50Head": "878ea23bc2894f0cd2fad8d2fd580caf65daa1e6",
+    "currentRootBranch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "rootAloneIntegratesResolvesAndRuns": true,
+    "originalOwnerBranchesUntouched": true
+  },
+  "base": {
+    "commit": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+    "treeFromRoot": "1bd5622b1f8be3524161eb3140e57383caab7278",
+    "pullRequest": 60,
+    "allFiveCanonicalPathBodiesIndependentlyFetched": true,
+    "candidateCommit": null,
+    "candidateTree": null
+  },
+  "originalIndependentPeer": {
+    "gitBlob": "38262eede644ca7b671c8c600956a7829b3f6eb4",
+    "bytes": 27857,
+    "sha256": "78baf5b8e1c732684e5bc45fe7c46dbc47c69815f08ff09a42ccfc3ade7c8887"
+  },
+  "sourceRows": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "mode": "100644",
+      "modeBasis": "Original authenticated commit patches retain 100644; source intake creates no tree and Root must preserve each original mode when composing.",
+      "original": {
+        "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+      },
+      "candidate": {
+        "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+      },
+      "alreadyExistingOriginalGitObject": true,
+      "allBytesEqualCanonicalSQCPathAtA105": true,
+      "originalEditGroups": 1
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "mode": "100644",
+      "modeBasis": "Original authenticated commit patches retain 100644; source intake creates no tree and Root must preserve each original mode when composing.",
+      "original": {
+        "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36",
+        "bytes": 27260,
+        "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0"
+      },
+      "candidate": {
+        "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      "alreadyExistingOriginalGitObject": true,
+      "allBytesEqualCanonicalSQCPathAtA105": true,
+      "originalEditGroups": 1
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "mode": "100644",
+      "modeBasis": "Original authenticated commit patches retain 100644; source intake creates no tree and Root must preserve each original mode when composing.",
+      "original": {
+        "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac",
+        "bytes": 21568,
+        "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55"
+      },
+      "candidate": {
+        "gitBlob": "e0f877ddd177d5fb5c351e2496e7636991b5edcb",
+        "bytes": 22573,
+        "sha256": "63700334829dfc7d141fb1ffecdc42f4ca8489aa6a3174fc52f893c56f5ef5c0"
+      },
+      "alreadyExistingOriginalGitObject": true,
+      "allBytesEqualCanonicalSQCPathAtA105": true,
+      "originalEditGroups": 4
+    },
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "mode": "100644",
+      "modeBasis": "Original authenticated commit patches retain 100644; source intake creates no tree and Root must preserve each original mode when composing.",
+      "original": {
+        "gitBlob": "5ac1fea5758b97763a129d54f13d936ea9166f29",
+        "bytes": 30206,
+        "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197"
+      },
+      "candidate": {
+        "gitBlob": "58266c2b6813ce32b12443fbca7307e696cfc6fa",
+        "bytes": 30222,
+        "sha256": "8bcfea83455a44eab48916314a5d9d28cc1770299fe36074944c4fc435ecf6d7"
+      },
+      "alreadyExistingOriginalGitObject": true,
+      "allBytesEqualCanonicalSQCPathAtA105": true,
+      "originalEditGroups": 4
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "mode": "100644",
+      "modeBasis": "Original authenticated commit patches retain 100644; source intake creates no tree and Root must preserve each original mode when composing.",
+      "original": {
+        "gitBlob": "b6f63e715eaf63f54b1e37f8276dce0a9828e56c",
+        "bytes": 34032,
+        "sha256": "1094d99d47890c36ae4517a4293c5ec610baf32265255f061965a8891b53afa8"
+      },
+      "candidate": {
+        "gitBlob": "67cc22e2b3227cdcc1d03c53c00f1613ef167346",
+        "bytes": 34176,
+        "sha256": "fe4d938518e73952f53bfed0473192f9b89de378151907de1430f40156f7eb91"
+      },
+      "alreadyExistingOriginalGitObject": true,
+      "allBytesEqualCanonicalSQCPathAtA105": true,
+      "originalEditGroups": 4
+    }
+  ],
+  "totals": {
+    "changedPaths": 5,
+    "originalBytes": 118924,
+    "candidateBytes": 122872,
+    "deltaBytes": 3948,
+    "sourceEditGroups": 14,
+    "strictFinalPatchHunks": 11
+  },
+  "patch": {
+    "gitBlob": "e8d2f4bdbadf644e4877c7a9cabb07b78a909133",
+    "bytes": 11653,
+    "sha256": "44094d7d057e0d7b83ba7ffd2c1aeaf606a4b4c7d0ccf8062f4e453e5cd63f96",
+    "fullReadbackExact": true,
+    "onlyFiveRequestedPaths": true,
+    "strictForwardAndReverseExact": true,
+    "perPath": [
+      {
+        "key": "serializer",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+        "hunks": 1,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "key": "workspaceTests",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+        "hunks": 1,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "key": "catalogTests",
+        "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+        "hunks": 2,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "key": "integrationTests",
+        "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+        "hunks": 4,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "key": "consumerTests",
+        "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+        "hunks": 3,
+        "forwardExact": true,
+        "reverseExact": true
+      }
+    ]
+  },
+  "inverseConvention": "Start with the complete fixed Root preimage. Apply each full remove/insert group sequentially at its exact UTF-16 offset after checking the whole before Git/SHA/bytes, unique old context and UTF-8 offset. Reverse in descending sequence, requiring the complete inserted span and after identity. Every intermediate and both full directions were checked in memory. These are authentic original commit hunks, not equivalent rewrites.",
+  "fullOriginalHunkInverses": [
+    {
+      "key": "serializer",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "original": {
+        "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+      },
+      "candidate": {
+        "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+      },
+      "allOriginalHunksExact": true,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "groups": [
+        {
+          "sequence": 1,
+          "originCommit": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+          "originalHunk": 1,
+          "originalHunkHeader": "@@ -98,13 +98,17 @@ public struct HanlinA2UICatalogConfiguration: Sendable {",
+          "offsetUTF16": 4503,
+          "offsetUTF8": 4503,
+          "before": {
+            "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+            "bytes": 5858,
+            "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+          },
+          "after": {
+            "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+            "bytes": 6063,
+            "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+          },
+          "remove": "        extensions = validatedExtensions\n    }\n\n    /// Use the original capability serializer on an effect-free, disposable original processor.\n    /// Nothing installs a listener, starts a Host session, or registers model-visible instructions.\n    @MainActor\n    public func rendererCapabilitiesJSON(includeInlineCatalogs: Bool = false) throws -> Data {\n        let scratch = HanlinA2UISession(catalogs: self, onEvent: { _ in })\n        defer { scratch.close() }\n        return try scratch.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\n    }\n\n    var schemaCatalogs: [AnyCatalog] {\n",
+          "insert": "        extensions = validatedExtensions\n    }\n\n    /// Advertise the actual platform builders through the original capability serializer.\n    /// This disposable processor never receives content or installs an action handler/listener.\n    /// Legacy wire admission and history keep their original schema catalogs.\n    @MainActor\n    public func rendererCapabilitiesJSON(includeInlineCatalogs: Bool = false) throws -> Data {\n        let scratch = MessageProcessor(catalogs: nativeCatalogs(locale: .current))\n        defer { scratch.dispose() }\n        let capabilities = try scratch.getRendererCapabilities(options: .init(\n            protocolVersion: .v10, includeInlineCatalogs: includeInlineCatalogs\n        ))\n        return try JSONEncoder().encode(capabilities)\n    }\n\n    var schemaCatalogs: [AnyCatalog] {\n"
+        }
+      ]
+    },
+    {
+      "key": "workspaceTests",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "original": {
+        "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36",
+        "bytes": 27260,
+        "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0"
+      },
+      "candidate": {
+        "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      "allOriginalHunksExact": true,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "groups": [
+        {
+          "sequence": 1,
+          "originCommit": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+          "originalHunk": 1,
+          "originalHunkHeader": "@@ -51,6 +51,46 @@ struct HanlinTaskWorkspaceCatalogTests {",
+          "offsetUTF16": 2727,
+          "offsetUTF8": 2727,
+          "before": {
+            "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36",
+            "bytes": 27260,
+            "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0"
+          },
+          "after": {
+            "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+            "bytes": 29838,
+            "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+          },
+          "remove": "        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    enum InvalidShape: CaseIterable { case missingMode, literalMode, taskRecords, callback, numericID, longID }\n\n    @Test(arguments: InvalidShape.allCases)\n",
+          "insert": "        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    @Test func advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved() throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let expected = fixture.configuration.nativeCatalogs(locale: Locale(identifier: \"en\")).map(\\.id).sorted()\n        for includeInlineCatalogs in [false, true] {\n            let bytes = try fixture.configuration.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\n            let root = try #require(try JSONSerialization.jsonObject(with: bytes) as? [String: Any])\n            let version = try #require(root[\"1.0\"] as? [String: Any])\n            #expect(version[\"supportedCatalogIds\"] as? [String] == expected)\n\n            let originalBytes = try fixture.session.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\n            let originalRoot = try #require(try JSONSerialization.jsonObject(with: originalBytes) as? [String: Any])\n            let originalVersion = try #require(originalRoot[\"1.0\"] as? [String: Any])\n            #expect(originalVersion[\"supportedCatalogIds\"] as? [String] == fixture.configuration.catalogIDs.sorted())\n            if includeInlineCatalogs {\n                let inline = try #require(version[\"inlineCatalogs\"] as? [[String: Any]])\n                let originalInline = try #require(originalVersion[\"inlineCatalogs\"] as? [[String: Any]])\n                #expect(inline.compactMap { $0[\"catalogId\"] as? String }.sorted() == expected)\n                for catalog in inline {\n                    let id = try #require(catalog[\"catalogId\"] as? String)\n                    let original = try #require(originalInline.first { $0[\"catalogId\"] as? String == id })\n                    #expect(NSDictionary(dictionary: catalog).isEqual(to: original))\n                }\n            } else {\n                #expect(version[\"inlineCatalogs\"] == nil)\n            }\n        }\n        #if os(iOS)\n        #expect(expected.contains(HanlinA2UIIngress.mediaCatalogID))\n        #else\n        #expect(!expected.contains(HanlinA2UIIngress.mediaCatalogID))\n        #endif\n        let legacyMedia = #\"{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"legacy-media\",\"catalogId\":\"https://hanlin.ai/a2ui/catalogs/media/v1\"}}\"#\n        let inspected = try HanlinA2UIIngress.inspect(Data(legacyMedia.utf8))\n        #expect(inspected.surfaceID == \"legacy-media\")\n        try fixture.session.receive(legacyMedia).get()\n        #expect(fixture.session.surface(\"legacy-media\") != nil)\n        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    enum InvalidShape: CaseIterable { case missingMode, literalMode, taskRecords, callback, numericID, longID }\n\n    @Test(arguments: InvalidShape.allCases)\n"
+        }
+      ]
+    },
+    {
+      "key": "catalogTests",
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "original": {
+        "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac",
+        "bytes": 21568,
+        "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55"
+      },
+      "candidate": {
+        "gitBlob": "e0f877ddd177d5fb5c351e2496e7636991b5edcb",
+        "bytes": 22573,
+        "sha256": "63700334829dfc7d141fb1ffecdc42f4ca8489aa6a3174fc52f893c56f5ef5c0"
+      },
+      "allOriginalHunksExact": true,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "groups": [
+        {
+          "sequence": 1,
+          "originCommit": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+          "originalHunk": 1,
+          "originalHunkHeader": "@@ -172,7 +172,7 @@ struct HanlinA2UICatalogConfigurationTests {",
+          "offsetUTF16": 9542,
+          "offsetUTF8": 9560,
+          "before": {
+            "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac",
+            "bytes": 21568,
+            "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55"
+          },
+          "after": {
+            "gitBlob": "a4a9a7bee93ce48ca47f7603f15e7fc80c88cf60",
+            "bytes": 21616,
+            "sha256": "f22981e307fce5651a2a2b71bd276ef0fd509fa58a0e55134a8d63773eb3a2df"
+          },
+          "remove": "        let root = try #require(decoded as? [String: Any])\n        let v10 = try #require(root[\"1.0\"] as? [String: Any])\n        let ids = try #require(v10[\"supportedCatalogIds\"] as? [String])\n        #expect(ids == configuration.catalogIDs.sorted())\n        let inline = try #require(v10[\"inlineCatalogs\"] as? [[String: Any]])\n        let custom = try #require(inline.first { $0[\"catalogId\"] as? String == Fixture.catalogID })\n        let components = try #require(custom[\"components\"] as? [String: Any])\n",
+          "insert": "        let root = try #require(decoded as? [String: Any])\n        let v10 = try #require(root[\"1.0\"] as? [String: Any])\n        let ids = try #require(v10[\"supportedCatalogIds\"] as? [String])\n        #expect(ids == configuration.nativeCatalogs(locale: Locale(identifier: \"en\")).map(\\.id).sorted())\n        let inline = try #require(v10[\"inlineCatalogs\"] as? [[String: Any]])\n        let custom = try #require(inline.first { $0[\"catalogId\"] as? String == Fixture.catalogID })\n        let components = try #require(custom[\"components\"] as? [String: Any])\n"
+        },
+        {
+          "sequence": 2,
+          "originCommit": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+          "originalHunk": 2,
+          "originalHunkHeader": "@@ -186,7 +186,7 @@ struct HanlinA2UICatalogConfigurationTests {",
+          "offsetUTF16": 10510,
+          "offsetUTF8": 10528,
+          "before": {
+            "gitBlob": "a4a9a7bee93ce48ca47f7603f15e7fc80c88cf60",
+            "bytes": 21616,
+            "sha256": "f22981e307fce5651a2a2b71bd276ef0fd509fa58a0e55134a8d63773eb3a2df"
+          },
+          "after": {
+            "gitBlob": "31902294afb6d07d9f3538c8056ecd676bccf342",
+            "bytes": 21664,
+            "sha256": "8d3b43931b54dd7bcb8c2b72a2b5be21156e9f0c09a444e82b505d25d2a0d122"
+          },
+          "remove": "        let standardRoot = try #require(standardDecoded as? [String: Any])\n        let standardV10 = try #require(standardRoot[\"1.0\"] as? [String: Any])\n        #expect(standardV10[\"supportedCatalogIds\"] as? [String]\n            == HanlinA2UICatalogConfiguration.standard.catalogIDs.sorted())\n        #expect(standardV10[\"inlineCatalogs\"] == nil)\n    }\n\n",
+          "insert": "        let standardRoot = try #require(standardDecoded as? [String: Any])\n        let standardV10 = try #require(standardRoot[\"1.0\"] as? [String: Any])\n        #expect(standardV10[\"supportedCatalogIds\"] as? [String]\n            == HanlinA2UICatalogConfiguration.standard.nativeCatalogs(locale: Locale(identifier: \"en\")).map(\\.id).sorted())\n        #expect(standardV10[\"inlineCatalogs\"] == nil)\n    }\n\n"
+        },
+        {
+          "sequence": 3,
+          "originCommit": "99b5c576d4247b8bb9d6fa433c5b7a08906d2eff",
+          "originalHunk": 1,
+          "originalHunkHeader": "@@ -176,9 +176,22 @@ struct HanlinA2UICatalogConfigurationTests {",
+          "offsetUTF16": 9841,
+          "offsetUTF8": 9859,
+          "before": {
+            "gitBlob": "31902294afb6d07d9f3538c8056ecd676bccf342",
+            "bytes": 21664,
+            "sha256": "8d3b43931b54dd7bcb8c2b72a2b5be21156e9f0c09a444e82b505d25d2a0d122"
+          },
+          "after": {
+            "gitBlob": "0000438806f84cbc5cc902e00fbcc75b5e0119c5",
+            "bytes": 22499,
+            "sha256": "1f6c7be16ebd88dc2aa951fabb8b26378faeac080bce5e6421c57aea60f64c6f"
+          },
+          "remove": "        let inline = try #require(v10[\"inlineCatalogs\"] as? [[String: Any]])\n        let custom = try #require(inline.first { $0[\"catalogId\"] as? String == Fixture.catalogID })\n        let components = try #require(custom[\"components\"] as? [String: Any])\n        let functions = try #require(custom[\"functions\"] as? [String: Any])\n        #expect(components.keys.sorted() == [Fixture.componentName])\n        #expect(functions.keys.sorted() == [\"@index\"])\n        #expect(custom[\"theme\"] == nil)\n\n        let standard = try HanlinA2UICatalogConfiguration.standard.rendererCapabilitiesJSON()\n",
+          "insert": "        let inline = try #require(v10[\"inlineCatalogs\"] as? [[String: Any]])\n        let custom = try #require(inline.first { $0[\"catalogId\"] as? String == Fixture.catalogID })\n        let components = try #require(custom[\"components\"] as? [String: Any])\n        #expect(components.keys.sorted() == [Fixture.componentName])\n        #expect(custom[\"functions\"] == nil)\n\n        let native = try #require(configuration.nativeCatalogs(locale: Locale(identifier: \"he\"))\n            .first { $0.id == Fixture.catalogID })\n        #expect(native.functions.keys.sorted() == [\"@index\"])\n        let session = HanlinA2UISession(catalogs: configuration, onEvent: { _ in })\n        defer { session.close() }\n        try session.receive(Fixture.frames[0]).get()\n        let surface = try #require(session.surface(Fixture.surfaceID))\n        let index = try #require(surface.function(named: \"@index\", catalogID: Fixture.catalogID))\n        #expect(index.api.allowedCallers == .rendererOnly)\n        let context = DataContext(dataModel: DataModel(), path: \"/items/2\", functionHandler: surface,\n                                  protocolVersion: .v10, index: 2)\n        let localResult = try index.evaluate(arguments: [\"offset\": .integer(1)], context: context)\n        #expect(localResult == .integer(3))\n        #expect(custom[\"theme\"] == nil)\n\n        let standard = try HanlinA2UICatalogConfiguration.standard.rendererCapabilitiesJSON()\n"
+        },
+        {
+          "sequence": 4,
+          "originCommit": "31d53175be39bc7982846118406bdaad6b705027",
+          "originalHunk": 1,
+          "originalHunkHeader": "@@ -186,7 +186,8 @@ struct HanlinA2UICatalogConfigurationTests {",
+          "offsetUTF16": 10504,
+          "offsetUTF8": 10522,
+          "before": {
+            "gitBlob": "0000438806f84cbc5cc902e00fbcc75b5e0119c5",
+            "bytes": 22499,
+            "sha256": "1f6c7be16ebd88dc2aa951fabb8b26378faeac080bce5e6421c57aea60f64c6f"
+          },
+          "after": {
+            "gitBlob": "e0f877ddd177d5fb5c351e2496e7636991b5edcb",
+            "bytes": 22573,
+            "sha256": "63700334829dfc7d141fb1ffecdc42f4ca8489aa6a3174fc52f893c56f5ef5c0"
+          },
+          "remove": "        defer { session.close() }\n        try session.receive(Fixture.frames[0]).get()\n        let surface = try #require(session.surface(Fixture.surfaceID))\n        let index = try #require(surface.function(named: \"@index\", catalogID: Fixture.catalogID))\n        #expect(index.api.allowedCallers == .rendererOnly)\n        let context = DataContext(dataModel: DataModel(), path: \"/items/2\", functionHandler: surface,\n                                  protocolVersion: .v10, index: 2)\n",
+          "insert": "        defer { session.close() }\n        try session.receive(Fixture.frames[0]).get()\n        let surface = try #require(session.surface(Fixture.surfaceID))\n        #expect(surface.function(named: \"@index\", catalogID: Fixture.catalogID) == nil)\n        let index = try #require(surface.function(named: \"@index\", catalogID: nil))\n        #expect(index.api.allowedCallers == .rendererOnly)\n        let context = DataContext(dataModel: DataModel(), path: \"/items/2\", functionHandler: surface,\n                                  protocolVersion: .v10, index: 2)\n"
+        }
+      ]
+    },
+    {
+      "key": "integrationTests",
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "original": {
+        "gitBlob": "5ac1fea5758b97763a129d54f13d936ea9166f29",
+        "bytes": 30206,
+        "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197"
+      },
+      "candidate": {
+        "gitBlob": "58266c2b6813ce32b12443fbca7307e696cfc6fa",
+        "bytes": 30222,
+        "sha256": "8bcfea83455a44eab48916314a5d9d28cc1770299fe36074944c4fc435ecf6d7"
+      },
+      "allOriginalHunksExact": true,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "groups": [
+        {
+          "sequence": 1,
+          "originCommit": "60e18a476b0f06b458acc94231536d34fb5ca636",
+          "originalHunk": 1,
+          "originalHunkHeader": "@@ -33,7 +33,7 @@ struct CanonicalMiniAppIntegrationTests {",
+          "offsetUTF16": 1356,
+          "offsetUTF8": 1356,
+          "before": {
+            "gitBlob": "5ac1fea5758b97763a129d54f13d936ea9166f29",
+            "bytes": 30206,
+            "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197"
+          },
+          "after": {
+            "gitBlob": "cc0b27603b5715aaeebd3aff9899529620e862cd",
+            "bytes": 30210,
+            "sha256": "0d24699a82eae617723b762df55cc64143361d88c64bc8ae9389995afbe47709"
+          },
+          "remove": "        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(\n            Data(\"{\\\"const\\\":\\(value)}\".utf8), defaultDialect: .draft2020_12)\n        let validateResponse = try #require(\n            HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))\n        try validateResponse(.integer(value))\n        let adjacent = value == Int64.max ? value - 1 : value + 1\n        #expect(throws: (any Error).self) {\n",
+          "insert": "        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(\n            Data(\"{\\\"const\\\":\\(value)}\".utf8), defaultDialect: .draft2020_12)\n        let validateResponse = try #require(\n            try HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))\n        try validateResponse(.integer(value))\n        let adjacent = value == Int64.max ? value - 1 : value + 1\n        #expect(throws: (any Error).self) {\n"
+        },
+        {
+          "sequence": 2,
+          "originCommit": "60e18a476b0f06b458acc94231536d34fb5ca636",
+          "originalHunk": 2,
+          "originalHunkHeader": "@@ -48,7 +48,7 @@ struct CanonicalMiniAppIntegrationTests {",
+          "offsetUTF16": 2095,
+          "offsetUTF8": 2095,
+          "before": {
+            "gitBlob": "cc0b27603b5715aaeebd3aff9899529620e862cd",
+            "bytes": 30210,
+            "sha256": "0d24699a82eae617723b762df55cc64143361d88c64bc8ae9389995afbe47709"
+          },
+          "after": {
+            "gitBlob": "802e92747ca2edf3ecfb1472151e36d263ef03c0",
+            "bytes": 30214,
+            "sha256": "07208927354a6db9bdd58bde66289a911c71809a7b67bc5180b4dc8f3d84e50f"
+          },
+          "remove": "            Data(#\"{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"],\"additionalProperties\":false}\"#.utf8),\n            defaultDialect: .draft2020_12)\n        let validateResponse = try #require(\n            HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))\n        try validateResponse(.object([\"text\": .string(\"שלום🙂\")]))\n        #expect(throws: (any Error).self) {\n            try validateResponse(.object([\"text\": .integer(1)]))\n",
+          "insert": "            Data(#\"{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"],\"additionalProperties\":false}\"#.utf8),\n            defaultDialect: .draft2020_12)\n        let validateResponse = try #require(\n            try HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))\n        try validateResponse(.object([\"text\": .string(\"שלום🙂\")]))\n        #expect(throws: (any Error).self) {\n            try validateResponse(.object([\"text\": .integer(1)]))\n"
+        },
+        {
+          "sequence": 3,
+          "originCommit": "60e18a476b0f06b458acc94231536d34fb5ca636",
+          "originalHunk": 3,
+          "originalHunkHeader": "@@ -116,7 +116,7 @@ struct CanonicalMiniAppIntegrationTests {",
+          "offsetUTF16": 5786,
+          "offsetUTF8": 5792,
+          "before": {
+            "gitBlob": "802e92747ca2edf3ecfb1472151e36d263ef03c0",
+            "bytes": 30214,
+            "sha256": "07208927354a6db9bdd58bde66289a911c71809a7b67bc5180b4dc8f3d84e50f"
+          },
+          "after": {
+            "gitBlob": "24d869f66e271a8aee09ce3d2e4c8ec99ba70056",
+            "bytes": 30218,
+            "sha256": "725445ed129de5d0e9aa9045c019a8fb924177034620990a94211f87966dcd14"
+          },
+          "remove": "            Data(#\"{\"type\":\"string\"}\"#.utf8), defaultDialect: .draft2020_12)\n        let action = try directResponseAction(handler: nil, outputSchema: schema)\n        let validateResponse = try #require(\n            HanlinScriptingPlatform.prepareDirectIntentResponseValidation(\n                actionName: \"ReadValue\", handler: \"legacy.js\", exportedSymbol: \"ReadValue\",\n                declaredActions: [action]))\n        try validateResponse(.string(\"legacy result\"))\n",
+          "insert": "            Data(#\"{\"type\":\"string\"}\"#.utf8), defaultDialect: .draft2020_12)\n        let action = try directResponseAction(handler: nil, outputSchema: schema)\n        let validateResponse = try #require(\n            try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(\n                actionName: \"ReadValue\", handler: \"legacy.js\", exportedSymbol: \"ReadValue\",\n                declaredActions: [action]))\n        try validateResponse(.string(\"legacy result\"))\n"
+        },
+        {
+          "sequence": 4,
+          "originCommit": "60e18a476b0f06b458acc94231536d34fb5ca636",
+          "originalHunk": 4,
+          "originalHunkHeader": "@@ -139,7 +139,7 @@ struct CanonicalMiniAppIntegrationTests {",
+          "offsetUTF16": 7051,
+          "offsetUTF8": 7057,
+          "before": {
+            "gitBlob": "24d869f66e271a8aee09ce3d2e4c8ec99ba70056",
+            "bytes": 30218,
+            "sha256": "725445ed129de5d0e9aa9045c019a8fb924177034620990a94211f87966dcd14"
+          },
+          "after": {
+            "gitBlob": "58266c2b6813ce32b12443fbca7307e696cfc6fa",
+            "bytes": 30222,
+            "sha256": "8bcfea83455a44eab48916314a5d9d28cc1770299fe36074944c4fc435ecf6d7"
+          },
+          "remove": "            Data(#\"{\"const\":\"exact action\"}\"#.utf8), defaultDialect: .draft2020_12)\n        let action = try directResponseAction(outputSchema: schema)\n        let exact = try #require(\n            HanlinScriptingPlatform.prepareDirectIntentResponseValidation(\n                actionName: \"ReadValue\", handler: \"intent.js\", exportedSymbol: \"ReadValue\",\n                declaredActions: [action]))\n        try exact(.string(\"exact action\"))\n",
+          "insert": "            Data(#\"{\"const\":\"exact action\"}\"#.utf8), defaultDialect: .draft2020_12)\n        let action = try directResponseAction(outputSchema: schema)\n        let exact = try #require(\n            try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(\n                actionName: \"ReadValue\", handler: \"intent.js\", exportedSymbol: \"ReadValue\",\n                declaredActions: [action]))\n        try exact(.string(\"exact action\"))\n"
+        }
+      ]
+    },
+    {
+      "key": "consumerTests",
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "original": {
+        "gitBlob": "b6f63e715eaf63f54b1e37f8276dce0a9828e56c",
+        "bytes": 34032,
+        "sha256": "1094d99d47890c36ae4517a4293c5ec610baf32265255f061965a8891b53afa8"
+      },
+      "candidate": {
+        "gitBlob": "67cc22e2b3227cdcc1d03c53c00f1613ef167346",
+        "bytes": 34176,
+        "sha256": "fe4d938518e73952f53bfed0473192f9b89de378151907de1430f40156f7eb91"
+      },
+      "allOriginalHunksExact": true,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "groups": [
+        {
+          "sequence": 1,
+          "originCommit": "99b5c576d4247b8bb9d6fa433c5b7a08906d2eff",
+          "originalHunk": 1,
+          "originalHunkHeader": "@@ -37,7 +37,7 @@ enum A2UICatalogConfigurationFixture {",
+          "offsetUTF16": 1265,
+          "offsetUTF8": 1265,
+          "before": {
+            "gitBlob": "b6f63e715eaf63f54b1e37f8276dce0a9828e56c",
+            "bytes": 34032,
+            "sha256": "1094d99d47890c36ae4517a4293c5ec610baf32265255f061965a8891b53afa8"
+          },
+          "after": {
+            "gitBlob": "dc9bbe850377ecdb296a56968394c0d129dbafb2",
+            "bytes": 34080,
+            "sha256": "4f38f4a70320eb57e8047848448704cae459f80eb5bddf430dacd995b95297c0"
+          },
+          "remove": "            \"id\":{\"type\":\"string\",\"maxLength\":128},\n            \"component\":{\"const\":\\(quotedName)},\n            \"label\":{\"type\":\"string\"},\n            \"value\":{\"anyOf\":[\n              {\"type\":\"string\"},\n              {\"type\":\"object\",\"properties\":{\"@path\":{\"type\":\"string\"}},\n               \"required\":[\"@path\"],\"additionalProperties\":false}\n",
+          "insert": "            \"id\":{\"type\":\"string\",\"maxLength\":128},\n            \"component\":{\"const\":\\(quotedName)},\n            \"label\":{\"type\":\"string\"},\n            \"value\":{\"$ref\":\"common_types.json#/$defs/DynamicString\",\"anyOf\":[\n              {\"type\":\"string\"},\n              {\"type\":\"object\",\"properties\":{\"@path\":{\"type\":\"string\"}},\n               \"required\":[\"@path\"],\"additionalProperties\":false}\n"
+        },
+        {
+          "sequence": 2,
+          "originCommit": "31d53175be39bc7982846118406bdaad6b705027",
+          "originalHunk": 1,
+          "originalHunkHeader": "@@ -37,7 +37,7 @@ enum A2UICatalogConfigurationFixture {",
+          "offsetUTF16": 1265,
+          "offsetUTF8": 1265,
+          "before": {
+            "gitBlob": "dc9bbe850377ecdb296a56968394c0d129dbafb2",
+            "bytes": 34080,
+            "sha256": "4f38f4a70320eb57e8047848448704cae459f80eb5bddf430dacd995b95297c0"
+          },
+          "after": {
+            "gitBlob": "65969fb0341f674bac9ad5994d941eb2186b5a55",
+            "bytes": 34116,
+            "sha256": "61a1290b16a914bb6c29f5cac6fa15e4f3751c326da535585072cf75317dbfa1"
+          },
+          "remove": "            \"id\":{\"type\":\"string\",\"maxLength\":128},\n            \"component\":{\"const\":\\(quotedName)},\n            \"label\":{\"type\":\"string\"},\n            \"value\":{\"$ref\":\"common_types.json#/$defs/DynamicString\",\"anyOf\":[\n              {\"type\":\"string\"},\n              {\"type\":\"object\",\"properties\":{\"@path\":{\"type\":\"string\"}},\n               \"required\":[\"@path\"],\"additionalProperties\":false}\n",
+          "insert": "            \"id\":{\"type\":\"string\",\"maxLength\":128},\n            \"component\":{\"const\":\\(quotedName)},\n            \"label\":{\"type\":\"string\"},\n            \"value\":{\"$ref\":\"https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString\",\"anyOf\":[\n              {\"type\":\"string\"},\n              {\"type\":\"object\",\"properties\":{\"@path\":{\"type\":\"string\"}},\n               \"required\":[\"@path\"],\"additionalProperties\":false}\n"
+        },
+        {
+          "sequence": 3,
+          "originCommit": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+          "originalHunk": 1,
+          "originalHunkHeader": "@@ -1,6 +1,7 @@",
+          "offsetUTF16": 0,
+          "offsetUTF8": 0,
+          "before": {
+            "gitBlob": "65969fb0341f674bac9ad5994d941eb2186b5a55",
+            "bytes": 34116,
+            "sha256": "61a1290b16a914bb6c29f5cac6fa15e4f3751c326da535585072cf75317dbfa1"
+          },
+          "after": {
+            "gitBlob": "27bccf60946fd34573f6fade2f1f8b68a0aec235",
+            "bytes": 34132,
+            "sha256": "7c8707b4ce30b765183b51198c5c15c48ebf14ed9f0c2abf5c8ab04e41d78773"
+          },
+          "remove": "#if HANLIN_A2UI_POC\nimport AI_Hanlin\nimport A2UICore\nimport A2UISwiftUI\nimport AISDKProvider\nimport BasicCatalogSwiftUI\n",
+          "insert": "#if HANLIN_A2UI_POC\nimport AI_Hanlin\nimport A2UICore\nimport A2UIJSON\nimport A2UISwiftUI\nimport AISDKProvider\nimport BasicCatalogSwiftUI\n"
+        },
+        {
+          "sequence": 4,
+          "originCommit": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+          "originalHunk": 2,
+          "originalHunkHeader": "@@ -46,7 +47,7 @@ enum A2UICatalogConfigurationFixture {",
+          "offsetUTF16": 1736,
+          "offsetUTF8": 1736,
+          "before": {
+            "gitBlob": "27bccf60946fd34573f6fade2f1f8b68a0aec235",
+            "bytes": 34132,
+            "sha256": "7c8707b4ce30b765183b51198c5c15c48ebf14ed9f0c2abf5c8ab04e41d78773"
+          },
+          "after": {
+            "gitBlob": "67cc22e2b3227cdcc1d03c53c00f1613ef167346",
+            "bytes": 34176,
+            "sha256": "fe4d938518e73952f53bfed0473192f9b89de378151907de1430f40156f7eb91"
+          },
+          "remove": "          \"required\":[\"component\",\"label\",\"value\"],\n          \"additionalProperties\":false\n        }\n        \"\"\"))\n        return ComponentImplementation(api: api) { node in\n            onBuild(node)\n            return A2UITextField(node: node)\n",
+          "insert": "          \"required\":[\"component\",\"label\",\"value\"],\n          \"additionalProperties\":false\n        }\n        \"\"\", remoteSchemas: A2UICommonSchema.allSchemas))\n        return ComponentImplementation(api: api) { node in\n            onBuild(node)\n            return A2UITextField(node: node)\n"
+        }
+      ]
+    }
+  ],
+  "minimalChangeReview": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "origin": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+      "change": "The existing public capability serializer uses an original disposable MessageProcessor with actual platform-native catalog implementations, then getRendererCapabilities and JSONEncoder. Dispose remains deferred. The source receives no content, installs no action handler/listener and changes neither schemaCatalogs nor nativeCatalogs nor validation."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "origin": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+      "change": "Insert exactly the original 2,578-byte capability regression. It checks inline-off/on native IDs, semantic inline catalog equality and original legacy Media admission, with no host action/event. Deleting that one span restores every old byte."
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "origins": [
+        "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+        "99b5c576d4247b8bb9d6fa433c5b7a08906d2eff",
+        "31d53175be39bc7982846118406bdaad6b705027"
+      ],
+      "change": "Bring in the two original native-ID expectations and the SQC correction for reserved @index semantics. Public v1.0 inline capabilities omit reserved functions; the native catalog retains @index; only the unqualified system lookup succeeds; rendererOnly and actual index2+offset1=3 are asserted. Only this one of nine existing methods changes.",
+      "preservation": {
+        "changedMethodOnly": true,
+        "oldMethodBytes": 1587,
+        "newMethodBytes": 2592,
+        "preservedPrefix": {
+          "bytes": 9247,
+          "sha256": "94ee76b1fbd68ccccf28a7bf984bb7e6bd3ae4dc9c4da7c01bdc8a80513671b4"
+        },
+        "preservedSuffix": {
+          "bytes": 10734,
+          "sha256": "b611c771dd75fd35f3bbc05bae77a80657da2befbb291825ca051f7e1c265a11"
+        },
+        "otherEightMethodsAndHelpersExact": true
+      }
+    },
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "origin": "60e18a476b0f06b458acc94231536d34fb5ca636",
+      "change": "Exactly four nested 'try ' tokens inside the existing try #require expressions. Removing only those four tokens restores all 30,206 old bytes, all 21 methods and all 69 #expect calls."
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "origins": [
+        "99b5c576d4247b8bb9d6fa433c5b7a08906d2eff",
+        "31d53175be39bc7982846118406bdaad6b705027",
+        "a105a34ae023079f5e2a3836cfcc8720909ceb4c"
+      ],
+      "change": "The original custom-component fixture imports A2UIJSON, names the canonical v1.0 DynamicString schema reference, and supplies A2UICommonSchema.allSchemas. Existing string-or-strict-@path anyOf, required fields, additionalProperties:false, builder and event/commit semantics remain. The full 30,645-byte public suite and suffix are exact; all nine methods and 75 #expect calls remain."
+    }
+  ],
+  "sourceDependencyReasoning": {
+    "exactOriginalA2UIPin": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+    "rootManifestAndAppLockAgreeOnA2UIPin": true,
+    "capabilities": "Original MessageProcessor init erases the supplied native catalogs without an action handler. getRendererCapabilities sorts IDs and generates the original catalog schemas; the disposable processor never processes frames. Legacy HanlinA2UISession still constructs its processor from schemaCatalogs with the original exact configuration.",
+    "index": "Original Catalog injects IndexFunction for v1.0. Original generateV10InlineFunctions excludes @ names, and omits functions when empty. Original NodeResolver.function returns IndexFunction only for nil catalogID. IndexFunction is rendererOnly and evaluates the provided scope index plus offset.",
+    "dynamicString": "Original NodeResolver classifies the type name at the end of $ref as DynamicString, creating an actual DataBinding<String> whose setter writes the original data model; A2UITextField uses Node.binding. The retained anyOf intersects the remote schema, so the fixture still accepts only string or its strict @path object, not every broader DynamicString function form.",
+    "unchangedAdmission": {
+      "session": {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UISession.swift",
+        "gitBlob": "308fff21307b6e526248f6ab5fe0a1161d16fda0",
+        "bytes": 11142,
+        "sha256": "5112a64aa5a2b4d45869f196348f6fce709345d62ba350d93e460344cf758d7d"
+      },
+      "ingress": {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift",
+        "gitBlob": "d5c95839ef4db32e044509a3b6b1b3073a9bec90",
+        "bytes": 5951,
+        "sha256": "a396b15bad93130e9853d2edbbeefba1cd843c4c774dbf3baa6adb88a7d38322"
+      },
+      "maximumMessageBytes": 65536,
+      "maximumSurfaces": 4,
+      "maximumSessionBytes": 1048576,
+      "closedAndSealedChecks": true,
+      "legacySchemaCatalogsStillUsed": true,
+      "outboundListenerStillAbsent": true
+    },
+    "optionalProduct": "Current package9b447 remains unchanged. HanlinA2UI does not acquire a TaskVisualizationKit edge; the existing HanlinTaskVisualizationUI and test targets retain it. Original Swift tools6.2, iOS27.0/macOS26, Swift6 language mode and pinned dependencies remain.",
+    "compileBoundary": "Source graph inspection is not compilation. The app catalog and consumer suites remain behind their original HANLIN_A2UI_POC condition and need the original actual application target configuration."
+  },
+  "testSourcePreservation": [
+    {
+      "key": "workspaceTests",
+      "beforeMethods": [
+        "originalSchemaAndNativeBuilderRequireExplicitInstallation",
+        "originalValidatorRejectsUndeclaredShapes",
+        "originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents",
+        "invalidResolvedValuesAndUnknownWorkspacesCannotDispatch",
+        "retainedActionCannotAdoptAnotherSourceOrLeaf",
+        "retainedBindingCannotWriteAfterPathOrWorkspaceReplacement",
+        "originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated",
+        "originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh",
+        "retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks",
+        "nativeActionWaitsForTheOriginalHostCommitAcknowledgment",
+        "actualHostFailureIsPropagatedWithoutReportingACommit",
+        "cancellationPropagatesToTheWaitingHostAndPreventsFutureWork",
+        "acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation",
+        "alreadyCancelledCallerNeverEntersTheOriginalHandler"
+      ],
+      "afterMethods": [
+        "originalSchemaAndNativeBuilderRequireExplicitInstallation",
+        "advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved",
+        "originalValidatorRejectsUndeclaredShapes",
+        "originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents",
+        "invalidResolvedValuesAndUnknownWorkspacesCannotDispatch",
+        "retainedActionCannotAdoptAnotherSourceOrLeaf",
+        "retainedBindingCannotWriteAfterPathOrWorkspaceReplacement",
+        "originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated",
+        "originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh",
+        "retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks",
+        "nativeActionWaitsForTheOriginalHostCommitAcknowledgment",
+        "actualHostFailureIsPropagatedWithoutReportingACommit",
+        "cancellationPropagatesToTheWaitingHostAndPreventsFutureWork",
+        "acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation",
+        "alreadyCancelledCallerNeverEntersTheOriginalHandler"
+      ],
+      "beforeExpects": 54,
+      "afterExpects": 64,
+      "allPreviousNamesRetainedInOrder": true,
+      "exactAddition": {
+        "bytes": 2578,
+        "sha256": "4315f86c293d713e995c2c266ef4aa284b8583aabca1b2fc3e088b3da4cba0c5",
+        "gitBlob": "34789412137e5b6f4d66821427b66917c31a23a6",
+        "offsetUTF8": 2808
+      },
+      "wholeOldFileRestoredRemovingOnlyNewMethod": true,
+      "sourceParameterCases": {
+        "InvalidShape": 6,
+        "StaleChange": 6,
+        "Retirement": 3,
+        "MountCycle": 2
+      },
+      "sourceCaseCountBefore": 27,
+      "sourceCaseCountAfter": 28
+    },
+    {
+      "key": "catalogTests",
+      "beforeMethods": [
+        "originalNamedEntryPointsAndPlatformCatalogsRemainAvailable",
+        "invalidHostInputsFailBeforeOriginalCatalogDictionaryConstruction",
+        "referencesCatalogIDsAndCrossCatalogTypesCannotShadowInstalledComponents",
+        "actualProcessorAndNativeSurfaceUseTheSameSchemaBuilderAndBinding",
+        "capabilitySerializationContainsOnlyOriginalInstalledSchemasAndLocalIndex",
+        "configuredIngressRetainsOriginalSizeSurfaceAndSealedLifetimeGuards",
+        "originalStoreReplacementRetainsCatalogAndRetiresWireIdentity",
+        "explicitNodeCatalogsMixOriginalBasicAndCustomWithoutBroadeningAdmission",
+        "independentConfiguredSessionsKeepIdenticalWireAndBindingIDsIsolated"
+      ],
+      "afterMethods": [
+        "originalNamedEntryPointsAndPlatformCatalogsRemainAvailable",
+        "invalidHostInputsFailBeforeOriginalCatalogDictionaryConstruction",
+        "referencesCatalogIDsAndCrossCatalogTypesCannotShadowInstalledComponents",
+        "actualProcessorAndNativeSurfaceUseTheSameSchemaBuilderAndBinding",
+        "capabilitySerializationContainsOnlyOriginalInstalledSchemasAndLocalIndex",
+        "configuredIngressRetainsOriginalSizeSurfaceAndSealedLifetimeGuards",
+        "originalStoreReplacementRetainsCatalogAndRetiresWireIdentity",
+        "explicitNodeCatalogsMixOriginalBasicAndCustomWithoutBroadeningAdmission",
+        "independentConfiguredSessionsKeepIdenticalWireAndBindingIDsIsolated"
+      ],
+      "beforeExpects": 74,
+      "afterExpects": 78,
+      "allPreviousNamesRetainedInOrder": true
+    },
+    {
+      "key": "integrationTests",
+      "beforeMethods": [
+        "hostResponseSchemaAbsenceKeepsLegacyValues",
+        "hostResponseSchemaPreservesNativeIntegers",
+        "hostResponseSchemaRejectsMismatchedOutput",
+        "hostResponseSchemaFailurePrecedesBrokerHandler",
+        "directResponseSchemaKeepsUndeclaredCompiledIntent",
+        "directResponseSchemaKeepsHandlerlessDeclaration",
+        "directResponseSchemaKeepsExactRegistrationName",
+        "directResponseSchemaRejectsInvalidBinding",
+        "compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity",
+        "compiledExposures",
+        "swiftParityStateTransitions",
+        "stableUpdateIdentity",
+        "catalogEngineGrouping",
+        "nativeServicesExecution",
+        "interAppRequestBrokering",
+        "callerIdentitySpoofingRejected",
+        "privateStoragePathTraversalRejected",
+        "perEntrypointIsolationHybrid",
+        "allCompiledProvidersRegistered",
+        "perEntrypointResolutionHybrid",
+        "bridgeContainerAndCapabilityGating"
+      ],
+      "afterMethods": [
+        "hostResponseSchemaAbsenceKeepsLegacyValues",
+        "hostResponseSchemaPreservesNativeIntegers",
+        "hostResponseSchemaRejectsMismatchedOutput",
+        "hostResponseSchemaFailurePrecedesBrokerHandler",
+        "directResponseSchemaKeepsUndeclaredCompiledIntent",
+        "directResponseSchemaKeepsHandlerlessDeclaration",
+        "directResponseSchemaKeepsExactRegistrationName",
+        "directResponseSchemaRejectsInvalidBinding",
+        "compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity",
+        "compiledExposures",
+        "swiftParityStateTransitions",
+        "stableUpdateIdentity",
+        "catalogEngineGrouping",
+        "nativeServicesExecution",
+        "interAppRequestBrokering",
+        "callerIdentitySpoofingRejected",
+        "privateStoragePathTraversalRejected",
+        "perEntrypointIsolationHybrid",
+        "allCompiledProvidersRegistered",
+        "perEntrypointResolutionHybrid",
+        "bridgeContainerAndCapabilityGating"
+      ],
+      "beforeExpects": 69,
+      "afterExpects": 69,
+      "allPreviousNamesRetainedInOrder": true,
+      "onlyFourNestedTryTokens": true
+    },
+    {
+      "key": "consumerTests",
+      "beforeMethods": [
+        "publicFacadePreservesBufferedCompletionBeforeConsumerDrain",
+        "publicFacadeForwardsOriginalActionWithoutAutoDispatch",
+        "publicReadOnlyReplayAndInvalidationKeepExactAuthorityBoundary",
+        "publicSourceReplacementRemainsObserved",
+        "publicCompleteBatchCallbackUsesOriginalNoEffectsValidation",
+        "configuredPublicRunAndReplayUseTheInstalledOriginalCatalog",
+        "firstLegacyTextPartFreezesStandardBeforeA2UIArrival",
+        "unusedPublicBindingsShareTheOriginalRunBudgetAndInvalidationBoundary",
+        "configuredPublicCompleteCallbackKeepsTheOldNamedCallbackAndNoEffects"
+      ],
+      "afterMethods": [
+        "publicFacadePreservesBufferedCompletionBeforeConsumerDrain",
+        "publicFacadeForwardsOriginalActionWithoutAutoDispatch",
+        "publicReadOnlyReplayAndInvalidationKeepExactAuthorityBoundary",
+        "publicSourceReplacementRemainsObserved",
+        "publicCompleteBatchCallbackUsesOriginalNoEffectsValidation",
+        "configuredPublicRunAndReplayUseTheInstalledOriginalCatalog",
+        "firstLegacyTextPartFreezesStandardBeforeA2UIArrival",
+        "unusedPublicBindingsShareTheOriginalRunBudgetAndInvalidationBoundary",
+        "configuredPublicCompleteCallbackKeepsTheOldNamedCallbackAndNoEffects"
+      ],
+      "beforeExpects": 75,
+      "afterExpects": 75,
+      "allPreviousNamesRetainedInOrder": true,
+      "exactSuiteAndSuffix": {
+        "bytes": 30645,
+        "sha256": "c79e5d513662abed511fcaeafa0289fd6bd199ded0ed387b6ff7024fae9687d4"
+      }
+    }
+  ],
+  "acceptedHistoryRetained": {
+    "peer": {
+      "gitBlob": "65a4b8faabff00b7442afd5f1cf050a20560c299",
+      "bytes": 10839,
+      "sha256": "2e9db84cdbddc98059290dc9b20e5e923f2c93651c02d7517070f2a0c06c1d73"
+    },
+    "rootAcceptance": {
+      "gitBlob": "f7d5424c11ee2904399f21d18ab9a6ef0f06a5ae",
+      "bytes": 2391,
+      "sha256": "0ccdcd9387840e12195d80273410826de2e46bb2dcdfd767fbb7c38f8f6efe8d"
+    },
+    "originalSource": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+    "status": "Existing accepted private macOS package evidence only; both records were fully fetched and the identical serializer/test/package source identities joined. No rerun or new evidence acceptance by this author.",
+    "methods": 15,
+    "concreteInvocations": 28,
+    "failures": 0,
+    "exactCurrentCandidateTest": "afdfb43af9376056918b8ddc598ca723037e2509",
+    "privateProfileOriginalMechanism": "Original selected-products generator/installer, HanlinA2UI product with include-test-target HanlinTaskVisualizationUITests. Prior native argv/process-closure limits remain as recorded.",
+    "limits": "Does not establish iOS branches, application-hosted catalog/consumer/integration selections, mounted UI, real task persistence, Share/Shortcuts/Snippet behavior, or acceptance of this composed current Root tree."
+  },
+  "rootBoundaries": {
+    "alreadyPresentAndNotDuplicated": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+        "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+        "bytes": 23948,
+        "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+        "gitBlob": "11afb60199e29a8c88d5cedf782bfe6ea9454800",
+        "bytes": 8682,
+        "sha256": "a544e891aa747e36892530b4e1447e4b429983d0fced8425e7a49ae2c5477cce"
+      }
+    ],
+    "immutableSDKPin": {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "gitBlob": "54eb018dc1236b251e9a78725667f6294a4d6b95",
+      "bytes": 447,
+      "sha256": "e267e26a25b99b4b28e01de9bbd5c4841743bea81c7a7dea85cea5c6fc9343e9"
+    },
+    "sdkRevision": "580beb56669020ad9771ee669d3dd78df8c791a9",
+    "currentAppLock": {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "gitBlob": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+    },
+    "currentAppLockPins": 44,
+    "rejectedTransplant": {
+      "SQCAppLock": "4886539b96005350e87dd422ff5b55461dc3f5db",
+      "SQCSDKRevision": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+      "reason": "Its candidate-local SDK revision is incompatible with Root's unchanged SDK580 pin. No lock object, originHash or resolver result is copied."
+    },
+    "noLockPinProjectWorkflowOrSelectorChanges": true,
+    "unrelatedRootWork": "The exact five paths have no extra Root content difference beyond the authenticated original patches. All other paths are outside this patch, including recent Host/docs/CI, Notebook, source-control, native-controller, Share invocation and app/release work.",
+    "shareBoundary": "No Share, exact-invocation result, cancel/commit-ACK or foreground-fallback source path is changed. The deliberate rich OpenUI .share-only guard remains untouched."
+  },
+  "currentNativeEvidence": {
+    "ownerRequest": "msg-fa0b770",
+    "ownerSQCReportedHead": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+    "status": "RAW_RECORDS_NOT_VERIFIED_HERE",
+    "claimedBFTLogSHA256": "78a47da97f6cd24c521f22857753e5c2dd764973ea69d7bc670e2cecca06ed81",
+    "claimedSummarySHA256": "b4bcae1a26c373c7a1f80b5c3719fa4db0daa1a46637ee9fdc74fa9c1ab9efaf",
+    "claimedSubset": "Nine catalog methods plus three consumer methods; exact three consumer names and actual commands/selection/raw result required. This cannot accept all nine consumer methods or the 21 canonical integration methods.",
+    "newIOSOrCurrentRootAcceptance": false,
+    "noBaselineCausalPassInference": true
+  },
+  "remainingPrerequisites": [
+    "Independent review and Root's original five-path integration to a new immutable current-source commit, preserving exact preimages/modes and all other Root deltas.",
+    "Use the original resolver and current SDK580/pinned manifests for any required app lock update; record actual resolved checkout identities and retain previous lock evidence. Do not transplant the SQC b4c lock or manufacture an originHash.",
+    "Obtain and verify the owner's immutable BFT and selected-test raw bodies, exact source/dirty-overlay vector, command and return code, build products/xctestrun, selected method names/statuses, Xcode and simulator identity, and any genuine process records. Retain absent records as unknown.",
+    "The original app-hosted test conditions, selectors, preparation and build gates remain unchanged. No new broad selector or test harness is introduced.",
+    "Any current Root native acceptance must bind the actual composed source/lock/transform vector. Existing historical macOS package evidence and an isolated owner iOS subset are not current-tree or full-consumer acceptance."
+  ],
+  "readset": [
+    {
+      "role": "fixedRootPreimage",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+      "bytes": 5858,
+      "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+    },
+    {
+      "role": "exactOriginalCandidate",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "ref": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+      "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+      "bytes": 6063,
+      "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+    },
+    {
+      "role": "fixedRootPreimage",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36",
+      "bytes": 27260,
+      "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0"
+    },
+    {
+      "role": "exactOriginalCandidate",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "ref": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+      "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+      "bytes": 29838,
+      "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+    },
+    {
+      "role": "fixedRootPreimage",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac",
+      "bytes": 21568,
+      "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55"
+    },
+    {
+      "role": "exactOriginalCandidate",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "ref": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+      "gitBlob": "e0f877ddd177d5fb5c351e2496e7636991b5edcb",
+      "bytes": 22573,
+      "sha256": "63700334829dfc7d141fb1ffecdc42f4ca8489aa6a3174fc52f893c56f5ef5c0"
+    },
+    {
+      "role": "fixedRootPreimage",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "gitBlob": "5ac1fea5758b97763a129d54f13d936ea9166f29",
+      "bytes": 30206,
+      "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197"
+    },
+    {
+      "role": "exactOriginalCandidate",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "ref": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+      "gitBlob": "58266c2b6813ce32b12443fbca7307e696cfc6fa",
+      "bytes": 30222,
+      "sha256": "8bcfea83455a44eab48916314a5d9d28cc1770299fe36074944c4fc435ecf6d7"
+    },
+    {
+      "role": "fixedRootPreimage",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "gitBlob": "b6f63e715eaf63f54b1e37f8276dce0a9828e56c",
+      "bytes": 34032,
+      "sha256": "1094d99d47890c36ae4517a4293c5ec610baf32265255f061965a8891b53afa8"
+    },
+    {
+      "role": "exactOriginalCandidate",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+      "ref": "a105a34ae023079f5e2a3836cfcc8720909ceb4c",
+      "gitBlob": "67cc22e2b3227cdcc1d03c53c00f1613ef167346",
+      "bytes": 34176,
+      "sha256": "fe4d938518e73952f53bfed0473192f9b89de378151907de1430f40156f7eb91"
+    },
+    {
+      "role": "unchangedRootBoundary",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+    },
+    {
+      "role": "unchangedRootBoundary",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "gitBlob": "54eb018dc1236b251e9a78725667f6294a4d6b95",
+      "bytes": 447,
+      "sha256": "e267e26a25b99b4b28e01de9bbd5c4841743bea81c7a7dea85cea5c6fc9343e9"
+    },
+    {
+      "role": "unchangedRootBoundary",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "gitBlob": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+    },
+    {
+      "role": "unchangedRootBoundary",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "gitBlob": "284d17f754db79c6d0ce9dd92943d9597fc6b169",
+      "bytes": 23948,
+      "sha256": "0fcaa224fb3ba091cc267baa611e704a86461b03ef01f1c3008ac717f91b7b8a"
+    },
+    {
+      "role": "unchangedRootBoundary",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "gitBlob": "11afb60199e29a8c88d5cedf782bfe6ea9454800",
+      "bytes": 8682,
+      "sha256": "a544e891aa747e36892530b4e1447e4b429983d0fced8425e7a49ae2c5477cce"
+    },
+    {
+      "role": "unchangedRootBoundary",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UISession.swift",
+      "gitBlob": "308fff21307b6e526248f6ab5fe0a1161d16fda0",
+      "bytes": 11142,
+      "sha256": "5112a64aa5a2b4d45869f196348f6fce709345d62ba350d93e460344cf758d7d"
+    },
+    {
+      "role": "unchangedRootBoundary",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift",
+      "gitBlob": "d5c95839ef4db32e044509a3b6b1b3073a9bec90",
+      "bytes": 5951,
+      "sha256": "a396b15bad93130e9853d2edbbeefba1cd843c4c774dbf3baa6adb88a7d38322"
+    },
+    {
+      "role": "pinnedOriginalA2UIContract",
+      "repository": "a2ui-project/a2ui",
+      "path": "swift/core/Sources/A2UICore/Catalogs/Catalog.swift",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "gitBlob": "77e7c71183644764970ba0ab9a4e6c1d7d1126a2",
+      "bytes": 10563,
+      "sha256": "4d24f6ad6748cb24789ec913a35f590ff39a3bc21566b6d248d193ce8872ac50"
+    },
+    {
+      "role": "pinnedOriginalA2UIContract",
+      "repository": "a2ui-project/a2ui",
+      "path": "swift/core/Sources/A2UICore/Catalogs/IndexFunction.swift",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "gitBlob": "a9bc9ca4bf7ba5e88e7a58ac5487a0bb8ba014ca",
+      "bytes": 1781,
+      "sha256": "3df8b6a7346a51506747786a1d27aa7267e2a028864dd4d15a5c327ba9fe3d79"
+    },
+    {
+      "role": "pinnedOriginalA2UIContract",
+      "repository": "a2ui-project/a2ui",
+      "path": "swift/core/Sources/A2UICore/Catalogs/AllowedCallers.swift",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "gitBlob": "8cc2abbd9d568e001fa1090011860d40f53cf492",
+      "bytes": 808,
+      "sha256": "c0623aecc85c2e9deb231c440d8b66faafe969605438978b194c55c1a0bb9f0f"
+    },
+    {
+      "role": "pinnedOriginalA2UIContract",
+      "repository": "a2ui-project/a2ui",
+      "path": "swift/core/Sources/A2UICore/Processing/MessageProcessor.swift",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "gitBlob": "dbc5972980885dfa07712c27bb6f84d32e887ca7",
+      "bytes": 69663,
+      "sha256": "457bed304dab46b1671b0f38fee73389e6b5004392592304de24d0d0ff88f5a4"
+    },
+    {
+      "role": "pinnedOriginalA2UIContract",
+      "repository": "a2ui-project/a2ui",
+      "path": "swift/core/Sources/A2UICore/Resolution/NodeResolver.swift",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "gitBlob": "dae3fd571bccb894dc6ba290c45111c7fcb9bd1d",
+      "bytes": 100472,
+      "sha256": "f45e0d0553dad4ebbfa48a38d689e2fbd9ccbe53a9daddd659d6f2fb46b04eba"
+    },
+    {
+      "role": "pinnedOriginalA2UIContract",
+      "repository": "a2ui-project/a2ui",
+      "path": "swift/core/Sources/A2UIJSON/A2UISchemaRegistry.swift",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "gitBlob": "f6153c1c8349b72f245c7338bab9c9b8c6e0f3e8",
+      "bytes": 1240,
+      "sha256": "dd4364ac582fe9c86cdce882073edb41b2704475403c8844f53c71e2e67e2181"
+    },
+    {
+      "role": "pinnedOriginalA2UIContract",
+      "repository": "a2ui-project/a2ui",
+      "path": "specification/v1_0/json/common_types.json",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "gitBlob": "166fd3b39e5f28b4d29f7ff8b8e7650e52a72040",
+      "bytes": 13111,
+      "sha256": "c4e78305be1de73eecb37f8179ba169730250611703683af291b18135a6430dc"
+    },
+    {
+      "role": "pinnedOriginalA2UIContract",
+      "repository": "a2ui-project/a2ui",
+      "path": "swift/swiftui/Sources/BasicCatalog/A2UITextField.swift",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "gitBlob": "dbc3d652f59d1381178dae314dfd315810389a85",
+      "bytes": 3942,
+      "sha256": "81184de9d7baf7b4e4b599c38c3d9f5760a0d3049fd62fcebe6a88ccbe9ed6bc"
+    }
+  ],
+  "operations": {
+    "hostCalls": 0,
+    "shellCalls": 0,
+    "compilerCalls": 0,
+    "testsRun": 0,
+    "workflowChanges": 0,
+    "dispatches": 0,
+    "refChanges": 0,
+    "lockChanges": 0,
+    "sourceTreeOrWorkingCopyChanges": 0,
+    "createdMetadataBlobsOnly": true,
+    "existingOriginalSourceBlobsReused": true
+  },
+  "authorChecks": {
+    "fullFiveForwardAndReverse": true,
+    "all14IntermediateIdentitiesAndUniqueContexts": true,
+    "all11FinalStrictHunksBothDirections": true,
+    "allFiveFinalBodiesEqualActualSQCPaths": true,
+    "noSourceBlockerIdentified": true,
+    "independentIntakePeerPending": true
+  }
+}

@@ -1,0 +1,794 @@
+{
+  "schemaVersion": 1,
+  "kind": "App6ActualSourceVectorAndOriginalResolverReview",
+  "status": "SOURCE_DIFFERENCE_EXPLAINED_NO_NATIVE_ACCEPTANCE",
+  "reviewer": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "taskScope": "Read-only source/artifact review of Root's actual App6 extraction, current task/owner boundaries and existing original locked-input option. No new workflow, producer, runtime or test.",
+  "actualRun": {
+    "runId": 48732088222,
+    "head": "457f9202488acc54f914d7513b21c25b665907d0",
+    "artifact": {
+      "id": 16495820634,
+      "bytes": 1562348,
+      "sha256": "55658863215acbbf06a29f314f7d050bee071f751ae4c698818b91e9e06e19c6",
+      "gitBlob": "e1627723f9ea07a25a95134375cef319a5ba832a"
+    },
+    "tar": {
+      "bytes": 1501502,
+      "sha256": "59eb8e9002161bdf244e7967ee96da74b9a97249b5171b04841196b7203ba5b3",
+      "regularMembers": 257,
+      "regularBytes": 7398966,
+      "directoryMembers": 66
+    },
+    "physicalExtractionAt": "2026-12-11T08:42:36.411408+00:00",
+    "physicalExtractionCustody": "Root's actual original CRC/digest-verified extraction and RESULT are authoritative. Reviewer fully fetched all published text bodies and independently joined their hashes; reviewer did not download/extract the binary ZIP/tar or inspect the host.",
+    "outcome": "Root reports failure during original auditManifestContracts/ScriptMetadata preparation before the six native tests. All six App6 methods remain NOT_RUN; the Expo source delta is not asserted to be the cause of that preparation failure."
+  },
+  "actualPublishedReadset": [
+    {
+      "path": "ViewModifierRegistry.swift",
+      "gitBlob": "04f06533142fa5b9b170d3c786e4cbb8404ab8ce",
+      "bytes": 72191,
+      "sha256": "bbaa66584bfab5da624be739a38d25925dc0a5932dec7f26006ee9e936116510",
+      "fullReadback": true,
+      "reviewerFullReadback": true
+    },
+    {
+      "path": "RenderingModeModifier.swift",
+      "gitBlob": "6af5fd8003a4e89830875758685fae1f8e4649a6",
+      "bytes": 443,
+      "sha256": "6b4b3ec4bd7d4a1ec30f25d7fd5353af4a668fce7a104a1f9fcf87ec5a142ba8",
+      "fullReadback": true,
+      "reviewerFullReadback": true
+    },
+    {
+      "path": "RESULT.json",
+      "gitBlob": "6e89f69dabe320733e543e460a72c7f2736f24c3",
+      "bytes": 13080,
+      "sha256": "4ae0210e638be2ce7cf16ef40d667d28f26f198e3aaedc6a4517175fc83b8583",
+      "fullReadback": true,
+      "reviewerFullReadback": true
+    },
+    {
+      "path": "TAR-VECTOR.json",
+      "gitBlob": "fb4f24ea8494e228be22dd5ba40f6a0c1a0ed379",
+      "bytes": 113885,
+      "sha256": "4ab5ff95b76c8d9e9d2f5b0bfedc72147e94dda5413885a65f7a4b59ad3a1a94",
+      "fullReadback": true,
+      "reviewerFullReadback": true
+    },
+    {
+      "path": "resolution.json",
+      "gitBlob": "a0d85644d6413c12963da5ded259ded6f8683823",
+      "bytes": 21662,
+      "sha256": "724bfbfe270b2274484e5c1321d69890ad695328ad948962859a59f9d091fc03",
+      "fullReadback": true,
+      "reviewerFullReadback": true
+    },
+    {
+      "path": "miniapp-upstream-inputs.patch",
+      "gitBlob": "aa75ca2448613744f9592edfb6259c666c9e046e",
+      "bytes": 344476,
+      "sha256": "f48a6af4a8ecf8507ad7c79a545d702a08755a138eb7849ab1070556ae24f0d5",
+      "fullReadback": true,
+      "reviewerFullReadback": true
+    },
+    {
+      "path": "Root actual artifact publication",
+      "gitBlob": "1d2febf55f019e05d06322f4566367d07025b0f8",
+      "bytes": 1687,
+      "sha256": "e5b8c6dc107b48d7c1eeef1b12767749159c838c603c3aa14415fa6184e1f9aa"
+    }
+  ],
+  "sourceReadset": [
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+    },
+    {
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+      "bytes": 30267,
+      "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3"
+    },
+    {
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "gitBlob": "25c88f07a76b964f6730121ae3268a196a7db729",
+      "bytes": 32216,
+      "sha256": "0617838b9c2286bfc46bf3888e0a8e41827375a6b5d73a4ffa2d1cd2eb562297"
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "gitBlob": "7e9a6105864369ab411ca0ed7a5b23a5bb61cd59",
+      "bytes": 192196,
+      "sha256": "4aa37c99d9cb7d98f3534c45701b54a158265f9d57d3d3493252ad1c9f80da65"
+    },
+    {
+      "path": "Scripts/CI/verify_sdk_native_locked_inputs.py",
+      "gitBlob": "1d4773e2a74f8d7fef689e5a90dcc7d939682f05",
+      "bytes": 6691,
+      "sha256": "3f1748102b4f60ed45131b0bc433e1649f1857e45e4625b8748aea3888c7f49e"
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "gitBlob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48"
+    },
+    {
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "gitBlob": "829b210015d4d805d96c51e9ac70af139cf3bb87",
+      "bytes": 260912,
+      "sha256": "22fca406222632ee9b316b30adad3e671f82797ecb2deb399e31577a6bf83ce7"
+    },
+    {
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+      "gitBlob": "0c7326e1f9e4dbbb0571252962d269188de9d439",
+      "bytes": 72005,
+      "sha256": "a8c897fe4b3d57b5941848b5a53e7dae052a7e1f5b5935977ba1840443a1a257"
+    },
+    {
+      "path": "Original App6 source-route receipt",
+      "gitBlob": "58f8235dd2b25b5773ac3ce2792431cbe83bc326",
+      "bytes": 23131,
+      "sha256": "086093cd48d58958c1c42dcb870e7a591810f8e77160880d82a65dffe4598549"
+    },
+    {
+      "path": "Accepted 266-file refresh map",
+      "gitBlob": "222d4484030f6e4cb703d76bc6c1d35b572fa2df",
+      "bytes": 92437,
+      "sha256": "aeb94b83aba15ebd777807acf618d79ffabe035fce6b3ec256d4e9de52e9f475"
+    }
+  ],
+  "comparison": {
+    "acceptedMap": {
+      "gitBlob": "222d4484030f6e4cb703d76bc6c1d35b572fa2df",
+      "totalFiles": 266,
+      "totalBytes": 7726204,
+      "packageFiles": 245,
+      "packageBytes": 7342991,
+      "nonPackageFiles": 21
+    },
+    "actualPackageVector": {
+      "gitBlob": "fb4f24ea8494e228be22dd5ba40f6a0c1a0ed379",
+      "regularFiles": 257,
+      "regularBytes": 7398966,
+      "uniqueAndCasefoldUnique": true,
+      "allModes": [
+        "0o644"
+      ]
+    },
+    "missing": [],
+    "matchedFiles": 244,
+    "matchedBytes": 7270986,
+    "changed": [
+      {
+        "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "expected": {
+          "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+          "mode": "100644",
+          "bytes": 72005,
+          "sha256": "a8c897fe4b3d57b5941848b5a53e7dae052a7e1f5b5935977ba1840443a1a257",
+          "gitBlob": "0c7326e1f9e4dbbb0571252962d269188de9d439"
+        },
+        "actual": {
+          "archivePath": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+          "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+          "bytes": 72191,
+          "sha256": "bbaa66584bfab5da624be739a38d25925dc0a5932dec7f26006ee9e936116510",
+          "gitBlob": "04f06533142fa5b9b170d3c786e4cbb8404ab8ce",
+          "archiveMode": "0o644"
+        }
+      }
+    ],
+    "extras": [
+      {
+        "archivePath": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+        "bytes": 823,
+        "sha256": "c90034d285f408471a9e8eb40e5acc1456ac87351b16cf4f2d7f56eaab83da3f",
+        "gitBlob": "cae158f7d07f4042a6d296e9188ba418d0a24619",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinNativeScriptRuntime/Package.swift",
+        "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+        "bytes": 1217,
+        "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+        "gitBlob": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptHostVersions.swift",
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptHostVersions.swift",
+        "bytes": 236,
+        "sha256": "caee618f90412968d0390d1cee3c9938417de019fa64a372f70a3ac2682e8d78",
+        "gitBlob": "4967c0af4a8c47fdb64c4bff61a68e98300c8337",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+        "bytes": 487,
+        "sha256": "408025776111e4aedb83158b098e81752b1bd6679b55b86b10a84bcc4f3080e0",
+        "gitBlob": "62e5d48b30dd85c1dee68137a2f58a3d93b4b777",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+        "bytes": 3268,
+        "sha256": "c66e96d29ba0c11a6859c62fbad3362c190b3c3c0e0d7555770e91de3965842a",
+        "gitBlob": "29cf1500061f6001495649a151b109e8b2c17a10",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+        "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+        "bytes": 6428,
+        "sha256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+        "gitBlob": "36b77ae20959666bf2b714a08284e9fa3ce35a31",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+        "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+        "bytes": 248,
+        "sha256": "e1e949bc586fb685e656ccc59cec7ea27d3b4b903dc12b9567bfffd61d732a79",
+        "gitBlob": "a55a83727b572ed02af09fb3ca27007030b8aa2c",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+        "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+        "bytes": 443,
+        "sha256": "6b4b3ec4bd7d4a1ec30f25d7fd5353af4a668fce7a104a1f9fcf87ec5a142ba8",
+        "gitBlob": "6af5fd8003a4e89830875758685fae1f8e4649a6",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinExpoUI/package.json",
+        "path": "Packages/HanlinExpoUI/package.json",
+        "bytes": 455,
+        "sha256": "e4abf6282f18dd151809ce18256dc5ef7a2bf1455154eca1f6307bc040d9fb72",
+        "gitBlob": "7a157000f7304291a9e3343be70a3d62101487e0",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+        "path": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+        "bytes": 39971,
+        "sha256": "ebde2d4737bd8c82ba81e4d968171bb214426956e323666ebc7592211da1a62c",
+        "gitBlob": "ff89f3b3ef10cb4d4758c61bfc9392dc5b5c4680",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinExpoNativeAPIJS/package.json",
+        "path": "Packages/HanlinExpoNativeAPIJS/package.json",
+        "bytes": 430,
+        "sha256": "6c435deb944e4e81296404ea66162475f472c0021baac69ea1bc866bb356557a",
+        "gitBlob": "66074fc81adcc0280145ac80391f897e8599e107",
+        "archiveMode": "0o644"
+      },
+      {
+        "archivePath": "Packages/HanlinExpoNativeAPIJS/src/index.ts",
+        "path": "Packages/HanlinExpoNativeAPIJS/src/index.ts",
+        "bytes": 1783,
+        "sha256": "000de857839c76e86a426123d4bce30f0b56854f7655d4021342b2d932b98390",
+        "gitBlob": "38d905afc6ffe584c465b6a8ca1f1dee2fa0f2a9",
+        "archiveMode": "0o644"
+      }
+    ],
+    "originalElevenResolverExtrasAllPresent": true,
+    "extraBeyondOriginalEleven": [
+      {
+        "archivePath": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+        "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+        "bytes": 443,
+        "sha256": "6b4b3ec4bd7d4a1ec30f25d7fd5353af4a668fce7a104a1f9fcf87ec5a142ba8",
+        "gitBlob": "6af5fd8003a4e89830875758685fae1f8e4649a6",
+        "archiveMode": "0o644"
+      }
+    ],
+    "moduleCounts": {
+      "HanlinPlatform": 101,
+      "HanlinExpoRuntime": 30,
+      "HanlinExpoWidgetSubset": 112,
+      "HanlinWidgetSDK": 2
+    },
+    "moduleInterpretation": "All101 accepted HanlinPlatform bodies, all30 HanlinExpoRuntime bodies, all2 HanlinWidgetSDK bodies and111/112 HanlinExpoWidgetSubset bodies match. These101 include all57 HanlinScriptWidgetOriginal prefix bodies and all41 ScriptWidget extension prefix bodies. This is244/245 Package equality, not266/266 equality.",
+    "outsidePackageBoundary": "The remaining21 accepted Scripts/docs paths are outside the original workflow's Packages-only tar. The original patch and checkout provide separate provenance. They are not missing tar members, and this review does not assert full266-body equality."
+  },
+  "registryDelta": {
+    "parent": {
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+      "mode": "100644",
+      "bytes": 72005,
+      "sha256": "a8c897fe4b3d57b5941848b5a53e7dae052a7e1f5b5935977ba1840443a1a257",
+      "gitBlob": "0c7326e1f9e4dbbb0571252962d269188de9d439"
+    },
+    "actual": {
+      "archivePath": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+      "bytes": 72191,
+      "sha256": "bbaa66584bfab5da624be739a38d25925dc0a5932dec7f26006ee9e936116510",
+      "gitBlob": "04f06533142fa5b9b170d3c786e4cbb8404ab8ce",
+      "archiveMode": "0o644"
+    },
+    "exactInsertion": {
+      "unchangedPrefixBytes": 42334,
+      "oldChangedBytes": 0,
+      "newChangedBytes": 186,
+      "removed": "",
+      "added": "case \"renderingMode\":\n      let modifier = try? RenderingModeModifier(from: params, appContext: appContext)\n      return image.renderingMode(modifier?.mode?.toTemplateRenderingMode)\n    ",
+      "unchangedSuffixBytes": 29671
+    },
+    "patchReview": {
+      "hunks": [
+        {
+          "oldStart": 1676,
+          "oldCount": 6,
+          "newStart": 1676,
+          "newCount": 9
+        }
+      ],
+      "wholeInverseExact": true,
+      "strictPatchOutputExact": true,
+      "parentGit": "0c7326e1f9e4dbbb0571252962d269188de9d439",
+      "candidateGit": "04f06533142fa5b9b170d3c786e4cbb8404ab8ce",
+      "candidateSHA256": "bbaa66584bfab5da624be739a38d25925dc0a5932dec7f26006ee9e936116510"
+    },
+    "interpretation": "One image-modifier switch case for renderingMode constructs the original RenderingModeModifier and calls SwiftUI Image.renderingMode with its mapped optional mode. It is not a newly added register(...) block.",
+    "companion": {
+      "archivePath": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+      "bytes": 443,
+      "sha256": "6b4b3ec4bd7d4a1ec30f25d7fd5353af4a668fce7a104a1f9fcf87ec5a142ba8",
+      "gitBlob": "6af5fd8003a4e89830875758685fae1f8e4649a6",
+      "archiveMode": "0o644"
+    },
+    "companionMeaning": "The443-byte companion defines original TemplateRenderingModeOptions(template/original), its Image.TemplateRenderingMode mapping and original Record with @Field optional mode. It is source closure in the existing shared Expo widget type namespace; no second renderer or API was authored here.",
+    "correctedReviewerDescription": "An initial preliminary description used registration too broadly. Full body and strict patch prove this specific delta is an image-modifier switch case. This corrected description is operative."
+  },
+  "sourceReason": {
+    "oldUpstreamRegistry": {
+      "repository": "expo/expo",
+      "upstream": "packages/expo-ui/ios/Modifiers/ViewModifierRegistry.swift",
+      "upstreamBlob": "07a856574df36a69b802bd483caf4e33ae05a976",
+      "local": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+      "localSHA256": "a8c897fe4b3d57b5941848b5a53e7dae052a7e1f5b5935977ba1840443a1a257",
+      "byteIdentical": false,
+      "adaptation": "Source-built SwiftUI widget subset; remove binary ExpoModulesCore imports. UIBaseView excludes React view registration; modifier registry registers widget-compatible source modifiers only. Dictionary/context adapters are separately authored. Restore all 164 original native registrations; the separately authored default prepared context retains its exact former 97 registrations plus four widget/image specials. No app Core/React dependency is linked into the original widget extension product.",
+      "upstreamPublication": {
+        "package": "@expo/ui",
+        "version": "58.0.29",
+        "tarball": "https://registry.npmjs.org/@expo/ui/-/ui-58.0.29.tgz",
+        "sha256": "559c84d9d72234fb5df033794e94dfb04cd6f99989f14685c3abbb397dc3f37c",
+        "path": "ios/Modifiers/ViewModifierRegistry.swift"
+      },
+      "baseGitCommit": "917a61b581baeb852aa4fe331da2c1395d824351"
+    },
+    "actualUpstreamRows": [
+      {
+        "repository": "expo/expo",
+        "upstream": "packages/expo-ui/ios/Modifiers/ViewModifierRegistry.swift",
+        "upstreamBlob": "af2dac884df10ffcbb1e5fef368c74db878969a1",
+        "local": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "localSHA256": "bbaa66584bfab5da624be739a38d25925dc0a5932dec7f26006ee9e936116510",
+        "byteIdentical": false,
+        "adaptation": "Source-built SwiftUI widget subset; remove binary ExpoModulesCore imports. UIBaseView excludes React view registration; modifier registry registers widget-compatible source modifiers only. Dictionary/context adapters are separately authored. Restore all 164 original native registrations; the separately authored default prepared context retains its exact former 97 registrations plus four widget/image specials. No app Core/React dependency is linked into the original widget extension product.",
+        "upstreamPublication": {
+          "package": "@expo/ui",
+          "version": "58.1.1",
+          "tarball": "https://registry.npmjs.org/@expo/ui/-/ui-58.1.1.tgz",
+          "sha256": "3472b5a24078a3247dfb563bcf6b8086ec996b6b79187a0439ac9ba97523a073",
+          "path": "ios/Modifiers/ViewModifierRegistry.swift"
+        },
+        "baseGitCommit": "917a61b581baeb852aa4fe331da2c1395d824351"
+      },
+      {
+        "repository": "expo/expo",
+        "upstream": "packages/expo-ui/ios/Modifiers/RenderingModeModifier.swift",
+        "upstreamBlob": "bd8b0033bdf161501021b1aa9f8b1ff51402d52f",
+        "local": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+        "localSHA256": "6b4b3ec4bd7d4a1ec30f25d7fd5353af4a668fce7a104a1f9fcf87ec5a142ba8",
+        "byteIdentical": false,
+        "upstreamPublication": {
+          "package": "@expo/ui",
+          "version": "58.1.1",
+          "tarball": "https://registry.npmjs.org/@expo/ui/-/ui-58.1.1.tgz",
+          "sha256": "3472b5a24078a3247dfb563bcf6b8086ec996b6b79187a0439ac9ba97523a073",
+          "path": "ios/Modifiers/RenderingModeModifier.swift"
+        },
+        "adaptation": "Complete original dependency of the current widget renderer; shared original widget type namespace."
+      }
+    ],
+    "actualResolvedVersions": {
+      "expo": {
+        "expo": "58.1.2",
+        "@expo/ui": "58.1.1",
+        "expo-brownfield": "58.0.20",
+        "react": "19.3.0",
+        "react-native": "0.88.2",
+        "react-native-worklets": "0.13.0",
+        "expo-modules-core": "58.2.1",
+        "expo-asset": "58.0.21",
+        "expo-modules-jsi": "58.0.24",
+        "expo-widgets": "58.0.32",
+        "@nativescript/react-native": "9.1.2",
+        "@types/react": "19.3.3",
+        "@react-native/codegen": "0.88.2",
+        "@react-native/metro-config": "0.88.2",
+        "babel-preset-expo": "58.0.29"
+      },
+      "nativescript": {
+        "@nativescript/core": "9.1.4",
+        "@nativescript/ios": "9.1.1",
+        "@nativescript/swift-ui": "4.0.2",
+        "@nativescript/types": "9.1.4",
+        "@nativescript/vite": "8.0.24"
+      },
+      "scriptwidget": {
+        "revision": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b"
+      }
+    },
+    "actualExpoUI": {
+      "package": "@expo/ui",
+      "version": "58.1.1",
+      "tarball": "https://registry.npmjs.org/@expo/ui/-/ui-58.1.1.tgz",
+      "integrity": "sha512-MkGQafj5syIMpDLrRwILX3FdBXbxDzF0x3xrRpOhLq2zng5HfNLrCvZPeShddm33tLj6Sv2DrCVTNPg8+g9nhw==",
+      "sha256": "3472b5a24078a3247dfb563bcf6b8086ec996b6b79187a0439ac9ba97523a073"
+    },
+    "actualChangedNativeRows": [
+      {
+        "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "originalBeforeSHA256": "4cb49138695127b562e79727299068b0652172ba50d0752e35e281a6a4cd914b",
+        "originalAfterSHA256": "e0b5855ae893c4629bcffe9154927f58e69b34b9b91687971f6d676722392a68",
+        "adapted": true
+      },
+      {
+        "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+        "originalAfterSHA256": "201600e59ef77b44b3d6f471ee68f5a6d4bdbbe5cb02478a0235806a59565932",
+        "added": true,
+        "requiredType": "RenderingModeModifier"
+      }
+    ],
+    "originalAlgorithm": [
+      "resolve-upstreams resolves current npm publications and current ScriptWidget HEAD; it is not a fixed accepted-map replay.",
+      "refresh-original-sources merges original previous/local/current source in the existing host target. It preserves deliberate omitted register blocks but this new image switch case survives the original merge.",
+      "closeOriginalWidgetTypes inspects requested capitalized Swift types and copies a unique required declaration from the actual published originals, preserving original namespace/import adaptation. RenderingModeModifier is the recorded requiredType.",
+      "Current resolver receipt reports @expo/ui58.1.1, expo58.1.2, expo-widgets58.0.32 and ScriptWidget632ed5. The old recorded registry publication was @expo/ui58.0.29.",
+      "Resolution originalAfterSHA256 values name raw upstream bytes; compare local files with tar/vector and manifest localSHA256, not those raw upstream hashes."
+    ],
+    "sourceSpans": {
+      "resolver": "resolve-upstreams.mjs185-339",
+      "hostMerge": "refresh-original-sources.mjs25-57,73-132,283-309",
+      "closure": "refresh-original-sources.mjs168-217"
+    },
+    "reconstructedManifest": {
+      "gitBlob": "c2dcc84b90c1af08b7af0f9467b3918382e41862",
+      "bytes": 261589,
+      "sha256": "5b64d534bfaceef1d5bd2d0af0f7e80dd12b8d50f14d9f8c4904b93c38b59f96",
+      "hunks": 157,
+      "patchBytes": 139279,
+      "identityKind": "Computed full body from exact original829b plus all157 actual patch hunks. No manifest object was separately created or fetched at this computed Git ID.",
+      "matchesResolutionManifestSHA256": true,
+      "strictContextAndHunkCounts": true
+    },
+    "patchPreservation": {
+      "trackedPatchPaths": [
+        "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Counter.hanlinExpo",
+        "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+        "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Visuals.hanlinExpo",
+        "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Mixed-Native-Widget.hanlinExpo",
+        "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Widget-Invalid-Cases.hanlinExpo",
+        "AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Counter.hanlinExpo",
+        "AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+        "AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Visuals.hanlinExpo",
+        "AI_HLYUITests/Fixtures/Hanlin-Mixed-Native-Widget.hanlinExpo",
+        "AI_HLYUITests/Fixtures/Hanlin-Widget-Invalid-Cases.hanlinExpo",
+        "Fixtures/ExpoNativeAPIProbe/package.json",
+        "Fixtures/ExpoSwiftUIProbe/package.json",
+        "Fixtures/ExpoWidgetsProbe/package.json",
+        "Fixtures/Widgets/Hanlin-Expo-Widget-Counter.hanlinExpo",
+        "Fixtures/Widgets/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+        "Fixtures/Widgets/Hanlin-Expo-Widget-Visuals.hanlinExpo",
+        "Fixtures/Widgets/Hanlin-Mixed-Native-Widget.hanlinExpo",
+        "Fixtures/Widgets/Hanlin-Widget-Invalid-Cases.hanlinExpo",
+        "Fixtures/Widgets/SHA256.json",
+        "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+        "Generated/SwiftUIBridge/bridge-manifest.ts",
+        "Package.swift",
+        "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+        "Packages/HanlinExpoNativeAPIJS/package.json",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+        "Packages/HanlinExpoUI/package.json",
+        "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+        "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+        "Scripts/Expo/dependency-lock.json",
+        "Scripts/Expo/package-lock.json",
+        "Scripts/Expo/package.json",
+        "Scripts/ExpoNativeAPI/dependency-lock.json",
+        "Scripts/MiniApps/upstream-resolution.json",
+        "Scripts/NativeScript/package-lock.json",
+        "Tools/SwiftUIBridge/configuration.json",
+        "docs/agent-sdk/unified-package-manifest.json",
+        "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json"
+      ],
+      "newRenderingModePresentInPatch": false,
+      "newRenderingModePresentInTar": true,
+      "meaning": "The original git diff --binary capture does not include this new untracked source. The original Packages tar is necessary to retain its actual body."
+    },
+    "hostAdapterContracts": [
+      {
+        "local": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+        "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift",
+        "identity": {
+          "repository": "everettjf/scriptwidget",
+          "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+          "path": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift"
+        },
+        "originalSHA256": "e124476df1ef145d80ca09ec876f8248b7e52a38c0d794775738da3ee1ba1e3f",
+        "changed": true,
+        "hostSHA256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4",
+        "implementation": "Hanlin host adapter; original renderer source and original app service coverage are separate"
+      },
+      {
+        "local": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js",
+        "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift",
+        "identity": {
+          "repository": "everettjf/scriptwidget",
+          "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+          "path": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift"
+        },
+        "originalSHA256": "e124476df1ef145d80ca09ec876f8248b7e52a38c0d794775738da3ee1ba1e3f",
+        "changed": true,
+        "hostSHA256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c",
+        "implementation": "Hanlin host adapter; original renderer source and original app service coverage are separate"
+      },
+      {
+        "local": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/HanlinExpoWidgetNative.swift",
+        "upstream": "packages/expo-widgets/ios/Widgets/Buttons.swift",
+        "identity": {
+          "package": "expo-widgets",
+          "version": "58.0.32",
+          "tarball": "https://registry.npmjs.org/expo-widgets/-/expo-widgets-58.0.32.tgz",
+          "sha256": "fc02394c9e72d5bdf0f5f470627982ee43e0202e5ae49b177de1eede1cfe751b",
+          "path": "ios/Widgets/Buttons.swift"
+        },
+        "originalSHA256": "ed7d8d4b0091aacab0a60fa88466497b4fa3f12b0c741551b96d084d18e81903",
+        "changed": false,
+        "hostSHA256": "c1d9a7d74560b4cd5d598541142f8b43acf62b594b72946f9ad9b3f076c68fe0",
+        "implementation": "Hanlin host adapter; original renderer source and original app service coverage are separate"
+      },
+      {
+        "local": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/HanlinExpoWidgetNative.swift",
+        "upstream": "packages/expo-widgets/ios/WidgetsContext.swift",
+        "identity": {
+          "package": "expo-widgets",
+          "version": "58.0.32",
+          "tarball": "https://registry.npmjs.org/expo-widgets/-/expo-widgets-58.0.32.tgz",
+          "sha256": "fc02394c9e72d5bdf0f5f470627982ee43e0202e5ae49b177de1eede1cfe751b",
+          "path": "ios/WidgetsContext.swift"
+        },
+        "originalSHA256": "aa9f9ad9f00e2afac731ea6ce5dc8d8e68230d20de6b2627a0d55b0aa8596722",
+        "changed": true,
+        "hostSHA256": "c1d9a7d74560b4cd5d598541142f8b43acf62b594b72946f9ad9b3f076c68fe0",
+        "implementation": "Hanlin host adapter; original renderer source and original app service coverage are separate"
+      }
+    ],
+    "hostAdapterBoundary": "The original refresher records hostSHA256 and does not copy the three explicit host-adapter paths into its source output map. Their original Git/working-source identities remain a separate join from the Packages candidate archive."
+  },
+  "currentSourceBasis": {
+    "currentFixedHead": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+    "currentTree": "c57982afef11b7b879b84168e67ab5f788d848a6",
+    "soleParent": "bd90b9308aa2d7d2edb0c49e3343800603265646",
+    "priorRunHead": "457f9202488acc54f914d7513b21c25b665907d0",
+    "priorTree": "039082360999905e3b1d39ccbcc2b10d29cdbb4b",
+    "exactSharedSubtrees": {
+      "Packages": "c88d57015d6e70a5bec6a4aff2b011232dbce41a",
+      "AI_HLYTests": "4451a27b1b74a3e8507c9ffa025cb89df1a12a3d",
+      ".github": "318726b87c18a93b5a9cce7590317cf540eeae3c"
+    },
+    "proof": "Both full untruncated root tree responses were read. These subtrees are identical at457 andefea. API1.10 generator/output/doc changes elsewhere do not make the actual Expo-registry adaptation disappear.",
+    "app6Source": {
+      "testGit": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "viewGit": "3406983a80355d60211b79cf6085ef3449e9e333",
+      "methods": [
+        "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+        "AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+        "AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+        "AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+        "AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension",
+        "AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence"
+      ]
+    }
+  },
+  "workflow": {
+    "originalRouteGit": "58f8235dd2b25b5773ac3ce2792431cbe83bc326",
+    "workflowId": 310046367,
+    "workflowGit": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+    "app6": {
+      "job": "full-app-simulator-smoke",
+      "runnerLabel": "xcode-27",
+      "nativeTimeoutMinutes": 240,
+      "resolutionUnconditional": true,
+      "sourceSpan": "workflow2329-2350",
+      "targetGroup": "exact_test_selector",
+      "all25OriginalInputsAt457": {
+        "composer_validation_only": false,
+        "composer_expected_sha": "",
+        "nativescript_metadata_validation_only": false,
+        "runtime_job_foundation_only": false,
+        "markdown_renderer_validation_only": false,
+        "code_fence_webkit_validation_only": false,
+        "diagnostics_capture_validation_only": false,
+        "scripting_package_test_filter": "",
+        "testflight_upload": false,
+        "testflight_existing_build_number": "",
+        "testflight_audience_source_build": "",
+        "runtime_bundle_only": false,
+        "runtime_bundle_artifact_run_id": "",
+        "runtime_publish_release": false,
+        "runtime_reuse_artifacts_run_id": "",
+        "phase1_validation_only": false,
+        "fast_validation_only": false,
+        "nativescript_poc_only": false,
+        "force_clean_build": false,
+        "measure_warm_rebuild": false,
+        "simulator_e2e_only": false,
+        "full_validation": false,
+        "compare_base_sha": "82bb6f366f8782c6fe747dc0a677dc2fce1bdefd",
+        "target_validation_group": "exact_test_selector",
+        "exact_test_selector": "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence"
+      },
+      "acceptance": {
+        "expectedActualMethods": 6,
+        "required": "Actual six Passed nodes and natural xcodebuild0, none omitted/skipped. Original b19 verifier establishes presence, while xcodebuild retains case failures.",
+        "host": "AI_Hanlin.app / com.itorah.chavrusachat",
+        "scheme": "AI_HLY",
+        "configuration": "Debug",
+        "testTarget": "AI_HLYTests",
+        "originalJobs": {
+          "plannerMinutes": 15,
+          "nativeMinutes": 240,
+          "summaryMinutes": 15
+        },
+        "perMethodAllowanceSeconds": 300,
+        "result": null
+      }
+    },
+    "lockedExisting": {
+      "mode": "sdk_native_locked_inputs",
+      "mapJob": "device_build",
+      "mapPrerequisites": [
+        "device_build"
+      ],
+      "mapSpan": "affected-validation-map.json3491-3498",
+      "verifierGit": "1d4773e2a74f8d7fef689e5a90dcc7d939682f05",
+      "requiresCompareBaseEqualsHead": true,
+      "requiresExactTestSelectorEmpty": true,
+      "requiresScriptingPackageTestFilterEmpty": true,
+      "disallowsOtherValidationAndReleaseModes": true,
+      "resolverSkipOnlyInDeviceJob": true,
+      "deviceJobTimeoutMinutes": 120,
+      "sourceSpan": "workflow1390-1413,1627-1652; verify_sdk_native_locked_inputs.py verify_dispatch",
+      "usableForApp6": false
+    },
+    "conclusion": "There is a genuine locked native SDK/device production route. Its original dispatch guard intentionally rejects test selectors. It is not a current locked App6/simulator option; no option or dispatch was invented.",
+    "nextOriginalRunRequirements": [
+      "Use the existing original App6 route only after Root's genuine current strict preparation/staging result and actual planner gate. Original58f is fixed to457; rebind actual current head and legitimate comparison data before dispatch.",
+      "Retain all existing host preparation, generator, source, selected-test admission, xcodebuild status and exact six-method acceptance gates; simulator_e2e_only, testflight_upload and runtime_publish_release stay false.",
+      "Read each new run's original resolution, binary patch and adapted Packages tar. Recompute complete file membership/modes/body vector and classify any new differences. Latest upstream resolution can change independently of Git HEAD.",
+      "Join relevant current compiled source/product/xctestrun evidence separately. Candidate-input archive captures a preparation stage; subsequent original preparation/build effects must not be equated automatically with pristine HEAD or previous native evidence.",
+      "Do not attribute the186-byte registry/new443-byte type to the earlier Runtime6/budget native pass. Do not claim current full266 equality or six App6 test success."
+    ]
+  },
+  "taskRefresh": {
+    "tasks": [
+      {
+        "task": "1220917834401761",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220917834401761",
+        "name": "[P0][MINIAPPS-SCRIPTABLE-1.8] השלמת יכולות מערכת, ווידג׳טים, Shortcuts ו־SDK — פערים ואימות מלא",
+        "completed": false,
+        "apiAssignee": null,
+        "modifiedAt": "2026-12-11T06:45:36.033Z",
+        "recentCommentsRead": 12,
+        "latestComment": {
+          "id": "1221403584283032",
+          "at": "2026-12-11T06:45:36.032Z"
+        },
+        "finding": "Latest source/runtime integration is recorded; real exact-invocation result -> next Shortcuts action and system UI acceptance remain open."
+      },
+      {
+        "task": "1220374076182161",
+        "url": "https://app.asana.com/1/1219597879016953/task/1220374076182161",
+        "name": "[INT-04][SHARE] Complete Share Extension -> MiniApp action dispatch, attachments and receipts",
+        "completed": false,
+        "apiAssignee": null,
+        "modifiedAt": "2026-12-11T05:52:18.920Z",
+        "recentCommentsRead": 39,
+        "latestComment": {
+          "id": "1221402802960378",
+          "at": "2026-12-11T05:52:18.920Z"
+        },
+        "finding": "PR59 coherent SDK1f1/580 profile red/green is recorded; genuine generated Share System Lab, installed extension and OS result-return acceptance remain open."
+      },
+      {
+        "task": "1221078484607767",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221078484607767",
+        "name": "[W4][P0] Hanlin MiniApps — קטלוג רכיבים, Bridge, יצירת אפליקציות ו־Studio חזותי",
+        "completed": false,
+        "apiAssignee": null,
+        "modifiedAt": "2026-12-10T15:28:39.462Z",
+        "recentCommentsRead": 50,
+        "latestComment": {
+          "id": "1221380650360082",
+          "at": "2026-12-10T15:28:39.461Z"
+        },
+        "finding": "Existing optional native result schema/catalog reuse is recorded. No newer prepared-rich Snippet owner handback or competing writer established by this read."
+      },
+      {
+        "task": "1221079871767235",
+        "url": "https://app.asana.com/1/1219597879016953/project/1220973088114721/task/1221079871767235",
+        "name": "SDK 0.2 — הרחבת ספריית הפעולות הכללית מתוך DavLauncher",
+        "completed": false,
+        "apiAssignee": null,
+        "modifiedAt": "2026-12-11T07:36:19.903Z",
+        "recentCommentsRead": 50,
+        "latestComment": {
+          "id": "1221405493882762",
+          "at": "2026-12-11T07:36:19.902Z"
+        },
+        "finding": "Latest note records Runtime6 and budget15/29 successes plus App6 preparation blocker; its pending Node suite text is superseded by Root's later actual31-top-level/77-Node result."
+      },
+      {
+        "task": "1221233946586333",
+        "url": "https://app.asana.com/1/1219597879016953/project/1220973088114721/task/1221233946586333",
+        "name": "[ARCH-01][SDK MAP] מפת ספריות ומנועים קנוניים — Hanlin, MiniApps, Shortcuts, GSD/Lorvex ו-iTorah",
+        "completed": false,
+        "apiAssignee": null,
+        "modifiedAt": "2026-12-11T07:36:22.075Z",
+        "recentCommentsRead": 50,
+        "latestComment": {
+          "id": "1221405493940844",
+          "at": "2026-12-11T07:36:22.074Z"
+        },
+        "finding": "Original-engine/source/provenance and prepared-tree/state/commit ACK requirements remain. No approval to alter rich OpenUI share-only boundary."
+      }
+    ],
+    "ownerBoundary": "API assignee null does not release source ownership. Source/P report no competing Share/Studio writer; P is reviewing the separate Notebook fec268 factory. No new prepared-rich Snippet owner handback appeared. Original .share-only OpenUI guard remains unchanged.",
+    "linkedReadOnlyTasks": [
+      "1221196545910356",
+      "1220918048749109",
+      "1220917858139541",
+      "1220917834527539",
+      "1220823277507811",
+      "1221071215513385",
+      "1221078279485730"
+    ],
+    "conclusion": "No additional proven unowned product defect was established in these fresh threads. The concrete next gap is genuine downstream SDK staging/Share/OS/native acceptance and current artifact/source binding, reusing original engines and controls."
+  },
+  "independentLimits": {
+    "binaryExtraction": "Root-attributed; actual immutable text-vector/hash/body review independently completed.",
+    "nativeCases": "NOT_RUN by this lane and Root's failed App6 did not reach the cases.",
+    "currentStageResult": "Pending explicit genuine original stage output; no PASS inferred from generator or preparation alone.",
+    "wholePrepareTypesOperationAtomicity": false,
+    "hostCalls": 0,
+    "testRuns": 0,
+    "compilerCalls": 0,
+    "productImports": 0,
+    "workflowDispatches": 0,
+    "productEdits": 0,
+    "treeWrites": 0,
+    "commitWrites": 0,
+    "refWrites": 0,
+    "immutableReportOnly": true
+  }
+}

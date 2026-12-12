@@ -1,0 +1,599 @@
+diff --git a/Scripts/MiniApps/generate-scriptwidget-service-types.mjs b/Scripts/MiniApps/generate-scriptwidget-service-types.mjs
+--- a/Scripts/MiniApps/generate-scriptwidget-service-types.mjs
++++ b/Scripts/MiniApps/generate-scriptwidget-service-types.mjs
+@@ -41,7 +41,9 @@
+       throw new Error('Original ScriptWidget catalog changed without provenance: ' + file.local);
+   const {dataAPICatalog} = await import(pathToFileURL(path.join(directory, 'dataAPICatalog.js')).href);
+   const {storageAPICatalog} = await import(pathToFileURL(path.join(directory, 'storageAPICatalog.js')).href);
+-  return {methods: new Map([...dataAPICatalog, ...storageAPICatalog].map(item => [item.id, item])), provenance};
++  const {scriptWidgetAPI} = await import(pathToFileURL(path.join(directory, 'scriptWidgetAPI.js')).href);
++  return {methods: new Map([...dataAPICatalog, ...storageAPICatalog].map(item => [item.id, item])),
++    globals: scriptWidgetAPI.functions, provenance};
+ }
+ 
+ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, output = path.join(root, 'Scripts/MiniApps/scriptwidget'), check = false} = {}) {
+@@ -64,7 +66,7 @@
+   }
+   // Result nullability and native validation rules reside here in addition to protocols.
+   await read(originalRoot + '/Common/ScriptWidgetCloudJSON.swift');
+-  const {methods: catalog, provenance} = await catalogAt(root);
++  const {methods: catalog, globals: catalogGlobals, provenance} = await catalogAt(root);
+   const installStart = runtime.indexOf('func installBaseAPIs()');
+   const installEnd = runtime.indexOf('private func packagePreflightError', installStart);
+   if (installStart < 0 || installEnd < 0) throw new Error('Original native API installation function was not found.');
+@@ -113,11 +115,16 @@
+       else valueType = primitive(swiftReturn);
+       const returnType = async ? 'ScriptWidgetNativePromise<' + valueType + '>' : valueType;
+       const parametersText = signatureParameters.map(parameter => parameter.name + (parameter.optional ? '?' : '') + ': ' + parameter.type).join(', ');
+-      const details = metadata?.documentation ?? (metadata ? 'Original catalog: ' + id + (metadata.minimumRuntimeVersion ? '; runtime ' + metadata.minimumRuntimeVersion : '') + '.' : '');
++      const details = metadata?.documentation ?? metadata?.notes ?? (metadata ? 'Original catalog: ' + id + (metadata.minimumRuntimeVersion ? '; runtime ' + metadata.minimumRuntimeVersion : '') + '.' : '');
++      const availability = metadata && Object.fromEntries(['platforms', 'minimumRuntimeVersion', 'authorization', 'operation']
++        .filter(key => metadata[key] !== undefined).map(key => [key, metadata[key]]));
++      if (availability?.platforms) outputLines.push('  /** Original catalog platforms: ' + availability.platforms.join(', ') +
++        '; availability and package permissions must still be checked at runtime. */');
+       if (details) outputLines.push('  /** ' + details.replaceAll('*/', '* /') + ' */');
+       outputLines.push('  ' + name + '(' + parametersText + '): ' + returnType + ';');
+       methods.push({name, parameters: signatureParameters, returnType, nativeSignature: method[0].trim(), asynchronous: async,
+-        resultAuthority: resultTypes[id] ? 'native semantic refinement' : metadata && 'value' in metadata ? 'original editor catalog, primitive values widened' : 'original native Swift type'});
++        resultAuthority: resultTypes[id] ? 'native semantic refinement' : metadata && 'value' in metadata ? 'original editor catalog, primitive values widened' : 'original native Swift type',
++        ...(availability && Object.keys(availability).length ? {availability} : {})});
+     }
+     if (!methods.length) throw new Error('Original native object has no parsed callable methods: ' + global);
+     if (global === '$storage') {
+@@ -131,6 +138,31 @@
+   for (const name of Object.keys(argumentTypes)) if (!usedArguments.has(name)) throw new Error('Native argument refinement no longer matches an installed API: ' + name);
+   for (const name of Object.keys(resultTypes)) if (!usedResults.has(name)) throw new Error('Native result refinement no longer matches an installed API: ' + name);
+ 
++  const valueBindings = [];
++  const settingsMetadata = catalogGlobals?.$settings;
++  const settingsInstalled = runtime.includes('WidgetPackageSettings.resolve(');
++  if (Boolean(settingsMetadata) !== settingsInstalled) throw new Error('Original settings catalog/native binding mismatch.');
++  if (settingsInstalled) {
++    const settingsPath = originalRoot + '/Common/ScriptMetadata.swift';
++    const settingsSource = await read(settingsPath);
++    const valueCases = settingsSource.match(/enum WidgetSettingValue[^\{]*\{([\s\S]*?)\n\}/)?.[1];
++    const kinds = [...(valueCases ?? '').matchAll(/^    case (\w+)\((\w+)\)$/gm)].map(match => match[1] + '(' + match[2] + ')');
++    if (JSON.stringify(kinds) !== JSON.stringify(['bool(Bool)', 'number(Double)', 'string(String)']) ||
++        settingsMetadata.minimumRuntimeVersion !== '1.7' || settingsMetadata.returns !== 'json' ||
++        !settingsSource.includes('static func resolve(_ declarations: [WidgetPackageSetting]?, saved: Any?) -> [String: Any]') ||
++        !settingsSource.includes('case "place":') || !settingsSource.includes('Set(place.keys).isSubset(of: ["name", "latitude", "longitude"])') ||
++        !runtime.includes('WidgetPackageSettings.resolve(declarations, saved: saved)') ||
++        !runtime.includes('Object.defineProperty(globalThis, "$settings", { configurable: false, enumerable: false, get() {') ||
++        !runtime.includes('if (cached === undefined)') || !runtime.includes('Object.freeze(values[key])') ||
++        !runtime.includes('cached = Object.freeze(values);') || !runtime.includes('delete globalThis.$settings_resolve;'))
++      throw new Error('Original settings value or read-only lazy binding changed.');
++    outputLines.push('/** ' + settingsMetadata.documentation.replaceAll('*/', '* /') + ' */',
++      'declare const $settings: ScriptWidgetSettings;', '');
++    valueBindings.push({global: '$settings', source: originalRoot + '/Widget/Runtime/ScriptWidgetRuntime.swift',
++      semanticSource: settingsPath, returnType: 'ScriptWidgetSettings', readOnly: true, lazy: true,
++      minimumRuntimeVersion: settingsMetadata.minimumRuntimeVersion});
++  }
++
+   const hostGlobalsInstalled = [];
+   const assertBlock = (name, signature) => {
+     const escaped = name.replaceAll('$', '\\$');
+@@ -206,10 +238,10 @@
+   for (const name of ['$gradient', '$animation', '$json', '$type_of_object'])
+     if (!util.includes('function ' + name + '(')) throw new Error('Declared original utility does not exist: ' + name);
+   if (!util.includes('const $xml = Object.freeze(')) throw new Error('Original XML utility was not found.');
+-  const globals = [...new Set([...hostGlobalsInstalled, ...inventory.map(item => item.global),
++  const globals = [...new Set([...hostGlobalsInstalled, ...valueBindings.map(item => item.global), ...inventory.map(item => item.global),
+     ...[...hostGlobals.matchAll(/declare\s+(?:function|const|class)\s+([$\w]+)/g)].map(match => match[1])])].sort();
+   const manifest = {schemaVersion: 1, globals, nativeObjectCount: inventory.length,
+-    nativeMethodCount: inventory.reduce((sum, item) => sum + item.methods.length, 0), bindings: inventory,
++    nativeMethodCount: inventory.reduce((sum, item) => sum + item.methods.length, 0), bindings: inventory, valueBindings,
+     sources: [...sources.values()].sort((a, b) => a.path.localeCompare(b.path)),
+     originalCatalog: provenance, nativeAwaitable: 'then(resolve,reject) returns void; await works; no native catch/finally/chaining',
+     unavailableOriginalRendererGlobals: ['$component', '$dynamic_island'].filter(name => !hostGlobalsInstalled.includes(name)),
+diff --git a/Scripts/MiniApps/scriptwidget/service-shapes.mjs b/Scripts/MiniApps/scriptwidget/service-shapes.mjs
+--- a/Scripts/MiniApps/scriptwidget/service-shapes.mjs
++++ b/Scripts/MiniApps/scriptwidget/service-shapes.mjs
+@@ -36,6 +36,8 @@
+   '$element.createElement': ['string | ((props: Record<string, unknown>) => JSX.Element)', 'Record<string, unknown> | null', 'JSX.Child[] | null'],
+ };
+ export const resultTypes = {
++  '$bluetooth.devices': 'ScriptWidgetBluetoothDevices',
++  '$system.audioOutput': 'ScriptWidgetAudioOutput | null',
+   '$weather.forecast': 'ScriptWidgetWeatherForecast',
+   '$http.get': 'string', '$http.post': 'string', '$http.put': 'string',
+   '$http.patch': 'string', '$http.delete': 'string', '$http.getResponse': 'ScriptWidgetHTTPResponse',
+diff --git a/Scripts/MiniApps/scriptwidget/service-types.d.ts b/Scripts/MiniApps/scriptwidget/service-types.d.ts
+--- a/Scripts/MiniApps/scriptwidget/service-types.d.ts
++++ b/Scripts/MiniApps/scriptwidget/service-types.d.ts
+@@ -2,6 +2,21 @@
+ // Callable names and argument arity are generated separately from installed Swift.
+ type ScriptWidgetJSON = null | boolean | number | string | ScriptWidgetJSON[] | ScriptWidgetJSONObject;
+ interface ScriptWidgetJSONObject { [key: string]: ScriptWidgetJSON; }
++/** Original Settings 1.0 values are resolved once, then frozen; undeclared keys are absent. */
++type ScriptWidgetSettingValue = boolean | number | string | null |
++  Readonly<{name: string; latitude: number; longitude: number}>;
++type ScriptWidgetSettings = Readonly<Record<string, ScriptWidgetSettingValue | undefined>>;
++/** Native macOS provider: read-only battery levels, with no device identifiers. */
++interface ScriptWidgetBluetoothDevices {
++  status: "ok";
++  items: {name: string; kind: "headphones" | "mouse" | "keyboard" | "trackpad" | "other";
++    battery: {level: number}; charging: boolean | null}[];
++}
++/** Original read-only output snapshot; iOS does not report mute state. */
++interface ScriptWidgetAudioOutput {
++  name: string; kind: "speaker" | "headphones" | "bluetooth" | "usb" | "hdmi" | "airplay" | "other";
++  volume: number | null; muted: boolean | null;
++}
+ /** Original native awaitable. Await it; its native then returns void and has no catch/finally. */
+ interface ScriptWidgetNativePromise<T> {
+   then(resolve: (value: T) => unknown, reject: (reason: unknown) => unknown): void;
+diff --git a/Scripts/MiniApps/generate-scriptwidget-manifest.mjs b/Scripts/MiniApps/generate-scriptwidget-manifest.mjs
+--- a/Scripts/MiniApps/generate-scriptwidget-manifest.mjs
++++ b/Scripts/MiniApps/generate-scriptwidget-manifest.mjs
+@@ -36,14 +36,18 @@
+     between(networkPolicySource, '    static func isValidDomainDeclaration(', '\n    static func host('),
+     declaration(packageSource, 'ScriptWidgetPackageName'),
+     between(packageSource, '    static func components(_ relative:', '    static func identity('),
+-    between(packageSource, '    func readManifest()', '    func effectiveManifest()')
++    between(packageSource, '    func readManifest()', '    func effectiveManifest()'),
++    declaration(metadata, 'WidgetSettingValue'),
++    declaration(metadata, 'WidgetPackageSettingOption'),
++    declaration(metadata, 'WidgetPackageSetting'),
++    declaration(metadata, 'WidgetPackageSettings')
+   ].join('\n');
+   if (digest(semanticSource) !== originalManifestValidationSHA256)
+     throw new Error('Original ScriptWidget manifest validation changed. Update the authoring semantic mapping against the installed original source before staging the SDK.');
+ 
+   const enumNames = ['WidgetPackageFamily', 'WidgetPackagePermission', 'WidgetPackageControlType'];
+   const structNames = ['WidgetPackageAuthor', 'WidgetPackageAction', 'WidgetPackageControl',
+-    'WidgetPackagePushUpdates', 'WidgetPackageTimeline', 'WidgetPackageManifest'];
++    'WidgetPackagePushUpdates', 'WidgetPackageTimeline', 'WidgetPackageSettingOption', 'WidgetPackageSetting', 'WidgetPackageManifest'];
+   const enums = Object.fromEntries(enumNames.map(name => {
+     const body = declaration(metadata, name);
+     const values = [...body.matchAll(/^    case ([^\n]+)$/gm)].flatMap(match => match[1].split(',').map(value => value.trim()));
+@@ -54,7 +58,7 @@
+     throw new Error('Unmapped original ScriptWidget control kind; update its typed action/state semantics.');
+   const members = Object.fromEntries(structNames.map(name => {
+     const body = declaration(metadata, name);
+-    const fields = [...body.matchAll(/^    var (\w+): ([\w[\]?]+)(?: = [^\n]+)?$/gm)]
++    const fields = [...body.matchAll(/^    var `?(\w+)`?: ([\w[\]?]+)(?: = [^\n]+)?$/gm)]
+       .map(match => ({name: match[1], type: match[2].replace(/\?$/, ''), optional: match[2].endsWith('?')}));
+     if (!fields.length) throw new Error('Unmapped original manifest members: ' + name);
+     return [name, fields];
+@@ -62,12 +66,17 @@
+   const scalar = type => {
+     if (type === 'String') return {type: 'string'};
+     if (type === 'Int') return {type: 'integer'};
++    if (type === 'Double') return {type: 'number'};
+     if (type === 'Bool') return {type: 'boolean'};
+     if (type.startsWith('[') && type.endsWith(']')) return {type: 'array', items: scalar(type.slice(1, -1))};
+-    if (enums[type] || members[type]) return {$ref: '#/$defs/' + type};
++    if (enums[type] || members[type] || type === 'WidgetSettingValue') return {$ref: '#/$defs/' + type};
+     throw new Error('Unmapped original manifest type: ' + type);
+   };
+   const definitions = Object.fromEntries(Object.entries(enums).map(([name, values]) => [name, {type: 'string', enum: values}]));
++  definitions.WidgetSettingValue = {type: ['boolean', 'number', 'string']};
++  const settingTypes = [...(declaration(metadata, 'WidgetPackageSettings').match(/static let types = \[([^\]]+)\]/)?.[1] ?? '')
++    .matchAll(/"([^"]+)"/g)].map(match => match[1]);
++  if (!settingTypes.length) throw new Error('Original setting types were not found.');
+   for (const [name, fields] of Object.entries(members)) definitions[name] = {
+     type: 'object',
+     additionalProperties: false,
+@@ -123,6 +132,8 @@
+   refine('WidgetPackageTimeline', 'dailyTimes', {minItems: 1, maxItems: 4, uniqueItems: true,
+     items: {type: 'string', pattern: '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'}}, 'invalid_timeline');
+   refine('WidgetPackagePushUpdates', 'channel', {pattern: state.pattern}, 'invalid_push_channel');
++  refine('WidgetPackageSetting', 'key', {pattern: '^[a-z][A-Za-z0-9]{0,31}$'}, 'invalid_setting_key');
++  refine('WidgetPackageSetting', 'type', {enum: settingTypes}, 'invalid_setting_type');
+ 
+   // readManifest rejects unknown JSON keys independently of Codable. Verify that
+   // the generated property set still matches that authoritative reader.
+@@ -132,6 +143,10 @@
+     if (JSON.stringify(allowed) !== JSON.stringify(Object.keys(definitions[name].properties).sort()))
+       throw new Error('Original manifest reader/Codable keys differ: ' + name);
+   }
++  const settingKeys = [...(declaration(metadata, 'WidgetPackageSetting').match(/static let allowedKeys: Set<String> = \[([^\]]+)\]/)?.[1] ?? '')
++    .matchAll(/"([^"]+)"/g)].map(match => match[1]).sort();
++  if (JSON.stringify(settingKeys) !== JSON.stringify(Object.keys(definitions.WidgetPackageSetting.properties).sort()))
++    throw new Error('Original manifest reader/Codable keys differ: WidgetPackageSetting');
+   const sourceManifest = JSON.parse(await readFile(path.join(root, 'docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json'), 'utf8'));
+   const sources = [[common + 'ScriptMetadata.swift', metadata], [common + 'ScriptWidgetPackage.swift', packageSource],
+     [networkPolicyPath, networkPolicySource]].map(([local, source]) => {
+@@ -144,19 +159,21 @@
+     title: 'Original ScriptWidget Package 2.0 widget.json', $ref: '#/$defs/' + manifest, $defs: definitions,
+     'x-original-contract': {runtimeVersion, nativeRuntimeVersion, validationSHA256: originalManifestValidationSHA256, sources}};
+   const swiftToTS = type => type.startsWith('[') ? swiftToTS(type.slice(1, -1)) + '[]'
+-    : ({String: 'string', Int: 'number', Bool: 'boolean'}[type] ?? type);
++    : ({String: 'string', Int: 'number', Double: 'number', Bool: 'boolean'}[type] ?? type);
+   const declarations = [
+     '// Generated from the installed original ScriptWidget Codable manifest; do not edit.',
+     '// Semantic rules and source identities: widget-manifest.schema.json.', ''
+   ];
+   for (const [name, values] of Object.entries(enums))
+     declarations.push('type ' + name + ' = ' + values.map(value => JSON.stringify(value)).join(' | ') + ';');
++  declarations.push('type WidgetSettingValue = boolean | number | string;');
+   for (const [name, fields] of Object.entries(members)) {
+     if (name === control) continue;
+     declarations.push('', 'interface ' + name + ' {', ...fields.map(field =>
+       '  ' + field.name + (field.optional ? '?' : '') + ': ' +
+       (name === manifest && field.name === 'formatVersion' ? formatVersion :
+-        name === manifest && field.name === 'runtimeVersion' ? JSON.stringify(runtimeVersion) : swiftToTS(field.type)) +
++        name === manifest && field.name === 'runtimeVersion' ? JSON.stringify(runtimeVersion) :
++        name === 'WidgetPackageSetting' && field.name === 'type' ? settingTypes.map(value => JSON.stringify(value)).join(' | ') : swiftToTS(field.type)) +
+       (field.optional ? ' | null' : '') + ';'), '}');
+   }
+   declarations.push('', 'type WidgetPackageControl = {',
+diff --git a/Scripts/MiniApps/scriptwidget/manifest-validation.mjs b/Scripts/MiniApps/scriptwidget/manifest-validation.mjs
+--- a/Scripts/MiniApps/scriptwidget/manifest-validation.mjs
++++ b/Scripts/MiniApps/scriptwidget/manifest-validation.mjs
+@@ -1,6 +1,6 @@
+ // Authoring translation of the installed original ScriptWidget Package 2.0
+ // validator. Generation verifies the source digest before publishing this mapping.
+-export const originalManifestValidationSHA256 = '034d6940bfaf2a7fac8f5de034e03f33c0525caea0b3d333f3b59b4f78a187ed';
++export const originalManifestValidationSHA256 = '4bf4507a5ddfd9769b5cf58eae68e0537d611eeb91900646d518c211d71cfb9f';
+ const byteCount = value => new TextEncoder().encode(value).length;
+ const graphemes = new Intl.Segmenter(undefined, {granularity: 'grapheme'});
+ const characterCount = value => [...graphemes.segment(value)].length;
+@@ -74,9 +74,10 @@
+     const code = rule['x-original-code'] ?? 'invalid_manifest_field';
+     const fail = message => issue(code, (location || 'widget.json') + ': ' + message, location);
+     const actual = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
+-    if ((rule.type === 'integer' && !Number.isInteger(value)) ||
+-      (rule.type !== 'integer' && rule.type && actual !== rule.type)) {
+-      fail('expected ' + rule.type + ', received ' + actual + '.'); return;
++    const types = Array.isArray(rule.type) ? rule.type : [rule.type];
++    if (rule.type && !types.some(type => type === 'integer' ? Number.isInteger(value)
++      : actual === type && (type !== 'number' || Number.isFinite(value)))) {
++      fail('expected ' + types.join(' or ') + ', received ' + actual + '.'); return;
+     }
+     if (rule.const !== undefined && value !== rule.const) fail('expected ' + JSON.stringify(rule.const) + '.');
+     if (rule.enum && !rule.enum.includes(value)) fail('expected one of ' + rule.enum.join(', ') + '.');
+@@ -116,6 +117,8 @@
+     issue('system_runtime', 'System service capabilities require minimumRuntimeVersion 1.6 or later.', '/minimumRuntimeVersion');
+   if (permissions.has('calendarWrite') && !permissions.has('calendar'))
+     issue('calendar_write_permission', 'calendarWrite also requires calendar.', '/permissions');
++  if (permissions.has('bluetooth') && !supports('1.9', m.minimumRuntimeVersion ?? '0.0'))
++    issue('bluetooth_runtime', 'Bluetooth battery levels require minimumRuntimeVersion 1.9 or later.', '/minimumRuntimeVersion');
+   if (permissions.has('icloud') && !supports('1.5', m.minimumRuntimeVersion ?? '0.0'))
+     issue('icloud_runtime', 'iCloud JSON requires minimumRuntimeVersion 1.5 or later.', '/minimumRuntimeVersion');
+   if (!components(m.entry)) issue('invalid_entry', 'entry must be a package-relative POSIX path within the original package.', '/entry');
+@@ -177,5 +180,90 @@
+   if (m.tags && !sameIDs(m.tags)) issue('duplicate_tags', 'Duplicate tags should be removed.', '/tags', 'warning');
+   if (m.author?.url != null && !/^https:/i.test(m.author.url))
+     issue('invalid_author_url', 'author.url must use HTTPS.', '/author/url');
++  if (m.settings != null) {
++    // WidgetPackageSettings.validate; Codable has already checked the field shapes.
++    const whitespaceOnly = value => value.replace(/^[\t\p{Zs}]+|[\t\p{Zs}]+$/gu, '') === '';
++    const validDate = value => {
++      if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value)) return false;
++      const [year, month, day] = value.split('-').map(Number);
++      if (year < 1900 || year > 2200) return false;
++      const date = new Date(Date.UTC(year, month - 1, day));
++      return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
++    };
++    if (!supports('1.7', m.minimumRuntimeVersion ?? '0.0'))
++      issue('settings_runtime', 'settings require minimumRuntimeVersion 1.7 or later.', '/minimumRuntimeVersion');
++    if (!m.settings.length) issue('empty_settings', 'settings must declare at least one setting, or be left out.', '/settings');
++    if (m.settings.length > 24) issue('too_many_settings', 'A package may declare at most 24 settings.', '/settings');
++    const seen = new Set();
++    for (const [index, setting] of m.settings.entries()) {
++      const base = '/settings/' + index;
++      if (seen.has(setting.key.toLowerCase())) issue('duplicate_settings', 'Setting keys must be unique, ignoring case.', base + '/key');
++      seen.add(setting.key.toLowerCase());
++      if (whitespaceOnly(setting.title) || characterCount(setting.title) > 40)
++        issue('invalid_setting_title', 'Setting titles require 1–40 characters.', base + '/title');
++      const allowed = {
++        toggle: ['default'], choice: ['default', 'options'], text: ['default', 'maxLength', 'placeholder'],
++        number: ['default', 'min', 'max', 'step'], date: ['default'], color: ['default'], place: [], calendar: []
++      };
++      for (const field of ['default', 'options', 'min', 'max', 'step', 'maxLength', 'placeholder'])
++        if (setting[field] != null && !allowed[setting.type].includes(field))
++          issue('invalid_setting_field', 'This setting type cannot declare ' + field + '.', base + '/' + field);
++      const value = setting.default;
++      switch (setting.type) {
++        case 'toggle':
++          if (value != null && typeof value !== 'boolean')
++            issue('invalid_setting_default', 'Toggle settings require a true or false default.', base + '/default');
++          break;
++        case 'choice': {
++          const options = setting.options ?? [];
++          if (!options.length || options.length > 16)
++            issue('invalid_setting_options', 'Choice settings require 1–16 options.', base + '/options');
++          const values = new Set();
++          for (const [optionIndex, option] of options.entries()) {
++            const optionPath = base + '/options/' + optionIndex;
++            if (!option.value || characterCount(option.value) > 64 || /[\u0000-\u001F\u007F]/.test(option.value))
++              issue('invalid_setting_options', 'Option values require 1–64 characters without control characters.', optionPath + '/value');
++            if (whitespaceOnly(option.title) || characterCount(option.title) > 40)
++              issue('invalid_setting_options', 'Option titles require 1–40 characters.', optionPath + '/title');
++            if (values.has(option.value.normalize('NFC'))) issue('invalid_setting_options', 'Option values must be unique.', optionPath + '/value');
++            values.add(option.value.normalize('NFC'));
++          }
++          if (value != null && (typeof value !== 'string' || !values.has(value.normalize('NFC'))))
++            issue('invalid_setting_default', 'Choice defaults must match an option value.', base + '/default');
++          break;
++        }
++        case 'text': {
++          const maximum = setting.maxLength ?? 100;
++          if (!Number.isInteger(maximum) || maximum < 1 || maximum > 500)
++            issue('invalid_setting_length', 'Text maxLength must be an integer from 1 to 500.', base + '/maxLength');
++          if (value != null && (typeof value !== 'string' || characterCount(value) > maximum))
++            issue('invalid_setting_default', 'Text defaults must fit maxLength.', base + '/default');
++          if (setting.placeholder != null && characterCount(setting.placeholder) > 80)
++            issue('invalid_setting_placeholder', 'Placeholders may contain at most 80 characters.', base + '/placeholder');
++          break;
++        }
++        case 'number':
++          if (setting.min == null || setting.max == null || !(setting.min < setting.max))
++            issue('invalid_setting_range', 'Number settings require min below max.', base);
++          if (setting.step != null && !(setting.step > 0))
++            issue('invalid_setting_range', 'Number step must be above zero.', base + '/step');
++          if (value != null && (typeof value !== 'number' || setting.min == null || setting.max == null || value < setting.min || value > setting.max))
++            issue('invalid_setting_default', 'Number defaults must lie between min and max.', base + '/default');
++          break;
++        case 'date':
++          if (value != null && (typeof value !== 'string' || !validDate(value)))
++            issue('invalid_setting_default', 'Date defaults must be Gregorian YYYY-MM-DD dates from 1900 through 2200.', base + '/default');
++          break;
++        case 'color':
++          if (value != null && (typeof value !== 'string' || !/^#[0-9A-F]{6}$/.test(value)))
++            issue('invalid_setting_default', 'Color defaults must use uppercase #RRGGBB.', base + '/default');
++          break;
++        case 'calendar':
++          if (!permissions.has('calendar'))
++            issue('setting_calendar_permission', 'Calendar settings require the calendar permission.', '/permissions');
++          break;
++      }
++    }
++  }
+   return {manifest, diagnostics};
+ }
+diff --git a/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs b/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs
+--- a/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs
++++ b/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs
+@@ -31,8 +31,9 @@
+ 
+ test('generated API inventory agrees with actual installed native exports and original catalog provenance', async () => {
+   const result = await generateScriptWidgetServiceTypes({root, check: true});
+-  assert.equal(result.nativeObjects, 24);
+-  assert.equal(result.nativeMethods, 118);
++  assert.equal(result.nativeObjects, 25);
++  assert.equal(result.nativeMethods, 125);
++  assert.equal(result.globals, 43);
+   const manifest = JSON.parse(await readFile(path.join(sdk, 'native-api.json'), 'utf8'));
+   const methods = manifest.bindings.flatMap(binding => binding.methods.map(method => binding.global + '.' + method.name));
+   const errors = await diagnostics(methods.map(method => 'void ' + method + ';').join('\n'));
+@@ -373,3 +374,109 @@
+     });
+   } finally { await rm(temporary, {recursive: true, force: true}); }
+ });
++
++test('runtime 1.10 exports preserve native settings, audio nullability and catalog availability', async () => {
++  assert.deepEqual(await diagnostics([
++    'async function currentAPIs() {',
++    '  const settings: ScriptWidgetSettings = {enabled: true, amount: 1.5, label: "שלום", date: null, place: {name: "Home", latitude: 31.8, longitude: 35.2}, missing: undefined};',
++    '  const value: ScriptWidgetSettingValue | undefined = $settings.place;',
++    '  if (value !== null && typeof value === "object") { const latitude: number = value.latitude; void latitude; }',
++    '  const absent: ReturnType<typeof $system.audioOutput> = null;',
++    '  const unknown: ReturnType<typeof $system.audioOutput> = {name: "Speakers", kind: "speaker", volume: null, muted: null};',
++    '  const output = $system.audioOutput();',
++    '  if (output) { const volume: number | null = output.volume; const muted: boolean | null = output.muted; void [volume, muted]; }',
++    '  const devices = await $bluetooth.devices();',
++    '  const status: "ok" = devices.status;',
++    '  const level: number = devices.items[0].battery.level;',
++    '  const charging: boolean | null = devices.items[0].charging;',
++    '  const available: boolean = $bluetooth.isAvailable();',
++    '  const permission: string = $bluetooth.authorizationStatus();',
++    '  const cpu: number = $system.cpuUsage();',
++    '  const network: number = $system.networkThroughput().receivedBytesPerSecond;',
++    '  const supported: boolean = $system.supports("audioOutput");',
++    '  const futureName: boolean = $system.supports("future-api");',
++    '  void [settings, absent, unknown, status, level, charging, available, permission, cpu, network, supported, futureName];',
++    '}',
++    'void currentAPIs;'
++  ].join('\n')), []);
++  const manifest = JSON.parse(await readFile(path.join(sdk, 'native-api.json'), 'utf8'));
++  const {dataAPICatalog} = await import(pathToFileURL(path.join(sdk, 'upstream/dataAPICatalog.js')).href);
++  const method = id => {
++    const [global, name] = id.split('.');
++    return manifest.bindings.find(item => item.global === global)?.methods.find(item => item.name === name);
++  };
++  for (const id of ['$bluetooth.isAvailable', '$bluetooth.authorizationStatus', '$bluetooth.devices',
++    '$system.cpuUsage', '$system.networkThroughput', '$system.audioOutput', '$system.supports']) {
++    const original = dataAPICatalog.find(item => item.id === id);
++    assert.ok(original, id);
++    assert.deepEqual(method(id)?.availability, Object.fromEntries(['platforms', 'minimumRuntimeVersion', 'authorization', 'operation']
++      .filter(key => original[key] !== undefined).map(key => [key, original[key]])), id);
++  }
++  for (const id of ['$bluetooth.devices', '$system.cpuUsage', '$system.networkThroughput'])
++    assert.deepEqual(method(id).availability.platforms, ['macos'], id);
++  assert.equal(method('$bluetooth.devices').availability.minimumRuntimeVersion, '1.9');
++  assert.equal(method('$system.audioOutput').availability.minimumRuntimeVersion, '1.10');
++  assert.equal(method('$system.audioOutput').availability.operation, 'read');
++  assert.ok(manifest.globals.includes('$settings'));
++  assert.ok(!manifest.globals.includes('$settings_resolve'));
++  assert.deepEqual(manifest.valueBindings.map(({global, returnType, readOnly, lazy, minimumRuntimeVersion}) =>
++    ({global, returnType, readOnly, lazy, minimumRuntimeVersion})), [
++    {global: '$settings', returnType: 'ScriptWidgetSettings', readOnly: true, lazy: true, minimumRuntimeVersion: '1.7'}
++  ]);
++});
++
++test('runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio', async () => {
++  const cases = [
++    ['$settings.enabled = false;', [2542]],
++    ['const place = $settings.place; if (place !== null && typeof place === "object") place.latitude = 0;', [2540]],
++    ['const output: ScriptWidgetAudioOutput = $system.audioOutput();', [2322]],
++    ['const volume: number = $system.audioOutput()!.volume;', [2322]],
++    ['const muted: boolean = $system.audioOutput()!.muted;', [2322]],
++    ['const devices: ScriptWidgetBluetoothDevices = {status: "ok", items: [{name: "Mouse", kind: "mouse", battery: {level: 0.5}, charging: "unknown"}]};', [2322]],
++    ['const devices2: ScriptWidgetBluetoothDevices = {status: "ok", items: [{name: "Headphones", kind: "headphones", battery: {left: 0.5}, charging: null}]};', [2353]],
++    ['$system.setVolume(0.5);', [2339]],
++    ['$bluetooth.connect("device");', [2339]],
++    ['$settings_resolve();', [2304]]
++  ];
++  const errors = await diagnostics(cases.map(([source]) => source).join('\n'));
++  for (const [index, [, codes]] of cases.entries())
++    assert.ok(errors.some(error => error.line === index + 1 && codes.includes(error.code)),
++      'Missing real compiler diagnostic for line ' + (index + 1) + ': ' + JSON.stringify(errors));
++  assert.equal(errors.length, cases.length, JSON.stringify(errors));
++});
++
++test('settings declarations reject drift in the original lazy readonly resolver', async t => {
++  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-settings-drift-'));
++  try {
++    for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
++      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
++      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
++      'Scripts/MiniApps/native-presentations.d.ts',
++      'Scripts/MiniApps/scriptwidget'])
++      await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
++    const file = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift');
++    const source = await readFile(file, 'utf8');
++    for (const [name, before, after] of [
++      ['lazy caching', 'if (cached === undefined)', 'if (true)'],
++      ['root freezing', 'cached = Object.freeze(values);', 'cached = values;'],
++      ['place freezing', 'Object.freeze(values[key])', 'values[key]'],
++      ['immutable global', 'configurable: false, enumerable: false, get()', 'configurable: true, enumerable: false, get()'],
++      ['saved value resolution', 'WidgetPackageSettings.resolve(declarations, saved: saved)', 'WidgetPackageSettings.resolve(declarations, saved: nil)'],
++      ['private resolver removal', 'delete globalThis.$settings_resolve;', 'void globalThis.$settings_resolve;']
++    ]) {
++      await t.test(name, async () => {
++        assert.ok(source.includes(before), name);
++        await writeFile(file, source.replace(before, after));
++        await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),
++          /Original settings value or read-only lazy binding changed/);
++      });
++    }
++    await writeFile(file, source);
++    const metadataFile = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift');
++    const metadata = await readFile(metadataFile, 'utf8');
++    assert.ok(metadata.includes('case number(Double)'));
++    await writeFile(metadataFile, metadata.replace('case number(Double)', 'case number(Int)'));
++    await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),
++      /Original settings value or read-only lazy binding changed/);
++  } finally { await rm(temporary, {recursive: true, force: true}); }
++});
+diff --git a/Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs b/Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs
+--- a/Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs
++++ b/Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs
+@@ -81,7 +81,7 @@
+ test('manifest declarations/schema match the installed original source and provenance', async () => {
+   const result = await generateScriptWidgetManifest({root, check: true});
+   assert.equal(result.runtimeVersion, '1.0');
+-  assert.equal(result.nativeRuntimeVersion, '1.6');
++  assert.equal(result.nativeRuntimeVersion, '1.10');
+   assert.ok(schema.$defs.WidgetPackagePermission.enum.includes('storage'));
+   assert.equal(schema.$defs.WidgetPackageManifest.additionalProperties, false);
+   assert.deepEqual(schema.$defs.WidgetPackageControlType.enum, ['button', 'toggle']);
+@@ -231,3 +231,116 @@
+   await fs.writeFile(path.join(temporary, network), policy.replace('if value == "*" { return true }', 'if value == "*" { return false }'));
+   await assert.rejects(generateScriptWidgetManifest({root: temporary}), /manifest validation changed/);
+ });
++
++const settingsManifest = () => ({
++  ...original(), minimumRuntimeVersion: '1.10', permissions: ['storage', 'calendar', 'bluetooth'],
++  settings: [
++    {key: 'enabled', type: 'toggle', title: 'Enabled', default: true},
++    {key: 'layout', type: 'choice', title: 'Layout', options: [{value: 'small', title: 'Small'}, {value: 'large', title: 'Large'}], default: 'large'},
++    {key: 'message', type: 'text', title: 'Message', default: 'שלום', maxLength: 4, placeholder: 'Text'},
++    {key: 'amount', type: 'number', title: 'Amount', min: 0, max: 2, step: 0.5, default: 1.5},
++    {key: 'day', type: 'date', title: 'Date', default: '2000-02-29'},
++    {key: 'tint', type: 'color', title: 'Color', default: '#AABBCC'},
++    {key: 'place', type: 'place', title: 'Place'},
++    {key: 'calendar', type: 'calendar', title: 'Calendar'}
++  ]
++});
++
++test('original Settings 1.0 and Bluetooth manifests work through the existing authoring route', async t => {
++  const manifest = settingsManifest();
++  assert.deepEqual((await validate(manifest)).diagnostics, []);
++  assert.deepEqual((await validate({...manifest, settings: null})).diagnostics, []);
++  const canonicalChoice = settingsManifest();
++  canonicalChoice.settings[1].options = [{value: '\u00E9', title: 'Lowercase'}, {value: '\u00C9', title: 'Uppercase'}];
++  canonicalChoice.settings[1].default = 'e\u0301';
++  const originalChoiceBytes = JSON.stringify(canonicalChoice);
++  const canonicalResult = await validate(canonicalChoice);
++  assert.deepEqual(canonicalResult.diagnostics, []);
++  assert.equal(JSON.stringify(canonicalResult.manifest), originalChoiceBytes);
++  const boundary = {...manifest, settings: Array.from({length: 24}, (_, index) => ({
++    key: 'setting' + index, type: 'text', title: 'T'.repeat(40), maxLength: 500,
++    placeholder: 'P'.repeat(80), default: 'ש'.repeat(500)
++  }))};
++  assert.deepEqual((await validate(boundary)).diagnostics, []);
++  const f = await fixture(t);
++  await fs.writeFile(path.join(f.project, 'widget.json'), JSON.stringify(manifest));
++  await fs.writeFile(path.join(f.project, 'settings.ts'), [
++    'const manifest: WidgetPackageManifest = ' + JSON.stringify(manifest) + ';',
++    'const absentDefault: WidgetPackageSetting = {key: "optional", type: "toggle", title: "Optional", default: null};',
++    'const value: ScriptWidgetSettingValue | undefined = $settings.message;',
++    'void [manifest, absentDefault, value];',
++    ''
++  ].join('\n'));
++  const result = await f.run('validate');
++  assert.equal(result.succeeded, true, JSON.stringify(result));
++  assert.ok(schema.$defs.WidgetPackagePermission.enum.includes('bluetooth'));
++  assert.deepEqual(schema.$defs.WidgetPackageSetting.type, 'object');
++  assert.deepEqual(schema.$defs.WidgetSettingValue.type, ['boolean', 'number', 'string']);
++});
++
++test('original settings validation rejects invalid defaults, bounds, fields and permission versions', async t => {
++  const cases = [
++    ['settings version', m => { m.minimumRuntimeVersion = '1.6'; m.permissions = ['storage', 'calendar']; }, 'settings_runtime'],
++    ['Bluetooth version', m => { m.minimumRuntimeVersion = '1.8'; }, 'bluetooth_runtime'],
++    ['empty settings', m => { m.settings = []; }, 'empty_settings'],
++    ['too many settings', m => { m.settings = Array.from({length: 25}, (_, i) => ({key: 'setting' + i, type: 'toggle', title: 'Enabled'})); }, 'too_many_settings'],
++    ['invalid key', m => { m.settings[0].key = '_enabled'; }, 'invalid_setting_key'],
++    ['case-insensitive keys', m => { m.settings[0].key = 'fooBar'; m.settings[1].key = 'foobar'; }, 'duplicate_settings'],
++    ['unknown kind', m => { m.settings[0].type = 'secret'; }, 'invalid_setting_type'],
++    ['blank title', m => { m.settings[0].title = '\t \u00A0'; }, 'invalid_setting_title'],
++    ['long title', m => { m.settings[0].title = 'T'.repeat(41); }, 'invalid_setting_title'],
++    ['toggle default', m => { m.settings[0].default = 'true'; }, 'invalid_setting_default'],
++    ['kind-specific fields', m => { m.settings[0].max = 1; }, 'invalid_setting_field'],
++    ['empty options', m => { m.settings[1].options = []; }, 'invalid_setting_options'],
++    ['too many options', m => { m.settings[1].options = Array.from({length: 17}, (_, i) => ({value: String(i), title: String(i)})); delete m.settings[1].default; }, 'invalid_setting_options'],
++    ['duplicate option', m => { m.settings[1].options[1].value = 'small'; }, 'invalid_setting_options'],
++    ['canonically equivalent options', m => { m.settings[1].options = [{value: '\u00E9', title: 'First'}, {value: 'e\u0301', title: 'Second'}]; delete m.settings[1].default; }, 'invalid_setting_options'],
++    ['control character option', m => { m.settings[1].options[0].value = 'bad\u007F'; }, 'invalid_setting_options'],
++    ['unknown choice default', m => { m.settings[1].default = 'missing'; }, 'invalid_setting_default'],
++    ['fractional text bound', m => { m.settings[2].maxLength = 4.5; }, 'invalid_setting_length'],
++    ['large text bound', m => { m.settings[2].maxLength = 501; }, 'invalid_setting_length'],
++    ['long text default', m => { m.settings[2].default += '!'; }, 'invalid_setting_default'],
++    ['long placeholder', m => { m.settings[2].placeholder = 'P'.repeat(81); }, 'invalid_setting_placeholder'],
++    ['number range', m => { m.settings[3].max = 0; }, 'invalid_setting_range'],
++    ['number step', m => { m.settings[3].step = 0; }, 'invalid_setting_range'],
++    ['number default', m => { m.settings[3].default = false; }, 'invalid_setting_default'],
++    ['invalid date', m => { m.settings[4].default = '2001-02-29'; }, 'invalid_setting_default'],
++    ['out-of-range date', m => { m.settings[4].default = '1800-01-01'; }, 'invalid_setting_default'],
++    ['lowercase color', m => { m.settings[5].default = '#aabbcc'; }, 'invalid_setting_default'],
++    ['place default', m => { m.settings[6].default = 'Home'; }, 'invalid_setting_field'],
++    ['calendar permission', m => { m.permissions = ['storage', 'bluetooth']; }, 'setting_calendar_permission'],
++    ['unknown setting field', m => { m.settings[0].unknown = true; }, 'unknown_manifest_field'],
++    ['non-scalar default', m => { m.settings[0].default = {}; }, 'invalid_manifest_field'],
++    ['unknown option field', m => { m.settings[1].options[0].unknown = true; }, 'unknown_manifest_field']
++  ];
++  for (const [name, mutate, code] of cases) await t.test(name, async () => {
++    const manifest = settingsManifest();
++    mutate(manifest);
++    const result = await validate(manifest);
++    const issue = result.diagnostics.find(item => item.originalCode === code);
++    assert.ok(issue, name + ': ' + JSON.stringify(result));
++    assert.ok(issue.line > 0 && issue.column > 0 && issue.jsonPath.startsWith('/'), name);
++  });
++});
++
++test('new original Settings semantic changes still stop manifest generation', async t => {
++  const temporary = await fs.mkdtemp(path.join(process.env.HANLIN_AUTHORING_TMP ?? os.tmpdir(), 'scriptwidget-settings-contract-'));
++  t.after(() => fs.rm(temporary, {recursive: true, force: true}));
++  const common = 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common';
++  const paths = [common + '/ScriptMetadata.swift', common + '/ScriptWidgetPackage.swift',
++    'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift'];
++  for (const name of paths) {
++    await fs.mkdir(path.dirname(path.join(temporary, name)), {recursive: true});
++    await fs.copyFile(path.join(root, name), path.join(temporary, name));
++  }
++  const file = path.join(temporary, paths[0]), source = await fs.readFile(file, 'utf8');
++  for (const [before, after] of [
++    ['static let maximumSettings = 24', 'static let maximumSettings = 25'],
++    ['case number(Double)', 'case number(Int)'],
++    ['static let runtimeVersion = "1.7"', 'static let runtimeVersion = "1.8"']
++  ]) {
++    assert.ok(source.includes(before));
++    await fs.writeFile(file, source.replace(before, after));
++    await assert.rejects(generateScriptWidgetManifest({root: temporary}), /manifest validation changed/);
++  }
++});

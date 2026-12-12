@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual focused contextual-guide compiler result and existing original Host/RuntimeCore reuse gates",
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceRef": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+  "sourceStatus": "READ_ONLY_EXISTING_CONTRACT_REVIEW_NO_CHANGE",
+  "actualCompiler": {
+    "kind": "ACTUAL_FOCUSED_COMPILER_RESULT_JOIN",
+    "result": {
+      "gitBlob": "1bacf4855f572f06fb7f526c7c314da9d79a0c51",
+      "bytes": 4741,
+      "sha256": "24c817c2483439fadd2230ee1e5287521525256d68bd3a4611d01fbe37264580"
+    },
+    "sourceReceipt": "087d14923d9a5c591d91d378ac9d67ba76c30525",
+    "inputManifest": "f1ea36be0a8aba998b36dcf7bc06cab865f23126",
+    "selectedCase": "the original compiler checks both exact contextual snippet result examples from the public guide",
+    "naturalReturnCode": 0,
+    "timedOut": false,
+    "node": "v24.22.0",
+    "reportedCounts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "old19": "Not selected; not reaccepted",
+    "fourCompilerInvocations": "Both positive compilations and both function-valued negative checks executed inside the passing selected body",
+    "allTenInputRowsExactlyMatchReviewedManifest": true,
+    "compiler146RowsUnchangedReported": true,
+    "ownedTempEmptyReported": true,
+    "physicalClosure": [
+      {
+        "atUTC": "2026-12-11T12:27:27.161641+00:00",
+        "pid": 1247251,
+        "pidAbsent": true,
+        "pgid": 1247251,
+        "groupAbsent": true
+      },
+      {
+        "atUTC": "2026-12-11T12:27:28.162060+00:00",
+        "pid": 1247251,
+        "pidAbsent": true,
+        "pgid": 1247251,
+        "groupAbsent": true
+      }
+    ],
+    "fullGuideZIPAcceptance": false,
+    "nativeAcceptance": false,
+    "reviewerHostActions": 0
+  },
+  "conclusion": {
+    "authOnly": "The exact reviewed auth composition's fourteen changed paths are outside the original Host and SDK source fingerprint inputs. They do not themselves change those byte inputs; an actual later fingerprint must still pass with all other source/prepared/tool facts equal.",
+    "currentHost350": "NOT_ADMITTED_BY_EXISTING_IMPORTER. restore_host_proof.py accepts complete signatures153/152/0/1 or220/219/0/1 only, in addition to exact lifecycle7/7/0/0. Current350/349/0/1 is rejected even if all source hashes match.",
+    "app6HostReuse": "No host_proof_run_id input is exposed by this App6 workflow. runtime_bundle_artifact_run_id selects a lock-pinned native RuntimeCore bundle, not a Host350/docs/native-test proof.",
+    "docs": "The new guide and authoring inventory are SDK fingerprint inputs. Oldca9 SDK/archive bytes cannot prove the corrected db3 guide; the original fresh staging and full --require-sdk-docs gate remain mandatory.",
+    "native": "Neither Host nor RuntimeCore artifact reuse accepts current App6, paired52, Notebook10 or device/UI behavior. Their original build, resolution, selector and result gates remain."
+  },
+  "existingHostProof": {
+    "caller": {
+      "path": ".github/workflows/validate-app-split.yml",
+      "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+      "lines": "392–396,419,471–490"
+    },
+    "importer": {
+      "path": "Scripts/ProductSplit/restore_host_proof.py",
+      "gitBlob": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+      "lines": "362–441"
+    },
+    "origin": [
+      "Positive numeric run ID in the current GITHUB_REPOSITORY; API status completed and head_repository.full_name equal to that repository.",
+      "Exactly one job named miniapps or ending / miniapps.",
+      "The exact original Mac preflight, affected-package lifecycle and native-dependencies/Runtime-host steps all have conclusion success.",
+      "The importer does not require overall run conclusion success; later native/auth failure is not itself a Host-prerequisite failure. The selected Host preparation step must nevertheless have passed, including its current documentation gate.",
+      "Exactly one unexpired artifact named app-split-<run>; downloaded outer ZIP SHA256 equals provider digest. Three fixed runtime-host members each obey the original200MB limit."
+    ],
+    "platformAndCases": [
+      "Original preflight prefix must exactly match whitespace-normalized current sw_vers, uname -m and xcodebuild -version.",
+      "Package lifecycle summary exactly tests7/pass7/fail0/skipped0.",
+      "Complete native-dependencies Host summary exactly153/152/0/1 or220/219/0/1. Current350/349/0/1 does not pass.",
+      "Full current Node process.versions/platform/arch participates in the unchanged fingerprint."
+    ],
+    "sourceAndArchive": [
+      "runtime_host_archive.reuse requires metadata.sourceInputsHash equal to the current complete Host/SDK/Node fingerprint, archiveSha256 equal to actual ZIP, tests=passed and jitlessArchiveSmoke=passed.",
+      "Fingerprint includes every Host source/test file except node_modules/.git/.DS_Store, exact original Host preparer/archive/generator scripts and grammar package/lock, RuntimeNetworkFixtures, and the complete stage-sdk source input hash.",
+      "Archive validation compares current package/lock/direct dependencies, patch/license bytes, all staged SDK file hashes and required engine resources, exact top-level Host module membership and bytes.",
+      "There is no commit-ancestor or matching-HEAD shortcut. Source/tool/artifact equality is the admission contract; commit ancestry alone is insufficient."
+    ],
+    "preparedFiveOutputException": [
+      "Only four exact generated miniapp documentation outputs and original-runtime-receipt.json may be restored from the authenticated producer preparation diff after a failed ordinary fingerprint comparison.",
+      "Origin source-identity, acceptance.sha/source-identity hash, preparation diff hash and recorded input manifest must agree.",
+      "Original/current16 locked native inputs and catalog must agree; current receipt.sourceCommit must equal GITHUB_SHA and actual HEAD.",
+      "SDK input membership must be identical and every non-five-output source hash must already match. Collector implementations must themselves match the original SDK records.",
+      "Every tracked Swift path and byte, audit producers and PBX input must match. Existing original Expo package/lock/producer/native sources/bundle/registry provenance must match.",
+      "Whole pre/postimages and packed docs are authenticated; only original exact preimages or postimages accepted. Originals retained with rollback on refusal; complete original Host verifier reruns before copied archive is accepted.",
+      "SCRIPTWIDGET_AUTHORING.md and authoring-examples.json are not among those five exceptions."
+    ],
+    "afterReuse": [
+      "Current native dependency preparation still runs; required-prepared-host mode refuses missing or changed proof rather than silently rebuilding.",
+      "Original runtime_host_archive.py reuse is run again after dependency preparation.",
+      "Original check-authoring-examples.mjs --sdk-archive ... --require-sdk-docs still runs.",
+      "Current package resolution/build/native acceptance still run."
+    ],
+    "invalidation": [
+      "Ordinary invalidation records INVALIDATED and sets reused=false, selecting the original prerequisite execution.",
+      "For paired_product_acceptance with both explicit host and foreground IDs, PAIRED_PROOF_REUSE_REQUIRED=true; either invalid proof stops before automatic prerequisite execution."
+    ],
+    "foreground": "Separate foreground proof can reuse only original53 cases with completed same-repo original workflow, successful named steps, exact35 source files plus2 runner sources, compiler/toolchain/platform identities and full raw fresh compiled/linked/test lineage. It does not accept paired52/UI."
+  },
+  "existingRuntimeCoreArtifact": {
+    "caller": "Both workflows pass runtime_bundle_artifact_run_id as RUNTIME_CORE_ARTIFACT_RUN_ID to the unchanged prepare-runtime-core.sh.",
+    "importer": {
+      "path": "Scripts/Runtime/runtime_bundle_source.py",
+      "gitBlob": "e50dee04e12917372cb1ab8d8a413cc7f03ba460"
+    },
+    "origin": [
+      "Positive numeric run ID in lock.runtimeBundle.releaseRepository, here davidpovarsky/hanlin-ai.",
+      "Run must be completed with conclusion success and head_repository.full_name equal to that repository.",
+      "Exactly one unexpired artifact named hanlin-runtime-bundle-<artifactDependencyHash>.",
+      "Expected inner hanlin-runtime-<artifactDependencyHash>.zip must match the lock's full SHA256.",
+      "No commit-ancestor predicate or workflow-path predicate is implemented in this importer; exact locked native provenance and archive checks remain required."
+    ],
+    "currentLock": {
+      "formatVersion": 1,
+      "releaseRepository": "davidpovarsky/hanlin-ai",
+      "releaseTagPrefix": "runtime-core-v1-",
+      "sha256": "74140310a4d93cddadff96cc4798b5539479a1830c3efd6d85ac7b7ad720ac8c",
+      "verificationStatus": "verified",
+      "artifactDependencyHash": "c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95",
+      "nativeInputSHA256": "495347df9c4c53f47032f24e0d85b54854b06b3e4ae2f384dd79b247e6e02799",
+      "sourceCommit": "d4d1b5e14e9f418e33878539b4e64642896dd3b2"
+    },
+    "remainingChecks": [
+      "runtime_native_identity.py --verify-reuse requires current native source/archive/patch/build inputs to equal the recorded nativeInputSHA256. Host-only source changes do not waive this check.",
+      "Exact bundle and Node framework hashes, Node source patch list, both Apple platform framework paths/architectures, Python version, RuntimeManifest and RuntimeProvenance are checked.",
+      "Original embedded Node smoke must report ok, exact version, workerThreads and hostStartup; patched descriptor ownership and zero fd-warning count also remain required.",
+      "Original current Host archive validation/synchronization and preparation still happen. A native binary archive is not a current Host/docs proof.",
+      "App6 executes its original preparer and later Host packaging. The preparer's same-workspace cache hit is allowed only after original audits and the exact current archive fingerprint pass; there is no existing cross-run Host-proof dispatch input."
+    ]
+  },
+  "authAndDocIntersection": {
+    "basis": "Static comparison to the literal paths/scans of the unchanged original collectors; not an executed fingerprint receipt",
+    "sourceFixedCount": 53,
+    "sourceRootCount": 14,
+    "rows": [
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      },
+      {
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "sdkInputIntersection": false,
+        "hostInputIntersection": false,
+        "trackedSwiftMutation": false
+      }
+    ],
+    "allFourteenOutside": true,
+    "docRepairRows": [
+      {
+        "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+        "sdkInputIntersection": true,
+        "hostDirectInputIntersection": false
+      },
+      {
+        "path": "Scripts/MiniApps/authoring-examples.json",
+        "sdkInputIntersection": true,
+        "hostDirectInputIntersection": false
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "sdkInputIntersection": false,
+        "hostDirectInputIntersection": false
+      }
+    ]
+  },
+  "readset": [
+    {
+      "role": "appWorkflow",
+      "path": null,
+      "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+      "bytes": 229462,
+      "sha256": "41989e791d026eab391624499430dd58ccc89f430313662859196de87aebcf99"
+    },
+    {
+      "role": "pairedWorkflow",
+      "path": null,
+      "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+      "bytes": 40026,
+      "sha256": "5d101f8468308474334b5b86648ad54f46cc05d934431c64894cb181bb6a620d"
+    },
+    {
+      "role": "restoreHost",
+      "path": "Scripts/ProductSplit/restore_host_proof.py",
+      "gitBlob": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+      "bytes": 40823,
+      "sha256": "e7144430978c253849e6f62d16d6caf562b971e302493a6f55143529f21be3c6"
+    },
+    {
+      "role": "hostArchive",
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+      "bytes": 13467,
+      "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a"
+    },
+    {
+      "role": "prepareCore",
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+    },
+    {
+      "role": "prepareHost",
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "bytes": 5553,
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+    },
+    {
+      "role": "runtimeHash",
+      "path": "Scripts/Runtime/compute-runtime-dependency-hash.mjs",
+      "gitBlob": "4b9ebc2c8e58557d33fb1a9986779f49769af8be",
+      "bytes": 1155,
+      "sha256": "bc5bd03ce876eb313bad0516fc3b1a9bd202d535a6d7bafb77699426a6a9ea7c"
+    },
+    {
+      "role": "bundleSource",
+      "path": "Scripts/Runtime/runtime_bundle_source.py",
+      "gitBlob": "e50dee04e12917372cb1ab8d8a413cc7f03ba460",
+      "bytes": 3022,
+      "sha256": "059f37520387b3cf49d7d08fd22c81e5c9bd4050ca90cd76f2b5989aafcb7038"
+    },
+    {
+      "role": "nativeIdentity",
+      "path": "Scripts/Runtime/runtime_native_identity.py",
+      "gitBlob": "63a340ddfaff66f517e118ab9fabf90847d62632",
+      "bytes": 3239,
+      "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2"
+    },
+    {
+      "role": "stageSDK",
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+    },
+    {
+      "role": "runtimeLock",
+      "path": "RuntimeDependencies.lock.json",
+      "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+    }
+  ],
+  "requestedNextDecision": "No gate was changed. A current350 cross-run Host proof requires a separately reviewed change to the existing exact-cohort importer and its meaningful original tests before it could be requested. No current source-only result authorizes that reuse or any dispatch.",
+  "actions": {
+    "host": false,
+    "compiler": false,
+    "test": false,
+    "ref": false,
+    "workflowDispatch": false,
+    "credential": false,
+    "sourceMutation": false
+  }
+}

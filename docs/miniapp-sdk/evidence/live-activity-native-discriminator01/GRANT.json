@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_ONE_SHOT_ORIGINAL_NATIVESCRIPT_LIVE_ACTIVITY_COMPARISON_ADMISSION",
+  "owner": "/root",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "atUTC": "2026-12-12 03:37:17 UTC",
+  "host": "host_d9371d7904a92eba",
+  "uid": 999,
+  "authorized": true,
+  "oneShot": true,
+  "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01",
+  "resourceProbe": {
+    "kind": "CURRENT_ROOT_NATIVE_SCRIPT_PAIRED_RESOURCE_ADMISSION_PROBE",
+    "uid": 999,
+    "host": "development-server",
+    "root": "/dev/shm/shortcuts-live-activity-types-3be487f3-01",
+    "rootAbsent": true,
+    "samples": [
+      {
+        "utc": "2026-12-12T03:35:42.369932+00:00",
+        "MemAvailable": 3747971072,
+        "primaryFree": 145072128,
+        "tmpfsFree": 921264128
+      },
+      {
+        "utc": "2026-12-12T03:35:42.670559+00:00",
+        "MemAvailable": 3747995648,
+        "primaryFree": 145072128,
+        "tmpfsFree": 921264128
+      }
+    ],
+    "filesWritten": 0,
+    "grant": false
+  },
+  "sourceReview": {
+    "kind": "ROOT_ORIGINAL_NATIVESCRIPT_INPUT_AND_EXECUTION_SOURCE_REVIEW",
+    "objectCount": 32,
+    "inputRows": 29,
+    "baselineSourceBytes": 228802,
+    "candidateSourceBytes": 228866,
+    "inverse": [
+      {
+        "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+        "wholeForward": true,
+        "wholeReverse": true,
+        "groups": 1,
+        "offsetUnit": "Python Unicode code points"
+      },
+      {
+        "path": "Scripts/NativeScript/Fixtures/HostServices/live-activities.ts",
+        "wholeForward": true,
+        "wholeReverse": true,
+        "groups": 1,
+        "offsetUnit": "Python Unicode code points"
+      },
+      {
+        "path": "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+        "wholeForward": true,
+        "wholeReverse": true,
+        "groups": 1,
+        "offsetUnit": "Python Unicode code points"
+      }
+    ],
+    "embeddedBundleExact": true,
+    "embeddedInputMapExact": true,
+    "unchangedRunnerAppendedExact": true,
+    "combined": {
+      "gitBlob": "3a69ca35d1219d161beba672e2f9bc5bd3b619a7",
+      "bytes": 416501,
+      "sha256": "a26a36a5e3237e7fd07b28d2f4fee14fb0a7d381991b7bd6663546c68afb9f7b"
+    },
+    "budgets": {
+      "wholeSeconds": 480,
+      "workSeconds": 470,
+      "generatorSeconds": 120,
+      "ownedBytes": 33554432,
+      "availableRAMFloor": 1073741824,
+      "tmpfsFreeFloor": 536870912,
+      "entryAvailableRAM": 2684354560,
+      "entryTmpfsFree": 570425344,
+      "forecastNewRAM": 1610612736,
+      "singleFileBytes": 1048576,
+      "logBytesPerStream": 262144,
+      "receiptBytes": 1048576,
+      "cleanupTermSeconds": 2,
+      "cleanupKillSeconds": 2
+    },
+    "executionGranted": false,
+    "nativeAcceptance": false,
+    "rootAuditCorrection": "Initial JS-only check usedUTF16 slicing for a Python-codepoint offset and stopped before any host/tool mutation. Correct codepoint comparison restores all3 complete source images exactly; source inputs unchanged."
+  },
+  "sourcePeerState": "Original operative source review CLEAR; final strict-patch publication pending, Root independently checked complete source and data",
+  "sourceBundle": "04146f8fbb38acc47cfd7a76b10e6f798c68fa89",
+  "runner": "531ddd0733614aef7d71fb4539ac4b9876437874",
+  "prefix": "c194f7718c3c2b9249212a06704d8d61a61c850f",
+  "combined": {
+    "gitBlob": "3a69ca35d1219d161beba672e2f9bc5bd3b619a7",
+    "bytes": 416501,
+    "sha256": "a26a36a5e3237e7fd07b28d2f4fee14fb0a7d381991b7bd6663546c68afb9f7b",
+    "fullReadback": true
+  },
+  "toolInvocation": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "interpreter": "python3",
+    "filename": "shortcuts-liveactivity-original-native-types.py",
+    "sudo": false,
+    "timeout": 500,
+    "background": true,
+    "cleanup": false
+  },
+  "maximumAttempts": 1,
+  "normalUIDOnly": true,
+  "nativeExecution": false,
+  "networkOrInstallation": false,
+  "otherWorktreesWritable": false,
+  "protectedExpo02CompilerReadOnly": true,
+  "finalScopeClosureRequired": true
+}

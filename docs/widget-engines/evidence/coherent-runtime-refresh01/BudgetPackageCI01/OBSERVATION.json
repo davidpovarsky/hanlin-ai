@@ -1,0 +1,118 @@
+{
+  "observedAt": 1796972813.4570718,
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/runtime-pr60-budget15-ci01/result01",
+  "run": {
+    "id": 48732095122,
+    "head_sha": "457f9202488acc54f914d7513b21c25b665907d0",
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-12-11T07:01:20Z"
+  },
+  "job": 149803635965,
+  "files": [
+    {
+      "path": "RUN.json",
+      "bytes": 13268,
+      "sha256": "e1a6814e363c6665b720f3d51cb772e3228eb1e221e6b0e8ec71f21fb57c85f8",
+      "gitBlob": "e213b3ab0e9f271430bef718e8e292e25da9031a"
+    },
+    {
+      "path": "JOBS.json",
+      "bytes": 5002,
+      "sha256": "2b8737014ee5242ad09075de723d984607dc96a2a6f29c2347c98599f87f6eea",
+      "gitBlob": "daed5e447b38af23b29a2e4481f521d9f143f237"
+    },
+    {
+      "path": "PACKAGE-JOB.log",
+      "bytes": 87144,
+      "sha256": "69277f09439baa06a7d126df97ccd3b8c404e307ef2f47b0a5f6fea1d3616497",
+      "gitBlob": "925b7ab73da39feefa83ce3d740f39088c4c06fc"
+    },
+    {
+      "path": "ARTIFACTS.json",
+      "bytes": 780,
+      "sha256": "c9f4be6d6fa942bcb6c292a37d48d54827b6d5a9cc07d572f5468287f53bb664",
+      "gitBlob": "3e9dac19f84a0f8d5997360cfad3a6e8a37bf6d3"
+    },
+    {
+      "path": "EVIDENCE.zip",
+      "bytes": 8225,
+      "sha256": "096d35df344f52cabec9a86cd5fdc6e35e3cc90cf6846ac0cfa45635d9e3fcc9",
+      "gitBlob": "724e182eef6af2d0f95b4370c7f7d30ee48a113b"
+    },
+    {
+      "path": "artifact/javascript-tests.log",
+      "bytes": 914,
+      "sha256": "a2a5c937de30984405147b9732bc867ba1c110b0f4ddfd86dddb7e9a9bc55e88",
+      "gitBlob": "880b534fa772fdc83e33c933196e3e38da0182a5"
+    },
+    {
+      "path": "artifact/package-tests.log",
+      "bytes": 43210,
+      "sha256": "118d0dc05bf49ad541f61113a849a97fdd5e43c375a0f17272cc2c85fa99b674",
+      "gitBlob": "ffc54fd68d533410bb6151deb7f39babafcf63a0"
+    },
+    {
+      "path": "artifact/toolchain.log",
+      "bytes": 129,
+      "sha256": "d79352a7b47380773c48016c769c89fe53bc5307aede010c40023577a4611aa6",
+      "gitBlob": "a50cd75bedf00a7ccb082dc203907ff06f63d2d2"
+    }
+  ],
+  "selectedNativeLines": [
+    "393 |     @Test(arguments: [\"\", \"latest\", \"../ResumeQueue\"])",
+    "Build complete! (259.15 sec)",
+    "\u25c7 Test run started.",
+    "\u25c7 Test defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies() started.",
+    "\u25c7 Test aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge(missing:) started.",
+    "\u25c7 Test invalidHostBudgetsAreRejected(reason:) started.",
+    "\u25c7 Test theCountLimitCanRejectGrowthBeforeTheByteLimit() started.",
+    "\u25c7 Test anInterruptedInitializationRequiresExplicitFutureReconciliation(state:) started.",
+    "\u25c7 Test aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry() started.",
+    "\u25c7 Test anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting(alreadyCharged:) started.",
+    "\u25c7 Test anotherInstalledPackageHasItsOwnPreparedAdmissionBudget() started.",
+    "\u25c7 Test changingGenerationDoesNotResetTheInstalledPackageBudget() started.",
+    "\u25c7 Test independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts() started.",
+    "\u25c7 Test concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances() started.",
+    "\u25c7 Test malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change:) started.",
+    "\u25c7 Test directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests(leaf:) started.",
+    "\u25c7 Test aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata() started.",
+    "\u25c7 Test concurrentNewRequestsCannotBothSpendTheLastAdmission() started.",
+    "\u25c7 Test case passing 1 argument missing \u2192 \"ledger\" to aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge(missing:) started.",
+    "\u25c7 Test case passing 1 argument reason \u2192 \"negativeBytes\" to invalidHostBudgetsAreRejected(reason:) started.",
+    "\u25c7 Test case passing 1 argument missing \u2192 \"directory\" to aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge(missing:) started.",
+    "\u25c7 Test case passing 1 argument missing \u2192 \"marker\" to aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge(missing:) started.",
+    "\u25c7 Test case passing 1 argument reason \u2192 \"negativeCount\" to invalidHostBudgetsAreRejected(reason:) started.",
+    "\u25c7 Test case passing 1 argument reason \u2192 \"tooManyMembers\" to invalidHostBudgetsAreRejected(reason:) started.",
+    "\u25c7 Test case passing 1 argument state \u2192 \"markerOnly\" to anInterruptedInitializationRequiresExplicitFutureReconciliation(state:) started.",
+    "\u25c7 Test case passing 1 argument state \u2192 \"directoryOnly\" to anInterruptedInitializationRequiresExplicitFutureReconciliation(state:) started.",
+    "\u25c7 Test case passing 1 argument alreadyCharged \u2192 false to anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting(alreadyCharged:) started.",
+    "\u25c7 Test case passing 1 argument alreadyCharged \u2192 true to anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting(alreadyCharged:) started.",
+    "\u25c7 Test case passing 1 argument change \u2192 \"duplicateKey\" to malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change:) started.",
+    "\u25c7 Test case passing 1 argument change \u2192 \"schema\" to malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change:) started.",
+    "\u25c7 Test case passing 1 argument leaf \u2192 \"marker\" to directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests(leaf:) started.",
+    "\u25c7 Test case passing 1 argument change \u2192 \"foreignReference\" to malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change:) started.",
+    "\u25c7 Test case passing 1 argument leaf \u2192 \"ledger\" to directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests(leaf:) started.",
+    "\u25c7 Test case passing 1 argument change \u2192 \"negativeBytes\" to malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change:) started.",
+    "\u25c7 Test case passing 1 argument change \u2192 \"sumOverflow\" to malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change:) started.",
+    "\u25c7 Test case passing 1 argument change \u2192 \"oversized\" to malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change:) started.",
+    "\u25c7 Test case passing 1 argument change \u2192 \"wrongExistingCount\" to malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change:) started.",
+    "\u25c7 Test case passing 1 argument change \u2192 \"noncanonical\" to malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change:) started.",
+    "\u2714 Test defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies() passed after 0.243 seconds.",
+    "\u2714 Test invalidHostBudgetsAreRejected(reason:) with 3 test cases passed after 0.243 seconds.",
+    "\u2714 Test aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge(missing:) with 3 test cases passed after 0.244 seconds.",
+    "\u2714 Test theCountLimitCanRejectGrowthBeforeTheByteLimit() passed after 0.244 seconds.",
+    "\u2714 Test anInterruptedInitializationRequiresExplicitFutureReconciliation(state:) with 2 test cases passed after 0.243 seconds.",
+    "\u2714 Test aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry() passed after 0.244 seconds.",
+    "\u2714 Test changingGenerationDoesNotResetTheInstalledPackageBudget() passed after 0.243 seconds.",
+    "\u2714 Test anotherInstalledPackageHasItsOwnPreparedAdmissionBudget() passed after 0.244 seconds.",
+    "\u2714 Test independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts() passed after 0.243 seconds.",
+    "\u2714 Test anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting(alreadyCharged:) with 2 test cases passed after 0.244 seconds.",
+    "\u2714 Test directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests(leaf:) with 2 test cases passed after 0.244 seconds.",
+    "\u2714 Test aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata() passed after 0.244 seconds.",
+    "\u2714 Test concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances() passed after 0.255 seconds.",
+    "\u2714 Test concurrentNewRequestsCannotBothSpendTheLastAdmission() passed after 0.256 seconds.",
+    "\u2714 Test malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change:) with 8 test cases passed after 0.259 seconds.",
+    "\u2714 Test run with 15 tests in 1 suite passed after 0.260 seconds."
+  ]
+}

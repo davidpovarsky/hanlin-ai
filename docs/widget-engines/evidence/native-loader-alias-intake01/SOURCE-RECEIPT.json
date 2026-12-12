@@ -1,0 +1,854 @@
+{
+  "kind": "ORIGINAL_NATIVESCRIPT_RUNTIME_IMPORT_CLASSIFIER_NARROW_SOURCE_INTAKE",
+  "status": "SOURCE_ONLY_TARGETED_EXECUTION_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "originalAuthor": {
+    "conversation": "conv-8c41bf36fbf9486abf72060e38d617e3",
+    "agentID": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+    "heartbeatRun": "chat-71d135e05fee454fb3231ab62dc2eef3"
+  },
+  "authorization": {
+    "rootScope": "Isolated original-hunk successor on fixed09ae: exact donor runtimeImports function and four original relevant callbacks, preserving all Root37 tests and all other production bytes. Root owns review, integration, host and test execution.",
+    "externalCoordination": {
+      "rootReportedMessage": "msg-ef02af951acf47f5a02f4549a316b308",
+      "status": "Root-reported original-owner coordination; no message was sent by this author.",
+      "rootReportedTime": "15:29 UTC on 2026-12-11 (minute precision; Root-reported)"
+    },
+    "sourceTask": "1220917943204408",
+    "ownerSourceHandoff": {
+      "gid": "1221418440009600",
+      "created_at": "2026-12-11T14:23:24.333Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "פרסום תיקון כינויי הטעינה אושר בביקורת העצמאית — מוכן לאינטגרציה מבוקרת\n\nRoot קיבל כעת את ביקורת H על הראיות הישירות ששוחזרו. הפרסום המאומת:\ncommit dc55fddc1e3904077cc6b1ca919fa1ef4b081156\ntree 97af884c80a66af65688b477d2bf7a71f1c9ebfa\nparent יחיד 485533a2107152a3ba883eac34b73e5664193825\nbranch hanlin/miniapps-authoring-loader-aliases-8c41bf36\nhttps://github.com/davidpovarsky/hanlin-ai/commit/dc55fddc1e3904077cc6b1ca919fa1ef4b081156\n\nהתיקון עוקב אחרי initializer של alias מקומי ל־createRequire loader אמיתי, ומונע השמטת package שמופעל דרך אותו alias. הוא אינו טוען לתמיכה ב־reassignment או בניתוח dataflow כללי. השתנו רק:\nAI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\nAI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\n62 הוספות/4 מחיקות; שני הקבצים המלאים, 175181 בתים, התאימו בדיוק ל־postimages שכבר נבדקו.\n\nהתוצאה הפונקציונלית הקיימת נשמרת: baseline נכשל בבעיה המיועדת, candidate עבר callback חדש אחד שבדק build, קבצים מועתקים ו־ESM אמיתי המחזיר42; 38 callbacks קודמים הוחרגו. לא בוצעה ריצה נוספת כדי להתאושש מהניתוק.\n\nביקורת ההתאוששות ביצעה 218 בדיקות של התיעוד וההתאמה בלבד. היא מאמתת ישירות commit/tree/parent/message, תוכן מלא של שני הקבצים, השוואה של שני הנתיבים בלבד וה־ref הסופי. אין סיבה לחזור על קריאות הפרסום.\n\nגבולות התיעוד נשמרים: בקשות ה־API וקובצי qualification המקוריים המלאים אבדו עם סביבת העבודה; target/order של 404 ומסנני קריאת workflow נשענים על התיעוד המקורי והצהרת הקורא. רשימת workflow ריקה אינה PASS של CI. פקודת הסגירה המקומית המקורית מעולם לא הופעלה. האישור הנוכחי הוא ביקורת התאוששות נפרדת ולא שחזור בדוי של אותה פקודה.\n\nRoot adoption: root-node-loader-alias-recovered-publication-adoption1423.json, 5275 bytes, SHA256 b22bdfddec79aca47a4d4581cda0789109f0f79b615454ee84b295434184470f.\nH findings: cc7b9a26fb61acdd7a683a9551f18bc40e57eb7d9f222abcd3d1b55770caa9ae.\n\nאין כותב Git פעיל או קריאה ממתינה. יש למסור את ה־leaf והבסיס המדויקים לבעל האינטגרציה המקורי, ולצרף את ראיית הרגרסיה הקיימת; אין כאן טענת מיזוג ל־main, בדיקת Native או הפצת TestFlight. העבודה ממשיכה בטיוטת loader.resolve הנפרדת ובפערי המוצר האחרים.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    },
+    "existingIntegrationBoundary": {
+      "gid": "1221413187609633",
+      "created_at": "2026-12-11T11:59:35.989Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "Current product intake — source review only; first149204 remains U\n\nAt Root's explicit instruction, the first149204 candidate remains ded3302cecf3a4b3e2d8b9fb70cbd566793d268b on integration/hanlin-product-prepared-20261210-f0c3921f. Its live Git ref was read back exactly. No source, prepared Host, acceptance gate or runtime was changed by this intake.\n\nThe new original-authoring handoffs are retained for the next authorized Host-source boundary:\n• a3b9a4a0d89ce80b431086a29aa7a532fc92170d — ESM URL-sensitive filenames, parent717e73f3; story1221408771169016.\n• de46d8a1748499b4ab54ac7ba578fea609a234a6 — colliding emitted module destinations, parenta3b9; story1221410840844398.\n• 4a67780a4c6588a27c03ed54f6575d3c390595c1 — selected resources overwriting emitted modules, parentde46; story1221412894284534.\n\nPrimary GitHub commits confirm that each changes only the existing miniapp-authoring.mjs and its original test file. The author records one genuine new baseline/candidate regression per handoff, with the preceding callbacks preserved and excluded. The source-specific execution/publication reviews and author-root adoption remain accepted as documented; main integration, prepared Host adoption and native/product acceptance remain pending. B did not replay these tests.\n\nConcrete prerequisite: the latest4a patch passes outputOwners into copyResources. That ownership map is introduced byde46. Current U Host blob b8af681ad5253d56022ca3c36464ee0db8aafe4e has moduleOutputs/sourceOutputs, but no outputOwners, either collision diagnostic or emittedModuleSpecifier. Therefore latest4a is not a self-contained direct intake into U, and replacing the entire author-branch files would overwrite unreviewed differences.\n\nNext action stays with the existing original product/Host integration owner, preserving authoring lane8c41bf36 credit: reconcile the exact needed deltas/dependencies against the then-current source, retain the genuine regression evidence and observation limits, and use original Host preparation/validation plus the existing product gates after adoption. Do not regenerate Host or expand current149204 while its original acceptance is pending. This is a next-wave intake record, not a new release prerequisite or closure claim.\n\nImmutable B intake: /var/lib/sentinelx/uploads/hanlin-b-current-u-product-intake-f0c3921f/source-v1/INTAKE-B.json\nSHA256560a1099c6ecd743f6f7b289b1aecc69a8e209097ec393c398bf8555fc7d19f0.\nReviewer: /root/sdk_branch_reconciliation, conv-f0c3921f61a54a17bf01be2393d744fa.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    },
+    "ownerContext": {
+      "id": "sentinelx_context_sxc_26T2NE9M",
+      "revision": 59,
+      "sourceMarkdownSHA256": "626e807f68187d6d05ac0e2c3991d7b4de3803c9485fb5c91f5a2d67bb984a85",
+      "exportWroteFiles": false,
+      "summary": "WORKING. Same conversation conv-8c41bf36fbf9486abf72060e38d617e3, Root reporter agent-9c19f2bbacf14d8287c58455fe2947e9, HB run chat-71d135e05fee454fb3231ab62dc2eef3.",
+      "activeOtherScope": "RESOLVE: newactualdc55derivative m-node-loader-resolve-on-alias-offline02. FULL.patch5277B/b788b9ade913b7a5604d703427360373850f843820d6d14d555863e68f288211;18payloads396610B, production103977B/64777ab4,test75040B/ee295e13,58+/1-,39oldcallbacks preserved plus1new. HsourcepeerCLEAR152staticchecks; Rootsourceadoptionroot-node-loader-resolve-source-adoption1428.json5115B/1d5b279dc14ab9dcd7aff7aadb7bb0bc1131e28dfdf5a87e1007c11999c3dcbe. FullpatchdurableAsanadraft1221418292451200.",
+      "boundary": "Published alias leaf has no active writer in the saved context. The later loader.resolve derivative remains separately owned and is excluded here."
+    }
+  },
+  "fixedBase": {
+    "commit": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+    "tree": "739ef566224ab647efd0951b2e8914f51991e0e0",
+    "parents": [
+      "964475b4cb1ec12d09d7790483acaad34bfacf43"
+    ],
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "refMutation": false
+  },
+  "donor": {
+    "commit": "dc55fddc1e3904077cc6b1ca919fa1ef4b081156",
+    "tree": "97af884c80a66af65688b477d2bf7a71f1c9ebfa",
+    "parents": [
+      "485533a2107152a3ba883eac34b73e5664193825"
+    ],
+    "branch": "hanlin/miniapps-authoring-loader-aliases-8c41bf36",
+    "originalLeafChange": {
+      "files": 2,
+      "additions": 62,
+      "deletions": 4
+    },
+    "scopeNote": "Root's base predates the donor's lexical/renamed-loader classifier. The alias leaf hunk alone is not sufficient on Root. This intake copies the exact complete donor function and only the four original classifier regressions, not either donor whole file."
+  },
+  "problem": {
+    "localBinding": "The original Root classifier treats every identifier named require as a package loader, including ordinary lexical functions, parameters and block variables. These may cause false missing-package build failures.",
+    "renamedAndAlias": "The original Root classifier does not detect actual createRequire loaders with a different identifier or initializer aliases, so undeclared installed runtime packages may be omitted from the prepared app.",
+    "unchangedControl": "A genuine createRequire loader named require is already detected by the old spelling rule; its copied original callback is a preservation control."
+  },
+  "outputs": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+      "bytes": 105489,
+      "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+      "preimage": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "bytes": 102252,
+        "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      "fullReadback": true,
+      "mode": "100644"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+      "bytes": 64785,
+      "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+      "preimage": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+        "bytes": 53432,
+        "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+      },
+      "fullReadback": true,
+      "mode": "100644"
+    }
+  ],
+  "patch": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "7f6ec8f630fe2dc97e460696e8648e7a4f74af40",
+    "bytes": 17283,
+    "sha256": "a39327713da0ff1f5b66afd96c0c745e6bbbc6bdd5c7efec67b7227dab9d129a",
+    "fullReadback": true,
+    "hunks": 2,
+    "strictForwardAndReverse": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "hunks": 1,
+        "oldStart": 675,
+        "oldLines": 18,
+        "newLines": 67,
+        "deleted": 12,
+        "added": 61,
+        "forwardGit": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "reverseGit": "f43fa15aa4daf523d93cc403cb2963111e22824d"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "hunks": 1,
+        "oldStart": 885,
+        "oldLines": 3,
+        "newLines": 178,
+        "deleted": 0,
+        "added": 175,
+        "forwardGit": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "reverseGit": "ac31e46a2b188d6bce9485497124ccb74ce0b293"
+      }
+    ]
+  },
+  "wholeInverseGroups": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "kind": "replace one complete original function",
+      "offsetUTF8": 43728,
+      "beforeText": "function runtimeImports(ts, emittedSources) {\n  const packages = new Set();\n  for (const [file, source] of emittedSources) {\n    const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);\n    const add = literal => {\n      if (literal && ts.isStringLiteralLike(literal)) {\n        const name = runtimePackageName(literal.text);\n        if (name) packages.add(name);\n      }\n    };\n    const visit = node => {\n      if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);\n      if (ts.isCallExpression(node) &&\n          (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression) && node.expression.text === 'require')) add(node.arguments[0]);\n      ts.forEachChild(node, visit);\n    };\n    visit(ast);\n  }\n  return packages;\n}\n",
+      "afterText": "function runtimeImports(ts, emittedSources) {\n  const packages = new Set();\n  const sources = new Map([...emittedSources].map(([file, source]) =>\n    [slash(file), ts.createSourceFile(slash(file), source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)]));\n  const host = {\n    getSourceFile: file => sources.get(file), getDefaultLibFileName: () => '', writeFile: () => {},\n    getCurrentDirectory: () => slash(process.cwd()), getDirectories: () => [],\n    fileExists: file => sources.has(file), readFile: file => sources.get(file)?.text,\n    getCanonicalFileName: file => file, useCaseSensitiveFileNames: () => true, getNewLine: () => '\\n'\n  };\n  const program = ts.createProgram([...sources.keys()],\n    {allowJs: true, noLib: true, noResolve: true, noEmit: true, target: ts.ScriptTarget.Latest}, host);\n  const checker = program.getTypeChecker();\n  for (const ast of sources.values()) {\n    // Separate emitted scripts can share a TypeScript global symbol. Only a\n    // declaration in this actual emitted AST can shadow this file's require.\n    const declarations = node => (checker.getSymbolAtLocation(node)?.declarations ?? [])\n      .filter(declaration => declaration.getSourceFile() === ast);\n    const importsModule = declaration => {\n      let parent = declaration.parent;\n      while (parent && !ts.isImportDeclaration(parent) && !ts.isSourceFile(parent)) parent = parent.parent;\n      return parent && ts.isImportDeclaration(parent) && ts.isStringLiteralLike(parent.moduleSpecifier)\n        && ['node:module', 'module'].includes(parent.moduleSpecifier.text);\n    };\n    const isCreateRequire = (node, seen = new Set()) => {\n      if (ts.isParenthesizedExpression(node)) return isCreateRequire(node.expression, seen);\n      if (ts.isPropertyAccessExpression(node) && node.name.text === 'createRequire' && ts.isIdentifier(node.expression))\n        return declarations(node.expression).some(declaration =>\n          (ts.isNamespaceImport(declaration) || ts.isImportClause(declaration)) && importsModule(declaration));\n      if (!ts.isIdentifier(node)) return false;\n      const symbol = checker.getSymbolAtLocation(node);\n      if (!symbol || seen.has(symbol)) return false;\n      const visited = new Set(seen).add(symbol);\n      return declarations(node).some(declaration =>\n        ts.isImportSpecifier(declaration) && (declaration.propertyName ?? declaration.name).text === 'createRequire' && importsModule(declaration)\n        || ts.isVariableDeclaration(declaration) && declaration.initializer && isCreateRequire(declaration.initializer, visited));\n    };\n    const isRuntimeRequire = (node, seen = new Set()) => {\n      const local = declarations(node);\n      if (local.length === 0 && node.text === 'require') return true;\n      const symbol = checker.getSymbolAtLocation(node);\n      if (!symbol || seen.has(symbol)) return false;\n      const visited = new Set(seen).add(symbol);\n      // Follow initializer aliases of genuine loaders within this emitted AST.\n      return local.some(declaration => {\n        if (!ts.isVariableDeclaration(declaration) || !declaration.initializer) return false;\n        let initializer = declaration.initializer;\n        while (ts.isParenthesizedExpression(initializer)) initializer = initializer.expression;\n        return ts.isIdentifier(initializer) ? isRuntimeRequire(initializer, visited)\n          : ts.isCallExpression(initializer) && isCreateRequire(initializer.expression);\n      });\n    };\n    const add = literal => {\n      if (literal && ts.isStringLiteralLike(literal)) {\n        const name = runtimePackageName(literal.text);\n        if (name) packages.add(name);\n      }\n    };\n    const visit = node => {\n      if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);\n      if (ts.isCallExpression(node) &&\n          (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression)\n            && isRuntimeRequire(node.expression))) add(node.arguments[0]);\n      ts.forEachChild(node, visit);\n    };\n    visit(ast);\n  }\n  return packages;\n}\n",
+      "beforeWhole": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "bytes": 102252,
+        "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      "afterWhole": {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "bytes": 105489,
+        "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+        "preimage": {
+          "repository": "davidpovarsky/hanlin-ai",
+          "ref": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+          "bytes": 102252,
+          "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+        },
+        "fullReadback": true
+      },
+      "beforeBytes": 831,
+      "afterBytes": 4068,
+      "beforeSHA256": "fd1687863c2a6bd96108a3f7603aa9b6d61100e81fdbe1a18fe13f014e21af28",
+      "afterSHA256": "2f96bfeb859943fa9a2233b1d726e68d85499b2c11f10b2bea2d25e89a029323",
+      "wholeForwardAndReverseExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "kind": "append four exact original callbacks after entire current test file",
+      "offsetUTF8": 53432,
+      "beforeText": "",
+      "afterText": "\ntest('NativeScript ignores local require bindings without hiding unbound packages in another emitted file', async t => {\n  const f = await fixture(t);\n  const source = 'export const values: string[] = [require(\"local data\")];\\n'\n    + 'function require(value: string): string { return value; }\\n'\n    + 'function throughParameter(require: (value: string) => string): string { return require(\"local data\"); }\\n'\n    + 'values.push(throughParameter(value => value));\\n'\n    + '{ const require = (value: string): string => value; values.push(require(\"local data\")); }\\n';\n  const shadowSource = 'function require(value) { return value; }\\nrequire(\"local data\");\\n';\n  const unboundSource = 'module.exports = require(\"fixture-unbound-runtime\");\\n';\n  const packageSource = 'module.exports = {answer: 42};\\n';\n  await fs.writeFile(f.entry, source);\n  await fs.writeFile(path.join(f.project, 'shadow.js'), shadowSource);\n  await fs.writeFile(path.join(f.project, 'unbound.js'), unboundSource);\n  const configPath = path.join(f.project, 'tsconfig.json');\n  const config = JSON.parse(await fs.readFile(configPath));\n  Object.assign(config.compilerOptions, {allowJs: true, checkJs: false});\n  config.include = ['*.ts', '*.js'];\n  await fs.writeFile(configPath, JSON.stringify(config));\n  const packageRoot = path.join(f.project, 'node_modules/fixture-unbound-runtime');\n  await fs.mkdir(packageRoot, {recursive: true});\n  await fs.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({name: 'fixture-unbound-runtime', version: '1.0.0', main: 'index.cjs'}));\n  await fs.writeFile(path.join(packageRoot, 'index.cjs'), packageSource);\n  assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.project, 'package.json'))).dependencies ?? {}, {});\n\n  const report = await f.run('build');\n  assert.equal(report.succeeded, true, JSON.stringify(report));\n  const stage = report.preparedPackagePath;\n  const app = path.join(stage, 'nativescript/app');\n  assert.equal(await fs.readFile(path.join(stage, 'source/index.ts'), 'utf8'), source);\n  assert.equal(await fs.readFile(path.join(stage, 'source/shadow.js'), 'utf8'), shadowSource);\n  assert.equal(await fs.readFile(path.join(stage, 'source/unbound.js'), 'utf8'), unboundSource);\n  assert.equal(await fs.readFile(path.join(app, 'node_modules/fixture-unbound-runtime/index.cjs'), 'utf8'), packageSource);\n  const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);\n  assert.deepEqual(module.values, ['local data', 'local data', 'local data']);\n  const unboundPath = path.join(app, 'modules/unbound.js');\n  const context = {module: {exports: {}}, require: createRequire(pathToFileURL(unboundPath))};\n  runInNewContext(await fs.readFile(unboundPath, 'utf8'), context);\n  assert.equal(context.module.exports.answer, 42);\n});\n\ntest('NativeScript retains undeclared packages loaded by a genuine createRequire binding', async t => {\n  const f = await fixture(t);\n  await fs.rm(f.entry);\n  const source = 'import {createRequire as makeRequire} from \"node:module\";\\n'\n    + 'const require = makeRequire(import.meta.url);\\n'\n    + 'export const answer = require(\"fixture-created-runtime\").answer;\\n';\n  const packageSource = 'module.exports = {answer: 42};\\n';\n  await fs.writeFile(path.join(f.project, 'index.js'), source);\n  const authoringPath = path.join(f.project, 'hanlin.authoring.json');\n  const authoring = JSON.parse(await fs.readFile(authoringPath));\n  authoring.entry = 'index.js';\n  await fs.writeFile(authoringPath, JSON.stringify(authoring));\n  const configPath = path.join(f.project, 'tsconfig.json');\n  const config = JSON.parse(await fs.readFile(configPath));\n  Object.assign(config.compilerOptions, {allowJs: true, checkJs: false});\n  config.include = ['*.ts', '*.js'];\n  await fs.writeFile(configPath, JSON.stringify(config));\n  const packageRoot = path.join(f.project, 'node_modules/fixture-created-runtime');\n  await fs.mkdir(packageRoot, {recursive: true});\n  await fs.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({name: 'fixture-created-runtime', version: '1.0.0', main: 'index.cjs'}));\n  await fs.writeFile(path.join(packageRoot, 'index.cjs'), packageSource);\n  assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.project, 'package.json'))).dependencies ?? {}, {});\n\n  const report = await f.run('build');\n  assert.equal(report.succeeded, true, JSON.stringify(report));\n  const app = path.join(report.preparedPackagePath, 'nativescript/app');\n  assert.equal(await fs.readFile(path.join(report.preparedPackagePath, 'source/index.js'), 'utf8'), source);\n  assert.equal(await fs.readFile(path.join(app, 'node_modules/fixture-created-runtime/index.cjs'), 'utf8'), packageSource);\n  const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);\n  assert.equal(module.answer, 42);\n});\n\ntest('NativeScript retains packages loaded through a renamed createRequire binding', async t => {\n  const {root, project, entry, run} = await fixture(t);\n  const packageName = 'fixture-renamed-runtime-loader';\n  const installed = path.join(project, 'node_modules', packageName);\n  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});\n  const runtimeSource = 'module.exports = {answer: 42};\\n';\n  await fs.mkdir(installed, {recursive: true});\n  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);\n  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);\n\n  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));\n  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);\n  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);\n  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));\n  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({\n    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']\n  }));\n  await fs.rm(entry);\n  const source = [\n    \"import {createRequire as makeLoader} from 'node:module';\",\n    'const loadPackage = makeLoader(import.meta.url);',\n    'const localLabel = value => value;',\n    \"export const answer = loadPackage('fixture-renamed-runtime-loader').answer;\",\n    \"export const localValue = localLabel('ordinary-local-data');\",\n    \"export const globalValue = String('ordinary-global-data');\"\n  ].join('\\n') + '\\n';\n  await fs.writeFile(path.join(project, 'index.js'), source);\n\n  // A sibling output cannot resolve the original project's node_modules by ancestry.\n  const output = path.join(root, 'prepared-renamed-loader');\n  const report = await run('build', {outputDirectory: output});\n  assert.equal(report.succeeded, true, JSON.stringify(report));\n  const app = path.join(output, 'nativescript', 'app');\n  const copied = path.join(app, 'node_modules', packageName);\n  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {\n    if (error.code === 'ENOENT') return false;\n    throw error;\n  });\n  assert.equal(manifestExists, true, 'RENAMED_CREATE_REQUIRE_PACKAGE_NOT_COPIED');\n  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);\n  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);\n  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);\n  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);\n  assert.equal(loaded.answer, 42);\n  assert.equal(loaded.localValue, 'ordinary-local-data');\n  assert.equal(loaded.globalValue, 'ordinary-global-data');\n});\n\ntest('NativeScript retains packages loaded through an alias of a genuine loader', async t => {\n  const {root, project, entry, run} = await fixture(t);\n  const packageName = 'fixture-loader-alias';\n  const installed = path.join(project, 'node_modules', packageName);\n  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});\n  const runtimeSource = 'module.exports = {answer: 42};\\n';\n  await fs.mkdir(installed, {recursive: true});\n  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);\n  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);\n  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));\n  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);\n  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);\n  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));\n  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));\n  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({\n    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']\n  }));\n  await fs.rm(entry);\n  const source = [\n    \"import {createRequire as makeLoader} from 'node:module';\",\n    'const loadPackage = makeLoader(import.meta.url);',\n    'const alias = (loadPackage);',\n    'const localLabel = value => value;',\n    'const localAlias = (localLabel);',\n    \"export const answer = alias('fixture-loader-alias').answer;\",\n    \"export const localValue = localAlias('ordinary-alias-data');\"\n  ].join('\\n') + '\\n';\n  await fs.writeFile(path.join(project, 'index.js'), source);\n  const inputs = new Map(await Promise.all(['index.js', 'tsconfig.json', 'hanlin.authoring.json', 'package.json'].map(async name =>\n    [name, await fs.readFile(path.join(project, name), 'utf8')])));\n  // A sibling output cannot resolve the original project's node_modules by ancestry.\n  const output = path.join(root, 'prepared-loader-alias');\n  const report = await run('build', {outputDirectory: output});\n  for (const [name, bytes] of inputs)\n    assert.equal(await fs.readFile(path.join(project, name), 'utf8'), bytes);\n  assert.equal(report.succeeded, true, JSON.stringify({report}));\n  assert.equal(report.preparedPackagePath, output);\n  const app = path.join(output, 'nativescript', 'app');\n  const copied = path.join(app, 'node_modules', packageName);\n  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {\n    if (error.code === 'ENOENT') return false;\n    throw error;\n  });\n  assert.equal(manifestExists, true, JSON.stringify({marker: 'ALIASED_CREATE_REQUIRE_PACKAGE_NOT_COPIED', report}));\n  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);\n  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);\n  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);\n  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);\n  assert.equal(loaded.answer, 42);\n  assert.equal(loaded.localValue, 'ordinary-alias-data');\n});\n",
+      "beforeWhole": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+        "bytes": 53432,
+        "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+      },
+      "afterWhole": {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "bytes": 64785,
+        "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+        "preimage": {
+          "repository": "davidpovarsky/hanlin-ai",
+          "ref": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+          "bytes": 53432,
+          "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+        },
+        "fullReadback": true
+      },
+      "beforeBytes": 0,
+      "afterBytes": 11353,
+      "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "afterSHA256": "3e275d132715438ed29c807cc823f982d40e1805fff71bc4d4d575b86e789f6b",
+      "wholeForwardAndReverseExact": true
+    }
+  ],
+  "preservation": {
+    "production": {
+      "prefix": {
+        "bytes": 43728,
+        "sha256": "6ba92dcb06bd3ba19f29ed1849c1b4913679bb6f3e8d2834a4edaed0bc353921"
+      },
+      "suffix": {
+        "bytes": 57693,
+        "sha256": "d1cf68eb3173bbfa84b56ea0d9b47f1ad65951089f6e285b57bef2fcd96134c8"
+      }
+    },
+    "testPrefix": {
+      "bytes": 53432,
+      "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a",
+      "oldMethods": [
+        "real TypeScript reports semantic errors with original source locations",
+        "validation uses actual original package declarations from the supplied SDK",
+        "NativeScript package emits a runnable ESM graph and retains exact editable sources",
+        "NativeScript preserves authored CommonJS JavaScript and its source-map mode",
+        "import rechecks retained source and ignores a stale successful report",
+        "ScriptWidget keeps original source and its explicit ABI declaration",
+        "failed typecheck emits no package",
+        "a requested existing output directory is preserved",
+        "SDK discovery reads its real manifest and requested documentation",
+        "bundle-only imports do not receive a fabricated source typecheck pass",
+        "modified compiled output is rejected even when retained TypeScript is still valid",
+        "the real CLI archives and revalidates retained source, diagnostics and output identity",
+        "compiler-used sources named build or dist survive source retention and archive revalidation",
+        "NativeScript preserves the original npm runtime package rather than leaving an unresolved bare import",
+        "dedicated assistant build preserves the app entry without executing it and validates named exports",
+        "widget Host metadata validates both app engines and preserves ordinary JSON or explicit null through build",
+        "invalid widget Host declarations return structured diagnostics and never create a package",
+        "the exported system-surface declaration is checked by the real TypeScript compiler",
+        "prepared capture and Spotlight actions validate against each containing app engine",
+        "invalid prepared capture actions stop packaging with actionable source diagnostics",
+        "system native presentations require keyboard and notification source declarations",
+        "custom output inside the source project is excluded from retained authoring sources",
+        "retained source rejects a link outside the authored project and cleans only its new output",
+        "retained source materializes internal relative links without collecting aliased build output",
+        "resource selection excludes the whole canonical package output from source and runtime resources",
+        "authoring build receipt failure cannot publish success or keep its partial package",
+        "authoring build receipt success agrees with the returned package and survives revalidation",
+        "OpenUI native presentations preserve original source and exact profile through authoring",
+        "OpenUI native declarations reject invalid profile pins and widget-only fields",
+        "OpenUI native sources retain original path containment and reject invalid text envelopes",
+        "native widget presentation discriminators preserve legacy declarations and reject unknown types",
+        "OpenUI package copies refuse generated files and directory or ancestor conflicts",
+        "OpenUI package copies preserve retained sources and future authoring receipts",
+        "OpenUI final resource copying cannot replace a prepared package manifest",
+        "OpenUI copies preserve identical resources and ordinary sibling names",
+        "OpenUI protected paths use the original archive collision identity",
+        "OpenUI archive identity comparison preserves raw ordinary sibling paths"
+      ]
+    },
+    "fixtureImportsAndHelper": {
+      "bytes": 3370,
+      "sha256": "b59e195ca5fef55854d7ef9e64405112873df57039c6616f73062bf5b5b4120e",
+      "exactBetweenRootAndDonor": true
+    }
+  },
+  "donorMethodJoins": [
+    {
+      "name": "NativeScript ignores local require bindings without hiding unbound packages in another emitted file",
+      "bytes": 2797,
+      "sha256": "b1b1e24fcd2560da3c789ee7c546bfa8fe549d67ae8257809a56ab004139e48b",
+      "donorOffsetUTF8": 41389,
+      "candidateOffsetUTF8": 53433,
+      "donorLine": 676,
+      "candidateLine": 889,
+      "exactWholeBody": true
+    },
+    {
+      "name": "NativeScript retains undeclared packages loaded by a genuine createRequire binding",
+      "bytes": 2023,
+      "sha256": "602192d30ccd7ab7f9a2f5cf4e458ad60a7de2ce9424affd66ca4289c2eb05a8",
+      "donorOffsetUTF8": 44186,
+      "candidateOffsetUTF8": 56230,
+      "donorLine": 716,
+      "candidateLine": 929,
+      "exactWholeBody": true
+    },
+    {
+      "name": "NativeScript retains packages loaded through a renamed createRequire binding",
+      "bytes": 3106,
+      "sha256": "51f40e0d58f5087338b24631d9eef7ad017d3a994fdb750a554a85496609fc56",
+      "donorOffsetUTF8": 54498,
+      "candidateOffsetUTF8": 58253,
+      "donorLine": 892,
+      "candidateLine": 961,
+      "exactWholeBody": true
+    },
+    {
+      "name": "NativeScript retains packages loaded through an alias of a genuine loader",
+      "bytes": 3426,
+      "sha256": "af5a776317ca5d2757769fde00ab5410f3c9b25b4142c1ef186be0d899b8cff4",
+      "donorOffsetUTF8": 67992,
+      "candidateOffsetUTF8": 61359,
+      "donorLine": 1116,
+      "candidateLine": 1011,
+      "exactWholeBody": true
+    }
+  ],
+  "productionSemanticBoundary": {
+    "originalFunction": {
+      "bytes": 831,
+      "sha256": "fd1687863c2a6bd96108a3f7603aa9b6d61100e81fdbe1a18fe13f014e21af28",
+      "startLine": 676,
+      "endLine": 695
+    },
+    "candidateFunction": {
+      "bytes": 4068,
+      "sha256": "2f96bfeb859943fa9a2233b1d726e68d85499b2c11f10b2bea2d25e89a029323",
+      "donorStartLine": 631,
+      "donorEndLine": 699,
+      "exactDonorBytes": true
+    },
+    "mechanism": [
+      "Use the existing actual TypeScript compiler to bind symbols in the emitted JavaScript ASTs; noLib/noResolve/noEmit prevent this classification pass from reading a new library graph or producing files.",
+      "Only declarations in the same actual emitted AST can shadow its require, preserving unbound CommonJS calls in another emitted script.",
+      "Recognize genuine module/node:module createRequire imports, original initializer factory aliases, renamed loader variables, and initializer aliases of genuine loaders; existing Set cycle guards are retained.",
+      "Keep the original literal/package-name filter, static import/export and dynamic-import recognition and copyNativeScriptDependencies consumer."
+    ],
+    "unchanged": [
+      "NativeScript package resolution/copy rules and provided-module set",
+      "Original emit/remap/resource/collision behavior on Root",
+      "Original validation, source retention, failure cleanup and receipt logic",
+      "All OpenUI handling and original current Root37 regression callbacks",
+      "No package pins, SDK580 lock, catalog, native runtime, workflow, manifest, ref or credential edit"
+    ],
+    "limits": [
+      "No loader.resolve support is imported.",
+      "No general reassignment/dataflow support is claimed.",
+      "No d.mts, URL-sensitive path, new collision, unrelated remap or other donor changes are imported.",
+      "This portable authoring regression does not establish native loader, system Shortcuts, Share, Snippet or shipping Host acceptance."
+    ]
+  },
+  "immutableSourceReadset": {
+    "historicalSourceRows": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "bytes": 102252,
+        "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "gitBlob": "ac31e46a2b188d6bce9485497124ccb74ce0b293",
+        "bytes": 53432,
+        "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "485533a2107152a3ba883eac34b73e5664193825",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "gitBlob": "158b64529067107588106e7d0458716b9dc75820",
+        "bytes": 103479,
+        "sha256": "cfce4ad4b9f14d263a741bf54c7cde2024569ce04a257aaa918251dc46a11507"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "485533a2107152a3ba883eac34b73e5664193825",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "gitBlob": "535c358e4a26209f5d0b65883d39bd44078f67a8",
+        "bytes": 67991,
+        "sha256": "a7d805b28833d094f76bb559cfb4f9fcd29237aed1cd668fe3295bd97c02c2a5"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "dc55fddc1e3904077cc6b1ca919fa1ef4b081156",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "gitBlob": "20f2852ddc8e7aa9f4d7ce0fc48979d3254f0672",
+        "bytes": 103763,
+        "sha256": "b78589653d7f268d7548fb0a9ebf759dad06a8e3a53db9f8ccaa2bde669cfb00"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "dc55fddc1e3904077cc6b1ca919fa1ef4b081156",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "gitBlob": "baacaf7f463d4e73ca2108f54bff2d508c2cc4a8",
+        "bytes": 71418,
+        "sha256": "d185bee05203d89b3ec6212ed1524ff0dabd190e00ed68966d274fa5fe604b91"
+      }
+    ],
+    "unchangedDependencyRows": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+        "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+        "bytes": 15917,
+        "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+        "bytes": 4700,
+        "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+        "bytes": 5106,
+        "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+        "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+        "bytes": 3884,
+        "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+        "bytes": 11252,
+        "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+        "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+        "bytes": 8268,
+        "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+        "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+        "bytes": 27975,
+        "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+        "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+        "bytes": 12333,
+        "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+        "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+        "bytes": 20761,
+        "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+        "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+        "bytes": 14657,
+        "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8",
+        "mode": "100644"
+      }
+    ],
+    "sourceBodyCount": 16,
+    "fullBodiesReadAndHashesVerified": true
+  },
+  "fixedBaseTreeCustody": {
+    "rootTree": "739ef566224ab647efd0951b2e8914f51991e0e0",
+    "chain": [
+      {
+        "path": "AI_HLY",
+        "sha": "ddf3b0ffffab070511884a31f2825af30fed0e1e"
+      },
+      {
+        "path": "AI_HLY/Downstream",
+        "sha": "bb42312f0bef1d26f6054d4d8a91ea3de7af151c"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore",
+        "sha": "f3078fe95473b8ff20077a1a82f1f86c9101c703"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node",
+        "sha": "d2e5a27816263dddc8f17c1610af31b9d81380ad"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host",
+        "sha": "130d7dc783a68bdef6335a226b2a4f9681726504"
+      }
+    ],
+    "testTree": "d5db4825f2e6e65fdb2d125ebf8b6f13c299a3d8",
+    "all12OriginalModeBlobSizeRowsJoined": true
+  },
+  "focusedOriginalRoute": {
+    "argv": [
+      "/usr/local/bin/node",
+      "--test",
+      "--test-name-pattern=^(?:NativeScript ignores local require bindings without hiding unbound packages in another emitted file|NativeScript retains undeclared packages loaded by a genuine createRequire binding|NativeScript retains packages loaded through a renamed createRequire binding|NativeScript retains packages loaded through an alias of a genuine loader)$",
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+    ],
+    "cwd": "Root-owned isolated source root containing the exact relative input paths",
+    "environment": {
+      "HANLIN_AUTHORING_TYPESCRIPT": "file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js",
+      "HANLIN_AUTHORING_TMP": "Root-qualified owned temporary directory; no actual path bound by this source packet"
+    },
+    "inputFiles": 12,
+    "candidateInputBytes": 295127,
+    "candidateRows": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "bytes": 105489,
+        "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "bytes": 64785,
+        "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+        "gitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+        "bytes": 15917,
+        "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "gitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+        "bytes": 4700,
+        "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "gitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+        "bytes": 5106,
+        "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+        "gitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+        "bytes": 3884,
+        "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "gitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+        "bytes": 11252,
+        "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+        "gitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+        "bytes": 8268,
+        "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+        "gitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+        "bytes": 27975,
+        "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+        "gitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+        "bytes": 12333,
+        "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+        "gitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+        "bytes": 20761,
+        "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+        "mode": "100644"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+        "gitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+        "bytes": 14657,
+        "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8",
+        "mode": "100644"
+      }
+    ],
+    "sameFinalTestBaseline": {
+      "inputFiles": 12,
+      "inputBytes": 291890,
+      "onlyReplacement": {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+        "gitBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+        "bytes": 102252,
+        "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      "test": "aab0ba29cd7ae465df3332f393064851e726f327"
+    },
+    "selectedNames": [
+      "NativeScript ignores local require bindings without hiding unbound packages in another emitted file",
+      "NativeScript retains undeclared packages loaded by a genuine createRequire binding",
+      "NativeScript retains packages loaded through a renamed createRequire binding",
+      "NativeScript retains packages loaded through an alias of a genuine loader"
+    ],
+    "selectedCount": 4,
+    "retainedButUnselectedNames": [
+      "real TypeScript reports semantic errors with original source locations",
+      "validation uses actual original package declarations from the supplied SDK",
+      "NativeScript package emits a runnable ESM graph and retains exact editable sources",
+      "NativeScript preserves authored CommonJS JavaScript and its source-map mode",
+      "import rechecks retained source and ignores a stale successful report",
+      "ScriptWidget keeps original source and its explicit ABI declaration",
+      "failed typecheck emits no package",
+      "a requested existing output directory is preserved",
+      "SDK discovery reads its real manifest and requested documentation",
+      "bundle-only imports do not receive a fabricated source typecheck pass",
+      "modified compiled output is rejected even when retained TypeScript is still valid",
+      "the real CLI archives and revalidates retained source, diagnostics and output identity",
+      "compiler-used sources named build or dist survive source retention and archive revalidation",
+      "NativeScript preserves the original npm runtime package rather than leaving an unresolved bare import",
+      "dedicated assistant build preserves the app entry without executing it and validates named exports",
+      "widget Host metadata validates both app engines and preserves ordinary JSON or explicit null through build",
+      "invalid widget Host declarations return structured diagnostics and never create a package",
+      "the exported system-surface declaration is checked by the real TypeScript compiler",
+      "prepared capture and Spotlight actions validate against each containing app engine",
+      "invalid prepared capture actions stop packaging with actionable source diagnostics",
+      "system native presentations require keyboard and notification source declarations",
+      "custom output inside the source project is excluded from retained authoring sources",
+      "retained source rejects a link outside the authored project and cleans only its new output",
+      "retained source materializes internal relative links without collecting aliased build output",
+      "resource selection excludes the whole canonical package output from source and runtime resources",
+      "authoring build receipt failure cannot publish success or keep its partial package",
+      "authoring build receipt success agrees with the returned package and survives revalidation",
+      "OpenUI native presentations preserve original source and exact profile through authoring",
+      "OpenUI native declarations reject invalid profile pins and widget-only fields",
+      "OpenUI native sources retain original path containment and reject invalid text envelopes",
+      "native widget presentation discriminators preserve legacy declarations and reject unknown types",
+      "OpenUI package copies refuse generated files and directory or ancestor conflicts",
+      "OpenUI package copies preserve retained sources and future authoring receipts",
+      "OpenUI final resource copying cannot replace a prepared package manifest",
+      "OpenUI copies preserve identical resources and ordinary sibling names",
+      "OpenUI protected paths use the original archive collision identity",
+      "OpenUI archive identity comparison preserves raw ordinary sibling paths"
+    ],
+    "retainedButUnselectedCount": 37,
+    "relativeImports": [
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+        "specifier": "./miniapp-assistant-tools.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "specifier": "./apple-type-overlays.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+        "specifier": "./miniapp-component-outline.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "specifier": "./miniapp-visual-bindings.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+        "specifier": "./miniapp-visual-property-insertion.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+        "specifier": "./miniapp-visual-composition.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+        "specifier": "./miniapp-visual-structure.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+        "specifier": "./miniapp-visual-structured-values.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+        "specifier": "./miniapp-visual-native-values.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "specifier": "../miniapp-authoring.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "specifier": "./workspace-types.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "specifier": "./miniapp-visual-bindings.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "specifier": "./miniapp-visual-bindings.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "specifier": "./miniapp-visual-bindings.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "specifier": "./miniapp-visual-bindings.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+        "specifier": "./miniapp-visual-bindings.mjs"
+      },
+      {
+        "from": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+        "to": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+        "specifier": "./miniapp-visual-structured-values.mjs"
+      }
+    ],
+    "productionRelativeImportEdges": 16,
+    "testImportEdges": 1,
+    "importEffects": "Original .mjs static closure consists of the 11 Host modules and Node builtins. Test top-level loads the real compiler and resolves its package root; fixtures and selected callback bodies create their own temporary project/SDK files. The selected four callbacks use the original fixture and runMiniAppOperation(build), actual filesystem copies, actual ESM imports and one original CJS VM path. Unselected original real-CLI/Python and Expo cases are not run.",
+    "compilerPrerequisite": {
+      "priorQualification": {
+        "gitBlob": "1b80c3b88ae3ae8ba804f4664af6d68811907e37",
+        "bytes": 33731,
+        "sha256": "f62a057b25d419e71dabdef090c9cb0975c879e2e91ec33cb9e963e7ee3e47d6",
+        "pathAtFixedBase": "docs/miniapp-sdk/evidence/contextual-snippet-examples01/COMPILER-CUSTODY.json",
+        "atUTC": "2026-12-11T12:22:06.797461+00:00"
+      },
+      "entry": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js",
+      "declaredPackage": {
+        "packageName": "@typescript/typescript6",
+        "packageVersion": "6.0.2",
+        "compilerVersion": "6.0.3"
+      },
+      "files": 146,
+      "bytes": 24357235,
+      "closureRows": "All 146 exact compiler rows are embedded in the prior qualification; include the typescript package and its node_modules/@typescript/old dependency, not only the 45-byte entry shim.",
+      "fileURLRequired": "This existing test chooses its compilerPackage lookup from compilerLocation.startsWith('file:'). A raw absolute path loads the compiler but takes the other bare-typescript/package.json resolution branch; use the actual file URL for this relocated route.",
+      "currentPhysicalCustody": "UNQUALIFIED by this author; Root must freshly verify retained bodies and actual Node executable before execution."
+    },
+    "nearestRetainedActualRun": {
+      "gitBlob": "1bacf4855f572f06fb7f526c7c314da9d79a0c51",
+      "bytes": 4741,
+      "sha256": "24c817c2483439fadd2230ee1e5287521525256d68bd3a4611d01fbe37264580",
+      "pathAtFixedBase": "docs/miniapp-sdk/evidence/contextual-snippet-examples01/RESULT.json",
+      "kind": "ORIGINAL_CONTEXTUAL_GUIDE_COMPILER_CASE_ACTUAL",
+      "root": "/mnt/development/projects/shortcuts-guide-snippet-compiler-20261211-1228-3be487f3",
+      "actualNodeExecutable": "/usr/local/bin/node",
+      "nodeReported": "v24.22.0",
+      "originalArgv": [
+        "/usr/local/bin/node",
+        "--test",
+        "--test-name-pattern=^the original compiler checks both exact contextual snippet result examples from the public guide$",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "originalEnvironment": {
+        "HANLIN_AUTHORING_TYPESCRIPT": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js"
+      },
+      "notCurrentAcceptance": true,
+      "controlLimit": "This result records the original direct Node launch and physical observations; it does not contain an immutable outer-controller source or prove that its resource limits transfer to this four-callback comparison. Root retains the original bounded launcher/admission authority."
+    },
+    "expectedOnlyAsSourceInference": {
+      "baseline": {
+        "pass": 1,
+        "fail": 3,
+        "control": "NativeScript retains undeclared packages loaded by a genuine createRequire binding",
+        "distinctions": [
+          {
+            "name": "NativeScript ignores local require bindings without hiding unbound packages in another emitted file",
+            "expected": "Original build report fails at report.succeeded because ordinary local require data is misclassified as an installed package."
+          },
+          {
+            "name": "NativeScript retains packages loaded through a renamed createRequire binding",
+            "expected": "Build succeeds but exact marker RENAMED_CREATE_REQUIRE_PACKAGE_NOT_COPIED fails."
+          },
+          {
+            "name": "NativeScript retains packages loaded through an alias of a genuine loader",
+            "expected": "Build succeeds but exact marker ALIASED_CREATE_REQUIRE_PACKAGE_NOT_COPIED fails."
+          }
+        ]
+      },
+      "candidate": {
+        "pass": 4,
+        "fail": 0
+      },
+      "actualResults": null,
+      "note": "These are predictions from the exact source, not executed outcomes. Preserve actual setup/diagnostic/error differences if the real run differs."
+    },
+    "old37Reacceptance": false,
+    "wholeHostAcceptance": false,
+    "nativeAcceptance": false,
+    "executionAuthorizedByThisPacket": false
+  },
+  "verification": {
+    "productionOutsideFunctionByteExact": true,
+    "completeOldTestPrefixByteExact": true,
+    "exactFourDonorCallbacks": true,
+    "oldMethods": 37,
+    "candidateMethods": 41,
+    "strictPatchHunks": 2,
+    "wholeInverseGroups": 2,
+    "allGitBlobCreatesFullReadback": true,
+    "sourceAndMetadataOnly": true,
+    "hostCommands": 0,
+    "testsExecuted": 0,
+    "refsChanged": 0
+  },
+  "pending": [
+    "Independent source peer",
+    "Root fresh source/compiler/Node/resource qualification and original bounded execution",
+    "Actual focused baseline/candidate outcomes",
+    "Original Host/source intake and integration owner acceptance",
+    "All native/shipping/system acceptance"
+  ]
+}

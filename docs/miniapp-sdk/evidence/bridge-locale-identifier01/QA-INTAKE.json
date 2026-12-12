@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "kind": "BRIDGE_LOCALE_NORMALIZATION_QA_INTAKE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "authority": "Root explicitly delegated two exact one-file sole-parent commits, non-forced expected-SHA QA ref updates, and one future original workflow dispatch per arm.",
+  "fixture": {
+    "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+    "mode": "100644",
+    "before": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+    "after": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+    "sourceReceipt": "dca93ea334ec7ce136826434165235151cafe97b"
+  },
+  "arms": [
+    {
+      "role": "baseline",
+      "oldCommit": "876ee907ec14455088314f87cf5fb57f99beba46",
+      "oldTree": "9b2de06f3e9bf9a19242f79ed573e925623f9749",
+      "branch": "qa/bridge-locale-baseline-20261212-3be487f3",
+      "newTree": "2c4002b389701694248df4c24be623749547bb27",
+      "newCommit": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+      "refUpdateSucceeded": true,
+      "refReadbackExact": true,
+      "commit": {
+        "sha": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+        "node_id": "C_kwDOTTRem9oAKDlmZmExZmY3ZjgzNzhjODk3ZDBkMjQzZTkxYTkwMDRlYzQxMjExNDg",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+        "author": {
+          "name": "davidpovarsky",
+          "email": "davidpovarski1@gmail.com",
+          "date": "2026-12-12T04:26:26Z"
+        },
+        "committer": {
+          "name": "davidpovarsky",
+          "email": "davidpovarski1@gmail.com",
+          "date": "2026-12-12T04:26:26Z"
+        },
+        "tree": {
+          "sha": "2c4002b389701694248df4c24be623749547bb27",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/2c4002b389701694248df4c24be623749547bb27"
+        },
+        "message": "test(bridge): account for Foundation locale identifier normalization",
+        "parents": [
+          {
+            "sha": "876ee907ec14455088314f87cf5fb57f99beba46",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/876ee907ec14455088314f87cf5fb57f99beba46",
+            "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/876ee907ec14455088314f87cf5fb57f99beba46"
+          }
+        ],
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "proof": {
+        "pairs": [
+          {
+            "path": "",
+            "old": "9b2de06f3e9bf9a19242f79ed573e925623f9749",
+            "new": "2c4002b389701694248df4c24be623749547bb27",
+            "oldEntries": 56,
+            "newEntries": 56
+          },
+          {
+            "path": "Packages",
+            "old": "ac13fd3a33a5b154f6d990e087ac2cb61533c0f9",
+            "new": "fe79c25940cc5a5f9ce22286192884aa804babef",
+            "oldEntries": 25,
+            "newEntries": 25
+          },
+          {
+            "path": "Packages/HanlinMiniAppsBridge",
+            "old": "33d7bd02e78ebfa1e7ad2daebb388a24537a64a6",
+            "new": "28435abe7b810170519d5041d0d7860d47e78c81",
+            "oldEntries": 5,
+            "newEntries": 5
+          },
+          {
+            "path": "Packages/HanlinMiniAppsBridge/Tests",
+            "old": "1eb68a87218d8a4d6a95d6776ee770c40b330afa",
+            "new": "fde0ca9aa680327eb8be5007fecdf4852e320201",
+            "oldEntries": 1,
+            "newEntries": 1
+          },
+          {
+            "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests",
+            "old": "76ed54df0791647bdd2ad068b89be93a2f183a51",
+            "new": "f89a4dd8ab13b468be7553ca823b22a004056fc7",
+            "oldEntries": 3,
+            "newEntries": 3
+          }
+        ],
+        "equalDirectEntries": 85,
+        "equalEntryCountIsNotRecursiveFileCount": true,
+        "changes": [
+          {
+            "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+            "before": {
+              "path": "MiniAppCatalogLocaleIdentifierTests.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+              "size": 2670,
+              "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c890748e1c4d77f551eabe6dabeda6659851bbc6"
+            },
+            "after": {
+              "path": "MiniAppCatalogLocaleIdentifierTests.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+              "size": 2718,
+              "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e8808ca06e6da94fb8608edc32f38f2e8c5eebf7"
+            }
+          }
+        ]
+      },
+      "refUpdate": {
+        "success": true
+      },
+      "refReadback": {
+        "ref": "refs/heads/qa/bridge-locale-baseline-20261212-3be487f3",
+        "node_id": "REF_kwDOTTRem9oANnJlZnMvaGVhZHMvcWEvYnJpZGdlLWxvY2FsZS1iYXNlbGluZS0yMDI2MTIxMi0zYmU0ODdmMw",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/qa/bridge-locale-baseline-20261212-3be487f3",
+        "object": {
+          "sha": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+          "type": "commit",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/9ffa1ff7f8378c897d0d243e91a9004ec4121148"
+        }
+      }
+    },
+    {
+      "role": "candidate",
+      "oldCommit": "234980f87b764bc800878c82f8d0009799a9cc04",
+      "oldTree": "1a0e1eb814e3e510def6b77c04d1411d964abca2",
+      "branch": "qa/bridge-locale-candidate-20261212-3be487f3",
+      "newTree": "b59720a139eb41e58afca447a5fc5ece7ed7d620",
+      "newCommit": "454832f1b8bab96d47abae82519f784a397955c2",
+      "refUpdateSucceeded": true,
+      "refReadbackExact": true,
+      "commit": {
+        "sha": "454832f1b8bab96d47abae82519f784a397955c2",
+        "node_id": "C_kwDOTTRem9oAKDQ1NDgzMmYxYjhiYWI5NmQ0N2FiYWU4MjUxOWY3ODRhMzk3OTU1YzI",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/454832f1b8bab96d47abae82519f784a397955c2",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/454832f1b8bab96d47abae82519f784a397955c2",
+        "author": {
+          "name": "davidpovarsky",
+          "email": "davidpovarski1@gmail.com",
+          "date": "2026-12-12T04:26:27Z"
+        },
+        "committer": {
+          "name": "davidpovarsky",
+          "email": "davidpovarski1@gmail.com",
+          "date": "2026-12-12T04:26:27Z"
+        },
+        "tree": {
+          "sha": "b59720a139eb41e58afca447a5fc5ece7ed7d620",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/b59720a139eb41e58afca447a5fc5ece7ed7d620"
+        },
+        "message": "test(bridge): account for Foundation locale identifier normalization",
+        "parents": [
+          {
+            "sha": "234980f87b764bc800878c82f8d0009799a9cc04",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/234980f87b764bc800878c82f8d0009799a9cc04",
+            "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/234980f87b764bc800878c82f8d0009799a9cc04"
+          }
+        ],
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "proof": {
+        "pairs": [
+          {
+            "path": "",
+            "old": "1a0e1eb814e3e510def6b77c04d1411d964abca2",
+            "new": "b59720a139eb41e58afca447a5fc5ece7ed7d620",
+            "oldEntries": 56,
+            "newEntries": 56
+          },
+          {
+            "path": "Packages",
+            "old": "c9bf1b5f0b2fe7d2c8882429f64b508af765d7ac",
+            "new": "1da7e6012d3cfd4d6ce09eaa0eea98daacc2c9fa",
+            "oldEntries": 25,
+            "newEntries": 25
+          },
+          {
+            "path": "Packages/HanlinMiniAppsBridge",
+            "old": "13a5009511e1f987aa3bc454b5a5f28673b44836",
+            "new": "b1fc85dd20e09d4444202c397ad31c2e2eca5e24",
+            "oldEntries": 5,
+            "newEntries": 5
+          },
+          {
+            "path": "Packages/HanlinMiniAppsBridge/Tests",
+            "old": "1eb68a87218d8a4d6a95d6776ee770c40b330afa",
+            "new": "fde0ca9aa680327eb8be5007fecdf4852e320201",
+            "oldEntries": 1,
+            "newEntries": 1
+          },
+          {
+            "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests",
+            "old": "76ed54df0791647bdd2ad068b89be93a2f183a51",
+            "new": "f89a4dd8ab13b468be7553ca823b22a004056fc7",
+            "oldEntries": 3,
+            "newEntries": 3
+          }
+        ],
+        "equalDirectEntries": 85,
+        "equalEntryCountIsNotRecursiveFileCount": true,
+        "changes": [
+          {
+            "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+            "before": {
+              "path": "MiniAppCatalogLocaleIdentifierTests.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+              "size": 2670,
+              "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c890748e1c4d77f551eabe6dabeda6659851bbc6"
+            },
+            "after": {
+              "path": "MiniAppCatalogLocaleIdentifierTests.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+              "size": 2718,
+              "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e8808ca06e6da94fb8608edc32f38f2e8c5eebf7"
+            }
+          }
+        ]
+      },
+      "refUpdate": {
+        "success": true
+      },
+      "refReadback": {
+        "ref": "refs/heads/qa/bridge-locale-candidate-20261212-3be487f3",
+        "node_id": "REF_kwDOTTRem9oAN3JlZnMvaGVhZHMvcWEvYnJpZGdlLWxvY2FsZS1jYW5kaWRhdGUtMjAyNjEyMTItM2JlNDg3ZjM",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/qa/bridge-locale-candidate-20261212-3be487f3",
+        "object": {
+          "sha": "454832f1b8bab96d47abae82519f784a397955c2",
+          "type": "commit",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/454832f1b8bab96d47abae82519f784a397955c2"
+        }
+      }
+    }
+  ],
+  "verifiedOldCohorts": [
+    {
+      "role": "baseline",
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+      "mode": "100644",
+      "sha": "c890748e1c4d77f551eabe6dabeda6659851bbc6"
+    },
+    {
+      "role": "baseline",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "mode": "100644",
+      "sha": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972"
+    },
+    {
+      "role": "baseline",
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "mode": "100644",
+      "sha": "927b2801029268b21f42b663452ee4a9f6f2876b"
+    },
+    {
+      "role": "baseline",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "mode": "100644",
+      "sha": "9467c6d1a1d01cb4faa5da5372f3398f8355e803"
+    },
+    {
+      "role": "candidate",
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+      "mode": "100644",
+      "sha": "c890748e1c4d77f551eabe6dabeda6659851bbc6"
+    },
+    {
+      "role": "candidate",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "mode": "100644",
+      "sha": "3012590cafa556107fe7ad830e39043b323d14cc"
+    },
+    {
+      "role": "candidate",
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "mode": "100644",
+      "sha": "927b2801029268b21f42b663452ee4a9f6f2876b"
+    },
+    {
+      "role": "candidate",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "mode": "100644",
+      "sha": "9467c6d1a1d01cb4faa5da5372f3398f8355e803"
+    }
+  ],
+  "dispatcher": {
+    "git": "d6517d2d7fe4127290890f857d0d8b1b8b763385",
+    "bytes": 1404,
+    "sha256": "5131a6935688bd51b34b1deb20a22607cfaa9e32b9b56e6acc89de55ee832ca6",
+    "originalGit": "d3dba93a70063f5c7162872144c3d0cf730ab4b3",
+    "groups": [
+      {
+        "role": "baseline",
+        "offset": 243,
+        "before": "876ee907ec14455088314f87cf5fb57f99beba46",
+        "after": "9ffa1ff7f8378c897d0d243e91a9004ec4121148",
+        "preGit": "d3dba93a70063f5c7162872144c3d0cf730ab4b3",
+        "postGit": "05588fd881d2b51f7c970ebff87142c792de845e"
+      },
+      {
+        "role": "candidate",
+        "offset": 394,
+        "before": "234980f87b764bc800878c82f8d0009799a9cc04",
+        "after": "454832f1b8bab96d47abae82519f784a397955c2",
+        "preGit": "05588fd881d2b51f7c970ebff87142c792de845e",
+        "postGit": "d6517d2d7fe4127290890f857d0d8b1b8b763385"
+      }
+    ],
+    "fullReadbackExact": true
+  },
+  "dispatchItems": [
+    {
+      "arm": "baseline",
+      "branch": "qa/bridge-locale-baseline-20261212-3be487f3",
+      "sha": "9ffa1ff7f8378c897d0d243e91a9004ec4121148"
+    },
+    {
+      "arm": "candidate",
+      "branch": "qa/bridge-locale-candidate-20261212-3be487f3",
+      "sha": "454832f1b8bab96d47abae82519f784a397955c2"
+    }
+  ],
+  "execution": {
+    "dispatchPerformed": false,
+    "reasonAtCreation": "Awaiting identification of the original GCP connector; no fallback account or host was used.",
+    "localBuild": false,
+    "clone": false,
+    "artifactAllocation": false
+  },
+  "oldRunsRemainFailed": [
+    48929206047,
+    48929208447
+  ],
+  "sourceCorrectionExecution": "NOT_RUN",
+  "allOtherTreeEntriesPreserved": true,
+  "pr60RefUntouched": true
+}

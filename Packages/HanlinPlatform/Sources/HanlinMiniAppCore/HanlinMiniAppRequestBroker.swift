@@ -109,7 +109,7 @@ public actor HanlinMiniAppRequestBroker {
     }
 
     private struct RouteRegistration {
-        let capability: HanlinCapabilityID
+        let capabilities: Set<HanlinCapabilityID>
         let prepareResponseValidation: ResponseValidatorFactory?
         let handler: Handler
     }
@@ -146,8 +146,31 @@ public actor HanlinMiniAppRequestBroker {
         prepareResponseValidation: ResponseValidatorFactory?,
         handler: @escaping Handler
     ) {
+        registerCapabilities(target: target, action: action, capabilities: [capability],
+                             prepareResponseValidation: prepareResponseValidation, handler: handler)
+    }
+
+    /// Registers the capability alternatives declared by one action.
+    /// Each registration replaces the route's capabilities and handler.
+    public func registerCapabilities(
+        target: HanlinAppID,
+        action: HanlinActionID,
+        capabilities: Set<HanlinCapabilityID>,
+        handler: @escaping Handler
+    ) {
+        registerCapabilities(target: target, action: action, capabilities: capabilities,
+                             prepareResponseValidation: nil, handler: handler)
+    }
+
+    public func registerCapabilities(
+        target: HanlinAppID,
+        action: HanlinActionID,
+        capabilities: Set<HanlinCapabilityID>,
+        prepareResponseValidation: ResponseValidatorFactory?,
+        handler: @escaping Handler
+    ) {
         routes[RouteKey(target: target, action: action)] = RouteRegistration(
-            capability: capability,
+            capabilities: capabilities,
             prepareResponseValidation: prepareResponseValidation,
             handler: handler
         )
@@ -171,7 +194,7 @@ public actor HanlinMiniAppRequestBroker {
             recordAudit(request: request, allowed: false, outcome: "route_not_found", bytes: payloadBytes)
             throw HanlinMiniAppRequestError.routeNotFound
         }
-        guard registration.capability == request.capability else {
+        guard registration.capabilities.contains(request.capability) else {
             recordAudit(request: request, allowed: false, outcome: "capability_mismatch", bytes: payloadBytes)
             throw HanlinMiniAppRequestError.capabilityMismatch
         }

@@ -1,0 +1,63 @@
+{
+  "kind": "ORIGINAL_LOADER_CLASSIFIER_INTAKE_AUTHOR_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "sourceBase": "09ae5206b01f9b85043398ca3df9391fa64843dc",
+  "donor": "dc55fddc1e3904077cc6b1ca919fa1ef4b081156",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "payloads": [
+    {
+      "role": "candidate_production",
+      "gitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+      "bytes": 105489,
+      "sha256": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed",
+      "fullBodyReadbackExact": true
+    },
+    {
+      "role": "candidate_test",
+      "gitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+      "bytes": 64785,
+      "sha256": "99919e44d1fe037db9dc00bfc82925205d0ef91d0623578b448905907f803c9d",
+      "fullBodyReadbackExact": true
+    },
+    {
+      "role": "strict_patch",
+      "gitBlob": "7f6ec8f630fe2dc97e460696e8648e7a4f74af40",
+      "bytes": 17283,
+      "sha256": "a39327713da0ff1f5b66afd96c0c745e6bbbc6bdd5c7efec67b7227dab9d129a",
+      "fullBodyReadbackExact": true
+    },
+    {
+      "role": "source_receipt",
+      "gitBlob": "443b52ea33858cccb9b686b6daf78915f19d5994",
+      "bytes": 64976,
+      "sha256": "425c3fc8fd80365f17ae03916f28b25ef9e20da3b11b8326fd26e0ce100f4c13",
+      "fullBodyReadbackExact": true
+    }
+  ],
+  "payloadCount": 4,
+  "payloadBytes": 252533,
+  "sourceProof": {
+    "wholeInverseGroups": 2,
+    "strictPatchHunks": 2,
+    "originalCurrentTestsPreserved": 37,
+    "originalDonorCallbacksAppended": 4,
+    "candidateTopLevelCallbacks": 41,
+    "executionClosureFiles": 12,
+    "candidateExecutionBytes": 295127,
+    "sameFinalTestBaselineBytes": 291890
+  },
+  "independentPeer": "/root/presentation_sdk reviewing; no verdict assumed",
+  "actualExecution": {
+    "authorTests": 0,
+    "hostActions": 0,
+    "refChanges": 0,
+    "baseline": null,
+    "candidate": null
+  },
+  "notes": [
+    "All four immutable payload bodies were fetched again in this final membership readback.",
+    "Existing prior owner test results and Root compiler/direct-node receipts remain explicitly prior evidence, not current-candidate acceptance.",
+    "Current Node/compiler/physical resource qualification and original bounded launch remain Root-owned."
+  ]
+}

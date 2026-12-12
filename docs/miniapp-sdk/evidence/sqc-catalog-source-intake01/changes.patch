@@ -1,0 +1,192 @@
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift b/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift
+index 181a6511b49e..a7e1af84a789 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift
+@@ -98,13 +98,17 @@
+         extensions = validatedExtensions
+     }
+ 
+-    /// Use the original capability serializer on an effect-free, disposable original processor.
+-    /// Nothing installs a listener, starts a Host session, or registers model-visible instructions.
++    /// Advertise the actual platform builders through the original capability serializer.
++    /// This disposable processor never receives content or installs an action handler/listener.
++    /// Legacy wire admission and history keep their original schema catalogs.
+     @MainActor
+     public func rendererCapabilitiesJSON(includeInlineCatalogs: Bool = false) throws -> Data {
+-        let scratch = HanlinA2UISession(catalogs: self, onEvent: { _ in })
+-        defer { scratch.close() }
+-        return try scratch.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)
++        let scratch = MessageProcessor(catalogs: nativeCatalogs(locale: .current))
++        defer { scratch.dispose() }
++        let capabilities = try scratch.getRendererCapabilities(options: .init(
++            protocolVersion: .v10, includeInlineCatalogs: includeInlineCatalogs
++        ))
++        return try JSONEncoder().encode(capabilities)
+     }
+ 
+     var schemaCatalogs: [AnyCatalog] {
+diff --git a/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift b/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift
+index e26be5c54765..afdfb43af937 100644
+--- a/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift
++++ b/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift
+@@ -51,6 +51,46 @@
+         #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)
+     }
+ 
++    @Test func advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved() throws {
++        let fixture = try Fixture()
++        defer { fixture.session.close() }
++        let expected = fixture.configuration.nativeCatalogs(locale: Locale(identifier: "en")).map(\.id).sorted()
++        for includeInlineCatalogs in [false, true] {
++            let bytes = try fixture.configuration.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)
++            let root = try #require(try JSONSerialization.jsonObject(with: bytes) as? [String: Any])
++            let version = try #require(root["1.0"] as? [String: Any])
++            #expect(version["supportedCatalogIds"] as? [String] == expected)
++
++            let originalBytes = try fixture.session.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)
++            let originalRoot = try #require(try JSONSerialization.jsonObject(with: originalBytes) as? [String: Any])
++            let originalVersion = try #require(originalRoot["1.0"] as? [String: Any])
++            #expect(originalVersion["supportedCatalogIds"] as? [String] == fixture.configuration.catalogIDs.sorted())
++            if includeInlineCatalogs {
++                let inline = try #require(version["inlineCatalogs"] as? [[String: Any]])
++                let originalInline = try #require(originalVersion["inlineCatalogs"] as? [[String: Any]])
++                #expect(inline.compactMap { $0["catalogId"] as? String }.sorted() == expected)
++                for catalog in inline {
++                    let id = try #require(catalog["catalogId"] as? String)
++                    let original = try #require(originalInline.first { $0["catalogId"] as? String == id })
++                    #expect(NSDictionary(dictionary: catalog).isEqual(to: original))
++                }
++            } else {
++                #expect(version["inlineCatalogs"] == nil)
++            }
++        }
++        #if os(iOS)
++        #expect(expected.contains(HanlinA2UIIngress.mediaCatalogID))
++        #else
++        #expect(!expected.contains(HanlinA2UIIngress.mediaCatalogID))
++        #endif
++        let legacyMedia = #"{"version":"1.0","createSurface":{"surfaceId":"legacy-media","catalogId":"https://hanlin.ai/a2ui/catalogs/media/v1"}}"#
++        let inspected = try HanlinA2UIIngress.inspect(Data(legacyMedia.utf8))
++        #expect(inspected.surfaceID == "legacy-media")
++        try fixture.session.receive(legacyMedia).get()
++        #expect(fixture.session.surface("legacy-media") != nil)
++        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)
++    }
++
+     enum InvalidShape: CaseIterable { case missingMode, literalMode, taskRecords, callback, numericID, longID }
+ 
+     @Test(arguments: InvalidShape.allCases)
+diff --git a/AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift b/AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift
+index 4d1296628d4c..e0f877ddd177 100644
+--- a/AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift
++++ b/AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift
+@@ -172,13 +172,27 @@
+         let root = try #require(decoded as? [String: Any])
+         let v10 = try #require(root["1.0"] as? [String: Any])
+         let ids = try #require(v10["supportedCatalogIds"] as? [String])
+-        #expect(ids == configuration.catalogIDs.sorted())
++        #expect(ids == configuration.nativeCatalogs(locale: Locale(identifier: "en")).map(\.id).sorted())
+         let inline = try #require(v10["inlineCatalogs"] as? [[String: Any]])
+         let custom = try #require(inline.first { $0["catalogId"] as? String == Fixture.catalogID })
+         let components = try #require(custom["components"] as? [String: Any])
+-        let functions = try #require(custom["functions"] as? [String: Any])
+         #expect(components.keys.sorted() == [Fixture.componentName])
+-        #expect(functions.keys.sorted() == ["@index"])
++        #expect(custom["functions"] == nil)
++
++        let native = try #require(configuration.nativeCatalogs(locale: Locale(identifier: "he"))
++            .first { $0.id == Fixture.catalogID })
++        #expect(native.functions.keys.sorted() == ["@index"])
++        let session = HanlinA2UISession(catalogs: configuration, onEvent: { _ in })
++        defer { session.close() }
++        try session.receive(Fixture.frames[0]).get()
++        let surface = try #require(session.surface(Fixture.surfaceID))
++        #expect(surface.function(named: "@index", catalogID: Fixture.catalogID) == nil)
++        let index = try #require(surface.function(named: "@index", catalogID: nil))
++        #expect(index.api.allowedCallers == .rendererOnly)
++        let context = DataContext(dataModel: DataModel(), path: "/items/2", functionHandler: surface,
++                                  protocolVersion: .v10, index: 2)
++        let localResult = try index.evaluate(arguments: ["offset": .integer(1)], context: context)
++        #expect(localResult == .integer(3))
+         #expect(custom["theme"] == nil)
+ 
+         let standard = try HanlinA2UICatalogConfiguration.standard.rendererCapabilitiesJSON()
+@@ -186,7 +200,7 @@
+         let standardRoot = try #require(standardDecoded as? [String: Any])
+         let standardV10 = try #require(standardRoot["1.0"] as? [String: Any])
+         #expect(standardV10["supportedCatalogIds"] as? [String]
+-            == HanlinA2UICatalogConfiguration.standard.catalogIDs.sorted())
++            == HanlinA2UICatalogConfiguration.standard.nativeCatalogs(locale: Locale(identifier: "en")).map(\.id).sorted())
+         #expect(standardV10["inlineCatalogs"] == nil)
+     }
+ 
+diff --git a/AI_HLYTests/CanonicalMiniAppIntegrationTests.swift b/AI_HLYTests/CanonicalMiniAppIntegrationTests.swift
+index 5ac1fea5758b..58266c2b6813 100644
+--- a/AI_HLYTests/CanonicalMiniAppIntegrationTests.swift
++++ b/AI_HLYTests/CanonicalMiniAppIntegrationTests.swift
+@@ -33,7 +33,7 @@
+         let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+             Data("{\"const\":\(value)}".utf8), defaultDialect: .draft2020_12)
+         let validateResponse = try #require(
+-            HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))
++            try HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))
+         try validateResponse(.integer(value))
+         let adjacent = value == Int64.max ? value - 1 : value + 1
+         #expect(throws: (any Error).self) {
+@@ -48,7 +48,7 @@
+             Data(#"{"type":"object","properties":{"text":{"type":"string"}},"required":["text"],"additionalProperties":false}"#.utf8),
+             defaultDialect: .draft2020_12)
+         let validateResponse = try #require(
+-            HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))
++            try HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))
+         try validateResponse(.object(["text": .string("שלום🙂")]))
+         #expect(throws: (any Error).self) {
+             try validateResponse(.object(["text": .integer(1)]))
+@@ -116,7 +116,7 @@
+             Data(#"{"type":"string"}"#.utf8), defaultDialect: .draft2020_12)
+         let action = try directResponseAction(handler: nil, outputSchema: schema)
+         let validateResponse = try #require(
+-            HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
++            try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
+                 actionName: "ReadValue", handler: "legacy.js", exportedSymbol: "ReadValue",
+                 declaredActions: [action]))
+         try validateResponse(.string("legacy result"))
+@@ -139,7 +139,7 @@
+             Data(#"{"const":"exact action"}"#.utf8), defaultDialect: .draft2020_12)
+         let action = try directResponseAction(outputSchema: schema)
+         let exact = try #require(
+-            HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
++            try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
+                 actionName: "ReadValue", handler: "intent.js", exportedSymbol: "ReadValue",
+                 declaredActions: [action]))
+         try exact(.string("exact action"))
+diff --git a/AI_HLYTests/HanlinA2UIPublicConsumerTests.swift b/AI_HLYTests/HanlinA2UIPublicConsumerTests.swift
+index b6f63e715eaf..67cc22e2b322 100644
+--- a/AI_HLYTests/HanlinA2UIPublicConsumerTests.swift
++++ b/AI_HLYTests/HanlinA2UIPublicConsumerTests.swift
+@@ -1,6 +1,7 @@
+ #if HANLIN_A2UI_POC
+ import AI_Hanlin
+ import A2UICore
++import A2UIJSON
+ import A2UISwiftUI
+ import AISDKProvider
+ import BasicCatalogSwiftUI
+@@ -37,7 +38,7 @@
+             "id":{"type":"string","maxLength":128},
+             "component":{"const":\(quotedName)},
+             "label":{"type":"string"},
+-            "value":{"anyOf":[
++            "value":{"$ref":"https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString","anyOf":[
+               {"type":"string"},
+               {"type":"object","properties":{"@path":{"type":"string"}},
+                "required":["@path"],"additionalProperties":false}
+@@ -46,7 +47,7 @@
+           "required":["component","label","value"],
+           "additionalProperties":false
+         }
+-        """))
++        """, remoteSchemas: A2UICommonSchema.allSchemas))
+         return ComponentImplementation(api: api) { node in
+             onBuild(node)
+             return A2UITextField(node: node)

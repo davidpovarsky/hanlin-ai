@@ -224,7 +224,8 @@ export async function auditManifestContracts({source}) {
   addDictionary(rows, r.registration, 'actionObj', 'actions[].', {
     id: ['HanlinActionID', true, 'Metadata: valid ID required to create descriptor; invalid items omitted.'],
     title: ['string', false, 'Metadata: title defaults to ID.'],
-    capability: ['HanlinCapabilityID', false, 'Metadata: defaults/falls back to inter-app.share, without a new grant gate.'],
+    capability: ['HanlinCapabilityID', false, 'Metadata: used only when capabilities is absent; defaults/falls back to inter-app.share, without a new grant gate.'],
+    capabilities: ['HanlinCapabilityID[]', false, 'Metadata: when present on a recognized action, overrides capability; every member must be a string accepted by the original HanlinCapabilityID initializer. Preserves declaration order, duplicates and an explicit empty array. Explicit null, non-array containers, non-string members and invalid identifiers fail registration; no fallback or additional grant.'],
     handler: ['string', false, 'Metadata: preferred handler; installed source path matched directly or with source/ prefix.'],
     entrypoint: ['string', false, 'Metadata: handler alias.'],
     inputSchema: ['JSON Schema object | boolean', false, 'Decoded by the original canonical HanlinJSONSchemaDocument reader with draft 2020-12 as the default dialect; omitted input uses the legacy empty object schema. Malformed declared schemas fail registration rather than becoming permissive.'],

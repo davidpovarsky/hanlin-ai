@@ -1,0 +1,622 @@
+{
+  "schema": "hanlin-original-public-get-pre-cancellation-source-review-v1",
+  "status": "SOURCE_CANDIDATE_NATIVE_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": {
+    "task": "/root/shortcuts_source",
+    "role": "SUBAGENT",
+    "integrator": "/root",
+    "independentSourceReviewer": "/root/presentation_sdk",
+    "independentFinalReviewAtThisSnapshot": "PENDING"
+  },
+  "scope": "Only the existing public Get MiniApp Result intent and its existing Swift Testing suite. Immutable source blobs only; no refs, host commands, build, test, workflow or native action.",
+  "base": {
+    "authoredAt": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "authoredTree": "bda71f14320b42c1eaf05993eef01096ab610703",
+    "currentCommit": "2f494cc6b5874c0627d48b88cc461294fe99a2a1",
+    "currentTree": "93dc1f31fa537a9d6c01b1b753d7ce3996382669",
+    "currentSoleParent": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+    "freshTargetPreimagesExact": true,
+    "completeCompare": {
+      "commits": 1,
+      "files": 33,
+      "changedPaths": [
+        "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+        "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/ACTUAL-PEER.json",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/GATE-IMPACT.json",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/INDEPENDENT-READBACK.json",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/PORTABLE-BINDING.json",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/PORTABLE-PEER.json",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/README.md",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/RESULT.json",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/SOURCE-INPUTS.json",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/SOURCE-PEER.json",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/SOURCE-RECEIPT.json",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/SOURCE.patch",
+        "docs/miniapp-sdk/evidence/share-sdk18980-profile01/run_portable.py",
+        "docs/widget-engines/CI_AND_DEVICE_RESULTS.md",
+        "docs/widget-engines/evidence/expo-output-collision-intake01/EXPO02-PEER-CLARIFICATION.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/ACTUAL-PEER.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/CI-PEER.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/CI-PROVIDER.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/CI-RAW.log",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/NESTED-CUSTODY.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/NESTED-INPUTS.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/NESTED-READER.py",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/NESTED-RESULT.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/OUTER-CUSTODY.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/OUTER-INPUTS.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/OUTER-PEER.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/OUTER-READER.py",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/OUTER-RESULT.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/PREPARED-SOURCE-DERIVATION.json",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/README.md",
+        "docs/widget-engines/evidence/host-docs-2aa25-ci01/SOURCE-CHANGES.patch"
+      ],
+      "semanticReadsetIntersections": []
+    },
+    "platformTree": {
+      "sha": "302913fc42d21d657a2ce36f43146de9f320cef5",
+      "entries": 785,
+      "truncated": false,
+      "nestedInstructionFiles": []
+    }
+  },
+  "finding": {
+    "originalCallOrder": [
+      "Parse the exact invocation UUID",
+      "Construct the default HanlinScriptExtensionStore using HanlinExtensionHostConfiguration.load(.main)",
+      "Call the existing reader, whose first statement checks cancellation"
+    ],
+    "realUnconfiguredFailure": "Missing HanlinExtensionHost in Bundle.main throws HanlinExtensionConfigurationError.notConfigured before the original reader can observe caller cancellation.",
+    "correction": "Check caller cancellation only after valid UUID parsing, before default store/configuration resolution. Preserve both later reader cancellation checks and every normal result/error path.",
+    "sideEffectPrecision": "This source finding is about cancellation/error precedence. The default configuration path uses storageContainer(createIfNeeded: false); no directory-write or persistence regression is claimed.",
+    "unchanged": [
+      "UUID validation/error precedence",
+      "AppIntent title, description, background mode and execution target metadata",
+      "Native IntentFile mapping and return signature",
+      "Default store and host configuration implementation",
+      "Reader initial/final cancellation checks and exact-ID lookup",
+      "All existing ten test methods and three helper bodies",
+      "Standalone SDK18980, both QA arms and frozen native controls"
+    ]
+  },
+  "products": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "gitBlob": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8",
+      "bytes": 1498,
+      "sha256": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d",
+      "fullRemoteReadback": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "gitBlob": "7d35f2a754726053ce8a478786d52af6a7c8a6df",
+      "bytes": 19713,
+      "sha256": "f4359eea6ba00fcd0d6325211bf14b49861ecc87aa5a9f14e957a34cc1608dce",
+      "fullRemoteReadback": true
+    }
+  ],
+  "strictPatch": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "path": "SOURCE.patch",
+    "gitBlob": "827c6ca99f63d7505e862edd29f9353044edacc1",
+    "bytes": 3874,
+    "sha256": "692ed2b7519705db904bed8a63c4339717d915e9792fab4e67e87ba6c66c9e49",
+    "fullRemoteReadback": true,
+    "files": 2,
+    "hunks": 3,
+    "wholeForwardExact": true,
+    "wholeReverseExact": true
+  },
+  "byteInverses": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "original": {
+        "gitBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+        "bytes": 1461,
+        "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891"
+      },
+      "candidate": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "gitBlob": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8",
+        "bytes": 1498,
+        "sha256": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d",
+        "fullRemoteReadback": true
+      },
+      "groups": [
+        {
+          "ordinal": 1,
+          "label": "Cancel after valid UUID parsing and before default host/store resolution",
+          "offsetBytes": 1316,
+          "oldText": "",
+          "newText": "        try Task.checkCancellation()\n",
+          "beforeBytes": 1461,
+          "afterBytes": 1498,
+          "beforeSHA256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+          "afterSHA256": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d",
+          "oldBytes": 0,
+          "newBytes": 37
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "original": {
+        "gitBlob": "1a356c89162be71dc7d9c258c87b5b7cd4c6f8c0",
+        "bytes": 17735,
+        "sha256": "7ac6224546a1df516500c273f5d2e867eef7af139f1dcd46b56c5e084d8afed8"
+      },
+      "candidate": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "gitBlob": "7d35f2a754726053ce8a478786d52af6a7c8a6df",
+        "bytes": 19713,
+        "sha256": "f4359eea6ba00fcd0d6325211bf14b49861ecc87aa5a9f14e957a34cc1608dce",
+        "fullRemoteReadback": true
+      },
+      "groups": [
+        {
+          "ordinal": 1,
+          "label": "Use original host-configuration error and key",
+          "offsetBytes": 36,
+          "oldText": "",
+          "newText": "import HanlinExtensionContracts\n",
+          "beforeBytes": 17735,
+          "afterBytes": 17767,
+          "beforeSHA256": "7ac6224546a1df516500c273f5d2e867eef7af139f1dcd46b56c5e084d8afed8",
+          "afterSHA256": "632b48c8d940284b42bdcf13725694a2a008782ad2a2fb5d69b724700b628cac",
+          "oldBytes": 0,
+          "newBytes": 32
+        },
+        {
+          "ordinal": 2,
+          "label": "Append public-perform cancellation regression",
+          "offsetBytes": 16392,
+          "oldText": "",
+          "newText": "    @Test func preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution() async throws {\n        try #require(!Task.isCancelled)\n        // The original package test process has no app-owned host configuration.\n        try #require(Bundle.main.object(\n            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)\n        let validID = UUID()\n        do {\n            _ = try await HanlinGetInvocationResultIntent(invocationID: validID).perform()\n            Issue.record(\"An unconfigured package test host unexpectedly returned a public Get result.\")\n            return\n        } catch HanlinExtensionConfigurationError.notConfigured {}\n\n        for invalid in [\"\", \"latest\", \"../ResumeQueue\", validID.uuidString + \"/result\"] {\n            let invalidReader = Task<Void, Error> {\n                var intent = HanlinGetInvocationResultIntent()\n                intent.invocationID = invalid\n                withUnsafeCurrentTask { $0?.cancel() }\n                try #require(Task.isCancelled)\n                _ = try await intent.perform()\n            }\n            do {\n                try await invalidReader.value\n                Issue.record(\"A pre-cancelled public Get accepted an invalid invocation identifier.\")\n            } catch HanlinGetInvocationResultError.invalidInvocation {}\n            try #require(!Task.isCancelled)\n        }\n\n        let reader = Task<Void, Error> {\n            let intent = HanlinGetInvocationResultIntent(invocationID: validID)\n            // Cancel this task before its first public perform await; no scheduling race.\n            withUnsafeCurrentTask { $0?.cancel() }\n            try #require(Task.isCancelled)\n            _ = try await intent.perform()\n        }\n        do {\n            try await reader.value\n            Issue.record(\"A pre-cancelled public Get returned a file.\")\n        } catch is CancellationError {}\n        #expect(!Task.isCancelled)\n    }\n\n",
+          "beforeBytes": 17767,
+          "afterBytes": 19713,
+          "beforeSHA256": "632b48c8d940284b42bdcf13725694a2a008782ad2a2fb5d69b724700b628cac",
+          "afterSHA256": "f4359eea6ba00fcd0d6325211bf14b49861ecc87aa5a9f14e957a34cc1608dce",
+          "oldBytes": 0,
+          "newBytes": 1946
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "preservedBytes": {
+    "intentPrefix": {
+      "bytes": 1316,
+      "sha256": "c55263502ff929156de6b89be03a799a30252712589cdf931256fd12c3914784"
+    },
+    "intentSuffix": {
+      "bytes": 145,
+      "sha256": "85fe2de4637f46c745bbcd6c5f57402422a6e303343b430cc4ffcf13fb84e1f1"
+    },
+    "tenOriginalMethodRegion": {
+      "bytes": 16207,
+      "sha256": "f4033007c699e69ee5b0a1bf5e1b9cd0aefb6c050e5457fcfb0a337429128528",
+      "wholeExact": true,
+      "names": [
+        "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+        "originalReceiptReturnsNativeBytesOrLosslessJSON",
+        "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+        "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+        "terminalFailuresNeverExposeAValue",
+        "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+        "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+        "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+        "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+        "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline"
+      ]
+    },
+    "originalHelpersAndClosingBrace": {
+      "bytes": 1375,
+      "sha256": "2157f981f4a33a6c396e89a675578aedfb320c67b90080e203f489bdb4cdf1e1",
+      "wholeExact": true
+    },
+    "reader": {
+      "gitBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "unchanged": true
+    }
+  },
+  "regression": {
+    "name": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+    "containingOriginalSuite": "HanlinGetInvocationResultTests",
+    "newMethodBytes": 1946,
+    "newMethodSHA256": "223c71cfd4d00cec5c6b32e53061ec816b579749860fca3d4e73115d1db72f5d",
+    "prerequisites": [
+      "The genuine Swift package test process must be uncancelled.",
+      "Bundle.main must actually lack the original HanlinExtensionHost key; #require fails if this is not the fixture.",
+      "An uncancelled valid-ID public perform must throw the existing typed .notConfigured error; unexpected success records a failure and returns, and other errors propagate."
+    ],
+    "steps": [
+      "Invoke public perform from four genuinely self-cancelled tasks with empty, latest, traversal-shaped and suffixed invalid IDs; only the existing .invalidInvocation is accepted.",
+      "Invoke public perform from a genuinely self-cancelled task with one valid UUID, cancellation confirmed before its first public perform await.",
+      "Only CancellationError satisfies the valid-ID cancellation outcome; notConfigured, appGroupUnavailable or any other error propagates.",
+      "Require/check that the parent test task stays uncancelled."
+    ],
+    "authenticMechanism": "Reuses the original suite's Task<Void, Error> and withUnsafeCurrentTask self-cancellation mechanism. Intents are constructed inside their tasks; no mutable intent crosses the task boundary.",
+    "noTestHooks": true,
+    "noStoreOrBundleInjection": true,
+    "noSleepOrSchedulingRace": true,
+    "noNewStorageOrCleanup": true,
+    "expectedOriginalProductionWithSameFinalTest": {
+      "status": "NOT_RUN",
+      "outcome": "The real unconfigured-host prerequisite and all four UUID checks succeed; the final valid-ID pre-cancelled public perform throws .notConfigured rather than CancellationError, failing the method.",
+      "importBoundary": "Every imported module and referenced public/internal API exists in the original graph; no newly added helper or symbol is needed by the baseline."
+    },
+    "expectedCandidate": {
+      "status": "NOT_RUN",
+      "outcome": "The same method passes only when all real-host, UUID-precedence and cancellation assertions pass."
+    },
+    "sourceCounts": {
+      "oldMethods": 10,
+      "newMethods": 11,
+      "oldExpandedCases": 19,
+      "newExpandedCases": 20,
+      "sourceExpansionOnly": true,
+      "focusedNewMethod": 1
+    },
+    "actualCompilation": "NOT_RUN",
+    "actualExecution": "NOT_RUN"
+  },
+  "originalAcceptanceRoute": {
+    "workflowID": 360824688,
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+    "job": "validate-widget-package",
+    "runner": "xcode-27",
+    "timeoutMinutes": 30,
+    "dispatchInputsForFocusedNewCase": {
+      "validation_scope": "widget-package",
+      "simulator_suite": "all",
+      "package_test_filter": "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+      "simulator_tests": ""
+    },
+    "originalCommand": "swift test --package-path Packages/HanlinPlatform --filter \"$WIDGET_PACKAGE_TEST_FILTER\"",
+    "focusedArgv": [
+      "swift",
+      "test",
+      "--package-path",
+      "Packages/HanlinPlatform",
+      "--filter",
+      "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution"
+    ],
+    "broaderSuiteFilter": "HanlinGetInvocationResultTests",
+    "originalPreparation": "Unchanged checkout, stable Xcode_27 selection, original package cache/lock rules, Node compiler-and-actions test step, original package Swift test step and always-upload widget-package evidence.",
+    "packageRequirements": {
+      "swiftToolsVersion": "6.2",
+      "swiftLanguageMode": "6",
+      "declaredMacOSMinimum": "26",
+      "declaredIOSMinimum": "27.0",
+      "directTargetDependency": "HanlinScriptExtensions -> HanlinExtensionContracts",
+      "existingTransitiveTestImportPrecedent": "The same test target already imports HanlinPlatformContracts while depending directly on HanlinScriptExtensions and its other original targets."
+    },
+    "fixtureBoundary": "This is the original unconfigured Swift package host route. A configured app-host test process is deliberately not accepted by this fixture. Root must verify actual selected test identity/results and preserve an authentic baseline failure if executed.",
+    "executionOwner": "/root",
+    "hostActionsByAuthor": 0,
+    "portableEquivalent": null,
+    "nativeGrant": false
+  },
+  "semanticReadset": {
+    "count": 8,
+    "bytes": 156881,
+    "rows": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "mode": "100644",
+        "gitBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+        "bytes": 1461,
+        "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+        "readAt": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+        "unchangedAtCurrentCommit": true,
+        "fullRemoteReadback": true,
+        "readAtCurrentCommit": true,
+        "modeProof": "302913fc42d21d657a2ce36f43146de9f320cef5/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "mode": "100644",
+        "gitBlob": "1a356c89162be71dc7d9c258c87b5b7cd4c6f8c0",
+        "bytes": 17735,
+        "sha256": "7ac6224546a1df516500c273f5d2e867eef7af139f1dcd46b56c5e084d8afed8",
+        "readAt": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+        "unchangedAtCurrentCommit": true,
+        "fullRemoteReadback": true,
+        "readAtCurrentCommit": true,
+        "modeProof": "302913fc42d21d657a2ce36f43146de9f320cef5/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "mode": "100644",
+        "gitBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+        "bytes": 3619,
+        "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+        "readAt": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+        "unchangedAtCurrentCommit": true,
+        "fullRemoteReadback": true,
+        "readAtCurrentCommit": false,
+        "modeProof": "302913fc42d21d657a2ce36f43146de9f320cef5/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+        "mode": "100644",
+        "gitBlob": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+        "bytes": 71534,
+        "sha256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d",
+        "readAt": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+        "unchangedAtCurrentCommit": true,
+        "fullRemoteReadback": true,
+        "readAtCurrentCommit": false,
+        "modeProof": "302913fc42d21d657a2ce36f43146de9f320cef5/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+        "mode": "100644",
+        "gitBlob": "efe85c9129b9cefbe08879334b2250426746cb29",
+        "bytes": 6237,
+        "sha256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5",
+        "readAt": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+        "unchangedAtCurrentCommit": true,
+        "fullRemoteReadback": true,
+        "readAtCurrentCommit": false,
+        "modeProof": "302913fc42d21d657a2ce36f43146de9f320cef5/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "mode": "100644",
+        "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+        "readAt": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+        "unchangedAtCurrentCommit": true,
+        "fullRemoteReadback": true,
+        "readAtCurrentCommit": false,
+        "modeProof": "302913fc42d21d657a2ce36f43146de9f320cef5/Package.swift"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": ".github/workflows/validate-expo-runtime-spike.yml",
+        "mode": "100644",
+        "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+        "bytes": 34832,
+        "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295",
+        "readAt": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+        "unchangedAtCurrentCommit": true,
+        "fullRemoteReadback": true,
+        "readAtCurrentCommit": false,
+        "modeProof": "ffe0afe279f5277f98da3d38c9ea2013da1a83ff/workflows/validate-expo-runtime-spike.yml"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptExtensionStoreTests.swift",
+        "mode": "100644",
+        "gitBlob": "fb18675102e84e91f323154e00de5023a97a5955",
+        "bytes": 10276,
+        "sha256": "4bf383b1311c688de6980bdb8485b49e17f46ad2c9fe3102cc8153bbddb0a32e",
+        "readAt": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+        "unchangedAtCurrentCommit": true,
+        "fullRemoteReadback": true,
+        "readAtCurrentCommit": false,
+        "modeProof": "302913fc42d21d657a2ce36f43146de9f320cef5/Tests/HanlinScriptExtensionsTests/HanlinScriptExtensionStoreTests.swift"
+      }
+    ],
+    "completeNativeBuildClosure": false,
+    "explanation": "These are the full semantic and original-route source bodies read for this focused change, not a fabricated reduced SwiftPM checkout or complete transitive compilation bundle."
+  },
+  "ownership": {
+    "parentTasks": [
+      {
+        "key": "parent",
+        "gid": "1221079871767235",
+        "name": "SDK 0.2 — הרחבת ספריית הפעולות הכללית מתוך DavLauncher",
+        "modified_at": "2026-12-11T21:54:49.651Z",
+        "completed": false,
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1220973088114721/task/1221079871767235"
+      },
+      {
+        "key": "arch",
+        "gid": "1221233946586333",
+        "name": "[ARCH-01][SDK MAP] מפת ספריות ומנועים קנוניים — Hanlin, MiniApps, Shortcuts, GSD/Lorvex ו-iTorah",
+        "modified_at": "2026-12-11T21:54:52.889Z",
+        "completed": false,
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1220973088114721/task/1221233946586333"
+      },
+      {
+        "key": "shortcuts",
+        "gid": "1220917834401761",
+        "name": "[P0][MINIAPPS-SCRIPTABLE-1.8] השלמת יכולות מערכת, ווידג׳טים, Shortcuts ו־SDK — פערים ואימות מלא",
+        "modified_at": "2026-12-11T14:38:28.284Z",
+        "completed": false,
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220917834401761"
+      },
+      {
+        "key": "handoff",
+        "gid": "1221234861797007",
+        "name": "[HANDOFF][SHORTCUTS-SDK] תיאום מסלולי Snippet / Share ותוצאה ברקע — conv-3be487f3",
+        "modified_at": "2026-12-10T12:10:45.859Z",
+        "completed": false,
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221234861797007"
+      },
+      {
+        "key": "ingressTask",
+        "gid": "1220374076182161",
+        "name": "[INT-04][SHARE] Complete Share Extension -> MiniApp action dispatch, attachments and receipts",
+        "modified_at": "2026-12-11T13:36:22.413Z",
+        "completed": false,
+        "permalink_url": "https://app.asana.com/1/1219597879016953/task/1220374076182161"
+      },
+      {
+        "key": "longTask",
+        "gid": "1220918048749109",
+        "name": "[SCRIPTABLE-1.8-01][P0] Long Running ופעולות Shortcuts ברקע",
+        "modified_at": "2026-12-10T17:00:35.202Z",
+        "completed": false,
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220918048749109"
+      },
+      {
+        "key": "ioTask",
+        "gid": "1220917834527539",
+        "name": "[SCRIPTABLE-1.8-05][P1] Shortcuts — Dictionary/List, קלט ופלט עשירים ופעולות נוחות",
+        "modified_at": "2026-11-28T19:25:28.975Z",
+        "completed": false,
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220917834527539"
+      }
+    ],
+    "rootAuthorization": "Root explicitly assigned and authorized the original-intent cancellation guard after UUID parsing and one meaningful original-suite public-perform regression; preserve reader and frozen SDK controls.",
+    "activeWriterChecks": [
+      {
+        "agent": "/root/miniapps_share",
+        "result": "No product/runtime/UI writer; only separate SystemFixtures README/evidence intake."
+      },
+      {
+        "agent": "/root/presentation_sdk",
+        "result": "No writer in either target and no retained contrary intentional precedence contract; assigned independent source peer."
+      }
+    ],
+    "originalInstructionBodies": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "AGENTS.md",
+        "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+        "bytes": 14136,
+        "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "PROJECT_AGENT_GUIDANCE.md",
+        "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+        "bytes": 21181,
+        "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "docs/continuation-20261117/OWNER_AUTHORIZATION_20261118.md",
+        "gitBlob": "0a98c6dd342a71092ab33de17b2013b02d8aeb67",
+        "bytes": 3732,
+        "sha256": "bb6a179cbd1c38ac42de5bb1ca75f2cbe796379f5230b3a5b7b034d236f96b6e",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "docs/ai-team/TEAM.md",
+        "gitBlob": "914bd46ac31e882f3f3fbb9ea96f5880a95571f6",
+        "bytes": 7567,
+        "sha256": "1e07b8abc9fc718390a04e7e6faf2516e122b620575782fef04a9f73f8957882",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "docs/ai-team/PROJECT_ASSIGNMENTS.md",
+        "gitBlob": "d87b147fb675d2a02a455da8b2c8ffade45f3a48",
+        "bytes": 4837,
+        "sha256": "25fa724e2a9a5ea6706ad24ec23bfcfc7c9f58ac1e4d14adee8cb017c86cf6bd",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "docs/ai-team/ASANA_POLICY.md",
+        "gitBlob": "645269db0d0c7dc90cb5e35efc637e41c2089aca",
+        "bytes": 7325,
+        "sha256": "a7f4e21f6264a05885d959eea9615d379ee6298aca2e80e94d6ca7dcfb21816c",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": ".agents/roles/noam.md",
+        "gitBlob": "3be1a49a9a4f3d691a54ffa10089b78e13f7a449",
+        "bytes": 844,
+        "sha256": "b2f1aec90b55ec5ff5315eb0dd65b928f2a25bb2d74c76bd7b97572c8b676aef",
+        "fullRemoteReadback": true
+      }
+    ],
+    "boardScan": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "PROJECT_BOARD.md",
+      "gitBlob": "5cc830fddee2ca2e001e8ee29084a45e93922492",
+      "bytes": 68606,
+      "sha256": "0b7cf7f9bfa025c931289b15c20e755259528666688f5686b3626e45e9904119",
+      "fullRemoteReadback": true,
+      "scope": "Relevant Share, AppIntent, cancellation and invocation entries scanned; no board edit."
+    }
+  },
+  "realShortcutsBoundary": {
+    "sourceAuditOnly": true,
+    "canonicalDriver": "testOperateObservedSignedShortcutRoute",
+    "diagnosticMeaning": "The existing explicit observed-action driver is intentionally diagnostic and is unchanged. Its passing method is not sufficient proof of the whole Shortcut.",
+    "historicalSignedRoute": "Original 14-action Cherri route retains Prepare's command.id through Share, then exact-ID Get, Dictionary count, Number, multiplication and Show. Historical official import/Allow observations do not establish completion.",
+    "preservedHistoricalFailure": "The recovered routing-failure record states that actual attempts failed Prepare at action 0 with LNConnectionErrorDomain 1100 after Allow; the later Get and following action were not executed in that run.",
+    "hostFixtureLimit": "The host-local in-process Get/count*10 result (next=20 or next=10) remains separate from real Shortcuts following-action acceptance.",
+    "artifactCustodyLimit": "The signed binary itself was not newly fetched by this author; only its original source/tree/README provenance was inspected.",
+    "historicalSourceReadset": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+        "gitBlob": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+        "bytes": 20009,
+        "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "ce1a5a87ca9f9298a3ad9326aa1dc39d8cfad34b",
+        "bytes": 1734,
+        "sha256": "298f9e415ec956239c270f19f910568ff56e469f4f79189d7d16d3e55f8cc46b",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "4194c425df9e338706b44cfbef9adb77f8db9d9a",
+        "bytes": 5818,
+        "sha256": "bce5fad9d64a0a79f5a8656e03d11c443623f07c0673056389c01ef1998b3557",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "2129a6674c7357680e3b3f2c6974c39a6ebc450f",
+        "bytes": 4344,
+        "sha256": "a317adb63241441aa5e4d72f58be96c94b101a6daff513d7f5f55f9b4a350061",
+        "fullRemoteReadback": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "d29dc7e71eeffcb7360f4adf7c40de1f5d58215a",
+        "bytes": 4251,
+        "sha256": "8ea7af818f425c40ab3b52586947283f75d9c0169e22a513deccef9c56b006de",
+        "fullRemoteReadback": true
+      }
+    ],
+    "currentSignedRoundtrip": "NOT_RUN",
+    "physicalDevices": "NOT_RUN"
+  },
+  "finalBoundaries": {
+    "noNewEngine": true,
+    "noNewStore": true,
+    "noCatalogExposure": true,
+    "noWorkflowEdit": true,
+    "noSDKProductEdit": true,
+    "noNativeAcceptance": true,
+    "noRefMutation": true
+  }
+}

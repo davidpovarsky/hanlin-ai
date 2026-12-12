@@ -1,0 +1,44 @@
+{
+  "base": "cbec99b2e6d94b7706eb9ac031ac80d739b0b43a",
+  "strictForwardReverseExact": true,
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "hunks": 3
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "hunks": 1
+    }
+  ],
+  "priorWholeTestPrefixExact": true,
+  "priorDeclaredCallbacks": 41,
+  "declaredCallbacks": 43,
+  "addedNames": [
+    "NativeScript retains packages resolved through a genuine runtime loader",
+    "NativeScript includes explicit SDK declaration roots for ESM and CommonJS types"
+  ],
+  "runtime": "ACTUAL_TWO_SELECTED_CALLBACKS_ONLY",
+  "peer": "8bc5f0f1de5636c2a73bafef6df5d4d45d13cd45",
+  "actualReceipt": "a4efd8bed1c06039844dba7498695cf672a2da56",
+  "actualPeer": "151ff67c3911a926ffca61adb641ca3026b63ff0",
+  "actualBaseline": {
+    "tests": 2,
+    "pass": 0,
+    "fail": 2,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "exit": 1
+  },
+  "actualCandidate": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "exit": 0
+  },
+  "fullHostCurrentCommit": "PENDING_INTEGRATION_AND_ORIGINAL_CI"
+}

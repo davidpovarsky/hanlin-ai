@@ -1,0 +1,34 @@
+{
+  "observedAt": 1796969286.8486087,
+  "headers": [
+    {
+      "name": "@expo/ui",
+      "url": "https://registry.npmjs.org/@expo/ui/-/ui-58.0.29.tgz",
+      "status": 200,
+      "contentLength": null,
+      "contentType": "application/octet-stream",
+      "etag": "\"0f27ae32b7599c6f486d91a92fca8402\"",
+      "lastModified": "Tue, 17 Nov 2026 12:03:24 GMT"
+    },
+    {
+      "name": "expo-modules-core",
+      "url": "https://registry.npmjs.org/expo-modules-core/-/expo-modules-core-58.1.0.tgz",
+      "status": 200,
+      "contentLength": null,
+      "contentType": "application/octet-stream",
+      "etag": "\"50ca6de7914a75d174dc9d6d3eae6ddf\"",
+      "lastModified": "Wed, 11 Nov 2026 10:23:40 GMT"
+    },
+    {
+      "name": "expo-widgets",
+      "url": "https://registry.npmjs.org/expo-widgets/-/expo-widgets-58.0.29.tgz",
+      "status": 200,
+      "contentLength": null,
+      "contentType": "application/octet-stream",
+      "etag": "\"086c5db13b532f85c6a72a0b5c0f9634\"",
+      "lastModified": "Tue, 17 Nov 2026 12:00:25 GMT"
+    }
+  ],
+  "priorOperationRaw": "{\n  \"schemaVersion\": 1,\n  \"argv\": [\n    \"/usr/local/bin/node\",\n    \"/mnt/development/projects/shortcuts-runtime-refresh-20261211-0553-3be487f3/OPERATE-ORIGINAL-REFRESH.mjs\"\n  ],\n  \"startedAt\": \"2026-12-11T06:05:16.373644+00:00\",\n  \"finishedAt\": \"2026-12-11T06:05:17.084900+00:00\",\n  \"durationSeconds\": 0.7112473299494013,\n  \"returncode\": 1,\n  \"stopReason\": null,\n  \"processGroupAbsent\": true,\n  \"peakObservedGroupRSSBytes\": 0,\n  \"ownedPeakObservedBytes\": 0,\n  \"freeBefore\": 5276815360,\n  \"freeAfter\": 5273772032,\n  \"operationSHA256\": \"91ab757136e18d0264133428bdc3a15cc8eb5494071c1044d07d3c10e1492612\",\n  \"stdout\": \"{\\\"phase\\\":\\\"archive-authenticated\\\",\\\"name\\\":\\\"@expo/ui\\\",\\\"bytes\\\":3022138,\\\"members\\\":1688,\\\"sha256\\\":\\\"559c84d9d72234fb5df033794e94dfb04cd6f99989f14685c3abbb397dc3f37c\\\"}\\n\",\n  \"stderr\": \"file:///mnt/development/projects/shortcuts-runtime-refresh-20261211-0553-3be487f3/OPERATE-ORIGINAL-REFRESH.mjs:17\\n if(bytes.length>16*1024*1024||sha(bytes)!==expected.sha256)throw new Error('Archive SHA/size mismatch: '+expected.name);\\n                                                                  ^\\n\\nError: Archive SHA/size mismatch: expo-modules-core\\n    at file:///mnt/development/projects/shortcuts-runtime-refresh-20261211-0553-3be487f3/OPERATE-ORIGINAL-REFRESH.mjs:17:67\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n\\nNode.js v24.22.0\\n\",\n  \"refreshResultExists\": false,\n  \"completeOutputMapExists\": false,\n  \"actualSourceClosureGit\": \"da2ca4836331eac1c0212166f42da4a1ca7a026d\"\n}\n",
+  "sourceStageStillUnchanged": true
+}

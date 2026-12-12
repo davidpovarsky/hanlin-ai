@@ -1,0 +1,84 @@
+{
+  "kind": "ACTUAL_DONOR_PAIR_PHYSICAL_CLOSURE",
+  "observerPID": 1392237,
+  "atUTC": "2026-12-11T18:30:05.795699+00:00",
+  "observations": [
+    {
+      "atUTC": "2026-12-11T18:30:05.386974+00:00",
+      "knownChildren": [
+        {
+          "pid": 1391866,
+          "pidAbsent": true,
+          "processGroupAbsent": true
+        },
+        {
+          "pid": 1391917,
+          "pidAbsent": true,
+          "processGroupAbsent": true
+        }
+      ],
+      "exactControllerCommandMatches": [],
+      "ownedWorkingDirectoryProcessMatches": []
+    },
+    {
+      "atUTC": "2026-12-11T18:30:05.795654+00:00",
+      "knownChildren": [
+        {
+          "pid": 1391866,
+          "pidAbsent": true,
+          "processGroupAbsent": true
+        },
+        {
+          "pid": 1391917,
+          "pidAbsent": true,
+          "processGroupAbsent": true
+        }
+      ],
+      "exactControllerCommandMatches": [],
+      "ownedWorkingDirectoryProcessMatches": []
+    }
+  ],
+  "controllerPID": "NOT_CAPTURED; first independent exact-command scan at18:28:27 foundnone afternatural24.46s terminal",
+  "job": "job_e7396d85a8e5",
+  "sentinelNaturalExit": 0,
+  "sourceFilesRechecked": 24,
+  "logs": [
+    {
+      "role": "baseline",
+      "stream": "stdout",
+      "bytes": 3436,
+      "sha256": "8f72ff2676935396c86856dc0b2c7ce131ebcae6e1bdf62e5ef3e9eee8738625"
+    },
+    {
+      "role": "baseline",
+      "stream": "stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "role": "candidate",
+      "stream": "stdout",
+      "bytes": 306,
+      "sha256": "5db9d345d60127a1b7e76a41d6e2c9f9c9eed8efb67ecf54849bf98e2ac1b709"
+    },
+    {
+      "role": "candidate",
+      "stream": "stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "resultBytes": 16104,
+  "resultSHA256": "927ead0ce53ba12d582a9dafa9ee32432c1bee6b8df08b3c6acac5c02c50a7c6",
+  "resultGit": "a4efd8bed1c06039844dba7498695cf672a2da56",
+  "allocatedBytes": 679936,
+  "tmpfsFree": 2760077312,
+  "retainedEvidenceNotFreed": true,
+  "resourceForecastReturnedAfterNaturalTerminalAndPhysicalChecks": true,
+  "runnerGit": "2ffe9e134e3fd861c4d0b50223ea4e9d8e568ae4",
+  "runnerPeerGit": "10c87eca8379e6f1ffa0c10847ab553d97aee1d1",
+  "rootSourcePatchForwardReverse": true,
+  "startedAtUTC": "2026-12-11T18:27:44.101911+00:00",
+  "finishedAtUTC": "2026-12-11T18:28:08.564093+00:00",
+  "scope": "Original two selected donor regressions only. Source41existingcallbacks unselected, not skipped/reaccepted. No fullHost/currentCI/native credit."
+}

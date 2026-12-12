@@ -71,12 +71,12 @@ enum ScriptWidgetMemoryPressure {
 enum ScriptWidgetRuntimeContract {
     static let apiVersion = ScriptWidgetBuildContract.nativeRuntimeAPIVersion
     static let globalAPIs = [
-        "$alarms", "$calendar", "$component", "$console", "$contacts",
+        "$alarms", "$bluetooth", "$calendar", "$component", "$console", "$contacts",
         "$device", "$documents", "$dynamic_island", "$element", "$error",
         "$fetch", "$file", "$getenv", "$health", "$home",
         "$http", "$icloud", "$import", "$location", "$maps",
         "$music", "$notifications", "$photos", "$reminders", "$render",
-        "$runtime", "$services", "$storage", "$system", "$weather",
+        "$runtime", "$services", "$settings", "$storage", "$system", "$weather",
         "$xml", "console", "fetch"
     ]
 
@@ -611,12 +611,39 @@ class ScriptWidgetRuntime {
             runtimeContext["$photos"] = ScriptWidgetRuntimePhotos.self
             runtimeContext["$services"] = ScriptWidgetRuntimeServices.self
             runtimeContext["$music"] = ScriptWidgetRuntimeMusic.self
+            runtimeContext["$bluetooth"] = ScriptWidgetRuntimeBluetooth.self
             runtimeContext["$reminders"] = ScriptWidgetRuntimeReminders.self
             runtimeContext["$health"] = ScriptWidgetRuntimeHealth.self
             runtimeContext["$location"] = ScriptWidgetRuntimeLocation.self
             runtimeContext["$storage"] = ScriptWidgetRuntimeStorage.self
             runtimeContext["$runtime"] = ScriptWidgetRuntimeContract.javascriptDescriptor(limits: runningState?.executionSession.limits ?? .unbounded)
             runtimeContext["$dataSource"] = ScriptWidgetRuntimeDataSource.self
+
+            // Settings 1.0: `$settings` holds the saved values checked against the
+            // declarations in widget.json, read once on first use.
+            let resolveSettings: @convention(block) () -> String = { [weak self] in
+                let declarations = self?.package.readManifest()?.settings
+                let saved: Any? = declarations == nil ? nil : ScriptWidgetRuntimeStorage.getJSON(WidgetPackageSettings.storageKey) as Any?
+                let values = WidgetPackageSettings.resolve(declarations, saved: saved)
+                guard let data = try? JSONSerialization.data(withJSONObject: values, options: [.fragmentsAllowed]) else { return "{}" }
+                return String(data: data, encoding: .utf8) ?? "{}"
+            }
+            runtimeContext["$settings_resolve"] = unsafeBitCast(resolveSettings, to: JSValue.self)
+            runtimeContext.evaluateScript("""
+            (function () {
+              const resolve = globalThis.$settings_resolve;
+              delete globalThis.$settings_resolve;
+              let cached;
+              Object.defineProperty(globalThis, "$settings", { configurable: false, enumerable: false, get() {
+                if (cached === undefined) {
+                  const values = JSON.parse(resolve());
+                  for (const key of Object.keys(values)) if (values[key] && typeof values[key] === "object") Object.freeze(values[key]);
+                  cached = Object.freeze(values);
+                }
+                return cached;
+              } });
+            })();
+            """)
 
             let xmlSession = runningState?.executionSession
             let parseXML: @convention(block) (String) -> String = { source in

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "kind": "PRIMARY_FILESYSTEM_APPLICABILITY_MINIMAL_COMPLETE_INVERSES",
+  "parentSource": {
+    "gitBlob": "660c2c259d79b38a4eeec9645a7a12f8859bbf5c",
+    "bytes": 21189,
+    "sha256": "90db61b4629e17a61f2b9a2718b9ad2c7d394bdc5de540df1833fb8a95e24683"
+  },
+  "candidateSource": {
+    "gitBlob": "1fca638594872098e71997ebcde4b80c29ebf9dd",
+    "bytes": 21134,
+    "sha256": "f77e3cab2a6f3c6911d9dc10d9c3df98590853066b8df4a34fb071927a3433a3"
+  },
+  "parentInputs": {
+    "gitBlob": "cc4f77ee4de0d53816eab4a3590adae4d7a39bf1",
+    "bytes": 2868,
+    "sha256": "cd25effbfaab8c2fefefc9f6d0807a20415546aad524bf8d20b6cd023d1c3f96"
+  },
+  "candidateInputs": {
+    "gitBlob": "ab31fc97a262e458395548342bcfe457f5517035",
+    "bytes": 2868,
+    "sha256": "47e2c40b4f3eb66799e4103b02edffb61afbac6f2360bbba4c11e6d14e6ff06e"
+  },
+  "orderedSourceGroups": [
+    {
+      "ordinal": 1,
+      "purpose": "Convert the shared tmpfs residual check in disk_check into an explicit zero-planned-allocation observation.",
+      "offsetCodePoints": 7817,
+      "offsetUTF8Bytes": 7817,
+      "before": " assert tmpfs_free>=TMPFS_RESIDUAL_FREE,\"512MiB shared tmpfs residual; this reader writes none\"\n",
+      "after": " r[\"tmpfsPlannedAllocationBytes\"]=0;r[\"tmpfsFreeObservationOnly\"]=True\n",
+      "intermediateBefore": {
+        "gitBlob": "660c2c259d79b38a4eeec9645a7a12f8859bbf5c",
+        "bytes": 21189,
+        "sha256": "90db61b4629e17a61f2b9a2718b9ad2c7d394bdc5de540df1833fb8a95e24683"
+      },
+      "intermediateAfter": {
+        "gitBlob": "0784439fc16e3fd18ebb40b4a6ba628d00dd5923",
+        "bytes": 21164,
+        "sha256": "a5cba4c8632cdbab5f6281a951dcc1dd24bf47de8c564a2dc3296ddddca9cf34"
+      }
+    },
+    {
+      "ordinal": 2,
+      "purpose": "Apply entry disk admission only to the fixed verified output/control filesystem; preserve primary132MiB and memory1.5GiB entry guards.",
+      "offsetCodePoints": 12843,
+      "offsetUTF8Bytes": 12843,
+      "before": " assert before>=RESIDUAL_FREE+OWNED_LIMIT and r[\"initialTmpfsFreeBytes\"]>=TMPFS_RESIDUAL_FREE and mem[\"MemAvailable\"]>=BASELINE_RAM+MEMORY_LIMIT\n",
+      "after": " assert before>=RESIDUAL_FREE+OWNED_LIMIT and mem[\"MemAvailable\"]>=BASELINE_RAM+MEMORY_LIMIT\n",
+      "intermediateBefore": {
+        "gitBlob": "0784439fc16e3fd18ebb40b4a6ba628d00dd5923",
+        "bytes": 21164,
+        "sha256": "a5cba4c8632cdbab5f6281a951dcc1dd24bf47de8c564a2dc3296ddddca9cf34"
+      },
+      "intermediateAfter": {
+        "gitBlob": "0107fb8935751619c22e84fd3c0c7eae8dab6986",
+        "bytes": 21112,
+        "sha256": "da33d176d00d0b3d0611de755e75a611b4b6487175643c788bca1d66d4defb8e"
+      }
+    },
+    {
+      "ordinal": 3,
+      "purpose": "Make the final bounds record truthful about observational tmpfs and zero planned allocation.",
+      "offsetCodePoints": 18425,
+      "offsetUTF8Bytes": 18425,
+      "before": "\"sharedTmpfsResidual\":TMPFS_RESIDUAL_FREE,",
+      "after": "\"tmpfsPlannedAllocationBytes\":0,\"tmpfsFreeObservationOnly\":True,",
+      "intermediateBefore": {
+        "gitBlob": "0107fb8935751619c22e84fd3c0c7eae8dab6986",
+        "bytes": 21112,
+        "sha256": "da33d176d00d0b3d0611de755e75a611b4b6487175643c788bca1d66d4defb8e"
+      },
+      "intermediateAfter": {
+        "gitBlob": "1fca638594872098e71997ebcde4b80c29ebf9dd",
+        "bytes": 21134,
+        "sha256": "f77e3cab2a6f3c6911d9dc10d9c3df98590853066b8df4a34fb071927a3433a3"
+      }
+    }
+  ],
+  "typedInputLeaves": [
+    {
+      "path": [
+        "collector",
+        "bytes"
+      ],
+      "before": 21189,
+      "after": 21134
+    },
+    {
+      "path": [
+        "collector",
+        "sha256"
+      ],
+      "before": "90db61b4629e17a61f2b9a2718b9ad2c7d394bdc5de540df1833fb8a95e24683",
+      "after": "f77e3cab2a6f3c6911d9dc10d9c3df98590853066b8df4a34fb071927a3433a3"
+    }
+  ],
+  "sourceWholeForwardAndReverseExact": true,
+  "inputWholeForwardAndReverseExact": true,
+  "strictPatchHunks": [
+    {
+      "path": "HOST-METADATA-CUSTODY.py",
+      "hunks": 3
+    },
+    {
+      "path": "INPUTS.json",
+      "hunks": 1
+    }
+  ],
+  "functionIdentities": [
+    {
+      "name": "now",
+      "oldBytes": 74,
+      "newBytes": 74,
+      "oldSHA256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+      "newSHA256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+      "wholeExact": true
+    },
+    {
+      "name": "expired",
+      "oldBytes": 85,
+      "newBytes": 85,
+      "oldSHA256": "5f6d8ca1207b35e2050b3345f6c7a3adc3d74f11d1d927046baab8c6adf0b4bd",
+      "newSHA256": "5f6d8ca1207b35e2050b3345f6c7a3adc3d74f11d1d927046baab8c6adf0b4bd",
+      "wholeExact": true
+    },
+    {
+      "name": "emit",
+      "oldBytes": 219,
+      "newBytes": 219,
+      "oldSHA256": "9417e9636e671b125aa2ba24971162c517c4fa4696083cd58d426f7981937f96",
+      "newSHA256": "9417e9636e671b125aa2ba24971162c517c4fa4696083cd58d426f7981937f96",
+      "wholeExact": true
+    },
+    {
+      "name": "proc_row",
+      "oldBytes": 275,
+      "newBytes": 275,
+      "oldSHA256": "2a922c2eab05cad485a74b7cd49a4d10da47a28343a43822978c2773fa8fe066",
+      "newSHA256": "2a922c2eab05cad485a74b7cd49a4d10da47a28343a43822978c2773fa8fe066",
+      "wholeExact": true
+    },
+    {
+      "name": "group_rows",
+      "oldBytes": 745,
+      "newBytes": 745,
+      "oldSHA256": "523fa969eb780e90bdd84489b0487e49e5cbfcc7a85501e9988ae273dbe888a7",
+      "newSHA256": "523fa969eb780e90bdd84489b0487e49e5cbfcc7a85501e9988ae273dbe888a7",
+      "wholeExact": true
+    },
+    {
+      "name": "memory_check",
+      "oldBytes": 1263,
+      "newBytes": 1263,
+      "oldSHA256": "4535180911e29e1a9e74d60f46887e3625d9c8e95e3596f19066450099c87e19",
+      "newSHA256": "4535180911e29e1a9e74d60f46887e3625d9c8e95e3596f19066450099c87e19",
+      "wholeExact": true
+    },
+    {
+      "name": "control_usage",
+      "oldBytes": 2527,
+      "newBytes": 2527,
+      "oldSHA256": "e28ec31c34374576f303a3f738de3d54a4add9618c655b783fbf768cc94c9fb4",
+      "newSHA256": "e28ec31c34374576f303a3f738de3d54a4add9618c655b783fbf768cc94c9fb4",
+      "wholeExact": true
+    },
+    {
+      "name": "owned_allocation",
+      "oldBytes": 366,
+      "newBytes": 366,
+      "oldSHA256": "643796acb82d24f10842318b6000edf1562fc8cb952047d85087b2f4bf6c7dbd",
+      "newSHA256": "643796acb82d24f10842318b6000edf1562fc8cb952047d85087b2f4bf6c7dbd",
+      "wholeExact": true
+    },
+    {
+      "name": "disk_check",
+      "oldBytes": 901,
+      "newBytes": 876,
+      "oldSHA256": "361d31ac9ff6e35ef732d2f8383941e74d9c0d888dc85f1cf47cd98f6ab37b94",
+      "newSHA256": "ec843e5dbc3629be8c2b951c22380037d30856f104f3c01f5c4ddba17fe125b0",
+      "wholeExact": false
+    },
+    {
+      "name": "write_owned",
+      "oldBytes": 1183,
+      "newBytes": 1183,
+      "oldSHA256": "01ec879b0e06dac6ef0bafad5d13211a317076b3648ee2558364799fb55f4817",
+      "newSHA256": "01ec879b0e06dac6ef0bafad5d13211a317076b3648ee2558364799fb55f4817",
+      "wholeExact": true
+    },
+    {
+      "name": "child_group_exists",
+      "oldBytes": 166,
+      "newBytes": 166,
+      "oldSHA256": "9041c90555fe2e1414aea31bd849643ef77615da9143d150383b64e8b1e0a4ad",
+      "newSHA256": "9041c90555fe2e1414aea31bd849643ef77615da9143d150383b64e8b1e0a4ad",
+      "wholeExact": true
+    },
+    {
+      "name": "stop_owned_child",
+      "oldBytes": 841,
+      "newBytes": 841,
+      "oldSHA256": "e672566efd795c344d444c81b341ab1ee2ddfe7f7635a6daebabc377b01e37d2",
+      "newSHA256": "e672566efd795c344d444c81b341ab1ee2ddfe7f7635a6daebabc377b01e37d2",
+      "wholeExact": true
+    }
+  ],
+  "semantics": "Apply disk-free gates only to the already fixed and verified primary output/control filesystem; tmpfs remains measured with zero planned allocation. Existing historical tmpfs variants are unchanged and not re-executed."
+}

@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_PAIRED52_PREPARATION_FAILURE_DIRECT_PROVIDER_CUSTODY",
+  "author": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "ACTUAL_PROVIDER_FAILURE_RETAINED_NO_NATIVE_ACCEPTANCE",
+  "publicationTimeBasis": "Sealed after direct provider reads; provider UTC timestamps below retained without local clock substitution.",
+  "sourceCommit": "1524c41f8f99ddf6019c02587d1969a4ea98c590",
+  "provider": {
+    "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48757762599",
+    "runID": 48757762599,
+    "workflowID": 419196373,
+    "workflowPath": ".github/workflows/validate-app-split.yml",
+    "event": "workflow_dispatch",
+    "runAttempt": 1,
+    "runStatus": "completed",
+    "runConclusion": "failure",
+    "createdAt": "2026-12-11T09:49:37Z",
+    "runStartedAt": "2026-12-11T09:49:37Z",
+    "updatedAt": "2026-12-11T09:51:40Z",
+    "job": {
+      "id": 149889519662,
+      "name": "miniapps",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48757762599,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Bind the original paired job deadline",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@v7.0.1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v7.1.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Validate requested signing preflight scope",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Verify actual Mac toolchain, disk and installed simulator tooling",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Resolve current original MiniApp sources and exact build graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Generate and bind original Widget fixtures for paired system acceptance",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Restore existing Swift package dependency cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Restore compatible standalone compiler state",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Validate authentic unchanged Host and foreground proofs before reuse",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Execute strict foreground route and ledger cases on the actual Mac",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Reproduce and verify affected package lifecycle on the actual Mac first",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 13
+        },
+        {
+          "name": "Prepare the existing pinned metadata tool",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Prepare existing native dependencies and Runtime host",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Export exact prepared native artifacts for reuse",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Restore verified input timestamps for incremental compilation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17
+        },
+        {
+          "name": "Capture exact standalone compiler inputs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18
+        },
+        {
+          "name": "Execute actual standalone target XCUITests",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19
+        },
+        {
+          "name": "Exercise actual request, return, cancellation and transfer across both products",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20
+        },
+        {
+          "name": "Prepare isolated signing inspection dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21
+        },
+        {
+          "name": "Build original device archives and export with the existing distribution identity",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22
+        },
+        {
+          "name": "Keep original logs, status and xcresult even after early failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Retain exact prepared SDK assets for the original publisher",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24
+        },
+        {
+          "name": "Upload MiniApp authoring UI attachments",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Upload evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Save changed compiler state without treating it as test evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27
+        },
+        {
+          "name": "Save changed Swift package dependency cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Post Run actions/setup-node@v7.1.0",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 55
+        },
+        {
+          "name": "Post Run actions/checkout@v7.0.1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 56
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 57
+        }
+      ]
+    },
+    "jobProjectionBoundary": "GitHub connector run-jobs wrapper returns id/name/status/conclusion/run_id/logs_url/steps. It does not return runner_id or job start/completion timestamps; no such values are inferred from it.",
+    "runnerFromActualLog": {
+      "image": "xcode-27-arm64",
+      "imageVersion": "20261123.0387.2",
+      "workerID": "a2d369e9-1642-48e9-8d34-212fd997ae4c",
+      "macOS": "27.0.1",
+      "osBuild": "26A434",
+      "node": "v24.5.0",
+      "developerDirectory": "/Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    "runnerIDReportedByRoot": {
+      "value": 1000031856,
+      "independentlyPresentInReturnedJobProjection": false
+    }
+  },
+  "actualLog": {
+    "gitBlob": "4181982b834afcb4c97f845a9d62afc8d31353a1",
+    "bytes": 266787,
+    "sha256": "ccbe1d637eaeb5515d1e85c28918d84007e9de0ec45460512e4beedf916cabfc",
+    "fullReadback": true,
+    "source": "GitHub fetch_workflow_job_logs job149889519662, complete decoded UTF-8 provider body, not a rewritten/excerpted log",
+    "preservation": "Original leading U+FEFF, ANSI sequences, timestamps, all3408 split lines and final body retained exactly.",
+    "firstProviderTimestamp": "2026-12-11T09:49:46.3098560Z",
+    "lastProviderTimestamp": "2026-12-11T09:51:35.2718900Z"
+  },
+  "sourceJoins": [
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "gitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+      "bytes": 39855,
+      "sha256": "e8126142f626106b9b7dc444d20cf5d36382a24df0f92e4c6614ee2f4a4e74e5"
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "gitBlob": "4a1c2764f4830de04c259c111da460415d178551",
+      "bytes": 124567,
+      "sha256": "770302d4c6f7e0214e6d5a94260ff01322e63a9e831534bbe37c73795ae5812a"
+    }
+  ],
+  "observed": {
+    "lockedInputs": {
+      "declaredInputCount": 16,
+      "sourceCommit": "1524c41f8f99ddf6019c02587d1969a4ea98c590",
+      "beforeSnapshotPrinted": true,
+      "afterAndCatalogStepsSkipped": true
+    },
+    "foreground": {
+      "status": "EXECUTED_PASS",
+      "count": 53,
+      "actualLogLines": [
+        3132,
+        3133
+      ],
+      "scope": "Original foreground prerequisite, not the52 paired native cases"
+    },
+    "packageLifecycle": {
+      "nodeCases": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMilliseconds": 1251.639834,
+      "actualLogLines": [
+        3190,
+        3204
+      ]
+    },
+    "cliRelocation": {
+      "status": "MODULE_LINK_FAILURE_BEFORE_SELECTED_TEST_BODY",
+      "errorCode": "ERR_MODULE_NOT_FOUND",
+      "missingOriginalFile": "apple-type-overlays.mjs",
+      "importer": "miniapp-authoring.mjs",
+      "temporaryRoot": "/Users/runner/work/_temp/hanlin-cli-preflight.xdVOIu",
+      "actualErrorTimestamp": "2026-12-11T09:51:32.7253070Z",
+      "outerProcessExit": 1,
+      "nodeReportedFileTests": 1,
+      "nodeReportedFileFailures": 1,
+      "selectedTestName": "the real CLI archives and revalidates retained source, diagnostics and output identity",
+      "actualLogLines": [
+        3205,
+        3237
+      ],
+      "interpretation": "The Node runner reports a failed test-file load. This is not a failure of that selected test's value assertions and not a native test result."
+    },
+    "native": {
+      "metadataPreparation": "SKIPPED",
+      "nativeDependenciesPreparation": "SKIPPED",
+      "artifactExport": "SKIPPED",
+      "pairedRunner": "SKIPPED",
+      "paired52Cases": "NOT_RUN_BY_THIS_JOB",
+      "nativeAcceptance": "NOT_ESTABLISHED"
+    },
+    "publishedArtifactReportedByActualLog": {
+      "name": "app-split-48757762599",
+      "artifactID": 16507429249,
+      "uploadedSize": 41529,
+      "URL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48757762599/artifacts/16507429249",
+      "archiveContentsInspectedByThisReceipt": false
+    }
+  },
+  "rootSeparateCollector": {
+    "attribution": "Root reported its GCP collector refused at unchanged1GiB floor+64MiB allowance before HTTP reads; this receipt uses only the successful direct GitHub connector log/metadata read.",
+    "ownGCPAccess": false
+  },
+  "limits": {
+    "rawLogIndependentlyFullFetched": true,
+    "artifactContentsNotRead": true,
+    "retrospectiveHostProcessClosureNotProvenByThisReceipt": true,
+    "noReplay": true,
+    "noHostInvocation": true,
+    "noNativeInvocation": true,
+    "noCIStateChange": true,
+    "noRefChange": true
+  }
+}

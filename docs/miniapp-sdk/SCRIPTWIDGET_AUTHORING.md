@@ -4,21 +4,25 @@ ScriptWidget is an active widget engine. Legacy Scripting/ScriptUI remains froze
 
 ## The installed API is the authority
 
-The author SDK retains the original ScriptWidget editor catalogs, Apache-2.0 license, notice, source revision and file digests. The component generator produces 29 native JSX tag declarations from that catalog. The service generator reads the **actual Swift JSExport protocols and installBaseAPIs bindings** included in the host, checks the original catalog's argument count and synchronous/asynchronous contract, and emits the matching callable declarations.
+The author SDK retains the original ScriptWidget editor catalogs, Apache-2.0 license, notice, source revision and file digests. The component generator produces 29 native JSX tag declarations from that catalog. The service generator reads the **actual Swift JSExport protocols and installBaseAPIs bindings** included in the host, checks the original catalog's argument count and synchronous/asynchronous contract, and emits the matching callable declarations and supported native value bindings.
 
-The current source baseline has 24 installed native objects and 118 exported methods, including the two console aliases. Evaluated support utilities and Hanlin additions complete 41 declared globals, including the current native presentation bindings. The generated `scriptwidget/native-api.json` contains the exact names, method signatures, source paths and SHA-256 values for the host that was built. Counts are inventory facts, not feature limits.
+The current source baseline has 25 installed native objects and 125 exported methods, including the two console aliases. Evaluated support utilities, the read-only `$settings` value and Hanlin additions complete 43 declared globals, including the current native presentation bindings. The generated `scriptwidget/native-api.json` contains the exact names, method signatures, source paths and SHA-256 values for the host that was built. Counts are inventory facts, not feature limits.
 
 | SDK resource | Purpose |
 | --- | --- |
 | `scriptwidget/components.d.ts` | Original catalog JSX tags and properties |
-| `scriptwidget/original-api.d.ts` | Generated original native callable methods |
+| `scriptwidget/original-api.d.ts` | Generated original native callable methods and read-only value bindings |
 | `scriptwidget/service-types.d.ts` | Structured options, native result nullability and exact native awaitable |
 | `scriptwidget/service-shapes.mjs` | Reviewed refinements of dictionary payloads whose native Swift boundary is `[String: Any]` |
 | `scriptwidget/host-globals.d.ts` | Original evaluated utilities and Hanlin storage/environment/render additions |
-| `scriptwidget/native-api.json` | Machine-readable callable inventory and original source identities |
+| `scriptwidget/native-api.json` | Machine-readable callable/value inventory, original availability metadata and source identities |
 | `scriptwidget/upstream/` | Original catalogs, revision, license and notices |
 
-The original service objects include alarms, calendar, contacts, device, documents, health, home, HTTP, iCloud JSON, location, maps, music, notifications, photos, reminders, connected services, storage, system, weather and the original declarative data-source plugin API. Native source remains authoritative for supported platform operations and responses. Type validation does not claim that an OS operation executed successfully.
+The original service objects include alarms, Bluetooth, calendar, contacts, device, documents, health, home, HTTP, iCloud JSON, location, maps, music, notifications, photos, reminders, connected services, storage, system, weather and the original declarative data-source plugin API. Native source remains authoritative for supported platform operations and responses. Type validation does not claim that an OS operation executed successfully.
+
+`$settings` is a read-only value, available to packages declaring settings with `minimumRuntimeVersion` 1.7 or later. The native getter resolves the declared settings once on first access, using stored values or native defaults, then freezes the result and its object values. Values can be booleans, numbers, strings, null, or read-only places with `name`, `latitude` and `longitude`; an undeclared key is undefined. Settings declarations and validation remain part of the original `widget.json` contract.
+
+Availability metadata is retained from the original catalogs. `$bluetooth.devices()` requires the `bluetooth` permission and runtime 1.9; its current native provider, `$system.cpuUsage()` and `$system.networkThroughput()` are macOS-only and report unsupported operation on iPhone/iPad. `$system.audioOutput()` is read-only: a normal no-output result is null, and its `volume` and `muted` fields are nullable. Unsupported-platform and read-error paths still raise a native JavaScript error; the nullable type does not promise a fallback for those failures. The iOS provider reads the existing audio route without activating an audio session.
 
 ### Use the actual original awaitable
 
@@ -127,6 +131,7 @@ return contract.
 
 In ScriptWidget, supply a JSON value through the original presentation binding:
 
+<!-- miniapp-snippet: widget.snippet-result -->
 ~~~ts
 $presentation.setResult({ selected: ["א", "ב"], accepted: true });
 ~~~
@@ -141,6 +146,7 @@ translation-only meaning.
 The corresponding original Expo Widgets callback returns its existing effects
 field:
 
+<!-- miniapp-snippet: widget.expo-result-effect -->
 ~~~ts
 return {
   ...props,

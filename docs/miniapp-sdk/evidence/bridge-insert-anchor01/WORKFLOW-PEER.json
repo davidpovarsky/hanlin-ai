@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ROOT_BRIDGE_EXACT_FILTER_SOURCE_PEER",
+  "status": "CLEAR_SOURCE_ONLY_NO_DISPATCH",
+  "reviewer": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "authorReceipt": {
+    "git": "970ba55cb9aacb1907962fecb5d8df6d11050f22",
+    "bytes": 1838,
+    "sha256": "cde781b9d684581e2fcef360d748db831d1fd76ca51c65b1ce73fda076ebc6e7"
+  },
+  "source": {
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "before": {
+      "git": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+      "bytes": 35337,
+      "sha256": "57a0c71c62185469435c3928537115306773bfe5c816140e3eae3f70ec09dc3c"
+    },
+    "after": {
+      "git": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+      "bytes": 35410,
+      "sha256": "b04cc4bd6d2e32f881928b60b54376f45ea503a6029e3a844bde9145cba2ec72"
+    }
+  },
+  "inverse": {
+    "byteOffset": 6248,
+    "before": "            test \"$WIDGET_PACKAGE_TEST_FILTER\" = 'MiniAppCatalogLocaleIdentifierTests'\n",
+    "after": "            test \"$WIDGET_PACKAGE_TEST_FILTER\" = 'MiniAppCatalogLocaleIdentifierTests' || test \"$WIDGET_PACKAGE_TEST_FILTER\" = 'MiniAppBridgeExactPayloadTests'\n",
+    "groupCount": 1,
+    "wholeForwardExact": true,
+    "wholeReverseExact": true,
+    "allOtherBytesExact": true
+  },
+  "semantics": [
+    "The one exact equality is extended with a second quoted exact equality in the original bridge-package-only guard.",
+    "The original locale suite remains accepted. Empty, wildcard, combined-regex and all other names continue to fail that guard under original set -euo pipefail.",
+    "The filter variable is quoted as data and passed to the unchanged SwiftPM command; no eval or arbitrary command construction is introduced.",
+    "The existing fixed Bridge package path, Node prerequisite step, xcode-27 job label, stable Xcode selection, 30-minute job timeout, permissions, cache scope and artifact upload are byte-identical.",
+    "All other scopes/jobs/conditions are exact."
+  ],
+  "proposedProductPacket": {
+    "sourceReceipt": "a59ebbf684251673cf8fec2b54395dc7c762dab2",
+    "authorReadback": "5b55b75c1e288f289ce88d5d8a15daaae4b0cab2",
+    "production": "8cfb037614ae61303805bd4553d821a78afa13b5",
+    "tests": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+    "sourceDeclaredSelectedMethods": 5,
+    "independentProductPeer": "Still required; this reviewer authored the product pair and is not its independent peer."
+  },
+  "findings": [],
+  "limitations": {
+    "bashExecution": false,
+    "yamlExecution": false,
+    "SwiftExecution": false,
+    "dispatch": false,
+    "refMutation": false,
+    "fullSuiteAcceptance": false,
+    "hostOrPhysicalAcceptance": false
+  },
+  "ownership": "Current no-writer replies permit the Root-authorized isolated source candidate; no historical FINAL05 donor reply/release is asserted."
+}

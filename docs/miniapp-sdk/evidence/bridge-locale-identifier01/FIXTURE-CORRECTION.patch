@@ -1,0 +1,12 @@
+diff --git a/Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift b/Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift
+--- a/Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift
++++ b/Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift
+@@ -31,7 +31,7 @@
+         let decoded = try JSONDecoder().decode(MiniAppCatalogItem.self, from: data)
+         let locale = Locale(identifier: identifier)
+ 
+-        #expect(locale.identifier == identifier)
++        #expect(locale.identifier.replacingOccurrences(of: "_", with: "-") == fixture.canonical)
+         #expect(decoded == item)
+         #expect(try encoder.encode(decoded) == data)
+         #expect(decoded.title(locale: Locale(identifier: fixture.language)) == "Language title")

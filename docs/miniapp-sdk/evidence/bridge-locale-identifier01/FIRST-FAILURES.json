@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "kind": "BRIDGE_LOCALE_ACTUAL_FAILURE_DIAGNOSIS_AND_SINGLE_FIXTURE_PRECONDITION_SUCCESSOR",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "sourceAuthority": "Root authorized only the one-line fixture correction after accepting the actual shared-failure diagnosis. The corrected fixture and its patch are unreferenced immutable blobs. No live source checkout, workflow, package, ref, host, CI dispatch, rerun, artifact extraction, or permission operation occurred in this lane.",
+  "actualRunBoundary": "Both original runs remain FAILED. The fixed fixture is SOURCE_ONLY_NOT_RUN. No original run is relabelled a successful baseline/candidate comparison.",
+  "payloads": [
+    {
+      "name": "baseline-log",
+      "git": "b341c8d9d705a5e1bca985810b2ab98a60f7c657",
+      "bytes": 38717,
+      "sha256": "34af17c35344d2b8d5cc85ffcda8c8480511284f7656967a10cf1abfe4be5ffd",
+      "fullReadbackExact": true
+    },
+    {
+      "name": "candidate-log",
+      "git": "72909c34dfbd931ee12c331a03e35e0f93c0ae73",
+      "bytes": 35389,
+      "sha256": "e3810447ab76a35c15cfcc859dd03265c405c161210d5144b98e76478a3004b5",
+      "fullReadbackExact": true
+    },
+    {
+      "name": "provider",
+      "git": "46be2ceaa5a86959734d2ba23811263890745191",
+      "bytes": 53748,
+      "sha256": "4739524e9fe707f11bc4a5869f30de510057112f3c50ebe5f7c626f39baea01f",
+      "fullReadbackExact": true
+    },
+    {
+      "name": "fixed-fixture",
+      "git": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+      "bytes": 2718,
+      "sha256": "a33b651c643169b1fadcd3030dc5da92f05838967a255b70020bc6d86ac64475",
+      "fullReadbackExact": true
+    },
+    {
+      "name": "patch",
+      "git": "ce1ebe44a4ae21ce4622477a867540ff2826482c",
+      "bytes": 935,
+      "sha256": "2e7b4c0c5f21456b075201722d4de9e7c5a089d5dbb7836352c4dcd9d1068a14",
+      "fullReadbackExact": true
+    }
+  ],
+  "actual": {
+    "provider": {
+      "name": "provider",
+      "git": "46be2ceaa5a86959734d2ba23811263890745191",
+      "bytes": 53748,
+      "sha256": "4739524e9fe707f11bc4a5869f30de510057112f3c50ebe5f7c626f39baea01f",
+      "fullReadbackExact": true
+    },
+    "workflow": {
+      "id": 360824688,
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "git": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+      "identicalAtBothQAHeads": true,
+      "validationScope": "bridge-package",
+      "jobName": "Compile widget source and execute package regression tests",
+      "timeoutMinutes": 30,
+      "packagePath": "Packages/HanlinMiniAppsBridge",
+      "filter": "MiniAppCatalogLocaleIdentifierTests",
+      "selectedSwiftArgv": [
+        "swift",
+        "test",
+        "--package-path",
+        "Packages/HanlinMiniAppsBridge",
+        "--filter",
+        "MiniAppCatalogLocaleIdentifierTests"
+      ],
+      "nodeArgv": [
+        "node",
+        "--test",
+        "Scripts/Widgets/Tests/compiler-and-actions.test.mjs"
+      ],
+      "guards": "Original set -euo pipefail and exact Bridge filter guard remain. Artifact upload runs with always(). Both nonselected jobs and both HanlinPlatform cache steps were skipped."
+    },
+    "toolchain": {
+      "runnerImage": "xcode-27-arm64",
+      "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "xcode": "27.2",
+      "xcodeBuild": "27B52",
+      "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+      "swiftTarget": "arm64-apple-macosx27.0.0",
+      "testingLibrary": "2403",
+      "testingTarget": "arm64e-apple-macos14.0",
+      "node": "v24.5.0",
+      "npm": "11.5.1"
+    },
+    "baseline": {
+      "run": 48929206047,
+      "job": 150487050153,
+      "head": "876ee907ec14455088314f87cf5fb57f99beba46",
+      "tree": "9b2de06f3e9bf9a19242f79ed573e925623f9749",
+      "checkoutExact": true,
+      "conclusion": "failure",
+      "swiftStepExitCode": 1,
+      "compileSucceeded": true,
+      "reportedBuildSeconds": 41.38,
+      "node": {
+        "tests": 9,
+        "passed": 9,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "reportedDurationMs": 600.248709
+      },
+      "swift": {
+        "selectedTestDeclarations": 2,
+        "suites": 1,
+        "parameterizedArgumentStarts": [
+          "en_GB",
+          "zh_Hans",
+          "sr_Latn_RS"
+        ],
+        "parameterizedMethodFailed": true,
+        "recordedIssues": 6,
+        "exactPrecedenceMethodPassed": true,
+        "issueBreakdown": {
+          "fixtureInputSpelling": 2,
+          "catalogLookup": 4
+        },
+        "catalogLookupFailureArguments": [
+          "en_GB",
+          "sr_Latn_RS"
+        ],
+        "catalogLookupFailureFields": [
+          "title",
+          "subtitle"
+        ],
+        "reportedSuiteSeconds": 0.003
+      },
+      "log": {
+        "name": "baseline-log",
+        "git": "b341c8d9d705a5e1bca985810b2ab98a60f7c657",
+        "bytes": 38717,
+        "sha256": "34af17c35344d2b8d5cc85ffcda8c8480511284f7656967a10cf1abfe4be5ffd",
+        "fullReadbackExact": true
+      },
+      "checkoutExcerpt": [
+        {
+          "line": 228,
+          "text": "2026-12-12T04:10:46.3133570Z [command]/opt/homebrew/bin/git log -1 --format=%H"
+        },
+        {
+          "line": 229,
+          "text": "2026-12-12T04:10:46.3389130Z 876ee907ec14455088314f87cf5fb57f99beba46"
+        }
+      ],
+      "terminalExcerpt": [
+        {
+          "line": 377,
+          "text": "2026-12-12T04:12:14.1180030Z Build complete! (41.38 sec)"
+        },
+        {
+          "line": 378,
+          "text": "2026-12-12T04:12:15.3183450Z ◇ Test run started."
+        },
+        {
+          "line": 379,
+          "text": "2026-12-12T04:12:15.3217810Z ↳ Testing Library Version: 2403"
+        },
+        {
+          "line": 380,
+          "text": "2026-12-12T04:12:15.3220980Z ↳ Target Platform: arm64e-apple-macos14.0"
+        },
+        {
+          "line": 381,
+          "text": "2026-12-12T04:12:15.3223370Z ◇ Suite \"MiniApp catalog locale identifier aliases\" started."
+        },
+        {
+          "line": 382,
+          "text": "2026-12-12T04:12:15.3224520Z ◇ Test originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias() started."
+        },
+        {
+          "line": 383,
+          "text": "2026-12-12T04:12:15.3225390Z ◇ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+        },
+        {
+          "line": 384,
+          "text": "2026-12-12T04:12:15.3226690Z ◇ Test case passing 1 argument identifier → \"en_GB\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+        },
+        {
+          "line": 385,
+          "text": "2026-12-12T04:12:15.3239870Z ◇ Test case passing 1 argument identifier → \"zh_Hans\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+        },
+        {
+          "line": 386,
+          "text": "2026-12-12T04:12:15.3246320Z ◇ Test case passing 1 argument identifier → \"sr_Latn_RS\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+        },
+        {
+          "line": 387,
+          "text": "2026-12-12T04:12:15.3251710Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"en_GB\" at MiniAppCatalogLocaleIdentifierTests.swift:39:9: Expectation failed: decoded.title(locale: locale) == \"Specific title\""
+        },
+        {
+          "line": 388,
+          "text": "2026-12-12T04:12:15.3255410Z ↳ decoded.title(locale: locale) == \"Specific title\" → false"
+        },
+        {
+          "line": 389,
+          "text": "2026-12-12T04:12:15.3256970Z ↳   decoded.title(locale: locale) → \"Language title\""
+        },
+        {
+          "line": 390,
+          "text": "2026-12-12T04:12:15.3261150Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"zh_Hans\" at MiniAppCatalogLocaleIdentifierTests.swift:34:9: Expectation failed: locale.identifier == identifier"
+        },
+        {
+          "line": 391,
+          "text": "2026-12-12T04:12:15.3267520Z ↳ locale.identifier == identifier → false"
+        },
+        {
+          "line": 392,
+          "text": "2026-12-12T04:12:15.3268790Z ↳   locale.identifier → \"zh-Hans\""
+        },
+        {
+          "line": 393,
+          "text": "2026-12-12T04:12:15.3270160Z ↳   identifier → \"zh_Hans\""
+        },
+        {
+          "line": 394,
+          "text": "2026-12-12T04:12:15.3273810Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"en_GB\" at MiniAppCatalogLocaleIdentifierTests.swift:40:9: Expectation failed: decoded.subtitle(locale: locale) == \"Specific subtitle\""
+        },
+        {
+          "line": 395,
+          "text": "2026-12-12T04:12:15.3281020Z ↳ decoded.subtitle(locale: locale) == \"Specific subtitle\" → false"
+        },
+        {
+          "line": 396,
+          "text": "2026-12-12T04:12:15.3282750Z ↳   decoded.subtitle(locale: locale) → \"Language subtitle\""
+        },
+        {
+          "line": 397,
+          "text": "2026-12-12T04:12:15.3284060Z ↳     some → \"Language subtitle\""
+        },
+        {
+          "line": 398,
+          "text": "2026-12-12T04:12:15.3285050Z ↳     some → \"Specific subtitle\""
+        },
+        {
+          "line": 399,
+          "text": "2026-12-12T04:12:15.3287330Z ✔ Test originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias() passed after 0.002 seconds."
+        },
+        {
+          "line": 400,
+          "text": "2026-12-12T04:12:15.3291490Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"sr_Latn_RS\" at MiniAppCatalogLocaleIdentifierTests.swift:34:9: Expectation failed: locale.identifier == identifier"
+        },
+        {
+          "line": 401,
+          "text": "2026-12-12T04:12:15.3293850Z ↳ locale.identifier == identifier → false"
+        },
+        {
+          "line": 402,
+          "text": "2026-12-12T04:12:15.3295140Z ↳   locale.identifier → \"sr-Latn_RS\""
+        },
+        {
+          "line": 403,
+          "text": "2026-12-12T04:12:15.3296280Z ↳   identifier → \"sr_Latn_RS\""
+        },
+        {
+          "line": 404,
+          "text": "2026-12-12T04:12:15.3300070Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"sr_Latn_RS\" at MiniAppCatalogLocaleIdentifierTests.swift:39:9: Expectation failed: decoded.title(locale: locale) == \"Specific title\""
+        },
+        {
+          "line": 405,
+          "text": "2026-12-12T04:12:15.3303640Z ↳ decoded.title(locale: locale) == \"Specific title\" → false"
+        },
+        {
+          "line": 406,
+          "text": "2026-12-12T04:12:15.3304530Z ↳   decoded.title(locale: locale) → \"Language title\""
+        },
+        {
+          "line": 407,
+          "text": "2026-12-12T04:12:15.3308400Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"sr_Latn_RS\" at MiniAppCatalogLocaleIdentifierTests.swift:40:9: Expectation failed: decoded.subtitle(locale: locale) == \"Specific subtitle\""
+        },
+        {
+          "line": 408,
+          "text": "2026-12-12T04:12:15.3314760Z ↳ decoded.subtitle(locale: locale) == \"Specific subtitle\" → false"
+        },
+        {
+          "line": 409,
+          "text": "2026-12-12T04:12:15.3319350Z ↳   decoded.subtitle(locale: locale) → \"Language subtitle\""
+        },
+        {
+          "line": 410,
+          "text": "2026-12-12T04:12:15.3320760Z ↳     some → \"Language subtitle\""
+        },
+        {
+          "line": 411,
+          "text": "2026-12-12T04:12:15.3322280Z ↳     some → \"Specific subtitle\""
+        },
+        {
+          "line": 412,
+          "text": "2026-12-12T04:12:15.3324860Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) with 3 test cases failed after 0.002 seconds with 6 issues."
+        },
+        {
+          "line": 413,
+          "text": "2026-12-12T04:12:15.3328550Z ✘ Suite \"MiniApp catalog locale identifier aliases\" failed after 0.003 seconds with 6 issues."
+        },
+        {
+          "line": 414,
+          "text": "2026-12-12T04:12:15.3331270Z ✘ Test run with 2 tests in 1 suite failed after 0.003 seconds with 6 issues."
+        },
+        {
+          "line": 415,
+          "text": "2026-12-12T04:12:15.3337180Z Note: Some test targets reported failures:"
+        },
+        {
+          "line": 416,
+          "text": "2026-12-12T04:12:15.3338990Z   - HanlinMiniAppsBridgeTests (Swift Testing)"
+        },
+        {
+          "line": 417,
+          "text": "2026-12-12T04:12:15.3431620Z ##[error]Process completed with exit code 1."
+        }
+      ],
+      "nodeExcerpt": [
+        {
+          "line": 280,
+          "text": "2026-12-12T04:11:07.8394410Z ✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (102.482334ms)"
+        },
+        {
+          "line": 281,
+          "text": "2026-12-12T04:11:07.8399020Z ✔ P3-09: original Expo JSX preserves named slot and nested text nodes (48.368334ms)"
+        },
+        {
+          "line": 282,
+          "text": "2026-12-12T04:11:07.8403180Z ✔ P3-08: separate executions cannot retain another package global (62.462083ms)"
+        },
+        {
+          "line": 283,
+          "text": "2026-12-12T04:11:07.8406510Z ✔ P3-15: the widget module closure excludes an unrelated foreground bundle (22.269542ms)"
+        },
+        {
+          "line": 284,
+          "text": "2026-12-12T04:11:07.8407640Z ✔ P3-03/P3-24: ScriptWidget source functions preserve typed state (21.842209ms)"
+        },
+        {
+          "line": 285,
+          "text": "2026-12-12T04:11:07.8408800Z ✔ ScriptWidget starts an independent original compile budget for every Babel operation (97.966208ms)"
+        },
+        {
+          "line": 286,
+          "text": "2026-12-12T04:11:07.8410170Z ✔ P3-12: reserved guard identifiers and malformed JSX fail compilation (7.244166ms)"
+        },
+        {
+          "line": 287,
+          "text": "2026-12-12T04:11:07.8414910Z ✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (19.2365ms)"
+        },
+        {
+          "line": 288,
+          "text": "2026-12-12T04:11:07.8415820Z ✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (0.309625ms)"
+        },
+        {
+          "line": 289,
+          "text": "2026-12-12T04:11:07.8505390Z ℹ tests 9"
+        },
+        {
+          "line": 290,
+          "text": "2026-12-12T04:11:07.8507390Z ℹ suites 0"
+        },
+        {
+          "line": 291,
+          "text": "2026-12-12T04:11:07.8508220Z ℹ pass 9"
+        },
+        {
+          "line": 292,
+          "text": "2026-12-12T04:11:07.8509440Z ℹ fail 0"
+        },
+        {
+          "line": 293,
+          "text": "2026-12-12T04:11:07.8510090Z ℹ cancelled 0"
+        },
+        {
+          "line": 294,
+          "text": "2026-12-12T04:11:07.8510910Z ℹ skipped 0"
+        },
+        {
+          "line": 295,
+          "text": "2026-12-12T04:11:07.8511760Z ℹ todo 0"
+        },
+        {
+          "line": 296,
+          "text": "2026-12-12T04:11:07.8512500Z ℹ duration_ms 600.248709"
+        }
+      ],
+      "artifactMetadata": {
+        "artifacts": [
+          {
+            "id": 16596673913,
+            "name": "widget-package-evidence-48929206047",
+            "size_in_bytes": 1987,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16596673913",
+            "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16596673913/zip",
+            "expired": false,
+            "created_at": "2026-12-12T04:12:17Z",
+            "expires_at": "2026-12-26T04:12:16Z",
+            "updated_at": "2026-12-12T04:12:17Z",
+            "digest": "sha256:f380ce3fd30400e3a3919dfd32e984656821066c51d637f84bf49af8ced2dbbd",
+            "workflow_run": {
+              "id": 48929206047,
+              "repository_id": 1295277723,
+              "head_repository_id": 1295277723,
+              "head_branch": "qa/bridge-locale-baseline-20261212-3be487f3",
+              "head_sha": "876ee907ec14455088314f87cf5fb57f99beba46"
+            }
+          }
+        ]
+      },
+      "artifactPayloadFetched": false
+    },
+    "candidate": {
+      "run": 48929208447,
+      "job": 150487054436,
+      "head": "234980f87b764bc800878c82f8d0009799a9cc04",
+      "tree": "1a0e1eb814e3e510def6b77c04d1411d964abca2",
+      "checkoutExact": true,
+      "conclusion": "failure",
+      "swiftStepExitCode": 1,
+      "compileSucceeded": true,
+      "reportedBuildSeconds": 31.18,
+      "node": {
+        "tests": 9,
+        "passed": 9,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "reportedDurationMs": 579.379792
+      },
+      "swift": {
+        "selectedTestDeclarations": 2,
+        "suites": 1,
+        "parameterizedArgumentStarts": [
+          "en_GB",
+          "zh_Hans",
+          "sr_Latn_RS"
+        ],
+        "parameterizedMethodFailed": true,
+        "recordedIssues": 2,
+        "exactPrecedenceMethodPassed": true,
+        "issueBreakdown": {
+          "fixtureInputSpelling": 2,
+          "catalogLookup": 0
+        },
+        "reportedSuiteSeconds": 0.002
+      },
+      "log": {
+        "name": "candidate-log",
+        "git": "72909c34dfbd931ee12c331a03e35e0f93c0ae73",
+        "bytes": 35389,
+        "sha256": "e3810447ab76a35c15cfcc859dd03265c405c161210d5144b98e76478a3004b5",
+        "fullReadbackExact": true
+      },
+      "checkoutExcerpt": [
+        {
+          "line": 222,
+          "text": "2026-12-12T04:10:56.4744710Z [command]/opt/homebrew/bin/git log -1 --format=%H"
+        },
+        {
+          "line": 223,
+          "text": "2026-12-12T04:10:56.4895850Z 234980f87b764bc800878c82f8d0009799a9cc04"
+        }
+      ],
+      "terminalExcerpt": [
+        {
+          "line": 352,
+          "text": "2026-12-12T04:12:10.9229460Z Build complete! (31.18 sec)"
+        },
+        {
+          "line": 353,
+          "text": "2026-12-12T04:12:11.8582900Z ◇ Test run started."
+        },
+        {
+          "line": 354,
+          "text": "2026-12-12T04:12:11.8592040Z ↳ Testing Library Version: 2403"
+        },
+        {
+          "line": 355,
+          "text": "2026-12-12T04:12:11.8592800Z ↳ Target Platform: arm64e-apple-macos14.0"
+        },
+        {
+          "line": 356,
+          "text": "2026-12-12T04:12:11.8593780Z ◇ Suite \"MiniApp catalog locale identifier aliases\" started."
+        },
+        {
+          "line": 357,
+          "text": "2026-12-12T04:12:11.8594670Z ◇ Test originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias() started."
+        },
+        {
+          "line": 358,
+          "text": "2026-12-12T04:12:11.8600040Z ◇ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+        },
+        {
+          "line": 359,
+          "text": "2026-12-12T04:12:11.8602880Z ◇ Test case passing 1 argument identifier → \"en_GB\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+        },
+        {
+          "line": 360,
+          "text": "2026-12-12T04:12:11.8604710Z ◇ Test case passing 1 argument identifier → \"zh_Hans\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+        },
+        {
+          "line": 361,
+          "text": "2026-12-12T04:12:11.8615040Z ◇ Test case passing 1 argument identifier → \"sr_Latn_RS\" to canonicalLocaleKeysResolveBeforeLanguageFallback(_:) started."
+        },
+        {
+          "line": 362,
+          "text": "2026-12-12T04:12:11.8629730Z ✔ Test originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias() passed after 0.001 seconds."
+        },
+        {
+          "line": 363,
+          "text": "2026-12-12T04:12:11.8632210Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"zh_Hans\" at MiniAppCatalogLocaleIdentifierTests.swift:34:9: Expectation failed: locale.identifier == identifier"
+        },
+        {
+          "line": 364,
+          "text": "2026-12-12T04:12:11.8637500Z ↳ locale.identifier == identifier → false"
+        },
+        {
+          "line": 365,
+          "text": "2026-12-12T04:12:11.8643240Z ↳   locale.identifier → \"zh-Hans\""
+        },
+        {
+          "line": 366,
+          "text": "2026-12-12T04:12:11.8660410Z ↳   identifier → \"zh_Hans\""
+        },
+        {
+          "line": 367,
+          "text": "2026-12-12T04:12:11.8662200Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) recorded an issue with 1 argument identifier → \"sr_Latn_RS\" at MiniAppCatalogLocaleIdentifierTests.swift:34:9: Expectation failed: locale.identifier == identifier"
+        },
+        {
+          "line": 368,
+          "text": "2026-12-12T04:12:11.8664910Z ↳ locale.identifier == identifier → false"
+        },
+        {
+          "line": 369,
+          "text": "2026-12-12T04:12:11.8667670Z ↳   locale.identifier → \"sr-Latn_RS\""
+        },
+        {
+          "line": 370,
+          "text": "2026-12-12T04:12:11.8668370Z ↳   identifier → \"sr_Latn_RS\""
+        },
+        {
+          "line": 371,
+          "text": "2026-12-12T04:12:11.8674160Z ✘ Test canonicalLocaleKeysResolveBeforeLanguageFallback(_:) with 3 test cases failed after 0.001 seconds with 2 issues."
+        },
+        {
+          "line": 372,
+          "text": "2026-12-12T04:12:11.8692000Z ✘ Suite \"MiniApp catalog locale identifier aliases\" failed after 0.002 seconds with 2 issues."
+        },
+        {
+          "line": 373,
+          "text": "2026-12-12T04:12:11.8696600Z ✘ Test run with 2 tests in 1 suite failed after 0.002 seconds with 2 issues."
+        },
+        {
+          "line": 374,
+          "text": "2026-12-12T04:12:11.8697710Z Note: Some test targets reported failures:"
+        },
+        {
+          "line": 375,
+          "text": "2026-12-12T04:12:11.8698410Z   - HanlinMiniAppsBridgeTests (Swift Testing)"
+        },
+        {
+          "line": 376,
+          "text": "2026-12-12T04:12:11.8740570Z ##[error]Process completed with exit code 1."
+        }
+      ],
+      "nodeExcerpt": [
+        {
+          "line": 274,
+          "text": "2026-12-12T04:11:14.7993270Z ✔ P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props (70.87525ms)"
+        },
+        {
+          "line": 275,
+          "text": "2026-12-12T04:11:14.8008360Z ✔ P3-09: original Expo JSX preserves named slot and nested text nodes (31.988792ms)"
+        },
+        {
+          "line": 276,
+          "text": "2026-12-12T04:11:14.8025680Z ✔ P3-08: separate executions cannot retain another package global (79.706834ms)"
+        },
+        {
+          "line": 277,
+          "text": "2026-12-12T04:11:14.8029130Z ✔ P3-15: the widget module closure excludes an unrelated foreground bundle (25.704792ms)"
+        },
+        {
+          "line": 278,
+          "text": "2026-12-12T04:11:14.8030210Z ✔ P3-03/P3-24: ScriptWidget source functions preserve typed state (18.5715ms)"
+        },
+        {
+          "line": 279,
+          "text": "2026-12-12T04:11:14.8031260Z ✔ ScriptWidget starts an independent original compile budget for every Babel operation (79.254125ms)"
+        },
+        {
+          "line": 280,
+          "text": "2026-12-12T04:11:14.8033050Z ✔ P3-12: reserved guard identifiers and malformed JSX fail compilation (5.18925ms)"
+        },
+        {
+          "line": 281,
+          "text": "2026-12-12T04:11:14.8033940Z ✔ P3-26: fixture archives rebuild byte-for-byte in all three locations (12.338834ms)"
+        },
+        {
+          "line": 282,
+          "text": "2026-12-12T04:11:14.8035280Z ✔ P3-26: Expo fixture contracts match the exact embedded native widget versions (0.395333ms)"
+        },
+        {
+          "line": 283,
+          "text": "2026-12-12T04:11:14.8152560Z ℹ tests 9"
+        },
+        {
+          "line": 284,
+          "text": "2026-12-12T04:11:14.8171520Z ℹ suites 0"
+        },
+        {
+          "line": 285,
+          "text": "2026-12-12T04:11:14.8172360Z ℹ pass 9"
+        },
+        {
+          "line": 286,
+          "text": "2026-12-12T04:11:14.8175430Z ℹ fail 0"
+        },
+        {
+          "line": 287,
+          "text": "2026-12-12T04:11:14.8189010Z ℹ cancelled 0"
+        },
+        {
+          "line": 288,
+          "text": "2026-12-12T04:11:14.8190820Z ℹ skipped 0"
+        },
+        {
+          "line": 289,
+          "text": "2026-12-12T04:11:14.8191430Z ℹ todo 0"
+        },
+        {
+          "line": 290,
+          "text": "2026-12-12T04:11:14.8191840Z ℹ duration_ms 579.379792"
+        }
+      ],
+      "artifactMetadata": {
+        "artifacts": [
+          {
+            "id": 16597695774,
+            "name": "widget-package-evidence-48929208447",
+            "size_in_bytes": 1817,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16597695774",
+            "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16597695774/zip",
+            "expired": false,
+            "created_at": "2026-12-12T04:12:13Z",
+            "expires_at": "2026-12-26T04:12:12Z",
+            "updated_at": "2026-12-12T04:12:13Z",
+            "digest": "sha256:5e77d21f67c094e3fec44b26beb82856ff802fb8401df9800f8859a97716b88c",
+            "workflow_run": {
+              "id": 48929208447,
+              "repository_id": 1295277723,
+              "head_repository_id": 1295277723,
+              "head_branch": "qa/bridge-locale-candidate-20261212-3be487f3",
+              "head_sha": "234980f87b764bc800878c82f8d0009799a9cc04"
+            }
+          }
+        ]
+      },
+      "artifactPayloadFetched": false
+    },
+    "originalNineNodeNamesSameOrder": [
+      "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+      "P3-09: original Expo JSX preserves named slot and nested text nodes",
+      "P3-08: separate executions cannot retain another package global",
+      "P3-15: the widget module closure excludes an unrelated foreground bundle",
+      "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+      "ScriptWidget starts an independent original compile budget for every Babel operation",
+      "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+      "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+      "P3-26: Expo fixture contracts match the exact embedded native widget versions"
+    ]
+  },
+  "diagnosis": {
+    "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+    "parentBlob": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+    "line": 34,
+    "failedAssertion": "locale.identifier == identifier",
+    "exactActualIdentifierResults": [
+      {
+        "input": "zh_Hans",
+        "actual": "zh-Hans"
+      },
+      {
+        "input": "sr_Latn_RS",
+        "actual": "sr-Latn_RS"
+      }
+    ],
+    "cause": "The fixture asserts that Foundation preserves the input identifier spelling. Both actual runs disprove that assumption for the script-containing identifiers. The assertions are nonfatal, so subsequent catalog title/subtitle checks ran and separately identified the baseline lookup defects.",
+    "noSharedInfrastructureFailure": "Both checkouts match the intended QA SHA, both original Node9 prerequisites pass, both Bridge packages compile/link, and the exact selected Swift suite executes. The failing step is the selected Swift assertions.",
+    "originalPackageBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+    "unchangedProduction": {
+      "insertions": [
+        "        localizedTitles[locale.identifier.replacingOccurrences(of: \"_\", with: \"-\")] ??\n",
+        "        localizedSubtitles?[locale.identifier.replacingOccurrences(of: \"_\", with: \"-\")] ??\n"
+      ],
+      "wholeInverseExact": true,
+      "baselineGit": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+      "candidateGit": "3012590cafa556107fe7ad830e39043b323d14cc"
+    },
+    "resultLimits": [
+      "Two selected Swift declarations only, one containing three actual argument invocations; no full Bridge-suite acceptance.",
+      "Both complete raw jobs and complete provider/jobs/steps are preserved.",
+      "Artifact metadata is recorded; artifact ZIP/member byte acceptance is outside this failure-diagnosis task.",
+      "No configured app, device, Shortcuts, Share, or native-host acceptance follows from these package results."
+    ]
+  },
+  "correction": {
+    "status": "SOURCE_ONLY_NOT_RUN",
+    "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+    "parent": {
+      "git": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+      "bytes": 2670,
+      "sha256": "4b018b6385ee5beb2bb8da9801bce429bc7c13a1b17a9f6d7f22320a8f56edb8"
+    },
+    "candidate": {
+      "git": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+      "bytes": 2718,
+      "sha256": "a33b651c643169b1fadcd3030dc5da92f05838967a255b70020bc6d86ac64475"
+    },
+    "strictPatch": {
+      "git": "ce1ebe44a4ae21ce4622477a867540ff2826482c",
+      "bytes": 935,
+      "sha256": "2e7b4c0c5f21456b075201722d4de9e7c5a089d5dbb7836352c4dcd9d1068a14",
+      "strictHunks": 1
+    },
+    "completeBefore": "import Foundation\nimport Testing\nimport HanlinMiniAppsBridge\n\n@Suite(\"MiniApp catalog locale identifier aliases\")\nstruct MiniAppCatalogLocaleIdentifierTests {\n    @Test(arguments: [\"en_GB\", \"zh_Hans\", \"sr_Latn_RS\"])\n    func canonicalLocaleKeysResolveBeforeLanguageFallback(_ identifier: String) throws {\n        let fixtures: [String: (canonical: String, language: String)] = [\n            \"en_GB\": (\"en-GB\", \"en\"),\n            \"zh_Hans\": (\"zh-Hans\", \"zh\"),\n            \"sr_Latn_RS\": (\"sr-Latn-RS\", \"sr\")\n        ]\n        let fixture = try #require(fixtures[identifier])\n        let item = MiniAppCatalogItem(\n            id: \"localized.catalog\",\n            title: \"Fallback title\",\n            subtitle: \"Fallback subtitle\",\n            localizedTitles: [\n                fixture.canonical: \"Specific title\",\n                fixture.language: \"Language title\"\n            ],\n            localizedSubtitles: [\n                fixture.canonical: \"Specific subtitle\",\n                fixture.language: \"Language subtitle\"\n            ]\n        )\n        let encoder = JSONEncoder()\n        encoder.outputFormatting = [.sortedKeys]\n        let data = try encoder.encode(item)\n        let decoded = try JSONDecoder().decode(MiniAppCatalogItem.self, from: data)\n        let locale = Locale(identifier: identifier)\n\n        #expect(locale.identifier == identifier)\n        #expect(decoded == item)\n        #expect(try encoder.encode(decoded) == data)\n        #expect(decoded.title(locale: Locale(identifier: fixture.language)) == \"Language title\")\n        #expect(decoded.subtitle(locale: Locale(identifier: fixture.language)) == \"Language subtitle\")\n        #expect(decoded.title(locale: locale) == \"Specific title\")\n        #expect(decoded.subtitle(locale: locale) == \"Specific subtitle\")\n    }\n\n    @Test\n    func originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias() {\n        let locale = Locale(identifier: \"en_GB\")\n        let item = MiniAppCatalogItem(\n            id: \"localized.exact-precedence\",\n            title: \"Fallback title\",\n            subtitle: \"Fallback subtitle\",\n            localizedTitles: [\n                \"en_GB\": \"Original exact title\",\n                \"en-GB\": \"Canonical title\",\n                \"en\": \"Language title\"\n            ],\n            localizedSubtitles: [\n                \"en_GB\": \"Original exact subtitle\",\n                \"en-GB\": \"Canonical subtitle\",\n                \"en\": \"Language subtitle\"\n            ]\n        )\n\n        #expect(locale.identifier == \"en_GB\")\n        #expect(item.title(locale: locale) == \"Original exact title\")\n        #expect(item.subtitle(locale: locale) == \"Original exact subtitle\")\n    }\n}\n",
+    "completeAfter": "import Foundation\nimport Testing\nimport HanlinMiniAppsBridge\n\n@Suite(\"MiniApp catalog locale identifier aliases\")\nstruct MiniAppCatalogLocaleIdentifierTests {\n    @Test(arguments: [\"en_GB\", \"zh_Hans\", \"sr_Latn_RS\"])\n    func canonicalLocaleKeysResolveBeforeLanguageFallback(_ identifier: String) throws {\n        let fixtures: [String: (canonical: String, language: String)] = [\n            \"en_GB\": (\"en-GB\", \"en\"),\n            \"zh_Hans\": (\"zh-Hans\", \"zh\"),\n            \"sr_Latn_RS\": (\"sr-Latn-RS\", \"sr\")\n        ]\n        let fixture = try #require(fixtures[identifier])\n        let item = MiniAppCatalogItem(\n            id: \"localized.catalog\",\n            title: \"Fallback title\",\n            subtitle: \"Fallback subtitle\",\n            localizedTitles: [\n                fixture.canonical: \"Specific title\",\n                fixture.language: \"Language title\"\n            ],\n            localizedSubtitles: [\n                fixture.canonical: \"Specific subtitle\",\n                fixture.language: \"Language subtitle\"\n            ]\n        )\n        let encoder = JSONEncoder()\n        encoder.outputFormatting = [.sortedKeys]\n        let data = try encoder.encode(item)\n        let decoded = try JSONDecoder().decode(MiniAppCatalogItem.self, from: data)\n        let locale = Locale(identifier: identifier)\n\n        #expect(locale.identifier.replacingOccurrences(of: \"_\", with: \"-\") == fixture.canonical)\n        #expect(decoded == item)\n        #expect(try encoder.encode(decoded) == data)\n        #expect(decoded.title(locale: Locale(identifier: fixture.language)) == \"Language title\")\n        #expect(decoded.subtitle(locale: Locale(identifier: fixture.language)) == \"Language subtitle\")\n        #expect(decoded.title(locale: locale) == \"Specific title\")\n        #expect(decoded.subtitle(locale: locale) == \"Specific subtitle\")\n    }\n\n    @Test\n    func originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias() {\n        let locale = Locale(identifier: \"en_GB\")\n        let item = MiniAppCatalogItem(\n            id: \"localized.exact-precedence\",\n            title: \"Fallback title\",\n            subtitle: \"Fallback subtitle\",\n            localizedTitles: [\n                \"en_GB\": \"Original exact title\",\n                \"en-GB\": \"Canonical title\",\n                \"en\": \"Language title\"\n            ],\n            localizedSubtitles: [\n                \"en_GB\": \"Original exact subtitle\",\n                \"en-GB\": \"Canonical subtitle\",\n                \"en\": \"Language subtitle\"\n            ]\n        )\n\n        #expect(locale.identifier == \"en_GB\")\n        #expect(item.title(locale: locale) == \"Original exact title\")\n        #expect(item.subtitle(locale: locale) == \"Original exact subtitle\")\n    }\n}\n",
+    "inverseGroups": [
+      {
+        "offset": 1313,
+        "offsetUnit": "UTF-8 bytes (ASCII prefix)",
+        "before": "        #expect(locale.identifier == identifier)\n",
+        "after": "        #expect(locale.identifier.replacingOccurrences(of: \"_\", with: \"-\") == fixture.canonical)\n",
+        "wholeInverseGit": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+        "prefix": {
+          "bytes": 1313,
+          "sha256": "3f6ad25ab5f6a702cc7738f405b7adba4c6584217d805cfc3f09c3d815f5d99c"
+        },
+        "suffix": {
+          "bytes": 1308,
+          "sha256": "4c413c75827b0647249ed8f8cc98d450e2dd60f2f8a4fd2f273059d19c156189"
+        }
+      }
+    ],
+    "singleForwardAndReverseExact": true,
+    "why": "Compare the normalized actual Locale.identifier with the fixture's independent literal canonical key. This tolerates the observed Foundation spelling while preserving the required canonical target; the real title/subtitle lookups still determine product correctness.",
+    "preserved": {
+      "fixtureMethods": [
+        "canonicalLocaleKeysResolveBeforeLanguageFallback",
+        "originalExactIdentifierKeepsPrecedenceOverItsCanonicalAlias"
+      ],
+      "parameterArguments": [
+        "en_GB",
+        "zh_Hans",
+        "sr_Latn_RS"
+      ],
+      "expectSiteCountBefore": 10,
+      "expectSiteCountAfter": 10,
+      "allOtherBytesExact": true,
+      "catalogLookupAssertionsUnchanged": true,
+      "codableRoundtripAndBytesUnchanged": true,
+      "languageFallbackAssertionsUnchanged": true,
+      "exactIdentifierPrecedenceTestWholeUnchanged": true,
+      "bothProductionBlobsUnchanged": true,
+      "packageAndWorkflowUnchanged": true
+    },
+    "expectedNextOriginalRunOnly": {
+      "conditions": "Root may apply this identical fixture body to each existing QA arm under new immutable commit identities, retaining that arm's production body and the original workflow/filter. These are expectations, not results.",
+      "baseline": {
+        "expectedInputSpellingIssues": 0,
+        "expectedLookupIssues": 4,
+        "expectedLookupArguments": [
+          "en_GB",
+          "sr_Latn_RS"
+        ],
+        "expectedFields": [
+          "title",
+          "subtitle"
+        ],
+        "expectedExactPrecedenceMethod": "PASS",
+        "expectedOverallSwift": "FAIL"
+      },
+      "candidate": {
+        "expectedIssues": 0,
+        "expectedParameterizedArguments": 3,
+        "expectedTestDeclarations": 2,
+        "expectedOverallSwift": "PASS"
+      },
+      "noDispatchFromThisLane": true
+    }
+  },
+  "exactSourceReadset": [
+    {
+      "role": "baseline",
+      "kind": "production",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "ref": "876ee907ec14455088314f87cf5fb57f99beba46",
+      "git": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+      "declared": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+      "bytes": 9297,
+      "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42"
+    },
+    {
+      "role": "baseline",
+      "kind": "fixture",
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+      "ref": "876ee907ec14455088314f87cf5fb57f99beba46",
+      "git": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+      "declared": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+      "bytes": 2670,
+      "sha256": "4b018b6385ee5beb2bb8da9801bce429bc7c13a1b17a9f6d7f22320a8f56edb8"
+    },
+    {
+      "role": "baseline",
+      "kind": "package",
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "ref": "876ee907ec14455088314f87cf5fb57f99beba46",
+      "git": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "declared": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "bytes": 711,
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e"
+    },
+    {
+      "role": "baseline",
+      "kind": "workflow",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "ref": "876ee907ec14455088314f87cf5fb57f99beba46",
+      "git": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+      "bytes": 35337,
+      "sha256": "57a0c71c62185469435c3928537115306773bfe5c816140e3eae3f70ec09dc3c"
+    },
+    {
+      "role": "baseline",
+      "kind": "nodePrerequisite",
+      "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "ref": "876ee907ec14455088314f87cf5fb57f99beba46",
+      "git": "ad74e2ada783452522ef2a748a44f956a714deee",
+      "bytes": 8677,
+      "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+    },
+    {
+      "role": "candidate",
+      "kind": "production",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "ref": "234980f87b764bc800878c82f8d0009799a9cc04",
+      "git": "3012590cafa556107fe7ad830e39043b323d14cc",
+      "declared": "3012590cafa556107fe7ad830e39043b323d14cc",
+      "bytes": 9475,
+      "sha256": "d1626e6b1e50f696444c3fa9a44567c7decdb7689168829762e9b518db6f20b8"
+    },
+    {
+      "role": "candidate",
+      "kind": "fixture",
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+      "ref": "234980f87b764bc800878c82f8d0009799a9cc04",
+      "git": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+      "declared": "c890748e1c4d77f551eabe6dabeda6659851bbc6",
+      "bytes": 2670,
+      "sha256": "4b018b6385ee5beb2bb8da9801bce429bc7c13a1b17a9f6d7f22320a8f56edb8"
+    },
+    {
+      "role": "candidate",
+      "kind": "package",
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "ref": "234980f87b764bc800878c82f8d0009799a9cc04",
+      "git": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "declared": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "bytes": 711,
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e"
+    },
+    {
+      "role": "candidate",
+      "kind": "workflow",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "ref": "234980f87b764bc800878c82f8d0009799a9cc04",
+      "git": "9467c6d1a1d01cb4faa5da5372f3398f8355e803",
+      "bytes": 35337,
+      "sha256": "57a0c71c62185469435c3928537115306773bfe5c816140e3eae3f70ec09dc3c"
+    },
+    {
+      "role": "candidate",
+      "kind": "nodePrerequisite",
+      "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "ref": "234980f87b764bc800878c82f8d0009799a9cc04",
+      "git": "ad74e2ada783452522ef2a748a44f956a714deee",
+      "bytes": 8677,
+      "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+    }
+  ],
+  "sourceAndEvidenceHashMethod": "Complete UTF-8 byte length; Git blob SHA-1 over 'blob <n>\\0'+bytes; SHA-256 over bytes. Every payload was created and independently fetched whole before this receipt.",
+  "noExecution": {
+    "correctedFixture": false,
+    "hostActions": false,
+    "refWrites": false,
+    "ciDispatch": false,
+    "sourceOrPackageEditsOutsideSingleFixture": false
+  },
+  "authoringHistory": {
+    "supersededReceipt": "b73ff4cead26db47edffcb4b38db834fc70efcf8",
+    "correction": "Only sourceAuthority wording is clarified: the fixture was authored as an unreferenced immutable blob; no live checkout was changed. All executable source, logs, provider data, inverse, and source facts are unchanged."
+  }
+}

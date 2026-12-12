@@ -73,6 +73,8 @@ build do not by themselves prove that the requested root launches or renders.
 
 The builder invokes the original Metro and Babel packages from the installed SDK, including the host's original NativeScript/Worklets transforms. Metro runs with its Node filesystem crawler and one worker, without desktop Watchman or child worker processes. The original Metro result provides `bundle.js` and `bundle.js.map`. Assets are copied by React Native's original iOS asset packaging helper. Prepared version and bridge metadata comes from the actual SDK host contract.
 
+Authoring resources must not replace a generated `bundle.js` or `bundle.js.map`. If a resource targets one of these outputs, the builder reports `MINIAPP_RESOURCE_OUTPUT_COLLISION` and does not publish a prepared package. Move the resource to a different path and build again.
+
 ### NativeScript
 
 The original TypeScript compiler emits the project's ESM module graph and source maps. The canonical entry is `nativescript/app/bundle.mjs`. Actual installed JavaScript dependency packages are retained with their runtime dependency graph. The native host links its original shared Core and host-services modules; those shared runtimes are not duplicated into every package. Existing private package directories are preserved while missing shared modules are merged into their scopes.

@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ACTUAL_F191_HOST_ARTIFACT_BYTE_SOURCE_CUSTODY_REVIEW",
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "CLEAR_ACTUAL_CURRENT_F191_ARTIFACT_BYTES_AND_SOURCE_JOIN",
+  "concreteBlockingFindings": [],
+  "subject": {
+    "commit": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+    "tree": "c00553073b4a5274603de5b2595099c6e50f43f5",
+    "parent": [
+      "cbec99b2e6d94b7706eb9ac031ac80d739b0b43a"
+    ],
+    "run": 48850931167,
+    "artifact": 16557877061,
+    "currentPackagedAuthoring": {
+      "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+      "bytes": 105742,
+      "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac"
+    },
+    "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs"
+  },
+  "readset": [
+    {
+      "role": "Full executed nested result",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "ba565e481856d015e99f8d8aec9d54a5ef532734",
+      "bytes": 39655,
+      "sha256": "2e159c57484cf824137d45ddfd6289f68e2bee88c6a3ecdc60af83bead3405d0",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Independent physical nested closure and rehash",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "55952e956647ddbffe70b27f13cbae11921cd34d",
+      "bytes": 2862,
+      "sha256": "128ef243898c4098ec8a4c06389ba2ca53430fdbb4f0ed2b27ac17e84fe3d186",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Exact bounded data-only reader",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3c7c5cec5de9cd21ba6f9c02e8a7f8cec93dd6e9",
+      "bytes": 10846,
+      "sha256": "6807bf68eb3d29f23e80449b3fcf59aa168d786b0a106b24ba7f1599beb6737c",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Exact expected current source and payload binding",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "674fc394ae6abf561596dcd0adcdc1963f3aa7a3",
+      "bytes": 36496,
+      "sha256": "b0d00db0d81ca094cce831e6553a027e68bce37be5099f371fc18980610d2417",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Independent reader/input source peer",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "839df873d0af688748a7a6ce802a9d4ad2f47e14",
+      "bytes": 38490,
+      "sha256": "958318762d31406a1b105ea7386025587d507ad3d0fff30e951a5c72124da9ec",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Actual provider outer ZIP custody",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "36df1c8d73fd39e33558b5e0c35bb483da37d4ee",
+      "bytes": 8142,
+      "sha256": "c5fee77148105ce756f2d7699c3d37b9d9a7e5c897f05ec92bb7b6dd4c4af5e5",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Independent outer physical closure and metadata rehash",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "1049ac6be9fc57e1666ca002dfab9a960212388a",
+      "bytes": 4903,
+      "sha256": "cca05e3226c3a8984591b8b44021fc1f9b3e6f0d4f98375f3be3856ca2a1b12f",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Complete expected current canonical466 source vector",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "9afc4c44ce092a751e880a88db93738336e5138a",
+      "bytes": 78357,
+      "sha256": "6a9d079c97fd1b921bfba6621be4012594356ddad4edb32c3960d89e6a2a88eb",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Previous actual7c canonical466 vector",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "2bc34333e6ea313534ce1ccacf908e4356ac81b8",
+      "bytes": 78357,
+      "sha256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Current four-document prepared-source derivation",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "03da3058bd071cb3d73d574e35ae1e1da04cfb25",
+      "bytes": 4143,
+      "sha256": "2a72f2e061834c15ffb19296a80a8ea5b604589544a34b88d6dc2fa54d795e34",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Actual current provider source-changes patch",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "ef908e4f63531a0e741108ad9ff9d2de15cf7100",
+      "bytes": 38501,
+      "sha256": "602f879063ed438f4a407b1fd6ded940d19937186529898ee49a7dc799165f7e",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Separate actual current Host/docs execution peer",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "ff2e6839e50f5ada1aee91592db03acd72b3263e",
+      "bytes": 20341,
+      "sha256": "0b8efa8e647ffb842d04b16d9d8a11a665d1a13404278cc2761aea97b16cbd8e",
+      "completeBodyReadAndHashExact": true
+    },
+    {
+      "role": "Current authoring source fetched by exact f191 file ref",
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+      "bytes": 105742,
+      "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac",
+      "completeBodyReadAndHashExact": true
+    }
+  ],
+  "actualOperation": {
+    "job": {
+      "id": "job_4edfc4db75fa",
+      "started": "2026-12-11T20:01:06.292397+00:00",
+      "finished": "2026-12-11T20:01:12.725100+00:00",
+      "naturalExit": 0
+    },
+    "controllerPID": 1422830,
+    "controllerPGID": 1422830,
+    "receiptStarted": "2026-12-11T20:01:06.370513+00:00",
+    "receiptFinished": "2026-12-11T20:01:12.621747+00:00",
+    "receiptDurationSeconds": 6.251,
+    "providerDurationSeconds": 6.433,
+    "naturalExit": 0,
+    "status": "CURRENT_INNER_BYTES_SDK_MEMBERSHIP_SOURCE_VECTOR_HOST48_GUIDES27_EXACT",
+    "root": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01",
+    "exactExecutedSourceJoin": {
+      "reader": "3c7c5cec5de9cd21ba6f9c02e8a7f8cec93dd6e9",
+      "inputs": "674fc394ae6abf561596dcd0adcdc1963f3aa7a3",
+      "sourcePeer": "839df873d0af688748a7a6ce802a9d4ad2f47e14",
+      "allMatchFetchedObjects": true
+    },
+    "savedResultIdentity": {
+      "file": "RESULT.json",
+      "path": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01/RESULT.json",
+      "bytes": 39655,
+      "sha256": "2e159c57484cf824137d45ddfd6289f68e2bee88c6a3ecdc60af83bead3405d0",
+      "gitBlob": "ba565e481856d015e99f8d8aec9d54a5ef532734"
+    },
+    "independentClosureObservations": [
+      {
+        "atUTC": "2026-12-11T20:05:24.763563+00:00",
+        "pid": 1422830,
+        "pg": 1422830,
+        "pidAbsent": true,
+        "groupAbsent": true
+      },
+      {
+        "atUTC": "2026-12-11T20:05:25.163816+00:00",
+        "pid": 1422830,
+        "pg": 1422830,
+        "pidAbsent": true,
+        "groupAbsent": true
+      }
+    ],
+    "closedScopeMatches": []
+  },
+  "originalReaderPreservation": {
+    "original": "61ca5cf240ddf620d45813822fbd0b14c8d7ab01",
+    "current": "3c7c5cec5de9cd21ba6f9c02e8a7f8cec93dd6e9",
+    "onlyTwoCurrentRunRootLiterals": true,
+    "fullInverseComputedGitExact": true,
+    "noSubprocessesInReader": true,
+    "semantics": "The authenticated reader streams each nested file through CRC/SHA256/Git-blob checks, compares every declared SDK payload with the exact actual set, and writes only its fixed metadata outputs. No source/SDK producer, fingerprint command or test is executed.",
+    "alarmBoundary": "The retained75-second alarm covers the main inspection; it is disarmed before final accounting/result writes. This is not represented as a hard75-second whole-process deadline."
+  },
+  "actualOuterCustody": {
+    "result": "36df1c8d73fd39e33558b5e0c35bb483da37d4ee",
+    "physical": "1049ac6be9fc57e1666ca002dfab9a960212388a",
+    "providerSource": "f191d0ee5689491b3fb939112cd395a1cb3c0b16",
+    "run": 48850931167,
+    "job": 150215845851,
+    "artifact": 16557877061,
+    "command": [
+      "/usr/bin/gh",
+      "api",
+      "repos/davidpovarsky/hanlin-ai/actions/artifacts/16557877061/zip",
+      "--allow-escape-sequences"
+    ],
+    "archive": {
+      "path": "/dev/shm/shortcuts-host48850931167-custody-3be487f3-01/runtime-host-validation-48850931167-1.zip",
+      "bytes": 86463254,
+      "sha256": "dd9b5e75b79f6679a389892bc3cc669be7c777fb44f13d7497db6f3450032d5e",
+      "providerDigestExact": true,
+      "uid": 999,
+      "mode": 384,
+      "device": 26,
+      "inode": 374748,
+      "mtimeNS": "1797016955763076572"
+    },
+    "indexRows": 17,
+    "uniquePaths": 17,
+    "all17MemberCRCAndSHAStatus": "OUTER_ARCHIVE_DIGEST_EXACT_ALL17_MEMBERS_CRC_SHA_VERIFIED",
+    "downloadExit": 0,
+    "controllerPID": 1410705,
+    "controllerPGID": 1410705,
+    "downloadPID": 1410706,
+    "downloadPGID": 1410706,
+    "savedResult": {
+      "path": "/dev/shm/shortcuts-host48850931167-custody-3be487f3-01/RESULT.json",
+      "bytes": 8142,
+      "sha256": "c5fee77148105ce756f2d7699c3d37b9d9a7e5c897f05ec92bb7b6dd4c4af5e5"
+    },
+    "closureObservations": [
+      {
+        "atUTC": "2026-12-11T19:24:27.452819+00:00",
+        "rows": [
+          {
+            "pid": 1410705,
+            "processAbsent": true,
+            "groupAbsent": true
+          },
+          {
+            "pid": 1410706,
+            "processAbsent": true,
+            "groupAbsent": true
+          }
+        ]
+      },
+      {
+        "atUTC": "2026-12-11T19:24:27.853337+00:00",
+        "rows": [
+          {
+            "pid": 1410705,
+            "processAbsent": true,
+            "groupAbsent": true
+          },
+          {
+            "pid": 1410706,
+            "processAbsent": true,
+            "groupAbsent": true
+          }
+        ]
+      }
+    ],
+    "all16RetainedMetadataRowsMatchOuterIndex": true,
+    "archiveUnchangedAtClosure": true,
+    "nestedReaderObservedSameOuterIdentityAndHash": true,
+    "retainedAllocatedBytes": 90906624,
+    "retainedAllocationNotFreed": true,
+    "outputRecovery": {
+      "firstReadOnlyClosureNaturalExit": 0,
+      "fullOutputTruncated": true,
+      "untruncatedBoundedReadOnlyRecovery": true,
+      "noArtifactDownloadReplayed": true
+    }
+  },
+  "actualInnerAndSDK": {
+    "innerMember": "build/runtime-host/RuntimeHostResources.zip",
+    "inner": {
+      "bytes": 82073504,
+      "sha256": "026ee8fb2ede09d4ab04770838ec0289ecfd2d72fed491989393fcd8231fe752",
+      "entries": 28872,
+      "regularFiles": 28872,
+      "expandedBytes": 357835905,
+      "allCRCsAndSHA256Read": true
+    },
+    "sdkDescriptor": {
+      "bytes": 5291613,
+      "sha256": "7cd5c3307f0c0b73454915eff81b86e700b697952d244fda897c1f363b9d9a72",
+      "inputSHA256": "6a9d079c97fd1b921bfba6621be4012594356ddad4edb32c3960d89e6a2a88eb",
+      "sourceInputRows": 466,
+      "sourceInputCanonicalBytes": 78357,
+      "sourceInputExpectedExact": true,
+      "declaredPayloadRows": 25759,
+      "payloadBytesAndSHAExact": true,
+      "noUnexpectedSDKPayloads": true,
+      "engines": [
+        "expo",
+        "nativescript",
+        "scriptwidget"
+      ]
+    },
+    "sourceVector": {
+      "gitBlob": "9afc4c44ce092a751e880a88db93738336e5138a",
+      "bytes": 78357,
+      "sha256": "6a9d079c97fd1b921bfba6621be4012594356ddad4edb32c3960d89e6a2a88eb",
+      "actualSavedObject": {
+        "file": "sdk-source-inputs.json",
+        "path": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01/sdk-source-inputs.json",
+        "bytes": 78357,
+        "sha256": "6a9d079c97fd1b921bfba6621be4012594356ddad4edb32c3960d89e6a2a88eb",
+        "gitBlob": "9afc4c44ce092a751e880a88db93738336e5138a"
+      },
+      "canonicalCompactSerializationExact": true,
+      "rows": 466,
+      "orderAndKeyOrderPreserved": true,
+      "uniquePaths": 466
+    },
+    "exactPayloadSet": 25759,
+    "unexpectedPayloads": 0,
+    "descriptorExcludedFromItsPayloadSet": true,
+    "all28872FilesReadWithCRCAndSHA256": true,
+    "actualHostModules": 42,
+    "actualHostFiles": 48,
+    "actualGuides": 27,
+    "actualPreparedDocuments": 4,
+    "objectIdentities": [
+      {
+        "file": "miniapp-sdk.json",
+        "path": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01/miniapp-sdk.json",
+        "bytes": 5291613,
+        "sha256": "7cd5c3307f0c0b73454915eff81b86e700b697952d244fda897c1f363b9d9a72",
+        "gitBlob": "d44757de65e5ce6fb44961cc741b377eb6fae8dc"
+      },
+      {
+        "file": "sdk-source-inputs.json",
+        "path": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01/sdk-source-inputs.json",
+        "bytes": 78357,
+        "sha256": "6a9d079c97fd1b921bfba6621be4012594356ddad4edb32c3960d89e6a2a88eb",
+        "gitBlob": "9afc4c44ce092a751e880a88db93738336e5138a"
+      },
+      {
+        "file": "nested-archive-index.json",
+        "path": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01/nested-archive-index.json",
+        "bytes": 8975701,
+        "sha256": "ecdf92c0daf4a510dc2c353f3bf2eff69d763de0640f316c758fb5b0be28e048",
+        "gitBlob": "49e8f5640ca3e714f66f3645f1f1f15cc1c97a3d"
+      },
+      {
+        "file": "prepared-documents.json",
+        "path": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01/prepared-documents.json",
+        "bytes": 1131939,
+        "sha256": "4d93d2413352d86ffd02f81cc3f7e5f63de0b0060d4ba6a540919b7d9dc92027",
+        "gitBlob": "aef5053baa7e9aa79157d4a773f9753661c2fc2b"
+      }
+    ],
+    "allFourObjectsIndependentlyRehashedAfterReturn": [
+      {
+        "file": "miniapp-sdk.json",
+        "path": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01/miniapp-sdk.json",
+        "bytes": 5291613,
+        "sha256": "7cd5c3307f0c0b73454915eff81b86e700b697952d244fda897c1f363b9d9a72",
+        "gitBlob": "d44757de65e5ce6fb44961cc741b377eb6fae8dc",
+        "freshSHAExact": true
+      },
+      {
+        "file": "sdk-source-inputs.json",
+        "path": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01/sdk-source-inputs.json",
+        "bytes": 78357,
+        "sha256": "6a9d079c97fd1b921bfba6621be4012594356ddad4edb32c3960d89e6a2a88eb",
+        "gitBlob": "9afc4c44ce092a751e880a88db93738336e5138a",
+        "freshSHAExact": true
+      },
+      {
+        "file": "nested-archive-index.json",
+        "path": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01/nested-archive-index.json",
+        "bytes": 8975701,
+        "sha256": "ecdf92c0daf4a510dc2c353f3bf2eff69d763de0640f316c758fb5b0be28e048",
+        "gitBlob": "49e8f5640ca3e714f66f3645f1f1f15cc1c97a3d",
+        "freshSHAExact": true
+      },
+      {
+        "file": "prepared-documents.json",
+        "path": "/dev/shm/shortcuts-host48850931167-nested-3be487f3-01/prepared-documents.json",
+        "bytes": 1131939,
+        "sha256": "4d93d2413352d86ffd02f81cc3f7e5f63de0b0060d4ba6a540919b7d9dc92027",
+        "gitBlob": "aef5053baa7e9aa79157d4a773f9753661c2fc2b",
+        "freshSHAExact": true
+      }
+    ],
+    "physicalPublicationBoundary": "Descriptor d447, complete index49e8 and prepared-documents aef505 are computed identities of retained physical files. This review does not claim those large bodies were separately published or newly fetched through Git. The complete executed reader result plus independent physical SHA rechecks provide their custody; canonical vector9afc is independently fetched as a published object.",
+    "noFreshBinaryDownloadByReviewer": true,
+    "noSecondArchiveInspectionByReviewer": true
+  },
+  "completeSourceJoins": {
+    "normalizedAllRowComparisons": {
+      "hostSources": {
+        "count": 48,
+        "totalBytes": 597905,
+        "normalizedRowsSHA256": "b47490cb5ec0d12988217b5d2f4dc99a525f8a1160af2bb76ce23c39d174b020",
+        "allRowsExact": true
+      },
+      "guides": {
+        "count": 27,
+        "totalBytes": 454261,
+        "normalizedRowsSHA256": "db4d71e5fadfcbb5d8b557494d0d2c16a8ad8a45df38a1bc2b89012cde2682ea",
+        "allRowsExact": true
+      },
+      "preparedDocuments": {
+        "count": 4,
+        "totalBytes": 1058637,
+        "normalizedRowsSHA256": "2286a06ebad1123b69013c40848b9147c2361dfda2eec6942b30988b5edf03f5",
+        "allRowsExact": true
+      }
+    },
+    "currentAuthoringSource": {
+      "gitBlob": "b941d413b9b5016bddf4a430de34d846b6071130",
+      "bytes": 105742,
+      "sha256": "7d87fa39dfa8181a02515c8c42d102fe9b8d1bc11aa9e433719b5680fb08b8ac"
+    },
+    "currentCommitAndTreeIndependentlyFetched": true,
+    "currentAuthoringFetchedByExactCommit": true,
+    "sourceProfile": "The48 archived Host files include42 top-level .mjs files and six ancillary files. Every actual row matches the expected current source path/Git/size/SHA; no additional top-level .mjs entry was accepted.",
+    "guideProfile": "All27 actual Markdown guide paths and hashes match the supplied current mapping:25 current-source bodies and two prepared documentation postimages. Both prepared guide postimages also match the four-document derivation.",
+    "preparedDocumentProfile": {
+      "actual": [
+        {
+          "path": "MiniAppSDK/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+          "bytes": 151635,
+          "sha256": "dfdbe728a25b872d9add6624dd8fff4d1beeac6e1576ba4edd0c0c4cda1a0396",
+          "crc32": 3799738944,
+          "compressedBytes": 13029,
+          "gitBlob": "6d9899fae315c3bd2144954a0f43b5d8a237dff2",
+          "sourcePath": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+          "expectedDerivedPostimageExact": true
+        },
+        {
+          "path": "MiniAppSDK/docs/miniapp-sdk/extension-reachability.json",
+          "bytes": 244753,
+          "sha256": "4fe180c6fb85bffb694a092e5414baa507fe97d476453a48b8f603ffd03284d9",
+          "crc32": 489560371,
+          "compressedBytes": 29376,
+          "gitBlob": "1bbd8285d222d193d3421ee1e678964a4e268c0a",
+          "sourcePath": "docs/miniapp-sdk/extension-reachability.json",
+          "expectedDerivedPostimageExact": true
+        },
+        {
+          "path": "MiniAppSDK/docs/miniapp-sdk/extension-reachability.md",
+          "bytes": 57099,
+          "sha256": "62cffc2ceb657ab01bf846ee569524b2d5e7e26265d826acde294caebbd426bc",
+          "crc32": 4141038185,
+          "compressedBytes": 11052,
+          "gitBlob": "18352a35c38a6bf88f7813b3822210e25ff6037a",
+          "sourcePath": "docs/miniapp-sdk/extension-reachability.md",
+          "expectedDerivedPostimageExact": true
+        },
+        {
+          "path": "MiniAppSDK/docs/miniapp-sdk/source-inventory.json",
+          "bytes": 605150,
+          "sha256": "749c63b6fc2f791cce9301e0f3fa3ac8013200a10bf09e4efc1ad7342f436068",
+          "crc32": 3733366186,
+          "compressedBytes": 50451,
+          "gitBlob": "66f13a96b03d932eaa661a4efca4dee3f4bc466a",
+          "sourcePath": "docs/miniapp-sdk/source-inventory.json",
+          "expectedDerivedPostimageExact": true
+        }
+      ],
+      "derivationGit": "03da3058bd071cb3d73d574e35ae1e1da04cfb25",
+      "actualProviderPatchGit": "ef908e4f63531a0e741108ad9ff9d2de15cf7100",
+      "actualProviderPatchSHA256": "602f879063ed438f4a407b1fd6ded940d19937186529898ee49a7dc799165f7e",
+      "patchMemberHashMatchesOuter": true
+    },
+    "vectorEvolution": {
+      "previousGit": "2bc34333e6ea313534ce1ccacf908e4356ac81b8",
+      "previousSHA256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+      "currentGit": "9afc4c44ce092a751e880a88db93738336e5138a",
+      "currentSHA256": "6a9d079c97fd1b921bfba6621be4012594356ddad4edb32c3960d89e6a2a88eb",
+      "unchangedRows": 462,
+      "changedRows": [
+        {
+          "index": 28,
+          "before": {
+            "path": "docs/miniapp-sdk/extension-reachability.json",
+            "sha256": "8a1747ed047422159a0973a5512113df7d092efda9ea07b8641a578ff6023cba"
+          },
+          "after": {
+            "path": "docs/miniapp-sdk/extension-reachability.json",
+            "sha256": "4fe180c6fb85bffb694a092e5414baa507fe97d476453a48b8f603ffd03284d9"
+          }
+        },
+        {
+          "index": 29,
+          "before": {
+            "path": "docs/miniapp-sdk/extension-reachability.md",
+            "sha256": "5cf4fb70965f1f35f4ba0fbd14869299ec268b4b02f6499cecbc2c8ab877acd7"
+          },
+          "after": {
+            "path": "docs/miniapp-sdk/extension-reachability.md",
+            "sha256": "62cffc2ceb657ab01bf846ee569524b2d5e7e26265d826acde294caebbd426bc"
+          }
+        },
+        {
+          "index": 32,
+          "before": {
+            "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+            "sha256": "74dc1beb01754a35295b538224b99465ac278b3fd5a073a20a5ccc8dae7feef6"
+          },
+          "after": {
+            "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+            "sha256": "dfdbe728a25b872d9add6624dd8fff4d1beeac6e1576ba4edd0c0c4cda1a0396"
+          }
+        },
+        {
+          "index": 47,
+          "before": {
+            "path": "docs/miniapp-sdk/source-inventory.json",
+            "sha256": "21f600c7a7d3f7f55e0ed0f0bab51aa301de129d9632bc21eaf00eb339932655"
+          },
+          "after": {
+            "path": "docs/miniapp-sdk/source-inventory.json",
+            "sha256": "749c63b6fc2f791cce9301e0f3fa3ac8013200a10bf09e4efc1ad7342f436068"
+          }
+        }
+      ]
+    },
+    "legitimateNewFingerprint": "The complete7c-to-f191 Git comparison intersects no466-vector source path, but the original producer regenerates four documentation outputs. Exactly their current prepared hashes change the canonical vector; the actual current descriptor/inner bytes now confirm that newly derived6a9d fingerprint. The old4de fingerprint is not reused.",
+    "originalPendingLabels": "The immutable expected-input document retains creation-time PENDING and fullReadbackExact=false labels. The actual result now provides matching archive rows for those exact identities; this review records the fulfilled comparison without rewriting the original input.",
+    "residualSourceProvenance": "All actual archived bytes were checked by the executed reader. This reviewer joins the saved source mappings/complete Git comparison, freshly fetched current b941 body, canonical vectors and derivation. It does not claim to freshly fetch every unarchived one of the466 input bodies or to regenerate documentation."
+  },
+  "resourceAndClosure": {
+    "initialTmpfsFreeBytes": 2174713856,
+    "initialAvailableRAM": 5022883840,
+    "maxRSSBytes": 216711168,
+    "peakLimitBytes": 536870912,
+    "allocatedBeforeReceipt": 15486976,
+    "actualRetainedAllocatedBytes": 15527936,
+    "retainedMetadataLogicalBytesIncludingResult": 15517265,
+    "tmpfsFreeAfter": 2159226880,
+    "availableRAMAfter": 4821368832,
+    "exactOriginalBudgetBooleans": {
+      "allocatedWithMaxReceiptWithin64MiB": true,
+      "freeWithMaxReceiptAtLeast512MiB": true,
+      "availableRAMAtLeast1GiB": true,
+      "maxRSSWithin512MiB": true
+    },
+    "rederivedBudgetChecks": {
+      "initialFreeAtLeast640MiB": true,
+      "initialRAMAtLeast1GiB": true,
+      "allocatedPlus1MiBReserveWithin64MiB": true,
+      "finalFreeMinus1MiBAtLeast512MiB": true,
+      "finalRAMAtLeast1GiB": true,
+      "actualPeakRSSWithin512MiB": true,
+      "completeMetadataWrittenWithin32MiB": true,
+      "savedObjectsEachWithin16MiB": true,
+      "finalResultWithin1MiB": true,
+      "retainedAllocationEqualsBeforePlusRoundedResult": true
+    },
+    "closureTmpfsFreeBytes": 3017076736,
+    "knownPIDAndGroupAbsentTwice": true,
+    "sourceOuterPreserved": true,
+    "allFourPhysicalMetadataHashesRechecked": true,
+    "retainedStorageNotFreed": true,
+    "temporaryStorage": "Volatile tmpfs custody only; no durable encrypted archive transfer or retained-storage deletion is claimed.",
+    "futureAllocation": "The source reader's prior finite forecast return is recorded by Root. This review supplies no new reservation, execution authority or current capacity grant."
+  },
+  "priorExecutionJoin": {
+    "review": "ff2e6839e50f5ada1aee91592db03acd72b3263e",
+    "scope": "Retained actual execution, not replayed by this data inspection.",
+    "exactSourceMatches": true,
+    "exactProviderArtifactMatches": true,
+    "workflow": 449313138,
+    "workflowPath": ".github/workflows/build-runtime-bundle.yml",
+    "job": 150215845851,
+    "tests": 356,
+    "pass": 355,
+    "fail": 0,
+    "skipped": 1,
+    "cancelled": 0,
+    "todo": 0,
+    "skippedCase": {
+      "name": "actual Node job crosses 300 seconds with no hidden deadline",
+      "rawLine": 414,
+      "accepted": false
+    },
+    "all43OriginalCurrentAuthoringNamesPassed": true,
+    "docs": {
+      "sourceBlocks": 14,
+      "jsonBlocks": 7,
+      "projects": [
+        {
+          "name": "expo-guide",
+          "succeeded": true,
+          "diagnostics": []
+        },
+        {
+          "name": "nativescript-guide",
+          "succeeded": true,
+          "diagnostics": []
+        },
+        {
+          "name": "scriptwidget-guide",
+          "succeeded": true,
+          "diagnostics": []
+        },
+        {
+          "name": "scriptwidget-controls",
+          "succeeded": true,
+          "diagnostics": []
+        }
+      ],
+      "nativeLaunch": "NOT_RUN",
+      "manifestSHA256": "7cd5c3307f0c0b73454915eff81b86e700b697952d244fda897c1f363b9d9a72",
+      "inputSHA256": "6a9d079c97fd1b921bfba6621be4012594356ddad4edb32c3960d89e6a2a88eb"
+    },
+    "allSixOtherJobsSkipped": true,
+    "nowClosedPendingGate": "The previously pending current outer/inner byte, packed-source, canonical source-vector and full SDK payload membership gate is satisfied by these actual current receipts. Original production execution remains attributed to run48850931167.",
+    "completeDocumentationReportBodyNotReparsedHere": "The actual outer member's CRC/SHA was checked and preserved; this peer uses the already-reviewed original command/log outcome for its14+7/four-project counts.",
+    "futureExpoCandidate": "f191 contains b941 and43 authoring callbacks. The later d085 collision guard/final44th callback is not covered by this Host/docs run or this byte inspection."
+  },
+  "scopeLimits": {
+    "readerSourceExecution": false,
+    "readerFingerprintExecution": false,
+    "readerTestReplay": false,
+    "readerNativeExecution": false,
+    "readerFilesystemArchiveExtraction": false,
+    "noMacHostProofImporterEligibility": true,
+    "noAppleBuildOrSimulatorOrDeviceAcceptance": true,
+    "noNotebook473SourceCompatibility": true,
+    "noSnippetShareOrRichUIAcceptance": true,
+    "noCredentialOrExecutionGrant": true,
+    "noPhysicalHostedRunnerAllPIDClosureClaim": true,
+    "sourceCleanliness": "The original provider's four generated-document changes patch remains explicit; no exact-clean-source claim is made."
+  },
+  "reviewerActions": {
+    "cloudSourceAndReceiptReads": true,
+    "pureJavaScriptHashRowAndInverseChecks": true,
+    "immutablePeerPublication": true,
+    "hostCalls": 0,
+    "artifactDownloads": 0,
+    "archiveExtractions": 0,
+    "sourceGeneration": 0,
+    "tests": 0,
+    "refs": 0,
+    "CI": 0,
+    "grants": 0
+  },
+  "conclusion": "Actual f191 artifact bytes, source membership, prepared-source fingerprint and bounded local custody are clear. They join the already-reviewed Ubuntu Host/docs success only within that exact source/run scope."
+}

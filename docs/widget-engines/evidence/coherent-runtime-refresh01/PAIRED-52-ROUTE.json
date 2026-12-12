@@ -1,0 +1,728 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_PRODUCT_SPLIT_APP_HOSTED_DIRECT_SHORTCUT_SIX_ROUTE",
+  "author": "/root/miniapps_share",
+  "executionOwner": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "EXISTING_ROUTE_QUALIFIED_SOURCE_ONLY_CURRENT_PREPARATION_BLOCKED",
+  "fixedSourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "observedPR60": {
+    "number": 60,
+    "state": "open",
+    "draft": true,
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "head": "047b54c15cda38ba85f1850792b3b1f1a624468b",
+    "readResponse": {
+      "bytes": 19679,
+      "sha256": "d05cbb4035b109b4fc8639226e72b96c64b14e254d81ecc06a1648a9d9e1f8ce"
+    },
+    "classification": {
+      "from": "457f9202488acc54f914d7513b21c25b665907d0",
+      "to": "047b54c15cda38ba85f1850792b3b1f1a624468b",
+      "ahead": 1,
+      "changedPaths": 14,
+      "evidenceOnlyPrefix": "docs/widget-engines/evidence/coherent-runtime-refresh01/",
+      "routeProductTestsLocksGeneratorBodiesUnchanged": true,
+      "currentExpectedDigestStillStale": true,
+      "sourceParityBasis": "Actual GitHub complete 14-path comparison, not rerun or native acceptance"
+    },
+    "comparisonURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/457f9202488acc54f914d7513b21c25b665907d0...047b54c15cda38ba85f1850792b3b1f1a624468b",
+    "comparisonBody": {
+      "bytes": 178659,
+      "sha256": "c06a6ac752c3ec96c9f5cfab86f6d8d833bd49428d8a1c4cbffeb63fdefda3fe"
+    },
+    "meaning": "The route/source analysis binds 457f920 explicitly. Actual complete Git comparison proves the observed later head changes only 14 evidence paths; no product, test, workflow, generator or lock body changes. No later source successor or execution result is inferred."
+  },
+  "outcome": {
+    "productEditNeededForSixSelection": false,
+    "existingWorkflowSupportsCorrectHost": true,
+    "existingSixOnlyWorkflowInput": false,
+    "smallestExistingScope": "miniapp_authoring",
+    "runtimeSelectedCases": 24,
+    "AISelectedCases": 28,
+    "totalPairedCases": 52,
+    "allSixDirectCasesIncluded": true,
+    "nativeExecuted": false,
+    "dispatchAuthorizedByThisReport": false,
+    "currentBlocker": "The original strict ScriptWidget manifest generator's semantic digest is stale against current native source; retain the guard and await Source's semantic correction and Root's genuine generation proof."
+  },
+  "originalWorkflow": {
+    "id": 419196373,
+    "path": ".github/workflows/validate-app-split.yml",
+    "registrationState": "active",
+    "registrationResponse": {
+      "bytes": 568,
+      "sha256": "c28227fb6e4ba9324ea833a2c6d98c7ea3d054c23eadc8de17ace7838d14e1c5"
+    },
+    "source": {
+      "path": ".github/workflows/validate-app-split.yml",
+      "gitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+      "bytes": 39855,
+      "sha256": "e8126142f626106b9b7dc444d20cf5d36382a24df0f92e4c6614ee2f4a4e74e5"
+    },
+    "declaredInputs": {
+      "sdk_native_locked_inputs": true,
+      "prepare_miniapps_registration": false,
+      "signed_release_archives": false,
+      "signing_preflight_only": false,
+      "audit_release_resources": false,
+      "host_proof_run_id": "",
+      "foreground_proof_run_id": "",
+      "runtime_bundle_artifact_run_id": "",
+      "paired_product_acceptance": true,
+      "native_test_scope": "baseline",
+      "paired_test_scope": "miniapp_authoring"
+    },
+    "job": "miniapps",
+    "runsOn": "xcode-27",
+    "timeoutMinutes": 210,
+    "concurrency": "standalone-miniapps-${github.ref}-paired-miniapp_authoring; cancel-in-progress true",
+    "dispatchRef": "Root must select the actual accepted successor ref/head after the generator correction; this report does not dispatch the stale current head.",
+    "unselectedRoutes": [
+      "Standalone native_test_scope branch is not selected when paired_product_acceptance=true.",
+      "miniapp_shortcut_concurrency_os selects two different genuine OS UI tests, not the six direct NativeScriptShortcutConcurrencyTests.",
+      "miniapp_complete is 32 runtime plus 30 AI cases (62).",
+      "Frozen miniapp_complete_with_extra26 remains bound to historical source membership and is not a route for these current sources."
+    ],
+    "releaseBoundary": "These false inputs skip registration, release-resource audit and signed-release archive paths. Original CI evidence/prepared-artifact uploads and compatible cache saves still occur. No TestFlight or release publication is added."
+  },
+  "sourceMembership": {
+    "product": {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "bytes": 202675,
+      "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c"
+    },
+    "test": {
+      "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+      "bytes": 43161,
+      "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+    },
+    "testKind": "Six @MainActor XCTest methods importing UIKit and @testable HanlinMiniApps, using the existing Fixture, real stores and original NativeScript VM/providers. Not a HanlinPlatform Swift-package suite.",
+    "guard": "The current direct executeShortcutCommand checks Task cancellation after original prepareShortcutDispatch validation and before enqueue. Original claimed-intent entrypoint is separate.",
+    "oldTestPrefix": {
+      "gitBlob": "642b7981687acf4c56c20fe8169f4f7aa30890ea",
+      "bytes": 38004,
+      "currentBytes": 43161,
+      "appendedBytes": 5157,
+      "basis": "Earlier exact direct-adapter source review; current whole test blob remains exactly367932."
+    },
+    "sixMethods": [
+      "testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+      "testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+      "testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+      "testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+      "testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
+      "testPreCancelledDirectShortcutDoesNotQueueAndCanRetry"
+    ],
+    "sixExactSelectors": [
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testPreCancelledDirectShortcutDoesNotQueueAndCanRetry"
+    ],
+    "selectorMode": "Original explicit -only-testing: entries; no new arbitrary-selector input or suite moved to another target."
+  },
+  "fullOriginalSelection": {
+    "methods": [
+      "testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+      "testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+      "testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+      "testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+      "testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
+      "testPreCancelledDirectShortcutDoesNotQueueAndCanRetry"
+    ],
+    "sixSelectors": [
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testPreCancelledDirectShortcutDoesNotQueueAndCanRetry"
+    ],
+    "authoringRuntimeSelectors": [
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualInputLayoutAndDataAdapters",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualPresentationAdaptersAndDismissalEvents",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoNativeAPIUsesActualUIKitAndWorklets",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoWidgetsUsesOriginalTimelinesAndLiveActivities",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneModularSearchLoadsActualSefariaText",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyExpoPackageImportsRendersAndHandlesEvents",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyNativeScriptPackageImportsRendersAndHandlesEvents",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelAndDisplayDoneReturnNoDocumentMutation",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testReusingValueWindowKeepsItsInvocationBindingCurrent",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testActualIncomingRequestsCreateDistinctIPadScenes",
+      "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests/testUnrelatedAndLateWindowCleanupPreservesNativeScriptOwner",
+      "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testInvalidationReleasesHandlersAndRejectsLateActions",
+      "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testBridgeInvalidationReleasesPendingCallbacksBeforeProviderCancellation",
+      "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests/testExternalInvocationSurvivesNestedFullScreenModal",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testPreCancelledDirectShortcutDoesNotQueueAndCanRetry"
+    ],
+    "authoringRuntimeCount": 24,
+    "authoringAppSelectors": [
+      "AI_HLYTests/PendingFirstTurnTests/importedMiniAppRepairDispatchesOnceAndPreservesDraftAndSettings()",
+      "AI_HLYTests/PendingFirstTurnTests/cancelledMiniAppRepairPreservesHomeDraft()",
+      "AI_HLYTests/HanlinScriptingPlatformCompositionTests/malformedImportedArchiveRetainsOriginalAndStructuredDiagnostic()",
+      "AI_HLYTests/MiniAppAuthoringToolTests/originalSDKWriteValidateBuildAndRepair()",
+      "AI_HLYTests/MiniAppAuthoringToolTests/sourceWritePreservesUnrelatedFilesAndTargetsRetainedSource()",
+      "AI_HLYTests/MiniAppAuthoringToolTests/originalExpoMetroBuildOnEmbeddedNode()",
+      "AI_HLYTests/HanlinOriginalScriptWidgetAPITests",
+      "AI_HLYTests/HanlinNativePresentationTests",
+      "AI_HLYTests/HanlinOriginalScriptWidgetLiveActivityTests",
+      "AI_HLYTests/HanlinOriginalScriptWidgetControlTests",
+      "AI_HLYTests/HanlinMiniAppStorageCapacityTests",
+      "AI_HLYTests/HanlinOriginalExpoWidgetTests",
+      "AI_HLYUITests/MiniAppAuthoringUITests"
+    ],
+    "authoringAppExpectedCount": 28,
+    "authoringTotal": 52,
+    "completeRuntimeCount": 32,
+    "completeAppExpectedCount": 30,
+    "completeTotal": 62,
+    "sourceOnly": true
+  },
+  "appHost": {
+    "scheme": {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    "project": {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+      "bytes": 341932,
+      "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2"
+    },
+    "target": "HanlinMiniAppsTests",
+    "targetID": "ACBD51096D0F560753B6520B",
+    "testProduct": "HanlinMiniAppsTests.xctest",
+    "testBundleIdentifier": "com.itorah.hanlinminiapps.tests",
+    "testHost": "$(BUILT_PRODUCTS_DIR)/HanlinMiniApps.app/HanlinMiniApps",
+    "bundleLoader": "$(TEST_HOST)",
+    "synchronizedSourceGroup": "C1D9E69575D3B7BC691961CD -> HanlinMiniAppsTests",
+    "schemeTestable": {
+      "skipped": false,
+      "parallelizable": false,
+      "buildForTesting": true
+    },
+    "testTargetSettings": {
+      "iOSDeploymentTarget": "27.0",
+      "swiftVersion": "6.0",
+      "objcInteropMode": "objcxx",
+      "platforms": [
+        "iphoneos",
+        "iphonesimulator"
+      ],
+      "deviceFamilies": "1,2"
+    },
+    "signing": "Original command-line simulator ad-hoc signing overrides target defaults: CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_IDENTITY=-; no distribution grant.",
+    "products": [
+      {
+        "bundle": "com.itorah.hanlinminiapps",
+        "name": "Hanlin MiniApps",
+        "path": "$SPLIT_DERIVED_DATA/Build/Products/Debug-iphonesimulator/HanlinMiniApps.app"
+      },
+      {
+        "bundle": "com.itorah.chavrusachat",
+        "name": "Hanlin AI",
+        "path": "$SPLIT_DERIVED_DATA/Build/Products/Debug-iphonesimulator/AI_Hanlin.app"
+      }
+    ],
+    "appGroup": "group.com.itorah.chavrusachat",
+    "otherDeclaredGroupsPreserved": true,
+    "productAdmission": "Original Info.plist bundle/display names, compiled AppIcon/Assets.car, ios_system resources, deep strict codesign and required embedded App Groups are checked. Both apps are installed/first-launched/terminated on the new device; their actual OS-reported group containers must be the same."
+  },
+  "originalPreparation": {
+    "fullCheckoutRequired": true,
+    "notA32FileStandaloneRuntimeClosure": true,
+    "nodeVersion": "24.5.0",
+    "xcodeSelection": "Existing stable /Applications/Xcode_27*.app selector supplies task-local DEVELOPER_DIR.",
+    "sdk": "Runner requires installed stable iOS simulator SDK major exactly27; workflow first checks >=27.",
+    "lockedInputs": "sdk_native_locked_inputs=true is a declared original workflow input. It skips resolve-upstreams --apply, uses current committed upstream-resolution, and verifies all16 native artifact preparation inputs against exact Git bytes before/after preparation and the full native artifact catalog.",
+    "lockedVerifierBoundary": "The direct workflow invokes snapshot/catalog verification; its optional --check-dispatch branch belongs to the separate build caller and is not invoked here. Locked native inputs cover native producer inputs, not all app/test source bytes.",
+    "proofReuse": "Empty Host/foreground IDs cause NOT_REQUESTED and actual original foreground53 + Host package-lifecycle/CLI relocation prerequisites. Genuine compatible prior proof IDs may only be accepted by the existing full verifier; none are supplied by this receipt.",
+    "steps": [
+      "Original targets/project verification and stable toolchain evidence.",
+      "Original strict native input snapshot, current committed upstream resolution and upstream-inputs.patch.",
+      "Existing package/DerivedData cache restore, never a test PASS.",
+      "Original foreground53, Host lifecycle and relocated SDK CLI prerequisite tests when no genuine proof is supplied.",
+      "Existing pinned NativeScript metadata-tool action.",
+      "Original install-tooling and NativeScript/Expo native dependency/type/probe producers.",
+      "Original prepare-runtime-core.sh and prepare-runtime-host.sh; strict runtime archive/dependency validation, current SDK staging and original Host tests.",
+      "Original check-authoring-examples against the exact shipping SDK ZIP; original Config.xcconfig.",
+      "Full prepared native artifact export, verification and locked-input catalog join.",
+      "Original input timestamp restore/capture, then original paired runner."
+    ],
+    "nativeDependencies": {
+      "nativeScriptLock": {
+        "path": "Scripts/NativeScript/dependency-lock.json",
+        "gitBlob": "cbc40071262fe0eaf9c7bffde6afff8594e08d0d",
+        "bytes": 1274,
+        "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+      },
+      "NativeScriptCore": "9.1.4",
+      "NativeScriptIOSRuntime": "9.1.1",
+      "IOSSPMRevision": "33605a91197dc86bd9f15fecaad6e897223caa8a",
+      "swiftUIPlugin": "4.0.2",
+      "expoLock": {
+        "path": "Scripts/Expo/dependency-lock.json",
+        "gitBlob": "dc939d165152f098e06f9950e90f227dda9c6ea2",
+        "bytes": 5375,
+        "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65"
+      },
+      "runtimeLock": {
+        "path": "RuntimeDependencies.lock.json",
+        "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+        "bytes": 7967,
+        "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+      },
+      "appPackageResolved": {
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "gitBlob": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+        "bytes": 11500,
+        "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+      },
+      "A2UIRevision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "runtimeCoreArchiveSHA256": "74140310a4d93cddadff96cc4798b5539479a1830c3efd6d85ac7b7ad720ac8c"
+    },
+    "fixtureGeneration": "The original runner extracts the shipping MiniAppSDK and invokes prepare_authoring_fixture plus original public MiniApp CLI builds for ModularTextSearch and two independently source-bound SDK examples; each call has its existing300s limit. It stages original modal fixture and real loopback native-adapter image resources. No prepared product, receipt, result or OS container is synthesized."
+  },
+  "currentStrictGeneratorBlocker": {
+    "sourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+    "expected": "034d6940bfaf2a7fac8f5de034e03f33c0525caea0b3d333f3b59b4f78a187ed",
+    "actual": "de80a64fc67f7d0e53646895d9a1a10227ff919b5665292b5c53915d08abef37",
+    "bytes": 19022,
+    "parts": [
+      {
+        "index": 0,
+        "bytes": 12981,
+        "sha256": "e6152b55517b2c7510958d0ad5fb735e081de2331ddba4725d78b81d09cad392"
+      },
+      {
+        "index": 1,
+        "bytes": 743,
+        "sha256": "59c8323cfee5bbc8394ce81c8ee76a78c31bf89e6508fc7a2a2b46ee92b1cfa3"
+      },
+      {
+        "index": 2,
+        "bytes": 562,
+        "sha256": "551023141e0917eca660408bc863f64d48f4e5f74c1c02325b03635a2cbf0d86"
+      },
+      {
+        "index": 3,
+        "bytes": 591,
+        "sha256": "97932feb60e2f97a924fbb717de56a916dbb994e7e22998ad08a118a5447582f"
+      },
+      {
+        "index": 4,
+        "bytes": 325,
+        "sha256": "5c397d4b19a13976742a06e1005e02da69bd9bba9b6c4ee135a88f97bd4fca46"
+      },
+      {
+        "index": 5,
+        "bytes": 600,
+        "sha256": "4e9a035662b2bb254373a93d7105ff3325325d8508f61743ee334b9ad6d6a306"
+      },
+      {
+        "index": 6,
+        "bytes": 3214,
+        "sha256": "2977c13c826640643acc2dac1100afd5cac78587016c9e98bea77636954393c0"
+      }
+    ],
+    "equal": false,
+    "method": "Pure JavaScript text/hash join of original seven declarations/spans; no generator import, evaluation, execution or output.",
+    "path": [
+      "validate-app-split.yml native-preparation",
+      "prepare-runtime-core.sh -> runtime_host_archive.py sync (may rebuild through the original builder on invalid current archive)",
+      "prepare-runtime-host.sh",
+      "stage-sdk.mjs default engines expo/nativescript/scriptwidget",
+      "generateScriptWidgetServiceTypes1654",
+      "generateScriptWidgetManifest7914 imports manifest-validation91f4"
+    ],
+    "stageSource": {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+    },
+    "manifestGenerator": {
+      "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+      "gitBlob": "7914cb2f31e68d130d7016b7f51c5f201c0e0556",
+      "bytes": 12810,
+      "sha256": "2c768de46884937c6ac6e99a0430c754be99257c32571e80c6a7210dbe049aff"
+    },
+    "validator": {
+      "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+      "gitBlob": "91f4bef37a7d66ddc1247a7a81199d97e72ef321",
+      "bytes": 13048,
+      "sha256": "c03efaa9e68fda4e54cef6cdc056563299c46312c78b7e578dd5a0dd7fc86396"
+    },
+    "strictCheckRetained": true,
+    "lockedInputModeDoesNotBypass": true,
+    "sourceFixOwner": "/root/shortcuts_source",
+    "independentFixPeer": "/root/presentation_sdk",
+    "fixPointersReportedBySource": {
+      "manifestGenerator": "bb6baeb191db718806b68b691fff625ed8a1ddd1",
+      "validator": "3a6987ed4251bac4ebfab13a4179ecddc4216816",
+      "boundary": "Pointers only, not reviewed or executed by this route report; Source says the successor maps delegated Settings semantics, not merely a digest replacement."
+    },
+    "rootActualBaselineReport": "Root separately reported original Node24.22 baseline at07:14:43: exit1 at the strict gate,0.511s,no missing-input error/no outputs/five sources unchanged. No independently fetched baseline receipt is claimed by this report.",
+    "requiredBeforeDispatch": "Root must integrate/validate the genuine original generator correction and bind the resulting actual head, preparation output and source receipts. Do not rerun stale457 solely to rediscover this source blocker."
+  },
+  "originalCommands": {
+    "runner": [
+      "python3",
+      "Scripts/ProductSplit/run_paired_acceptance.py"
+    ],
+    "environment": {
+      "PAIRED_TEST_SCOPE": "miniapp_authoring",
+      "SPLIT_EVIDENCE": "$GITHUB_WORKSPACE/build/app-split-evidence",
+      "SPLIT_DERIVED_DATA": "$GITHUB_WORKSPACE/build/AppSplitDerivedData",
+      "DEVELOPER_DIR": "actual selected stable Xcode27 Contents/Developer",
+      "GITHUB_SHA": "actual accepted current commit",
+      "GITHUB_RUN_ID": "actual provider run identity"
+    },
+    "base": [
+      "xcodebuild",
+      "-project",
+      "AI_HLY.xcodeproj",
+      "-destination",
+      "platform=iOS Simulator,id=<original newly created UUID>",
+      "-parallel-testing-enabled",
+      "NO",
+      "-derivedDataPath",
+      "$SPLIT_DERIVED_DATA",
+      "-clonedSourcePackagesDirPath",
+      "$GITHUB_WORKSPACE/build/SourcePackages",
+      "-skipPackagePluginValidation",
+      "-skipMacroValidation",
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGNING_REQUIRED=YES",
+      "CODE_SIGN_IDENTITY=-"
+    ],
+    "miniBuildSuffix": [
+      "-scheme",
+      "HanlinMiniApps",
+      "build-for-testing",
+      "-resultBundlePath",
+      "$SPLIT_EVIDENCE/paired-product/MiniBuild.xcresult"
+    ],
+    "aiBuildSuffix": [
+      "-scheme",
+      "AI_HLY",
+      "build-for-testing",
+      "-resultBundlePath",
+      "$SPLIT_EVIDENCE/paired-product/AIBuild.xcresult"
+    ],
+    "runtimeTest": "Base + -collect-test-diagnostics never + -scheme HanlinMiniApps test-without-building -resultBundlePath OriginalRuntimes.xcresult + all24 original -only-testing selectors listed above; timeout1200s.",
+    "AITest": "Base + -collect-test-diagnostics never + -scheme AI_HLY test-without-building -resultBundlePath Paired.xcresult -test-timeouts-enabled YES -maximum-test-execution-time-allowance600 + all13 original app selector strings yielding expected28; timeout2100s.",
+    "betweenBuilds": "Original stage_a2ui_schemas.py verifies the resolved pinned A2UI input before original generation; timeout360s. No new generator is introduced."
+  },
+  "deviceAndResources": {
+    "freshDevice": true,
+    "family": "iPad",
+    "runtimeSelection": "Exactly one installed, available, non-internal runtime matching com.apple.CoreSimulator.SimRuntime.iOS-<actualSDKversion> unless Root deliberately supplies the supported exact PAIRED_SIM_RUNTIME. Device type must be in runtime.supportedDeviceTypes.",
+    "name": "HanlinPaired-<actualGITHUB_RUN_ID>",
+    "diskWorkflowGate": "df -Pk . available blocks >15,000,000 KiB (~15.36GB); unchanged.",
+    "RAM": "Original runner records hw.memsize/hw.ncpu,vm_stat and ps before first boot. No numeric RAM/RSS allocation cap is created by this route report; Root still needs genuine current runner capacity/admission.",
+    "deadlines": {
+      "jobMinutes": 210,
+      "defaultCommandSeconds": 60,
+      "bootStatusSeconds": 300,
+      "miniBuildSeconds": 3600,
+      "originalA2UIGeneratorSeconds": 360,
+      "aiBuildSeconds": 1800,
+      "eachInstallSeconds": 300,
+      "eachFirstLaunchSeconds": 120,
+      "eachContainerQuerySeconds": 180,
+      "runtimeTestsSeconds": 1200,
+      "appTestsSeconds": 2100,
+      "appPerTestMaximumSeconds": 600,
+      "fixtureBuildSeconds": 300,
+      "externalModalStageSeconds": 180,
+      "attachmentExportSeconds": 60,
+      "simulatorShutdownSeconds": 30
+    },
+    "processCustody": "Original command function records actual argv/PID, append-only command events and hashes,30s heartbeat, timeout kill/wait and terminal state. It does not establish universal descendant-group closure. Original finally shuts down the owned simulator and preserves it/data; no deleted-device, globally idle host or foreign-process closure is inferred.",
+    "notSDKNativeWindow": "These are original ProductSplit application bounds, not the separate SDK10 30/45-second staging or Phase-A budget."
+  },
+  "exactAcceptance": {
+    "runtime": "Actual xcodebuild exit0 plus OriginalRuntimes summary passedTests24,failed0,skipped0 and original selected-test verifier on actual Test Case nodes.",
+    "six": "Root should independently observe each of the six exact current method nodes as Passed, not just suite headings or a historic total. The existing verifier accepts a Failed node as execution presence; the separate exit/summary gates own failure.",
+    "AI": "Actual xcodebuild exit0 plus Paired summary passedTests28,failed0,skipped0 and original app-selector presence.",
+    "otherOriginalGates": "Both builds, real image HTTP200/404 observations, modal verification, actual product identities/entitlements/App Group and original fixtures remain mandatory.",
+    "final": "acceptance.json status EXECUTED_PASS with both actual result bundles; fallback INFRA_ERROR/CANCELLED or partial xcresult is not a passing result.",
+    "historicalExclusions": [
+      "Prior CI02/03 queue cases do not cover this app-hosted direct suite.",
+      "PR50 TaskWorkspace15/28 is unrelated.",
+      "Runtime6 and budget15/29 package passes are separate.",
+      "No frozen native80, Apple Share roundtrip, physical device, distribution signing or SDK10 acceptance is credited."
+    ]
+  },
+  "compiledSourceCustody": {
+    "currentWholeProductAndTestIdentities": [
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+        "bytes": 202675,
+        "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c"
+      },
+      {
+        "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+        "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+        "bytes": 43161,
+        "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+      }
+    ],
+    "actualNativeInputs": "Require original sdk-native-locked-before/after/catalog equality and complete prepared-native/native-artifacts.json.",
+    "currentSDKSourceInputs": "The shipping RuntimeHostResources.zip contains MiniAppSDK/miniapp-sdk.json with sourceInputs. stage-sdk inputReceipt includes AI_HLY/Downstream/ScriptingPlatform and exact native source/generator bodies. Join its direct product row and full inputSHA256 to the current source; this does not by itself bind HanlinMiniAppsTests.",
+    "compilerSnapshot": "Original xcode_cache_inputs capture records sha256,size,mtime for AI_HLY and HanlinMiniAppsTests plus other compiler roots into $SPLIT_DERIVED_DATA/CacheMetadata/xcode-build-inputs.json. Its workflow step is continue-on-error and may skip OSError files. The receipt is a DerivedData/cache entry, not explicitly copied into the app-split artifact. Do not assume it is present; Root must obtain and verify the two exact rows or equivalent authentic existing compiled-source custody before claiming exact-current-source acceptance.",
+    "sourceTransformationBoundary": "sdk_native_locked_inputs=true removes the resolve-upstreams --apply source-rewrite path. Native preparers still generate real assets/types/Host docs/config; preserve actual resulting receipts and upstream-inputs.patch. Git HEAD alone is not a claim that every compiled input remained unchanged.",
+    "resultArtifacts": [
+      "app-split-<run>/paired-product/acceptance.json",
+      "OriginalRuntimes.xcresult and original-runtimes-summary/nodes/selected-tests logs",
+      "Paired.xcresult and test-summary/test-nodes/requested-tests logs",
+      "MiniBuild.xcresult,AIBuild.xcresult,build logs,commands.jsonl,command-events.jsonl",
+      "actual product identity/signature/App Group/app-intents metadata and fixture provenance",
+      "hanlin-sdk-native-prepared original full native artifact catalog/assets",
+      "RuntimeHostResources.zip,host-metadata.json,runtime-host.sha256",
+      "miniapp-authoring-ui-<run> attachments"
+    ]
+  },
+  "readset": {
+    "basis": "457f9202488acc54f914d7513b21c25b665907d0",
+    "wholeBodyGitBytesSHA256Verified": true,
+    "routeRelevantSpansRead": true,
+    "fileCount": 32,
+    "totalBytes": 1221341,
+    "rows": [
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "gitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+        "bytes": 39855,
+        "sha256": "e8126142f626106b9b7dc444d20cf5d36382a24df0f92e4c6614ee2f4a4e74e5"
+      },
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "gitBlob": "4a1c2764f4830de04c259c111da460415d178551",
+        "bytes": 124567,
+        "sha256": "770302d4c6f7e0214e6d5a94260ff01322e63a9e831534bbe37c73795ae5812a"
+      },
+      {
+        "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+        "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+        "bytes": 3843,
+        "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+        "bytes": 341932,
+        "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2"
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+        "bytes": 202675,
+        "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c"
+      },
+      {
+        "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+        "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+        "bytes": 43161,
+        "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+      },
+      {
+        "path": "Scripts/CI/verify_sdk_native_locked_inputs.py",
+        "gitBlob": "1d4773e2a74f8d7fef689e5a90dcc7d939682f05",
+        "bytes": 6691,
+        "sha256": "3f1748102b4f60ed45131b0bc433e1649f1857e45e4625b8748aea3888c7f49e"
+      },
+      {
+        "path": "Scripts/CI/verify_selected_tests.py",
+        "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+        "bytes": 2000,
+        "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+      },
+      {
+        "path": "Scripts/ProductSplit/verify_targets.py",
+        "gitBlob": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26",
+        "bytes": 15726,
+        "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99"
+      },
+      {
+        "path": "Scripts/CI/xcode_cache_inputs.py",
+        "gitBlob": "ede9452251e82eab7cbd3b98951b4f1dd6472c55",
+        "bytes": 10059,
+        "sha256": "defda7c6b7ca28011f71405cea40ba02d30b3ed6e1c1aa483a8556ea04f793f4"
+      },
+      {
+        "path": "Scripts/SDK/native_artifacts.py",
+        "gitBlob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+        "bytes": 55791,
+        "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570"
+      },
+      {
+        "path": "Scripts/ProductSplit/restore_host_proof.py",
+        "gitBlob": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+        "bytes": 40823,
+        "sha256": "e7144430978c253849e6f62d16d6caf562b971e302493a6f55143529f21be3c6"
+      },
+      {
+        "path": "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+        "gitBlob": "a242e2d4ef1639de4544e5dcc383e2e1e2b941b6",
+        "bytes": 1250,
+        "sha256": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e"
+      },
+      {
+        "path": "AI_HLY/AI_HLY.entitlements",
+        "gitBlob": "9c5b51aac46cb46008c07ed1895f092fb230ea8e",
+        "bytes": 1344,
+        "sha256": "e720f17906a84c20a40e48714726ca17a307be5d27ac80c24f40bb017c537481"
+      },
+      {
+        "path": "RuntimeDependencies.lock.json",
+        "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+        "bytes": 7967,
+        "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+      },
+      {
+        "path": "Scripts/NativeScript/dependency-lock.json",
+        "gitBlob": "cbc40071262fe0eaf9c7bffde6afff8594e08d0d",
+        "bytes": 1274,
+        "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+      },
+      {
+        "path": "Scripts/Expo/dependency-lock.json",
+        "gitBlob": "dc939d165152f098e06f9950e90f227dda9c6ea2",
+        "bytes": 5375,
+        "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65"
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "gitBlob": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+        "bytes": 11500,
+        "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+      },
+      {
+        "path": "Scripts/MiniApps/upstream-resolution.json",
+        "gitBlob": "6a9440bd9ceb0d531da6210b08df08e53b5c7fbe",
+        "bytes": 15092,
+        "sha256": "a2491cd97db234c8a88e9e21b34538862a76c5e28f13b17678c4e8870968e1ad"
+      },
+      {
+        "path": "Scripts/Runtime/prepare-runtime-host.sh",
+        "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+        "bytes": 5553,
+        "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+      },
+      {
+        "path": "Scripts/Runtime/prepare-runtime-core.sh",
+        "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+        "bytes": 8965,
+        "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+      },
+      {
+        "path": "Scripts/Runtime/runtime_host_archive.py",
+        "gitBlob": "02d345a91e7093a208825522ab1e85135b9d5c97",
+        "bytes": 13467,
+        "sha256": "01415fbbed7cb4c54a8a1e849731a6d46e4643dba8d5418b7320e8003a55626a"
+      },
+      {
+        "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+        "gitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+        "bytes": 18028,
+        "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6"
+      },
+      {
+        "path": "Scripts/MiniApps/install-tooling.mjs",
+        "gitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+        "bytes": 10914,
+        "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120"
+      },
+      {
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-types.mjs",
+        "gitBlob": "52c840d15eeb61db4ddcaa90367c21b7cba2e641",
+        "bytes": 2623,
+        "sha256": "1bfd0374d0340080c9dd256126eef9b03b3f1d579a874fdd921cd87bc372ae13"
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "gitBlob": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e",
+        "bytes": 16651,
+        "sha256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2"
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+        "gitBlob": "7914cb2f31e68d130d7016b7f51c5f201c0e0556",
+        "bytes": 12810,
+        "sha256": "2c768de46884937c6ac6e99a0430c754be99257c32571e80c6a7210dbe049aff"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+        "gitBlob": "91f4bef37a7d66ddc1247a7a81199d97e72ef321",
+        "bytes": 13048,
+        "sha256": "c03efaa9e68fda4e54cef6cdc056563299c46312c78b7e578dd5a0dd7fc86396"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+        "gitBlob": "346472665b8c40b52adb849ce6023e99397a7a32",
+        "bytes": 39990,
+        "sha256": "663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+        "gitBlob": "170b0fffc76956b1fa3d75dd6e1f98670d6d7688",
+        "bytes": 102752,
+        "sha256": "6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
+        "gitBlob": "6d8be6a21c1a3d35472825464eb1c3f0426d56fc",
+        "bytes": 17233,
+        "sha256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80"
+      }
+    ],
+    "scope": "A fixed source/command readset, not an assertion that these32 files alone can compile or run the full original applications. Use the complete original repository and prepared dependency graph."
+  },
+  "operations": {
+    "sourceOrTestEdits": 0,
+    "hostCalls": 0,
+    "productImportsOrAST": 0,
+    "compilerCalls": 0,
+    "generatorRuns": 0,
+    "testRuns": 0,
+    "workflowDispatch": 0,
+    "refTreeCommitWrites": 0,
+    "immutableReportBlobOnly": true
+  },
+  "unresolvedActual": {
+    "acceptedGeneratorSuccessorHead": null,
+    "generatorExecutionReceipt": null,
+    "runnerMappingAndCapacity": null,
+    "installedToolchainAndRuntime": null,
+    "ownedSimulatorUUID": null,
+    "currentPreparedCatalog": null,
+    "currentCompiledSourceCustody": null,
+    "actualPairedRun": null,
+    "actualResultAndClosure": null
+  }
+}

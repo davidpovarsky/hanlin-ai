@@ -1,0 +1,724 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_SDK12_OPTIONAL_SYSTEM_SHARE_PREPARATION_SOURCE_PEER",
+  "reviewer": "/root/shortcuts_source",
+  "author": "/root/miniapps_share",
+  "status": "CLEAR_SOURCE_ONLY",
+  "conclusion": "The third coherent SDK66117 profile and its QA-only derived metadata/source bindings are sound at the reviewed source boundary. Both old profile branches, original fixture bytes, all12 prior Python methods and original execution controls are preserved. No author correction requested. Actual portable preparation, generation, signing, installed-device, Share UI/Shortcuts and SDK native acceptance remain separate.",
+  "fixedHanlin": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+    "tree": "6313db0dcb39c3d7fee911d66ebb888a197ae3bb"
+  },
+  "fixedSDK": {
+    "repository": "davidpovarsky/iTorahShortcutsKit",
+    "commit": "66117e5e356ac779e4c1259d94018c2496947c23",
+    "tree": "169a1d74b9a2ce35aed8233481c226a13369e7af"
+  },
+  "artifactMembership": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "objects": [
+      {
+        "role": "adapter",
+        "gitBlob": "d8be3f302cbfa7d9f76805591a424667e1e3dd47",
+        "bytes": 17492,
+        "sha256": "c1b0ff30d85606c17b8a76da0e6c5d4e899aec9e01e1b199efd74e9ff1c2331b"
+      },
+      {
+        "role": "tests",
+        "gitBlob": "115d79b8b7269a6c86218aa7eefb61fad24532ff",
+        "bytes": 58938,
+        "sha256": "338520adb2df0d23c420893b744503b3574b2f2a31726ef6b9131c3c855a3662"
+      },
+      {
+        "role": "patch",
+        "gitBlob": "9c54ea7f079d3f3e1100126125188d4d8185cd7b",
+        "bytes": 20419,
+        "sha256": "4494e37c051fd21a062f7d4341a50c5203a514459e940775490fb3ae689bc922"
+      },
+      {
+        "role": "sourceReceipt",
+        "gitBlob": "17d7160054510ee03d1b3801630c289ec9fc0ed0",
+        "bytes": 54179,
+        "sha256": "84b7821d7f3f2d90106fd3f45feae9a54ae66ced3012ab76b7ec71a75ebda44f"
+      },
+      {
+        "role": "authorReadback",
+        "gitBlob": "6da78a867b542914a15b0275ee085d967e3465cc",
+        "bytes": 3089,
+        "sha256": "e5c87cc1a79357af5dc505c05af75023d81ff34fcd79f61e6eddae8fd56fd74a"
+      }
+    ],
+    "totalObjects": 5,
+    "totalBytes": 154117,
+    "authorPayloadCount": 4,
+    "authorPayloadBytes": 151028,
+    "allCompleteBodiesFetchedAndGitByteSHA256Matched": true
+  },
+  "originalAndCandidateChecks": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "before": {
+        "gitBlob": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+        "bytes": 15397,
+        "sha256": "553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54"
+      },
+      "after": {
+        "gitBlob": "d8be3f302cbfa7d9f76805591a424667e1e3dd47",
+        "bytes": 17492,
+        "sha256": "c1b0ff30d85606c17b8a76da0e6c5d4e899aec9e01e1b199efd74e9ff1c2331b"
+      },
+      "strictHunks": 5,
+      "addedLines": 39,
+      "deletedLines": 0,
+      "byteDelta": 2095,
+      "forwardExact": true,
+      "reverseExact": true,
+      "allOldBytesPreservedInOrder": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "before": {
+        "gitBlob": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+        "bytes": 43798,
+        "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb"
+      },
+      "after": {
+        "gitBlob": "115d79b8b7269a6c86218aa7eefb61fad24532ff",
+        "bytes": 58938,
+        "sha256": "338520adb2df0d23c420893b744503b3574b2f2a31726ef6b9131c3c855a3662"
+      },
+      "strictHunks": 2,
+      "addedLines": 301,
+      "deletedLines": 0,
+      "byteDelta": 15140,
+      "forwardExact": true,
+      "reverseExact": true,
+      "allOldBytesPreservedInOrder": true
+    }
+  ],
+  "inverseChecks": [
+    {
+      "kind": "production",
+      "groups": 5,
+      "groupChecks": [
+        {
+          "name": "authenticated_sdk12_profile_and_qa_data",
+          "byteOffset": 1793,
+          "insertedBytes": 501,
+          "before": {
+            "git": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+            "bytes": 15397,
+            "sha256": "553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54"
+          },
+          "after": {
+            "git": "eb313c28808fc3802830da3064ed30fa879f68c4",
+            "bytes": 15898,
+            "sha256": "b5357123ce2de2db2585f635a94336c33dbceffc0001b28f544df47ddc064edf"
+          },
+          "forwardExact": true
+        },
+        {
+          "name": "complete_third_profile",
+          "byteOffset": 2752,
+          "insertedBytes": 18,
+          "before": {
+            "git": "eb313c28808fc3802830da3064ed30fa879f68c4",
+            "bytes": 15898,
+            "sha256": "b5357123ce2de2db2585f635a94336c33dbceffc0001b28f544df47ddc064edf"
+          },
+          "after": {
+            "git": "830e37d096909d1cdb884e9b33059e27a54d0452",
+            "bytes": 15916,
+            "sha256": "2785acadb53a93dc14db0fb6ff11e85a1d6ad8d21abf3a6501aca14c29b2d707"
+          },
+          "forwardExact": true
+        },
+        {
+          "name": "bind_current_qa_host_and_extension_group",
+          "byteOffset": 8716,
+          "insertedBytes": 348,
+          "before": {
+            "git": "830e37d096909d1cdb884e9b33059e27a54d0452",
+            "bytes": 15916,
+            "sha256": "2785acadb53a93dc14db0fb6ff11e85a1d6ad8d21abf3a6501aca14c29b2d707"
+          },
+          "after": {
+            "git": "477fd554e923a3ac0712106dce5317e306595257",
+            "bytes": 16264,
+            "sha256": "d1bd0a37cb793908318b5f8ce8ef986d0b53a95ea04144cbfbaf584729e53ed2"
+          },
+          "forwardExact": true
+        },
+        {
+          "name": "bind_only_current_qa_owned_derived_outputs",
+          "byteOffset": 13504,
+          "insertedBytes": 1201,
+          "before": {
+            "git": "477fd554e923a3ac0712106dce5317e306595257",
+            "bytes": 16264,
+            "sha256": "d1bd0a37cb793908318b5f8ce8ef986d0b53a95ea04144cbfbaf584729e53ed2"
+          },
+          "after": {
+            "git": "08b0148ceaf6fd653820d785d3ddcdf63db3992a",
+            "bytes": 17465,
+            "sha256": "cdc12d5daea8ec2165a35e46052a0dc2abdcee92e86ea53a7cb7629174a8ccbf"
+          },
+          "forwardExact": true
+        },
+        {
+          "name": "record_all_derived_outputs_before_write",
+          "byteOffset": 15073,
+          "insertedBytes": 27,
+          "before": {
+            "git": "08b0148ceaf6fd653820d785d3ddcdf63db3992a",
+            "bytes": 17465,
+            "sha256": "cdc12d5daea8ec2165a35e46052a0dc2abdcee92e86ea53a7cb7629174a8ccbf"
+          },
+          "after": {
+            "git": "d8be3f302cbfa7d9f76805591a424667e1e3dd47",
+            "bytes": 17492,
+            "sha256": "c1b0ff30d85606c17b8a76da0e6c5d4e899aec9e01e1b199efd74e9ff1c2331b"
+          },
+          "forwardExact": true
+        }
+      ],
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "kind": "tests",
+      "groups": 2,
+      "groupChecks": [
+        {
+          "name": "authentic_sdk12_two_body_fixture",
+          "byteOffset": 24211,
+          "insertedBytes": 7849,
+          "before": {
+            "git": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+            "bytes": 43798,
+            "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb"
+          },
+          "after": {
+            "git": "09143c31bc81f22bec15e547f22549c98c3e3520",
+            "bytes": 51647,
+            "sha256": "8d05dba57ebefb56157c3840fdb38684edaad991ecbfe1c9f56d1428fcd52887"
+          },
+          "forwardExact": true
+        },
+        {
+          "name": "two_existing_suite_sdk12_profile_regressions",
+          "byteOffset": 51599,
+          "insertedBytes": 7291,
+          "before": {
+            "git": "09143c31bc81f22bec15e547f22549c98c3e3520",
+            "bytes": 51647,
+            "sha256": "8d05dba57ebefb56157c3840fdb38684edaad991ecbfe1c9f56d1428fcd52887"
+          },
+          "after": {
+            "git": "115d79b8b7269a6c86218aa7eefb61fad24532ff",
+            "bytes": 58938,
+            "sha256": "338520adb2df0d23c420893b744503b3574b2f2a31726ef6b9131c3c855a3662"
+          },
+          "forwardExact": true
+        }
+      ],
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "originalHelpers": [
+    {
+      "name": "git",
+      "exact": true,
+      "bytes": 202,
+      "sha256": "4caf0c8d62c4bc412a2c8de981a171ccd95b9d89f30ffa5ca04ba380d0da9877"
+    },
+    {
+      "name": "checkout_inputs",
+      "exact": true,
+      "bytes": 1522,
+      "sha256": "9b54449facf4d95024d67b3bd6971c85577fe72e39c9a8fdac9ea559f953c17f"
+    },
+    {
+      "name": "refuse_symlinks",
+      "exact": true,
+      "bytes": 305,
+      "sha256": "83979cf42e1b6d5c4f3b25f040dbc51286e79dac34a21547d6fddbeea82b5198"
+    },
+    {
+      "name": "main",
+      "exact": true,
+      "bytes": 1806,
+      "sha256": "fb9c3e194dd14a41fb0e14a1bc566b56631c3b5dd25d717679b3491d40eed1ed"
+    }
+  ],
+  "preservedCode": {
+    "adapterChange": "Five insertion-only groups /39 added lines /2,095 bytes. No old line removed. Existing Git helper, complete selected-source inventory, symlink/path/output/cache checks, canonical fixture pins, exact app insertions, four original commands and --generate tail remain unchanged.",
+    "testChange": "Two insertion-only groups /301 added lines /15,140 bytes: inert authentic SDK12 generator/project fixture data before the original class, then two added methods. All12 original methods, helpers, imports and footer remain exact.",
+    "completeProfilePredicate": "The original any(all seven expected hashes for one profile)) predicate is unchanged; the candidate adds only a third complete profile, not a per-file union.",
+    "legacyBranchProof": "For each original SDK1f1/SDK580 profile, sdk12_qa is false. Existing configuration/overlay remain unchanged; qa_files stays empty and files.update(qa_files) is a no-op. Original output payload order, commands and old canonical UI source path are preserved by source analysis, not by an unperformed candidate run.",
+    "prewriteValidation": "Selected Git source regularity, immutable HEAD/body equality, coherent profile, canonical fixture hashes, storage binding, and SDK12 canonical bundle-literal count are checked before output.mkdir. Later writes/original producers are not claimed transactional.",
+    "productionOpenUIShareOnlyGuardChanged": false,
+    "consumerSDKPinOrLocksChanged": false,
+    "originalInstallersOrGeneratorSourcesChanged": false
+  },
+  "profileJoin": {
+    "allSevenActualCurrentSDKBodiesFetched": true,
+    "rows": [
+      {
+        "path": "Package.swift",
+        "bytes": 539,
+        "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+        "gitBlob": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+        "actualGitBlob": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+        "wholeBodyEqual": true,
+        "mode": "100644"
+      },
+      {
+        "path": "HostIntegration/install.py",
+        "bytes": 1994,
+        "sha256": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+        "gitBlob": "526c6ded500150988cb556b817f1931b8a890b08",
+        "actualGitBlob": "526c6ded500150988cb556b817f1931b8a890b08",
+        "wholeBodyEqual": true,
+        "mode": "100644"
+      },
+      {
+        "path": "Examples/ActionsLab/generate.py",
+        "bytes": 3869,
+        "sha256": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+        "gitBlob": "e26b0d39118a97f6a4f9d8283054a21ca5c814e6",
+        "actualGitBlob": "e26b0d39118a97f6a4f9d8283054a21ca5c814e6",
+        "wholeBodyEqual": true,
+        "mode": "100644"
+      },
+      {
+        "path": "Examples/ActionsLab/project.yml",
+        "bytes": 3747,
+        "sha256": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+        "gitBlob": "0ea71238540b91a18690c2fa2d7ba7af33489df4",
+        "actualGitBlob": "0ea71238540b91a18690c2fa2d7ba7af33489df4",
+        "wholeBodyEqual": true,
+        "mode": "100644"
+      },
+      {
+        "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+        "bytes": 2051,
+        "sha256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+        "gitBlob": "dbf720edc909f87d6af34ce4397d9c0a68a1f491",
+        "actualGitBlob": "dbf720edc909f87d6af34ce4397d9c0a68a1f491",
+        "wholeBodyEqual": true,
+        "mode": "100644"
+      },
+      {
+        "path": "Examples/ActionsLab/Info.plist",
+        "bytes": 1161,
+        "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+        "gitBlob": "be7e9fd74be7317e792562e72cb8b06816d23d9b",
+        "actualGitBlob": "be7e9fd74be7317e792562e72cb8b06816d23d9b",
+        "wholeBodyEqual": true,
+        "mode": "100644"
+      },
+      {
+        "path": "Examples/ActionsLab/Group.entitlements",
+        "bytes": 296,
+        "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+        "gitBlob": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+        "actualGitBlob": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+        "wholeBodyEqual": true,
+        "mode": "100644"
+      }
+    ],
+    "changedCompatibilityInputsOnly": [
+      "Examples/ActionsLab/generate.py",
+      "Examples/ActionsLab/project.yml"
+    ],
+    "exactCurrentGenerator": "e26b0d39118a97f6a4f9d8283054a21ca5c814e6",
+    "exactQAProject": "0ea71238540b91a18690c2fa2d7ba7af33489df4",
+    "allEmbeddedSDK12FixtureBodiesEqualActualCurrentBodies": true,
+    "allProfileSHA256ConstantsMatchActualBodies": true,
+    "independentlyReconstructedTruthTable": [
+      {
+        "generator": "SDK1f1",
+        "project": "SDK1f1",
+        "sourceHashPredicateAccepts": true
+      },
+      {
+        "generator": "SDK1f1",
+        "project": "SDK580",
+        "sourceHashPredicateAccepts": false
+      },
+      {
+        "generator": "SDK1f1",
+        "project": "SDK66117",
+        "sourceHashPredicateAccepts": false
+      },
+      {
+        "generator": "SDK580",
+        "project": "SDK1f1",
+        "sourceHashPredicateAccepts": false
+      },
+      {
+        "generator": "SDK580",
+        "project": "SDK580",
+        "sourceHashPredicateAccepts": true
+      },
+      {
+        "generator": "SDK580",
+        "project": "SDK66117",
+        "sourceHashPredicateAccepts": false
+      },
+      {
+        "generator": "SDK66117",
+        "project": "SDK1f1",
+        "sourceHashPredicateAccepts": false
+      },
+      {
+        "generator": "SDK66117",
+        "project": "SDK580",
+        "sourceHashPredicateAccepts": false
+      },
+      {
+        "generator": "SDK66117",
+        "project": "SDK66117",
+        "sourceHashPredicateAccepts": true
+      }
+    ],
+    "inventoryBoundary": "The seven-file compatibility profile is not a full native qualification. The unchanged original checkout_inputs still inventories every tracked selected SDK source and checks its actual raw body against the requested immutable Git revision."
+  },
+  "qaIdentity": {
+    "onlyCurrentProfileUsesNewBranch": true,
+    "appBundleIdentifier": "il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+    "appGroupIdentifier": "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+    "shareExtensionBundleIdentifier": "il.itorah.shortcuts.qa.sdkpr5.s3be487f3.hanlinshare",
+    "shareUITestBundleIdentifier": "il.itorah.shortcuts.qa.sdkpr5.s3be487f3.shareuitests",
+    "storageNamespace": "SystemShareQA/3be487f3",
+    "sdkHostNamespace": "sdkpr5-s3be487f3-main",
+    "SDKBindingsFromWholeAuthenticatedProject": true,
+    "groupEntitlements": {
+      "gitBlob": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+      "bytes": 296,
+      "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+      "binding": "$(ITORAH_APP_GROUP)",
+      "unchanged": true
+    },
+    "hostInfo": "Original SDK Info.plist gets the derived HanlinExtensionHost dictionary in the owned output.",
+    "extensionInfo": "Only SDK12 writes an owned HanlinMiniAppsQA-Info.plist copy with the same derived dictionary; its overlay points to that exact owned path. Canonical Info670a remains unchanged.",
+    "hostConfigurationReader": {
+      "gitBlob": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+      "bytes": 20612,
+      "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "line": 96,
+      "call": "try HanlinExtensionHostConfiguration.load()"
+    },
+    "extensionConfigurationReader": {
+      "gitBlob": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+      "bytes": 7403,
+      "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+      "lines": [
+        15,
+        16
+      ],
+      "call": "(try? .load()) ?? .init()",
+      "unchangedOriginalFallback": true
+    },
+    "canonicalFixturePins": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+        "gitBlob": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+        "bytes": 20612,
+        "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+        "gitBlob": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+        "bytes": 7403,
+        "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+        "gitBlob": "670a5714ca21df86605001138f080272e9b1cf51",
+        "bytes": 1540,
+        "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+        "gitBlob": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+        "bytes": 20009,
+        "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+      }
+    ],
+    "uiDerivedSourceCheck": {
+      "canonical": {
+        "gitBlob": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+        "bytes": 20009,
+        "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+      },
+      "derivedComputedOnly": {
+        "gitBlob": "afbf8bfc1cd4ecce5bd48b69396b4fb6f6813df9",
+        "bytes": 20021,
+        "sha256": "7971f6ed85265ef2cd93de0b7cb0b4801c3d6b17f05eeab101b01f50d71f3312"
+      },
+      "oldLiteral": "\"com.itorah.shortcuts.kit.actionslab\"",
+      "newLiteral": "\"il.itorah.shortcuts.qa.sdkpr5.s3be487f3\"",
+      "replacements": 3,
+      "names": [
+        "testSystemShareConfirmsInteractiveOutputAndUsesExactResultInNextStep",
+        "testSystemShareCancelWaitsForExactCancelledReceipt",
+        "testOrdinaryJSONStillUsesOriginalShareInbox",
+        "testShortcutsApplicationIsAvailableAndCapturesRealSystemUI",
+        "testInspectActualNewShortcutEditorForOriginalMiniAppActions",
+        "testDurableConfirmationWinsOverLateSystemCancellation",
+        "testSystemCancellationWinsBeforeNativeConfirmation",
+        "testOriginalTombstonePersistenceFailureDoesNotBecomeCancellationSuccess",
+        "testCurrentOriginalNativeActionKeepsItsAccessibilityIdentityAndResult",
+        "testInspectOriginalMiniAppActionsInActualShortcutsEditor",
+        "testOperateObservedSignedShortcutRoute"
+      ],
+      "namesPreserved": true,
+      "wholeInverse": true,
+      "sourceWrittenOrExecuted": false
+    },
+    "onlyNewDerivedFiles": [
+      "HanlinMiniAppsQA-Info.plist",
+      "HanlinShareSystemTests.swift"
+    ],
+    "outputFilesIncludingPreparation": {
+      "oldProfiles": 5,
+      "SDK12": 7
+    },
+    "prospectiveOutputIdentitiesAreNotProducerReceipts": true,
+    "nativeEntitlementsSigningInstalledAppAndDeviceCustodyPending": true
+  },
+  "tests": {
+    "oldMethods": [
+      "test_optional_adapter_has_one_shipping_owner",
+      "test_original_extension_generator_is_idempotent",
+      "test_stale_plain_share_dependency_is_rejected",
+      "test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+      "test_duplicate_adapter_declaration_is_rejected",
+      "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+      "test_optional_preparation_binds_original_targets_storage_and_producers",
+      "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources",
+      "test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+      "test_optional_preparation_accepts_complete_sdk580_profile",
+      "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+      "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles"
+    ],
+    "allOldMethodOrderBodiesAndAssertionsExact": true,
+    "originalTotalMethods": 12,
+    "currentTotalMethods": 14,
+    "originalSelectedPreparationClassMethods": 7,
+    "currentSelectedPreparationClassMethods": 9,
+    "newMethods": [
+      "test_optional_preparation_binds_complete_sdk12_qa_profile",
+      "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile"
+    ],
+    "newPositiveAssertions": [
+      "All seven receipt inputs match genuine SDK66117 bodies.",
+      "SDK and Hanlin source bytes remain unchanged.",
+      "Prepared-only flags remain false; no installer/generated host/cache appears.",
+      "Exactly seven owned preparation output names.",
+      "Host and extension share the exact QA AppGroup and original storage namespace.",
+      "Overlay preserves original include/target/dependency structure, genuine QA app identity and existing scheme.",
+      "Derived UI differs only at three quoted app-bundle literals; all11 canonical UI methods remain byte-exact otherwise.",
+      "Original app insertion hash and all four command vectors remain exact.",
+      "Each emitted output row matches the owned output's bytes and SHA256."
+    ],
+    "newNegativeSubcases": {
+      "mixedReleasePairs": 4,
+      "missingProfileFiles": 7,
+      "dirtyInputs": 2,
+      "total": 13
+    },
+    "negativeMeaning": "Each subcase uses the existing real temporary-Git fixture. Mixed/missing profiles are committed before the call; dirty cases intentionally append without commit. The real adapter must raise ValueError before creating output while preserving both tracked source vectors and leaving Generated absent. The positive case establishes that coherent SDK12 is accepted, so the rejection checks cannot be satisfied solely by rejecting the entire new release.",
+    "canonicalUIMethodCount": 11,
+    "canonicalUIAssertionsAndTimeoutsUntouched": true,
+    "executionByReviewer": false
+  },
+  "portableRoute": {
+    "originalActualRoute": {
+      "gitBlob": "c9155c5f6a622b965b9d890c5159cf8289754db2",
+      "bytes": 13862,
+      "sha256": "d9947d582b63d999c4117af4b411907458e622a4ea9bb1d36bc0cd706a4a23fc"
+    },
+    "originalActualRouteScope": "Historical seven-method preparation run only; not candidate SDK12 acceptance.",
+    "original13InputRows": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "gitBlob": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+        "bytes": 15397,
+        "sha256": "553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54",
+        "mode": "100644",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "gitBlob": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+        "bytes": 43798,
+        "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb",
+        "mode": "100644",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "gitBlob": "0a920bd9d3a11027db7566a9d2456c450f970cc7",
+        "bytes": 57398,
+        "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+        "mode": "100644",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/miniapps_extensions.py",
+        "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+        "bytes": 9346,
+        "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+        "mode": "100644",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "gitBlob": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+        "bytes": 27514,
+        "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+        "mode": "100644",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "mode": "100644",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Scripts/SDK/install.py",
+        "gitBlob": "586300f213d332fe0401a6e05743872d0a54e934",
+        "bytes": 29635,
+        "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5",
+        "mode": "100755",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Scripts/SDK/generate_manifest.py",
+        "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+        "bytes": 31443,
+        "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be",
+        "mode": "100644",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Scripts/SDK/native_artifacts.py",
+        "gitBlob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+        "bytes": 55791,
+        "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+        "mode": "100755",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+        "gitBlob": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+        "bytes": 20612,
+        "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+        "mode": "100644",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+        "gitBlob": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+        "bytes": 7403,
+        "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
+        "mode": "100644",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+        "gitBlob": "670a5714ca21df86605001138f080272e9b1cf51",
+        "bytes": 1540,
+        "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c",
+        "mode": "100644",
+        "treeIdentityExact": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+        "gitBlob": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+        "bytes": 20009,
+        "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+        "mode": "100644",
+        "treeIdentityExact": true
+      }
+    ],
+    "all13CurrentBodyBytesAndCurrentTreeModesJoined": true,
+    "all13EqualPriorActualCandidateInputs": true,
+    "pathIdentityBasis": "Scripts untruncated1464-entry subtree plus AppExtensions untruncated55-entry subtree, with full retained1524->bdfc->e862 comparisons proving these subtrees unchanged; each current source body was fetched and hash-checked. Product preimages were also fetched directly at e862.",
+    "originalSourceBytes": 324313,
+    "sameFinalTestForRedAndGreen": true,
+    "baseline": {
+      "adapterGit": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+      "testGit": "115d79b8b7269a6c86218aa7eefb61fad24532ff",
+      "sourceFiles": 13,
+      "sourceBytes": 339453,
+      "expectedMethods": 9,
+      "expectedPass": 8,
+      "expectedErrors": 1,
+      "expectedMessage": "Unsupported or incomplete original SDK input profile",
+      "originalRaiseLine": 145,
+      "predictedFailureLocation": "Only the new coherent SDK12 positive method; no import or missing-fixture failure is expected.",
+      "actualResult": null
+    },
+    "candidate": {
+      "adapterGit": "d8be3f302cbfa7d9f76805591a424667e1e3dd47",
+      "testGit": "115d79b8b7269a6c86218aa7eefb61fad24532ff",
+      "sourceFiles": 13,
+      "sourceBytes": 341548,
+      "expectedMethods": 9,
+      "expectedPass": 9,
+      "expectedErrors": 0,
+      "actualResult": null
+    },
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "OptionalSystemSharePreparationTests",
+      "-v"
+    ],
+    "cwd": "Root-owned genuine13-input fixture with original paths",
+    "currentPythonGitOwnerAndResourcesRequireRootQualification": true,
+    "fullModule14IsNotThe13InputSelectedClassRoute": true,
+    "noNewRunnerOrSyntheticSuccessReceipt": true,
+    "originalGenerateFlagNotInvokedByThisRoute": true
+  },
+  "acceptanceBoundaries": {
+    "sourcePeerClear": true,
+    "portableSDK12ResultsAccepted": false,
+    "originalInstallersOrXcodeGenExecuted": false,
+    "canonicalProductionSwiftEdited": false,
+    "SDKNative27PlusIsolation1Accepted": false,
+    "SDKActionsSystem2Accepted": false,
+    "ShareSystem11Accepted": false,
+    "actualSignedShortcutsRouteAccepted": false,
+    "freshQAAppGroupEntitlementsAndDeviceCustodyAccepted": false,
+    "hostOrWorkflowExecutionByReviewer": false,
+    "refMutationByReviewer": false,
+    "resourceDeviceOrNativeGrant": false
+  },
+  "reviewerActions": {
+    "fullGitAndPathReads": true,
+    "pureTextHashJSONAndStrictPatchComparisons": true,
+    "productImportsOrASTOrCompilation": 0,
+    "tests": 0,
+    "hostCommands": 0,
+    "workflowDispatches": 0,
+    "refWrites": 0
+  },
+  "correctionsRequested": [],
+  "diagnostics": {
+    "authorMetadataOnlyBoundaryCorrectionRetained": "One author pre-create text-span check initially included a following module fixture dictionary in the fifth old method span. The boundary was corrected; both candidate bodies remained unchanged and no Git create/host/test occurred in that failed metadata check.",
+    "noSourceChangeAfterOperativeClear": true
+  }
+}

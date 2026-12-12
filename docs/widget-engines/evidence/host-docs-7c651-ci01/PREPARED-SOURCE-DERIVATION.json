@@ -1,0 +1,1059 @@
+{
+  "schemaVersion": 1,
+  "kind": "CURRENT_HOST_PREPARED_SOURCE_DERIVATION_AND_EXPECTED_ARCHIVE_MAPPING",
+  "reviewer": "/root/presentation_sdk",
+  "verdict": "DERIVED_EXPECTATIONS_COMPLETE_CURRENT_INNER_BYTE_COMPARISON_PENDING",
+  "source": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "base": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+    "current": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+    "currentTree": "d92293ba23fcf096f4fa9a16693290964ef1872d",
+    "run": 48824027610,
+    "job": 150120269089,
+    "artifact": 16544421348
+  },
+  "basis": {
+    "historicalCompleteNestedReceipt": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b2040155745361741eabe365c54090c1185cca80",
+      "bytes": 29270,
+      "sha256": "de437e0db521b67223fd286dad3eea19ad53a1893b2ca8eb6e74054c9cf5d5b3"
+    },
+    "historicalOrderedInputs": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "43b8567ec84ef48375adfb378286ab71d2e60411",
+      "bytes": 78357,
+      "sha256": "a06f86ed9eb99541673e17c5faa7757757e3d1d55e0aa57db8064d32afa4549d"
+    },
+    "actualCurrentSourcePatch": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "f9c76dbac63283e99262bd448b2eee20d93209cf",
+      "bytes": 38501,
+      "sha256": "39f1778a91b553d36a39b81b40a6772e8fb2a8efa080ef868f9ed8a4df2b774d"
+    },
+    "actualCurrentGuideReport": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "47c7678ec75986c27a9be56cc3b8f79f71b3e78e",
+      "bytes": 21475,
+      "sha256": "88e7b4bda6b4e001f6b823ff8c301c47451fe4ca2c9e5bf60fb3cc60e469981f"
+    },
+    "currentOuterCustodyPeer": {
+      "gitBlob": "5a52f18c37b6183f742c86668cd5471b9e588ce9",
+      "bytes": 16732,
+      "sha256": "02a8d2a3aa383f5933d314eaf5b81c492386d01f4c4e8b1b8b3a135238fad260"
+    }
+  },
+  "originalFingerprint": {
+    "path": "Scripts/MiniApps/stage-sdk.mjs",
+    "gitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+    "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3",
+    "fixedPaths": 53,
+    "scanRoots": 14,
+    "mechanism": "Original inputReceipt emits unique ordered {path,sha256} rows and hashes exact JSON.stringify. The historical ordered bytes are reused; only four actual generated-document hashes are replaced. No --fingerprint process was run by this review."
+  },
+  "completeGitPathImpact": {
+    "sourceBase": "510cb49d05aa4d5a4e31366de9fab3fca373fb59",
+    "sourceHead": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+    "comparisonIdentity": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/510cb49d05aa4d5a4e31366de9fab3fca373fb59...7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+      "bytes": 1075173,
+      "sha256": "55776e6571e1492dc94cc7ba7df8b82c0424408db44973662c58a7c5edefff64"
+    },
+    "checks": {
+      "exactBase": true,
+      "exact4Commits": true,
+      "under300FileComparisonLimit": true,
+      "noRenamesDeletes": true,
+      "noHistoricalInputChanged": true,
+      "noEligibleFixedOrScannedPathChanged": true
+    },
+    "changes": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "status": "modified",
+        "currentGitBlob": "aab0ba29cd7ae465df3332f393064851e726f327",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": false,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "status": "modified",
+        "currentGitBlob": "7437fecf7c8effc56d6eb93678fa6744228f7397",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": false,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+        "status": "modified",
+        "currentGitBlob": "58266c2b6813ce32b12443fbca7307e696cfc6fa",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": false,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+        "status": "modified",
+        "currentGitBlob": "e0f877ddd177d5fb5c351e2496e7636991b5edcb",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": false,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "AI_HLYTests/HanlinA2UIPublicConsumerTests.swift",
+        "status": "modified",
+        "currentGitBlob": "67cc22e2b3227cdcc1d03c53c00f1613ef167346",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": false,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+        "status": "modified",
+        "currentGitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": false,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+        "status": "modified",
+        "currentGitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": false,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/README.md",
+        "status": "added",
+        "currentGitBlob": "055cc9daef69288900e300b5462ce01ee181dcfd",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+        "status": "added",
+        "currentGitBlob": "32f9a88a88d4790a8030adeda06b2435fd6d81eb",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json",
+        "status": "added",
+        "currentGitBlob": "2b9e24da663bdfcb1fe6d9bb48beaecd3250c106",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/acceptance/expo-type-declarations/corrections.json",
+        "status": "added",
+        "currentGitBlob": "b1ae37a9280f9215026534f3370008b392cfc096",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/actual-source-commit.txt",
+        "status": "added",
+        "currentGitBlob": "a075097244108900921c29327542778aedb66114",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/disk-usage.txt",
+        "status": "added",
+        "currentGitBlob": "88dc2e9c9fad95733413671b12d2f45792d851f6",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/documentation-check.log",
+        "status": "added",
+        "currentGitBlob": "4457f4268114df5599a37e570bafebd292b06640",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/input-hashes.txt",
+        "status": "added",
+        "currentGitBlob": "f04a4656d36104d81d37297148396ddf26de97ba",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/miniapp-documentation-snippets.json",
+        "status": "added",
+        "currentGitBlob": "e1b9334f87813185ed46d4b392a2321580792df7",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/node-version.txt",
+        "status": "added",
+        "currentGitBlob": "13bbaed213cc275ed305da4967fd80497031c8a5",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/npm-version.txt",
+        "status": "added",
+        "currentGitBlob": "326ba189b4705d73b0ef34ce129b7e1291422da9",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/prepare-host.log",
+        "status": "added",
+        "currentGitBlob": "e510910d86f38e7830e06e8dd66a331d02f85b35",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/run-identity.txt",
+        "status": "added",
+        "currentGitBlob": "18087faf151697e667feaf803050c894a934e3b4",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/source-changes.patch",
+        "status": "added",
+        "currentGitBlob": "3db275f367def6a6aece200bbf6215f78db1c606",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host-validation/source-status.txt",
+        "status": "added",
+        "currentGitBlob": "ac4fa0f2c4f2fddc6218b9d539ac3361f76f4a2d",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host/host-metadata.json",
+        "status": "added",
+        "currentGitBlob": "3de7dda1438cc2c6bb4d5e9016217d8ce9a1094b",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/artifact/build/runtime-host/runtime-host.sha256",
+        "status": "added",
+        "currentGitBlob": "5fadfbb81bd9cf0425fa5be29910689f77309936",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/independent-review.json",
+        "status": "added",
+        "currentGitBlob": "c578167539c9f8fce7763cf5b7bb4de609013db8",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/miniapp-sdk.json",
+        "status": "added",
+        "currentGitBlob": "0b81ae84aa44863766ca4c62ed390be68750c375",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/nested-archive-index.json",
+        "status": "added",
+        "currentGitBlob": "cc33b3e356dfcbf27b8566358d3c2e1d92e98bbb",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/nested-payload-readback.json",
+        "status": "added",
+        "currentGitBlob": "b2040155745361741eabe365c54090c1185cca80",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/outer-artifact-readback.json",
+        "status": "added",
+        "currentGitBlob": "69b4e66820366bf75d5f127b471de9f9a0a850c5",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/provider.json",
+        "status": "added",
+        "currentGitBlob": "d39729dfb3c4f9e2274771330d35badf277b5f22",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/raw-job.log",
+        "status": "added",
+        "currentGitBlob": "81d5b21b9bc808bc32ab696f50d735bcb0e0badc",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/host-only-ci-48789633272/sdk-source-inputs.json",
+        "status": "added",
+        "currentGitBlob": "43b8567ec84ef48375adfb378286ab71d2e60411",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/public-npm-cache-retirement-20261211/RESULT.json",
+        "status": "added",
+        "currentGitBlob": "6f0be456f00f10f53419577eed9d12a4ec878dea",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/public-npm-cache-retirement-20261211/actual-controller.py",
+        "status": "added",
+        "currentGitBlob": "33faeee443da12db9cd88a243888cc8255de6711",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/public-npm-cache-retirement-20261211/anonymous-url-qualification.json",
+        "status": "added",
+        "currentGitBlob": "4e4bf6631395ee0034fc8fca595da160fa9e08cb",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/public-npm-cache-retirement-20261211/independent-closure.json",
+        "status": "added",
+        "currentGitBlob": "3e3dfd42e6c4ff0d0b946f825b241d6b591fb6fa",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/public-npm-cache-retirement-20261211/installed-helper-closure.json",
+        "status": "added",
+        "currentGitBlob": "36b917b983edb56b7c2f6c567426fac94e52f794",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/public-npm-cache-retirement-20261211/original-remover-source.json",
+        "status": "added",
+        "currentGitBlob": "8705d798ebbcf80319373707cdc310c00098240e",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/public-npm-cache-retirement-20261211/qualified-plan.json",
+        "status": "added",
+        "currentGitBlob": "f2eb5160bf300c06f0f0716957d6f5591595f4c4",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/sqc-catalog-source-intake01/author-review.json",
+        "status": "added",
+        "currentGitBlob": "e6e8fd29bd0aac3af74fdc16371a3eccf65bb8bc",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/sqc-catalog-source-intake01/changes.patch",
+        "status": "added",
+        "currentGitBlob": "e8d2f4bdbadf644e4877c7a9cabb07b78a909133",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/sqc-catalog-source-intake01/original-independent-source-review.json",
+        "status": "added",
+        "currentGitBlob": "38262eede644ca7b671c8c600956a7829b3f6eb4",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/sqc-catalog-source-intake01/root-integration-review.json",
+        "status": "added",
+        "currentGitBlob": "61e075fa87b457ea15c7f0e93e549251126524c1",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/sqc-catalog-source-intake01/source-receipt.json",
+        "status": "added",
+        "currentGitBlob": "233211ac1ed20a6bdf302aa746da60510a1ccb7e",
+        "fixed": false,
+        "roots": [
+          "docs/miniapp-sdk"
+        ],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/AUTHOR-READBACK.json",
+        "status": "added",
+        "currentGitBlob": "ef1e0fd53b3c8a7091b58aaa3544ba2b2240281b",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/BASELINE.stderr.log",
+        "status": "added",
+        "currentGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/BASELINE.stdout.log",
+        "status": "added",
+        "currentGitBlob": "a72d0fcfb1679c2ab27b5ee3646d2071d617189b",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/CANDIDATE.stderr.log",
+        "status": "added",
+        "currentGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/CANDIDATE.stdout.log",
+        "status": "added",
+        "currentGitBlob": "9ea98c59f0c9d5bf96b1b02cfcaf4d96042d8e37",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PEER-ACTUAL.json",
+        "status": "added",
+        "currentGitBlob": "15573488086771c6e6bea8aa9407eaa3a6ac2f04",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PEER-INTEGRATION.json",
+        "status": "added",
+        "currentGitBlob": "aaf3ae3f3faa6a838fbdc5364ca48b1fb4c4ac5a",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PEER-RUNNER.json",
+        "status": "added",
+        "currentGitBlob": "8740c05153f7434f10bfff61268ba4beb935d4e4",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PEER-SOURCE.json",
+        "status": "added",
+        "currentGitBlob": "24a1b24984004294518cc7224c6132ddfdb3e001",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PHYSICAL.json",
+        "status": "added",
+        "currentGitBlob": "9e9ee3f29c257574f80e99c4426f31a5280be044",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/PROVIDER.json",
+        "status": "added",
+        "currentGitBlob": "b9ccb78e91746ee0bf1243bedba3c31f57e915ae",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/README.md",
+        "status": "added",
+        "currentGitBlob": "f1e2cf3e1df073fad1815cc9f3fe427c16044342",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/RESULT.json",
+        "status": "added",
+        "currentGitBlob": "414e0d3d0105b612d90e2c6c4a28d38e3f96cce8",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/ROOT-ACCEPTANCE.json",
+        "status": "added",
+        "currentGitBlob": "6bf1cf6023ebaeacb83f13e7b183ca5215ec14e7",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/RUN.py",
+        "status": "added",
+        "currentGitBlob": "7b0e206296d726062d1399322317ffdfa5566ea9",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/RUNNER-NODE-BINDING.json",
+        "status": "added",
+        "currentGitBlob": "86ba06144ef3f3154345b848ed0dae357309f2cf",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/RUNNER-SOURCE.json",
+        "status": "added",
+        "currentGitBlob": "a3d384113e90d9e872d334470954ec3e87672e98",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/RUNTIME-QUALIFICATION.json",
+        "status": "added",
+        "currentGitBlob": "6aa1945f8e41a4f0595f8eacc21d6549355fcf52",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/SOURCE-RECEIPT.json",
+        "status": "added",
+        "currentGitBlob": "443b52ea33858cccb9b686b6daf78915f19d5994",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      },
+      {
+        "path": "docs/widget-engines/evidence/native-loader-alias-intake01/SOURCE.patch",
+        "status": "added",
+        "currentGitBlob": "7f6ec8f630fe2dc97e460696e8648e7a4f74af40",
+        "fixed": false,
+        "roots": [],
+        "excludedEvidence": true,
+        "recordedHistoricalInput": false,
+        "eligible": false
+      }
+    ],
+    "counts": {
+      "allChanges": 64,
+      "excludedEvidence": 57,
+      "otherSource": 7
+    }
+  },
+  "currentPatch": {
+    "pathCount": 4,
+    "strictHunks": 43,
+    "preimagesAndDerivedPostimages": [
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+        "preimageGit": "f70ddd12523c9e2658132fbeac3af9e9a2cd5e88",
+        "preimageBytes": 151631,
+        "preimageSHA256": "2fe8145f2c0db68891bd73546c0b494b6bf95e5abf79320d154da4a0c89a5f86",
+        "gitBlob": "882ab0a0ee9de4e1112de7e3259db75be45ff9f9",
+        "bytes": 151635,
+        "sha256": "74dc1beb01754a35295b538224b99465ac278b3fd5a073a20a5ccc8dae7feef6",
+        "hunks": 6,
+        "strictForwardExact": true,
+        "strictReverseExact": true,
+        "origin": "Pure source reconstruction from the actual full provider patch; not a new producer output or host execution."
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+        "preimageGit": "26d82962a7b6b8ce7a9b1406a7f921f4bc36108b",
+        "preimageBytes": 244753,
+        "preimageSHA256": "abff65480b635ea22745a8ff8dcf1fa980166cedeff97abd5ed43806efc33a33",
+        "gitBlob": "ebab05bec7d443bb6e8ab8ea2f9869cba8c3d1e0",
+        "bytes": 244753,
+        "sha256": "8a1747ed047422159a0973a5512113df7d092efda9ea07b8641a578ff6023cba",
+        "hunks": 2,
+        "strictForwardExact": true,
+        "strictReverseExact": true,
+        "origin": "Pure source reconstruction from the actual full provider patch; not a new producer output or host execution."
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+        "preimageGit": "a3b3fe7bdcb0e5bc58fdb9cd275438e56852a265",
+        "preimageBytes": 57099,
+        "preimageSHA256": "b6d409e6935f4e9ba07309024a3a4a7354631f7a580d8c23a33d18499061cece",
+        "gitBlob": "fc092cf88c47d96f30e85d6c97f52290df9447ce",
+        "bytes": 57099,
+        "sha256": "5cf4fb70965f1f35f4ba0fbd14869299ec268b4b02f6499cecbc2c8ab877acd7",
+        "hunks": 1,
+        "strictForwardExact": true,
+        "strictReverseExact": true,
+        "origin": "Pure source reconstruction from the actual full provider patch; not a new producer output or host execution."
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "sourceCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+        "preimageGit": "40612faf5dbdd826443d8b4ec2cdf04c202d705b",
+        "preimageBytes": 605146,
+        "preimageSHA256": "f4dc4e9ef31c2de5812a4e0757e2c0b5d6dc5c6000cd16f545a4e92fbc61360b",
+        "gitBlob": "fb569199375f43fbeb316ea5770aedef5a7549fe",
+        "bytes": 605150,
+        "sha256": "21f600c7a7d3f7f55e0ed0f0bab51aa301de129d9632bc21eaf00eb339932655",
+        "hunks": 34,
+        "strictForwardExact": true,
+        "strictReverseExact": true,
+        "origin": "Pure source reconstruction from the actual full provider patch; not a new producer output or host execution."
+      }
+    ],
+    "allStrictForwardAndReverseChecksPass": true,
+    "statusMatchesExactlyFourPaths": true,
+    "postimageProvenance": "Each complete body was reconstructed solely from the actual current provider diff and the exact current Git preimage. Each Git index before/after prefix and all hunk counts/context were checked. The resulting immutable bodies are expected current archived bytes, pending direct inner comparison."
+  },
+  "canonicalInputDerivation": {
+    "rows": 466,
+    "changedRows": [
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "sha256": "8a1747ed047422159a0973a5512113df7d092efda9ea07b8641a578ff6023cba"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "sha256": "5cf4fb70965f1f35f4ba0fbd14869299ec268b4b02f6499cecbc2c8ab877acd7"
+      },
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "sha256": "74dc1beb01754a35295b538224b99465ac278b3fd5a073a20a5ccc8dae7feef6"
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "sha256": "21f600c7a7d3f7f55e0ed0f0bab51aa301de129d9632bc21eaf00eb339932655"
+      }
+    ],
+    "unchangedRows": 462,
+    "oldCanonicalSHA256": "a06f86ed9eb99541673e17c5faa7757757e3d1d55e0aa57db8064d32afa4549d",
+    "currentCanonicalSHA256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+    "expectedFromActualGuide": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+    "exact": true,
+    "encoding": "Exact original ordered JSON.stringify({path,sha256}[]) with only four actual prepared document hashes replaced",
+    "sourceMembershipProof": {
+      "exactBase": true,
+      "exact4Commits": true,
+      "under300FileComparisonLimit": true,
+      "noRenamesDeletes": true,
+      "noHistoricalInputChanged": true,
+      "noEligibleFixedOrScannedPathChanged": true
+    },
+    "widgetRowsUnchangedByConstruction": true,
+    "currentDescriptorRowsPending": true
+  },
+  "publishedPayloads": [
+    {
+      "role": "derived-prepared-document",
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "gitBlob": "882ab0a0ee9de4e1112de7e3259db75be45ff9f9",
+      "bytes": 151635,
+      "sha256": "74dc1beb01754a35295b538224b99465ac278b3fd5a073a20a5ccc8dae7feef6",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "derived-prepared-document",
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "gitBlob": "ebab05bec7d443bb6e8ab8ea2f9869cba8c3d1e0",
+      "bytes": 244753,
+      "sha256": "8a1747ed047422159a0973a5512113df7d092efda9ea07b8641a578ff6023cba",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "derived-prepared-document",
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "gitBlob": "fc092cf88c47d96f30e85d6c97f52290df9447ce",
+      "bytes": 57099,
+      "sha256": "5cf4fb70965f1f35f4ba0fbd14869299ec268b4b02f6499cecbc2c8ab877acd7",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "derived-prepared-document",
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "gitBlob": "fb569199375f43fbeb316ea5770aedef5a7549fe",
+      "bytes": 605150,
+      "sha256": "21f600c7a7d3f7f55e0ed0f0bab51aa301de129d9632bc21eaf00eb339932655",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "expected-ordered-sdk-source-inputs",
+      "path": "EXPECTED-SOURCE-INPUTS.json",
+      "gitBlob": "2bc34333e6ea313534ce1ccacf908e4356ac81b8",
+      "bytes": 78357,
+      "sha256": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2",
+      "fullReadbackExact": true
+    }
+  ],
+  "completeArchiveSourceMapping": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "3578d79f5a9a1f64a340f7094326df2fb25b60fa",
+    "bytes": 33773,
+    "sha256": "f27dc5a89ea12c91be95297cd166f2745826bad05574579aef8a2d6d2e30596a",
+    "fullReadbackExact": true,
+    "guideRows": 27,
+    "unchangedGuides": 25,
+    "preparedChangedGuides": 2,
+    "HostRows": 48,
+    "topLevelMjs": 42,
+    "otherHostFiles": 6,
+    "HostChangedFromOldProof": 1,
+    "currentHostGitDirectorySetExact": true,
+    "scope": "Exact complete guide and Host path/byte/hash/Git mapping; actual current archive joins remain pending."
+  },
+  "fivePreparedWidgetRows": [
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle",
+      "sha256": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json",
+      "sha256": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist",
+      "sha256": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json",
+      "sha256": "930fa2685c39e238da2ff557a6653bc7530a5a64edc9166b63dd720b410c01d0"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt",
+      "sha256": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06"
+    }
+  ],
+  "guideReportJoin": {
+    "checks": {
+      "all31UniqueRows": true,
+      "allInventoryIds": true,
+      "counts14Source7JSON10Excluded": true,
+      "all4ProjectsPass": true,
+      "SDKReportHashJoin": true,
+      "sourceControlsExact": true,
+      "allSixSourceGuideHashesHistoricalExact": true,
+      "all31SnippetAndContextHashesHistoricalExact": true,
+      "exclusionsAndNativeBoundaryExact": true
+    },
+    "completeHistoricalToCurrentReportDelta": [
+      {
+        "path": "/sdk/manifestSHA256",
+        "before": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+        "after": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3"
+      },
+      {
+        "path": "/sdk/inputSHA256",
+        "before": "a06f86ed9eb99541673e17c5faa7757757e3d1d55e0aa57db8064d32afa4549d",
+        "after": "4de3646de5617a79417c653f152e1567e107fb32523b71894932bd7cf8a560d2"
+      },
+      {
+        "path": "/checkerInputs/2/sha256",
+        "before": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+        "after": "5bdb3aa546f65722ef566a40101bd1740ced0dd6d5bc37ce29ba9b53985135ed"
+      },
+      {
+        "path": "/projects/0/validation/sourceRoot",
+        "before": "/tmp/hanlin-guide-check-rooJmg/expo-guide",
+        "after": "/tmp/hanlin-guide-check-ejHzdi/expo-guide"
+      },
+      {
+        "path": "/projects/0/validation/sdk/manifestSHA256",
+        "before": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+        "after": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3"
+      },
+      {
+        "path": "/projects/1/validation/sourceRoot",
+        "before": "/tmp/hanlin-guide-check-rooJmg/nativescript-guide",
+        "after": "/tmp/hanlin-guide-check-ejHzdi/nativescript-guide"
+      },
+      {
+        "path": "/projects/1/validation/sdk/manifestSHA256",
+        "before": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+        "after": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3"
+      },
+      {
+        "path": "/projects/2/validation/sourceRoot",
+        "before": "/tmp/hanlin-guide-check-rooJmg/scriptwidget-guide",
+        "after": "/tmp/hanlin-guide-check-ejHzdi/scriptwidget-guide"
+      },
+      {
+        "path": "/projects/2/validation/sdk/manifestSHA256",
+        "before": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+        "after": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3"
+      },
+      {
+        "path": "/projects/3/validation/sourceRoot",
+        "before": "/tmp/hanlin-guide-check-rooJmg/scriptwidget-controls",
+        "after": "/tmp/hanlin-guide-check-ejHzdi/scriptwidget-controls"
+      },
+      {
+        "path": "/projects/3/validation/sdk/manifestSHA256",
+        "before": "96de61af712ad2455d10f3544f1290a726609271e17c8605f7f6ce2877824c9f",
+        "after": "74052072c0c0744fe1cf14e8f32e91ac342b97e8e724164706e6a554a3958bc3"
+      }
+    ],
+    "scope": "Current report has 31 exact inventoried records: fourteen source, seven JSON and ten explicitly excluded. Four actual typechecking projects passed. All six source-guide hashes and all snippet/context hashes are unchanged from the historical verified guide set; current authoring implementation hash is 5bdb3aa5 and all SDK hashes are current.",
+    "sourceTypecheckOnly": true,
+    "nativeLaunch": "NOT_RUN",
+    "newAcceptanceForTheTwoExcludedContextualFragments": false
+  },
+  "importantLimits": [
+    "The historical b204 scope did not independently fetch every unarchived source-input body. This derivation retains that limit; it adds complete Git-path impact and current actual patch evidence, not a retrospective all-body fetch claim.",
+    "The 64-path Git comparison includes four commits, seven changed product/test paths outside SDK input roots and fifty-seven excluded evidence paths. It establishes no eligible tracked source membership/blob change, not a current physical checkout or managed-resource observation.",
+    "The derived input vector has exactly 462 unchanged rows and four changed document rows. Its SHA equals the actual current guide-reported SDK inputSHA256. The five managed Widget rows remain the old authenticated hashes in this vector; actual current descriptor rows must be compared exactly before closing that join.",
+    "The new collector must compare the complete actual descriptor.sourceInputs ordered bytes to the published 78,357-byte vector, and stream-check every nested file plus exact SDK declared-set/no-extra membership.",
+    "The four complete reconstructed document bodies and both Markdown guide mappings must match actual archive entries. Their publication does not itself assert that comparison has run.",
+    "Original 02d345 runtime_host_archive.py validate remains available and unchanged. An unrecoverable historical inspection wrapper is not a product acceptance prerequisite; any explicitly new data-only collector is separately reviewed without claiming original-wrapper identity.",
+    "Current Host membership is old forty-eight rows with only miniapp-authoring.mjs updated to 7437fecf7c8effc56d6eb93678fa6744228f7397/105489 bytes/5bdb3aa5. The Test module is not shipped as a top-level Host payload; actual354 result remains its separate current-source evidence.",
+    "Host metadata sourceInputsHash is not SDK inputSHA256. No full process.versions-based Host fingerprint recomputation, Mac importer eligibility, native outcome, artifact publication or durable encrypted-archive restoration is claimed.",
+    "No source hydration, product import, validator execution, producer/test replay, host call, reference mutation or grant was performed. Current 128 MiB tmpfs custody is unchanged; any new materialization remains separately admitted by Root."
+  ]
+}

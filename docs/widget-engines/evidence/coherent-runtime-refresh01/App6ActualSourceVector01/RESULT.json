@@ -1,0 +1,315 @@
+{
+  "status": "SOURCE_VECTOR_DIFFERENCE",
+  "at": "2026-12-11T08:42:36.411408+00:00",
+  "run": 48732088222,
+  "head": "457f9202488acc54f914d7513b21c25b665907d0",
+  "artifact": {
+    "id": 16495820634,
+    "bytes": 1562348,
+    "sha256": "55658863215acbbf06a29f314f7d050bee071f751ae4c698818b91e9e06e19c6",
+    "gitBlob": "e1627723f9ea07a25a95134375cef319a5ba832a"
+  },
+  "acceptedMap": "222d4484030f6e4cb703d76bc6c1d35b572fa2df",
+  "mapTotalFiles": 266,
+  "expectedPackagesFiles": 245,
+  "expectedPackagesBytes": 7342991,
+  "tar": {
+    "bytes": 1501502,
+    "sha256": "59eb8e9002161bdf244e7967ee96da74b9a97249b5171b04841196b7203ba5b3",
+    "regularMembers": 257,
+    "regularBytes": 7398966,
+    "directoryMembers": 66
+  },
+  "missing": [],
+  "mismatch": [
+    {
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+      "expected": {
+        "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "mode": "100644",
+        "bytes": 72005,
+        "sha256": "a8c897fe4b3d57b5941848b5a53e7dae052a7e1f5b5935977ba1840443a1a257",
+        "gitBlob": "0c7326e1f9e4dbbb0571252962d269188de9d439"
+      },
+      "actual": {
+        "archivePath": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "bytes": 72191,
+        "sha256": "bbaa66584bfab5da624be739a38d25925dc0a5932dec7f26006ee9e936116510",
+        "gitBlob": "04f06533142fa5b9b170d3c786e4cbb8404ab8ce",
+        "archiveMode": "0o644"
+      }
+    }
+  ],
+  "extraResolverPaths": [
+    {
+      "archivePath": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+      "bytes": 823,
+      "sha256": "c90034d285f408471a9e8eb40e5acc1456ac87351b16cf4f2d7f56eaab83da3f",
+      "gitBlob": "cae158f7d07f4042a6d296e9188ba418d0a24619",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "bytes": 1217,
+      "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "gitBlob": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptHostVersions.swift",
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptHostVersions.swift",
+      "bytes": 236,
+      "sha256": "caee618f90412968d0390d1cee3c9938417de019fa64a372f70a3ac2682e8d78",
+      "gitBlob": "4967c0af4a8c47fdb64c4bff61a68e98300c8337",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+      "bytes": 487,
+      "sha256": "408025776111e4aedb83158b098e81752b1bd6679b55b86b10a84bcc4f3080e0",
+      "gitBlob": "62e5d48b30dd85c1dee68137a2f58a3d93b4b777",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+      "bytes": 3268,
+      "sha256": "c66e96d29ba0c11a6859c62fbad3362c190b3c3c0e0d7555770e91de3965842a",
+      "gitBlob": "29cf1500061f6001495649a151b109e8b2c17a10",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+      "bytes": 6428,
+      "sha256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+      "gitBlob": "36b77ae20959666bf2b714a08284e9fa3ce35a31",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+      "bytes": 248,
+      "sha256": "e1e949bc586fb685e656ccc59cec7ea27d3b4b903dc12b9567bfffd61d732a79",
+      "gitBlob": "a55a83727b572ed02af09fb3ca27007030b8aa2c",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+      "bytes": 443,
+      "sha256": "6b4b3ec4bd7d4a1ec30f25d7fd5353af4a668fce7a104a1f9fcf87ec5a142ba8",
+      "gitBlob": "6af5fd8003a4e89830875758685fae1f8e4649a6",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinExpoUI/package.json",
+      "path": "Packages/HanlinExpoUI/package.json",
+      "bytes": 455,
+      "sha256": "e4abf6282f18dd151809ce18256dc5ef7a2bf1455154eca1f6307bc040d9fb72",
+      "gitBlob": "7a157000f7304291a9e3343be70a3d62101487e0",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+      "path": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+      "bytes": 39971,
+      "sha256": "ebde2d4737bd8c82ba81e4d968171bb214426956e323666ebc7592211da1a62c",
+      "gitBlob": "ff89f3b3ef10cb4d4758c61bfc9392dc5b5c4680",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinExpoNativeAPIJS/package.json",
+      "path": "Packages/HanlinExpoNativeAPIJS/package.json",
+      "bytes": 430,
+      "sha256": "6c435deb944e4e81296404ea66162475f472c0021baac69ea1bc866bb356557a",
+      "gitBlob": "66074fc81adcc0280145ac80391f897e8599e107",
+      "archiveMode": "0o644"
+    },
+    {
+      "archivePath": "Packages/HanlinExpoNativeAPIJS/src/index.ts",
+      "path": "Packages/HanlinExpoNativeAPIJS/src/index.ts",
+      "bytes": 1783,
+      "sha256": "000de857839c76e86a426123d4bce30f0b56854f7655d4021342b2d932b98390",
+      "gitBlob": "38d905afc6ffe584c465b6a8ca1f1dee2fa0f2a9",
+      "archiveMode": "0o644"
+    }
+  ],
+  "outsidePackagesAcceptedMap": [
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/async-require-stub.ts",
+      "mode": "100644",
+      "bytes": 986,
+      "sha256": "5bb3c7f4e1bdc4d967bed7b42f098c2d3ad57ae7eb70d544ab04d330179b72ae",
+      "gitBlob": "6fb0795b13bac7172a9298beb2768a58f21298a9"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/decorator.ts",
+      "mode": "100644",
+      "bytes": 2046,
+      "sha256": "ed1164cb0588fa8a54d28f213da77c38ca1580770d4b884a2a780c7eacf4cd77",
+      "gitBlob": "8b82ecd70bea21c55028ef230bb1ca8d9933360e"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/expo-modules-core-stub.ts",
+      "mode": "100644",
+      "bytes": 46,
+      "sha256": "3712df959df0f33381c99feacbed6e0f3e0b65140ecffff5f41c32ed6dfe3353",
+      "gitBlob": "2751fe1727023904cfa3e21fdec44b180bdc2083"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/expo-stub.ts",
+      "mode": "100644",
+      "bytes": 782,
+      "sha256": "223e513b9b1d3ad6ea96e0124a61ebf70609e2735018488892b8fe64ee7cc7d9",
+      "gitBlob": "6a6eceb10ab3ad0823d4e96b30bcb0382faa571c"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/index.ts",
+      "mode": "100644",
+      "bytes": 4350,
+      "sha256": "de00004c39274f4f079d0b87d831b610d89199e6a25c3d65f465582048bffca6",
+      "gitBlob": "f063f35c1a6cbdd594e034d30bb2ec8f49a96ce8"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/jsx-runtime-stub.ts",
+      "mode": "100644",
+      "bytes": 652,
+      "sha256": "205dd31fd749c1227557cf9ff74623e4f272a0fc2a4d431fc5aa9a0731d25719",
+      "gitBlob": "724e7387a9658d7338485b4f2204b1c4c8b58f6b"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/layout-registry-entry.js",
+      "mode": "100644",
+      "bytes": 192,
+      "sha256": "9c8e903b1ae5040a6d4d7e9a3e4ddc04d243c10a9fde8f066420508e23bacc21",
+      "gitBlob": "a112a0f90925a94089c270f8f8821d094b01d240"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/layout-registry-stub.ts",
+      "mode": "100644",
+      "bytes": 1360,
+      "sha256": "f9944fbf5cc3769a1d6a1d5d4e9dc8d50fab2ba1f11aee5a2dd6c6f019a14502",
+      "gitBlob": "d15700156283d8adb32c343ae8608acf78f44e41"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/modules/expo-ui.ts",
+      "mode": "100644",
+      "bytes": 766,
+      "sha256": "08e3941a93d4885ed6c606d0fc8b11dae1b85046639701c661ddc0a544622788",
+      "gitBlob": "e34fcdebc4cbc0f49316c3103ae36fca70674899"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/react-native-stub.ts",
+      "mode": "100644",
+      "bytes": 1145,
+      "sha256": "e977e6647f6790ff6a8f81ab113d4a7b10ea02654dc6f32c3a2b6b24e2765add",
+      "gitBlob": "736bc40c2b12bd80b7b34465fde8b3416f30bec2"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/react-stub.ts",
+      "mode": "100644",
+      "bytes": 3885,
+      "sha256": "e4766a01d0aa515f4e74a6805e908d7668a2a61a307a4f89da1bd141735d3b71",
+      "gitBlob": "961dc4a5ff675b48a5de344f7b2c09693fc648cc"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/ui-globals.android.ts",
+      "mode": "100644",
+      "bytes": 94,
+      "sha256": "70cab0c6961b51a4d6126b642310d2ca76803941aaeaf95e988de0d348b7fffd",
+      "gitBlob": "ee9d1e1cf71a2bebabbcfac2a1aa28add9c84158"
+    },
+    {
+      "path": "Scripts/Widgets/vendor/expo-widgets/bundle/ui-globals.ts",
+      "mode": "100644",
+      "bytes": 80,
+      "sha256": "20acca5a89abaa3e802a72f72cf28b7fdb0ee400b0517d6b23b38e5dcd5fa1f5",
+      "gitBlob": "bce40a13e242467f6585045dfcac20616ba4160f"
+    },
+    {
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "mode": "100644",
+      "bytes": 260912,
+      "sha256": "22fca406222632ee9b316b30adad3e671f82797ecb2deb399e31577a6bf83ce7",
+      "gitBlob": "829b210015d4d805d96c51e9ac70af139cf3bb87"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+      "mode": "100644",
+      "bytes": 16302,
+      "sha256": "11651690dce50b4f1505be5f4a90f228fac00fe2cf22b27efebd1645edcd4e61",
+      "gitBlob": "1fae4232f1c180ed92afcc6a0e5d800c7dfc3f14"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/storageAPICatalog.js",
+      "mode": "100644",
+      "bytes": 2067,
+      "sha256": "9b9cb5e46575b38697d56d0263fa147d50cd9bef6685f82ddd175ebe561b9f45",
+      "gitBlob": "00cc0440463e0d9f88f61325a6fe7f78f0c99c58"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+      "mode": "100644",
+      "bytes": 50645,
+      "sha256": "8d65401a39d233916bf91ee3ab8872cbfc6e4b4277d3a8694fa790f57f475a50",
+      "gitBlob": "352c8a8229176e9b054a50a1543976739189f050"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/LICENSE",
+      "mode": "100644",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/NOTICE",
+      "mode": "100644",
+      "bytes": 592,
+      "sha256": "39d8aedeb5890cc1a1cda786d80b0133faf27f72df1158beacd1406ed275c249",
+      "gitBlob": "885cae4bc3587ea750e8f15e543d2358d4306c54"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/systemAPICatalog.js",
+      "mode": "100644",
+      "bytes": 23085,
+      "sha256": "78f83702de1766718ebfde97151a373094fe38f2e480d0b915d99e968b862c90",
+      "gitBlob": "73a003e7444444f2278e4398499c1cfbf8abb0ae"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+      "mode": "100644",
+      "bytes": 1868,
+      "sha256": "477b66bf79264b0d58cf593695ed53e9e6bbff1e992a80f43fb4487e629f44d0",
+      "gitBlob": "cc871fa618276a5b08a84def0d5362992800af16"
+    }
+  ],
+  "resolution": {
+    "bytes": 21662,
+    "sha256": "724bfbfe270b2274484e5c1321d69890ad695328ad948962859a59f9d091fc03",
+    "keys": [
+      "schemaVersion",
+      "typingSelection",
+      "versions",
+      "hermesVersion",
+      "originals",
+      "iosSPM",
+      "sourceUpdates",
+      "nativeArtifacts",
+      "checkedAt",
+      "status",
+      "changes",
+      "packageLockSHA256"
+    ]
+  },
+  "patch": {
+    "bytes": 344476,
+    "sha256": "f48a6af4a8ecf8507ad7c79a545d702a08755a138eb7849ab1070556ae24f0d5",
+    "gitBlob": "aa75ca2448613744f9592edfb6259c666c9e046e"
+  },
+  "scope": "Only245actual Package members can be directly compared to accepted266 map; remaining21 Scripts/docs need original checkout+patch/source provenance. Native case execution remains NOT_RUN."
+}

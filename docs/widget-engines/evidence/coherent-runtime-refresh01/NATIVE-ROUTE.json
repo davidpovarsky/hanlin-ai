@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "status": "VERIFIED_EXISTING_ROUTES_SOURCE_ONLY_NOT_DISPATCHED",
+  "repository": "davidpovarsky/hanlin-ai",
+  "readSourceCommit": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+  "coherentCandidateCommit": null,
+  "packageRoute": {
+    "registeredWorkflow": {
+      "id": 360824688,
+      "name": "Validate Expo Runtime Spike",
+      "state": "active",
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "registry": "GitHub workflow GET read in this lane; registry is availability provenance, not candidate source"
+    },
+    "source": {
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "bytes": 34832,
+      "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295"
+    },
+    "job": "validate-widget-package",
+    "inputs": {
+      "validation_scope": "widget-package",
+      "simulator_suite": "all",
+      "package_test_filter": "HanlinOriginalWidgetSessionTests",
+      "simulator_tests": ""
+    },
+    "sourceBinding": "actions/checkout@v7.0.1 checks out the Root-selected workflow_dispatch ref. No source/ref override input is present. The selected ref must contain the reviewed actual coherent refresher outputs and exact8d98 session fixture.",
+    "host": {
+      "runnerLabel": "xcode-27",
+      "requiredPackagePlatforms": [
+        "macOS26",
+        "iOS27.0"
+      ],
+      "swiftToolsMinimum": "6.2",
+      "selection": "latest installed stable /Applications/Xcode_27*.app matching the original non-beta path regex; set DEVELOPER_DIR without changing runner default",
+      "actualRunner": null,
+      "actualToolchain": null
+    },
+    "originalSteps": [
+      "Node24.5.0; original SwiftPM cache restore keyed by OS/arch/Xcode build/Package.resolved",
+      "set -euo pipefail; xcodebuild -version; swift --version; node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "set -euo pipefail; swift test --package-path Packages/HanlinPlatform --filter \"$WIDGET_PACKAGE_TEST_FILTER\"",
+      "cache save only on success and cache miss; upload build-logs/widgets artifact always"
+    ],
+    "limits": {
+      "jobMinutes": 30,
+      "artifactRetentionDays": 14,
+      "artifact": "widget-package-evidence-${github.run_id}",
+      "parallelOrOtherOverridesAdded": false
+    },
+    "expectedNodeCases": 9,
+    "nodeSource": {
+      "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "gitBlob": "ad74e2ada783452522ef2a748a44f956a714deee",
+      "bytes": 8677,
+      "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+    },
+    "expectedNativeMethods": 6,
+    "suite": "HanlinOriginalWidgetSessionTests",
+    "suiteDisplayName": "Original widget execution ownership",
+    "testSource": {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalWidgetSessionTests.swift",
+      "gitBlob": "8d98d14585bd0d53cde95e2954c9f98135094786",
+      "bytes": 10209,
+      "sha256": "f6c78127f295d404256d347d81aef6c8f8ca46136cff1770db1c20b37d656a82"
+    },
+    "methods": [
+      "concurrentNativeAndNetworkAdmissionsHaveNoProductQuota",
+      "actualURLSessionTaskOwnershipCountsOnceAndCancelsActiveTasks",
+      "nativeCancellationCanReenterAndCompleteItsOriginalLease",
+      "completionBeforeLeaseInstallationDoesNotRegisterAnOrphan",
+      "consolePreservesCompleteLongUTF8EntriesBeyondFormerRetentionLimit",
+      "originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits"
+    ],
+    "countBoundary": "The original job has pipefail and native compiler/test exit gates but no exact selected-count assertion. Require six named Swift Testing results and their final count; an XCTest zero-tests summary or zero exit without these six is not acceptance. The fixture is guarded by canImport(HanlinScriptWidgetOriginal).",
+    "noImplicitRefresh": true,
+    "deviceOrSimulatorRequired": false,
+    "result": null
+  },
+  "runtimeRedGreen": {
+    "fixture": "same exact8d98 in both arms",
+    "baselineRuntime": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+      "gitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7",
+      "bytes": 76687,
+      "sha256": "d60e840bb8bfa5f8ed637eaaacb8d881167b440aa1b8b4ff11a5bdf115ef6e2f"
+    },
+    "candidateRuntime": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+      "gitBlob": "23f1fac63e0d3c24e91ae1f2a35b5940ef649f98",
+      "bytes": 78356,
+      "sha256": "f2e7c7a7e230125531fd54a41afd3d8d76884ddc08280e6338fd446fbcabce86"
+    },
+    "sharedInputs": "Use the same actual complete refreshed outputs from the corrected original export, including ScriptMetadata, ScriptWidgetRunningState, ScriptWidgetPackage/API1.10, Bluetooth, SystemAudio, original catalog/type outputs and all retained local adaptations. Use the same published test fixture, package graph and toolchain.",
+    "onlyNativeSourceDifference": "Replace Runtime23f1 by old9310 for the controlled baseline; candidate retains23f1. Do not use the old unrefreshed1.6 package as baseline.",
+    "expectedBaselineObservation": "Missing $settings/$bluetooth native binding must be reached in the real new session test after successful current dependency compilation/manifest preparation. A compiler failure, invalid1.7 manifest, missing-module/filter outcome or missing fixture is not this red result.",
+    "expectedCandidateObservation": "All six original session methods pass, including actual lazy saved/default/filter/frozen/cached settings and the original64-byte XML source limit. No Bluetooth hardware query is made.",
+    "provenance": "A deliberate baseline Runtime-only override is test evidence, not a coherent canonical product source claim. Retain exact native input bodies for both arms. Do not run the source resolver on this baseline arm: it would reintroduce the upstream Runtime.",
+    "actualBaseline": null,
+    "actualCandidate": null
+  },
+  "applicationFollowup": {
+    "registeredWorkflow": {
+      "id": 310046367,
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "state": "active"
+    },
+    "source": {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+    },
+    "existingRouteReceipt": "d18e60e934364ddddf63323deb7cfb195dcbf896",
+    "currentMap": {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "gitBlob": "7e9a6105864369ab411ca0ed7a5b23a5bb61cd59"
+    },
+    "inputs": {
+      "target_validation_group": "exact_test_selector",
+      "exact_test_selector": "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+      "compare_base_sha": null,
+      "full_validation": false,
+      "testflight_upload": false,
+      "runtime_publish_release": false,
+      "simulator_e2e_only": false,
+      "scripting_package_test_filter": "",
+      "otherSpecialModes": false
+    },
+    "compareBoundary": "Root binds the truthful current comparison/ref after actual coherent source publication. Do not reuse the historical936032 base merely to bypass current changed-path mapping.",
+    "selectors": [
+      "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+      "AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+      "AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+      "AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+      "AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension",
+      "AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence"
+    ],
+    "expectedNativeMethods": 6,
+    "testSource": {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "bytes": 21606,
+      "sha256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6"
+    },
+    "originalJobs": {
+      "planner": "plan-affected-validation/15min/ubuntu-latest",
+      "native": "full-app-simulator-smoke/240min/xcode-27",
+      "summary": "verify-provider-conformance/15min/ubuntu-latest subject to original needs/if"
+    },
+    "originalNativeBindings": {
+      "scheme": "AI_HLY",
+      "testTarget": "AI_HLYTests",
+      "host": "AI_Hanlin.app",
+      "hostBundleIdentifier": "com.itorah.chavrusachat",
+      "configuration": "Debug",
+      "buildDestination": "generic/platform=iOS Simulator",
+      "testDestination": "platform=iOS Simulator,id=<original selected UUID>",
+      "platform": "arm64 iOS27 simulator",
+      "parallelTesting": false,
+      "perMethodSeconds": 300
+    },
+    "originalGates": [
+      "The current affected-validation planner retains unmapped-path rejection and emits six separate -only-testing arguments for build and execution.",
+      "Original resolve-upstreams.mjs --apply and build-sample-packages execute before build; all failures are retained, with input patch/resolution/conflict and adapted-source artifacts.",
+      "current_unit_xctestrun.py prepare/seal/admit binds current HEAD/tracked diff/toolchain/current build products and exact host/test identities; admission is not execution.",
+      "xcodebuild test-without-building preserves its status; verify_selected_tests.py must observe every requested method. Its presence gate counts Passed/Failed/Expected Failure as executed, so successful acceptance additionally requires all six Passed, none skipped/missing and xcodebuild0.",
+      "No provider summary --allow-unexecuted result substitutes for the six actual native methods."
+    ],
+    "sourceAdmission": {
+      "currentUnit": "21af208a965ea8081019289a640eff488ec104c0",
+      "selectedVerifier": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "allowance": "44f2b71c0befe0e954af6461a1c7ad1a647cebc3",
+      "planner": "785f552ff69a9c6a30f8a6df68416310a7534d86"
+    },
+    "observedPriorRoute": {
+      "failedRun": 48716503989,
+      "job": 149752710362,
+      "rawLog": "f7c59396a9f0f25aaa9d19c80e3f7be6c46896f3",
+      "fact": "Actual prior log requests exactly these six; it failed during Runtime source merge before those app tests. It is not application acceptance."
+    },
+    "sourceGraphCaveat": "This app route resolves current upstreams again. Join its actual retained source vector to the package-tested coherent vector. If it advances or merges new bytes, preserve that distinction and review/requalify affected coverage; do not silently attribute package results to a different graph.",
+    "separateDefaultBranch": "Workflow360824688 full/native-widgets defaults to8 renderer unit methods plus3 UI methods, not this original application6 followup.",
+    "result": null
+  },
+  "platformSourceReview": {
+    "package": {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    "originalTargetLanguageMode": "Swift5 within Swift6 package",
+    "originalTargetFramework": "JavaScriptCore",
+    "sourceDiscovery": "new original Swift files compile in the existing HanlinScriptWidgetOriginal target without a new target",
+    "bluetooth": {
+      "gitBlob": "ed84052156c5034109b493ee4d2c9e3b2946a4ff",
+      "macOS": "IOKit import/read implementation is #if os(macOS)",
+      "iOS": "non-macOS provider reports unsupported and returns[]; no IOKit symbol crosses into iOS",
+      "guard": "actual execution session, declared bluetooth permission, validator minimum1.9, original cancellation/query ownership",
+      "debugDependency": "fresh ScriptWidgetRunningState.bluetoothProviderForTesting must be present"
+    },
+    "systemAudio": {
+      "gitBlob": "b91219b175a736f6e74f2dec04b366ed851df822",
+      "macOS": "AudioToolbox/CoreAudio imports and native device reads are macOS guarded",
+      "iOS": "AVFAudio/AVAudioSession route reads are iOS guarded",
+      "otherPlatforms": "unsupported branch",
+      "mutation": "original read-only current-route/volume semantics; no audio-session activation added"
+    },
+    "settings": {
+      "runtimeDeclarationBlob": "482f7cae3ca1235441e8661d6af1ac1ea2f4c84e",
+      "minimum": "1.7",
+      "currentOriginalPackageBlob": "1e722a5f621636e31423710f178af21c5aa1b82e",
+      "runtimeAPIVersion": "1.10",
+      "applicationUI": "SettingsView7573 excluded by25c88 because its migration/record types live in excluded app RecordStore760e. No Records UI/engine added."
+    },
+    "limits": "These are source-level guards and dependency joins, not proof that either Apple compiler/linker branch passes. Package run covers macOS; original application6 build covers iOS. Bluetooth/audio hardware and original app settings UI are not exercised by the six session tests."
+  },
+  "prerequisites": {
+    "correctedClosure": "da2ca4836331eac1c0212166f42da4a1ca7a026d",
+    "sourceCorrectionReceipt": "1b7eb10fcf72df3ce11bd06b12d1849ac4025f6e",
+    "actualFullRefreshOutputs": null,
+    "typeGenerator": "52c840d15eeb61db4ddcaa90367c21b7cba2e641",
+    "typeGeneratorCommand": "node Scripts/MiniApps/generate-scriptwidget-types.mjs; then same original --check",
+    "publicationOwner": "Root"
+  },
+  "performed": {
+    "sourceReads": true,
+    "sourceMetadataAnalysis": true,
+    "host": false,
+    "compiler": false,
+    "tests": false,
+    "workflowDispatch": false,
+    "refs": false
+  }
+}
