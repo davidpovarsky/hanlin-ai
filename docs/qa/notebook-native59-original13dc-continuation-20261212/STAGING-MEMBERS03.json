@@ -1,0 +1,191 @@
+{
+  "status": "GCP_SOURCE_PACKET_ONLY",
+  "hostSourceCommit": "4ace59ad94b5a31a29b396b3a99d4abbfa1a0f8b",
+  "SDKRevision": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+  "sourceBindingSHA256": "1742d041777dba5916f67b4686d286e15e5c614ccdae04e0f0658e2838e1dc0c",
+  "packet": "HOST13DC-CONTINUATION-INPUTS-CANDIDATE03.tar.gz",
+  "packetSHA256": "3b1d6fec5f130bdfc44a3115f1775c2eba3c55d61a31cab73165b9761c310a58",
+  "packetBytes": 127988,
+  "fileCount": 24,
+  "expandedFileBytes": 551826,
+  "allMemberBytesModesReopenedAndVerified": true,
+  "archiveOwners": {
+    "uid": 501,
+    "gid": 20,
+    "basis": "Original Mac2 UID501; actual host staging must verify actual owner, not infer it from headers"
+  },
+  "members": [
+    {
+      "path": "SOURCE-SNAPSHOT.json",
+      "bytes": 5657,
+      "mode": 420,
+      "sha256": "c7d0235aa9e75e1153ce5be97b2d8490ff08c19e76a3abeded3130c3acf2b27d",
+      "type": "regular"
+    },
+    {
+      "path": "control/physical_close.py",
+      "bytes": 15814,
+      "mode": 420,
+      "sha256": "daf446b44022308584e288f362294dcfcb52e4701beb88bbdf703ef5020593bf",
+      "type": "regular"
+    },
+    {
+      "path": "control/run_union10_native_host.py",
+      "bytes": 47118,
+      "mode": 420,
+      "sha256": "adc3b84d83d217f245f14aa9e984635636061a73ec849537eb7e638b396ec6d8",
+      "type": "regular"
+    },
+    {
+      "path": "control/submit_gui_job.py",
+      "bytes": 520,
+      "mode": 420,
+      "sha256": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca",
+      "type": "regular"
+    },
+    {
+      "path": "inputs/APP20-Package.resolved",
+      "bytes": 5417,
+      "mode": 420,
+      "sha256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+      "type": "regular"
+    },
+    {
+      "path": "inputs/EXPECTED-ARGUMENTS-ORIGINAL59.json",
+      "bytes": 19455,
+      "mode": 420,
+      "sha256": "e649d51898a63e501165f6be15d7d393be6d32f2f36cf88105d72bf985125b4a",
+      "type": "regular"
+    },
+    {
+      "path": "inputs/EXPECTED-SDK-SOURCE.json",
+      "bytes": 234827,
+      "mode": 420,
+      "sha256": "053ba797bbdfb14e77edcc315989a76b45682968f50d86edc7d8385010f571a2",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 6427,
+      "mode": 436,
+      "sha256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "bytes": 11451,
+      "mode": 436,
+      "sha256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift",
+      "bytes": 12010,
+      "mode": 436,
+      "sha256": "2e1872d07b08ca00101fb623d3bec769213ab4df62abc3770617ba63aeaa7287",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "bytes": 12172,
+      "mode": 436,
+      "sha256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "bytes": 64151,
+      "mode": 436,
+      "sha256": "c6a745f159813b877fb6ffabc8f9e67818baf12f18d463f0f4d7797c5423f3b4",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "bytes": 26547,
+      "mode": 436,
+      "sha256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.pbxproj",
+      "bytes": 10995,
+      "mode": 436,
+      "sha256": "251758e5946a46ee6892d00ff43926bd52b3b1d692c340c57547ebd8d14a599a",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj/xcshareddata/xcschemes/HanlinReviewedMediaPolicyNativeHost.xcscheme",
+      "bytes": 2143,
+      "mode": 436,
+      "sha256": "8f4d413fe96f176d6f6ba6f320a4e2d246fff2cebcfe43948ca3bfd85a76ddcc",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/INPUTS.json",
+      "bytes": 4748,
+      "mode": 436,
+      "sha256": "26b5a970b7bd03a01237f31944352171c5dae7979eb9fb8f6e65a42b43ac6194",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/README.md",
+      "bytes": 3252,
+      "mode": 436,
+      "sha256": "a547ff038173330ba962a288246dae78ee413ffd827fd04676b30ac2b8984462",
+      "type": "regular"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/prepare.py",
+      "bytes": 19591,
+      "mode": 436,
+      "sha256": "c4bc8dde8ed1db4da216cde529bbb5e92cf2910ff54c0333bec105042429ba90",
+      "type": "regular"
+    },
+    {
+      "path": "source/Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
+      "bytes": 276,
+      "mode": 436,
+      "sha256": "5e927de5426a858fc6faebed0556a4b8ede949ef3eb689b1f6d7f6173bf1a20e",
+      "type": "regular"
+    },
+    {
+      "path": "source/Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/project.pbxproj",
+      "bytes": 11285,
+      "mode": 436,
+      "sha256": "9443466ee77dac5545cc112957379ccd1ccc116673571eeac4d767e29b2773a4",
+      "type": "regular"
+    },
+    {
+      "path": "source/Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/xcshareddata/xcschemes/ComposerNativeHost.xcscheme",
+      "bytes": 1880,
+      "mode": 436,
+      "sha256": "5c834a5ae4e67261dbe71a9a1afc7fc4328555e6296a1df31d8ac1784de91a97",
+      "type": "regular"
+    },
+    {
+      "path": "source/Scripts/CI/IntegrationValidation/extract_target.py",
+      "bytes": 5770,
+      "mode": 436,
+      "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+      "type": "regular"
+    },
+    {
+      "path": "source/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 26057,
+      "mode": 436,
+      "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+      "type": "regular"
+    },
+    {
+      "path": "source/Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4263,
+      "mode": 420,
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "type": "regular"
+    }
+  ],
+  "nativeDestinationAbsent": "NOT_OBSERVED",
+  "nativeStage": "NOT_RUN",
+  "installationBindingAndCurrentAdmissionIncluded": false,
+  "nativeActions": 0
+}

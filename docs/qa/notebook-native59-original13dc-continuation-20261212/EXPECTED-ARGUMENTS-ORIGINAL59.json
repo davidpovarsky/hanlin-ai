@@ -1,0 +1,557 @@
+{
+  "createdAt": 1796786000.109529,
+  "sourceSHA": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+  "scope": "Expected canonical argument identities derived from unchanged original @Test arguments before native test dispatch. XCTest display encoding will be reconciled separately.",
+  "expectedLedgerSHA256": "2e959d4122f84b5b91a59e5707bbe7afe0e5db57e6b01e3f1643be8b5e813928",
+  "methods": [
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "previewUsesOnlyDedicatedCanonicalCallbackAndDoesNotAcquireQueries",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "missingPreviewCallbackRejectsDirectToolURLCustomAndCanonicalMessages",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "liveDefaultKeepsOriginalProductionCallbackEvenWhenPreviewCallbackIsSupplied",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "policyReplacementCancelsPendingLiveReplyAndRejectsOldGeneration",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "customLiveAssetsAreActuallyReplacedBeforeBundledPreview",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "unsupportedPreviewDoesNotMountEvaluatorOrInvokeCustomMappings",
+      "arguments": [
+        [
+          {
+            "type": "String",
+            "value": "react"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "custom-mapping"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "custom-assets"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "missing-assets"
+          }
+        ]
+      ],
+      "invocations": 4,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "persistentPackageHooksAreNotMountedOrInvokedInPreview",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "previewMarkdownRetainsContentFormattingAndWhitespaceWithoutURLAttributes",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "originalNativeImageMappingsAcquireOnlyInLiveMode",
+      "arguments": [
+        [
+          {
+            "type": "String",
+            "value": "Image"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "ImageBlock"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "ImageGallery"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "ListBlock"
+          }
+        ]
+      ],
+      "invocations": 4,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange",
+      "arguments": [
+        [
+          {
+            "type": "String",
+            "value": "source"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "policy"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "navigation"
+          }
+        ]
+      ],
+      "invocations": 3,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "bundledLiveNativeImagesDoNotAcquireUnlistedURLs",
+      "arguments": [
+        [
+          {
+            "type": "String",
+            "value": "Image"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "ImageBlock"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "ImageGallery"
+          }
+        ],
+        [
+          {
+            "type": "String",
+            "value": "ListBlock"
+          }
+        ]
+      ],
+      "invocations": 4,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "bundledOriginalDocumentAndEditorKeepNativeInputACK",
+      "arguments": [
+        [
+          {
+            "type": "Bool",
+            "value": false
+          }
+        ],
+        [
+          {
+            "type": "Bool",
+            "value": true
+          }
+        ]
+      ],
+      "invocations": 2,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "bundledNativeImageUsesOnlyExplicitTrustedValue",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "bundledMediaCannotUseCustomRuntimeAssetsOrNativeMappings",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "OpenUILocalPreviewTests",
+      "method": "restrictedMarkdownRetainsOriginalBundledResolversButRemovesRemoteGrants",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sourceSHA256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9"
+    },
+    {
+      "suite": "HanlinRichDocumentMountedInputTests",
+      "method": "originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "sourceSHA256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b"
+    },
+    {
+      "suite": "HanlinRichDocumentMountedInputTests",
+      "method": "originalEmptyEditorRegistersItsOwnNativeHost",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "sourceSHA256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b"
+    },
+    {
+      "suite": "HanlinRichDocumentMountedInputTests",
+      "method": "mountedControllerCannotDismissASeparateMountedWindowEditor",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "sourceSHA256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b"
+    },
+    {
+      "suite": "HanlinRichDocumentMountedInputTests",
+      "method": "unmountedControllerCannotDismissAnotherOriginalHostEditor",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "sourceSHA256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b"
+    },
+    {
+      "suite": "HanlinRichDocumentMountedInputTests",
+      "method": "detachedDocumentCannotDismissAnEditorInItsFormerWindow",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "sourceSHA256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b"
+    },
+    {
+      "suite": "OpenUIInputCommitPublicTests",
+      "method": "publicCommitCannotPersistAnExpectedPartBeforeItsOriginalMount",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "sourceSHA256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88"
+    },
+    {
+      "suite": "OpenUIInputCommitPublicTests",
+      "method": "publicCommitPersistsOnlyAcknowledgedOriginalInput",
+      "arguments": [
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "swiftui"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "react"
+          }
+        ]
+      ],
+      "invocations": 2,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "sourceSHA256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88"
+    },
+    {
+      "suite": "OpenUIInputCommitPublicTests",
+      "method": "publicValidationAfterOriginalACKPreventsStalePersistenceWithoutDiscardingInput",
+      "arguments": [
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "swiftui"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "react"
+          }
+        ]
+      ],
+      "invocations": 2,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "sourceSHA256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88"
+    },
+    {
+      "suite": "OpenUIActionCompletionTests",
+      "method": "continuationInsideOriginalPerformRetiresBeforeTheOriginalReply",
+      "arguments": [
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "swiftui"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "react"
+          }
+        ]
+      ],
+      "invocations": 2,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift",
+      "sourceSHA256": "2e1872d07b08ca00101fb623d3bec769213ab4df62abc3770617ba63aeaa7287"
+    },
+    {
+      "suite": "OpenUIActionCompletionTests",
+      "method": "completedContinuationFollowsSuccessfulReplyAndOriginalHostCleanup",
+      "arguments": [
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "swiftui"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "react"
+          }
+        ]
+      ],
+      "invocations": 2,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift",
+      "sourceSHA256": "2e1872d07b08ca00101fb623d3bec769213ab4df62abc3770617ba63aeaa7287"
+    },
+    {
+      "suite": "OpenUIActionCompletionTests",
+      "method": "hostFailureOrCancellationNeverReportsCompletion",
+      "arguments": [
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "swiftui"
+          },
+          {
+            "type": "Failure",
+            "value": "rejected"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "swiftui"
+          },
+          {
+            "type": "Failure",
+            "value": "cancelled"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "react"
+          },
+          {
+            "type": "Failure",
+            "value": "rejected"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "react"
+          },
+          {
+            "type": "Failure",
+            "value": "cancelled"
+          }
+        ]
+      ],
+      "invocations": 4,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift",
+      "sourceSHA256": "2e1872d07b08ca00101fb623d3bec769213ab4df62abc3770617ba63aeaa7287"
+    },
+    {
+      "suite": "OpenUIToolInvocationWebKitTests",
+      "method": "originalModelDefersCallbacksAndInvalidatesBeforeNextGenerationAdmission",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "sourceSHA256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7"
+    },
+    {
+      "suite": "OpenUIToolInvocationWebKitTests",
+      "method": "originalModelFailureInvalidatesWithoutDiscardingCommittedStateOrRevivingOnReset",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "sourceSHA256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7"
+    },
+    {
+      "suite": "OpenUIToolInvocationWebKitTests",
+      "method": "explicitDocumentReloadRequiresFailureCurrentWebViewAndLocalAssets",
+      "arguments": null,
+      "invocations": 1,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "sourceSHA256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7"
+    },
+    {
+      "suite": "OpenUIToolInvocationWebKitTests",
+      "method": "mountedOriginalQueryAndMutationCarryOriginAndCurrentMount",
+      "arguments": [
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "swiftui"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "react"
+          }
+        ]
+      ],
+      "invocations": 2,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "sourceSHA256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7"
+    },
+    {
+      "suite": "OpenUIToolInvocationWebKitTests",
+      "method": "mountedSourceReplacementInvalidatesBeforeAdmissionAndRejectsOldWire",
+      "arguments": [
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "swiftui"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "react"
+          }
+        ]
+      ],
+      "invocations": 2,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "sourceSHA256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7"
+    },
+    {
+      "suite": "OpenUIToolInvocationWebKitTests",
+      "method": "actualFailedNavigationRejectsOldReadyAndReloadPreservesCommittedState",
+      "arguments": [
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "swiftui"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "react"
+          }
+        ]
+      ],
+      "invocations": 2,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "sourceSHA256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7"
+    },
+    {
+      "suite": "OpenUIToolInvocationWebKitTests",
+      "method": "prematureReadyDoesNotConsumeCurrentDocumentAdmission",
+      "arguments": [
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "swiftui"
+          }
+        ],
+        [
+          {
+            "type": "OpenUIRenderTarget",
+            "value": "react"
+          }
+        ]
+      ],
+      "invocations": 2,
+      "sourcePath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "sourceSHA256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7"
+    }
+  ],
+  "newMediaMethods": [
+    "bundledLiveNativeImagesDoNotAcquireUnlistedURLs",
+    "bundledOriginalDocumentAndEditorKeepNativeInputACK",
+    "bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh",
+    "bundledNativeImageUsesOnlyExplicitTrustedValue",
+    "bundledMediaCannotUseCustomRuntimeAssetsOrNativeMappings",
+    "restrictedMarkdownRetainsOriginalBundledResolversButRemovesRemoteGrants"
+  ],
+  "newMediaInvocations": 10
+}

@@ -1,0 +1,20 @@
+--- candidate02/CONTROLLER
++++ candidate03/CONTROLLER
+@@ -729,8 +729,6 @@
+         signal.signal(signal.SIGINT,stop_requested)
+         signal.signal(signal.SIGALRM,stop_requested)
+         signal.setitimer(signal.ITIMER_REAL,max(.001,WHOLE_DEADLINE-time.monotonic()-20))
+-        installation_binding(args.installation_binding,args.installation_binding_sha256)
+-        save('INSTALLATION-BINDING.json',INSTALLATION)
+         identity=process_identity(os.getpid())
+         assert identity is not None and identity['pid']==identity['pgid']==os.getpid()
+         save('CONTROLLER-IDENTITY.json',identity)
+@@ -754,6 +752,8 @@
+         manageruid=phase('launch-manager-uid',['/bin/launchctl','manageruid']).strip()
+         assert manager=='Aqua' and manageruid=='501'
+         admission(args.admission,args.admission_sha256,PHASE)
++        installation_binding(args.installation_binding,args.installation_binding_sha256)
++        save('INSTALLATION-BINDING.json',INSTALLATION)
+         verify_source('before')
+         if PHASE=='prepare':
+             result.update(prepare_original())

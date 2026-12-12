@@ -1,0 +1,129 @@
+{
+  "sourceBaseCommit": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+  "recipeOriginalCommit": "1bdfbc8ff3bd9b321c41487fd3e034e34a1805a8",
+  "recipeOriginalSHA256": "ab9bb4286e182bd58d3462f4d9b8163a637d3e77fd71530a9234c2324413d794",
+  "recipeSHA256": "c4bc8dde8ed1db4da216cde529bbb5e92cf2910ff54c0333bec105042429ba90",
+  "sourceCommit": "4ace59ad94b5a31a29b396b3a99d4abbfa1a0f8b",
+  "files": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 6427,
+      "mode": 436,
+      "sha256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c",
+      "gitBlob": "fdfc08d37be529f2b61eba11a7f348bacfacac8a"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "bytes": 11451,
+      "mode": 436,
+      "sha256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b",
+      "gitBlob": "6b466e8e82a3775894ed324220978e97ced70323"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift",
+      "bytes": 12010,
+      "mode": 436,
+      "sha256": "2e1872d07b08ca00101fb623d3bec769213ab4df62abc3770617ba63aeaa7287",
+      "gitBlob": "453b7fc0cb6d097fb3f60887667ab48cfef6f7cb"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "bytes": 12172,
+      "mode": 436,
+      "sha256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88",
+      "gitBlob": "0c8e299c305f73f7bdc36f4c0ddf8df7940def0a"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "bytes": 64151,
+      "mode": 436,
+      "sha256": "c6a745f159813b877fb6ffabc8f9e67818baf12f18d463f0f4d7797c5423f3b4",
+      "gitBlob": "dbf1ade18c2ddae51b1de9f14d5e7cd0cc92ad49"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "bytes": 26547,
+      "mode": 436,
+      "sha256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7",
+      "gitBlob": "88034abc95ba5f28a252f782a5d0b3db96834a07"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.pbxproj",
+      "bytes": 10995,
+      "mode": 436,
+      "sha256": "251758e5946a46ee6892d00ff43926bd52b3b1d692c340c57547ebd8d14a599a",
+      "gitBlob": "858c29474ed7e0197a480be57e02577aeb08c13d"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/HanlinReviewedMediaPolicyNativeHost.xcodeproj/xcshareddata/xcschemes/HanlinReviewedMediaPolicyNativeHost.xcscheme",
+      "bytes": 2143,
+      "mode": 436,
+      "sha256": "8f4d413fe96f176d6f6ba6f320a4e2d246fff2cebcfe43948ca3bfd85a76ddcc",
+      "gitBlob": "4ee77a15e4ff446849d9fda4cb7d3c3431c84fd3"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/INPUTS.json",
+      "bytes": 4748,
+      "mode": 436,
+      "sha256": "26b5a970b7bd03a01237f31944352171c5dae7979eb9fb8f6e65a42b43ac6194",
+      "gitBlob": "9ff6b099399d373616e4e7c396341fe224822194"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/README.md",
+      "bytes": 3252,
+      "mode": 436,
+      "sha256": "a547ff038173330ba962a288246dae78ee413ffd827fd04676b30ac2b8984462",
+      "gitBlob": "aedaf1bb3f5438851a7eff411216fd15696b0d20"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/prepare.py",
+      "bytes": 19591,
+      "mode": 436,
+      "sha256": "c4bc8dde8ed1db4da216cde529bbb5e92cf2910ff54c0333bec105042429ba90",
+      "gitBlob": "efd558793d0192bfe9872ca38755f2b9eed4d53b"
+    },
+    {
+      "path": "Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
+      "bytes": 276,
+      "mode": 436,
+      "sha256": "5e927de5426a858fc6faebed0556a4b8ede949ef3eb689b1f6d7f6173bf1a20e",
+      "gitBlob": "b799aa4f86dacb22d238f12fe60b72b78d8f3167"
+    },
+    {
+      "path": "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/project.pbxproj",
+      "bytes": 11285,
+      "mode": 436,
+      "sha256": "9443466ee77dac5545cc112957379ccd1ccc116673571eeac4d767e29b2773a4",
+      "gitBlob": "fa646864d3a53d2031cc3d6d934c0189205f9693"
+    },
+    {
+      "path": "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/xcshareddata/xcschemes/ComposerNativeHost.xcscheme",
+      "bytes": 1880,
+      "mode": 436,
+      "sha256": "5c834a5ae4e67261dbe71a9a1afc7fc4328555e6296a1df31d8ac1784de91a97",
+      "gitBlob": "ad94b5db3f179b9611fb2c7cdf02290886389da0"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/extract_target.py",
+      "bytes": 5770,
+      "mode": 436,
+      "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+      "gitBlob": "6e23e103e6ba85570e18e11bd6fb7adbabdd7636"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 26057,
+      "mode": 436,
+      "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+      "gitBlob": "08ab287e0d49e22c352cca925bc63a98bef42f73"
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4263,
+      "mode": 420,
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426"
+    }
+  ],
+  "originalSnapshotSHA256": "04d2579c23ffdf778ec6fee58cdc9aaff6f3deb0e99c2b30d257a8539ef423ef"
+}

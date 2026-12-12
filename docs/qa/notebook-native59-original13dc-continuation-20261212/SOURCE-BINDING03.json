@@ -1,0 +1,79 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_NOT_DISPATCHED",
+  "sourceRepository": "davidpovarsky/hanlin-ai",
+  "hostSourceCommit": "4ace59ad94b5a31a29b396b3a99d4abbfa1a0f8b",
+  "SDKRevision": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+  "unchangedRuntimeRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+  "hostNativeRoot": "/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6",
+  "SDKRoot": "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+  "SDKLock": "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/union-profile-13dc-02/source-inputs/HanlinSDK13DC.lock.json",
+  "maintainedOriginalSHA256": "9370af21f7bbac148251b9bc305e36c9846ea3e0ba1a201e56e4f061cf6167fa",
+  "historicalExecuted65728ControllerRecovered": false,
+  "historicalCloserRecovered": false,
+  "actualOriginalClosureProtocolSHA256": "91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8",
+  "originalOracle": {
+    "declarations": 36,
+    "invocations": 59,
+    "nativeExecution": "NOT_RUN"
+  },
+  "soleMacOperator": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "automaticSuccessor": false,
+  "actualInstallationAndSourceStaging": "NOT_ENTERED_BY_THIS_LANE; actual successful install RESULT/FULL/provider terminal required",
+  "actualResolution": "NOT_RUN; actual original20 records required before BFT forecast/admission",
+  "freshNamespace": "Candidate only; native absence/owned staging not yet observed",
+  "files": {
+    "run_union10_native_host.py": {
+      "sha256": "adc3b84d83d217f245f14aa9e984635636061a73ec849537eb7e638b396ec6d8",
+      "bytes": 47118
+    },
+    "physical_close.py": {
+      "sha256": "daf446b44022308584e288f362294dcfcb52e4701beb88bbdf703ef5020593bf",
+      "bytes": 15814
+    },
+    "submit_gui_job.py": {
+      "sha256": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca",
+      "bytes": 520
+    },
+    "SOURCE-SNAPSHOT.json": {
+      "sha256": "c7d0235aa9e75e1153ce5be97b2d8490ff08c19e76a3abeded3130c3acf2b27d",
+      "bytes": 5657
+    },
+    "EXPECTED-SDK-SOURCE.json": {
+      "sha256": "053ba797bbdfb14e77edcc315989a76b45682968f50d86edc7d8385010f571a2",
+      "bytes": 234827
+    },
+    "APP20-Package.resolved": {
+      "sha256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+      "bytes": 5417
+    },
+    "EXPECTED-ARGUMENTS-ORIGINAL59.json": {
+      "sha256": "e649d51898a63e501165f6be15d7d393be6d32f2f36cf88105d72bf985125b4a",
+      "bytes": 19455
+    },
+    "ORIGINAL-9370-TO13DC.diff": {
+      "sha256": "ed3b190243c5b36e7286d020368d2f529f284509fe58020bb7b672812f3965db",
+      "bytes": 34359
+    },
+    "CONTROLLER-PRESERVATION.json": {
+      "sha256": "18a5199d38023b8b4203298159953f94acddd20663d335654e4fdb81bbb4db7a",
+      "bytes": 1196
+    },
+    "CANDIDATE02-TO-03-CONTROLLER.diff": {
+      "sha256": "e7c0ec5ff79544a76ec6063a77fbb8ba954a5ded1c04d65ec88f7700a834c57c",
+      "bytes": 1086
+    },
+    "CANDIDATE02-TO-03-CLOSER.diff": {
+      "sha256": "c394ad4ed33abc859d18632a186fe4b9652594dc6eebbca52f2bad1b011cfd7c",
+      "bytes": 1092
+    },
+    "ORIGINAL-COMMANDS.md": {
+      "sha256": "1215def769b27b7d1057ec4cd55ba874b544f55959de8e4c0d489c66c1a56c5b",
+      "bytes": 7015
+    }
+  },
+  "correctionsFrom02": [
+    "Controller/GUI identity and only normal owned locks precede installation proof validation",
+    "Closer TERM/INT unwind through unchanged original run_owned cleanup"
+  ],
+  "candidate": "03"
+}

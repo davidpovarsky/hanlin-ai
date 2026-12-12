@@ -1,0 +1,20 @@
+--- candidate02/CLOSER
++++ candidate03/CLOSER
+@@ -8,7 +8,7 @@
+ 
+ ROOT=Path('/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6')
+ CONTROL=ROOT/'control/run_union10_native_host.py'
+-CONTROLLER_SHA='55e7950daded1ad6077b869de8c1fa3977181890d47ab3a492846ea6a3f4167d'
++CONTROLLER_SHA='adc3b84d83d217f245f14aa9e984635636061a73ec849537eb7e638b396ec6d8'
+ PROTOCOL_SHA='91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8'
+ SOURCE='13dcbbf42c4d30126716c17632b8866a6dc2ccee'
+ 
+@@ -70,6 +70,8 @@
+     assert digest(CONTROL)==CONTROLLER_SHA==digest(ev/'CONTROLLER.py')
+     spec=importlib.util.spec_from_file_location('original13dc_return_custody',CONTROL)
+     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
++    signal.signal(signal.SIGTERM,module.stop_requested)
++    signal.signal(signal.SIGINT,module.stop_requested)
+     result=json.loads((ev/'RESULT.json').read_text())
+     assert result['sourceSHA']==SOURCE and result['controllerSHA256']==CONTROLLER_SHA
+     assert result['actualClosureProtocolSHA256']==PROTOCOL_SHA and result['phase']==args.phase

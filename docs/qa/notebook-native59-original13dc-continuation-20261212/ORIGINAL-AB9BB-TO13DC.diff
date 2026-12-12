@@ -1,0 +1,11 @@
+--- ab9bb/prepare.py
++++ 13dc/prepare.py
+@@ -33,7 +33,7 @@
+ def identifier(name):
+     return hashlib.sha256(("HanlinReviewedMediaPolicyNativeHost:" + name).encode()).hexdigest()[:24].upper()
+ 
+-SELECTED_SOURCE = "9ab2e541f0b1ceba0e49608c790949515b65a5d6"
++SELECTED_SOURCE = "13dcbbf42c4d30126716c17632b8866a6dc2ccee"
+ SELECTED_PRODUCTS = [
+     "HanlinMiniAppsBridge", "HanlinMiniAppsPicker", "HanlinPresentationKit",
+     "HanlinRichUI", "HanlinChatUI", "HanlinExternalBridge",

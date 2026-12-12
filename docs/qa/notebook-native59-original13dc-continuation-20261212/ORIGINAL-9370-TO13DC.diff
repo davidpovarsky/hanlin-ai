@@ -1,0 +1,530 @@
+--- original9370/run_union10_native_host.py
++++ 13dc/run_union10_native_host.py
+@@ -1,27 +1,33 @@
+ #!/usr/bin/env python3
+-"""Original selectedb318 union10 resolver/BFT; phases are separately admitted.
+-No native test execution, SDK generation, source copying or automatic phase chain.
+-BFT commands/settings/signatures derive from actual original BFT04/evidence03.
+-Process custody derives from accepted original Notebook UIKit2 run_owned.
++"""Explicit source-bound continuation of maintained original9370 and actual913 closure.
++Not the unavailable executed65728 controller. Separate original prepare/resolve/BFT
++phases; no SDK install, native test execution or automatic successor. UI sole operator.
++Original run_owned/process identity, resource monitors, command/settings/signature
++gates remain; actual13dc install and original20 resolution must precede BFT.
+ """
+ from pathlib import Path
+ import argparse, ctypes, datetime, errno, fcntl, hashlib, json, os, plistlib
+ import re, shutil, signal, stat, subprocess, sys, time, traceback
+ 
+-ROOT = Path('/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6')
++ROOT = Path('/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6')
+ SRC = ROOT / 'source'
+-SDK = Path('/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/Vendor/HanlinSDK')
++SDK = Path('/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK')
+ SDK_OWNER = SDK.parent.parent
++SDK_LOCK = SDK_OWNER / 'union-profile-13dc-02/source-inputs/HanlinSDK13DC.lock.json'
++INSTALLER_CONTROLLER_SHA = 'bcf6958e725906cd885f32cd5b32099f500ac387a46cb18c6c25dbe7e83a431e'
++INSTALLER_CLOSER_SHA = '7b4724a390038b95ab36e8bcad2efd44fdd2864eb1385260b4f46f851b909f05'
++SDK_LOCK_SHA = 'a8d121e6433b11f220aa82d55b3702c72eea4f836cb0041590ce4ad14e74e4be'
+ PROJECT = ROOT / 'native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj'
+ LOCK = PROJECT / 'project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+ INPUT = ROOT / 'inputs'
+ SCHEME = 'HanlinReviewedMediaPolicyNativeHost'
+ TARGET = 'HanlinReviewedMediaPolicyNativeTests'
+-SOURCE_SHA = 'b3184a0beeb9af105ab4f574cb175165d9bf9e92'
+-PROFILE = 'notebook-reviewedb318-union10-27.0-5d1c1ec6'
++SOURCE_SHA = '13dcbbf42c4d30126716c17632b8866a6dc2ccee'
++PROFILE = 'notebook-reviewed13dc-union10-27.0-5d1c1ec6'
+ ENV = dict(os.environ, DEVELOPER_DIR='/Applications/Xcode.app/Contents/Developer',
+            GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1')
+ ENV.pop('SWIFTPM_MIRROR_CONFIG', None)
++ENV['PYTHONDONTWRITEBYTECODE'] = '1'
+ GIB = 1024**3
+ EV = None
+ PHASE = None
+@@ -30,6 +36,23 @@
+ PLAN = None
+ ADMISSION = None
+ WHOLE_DEADLINE = None
++RUNTIME_SOURCE_SHA = '9ab2e541f0b1ceba0e49608c790949515b65a5d6'
++HOST_SOURCE_SHA = '4ace59ad94b5a31a29b396b3a99d4abbfa1a0f8b'
++HOST_MANIFEST_SHA = 'c7d0235aa9e75e1153ce5be97b2d8490ff08c19e76a3abeded3130c3acf2b27d'
++SDK_MANIFEST_SHA = '053ba797bbdfb14e77edcc315989a76b45682968f50d86edc7d8385010f571a2'
++PREPARE_REL = 'Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/prepare.py'
++PREPARE_SHA = 'c4bc8dde8ed1db4da216cde529bbb5e92cf2910ff54c0333bec105042429ba90'
++MANIFEST_SHA = '8e7b2c94dd8d4a32baaba1148bc570f028fffe23a2c866d6eba7fa97b3d6bc52'
++GRAPH_SHA = '927bedfe188e7b74e41c5ac348dbde584f477c77b58f103d32fc7d33bf7bc64f'
++EXPECTED_PROJECT_SHA = 'f768cb4e70f0da8a7fe27012d8bfd58c4ae7138f496764f2d25796c2d5f0d5ba'
++SCHEME_SHA = '8f4d413fe96f176d6f6ba6f320a4e2d246fff2cebcfe43948ca3bfd85a76ddcc'
++APP20_SHA = '1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108'
++ARGUMENTS_SHA = 'e649d51898a63e501165f6be15d7d393be6d32f2f36cf88105d72bf985125b4a'
++ORIGINAL_CONTROLLER_SHA = '9370af21f7bbac148251b9bc305e36c9846ea3e0ba1a201e56e4f061cf6167fa'
++ORIGINAL_CLOSURE_SHA = '91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8'
++PRODUCTS = ['HanlinMiniAppsBridge', 'HanlinMiniAppsPicker', 'HanlinPresentationKit', 'HanlinRichUI', 'HanlinChatUI', 'HanlinExternalBridge', 'HanlinExternalBridgeUI', 'HanlinAgentCore', 'HanlinHostContracts', 'HanlinPlatformContracts']
++INSTALLATION = None
++OVERALL_DEADLINE = None
+ 
+ def utc():
+     return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -282,41 +305,215 @@
+                 assert stat.S_IMODE(path.stat().st_mode) == mode, str(path)
+         assert hashlib.sha256(raw).hexdigest() == item['sha256'], str(path)
+ 
+-def verify_source(label):
+-    host_manifest = ROOT / 'SOURCE-SNAPSHOT.json'
+-    sdk_manifest = INPUT / 'EXPECTED-SDK-SOURCE.json'
+-    assert sha(host_manifest) == '04d2579c23ffdf778ec6fee58cdc9aaff6f3deb0e99c2b30d257a8539ef423ef'
+-    assert sha(sdk_manifest) == 'e2c3fce2bb8a66abe7b496ff1074c2f3e7cb3172ea76eaba94a90fa6e44f3c5a'
+-    h = json.loads(host_manifest.read_text())
+-    s = json.loads(sdk_manifest.read_text())
+-    assert h['sourceCommit'] == '921dac6edadd26913cb4118e255c68b7b6ef007a'
+-    assert s['sourceRevision'] == SOURCE_SHA and len(s['files']) == 736
++
++def installation_binding(path, expected_sha):
++    """Require the actual returned UI installation, not an unentered proposal."""
++    global INSTALLATION
++    assert sha(path) == expected_sha
++    assert sha(INPUT / 'EXPECTED-SDK-SOURCE.json') == SDK_MANIFEST_SHA
++    bound = json.loads(Path(path).read_text())
++    ev = SDK_OWNER / 'union-profile-13dc-02'
++    assert bound['sourceRevision'] == SOURCE_SHA
++    assert Path(bound['resultPath']) == ev / 'RESULT.json'
++    assert Path(bound['physicalPath']) == ev / 'PHYSICAL-CLOSURE.json'
++    assert sha(bound['resultPath']) == bound['resultSHA256']
++    assert sha(bound['physicalPath']) == bound['physicalSHA256']
++    result = json.loads(Path(bound['resultPath']).read_text())
++    full = json.loads(Path(bound['physicalPath']).read_text())
++    assert result['sourceRevision'] == SOURCE_SHA
++    assert result['state'] == 'PASS_ORIGINAL_UNION10_INSTALL_CHECK'
++    assert result['selectedSourceFiles'] == 736 and result['selectedTargets'] == 15
++    assert full['status'] == 'PHYSICALLY_CLOSED_AND_SOURCE_REVERIFIED'
++    assert full['resultSHA256'] == bound['resultSHA256']
++    assert full['normalOwnLockFree'] is True and full['allOriginalRecordedChildrenClosed'] is True
++    profile = full['sourceProfile']
++    assert profile['completeSelectedSourceReverified'] is True
++    assert profile['SDKRevision'] == SOURCE_SHA and profile['selectedSourceFiles'] == 736
++    assert sha(ev / 'CONTROLLER.py') == bound['controllerSHA256'] == full['controllerSHA256'] == INSTALLER_CONTROLLER_SHA
++    assert full['adapterSHA256'] == INSTALLER_CLOSER_SHA
++    assert result['manifestSHA256'] == MANIFEST_SHA
++    assert result['generatedManifestSHA256'] == GRAPH_SHA
++    assert sha(SDK_LOCK) == result['lockSHA256'] == SDK_LOCK_SHA
++    assert sha(SDK / '.hanlin-sdk/installation.json') == result['receiptSHA256']
++    assert sha(ev / 'SELECTED-SOURCE-736.json') == result['selectedSourceSHA256']
++    selected = json.loads((ev / 'SELECTED-SOURCE-736.json').read_text())
++    expected = json.loads((INPUT / 'EXPECTED-SDK-SOURCE.json').read_text())
++    assert selected['revision'] == SOURCE_SHA
++    assert selected['sourcePaths'] == expected['sourcePaths']
++    assert {r['path']: r for r in selected['records']} == {r['path']: r for r in expected['files']}
++    protection = ev / 'SOURCE-PROTECTION.json'
++    assert sha(protection) == result['protectionSHA256']
++    headers = result['admission']['headerBinding']
++    sdk_headers = Path('/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk').resolve(strict=True)
++    assert {name: sha(sdk_headers / name) for name in headers} == headers
++    INSTALLATION = dict(bindingPath=str(path), bindingSHA256=expected_sha,
++                        bound=bound, result=result, full=full)
++    return INSTALLATION
++
++
++def source_snapshot(generated=True):
++    """Pure byte/mode checks also reused by the independent physical closer."""
++    assert sha(ROOT / 'SOURCE-SNAPSHOT.json') == HOST_MANIFEST_SHA
++    assert sha(INPUT / 'EXPECTED-SDK-SOURCE.json') == SDK_MANIFEST_SHA
++    h = json.loads((ROOT / 'SOURCE-SNAPSHOT.json').read_text())
++    s = json.loads((INPUT / 'EXPECTED-SDK-SOURCE.json').read_text())
++    assert h['sourceCommit'] == HOST_SOURCE_SHA and len(h['files']) == 17
++    assert s['sourceRevision'] == SOURCE_SHA and s['runtimeSourceRevision'] == RUNTIME_SOURCE_SHA
++    assert len(s['files']) == 736 and len(s['sourcePaths']) == 15
++    assert {p.relative_to(SRC).as_posix() for p in SRC.rglob('*') if p.is_file() or p.is_symlink()} == {r['path'] for r in h['files']}
+     exact_tree(SRC, h)
+     exact_tree(SDK, s)
++    original = INSTALLATION['result']
+     fixed = {
+-        ROOT/'native-original59/INPUTS.json': '828fe44d9f8b3099586eb37a8b33ddd29ca7c1bf8fde06ab18d50d8fd7cdc579',
+-        PROJECT/'project.pbxproj': '9a0c2d676fe3b683505158fcab95cd5a774f19fc750f7b560302e1d665d45e3c',
+-        PROJECT/'xcshareddata/xcschemes'/ (SCHEME+'.xcscheme'): '8f4d413fe96f176d6f6ba6f320a4e2d246fff2cebcfe43948ca3bfd85a76ddcc',
+-        SDK/'Package.swift': '8e7b2c94dd8d4a32baaba1148bc570f028fffe23a2c866d6eba7fa97b3d6bc52',
+-        SDK/'docs/agent-sdk/unified-package-manifest.json': '927bedfe188e7b74e41c5ac348dbde584f477c77b58f103d32fc7d33bf7bc64f',
+-        SDK/'.hanlin-sdk/installation.json': 'bcbcd0a26a7acf2a65e1c9df90a853ae3f18b05b3ead7ace5e23b5e60d2fcd99',
+-        SDK_OWNER/'HanlinSDK.lock.json': '407178ca68c7afaec62d505ce52cdcc0ccad8264ddf3be9fd041f99654d40725',
+-        INPUT/'APP20-Package.resolved': '1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108',
++        SDK / 'Package.swift': MANIFEST_SHA,
++        SDK / 'docs/agent-sdk/unified-package-manifest.json': GRAPH_SHA,
++        SDK / '.hanlin-sdk/installation.json': original['receiptSHA256'],
++        SDK_LOCK: original['lockSHA256'],
++        INPUT / 'APP20-Package.resolved': APP20_SHA,
++        INPUT / 'EXPECTED-ARGUMENTS-ORIGINAL59.json': ARGUMENTS_SHA,
+     }
+-    if ADMISSION['swiftpmMirrorConfig'] is not None:
++    graph = json.loads((SDK / 'docs/agent-sdk/unified-package-manifest.json').read_text())
++    receipt = json.loads((SDK / '.hanlin-sdk/installation.json').read_text())
++    sdk_lock = json.loads((SDK_LOCK).read_text())
++    assert receipt['state'] == 'installed' and receipt['revision'] == sdk_lock['revision'] == SOURCE_SHA
++    assert receipt['products'] == sdk_lock['products'] == PRODUCTS
++    assert graph['selectedProducts'] == PRODUCTS and graph['targets'] == 15
++    assert receipt['binaryTargets'] == receipt['filesystemPackages'] == receipt['managedNativeTargets'] == []
++    assert len(receipt['targetOwners']) == 15 and receipt['sourcePaths'] == s['sourcePaths']
++    for rel, expected in graph['inputs'].items():
++        assert not Path(rel).is_absolute() and '..' not in Path(rel).parts
++        fixed[SDK / rel] = expected
++    if ADMISSION and ADMISSION['swiftpmMirrorConfig'] is not None:
+         fixed[Path(ADMISSION['swiftpmMirrorConfig'])] = ADMISSION['swiftpmMirrorSHA256']
++    protection_path = SDK_OWNER / 'union-profile-13dc-02/SOURCE-PROTECTION.json'
++    fixed[protection_path] = original['protectionSHA256']
++    protection = json.loads(protection_path.read_text())
++    assert protection['sourceRevision'] == SOURCE_SHA
++    for row in protection['directories']:
++        path = Path(row['path'])
++        assert path in {SDK / 'Packages/HanlinPresentationSDK/Sources/HanlinChatUI/CodeFences/Resources',
++                        SDK / 'Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI'}
++        info = path.lstat()
++        assert stat.S_ISDIR(info.st_mode) and not path.is_symlink()
++        assert info.st_ino == row['inode'] and info.st_uid == row['uid'] == 501
++        assert stat.S_IMODE(info.st_mode) == row['mode']
++        assert info.st_flags == row['initialFlags'] | row['addedFlags']
++    assert len(protection['directories']) == 2
++    inventory = None
++    if generated:
++        inputs = ROOT / 'native-original59/INPUTS.json'
++        inventory = json.loads(inputs.read_text())
++        assert inventory['case_inventory']['declarations'] == 36
++        assert inventory['case_inventory']['expected_invocations'] == 59
++        assert inventory['case_inventory']['whole_suites'] == 5
++        assert len(inventory['test_sources']) == 6
++        original_rows = {r['path']: r for r in h['files']}
++        expected_tests = [r for r in h['files'] if '/Tests/HanlinChatUITests/' in r['path'] or r['path'].endswith('/ComposerNativeUnitHost.swift')]
++        assert len(expected_tests) == 6
++        assert {r['path']: r['sha256'] for r in inventory['test_sources']} == {r['path']: r['sha256'] for r in expected_tests}
++        for row in inventory['test_sources']:
++            assert row['target'] == (SCHEME if row['path'].endswith('/ComposerNativeUnitHost.swift') else TARGET)
++        bound = inventory['selected_profile']
++        assert bound['source_revision'] == SOURCE_SHA and bound['selected_products'] == PRODUCTS
++        assert bound['sdk_root'] == str(SDK) and bound['sdk_lock'] == str(SDK_LOCK)
++        assert bound['sdk_lock_sha256'] == original['lockSHA256']
++        assert bound['installation_receipt_sha256'] == original['receiptSHA256']
++        assert bound['generated_manifest_sha256'] == MANIFEST_SHA
++        assert bound['generated_graph_metadata_sha256'] == GRAPH_SHA
++        assert bound['target_owners'] == receipt['targetOwners'] and bound['source_paths'] == receipt['sourcePaths']
++        assert inventory['package_manifest_sha256'] == MANIFEST_SHA
++        assert inventory['generated_graph_sha256'] == EXPECTED_PROJECT_SHA
++        assert inventory['generated_scheme_sha256'] == SCHEME_SHA
++        fixed[PROJECT / 'project.pbxproj'] = EXPECTED_PROJECT_SHA
++        fixed[PROJECT / 'xcshareddata/xcschemes' / (SCHEME + '.xcscheme')] = SCHEME_SHA
++        fixed[inputs] = sha(inputs)
+     for path, expected in fixed.items():
+         assert sha(path) == expected, str(path)
+-    head = phase('sdk-head-'+label, ['git','-C',SDK,'rev-parse','HEAD']).strip()
++    return dict(sourceRevision=SOURCE_SHA, runtimeSourceRevision=RUNTIME_SOURCE_SHA,
++                hostSourceCommit=HOST_SOURCE_SHA, hostFiles=17, sdkFiles=736,
++                hostSourceManifestSHA256=HOST_MANIFEST_SHA, sdkSourceManifestSHA256=SDK_MANIFEST_SHA,
++                metadata={str(p): v for p, v in fixed.items()},
++                originalTestDeclarations=36, expectedOriginalInvocations=59,
++                generatedHostPresent=generated, currentSourceExact=True)
++
++
++def verify_source(label):
++    snapshot = source_snapshot(generated=PROJECT.exists())
++    head = phase('sdk-head-' + label, ['/usr/bin/git', '-C', SDK, 'rev-parse', 'HEAD']).strip()
+     assert head == SOURCE_SHA, head
+-    status = phase('sdk-status-'+label, ['git','-C',SDK,'status','--porcelain=v1','--untracked-files=all']).splitlines()
+-    assert sorted(status) == sorted([' M Package.swift',' M docs/agent-sdk/unified-package-manifest.json']), status
+-    inventory = json.loads((ROOT/'native-original59/INPUTS.json').read_text())
+-    assert inventory['case_inventory']['declarations'] == 36 and inventory['case_inventory']['expected_invocations'] == 59
+-    assert len(inventory['test_sources']) == 6
+-    save('SOURCE-'+label+'.json', dict(at=utc(), sourceRevision=SOURCE_SHA, hostFiles=len(h['files']),
+-         sdkFiles=len(s['files']), metadata={str(p):v for p,v in fixed.items()}, originalTestDeclarations=36,
+-         expectedOriginalInvocations=59, currentSourceExact=True))
++    status = phase('sdk-status-' + label, ['/usr/bin/git', '-C', SDK, 'status',
++                    '--porcelain=v1', '--untracked-files=all']).splitlines()
++    assert sorted(status) == sorted([' M Package.swift', ' M docs/agent-sdk/unified-package-manifest.json']), status
++    save('SOURCE-' + label + '.json', dict(at=utc(), **snapshot))
++    return snapshot
++
++
++def require_returned_phase(mode, attempt, expected_state):
++    prior_ev = ROOT / ('original59-' + mode + '-%02d' % attempt)
++    result_path, full_path = prior_ev / 'RESULT.json', prior_ev / 'PHYSICAL-CLOSURE.json'
++    assert str(full_path) == ADMISSION['sourceCustodyReceipt']
++    assert sha(full_path) == ADMISSION['sourceCustodyReceiptSHA256']
++    full = json.loads(full_path.read_text())
++    prior = json.loads(result_path.read_text())
++    assert full['state'] == 'PHYSICALLY_CLOSED' and full['sourceAndProductsReverified'] is True
++    assert full['nextPhaseEligible'] is True and full['originalWholeSatisfied'] is True
++    assert full['resultSHA256'] == sha(result_path)
++    assert full['sourceSHA'] == prior['sourceSHA'] == SOURCE_SHA
++    assert prior['hostSourceCommit'] == HOST_SOURCE_SHA and prior['state'] == expected_state
++    assert prior['installationBindingSHA256'] == INSTALLATION['bindingSHA256']
++    assert full['normalOwnLocksFree'] is True and full['allOriginalRecordedChildrenClosed'] is True
++    assert prior['generatedInputSHA256'] == sha(ROOT / 'native-original59/INPUTS.json')
++    save(mode.upper() + '-BINDING.json', dict(path=str(result_path), sha256=sha(result_path),
++         physicalPath=str(full_path), physicalSHA256=sha(full_path), sourceSHA=SOURCE_SHA))
++    return prior
++
++
++def prepare_original():
++    output = ROOT / 'native-original59'
++    assert not output.exists() and not output.is_symlink(), 'Original preparation requires fresh output'
++    recipe = SRC / PREPARE_REL
++    assert sha(recipe) == PREPARE_SHA
++    phase('original-prepare', ['/opt/homebrew/bin/python3.12', '-B', recipe,
++          '--sdk-root', SDK, '--sdk-lock', SDK_LOCK,
++          '--output-dir', output], 40)
++    snapshot = verify_source('after')
++    # Exact original lock input, copied only after actual original preparation.
++    assert not LOCK.exists() and not LOCK.is_symlink()
++    LOCK.parent.mkdir(parents=True, exist_ok=True)
++    with LOCK.open('xb') as stream:
++        stream.write((INPUT / 'APP20-Package.resolved').read_bytes())
++    assert sha(LOCK) == APP20_SHA and len(pin_map(LOCK)) == 20
++    return dict(state='PREPARED_ORIGINAL_HOST', generatedInputSHA256=sha(output / 'INPUTS.json'),
++                generatedProjectSHA256=EXPECTED_PROJECT_SHA, generatedSchemeSHA256=SCHEME_SHA,
++                originalLockInputSHA256=APP20_SHA, nativeTests='NOT_RUN')
++
++
++def product_snapshot(paths):
++    """Record actual signed bundle bytes and filesystem metadata; no historic reuse."""
++    records = []
++    for root in paths:
++        root = Path(root)
++        assert root.is_dir() and not root.is_symlink()
++        for p in [root, *sorted(root.rglob('*'))]:
++            s = p.lstat()
++            row = dict(path=str(p), mode=stat.S_IMODE(s.st_mode), uid=s.st_uid, gid=s.st_gid,
++                       flags=s.st_flags, kind=None)
++            if stat.S_ISLNK(s.st_mode):
++                row.update(kind='symlink', target=os.readlink(p))
++                assert p.resolve(strict=True).is_relative_to(root.resolve(strict=True))
++            elif stat.S_ISDIR(s.st_mode):
++                row.update(kind='directory')
++            elif stat.S_ISREG(s.st_mode):
++                row.update(kind='file', bytes=s.st_size, sha256=sha(p))
++            else:
++                raise RuntimeError('Unexpected signed product kind: ' + str(p))
++            records.append(row)
++    return records
++
++
++def stop_requested(signum, frame):
++    raise InterruptedError('Original phase cancelled by signal ' + str(signum))
++
+ 
+ def pin_map(path):
+     pins = json.loads(Path(path).read_text())['pins']
+@@ -326,7 +523,7 @@
+ def checkout_records(label):
+     expected = pin_map(LOCK)
+     permitted = pin_map(INPUT/'APP20-Package.resolved')
+-    assert expected and set(expected) <= set(permitted)
++    assert expected == permitted and len(expected) == 20, 'Actual original20 graph is required before BFT'
+     for identity, pin in expected.items():
+         assert pin == permitted[identity], (identity, pin, permitted[identity])
+     workspace = Path(PLAN['sources'])/'workspace-state.json'
+@@ -345,7 +542,8 @@
+     # Actual resolver graph is authoritative; no inherited frozen6b20 count.
+     assert len(records) == len(expected) and {r['identity'] for r in records} == set(expected)
+     save('CHECKOUTS-'+label+'.json', dict(lockSHA256=sha(LOCK), pins=expected, records=records,
+-         originalApp20ComparisonSHA256=sha(INPUT/'APP20-Package.resolved')))
++         originalApp20ComparisonSHA256=sha(INPUT/'APP20-Package.resolved'),
++         workspaceStateSHA256=sha(workspace)))
+     return records
+ 
+ def managed_args(mode):
+@@ -361,11 +559,15 @@
+     assert sha(path) == expected_sha
+     value = json.loads(Path(path).read_text())
+     now = time.time()
+-    assert value['phase'] == mode and value['agent'] == 'agent-be124d18093f4c47ba0bcb1781de807a'
++    assert value['phase'] == mode and value['agent'] == 'agent-12ad56289a0a4cf98defcf62e1a38c4e'
+     assert value['createdAtUnix'] <= now <= value['startByUnix'] <= value['createdAtUnix']+120
+     assert value['osRAMGiB'] >= 2.5 and value['osDiskGiB'] >= 2
+-    assert value['ownRAMGiB'] >= (0.75 if mode == 'resolve' else 4)
+-    assert value['ownNewGiB'] >= (0.5 if mode == 'resolve' else 2)
++    assert value['ownRAMGiB'] >= {'prepare':0.25,'resolve':0.75,'build':4}[mode]
++    assert value['ownNewGiB'] >= {'prepare':0.125,'resolve':0.5,'build':2.5}[mode]
++    assert isinstance(value['forecastBasis'],str) and value['forecastBasis'].strip()
++    assert value['peerRAMGiB'] >= 0.5 and value['peerNewGiB'] >= 0.5, 'Retain original ordinary metadata allowance in the actual peer join'
++    if mode == 'prepare':
++        assert value['osDiskGiB'] >= 4
+     for key in ['peerRAMGiB','peerNewGiB']:
+         assert value[key] >= 0
+     assert sha(value['sourceCustodyReceipt']) == value['sourceCustodyReceiptSHA256']
+@@ -403,6 +605,9 @@
+     free = shutil.disk_usage('/System/Volumes/Data').free
+     required_ram = int((value['ownRAMGiB']+value['peerRAMGiB']+value['osRAMGiB'])*GIB)
+     required_disk = int((value['ownNewGiB']+value['peerNewGiB']+value['osDiskGiB'])*GIB)
++    if mode == 'prepare':
++        required_ram=max(required_ram,6*GIB)
++        required_disk=max(required_disk,6*GIB)
+     assert mem['pressureLevel'] != 4 and mem['availableEstimateBytes'] >= required_ram, (mem,required_ram)
+     assert free >= required_disk, (free,required_disk)
+     ADMISSION = value
+@@ -431,12 +636,12 @@
+     runtime = [r for r in current['runtimes'] if r['identifier']=='com.apple.CoreSimulator.SimRuntime.iOS-27-0' and r['isAvailable']]
+     device = [r for r in current['devicetypes'] if r['name']=='iPhone 18 Pro']
+     assert len(runtime) == len(device) == 1
+-    name = 'Notebook-Hanlin-Reviewedb318-5d1c1ec6-'+EV.name
++    name = 'Notebook-Hanlin-Reviewed13dc-5d1c1ec6-'+EV.name
+     assert not any(r['name']==name for group in current['devices'].values() for r in group)
+     identifier = phase('create-simulator',['/usr/bin/xcrun','simctl','create',name,device[0]['identifier'],runtime[0]['identifier']],60).strip()
+     assert re.fullmatch(r'[A-F0-9-]{36}',identifier), identifier
+     save('SIMULATOR-OWNERSHIP.json',dict(at=utc(),name=name,udid=identifier,runtime=runtime[0],
+-         creation='own original simctl create; no boot',owner='agent-be124d18093f4c47ba0bcb1781de807a'))
++         creation='own original simctl create; no boot',owner='agent-12ad56289a0a4cf98defcf62e1a38c4e'))
+     common = ['-project',PROJECT,'-scheme',SCHEME,'-configuration','Debug',
+               '-destination','platform=iOS Simulator,id='+identifier,'-skipPackageUpdates',
+               '-disableAutomaticPackageResolution','-onlyUsePackageVersionsFromResolvedFile',
+@@ -484,68 +689,122 @@
+                 descriptorSHA256=sha(descriptor),simulator=identifier,signatures='PASS')
+ 
+ def main():
+-    global EV, PHASE, PLAN, WHOLE_DEADLINE
++    global EV, PHASE, PLAN, WHOLE_DEADLINE, OVERALL_DEADLINE, INSTALLATION
+     parser=argparse.ArgumentParser()
+-    parser.add_argument('phase',choices=['resolve','build'])
++    parser.add_argument('phase',choices=['prepare','resolve','build'])
+     parser.add_argument('--attempt',type=int,required=True)
++    parser.add_argument('--preparation-attempt',type=int,default=1)
+     parser.add_argument('--resolver-attempt',type=int,default=1)
+     parser.add_argument('--admission',type=Path,required=True)
+     parser.add_argument('--admission-sha256',required=True)
++    parser.add_argument('--installation-binding',type=Path,required=True)
++    parser.add_argument('--installation-binding-sha256',required=True)
++    parser.add_argument('--gui-label',required=True)
+     args=parser.parse_args()
+-    assert args.attempt>0
++    assert args.attempt>0 and args.preparation_attempt>0 and args.resolver_attempt>0
+     PHASE=args.phase
+     EV=ROOT/('original59-'+args.phase+'-%02d'%args.attempt)
+     EV.mkdir(exist_ok=False)
++    (EV/'CONTROLLER.py').write_bytes(Path(__file__).read_bytes())
+     started=time.monotonic()
+-    whole_seconds = 360 if PHASE=='resolve' else 1440
+-    WHOLE_DEADLINE = started + whole_seconds
+-    result=dict(startedAt=utc(),phase=PHASE,sourceSHA=SOURCE_SHA,state='PREPARING',
++    whole_seconds={'prepare':60,'resolve':360,'build':1440}[PHASE]
++    OVERALL_DEADLINE=time.time()+whole_seconds
++    # The original phase limits remain ceilings. Reserve the same allocation's
++    # final30s for independent closure, in addition to phase()'s original20s cleanup.
++    WHOLE_DEADLINE=started+whole_seconds-30
++    result=dict(startedAt=utc(),phase=PHASE,sourceSHA=SOURCE_SHA,hostSourceCommit=HOST_SOURCE_SHA,
++                state='PREPARING',controllerPID=os.getpid(),controllerSHA256=sha(Path(__file__)),
++                maintainedOriginalControllerSHA256=ORIGINAL_CONTROLLER_SHA,
++                actualClosureProtocolSHA256=ORIGINAL_CLOSURE_SHA,
++                exact65728ExecutedControllerIdentity='NOT_RECOVERED; explicitly nonidentical continuation',
+                 nativeTests='NOT_RUN',expectedNativeInvocations=59,declaredMethods=36,
+-                wholeDeadlineSeconds=whole_seconds)
++                wholeDeadlineSeconds=whole_seconds,wholeDeadlineUnix=OVERALL_DEADLINE,
++                physicalClosureReserveSeconds=30,installationBindingSHA256=args.installation_binding_sha256)
+     locks=[]
+     try:
+-        assert sys.platform=='darwin' and os.getuid()==501
++        assert sys.platform=='darwin' and os.getuid()==501 and sys.version_info>=(3,10)
++        assert ROOT.is_dir() and not ROOT.is_symlink()
++        assert os.uname().nodename=='b9c3396a-d75c-4700-870e-9cb7387c97ae'
++        signal.signal(signal.SIGTERM,stop_requested)
++        signal.signal(signal.SIGINT,stop_requested)
++        signal.signal(signal.SIGALRM,stop_requested)
++        signal.setitimer(signal.ITIMER_REAL,max(.001,WHOLE_DEADLINE-time.monotonic()-20))
++        identity=process_identity(os.getpid())
++        assert identity is not None and identity['pid']==identity['pgid']==os.getpid()
++        save('CONTROLLER-IDENTITY.json',identity)
++        assert re.fullmatch(r'com\.notebook\.qa\.1e6\.original13dc-(prepare|resolve|build)-[a-z0-9-]+',args.gui_label)
++        assert args.gui_label.startswith('com.notebook.qa.1e6.original13dc-'+PHASE+'-')
++        gui_name=args.gui_label.removeprefix('com.notebook.qa.1e6.')
++        gui_plist=ROOT/'control/GUI'/(gui_name+'.plist')
++        gui=plistlib.loads(gui_plist.read_bytes())
++        assert gui['Label']==args.gui_label and gui['RunAtLoad'] is True and not gui.get('KeepAlive',False)
++        assert gui['ProgramArguments']==['/opt/homebrew/bin/python3.12','-B',str(Path(__file__)),*sys.argv[1:]]
++        save('GUI-BINDING.json',dict(label=args.gui_label,plist=str(gui_plist),plistSHA256=sha(gui_plist),
++             domain='gui/501',programArguments=gui['ProgramArguments']))
+         for path,mode in [(ROOT/'operation.lock',fcntl.LOCK_EX),(SDK_OWNER/'operation.lock',fcntl.LOCK_SH)]:
++            # Host lock may be created for this fresh owned workspace; SDK lock
++            # must already belong to the genuinely returned installer.
++            assert path.parent.is_dir() and not path.is_symlink()
++            if path.parent==SDK_OWNER:
++                assert path.is_file()
+             f=path.open('a');fcntl.flock(f,mode|fcntl.LOCK_NB);locks.append(f)
+         manager=phase('launch-manager',['/bin/launchctl','managername']).strip()
+         manageruid=phase('launch-manager-uid',['/bin/launchctl','manageruid']).strip()
+         assert manager=='Aqua' and manageruid=='501'
+         admission(args.admission,args.admission_sha256,PHASE)
++        installation_binding(args.installation_binding,args.installation_binding_sha256)
++        save('INSTALLATION-BINDING.json',INSTALLATION)
+         verify_source('before')
+-        version=phase('xcode-version',['/usr/bin/xcodebuild','-version'])
+-        assert version.strip()=='Xcode 27.0\nBuild version 27A266a',version
+-        before=sha(LOCK)
+-        assert pin_map(LOCK)==pin_map(INPUT/'APP20-Package.resolved') if PHASE=='resolve' else True
+-        PLAN=json.loads(phase('managed-plan',managed_args('plan')))
+-        assert PLAN['workspace']==str(ROOT) and PLAN['profile']==PROFILE
+-        save('MANAGED-PLAN.json',PLAN)
+-        if PHASE=='resolve':
+-            phase('resolve',wrapper()+['-resolvePackageDependencies','-project',PROJECT,'-scheme',SCHEME,
+-                  '-onlyUsePackageVersionsFromResolvedFile','-skipPackageUpdates','-jobs','2'],240)
+-            # Exact original pin records only. A legitimate pruned graph remains
+-            # explicit; no invented graph count or retagging of historical lock.
+-            records=checkout_records('resolved')
+-            verify_source('after')
+-            result.update(state='RESOLVED',inputLockSHA256=before,resolvedLockSHA256=sha(LOCK),
+-                          originalLockBytesUnchanged=before==sha(LOCK),resolvedDependencies=len(records))
++        if PHASE=='prepare':
++            result.update(prepare_original())
+         else:
+-            prior_path=ROOT/('original59-resolve-%02d'%args.resolver_attempt)/'RESULT.json'
+-            prior=json.loads(prior_path.read_text())
+-            assert prior['state']=='RESOLVED' and prior['sourceSHA']==SOURCE_SHA
+-            assert prior['resolvedLockSHA256']==sha(LOCK)
+-            save('RESOLVER-BINDING.json',dict(path=str(prior_path),sha256=sha(prior_path),
+-                 lockSHA256=sha(LOCK),sourceSHA=SOURCE_SHA))
+-            result.update(build_original())
++            version=phase('xcode-version',['/usr/bin/xcodebuild','-version'])
++            assert version.strip()=='Xcode 27.0\nBuild version 27A266a',version
++            before=sha(LOCK)
++            assert pin_map(LOCK)==pin_map(INPUT/'APP20-Package.resolved') and len(pin_map(LOCK))==20
++            PLAN=json.loads(phase('managed-plan',managed_args('plan')))
++            assert PLAN['workspace']==str(ROOT) and PLAN['profile']==PROFILE
++            save('MANAGED-PLAN.json',PLAN)
++            if PHASE=='resolve':
++                require_returned_phase('prepare',args.preparation_attempt,'PREPARED_ORIGINAL_HOST')
++                phase('resolve',wrapper()+['-resolvePackageDependencies','-project',PROJECT,'-scheme',SCHEME,
++                      '-onlyUsePackageVersionsFromResolvedFile','-skipPackageUpdates','-jobs','2'],240)
++                records=checkout_records('resolved')
++                verify_source('after')
++                result.update(state='RESOLVED',inputLockSHA256=before,resolvedLockSHA256=sha(LOCK),
++                              originalLockBytesUnchanged=before==sha(LOCK),resolvedDependencies=len(records),
++                              workspaceStateSHA256=sha(Path(PLAN['sources'])/'workspace-state.json'),
++                              generatedInputSHA256=sha(ROOT/'native-original59/INPUTS.json'))
++            else:
++                prior=require_returned_phase('resolve',args.resolver_attempt,'RESOLVED')
++                assert prior['resolvedLockSHA256']==sha(LOCK) and prior['resolvedDependencies']==20
++                assert prior['workspaceStateSHA256']==sha(Path(PLAN['sources'])/'workspace-state.json')
++                prior_plan=json.loads((ROOT/('original59-resolve-%02d'%args.resolver_attempt)/'MANAGED-PLAN.json').read_text())
++                assert all(prior_plan[k]==PLAN[k] for k in ('workspace','profile','job_key','package_key','derived','sources','packages'))
++                assert ADMISSION['resolvedInputs']['resultSHA256']==sha(ROOT/('original59-resolve-%02d'%args.resolver_attempt)/'RESULT.json')
++                assert ADMISSION['resolvedInputs']['newResolveRequired'] is False
++                result.update(build_original())
++                products=json.loads((EV/'PRODUCTS.json').read_text())
++                signed=product_snapshot([products['app'],products['testBundle']])
++                save('SIGNED-PRODUCTS-BEFORE-RETURN.json',dict(records=signed,
++                     contract='kind, mode, uid, gid, Darwin flags, bytes/hash or symlink target; no xattr/ACL portability claim'))
++                result.update(signedProductsMetadataSHA256=sha(EV/'SIGNED-PRODUCTS-BEFORE-RETURN.json'),
++                              resolvedLockSHA256=sha(LOCK),resolvedDependencies=20,
++                              workspaceStateSHA256=sha(Path(PLAN['sources'])/'workspace-state.json'),
++                              generatedInputSHA256=sha(ROOT/'native-original59/INPUTS.json'))
++        assert time.monotonic()<=WHOLE_DEADLINE
+     except BaseException as error:
+         result.update(state='FAIL',error=repr(error),traceback=traceback.format_exc())
+     finally:
++        signal.setitimer(signal.ITIMER_REAL,0)
+         result.update(finishedAt=utc(),elapsedSeconds=time.monotonic()-started,phases=PHASES,
+-                      physicalClosure='Independent root verification still required; no global closure inferred.')
++                      physicalClosure='Independent physical closer and its provider terminal still required.')
+         save('RESULT.json',result)
+         for f in reversed(locks):
+             f.close()
+         print(json.dumps(result,default=str),flush=True)
+-    return 0 if result['state'] in ['RESOLVED','BUILT_FOR_TESTING'] else 1
++    return 0 if result['state'] in ['PREPARED_ORIGINAL_HOST','RESOLVED','BUILT_FOR_TESTING'] else 1
++
+ 
+ if __name__=='__main__':
+     raise SystemExit(main())

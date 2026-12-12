@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR",
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "scope": "Independent physical closer only; controller read limited to called interfaces, process/exit schema, global initialization and timing contract. Root separately reviews controller.",
+  "source": {
+    "hostSourceCommit": "4ace59ad94b5a31a29b396b3a99d4abbfa1a0f8b",
+    "SDKRevision": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+    "unchangedRuntimeRevision": "9ab2e541f0b1ceba0e49608c790949515b65a5d6",
+    "closerSHA256": "daf446b44022308584e288f362294dcfcb52e4701beb88bbdf703ef5020593bf",
+    "controllerSHA256": "adc3b84d83d217f245f14aa9e984635636061a73ec849537eb7e638b396ec6d8",
+    "sourceBindingSHA256": "1742d041777dba5916f67b4686d286e15e5c614ccdae04e0f0658e2838e1dc0c"
+  },
+  "originalProtocol": {
+    "sha256": "91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8",
+    "historicalCloserSource": "NOT_RETAINED",
+    "description": "Explicit new factual adapter, not historical source equality."
+  },
+  "originalHelper": {
+    "sha256": "9370af21f7bbac148251b9bc305e36c9846ea3e0ba1a201e56e4f061cf6167fa",
+    "byteIdenticalDefinitions": [
+      "process_identity",
+      "own_unreaped_terminal_identity",
+      "same_process",
+      "group_exists",
+      "run_owned",
+      "phase"
+    ]
+  },
+  "reviewedCandidate02": {
+    "closerSHA256": "dd03bc22f3c1401e4823b8b0a247099754ef3f12c4451520d785257687b9e4e9",
+    "controllerSHA256": "55e7950daded1ad6077b869de8c1fa3977181890d47ab3a492846ea6a3f4167d",
+    "bindingSHA256": "eea4a83362f5b0f8cef61ee6d47e8580a058d9f2e46700efca99fe7e36441f2e"
+  },
+  "correction": {
+    "finding": "SIGTERM/SIGINT must raise through original run_owned cleanup before child-producing work. Frozen02 only handled SIGALRM; a default terminating signal could leave a private read child alive without final EXIT receipt.",
+    "status": "RESOLVED_IN03",
+    "proof": {
+      "exactInverseToReviewed02": true,
+      "handlersBeforeChildProduction": true,
+      "onlyChanges": [
+        "TERM/INT route through original module.stop_requested before any child production",
+        "Reviewed current controller hash binding"
+      ],
+      "incrementalDiffSHA256": "c394ad4ed33abc859d18632a186fe4b9652594dc6eebbca52f2bad1b011cfd7c"
+    },
+    "controllerCorrection": "Root separately reviewed moving the same installation proof after controller/GUI identity, existing own locks and admission. Closer hash is bound to that exact adc3 source; this review does not duplicate the complete controller review."
+  },
+  "checked": [
+    "PROCESS/EXIT union including qualified EXIT-only starts and explicit no-child refusals; unqualified started identity refuses closure.",
+    "Every started child requires matching PID/private PG/parent/birth identity, natural or cleanup reaping and closed group; no historical process identity fabricated.",
+    "Two original-controller/child absence samples before verification and two samples including verifier child union afterward; numeric PID reuse cannot authorize a signal or positive closure.",
+    "Exact owned GUI plist/arguments/hash and no-live-PID observation before own bootout; absence required afterward.",
+    "Normal host, SDK owner and applicable workspace/derived/packages locks acquired nonblocking; no lock removal or foreign unlock. Managed-operation receipt requires corresponding finished own lease.",
+    "Source17/736, real installer receipts, 13dc HEAD and exact permitted generated modifications, generated host inputs, exact20 pin map/lock/workspace-state, and source-after snapshot remain checked.",
+    "For successful BFT, unchanged actual signed product metadata and descriptor with genuine original successful signature receipts; exact owned device observed Shutdown, no simulator mutation.",
+    "Source qualification and physical return are separate. Failed source/result/whole-deadline condition cannot authorize a successor. Provider terminal remains independently required.",
+    "Original whole60/360/1440 bound, reserved final30 and run_owned10+10 cleanup retained; read timeouts use actual remaining deadline minus20, not a renewed allocation."
+  ],
+  "errorDisposition": {
+    "unqualifiedStartedChild": "Refuse physical qualification; never silently omit.",
+    "sourceOrInstallationFailure": "May report physical return only after actual process/GUI/lock closure, while source qualification and successor eligibility stay false.",
+    "missedWholeDeadline": "Cannot qualify the next phase; actual physical return is recorded separately.",
+    "verifierScope": "Verifier private read children are reaped and checked. Its own provider natural terminal remains required independently."
+  },
+  "operationalRequirements": [
+    "Actual successful 13dc installer RESULT, independent closure and provider terminal precede phase admission.",
+    "Fresh exact owner/peer/resource admission and source staging remain operator duties; this source review grants no reservation.",
+    "Each phase must complete its actual RESULT, independent physical closure within its original whole bound and provider terminal; no automatic successor."
+  ],
+  "validation": {
+    "pythonAST": "PARSED_ONLY",
+    "fullFrozenCloserRead": true,
+    "originalReceiptRead": true,
+    "exactIncrementalInverse": true,
+    "helperDefinitionEquality": true,
+    "compiler": "NOT_RUN",
+    "nativeTests": "NOT_RUN",
+    "MacOperations": 0,
+    "CIJobs": 0,
+    "controllerInvocations": 0,
+    "sourceEdits": 0
+  },
+  "reviewedAtUTC": "2026-12-12T17:14:46.831393+00:00"
+}

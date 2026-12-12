@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-11T10:41:50.830942+00:00",
+  "phase": "build-for-testing",
+  "identity": {
+    "pid": 78721,
+    "ppid": 76896,
+    "pgid": 78721,
+    "birth": [
+      1796985710,
+      827086
+    ]
+  },
+  "runnerPID": 76896,
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6",
+    "--project",
+    "HanlinPresentationSDK",
+    "--profile",
+    "notebook-reviewedb318-union10-27.0-5d1c1ec6",
+    "--dependency-file",
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "--need-gib",
+    "2.5",
+    "--margin-gib",
+    "2.40625",
+    "--",
+    "-project",
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj",
+    "-scheme",
+    "HanlinReviewedMediaPolicyNativeHost",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "platform=iOS Simulator,id=4D78DE62-3155-45A7-9486-3D5DF8E47D3F",
+    "-skipPackageUpdates",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-jobs",
+    "2",
+    "ARCHS=arm64",
+    "ONLY_ACTIVE_ARCH=YES",
+    "-resultBundlePath",
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/Build.xcresult",
+    "-showBuildTimingSummary",
+    "-only-testing:HanlinReviewedMediaPolicyNativeTests",
+    "build-for-testing"
+  ],
+  "timeoutSeconds": 900
+}

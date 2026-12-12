@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-11T10:41:07.824719+00:00",
+  "inputSHA256": "3baff18e8ac2e24cc31788a6dfdeb31ce14320f59a2ff05c974d2da36a7b1ff3",
+  "joined": {
+    "phase": "build",
+    "agent": "agent-be124d18093f4c47ba0bcb1781de807a",
+    "createdAtUnix": 1796985667.2726882,
+    "startByUnix": 1796985757.2726882,
+    "ownRAMGiB": 4,
+    "ownNewGiB": 2.5,
+    "peerRAMGiB": 1,
+    "peerNewGiB": 0.40625,
+    "osRAMGiB": 2.5,
+    "osDiskGiB": 2,
+    "joinedPeerRoots": [],
+    "sourceCustodyReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-resolve-02/PHYSICAL-CLOSURE.json",
+    "sourceCustodyReceiptSHA256": "baa35eccdf062bc110b80d6d23b0c0ad94a47f03b2a2a2d252fb08f49e38febe",
+    "swiftpmMirrorConfig": null,
+    "swiftpmMirrorSHA256": null,
+    "peerDeclarations": [
+      {
+        "owner": "PRO02",
+        "phase": "announced bounded Add/graph300",
+        "RAMGiB": 0.25,
+        "NEWGiB": 0.03125,
+        "receipt": "msg-e8b09d4fda1b4b9680a53721358edb3e"
+      },
+      {
+        "owner": "UI",
+        "phase": "original mounted14 tiny preparation only",
+        "RAMGiB": 0.25,
+        "NEWGiB": 0.25
+      },
+      {
+        "owner": "ordinary metadata",
+        "RAMGiB": 0.5,
+        "NEWGiB": 0.125
+      }
+    ],
+    "currentMemory": {
+      "physicalBytes": 17179869184,
+      "pressureLevel": 1,
+      "freePercent": 53,
+      "availableEstimateBytes": 9105330667
+    },
+    "currentFreeBytes": 5474738176,
+    "actualPrelaunchHeavy": [],
+    "resolvedInputs": {
+      "resultSHA256": "785db8026b1946b342963c7b5c4c3f666802783c66c868ecbaef4bc356631427",
+      "lockSHA256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+      "sourceCache": "35bc46f414164281a2585ee3",
+      "packageCache": "384e31e70e439aa2cde56b91",
+      "newResolveRequired": false
+    },
+    "forecastBasis": "Original donor BFT used2GiB NEW; current already-resolved source/package cache measured separately. Reserve2.5GiB NEW for current original compile, linked products, own Shutdown device and result. Forecast is an estimate, not a hard actual-consumption claim; original in-phase memory/disk guards remain. No cold-resolution cost is hidden.",
+    "cleanupBasis": "Only own closed UIKit e122 three intermediate trees retired bc2cc; all signed Products/source/fourpins retained; current UIKit2 40468 unchanged",
+    "noNativeAutostart": true
+  },
+  "actualFreeBytes": 5474516992,
+  "memory": {
+    "physicalBytes": 17179869184,
+    "pressureLevel": 1,
+    "freePercent": 53,
+    "availableEstimateBytes": 9105330667
+  },
+  "aggregateDiskBytes": 5268045824,
+  "aggregateRAMBytes": 8053063680,
+  "actualUnjoinedHeavyProcesses": []
+}

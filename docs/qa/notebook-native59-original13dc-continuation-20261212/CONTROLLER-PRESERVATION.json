@@ -1,0 +1,51 @@
+{
+  "originalSHA256": "9370af21f7bbac148251b9bc305e36c9846ea3e0ba1a201e56e4f061cf6167fa",
+  "candidateSHA256": "adc3b84d83d217f245f14aa9e984635636061a73ec849537eb7e638b396ec6d8",
+  "unchangedDefinitions": [
+    "ProcBSDInfo",
+    "exact_tree",
+    "group_exists",
+    "managed_args",
+    "memory_state",
+    "monitor_resources",
+    "original_settings",
+    "own_unreaped_terminal_identity",
+    "phase",
+    "pin_map",
+    "process_identity",
+    "run_owned",
+    "same_process",
+    "save",
+    "sha",
+    "utc",
+    "wrapper"
+  ],
+  "changedDefinitions": [
+    "admission",
+    "build_original",
+    "checkout_records",
+    "main",
+    "verify_source"
+  ],
+  "newDefinitions": [
+    "installation_binding",
+    "prepare_original",
+    "product_snapshot",
+    "require_returned_phase",
+    "source_snapshot",
+    "stop_requested"
+  ],
+  "originalTimeCeilings": {
+    "prepareWhole": 60,
+    "resolveWhole": 360,
+    "buildWhole": 1440,
+    "resolveWork": 240,
+    "buildSettings": 240,
+    "buildForTesting": 900,
+    "codesignEach": 30,
+    "originalPhaseCleanupReserve": 20
+  },
+  "physicalCloseReserveInsideSameWhole": 30,
+  "noNativeEntry": true,
+  "resourceForecastIsNotWarmProof": true
+}
