@@ -1,0 +1,222 @@
+{
+  "status": "PURE_TEXT_TRANSFORM_VERIFIED_NO_PYTHON_EXECUTION",
+  "basis": "Each supplied complete original source is transformed to the frozen successor; all hunks are exact, forward/inverse return whole input/output strings. This is source-byte integrity, not Python syntax or behavior.",
+  "files": [
+    {
+      "file": "restore-products-current.py",
+      "original": "inputs/verify-products-fresh-custody.py",
+      "before": {
+        "bytes": 37983,
+        "sha256": "29f1493d9eb4e432628ca6acd95513d8c91f509f9cb0d17c85aa59b176844a86",
+        "gitBlob": "05d1cd536ae7d4cc9a5379228957c91bf8f2a667"
+      },
+      "after": {
+        "bytes": 47295,
+        "sha256": "64637a550d8447af5ff07e15764e4de81995107b346483ba7f8ec53b4b247035",
+        "gitBlob": "81b37c64b5f93c27a5cbf8d615d03ec6744419a6"
+      },
+      "patch": {
+        "bytes": 45447,
+        "sha256": "0af0b79bc86e3a5300ad6676d2f8111aac1d62d6c173deb49da02f62339650f4",
+        "gitBlob": "e23f192a685191d045edc34fb94a144a880761b4"
+      },
+      "additions": 287,
+      "deletions": 106,
+      "hunks": 10,
+      "strictForward": true,
+      "wholeInverse": true
+    },
+    {
+      "file": "verify-products-restored-current.py",
+      "original": "inputs/verify-products-fresh-custody.py",
+      "before": {
+        "bytes": 37983,
+        "sha256": "29f1493d9eb4e432628ca6acd95513d8c91f509f9cb0d17c85aa59b176844a86",
+        "gitBlob": "05d1cd536ae7d4cc9a5379228957c91bf8f2a667"
+      },
+      "after": {
+        "bytes": 39953,
+        "sha256": "f1604c1c861cf18dde8a5404a39cfcb812a65268fb24871366cc7459f6acdba9",
+        "gitBlob": "9ac71d04a1255d1dd76180be20699137c12e369c"
+      },
+      "patch": {
+        "bytes": 13863,
+        "sha256": "45c72e1e3f3c9056a5030b27aa9e39589702f90c79ac6d3bacbb44f37f10e9bf",
+        "gitBlob": "5fb8022d3bef046dd519ca6b502411f4d5352416"
+      },
+      "additions": 31,
+      "deletions": 13,
+      "hunks": 10,
+      "strictForward": true,
+      "wholeInverse": true
+    },
+    {
+      "file": "restored_products_gate_receipts.py",
+      "original": "inputs/products_gate_receipts.py",
+      "before": {
+        "bytes": 22408,
+        "sha256": "45f86c0a4e6f4925836dd8dc84177e858c8b1af233ab82860b97ef6206c6826c",
+        "gitBlob": "aa15305ff380318bd6f9399b8859e4ec77fe8593"
+      },
+      "after": {
+        "bytes": 25325,
+        "sha256": "5b337f27439aba5195829d6ad7aa6cc03800c9b330c6dadfd3056657f903691d",
+        "gitBlob": "c624f6e735327774f04e04481753bfeaf03b0d22"
+      },
+      "patch": {
+        "bytes": 14648,
+        "sha256": "44b557e29db61b237c31eb7d2a7aaef7f94f527deb5d59cead673db075427999",
+        "gitBlob": "4cacce4096f8966a63099ec28a419f3fca58aefd"
+      },
+      "additions": 47,
+      "deletions": 17,
+      "hunks": 11,
+      "strictForward": true,
+      "wholeInverse": true
+    },
+    {
+      "file": "run-original-mini8403-ui-restored-current.template.py",
+      "original": "inputs/run-original-mini8403-ui17.template.py",
+      "before": {
+        "bytes": 25815,
+        "sha256": "92dfb1dba0fa6ec7b179dcaf7673e1ac4ebcce9ba3aaa3047cfdfe5cbccbbd04",
+        "gitBlob": "0ef3e9c4587a96bb0afd33314bc273b0691c7452"
+      },
+      "after": {
+        "bytes": 27339,
+        "sha256": "71a108678f2b73731e6993581fa655ca75da6769de388ebef4a35b1925aa8a3d",
+        "gitBlob": "8685c382780dd490b564956e8041791cd20962a4"
+      },
+      "patch": {
+        "bytes": 11914,
+        "sha256": "c8779fb9ea9a271b74953bc0055e0f641305684e409444cbf79e2af5e557b8dc",
+        "gitBlob": "ffcb4547a45d977710db099d0c81cb3ecad53428"
+      },
+      "additions": 22,
+      "deletions": 11,
+      "hunks": 7,
+      "strictForward": true,
+      "wholeInverse": true
+    },
+    {
+      "file": "admit-original-mini8403-ui-restored-current.py",
+      "original": "inputs/admit-original-mini8403-ui17-current-phase.py",
+      "before": {
+        "bytes": 28856,
+        "sha256": "cf79a3b0baf642185dace538a42ba696d22613a7d3b5b027e65ebf2d5f1d1ec1",
+        "gitBlob": "2b50e28ce2b2fcfad3eb345d09704862be16d821"
+      },
+      "after": {
+        "bytes": 30608,
+        "sha256": "2ef8823f424ea7be900f99e1e4816e8d2f14bf078f51312c13f30128673a8d21",
+        "gitBlob": "76f22cf66283425f82fcb9adb91e5bd57c447a84"
+      },
+      "patch": {
+        "bytes": 11609,
+        "sha256": "15e4bd3fb27066d05b39a9035042b231bda58a4f28f1f355fdea875319ddc908",
+        "gitBlob": "1ffb305927ca17761889a6c9e6f6b9ba7a25e1c9"
+      },
+      "additions": 27,
+      "deletions": 11,
+      "hunks": 8,
+      "strictForward": true,
+      "wholeInverse": true
+    },
+    {
+      "file": "manage-original-mini8403-fixtures-restored-current.py",
+      "original": "inputs/manage-original-mini8403-fixtures17.py",
+      "before": {
+        "bytes": 21387,
+        "sha256": "959e1b4e7d9d658a220436eced5cf9fb2538cdfdbbedb82f3d4e16224bc4a218",
+        "gitBlob": "f44cfb40c757d1bbbf8271f53b9eaeef37286af6"
+      },
+      "after": {
+        "bytes": 22335,
+        "sha256": "0b247c8d7f213c21dbc252bc77c72b5d880539fb6dbab6102792a5f878735243",
+        "gitBlob": "c91be8fb892c3ee6f313f7f0c53a8e8010e3ee6d"
+      },
+      "patch": {
+        "bytes": 5050,
+        "sha256": "e22f1e8661a4163931aa6a25856e4ff34d8ba343894f89cb983c6d99384f9768",
+        "gitBlob": "9180124bc1d5e9c66abca60247a010cc4f4a4443"
+      },
+      "additions": 14,
+      "deletions": 5,
+      "hunks": 3,
+      "strictForward": true,
+      "wholeInverse": true
+    },
+    {
+      "file": "restored_current_products_boundary.py",
+      "original": null,
+      "before": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "after": {
+        "bytes": 14380,
+        "sha256": "844f40dcecb602fac09b68978979675ebab4a4d49a7b34638767549b0f7d4e03",
+        "gitBlob": "68d7a176f710052a0194b65933022f23815fd8f7"
+      },
+      "patch": {
+        "bytes": 14802,
+        "sha256": "15175f2aa092419a8ead89d5a7c70fa9a8d38bc1f440ce524b0241a58907fa9b",
+        "gitBlob": "5e9c1198f0bb3b9223f536f9b1b3fcc85b2b0e63"
+      },
+      "additions": 237,
+      "deletions": 0,
+      "hunks": 1,
+      "strictForward": true,
+      "wholeInverse": true
+    },
+    {
+      "file": "successor_packet.py",
+      "original": null,
+      "before": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "after": {
+        "bytes": 10010,
+        "sha256": "e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52",
+        "gitBlob": "b52200046294a668844383cc4bb683f5d7fb864f"
+      },
+      "patch": {
+        "bytes": 10317,
+        "sha256": "9ea8f1fca65d074ba993418ec0e8a1d61ee3d460ed475aa74ef5b0bb431c2a8e",
+        "gitBlob": "aec5901c48cc8dffa03059120186cb26acb99644"
+      },
+      "additions": 176,
+      "deletions": 0,
+      "hunks": 1,
+      "strictForward": true,
+      "wholeInverse": true
+    },
+    {
+      "file": "prepare_restored_consumer.py",
+      "original": null,
+      "before": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "after": {
+        "bytes": 11905,
+        "sha256": "2f553761d9fb8037d44d61cf0f209bb011c34746ec7a60a2f687d8579972a1a6",
+        "gitBlob": "04775bb423f8db18c482f15e81b4c9be2dbdbeb6"
+      },
+      "patch": {
+        "bytes": 12268,
+        "sha256": "939944d095a5fd01682e4c1b41ff270a244e6cf10acfc0b8666cf8c60fe0a451",
+        "gitBlob": "e0483adbb77d805aba529faa652946d3ffb5bf2f"
+      },
+      "additions": 205,
+      "deletions": 0,
+      "hunks": 1,
+      "strictForward": true,
+      "wholeInverse": true
+    }
+  ]
+}

@@ -1,0 +1,1686 @@
+diff --git a/inputs/verify-products-fresh-custody.py b/draft/restore-products-current.py
+--- a/inputs/verify-products-fresh-custody.py
++++ b/draft/restore-products-current.py
+@@ -3,13 +3,13 @@
+ import os,sys,traceback
+ sys.dont_write_bytecode=True
+ from pathlib import Path
+-import json,hashlib,datetime,time,math,subprocess,argparse,stat,base64,ast,fcntl,plistlib,shutil
++import json,hashlib,datetime,time,math,subprocess,argparse,stat,base64,ast,fcntl,plistlib,shutil,ctypes,re,runpy
+ B=Path('/Users/m1/builds/hanlin-miniapps-release-8c41bf36');S=B/'source';D=Path('/Users/m1/caches/managed/derived/2161a5230c399ca602d47aa6')
+ E=B/'evidence/mini8403-original-bft-ui12-procedure-source13';BR=B/'evidence/mini8403-original-bft-runtime13'
+ SOURCE_PLAN=B/'evidence/mini8403-original-bft-ui12-plan-source03/PLAN.json'
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ utc=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+-parser=argparse.ArgumentParser();parser.add_argument('--phase',choices=['verify'],required=True);parser.add_argument('--build-state-sha');parser.add_argument('--custody-sha');parser.add_argument('--binding-sha');parser.add_argument('--peer-sha');parser.add_argument('--coordination-sha');parser.add_argument('--consumer-manifest-sha',required=True);parser.add_argument('--consumer-peer-sha',required=True);parser.add_argument('--diagnostic-manifest-sha',required=True);parser.add_argument('--diagnostic-peer-sha',required=True);args=parser.parse_args()
++parser=argparse.ArgumentParser();parser.add_argument('--phase',choices=['restore'],required=True);parser.add_argument('--build-state-sha');parser.add_argument('--custody-sha');parser.add_argument('--binding-sha');parser.add_argument('--peer-sha');parser.add_argument('--coordination-sha');parser.add_argument('--consumer-manifest-sha',required=True);parser.add_argument('--consumer-peer-sha',required=True);parser.add_argument('--diagnostic-manifest-sha',required=True);parser.add_argument('--diagnostic-peer-sha',required=True);parser.add_argument('--successor-binding-sha',required=True);args=parser.parse_args()
+ assert os.getuid()==os.geteuid()==501 and sys.version_info>=(3,12)
+ assert sha(SOURCE_PLAN)=='798a5020203346d90f3bba88b66d49f2b45338d5a08af54674fb4ab2567e77fc';P=json.loads(SOURCE_PLAN.read_text());source=D/'Build/Products';FRESH_ROOT=B/'evidence/mini8403-products13-fresh-custody-runtime01';preserved=FRESH_ROOT/'Products';custodyPath=FRESH_ROOT/'PRODUCTS-CUSTODY.json'
+ if args.phase=='custody':
+@@ -21,7 +21,7 @@
+  assert args.custody_sha and sha(custodyPath)==args.custody_sha
+  prior=json.loads(custodyPath.read_text());buildSHA=prior['nativeReceiptSHA256']
+  assert sha(E/'ACTUAL-CATALOG-SOURCE.json')==prior['sourceBindingSHA256'];binding=json.loads((E/'ACTUAL-CATALOG-SOURCE.json').read_text())
+- ROOT_OUT=B/'evidence/mini8403-products13-fresh-custody-verifier-runtime06';assert not ROOT_OUT.exists()
++ ROOT_OUT=B/'evidence/mini8403-products13-restored-current-runtime01';assert not ROOT_OUT.exists()
+ assert sha(E/'MANIFEST.json')==binding['procedureManifestSHA256']
+ procedure=json.loads((E/'MANIFEST.json').read_text())
+ for row in procedure['procedureFiles']:
+@@ -41,14 +41,20 @@
+  assert consumerPeer[key]==consumer[key]
+ assert sha(B/consumer['productsInstallName'])==consumer['productsProducerSHA256']=='77d15535419952d40048ca83c73881a9a24a5693120bf8b6309943e6d17f2e75'
+ diagnosticRoot=B/'evidence/mini8403-products13-fresh-custody-verifier-source08'
+-assert Path(__file__)==diagnosticRoot/'verify-products-fresh-custody.py' and args.phase=='verify'
++SUCCESSOR_ROOT=B/'evidence/mini8403-restored-current-source01'
++assert sha(SUCCESSOR_ROOT/'successor_packet.py')=='e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52'
++sys.path.insert(0,str(SUCCESSOR_ROOT))
++from successor_packet import load_packet,fresh_entry
++SUCCESSOR=load_packet(args.successor_binding_sha,'restore','restore',time.monotonic()+30)
++assert sha(__file__)==SUCCESSOR['files']['restore-products-current.py']['sha256']
++assert Path(__file__)==SUCCESSOR_ROOT/'restore-products-current.py' and args.phase=='restore'
+ assert sha(diagnosticRoot/'MANIFEST.json')==args.diagnostic_manifest_sha
+ diagnosticManifest=json.loads((diagnosticRoot/'MANIFEST.json').read_text())
+ assert diagnosticManifest['schema']=='HANLIN_MINI_PRODUCTS13_FRESH_CUSTODY_VERIFY_SOURCE_V1'
+ assert diagnosticManifest['source']==binding['source'] and diagnosticManifest['tree']==binding['tree']
+ assert diagnosticManifest['originalProductsManifestSHA256']==args.consumer_manifest_sha
+ assert diagnosticManifest['originalProductsPeerSHA256']==args.consumer_peer_sha
+-assert sha(__file__)==diagnosticManifest['producerSHA256']
++assert sha(diagnosticRoot/'verify-products-fresh-custody.py')==diagnosticManifest['producerSHA256']=='29f1493d9eb4e432628ca6acd95513d8c91f509f9cb0d17c85aa59b176844a86'
+ for row in diagnosticManifest['files']:
+  relative=Path(row['file']);assert not relative.is_absolute() and '..' not in relative.parts
+  path=diagnosticRoot/relative;assert path.is_file() and not path.is_symlink() and path.stat().st_size==row['bytes'] and sha(path)==row['sha256']
+@@ -75,14 +81,14 @@
+ failedState=json.loads((diagnosticRoot/'actual-ui03/STATE.json').read_text())
+ assert failedState['status']=='INFRA_ERROR' and failedState['error']=='full-current-products-verification failed exit 1'
+ assert failedState['allOwnedGroupsClosed'] is True and len(failedState['commands'])==1
+-assert args.coordination_sha and sha(diagnosticRoot/'COORDINATION.json')==args.coordination_sha
+-diagnosticCoord=json.loads((diagnosticRoot/'COORDINATION.json').read_text())
+-assert diagnosticCoord['phase']=='products-verification-fresh-custody' and diagnosticCoord['owner']=='/root'
++assert args.coordination_sha and sha(SUCCESSOR_ROOT/'RESTORE-COORDINATION.json')==args.coordination_sha
++diagnosticCoord=json.loads((SUCCESSOR_ROOT/'RESTORE-COORDINATION.json').read_text())
++assert diagnosticCoord['phase']=='products-restoration-current' and diagnosticCoord['owner']=='/root'
+ assert diagnosticCoord['source']==binding['source'] and diagnosticCoord['gateDispatchAuthorized'] is True
+ assert diagnosticCoord['runtimeRoot']==str(ROOT_OUT) and diagnosticCoord['sourcePlanSHA256']==sha(SOURCE_PLAN)
+ at=datetime.datetime.fromisoformat(diagnosticCoord['atUTC']);assert at.tzinfo and 0<=(datetime.datetime.now(datetime.timezone.utc)-at).total_seconds()<=600
+ assert diagnosticCoord['remainingFutureDiskBytes']>=0 and diagnosticCoord['remainingFutureRSSBytes']>=0
+-assert diagnosticCoord['runtimeEvidenceBudgetBytes']==diagnosticPlan['runtimeEvidenceBudgetBytes']
++assert diagnosticCoord['runtimeEvidenceBudgetBytes']==SUCCESSOR['grant']['limits']['evidenceBytes']
+ for row in diagnosticCoord['authorityReceiptBindings']:assert sha(row['path'])==row['sha256']
+ for required in diagnosticPlan['requiredCoordinationBindings']+[diagnosticPlan['currentPackageCacheAuthority'],diagnosticPlan['freshCustodyAuthority'],
+  {'path':str(diagnosticRoot/'MANIFEST.json'),'sha256':args.diagnostic_manifest_sha},
+@@ -91,6 +97,9 @@
+ ]:
+  assert any(row['path']==required['path'] and row['sha256']==required['sha256'] for row in diagnosticCoord['authorityReceiptBindings'])
+ assert diagnosticCoord['custodyPhaseAllowed'] is False and diagnosticCoord['nativeBuildOrTestAllowed'] is False
++assert diagnosticCoord['restorationAllowed']is True
++for required in [SUCCESSOR['grant'][key]for key in ('sourceManifest','sourcePeer','sourcePlan')]:
++ assert sum(row['path']==required['path']and row['sha256']==required['sha256']for row in diagnosticCoord['authorityReceiptBindings'])==1
+ sys.path.insert(0,str(consumerRoot));from closed_build_receipts import verify_closed_build,CLOSURE as CLOSED_BFT13,AUTHORITY as CLOSED_BFT13_AUTHORITY
+ predecessorClosure={'path':'/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-actual-closure01/CLOSURE.json','sha256':'1a02cac77f69b794c4c86421dc81ff28496e902fd819c200ae78ba671579cc14','bytes':18773}
+ assert sha(predecessorClosure['path'])==predecessorClosure['sha256']
+@@ -133,12 +142,12 @@
+ assert build['actualDependencyAuthority']['resolveQualification']==DEPENDENCY_AUTHORITY['resolve']['qualification']
+ assert build['actualDependencyAuthority']['dependencyQualification']==DEPENDENCY_AUTHORITY['a2ui']['qualification']
+ assert build['actualDependencyAuthority']['sha256']==dependencyAuthorityRow['sha256']
+-assert source.is_dir() and not source.is_symlink() and source.resolve()==source
+-ROOT_OUT.mkdir(mode=0o700);OUT=ROOT_OUT;safe=True;deadlineAll=time.monotonic()+(600 if args.phase=='custody'else 170)
++assert not os.path.lexists(source.parent) and not os.path.lexists(source)
++ROOT_OUT.mkdir(mode=0o700);OUT=ROOT_OUT;safe=True;deadlineAll=time.monotonic()+600;CACHE=D;O=OUT
+ sys.path.insert(0,str(S/'Scripts/CI/SimulatorAcceptance'));from scaleway_release import capture_process
+ # Historical build groups are authenticated from closed receipts below.
+ childEnv=os.environ.copy();childEnv['DEVELOPER_DIR']='/Applications/Xcode_27.2.app/Contents/Developer';childEnv['GIT_OPTIONAL_LOCKS']='0'
+-state={'status':'VERIFYING_CURRENT_CLOSED_PRODUCTS','phase':args.phase,'source':binding['source'],'buildReceiptSHA256':buildSHA,'sourcePlanSHA256':sha(SOURCE_PLAN),'producerSHA256':sha(__file__),'procedureManifestSHA256':sha(E/'MANIFEST.json'),'startedAtUTC':utc(),'stages':[],'newNativeBuildInvocations':0,'newTestInvocations':0}
++state={'status':'PREPARING_SEPARATE_RESTORED_CURRENT_PRODUCTS','phase':args.phase,'source':binding['source'],'buildReceiptSHA256':buildSHA,'sourcePlanSHA256':sha(SOURCE_PLAN),'producerSHA256':sha(__file__),'procedureManifestSHA256':sha(E/'MANIFEST.json'),'startedAtUTC':utc(),'stages':[],'newNativeBuildInvocations':0,'newTestInvocations':0}
+ state['postBuildConsumer']=consumerBinding
+ state['recreatedRoots']=RESOURCE['recreatedRoots'];state['historicalPackageCacheOwnership']=RESOURCE['packageCacheOwnership'];state['packageCacheOwnership']={'status':'CURRENT_CACHE_AUTHORITY_NOT_YET_AUTHENTICATED'};state['newResolveInvocations']=0
+ state['currentPackageCacheAuthority']=diagnosticPlan['currentPackageCacheAuthority'];state['currentCacheWitnesses']={}
+@@ -149,7 +158,7 @@
+ # Only observability is new: original equality assertions remain decisive.
+ diagnosticContext={};diagnosticEvidenceBytes=0
+ state['diagnosticSource']={'manifestSHA256':args.diagnostic_manifest_sha,'peerSHA256':args.diagnostic_peer_sha,'coordinationSHA256':args.coordination_sha}
+-state['diagnosticOnly']=True;state['UIAcceptanceGranted']=False
++state['diagnosticOnly']=False;state['UIAcceptanceGranted']=False;state['operationKind']='DISTINCT_RESTORATION_NOT_A_DIAGNOSTIC_READ'
+ state['originalFailedUIClosureSHA256']=sha(diagnosticRoot/'actual-ui03/CLOSURE.json')
+ state['savedManifestReferences']={}
+ def diagnostic_stage(stage,**fields):
+@@ -159,15 +168,15 @@
+  diagnosticContext.update(path=str(path),relativePath=relative,operation=operation)
+ def save_diagnostic_manifest(label,value):
+  global diagnosticEvidenceBytes
+- assert label in {'current-products','preserved-products'}
++ assert label in {'preserved-before','restored-current','preserved-after'}
+  path=ROOT_OUT/(label+'.json');h=hashlib.sha256();size=0
+  try:
+   with path.open('xb')as stream:
+    for chunk in json.JSONEncoder(indent=2,sort_keys=True).iterencode(value):
+     assert time.monotonic()<deadlineAll-5,'Original verification deadline while recording manifest'
+-    raw=chunk.encode();assert diagnosticEvidenceBytes+len(raw)<=diagnosticPlan['runtimeEvidenceBudgetBytes'],'Coordinated diagnostic evidence capacity exceeded'
++    raw=chunk.encode();assert diagnosticEvidenceBytes+len(raw)<=SUCCESSOR['grant']['limits']['evidenceBytes'],'Coordinated diagnostic evidence capacity exceeded'
+     stream.write(raw);h.update(raw);size+=len(raw);diagnosticEvidenceBytes+=len(raw)
+-   assert diagnosticEvidenceBytes+1<=diagnosticPlan['runtimeEvidenceBudgetBytes']
++   assert diagnosticEvidenceBytes+1<=SUCCESSOR['grant']['limits']['evidenceBytes']
+    stream.write(b'\n');h.update(b'\n');size+=1;diagnosticEvidenceBytes+=1;stream.flush();os.fsync(stream.fileno())
+  except BaseException:
+   state['partialManifestRetained']={'path':str(path),'recordedBytes':size,'recordedSHA256':h.hexdigest(),'complete':False};raise
+@@ -204,7 +213,9 @@
+   if p.is_file():
+    r=json.loads(p.read_text());safe=r.get('termination',{}).get('owned_process_group_empty') is True
+    state['stages'].append({'label':label,'receipt':str(p),'sha256':sha(p),'exitCode':r['exit_code'],'group':r.get('owned_process_group'),'groupEmpty':safe,'timedOut':r['timed_out'],'stdoutSHA256':r['stdout_sha256'],'stderrSHA256':r['stderr_sha256']})
+-  else:safe=False
++  else:
++   safe=False
++   state.setdefault('unsettledCaptures',[]).append({'label':label,'expectedReceipt':str(p),'reason':'Original capture returned or raised without a saved process receipt','closure':'UNKNOWN'})
+   state.pop('activeCommand',None);save()
+ 
+ 
+@@ -307,104 +318,274 @@
+   assert sorted(x.name for x in path.iterdir())==['.storage-keep'],'Only the actual new marker is permitted before the first resolver'
+  return {'status':'EXACT_CREATED_PACKAGE_CACHE_VERIFIED','path':str(path),'keepSHA256':sha(keep),'oldCacheKeepSHA256':old['keepSHA256']}
+ 
+-lock=None;sourceBoundary=None;preservedBoundary=None
++def pressure_observation():
++ level=int(subprocess.check_output(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level'],text=True,timeout=10))
++ swap=subprocess.check_output(['/usr/sbin/sysctl','vm.swapusage'],text=True,timeout=10)
++ vm=subprocess.check_output(['/usr/bin/vm_stat'],text=True,timeout=10)
++ used=re.search(r'used\s*=\s*([0-9.]+)([KMGT]?)',swap);page=re.search(r'page size of\s+(\d+)\s+bytes',vm)
++ incoming=re.search(r'^Swapins:\s*(\d+)\.',vm,re.M);outgoing=re.search(r'^Swapouts:\s*(\d+)\.',vm,re.M)
++ assert used and page and incoming and outgoing,{'swap':swap,'vmStat':vm}
++ assert level in {1,2,4},'Unclassified native dispatch pressure level'
++ return {'atUTC':utc(),'monotonic':time.monotonic(),'dispatchPressureLevel':level,'pressureName':{1:'normal',2:'warning',4:'critical'}[level],'swapUsageRaw':swap,'swapUsedBytes':round(float(used.group(1))*1024**({'':0,'K':1,'M':2,'G':3,'T':4}[used.group(2)])),'pageSize':int(page.group(1)),'swapinsPages':int(incoming.group(1)),'swapoutsPages':int(outgoing.group(1)),'vmStatRaw':vm}
++
++
++def relative_executable(row,argv,deadline):
++ import errno,stat
++ assert argv and not Path(argv[0]).is_absolute() and Path(argv[0]).name==row.get('comm')
++ identityKeys=('pid','uid','ruid','pgid','start_tvsec','start_tvusec','comm')
++ def stable_identity():
++  current=reader['process_table']().get(row['pid'])
++  assert current is not None and all(row.get(k)==current.get(k) for k in identityKeys),{'processIdentityDrift':row,'current':current}
++  assert reader['native_processes']().arguments(current,deadline)==argv,'Actual arguments changed during executable observation'
++  return {k:current.get(k) for k in identityKeys}
++ def observe(index):
++  seconds=min(15,int(deadline-time.monotonic()));assert seconds>=1,'No bounded observation budget remains'
++  label='relative-executable-'+str(row['pid'])+'-'+str(index)
++  raw=cap(['/usr/sbin/lsof','-nP','-a','-p',str(row['pid']),'-d','cwd,txt','-F0pcftnDi'],label,seconds)
++  pids=[];commands=[];records=[];record=None
++  for value in raw.split('\0'):
++   value=value.lstrip('\n')
++   if not value:continue
++   key,text=value[0],value[1:]
++   if key=='p':pids.append(text)
++   elif key=='c':commands.append(text)
++   elif key=='f':
++    record={'descriptor':text};records.append(record)
++   elif key in {'t','D','i','n'}:
++    assert record is not None and key not in record,'Ambiguous lsof object field'
++    record[key]=text
++  assert pids==[str(row['pid'])] and commands==[row['comm']],{'lsofIdentity':pids,'commands':commands}
++  cwd=[x for x in records if x['descriptor']=='cwd']
++  matches=[x for x in records if x['descriptor']=='txt' and Path(x.get('n','')).name==row['comm']]
++  assert len(cwd)==len(matches)==1,{'ambiguousCWD':cwd,'ambiguousExecutable':matches}
++  objects=[]
++  for item,kind in [(cwd[0],'DIR'),(matches[0],'REG')]:
++   assert item.get('t')==kind and Path(item.get('n','')).is_absolute() and set(item)=={'descriptor','t','D','i','n'},item
++   device=int(item['D'],0);inode=int(item['i']);assert device>0 and inode>0
++   proof={'path':item['n'],'kind':kind,'device':device,'inode':inode}
++   try:
++    info=os.stat(item['n'])
++   except OSError as error:
++    assert error.errno==errno.ENOENT,{'unresolvedPathError':repr(error),'path':item['n']}
++    proof['pathStatus']='ENOENT_KERNEL_OBJECT_RETAINED'
++   else:
++    assert info.st_dev==device and info.st_ino==inode and (stat.S_ISDIR(info.st_mode) if kind=='DIR' else stat.S_ISREG(info.st_mode)),{'pathDoesNotMatchKernelObject':proof,'stat':list(info)}
++    proof['pathStatus']='EXISTING_PATH_MATCHES_KERNEL_OBJECT'
++   objects.append(proof)
++  cwdPath,executable=objects[0]['path'],objects[1]['path']
++  assert '/' in argv[0] and os.path.normpath(os.path.join(cwdPath,argv[0]))==executable,{'relativeArgv':argv[0],'cwd':cwdPath,'executable':executable}
++  assert not any(str(S) in x or '/2161a5230c399ca602d47aa6' in x or str(Path(P['roots']['packages'])) in x for x in [cwdPath,executable]),'Resolved source/cache overlap'
++  return {'objects':objects,'identity':stable_identity(),'lsofReceipt':str(O/(label+'.process.json'))}
++ first=observe(1);second=observe(2)
++ assert first['objects']==second['objects'] and first['identity']==second['identity'],'Kernel mapping or path state changed during observation'
++ return {'executable':second['objects'][1]['path'],'cwd':second['objects'][0]['path'],'beforeIdentity':{k:row.get(k) for k in identityKeys},'afterIdentity':second['identity'],'argvRepeatedUnchanged':True,'kernelObjectObservations':[first,second],'unlinkedPathDoesNotMeanProcessExited':True}
++
++
++def writer_observation():
++ table=reader['process_table']();control=table.get(os.getpid());assert control and control['uid']==control['ruid']==501
++ nativeNames={'xcodebuild','swift','swiftc','swift-driver','swift-frontend','clang','clang++','ld','ld-classic','lldb'}
++ scriptNames={'node','npm','ruby','pod','git','python','python3','python3.12','Python','bash','sh','tar'}
++ observed=[];closed=[];deadline=time.monotonic()+reader['NATIVE_PROCESS_BUDGET']
++ for row in table.values():
++  if row['pid']==os.getpid() or row.get('native_status')==5:continue
++  missing=row.get('executable_status')!='NATIVE_PATH';related=row.get('uid')==501 or row.get('ruid')==501
++  name=Path(row.get('executable','')).name
++  native=name in nativeNames or row.get('comm') in nativeNames
++  script=related and (name in scriptNames or row.get('comm') in scriptNames)
++  if not native and not script and not(missing and related):continue
++  argv=reader['native_processes']().arguments(row,deadline)
++  if argv is None:closed.append(row);continue
++  item={**row,'argv':argv}
++  if missing:
++   assert argv and Path(argv[0]).name==row.get('comm'),{'unclassifiedLiveProcess':item}
++   if not Path(argv[0]).is_absolute():item['relativeExecutableObservation']=relative_executable(row,argv,deadline)
++  assert not any(path in a for a in argv for path in [str(S),str(CACHE),'/2161a5230c399ca602d47aa6',str(Path(P['roots']['packages']))]),{'overlappingWriter':item}
++  observed.append(item)
++ count=sum(row.get('ruid')==501 for row in table.values())
++ maximum=int(subprocess.check_output(['/usr/sbin/sysctl','-n','kern.maxprocperuid'],text=True,timeout=10));reserve=max(128,maximum//10)
++ # Actual owner directive: process counts and spare margins are diagnostic observations only.
++ return {'positiveControl':control,'observed':observed,'closedDuringRead':closed,'uid501Count':count,'maxProcesses':maximum,'processReserve':reserve,'jobCountCeiling':None}
++
++
++def resource_sample():
++ result=pressure_observation()
++ text=subprocess.check_output(['/usr/bin/memory_pressure','-Q'],text=True,timeout=20)
++ m=re.search(r'System-wide memory free percentage:\s*(\d+)%',text);assert m,text
++ physical=int(subprocess.check_output(['/usr/sbin/sysctl','-n','hw.memsize'],text=True,timeout=10))
++ result.update(freeBytes=shutil.disk_usage(B).free,memoryFreePercent=int(m.group(1)),memoryAvailableEstimateBytes=physical*int(m.group(1))//100,memoryPressureRaw=text)
++ return result
++
++
++
++lock=None;sourceBoundary=None;preservedBoundary=None;derivedFD=None;buildFD=None
+ try:
++ state.update(tree=binding['tree'],sourceManifest=SUCCESSOR['grant']['sourceManifest'],sourcePeer=SUCCESSOR['grant']['sourcePeer'],
++              sourcePlan=SUCCESSOR['grant']['sourcePlan'],executorOwner=SUCCESSOR['grant']['executorOwner'],
++              originalFreshCustodyAuthority=diagnosticPlan['freshCustodyAuthority'],
++              workspaceLock=P['roots']['workspaceLock'],workspaceLockHeldDuringMutation=False,
++              newBuilds=0,newResolves=0,newUIInvocations=0,timestampNormalizations=0,
++              preservedPayloadWrites=0,historicalEvidenceWrites=0,deletions=0,
++              cloneSourceSHA256='621d93b167f7b5c7c41096a5ee345e6bb26a4859d31f3e4836ce935e5395e5e5',
++              cloneFunctionSHA256='b90fbb9e3d55163961657691a89c6d0d4b644c3b4a39d0a7ec7093b02ebaf10b',
++              restoreSource=str(preserved),restoreDestination=str(source),
++              entry=fresh_entry(SUCCESSOR))
+  save();diagnostic_stage('current-package-cache-authority')
+  CURRENT_CACHE=authenticate_current_cache(diagnosticPlan['currentPackageCacheAuthority'],RESOURCE,deadlineAll-5)
+  state['packageCacheOwnership']=CURRENT_CACHE['packageCacheOwnership'];state['currentCacheWitnesses']['before']=CURRENT_CACHE['currentWitness'];save()
+  diagnostic_stage('source-before');source_guard('before')
++ # Preserve the original four measured samples, 30 percent floor, growth/swap
++ # reservation and complete original writer-observation logic.
++ observer=Path('/Users/m1/builds/hanlin-integration-release-7d404929/tools/launch-original-ui-e4147889-attempt03.py')
++ assert sha(observer)=='d29c6aa93e14cf8d523aa9caada77cc175639174367ab6ce830a61b4bfa7fba3'
++ reader=runpy.run_path(observer)
++ samples=[]
++ for index in range(4):
++  if index:time.sleep(10)
++  assert time.monotonic()<deadlineAll-5
++  samples.append(resource_sample());state['resourceSamples']=samples;save()
++ rates=[];swap=[]
++ for before,after in zip(samples,samples[1:]):
++  dt=after['monotonic']-before['monotonic'];assert dt>=10 and before['pageSize']==after['pageSize']
++  assert before['swapinsPages']<=after['swapinsPages'] and before['swapoutsPages']<=after['swapoutsPages']
++  assert before['dispatchPressureLevel']!=4 and after['dispatchPressureLevel']!=4
++  assert before['memoryFreePercent']>=30 and after['memoryFreePercent']>=30
++  rates.append(max(0,before['freeBytes']-after['freeBytes'])/dt)
++  swap.append(max(0,after['swapUsedBytes']-before['swapUsedBytes'],(after['swapoutsPages']-before['swapoutsPages'])*after['pageSize'])/dt)
++ limits=SUCCESSOR['grant']['limits']
++ assert limits['workSeconds']==600 and limits['outerSeconds']==660
++ assert limits['newBytes']==512*1024**2 and limits['rssBytes']==1024**3
++ assert limits['evidenceBytes']==32*1024**2 and limits['cloneSeconds']==110
++ boundBytes=18978*16384+64*1024**2;assert boundBytes<=limits['newBytes']
++ observedDisk=math.ceil(max(rates)*600);observedSwap=math.ceil(max(swap)*600)
++ margin=512*1024**2
++ requiredDisk=max(boundBytes+margin,limits['newBytes']+margin+diagnosticCoord['remainingFutureDiskBytes']+observedDisk)
++ physical=int(subprocess.check_output(['/usr/sbin/sysctl','-n','hw.memsize'],text=True,timeout=10))
++ assert diagnosticCoord['remainingAllocationsScope']=='OTHER_OWNERS_ONLY'
++ requiredMemory=math.ceil(physical*30/100)+limits['rssBytes']+diagnosticCoord['remainingFutureRSSBytes']+observedSwap
++ assert samples[-1]['freeBytes']>=requiredDisk and samples[-1]['memoryAvailableEstimateBytes']>=requiredMemory
++ writers=writer_observation()
++ assert shutil.disk_usage(B).free>=requiredDisk
++ state['restorationAdmission']={'source':'Original measured predicates plus new finite Root allocation',
++  'cloneMetadataBoundBytes':boundBytes,'requestedNewBytes':limits['newBytes'],'requestedRSSBytes':limits['rssBytes'],
++  'actualFreeBytes':shutil.disk_usage(B).free,'requiredDiskBytes':requiredDisk,
++  'requiredMemoryHeadroomBytes':requiredMemory,'ownRSSReservationBytes':limits['rssBytes'],
++  'otherOwnersRSSReservationBytes':diagnosticCoord['remainingFutureRSSBytes'],'observedDiskGrowthReserveBytes':observedDisk,
++  'observedSwapGrowthReserveBytes':observedSwap,'writerObservation':writers,
++  'allocationIsMeasuredUse':False,'perProcessRSSMeasuredHere':False};save()
+  diagnostic_stage('workspace-lock-acquisition')
+- lock=Path(P['roots']['workspaceLock']).open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+- if args.phase=='custody':
+-  before=manifest(source);state['sourceManifestCount']=before['entries'];save()
+-  manifestPath=ROOT_OUT/'full-products-before.json';manifestPath.write_text(json.dumps(before,indent=2,sort_keys=True)+'\n')
+-  boundBytes=before['entries']*16384+64*1024**2
+-  assert args.coordination_sha
+-  coordPath=consumerRoot/'COORDINATION-PRODUCTS.json';assert sha(coordPath)==args.coordination_sha;coord=json.loads(coordPath.read_text())
+-  assert coord['phase']=='products' and coord['source']==binding['source'] and coord['gateDispatchAuthorized'] is True and coord['sourcePlanSHA256']==sha(SOURCE_PLAN)
+-  assert coord['remainingFutureDiskBytes']>=0 and coord['remainingFutureRSSBytes']>=0
+-  at=datetime.datetime.fromisoformat(coord['atUTC']);assert at.tzinfo and 0<=(datetime.datetime.now(datetime.timezone.utc)-at).total_seconds()<=600
+-  for row in coord['authorityReceiptBindings']:assert sha(row['path'])==row['sha256']
+-  for required in [{'path':str(consumerRoot/'MANIFEST.json'),'sha256':args.consumer_manifest_sha},{'path':str(consumerRoot/'REVIEW.json'),'sha256':args.consumer_peer_sha},CLOSED_BFT13,CLOSED_BFT13_AUTHORITY,predecessorClosure]:
+-   assert any(row['path']==required['path'] and row['sha256']==required['sha256']for row in coord['authorityReceiptBindings'])
+-  assert sha(B/consumer['productsAdmissionInstallName'])==consumer['productsAdmissionSHA256']
+-  capture([sys.executable,str(B/consumer['productsAdmissionInstallName']),'--phase','products-custody','--binding-sha',args.binding_sha,'--coordination-sha',args.coordination_sha,'--products-manifest-sha',sha(manifestPath),'--consumer-manifest-sha',args.consumer_manifest_sha,'--consumer-peer-sha',args.consumer_peer_sha],'measured-clone-admission',180)
+-  free=shutil.disk_usage(B).free;assert free>=boundBytes+512*1024**2+coord['remainingFutureDiskBytes']
+-  state['cloneStorageModel']={'completeEntryCount':before['entries'],'metadataBoundBytes':boundBytes,'OSMarginBytes':512*1024**2,'knownConcurrentRemainingBytes':coord['remainingFutureDiskBytes'],'actualFreeBytes':free,'copyDataFallbackAllowed':False};save()
+-  observer=Path('/Users/m1/builds/hanlin-integration-release-7d404929/tools/observe-original-ui-d02febb3-attempt09.py');assert sha(observer)=='621d93b167f7b5c7c41096a5ee345e6bb26a4859d31f3e4836ce935e5395e5e5'
+-  text=observer.read_text();tree=ast.parse(text);nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='native_clone'];assert len(nodes)==1
+-  n=nodes[0];function=''.join(text.splitlines(keepends=True)[n.lineno-1:n.end_lineno]);assert hashlib.sha256(function.encode()).hexdigest()=='b90fbb9e3d55163961657691a89c6d0d4b644c3b4a39d0a7ec7093b02ebaf10b'
+-  child=ROOT_OUT/'original-native-clone.py'
+-  preamble="from pathlib import Path\nimport ctypes,os,time,json,datetime\ndef require(test,message):\n if not test:raise RuntimeError(message)\ndef utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()\n"
+-  invocation="\nresult=native_clone(Path("+repr(str(source))+"),Path("+repr(str(preserved))+"),time.monotonic()+110)\nPath("+repr(str(ROOT_OUT/'native-clone-result.json'))+").write_text(json.dumps(result,indent=2)+'\\n')\nprint(json.dumps(result))\n"
+-  child.write_text(preamble+function+invocation)
+-  capture([sys.executable,str(child)],'native-clone',120)
+-  cloneResult=json.loads((ROOT_OUT/'native-clone-result.json').read_text())
+-  assert cloneResult['return_code']==0 and cloneResult['data_bytes_copied']==0 and cloneResult['events']['data_fallback_attempts']==cloneResult['events']['callback_errors']==0 and not cloneResult['events']['deadline_abort']
+-  current=manifest(source);copy=manifest(preserved);assert current==before==copy
+-  (ROOT_OUT/'full-products-source-after.json').write_text(json.dumps(current,indent=2,sort_keys=True)+'\n');(ROOT_OUT/'full-products-preserved.json').write_text(json.dumps(copy,indent=2,sort_keys=True)+'\n')
+-  old=json.loads(Path(P['products']['oldCustody']['path']).read_text());assert sha(P['products']['oldCustody']['path'])==P['products']['oldCustody']['sha256']
+-  critical={name:before['records'][name]['sha256']for name in old['files']}
+-  assert len(critical)==37 and all(sha(Path(old['preserved'])/name)==digest for name,digest in old['files'].items())
+-  descriptors=list(source.glob('HanlinMiniApps_*.xctestrun'));assert len(descriptors)==1
+-  app=source/'Debug-iphonesimulator/HanlinMiniApps.app';info=plistlib.loads((app/'Info.plist').read_bytes());assert info['CFBundleIdentifier']=='com.itorah.hanlinminiapps'
+-  bundles=list((source/'Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app/PlugIns').glob('HanlinMiniAppsUITests.xctest'));assert len(bundles)==1
+-  testinfo=plistlib.loads((bundles[0]/'Info.plist').read_bytes());testexe=bundles[0]/testinfo['CFBundleExecutable'];relative=testexe.relative_to(source).as_posix()
+-  assert relative in critical
+-  dylibs=[x.relative_to(source).as_posix()for x in source.rglob('*.dylib')if x.is_file()and not x.is_symlink()]
+-  for name in dylibs:critical[name]=before['records'][name]['sha256']
+-  source_guard('after-custody')
+-  custody={'status':'ORIGINAL_PRODUCTS_APFS_CUSTODY_VERIFIED','source':binding['source'],'tree':binding['tree'],'nativeReceiptPath':str(BR/'state.json'),'nativeReceiptSHA256':buildSHA,'sourceBindingSHA256':args.binding_sha,'original':str(source),'preserved':str(preserved),'files':critical,'fullProductsManifest':{'path':str(manifestPath),'sha256':sha(manifestPath),'entries':before['entries'],'files':before['files'],'logicalBytes':before['logicalBytes']},'sourceAfterManifestSHA256':sha(ROOT_OUT/'full-products-source-after.json'),'preservedManifestSHA256':sha(ROOT_OUT/'full-products-preserved.json'),'cloneReceiptSHA256':sha(ROOT_OUT/'native-clone.process.json'),'cloneResult':cloneResult,'oldProductsCustodySHA256':P['products']['oldCustody']['sha256'],'actualUITestBundle':{'path':str(bundles[0]),'executableRelativePath':relative,'executableSHA256':sha(testexe),'dylibs':dylibs},'allOwnGroupsClosed':all(x['groupEmpty']and not x['timedOut']for x in state['stages']),'atUTC':utc()}
+-  custody['postBuildConsumer']=consumerBinding;custody['closedBuildReceiptAuthentication']=state['closedBuildReceiptAuthentication']
+-  assert custody['allOwnGroupsClosed'];custodyPath.write_text(json.dumps(custody,indent=2,sort_keys=True)+'\n')
+-  state.update(status='ACTUAL_ORIGINAL_PRODUCTS_CUSTODY_VERIFIED',custodySHA256=sha(custodyPath),fullProductEntries=before['entries'])
+- else:
+-  diagnostic_stage('prior-custody-metadata')
+-  assert prior['status']=='ORIGINAL_PRODUCTS_APFS_CUSTODY_VERIFIED' and prior['source']==binding['source'] and prior['allOwnGroupsClosed']
+-  assert prior['postBuildConsumer']==consumerBinding and prior['closedBuildReceiptAuthentication']==state['closedBuildReceiptAuthentication']
+-  FRESH_CONTEXT=authenticate_fresh_custody(diagnosticPlan['freshCustodyAuthority'],args.consumer_manifest_sha,args.consumer_peer_sha,prior,deadlineAll-5)
+-  assert FRESH_CONTEXT['liveProductsEqualityGranted']is False
+-  manifestPath=Path(prior['fullProductsManifest']['path']);assert sha(manifestPath)==prior['fullProductsManifest']['sha256']=='ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450'
+-  assert FRESH_CONTEXT['fixedManifest']=={'path':str(manifestPath),'sha256':'ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450','bytes':6977823}
+-  expected=saved_object(FRESH_CONTEXT['fixedManifest'],deadlineAll-5);currentExpected=expected
+-  assert expected['entries']==len(expected['records'])==18978 and expected['files']==16112 and expected['logicalBytes']==3278085369
+-  state['freshRuntimeOwnershipWitnesses']['before-products']=require_fresh_runtime_ownership(FRESH_CONTEXT,deadlineAll-5)
+-  sourceBoundary=SourceDirectoryGuard(source,deadlineAll-5);preservedBoundary=FreshPreservedDirectoryGuard(preserved,deadlineAll-5)
+-  state['currentProductPhysicalBefore']=sourceBoundary.observe();state['preservedProductPhysicalBefore']=preservedBoundary.observe()
+-  for key in ('parent','source'):
+-   assert state['currentProductPhysicalBefore']['nativeRows'][key][:5]==FRESH_CONTEXT['recordedSourcePhysicalBoundary']['nativeRows'][key][:5]
+-  state['fixedFreshCustodyVerification']={'authority':diagnosticPlan['freshCustodyAuthority'],'custody':FRESH_CONTEXT['authority']['custody'],'fixedManifest':FRESH_CONTEXT['fixedManifest'],'currentRoot':str(source),'preservedRoot':str(preserved),'bothSidesComparedToSameFixedManifest':True,'historicalDamagedRoot':str(BR/'Products'),'historicalDamagedCopyMutated':False,'historicalStrictPreservedEqualityRestored':False,'newFilesystemTimestampWrites':0};save()
+-  state['readCostFromFixedFreshManifest']={'entriesPerCompleteRead':expected['entries'],'filesPerCompleteRead':expected['files'],'logicalBytesPerCompleteRead':expected['logicalBytes'],'atMostCompleteProductReads':2,'additionalOriginalCriticalFileReads':2*len(prior['files']),'currentContentsRemainSubjectToOriginalGuards':True};save()
+-  diagnostic_stage('current-products-manifest',root=str(source))
+-  current=manifest(source);save_diagnostic_manifest('current-products',current)
+-  diagnostic_stage('current-products-equality',root=str(source))
+-  if current!=currentExpected:state['manifestMismatch']=first_manifest_difference(currentExpected,current);save()
+-  assert current==currentExpected
+-  del current,currentExpected
+-  diagnostic_stage('preserved-products-manifest',root=str(preserved))
+-  copy=manifest(preserved);save_diagnostic_manifest('preserved-products',copy)
+-  diagnostic_stage('preserved-products-equality',root=str(preserved))
+-  if expected!=copy:state['manifestMismatch']=first_manifest_difference(expected,copy);save()
+-  assert expected==copy
+-  del copy
+-  diagnostic_stage('original-critical-products')
+-  for name,digest in prior['files'].items():
+-   diagnostic_path(source/name,name,'current-and-preserved-critical-byte-equality')
+-   assert sha(source/name)==sha(preserved/name)==digest
+-  diagnostic_stage('source-after-verification')
+-  source_guard('after-verification')
+-  state['currentCacheWitnesses']['after-verification']=require_current_cache(CURRENT_CACHE,deadlineAll-5)
+-  state['freshRuntimeOwnershipWitnesses']['after-verification']=require_fresh_runtime_ownership(FRESH_CONTEXT,deadlineAll-5)
+-  state['currentProductPhysicalAfter']=sourceBoundary.observe();state['preservedProductPhysicalAfter']=preservedBoundary.observe()
+-  assert state['currentProductPhysicalBefore']==state['currentProductPhysicalAfter'] and state['preservedProductPhysicalBefore']==state['preservedProductPhysicalAfter'];save()
+-  state.update(status='FIXED_AD0F_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED',custodySHA256=sha(custodyPath),fullProductEntries=expected['entries'],currentComparedToFixedFreshCustodyManifest=True,newPreservedComparedToFixedFreshCustodyManifest=True,historicalDamagedPreservedTreeUnchanged=True)
++ lockPath=Path(P['roots']['workspaceLock'])
++ assert str(lockPath)=='/Users/m1/.local/state/mac-storage/locks/4ea2051dd05c608a53531aca.workspace.lock'
++ assert lockPath.resolve(strict=True)==lockPath and not lockPath.is_symlink()
++ lockFD=os.open(lockPath,os.O_RDWR|os.O_NOFOLLOW|os.O_CLOEXEC)
++ lock=os.fdopen(lockFD,'r+')
++ lockInfo=os.fstat(lock.fileno())
++ assert stat.S_ISREG(lockInfo.st_mode) and lockInfo.st_uid==501 and lockInfo.st_nlink==1
++ assert (lockInfo.st_dev,lockInfo.st_ino)==(lockPath.lstat().st_dev,lockPath.lstat().st_ino)
++ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++ state['workspaceLockHeldDuringMutation']=True;save()
++ assert not os.path.lexists(source.parent) and not os.path.lexists(source)
++ state['currentBuildAbsentBeforeCreate']=True;state['productsDestinationExclusivelyAbsent']=True
++ FRESH_CONTEXT=authenticate_fresh_custody(diagnosticPlan['freshCustodyAuthority'],args.consumer_manifest_sha,args.consumer_peer_sha,prior,deadlineAll-5)
++ assert FRESH_CONTEXT['liveProductsEqualityGranted']is False
++ historical=FRESH_CONTEXT['recordedSourcePhysicalBoundary']
++ state['historicalSourcePhysicalBoundary']=historical
++ expected=saved_object(FRESH_CONTEXT['fixedManifest'],deadlineAll-5)
++ assert FRESH_CONTEXT['fixedManifest']['sha256']=='ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450'
++ assert expected['entries']==len(expected['records'])==18978 and expected['files']==16112 and expected['logicalBytes']==3278085369
++ state['readCost']={'entriesPerManifest':18978,'filesPerManifest':16112,'logicalBytesPerManifest':3278085369,
++  'completeManifestReads':3,'completeManifestLogicalBytes':9834256107,'additionalCriticalFileReads':2*len(prior['files']),
++  'cloneCopiedDataBytesMustBeZero':True}
++ state['freshRuntimeOwnershipWitnesses']['before-products']=require_fresh_runtime_ownership(FRESH_CONTEXT,deadlineAll-5)
++ preservedBoundary=FreshPreservedDirectoryGuard(preserved,deadlineAll-5)
++ state['preservedPhysicalBefore']=preservedBoundary.observe();save()
++ diagnostic_stage('preserved-before-clone')
++ preservedBefore=manifest(preserved);save_diagnostic_manifest('preserved-before',preservedBefore)
++ if preservedBefore!=expected:state['manifestMismatch']=first_manifest_difference(expected,preservedBefore);save()
++ assert preservedBefore==expected;del preservedBefore
++ # This is the original native clone function, extracted without executing its
++ # observer's top-level code. No data-copy fallback or alternate primitive exists.
++ cloneObserver=Path('/Users/m1/builds/hanlin-integration-release-7d404929/tools/observe-original-ui-d02febb3-attempt09.py')
++ assert sha(cloneObserver)==state['cloneSourceSHA256']
++ cloneText=cloneObserver.read_text();cloneAST=ast.parse(cloneText)
++ nodes=[node for node in cloneAST.body if isinstance(node,ast.FunctionDef)and node.name=='native_clone']
++ assert len(nodes)==1
++ node=nodes[0];function=''.join(cloneText.splitlines(keepends=True)[node.lineno-1:node.end_lineno])
++ assert hashlib.sha256(function.encode()).hexdigest()==state['cloneFunctionSHA256']
++ def require(value,message):
++  if not value:raise RuntimeError(message)
++ cloneNamespace={'Path':Path,'ctypes':ctypes,'os':os,'time':time,'json':json,'datetime':datetime,'require':require,'utc':utc}
++ exec(compile(function,str(cloneObserver),'exec'),cloneNamespace)
++ assert source.parent.parent==D and D.resolve(strict=True)==D and not D.is_symlink()
++ derivedFD=os.open(D,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
++ derivedBefore=os.fstat(derivedFD)
++ assert physical_identity(D)==RESOURCE['recreatedRoots']['derived']['identity']
++ assert (derivedBefore.st_dev,derivedBefore.st_ino,derivedBefore.st_mode,derivedBefore.st_uid,derivedBefore.st_gid)==tuple(RESOURCE['recreatedRoots']['derived']['identity'][k]for k in ('device','inode','mode','uid','gid'))
++ assert not os.path.lexists(source.parent) and not os.path.lexists(source)
++ oldParent=historical['nativeRows']['parent'];oldSource=historical['nativeRows']['source']
++ assert derivedBefore.st_dev==oldParent[0]==oldSource[0] and os.getuid()==oldParent[3]==oldSource[3]==501
++ assert os.getegid()==oldParent[4]==oldSource[4]
++ os.mkdir('Build',mode=stat.S_IMODE(oldParent[2]),dir_fd=derivedFD)
++ state['buildDirectoryCreated']=True;save()
++ buildFD=os.open('Build',os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=derivedFD)
++ buildBefore=os.fstat(buildFD)
++ assert (buildBefore.st_dev,buildBefore.st_mode,buildBefore.st_uid,buildBefore.st_gid)==tuple(oldParent[i]for i in (0,2,3,4))
++ assert (buildBefore.st_dev,buildBefore.st_ino)==(source.parent.lstat().st_dev,source.parent.lstat().st_ino)
++ assert not os.path.lexists(source)
++ preservedBoundary.observe()
++ assert shutil.disk_usage(B).free>=requiredDisk
++ diagnostic_stage('original-native-clone-preserved-to-current')
++ state['cloneInvocationStarted']=True;save()
++ state['cloneResult']=cloneNamespace['native_clone'](preserved,source,min(deadlineAll-30,time.monotonic()+110));save()
++ assert (os.fstat(derivedFD).st_dev,os.fstat(derivedFD).st_ino)==(D.lstat().st_dev,D.lstat().st_ino)==(derivedBefore.st_dev,derivedBefore.st_ino)
++ assert (os.fstat(buildFD).st_dev,os.fstat(buildFD).st_ino)==(source.parent.lstat().st_dev,source.parent.lstat().st_ino)==(buildBefore.st_dev,buildBefore.st_ino)
++ sourceBoundary=SourceDirectoryGuard(source,deadlineAll-5)
++ state['currentPhysicalBeforeVerification']=sourceBoundary.observe()
++ for label in ('parent','source'):
++  assert all(state['currentPhysicalBeforeVerification']['nativeRows'][label][i]==historical['nativeRows'][label][i]for i in (0,2,3,4))
++ diagnostic_stage('restored-current-complete-manifest')
++ current=manifest(source);save_diagnostic_manifest('restored-current',current)
++ if current!=expected:state['manifestMismatch']=first_manifest_difference(expected,current);save()
++ assert current==expected;del current
++ diagnostic_stage('preserved-after-complete-manifest')
++ preservedAfter=manifest(preserved);save_diagnostic_manifest('preserved-after',preservedAfter)
++ if preservedAfter!=expected:state['manifestMismatch']=first_manifest_difference(expected,preservedAfter);save()
++ assert preservedAfter==expected;del preservedAfter
++ diagnostic_stage('original-critical-products')
++ for name,digest in prior['files'].items():
++  assert sha(source/name)==sha(preserved/name)==digest
++ diagnostic_stage('source-after-verification');source_guard('after-verification')
++ state['currentCacheWitnesses']['after-verification']=require_current_cache(CURRENT_CACHE,deadlineAll-5)
++ state['freshRuntimeOwnershipWitnesses']['after-verification']=require_fresh_runtime_ownership(FRESH_CONTEXT,deadlineAll-5)
++ state['currentPhysicalAfterVerification']=sourceBoundary.observe()
++ state['preservedPhysicalAfter']=preservedBoundary.observe()
++ assert state['currentPhysicalBeforeVerification']==state['currentPhysicalAfterVerification']
++ assert state['preservedPhysicalBefore']==state['preservedPhysicalAfter']
++ state['savedManifests']=state['savedManifestReferences']
++ assert set(state['savedManifests'])=={'preserved-before','restored-current','preserved-after'}
++ assert all(row['sha256']=='ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450'and row['bytes']==6977823 for row in state['savedManifests'].values())
++ assert shutil.disk_usage(B).free>=margin+diagnosticCoord['remainingFutureDiskBytes']+observedDisk
++ state.update(status='RESTORED_CURRENT_PRODUCTS_FIXED_AD0F',custodySHA256=sha(custodyPath),
++  allInternalCommandsClosed=safe and not state.get('unsettledCaptures') and 'activeCommand'not in state and all(row['groupEmpty']and not row['timedOut']for row in state['stages']),
++  historicalPhysicalBoundaryRetained=True,liveUIAcceptanceGranted=False)
+ except BaseException as error:
+- state.update(status='FAILED_PRESERVED',error=repr(error),diagnosticFailureContext=dict(diagnosticContext),diagnosticTraceback=traceback.format_exc())
++ # The unchanged clone may raise before returning its result. Retain only actual
++ # result locals from that failed frame; never retry or infer success.
++ if state.get('cloneInvocationStarted')and 'cloneResult'not in state:
++  cursor=error.__traceback__
++  while cursor is not None:
++   if cursor.tb_frame.f_code.co_name=='native_clone':
++    observed=cursor.tb_frame.f_locals.get('result')
++    if isinstance(observed,dict):state['failedCloneObservedResult']=observed
++   cursor=cursor.tb_next
++ state.update(status='FAILED_PRESERVED',error=repr(error),diagnosticFailureContext=dict(diagnosticContext),diagnosticTraceback=traceback.format_exc(),
++              partialDestinationRetained=os.path.lexists(source.parent))
+ finally:
+  if preservedBoundary is not None:preservedBoundary.close()
+  if sourceBoundary is not None:sourceBoundary.close()
++ if buildFD is not None:os.close(buildFD)
++ if derivedFD is not None:os.close(derivedFD)
+  if lock is not None:fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
+- state['allCommandGroupsClosed']=all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
++ state['allCommandGroupsClosed']=safe and not state.get('unsettledCaptures') and 'activeCommand'not in state and all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
+  if not state['allCommandGroupsClosed']:state['statusBeforeClosureFailure']=state['status'];state['status']='FAILED_PRESERVED'
+- state['endedAtUTC']=utc();save();print(json.dumps({k:v for k,v in state.items()if k!='stages'}))
+-sys.exit(0 if state['status']in {'ACTUAL_ORIGINAL_PRODUCTS_CUSTODY_VERIFIED','FIXED_AD0F_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED'}else 1)
++ state['endedAtUTC']=utc();save();print(json.dumps(state))
++sys.exit(0 if state['status']=='RESTORED_CURRENT_PRODUCTS_FIXED_AD0F'else 1)
+diff --git a/inputs/verify-products-fresh-custody.py b/draft/verify-products-restored-current.py
+--- a/inputs/verify-products-fresh-custody.py
++++ b/draft/verify-products-restored-current.py
+@@ -9,7 +9,7 @@
+ SOURCE_PLAN=B/'evidence/mini8403-original-bft-ui12-plan-source03/PLAN.json'
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ utc=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+-parser=argparse.ArgumentParser();parser.add_argument('--phase',choices=['verify'],required=True);parser.add_argument('--build-state-sha');parser.add_argument('--custody-sha');parser.add_argument('--binding-sha');parser.add_argument('--peer-sha');parser.add_argument('--coordination-sha');parser.add_argument('--consumer-manifest-sha',required=True);parser.add_argument('--consumer-peer-sha',required=True);parser.add_argument('--diagnostic-manifest-sha',required=True);parser.add_argument('--diagnostic-peer-sha',required=True);args=parser.parse_args()
++parser=argparse.ArgumentParser();parser.add_argument('--phase',choices=['verify'],required=True);parser.add_argument('--build-state-sha');parser.add_argument('--custody-sha');parser.add_argument('--binding-sha');parser.add_argument('--peer-sha');parser.add_argument('--coordination-sha');parser.add_argument('--consumer-manifest-sha',required=True);parser.add_argument('--consumer-peer-sha',required=True);parser.add_argument('--diagnostic-manifest-sha',required=True);parser.add_argument('--diagnostic-peer-sha',required=True);parser.add_argument('--successor-binding-sha',required=True);args=parser.parse_args()
+ assert os.getuid()==os.geteuid()==501 and sys.version_info>=(3,12)
+ assert sha(SOURCE_PLAN)=='798a5020203346d90f3bba88b66d49f2b45338d5a08af54674fb4ab2567e77fc';P=json.loads(SOURCE_PLAN.read_text());source=D/'Build/Products';FRESH_ROOT=B/'evidence/mini8403-products13-fresh-custody-runtime01';preserved=FRESH_ROOT/'Products';custodyPath=FRESH_ROOT/'PRODUCTS-CUSTODY.json'
+ if args.phase=='custody':
+@@ -21,7 +21,7 @@
+  assert args.custody_sha and sha(custodyPath)==args.custody_sha
+  prior=json.loads(custodyPath.read_text());buildSHA=prior['nativeReceiptSHA256']
+  assert sha(E/'ACTUAL-CATALOG-SOURCE.json')==prior['sourceBindingSHA256'];binding=json.loads((E/'ACTUAL-CATALOG-SOURCE.json').read_text())
+- ROOT_OUT=B/'evidence/mini8403-products13-fresh-custody-verifier-runtime06';assert not ROOT_OUT.exists()
++ ROOT_OUT=B/'evidence/mini8403-products13-restored-current-verifier-runtime01';assert not ROOT_OUT.exists()
+ assert sha(E/'MANIFEST.json')==binding['procedureManifestSHA256']
+ procedure=json.loads((E/'MANIFEST.json').read_text())
+ for row in procedure['procedureFiles']:
+@@ -41,14 +41,20 @@
+  assert consumerPeer[key]==consumer[key]
+ assert sha(B/consumer['productsInstallName'])==consumer['productsProducerSHA256']=='77d15535419952d40048ca83c73881a9a24a5693120bf8b6309943e6d17f2e75'
+ diagnosticRoot=B/'evidence/mini8403-products13-fresh-custody-verifier-source08'
+-assert Path(__file__)==diagnosticRoot/'verify-products-fresh-custody.py' and args.phase=='verify'
++SUCCESSOR_ROOT=B/'evidence/mini8403-restored-current-source01'
++assert sha(SUCCESSOR_ROOT/'successor_packet.py')=='e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52'
++sys.path.insert(0,str(SUCCESSOR_ROOT))
++from successor_packet import load_packet,restoration_context
++SUCCESSOR=load_packet(args.successor_binding_sha,'consumer','verify',time.monotonic()+30)
++assert sha(__file__)==SUCCESSOR['files']['verify-products-restored-current.py']['sha256']
++assert Path(__file__)==SUCCESSOR_ROOT/'verify-products-restored-current.py' and args.phase=='verify'
+ assert sha(diagnosticRoot/'MANIFEST.json')==args.diagnostic_manifest_sha
+ diagnosticManifest=json.loads((diagnosticRoot/'MANIFEST.json').read_text())
+ assert diagnosticManifest['schema']=='HANLIN_MINI_PRODUCTS13_FRESH_CUSTODY_VERIFY_SOURCE_V1'
+ assert diagnosticManifest['source']==binding['source'] and diagnosticManifest['tree']==binding['tree']
+ assert diagnosticManifest['originalProductsManifestSHA256']==args.consumer_manifest_sha
+ assert diagnosticManifest['originalProductsPeerSHA256']==args.consumer_peer_sha
+-assert sha(__file__)==diagnosticManifest['producerSHA256']
++assert sha(diagnosticRoot/'verify-products-fresh-custody.py')==diagnosticManifest['producerSHA256']=='29f1493d9eb4e432628ca6acd95513d8c91f509f9cb0d17c85aa59b176844a86'
+ for row in diagnosticManifest['files']:
+  relative=Path(row['file']);assert not relative.is_absolute() and '..' not in relative.parts
+  path=diagnosticRoot/relative;assert path.is_file() and not path.is_symlink() and path.stat().st_size==row['bytes'] and sha(path)==row['sha256']
+@@ -63,6 +69,7 @@
+ sys.path.insert(0,str(diagnosticRoot))
+ from fresh_custody_authority import authenticate_fresh_custody,require_fresh_runtime_ownership,saved_object,FreshPreservedDirectoryGuard
+ from fresh_custody_contract import SourceDirectoryGuard
++from restored_current_products_boundary import require_restored_boundary
+ assert diagnosticPeer['planSHA256']==sha(diagnosticRoot/'PLAN.json')==diagnosticManifest['planSHA256']
+ assert diagnosticPeer['currentCacheAuthoritySHA256']==diagnosticManifest['currentCacheAuthoritySHA256']==sha(diagnosticRoot/'current_cache_authority.py')=='a514986ebe6196bc9ee1fd7ad3e5490cfc5ec0c88e5c9b04ec6f7a20c7073913'
+ from current_cache_authority import authenticate_current_cache,require_current_cache
+@@ -75,9 +82,9 @@
+ failedState=json.loads((diagnosticRoot/'actual-ui03/STATE.json').read_text())
+ assert failedState['status']=='INFRA_ERROR' and failedState['error']=='full-current-products-verification failed exit 1'
+ assert failedState['allOwnedGroupsClosed'] is True and len(failedState['commands'])==1
+-assert args.coordination_sha and sha(diagnosticRoot/'COORDINATION.json')==args.coordination_sha
+-diagnosticCoord=json.loads((diagnosticRoot/'COORDINATION.json').read_text())
+-assert diagnosticCoord['phase']=='products-verification-fresh-custody' and diagnosticCoord['owner']=='/root'
++assert args.coordination_sha and sha(SUCCESSOR_ROOT/'VERIFIER-COORDINATION.json')==args.coordination_sha
++diagnosticCoord=json.loads((SUCCESSOR_ROOT/'VERIFIER-COORDINATION.json').read_text())
++assert diagnosticCoord['phase']=='products-verification-restored-current' and diagnosticCoord['owner']=='/root'
+ assert diagnosticCoord['source']==binding['source'] and diagnosticCoord['gateDispatchAuthorized'] is True
+ assert diagnosticCoord['runtimeRoot']==str(ROOT_OUT) and diagnosticCoord['sourcePlanSHA256']==sha(SOURCE_PLAN)
+ at=datetime.datetime.fromisoformat(diagnosticCoord['atUTC']);assert at.tzinfo and 0<=(datetime.datetime.now(datetime.timezone.utc)-at).total_seconds()<=600
+@@ -91,6 +98,9 @@
+ ]:
+  assert any(row['path']==required['path'] and row['sha256']==required['sha256'] for row in diagnosticCoord['authorityReceiptBindings'])
+ assert diagnosticCoord['custodyPhaseAllowed'] is False and diagnosticCoord['nativeBuildOrTestAllowed'] is False
++assert diagnosticCoord['restoredCurrentAuthority']==SUCCESSOR['grant']['restoredCurrentAuthority']
++for required in [SUCCESSOR['grant'][key]for key in ('sourceManifest','sourcePeer','sourcePlan','restoredCurrentAuthority')]:
++ assert sum(row['path']==required['path']and row['sha256']==required['sha256']for row in diagnosticCoord['authorityReceiptBindings'])==1
+ sys.path.insert(0,str(consumerRoot));from closed_build_receipts import verify_closed_build,CLOSURE as CLOSED_BFT13,AUTHORITY as CLOSED_BFT13_AUTHORITY
+ predecessorClosure={'path':'/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-actual-closure01/CLOSURE.json','sha256':'1a02cac77f69b794c4c86421dc81ff28496e902fd819c200ae78ba671579cc14','bytes':18773}
+ assert sha(predecessorClosure['path'])==predecessorClosure['sha256']
+@@ -204,7 +214,9 @@
+   if p.is_file():
+    r=json.loads(p.read_text());safe=r.get('termination',{}).get('owned_process_group_empty') is True
+    state['stages'].append({'label':label,'receipt':str(p),'sha256':sha(p),'exitCode':r['exit_code'],'group':r.get('owned_process_group'),'groupEmpty':safe,'timedOut':r['timed_out'],'stdoutSHA256':r['stdout_sha256'],'stderrSHA256':r['stderr_sha256']})
+-  else:safe=False
++  else:
++   safe=False
++   state.setdefault('unsettledCaptures',[]).append({'label':label,'expectedReceipt':str(p),'reason':'Original capture returned or raised without a saved process receipt','closure':'UNKNOWN'})
+   state.pop('activeCommand',None);save()
+ 
+ 
+@@ -364,6 +376,10 @@
+   assert prior['postBuildConsumer']==consumerBinding and prior['closedBuildReceiptAuthentication']==state['closedBuildReceiptAuthentication']
+   FRESH_CONTEXT=authenticate_fresh_custody(diagnosticPlan['freshCustodyAuthority'],args.consumer_manifest_sha,args.consumer_peer_sha,prior,deadlineAll-5)
+   assert FRESH_CONTEXT['liveProductsEqualityGranted']is False
++  RESTORED_CONTEXT=restoration_context(SUCCESSOR,FRESH_CONTEXT,deadlineAll-5)
++  state['restoredCurrentAuthority']=RESTORED_CONTEXT['authorityRef']
++  state['historicalSourcePhysicalBoundary']=FRESH_CONTEXT['recordedSourcePhysicalBoundary']
++  state['successorSource']={key:SUCCESSOR['grant'][key]for key in ('sourceManifest','sourcePeer','sourcePlan')}
+   manifestPath=Path(prior['fullProductsManifest']['path']);assert sha(manifestPath)==prior['fullProductsManifest']['sha256']=='ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450'
+   assert FRESH_CONTEXT['fixedManifest']=={'path':str(manifestPath),'sha256':'ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450','bytes':6977823}
+   expected=saved_object(FRESH_CONTEXT['fixedManifest'],deadlineAll-5);currentExpected=expected
+@@ -372,7 +388,8 @@
+   sourceBoundary=SourceDirectoryGuard(source,deadlineAll-5);preservedBoundary=FreshPreservedDirectoryGuard(preserved,deadlineAll-5)
+   state['currentProductPhysicalBefore']=sourceBoundary.observe();state['preservedProductPhysicalBefore']=preservedBoundary.observe()
+   for key in ('parent','source'):
+-   assert state['currentProductPhysicalBefore']['nativeRows'][key][:5]==FRESH_CONTEXT['recordedSourcePhysicalBoundary']['nativeRows'][key][:5]
++   assert state['currentProductPhysicalBefore']['nativeRows'][key][:5]==RESTORED_CONTEXT['restoredCurrentPhysicalBoundary']['nativeRows'][key][:5]
++  state['restoredBoundaryBefore']=require_restored_boundary(RESTORED_CONTEXT,state['currentProductPhysicalBefore'])
+   state['fixedFreshCustodyVerification']={'authority':diagnosticPlan['freshCustodyAuthority'],'custody':FRESH_CONTEXT['authority']['custody'],'fixedManifest':FRESH_CONTEXT['fixedManifest'],'currentRoot':str(source),'preservedRoot':str(preserved),'bothSidesComparedToSameFixedManifest':True,'historicalDamagedRoot':str(BR/'Products'),'historicalDamagedCopyMutated':False,'historicalStrictPreservedEqualityRestored':False,'newFilesystemTimestampWrites':0};save()
+   state['readCostFromFixedFreshManifest']={'entriesPerCompleteRead':expected['entries'],'filesPerCompleteRead':expected['files'],'logicalBytesPerCompleteRead':expected['logicalBytes'],'atMostCompleteProductReads':2,'additionalOriginalCriticalFileReads':2*len(prior['files']),'currentContentsRemainSubjectToOriginalGuards':True};save()
+   diagnostic_stage('current-products-manifest',root=str(source))
+@@ -396,15 +413,16 @@
+   state['currentCacheWitnesses']['after-verification']=require_current_cache(CURRENT_CACHE,deadlineAll-5)
+   state['freshRuntimeOwnershipWitnesses']['after-verification']=require_fresh_runtime_ownership(FRESH_CONTEXT,deadlineAll-5)
+   state['currentProductPhysicalAfter']=sourceBoundary.observe();state['preservedProductPhysicalAfter']=preservedBoundary.observe()
+-  assert state['currentProductPhysicalBefore']==state['currentProductPhysicalAfter'] and state['preservedProductPhysicalBefore']==state['preservedProductPhysicalAfter'];save()
+-  state.update(status='FIXED_AD0F_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED',custodySHA256=sha(custodyPath),fullProductEntries=expected['entries'],currentComparedToFixedFreshCustodyManifest=True,newPreservedComparedToFixedFreshCustodyManifest=True,historicalDamagedPreservedTreeUnchanged=True)
++  assert state['currentProductPhysicalBefore']==state['currentProductPhysicalAfter'] and state['preservedProductPhysicalBefore']==state['preservedProductPhysicalAfter']
++  state['restoredBoundaryAfter']=require_restored_boundary(RESTORED_CONTEXT,state['currentProductPhysicalAfter']);save()
++  state.update(status='FIXED_AD0F_RESTORED_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED',custodySHA256=sha(custodyPath),fullProductEntries=expected['entries'],currentComparedToFixedFreshCustodyManifest=True,newPreservedComparedToFixedFreshCustodyManifest=True,historicalDamagedPreservedTreeUnchanged=True)
+ except BaseException as error:
+  state.update(status='FAILED_PRESERVED',error=repr(error),diagnosticFailureContext=dict(diagnosticContext),diagnosticTraceback=traceback.format_exc())
+ finally:
+  if preservedBoundary is not None:preservedBoundary.close()
+  if sourceBoundary is not None:sourceBoundary.close()
+  if lock is not None:fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
+- state['allCommandGroupsClosed']=all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
++ state['allCommandGroupsClosed']=safe and not state.get('unsettledCaptures') and 'activeCommand'not in state and all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
+  if not state['allCommandGroupsClosed']:state['statusBeforeClosureFailure']=state['status'];state['status']='FAILED_PRESERVED'
+  state['endedAtUTC']=utc();save();print(json.dumps({k:v for k,v in state.items()if k!='stages'}))
+-sys.exit(0 if state['status']in {'ACTUAL_ORIGINAL_PRODUCTS_CUSTODY_VERIFIED','FIXED_AD0F_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED'}else 1)
++sys.exit(0 if state['status']in {'ACTUAL_ORIGINAL_PRODUCTS_CUSTODY_VERIFIED','FIXED_AD0F_RESTORED_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED'}else 1)
+diff --git a/inputs/products_gate_receipts.py b/draft/restored_products_gate_receipts.py
+--- a/inputs/products_gate_receipts.py
++++ b/draft/restored_products_gate_receipts.py
+@@ -4,18 +4,21 @@
+ complete ad0f manifest. Historical damaged custody remains separate evidence.
+ """
+ from pathlib import Path
+-import datetime, hashlib, json, os, stat, time
++import datetime, hashlib, json, os, stat, time, sys
+ 
+ B = Path('/Users/m1/builds/hanlin-miniapps-release-8c41bf36')
+ V = B / 'evidence/mini8403-products13-fresh-custody-verifier-source08'
+-O = B / 'evidence/mini8403-products13-fresh-custody-verifier-runtime06'
++HISTORICAL_O = B / 'evidence/mini8403-products13-fresh-custody-verifier-runtime06'
++O = B / 'evidence/mini8403-products13-restored-current-verifier-runtime01'
+ U = B / 'evidence/mini8403-ui17-fresh-custody-source07'
+-R = B / 'evidence/mini8403-original-ui12-runtime17'
++R = B / 'evidence/mini8403-original-ui12-restored-current-runtime01'
++SUCCESSOR_ROOT = B / 'evidence/mini8403-restored-current-source01'
+ F = B / 'evidence/mini8403-products13-fresh-custody-runtime01'
+ A = B / 'evidence/mini8403-products13-fresh-custody01-actual-closure01'
+ SOURCE = '22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3'
+ TREE = 'b9f96d9a621b12306c191abe453993d93960984c'
+-SUCCESS = 'FIXED_AD0F_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED'
++HISTORICAL_SUCCESS = 'FIXED_AD0F_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED'
++SUCCESS = 'FIXED_AD0F_RESTORED_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED'
+ # Bound only when the verifier packet and genuine ROOT peer exist.
+ MANIFEST_SHA = 'b1f8a8c4d697defbbff04134d437ca0938f7b62a74f02bf1be50cac7a651944f'
+ PEER_SHA = '45d0b46d75c92a527a526c8f42050e3940b80d4a06a4fdfa8fc3ba2c0e918c98'
+@@ -97,6 +100,12 @@
+                for v in [MANIFEST_SHA, PEER_SHA, PLAN_SHA, PRODUCER_SHA, AUTHORITY_SHA, AUTHORITY_HELPER_SHA])
+     assert type(SOURCE_MANIFEST_BYTES) is int and type(SOURCE_PEER_BYTES) is int
+     reader = SavedReader(deadline)
++    _, packet_module = reader.read(SUCCESSOR_ROOT / 'successor_packet.py')
++    assert packet_module['sha256'] == 'e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52'
++    sys.path.insert(0, str(SUCCESSOR_ROOT))
++    from successor_packet import load_packet, require_phase_binding, restoration_context
++    successor = load_packet(phase['restoredCurrentConsumerBindingSHA256'], 'consumer', 'gate', deadline)
++    require_phase_binding(successor, phase, plan)
+     descriptor = consumer['productsVerification']
+     assert phase['productsVerification'] == descriptor
+     assert descriptor['sourceManifest'] == {'path': str(V / 'MANIFEST.json'), 'sha256': MANIFEST_SHA, 'bytes': SOURCE_MANIFEST_BYTES}
+@@ -115,7 +124,7 @@
+     assert manifest['freshCustodyAuthoritySHA256'] == peer['freshCustodyAuthoritySHA256'] == descriptor['authority']['sha256'] == AUTHORITY_SHA
+     assert manifest['freshCustodyAuthorityHelperSHA256'] == peer['freshCustodyAuthorityHelperSHA256'] == descriptor['freshCustodyAuthorityHelper']['sha256'] == AUTHORITY_HELPER_SHA
+     assert descriptor['authority'] == consumer['freshCustodyAuthority'] == phase['freshCustodyAuthority'] == plan['freshCustodyAuthority'] == verifier_plan['freshCustodyAuthority']
+-    assert manifest['runtimeRoot'] == descriptor['runtimeRoot'] == str(O)
++    assert manifest['runtimeRoot'] == descriptor['runtimeRoot'] == str(HISTORICAL_O)
+     cache_ref = consumer['currentPackageCacheAuthority']
+     assert cache_ref == phase['currentPackageCacheAuthority'] == plan['currentPackageCacheAuthority'] == descriptor['currentPackageCacheAuthority'] == verifier_plan['currentPackageCacheAuthority'] == authority['currentPackageCacheAuthority']
+     assert cache_ref['path'] == str(B / 'evidence/mini8403-package-cache-reconstruction01-actual-closure01/CURRENT-PACKAGE-CACHE-AUTHORITY.json')
+@@ -130,7 +139,7 @@
+     assert descriptor['invocationMode'] == 'ONCE_AS_UI17_MANDATORY_INITIAL_PRODUCTS_GATE'
+     assert descriptor['innerSeconds'] == 170 and descriptor['uiChildSeconds'] == 180
+     assert descriptor['currentExpectedSHA256'] == descriptor['preservedExpectedSHA256'] == CURRENT_SHA == PRESERVED_SHA
+-    assert descriptor['successStatus'] == SUCCESS and descriptor['bothSidesUseOneFixedCompleteManifest'] is True
++    assert descriptor['successStatus'] == HISTORICAL_SUCCESS and descriptor['bothSidesUseOneFixedCompleteManifest'] is True
+     assert descriptor['dynamicBaselineAdoptionAllowed'] is False and descriptor['filesystemTimestampWritesAllowed'] is False
+     assert authority['schema'] == 'HANLIN_MINI_FRESH_COMPLETE_PRODUCTS_CUSTODY_AUTHORITY_V1'
+     assert authority['status'] == 'ACTUAL_CLOSED_FRESH_COMPLETE_PRODUCTS_CUSTODY_AUTHORITY' and authority['source'] == SOURCE
+@@ -148,13 +157,19 @@
+     assert closed['allOriginalCapturedGroupsClosed'] is True and closed['readback'] == authority['actualReadback']
+     assert closed['custody'] == authority['custody'] and closed['state'] == authority['creationState']
+     assert closed['manifest'] == authority['sourceManifest'] and closed['peer'] == authority['sourcePeer']
++    sys.path.insert(0, str(V))
++    from fresh_custody_authority import authenticate_fresh_custody
++    prior, _ = reader.object(F / 'PRODUCTS-CUSTODY.json', authority['custody'])
++    fresh = authenticate_fresh_custody(descriptor['authority'], plan['postBuildConsumerManifestSHA256'],
++                                      plan['postBuildConsumerPeerSHA256'], prior, deadline)
++    restored = restoration_context(successor, fresh, deadline)
+     products_coord_row = phase['productsVerificationCoordination']
+-    assert products_coord_row['path'] == str(V / 'COORDINATION.json')
+-    products_coord, _ = reader.object(V / 'COORDINATION.json', products_coord_row)
++    assert products_coord_row['path'] == str(SUCCESSOR_ROOT / 'VERIFIER-COORDINATION.json')
++    products_coord, _ = reader.object(SUCCESSOR_ROOT / 'VERIFIER-COORDINATION.json', products_coord_row)
+     assert products_coord['owner'] == '/root' and products_coord['source'] == SOURCE and products_coord['gateDispatchAuthorized'] is True
+-    assert products_coord['phase'] == 'products-verification-fresh-custody' and products_coord['runtimeRoot'] == str(O)
++    assert products_coord['phase'] == 'products-verification-restored-current' and products_coord['runtimeRoot'] == str(O)
+     assert products_coord['sourcePlanSHA256'] == plan['sourcePlanSHA256']
+-    assert products_coord['standaloneDispatchAllowed'] is False and products_coord['invocationMode'] == 'UI17_REQUIRED_INITIAL_PRODUCTS_GATE'
++    assert products_coord['standaloneDispatchAllowed'] is False and products_coord['invocationMode'] == 'RESTORED_CURRENT_REQUIRED_INITIAL_PRODUCTS_GATE'
+     assert products_coord['enclosingUIRuntimeRoot'] == str(R) and products_coord['filesystemTimestampNormalizationAllowed'] is False
+     assert products_coord['custodyPhaseAllowed'] is False and products_coord['nativeBuildOrTestAllowed'] is False
+     assert products_coord['runtimeEvidenceBudgetBytes'] == verifier_plan['runtimeEvidenceBudgetBytes']
+@@ -163,7 +178,7 @@
+     assert products_coord['currentPackageCacheAuthority'] == cache_ref and products_coord['freshCustodyAuthority'] == descriptor['authority']
+     for required in [descriptor['sourceManifest'], descriptor['sourcePeer'], descriptor['sourcePlan'], cache_ref, descriptor['authority'], *ui_rows]:
+         assert sum(row['path'] == required['path'] and row['sha256'] == required['sha256'] for row in products_coord['authorityReceiptBindings']) == 1
+-    ui_coord_path = B / 'evidence/mini8403-original-bft-ui12-procedure-source13/COORDINATION-RUNTIME06.json'
++    ui_coord_path = SUCCESSOR_ROOT / 'RUNTIME-COORDINATION.json'
+     ui_coord, ui_coord_ref = reader.object(ui_coord_path)
+     assert ui_coord_ref['sha256'] == phase['coordinationSHA256']
+     assert ui_coord['scope'] == 'EXACT_CURRENT_PHASE_RESOURCE_HANDOFF' and ui_coord['phase'] == 'runtime' and ui_coord['gateDispatchAuthorized'] is True
+@@ -171,18 +186,25 @@
+     assert ui_coord['currentPackageCacheAuthority'] == cache_ref and ui_coord['freshCustodyAuthority'] == descriptor['authority']
+     for required in [products_coord_row, descriptor['sourceManifest'], descriptor['sourcePeer'], cache_ref, descriptor['authority'], *ui_rows]:
+         assert sum(row['path'] == required['path'] and row['sha256'] == required['sha256'] for row in ui_coord['authorityReceiptBindings']) == 1
++    for coordination in (products_coord, ui_coord):
++        assert coordination['restoredCurrentAuthority'] == restored['authorityRef']
++        for required in [successor['grant'][key] for key in ('sourceManifest', 'sourcePeer', 'sourcePlan', 'restoredCurrentAuthority')]:
++            assert sum(row['path'] == required['path'] and row['sha256'] == required['sha256']
++                       for row in coordination['authorityReceiptBindings']) == 1
+     now = datetime.datetime.now(datetime.timezone.utc)
+     for value in [products_coord, ui_coord]:
+         then = datetime.datetime.fromisoformat(value['atUTC']); assert then.tzinfo is not None
+         assert 0 <= (now - then).total_seconds() <= 600
+         assert type(value['remainingFutureDiskBytes']) is int and value['remainingFutureDiskBytes'] >= 0
+         assert type(value['remainingFutureRSSBytes']) is int and value['remainingFutureRSSBytes'] >= 0
+-    argv = [str(V / 'verify-products-fresh-custody.py'), '--phase', 'verify', '--custody-sha', plan['productsCustodySHA256'],
++    argv = [str(SUCCESSOR_ROOT / 'verify-products-restored-current.py'), '--phase', 'verify', '--custody-sha', plan['productsCustodySHA256'],
+             '--consumer-manifest-sha', plan['postBuildConsumerManifestSHA256'], '--consumer-peer-sha', plan['postBuildConsumerPeerSHA256'],
+-            '--diagnostic-manifest-sha', MANIFEST_SHA, '--diagnostic-peer-sha', PEER_SHA, '--coordination-sha', products_coord_row['sha256']]
++            '--diagnostic-manifest-sha', MANIFEST_SHA, '--diagnostic-peer-sha', PEER_SHA, '--coordination-sha', products_coord_row['sha256'],
++            '--successor-binding-sha', successor['grantRef']['sha256']]
+     reader.stable()
+     return {'argvAfterPython': argv, 'descriptor': descriptor, 'coordination': products_coord_row,
+-            'authority': authority, 'sourceInputsClosed': True, 'currentPackageCacheAuthority': cache_ref, 'currentCacheProof': cache_proof}
++            'authority': authority, 'sourceInputsClosed': True, 'currentPackageCacheAuthority': cache_ref, 'currentCacheProof': cache_proof,
++            'successor': successor, 'restored': restored}
+ 
+ 
+ def qualify_products_gate(context, plan, child_record, child_output, deadline):
+@@ -194,7 +216,7 @@
+     state, state_ref = reader.object(O / 'STATE.json')
+     assert json.loads(child_output) == {key: value for key, value in state.items() if key != 'stages'}
+     assert state['status'] == SUCCESS and state['phase'] == 'verify' and state['source'] == SOURCE
+-    assert state['producerSHA256'] == PRODUCER_SHA and state['sourcePlanSHA256'] == plan['sourcePlanSHA256']
++    assert state['producerSHA256'] == context['successor']['files']['verify-products-restored-current.py']['sha256'] and state['sourcePlanSHA256'] == plan['sourcePlanSHA256']
+     assert state['procedureManifestSHA256'] == plan['sourceProcedureManifestSHA256']
+     assert state['buildReceiptSHA256'] == plan['buildReceiptSHA256'] and state['custodySHA256'] == plan['productsCustodySHA256']
+     assert state['diagnosticSource'] == {'manifestSHA256': MANIFEST_SHA, 'peerSHA256': PEER_SHA, 'coordinationSHA256': context['coordination']['sha256']}
+@@ -221,6 +243,12 @@
+                      'newFilesystemTimestampWrites': 0}
+     assert state['currentComparedToFixedFreshCustodyManifest'] is True and state['newPreservedComparedToFixedFreshCustodyManifest'] is True
+     assert state['historicalDamagedPreservedTreeUnchanged'] is True
++    from restored_current_products_boundary import require_restored_boundary
++    assert state['restoredCurrentAuthority'] == context['restored']['authorityRef'] == plan['restoredCurrentAuthority']
++    assert state['historicalSourcePhysicalBoundary'] == context['restored']['historicalSourcePhysicalBoundary']
++    assert state['successorSource'] == {key: context['successor']['grant'][key] for key in ('sourceManifest', 'sourcePeer', 'sourcePlan')}
++    assert state['restoredBoundaryBefore'] == require_restored_boundary(context['restored'], state['currentProductPhysicalBefore'])
++    assert state['restoredBoundaryAfter'] == require_restored_boundary(context['restored'], state['currentProductPhysicalAfter'])
+     assert state['currentProductPhysicalBefore'] == state['currentProductPhysicalAfter']
+     assert state['preservedProductPhysicalBefore'] == state['preservedProductPhysicalAfter']
+     assert state['currentProductPhysicalBefore']['path'] == fixed['currentRoot']
+@@ -261,7 +289,7 @@
+             streams[kind] = stream_ref
+         receipts.append({'receipt': ref, 'streams': streams, 'recordedGroupClosed': True})
+     reader.stable()
+-    return {'status': 'UI17_INITIAL_PRODUCTS_GATE_CLOSED_FIXED_AD0F_FRESH_CUSTODY_AND_CURRENT_CACHE', 'state': state_ref,
++    return {'status': 'RESTORED_CURRENT_INITIAL_PRODUCTS_GATE_CLOSED_FIXED_AD0F_FRESH_CUSTODY_AND_CURRENT_CACHE', 'state': state_ref,
+             'sourceManifestSHA256': MANIFEST_SHA, 'sourcePeerSHA256': PEER_SHA, 'coordination': context['coordination'],
+             'freshCustodyAuthority': context['descriptor']['authority'], 'fixedManifestSHA256': CURRENT_SHA,
+             'savedManifests': expected_saved, 'originalCapturedGroups': 6, 'originalStreams': 12,
+@@ -270,4 +298,6 @@
+             'verifierInvocations': 1, 'newNativeBuildOrTestsOrResolve': 0, 'historicalPIDProbes': 0,
+             'currentComparedToFixedFreshCustodyManifest': True, 'newPreservedComparedToFixedFreshCustodyManifest': True,
+             'freshRuntimeOwnershipWitnesses': state['freshRuntimeOwnershipWitnesses'],
+-            'currentPackageCacheAuthority': context['currentPackageCacheAuthority'], 'currentCacheWitnesses': state['currentCacheWitnesses'], 'historicalPayloadRestored': False}
++            'currentPackageCacheAuthority': context['currentPackageCacheAuthority'], 'currentCacheWitnesses': state['currentCacheWitnesses'], 'historicalPayloadRestored': False,
++            'restoredCurrentAuthority': state['restoredCurrentAuthority'], 'historicalSourcePhysicalBoundary': state['historicalSourcePhysicalBoundary'],
++            'restoredBoundaryBefore': state['restoredBoundaryBefore'], 'restoredBoundaryAfter': state['restoredBoundaryAfter'], 'successorSource': state['successorSource']}
+diff --git a/inputs/run-original-mini8403-ui17.template.py b/draft/run-original-mini8403-ui-restored-current.template.py
+--- a/inputs/run-original-mini8403-ui17.template.py
++++ b/draft/run-original-mini8403-ui-restored-current.template.py
+@@ -2,7 +2,7 @@
+ if sys.version_info < (3,12): os.execv('/opt/homebrew/opt/python@3.12/bin/python3.12',['python3.12',*sys.argv])
+ os.environ['DEVELOPER_DIR']='/Applications/Xcode_27.2.app/Contents/Developer'
+ os.environ['GIT_OPTIONAL_LOCKS']='0'
+-b=pathlib.Path('/Users/m1/builds/hanlin-miniapps-release-8c41bf36');root=b/'source';e=b/'evidence/mini8403-original-ui12-runtime17'
++b=pathlib.Path('/Users/m1/builds/hanlin-miniapps-release-8c41bf36');root=b/'source';e=b/'evidence/mini8403-original-ui12-restored-current-runtime01'
+ sys.dont_write_bytecode=True;sys.path.insert(0,str(root/'Scripts/CI/SimulatorAcceptance'));from execution import finish_owned
+ assert hashlib.sha256((e/'plan.json').read_bytes()).hexdigest()=='__RUNTIME_PLAN_SHA256__'
+ plan=json.loads((e/'plan.json').read_text());storage=json.loads((b/'storage-plan-00d65457.json').read_text());derived=pathlib.Path(storage['derived'])
+@@ -10,13 +10,19 @@
+ raw_sha=lambda p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+ assert raw_sha(procedureRoot/'MANIFEST.json')==plan['sourceProcedureManifestSHA256']
+ procedure=json.loads((procedureRoot/'MANIFEST.json').read_text())
+-phaseBinding=procedureRoot/'ACTUAL-UI12-PHASE-BINDING07.json'
++phaseBinding=b/'evidence/mini8403-restored-current-source01/ACTUAL-PHASE-BINDING.json'
+ assert raw_sha(phaseBinding)=='__RUNTIME_PHASE_BINDING_SHA256__'
+ phaseProof=json.loads(phaseBinding.read_text());assert phaseProof['runtimePlanSHA256']==raw_sha(e/'plan.json')
+ assert phaseProof['buildReceiptSHA256']=='__BUILD_RECEIPT_SHA256__' and phaseProof['productsCustodySHA256']=='__PRODUCTS_CUSTODY_SHA256__'
+ for row in procedure['procedureFiles']:
+  assert raw_sha(procedureRoot/row['file'])==row['sha256']
+  if not row['runtimeExpansionRequired']:assert raw_sha(b/row['installName'])==row['sha256']
++SUCCESSOR_ROOT=b/'evidence/mini8403-restored-current-source01'
++assert raw_sha(SUCCESSOR_ROOT/'successor_packet.py')=='e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52'
++sys.path.insert(0,str(SUCCESSOR_ROOT))
++from successor_packet import load_packet,require_phase_binding,fresh_entry
++SUCCESSOR=load_packet(phaseProof['restoredCurrentConsumerBindingSHA256'],'consumer','runtime-template',time.monotonic()+30)
++require_phase_binding(SUCCESSOR,phaseProof,plan)
+ consumerRoot=b/'evidence/mini8403-ui17-fresh-custody-source07'
+ assert raw_sha(consumerRoot/'MANIFEST.json')==phaseProof['uiConsumerManifestSHA256']==plan['uiConsumerManifestSHA256']
+ consumer=json.loads((consumerRoot/'MANIFEST.json').read_text())
+@@ -45,24 +51,28 @@
+ assert phaseProof['productsVerification']==consumer['productsVerification']
+ assert consumer['productsVerificationManifestSHA256']==consumer['productsVerification']['sourceManifest']['sha256']
+ assert consumer['productsVerificationPeerSHA256']==consumer['productsVerification']['sourcePeer']['sha256']
+-sys.path.insert(0,str(consumerRoot));from products_gate_receipts import products_gate_context,qualify_products_gate
++sys.path.insert(0,str(SUCCESSOR_ROOT));from restored_products_gate_receipts import products_gate_context,qualify_products_gate
+ assert consumerPeer['currentCacheAuthoritySHA256']==consumer['currentCacheAuthoritySHA256']==raw_sha(consumerRoot/'current_cache_authority.py')=='a514986ebe6196bc9ee1fd7ad3e5490cfc5ec0c88e5c9b04ec6f7a20c7073913'
+ assert plan['currentPackageCacheAuthority']==phaseProof['currentPackageCacheAuthority']==consumer['currentPackageCacheAuthority']
+ assert plan['freshCustodyAuthority']==phaseProof['freshCustodyAuthority']==consumer['freshCustodyAuthority']
+ assert consumerPeer['freshCustodyAuthoritySHA256']==consumer['freshCustodyAuthoritySHA256']==consumer['freshCustodyAuthority']['sha256']
+-from current_cache_authority import authenticate_current_cache,require_current_cache
++sys.path.insert(0,str(consumerRoot));from current_cache_authority import authenticate_current_cache,require_current_cache
+ CURRENT_CACHE=None
+-assert pathlib.Path(__file__)==b/consumer['runtimeInstallName']
++assert pathlib.Path(__file__)==b/'run-original-mini8403-ui-restored-current.py'
+ sys.path.insert(0,str(productsRoot));from closed_build_receipts import verify_closed_build,read_bound
+ consumerBinding={'manifestSHA256':consumer['productsManifestSHA256'],'peerSHA256':consumer['productsPeerSHA256'],'productsProducerSHA256':productsConsumer['productsProducerSHA256'],'closedBuildGuardSHA256':productsConsumer['closedBuildGuardSHA256'],'productsAdmissionSHA256':productsConsumer['productsAdmissionSHA256'],'darwinXattrsSHA256':productsConsumer['darwinXattrsSHA256']}
+ templateRow=[row for row in procedure['procedureFiles']if row['runtimeExpansionRequired']];assert len(templateRow)==1
+ assert raw_sha(procedureRoot/templateRow[0]['file'])==consumer['originalRuntimeTemplateSHA256']
+-expectedRuntime=(consumerRoot/consumer['runtimeTemplate']['file']).read_text()
++assert raw_sha(consumerRoot/consumer['runtimeTemplate']['file'])==consumer['runtimeTemplateSHA256']
++expectedRuntime=(SUCCESSOR_ROOT/'run-original-mini8403-ui-restored-current.template.py').read_text()
+ replacements={**phaseProof,'selfSHA256':raw_sha(phaseBinding)}
+ for token,key in procedure['runtimeBindingFields'].items():expectedRuntime=expectedRuntime.replace(token,replacements[key])
+ assert pathlib.Path(__file__).read_text()==expectedRuntime
+ if (e/'state.json').exists():raise RuntimeError('Refusing to overwrite an existing original runtime receipt; bind the successor to a new frozen candidate directory')
+-state={'python':sys.version,'producerSHA256':raw_sha(__file__),'procedureManifestSHA256':raw_sha(procedureRoot/'MANIFEST.json'),'status':'STARTING','owner':'/root/miniapps_release','source':plan['source'],'device':plan['device'],'selection':plan['selection'],'started':datetime.datetime.now(datetime.timezone.utc).isoformat(),'commands':[]}
++entry=fresh_entry(SUCCESSOR)
++with (e/'CONSUMER-ENTRY.json').open('x')as entry_file:entry_file.write(json.dumps(entry,indent=2,sort_keys=True)+'\n')
++state={'python':sys.version,'producerSHA256':raw_sha(__file__),'procedureManifestSHA256':raw_sha(procedureRoot/'MANIFEST.json'),'status':'STARTING','owner':SUCCESSOR['grant']['executorOwner'],'source':plan['source'],'device':plan['device'],'selection':plan['selection'],'started':datetime.datetime.now(datetime.timezone.utc).isoformat(),'commands':[]}
++state['restoredCurrentAuthority']=phaseProof['restoredCurrentAuthority'];state['successorGrant']=SUCCESSOR['grantRef'];state['successorSource']={key:SUCCESSOR['grant'][key]for key in ('sourceManifest','sourcePeer','sourcePlan')}
+ state['postBuildConsumer']=consumerBinding;state['uiConsumerManifestSHA256']=phaseProof['uiConsumerManifestSHA256'];state['uiConsumerPeerSHA256']=phaseProof['uiConsumerPeerSHA256']
+ def digest(p):
+  h=hashlib.sha256()
+@@ -130,6 +140,7 @@
+  state['productsVerification']=qualify_products_gate(productsGateContext,plan,state['commands'][-1],productsGateOutput,productsGateDeadline);save()
+  assert state['productsVerification']['currentPackageCacheAuthority']==state['currentPackageCacheAuthority']
+  assert state['productsVerification']['freshCustodyAuthority']==state['freshCustodyAuthority']
++ assert state['productsVerification']['restoredCurrentAuthority']==state['restoredCurrentAuthority']
+  state['buildReceiptSHA256']=digest(buildReceipt)
+  state['productsCustodySHA256']=digest(custodyPath)
+  state['supervisorExitStatus']='OBSERVED_EXIT_0'
+@@ -172,11 +183,11 @@
+  device_state=device_matches[0][1]['state'];assert device_state in {'Booted','Shutdown'}
+  state['initialOwnedDeviceState']=device_state;ownedDeviceVerified=True;save()
+  if device_state!='Shutdown':raise RuntimeError('The fresh original owned simulator must be Shutdown before this runtime begins')
+- command('runtime-preboot-admission',[sys.executable,b/consumer['runtimeAdmissionInstallName'],'--phase','runtime-preboot','--binding-sha','__RUNTIME_PHASE_BINDING_SHA256__'],180)
++ command('runtime-preboot-admission',[sys.executable,SUCCESSOR_ROOT/'admit-original-mini8403-ui-restored-current.py','--phase','runtime-preboot','--binding-sha','__RUNTIME_PHASE_BINDING_SHA256__'],180)
+  if device_state=='Shutdown': command('boot',['xcrun','simctl','boot',udid])
+  booted=True
+  command('boot-status',['xcrun','simctl','bootstatus',udid,'-b'],300)
+- command('runtime-postboot-admission',[sys.executable,b/consumer['runtimeAdmissionInstallName'],'--phase','runtime-postboot','--binding-sha','__RUNTIME_PHASE_BINDING_SHA256__'],180)
++ command('runtime-postboot-admission',[sys.executable,SUCCESSOR_ROOT/'admit-original-mini8403-ui-restored-current.py','--phase','runtime-postboot','--binding-sha','__RUNTIME_PHASE_BINDING_SHA256__'],180)
+  command('install',['xcrun','simctl','install',udid,app],300)
+  _,installed=command('installed-app',['xcrun','simctl','get_app_container',udid,'com.itorah.hanlinminiapps','app'],180)
+  if digest(pathlib.Path(installed.strip())/exe)!=state['product']['executableSHA256']:raise RuntimeError('Installed original executable changed')
+@@ -190,7 +201,7 @@
+  fixturePath=b/'evidence/native-widget1-00d65457/components-fixture-input.json'
+  assert digest(fixturePath)=='0179974e3a85294dae3be2d4a808547d98b5e5590ec3b53fe6653e7366ae67a0'
+  fixture=json.loads(fixturePath.read_text());assert digest(b/'evidence/native-failed2-provider05-98e55d85/fixtures/Hanlin-Expo-Widget-Components.hanlinExpo')==fixture['archive']['sha256']
+- command('retained-fixture-staging',[sys.executable,b/consumer['runtimeFixtureInstallName'],'--runtime-plan-sha','__RUNTIME_PLAN_SHA256__','--mode','stage'],180)
++ command('retained-fixture-staging',[sys.executable,SUCCESSOR_ROOT/'manage-original-mini8403-fixtures-restored-current.py','--successor-binding-sha',SUCCESSOR['grantRef']['sha256'],'--runtime-phase-sha','__RUNTIME_PHASE_BINDING_SHA256__','--runtime-plan-sha','__RUNTIME_PLAN_SHA256__','--mode','stage'],180)
+  fixtureStage=e/'fixture-provider-stage/RESULT.json';fixtureProof=json.loads(fixtureStage.read_text())
+  assert fixtureProof['status']=='EXACT_RETAINED_FIXTURES_STAGED' and fixtureProof['physicalFixtureAuthorityCount']==23 and fixtureProof['allOwnGroupsClosed'] is True
+  assert fixtureProof['currentPackageCacheAuthority']==state['currentPackageCacheAuthority']
+@@ -200,7 +211,7 @@
+  argv=['xcodebuild','test-without-building','-xctestrun',str(descriptor),'-destination','platform=iOS Simulator,id='+udid+',arch=arm64','-parallel-testing-enabled','NO','-resultBundlePath',str(e/'P0.xcresult')]+['-only-testing:'+v for v in plan['selection']['selectors']]
+  state['status']='TESTS_RUNNING';save();code,_=command('ui-tests',argv,1800,required=False);result=e/'P0.xcresult'
+  if not result.exists():raise RuntimeError('Xcode did not produce the original P0 xcresult')
+- command('retained-fixture-final-verification',[sys.executable,b/consumer['runtimeFixtureInstallName'],'--runtime-plan-sha','__RUNTIME_PLAN_SHA256__','--mode','verify','--stage-receipt-sha',state['actualFixtureStageSHA256']],180)
++ command('retained-fixture-final-verification',[sys.executable,SUCCESSOR_ROOT/'manage-original-mini8403-fixtures-restored-current.py','--successor-binding-sha',SUCCESSOR['grantRef']['sha256'],'--runtime-phase-sha','__RUNTIME_PHASE_BINDING_SHA256__','--runtime-plan-sha','__RUNTIME_PLAN_SHA256__','--mode','verify','--stage-receipt-sha',state['actualFixtureStageSHA256']],180)
+  finalFixture=e/'fixture-provider-verify/RESULT.json';finalProof=json.loads(finalFixture.read_text())
+  assert finalProof['status']=='EXACT_RETAINED_FIXTURES_VERIFIED' and finalProof['physicalFixtureAuthorityCount']==23 and finalProof['allOwnGroupsClosed'] is True
+  assert finalProof['currentPackageCacheAuthority']==state['currentPackageCacheAuthority']
+diff --git a/inputs/admit-original-mini8403-ui17-current-phase.py b/draft/admit-original-mini8403-ui-restored-current.py
+--- a/inputs/admit-original-mini8403-ui17-current-phase.py
++++ b/draft/admit-original-mini8403-ui-restored-current.py
+@@ -13,7 +13,7 @@
+ assert os.getuid()==os.geteuid()==501 and sys.version_info>=(3,12)
+ assert sha(SOURCE_PLAN)=='798a5020203346d90f3bba88b66d49f2b45338d5a08af54674fb4ab2567e77fc';P=json.loads(SOURCE_PLAN.read_text());phase=args.phase
+ family='build'if phase.startswith('build-')else('products'if phase=='products-custody'else'runtime')
+-bindingPath=E/'ACTUAL-CATALOG-SOURCE.json'if family in {'build','products'}else E/'ACTUAL-UI12-PHASE-BINDING07.json'
++bindingPath=E/'ACTUAL-CATALOG-SOURCE.json'if family in {'build','products'}else B/'evidence/mini8403-restored-current-source01/ACTUAL-PHASE-BINDING.json'
+ assert sha(bindingPath)==args.binding_sha;binding=json.loads(bindingPath.read_text())
+ assert binding['sourcePlanSHA256']==sha(SOURCE_PLAN)
+ assert sha(E/'MANIFEST.json')==binding['procedureManifestSHA256']
+@@ -21,6 +21,15 @@
+ for row in procedure['procedureFiles']:
+  assert sha(E/row['file'])==row['sha256']
+  if not row['runtimeExpansionRequired']:assert sha(B/row['installName'])==row['sha256']
++SUCCESSOR_ROOT=B/'evidence/mini8403-restored-current-source01'
++assert sha(SUCCESSOR_ROOT/'successor_packet.py')=='e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52'
++sys.path.insert(0,str(SUCCESSOR_ROOT))
++from successor_packet import load_packet,require_phase_binding
++SUCCESSOR=load_packet(binding['restoredCurrentConsumerBindingSHA256'],'consumer','admission',time.monotonic()+30)
++successorPlan=json.loads((B/'evidence/mini8403-original-ui12-restored-current-runtime01/plan.json').read_text())
++require_phase_binding(SUCCESSOR,binding,successorPlan)
++assert Path(__file__)==SUCCESSOR_ROOT/'admit-original-mini8403-ui-restored-current.py'
++assert sha(__file__)==SUCCESSOR['files']['admit-original-mini8403-ui-restored-current.py']['sha256']
+ consumerRoot=B/'evidence/mini8403-ui17-fresh-custody-source07'
+ assert family=='runtime','This separate successor is restricted to original UI pre/postboot admission'
+ assert sha(consumerRoot/'MANIFEST.json')==binding['uiConsumerManifestSHA256']
+@@ -36,7 +45,7 @@
+ assert binding['productsVerification']==consumer['productsVerification']
+ assert consumer['productsVerificationManifestSHA256']==consumer['productsVerification']['sourceManifest']['sha256']
+ assert consumer['productsVerificationPeerSHA256']==consumer['productsVerification']['sourcePeer']['sha256']
+-assert sha(__file__)==consumer['runtimeAdmissionSHA256'] and Path(__file__)==B/consumer['runtimeAdmissionInstallName']
++assert sha(consumerRoot/consumer['runtimeAdmissionInstallName'])==consumer['runtimeAdmissionSHA256']
+ assert consumerPeer['currentCacheAuthoritySHA256']==consumer['currentCacheAuthoritySHA256']==sha(consumerRoot/'current_cache_authority.py')=='a514986ebe6196bc9ee1fd7ad3e5490cfc5ec0c88e5c9b04ec6f7a20c7073913'
+ assert binding['currentPackageCacheAuthority']==consumer['currentPackageCacheAuthority']
+ assert binding['freshCustodyAuthority']==consumer['freshCustodyAuthority']
+@@ -74,11 +83,12 @@
+ if family=='runtime':
+  templateRow=[x for x in procedure['procedureFiles']if x['runtimeExpansionRequired']];assert len(templateRow)==1
+  assert sha(E/templateRow[0]['file'])==consumer['originalRuntimeTemplateSHA256']
+- expected=(consumerRoot/consumer['runtimeTemplate']['file']).read_text()
++ assert sha(consumerRoot/consumer['runtimeTemplate']['file'])==consumer['runtimeTemplateSHA256']
++ expected=(SUCCESSOR_ROOT/'run-original-mini8403-ui-restored-current.template.py').read_text()
+  replacements={**binding,'selfSHA256':sha(bindingPath)}
+  for token,key in procedure['runtimeBindingFields'].items():expected=expected.replace(token,replacements[key])
+- assert (B/consumer['runtimeInstallName']).read_text()==expected
+-coordinationPath=E/('COORDINATION-'+family.upper()+('06'if family=='runtime'else'')+'.json')
++ assert (B/'run-original-mini8403-ui-restored-current.py').read_text()==expected
++coordinationPath=SUCCESSOR_ROOT/'RUNTIME-COORDINATION.json'
+ coordinationSHA=args.coordination_sha if family in {'build','products'}else binding['coordinationSHA256']
+ assert coordinationSHA and sha(coordinationPath)==coordinationSHA
+ coord=json.loads(coordinationPath.read_text())
+@@ -88,9 +98,12 @@
+ for row in coord['authorityReceiptBindings']:assert sha(row['path'])==row['sha256']
+ for required in [{'path':str(consumerRoot/'MANIFEST.json'),'sha256':binding['uiConsumerManifestSHA256']},{'path':str(consumerRoot/'REVIEW.json'),'sha256':binding['uiConsumerPeerSHA256']},{'path':str(productsRoot/'MANIFEST.json'),'sha256':binding['postBuildConsumerManifestSHA256']},{'path':str(productsRoot/'REVIEW.json'),'sha256':binding['postBuildConsumerPeerSHA256']},consumer['closedBuildAuthority'],consumer['closedBuildClosure'],binding['productsClosure'],consumer['productsVerification']['sourceManifest'],consumer['productsVerification']['sourcePeer'],binding['productsVerificationCoordination']]:
+  assert any(row['path']==required['path'] and row['sha256']==required['sha256']for row in coord['authorityReceiptBindings'])
++assert coord['restoredCurrentAuthority']==binding['restoredCurrentAuthority']==SUCCESSOR['grant']['restoredCurrentAuthority']
++for required in [SUCCESSOR['grant'][key]for key in ('sourceManifest','sourcePeer','sourcePlan','restoredCurrentAuthority')]:
++ assert sum(row['path']==required['path']and row['sha256']==required['sha256']for row in coord['authorityReceiptBindings'])==1
+ for required in procedure['mandatoryCoordinationBindings']+[binding['currentPackageCacheAuthority'],binding['freshCustodyAuthority']]:
+  assert any(row['path']==required['path']and row['sha256']==required['sha256']for row in coord['authorityReceiptBindings'])
+-root=B/'evidence/mini8403-original-bft-runtime13'if family in {'build','products'}else B/'evidence/mini8403-original-ui12-runtime17'
++root=B/'evidence/mini8403-original-bft-runtime13'if family in {'build','products'}else B/'evidence/mini8403-original-ui12-restored-current-runtime01'
+ assert root.is_dir();ROOT_OUT=root/('admission-'+phase);OUT=ROOT_OUT;O=OUT;assert not ROOT_OUT.exists();ROOT_OUT.mkdir(mode=0o700)
+ observer=Path('/Users/m1/builds/hanlin-integration-release-7d404929/tools/launch-original-ui-e4147889-attempt03.py')
+ assert sha(observer)=='d29c6aa93e14cf8d523aa9caada77cc175639174367ab6ce830a61b4bfa7fba3'
+@@ -122,7 +135,9 @@
+   if p.is_file():
+    r=json.loads(p.read_text());safe=r.get('termination',{}).get('owned_process_group_empty') is True
+    state['stages'].append({'label':label,'receipt':str(p),'sha256':sha(p),'exitCode':r['exit_code'],'group':r.get('owned_process_group'),'groupEmpty':safe,'timedOut':r['timed_out'],'stdoutSHA256':r['stdout_sha256'],'stderrSHA256':r['stderr_sha256']})
+-  else:safe=False
++  else:
++   safe=False
++   state.setdefault('unsettledCaptures',[]).append({'label':label,'expectedReceipt':str(p),'reason':'Original capture returned or raised without a saved process receipt','closure':'UNKNOWN'})
+   state.pop('activeCommand',None);save()
+ 
+ 
+@@ -315,7 +330,8 @@
+  requiredDisk=max(floor,ownIncremental+originalMargin+coord['remainingFutureDiskBytes']+observedDisk)
+  physical=int(subprocess.check_output(['/usr/sbin/sysctl','-n','hw.memsize'],text=True,timeout=10))
+  originalMemoryHeadroom=math.ceil(physical*30/100)
+- requiredMemory=originalMemoryHeadroom+coord['remainingFutureRSSBytes']+observedSwap
++ assert coord['remainingAllocationsScope']=='OTHER_OWNERS_ONLY'
++ requiredMemory=originalMemoryHeadroom+SUCCESSOR['grant']['limits']['rssBytes']+coord['remainingFutureRSSBytes']+observedSwap
+  current=samples[-1]
+  assert current['freeBytes']>=requiredDisk,{'actualFreeBytes':current['freeBytes'],'requiredDiskBytes':requiredDisk,'phase':phase}
+  assert current['memoryAvailableEstimateBytes']>=requiredMemory,{'actualAvailableMemoryEstimateBytes':current['memoryAvailableEstimateBytes'],'requiredMemoryHeadroomBytes':requiredMemory}
+@@ -323,17 +339,17 @@
+  # The historical 266-process margin is recorded only; actual OS spawn failures remain enforced.
+  actualFree=shutil.disk_usage(B).free;assert actualFree>=requiredDisk
+  if family=='runtime':
+-  planPath=B/'evidence/mini8403-original-ui12-runtime17/plan.json';assert sha(planPath)==binding['runtimePlanSHA256'];plan=json.loads(planPath.read_text())
++  planPath=B/'evidence/mini8403-original-ui12-restored-current-runtime01/plan.json';assert sha(planPath)==binding['runtimePlanSHA256'];plan=json.loads(planPath.read_text())
+   assert all(plan['device'][key]==RESOURCE['device'][key]for key in ['udid','name','type','runtime'])
+   devices=json.loads(cap(['xcrun','simctl','list','devices','-j'],'owned-device',60));udid=plan['device']['udid']
+   matches=[(rt,d)for rt,rows in devices['devices'].items()for d in rows if d['udid']==udid]
+   assert len(matches)==1 and matches[0][0]==plan['device']['runtime'] and matches[0][1]['name']==plan['device']['name']
+   assert matches[0][1]['state']==('Shutdown'if phase=='runtime-preboot'else'Booted')
+  state['currentCacheWitnesses']['after']=require_current_cache(CURRENT_CACHE,deadlineAll-5);save()
+- state.update(status='MEASURED_ORIGINAL_NATIVE_PHASE_ADMITTED',originalDiskFloorBytes=floor,ownPhaseIncrementalEstimateBytes=ownIncremental,originalMarginBytes=originalMargin,actualFreeBytes=actualFree,requiredDiskBytes=requiredDisk,originalMemoryMinimumFreePercent=30,originalMemoryHeadroomBytes=originalMemoryHeadroom,requiredMemoryHeadroomBytes=requiredMemory,observedDiskGrowthReserveBytes=observedDisk,observedSwapGrowthReserveBytes=observedSwap,knownConcurrentRemainingDiskBytes=coord['remainingFutureDiskBytes'],knownConcurrentRemainingRSSBytes=coord['remainingFutureRSSBytes'],planningSeconds=planning,writerObservation=writers,processReserve=max(266,writers['processReserve']),memoryBudgetScope='Original 30 percent headroom retained; no per-process RSS measurement is claimed')
++ state.update(status='MEASURED_ORIGINAL_NATIVE_PHASE_ADMITTED',originalDiskFloorBytes=floor,ownPhaseIncrementalEstimateBytes=ownIncremental,originalMarginBytes=originalMargin,actualFreeBytes=actualFree,requiredDiskBytes=requiredDisk,originalMemoryMinimumFreePercent=30,originalMemoryHeadroomBytes=originalMemoryHeadroom,requiredMemoryHeadroomBytes=requiredMemory,observedDiskGrowthReserveBytes=observedDisk,observedSwapGrowthReserveBytes=observedSwap,knownConcurrentRemainingDiskBytes=coord['remainingFutureDiskBytes'],knownConcurrentRemainingRSSBytes=coord['remainingFutureRSSBytes'],planningSeconds=planning,writerObservation=writers,processReserve=max(266,writers['processReserve']),memoryBudgetScope='Original 30 percent headroom plus this consumer RSS allocation once plus other-owner remaining allocations and swap reserve; no per-process RSS measurement is claimed')
+ except BaseException as error:state.update(status='FAILED_PRESERVED',error=repr(error))
+ finally:
+- state['allCommandGroupsClosed']=all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
++ state['allCommandGroupsClosed']=safe and not state.get('unsettledCaptures') and 'activeCommand'not in state and all(x['groupEmpty']and not x['timedOut']for x in state['stages'])
+  if not state['allCommandGroupsClosed']:state['statusBeforeClosureFailure']=state['status'];state['status']='FAILED_PRESERVED'
+  state['endedAtUTC']=utc();save();print(json.dumps({k:v for k,v in state.items()if k not in {'resourceSamples','stages','writerObservation'}}))
+ sys.exit(0 if state['status']=='MEASURED_ORIGINAL_NATIVE_PHASE_ADMITTED'else 1)
+diff --git a/inputs/manage-original-mini8403-fixtures17.py b/draft/manage-original-mini8403-fixtures-restored-current.py
+--- a/inputs/manage-original-mini8403-fixtures17.py
++++ b/draft/manage-original-mini8403-fixtures-restored-current.py
+@@ -6,10 +6,10 @@
+ import json,hashlib,plistlib,datetime,urllib.parse,argparse,time,stat
+ B=Path('/Users/m1/builds/hanlin-miniapps-release-8c41bf36');S=B/'source'
+ E=B/'evidence/mini8403-original-bft-ui12-plan-source03';SOURCE_PLAN=E/'PLAN.json'
+-R=B/'evidence/mini8403-original-ui12-runtime17';PLAN=R/'plan.json'
++R=B/'evidence/mini8403-original-ui12-restored-current-runtime01';PLAN=R/'plan.json'
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ utc=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+-parser=argparse.ArgumentParser();parser.add_argument('--runtime-plan-sha',required=True);parser.add_argument('--mode',choices=['stage','verify'],required=True);parser.add_argument('--stage-receipt-sha');args=parser.parse_args()
++parser=argparse.ArgumentParser();parser.add_argument('--runtime-plan-sha',required=True);parser.add_argument('--mode',choices=['stage','verify'],required=True);parser.add_argument('--stage-receipt-sha');parser.add_argument('--successor-binding-sha',required=True);parser.add_argument('--runtime-phase-sha',required=True);args=parser.parse_args()
+ assert os.getuid()==os.geteuid()==501 and sys.version_info>=(3,12)
+ assert sha(SOURCE_PLAN)=='798a5020203346d90f3bba88b66d49f2b45338d5a08af54674fb4ab2567e77fc' and sha(PLAN)==args.runtime_plan_sha
+ P=json.loads(SOURCE_PLAN.read_text());plan=json.loads(PLAN.read_text());MODE=args.mode
+@@ -19,6 +19,15 @@
+ procedure=json.loads((procedureRoot/'MANIFEST.json').read_text())
+ own=[row for row in procedure['procedureFiles']if row['installName']=='stage-original-mini8403-fresh-fixtures13.py'];assert len(own)==1
+ assert sha(B/own[0]['installName'])==sha(procedureRoot/own[0]['file'])==own[0]['sha256']=='6e56f4cdb90e0230b66ffe4bbc96e0b8542cc879a4a969078add6cf88fdcf1bf'
++SUCCESSOR_ROOT=B/'evidence/mini8403-restored-current-source01'
++assert sha(SUCCESSOR_ROOT/'successor_packet.py')=='e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52'
++sys.path.insert(0,str(SUCCESSOR_ROOT))
++from successor_packet import load_packet,require_phase_binding,read_pinned
++SUCCESSOR=load_packet(args.successor_binding_sha,'consumer','fixtures',time.monotonic()+30)
++phase_proof,_=read_pinned(SUCCESSOR_ROOT/'ACTUAL-PHASE-BINDING.json',args.runtime_phase_sha,time.monotonic()+30)
++require_phase_binding(SUCCESSOR,phase_proof,plan)
++assert Path(__file__)==SUCCESSOR_ROOT/'manage-original-mini8403-fixtures-restored-current.py'
++assert sha(__file__)==SUCCESSOR['files']['manage-original-mini8403-fixtures-restored-current.py']['sha256']
+ consumerRoot=B/'evidence/mini8403-ui17-fresh-custody-source07'
+ assert sha(consumerRoot/'MANIFEST.json')==plan['uiConsumerManifestSHA256']
+ consumer=json.loads((consumerRoot/'MANIFEST.json').read_text())
+@@ -26,16 +35,16 @@
+ assert consumer['originalBFTManifestSHA256']==sha(procedureRoot/'MANIFEST.json')
+ assert sha(consumerRoot/'REVIEW.json')==plan['uiConsumerPeerSHA256'];peer=json.loads((consumerRoot/'REVIEW.json').read_text())
+ assert peer['status']=='SOURCE_PROCEDURE_PEER_PASS' and peer['source']==plan['source'] and peer['sourceManifestSHA256']==plan['uiConsumerManifestSHA256']
+-assert peer['runtimeFixtureSHA256']==consumer['runtimeFixtureSHA256']==sha(__file__)
++assert peer['runtimeFixtureSHA256']==consumer['runtimeFixtureSHA256']==sha(consumerRoot/consumer['runtimeFixtureInstallName'])
+ assert peer['currentCacheAuthoritySHA256']==consumer['currentCacheAuthoritySHA256']==sha(consumerRoot/'current_cache_authority.py')=='a514986ebe6196bc9ee1fd7ad3e5490cfc5ec0c88e5c9b04ec6f7a20c7073913'
+ assert plan['currentPackageCacheAuthority']==consumer['currentPackageCacheAuthority']
+ assert plan['freshCustodyAuthority']==consumer['freshCustodyAuthority']
+ assert peer['freshCustodyAuthoritySHA256']==consumer['freshCustodyAuthoritySHA256']==plan['freshCustodyAuthority']['sha256']
+ sys.path.insert(0,str(consumerRoot));from current_cache_authority import authenticate_current_cache,require_current_cache
+ CURRENT_CACHE=None
+-assert Path(__file__)==B/consumer['runtimeFixtureInstallName'] and consumer['runtimeFixtureInstallName']=='manage-original-mini8403-fixtures17.py'
++assert consumer['runtimeFixtureInstallName']=='manage-original-mini8403-fixtures17.py'
+ rows=[row for row in consumer['files']if row['file']==consumer['runtimeFixtureInstallName']]
+-assert len(rows)==1 and rows[0]['sha256']==sha(__file__) and rows[0]['bytes']==Path(__file__).stat().st_size
++assert len(rows)==1 and rows[0]['sha256']==sha(consumerRoot/consumer['runtimeFixtureInstallName']) and rows[0]['bytes']==(consumerRoot/consumer['runtimeFixtureInstallName']).stat().st_size
+ currentAuthorityRow=procedure['currentResources']
+ assert Path(currentAuthorityRow['path'])==procedureRoot/'CURRENT-RESOURCES-BINDING.json'
+ assert sha(currentAuthorityRow['path'])==currentAuthorityRow['sha256']
+diff --git a/draft/restored_current_products_boundary.py b/draft/restored_current_products_boundary.py
+--- /dev/null
++++ b/draft/restored_current_products_boundary.py
+@@ -0,0 +1,237 @@
++"""Read-only authority for a restored current Products physical boundary.
++
++UNREVIEWED DRAFT. This module never creates an authority, restores Products,
++changes a timestamp, or grants live content equality. Its caller must first
++authenticate the original fresh-custody authority and the new reviewed grant.
++The original SourceDirectoryGuard still supplies each live directory witness.
++"""
++from pathlib import Path
++import json
++import stat
++import time
++
++from fresh_custody_authority import saved_bytes, saved_object
++
++B = Path("/Users/m1/builds/hanlin-miniapps-release-8c41bf36")
++CURRENT = Path("/Users/m1/caches/managed/derived/2161a5230c399ca602d47aa6/Build/Products")
++PRESERVED = B / "evidence/mini8403-products13-fresh-custody-runtime01/Products"
++RUNTIME = B / "evidence/mini8403-products13-restored-current-runtime01"
++CLOSURE_ROOT = B / "evidence/mini8403-products13-restored-current-actual-closure01"
++AUTHORITY = CLOSURE_ROOT / "RESTORED-CURRENT-AUTHORITY.json"
++SOURCE = "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3"
++TREE = "b9f96d9a621b12306c191abe453993d93960984c"
++FIXED = "ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450"
++BUILD = "d785f7ca85759335da08f81dd3031cd9f53031f4b4ee6c167499c432dab5ff92"
++CUSTODY = "6f3efb68c4a9354676c5fc0804e6f260d1778130abbadc534494078c3aa8e73a"
++CLONE_SOURCE = "621d93b167f7b5c7c41096a5ee345e6bb26a4859d31f3e4836ce935e5395e5e5"
++CLONE_FUNCTION = "b90fbb9e3d55163961657691a89c6d0d4b644c3b4a39d0a7ec7093b02ebaf10b"
++LOCK = "/Users/m1/.local/state/mac-storage/locks/4ea2051dd05c608a53531aca.workspace.lock"
++FIXED_BYTES = 6_977_823
++BOUNDARY_STATUS = "FRESH_SOURCE_NAME_AND_DIRECTORY_FDS_STABLE"
++
++
++def _require(condition, message):
++    if not condition:
++        raise ValueError(message)
++
++
++def _ref(row, path, allow_empty=False):
++    _require(isinstance(row, dict) and set(row) == {"path", "sha256", "bytes"},
++             "Exact complete receipt reference required")
++    _require(row["path"] == str(path), "Unexpected receipt path")
++    _require(type(row["bytes"]) is int and (0 if allow_empty else 1) <= row["bytes"] <= 20 * 1024**2,
++             "Receipt size outside the original saved-reader cap")
++    digest = row["sha256"]
++    _require(isinstance(digest, str) and len(digest) == 64
++             and all(c in "0123456789abcdef" for c in digest), "Invalid receipt digest")
++    if row["bytes"] == 0:
++        _require(allow_empty and digest == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
++                 "An empty stream requires the exact empty digest")
++    return row
++
++
++def _boundary(value):
++    _require(isinstance(value, dict)
++             and set(value) == {"status", "path", "parent", "nativeRows"},
++             "Complete original directory-guard witness required")
++    _require(value["status"] == BOUNDARY_STATUS
++             and value["path"] == str(CURRENT)
++             and value["parent"] == str(CURRENT.parent), "Wrong restored boundary")
++    rows = value["nativeRows"]
++    _require(isinstance(rows, dict) and set(rows) == {"parent", "source"},
++             "Both Build and Products identities are required")
++    for row in rows.values():
++        _require(isinstance(row, list) and len(row) == 10
++                 and all(type(x) is int for x in row), "Invalid native identity tuple")
++        _require(stat.S_ISDIR(row[2]) and row[3] == 501, "Unexpected directory type or owner")
++    return value
++
++
++def authenticate_restored_current(authority_row, fresh_context, expected, deadline):
++    """Join closed restoration records to unchanged original custody.
++
++    expected is supplied by a separately hash-bound Root consumer grant. It must
++    bind the exact source manifest, review, plan, restore argv and executor owner.
++    Neither a mutable branch name nor this module supplies that authority.
++    """
++    _require(time.monotonic() < deadline, "Expired receipt-read deadline")
++    _require(fresh_context["liveProductsEqualityGranted"] is False,
++             "Original saved custody must not be promoted to live equality")
++    original = fresh_context["authority"]
++    historical = _boundary(fresh_context["recordedSourcePhysicalBoundary"])
++    _require(original["source"] == SOURCE
++             and original["fixedManifestSHA256"] == FIXED
++             and original["fixedManifestBytes"] == FIXED_BYTES, "Original content anchor changed")
++    _require(original["custody"]["sha256"] == CUSTODY
++             and fresh_context["custody"]["nativeReceiptSHA256"] == BUILD,
++             "Original build or custody anchor changed")
++    _require(expected["source"] == SOURCE and expected["tree"] == TREE,
++             "New authority must retain the original source")
++    _require(expected["runtimeRoot"] == str(RUNTIME)
++             and expected["workspaceLock"] == LOCK, "Wrong recovery scope")
++    _require(expected["historicalIdentityPrefix"] == ["device", "inode", "mode", "uid", "gid"]
++             and expected["replacementPrefixFields"] == ["parent.inode", "source.inode"]
++             and expected["liveNativeTupleRule"] == "ALL_10_FIELDS_STABLE_WITHIN_EACH_GUARDED_OPERATION",
++             "Physical identity policy was widened")
++    _require(isinstance(expected["executorOwner"], str) and expected["executorOwner"],
++             "An explicit original-owner admission is required")
++
++    authority = saved_object(_ref(authority_row, AUTHORITY), deadline)
++    _require(authority["schema"] == "HANLIN_MINI_RESTORED_CURRENT_PRODUCTS_AUTHORITY_V1"
++             and authority["status"] == "ACTUAL_CLOSED_RESTORED_CURRENT_PRODUCTS_AUTHORITY",
++             "Restoration is not independently closed")
++    _require(authority["source"] == SOURCE and authority["tree"] == TREE,
++             "Restoration source mismatch")
++    _require(authority["originalFreshCustodyAuthority"] == fresh_context["authorityRef"]
++             and authority["originalCustody"] == original["custody"]
++             and authority["originalBuildReceiptSHA256"] == BUILD,
++             "Original authorities were replaced")
++    _require(authority["historicalSourcePhysicalBoundary"] == historical,
++             "Historical physical evidence must remain unchanged")
++    _require(authority["fixedManifest"] == fresh_context["fixedManifest"]
++             and authority["preservedRoot"] == str(PRESERVED)
++             and authority["currentRoot"] == str(CURRENT), "Product roots or baseline changed")
++    for key in ("sourceManifest", "sourcePeer", "sourcePlan", "executorOwner"):
++        _require(authority[key] == expected[key], "Unbound restoration input: " + key)
++    _require(authority["currentPackageCacheAuthority"] == original["currentPackageCacheAuthority"],
++             "Cache authority changed")
++
++    state_row = _ref(authority["state"], RUNTIME / "STATE.json")
++    closure_row = _ref(authority["closure"], CLOSURE_ROOT / "CLOSURE.json")
++    ack_row = _ref(authority["postReleaseCallerAck"], CLOSURE_ROOT / "POST-RELEASE-CALLER-ACK.json")
++    state = saved_object(state_row, deadline)
++    closed = saved_object(closure_row, deadline)
++    ack = saved_object(ack_row, deadline)
++    _require(closed["schema"] == "HANLIN_MINI_RESTORED_CURRENT_CLOSURE_V1"
++             and closed["status"] == "RESTORATION_SUCCEEDED_AND_PROCESS_CLOSED",
++             "Restoration closure missing")
++    _require(closed["state"] == state_row
++             and closed["executorOwner"] == expected["executorOwner"]
++             and closed["sourceManifest"] == expected["sourceManifest"]
++             and closed["sourcePeer"] == expected["sourcePeer"]
++             and closed["sourcePlan"] == expected["sourcePlan"], "Closure input mismatch")
++    _require(closed["allRecordedGroupsClosed"] is True
++             and closed["writerReleased"] is True
++             and closed["pending"] == 0 and closed["unknownEffects"] == 0,
++             "Restoration process or writer remains unsettled")
++    capture = saved_object(_ref(closed["capture"], CLOSURE_ROOT / "restore.process.json"), deadline)
++    _require(capture["argv"] == expected["restoreArgv"]
++             and capture["exit_code"] == 0 and capture["timed_out"] is False
++             and capture.get("interrupted", False) is False
++             and capture["termination"]["owned_process_group_empty"] is True
++             and capture["termination"]["owned_group_status"] == "CONFIRMED_EMPTY",
++             "Actual restoration command did not close successfully")
++    _require(ack["status"] == "POST_RELEASE_OUTER_COMPLETION_OBSERVED"
++             and ack["closure"] == closure_row and ack["state"] == state_row
++             and ack["executorOwner"] == expected["executorOwner"]
++             and ack["outerCompletionObserved"] is True
++             and ack["writerReleased"] is True and ack["pending"] == 0,
++             "Separate observed caller completion missing")
++
++    stdout_row = _ref(closed["captureStdout"], CLOSURE_ROOT / "restore.stdout.log")
++    stderr_row = _ref(closed["captureStderr"], CLOSURE_ROOT / "restore.stderr.log", allow_empty=True)
++    _require(stdout_row["sha256"] == capture["stdout_sha256"]
++             and stderr_row["sha256"] == capture["stderr_sha256"], "Capture stream pins diverge")
++    for kind, row in (("stdout", stdout_row), ("stderr", stderr_row)):
++        recorded = Path(capture[kind])
++        recorded = recorded if recorded.is_absolute() else CLOSURE_ROOT / recorded
++        _require(str(recorded) == row["path"], "Unexpected capture stream")
++    _require(json.loads(saved_bytes(stdout_row, deadline)) == state,
++             "Saved state is not the actual captured restoration result")
++    saved_bytes(stderr_row, deadline)
++    _require(state["producerSHA256"] == expected["restoreProgram"]["sha256"],
++             "Unexpected restoration program")
++    for key in ("sourceManifest", "sourcePeer", "sourcePlan"):
++        _require(state[key] == expected[key], "Unbound state input: " + key)
++    _require(state["status"] == "RESTORED_CURRENT_PRODUCTS_FIXED_AD0F"
++             and state["phase"] == "restore"
++             and state["source"] == SOURCE and state["tree"] == TREE,
++             "Restoration state is not successful")
++    _require("error" not in state and "activeCommand" not in state
++             and not state.get("unsettledCaptures")
++             and state["allCommandGroupsClosed"] is True
++             and state["allInternalCommandsClosed"] is True,
++             "Restoration state contains an unsettled command")
++    _require(state["executorOwner"] == expected["executorOwner"], "Restoration owner mismatch")
++    _require(state["originalFreshCustodyAuthority"] == fresh_context["authorityRef"]
++             and state["historicalSourcePhysicalBoundary"] == historical,
++             "Restoration rewrote its historical evidence")
++    _require(state["workspaceLock"] == LOCK and state["workspaceLockHeldDuringMutation"] is True,
++             "Original workspace lock was not held")
++    _require(state["currentBuildAbsentBeforeCreate"] is True
++             and state["productsDestinationExclusivelyAbsent"] is True
++             and state["restoreSource"] == str(PRESERVED)
++             and state["restoreDestination"] == str(CURRENT), "Unexpected restoration target")
++    _require(state["cloneSourceSHA256"] == CLONE_SOURCE
++             and state["cloneFunctionSHA256"] == CLONE_FUNCTION,
++             "Original native clone implementation was replaced")
++    clone = state["cloneResult"]
++    _require(clone["return_code"] == 0 and clone["copy_state_read"] == 0
++             and clone["data_bytes_copied"] == 0
++             and clone["events"]["data_fallback_attempts"] == 0
++             and clone["events"]["callback_errors"] == 0
++             and clone["events"]["deadline_abort"] is False, "Clone fallback or failure")
++    for key in ("newBuilds", "newResolves", "newUIInvocations", "timestampNormalizations",
++                "preservedPayloadWrites", "historicalEvidenceWrites", "deletions"):
++        _require(type(state[key]) is int and state[key] == 0, "Forbidden restoration effect: " + key)
++    _require(state["preservedPhysicalBefore"] == state["preservedPhysicalAfter"],
++             "Preserved root moved during restoration")
++    manifests = state["savedManifests"]
++    _require(set(manifests) == {"preserved-before", "restored-current", "preserved-after"},
++             "All three complete restoration manifests are required")
++    for label, row in manifests.items():
++        _ref(row, RUNTIME / (label + ".json"))
++        _require(row["sha256"] == FIXED and row["bytes"] == FIXED_BYTES,
++                 "A restoration manifest adopted a new baseline")
++        saved_bytes(row, deadline)
++    _require(closed["savedManifests"] == manifests
++             and authority["savedManifests"] == manifests, "Closed manifest references diverge")
++
++    restored = _boundary(authority["restoredCurrentPhysicalBoundary"])
++    _require(restored == state["currentPhysicalBeforeVerification"]
++             == state["currentPhysicalAfterVerification"]
++             == closed["restoredCurrentPhysicalBoundary"], "Restored boundary is not closed")
++    # Fields 6-10 (nlink, size, mtime, ctime, flags) are newly recorded observations.
++    # They are stable within each held-FD operation, not equated to old directories.
++    for label in ("parent", "source"):
++        before = historical["nativeRows"][label]
++        after = restored["nativeRows"][label]
++        _require(all(before[i] == after[i] for i in (0, 2, 3, 4)),
++                 "Device, type/mode or ownership changed outside this draft")
++    _require(time.monotonic() < deadline, "Receipt-read deadline exceeded")
++    return {"authorityRef": authority_row, "authority": authority,
++            "historicalSourcePhysicalBoundary": historical,
++            "restoredCurrentPhysicalBoundary": restored,
++            "liveProductsEqualityGranted": False}
++
++
++def require_restored_boundary(context, live_witness):
++    """Require a new live original-guard witness; no traversal or mutation here."""
++    witness = _boundary(live_witness)
++    expected = context["restoredCurrentPhysicalBoundary"]
++    for label in ("parent", "source"):
++        _require(witness["nativeRows"][label][:5] == expected["nativeRows"][label][:5],
++                 "Current name no longer denotes the closed restored directory")
++    return {"authority": context["authorityRef"], "boundary": witness,
++            "historicalSourcePhysicalBoundary": context["historicalSourcePhysicalBoundary"],
++            "liveProductsEqualityGranted": False}
+diff --git a/draft/successor_packet.py b/draft/successor_packet.py
+--- /dev/null
++++ b/draft/successor_packet.py
+@@ -0,0 +1,176 @@
++"""Fail-closed source and input binding for the separate restoration successor.
++
++UNREVIEWED DRAFT. Root must supply genuine reviewed manifest/peer/plan references
++and a fresh phase grant. This file creates no permission or execution receipt.
++"""
++from pathlib import Path
++import datetime
++import hashlib
++import json
++import os
++import sys
++import time
++
++B = Path("/Users/m1/builds/hanlin-miniapps-release-8c41bf36")
++PACKET = B / "evidence/mini8403-restored-current-source01"
++VERIFIER_OLD = B / "evidence/mini8403-products13-fresh-custody-verifier-source08"
++UI_OLD = B / "evidence/mini8403-ui17-fresh-custody-source07"
++SOURCE = "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3"
++TREE = "b9f96d9a621b12306c191abe453993d93960984c"
++LOCK = "/Users/m1/.local/state/mac-storage/locks/4ea2051dd05c608a53531aca.workspace.lock"
++ORIGINAL_AUTHORITY_HELPER = "bae75d0ccafd4c4828cea575e76fec24e8384c7aa913ff06a587911b75229b85"
++ROLES = {
++    "restore": "restore-products-current.py",
++    "verify": "verify-products-restored-current.py",
++    "gate": "restored_products_gate_receipts.py",
++    "admission": "admit-original-mini8403-ui-restored-current.py",
++    "fixtures": "manage-original-mini8403-fixtures-restored-current.py",
++    "runtime-template": "run-original-mini8403-ui-restored-current.template.py",
++}
++RESTORE_ROOT = B / "evidence/mini8403-products13-restored-current-runtime01"
++VERIFY_ROOT = B / "evidence/mini8403-products13-restored-current-verifier-runtime01"
++UI_ROOT = B / "evidence/mini8403-original-ui12-restored-current-runtime01"
++RUNTIME_PROGRAM = B / "run-original-mini8403-ui-restored-current.py"
++AUTHORITY_PATH = B / "evidence/mini8403-products13-restored-current-actual-closure01/RESTORED-CURRENT-AUTHORITY.json"
++PYTHON = "/opt/homebrew/opt/python@3.12/bin/python3.12"
++
++
++def require(value, message):
++    if not value:
++        raise ValueError(message)
++
++
++def _hex(value):
++    return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
++
++
++def original_reader():
++    # Import only the exact previously reviewed metadata reader. No payload is read.
++    path = VERIFIER_OLD / "fresh_custody_authority.py"
++    require(path.resolve(strict=True) == path and not path.is_symlink(), "Original helper path changed")
++    raw = path.read_bytes()
++    require(hashlib.sha256(raw).hexdigest() == ORIGINAL_AUTHORITY_HELPER, "Original helper changed")
++    namespace = {"__name__": "_restored_original_authority", "__file__": str(path)}
++    exec(compile(raw, str(path), "exec"), namespace)
++    return namespace["saved_bytes"], namespace["saved_object"]
++
++
++def read_pinned(path, digest, deadline, limit=65536):
++    require(_hex(digest) and time.monotonic() < deadline, "Invalid or stale source input")
++    path = Path(path)
++    size = path.lstat().st_size
++    require(0 < size <= limit, "Input exceeds its explicit metadata cap")
++    reader, _ = original_reader()
++    row = {"path": str(path), "bytes": size, "sha256": digest}
++    return json.loads(reader(row, deadline)), row
++
++
++def load_packet(binding_sha, phase, role, deadline):
++    require(phase in ("restore", "consumer") and role in ROLES, "Unexpected phase or entrypoint")
++    path = PACKET / (phase.upper() + "-BINDING.json")
++    grant, grant_ref = read_pinned(path, binding_sha, deadline)
++    require(grant["schema"] == "HANLIN_MINI_RESTORED_CURRENT_PHASE_BINDING_V1"
++            and grant["status"] == "GRANTED_ONCE"
++            and grant["issuer"] == "/root" and grant["phase"] == phase,
++            "A distinct Root once grant is required")
++    require(grant["source"] == SOURCE and grant["tree"] == TREE
++            and grant["workspaceLock"] == LOCK, "Source or original lock changed")
++    require(isinstance(grant["executorOwner"], str) and grant["executorOwner"],
++            "Original native owner not joined")
++    reader, object_reader = original_reader()
++    manifest = object_reader(grant["sourceManifest"], deadline)
++    peer = object_reader(grant["sourcePeer"], deadline)
++    plan = object_reader(grant["sourcePlan"], deadline)
++    require(grant["sourceManifest"]["path"] == str(PACKET / "MANIFEST.json")
++            and grant["sourcePeer"]["path"] == str(PACKET / "REVIEW.json")
++            and grant["sourcePlan"]["path"] == str(PACKET / "PLAN.json"), "Wrong source packet")
++    require(manifest["schema"] == "HANLIN_MINI_RESTORED_CURRENT_SOURCE_PACKET_V1"
++            and manifest["source"] == peer["source"] == plan["source"] == SOURCE
++            and manifest["tree"] == plan["tree"] == TREE, "Source packet mismatch")
++    require(peer["status"] == "SOURCE_PROCEDURE_PEER_PASS"
++            and peer["sourceManifest"] == grant["sourceManifest"]
++            and peer["sourcePlan"] == grant["sourcePlan"]
++            and peer["reviewedEntrypoints"] == ROLES, "No complete source peer")
++    require(manifest["planSHA256"] == grant["sourcePlan"]["sha256"]
++            and plan["workspaceLock"] == LOCK, "Plan is not bound")
++    require(plan["originalContent"]["source"] == SOURCE
++            and plan["originalContent"]["tree"] == TREE
++            and plan["originalContent"]["buildReceiptSHA256"] == "d785f7ca85759335da08f81dd3031cd9f53031f4b4ee6c167499c432dab5ff92"
++            and plan["originalContent"]["custodySHA256"] == "6f3efb68c4a9354676c5fc0804e6f260d1778130abbadc534494078c3aa8e73a"
++            and plan["originalContent"]["manifestSHA256"] == "ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450",
++            "Fixed original content identities changed")
++    require(plan["roots"] == {"restore": str(RESTORE_ROOT), "verify": str(VERIFY_ROOT),
++                              "ui": str(UI_ROOT), "runtimeProgram": str(RUNTIME_PROGRAM)},
++            "Output namespaces changed")
++    files = {}
++    total = 0
++    for row in manifest["files"]:
++        relative = Path(row["file"])
++        require(not relative.is_absolute() and ".." not in relative.parts
++                and relative.as_posix() == row["file"] and row["file"] not in files,
++                "Ambiguous source member")
++        ref = {"path": str(PACKET / relative), "bytes": row["bytes"], "sha256": row["sha256"]}
++        total += row["bytes"]
++        require(total <= 4 * 1024**2, "Source packet cap exceeded")
++        reader(ref, deadline)
++        files[row["file"]] = ref
++    require(set(ROLES.values()).issubset(files)
++            and "restored_current_products_boundary.py" in files
++            and "successor_packet.py" in files, "Incomplete implementation")
++    require(peer["sourceFiles"] == manifest["files"], "Peer did not bind the complete source set")
++    require(grant["limits"] == plan["requestedLimits"][phase],
++            "This source version requires its exact reviewed finite limits")
++    require(grant["admission"]["originalOwnerJoined"] is True
++            and grant["admission"]["currentResourceAdmissionRequired"] is True
++            and grant["admission"]["historicalBudgetsReused"] is False,
++            "Missing new native admission contract")
++    for row in grant["admission"]["coordinationInputs"]:
++        object_reader(row, deadline)
++    require(grant["admission"]["coordinationInputs"], "Empty current owner/resource evidence")
++    if phase == "consumer":
++        require(grant["restoredCurrentAuthority"]["path"] == str(AUTHORITY_PATH),
++                "Separate actual restoration authority missing")
++        require(grant["restorationExpected"]["sourceManifest"] == grant["sourceManifest"]
++                and grant["restorationExpected"]["sourcePeer"] == grant["sourcePeer"]
++                and grant["restorationExpected"]["sourcePlan"] == grant["sourcePlan"],
++                "Restoration was performed by another source packet")
++    return {"grant": grant, "grantRef": grant_ref, "manifest": manifest,
++            "peer": peer, "plan": plan, "files": files, "phase": phase, "role": role}
++
++
++def fresh_entry(packet):
++    grant = packet["grant"]
++    now = datetime.datetime.now(datetime.timezone.utc)
++    start = datetime.datetime.fromisoformat(grant["issuedAtUTC"])
++    end = datetime.datetime.fromisoformat(grant["entryDeadlineUTC"])
++    require(start.tzinfo is not None and end.tzinfo is not None
++            and start <= now <= end and (end - start).total_seconds() <= 900,
++            "Once entry deadline is not current")
++    require(grant["callsAlreadyInvoked"] == 0, "Grant was already consumed")
++    return {"grant": packet["grantRef"], "enteredAtUTC": now.isoformat(),
++            "executorOwner": grant["executorOwner"], "phase": packet["phase"]}
++
++
++def require_phase_binding(packet, phase, runtime_plan):
++    require(phase["restoredCurrentConsumerBindingSHA256"] == packet["grantRef"]["sha256"],
++            "Runtime phase did not bind this new consumer grant")
++    require(phase["restoredCurrentAuthority"] == packet["grant"]["restoredCurrentAuthority"]
++            == runtime_plan["restoredCurrentAuthority"], "Restoration authority diverges")
++    require(packet["grant"]["runtimePlan"]["path"] == str(UI_ROOT / "plan.json")
++            and phase["runtimePlanSHA256"] == packet["grant"]["runtimePlan"]["sha256"],
++            "Current runtime plan is not in the new grant")
++    _, object_reader = original_reader()
++    require(object_reader(packet["grant"]["runtimePlan"], time.monotonic() + 30) == runtime_plan,
++            "Actual current runtime plan changed")
++    original = packet["plan"]["originalRuntimePlan"]
++    for key, value in original.items():
++        require(runtime_plan[key] == value, "Original runtime plan field changed: " + key)
++    require(set(runtime_plan) == set(original) | {"restoredCurrentAuthority"},
++            "Unexpected new runtime-plan fields")
++    require(runtime_plan["selection"]["expectedTests"] == 12, "Selector scope changed")
++
++
++def restoration_context(packet, fresh_context, deadline):
++    from restored_current_products_boundary import authenticate_restored_current
++    return authenticate_restored_current(packet["grant"]["restoredCurrentAuthority"],
++                                        fresh_context, packet["grant"]["restorationExpected"], deadline)
+diff --git a/draft/prepare_restored_consumer.py b/draft/prepare_restored_consumer.py
+--- /dev/null
++++ b/draft/prepare_restored_consumer.py
+@@ -0,0 +1,205 @@
++"""Pure byte preparation for the separately reviewed restored-current consumer.
++
++No file access, process, installation, grant creation or native operation occurs.
++Callers provide genuine reviewed source/grant/coordination/closed-authority bytes.
++The returned candidate files require exclusive installation by the original owner.
++"""
++import ast
++import hashlib
++import json
++
++B = "/Users/m1/builds/hanlin-miniapps-release-8c41bf36"
++PACKET = B + "/evidence/mini8403-restored-current-source01"
++UI_ROOT = B + "/evidence/mini8403-original-ui12-restored-current-runtime01"
++AUTHORITY_PATH = B + "/evidence/mini8403-products13-restored-current-actual-closure01/RESTORED-CURRENT-AUTHORITY.json"
++SOURCE = "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3"
++TREE = "b9f96d9a621b12306c191abe453993d93960984c"
++ORIGINAL_PLAN_SHA = "3569ae8d687c398dbc4671f93600481eca00fcf8da01e7d5758f9d16f28ecd7f"
++ORIGINAL_UI_SHA = "b5b99ee5beef9712d0054372fd0aab488e7c8c6f282103178aed7084f869e1af"
++TOKENS = {
++    "__BUILD_RECEIPT_SHA256__": "buildReceiptSHA256",
++    "__PRODUCTS_CUSTODY_SHA256__": "productsCustodySHA256",
++    "__RUNTIME_PLAN_SHA256__": "runtimePlanSHA256",
++    "__RUNTIME_PHASE_BINDING_SHA256__": "selfSHA256",
++}
++
++
++def require(value, message):
++    if not value:
++        raise ValueError(message)
++
++
++def digest(raw):
++    require(isinstance(raw, bytes), "Exact bytes required")
++    return hashlib.sha256(raw).hexdigest()
++
++
++def encoded(value):
++    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode("utf-8")
++
++
++def ref(path, raw):
++    return {"path": path, "bytes": len(raw), "sha256": digest(raw)}
++
++
++def object_bytes(raw):
++    require(0 < len(raw) <= 4 * 1024**2, "Bounded nonempty metadata required")
++    value = json.loads(raw)
++    require(isinstance(value, dict), "Object required")
++    return value
++
++
++def original_values(original_plan_raw, packet_plan_raw):
++    require(len(original_plan_raw) == 7081 and digest(original_plan_raw) == ORIGINAL_PLAN_SHA,
++            "Original complete UI17 plan changed")
++    original = object_bytes(original_plan_raw)
++    plan = object_bytes(packet_plan_raw)
++    require(plan["source"] == original["source"] == SOURCE
++            and plan["tree"] == original["tree"] == TREE,
++            "Fixed source changed")
++    require(plan["originalRuntimePlan"] == original, "Packet rewrote the original runtime plan")
++    require(original["selection"]["expectedTests"] == 12
++            and len(set(original["selection"]["selectors"])) == 12,
++            "Original exact selector set changed")
++    return original, plan
++
++
++def prepare_runtime_plan(original_plan_raw, packet_plan_raw, restored_authority_raw):
++    """Add only the actual independently closed restored authority reference."""
++    original, plan = original_values(original_plan_raw, packet_plan_raw)
++    authority = object_bytes(restored_authority_raw)
++    require(authority["schema"] == "HANLIN_MINI_RESTORED_CURRENT_PRODUCTS_AUTHORITY_V1"
++            and authority["status"] == "ACTUAL_CLOSED_RESTORED_CURRENT_PRODUCTS_AUTHORITY",
++            "A closed actual restoration authority is required")
++    require(authority["source"] == SOURCE and authority["tree"] == TREE
++            and authority["originalCustody"]["sha256"] == original["productsCustodySHA256"]
++            and authority["originalBuildReceiptSHA256"] == original["buildReceiptSHA256"],
++            "Original content provenance changed")
++    require(authority["sourcePlan"] == ref(PACKET + "/PLAN.json", packet_plan_raw),
++            "Restoration used another source plan")
++    require(authority["fixedManifest"]["sha256"] == plan["originalContent"]["manifestSHA256"]
++            and authority["preservedRoot"] == plan["paths"]["preserved"]
++            and authority["currentRoot"] == plan["paths"]["current"],
++            "Restoration roots or fixed baseline changed")
++    result = dict(original)
++    result["restoredCurrentAuthority"] = ref(AUTHORITY_PATH, restored_authority_raw)
++    return encoded(result)
++
++
++def prepare_consumer(*, original_plan_raw, packet_plan_raw, manifest_raw, peer_raw,
++                     source_files, ui_manifest_raw, restored_authority_raw,
++                     runtime_plan_raw, verifier_coordination_raw,
++                     runtime_coordination_raw, consumer_grant_raw):
++    """Return exact phase-binding/runtime bytes; never manufacture review or admission.
++
++    Order is acyclic: reviewed packet -> actual restoration -> authority -> runtime
++    plan -> fresh coordination -> consumer grant -> phase binding -> four tokens.
++    The consumer grant must not contain the later phase-binding digest.
++    """
++    original, plan = original_values(original_plan_raw, packet_plan_raw)
++    manifest = object_bytes(manifest_raw)
++    peer = object_bytes(peer_raw)
++    grant = object_bytes(consumer_grant_raw)
++    ui = object_bytes(ui_manifest_raw)
++    require(len(ui_manifest_raw) == 50307 and digest(ui_manifest_raw) == ORIGINAL_UI_SHA,
++            "Original UI17 metadata changed")
++    refs = {"sourceManifest": ref(PACKET + "/MANIFEST.json", manifest_raw),
++            "sourcePeer": ref(PACKET + "/REVIEW.json", peer_raw),
++            "sourcePlan": ref(PACKET + "/PLAN.json", packet_plan_raw)}
++    require(manifest["schema"] == "HANLIN_MINI_RESTORED_CURRENT_SOURCE_PACKET_V1"
++            and manifest["source"] == peer["source"] == SOURCE
++            and manifest["tree"] == TREE
++            and manifest["planSHA256"] == digest(packet_plan_raw), "Source packet mismatch")
++    require(peer["status"] == "SOURCE_PROCEDURE_PEER_PASS"
++            and peer["sourceManifest"] == refs["sourceManifest"]
++            and peer["sourcePlan"] == refs["sourcePlan"]
++            and peer["sourceFiles"] == manifest["files"], "Complete genuine source review required")
++    names = [row["file"] for row in manifest["files"]]
++    require(len(names) == len(set(names)) and set(names) == set(source_files),
++            "Exact complete source-file byte map required")
++    for row in manifest["files"]:
++        raw = source_files[row["file"]]
++        require(len(raw) == row["bytes"] and digest(raw) == row["sha256"],
++                "Source file changed: " + row["file"])
++    runtime_plan = object_bytes(runtime_plan_raw)
++    require(runtime_plan_raw == prepare_runtime_plan(original_plan_raw, packet_plan_raw,
++                                                    restored_authority_raw),
++            "Only the exact permitted runtime-plan extension is allowed")
++    require(grant["schema"] == "HANLIN_MINI_RESTORED_CURRENT_PHASE_BINDING_V1"
++            and grant["status"] == "GRANTED_ONCE" and grant["issuer"] == "/root"
++            and grant["phase"] == "consumer" and grant["callsAlreadyInvoked"] == 0,
++            "A fresh distinct once grant is required")
++    require(grant["source"] == SOURCE and grant["tree"] == TREE
++            and grant["workspaceLock"] == plan["workspaceLock"], "Grant scope mismatch")
++    for key, row in refs.items():
++        require(grant[key] == row, "Grant did not bind " + key)
++    require(grant["limits"] == plan["requestedLimits"]["consumer"]
++            and grant["admission"]["originalOwnerJoined"] is True
++            and grant["admission"]["historicalBudgetsReused"] is False
++            and grant["admission"]["currentResourceAdmissionRequired"] is True,
++            "Owner/resource admission is not current")
++    require(grant["runtimePlan"] == ref(UI_ROOT + "/plan.json", runtime_plan_raw)
++            and grant["restoredCurrentAuthority"] == runtime_plan["restoredCurrentAuthority"],
++            "Actual runtime/authority inputs diverge")
++    require("runtimePhaseBinding" not in grant and "runtimePhaseBindingSHA256" not in grant,
++            "Consumer grant must precede the phase binding, avoiding a hash cycle")
++    verifier_ref = ref(PACKET + "/VERIFIER-COORDINATION.json", verifier_coordination_raw)
++    runtime_ref = ref(PACKET + "/RUNTIME-COORDINATION.json", runtime_coordination_raw)
++    verifier_coord = object_bytes(verifier_coordination_raw)
++    runtime_coord = object_bytes(runtime_coordination_raw)
++    require(verifier_coord["phase"] == "products-verification-restored-current"
++            and runtime_coord["phase"] == "runtime", "Wrong fresh coordinated phases")
++    for value, row in [(verifier_coord, verifier_ref), (runtime_coord, runtime_ref)]:
++        require(value["source"] == SOURCE and value["gateDispatchAuthorized"] is True
++                and value["remainingAllocationsScope"] == "OTHER_OWNERS_ONLY"
++                and value["restoredCurrentAuthority"] == runtime_plan["restoredCurrentAuthority"],
++                "New coordination is incomplete")
++        require(row in grant["admission"]["coordinationInputs"],
++                "Grant does not bind this actual coordination input")
++        for required in [*refs.values(), runtime_plan["restoredCurrentAuthority"]]:
++            require(sum(item["path"] == required["path"] and item["sha256"] == required["sha256"]
++                        for item in value["authorityReceiptBindings"]) == 1,
++                    "Coordination omits a source/authority input")
++    require(sum(item["path"] == verifier_ref["path"] and item["sha256"] == verifier_ref["sha256"]
++                for item in runtime_coord["authorityReceiptBindings"]) == 1,
++            "UI resource coordination must include its one verifier")
++    phase = {key: original[key] for key in [
++        "source", "tree", "sourcePlanSHA256", "buildReceiptSHA256", "productsCustodySHA256",
++        "resolveQualificationSHA256", "dependencyQualificationSHA256",
++        "postBuildConsumerManifestSHA256", "postBuildConsumerPeerSHA256",
++        "uiConsumerManifestSHA256", "uiConsumerPeerSHA256", "productsClosure",
++        "freshCustodyAuthority", "currentPackageCacheAuthority"]}
++    phase.update(procedureManifestSHA256=original["sourceProcedureManifestSHA256"],
++                 resourcesQualificationSHA256=original["device"]["resourcesQualificationSHA256"],
++                 runtimePlanSHA256=digest(runtime_plan_raw),
++                 productsVerification=ui["productsVerification"],
++                 productsVerificationCoordination=verifier_ref,
++                 coordinationSHA256=digest(runtime_coordination_raw),
++                 restoredCurrentAuthority=runtime_plan["restoredCurrentAuthority"],
++                 restoredCurrentConsumerBindingSHA256=digest(consumer_grant_raw))
++    phase_raw = encoded(phase)
++    template = source_files["run-original-mini8403-ui-restored-current.template.py"]
++    text = template.decode("utf-8")
++    values = dict(phase, selfSHA256=digest(phase_raw))
++    counts = {}
++    for token, key in TOKENS.items():
++        counts[token] = text.count(token)
++        value = values[key]
++        require(counts[token] > 0 and isinstance(value, str) and len(value) == 64
++                and all(c in "0123456789abcdef" for c in value), "Invalid four-token expansion")
++        text = text.replace(token, value)
++    require(not any(token in text for token in TOKENS), "Unexpanded runtime token")
++    ast.parse(text)
++    runtime_raw = text.encode("utf-8")
++    return {"phaseBinding": phase_raw, "runtimeProgram": runtime_raw,
++            "preparation": encoded({
++                "status": "SOURCE_CANDIDATE_BYTES_ONLY_NO_INSTALL_OR_EXECUTION",
++                "sourceManifest": refs["sourceManifest"], "sourcePeer": refs["sourcePeer"],
++                "sourcePlan": refs["sourcePlan"],
++                "runtimePlan": grant["runtimePlan"],
++                "consumerGrant": ref(PACKET + "/CONSUMER-BINDING.json", consumer_grant_raw),
++                "phaseBinding": ref(PACKET + "/ACTUAL-PHASE-BINDING.json", phase_raw),
++                "runtimeProgram": ref(plan["roots"]["runtimeProgram"], runtime_raw),
++                "restoredCurrentAuthority": runtime_plan["restoredCurrentAuthority"],
++                "replacementCounts": counts, "installationPerformed": False,
++                "runtimePerformed": False, "nativeAuthorityCreated": False})}

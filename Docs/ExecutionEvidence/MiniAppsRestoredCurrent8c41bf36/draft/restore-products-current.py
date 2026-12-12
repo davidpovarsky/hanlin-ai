@@ -513,7 +513,7 @@ try:
  assert hashlib.sha256(function.encode()).hexdigest()==state['cloneFunctionSHA256']
  def require(value,message):
   if not value:raise RuntimeError(message)
- cloneNamespace={'ctypes':ctypes,'os':os,'time':time,'require':require,'utc':utc}
+ cloneNamespace={'Path':Path,'ctypes':ctypes,'os':os,'time':time,'json':json,'datetime':datetime,'require':require,'utc':utc}
  exec(compile(function,str(cloneObserver),'exec'),cloneNamespace)
  assert source.parent.parent==D and D.resolve(strict=True)==D and not D.is_symlink()
  derivedFD=os.open(D,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)

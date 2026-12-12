@@ -1,0 +1,99 @@
+{
+  "status": "STATIC_SOURCE_AND_BYTE_PRESERVATION_ONLY",
+  "pythonExecution": 0,
+  "compiler": 0,
+  "productTests": 0,
+  "native": 0,
+  "originalRuntimePlanExact": true,
+  "originalSelectorCount": 12,
+  "originalFixtureCount": 23,
+  "packetBootstrapPinsConsistent": true,
+  "protectedSpans": [
+    {
+      "file": "restore-products-current.py",
+      "span": "complete manifest traversal",
+      "bytes": 1768,
+      "sha256": "5f166f40eed7f182638c01f8142d42d46fe23b4a21f3ccf635aee4f76d4f5836",
+      "gitBlob": "61a7e8849b8f674414802e2b72166284a1e73268",
+      "byteIdentical": true
+    },
+    {
+      "file": "restore-products-current.py",
+      "span": "regular-file byte hashing",
+      "bytes": 484,
+      "sha256": "55dde179fee31ccc9e80af8d5dfd654b5d4321d940b3a268878e3d085ca74b22",
+      "gitBlob": "b4b82bcb539bade2f3aebb38f8eb15117341caca",
+      "byteIdentical": true
+    },
+    {
+      "file": "restore-products-current.py",
+      "span": "original source guard",
+      "bytes": 481,
+      "sha256": "54c92b906971f08bd6836977c0e0959c0ea3c44190b25ee38a6ed7e41ae9cac6",
+      "gitBlob": "3a3dcd0fced9cd2f8f6fe45b70776cf7ca608580",
+      "byteIdentical": true
+    },
+    {
+      "file": "restore-products-current.py",
+      "span": "original derived/source root markers",
+      "bytes": 1194,
+      "sha256": "0066c9a3157a079ac6136bf70c62cf65fdd1a651daed22e4ce08ff57cc79d3d2",
+      "gitBlob": "9d8083bf5479e8b46aaeb612fb2428284b61b5d0",
+      "byteIdentical": true
+    },
+    {
+      "file": "verify-products-restored-current.py",
+      "span": "complete manifest traversal",
+      "bytes": 1768,
+      "sha256": "5f166f40eed7f182638c01f8142d42d46fe23b4a21f3ccf635aee4f76d4f5836",
+      "gitBlob": "61a7e8849b8f674414802e2b72166284a1e73268",
+      "byteIdentical": true
+    },
+    {
+      "file": "verify-products-restored-current.py",
+      "span": "regular-file byte hashing",
+      "bytes": 484,
+      "sha256": "55dde179fee31ccc9e80af8d5dfd654b5d4321d940b3a268878e3d085ca74b22",
+      "gitBlob": "b4b82bcb539bade2f3aebb38f8eb15117341caca",
+      "byteIdentical": true
+    },
+    {
+      "file": "verify-products-restored-current.py",
+      "span": "original source guard",
+      "bytes": 481,
+      "sha256": "54c92b906971f08bd6836977c0e0959c0ea3c44190b25ee38a6ed7e41ae9cac6",
+      "gitBlob": "3a3dcd0fced9cd2f8f6fe45b70776cf7ca608580",
+      "byteIdentical": true
+    },
+    {
+      "file": "verify-products-restored-current.py",
+      "span": "original derived/source root markers",
+      "bytes": 1194,
+      "sha256": "0066c9a3157a079ac6136bf70c62cf65fdd1a651daed22e4ce08ff57cc79d3d2",
+      "gitBlob": "9d8083bf5479e8b46aaeb612fb2428284b61b5d0",
+      "byteIdentical": true
+    },
+    {
+      "file": "manage-original-mini8403-fixtures-restored-current.py",
+      "span": "Complete original resource/device/build/23-fixture staging and verification implementation after currentAuthorityRow",
+      "bytes": 17818,
+      "sha256": "a2e7fb552f8cf4c459c69fb647d4dcb58ce2d45cb1168782e86590b3989cfff0",
+      "gitBlob": "633d40650188fae2aac34ed14d887139b8ebc63d",
+      "byteIdentical": true
+    }
+  ],
+  "sourceTransforms": "See SOURCE-TRANSFORM-REPORT.json for all nine exact whole forward/inverse identities.",
+  "reviewCorrections": [
+    "Explicit empty-stderr contract.",
+    "Precise five-field historical prefix and stable ten-field per-operation witness.",
+    "Separate capture and exclusive producer namespaces.",
+    "Actual state tree recorded.",
+    "Missing capture process receipts remain UNKNOWN and block closed-group claims.",
+    "Explicit own RSS allocation once plus OTHER_OWNERS_ONLY remaining reservations.",
+    "Historical descriptor status remains unchanged; successor status is distinct.",
+    "Verifier imports new boundary only after authenticated original helper is importable.",
+    "Exact original clone preamble globals restored; clone function body and digest unchanged.",
+    "Original cache helper import path explicit; all new phase/plan joins authenticated."
+  ],
+  "openQualification": "Root owns the one data-only Python grammar check and complete source peer. No dynamic filesystem, clone, owner, resource, device or UI result is claimed."
+}

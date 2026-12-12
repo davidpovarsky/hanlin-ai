@@ -45,7 +45,6 @@ SUCCESSOR_ROOT=B/'evidence/mini8403-restored-current-source01'
 assert sha(SUCCESSOR_ROOT/'successor_packet.py')=='e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52'
 sys.path.insert(0,str(SUCCESSOR_ROOT))
 from successor_packet import load_packet,restoration_context
-from restored_current_products_boundary import require_restored_boundary
 SUCCESSOR=load_packet(args.successor_binding_sha,'consumer','verify',time.monotonic()+30)
 assert sha(__file__)==SUCCESSOR['files']['verify-products-restored-current.py']['sha256']
 assert Path(__file__)==SUCCESSOR_ROOT/'verify-products-restored-current.py' and args.phase=='verify'
@@ -70,6 +69,7 @@ assert sha(diagnosticRoot/'fresh_custody_contract.py')==consumer['freshCustodyCo
 sys.path.insert(0,str(diagnosticRoot))
 from fresh_custody_authority import authenticate_fresh_custody,require_fresh_runtime_ownership,saved_object,FreshPreservedDirectoryGuard
 from fresh_custody_contract import SourceDirectoryGuard
+from restored_current_products_boundary import require_restored_boundary
 assert diagnosticPeer['planSHA256']==sha(diagnosticRoot/'PLAN.json')==diagnosticManifest['planSHA256']
 assert diagnosticPeer['currentCacheAuthoritySHA256']==diagnosticManifest['currentCacheAuthoritySHA256']==sha(diagnosticRoot/'current_cache_authority.py')=='a514986ebe6196bc9ee1fd7ad3e5490cfc5ec0c88e5c9b04ec6f7a20c7073913'
 from current_cache_authority import authenticate_current_cache,require_current_cache
