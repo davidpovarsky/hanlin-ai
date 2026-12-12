@@ -14,10 +14,41 @@ import SwiftData
 import PhotosUI
 import UniformTypeIdentifiers
 
+enum VisionCaptureMode: String, CaseIterable, Identifiable {
+    case ai, sources, text, documents
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .ai: String(localized: "AI", table: "VisionCapture", bundle: HanlinLocalization.bundle)
+        case .sources: String(localized: "Torah sources", table: "VisionCapture", bundle: HanlinLocalization.bundle)
+        case .text: String(localized: "Text", table: "VisionCapture", bundle: HanlinLocalization.bundle)
+        case .documents: String(localized: "Documents", table: "VisionCapture", bundle: HanlinLocalization.bundle)
+        }
+    }
+
+    var localMode: TorahPhotoStudyCaptureMode? {
+        switch self {
+        case .ai: nil
+        case .sources: .sources
+        case .text: .text
+        case .documents: .documents
+        }
+    }
+}
+
 struct VisionView: View {
     @Binding var selectedTab: Int
     @StateObject private var cameraManager = CameraManager()
     @State private var capturedImage: UIImage? // 存储拍摄的照片
+    @State private var capturedImageData: Data?
+    @State private var captureRevision = UUID()
+    @State private var captureMode: VisionCaptureMode = .ai
+    @State private var imageAcquisitionID: UUID?
+    @State private var isCapturingPhoto = false
+    @State private var isVisible = false
+    @State private var visionRequestID: UUID?
+    @State private var visionTask: Task<Void, Never>?
     @State private var followAsk = "" // 存储用户追问的文字
     @State private var currentAsk = ""
     @State private var showInput = false // 控制是否显示键盘
@@ -89,45 +120,50 @@ struct VisionView: View {
             
             VStack {
                 topButtons
-                
-                // 当有正文内容或有推理内容时显示信息栏
-                if photoAnalysis != nil || !reasoning.isEmpty || visionErrorMessage != nil {
-                    topInfoBar
-                        .animation(.easeInOut(duration: 0.4), value: showModelSelection)
+                captureModePicker
+
+                if let localMode = captureMode.localMode, let image = capturedImage {
+                    TorahPhotoStudyCaptureView(
+                        capturedImage: image, imageData: capturedImageData,
+                        mode: localMode, onUseText: useRecognizedText
+                    )
+                    .id("\(captureRevision.uuidString)-\(captureMode.rawValue)")
+                    .padding(.horizontal)
+                } else {
+                    // The original streamed AI presentation and follow-up remain in place.
+                    if captureMode == .ai,
+                       photoAnalysis != nil || !reasoning.isEmpty || visionErrorMessage != nil {
+                        topInfoBar
+                            .animation(.easeInOut(duration: 0.4), value: showModelSelection)
+                    }
+                    Spacer()
                 }
-                Spacer()
-                bottomControls
+                if capturedImage == nil || captureMode == .ai {
+                    bottomControls
+                }
             }
         }
         .onAppear {
-            // 检查是否有可用的多模态模型，没有则显示提示弹窗
-            if multimodalModels.isEmpty {
-                print("没有可用的多模态模型，显示提示弹窗")
-                showNoModelAlert = true
-                return
+            isVisible = true
+            if multimodalModels.isEmpty, captureMode == .ai {
+                captureMode = .text
             }
-            
-            // 确保 selectedModelIndex 在有效范围内
             if selectedModelIndex >= multimodalModels.count {
                 selectedModelIndex = 0
             }
-            
-            // 隐藏TabView
             NotificationCenter.default.post(name: .hideTabBar, object: true)
-            
-            DispatchQueue.global(qos: .userInitiated).async {
-                cameraManager.startSession()
-                outPutFeedBackEnabled = (try? context.fetch(FetchDescriptor<UserInfo>()).first?.outPutFeedBack) ?? true
-                
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-                    isCameraReady = true
-                }
-            }
+            // SwiftData access stays on the view's actor; CameraManager already
+            // owns its original serial camera queue.
+            outPutFeedBackEnabled = (try? context.fetch(FetchDescriptor<UserInfo>()).first?.outPutFeedBack) ?? true
+            if capturedImage == nil { cameraManager.startSession() }
+            isCameraReady = true
         }
         .onDisappear {
-            // 显示TabView
+            isVisible = false
+            imageAcquisitionID = nil
+            isCapturingPhoto = false
+            retireVisionRequest()
             NotificationCenter.default.post(name: .hideTabBar, object: false)
-            
             cameraManager.stopSession()
             isCameraReady = false
         }
@@ -164,18 +200,106 @@ struct VisionView: View {
                 }
             }
         )
-        .alert(String(localized: "无法使用视觉功能", bundle: HanlinLocalization.bundle), isPresented: $showNoModelAlert) {
-            Button(String(localized: "返回", bundle: HanlinLocalization.bundle), role: .cancel) {
-                selectedTab = 0
+        .alert(String(localized: "An AI model is required for image chat.", table: "VisionCapture", bundle: HanlinLocalization.bundle), isPresented: $showNoModelAlert) {
+            Button(String(localized: "Continue with local recognition", table: "VisionCapture", bundle: HanlinLocalization.bundle), role: .cancel) {
+                if captureMode == .ai { selectCaptureMode(.text) }
             }
         } message: {
-            Text(String(localized: "暂无启用的多模态模型，请前往“设置-模型-模型管理”添加并启用支持视觉的模型。", bundle: HanlinLocalization.bundle))
+            Text(String(localized: "Choose a vision-capable model in Settings for AI. Text, document, and local Torah-source recognition remain available.", table: "VisionCapture", bundle: HanlinLocalization.bundle))
         }
     }
 }
 
 // MARK: - 组件封装
 extension VisionView {
+    private var captureModePicker: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(VisionCaptureMode.allCases) { mode in
+                    Button {
+                        selectCaptureMode(mode)
+                    } label: {
+                        Text(mode.title)
+                            .font(HanlinTypography.subheadline)
+                            .padding(.horizontal, 14)
+                            .frame(minHeight: 44)
+                            .background(captureMode == mode ? Color.accentColor.opacity(0.25) : Color.clear, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(captureMode == mode ? .isSelected : [])
+                    .accessibilityIdentifier("hanlin-vision-mode-\(mode.rawValue)")
+                }
+            }
+            .padding(6)
+        }
+        .background(.regularMaterial, in: Capsule())
+        .padding(.horizontal)
+        .accessibilityIdentifier("hanlin-vision-modes")
+    }
+
+    private func selectCaptureMode(_ mode: VisionCaptureMode) {
+        guard mode != captureMode else { return }
+        if isProcessing {
+            photoAnalysis = nil
+            reasoning = ""
+            displayReasoningLines = []
+        }
+        retireVisionRequest()
+        showInput = false
+        isInputActive = false
+        withAnimation(.easeInOut(duration: 0.3)) {
+            captureMode = mode
+            showModelSelection = mode == .ai && capturedImage != nil
+        }
+    }
+
+    private func retireVisionRequest() {
+        visionRequestID = nil
+        visionTask?.cancel()
+        visionTask = nil
+        isProcessing = false
+    }
+
+    private func isCurrentVisionRequest(_ requestID: UUID, capture: UUID) -> Bool {
+        isVisible && captureMode == .ai && visionRequestID == requestID && captureRevision == capture
+    }
+
+    private func acceptCapturedImage(_ image: UIImage, data: Data) {
+        isCapturingPhoto = false
+        retireVisionRequest()
+        capturedImageData = data
+        captureRevision = UUID()
+        imageAcquisitionID = nil
+        conversationContext.removeAll()
+        lastConversationContext.removeAll()
+        lastRequestImage = nil
+        lastRequestFollowAsk = ""
+        lastQueryKeyword = ""
+        followAsk = ""
+        currentAsk = ""
+        photoAnalysis = nil
+        visionErrorMessage = nil
+        reasoning = ""
+        displayReasoningLines = []
+        withAnimation {
+            capturedImage = image
+            showModelSelection = captureMode == .ai
+        }
+        cameraManager.stopSession()
+    }
+
+    private func useRecognizedText(_ text: String) {
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        guard !multimodalModels.isEmpty else {
+            showNoModelAlert = true
+            return
+        }
+        selectCaptureMode(.ai)
+        followAsk = text
+        showInput = true
+        isInputActive = true
+    }
+
     /// 顶部按钮（返回 & 重新拍照）
     private var topButtons: some View {
         
@@ -294,6 +418,11 @@ extension VisionView {
     }
     
     private func clearData() {
+        retireVisionRequest()
+        imageAcquisitionID = nil
+        isCapturingPhoto = false
+        captureRevision = UUID()
+        capturedImageData = nil
         capturedImage = nil
         followAsk = ""
         currentAsk = ""
@@ -788,6 +917,7 @@ extension VisionView {
                 if capturedImage == nil {
                     Button(action: {
                         isFeedBack.toggle()
+                        imageAcquisitionID = UUID()
                         showImagePicker = true
                     }) {
                         Image(systemName: "photo.circle.fill")
@@ -803,10 +933,20 @@ extension VisionView {
                                     .shadow(color: Color(.systemBackground), radius: 1)
                             )
                     }
+                    .disabled(isCapturingPhoto)
                     .animation(.easeInOut(duration: 0.3), value: capturedImage)
                     .sheet(isPresented: $showImagePicker) {
-                        VisionImagePicker(selectedImage: $capturedImage, showModelSelection: $showModelSelection)
+                        if let acquisitionID = imageAcquisitionID {
+                            VisionImagePicker(
+                                selectedImage: $capturedImage,
+                                showModelSelection: $showModelSelection,
+                                onImageSelected: { image, data in
+                                    guard isVisible, imageAcquisitionID == acquisitionID else { return }
+                                    acceptCapturedImage(image, data: data)
+                                }
+                            )
                             .ignoresSafeArea()
+                        }
                     }
                     .hanlinFeedback(.impact, trigger: isFeedBack)
                     Spacer()
@@ -815,11 +955,18 @@ extension VisionView {
                 Button(action: {
                     isFeedBack.toggle()
                     if capturedImage == nil {
-                        cameraManager.capturePhoto { image in
-                            withAnimation {
-                                capturedImage = image
-                                showModelSelection = true // 显示模型选择轮播盘
+                        guard !isCapturingPhoto else { return }
+                        let acquisitionID = UUID()
+                        imageAcquisitionID = acquisitionID
+                        isCapturingPhoto = true
+                        cameraManager.capturePhotoWithData { image, data in
+                            guard isVisible, imageAcquisitionID == acquisitionID else { return }
+                            isCapturingPhoto = false
+                            guard let image, let data else {
+                                imageAcquisitionID = nil
+                                return
                             }
+                            acceptCapturedImage(image, data: data)
                         }
                     } else {
                         sendImageToAPI()
@@ -865,6 +1012,7 @@ extension VisionView {
                             pulseEffect = true // 触发动画
                         }
                 }
+                .disabled(isCapturingPhoto || isProcessing)
                 .animation(.spring(response: 0.5, dampingFraction: 0.7), value: capturedImage)
                 .hanlinFeedback(.impact, trigger: isFeedBack)
                 
@@ -902,19 +1050,22 @@ extension VisionView {
     }
     
     private func sendImageToAPI(useLastRequest: Bool = false) {
-
+        guard captureMode == .ai, !isProcessing else { return }
         guard let image = useLastRequest ? (lastRequestImage ?? capturedImage) : capturedImage else {
             print("无法获取图片数据")
             return
         }
         
         // 边界检查：确保有可用的多模态模型
-        guard !multimodalModels.isEmpty, selectedModelIndex < multimodalModels.count else {
-            print("没有可用的多模态模型")
-            photoAnalysis = String(localized: "⚠️ 没有可用的多模态模型，请先在设置中添加支持视觉的模型。", bundle: HanlinLocalization.bundle)
+        let models = multimodalModels
+        guard models.indices.contains(selectedModelIndex) else {
+            showNoModelAlert = true
             return
         }
-        
+        let selectedModel = models[selectedModelIndex]
+        let requestID = UUID()
+        let requestCapture = captureRevision
+        visionRequestID = requestID
         isProcessing = true
         photoAnalysis = ""
         currentAsk = ""
@@ -924,10 +1075,10 @@ extension VisionView {
         isReasoningExpanded = false
         displayReasoningLines = []
         
-        currentModelName = multimodalModels[selectedModelIndex].name
-        currentModelCompany = multimodalModels[selectedModelIndex].company
-        currentModelIdentity = multimodalModels[selectedModelIndex].identity
-        currentModelIcon = multimodalModels[selectedModelIndex].icon
+        currentModelName = selectedModel.name
+        currentModelCompany = selectedModel.company
+        currentModelIdentity = selectedModel.identity
+        currentModelIcon = selectedModel.icon
         isCopied = false
         showImagePicker = false
         
@@ -935,7 +1086,7 @@ extension VisionView {
             conversationContext = lastConversationContext
         } else {
             if conversationContext.isEmpty {
-                conversationContext.append((role: "user", image: image, text: nil))
+                conversationContext.append((role: "user", image: image, text: followAsk.isEmpty ? nil : followAsk))
             } else if !followAsk.isEmpty {
                 conversationContext.append((role: "user", image: nil, text: followAsk))
             } else {
@@ -956,54 +1107,52 @@ extension VisionView {
             lastQueryKeyword = queryKeyword
         }
         
-        print(conversationContext)
-        
-        Task {
+        let requestMessages = conversationContext
+        visionTask = Task { @MainActor in
+            defer {
+                if visionRequestID == requestID {
+                    visionTask = nil
+                    visionRequestID = nil
+                    isProcessing = false
+                }
+            }
             do {
                 let visionAPIManager = VisionAPIManager(context: context)
-                
                 let stream = try await visionAPIManager.sendPhotoStreamRequest(
-                    message: conversationContext,
-                    modelDisplayName: multimodalModels[selectedModelIndex].name,
+                    message: requestMessages,
+                    modelDisplayName: selectedModel.name,
                     query: queryKeyword
                 )
-                
+
                 for try await streamData in stream {
-                    await MainActor.run {
-                        // 处理推理内容
-                        if let reasoningText = streamData.reasoning {
-                            reasoning.append(reasoningText)
-                            updateDisplayReasoningLines()
-                        }
-                        
-                        // 处理正文内容
-                        if let contentText = streamData.content {
-                            photoAnalysis?.append(contentText)
-                        }
-                        
-                        // 仅在用户启用了振动时触发
-                        let currentTime = Date()
-                        if outPutFeedBackEnabled, currentTime.timeIntervalSince(lastUpdateTime) > refreshInterval {
-                            isOutPut.toggle()
-                            lastUpdateTime = currentTime
-                        }
+                    guard !Task.isCancelled, isCurrentVisionRequest(requestID, capture: requestCapture) else { return }
+                    if let reasoningText = streamData.reasoning {
+                        reasoning.append(reasoningText)
+                        updateDisplayReasoningLines()
+                    }
+                    if let contentText = streamData.content {
+                        photoAnalysis?.append(contentText)
+                    }
+                    let currentTime = Date()
+                    if outPutFeedBackEnabled, currentTime.timeIntervalSince(lastUpdateTime) > refreshInterval {
+                        isOutPut.toggle()
+                        lastUpdateTime = currentTime
                     }
                 }
-                
-                await MainActor.run {
-                    visionErrorMessage = nil
-                    conversationContext.append((role: "assistant", image: nil, text: photoAnalysis))
-                    isProcessing = false
-                }
 
-            } catch {
-                await MainActor.run {
-                    let isZh = Locale.preferredLanguages.first?.hasPrefix("zh") ?? true
-                    let message = error.localizedDescription
-            visionErrorMessage = String(format: String(localized: "⚠️ 识别失败：%@", bundle: HanlinLocalization.bundle), message)
+                guard !Task.isCancelled, isCurrentVisionRequest(requestID, capture: requestCapture) else { return }
+                visionErrorMessage = nil
+                conversationContext.append((role: "assistant", image: nil, text: photoAnalysis))
+            } catch is CancellationError {
+                if isCurrentVisionRequest(requestID, capture: requestCapture) {
                     photoAnalysis = nil
-                    isProcessing = false
+                    reasoning = ""
+                    displayReasoningLines = []
                 }
+            } catch {
+                guard !Task.isCancelled, isCurrentVisionRequest(requestID, capture: requestCapture) else { return }
+                visionErrorMessage = String(format: String(localized: "⚠️ 识别失败：%@", bundle: HanlinLocalization.bundle), error.localizedDescription)
+                photoAnalysis = nil
             }
         }
     }
@@ -1101,7 +1250,7 @@ final class CameraManager: NSObject, ObservableObject, AVCapturePhotoCaptureDele
     private let output = AVCapturePhotoOutput()
     private let queue = DispatchQueue(label: "cameraQueue", qos: .userInitiated)
     private var isConfigured = false
-    private var completionHandler: (@MainActor (UIImage?) -> Void)?
+    private var completionHandler: (@MainActor (UIImage?, Data?) -> Void)?
     
     @Published var zoomFactor: CGFloat = 1.0
     private var minZoomFactor: CGFloat = 1.0
@@ -1279,18 +1428,19 @@ final class CameraManager: NSObject, ObservableObject, AVCapturePhotoCaptureDele
     
     /// **拍照**
     func capturePhoto(completion: @escaping @MainActor (UIImage?) -> Void) {
-        // 检查相机会话是否正在运行
+        capturePhotoWithData { image, _ in completion(image) }
+    }
+
+    func capturePhotoWithData(completion: @escaping @MainActor (UIImage?, Data?) -> Void) {
         guard session.isRunning else {
             print("相机会话未运行，无法拍照")
-            DispatchQueue.main.async {
-                completion(nil)
-            }
+            DispatchQueue.main.async { completion(nil, nil) }
             return
         }
-        
+
         queue.async { [weak self] in
-            guard let self = self else {
-                DispatchQueue.main.async { completion(nil) }
+            guard let self else {
+                DispatchQueue.main.async { completion(nil, nil) }
                 return
             }
             let settings = AVCapturePhotoSettings()
@@ -1298,24 +1448,23 @@ final class CameraManager: NSObject, ObservableObject, AVCapturePhotoCaptureDele
             self.output.capturePhoto(with: settings, delegate: self)
         }
     }
-    
+
     /// **处理照片**
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
         let imageData = photo.fileDataRepresentation()
         let completion = completionHandler
         completionHandler = nil
-        // 确保在主线程回调
         DispatchQueue.main.async {
             guard let imageData, let image = UIImage(data: imageData) else {
                 print("无法获取照片")
-                completion?(nil)
+                completion?(nil, nil)
                 return
             }
-            completion?(image)
+            completion?(image, imageData)
         }
         stopSession()
     }
-    
+
     /// **手电筒模式**
     func setFlash(_ isOn: Bool) {
         guard let device = currentDevice else { return }
@@ -1396,6 +1545,7 @@ struct CameraPreview: UIViewRepresentable {
 struct VisionImagePicker: UIViewControllerRepresentable {
     @Binding var selectedImage: UIImage?
     @Binding var showModelSelection: Bool
+    var onImageSelected: ((UIImage, Data) -> Void)? = nil
 
     func makeUIViewController(context: Context) -> PHPickerViewController {
         var config = PHPickerConfiguration()
@@ -1426,12 +1576,16 @@ struct VisionImagePicker: UIViewControllerRepresentable {
             guard let provider = results.first?.itemProvider,
                   provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) else { return }
             
-            provider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, _ in
+            provider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { [self] data, _ in
                 guard let data else { return }
-                Task { @MainActor [weak self] in
-                    guard let self, let image = UIImage(data: data) else { return }
-                    self.parent.selectedImage = image
-                    self.parent.showModelSelection = true
+                Task { @MainActor in
+                    guard let image = UIImage(data: data) else { return }
+                    if let onImageSelected = parent.onImageSelected {
+                        onImageSelected(image, data)
+                    } else {
+                        parent.selectedImage = image
+                        parent.showModelSelection = true
+                    }
                 }
             }
         }

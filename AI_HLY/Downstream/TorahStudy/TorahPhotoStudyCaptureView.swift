@@ -1,6 +1,7 @@
 import Foundation
 import HanlinLocalization
 import HanlinPresentationKit
+import HanlinScriptDeviceServices
 import SwiftUI
 import PhotosUI
 import UniformTypeIdentifiers
@@ -15,6 +16,8 @@ struct TorahPhotoStudyPresentationState {
     private(set) var result: IdentificationResult?
     private(set) var chosenCandidate: ExcerptCandidate?
     private(set) var failureMessage: String?
+    private(set) var localRecognitionCompleted = false
+    private(set) var documentResult: HanlinVisionOperationResult?
 
     mutating func begin(transcription: String = "") -> UUID {
         let requestID = UUID()
@@ -38,10 +41,28 @@ struct TorahPhotoStudyPresentationState {
         isProcessing = false
     }
 
+    /// OCR and native document recognition never establish a Torah source.
+    mutating func completeRecognition(
+        transcription: String,
+        document: HanlinVisionOperationResult? = nil,
+        for requestID: UUID
+    ) {
+        guard isCurrent(requestID) else { return }
+        result = nil
+        chosenCandidate = nil
+        self.transcription = transcription
+        documentResult = document
+        localRecognitionCompleted = true
+        failureMessage = nil
+        isProcessing = false
+    }
+
     mutating func fail(_ message: String, for requestID: UUID) {
         guard isCurrent(requestID) else { return }
         result = nil
         chosenCandidate = nil
+        documentResult = nil
+        localRecognitionCompleted = false
         failureMessage = message
         isProcessing = false
     }
@@ -95,6 +116,11 @@ struct TorahPhotoStudyPresentationState {
 
     var statusText: String? {
         if let failureMessage { return failureMessage }
+        if localRecognitionCompleted {
+            return transcription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                ? String(localized: "No text was recognized. Try another area or image.", table: "VisionCapture", bundle: HanlinLocalization.bundle)
+                : nil
+        }
         guard let result else { return nil }
         switch result.status {
         case .verified:
@@ -119,6 +145,32 @@ struct TorahPhotoStudyPresentationState {
     }
 }
 
+enum TorahPhotoStudyCaptureMode: String {
+    case sources, text, documents
+
+    var actionTitle: String {
+        switch self {
+        case .sources:
+            String(localized: "Identify source", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
+        case .text:
+            String(localized: "Recognize text", table: "VisionCapture", bundle: HanlinLocalization.bundle)
+        case .documents:
+            String(localized: "Read document", table: "VisionCapture", bundle: HanlinLocalization.bundle)
+        }
+    }
+
+    var progressTitle: String {
+        switch self {
+        case .sources:
+            String(localized: "Identifying the passage and finding its source…", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
+        case .text:
+            String(localized: "Recognizing text on this device…", table: "VisionCapture", bundle: HanlinLocalization.bundle)
+        case .documents:
+            String(localized: "Reading the document on this device…", table: "VisionCapture", bundle: HanlinLocalization.bundle)
+        }
+    }
+}
+
 public struct TorahPhotoStudyCaptureView: View {
     @Environment(\.dismiss) private var dismiss
 
@@ -135,90 +187,231 @@ public struct TorahPhotoStudyCaptureView: View {
 
     private var isProcessing: Bool { presentation.isProcessing }
     private var ocrText: String { presentation.transcription }
+    private var hasRecognizedText: Bool { !ocrText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     private var identificationStatus: String? { presentation.statusText }
     private var lastIdentificationStatus: IdentificationStatus? { presentation.result?.status }
     private var identifiedBookTitle: String? { presentation.displayCandidate?.workTitle }
 
     let presentsSourceReader: Bool
+    private let captureMode: TorahPhotoStudyCaptureMode
+    private let isEmbedded: Bool
+    private let originalImageData: Data?
+    private let onUseText: ((String) -> Void)?
     @State private var localSource: TorahStudyDeepLink?
 
     public init(presentsSourceReader: Bool = false) {
         self.presentsSourceReader = presentsSourceReader
+        captureMode = .sources
+        isEmbedded = false
+        originalImageData = nil
+        onUseText = nil
+    }
+
+    /// The original Vision camera owns acquisition; this instance owns only the
+    /// current captured image's local recognition and source presentation.
+    init(capturedImage: UIImage, imageData: Data?,
+         mode: TorahPhotoStudyCaptureMode, onUseText: @escaping (String) -> Void) {
+        _selectedImage = State(initialValue: capturedImage)
+        _cropRect = State(initialValue: CGRect(x: 0, y: 0, width: 1, height: 1))
+        presentsSourceReader = true
+        captureMode = mode
+        isEmbedded = true
+        originalImageData = imageData
+        self.onUseText = onUseText
+    }
+
+    static func recognitionData(for image: UIImage, originalData: Data?) -> Data? {
+        // Original camera/gallery bytes retain the EXIF orientation consumed by
+        // PlatformVision. Re-encoding is only the existing standalone fallback.
+        originalData ?? image.jpegData(compressionQuality: 0.9) ?? image.pngData()
     }
 
     public var body: some View {
-        NavigationStack {
-            VStack(spacing: 16) {
-                if let image = selectedImage {
-                    imagePreviewWithOverlay(image: image)
-                } else {
-                    placeholderView
+        Group {
+            if isEmbedded {
+                ScrollView {
+                    captureContent
                 }
-
-                if isProcessing {
-                    ProgressView(String(localized: "Identifying the passage and finding its source…", table: "PhotoStudy", bundle: HanlinLocalization.bundle))
-                        .padding()
-                }
-
-                if let bookTitle = identifiedBookTitle {
-                    resultCardView(title: bookTitle)
-                } else if let identificationStatus {
-                    VStack(spacing: 8) {
-                        Text(identificationStatus)
-                            .foregroundStyle(.secondary)
-                            .accessibilityIdentifier("hanlin-torah-identification-status")
-                        if !ocrText.isEmpty {
-                            Button(String(localized: "Edit transcription", table: "PhotoStudy", bundle: HanlinLocalization.bundle)) {
-                                editedText = ocrText
-                                isEditingTranscription = true
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+            } else {
+                NavigationStack {
+                    captureContent
+                        .navigationTitle(String(localized: "Photo study", table: "PhotoStudy", bundle: HanlinLocalization.bundle))
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(String(localized: "Close", bundle: HanlinLocalization.bundle)) {
+                                    dismiss()
+                                }
                             }
-                            .accessibilityIdentifier("hanlin-torah-edit-transcription")
                         }
-                    }
-                }
-
-                Spacer()
-
-                bottomActionToolbar
-            }
-            .padding()
-            .navigationTitle(String(localized: "Photo study", table: "PhotoStudy", bundle: HanlinLocalization.bundle))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "Close", bundle: HanlinLocalization.bundle)) {
-                        dismiss()
-                    }
                 }
             }
-            .sheet(isPresented: $showPhotoPicker) {
-                PhotoPicker(selectedImage: imageSelection)
-            }
-            .sheet(isPresented: $showCamera) {
-                #if canImport(UIKit)
-                CameraPicker(selectedImage: imageSelection)
-                #endif
-            }
-            .sheet(isPresented: Binding(
-                get: { localSource != nil },
-                set: { if !$0 { localSource = nil } }
-            )) {
-                if let localSource { TorahSourceReaderView(deepLink: localSource) }
-            }
-            .alert(Text("Maktabah", bundle: HanlinLocalization.bundle), isPresented: Binding(
-                get: { statusMessage != nil },
-                set: { if !$0 { statusMessage = nil } }
-            )) {
-                Button(hanlin: "OK") { statusMessage = nil }
-            } message: {
-                Text(statusMessage ?? "")
-            }
-            .sheet(isPresented: $isEditingTranscription) {
-                transcriptionEditorSheet
-            }
+        }
+        .sheet(isPresented: $showPhotoPicker) {
+            PhotoPicker(selectedImage: imageSelection)
+        }
+        .sheet(isPresented: $showCamera) {
+            #if canImport(UIKit)
+            CameraPicker(selectedImage: imageSelection)
+            #endif
+        }
+        .sheet(isPresented: Binding(
+            get: { localSource != nil },
+            set: { if !$0 { localSource = nil } }
+        )) {
+            if let localSource { TorahSourceReaderView(deepLink: localSource) }
+        }
+        .alert(Text("Maktabah", bundle: HanlinLocalization.bundle), isPresented: Binding(
+            get: { statusMessage != nil },
+            set: { if !$0 { statusMessage = nil } }
+        )) {
+            Button(hanlin: "OK") { statusMessage = nil }
+        } message: {
+            Text(statusMessage ?? "")
+        }
+        .sheet(isPresented: $isEditingTranscription) {
+            transcriptionEditorSheet
         }
         .accessibilityIdentifier("hanlin-torah-photo-study")
         .onDisappear { cancelIdentification() }
+    }
+
+    private var captureContent: some View {
+        VStack(spacing: 16) {
+            if let image = selectedImage {
+                imagePreviewWithOverlay(image: image)
+                if isEmbedded {
+                    Toggle(String(localized: "Use full image", table: "VisionCapture", bundle: HanlinLocalization.bundle), isOn: Binding(
+                        get: { cropRect == CGRect(x: 0, y: 0, width: 1, height: 1) },
+                        set: { useFullImage in
+                            cancelIdentification()
+                            presentation.reset()
+                            cropRect = useFullImage
+                                ? CGRect(x: 0, y: 0, width: 1, height: 1)
+                                : CGRect(x: 0.1, y: 0.2, width: 0.8, height: 0.6)
+                        }
+                    ))
+                    .font(HanlinTypography.subheadline)
+                    .accessibilityIdentifier("hanlin-vision-full-image")
+                }
+            } else {
+                placeholderView
+            }
+
+            if isProcessing {
+                ProgressView(captureMode.progressTitle)
+                    .padding()
+            }
+
+            if let bookTitle = identifiedBookTitle {
+                resultCardView(title: bookTitle)
+            } else if presentation.localRecognitionCompleted, hasRecognizedText {
+                localRecognitionCard
+            } else if let identificationStatus {
+                VStack(spacing: 8) {
+                    Text(identificationStatus)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hanlin-torah-identification-status")
+                    if !ocrText.isEmpty {
+                        Button(String(localized: "Edit transcription", table: "PhotoStudy", bundle: HanlinLocalization.bundle)) {
+                            editedText = ocrText
+                            isEditingTranscription = true
+                        }
+                        .accessibilityIdentifier("hanlin-torah-edit-transcription")
+                    }
+                }
+            }
+
+            if !isProcessing, hasRecognizedText {
+                recognizedTextActions
+            }
+            if !isEmbedded { Spacer() }
+            bottomActionToolbar
+        }
+        .padding()
+    }
+
+    private var localRecognitionCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(
+                captureMode == .documents
+                    ? String(localized: "Document text", table: "VisionCapture", bundle: HanlinLocalization.bundle)
+                    : String(localized: "Recognized text", table: "VisionCapture", bundle: HanlinLocalization.bundle),
+                systemImage: captureMode == .documents ? "doc.text" : "text.viewfinder"
+            )
+            .font(HanlinTypography.headline)
+            Text(ocrText)
+                .font(HanlinTypography.body)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("hanlin-vision-recognized-text")
+
+            if let document = presentation.documentResult {
+                if document.truncated == true {
+                    Text(String(localized: "The document result is incomplete.", table: "VisionCapture", bundle: HanlinLocalization.bundle))
+                        .font(HanlinTypography.caption)
+                        .foregroundStyle(.secondary)
+                }
+                if let documents = document.documents, !documents.isEmpty {
+                    DisclosureGroup(String(localized: "Document details", table: "VisionCapture", bundle: HanlinLocalization.bundle)) {
+                        ForEach(documents, id: \.id) { item in
+                            VStack(alignment: .leading, spacing: 8) {
+                                if let title = item.content.title, !title.text.isEmpty {
+                                    Text(title.text).font(HanlinTypography.headline)
+                                }
+                                Text(item.content.text.text)
+                                    .font(HanlinTypography.body)
+                                    .textSelection(.enabled)
+                                Text(String(localized: "Tables: \(item.content.tables.count) · Lists: \(item.content.lists.count)",
+                                    table: "VisionCapture", bundle: HanlinLocalization.bundle))
+                                    .font(HanlinTypography.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.vertical, 8)
+                        }
+                    }
+                    .accessibilityIdentifier("hanlin-vision-document-details")
+                }
+            }
+        }
+        .padding()
+        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    private var recognizedTextActions: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { textActionButtons }
+            VStack(alignment: .leading, spacing: 12) { textActionButtons }
+        }
+    }
+
+    @ViewBuilder
+    private var textActionButtons: some View {
+        Button {
+            UIPasteboard.general.string = ocrText
+        } label: {
+            Label(String(localized: "Copy text", table: "VisionCapture", bundle: HanlinLocalization.bundle), systemImage: "doc.on.doc")
+        }
+        .accessibilityIdentifier("hanlin-vision-copy-text")
+        if captureMode != .sources {
+            Button {
+                editedText = ocrText
+                isEditingTranscription = true
+            } label: {
+                Label(String(localized: "Edit transcription", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "pencil")
+            }
+            .accessibilityIdentifier("hanlin-vision-edit-text")
+        }
+        if let onUseText {
+            Button {
+                onUseText(ocrText)
+            } label: {
+                Label(String(localized: "Use text in image chat", table: "VisionCapture", bundle: HanlinLocalization.bundle), systemImage: "bubble.left")
+            }
+            .accessibilityIdentifier("hanlin-vision-use-text")
+        }
     }
 
     private var placeholderView: some View {
@@ -383,22 +576,25 @@ public struct TorahPhotoStudyCaptureView: View {
 
     private var bottomActionToolbar: some View {
         HStack(spacing: 12) {
-            Button(action: { showPhotoPicker = true }) {
-                Label(String(localized: "Photos", bundle: HanlinLocalization.bundle), systemImage: "photo")
-            }
-            .buttonStyle(.bordered)
+            if !isEmbedded {
+                Button(action: { showPhotoPicker = true }) {
+                    Label(String(localized: "Photos", bundle: HanlinLocalization.bundle), systemImage: "photo")
+                }
+                .buttonStyle(.bordered)
 
-            Button(action: { showCamera = true }) {
-                Label(String(localized: "Camera", bundle: HanlinLocalization.bundle), systemImage: "camera")
+                Button(action: { showCamera = true }) {
+                    Label(String(localized: "Camera", bundle: HanlinLocalization.bundle), systemImage: "camera")
+                }
+                .buttonStyle(.bordered)
             }
-            .buttonStyle(.bordered)
 
             Button(action: processIdentification) {
-                Label(String(localized: "Identify source", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "sparkle.magnifyingglass")
+                Label(captureMode.actionTitle, systemImage: captureMode == .sources ? "sparkle.magnifyingglass" : "text.viewfinder")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .disabled(selectedImage == nil || isProcessing)
+            .accessibilityIdentifier("hanlin-vision-recognize")
         }
     }
 
@@ -411,7 +607,9 @@ public struct TorahPhotoStudyCaptureView: View {
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button(String(localized: "Identify again", table: "PhotoStudy", bundle: HanlinLocalization.bundle)) {
+                            Button(captureMode == .sources
+                                ? String(localized: "Identify again", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
+                                : String(localized: "Use corrected text", table: "VisionCapture", bundle: HanlinLocalization.bundle)) {
                                 isEditingTranscription = false
                                 processIdentificationWithText(editedText)
                             }
@@ -447,7 +645,7 @@ public struct TorahPhotoStudyCaptureView: View {
         cancelIdentification()
         statusMessage = nil
         let requestID = presentation.begin()
-        guard let imageData = image.jpegData(compressionQuality: 0.9) ?? image.pngData() else {
+        guard let imageData = Self.recognitionData(for: image, originalData: originalImageData) else {
             presentation.fail(String(localized: "This image could not be read. Choose another image.", table: "PhotoStudy", bundle: HanlinLocalization.bundle),
                 for: requestID)
             return
@@ -464,8 +662,29 @@ public struct TorahPhotoStudyCaptureView: View {
                 if presentation.requestID == requestID { identificationTask = nil }
             }
             do {
+                if captureMode == .documents {
+                    let vision = HanlinAppleVisionService()
+                    let capabilities = try await vision.execute(HanlinVisionOperationRequest(operation: .documentCapabilities))
+                    guard !Task.isCancelled, presentation.isCurrent(requestID) else { return }
+                    let supported = capabilities.supportedLanguages ?? []
+                    let preferred = ["he", "en"].compactMap { language in
+                        supported.first { Locale(identifier: $0).language.languageCode?.identifier == language }
+                    }
+                    var request = HanlinVisionOperationRequest(operation: .recognizeDocument)
+                    if !preferred.isEmpty { request.recognitionLanguages = preferred }
+                    request.usesLanguageCorrection = false
+                    request.region = .init(x: region.x, y: region.y, width: region.width, height: region.height)
+                    let document = try await vision.execute(request, input: .data(imageData))
+                    guard !Task.isCancelled, presentation.isCurrent(requestID) else { return }
+                    presentation.completeRecognition(transcription: document.text ?? "", document: document, for: requestID)
+                    return
+                }
                 let ocrResult = try await TorahOCRService.performLocalOCR(imageData: imageData, region: region)
                 guard !Task.isCancelled, presentation.isCurrent(requestID) else { return }
+                if captureMode == .text {
+                    presentation.completeRecognition(transcription: ocrResult.rawText, for: requestID)
+                    return
+                }
                 let lines = ocrResult.lines.enumerated().map { (idx, item) in
                     OCRLine(
                         lineID: "l\(idx + 1)",
@@ -503,6 +722,13 @@ public struct TorahPhotoStudyCaptureView: View {
         let requestID = presentation.begin(transcription: trimmed)
         guard !trimmed.isEmpty else {
             presentation.fail(String(localized: "Enter text to identify.", table: "PhotoStudy", bundle: HanlinLocalization.bundle), for: requestID)
+            return
+        }
+
+        if captureMode != .sources {
+            // A user correction is plain text; do not retain native document
+            // structure or a source selection made from the previous text.
+            presentation.completeRecognition(transcription: trimmed, for: requestID)
             return
         }
 

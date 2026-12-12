@@ -1,6 +1,10 @@
 import Foundation
 import Testing
 import TorahLibraryKit
+import HanlinScriptDeviceServices
+import UIKit
+import ImageIO
+import UniformTypeIdentifiers
 @testable import AI_Hanlin
 
 @MainActor
@@ -168,6 +172,124 @@ struct TorahPhotoStudyPresentationTests {
         if status == .insufficientImage {
             #expect(summary.contains("insufficient text"))
         }
+    }
+
+    @Test func localRecognitionCannotAuthorizeAPreviousTorahSource() {
+        var state = verifiedState()
+        let request = state.begin()
+        #expect(state.sourceToOpen == nil)
+        state.completeRecognition(transcription: "שלום\nEnglish 42", for: request)
+        #expect(state.transcription == "שלום\nEnglish 42")
+        #expect(state.localRecognitionCompleted)
+        #expect(state.result == nil)
+        #expect(state.sourceToOpen == nil)
+        #expect(state.displayCandidate == nil)
+        #expect(!state.isProcessing)
+    }
+
+    @Test func documentRecognitionRetainsNativeFactsWithoutVerifyingASource() throws {
+        var state = verifiedState()
+        let request = state.begin()
+        let document = try makeDocumentResult(text: "Title\nשורה אחת", truncated: true)
+        state.completeRecognition(transcription: document.text ?? "", document: document, for: request)
+
+        #expect(state.documentResult?.operation == .recognizeDocument)
+        #expect(state.documentResult?.truncated == true)
+        #expect(state.documentResult?.documents?.first?.content.text.text == "Title\nשורה אחת")
+        #expect(state.documentResult?.documents?.first?.content.tables.count == 0)
+        #expect(state.sourceToOpen == nil)
+        #expect(state.result == nil)
+        #expect(state.localRecognitionCompleted)
+    }
+
+    @Test func correctedLocalTextRevokesPreviousDocumentStructure() throws {
+        var state = TorahPhotoStudyPresentationState()
+        let first = state.begin()
+        let document = try makeDocumentResult(text: "uncorrected", truncated: false)
+        state.completeRecognition(transcription: "uncorrected", document: document, for: first)
+        let correction = state.begin(transcription: "תיקון exact")
+        #expect(state.documentResult == nil)
+        state.completeRecognition(transcription: "תיקון exact", for: correction)
+
+        state.completeRecognition(transcription: "late old document", document: document, for: first)
+        state.fail("late old error", for: first)
+        #expect(state.transcription == "תיקון exact")
+        #expect(state.documentResult == nil)
+        #expect(state.sourceToOpen == nil)
+        #expect(state.failureMessage == nil)
+    }
+
+    @Test func changingCaptureRejectsLateLocalRecognition() throws {
+        var state = TorahPhotoStudyPresentationState()
+        let old = state.begin()
+        state.cancelPending()
+        let current = state.begin()
+        state.complete(makeResult(.corpusUnavailable, candidates: []), transcription: "new image", for: current)
+        state.completeRecognition(transcription: "old image",
+            document: try makeDocumentResult(text: "old image", truncated: false), for: old)
+
+        #expect(state.result?.status == .corpusUnavailable)
+        #expect(state.transcription == "new image")
+        #expect(!state.localRecognitionCompleted)
+        #expect(state.documentResult == nil)
+        #expect(state.sourceToOpen == nil)
+    }
+
+    @Test func emptyLocalRecognitionDoesNotInventASourceSearchOutcome() {
+        var state = TorahPhotoStudyPresentationState()
+        let request = state.begin()
+        state.completeRecognition(transcription: " \n\t", for: request)
+        #expect(!state.isProcessing)
+        #expect(state.localRecognitionCompleted)
+        #expect(state.statusText != nil)
+        #expect(state.result == nil)
+        #expect(state.sourceToOpen == nil)
+    }
+
+    @Test(arguments: [1, 2, 3, 4, 5, 6, 7, 8])
+    func capturedImageBytesRetainEveryEXIFOrientation(orientation: Int) throws {
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 24, height: 12)).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 24, height: 12))
+            UIColor.black.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 8, height: 4))
+        }
+        let encoded = NSMutableData()
+        let destination = try #require(CGImageDestinationCreateWithData(
+            encoded, UTType.jpeg.identifier as CFString, 1, nil))
+        CGImageDestinationAddImage(destination, try #require(image.cgImage),
+            [kCGImagePropertyOrientation: orientation] as CFDictionary)
+        #expect(CGImageDestinationFinalize(destination))
+        let originalData = encoded as Data
+        let capturedImage = try #require(UIImage(data: originalData))
+        let recognitionData = try #require(TorahPhotoStudyCaptureView.recognitionData(
+            for: capturedImage, originalData: originalData))
+
+        #expect(recognitionData == originalData)
+        let source = try #require(CGImageSourceCreateWithData(recognitionData as CFData, nil))
+        let properties = try #require(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any])
+        #expect((properties[kCGImagePropertyOrientation] as? NSNumber)?.intValue == orientation)
+    }
+
+    /// Explicit synthetic native-result fixture for presentation ownership only.
+    /// It does not exercise Apple recognition or establish a real source match.
+    private func makeDocumentResult(text: String, truncated: Bool) throws -> HanlinVisionOperationResult {
+        let region: [String: Any] = [
+            "bounds": ["x": 0.0, "y": 0.0, "width": 1.0, "height": 1.0],
+            "points": []
+        ]
+        let nativeText: [String: Any] = ["text": text, "region": region, "lines": []]
+        let container: [String: Any] = [
+            "region": region, "text": nativeText,
+            "paragraphs": [nativeText], "tables": [], "lists": [], "barcodes": []
+        ]
+        let fixture: [String: Any] = [
+            "operation": "recognize_document", "text": text,
+            "truncated": truncated, "observations": [], "outputImages": [], "warnings": [],
+            "documents": [["id": UUID().uuidString, "confidence": 0.8, "content": container]]
+        ]
+        return try JSONDecoder().decode(HanlinVisionOperationResult.self,
+            from: JSONSerialization.data(withJSONObject: fixture))
     }
 
     private func verifiedState() -> TorahPhotoStudyPresentationState {
