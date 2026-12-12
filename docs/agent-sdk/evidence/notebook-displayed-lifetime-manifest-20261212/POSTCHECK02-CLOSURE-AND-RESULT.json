@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "at": "2026-12-12T05:24:21.247794+00:00",
+    "identity": {
+      "pid": 55563,
+      "ppid": 55562,
+      "pgid": 55563,
+      "birth": [
+        1797053060,
+        503338
+      ]
+    },
+    "peerReceipt": "msg-7c5d9239d99449d893abe256ec9723e5",
+    "ownRAMBytes": 268435456,
+    "ownNEWBytes": 8388608,
+    "peerRAMBytes": 268435456,
+    "peerNEWBytes": 16777216,
+    "freeDiskBytes": 6362128384,
+    "availableRAMBytes": 8074538516,
+    "pressure": 1,
+    "scope": "Original831-input hashes only; no source mutation/generation/resolve/compiler"
+  },
+  "result": {
+    "at": "2026-12-12T05:24:21.368887+00:00",
+    "status": "PASS_POSTINPUT_HASHES_NO_GRAPH_ADMISSION",
+    "error": null,
+    "originalInputs": 831,
+    "unchangedInputCount": 829,
+    "outputs": {
+      "Package.swift": {
+        "sha256": "70c9a1da28559d237a9faadfb2848d682c824334a90c20b569c466c0b725c9aa",
+        "bytes": 103267
+      },
+      "docs/agent-sdk/unified-package-manifest.json": {
+        "sha256": "492c5833f1afefdbdab3dd40e15c90887238877f4d9b68953102cde325e3bbf7",
+        "bytes": 7353
+      }
+    },
+    "generator02Status": "FAILED_GRAPH_GUARD_RETAINED",
+    "canonicalSwiftSoupCohort": "PENDING_ORIGINAL_OWNER",
+    "native": "NOT_RUN",
+    "seconds": 0.23988025000000002
+  },
+  "full": {
+    "at": "2026-12-12T05:24:23.307354+00:00",
+    "status": "FULL",
+    "checks": [
+      {
+        "at": "2026-12-12T05:24:22.904279+00:00",
+        "pid": 55563,
+        "identityNow": null,
+        "pgid": 55563,
+        "groupExists": false
+      },
+      {
+        "at": "2026-12-12T05:24:23.307320+00:00",
+        "pid": 55563,
+        "identityNow": null,
+        "pgid": 55563,
+        "groupExists": false
+      }
+    ],
+    "returnedRAMBytes": 268435456,
+    "returnedNEWBytes": 8388608,
+    "activeAllocation": 0,
+    "resultStatus": "PASS_POSTINPUT_HASHES_NO_GRAPH_ADMISSION"
+  },
+  "fullSHA256": "cb846fa8823706a9395633ef71c0cf296ac4a40b5c362ec89bdd2c53435f2d58"
+}

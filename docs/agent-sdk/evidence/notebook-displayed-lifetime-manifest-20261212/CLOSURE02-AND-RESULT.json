@@ -1,0 +1,135 @@
+{
+  "fullSHA256": "620f3b6f98ffb586ec908356efd0b2dc87efffeb0ca05fe340a34800ba07f2ed",
+  "full": {
+    "at": "2026-12-12T05:14:27.774928+00:00",
+    "status": "FULL",
+    "entryAt": "2026-12-12T05:14:08.939229+00:00",
+    "processAbsenceChecks": [
+      {
+        "at": "2026-12-12T05:14:27.368727+00:00",
+        "processes": [
+          {
+            "pid": 52223,
+            "identityNow": null,
+            "pgid": 52223,
+            "groupExists": false
+          },
+          {
+            "pid": 52236,
+            "identityNow": null,
+            "pgid": 52236,
+            "groupExists": false
+          },
+          {
+            "pid": 52824,
+            "identityNow": null,
+            "pgid": 52824,
+            "groupExists": false
+          }
+        ]
+      },
+      {
+        "at": "2026-12-12T05:14:27.774886+00:00",
+        "processes": [
+          {
+            "pid": 52223,
+            "identityNow": null,
+            "pgid": 52223,
+            "groupExists": false
+          },
+          {
+            "pid": 52236,
+            "identityNow": null,
+            "pgid": 52236,
+            "groupExists": false
+          },
+          {
+            "pid": 52824,
+            "identityNow": null,
+            "pgid": 52824,
+            "groupExists": false
+          }
+        ]
+      }
+    ],
+    "resultStatus": "FAILED",
+    "returnedRAMBytes": 1073741824,
+    "returnedNEWBytes": 536870912,
+    "activeAllocation": 0,
+    "helperUnchanged": true,
+    "scope": "Only root manifest02 controller and its original owned child groups; no foreign locks or processes released."
+  },
+  "result": {
+    "at": "2026-12-12T05:14:25.829776+00:00",
+    "phase": "displayed-lifetime-original-manifest02",
+    "status": "FAILED",
+    "steps": [
+      {
+        "phase": "generate",
+        "returncode": 0,
+        "closure": {
+          "at": "2026-12-12T05:14:21.582776+00:00",
+          "phase": "original-manifest02-generate",
+          "identity": {
+            "pid": 52236,
+            "ppid": 52223,
+            "pgid": 52236,
+            "birth": [
+              1797052449,
+              59198
+            ]
+          },
+          "pid": 52236,
+          "returncode": 0,
+          "timedOut": false,
+          "childReaped": true,
+          "cleanupActions": [],
+          "seconds": 12.523888791,
+          "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+          "ownedGroupStillExists": false,
+          "leaderIdentityAfter": null,
+          "ownedGroupClosed": true,
+          "logSHA256": "246b4833d29045909851fc946547804df1b60f8f68ccc7b01febaddc3ee23740"
+        }
+      },
+      {
+        "phase": "check",
+        "returncode": 0,
+        "closure": {
+          "at": "2026-12-12T05:14:25.829030+00:00",
+          "phase": "original-manifest02-check",
+          "identity": {
+            "pid": 52824,
+            "ppid": 52223,
+            "pgid": 52824,
+            "birth": [
+              1797052461,
+              584579
+            ]
+          },
+          "pid": 52824,
+          "returncode": 0,
+          "timedOut": false,
+          "childReaped": true,
+          "cleanupActions": [],
+          "seconds": 4.244999416999999,
+          "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+          "ownedGroupStillExists": false,
+          "leaderIdentityAfter": null,
+          "ownedGroupClosed": true,
+          "logSHA256": "246b4833d29045909851fc946547804df1b60f8f68ccc7b01febaddc3ee23740"
+        }
+      }
+    ],
+    "error": "AssertionError('Unexpected original generated graph difference')",
+    "outputs": {},
+    "postflight": {},
+    "seconds": 17.025371,
+    "helperUnchanged": true,
+    "nativeTests": "NOT_RUN",
+    "applicationCompilation": false,
+    "physicalClosure": "PENDING_INDEPENDENT_READER"
+  },
+  "archiveSHA256": "bccdced7d091b8fef0061bb2c2e318b332adebe37a1bf59068d2097f0960861d",
+  "archiveBytes": 4243
+}
