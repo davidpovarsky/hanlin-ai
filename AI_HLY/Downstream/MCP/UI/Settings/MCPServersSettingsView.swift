@@ -6,14 +6,28 @@ import SwiftUI
 
 struct MCPServersSettingsView: View {
     @State private var provider = MCPRuntimeProvider.shared
+    @State private var isChangingEnabledState = false
+    @State private var enabledStateError: String?
 
     var body: some View {
         List {
             Section {
                 Toggle(MCPL10n.string("Enable MCP Servers"), isOn: Binding(
                     get: { provider.configuration.isEnabled },
-                    set: { value in Task { await provider.setEnabled(value) } }
+                    set: { value in
+                        guard !isChangingEnabledState, !provider.isPerformingAdministration,
+                              provider.persistentLoadState == .loaded else { return }
+                        isChangingEnabledState = true
+                        enabledStateError = nil
+                        Task { @MainActor in
+                            defer { isChangingEnabledState = false }
+                            do { try await provider.setEnabledReporting(value) }
+                            catch { enabledStateError = error.localizedDescription }
+                        }
+                    }
                 ))
+                .disabled(isChangingEnabledState || provider.isPerformingAdministration
+                    || provider.persistentLoadState != .loaded)
             }
             Section {
                 NavigationLink {
@@ -88,7 +102,10 @@ struct MCPServersSettingsView: View {
                     }
                 }
             }
-            if let error = provider.lastError { Section { Text(error).foregroundStyle(.red) } }
+            if let error = enabledStateError { Section { Text(error).foregroundStyle(.red) } }
+            if let error = provider.lastError, error != enabledStateError {
+                Section { Text(error).foregroundStyle(.red) }
+            }
         }
         .navigationTitle(MCPL10n.string("MCP Servers"))
         .task { await provider.loadIfNeeded(startHost: false) }
