@@ -130,21 +130,20 @@ final class HanlinMiniAppHost {
                 } else {
                     prepareResponseValidation = nil
                 }
-                for cap in action.capabilities {
-                    guard capabilities.contains(cap) else { continue }
-                    let actionID = action.id
-                    await broker.register(target: targetID, action: actionID, capability: cap,
-                                          prepareResponseValidation: prepareResponseValidation) { request in
-                        return try await HanlinScriptingPlatform.platform(forInvocationID: request.id).executeHeadlessAction(
-                            caller: request.caller,
-                            targetAppID: targetID,
-                            action: actionID,
-                            capability: cap,
-                            payload: request.payload,
-                            invocationID: request.id,
-                            expectedAction: action
-                        )
-                    }
+                let admittedCapabilities = Set(action.capabilities).intersection(capabilities)
+                guard !admittedCapabilities.isEmpty else { continue }
+                let actionID = action.id
+                await broker.registerCapabilities(target: targetID, action: actionID, capabilities: admittedCapabilities,
+                                                  prepareResponseValidation: prepareResponseValidation) { request in
+                    return try await HanlinScriptingPlatform.platform(forInvocationID: request.id).executeHeadlessAction(
+                        caller: request.caller,
+                        targetAppID: targetID,
+                        action: actionID,
+                        capability: request.capability,
+                        payload: request.payload,
+                        invocationID: request.id,
+                        expectedAction: action
+                    )
                 }
             }
         }

@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_578d0c775fcc4d058374806aa0e14383/script.py",
+    "[{\"arm\":\"candidate\",\"branch\":\"qa/core-capability-set-20261212-3be487f3\",\"sha\":\"154cecc8d5dfde79f8f9972e39a7f104576fa889\"}]"
+  ],
+  "output": "{\"arm\": \"candidate\", \"branch\": \"qa/core-capability-set-20261212-3be487f3\", \"exactHeadReadBefore\": \"154cecc8d5dfde79f8f9972e39a7f104576fa889\", \"workflow\": 360824688, \"inputs\": {\"validation_scope\": \"widget-package\", \"package_test_filter\": \"brokerCapabilitySet|HanlinMiniAppResponseValidationTests\", \"simulator_suite\": \"all\", \"simulator_tests\": \"\"}, \"startedUTC\": \"2026-12-12T04:36:20.019690+00:00\", \"finishedUTC\": \"2026-12-12T04:36:21.372917+00:00\", \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"\", \"dispatchAccepted\": true, \"resultPassed\": false}",
+  "duration": 1.42,
+  "returncode": 0
+}

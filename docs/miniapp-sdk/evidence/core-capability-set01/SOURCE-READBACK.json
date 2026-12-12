@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "HANLIN_CAPABILITY_SET_SOURCE_AUTHOR_FULL_READBACK_1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBase": "a9ddf009cac0f0b9bad9a9c3252a9ba2233e5fee",
+  "sourceReceipt": "b18d5f2294cec22afda578a5483c95dfef44f11d",
+  "author": "/root/presentation_sdk",
+  "payloadCount": 6,
+  "payloadBytes": 117899,
+  "payloads": [
+    {
+      "role": "source",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "gitBlob": "f8893e3a871c608fbb3b51bc54d723753bc08ff5",
+      "bytes": 10577,
+      "sha256": "32abff5abd457c1ccbbcd58104d08eace6003ef3981e3c7bd3f50018c657f76d",
+      "fullRemoteReadback": true
+    },
+    {
+      "role": "source",
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "gitBlob": "040e4fd169cc7621f014f218154d929dc60164c1",
+      "bytes": 23370,
+      "sha256": "bf687bc6b4f6d26e012e67b5c02cb821a3cd6ca08441949ae36483af1f77ee99",
+      "fullRemoteReadback": true
+    },
+    {
+      "role": "source",
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift",
+      "gitBlob": "e8c30eada8938857e0f87e6312d170db15659cd3",
+      "bytes": 15161,
+      "sha256": "96085bcb3ed1e91610ef16508e81cf5a93f5fe00669be61347daa233c718fe0c",
+      "fullRemoteReadback": true
+    },
+    {
+      "role": "source",
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "gitBlob": "143e7461d54c91dd013b952e12b533cda4467cb1",
+      "bytes": 13882,
+      "sha256": "5798e177fd165cf31c59236f3be1c5d1192d039cc88e4e4f35f0e96133e8f931",
+      "fullRemoteReadback": true
+    },
+    {
+      "role": "strictPatch",
+      "path": null,
+      "gitBlob": "826ae3bd999c7d142f91d2237b1cc066d6f09fcc",
+      "bytes": 11146,
+      "sha256": "733736b4e667ad3ac71becdb933c302dacc927288ef251e6baf3695a07fbe3d5",
+      "fullRemoteReadback": true
+    },
+    {
+      "role": "sourceReceipt",
+      "path": null,
+      "gitBlob": "b18d5f2294cec22afda578a5483c95dfef44f11d",
+      "bytes": 43763,
+      "sha256": "321ab91670f51c1358dddfef2d461e85aa1695cd0661ab48cdb096c9b27c3674",
+      "fullRemoteReadback": true
+    }
+  ],
+  "allWholeBodiesExact": true,
+  "strictForwardAndReverseFourFiles": true,
+  "completeSequentialInverseGroups": 6,
+  "actualTestsRun": 0,
+  "hostActions": 0,
+  "refMutations": 0,
+  "dispatchedWorkflows": 0,
+  "status": "SOURCE_ONLY_PENDING_ORIGINAL_CANDIDATE_SUITE",
+  "independentPeerOwner": "/root/shortcuts_source",
+  "limitation": "Readback proves immutable source/evidence membership. It grants no native acceptance, current Host integration result, resource admission, or ref update authority."
+}
