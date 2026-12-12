@@ -198,10 +198,20 @@ class AppleReadFailure(Exception):
 def apple_get(path, parameters):
     # Fixed Apple origin, GET only; no redirects or mutation methods.
     import jwt
+    if os.environ.get("ASC_KEY_P8"):
+        signing_key = decode(os.environ["ASC_KEY_P8"])
+    else:
+        try:
+            key_path = Path(os.environ["ASC_KEY_PATH"])
+            if not key_path.is_absolute() or not key_path.is_file():
+                raise AppleReadFailure("ASC_KEY_FILE_UNAVAILABLE")
+            signing_key = key_path.read_bytes()
+        except OSError:
+            raise AppleReadFailure("ASC_KEY_FILE_UNREADABLE") from None
     now = int(time.time())
     token = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 600,
                         "aud": "appstoreconnect-v1"},
-                       decode(os.environ["ASC_KEY_P8"]), algorithm="ES256",
+                       signing_key, algorithm="ES256",
                        headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -255,7 +265,8 @@ def portal_profile_checks(profiles_data, required, bundle, cert_sha):
 
 def apple_resources(cert_sha=None):
     required = ["ASC_KEY_P8", "ASC_KEY_ID", "ASC_ISSUER_ID"]
-    missing = [name for name in required if not os.environ.get(name)]
+    missing = [name for name in required if not os.environ.get(name)
+               and not (name == "ASC_KEY_P8" and os.environ.get("ASC_KEY_PATH"))]
     if missing:
         return {"status": "MISSING", "secret_names": missing}
     result = []

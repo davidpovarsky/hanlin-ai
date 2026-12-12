@@ -114,6 +114,8 @@ def main(product_selection: str = "all", *, identity_mode: str = "p12",
     private_values = [os.environ.get(k, "") for k in
         ["ASC_KEY_P8", "ASC_KEY_ID", "ASC_ISSUER_ID", "APPLE_TEAM_ID",
          "APPLE_CERTIFICATE_P12_B64", "APPLE_CERTIFICATE_PASSWORD"]]
+    if identity_mode == "installed" and not os.environ.get("ASC_KEY_P8"):
+        private_values.append(os.environ.get("ASC_KEY_PATH", ""))
     commands = []
 
     def sanitize(text):
@@ -177,7 +179,9 @@ def main(product_selection: str = "all", *, identity_mode: str = "p12",
                         "ASC_KEY_P8", "ASC_KEY_ID", "ASC_ISSUER_ID"]
             if identity_mode == "installed":
                 required = ["APPLE_TEAM_ID", "ASC_KEY_P8", "ASC_KEY_ID", "ASC_ISSUER_ID"]
-            missing = [key for key in required if not os.environ.get(key)]
+            missing = [key for key in required if not os.environ.get(key)
+                       and not (identity_mode == "installed" and key == "ASC_KEY_P8"
+                                and os.environ.get("ASC_KEY_PATH"))]
             if missing:
                 raise RuntimeError("Missing secret names: " + ", ".join(missing))
             if os.environ.get("GITHUB_REPOSITORY") != "davidpovarsky/hanlin-ai":
