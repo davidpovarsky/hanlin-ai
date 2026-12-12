@@ -1,0 +1,95 @@
+{
+  "schema": "HANLIN_MINI_SOURCE_INSTALL_ROOT_REVIEW_V1",
+  "status": "SOURCE_PREPARATION_PEER_PASS",
+  "commit": "7a02020fe7b3f0a75164ad6541ef6f0bed7d844e",
+  "tree": "8d113705145845a6212f7149ae2467f899952738",
+  "parent": "431717ae9352b518cc234919906f53c6ab961025",
+  "reviewer": "/root",
+  "sourceOnly": true,
+  "nativeEntryAuthorized": false,
+  "sourceInstallGrantIssued": false,
+  "reviewed": [
+    {
+      "path": "install/install-source-packet.template.py",
+      "bytes": 12714,
+      "sha256": "895c5bc2d78178624fcdd0a080d4e453943de8309fd2f5dae04adbd0d90ed7fd",
+      "gitBlob": "bd28a86d94669814aff7d46647e7549efad4d9de",
+      "scope": "Complete source independently read by Root and H; H transported exact source without another repository GET."
+    },
+    {
+      "path": "install/prepare_restore_inputs.py",
+      "bytes": 14701,
+      "sha256": "85cb3ad34b31e1a65b907101358208a6490c9b8eb7aae4e47fae1746f06a82f5",
+      "gitBlob": "615022d60f2e34d5ef45d129207d82ec5e5bc1b7",
+      "scope": "Complete pure builder read by Root. No file, network or process operations; returns exact prepared strings and tool arguments."
+    }
+  ],
+  "exactDataQualification": {
+    "actualCommitMetadataChecked": true,
+    "addedArtifacts": 14,
+    "totalArtifactBytes": 793269,
+    "allGitBlobsAndSha256AndByteCountsMatched": true,
+    "expandedInstaller": {
+      "bytes": 364221,
+      "sha256": "22b02a21dc82858d6d4a243783cc44bf825d17f9e96a7cdf3dd53e8663160748",
+      "gitBlob": "acfd0442f06fda62d7eb45b1779babedd9f4362e"
+    },
+    "expansion": "Exactly one quoted __BUNDLE_BASE64__ placeholder is replaced with the exact canonical bundle base64. Shell wrapper and full request independently match EXPANSION.json.",
+    "installedSourceMembers": 12,
+    "installedSourceBytes": 255151,
+    "memberEquality": "All twelve complete member bodies are byte-identical to Root's previously held nine reviewed scripts and exact MANIFEST, PLAN and Root REVIEW. No old source was re-executed or re-compiled.",
+    "historicalBindingsPreserved": 94,
+    "uniqueBindingPaths": 100,
+    "historicalZeroByteRows": 1,
+    "historicalRowsWithoutSize": 6,
+    "historicalBudgetBytes": 67108864,
+    "currentRestoreBudgetBytes": 33554432,
+    "allCurrentTemplatesUnissued": true
+  },
+  "findings": [
+    "Exact fixed private target, original Darwin UID/EUID501, interpreter and cwd are required before mutation.",
+    "Held ancestor directory descriptors use no-symlink opens and identity joins. Target absence, exclusive creation, private modes, exact twelve-file allowlist and complete per-file readback are enforced.",
+    "Failure preserves any partial source namespace. No overwrite, deletion, retry, Products operation, module execution or restoration authority is created.",
+    "The pure restore builder preserves all historical input rows and original caller/request/source pins, rejects unissued templates and stale intervals, and returns genuine Root grant bytes unchanged.",
+    "The source-install request builder validates the fixed request and separate actual grant, then replaces only the two grant argument placeholders.",
+    "Root issuance is the trusted current owner/resource admission boundary. The installer checks supplied bytes and structural fields; truthy coordinationEvidence and a nonblank executor string do not independently authenticate a coordinator or prove resource fit.",
+    "Before issuing a real source-install grant, Root must explicitly join the actual current owner/resource decision to the same executor, scope, limits and interval, retaining that evidence. No such grant is issued by this review.",
+    "The twenty-second work deadline is cooperative. Actual terminal outcome, enclosing controller completion and the thirty-second outer boundary must be observed separately; blocked I/O or missing output remains uncertain."
+  ],
+  "newGrammar": {
+    "status": "NEW_INSTALLER_BUILDER_GRAMMAR_AND_DATA_BINDINGS_PASS",
+    "startedAtUTC": "2026-12-12T01:30:00.984973+00:00",
+    "endedAtUTC": "2026-12-12T01:30:01.027319+00:00",
+    "pid": 1520797,
+    "host": "host_d9371d7904a92eba",
+    "interpreter": "/usr/bin/python3",
+    "version": "3.12.3",
+    "files": [
+      {
+        "file": "install-source-packet.expanded.py",
+        "bytes": 364221,
+        "sha256": "22b02a21dc82858d6d4a243783cc44bf825d17f9e96a7cdf3dd53e8663160748",
+        "gitBlob": "acfd0442f06fda62d7eb45b1779babedd9f4362e",
+        "status": "PYTHON_GRAMMAR_PASS",
+        "warnings": []
+      },
+      {
+        "file": "prepare_restore_inputs.py",
+        "bytes": 14701,
+        "sha256": "85cb3ad34b31e1a65b907101358208a6490c9b8eb7aae4e47fae1746f06a82f5",
+        "gitBlob": "615022d60f2e34d5ef45d129207d82ec5e5bc1b7",
+        "status": "PYTHON_GRAMMAR_PASS",
+        "warnings": []
+      }
+    ]
+  },
+  "verificationLimits": {
+    "newModulesExecuted": 0,
+    "oldGrammarChecksRepeated": 0,
+    "productTestsRun": 0,
+    "macCalls": 0,
+    "sourceFilesWritten": 0,
+    "noRuntimeResourceClaim": true
+  },
+  "pending": "Actual separate tiny source-install admission, exact terminal/readback and physical completion. Restoration, original UI12, archive, signing, upload and ASC acceptance remain separate future phases."
+}

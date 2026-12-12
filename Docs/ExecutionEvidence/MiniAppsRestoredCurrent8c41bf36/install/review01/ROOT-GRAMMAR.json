@@ -1,0 +1,232 @@
+{
+  "status": "NEW_INSTALLER_BUILDER_GRAMMAR_AND_DATA_BINDINGS_PASS",
+  "commit": "7a02020fe7b3f0a75164ad6541ef6f0bed7d844e",
+  "startedAtUTC": "2026-12-12T01:30:00.984973+00:00",
+  "endedAtUTC": "2026-12-12T01:30:01.027319+00:00",
+  "elapsedSeconds": 0.042343891924247146,
+  "host": "host_d9371d7904a92eba",
+  "interpreter": "/usr/bin/python3",
+  "version": "3.12.3",
+  "pythonBuild": "GCC 13.3.0",
+  "pid": 1520797,
+  "grammar": [
+    {
+      "file": "install-source-packet.expanded.py",
+      "bytes": 364221,
+      "sha256": "22b02a21dc82858d6d4a243783cc44bf825d17f9e96a7cdf3dd53e8663160748",
+      "gitBlob": "acfd0442f06fda62d7eb45b1779babedd9f4362e",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    },
+    {
+      "file": "prepare_restore_inputs.py",
+      "bytes": 14701,
+      "sha256": "85cb3ad34b31e1a65b907101358208a6490c9b8eb7aae4e47fae1746f06a82f5",
+      "gitBlob": "615022d60f2e34d5ef45d129207d82ec5e5bc1b7",
+      "status": "PYTHON_GRAMMAR_PASS",
+      "warnings": []
+    }
+  ],
+  "exactExpansion": true,
+  "template": {
+    "bytes": 12714,
+    "sha256": "895c5bc2d78178624fcdd0a080d4e453943de8309fd2f5dae04adbd0d90ed7fd",
+    "gitBlob": "bd28a86d94669814aff7d46647e7549efad4d9de"
+  },
+  "wrapper": {
+    "bytes": 364365,
+    "sha256": "acf5a787a7947442c208a44eb416372224c5546d878f638302805480b4665d1c",
+    "gitBlob": "097af082f130dd63b45f00be8ee0db5bd27b7982"
+  },
+  "bundle": {
+    "bytes": 263642,
+    "sha256": "cf22f5dcfd560842b18ad2a32e54d8c6bf271678ee8434c8d00126463f0abbcc",
+    "gitBlob": "4666992c72225c5f98179d91ffb64c1712afd44a"
+  },
+  "request": {
+    "bytes": 365555,
+    "sha256": "fdc96c8693d4eb9f31b842464c6d7c5bef223477190c57ec415848ea4e4bfb97",
+    "gitBlob": "33bf6f65de6278940194821c0dcc0319d1b84f67"
+  },
+  "members": [
+    {
+      "file": "restored_current_products_boundary.py",
+      "bytes": 14380,
+      "sha256": "844f40dcecb602fac09b68978979675ebab4a4d49a7b34638767549b0f7d4e03",
+      "gitBlob": "68d7a176f710052a0194b65933022f23815fd8f7",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "successor_packet.py",
+      "bytes": 10010,
+      "sha256": "e49f4c3aa3e22ee4d834be565324338c83d77b6064428a9625cd3dc3cad81b52",
+      "gitBlob": "b52200046294a668844383cc4bb683f5d7fb864f",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "restore-products-current.py",
+      "bytes": 47295,
+      "sha256": "64637a550d8447af5ff07e15764e4de81995107b346483ba7f8ec53b4b247035",
+      "gitBlob": "81b37c64b5f93c27a5cbf8d615d03ec6744419a6",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "verify-products-restored-current.py",
+      "bytes": 39953,
+      "sha256": "f1604c1c861cf18dde8a5404a39cfcb812a65268fb24871366cc7459f6acdba9",
+      "gitBlob": "9ac71d04a1255d1dd76180be20699137c12e369c",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "restored_products_gate_receipts.py",
+      "bytes": 25325,
+      "sha256": "5b337f27439aba5195829d6ad7aa6cc03800c9b330c6dadfd3056657f903691d",
+      "gitBlob": "c624f6e735327774f04e04481753bfeaf03b0d22",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "run-original-mini8403-ui-restored-current.template.py",
+      "bytes": 27339,
+      "sha256": "71a108678f2b73731e6993581fa655ca75da6769de388ebef4a35b1925aa8a3d",
+      "gitBlob": "8685c382780dd490b564956e8041791cd20962a4",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "admit-original-mini8403-ui-restored-current.py",
+      "bytes": 30608,
+      "sha256": "2ef8823f424ea7be900f99e1e4816e8d2f14bf078f51312c13f30128673a8d21",
+      "gitBlob": "76f22cf66283425f82fcb9adb91e5bd57c447a84",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "manage-original-mini8403-fixtures-restored-current.py",
+      "bytes": 22335,
+      "sha256": "0b247c8d7f213c21dbc252bc77c72b5d880539fb6dbab6102792a5f878735243",
+      "gitBlob": "c91be8fb892c3ee6f313f7f0c53a8e8010e3ee6d",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "prepare_restored_consumer.py",
+      "bytes": 11905,
+      "sha256": "2f553761d9fb8037d44d61cf0f209bb011c34746ec7a60a2f687d8579972a1a6",
+      "gitBlob": "04775bb423f8db18c482f15e81b4c9be2dbdbeb6",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "MANIFEST.json",
+      "bytes": 1915,
+      "sha256": "1e29d47a7c723a4e38e07dd6a0b3bc215cb217296fc550ff2bac038563b2f06f",
+      "gitBlob": "5ce961c0cac2aed33561c5f22b61873929ce4f32",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "PLAN.json",
+      "bytes": 17703,
+      "sha256": "1bbff6949041b94bfb45ba09a936897722d3a815b0564f25353ee2d08fa3558a",
+      "gitBlob": "2e249ea4a605f937812a47bf74b6be48861d0aa4",
+      "matchesPreviouslyHeldRootBytes": true
+    },
+    {
+      "file": "REVIEW.json",
+      "bytes": 6383,
+      "sha256": "c2ad2a9481d0c70d9494bb28ddcc00ea69b3d9beaa1ebf970c53ee2f1993c64c",
+      "gitBlob": "4ff3e52847626b4145c2835f15840d5236fa36f9",
+      "matchesPreviouslyHeldRootBytes": true
+    }
+  ],
+  "manifest": {
+    "bytes": 3616,
+    "sha256": "6cb35a0f482d048e96f670f593e6eb6d6024fd4209d351790c8838f91ef5423a",
+    "gitBlob": "b6798d71f1b08daa35f7b527c34871fc817d3703"
+  },
+  "artifactPins": [
+    {
+      "path": "install/README.md",
+      "bytes": 8650,
+      "sha256": "964cf5b02fc79f44b175b84fb37124702bc5802626c3f094dfa7deccdc5dc449",
+      "gitBlob": "62b368a9b97e630cc82a60124aee2908a0678102"
+    },
+    {
+      "path": "install/install-source-packet.template.py",
+      "bytes": 12714,
+      "sha256": "895c5bc2d78178624fcdd0a080d4e453943de8309fd2f5dae04adbd0d90ed7fd",
+      "gitBlob": "bd28a86d94669814aff7d46647e7549efad4d9de"
+    },
+    {
+      "path": "install/SOURCE-INSTALL-BUNDLE.json",
+      "bytes": 263642,
+      "sha256": "cf22f5dcfd560842b18ad2a32e54d8c6bf271678ee8434c8d00126463f0abbcc",
+      "gitBlob": "4666992c72225c5f98179d91ffb64c1712afd44a"
+    },
+    {
+      "path": "install/SOURCE-INSTALL-SENTINEL-REQUEST-TEMPLATE.json",
+      "bytes": 365555,
+      "sha256": "fdc96c8693d4eb9f31b842464c6d7c5bef223477190c57ec415848ea4e4bfb97",
+      "gitBlob": "33bf6f65de6278940194821c0dcc0319d1b84f67"
+    },
+    {
+      "path": "install/prepare_restore_inputs.py",
+      "bytes": 14701,
+      "sha256": "85cb3ad34b31e1a65b907101358208a6490c9b8eb7aae4e47fae1746f06a82f5",
+      "gitBlob": "615022d60f2e34d5ef45d129207d82ec5e5bc1b7"
+    },
+    {
+      "path": "install/SOURCE-INSTALL-BINDING.template.json",
+      "bytes": 974,
+      "sha256": "58588bb2b1e5059094873a614be460a32422876ab13fc68e7f9c1a7f9521351e",
+      "gitBlob": "d6721c6a05c6eb2d23e2b47ab581ba8b0d4ae34b"
+    },
+    {
+      "path": "install/CURRENT-COORDINATOR-DECISION.template.json",
+      "bytes": 968,
+      "sha256": "a764a6aaaad3b70e7e440e5a2aa3ba54b14627c403326c1420f2efc84f353624",
+      "gitBlob": "54f04cdd5d465766f062bbc0ec66632c58dda923"
+    },
+    {
+      "path": "install/RESTORE-COORDINATION.template.json",
+      "bytes": 27205,
+      "sha256": "d4ee54825464053b0ff5d086b4e88ac5d88d2e6c1d855be6c0e507136668f0a8",
+      "gitBlob": "de06602f38f11f5ba531051a3fc57366f415d25d"
+    },
+    {
+      "path": "install/RESTORE-BINDING.template.json",
+      "bytes": 1856,
+      "sha256": "4fa7e2a12874c598fe8463278a7fa72c5c665866931a20876a348b92f903ad93",
+      "gitBlob": "69979a61b72c37735774feffed04c7da6b2a2c2d"
+    },
+    {
+      "path": "install/RESTORE-AUTHORITY-BINDINGS.json",
+      "bytes": 24987,
+      "sha256": "af6820eeeb548d37e6c478caef29e9f5b904ae654fe9a1039dae9ccfcce0d231",
+      "gitBlob": "6bc8f5569fcdcf4ccf1072b3538d0bac01266669"
+    },
+    {
+      "path": "install/EXPANSION.json",
+      "bytes": 1383,
+      "sha256": "704041e1179127f5d422cc35afac74b25c1c6608d4e710c10759ffeec3882baf",
+      "gitBlob": "588f9bf3adc0acc16d88788f36e954746bc21188"
+    },
+    {
+      "path": "install/PREPARATION.json",
+      "bytes": 7470,
+      "sha256": "57fb8a82f9381bf6d7e3b9759670c6522946bc627ddd1f1bc29da9025e0ed6ac",
+      "gitBlob": "a4c33156711fd221abc529d72504772bd8f7a2a3"
+    },
+    {
+      "path": "inputs/ui17-source08-PLAN.json",
+      "bytes": 59548,
+      "sha256": "1ef85436d22019e33c72dd4328e1fbbac1089138ec9b5eea13f485d2ac654539",
+      "gitBlob": "93834de922a123d126b9ac016f96cc110aab7a91"
+    }
+  ],
+  "originalBindingsPreserved": 94,
+  "allUniqueBindings": 100,
+  "zeroByteHistoricalRows": 1,
+  "unspecifiedHistoricalSizes": 6,
+  "allGrantTemplatesUnissued": true,
+  "newModulesExecuted": 0,
+  "oldGrammarChecksRepeated": 0,
+  "productTestsRun": 0,
+  "macCalls": 0,
+  "sourceFilesWritten": 0
+}

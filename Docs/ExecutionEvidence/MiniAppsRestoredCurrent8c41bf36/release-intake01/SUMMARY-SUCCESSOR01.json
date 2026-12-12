@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "status": "RELEASE_INTAKE_SUMMARY_SUCCESSOR_AFTER_MEMORY_LOSS",
+  "author": "/root/miniapps_release",
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+  "historicalPredecessor": {
+    "bytes": 17623,
+    "sha256": "24c50d369101c746407e1e97cc51ca0be18aaf9e0a70f6cec5b41a53cf6f1432",
+    "gitBlob": "59d173b0f5abf3568e20a119c33ba087b7933f73",
+    "currentBodyHeld": false,
+    "reason": "Transient functions stores were absent when receipt preservation resumed; no cause is established. Root also observed a reset without ending a turn and withdrew the earlier causal attribution. This new summary derives from the complete visible final findings and known actual source pins; it does not reconstruct the lost private findings or provider-pin inventory."
+  },
+  "originalHandoff": {
+    "bytes": 1031,
+    "sha256": "935eb78b12d9fccc80096aab21a4340f6a6b04f7404a69c17d0f7772f75ee289",
+    "gitBlob": "c4c4b84581d1bd38bdc54eef31bd0bad9d7ca0af",
+    "recovery": "Complete visible literal reconstructed and exact original length/SHA256 authenticated. Its predecessor reference remains historical and unchanged."
+  },
+  "priorIntake": {
+    "readOnlyGitHubCalls": 9,
+    "completeFilesRead": 8,
+    "nonrecursiveDirectoryRows": 66,
+    "retries": 0,
+    "pendingAtClosure": 0,
+    "hostActions": 0,
+    "credentialsRead": 0,
+    "sourceWrites": 0,
+    "publicationWrites": 0,
+    "scope": "Eight exact files plus the known ProductSplit directory at the source commit. No repository-wide absence claim."
+  },
+  "sourceIdentities": [
+    {
+      "path": "Scripts/ProductSplit/prepare_signed_products.py",
+      "bytes": 20137,
+      "sha256": "f87dfdd59c5719578f6962efeac2d2304521c593106acfe80bbb0c5211c26127",
+      "gitBlob": "51444925380e876c6fefea095ee0586d119aa570"
+    },
+    {
+      "path": "Scripts/ProductSplit/audit_release_resources.py",
+      "bytes": 17057,
+      "sha256": "e503d4f38a928c43fbc944511190e9fb4cd346998f8bdf85cb5146d2579a5d5b",
+      "gitBlob": "036b30dbdf1a65581bb2597463fa838078212a33"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b"
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4263,
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426"
+    },
+    {
+      "path": "Scripts/ProductSplit/resolve_signing_profiles.py",
+      "bytes": 15066,
+      "sha256": "e1f9b06d9e6824b27526c39f8c87e7df089638d2dcaebc72bbe6e697145f7756",
+      "gitBlob": "69f7a86dd18fd211c1d202fda399d8bfc6d5c9ca"
+    },
+    {
+      "path": "Scripts/ProductSplit/LOCAL_DISTRIBUTION_PROFILES.md",
+      "bytes": 9137,
+      "sha256": "59edc66e89431b4ca66b7fa27428a7c960b6c3b10a323e1e4bbc5bbfade9761e",
+      "gitBlob": "b17fa09eb2f8ceb74eaa85ca1721921a050b3b6d"
+    },
+    {
+      "path": "Scripts/ProductSplit/bind_local_distribution_profiles.py",
+      "bytes": 10994,
+      "sha256": "8451cb43852fdcf3202427a6c83dc659bb1f7fd7f7232da111a5d02b40e049c1",
+      "gitBlob": "88f2545e751576859a190ef136811e77186a9db4"
+    },
+    {
+      "path": "Scripts/CI/verify_testflight_build.py",
+      "bytes": 9078,
+      "sha256": "ec7f082185c1a6b43f1ac184085598a1501b842007db090d69f971b8e1aa44c2",
+      "gitBlob": "24526417d1073de7ced96cf9d3963dbef1887a7d"
+    }
+  ],
+  "findings": [
+    "prepare_signed_products.py contains the original Mini Release archive and manual App Store export commands, but its only main() resolves all profiles and processes both MiniApps and AI_HLY. Overall success requires both. Its only switch is signing-preflight-only; no Mini-only archive/export callable was established.",
+    "resolve_local_miniapps_profiles is a genuine Mini-only profile-preparation callable. It uses product_roles('miniapps'), loads all source entitlements before Apple requests, and requires reconciled App Group/iCloud associations. It can create one missing compatible profile per role with readback; source review does not authorize those account writes.",
+    "Executable extension inventory specifies the Mini app plus seven extensions. The companion guide's five-role wording is stale; export/profile validation uses the eight-role executable set.",
+    "bind_local_distribution_profiles.py is exclusively the AI main/Widgets source binder; do not borrow its team/profile mapping for MiniApps.",
+    "No Mini-specific once-upload entrypoint was identified within this bounded chain. Already-held scaleway_release.py and newly read verify_testflight_build.py both select the main com.itorah.chavrusachat product. The latter has no bundle override.",
+    "audit_release_resources.py can observe the Mini ASC app and three recent builds but does not prove a specific admitted IPA upload."
+  ],
+  "miniBundleIDs": [
+    "com.itorah.hanlinminiapps",
+    "com.itorah.hanlinminiapps.widgets",
+    "com.itorah.hanlinminiapps.share",
+    "com.itorah.hanlinminiapps.translation-provider",
+    "com.itorah.hanlinminiapps.notification-service",
+    "com.itorah.hanlinminiapps.keyboard",
+    "com.itorah.hanlinminiapps.notification-content",
+    "com.itorah.hanlinminiapps.camera-capture"
+  ],
+  "archive": {
+    "project": "AI_HLY.xcodeproj",
+    "scheme": "HanlinMiniApps",
+    "configuration": "Release",
+    "destination": "generic/platform=iOS",
+    "derived": "ROOT/build/ReleaseDerivedData",
+    "packages": "ROOT/build/SourcePackages",
+    "path": "ROOT/build/ReleaseArchives/HanlinMiniApps.xcarchive",
+    "originalInnerSeconds": 3300,
+    "signing": "CODE_SIGNING_ALLOWED=NO; CODE_SIGNING_REQUIRED=NO; CODE_SIGN_IDENTITY=; PROVISIONING_PROFILE_SPECIFIER=; PROVISIONING_PROFILE=",
+    "identity": "Archive ApplicationProperties must match the Mini bundle; read actual version/build, never infer workspace8403 as a reservation."
+  },
+  "export": {
+    "command": "xcodebuild -exportArchive -archivePath <actual Mini archive> -exportPath SPLIT_EVIDENCE/signed-products/miniapps -exportOptionsPlist <private verified ExportOptions.plist>",
+    "originalInnerSeconds": 600,
+    "method": "app-store-connect",
+    "destination": "export",
+    "signingStyle": "manual",
+    "manageAppVersionAndBuildNumber": false,
+    "uploadSymbols": false,
+    "stripSwiftSymbols": true,
+    "profileMapping": "Exact eight Mini identities to actual verified UUIDs",
+    "acceptance": "Exactly one IPA and app; codesign deep/strict; exact app/extensions across PlugIns and Extensions; all embedded profiles and actual signed entitlements cover the original source."
+  },
+  "profileInputs": {
+    "callable": "resolve_local_miniapps_profiles(certificate_sha, private_directory, facts, *, source_sha, build_number, source_root=ROOT, get=apple_get, create=create_profile, decode_content=decode_cms)",
+    "sourceSHA": "Actual full lowercase release commit",
+    "buildNumber": "Actual reserved positive numeric string of at most18digits",
+    "certificateSHA": "Existing public DER SHA256, distinct from export identity SHA1",
+    "secretNamesOnly": [
+      "APPLE_TEAM_ID",
+      "APPLE_CERTIFICATE_P12_B64",
+      "APPLE_CERTIFICATE_PASSWORD",
+      "ASC_KEY_P8",
+      "ASC_KEY_ID",
+      "ASC_ISSUER_ID"
+    ],
+    "secretValuesHeld": false
+  },
+  "remainingInputs": [
+    "Actual original UI12 success and physical closure, then fresh release owner/resource/lock admission.",
+    "Original Mini-only archive/export caller or explicitly reviewed extraction of the existing Mini argv without entering the two-product main.",
+    "Actual Mini ASC app ID, reserved version/build, existing team/certificate and eight-profile readiness.",
+    "Original Mini-specific once uploader and corresponding exact-build ASC verification path/revision; Root has requested the retained record from A/original owner."
+  ],
+  "currentCustody": "This successor and the reconstructed handoff/peer literal are held now. Original source/provider bodies were lost; their completed reads and identities remain historical visible evidence. None of the nine source reads was repeated.",
+  "authority": "Evidence preservation only. No source installation, restoration, native build/test, signing, profile mutation, upload or ASC call."
+}
