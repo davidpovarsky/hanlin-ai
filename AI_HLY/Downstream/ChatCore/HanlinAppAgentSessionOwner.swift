@@ -30,6 +30,7 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored private var engine: HanlinAISDKAgentEngine?
     @ObservationIgnored private var store: HanlinAppConversationStore?
     @ObservationIgnored private var modelConfiguration: HanlinChatModelConfiguration?
+    @ObservationIgnored private var sessionDisplayedSource = HanlinWorkspaceLifetimeBinding(nil)
     @ObservationIgnored private var contextGeneration: UUID?
     private var activeUIRunID: UUID?
     @ObservationIgnored private var activeCanonicalRunID: UUID?
@@ -282,6 +283,17 @@ final class HanlinAppAgentSessionOwner {
         let uiRunID: UUID
         let temporary: Bool
         let interaction: HanlinHostInteractionRequest?
+        let displayedSource: HanlinWorkspaceLifetimeBinding
+
+        @MainActor
+        init(conversation: ChatRecords, conversationID: UUID, sceneID: UUID, rowID: UUID,
+             uiRunID: UUID, temporary: Bool, interaction: HanlinHostInteractionRequest?,
+             displayedSource: HanlinWorkspaceLifetimeBinding? = nil) {
+            self.conversation = conversation; self.conversationID = conversationID
+            self.sceneID = sceneID; self.rowID = rowID; self.uiRunID = uiRunID
+            self.temporary = temporary; self.interaction = interaction
+            self.displayedSource = displayedSource ?? HanlinWorkspaceLifetimeBinding(nil)
+        }
     }
 
     /// Chat keeps its required real row. Home shares admission without minting one.
@@ -294,18 +306,30 @@ final class HanlinAppAgentSessionOwner {
         let temporary: Bool
         let interaction: HanlinHostInteractionRequest?
         let homeBindingID: UUID?
+        let displayedSource: HanlinWorkspaceLifetimeBinding
 
         init(_ request: Request) {
             conversation = request.conversation; conversationID = request.conversationID
             sceneID = request.sceneID; rowID = request.rowID; uiRunID = request.uiRunID
             temporary = request.temporary; interaction = request.interaction; homeBindingID = nil
+            displayedSource = request.displayedSource
         }
 
+        @MainActor
         fileprivate init(conversation: ChatRecords, conversationID: UUID, sceneID: UUID, temporary: Bool,
              homeBindingID: UUID, uiRunID: UUID) {
             self.conversation = conversation; self.conversationID = conversationID; self.sceneID = sceneID
             self.temporary = temporary; self.homeBindingID = homeBindingID; self.uiRunID = uiRunID
             rowID = nil; interaction = nil
+            displayedSource = HanlinWorkspaceLifetimeBinding(nil)
+        }
+
+        @MainActor
+        func requireDisplayedSource(modelContext: ModelContext) throws {
+            if let lifetime = try displayedSource.requireCurrent(),
+               lifetime.context.modelContainer !== modelContext.container {
+                throw HanlinHostError.staleContext
+            }
         }
     }
 
@@ -337,6 +361,7 @@ final class HanlinAppAgentSessionOwner {
             try Self.namespace(conversationID: $0.conversationID, temporary: $0.temporary, modelContext: modelContext)
         }
         if let request {
+            try request.requireDisplayedSource(modelContext: modelContext)
             _ = try HanlinAppConversationStore.requireOriginalConversation(context: modelContext,
                 conversation: request.conversation, conversationID: request.conversationID, temporary: request.temporary)
         }
@@ -351,6 +376,7 @@ final class HanlinAppAgentSessionOwner {
                   binding.request.sceneID == original.sceneID, binding.request.rowID == original.rowID,
                   binding.request.homeBindingID == original.homeBindingID,
                   binding.request.uiRunID == original.uiRunID, binding.request.temporary == original.temporary,
+                  binding.request.displayedSource.matches(original.displayedSource),
                   activeUIRunID == nil || activeUIRunID == original.uiRunID else {
                 throw HanlinHostError.duplicateInvocation
             }
@@ -376,6 +402,7 @@ final class HanlinAppAgentSessionOwner {
         guard revocationGeneration == admission.generation,
               admission.registration?.isRevoked != true else { throw HanlinHostError.staleContext }
         if let request = admission.request {
+            try request.requireDisplayedSource(modelContext: admission.modelContext)
             guard admission.namespace == (try Self.namespace(conversationID: request.conversationID,
                 temporary: request.temporary, modelContext: admission.modelContext)) else { throw HanlinHostError.staleContext }
             _ = try HanlinAppConversationStore.requireOriginalConversation(context: admission.modelContext,
@@ -411,6 +438,7 @@ final class HanlinAppAgentSessionOwner {
 
     private func prepareDataAccess(request: RequestScope, modelContext: ModelContext) throws -> DataAccess {
         try Task.checkCancellation()
+        try request.requireDisplayedSource(modelContext: modelContext)
         guard homePreparation == nil, !starting, activeUIRunID == nil else { throw HanlinHostError.duplicateInvocation }
         if request.homeBindingID == nil { homeBinding = nil }
         let namespace = try Self.namespace(conversationID: request.conversationID, temporary: request.temporary, modelContext: modelContext)
@@ -437,12 +465,14 @@ final class HanlinAppAgentSessionOwner {
 
     func requireDataAccess(_ access: DataAccess, request: RequestScope, modelContext: ModelContext) throws {
         try Task.checkCancellation()
+        try request.requireDisplayedSource(modelContext: modelContext)
         guard let binding = dataAccessBinding, binding.access == access,
               binding.context === modelContext, binding.request.conversation === request.conversation,
               binding.request.conversationID == request.conversationID,
               binding.request.sceneID == request.sceneID, binding.request.rowID == request.rowID,
               binding.request.homeBindingID == request.homeBindingID,
               binding.request.uiRunID == request.uiRunID, binding.request.temporary == request.temporary,
+              binding.request.displayedSource.matches(request.displayedSource),
               access.namespace == (try Self.namespace(conversationID: request.conversationID, temporary: request.temporary, modelContext: modelContext)) else {
             throw HanlinHostError.staleContext
         }
@@ -1411,6 +1441,7 @@ final class HanlinAppAgentSessionOwner {
     private func requirePreparedRun(_ prepared: PreparedRun, request: RequestScope,
                                     modelContext: ModelContext, dataAccess: DataAccess?) throws {
         try Task.checkCancellation()
+        try request.requireDisplayedSource(modelContext: modelContext)
         guard activeUIRunID == request.uiRunID, activeReference == prepared.reference,
               session === prepared.session,
               contextGeneration == prepared.session.identity.context.generation else { throw HanlinHostError.staleContext }
@@ -1462,6 +1493,7 @@ final class HanlinAppAgentSessionOwner {
         let admissionGeneration = revocationGeneration
         startingGeneration = admissionGeneration
         guard request.conversation.id == request.conversationID else { throw HanlinHostError.staleContext }
+        try request.requireDisplayedSource(modelContext: modelContext)
         if let dataAccess { try requireDataAccess(dataAccess, request: request, modelContext: modelContext) }
         _ = try HanlinAppConversationStore.requireOriginalConversation(context: modelContext,
             conversation: request.conversation, conversationID: request.conversationID, temporary: request.temporary)
@@ -1472,6 +1504,7 @@ final class HanlinAppAgentSessionOwner {
         try Task.checkCancellation()
         guard revocationGeneration == admissionGeneration, !registration.isRevoked,
               activeUIRunID == nil else { throw HanlinHostError.staleContext }
+        try request.requireDisplayedSource(modelContext: modelContext)
         if let dataAccess { try requireDataAccess(dataAccess, request: request, modelContext: modelContext) }
         _ = try HanlinAppConversationStore.requireOriginalConversation(context: modelContext,
             conversation: request.conversation, conversationID: request.conversationID, temporary: request.temporary)
@@ -1485,6 +1518,7 @@ final class HanlinAppAgentSessionOwner {
         let matches = session?.identity.conversationID == request.conversationID
             && session?.identity.context.namespace == namespace && session?.identity.context.sceneID == request.sceneID
             && Self.sameEngineConfiguration(modelConfiguration, configuration)
+            && sessionDisplayedSource.matches(request.displayedSource)
         // Request-bound providers retain the admitted DataAccess epoch. Replacing
         // their engine uses the same retirement and canonical-store replay path
         // as a configuration change, even when the model itself is unchanged.
@@ -1495,12 +1529,14 @@ final class HanlinAppAgentSessionOwner {
             try await pendingInvalidation?.value
             try Task.checkCancellation()
             guard revocationGeneration == invalidationGeneration, !registration.isRevoked else { throw HanlinHostError.staleContext }
+            try request.requireDisplayedSource(modelContext: modelContext)
             if let dataAccess { try requireDataAccess(dataAccess, request: request, modelContext: modelContext) }
             _ = try HanlinAppConversationStore.requireOriginalConversation(context: modelContext,
                 conversation: request.conversation, conversationID: request.conversationID, temporary: request.temporary)
             let generation = UUID()
             contextGeneration = generation
             let originalEngine = try await engineFactory?()
+            try request.requireDisplayedSource(modelContext: modelContext)
             guard !registration.isRevoked, contextGeneration == generation else { throw HanlinHostError.staleContext }
             let context = HanlinHostContext(namespace: namespace, sceneID: request.sceneID, generation: generation,
                 objectReference: request.conversationID.uuidString, localeIdentifier: localeIdentifier ?? Locale.current.identifier)
@@ -1529,14 +1565,17 @@ final class HanlinAppAgentSessionOwner {
             originalHost.toolAdapter = toolAdapter
             let originalServices = HanlinApplicationHostServices(host: originalHost,
                 capabilities: originalHost, interactions: originalHost)
+                .bindingOriginalDisplayedSource(request.displayedSource, for: identity)
             let applicationConfiguration = HanlinApplicationContextRegistry.configuration(for: modelContext.container)
             let services = try await applicationConfiguration.hostServices?(identity, originalServices) ?? originalServices
+            try request.requireDisplayedSource(modelContext: modelContext)
             guard contextGeneration == generation else { throw HanlinHostError.staleContext }
             let originalSession = HanlinAgentSession(identity: identity, host: services.host, engine: originalEngine,
                 store: originalStore, capabilities: services.capabilities, interactions: services.interactions,
                 attachmentStore: InterventionAttachmentReader(owner: self, identity: identity))
             try splitCoordinator.register(session: originalSession, modelContext: modelContext)
             store = originalStore; host = originalHost; session = originalSession; engine = originalEngine; modelConfiguration = configuration
+            sessionDisplayedSource = request.displayedSource
             originalHost.splitCoordinator = splitCoordinator
             originalHost.splitSession = originalSession
             originalHost.splitRowReference = { [weak self] in
@@ -1600,6 +1639,7 @@ final class HanlinAppAgentSessionOwner {
             }
             presentation?.installed(session: originalSession)
             if let record = try await originalStore.load(request.conversationID, namespace: namespace) {
+                try request.requireDisplayedSource(modelContext: modelContext)
                 guard contextGeneration == generation else { throw HanlinHostError.staleContext }
                 let restored = try Self.restoredBindings(record)
                 bindings = restored
@@ -1607,6 +1647,7 @@ final class HanlinAppAgentSessionOwner {
             }
         }
         guard let session, let host, contextGeneration == session.identity.context.generation else { throw HanlinHostError.staleContext }
+        try request.requireDisplayedSource(modelContext: modelContext)
         if let dataAccess { try requireDataAccess(dataAccess, request: request, modelContext: modelContext) }
         try toolAdapter?.session.bindHostSession(session.identity)
         host.toolAdapter = toolAdapter
@@ -1621,6 +1662,7 @@ final class HanlinAppAgentSessionOwner {
         guard !splitCoordinator.hasRunningSession(for: request.conversationID) else {
             throw HanlinHostError.unresolvedWrite
         }
+        try request.requireDisplayedSource(modelContext: modelContext)
         if let dataAccess { try requireDataAccess(dataAccess, request: request, modelContext: modelContext) }
         activeUIRunID = request.uiRunID; activeCanonicalRunID = nil; activeReference = reference; completion = nil
         activeUserOperation = userOperation
@@ -1856,6 +1898,7 @@ final class HanlinAppAgentSessionOwner {
             return await self.consent.request(invocation, approvalScope: scope)
         }
         let original = HanlinApplicationHostServices(host: childHost, capabilities: childHost, interactions: childHost)
+            .bindingOriginalDisplayedSource(request.displayedSource, for: identity)
         let configuration = HanlinApplicationContextRegistry.configuration(for: modelContext.container)
         let services = try await configuration.hostServices?(identity, original) ?? original
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
