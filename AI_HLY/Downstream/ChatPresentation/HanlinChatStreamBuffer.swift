@@ -84,7 +84,9 @@ final class HanlinChatStreamBuffer {
               data.autoTitle == nil, data.errorInfo == nil,
               data.operationalState == nil, data.operationalDescription == nil,
               data.splitMarkers == nil, data.canvas_info == nil,
-              data.agentEvents.isEmpty, data.modelRoundID == nil else { return nil }
+              data.agentEvents.isEmpty, data.modelRoundID == nil,
+              data.searchActivityCallID == nil, data.searchActivityQueries == nil,
+              data.searchActivityResources == nil, !data.isSearchResourceSnapshot else { return nil }
         if data.content != nil, data.reasoning == nil { return .answer }
         if data.reasoning != nil, data.content == nil { return .reasoning }
         return nil
