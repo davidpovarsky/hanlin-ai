@@ -1,6 +1,7 @@
 #if targetEnvironment(simulator)
 import Foundation
 import HanlinChatUI
+import ObjectiveC
 import SwiftUI
 import UIKit
 
@@ -10,6 +11,21 @@ import UIKit
 struct HanlinDynamicTypeAcceptanceProbe: View {
     static var isEnabled: Bool {
         ProcessInfo.processInfo.environment["HANLIN_DYNAMIC_TYPE_ACCEPTANCE_PROBE"] == "1"
+    }
+
+    // Last attached render inputs are distinct from the live frame/font readback.
+    // Keep these scalars on the original editor without changing UI state.
+    // This opt-in simulator association is released with that same editor.
+    private static var composerLayoutKey: UInt8 = 0
+
+    static func observeComposerLayout(_ editor: UITextView, fields: [String: Double]) {
+        guard isEnabled else { return }
+        objc_setAssociatedObject(editor, &composerLayoutKey, fields as NSDictionary,
+                                 .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+    }
+
+    private static func composerLayout(for editor: UITextView) -> [String: Double]? {
+        objc_getAssociatedObject(editor, &composerLayoutKey) as? [String: Double]
     }
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -122,6 +138,10 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                         "insetTop": Double(editor.textContainerInset.top),
                         "insetBottom": Double(editor.textContainerInset.bottom)
                     ]
+                    if let layout = HanlinDynamicTypeAcceptanceProbe.composerLayout(for: editor) {
+                        fields["composerLayout"] = layout
+                        fields["composerLayoutObservationPhase"] = "last-attached-render-inputs"
+                    }
                     if let font = editor.font {
                         fields["fontPointSize"] = Double(font.pointSize)
                         fields["fontLineHeight"] = Double(font.lineHeight)
