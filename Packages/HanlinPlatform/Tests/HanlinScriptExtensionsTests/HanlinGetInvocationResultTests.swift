@@ -362,3 +362,35 @@ struct HanlinGetInvocationResultTests {
                             source: .shortcuts, expiresAt: now.addingTimeInterval(600))))
     }
 }
+
+extension HanlinGetInvocationResultTests {
+    @Test func preCancelledPublicWaitStopsBeforeHostResolution() async throws {
+        try #require(!Task.isCancelled)
+        #expect(HanlinAwaitInvocationResultIntent.openAppWhenRun)
+        // The original package test process has no app-owned host configuration.
+        try #require(Bundle.main.object(
+            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
+        let id = UUID().uuidString
+        var ordinary = HanlinAwaitInvocationResultIntent()
+        ordinary.invocationID = id
+        do {
+            _ = try await ordinary.perform()
+            Issue.record("An unconfigured package test host unexpectedly returned a public wait result.")
+            return
+        } catch HanlinExtensionConfigurationError.notConfigured {}
+
+        let request = Task<Void, Error> {
+            var intent = HanlinAwaitInvocationResultIntent()
+            intent.invocationID = id
+            // Cancel before the public perform await; no scheduling race or host injection.
+            withUnsafeCurrentTask { $0?.cancel() }
+            try #require(Task.isCancelled)
+            _ = try await intent.perform()
+        }
+        do {
+            try await request.value
+            Issue.record("A pre-cancelled public wait returned a result.")
+        } catch is CancellationError {}
+        #expect(!Task.isCancelled)
+    }
+}
