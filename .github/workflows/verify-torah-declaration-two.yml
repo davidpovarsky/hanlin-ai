@@ -30,7 +30,7 @@ jobs:
         timeout-minutes: 5
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 4
           filter: blob:none
           persist-credentials: false
           sparse-checkout: |
@@ -46,7 +46,8 @@ jobs:
           from pathlib import Path
 
           BASE = "aa02dbe54abc369325ab98cf17238bf4b09d2b44"
-          CONTROL_PARENT = "d9fff005e1bb3ba95f7d5a353c1db65579d9d391"
+          CONTROL_PARENT = "3a337ef47d66ee42f551d6a4337191699a159564"
+          FIRST_CONTROL = "d9fff005e1bb3ba95f7d5a353c1db65579d9d391"
           WORKFLOW = ".github/workflows/verify-torah-declaration-two.yml"
           PACKAGE = "Packages/HanlinTorahTools"
           EXPECTED = (
@@ -86,7 +87,8 @@ jobs:
           def source():
               assert read(["git", "rev-parse", "HEAD"]).strip() == os.environ["GITHUB_SHA"]
               assert read(["git", "rev-parse", "HEAD^"]).strip() == CONTROL_PARENT
-              assert read(["git", "rev-parse", CONTROL_PARENT + "^"]).strip() == BASE
+              assert read(["git", "rev-parse", CONTROL_PARENT + "^"]).strip() == FIRST_CONTROL
+              assert read(["git", "rev-parse", FIRST_CONTROL + "^"]).strip() == BASE
               changed = read(["git", "diff", "--name-only", BASE, "HEAD"]).splitlines()
               assert changed == [WORKFLOW], changed
               paths = ["Packages/HanlinTorahTools", "Packages/HanlinAgentSDK", "Packages/HanlinPlatform"]
@@ -249,13 +251,13 @@ jobs:
               result["status"] = "ENTERED"
               report("test-entry", result)
               tested = run("test", swift + ["test"] + frozen + ["--skip-build", "--filter", pattern], 120)
-              passed = re.findall(r"^✔ Test ([A-Za-z0-9_]+)\(\) passed after .+$", tested, re.M)
-              assert len(passed) == 2 and set(passed) == set(EXPECTED), passed
-              assert re.search(r"^✔ Test run with 2 tests passed after .+$", tested, re.M)
-              assert not re.search(r"^[✘↷]|^.*(?:Test|test run).* (?:failed|skipped|cancelled)(?: |$)", tested, re.M)
               assert lock.read_bytes() == pins_before, "Dependency lock changed after original resolve"
               checkouts(pins, "checkouts-after-test")
               report("source-after", source())
+              passed = re.findall(r"^✔ Test ([A-Za-z0-9_]+)\(\) passed after .+$", tested, re.M)
+              assert len(passed) == 2 and set(passed) == set(EXPECTED), passed
+              assert re.search(r"^✔ Test run with 2 tests in 1 suite passed after .+$", tested, re.M)
+              assert not re.search(r"^[✘↷]|^.*(?:Test|test run).* (?:failed|skipped|cancelled)(?: |$)", tested, re.M)
               result.update(status="PASS", passed=passed, failed=0, skipped=0, extra=0)
           except BaseException as error:
               result.update(status="FAILED", error=repr(error))
