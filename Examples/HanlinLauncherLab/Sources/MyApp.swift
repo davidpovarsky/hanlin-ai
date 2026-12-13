@@ -2335,9 +2335,6 @@ private struct LabMessageRow: View {
                 .accessibilityIdentifier("lab-sent-message")
             } else {
                 HanlinAssistantMessageBubble(isResponding: session.isCurrent(message.id)) {
-                    Label("Hanlin", systemImage: "sparkles")
-                        .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                        .chatMessagePreviewSource(presentPreview)
                     if let run = message.agentRun {
                         HanlinAgentActivityView(snapshot: .init(run: HanlinPublicWorkPlan(run: run).activityOutsidePlan(in: run),
                             isActive: session.isCurrent(message.id),

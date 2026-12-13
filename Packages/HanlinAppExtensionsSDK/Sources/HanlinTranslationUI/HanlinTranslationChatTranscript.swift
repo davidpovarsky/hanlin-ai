@@ -138,15 +138,12 @@ private struct HanlinTranslationMessageRow: View {
                 .frame(maxWidth: .infinity, alignment: .trailing)
             } else {
                 HanlinAssistantMessageBubble(isResponding: isStreaming) {
-                    HStack(spacing: 6) {
-                        Text("Hanlin").font(HanlinTypography.caption).foregroundStyle(.secondary)
-                        if isStreaming {
-                            ProgressView().controlSize(.mini)
-                                .accessibilityLabel(String(localized: "Responding",
-                                    table: "TranslationChat", bundle: HanlinLocalization.bundle))
-                        }
+                    if isStreaming {
+                        ProgressView().controlSize(.mini)
+                            .accessibilityLabel(String(localized: "Responding",
+                                table: "TranslationChat", bundle: HanlinLocalization.bundle))
+                            .chatMessagePreviewSource(presentPreview)
                     }
-                    .chatMessagePreviewSource(presentPreview)
                     HanlinMessageMarkdownView(
                         text: message.content,
                         imageConfig: .init(enabled: true,
