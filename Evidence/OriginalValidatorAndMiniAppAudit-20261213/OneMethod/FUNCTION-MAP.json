@@ -1,0 +1,653 @@
+{
+  "schema": "hanlin-one-validator-controls-function-map.v1",
+  "status": "SOURCE_ONLY_NO_SYNTAX_OR_EXECUTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "convention": "A whole top-level Python function includes its declaration, complete indented body and final LF; blank separator lines are excluded. Embedded JSON-quoted source is not scanned as an outer function.",
+  "records": [
+    {
+      "role": "stager",
+      "parent": {
+        "git": "9aed34f31527ca353046f92ea0a702576b077806",
+        "bytes": 41641,
+        "sha256": "b8594a8e22a3e2e823a0186fb2e70dff37055964689bbf0c7e0fc9a1c4aa826b"
+      },
+      "candidate": {
+        "git": "b0830f520bebd58993e73361d16907ad522b9cb5",
+        "bytes": 74321,
+        "sha256": "61d966b9055ab87caad7ad1d88fde1e30d18652da7ed54dc248d91c2994ee6a1"
+      },
+      "functions": [
+        {
+          "name": "now",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 74,
+            "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9"
+          },
+          "after": {
+            "bytes": 74,
+            "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9"
+          }
+        },
+        {
+          "name": "digest",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 152,
+            "sha256": "922aaea6b734fa45d7a9d4794cf2e0546b30ce19fed2ef608fb016fb814d9d71"
+          },
+          "after": {
+            "bytes": 152,
+            "sha256": "922aaea6b734fa45d7a9d4794cf2e0546b30ce19fed2ef608fb016fb814d9d71"
+          }
+        },
+        {
+          "name": "filehash",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 148,
+            "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d"
+          },
+          "after": {
+            "bytes": 148,
+            "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d"
+          }
+        },
+        {
+          "name": "bounded_identity",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 1357,
+            "sha256": "061b37b582f29ff88a4e129e3ff09ef383b5dcb0adc714806931e6c1355d3f5c"
+          },
+          "after": {
+            "bytes": 1357,
+            "sha256": "061b37b582f29ff88a4e129e3ff09ef383b5dcb0adc714806931e6c1355d3f5c"
+          }
+        },
+        {
+          "name": "create",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 157,
+            "sha256": "79532ec73a4e696baab87ab5b7c53178fb39753f66b4a40890726f820ce12522"
+          },
+          "after": {
+            "bytes": 157,
+            "sha256": "79532ec73a4e696baab87ab5b7c53178fb39753f66b4a40890726f820ce12522"
+          }
+        },
+        {
+          "name": "allocated",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 360,
+            "sha256": "874338ae1c6eb35d52e3e886ff98f504cb917ca4724d7a18e7bcd7cff0e9a2c1"
+          },
+          "after": {
+            "bytes": 360,
+            "sha256": "874338ae1c6eb35d52e3e886ff98f504cb917ca4724d7a18e7bcd7cff0e9a2c1"
+          }
+        },
+        {
+          "name": "procrows",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 506,
+            "sha256": "d92c1517e0b990ff013ed08c9a40c60df13dffab0bbaa9a5977e7e1b102e8cd2"
+          },
+          "after": {
+            "bytes": 506,
+            "sha256": "d92c1517e0b990ff013ed08c9a40c60df13dffab0bbaa9a5977e7e1b102e8cd2"
+          }
+        },
+        {
+          "name": "family",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 402,
+            "sha256": "18eee56878342404a0029376af83aff561a5b6e27df402b8703695a956afad9a"
+          },
+          "after": {
+            "bytes": 402,
+            "sha256": "18eee56878342404a0029376af83aff561a5b6e27df402b8703695a956afad9a"
+          }
+        },
+        {
+          "name": "reap_adopted",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 205,
+            "sha256": "f058867d5b3dc3013043f8e5f0a8cd7f0cc38e0eb74b0bcfbd63dd15bdbe65eb"
+          },
+          "after": {
+            "bytes": 205,
+            "sha256": "f058867d5b3dc3013043f8e5f0a8cd7f0cc38e0eb74b0bcfbd63dd15bdbe65eb"
+          }
+        },
+        {
+          "name": "signal_owned",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 239,
+            "sha256": "7c0c14d434c614cb2a2d178a2d698b757f0599b54793447fb77d1017ba959800"
+          },
+          "after": {
+            "bytes": 239,
+            "sha256": "7c0c14d434c614cb2a2d178a2d698b757f0599b54793447fb77d1017ba959800"
+          }
+        },
+        {
+          "name": "process_memory",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 153,
+            "sha256": "f491d53824a9b2b7850b3b11e7ddcd1863f1c7808a4f555ad88cd7c7638a2642"
+          },
+          "after": {
+            "bytes": 153,
+            "sha256": "f491d53824a9b2b7850b3b11e7ddcd1863f1c7808a4f555ad88cd7c7638a2642"
+          }
+        },
+        {
+          "name": "executable_observation",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 781,
+            "sha256": "e2c732f6785a100ac172c253ba093905e9ec0f8b6d7774c4f7092dcc13a4f623"
+          },
+          "after": {
+            "bytes": 781,
+            "sha256": "e2c732f6785a100ac172c253ba093905e9ec0f8b6d7774c4f7092dcc13a4f623"
+          }
+        },
+        {
+          "name": "owned_directory",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 129,
+            "sha256": "c9b1d715bfb033ee42c783842a7c05edc133bb441d7e17f017337f8360091f7b"
+          },
+          "after": {
+            "bytes": 129,
+            "sha256": "c9b1d715bfb033ee42c783842a7c05edc133bb441d7e17f017337f8360091f7b"
+          }
+        },
+        {
+          "name": "source_inventory",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 493,
+            "sha256": "8a7c2c7e3a3d43999e870a761e00890e20a25c8e45ae3fe0093b241369c8c41d"
+          },
+          "after": {
+            "bytes": 493,
+            "sha256": "8a7c2c7e3a3d43999e870a761e00890e20a25c8e45ae3fe0093b241369c8c41d"
+          }
+        },
+        {
+          "name": "safe_relative",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 214,
+            "sha256": "032dd54a968157598243ec4c22a2b753c71aa4d31be000a2fd5a2f3180a71f31"
+          },
+          "after": {
+            "bytes": 214,
+            "sha256": "032dd54a968157598243ec4c22a2b753c71aa4d31be000a2fd5a2f3180a71f31"
+          }
+        },
+        {
+          "name": "receipt_parent_is_owned",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 522,
+            "sha256": "e8b773ed96aa77ecd1fdb243cb344b977789863cc652284da263300dcdb017c3"
+          },
+          "after": {
+            "bytes": 522,
+            "sha256": "e8b773ed96aa77ecd1fdb243cb344b977789863cc652284da263300dcdb017c3"
+          }
+        },
+        {
+          "name": "checkpoint",
+          "classification": "EXPLICITLY_ADAPTED",
+          "before": {
+            "bytes": 962,
+            "sha256": "09245a77f92a2f9e3cc42e253db7604e51334f87a1659c94ad3415051d0efff9"
+          },
+          "after": {
+            "bytes": 961,
+            "sha256": "7fe987d2536505b03ec4ccba028356755530ded14a4a4af063fd1e687dd23427"
+          }
+        },
+        {
+          "name": "closed_log",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 362,
+            "sha256": "c7e2e4afeaf4d76d9a74eb15c46d6703d4a354b04e89166d1928a85e195aa179"
+          },
+          "after": {
+            "bytes": 362,
+            "sha256": "c7e2e4afeaf4d76d9a74eb15c46d6703d4a354b04e89166d1928a85e195aa179"
+          }
+        },
+        {
+          "name": "read_blob",
+          "classification": "EXPLICITLY_ADAPTED",
+          "before": {
+            "bytes": 3723,
+            "sha256": "c03b772ae980c614c3e6b71fda141c6891ef2bf4c760c515c7c924530cbd4511"
+          },
+          "after": {
+            "bytes": 3722,
+            "sha256": "b9613afcb149e212c8b91ddef363b75f6654c7fe7f7897066371176cbe40fdbb"
+          }
+        }
+      ],
+      "newFunctions": [
+        {
+          "name": "read_owned_payload",
+          "bytes": 1217,
+          "sha256": "9a242b5c1a6859fb17d602766baac2404ca5f43a9c8e141eedeac0fba10c7b41",
+          "source": "c14 exact"
+        },
+        {
+          "name": "directory_identity",
+          "bytes": 254,
+          "sha256": "52462fa29944003907a9fd023cef40d658326b991598f87ea02e70bd73153fc4",
+          "source": "c14 exact"
+        },
+        {
+          "name": "read_retained",
+          "bytes": 919,
+          "sha256": "eff9394855fd4c3e75d244728951ff060b30de1916a840cfac60a33925531ef8",
+          "source": "bounded retained-copy helper"
+        }
+      ]
+    },
+    {
+      "role": "runner",
+      "parent": {
+        "git": "c14ed05b318e5c8990dc85c3494d3e4dd8d23016",
+        "bytes": 27219,
+        "sha256": "9cc45290b02c7777c1194301a062390b2f836e2231963cf5072e510caf31fcb7"
+      },
+      "candidate": {
+        "git": "96299c853ce0fa7391c60c960a0f72fd4559832e",
+        "bytes": 24926,
+        "sha256": "89cc29e6d562525f07012371d756fbf316565a0e8204e20c656c72490d6c82f1"
+      },
+      "functions": [
+        {
+          "name": "now",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 74,
+            "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9"
+          },
+          "after": {
+            "bytes": 74,
+            "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9"
+          }
+        },
+        {
+          "name": "digest",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 152,
+            "sha256": "922aaea6b734fa45d7a9d4794cf2e0546b30ce19fed2ef608fb016fb814d9d71"
+          },
+          "after": {
+            "bytes": 152,
+            "sha256": "922aaea6b734fa45d7a9d4794cf2e0546b30ce19fed2ef608fb016fb814d9d71"
+          }
+        },
+        {
+          "name": "filehash",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 148,
+            "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d"
+          },
+          "after": {
+            "bytes": 148,
+            "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d"
+          }
+        },
+        {
+          "name": "identity",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 310,
+            "sha256": "94e9d35debc52502a3eb9a5d92c1da1740e113f908313fcbf2a206ed12d94aae"
+          },
+          "after": {
+            "bytes": 310,
+            "sha256": "94e9d35debc52502a3eb9a5d92c1da1740e113f908313fcbf2a206ed12d94aae"
+          }
+        },
+        {
+          "name": "bounded_identity",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 1357,
+            "sha256": "061b37b582f29ff88a4e129e3ff09ef383b5dcb0adc714806931e6c1355d3f5c"
+          },
+          "after": {
+            "bytes": 1357,
+            "sha256": "061b37b582f29ff88a4e129e3ff09ef383b5dcb0adc714806931e6c1355d3f5c"
+          }
+        },
+        {
+          "name": "create",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 157,
+            "sha256": "79532ec73a4e696baab87ab5b7c53178fb39753f66b4a40890726f820ce12522"
+          },
+          "after": {
+            "bytes": 157,
+            "sha256": "79532ec73a4e696baab87ab5b7c53178fb39753f66b4a40890726f820ce12522"
+          }
+        },
+        {
+          "name": "allocated",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 360,
+            "sha256": "874338ae1c6eb35d52e3e886ff98f504cb917ca4724d7a18e7bcd7cff0e9a2c1"
+          },
+          "after": {
+            "bytes": 360,
+            "sha256": "874338ae1c6eb35d52e3e886ff98f504cb917ca4724d7a18e7bcd7cff0e9a2c1"
+          }
+        },
+        {
+          "name": "procrows",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 506,
+            "sha256": "d92c1517e0b990ff013ed08c9a40c60df13dffab0bbaa9a5977e7e1b102e8cd2"
+          },
+          "after": {
+            "bytes": 506,
+            "sha256": "d92c1517e0b990ff013ed08c9a40c60df13dffab0bbaa9a5977e7e1b102e8cd2"
+          }
+        },
+        {
+          "name": "family",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 402,
+            "sha256": "18eee56878342404a0029376af83aff561a5b6e27df402b8703695a956afad9a"
+          },
+          "after": {
+            "bytes": 402,
+            "sha256": "18eee56878342404a0029376af83aff561a5b6e27df402b8703695a956afad9a"
+          }
+        },
+        {
+          "name": "reap_adopted",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 205,
+            "sha256": "f058867d5b3dc3013043f8e5f0a8cd7f0cc38e0eb74b0bcfbd63dd15bdbe65eb"
+          },
+          "after": {
+            "bytes": 205,
+            "sha256": "f058867d5b3dc3013043f8e5f0a8cd7f0cc38e0eb74b0bcfbd63dd15bdbe65eb"
+          }
+        },
+        {
+          "name": "signal_owned",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 239,
+            "sha256": "7c0c14d434c614cb2a2d178a2d698b757f0599b54793447fb77d1017ba959800"
+          },
+          "after": {
+            "bytes": 239,
+            "sha256": "7c0c14d434c614cb2a2d178a2d698b757f0599b54793447fb77d1017ba959800"
+          }
+        },
+        {
+          "name": "executable_observation",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 781,
+            "sha256": "e2c732f6785a100ac172c253ba093905e9ec0f8b6d7774c4f7092dcc13a4f623"
+          },
+          "after": {
+            "bytes": 781,
+            "sha256": "e2c732f6785a100ac172c253ba093905e9ec0f8b6d7774c4f7092dcc13a4f623"
+          }
+        },
+        {
+          "name": "read_owned_payload",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 1217,
+            "sha256": "9a242b5c1a6859fb17d602766baac2404ca5f43a9c8e141eedeac0fba10c7b41"
+          },
+          "after": {
+            "bytes": 1217,
+            "sha256": "9a242b5c1a6859fb17d602766baac2404ca5f43a9c8e141eedeac0fba10c7b41"
+          }
+        },
+        {
+          "name": "directory_identity",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 254,
+            "sha256": "52462fa29944003907a9fd023cef40d658326b991598f87ea02e70bd73153fc4"
+          },
+          "after": {
+            "bytes": 254,
+            "sha256": "52462fa29944003907a9fd023cef40d658326b991598f87ea02e70bd73153fc4"
+          }
+        },
+        {
+          "name": "source_inventory",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 493,
+            "sha256": "8a7c2c7e3a3d43999e870a761e00890e20a25c8e45ae3fe0093b241369c8c41d"
+          },
+          "after": {
+            "bytes": 493,
+            "sha256": "8a7c2c7e3a3d43999e870a761e00890e20a25c8e45ae3fe0093b241369c8c41d"
+          }
+        },
+        {
+          "name": "receipt_parent_is_owned",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 522,
+            "sha256": "e8b773ed96aa77ecd1fdb243cb344b977789863cc652284da263300dcdb017c3"
+          },
+          "after": {
+            "bytes": 522,
+            "sha256": "e8b773ed96aa77ecd1fdb243cb344b977789863cc652284da263300dcdb017c3"
+          }
+        },
+        {
+          "name": "observe_source",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 141,
+            "sha256": "f7761f911c5d7fb796ade7719dcc5336bebf05c20067a5473e3e3a05759ec591"
+          },
+          "after": {
+            "bytes": 141,
+            "sha256": "f7761f911c5d7fb796ade7719dcc5336bebf05c20067a5473e3e3a05759ec591"
+          }
+        },
+        {
+          "name": "source_preserved",
+          "classification": "WHOLE_EXACT",
+          "before": {
+            "bytes": 98,
+            "sha256": "55bdc33450983414756e8de53acd9af081daee65a274e3fb404903eb18beba7d"
+          },
+          "after": {
+            "bytes": 98,
+            "sha256": "55bdc33450983414756e8de53acd9af081daee65a274e3fb404903eb18beba7d"
+          }
+        },
+        {
+          "name": "log_capture",
+          "classification": "EXPLICITLY_ADAPTED",
+          "before": {
+            "bytes": 322,
+            "sha256": "962a1666523a90f0a47b544e98c931de1fe73a8bac11810621fd2d3852bc3e28"
+          },
+          "after": {
+            "bytes": 324,
+            "sha256": "f3a2e9cd8710fc1139652cc857aa99ad83e96d4e3a449898be1772482976b9da"
+          }
+        },
+        {
+          "name": "run_command",
+          "classification": "EXPLICITLY_ADAPTED",
+          "before": {
+            "bytes": 2256,
+            "sha256": "b8ff5aef5276bcf8352ead3ee587f48cd87491d0d59cf65ce2b81a4a261fae61"
+          },
+          "after": {
+            "bytes": 2350,
+            "sha256": "94dac972b3dd20407df2cbd98967bd7808da92f48136b96c79e410effae30d0e"
+          }
+        }
+      ],
+      "newFunctions": [
+        {
+          "name": "process_memory",
+          "bytes": 153,
+          "sha256": "f491d53824a9b2b7850b3b11e7ddcd1863f1c7808a4f555ad88cd7c7638a2642",
+          "source": "9aed exact"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "stagerOriginalFunctions": 19,
+    "stagerWholeExact": 17,
+    "stagerLabelOnlyChanges": 2,
+    "stagerAddedHelpers": 3,
+    "runnerOriginalFunctions": 20,
+    "runnerWholeExact": 18,
+    "runnerExplicitlyAdapted": 2,
+    "runnerAddedExactHelper": 1
+  },
+  "protectedProcessSpans": [
+    {
+      "role": "stager",
+      "label": "complete abort/TERM5/KILL5/wait1 span",
+      "beforeOffsetUTF8": 34774,
+      "afterOffsetUTF8": 66471,
+      "bytes": 832,
+      "sha256": "12ba70ed9f8aad92d670aad6c93ec4160a14367702b1e025e6e0626ef2f726b1",
+      "wholeExact": true
+    },
+    {
+      "role": "runner",
+      "label": "complete abort/TERM5/KILL5/wait1 span",
+      "beforeOffsetUTF8": 20703,
+      "afterOffsetUTF8": 18686,
+      "bytes": 615,
+      "sha256": "06744242c2d67cedf1b4d29a68bc0ccb18a880f810e6fe156a4eb9525fafd71b",
+      "wholeExact": true
+    }
+  ],
+  "adaptations": {
+    "stager": [
+      "checkpoint: labels report35 seconds/16MiB; original checks use the explicit current constants.",
+      "read_blob: only the checked-whole-budget label changes240→35; argv, strict body decoding, proc reset, PID/birth tracking, per-fetch8 seconds, bounded streams, whole binary check, return sampling and caching remain exact.",
+      "New read_retained uses the two copied c14 helpers on nine fixed paths with their full original physical tuples and exact root; parent identities are observed before/after each bounded read."
+    ],
+    "runner": [
+      "log_capture uses the explicit1MiB merged-log limit rather than the installer’s16MiB.",
+      "run_command uses the original unittest module directory, includes controllerRSS in the sampled256MiB bound, enforces aggregate16MiB including1MiB receipt reserve, and retains the original process/clock/return structure.",
+      "Preflight/source and final receipts select11 exact files/21 entries and a first-stage-observed Python binary instead of the unrelated seven-file installer and Swift/Git fixture toolchain."
+    ]
+  },
+  "originalFixture": {
+    "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+    "git": "c40ec3862b79c61d215af7c7f2c6a3435febc7f0",
+    "fullModuleUnmodified": true,
+    "fixturePreservation": {
+      "completeFixtureBytes": 16446,
+      "methodCount": 10,
+      "staticAssertionSitesWholeFile": 55,
+      "staticSitesSelectedMethod": 13,
+      "staticSitesNineUnselectedMethods": 42,
+      "outsideSelectedMethodPrefixAndSuffixExact": true,
+      "unchangedPrefixBytes": 7292,
+      "unchangedSuffixBytes": 5716,
+      "deletionOrWeakening": false,
+      "newHarness": false,
+      "mocksIntroduced": false,
+      "meaning": "Static assertion sites are source counts. The selected method's two-entry method_guards loop repeats one site; this plan makes no runtime assertion-count claim."
+    },
+    "selection": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_system_extension_targets.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps"
+      ],
+      "cwd": "<fresh isolated source root>/Scripts/SDK/tests",
+      "sourceRootDerivation": "The unchanged fixture sets ROOT = Path(__file__).resolve().parents[3]; with the original directory layout ROOT is the fresh isolated source root, regardless of command cwd.",
+      "module": "test_system_extension_targets",
+      "class": "SystemExtensionTargetsTests",
+      "method": "test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+      "expectedQualifiedID": "test_system_extension_targets.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+      "whyCwd": "This standard unittest method selector imports the same top-level module name used by the original discover command. It needs no new __init__.py, package shim, custom loader, copied method or alternate harness.",
+      "previousFullSuiteArgv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Scripts/SDK/tests",
+        "-p",
+        "test_system_extension_targets.py",
+        "-v"
+      ],
+      "selectionChange": "Only ordinary unittest selection/cwd changes for a separately admitted future phase; the complete original fixture/class/setup remain intact.",
+      "expectedTests": 1,
+      "originalMethodInternalTimeoutSeconds": null
+    },
+    "outcomeOracle": {
+      "exactMethod": "test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+      "exactQualifiedID": "test_system_extension_targets.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+      "summary": "Ran 1 test in <actual elapsed>s followed by OK",
+      "counts": {
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expectedFailures": 0,
+        "unexpectedSuccesses": 0
+      },
+      "setupOrImportErrorCannotPass": true,
+      "noZeroTestAcceptance": true,
+      "custody": "Full raw original unittest output, exit0, all eleven identities unchanged, no unexpected source member/write, and owned process/lock return if Root uses an outer process controller."
+    },
+    "selectedOriginalMethodInternalTimeoutSeconds": null
+  },
+  "limits": {
+    "newOuterResourceEnvelope": true,
+    "notInheritedFromSwiftBudget": true,
+    "sourceInputsAndOriginalTestAssertionsUnchanged": true,
+    "noProducerOrTestSubstitute": true,
+    "syntaxExecuted": false,
+    "hostCalls": false
+  }
+}

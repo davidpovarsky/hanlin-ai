@@ -1,0 +1,3229 @@
+{
+  "schema": "hanlin-original-one-validator-current605-additive-join.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_ONLY_EXACT11_NOT_RUN",
+  "originalPlan": "520686415e4bea88bb7e74bba22aec08aaaa3c87",
+  "receiving": {
+    "ref": {
+      "ref": "refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+      "node_id": "REF_kwDOTTRem9oAQHJlZnMvaGVhZHMvcHJvcG9zYWwvcmljaC1zaGFyZS1vcmlnaW5hbC1zb3VyY2UtMjAyNjEyMTMtM2JlNDg3ZjM",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+      "object": {
+        "sha": "60507b10d2c8205d8ec32a9753d908ebc37d618b",
+        "type": "commit",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/60507b10d2c8205d8ec32a9753d908ebc37d618b"
+      }
+    },
+    "commit": {
+      "sha": "60507b10d2c8205d8ec32a9753d908ebc37d618b",
+      "node_id": "C_kwDOTTRem9oAKDYwNTA3YjEwZDJjODIwNWQ4ZWMzMmE5NzUzZDkwOGViYzM3ZDYxOGI",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/60507b10d2c8205d8ec32a9753d908ebc37d618b",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/60507b10d2c8205d8ec32a9753d908ebc37d618b",
+      "author": {
+        "name": "davidpovarsky",
+        "email": "davidpovarski1@gmail.com",
+        "date": "2026-12-13T12:13:55Z"
+      },
+      "committer": {
+        "name": "davidpovarsky",
+        "email": "davidpovarski1@gmail.com",
+        "date": "2026-12-13T12:13:55Z"
+      },
+      "tree": {
+        "sha": "1656c2ead0c5fddac0d3c35ad671cb1edad2d46b",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/1656c2ead0c5fddac0d3c35ad671cb1edad2d46b"
+      },
+      "message": "fix: preserve modular App Intents inputs and reuse native presentation publisher",
+      "parents": [
+        {
+          "sha": "212387eac57f693ce7fa0007bb45ea12db3f8666",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/212387eac57f693ce7fa0007bb45ea12db3f8666",
+          "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/212387eac57f693ce7fa0007bb45ea12db3f8666"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  },
+  "fullScopedTrees": [
+    {
+      "path": "",
+      "git": "1656c2ead0c5fddac0d3c35ad671cb1edad2d46b",
+      "entries": [
+        {
+          "path": ".agents",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c6f38c80b3ce339aa8604ac7d35432b718514d37"
+        },
+        {
+          "path": ".codex",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+        },
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c",
+          "size": 857,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+        },
+        {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "71d22d16d4e80e50236ab918f85edd6fbecc53da",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/71d22d16d4e80e50236ab918f85edd6fbecc53da"
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028",
+          "size": 3795,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f576931a47e61c30c22a7b9bb9cf11add87b7028"
+        },
+        {
+          "path": ".renovaterc.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d",
+          "size": 2483,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1497486fa45e2684ad3287d94be17fffcd1ca76d"
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+          "size": 14136,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9b44996af167f35c6e660695f651e4cfb20bd82b"
+        },
+        {
+          "path": "AI-HLY-Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f",
+          "size": 4989,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/7a9465099427f52fd1bffc98aa734f852ccef07f"
+        },
+        {
+          "path": "AI_HLY.xcodeproj",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2051e15063e899d4a55e0ebbd6e61d3982d7a1e5",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/2051e15063e899d4a55e0ebbd6e61d3982d7a1e5"
+        },
+        {
+          "path": "AI_HLY",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "40e06f8b1367cb73569dd397018e8fb52a896064",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/40e06f8b1367cb73569dd397018e8fb52a896064"
+        },
+        {
+          "path": "AI_HLYTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "40a9c1ebd1692fca4eee82b5cca707d70f02f6b3",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/40a9c1ebd1692fca4eee82b5cca707d70f02f6b3"
+        },
+        {
+          "path": "AI_HLYUITests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b6a7c183320c9c2e5ad233b1352d59aaf747394f",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/b6a7c183320c9c2e5ad233b1352d59aaf747394f"
+        },
+        {
+          "path": "CLAUDE (2).md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360",
+          "size": 2118,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+        },
+        {
+          "path": "CLAUDE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba",
+          "size": 7006,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+        },
+        {
+          "path": "ChavrusaChatNotificationService",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+        },
+        {
+          "path": "ChavrusaChatShare",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/faa84354b6b56c36c324e67369e8b1067a2244f3"
+        },
+        {
+          "path": "ChavrusaChatTranslationProvider",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+        },
+        {
+          "path": "Config.xcconfig.template",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44",
+          "size": 1771,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c89a3f1be72f9bdab882ff671039b4c77d418d44"
+        },
+        {
+          "path": "DemoMiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/7ee19c2560398e525b680e9b77431ffad3107f4d"
+        },
+        {
+          "path": "Evidence",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "65ff14908b8d3006d207e56283f533867c41c1fb",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/65ff14908b8d3006d207e56283f533867c41c1fb"
+        },
+        {
+          "path": "Examples",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+        },
+        {
+          "path": "Fixtures",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1b18b673e0354fce1e67761d7e40ec7953bc12b4",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/1b18b673e0354fce1e67761d7e40ec7953bc12b4"
+        },
+        {
+          "path": "GEMINI.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db",
+          "size": 1838,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0361798d1e0bff6cb853202b38b9339e3268b9db"
+        },
+        {
+          "path": "Generated",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+        },
+        {
+          "path": "HanlinMiniAppsApp",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "90b265301e86e43060dd15ae35d8d5df16e46859",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/90b265301e86e43060dd15ae35d8d5df16e46859"
+        },
+        {
+          "path": "HanlinMiniAppsExtensions",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+        },
+        {
+          "path": "HanlinMiniAppsTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+        },
+        {
+          "path": "HanlinMiniAppsUITests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/1422c98263c3d128a3509af11b8b6d5facebe6c9"
+        },
+        {
+          "path": "HanlinScriptingWidgets",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/731bf710a66b1c80a519ba89c7d20d03566581fb"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69",
+          "size": 1064,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+        },
+        {
+          "path": "PROJECT_AGENT_GUIDANCE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+          "size": 21181,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+        },
+        {
+          "path": "PROJECT_BOARD.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492",
+          "size": 68606,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5cc830fddee2ca2e001e8ee29084a45e93922492"
+        },
+        {
+          "path": "Package.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6db48c23d6799f833f97e76697d43a293d283052",
+          "size": 105651,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/6db48c23d6799f833f97e76697d43a293d283052"
+        },
+        {
+          "path": "Packages",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0177340a6b3bc26823bd166c97982585e6246a98",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0177340a6b3bc26823bd166c97982585e6246a98"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716",
+          "size": 9537,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716"
+        },
+        {
+          "path": "README_CN.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3",
+          "size": 8638,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+        },
+        {
+          "path": "Reference",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8563d9faef00691a3248f7029cbab69e3c46fed6"
+        },
+        {
+          "path": "RuntimeDependencies.lock.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+          "size": 7967,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/088982b2f1566d4825b2dffedd4cd141d25b8eea"
+        },
+        {
+          "path": "Scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ae08d2502353e0c952c327d572a9e79ddcfd62f6",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ae08d2502353e0c952c327d572a9e79ddcfd62f6"
+        },
+        {
+          "path": "Services",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/159952af71a66f004af4c425bd28bfa8a1b88d82"
+        },
+        {
+          "path": "Skills",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/d916567dbee703f455e4f3718637a1817dc0b4e7"
+        },
+        {
+          "path": "Tests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+        },
+        {
+          "path": "Tools",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "65a99baa78f5a793e655a59c006890433f58404f",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/65a99baa78f5a793e655a59c006890433f58404f"
+        },
+        {
+          "path": "Vendor",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+        },
+        {
+          "path": "capability-invariants.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83",
+          "size": 14403,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+        },
+        {
+          "path": "capability-invariants.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac",
+          "size": 9331,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+        },
+        {
+          "path": "cherry_icon.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05",
+          "size": 140060,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+        },
+        {
+          "path": "docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "547f8cf17bf4130a029aa42f5c37405d870f5aba",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/547f8cf17bf4130a029aa42f5c37405d870f5aba"
+        },
+        {
+          "path": "logo_3_0.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64",
+          "size": 225416,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+        },
+        {
+          "path": "package-lock.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5",
+          "size": 85,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+        },
+        {
+          "path": "provider-conformance-summary.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44",
+          "size": 32690,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+        },
+        {
+          "path": "recovery-state-before.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d",
+          "size": 8074,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+        },
+        {
+          "path": "test-results.jsonl",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee9794fa4d2155386ff520e74633f587f06c263b",
+          "size": 281391,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ee9794fa4d2155386ff520e74633f587f06c263b"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    },
+    {
+      "path": "AI_HLY",
+      "git": "40e06f8b1367cb73569dd397018e8fb52a896064",
+      "entries": [
+        {
+          "path": "AI_HLY.entitlements",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c5b51aac46cb46008c07ed1895f092fb230ea8e",
+          "size": 1344,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9c5b51aac46cb46008c07ed1895f092fb230ea8e"
+        },
+        {
+          "path": "AI_HLY.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "60534af2366820d04daed2da519f5817274a570d",
+          "size": 2548,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/60534af2366820d04daed2da519f5817274a570d"
+        },
+        {
+          "path": "Assets.xcassets",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c4ac2837b8779df33e909c9c96f364c32e63b663",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c4ac2837b8779df33e909c9c96f364c32e63b663"
+        },
+        {
+          "path": "Base.lproj",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "73d01942ac8739099696f5d5e2e1711ff9fcb683",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73d01942ac8739099696f5d5e2e1711ff9fcb683"
+        },
+        {
+          "path": "ChatView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2f833afea51a61e3f84bdd8c2e984aa281f87481",
+          "size": 180607,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/2f833afea51a61e3f84bdd8c2e984aa281f87481"
+        },
+        {
+          "path": "Downstream",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b3fb6e94aaa3cf7af20b2ba25a5e80b5ed77b77b",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/b3fb6e94aaa3cf7af20b2ba25a5e80b5ed77b77b"
+        },
+        {
+          "path": "KnowledgeListView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b4ae667b8b4c1c0320bce78e64a86db1a54996a3",
+          "size": 17694,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b4ae667b8b4c1c0320bce78e64a86db1a54996a3"
+        },
+        {
+          "path": "ListView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7bf2c53a66e4356b34e2c31aad9c909a84b2907f",
+          "size": 62015,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/7bf2c53a66e4356b34e2c31aad9c909a84b2907f"
+        },
+        {
+          "path": "MainTabView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1bafed880090a679d9dc744b710cf2efbcba67cb",
+          "size": 14484,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1bafed880090a679d9dc744b710cf2efbcba67cb"
+        },
+        {
+          "path": "Model",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e9e56518eb145fee2d0e74c1f48ca359e9ccd821",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9e56518eb145fee2d0e74c1f48ca359e9ccd821"
+        },
+        {
+          "path": "ModelsView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "441613680695da2521268890397b2069066474be",
+          "size": 23519,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/441613680695da2521268890397b2069066474be"
+        },
+        {
+          "path": "NativeAgentExtensions",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f98a22504251d8e357093db3aa7a488dbabf000b",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/f98a22504251d8e357093db3aa7a488dbabf000b"
+        },
+        {
+          "path": "NativeAppPlatform",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "925cc563ec317079ded3094021e868118ffcb22c",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/925cc563ec317079ded3094021e868118ffcb22c"
+        },
+        {
+          "path": "Resource",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "055ec9c46db583667d5600293cfb165bbfcb78fc",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/055ec9c46db583667d5600293cfb165bbfcb78fc"
+        },
+        {
+          "path": "Services",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5ff812d214acc8ff692e485f265c6d6e081a3d99",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/5ff812d214acc8ff692e485f265c6d6e081a3d99"
+        },
+        {
+          "path": "SettingsView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1921a247254f44ea8cce95126cca22b4312deb17",
+          "size": 20510,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1921a247254f44ea8cce95126cca22b4312deb17"
+        },
+        {
+          "path": "Views",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2f8d9bd895a76cde257a6e0cd3c835995f6c497c",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/2f8d9bd895a76cde257a6e0cd3c835995f6c497c"
+        },
+        {
+          "path": "VisionIntent.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c9c5235dc55a6ad3a5b366b8d4d244734052f9c",
+          "size": 1193,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9c9c5235dc55a6ad3a5b366b8d4d244734052f9c"
+        },
+        {
+          "path": "VisionView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "975d51c69cbbe13dc0e112568291cb960aca2748",
+          "size": 62701,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/975d51c69cbbe13dc0e112568291cb960aca2748"
+        },
+        {
+          "path": "en.lproj",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "083e7fd7ac7bbe36bc665025fedd24fa27b0d533",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/083e7fd7ac7bbe36bc665025fedd24fa27b0d533"
+        },
+        {
+          "path": "he.lproj",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0d827c7d5effeacaaa24bc3c8538661abf314e9e",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0d827c7d5effeacaaa24bc3c8538661abf314e9e"
+        },
+        {
+          "path": "mul.lproj",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "454f63673aa8bbf1c7278530d56a2bd45f1d1d99",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/454f63673aa8bbf1c7278530d56a2bd45f1d1d99"
+        },
+        {
+          "path": "zh-Hans.lproj",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c0b2483650a97b0f44d2ec70af7a75d87b582b9b",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c0b2483650a97b0f44d2ec70af7a75d87b582b9b"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    },
+    {
+      "path": "Scripts",
+      "git": "ae08d2502353e0c952c327d572a9e79ddcfd62f6",
+      "entries": [
+        {
+          "path": "Acceptance",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6f95450830af163fa1228d5760c04fb1722d6934",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/6f95450830af163fa1228d5760c04fb1722d6934"
+        },
+        {
+          "path": "Audit",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "89a959974fa35b347cf166d980ac4779e047358c",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/89a959974fa35b347cf166d980ac4779e047358c"
+        },
+        {
+          "path": "CI",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a"
+        },
+        {
+          "path": "ChatRendering",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4dcc892ffb35c452d0da8a0469101d79d3f5d8ed",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/4dcc892ffb35c452d0da8a0469101d79d3f5d8ed"
+        },
+        {
+          "path": "Diagnostics",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2cb13bc127c5297a418d72e58e63e2426ff16dc3",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/2cb13bc127c5297a418d72e58e63e2426ff16dc3"
+        },
+        {
+          "path": "Expo",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "00531a951df857afade354b745822df309d89264",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/00531a951df857afade354b745822df309d89264"
+        },
+        {
+          "path": "ExpoNativeAPI",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3945f24d1114fc9b7732b104c3441198196b0615",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/3945f24d1114fc9b7732b104c3441198196b0615"
+        },
+        {
+          "path": "Extensions",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "abd2382d34e3739bda435eaf8913d1c6e3156283",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/abd2382d34e3739bda435eaf8913d1c6e3156283"
+        },
+        {
+          "path": "Localization",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c4856b13b521822858919d0ec5d3988bc8a1a8d4",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c4856b13b521822858919d0ec5d3988bc8a1a8d4"
+        },
+        {
+          "path": "MiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "200503bb9eebd72bcc62785aa9715b4f9d65125c",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/200503bb9eebd72bcc62785aa9715b4f9d65125c"
+        },
+        {
+          "path": "NativeScript",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "622a2a6bb7b1c0150c91095a650ad2bec8b358df",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/622a2a6bb7b1c0150c91095a650ad2bec8b358df"
+        },
+        {
+          "path": "NativeUIRegression",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "31c5e6178aed5a763fc69972a5f4875e51f3ad87",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/31c5e6178aed5a763fc69972a5f4875e51f3ad87"
+        },
+        {
+          "path": "OpenUI",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "26c298350e2e2d9eff0a02f55fb2ab6d1a4c0366",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/26c298350e2e2d9eff0a02f55fb2ab6d1a4c0366"
+        },
+        {
+          "path": "ProductSplit",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "18dbdc7d4c51de96bcf2a21c3a4c0afdebce8994",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/18dbdc7d4c51de96bcf2a21c3a4c0afdebce8994"
+        },
+        {
+          "path": "Runtime",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "adad5e6efb69f0daab5b5729ccf18497016ca7f1",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+        },
+        {
+          "path": "SDK",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "75b6a1b5bbb9d3a9440978b174c1946fc527a879",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/75b6a1b5bbb9d3a9440978b174c1946fc527a879"
+        },
+        {
+          "path": "ScriptingCompiler",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0610a620c52ee70f4820ae4e4656eefc93c260ff",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0610a620c52ee70f4820ae4e4656eefc93c260ff"
+        },
+        {
+          "path": "ScriptingReference",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e8002cbb47b7e95368805abfb97017b4611655b",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0e8002cbb47b7e95368805abfb97017b4611655b"
+        },
+        {
+          "path": "Skills",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5967e7aacd8cf95670855d60741801d002c6cb8d",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/5967e7aacd8cf95670855d60741801d002c6cb8d"
+        },
+        {
+          "path": "Tests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "38522a6ca0ca6162ae1caba792507d362af8c745",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/38522a6ca0ca6162ae1caba792507d362af8c745"
+        },
+        {
+          "path": "Validation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a9dfdb7eafa18a82b9d9d3d55b884435553be538",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/a9dfdb7eafa18a82b9d9d3d55b884435553be538"
+        },
+        {
+          "path": "Widgets",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e04524d52391dc584a5e66599d4ceccdfbe0ff33",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e04524d52391dc584a5e66599d4ceccdfbe0ff33"
+        },
+        {
+          "path": "generate_acceptance_results.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f795034644027861db48438d119e43bf1ff7a364",
+          "size": 86793,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f795034644027861db48438d119e43bf1ff7a364"
+        },
+        {
+          "path": "validate-project-board.sh",
+          "mode": "100755",
+          "type": "blob",
+          "sha": "830231a8479d23b1b6cc86c17317d73b11289f81",
+          "size": 500,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/830231a8479d23b1b6cc86c17317d73b11289f81"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj",
+      "git": "2051e15063e899d4a55e0ebbd6e61d3982d7a1e5",
+      "entries": [
+        {
+          "path": "project.pbxproj",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+          "size": 292726,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f8b85a27b995bd8aebd2560f95725a25cd4195bc"
+        },
+        {
+          "path": "project.xcworkspace",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1df2b15b53512c20b9821d5ab6bf83cf84284b43",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/1df2b15b53512c20b9821d5ab6bf83cf84284b43"
+        },
+        {
+          "path": "xcshareddata",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7c71031788e18901fd13a05f65054fe9d0b0e12c",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/7c71031788e18901fd13a05f65054fe9d0b0e12c"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    },
+    {
+      "path": "Scripts/SDK",
+      "git": "75b6a1b5bbb9d3a9440978b174c1946fc527a879",
+      "entries": [
+        {
+          "path": "Fixtures",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "49bb6a55117e9778fa21add7fcba3350bec82d10",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/49bb6a55117e9778fa21add7fcba3350bec82d10"
+        },
+        {
+          "path": "application_products.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c3103d3c970222c6528cf14433d2c4570c2fd384",
+          "size": 4855,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c3103d3c970222c6528cf14433d2c4570c2fd384"
+        },
+        {
+          "path": "check_bridge_input_boundary.py",
+          "mode": "100755",
+          "type": "blob",
+          "sha": "664433d794b521178082e5b276330f2ff80cd875",
+          "size": 11902,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/664433d794b521178082e5b276330f2ff80cd875"
+        },
+        {
+          "path": "check_registry_identity_boundary.py",
+          "mode": "100755",
+          "type": "blob",
+          "sha": "e4e49107d8dea3af7d2fa8852fa72bd1020ca898",
+          "size": 12472,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e4e49107d8dea3af7d2fa8852fa72bd1020ca898"
+        },
+        {
+          "path": "generate_app_intents_resources.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+          "size": 10559,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3ee32a5a6f2fea36fe310db8f439da0916ea29fa"
+        },
+        {
+          "path": "generate_manifest.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "64082e5c9d42031335e609381aee48f329b3671c",
+          "size": 27167,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/64082e5c9d42031335e609381aee48f329b3671c"
+        },
+        {
+          "path": "install.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+          "size": 28245,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/591fc538e3718f4d13a7976aee41b5e5f20c2b44"
+        },
+        {
+          "path": "materialize_application_profile.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5f2bee2456c4b6cfba2a7aeadd2614d279dda35c",
+          "size": 27490,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5f2bee2456c4b6cfba2a7aeadd2614d279dda35c"
+        },
+        {
+          "path": "native_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1452ae391816d1b35fe20818816bf3df87889cb6",
+          "size": 57346,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1452ae391816d1b35fe20818816bf3df87889cb6"
+        },
+        {
+          "path": "rich_document.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "08db9e76e89342d227ee623d0aa5b65390708c17",
+          "size": 11584,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/08db9e76e89342d227ee623d0aa5b65390708c17"
+        },
+        {
+          "path": "tests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0b3022cc4eca4be67cebe46fdfabffd8ae2a792b",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0b3022cc4eca4be67cebe46fdfabffd8ae2a792b"
+        },
+        {
+          "path": "update_project.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+          "size": 43612,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/47db0d76467d53c62b8ba96d6d4decc3f5aeaf03"
+        },
+        {
+          "path": "verify_bundle_resources.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d3b2759e8af0750b6bcee87760cc0301749a1bda",
+          "size": 7440,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d3b2759e8af0750b6bcee87760cc0301749a1bda"
+        },
+        {
+          "path": "verify_miniapps_source_preservation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c82d67da1e3741ab2ffb2f6f1a992ac671205449",
+          "size": 6504,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c82d67da1e3741ab2ffb2f6f1a992ac671205449"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    },
+    {
+      "path": "Scripts/CI",
+      "git": "efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a",
+      "entries": [
+        {
+          "path": "AgentActivityHeaderChecks.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f104ae031bad8fa8259904026778f2d1fc27df16",
+          "size": 15872,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f104ae031bad8fa8259904026778f2d1fc27df16"
+        },
+        {
+          "path": "AgentActivityLifecycleChecks.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4e896dfa8e2cf7df421f21668a26d6b35881cb78",
+          "size": 7147,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4e896dfa8e2cf7df421f21668a26d6b35881cb78"
+        },
+        {
+          "path": "AppleSigning",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "74b82141e6d3ee864b5894bc46dacffb7c80bd48",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/74b82141e6d3ee864b5894bc46dacffb7c80bd48"
+        },
+        {
+          "path": "ChatRegressionValidation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "24aef897242fb7c51f6a26accf3f70becd5d2ec1",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/24aef897242fb7c51f6a26accf3f70becd5d2ec1"
+        },
+        {
+          "path": "ChatStreamBufferChecks.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ed483d5a0895d1ef56dbe08624095a52a0ebae5e",
+          "size": 3778,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ed483d5a0895d1ef56dbe08624095a52a0ebae5e"
+        },
+        {
+          "path": "ComposerValidation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f14620f9d42233736b7eb98e3e1d1aa65e9ffbd7",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/f14620f9d42233736b7eb98e3e1d1aa65e9ffbd7"
+        },
+        {
+          "path": "IntegrationValidation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b3975acf554d13248bc5f89d5d13e1097acf1e0b",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/b3975acf554d13248bc5f89d5d13e1097acf1e0b"
+        },
+        {
+          "path": "RuntimeContinuationChecks.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cf6daa8d2b130df8f9f028ecc9dcdefc5e50753c",
+          "size": 9412,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/cf6daa8d2b130df8f9f028ecc9dcdefc5e50753c"
+        },
+        {
+          "path": "SimulatorAcceptance",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "55cd4584e9bbbdef2e7789b8bd8c2eb25a7d149d",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/55cd4584e9bbbdef2e7789b8bd8c2eb25a7d149d"
+        },
+        {
+          "path": "SkillRuntimeContractChecks.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "90a0bc48f7a110ba1f1f8ecddd5fe92240137a60",
+          "size": 19839,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/90a0bc48f7a110ba1f1f8ecddd5fe92240137a60"
+        },
+        {
+          "path": "SkillRuntimeNodeCapabilityAdapterChecks.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4bbeea3d824eb9091fd95ff529ad08dc5b6c1ab3",
+          "size": 7094,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4bbeea3d824eb9091fd95ff529ad08dc5b6c1ab3"
+        },
+        {
+          "path": "Tests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2a603623206284ffd192f2b1d3fa1b2401fb81c0",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/2a603623206284ffd192f2b1d3fa1b2401fb81c0"
+        },
+        {
+          "path": "affected-validation-map.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d1c4d429ae5865aad5e51a28acdaf0cdabc5091",
+          "size": 83678,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/6d1c4d429ae5865aad5e51a28acdaf0cdabc5091"
+        },
+        {
+          "path": "analyze_performance_results.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130",
+          "size": 15603,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d4e6fe22c8480d650b722b2fa51f6f5de1b96130"
+        },
+        {
+          "path": "boot_motion_simulator.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c9a5b5274e09b16d9449b67ffd81bee761162574",
+          "size": 11190,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c9a5b5274e09b16d9449b67ffd81bee761162574"
+        },
+        {
+          "path": "build_manifest.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "14100f640c4dbd62149bbeeaefdbe2a88e2bea03",
+          "size": 15591,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/14100f640c4dbd62149bbeeaefdbe2a88e2bea03"
+        },
+        {
+          "path": "check_composer_domain.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fa773703df201af347b6d24fcd4b61ca9b67d124",
+          "size": 8381,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/fa773703df201af347b6d24fcd4b61ca9b67d124"
+        },
+        {
+          "path": "check_composer_layout.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c80b1fd262f8f72ec7a432f76bac8c86464efd16",
+          "size": 10457,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c80b1fd262f8f72ec7a432f76bac8c86464efd16"
+        },
+        {
+          "path": "check_source_hygiene.py",
+          "mode": "100755",
+          "type": "blob",
+          "sha": "b9d66b57ee23c8b657002b9e7e7a2e89df328b14",
+          "size": 10619,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b9d66b57ee23c8b657002b9e7e7a2e89df328b14"
+        },
+        {
+          "path": "create_scriptui_fixtures.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "520cad764f4dc9b320e48b65247f385989a4f93f",
+          "size": 3053,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/520cad764f4dc9b320e48b65247f385989a4f93f"
+        },
+        {
+          "path": "current_unit_xctestrun.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "21af208a965ea8081019289a640eff488ec104c0",
+          "size": 21135,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/21af208a965ea8081019289a640eff488ec104c0"
+        },
+        {
+          "path": "generate_performance_report.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8d740a17a5f86e4be30eb977c29c1508307513cc",
+          "size": 22940,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/8d740a17a5f86e4be30eb977c29c1508307513cc"
+        },
+        {
+          "path": "generate_provider_conformance_summary.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1802650c011c1414b73212615cef8c8c65c3d35d",
+          "size": 17552,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1802650c011c1414b73212615cef8c8c65c3d35d"
+        },
+        {
+          "path": "inspect_foundation_models_interface.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "33d0680a7cef00840689ae25913c0154406a53d6",
+          "size": 13922,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/33d0680a7cef00840689ae25913c0154406a53d6"
+        },
+        {
+          "path": "inspect_native_result.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b9238f64263e89f518103bc66bc8e484aaa0339d",
+          "size": 6952,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b9238f64263e89f518103bc66bc8e484aaa0339d"
+        },
+        {
+          "path": "observe_notification_os_delivery.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b2fa8058be79f96bd044bcb39e6ee18fa976f33e",
+          "size": 18899,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b2fa8058be79f96bd044bcb39e6ee18fa976f33e"
+        },
+        {
+          "path": "original-source-fixtures.xcfilelist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "628f9974d75ffd10137d54e259f44b97608e9241",
+          "size": 2482,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/628f9974d75ffd10137d54e259f44b97608e9241"
+        },
+        {
+          "path": "owned_simulator_receipts.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5916371131f92b62d759ccb4aaca173d4c39b7c0",
+          "size": 12380,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5916371131f92b62d759ccb4aaca173d4c39b7c0"
+        },
+        {
+          "path": "plan_affected_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f9363862414865316ae83288da3eb53fb64ca6cd",
+          "size": 84434,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f9363862414865316ae83288da3eb53fb64ca6cd"
+        },
+        {
+          "path": "prepare_calendar_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "508409661fe475806162221c258d98ce0558c88e",
+          "size": 4558,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/508409661fe475806162221c258d98ce0558c88e"
+        },
+        {
+          "path": "prepare_markdown_consumer_closure.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b6b83a30bc363cc1fa988744e94e86eb05025f6d",
+          "size": 5237,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b6b83a30bc363cc1fa988744e94e86eb05025f6d"
+        },
+        {
+          "path": "prepare_original_source_fixtures.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "748ac07572b5d0b28c157c8478aab3dc92ee9d47",
+          "size": 3828,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/748ac07572b5d0b28c157c8478aab3dc92ee9d47"
+        },
+        {
+          "path": "probe_simulator_environment.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ee8cf3b38a87c904316b7d4de760b7be1356672",
+          "size": 1985,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3ee8cf3b38a87c904316b7d4de760b7be1356672"
+        },
+        {
+          "path": "retain_app_intents_metadata.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "12a580bcaf87c98fb5da8f2c76b262b1f27f9f05",
+          "size": 1884,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/12a580bcaf87c98fb5da8f2c76b262b1f27f9f05"
+        },
+        {
+          "path": "runtime-command-coverage-manifest.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "13e0c9266890aa525b78c2c0db0cdf4091e155a0",
+          "size": 47184,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/13e0c9266890aa525b78c2c0db0cdf4091e155a0"
+        },
+        {
+          "path": "select_installed_simulator.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5136693ca97a7c2daf9425f56194b78111788b0c",
+          "size": 5501,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5136693ca97a7c2daf9425f56194b78111788b0c"
+        },
+        {
+          "path": "select_stable_xcode.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dae108410eb539603159e45e29e45d4f6cf80a91",
+          "size": 1605,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/dae108410eb539603159e45e29e45d4f6cf80a91"
+        },
+        {
+          "path": "simulator_test_allowance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "44f2b71c0befe0e954af6461a1c7ad1a647cebc3",
+          "size": 670,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/44f2b71c0befe0e954af6461a1c7ad1a647cebc3"
+        },
+        {
+          "path": "skill_runtime_contract_checks.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dd23e275187fb0c197a723ef84d38bc7aac35677",
+          "size": 4564,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/dd23e275187fb0c197a723ef84d38bc7aac35677"
+        },
+        {
+          "path": "stage_a2ui_schemas.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee9ce2c26dd7c60ae107da06eef7990cd8fded0b",
+          "size": 4080,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ee9ce2c26dd7c60ae107da06eef7990cd8fded0b"
+        },
+        {
+          "path": "stage_chat_code_fence_proof.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "360146784bf7a666e95b832627871bae4c660ccb",
+          "size": 4261,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/360146784bf7a666e95b832627871bae4c660ccb"
+        },
+        {
+          "path": "stage_chat_diagnostics_proof.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eb772631ca09eac3bf2503527ba40f78cff4f27e",
+          "size": 2781,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/eb772631ca09eac3bf2503527ba40f78cff4f27e"
+        },
+        {
+          "path": "stage_live_provider_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a1afe5e5bc0a81886e22ac94f4a1955f18c77f95",
+          "size": 10188,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a1afe5e5bc0a81886e22ac94f4a1955f18c77f95"
+        },
+        {
+          "path": "stage_modular_headers.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a9054b6746e55f475e2e36e88b58fb2a801639e6",
+          "size": 27878,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a9054b6746e55f475e2e36e88b58fb2a801639e6"
+        },
+        {
+          "path": "stage_scriptui_fixtures.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0fee361a30870bb93ca7441e86bd2b3382194304",
+          "size": 8377,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0fee361a30870bb93ca7441e86bd2b3382194304"
+        },
+        {
+          "path": "stage_simulator_fixtures.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a4f020b96b76e73cdb250278ecf569d52f5815e",
+          "size": 12458,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/6a4f020b96b76e73cdb250278ecf569d52f5815e"
+        },
+        {
+          "path": "test_foundation_models_availability_inspector.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f29a1530f0c0ceaf0c60ae54fdffdffb157cb44f",
+          "size": 5213,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f29a1530f0c0ceaf0c60ae54fdffdffb157cb44f"
+        },
+        {
+          "path": "test_generate_provider_conformance_summary.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b37f43f7962d6fee14cef4f384321253ffec790f",
+          "size": 17442,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b37f43f7962d6fee14cef4f384321253ffec790f"
+        },
+        {
+          "path": "test_prepare_calendar_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e98225f8615ddcc633f14cb1041dcb0c040b4f0e",
+          "size": 1077,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e98225f8615ddcc633f14cb1041dcb0c040b4f0e"
+        },
+        {
+          "path": "ui_viewport_cohorts.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "346a8e7ddd7e145fb583a95954f58626a1b53e0e",
+          "size": 1311,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/346a8e7ddd7e145fb583a95954f58626a1b53e0e"
+        },
+        {
+          "path": "ui_viewport_cohorts.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1ceb9c024267e6a1e88e61487507140b155a6a93",
+          "size": 9881,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1ceb9c024267e6a1e88e61487507140b155a6a93"
+        },
+        {
+          "path": "validate_chat_localization.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ff7dc48807f2497fb554022c9f4a88b10dfae5d",
+          "size": 9246,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5ff7dc48807f2497fb554022c9f4a88b10dfae5d"
+        },
+        {
+          "path": "validate_command_coverage.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f81c8f6b075e3293260420983cc178d4209b11f0",
+          "size": 12667,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f81c8f6b075e3293260420983cc178d4209b11f0"
+        },
+        {
+          "path": "verify_agent_run_read_cache.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "52088d0b0de82bb6d5e25e0e1fd0fe326031fd36",
+          "size": 5819,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/52088d0b0de82bb6d5e25e0e1fd0fe326031fd36"
+        },
+        {
+          "path": "verify_chat_stream_buffer.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1aec46c27eb536f5727393c5d7c4c4eff56bb775",
+          "size": 1922,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1aec46c27eb536f5727393c5d7c4c4eff56bb775"
+        },
+        {
+          "path": "verify_exact_json_vendor.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a220077dfe1121570b709809f392207ed530d364",
+          "size": 2387,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a220077dfe1121570b709809f392207ed530d364"
+        },
+        {
+          "path": "verify_nativescript_test_log.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f66555b4509762d0e3dbdba46b617f8444f82d6d",
+          "size": 2641,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f66555b4509762d0e3dbdba46b617f8444f82d6d"
+        },
+        {
+          "path": "verify_runtime_memory_entitlements.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "115eb8ab8d449ae0adb99be57bc613e9531c78b2",
+          "size": 2498,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/115eb8ab8d449ae0adb99be57bc613e9531c78b2"
+        },
+        {
+          "path": "verify_sdk_native_locked_inputs.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d4773e2a74f8d7fef689e5a90dcc7d939682f05",
+          "size": 6691,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1d4773e2a74f8d7fef689e5a90dcc7d939682f05"
+        },
+        {
+          "path": "verify_selected_tests.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b19ac545b8ef1310456318c3b47076e01fa01779",
+          "size": 2000,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b19ac545b8ef1310456318c3b47076e01fa01779"
+        },
+        {
+          "path": "verify_signed_release.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d23b1c487529130a4b347e56ec30e814c37c637b",
+          "size": 10075,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d23b1c487529130a4b347e56ec30e814c37c637b"
+        },
+        {
+          "path": "verify_testflight_build.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "24526417d1073de7ced96cf9d3963dbef1887a7d",
+          "size": 9078,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/24526417d1073de7ced96cf9d3963dbef1887a7d"
+        },
+        {
+          "path": "write_diagnostics_build_provenance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0fcf14a0e7e4855123937600d91dab41223bfa8c",
+          "size": 3893,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0fcf14a0e7e4855123937600d91dab41223bfa8c"
+        },
+        {
+          "path": "xcode_cache_inputs.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ede9452251e82eab7cbd3b98951b4f1dd6472c55",
+          "size": 10059,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ede9452251e82eab7cbd3b98951b4f1dd6472c55"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    },
+    {
+      "path": "AI_HLY/Downstream",
+      "git": "b3fb6e94aaa3cf7af20b2ba25a5e80b5ed77b77b",
+      "entries": [
+        {
+          "path": "AgentActivity",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cf6a5ddf188efb3dca046d285e3fe6705b08ed2d",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/cf6a5ddf188efb3dca046d285e3fe6705b08ed2d"
+        },
+        {
+          "path": "AgentDiagnostics",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2522a84ab1de8cfab76e8f38e71123e77bf51088",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/2522a84ab1de8cfab76e8f38e71123e77bf51088"
+        },
+        {
+          "path": "AgentSkills",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "90dd4786cc535061c1ad2f547fdcd5169617097b",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/90dd4786cc535061c1ad2f547fdcd5169617097b"
+        },
+        {
+          "path": "Agents",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1"
+        },
+        {
+          "path": "CanonicalAdapters",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ce64da6dcd9030087c901accc2320041c89b9947",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ce64da6dcd9030087c901accc2320041c89b9947"
+        },
+        {
+          "path": "CanonicalShadow",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "595225826f345fd3bbc8ceaa98bde008e3ae4c57",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/595225826f345fd3bbc8ceaa98bde008e3ae4c57"
+        },
+        {
+          "path": "CanonicalTools",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "78514f4fd48d8be87472c40aa87fd7a4fe6679da",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/78514f4fd48d8be87472c40aa87fd7a4fe6679da"
+        },
+        {
+          "path": "ChatCore",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "76fcc40c380aebdd113fa2dfc3b36e253ad4740b",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/76fcc40c380aebdd113fa2dfc3b36e253ad4740b"
+        },
+        {
+          "path": "ChatInput",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4e376f61698cf3b73a8b3ab90339b8b31776e858",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/4e376f61698cf3b73a8b3ab90339b8b31776e858"
+        },
+        {
+          "path": "ChatPresentation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3d5de1038de992635309d17fa56c319952f23cf0",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/3d5de1038de992635309d17fa56c319952f23cf0"
+        },
+        {
+          "path": "Compatibility",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e82577b2aa91fa7c9f011e0b4c2273d17761461e",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e82577b2aa91fa7c9f011e0b4c2273d17761461e"
+        },
+        {
+          "path": "EmbeddedResults",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "32a2f7671e6542fdabec5ac3a9036977a83d98e2",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/32a2f7671e6542fdabec5ac3a9036977a83d98e2"
+        },
+        {
+          "path": "HostServices",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b8cea936b8560c7abd045285a1afcb699eefb2c1",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/b8cea936b8560c7abd045285a1afcb699eefb2c1"
+        },
+        {
+          "path": "MCP",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "05eb690034c076996a2f021163924c81efb5ec21",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/05eb690034c076996a2f021163924c81efb5ec21"
+        },
+        {
+          "path": "MiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f734c92803607a3a989f401b8e05d91892621929",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/f734c92803607a3a989f401b8e05d91892621929"
+        },
+        {
+          "path": "NativeScript",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3145d20ecbf33040e663c09e4016de9e6e7fae10",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/3145d20ecbf33040e663c09e4016de9e6e7fae10"
+        },
+        {
+          "path": "ProductSplit",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2c7aeaf4aae51ca8c79c99e3fb6ffc35619ebe52",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/2c7aeaf4aae51ca8c79c99e3fb6ffc35619ebe52"
+        },
+        {
+          "path": "ProductSplitIntegration",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fddf8842e6387c69e3be75f79c9cc56f8e228847",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/fddf8842e6387c69e3be75f79c9cc56f8e228847"
+        },
+        {
+          "path": "RuntimeCore",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/60d9e18044abf0f0d4950b24ea676dcdff1fccf4"
+        },
+        {
+          "path": "SDK",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "30784a2e7b08b15b52c42fd4d16aaad96aaf73a2",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/30784a2e7b08b15b52c42fd4d16aaad96aaf73a2"
+        },
+        {
+          "path": "Scripting",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "28f62fbc7b0a7726548ebc66b2bc4518ca96db3a",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/28f62fbc7b0a7726548ebc66b2bc4518ca96db3a"
+        },
+        {
+          "path": "ScriptingPlatform",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f5a6007684b9124d1feb44bc7aae26bb8e730276",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/f5a6007684b9124d1feb44bc7aae26bb8e730276"
+        },
+        {
+          "path": "SharedConversations",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "aac849d5459279233dfc700a6a7c8114f2a537ab",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/aac849d5459279233dfc700a6a7c8114f2a537ab"
+        },
+        {
+          "path": "SystemIntegrations",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e12a59cd41764fdb1764be5f0bee0793129213d3",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e12a59cd41764fdb1764be5f0bee0793129213d3"
+        },
+        {
+          "path": "TorahStudy",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9c8e1de79d5bc2b2146bd833a62482ceb11dea17",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/9c8e1de79d5bc2b2146bd833a62482ceb11dea17"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    },
+    {
+      "path": "Scripts/ProductSplit",
+      "git": "18dbdc7d4c51de96bcf2a21c3a4c0afdebce8994",
+      "entries": [
+        {
+          "path": "BuildIO",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "84f1adede2beb4c6dbd35eec7394ea9a45797be9",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/84f1adede2beb4c6dbd35eec7394ea9a45797be9"
+        },
+        {
+          "path": "ExternalModalBridgeFixture.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ce9a40317cd7a634744d6476b56febbad5fc06f4",
+          "size": 3222,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ce9a40317cd7a634744d6476b56febbad5fc06f4"
+        },
+        {
+          "path": "Fixtures",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b198f403e0b07f814d25d0e9e6d5494cb37e21ad",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/b198f403e0b07f814d25d0e9e6d5494cb37e21ad"
+        },
+        {
+          "path": "LOCAL_DISTRIBUTION_PROFILES.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b17fa09eb2f8ceb74eaa85ca1721921a050b3b6d",
+          "size": 9137,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b17fa09eb2f8ceb74eaa85ca1721921a050b3b6d"
+        },
+        {
+          "path": "NativeScriptPackageWindowBridgeFixture.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "465b3424297d6c40e17657dd414ae89874c00971",
+          "size": 7195,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/465b3424297d6c40e17657dd414ae89874c00971"
+        },
+        {
+          "path": "NativeScriptWindowBridgeFixture.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "13227982bd6b31d197a402af1b78ae87f1af0e40",
+          "size": 5391,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/13227982bd6b31d197a402af1b78ae87f1af0e40"
+        },
+        {
+          "path": "Tests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "67dfb39f04a9c39565a5cc9649af49f36e75fe91",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/67dfb39f04a9c39565a5cc9649af49f36e75fe91"
+        },
+        {
+          "path": "audit_cross_app_identity.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "09ec4748a870e1b8d270d3f165d59dd1a38e041e",
+          "size": 3524,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/09ec4748a870e1b8d270d3f165d59dd1a38e041e"
+        },
+        {
+          "path": "audit_release_resources.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "036b30dbdf1a65581bb2597463fa838078212a33",
+          "size": 17057,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/036b30dbdf1a65581bb2597463fa838078212a33"
+        },
+        {
+          "path": "bind_local_distribution_profiles.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "88f2545e751576859a190ef136811e77186a9db4",
+          "size": 10994,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/88f2545e751576859a190ef136811e77186a9db4"
+        },
+        {
+          "path": "capture_evidence.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d6af969e4efc13310a864eafa41a2fd0fe23b76f",
+          "size": 7643,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d6af969e4efc13310a864eafa41a2fd0fe23b76f"
+        },
+        {
+          "path": "capture_swift_module_provenance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3cead9e6c65edb44ceeb3a574f6fb029aaa85e08",
+          "size": 14031,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3cead9e6c65edb44ceeb3a574f6fb029aaa85e08"
+        },
+        {
+          "path": "export_cross_app_simulator.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "49ae1abc04238d2e47448f1357fa49f748ed7fa6",
+          "size": 6529,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/49ae1abc04238d2e47448f1357fa49f748ed7fa6"
+        },
+        {
+          "path": "extension_inventory.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "size": 4427,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f13116eae553fe5bca6ed98bd12dbf8b6c0588d0"
+        },
+        {
+          "path": "local_apple_resource_audit.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "60f73bbf6e8c821d3da1bab812314a21a44ff2b8",
+          "size": 5860,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/60f73bbf6e8c821d3da1bab812314a21a44ff2b8"
+        },
+        {
+          "path": "miniapps_extensions.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+          "size": 9346,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/09e05621651e6d3fd74e8c3fa83fa0a80836f39f"
+        },
+        {
+          "path": "observe_liveactivity_lifecycle.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9592bd8c09c3a192fd8e150ab733a6a3977889c1",
+          "size": 48746,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9592bd8c09c3a192fd8e150ab733a6a3977889c1"
+        },
+        {
+          "path": "observe_runtime_image_origin.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5997de38541b86f589ed72a98cbbc4510e23919e",
+          "size": 43046,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5997de38541b86f589ed72a98cbbc4510e23919e"
+        },
+        {
+          "path": "observe_share_translation_surfaces.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "65e01145bbc2d06665161273251fd0a8a0dc7d78",
+          "size": 38887,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/65e01145bbc2d06665161273251fd0a8a0dc7d78"
+        },
+        {
+          "path": "observe_shortcut_concurrency.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "51673768bab0659b74a8c7b693b3ba1bb81cd6fa",
+          "size": 38746,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/51673768bab0659b74a8c7b693b3ba1bb81cd6fa"
+        },
+        {
+          "path": "observe_shortcut_long_running.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ffd2d640ee4e024449d5f2dc5af59ddc59683280",
+          "size": 44208,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ffd2d640ee4e024449d5f2dc5af59ddc59683280"
+        },
+        {
+          "path": "observe_shortcut_migration.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "db0b01b82cbc51b38504b2ff6a32b5d0490d840a",
+          "size": 21091,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/db0b01b82cbc51b38504b2ff6a32b5d0490d840a"
+        },
+        {
+          "path": "observe_shortcut_native_lists.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d5b9f0ae92fb5af148b74518df1fe5adc98e675d",
+          "size": 33694,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d5b9f0ae92fb5af148b74518df1fe5adc98e675d"
+        },
+        {
+          "path": "observe_shortcut_surfaces.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "11ec981ffc85bdb0c08745ed1631a76bda3685f2",
+          "size": 69559,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/11ec981ffc85bdb0c08745ed1631a76bda3685f2"
+        },
+        {
+          "path": "observe_studio_editor.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "65184f2d50d43fccc0c12ab5a8d6fab6fbb44159",
+          "size": 36178,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/65184f2d50d43fccc0c12ab5a8d6fab6fbb44159"
+        },
+        {
+          "path": "observe_studio_gallery.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9967b6c977429d687e47b1a5c9f1d1c7558e6864",
+          "size": 33457,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9967b6c977429d687e47b1a5c9f1d1c7558e6864"
+        },
+        {
+          "path": "observe_widget_action_surfaces.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a9331f3515b883a255297d353ffd2961535060eb",
+          "size": 28963,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a9331f3515b883a255297d353ffd2961535060eb"
+        },
+        {
+          "path": "observe_widget_components.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4ddb759e3962d9eb6c74a849016f16fa79c1e33e",
+          "size": 34243,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4ddb759e3962d9eb6c74a849016f16fa79c1e33e"
+        },
+        {
+          "path": "observe_widget_families.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "06e17f2a51957f2dd338e2e439f6652187dbb2ad",
+          "size": 26054,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/06e17f2a51957f2dd338e2e439f6652187dbb2ad"
+        },
+        {
+          "path": "observe_widget_layout.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "60f6bcf7ba2fe8ca4cc46b306923a25b05a7d7ac",
+          "size": 27303,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/60f6bcf7ba2fe8ca4cc46b306923a25b05a7d7ac"
+        },
+        {
+          "path": "observe_widget_state.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b2eef37a8c9bbd49b2bb78ab2f2cc44415fabc92",
+          "size": 32330,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b2eef37a8c9bbd49b2bb78ab2f2cc44415fabc92"
+        },
+        {
+          "path": "observe_widget_voiceover.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "24ae952ce6e5c26e7f22db57e148dd6e2c30e1d1",
+          "size": 25391,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/24ae952ce6e5c26e7f22db57e148dd6e2c30e1d1"
+        },
+        {
+          "path": "paired_extra26.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6",
+          "size": 33979,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6"
+        },
+        {
+          "path": "parity_inventory.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4082df1b87b928c27511e19ddef0a8cff07cbb9f",
+          "size": 12984,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4082df1b87b928c27511e19ddef0a8cff07cbb9f"
+        },
+        {
+          "path": "prepare_authoring_fixture.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8539982fbdaca2360aff8b7abb9c6422648a96c2",
+          "size": 3460,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/8539982fbdaca2360aff8b7abb9c6422648a96c2"
+        },
+        {
+          "path": "prepare_signed_products.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "51444925380e876c6fefea095ee0586d119aa570",
+          "size": 20137,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/51444925380e876c6fefea095ee0586d119aa570"
+        },
+        {
+          "path": "prepare_widget_fixtures.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fc3e8f869ec964932f5dc6a7dc0919bf88d4cb85",
+          "size": 15458,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/fc3e8f869ec964932f5dc6a7dc0919bf88d4cb85"
+        },
+        {
+          "path": "probe_xcode_miniapps_groups.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a5931a7744dae063faa4aa8c5ae5c918121e2e31",
+          "size": 11313,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a5931a7744dae063faa4aa8c5ae5c918121e2e31"
+        },
+        {
+          "path": "provenance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4dfa4c2ed04d0f8384158044a584f4c304465423",
+          "size": 4781,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4dfa4c2ed04d0f8384158044a584f4c304465423"
+        },
+        {
+          "path": "reconcile_miniapps_extension_ids.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0f195a2e4c0b9c847de8d997615960e883b370cc",
+          "size": 9581,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0f195a2e4c0b9c847de8d997615960e883b370cc"
+        },
+        {
+          "path": "register_miniapps_bundle.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "09596fadb119ee3374083d22373750d4ff62ed02",
+          "size": 11848,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/09596fadb119ee3374083d22373750d4ff62ed02"
+        },
+        {
+          "path": "resolve_signing_profiles.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "69f7a86dd18fd211c1d202fda399d8bfc6d5c9ca",
+          "size": 15066,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/69f7a86dd18fd211c1d202fda399d8bfc6d5c9ca"
+        },
+        {
+          "path": "restore_host_proof.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d72b92a7053236b291efe93cabb9c763c29aaa3f",
+          "size": 40823,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d72b92a7053236b291efe93cabb9c763c29aaa3f"
+        },
+        {
+          "path": "reuse_cross_app_native_proof.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e294b8545bf918c1f5bc6f291b960f93ec42c990",
+          "size": 29169,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e294b8545bf918c1f5bc6f291b960f93ec42c990"
+        },
+        {
+          "path": "run_native_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1e9edbb46752ec5b555c1665854376cd665b941e",
+          "size": 84164,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1e9edbb46752ec5b555c1665854376cd665b941e"
+        },
+        {
+          "path": "run_paired_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+          "size": 123158,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+        },
+        {
+          "path": "run_portable.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "08067eab0afbd6dc549a365527bb2dc51b07ae18",
+          "size": 10946,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/08067eab0afbd6dc549a365527bb2dc51b07ae18"
+        },
+        {
+          "path": "shortcut_migration_contract.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9a28712bee174d932a6bd86239b4a3753422f14d",
+          "size": 23282,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9a28712bee174d932a6bd86239b4a3753422f14d"
+        },
+        {
+          "path": "signing_profile_preflight.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1f30ce5088495f3c2b8828df00992e0d7505fb78",
+          "size": 37632,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1f30ce5088495f3c2b8828df00992e0d7505fb78"
+        },
+        {
+          "path": "simulator_entitlements.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+          "size": 3658,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0"
+        },
+        {
+          "path": "stage_external_modal_fixture.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e481482fd4f9654cf680b7dac2b8e3538dcc1fbb",
+          "size": 4068,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e481482fd4f9654cf680b7dac2b8e3538dcc1fbb"
+        },
+        {
+          "path": "stage_nativescript_window_fixture.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "53dffb1fb093a460b84fbd100222097bbd995399",
+          "size": 5250,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/53dffb1fb093a460b84fbd100222097bbd995399"
+        },
+        {
+          "path": "studio_source_input.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "49e1fb01f807c3518e46e6f8d18f162de84a0493",
+          "size": 9443,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/49e1fb01f807c3518e46e6f8d18f162de84a0493"
+        },
+        {
+          "path": "test_local_distribution_profiles.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "000f16c4b8af4c4eabefd3227c6ae7a944d10742",
+          "size": 14664,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/000f16c4b8af4c4eabefd3227c6ae7a944d10742"
+        },
+        {
+          "path": "test_local_miniapps_profiles.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "308f0e5a3795f608365f6d6c0db62fd1f1f93de3",
+          "size": 8474,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/308f0e5a3795f608365f6d6c0db62fd1f1f93de3"
+        },
+        {
+          "path": "test_local_profile_binding.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2491dba78f8adeb3e491a183ccb1489a57f2b8bd",
+          "size": 9914,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/2491dba78f8adeb3e491a183ccb1489a57f2b8bd"
+        },
+        {
+          "path": "test_restore_host_proof.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1f2b63275cf8cabb705e95e826f6428ed0be9daf",
+          "size": 53143,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1f2b63275cf8cabb705e95e826f6428ed0be9daf"
+        },
+        {
+          "path": "test_reuse_cross_app_localization_delta.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "96cd4576c2da99cfca5da6aa13ce9499a87039a5",
+          "size": 5150,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/96cd4576c2da99cfca5da6aa13ce9499a87039a5"
+        },
+        {
+          "path": "test_run_paired_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "adb80d2a3430d8498c1cd86aca989d382940e466",
+          "size": 19171,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/adb80d2a3430d8498c1cd86aca989d382940e466"
+        },
+        {
+          "path": "test_signed_product_bundles.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "71612b88f475e442d3e9ed899b3e9ceb601f826b",
+          "size": 4847,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/71612b88f475e442d3e9ed899b3e9ceb601f826b"
+        },
+        {
+          "path": "test_signing_profiles.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2c0453fd74d1f6a1772064bd5bcdff3cb0348b49",
+          "size": 33232,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/2c0453fd74d1f6a1772064bd5bcdff3cb0348b49"
+        },
+        {
+          "path": "test_simulator_entitlements.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0abaf30527f8ae29c3836dbe06197af7649b3a74",
+          "size": 3175,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0abaf30527f8ae29c3836dbe06197af7649b3a74"
+        },
+        {
+          "path": "upgrade_shortcut_migration.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4ec18a6dc6bcde001b50c97a55fb3f7a7431f037",
+          "size": 18993,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4ec18a6dc6bcde001b50c97a55fb3f7a7431f037"
+        },
+        {
+          "path": "verify_inventory.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eb56d943e2c0f43a1816a1687e2f3158374ac25a",
+          "size": 1624,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/eb56d943e2c0f43a1816a1687e2f3158374ac25a"
+        },
+        {
+          "path": "verify_miniapps_share_profile.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e18feebf8e328403f584cd5680e8a2845a7515b8",
+          "size": 8929,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e18feebf8e328403f584cd5680e8a2845a7515b8"
+        },
+        {
+          "path": "verify_targets.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26",
+          "size": 15726,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d9d7092c8fc4ffc8b606d48218b232e6070a6b26"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation",
+      "git": "b3975acf554d13248bc5f89d5d13e1097acf1e0b",
+      "entries": [
+        {
+          "path": "AGENT_SDK_CONSUMER_LAYOUT.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5e4f164895feb851401b394fff433134bf155c70",
+          "size": 8812,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5e4f164895feb851401b394fff433134bf155c70"
+        },
+        {
+          "path": "MiniAppsBootstrapTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee0ae3cfa28471dcb06eb60661f1087edc227979",
+          "size": 2096,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ee0ae3cfa28471dcb06eb60661f1087edc227979"
+        },
+        {
+          "path": "MiniAppsProviderUITests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c2393c7e3dd2eedfeb1bbfa93799a920638d4223",
+          "size": 3898,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c2393c7e3dd2eedfeb1bbfa93799a920638d4223"
+        },
+        {
+          "path": "extract_target.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6e23e103e6ba85570e18e11bd6fb7adbabdd7636",
+          "size": 5770,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/6e23e103e6ba85570e18e11bd6fb7adbabdd7636"
+        },
+        {
+          "path": "miniapps_provider_sources.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ce8ff445972a2500208d4bdb27e2ee4e91ab921e",
+          "size": 10993,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ce8ff445972a2500208d4bdb27e2ee4e91ab921e"
+        },
+        {
+          "path": "native_metadata_tooling.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd3be3c624dd0098169c98f8e823fc5ad4a9d1c9",
+          "size": 9140,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/bd3be3c624dd0098169c98f8e823fc5ad4a9d1c9"
+        },
+        {
+          "path": "original_native",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0ee1f4e10c07776d44971b6c158dbb3102be4d5e",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0ee1f4e10c07776d44971b6c158dbb3102be4d5e"
+        },
+        {
+          "path": "prepare_ai_cache_mac_dependencies.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "15d5c3955806412089bcfb1868e6fa4ca96c49f7",
+          "size": 12435,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/15d5c3955806412089bcfb1868e6fa4ca96c49f7"
+        },
+        {
+          "path": "prepare_bootstrap_proof.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e0d855799ff2feef288a304c20c395fa8baaec65",
+          "size": 1326,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e0d855799ff2feef288a304c20c395fa8baaec65"
+        },
+        {
+          "path": "prepare_ordinary_scriptui.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c6c117a426a454a9b0bab1e586717a95c3c757a",
+          "size": 1572,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9c6c117a426a454a9b0bab1e586717a95c3c757a"
+        },
+        {
+          "path": "project_graph.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4c9f175b12098eb488ec23968073a28d89072d9c",
+          "size": 26577,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4c9f175b12098eb488ec23968073a28d89072d9c"
+        },
+        {
+          "path": "resolve_agent_sdk_locks.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e5af1cf3366ad4d27001fef6995ff294952a0112",
+          "size": 6967,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e5af1cf3366ad4d27001fef6995ff294952a0112"
+        },
+        {
+          "path": "resolve_skill_format_app.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "199d199ce1d8c69058cbc81150458d0e789335d3",
+          "size": 4843,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/199d199ce1d8c69058cbc81150458d0e789335d3"
+        },
+        {
+          "path": "reuse_native_header_ios_build.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f4bf10e7c4afede66c96aabe845bc7b1804df748",
+          "size": 8842,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f4bf10e7c4afede66c96aabe845bc7b1804df748"
+        },
+        {
+          "path": "reuse_native_tool_baseline.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ad277fdc636bb99f83dd46e1acc1702a945427c9",
+          "size": 7964,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ad277fdc636bb99f83dd46e1acc1702a945427c9"
+        },
+        {
+          "path": "run.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b2043417a07e4bdeb8b316ac985f9505b31fdf3d",
+          "size": 6741,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b2043417a07e4bdeb8b316ac985f9505b31fdf3d"
+        },
+        {
+          "path": "run_a2ui.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c6b7b572b5f28f6f6655a959be0b5e41da067f92",
+          "size": 6677,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c6b7b572b5f28f6f6655a959be0b5e41da067f92"
+        },
+        {
+          "path": "run_agent_sdk.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "49113d1d2829552b97736743545a2939e71b8a01",
+          "size": 13062,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/49113d1d2829552b97736743545a2939e71b8a01"
+        },
+        {
+          "path": "run_cache_app_native.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f1b94c9c95b263ffbd942c6f8222d446b72798b8",
+          "size": 27741,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f1b94c9c95b263ffbd942c6f8222d446b72798b8"
+        },
+        {
+          "path": "run_cache_native.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1640c6f66b461e3c88c3e93ee5b1967a573691d6",
+          "size": 6792,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1640c6f66b461e3c88c3e93ee5b1967a573691d6"
+        },
+        {
+          "path": "run_chat_markdown_consumer.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "38d51754dea1efde393f64539ca8c47dba1ee645",
+          "size": 6871,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/38d51754dea1efde393f64539ca8c47dba1ee645"
+        },
+        {
+          "path": "run_host_mcp_wire_comparison.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "91a842545db805b9c28b7960845fed016b6ff312",
+          "size": 25958,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/91a842545db805b9c28b7960845fed016b6ff312"
+        },
+        {
+          "path": "run_host_schema.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cb10f184fa5d47e384de61371f86012b4c618d9d",
+          "size": 8796,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/cb10f184fa5d47e384de61371f86012b4c618d9d"
+        },
+        {
+          "path": "run_native_tool_candidate.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a4b44d30a09980ec2c489ec8380e23871eecc541",
+          "size": 19368,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a4b44d30a09980ec2c489ec8380e23871eecc541"
+        },
+        {
+          "path": "run_native_tool_pin_build.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0005b154a3b8057b1907eb1acc95cce7aa0cc777",
+          "size": 13230,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0005b154a3b8057b1907eb1acc95cce7aa0cc777"
+        },
+        {
+          "path": "run_navigation_transition.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5050155223f988a029f7bba9aa9d0cff326e8d20",
+          "size": 6339,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5050155223f988a029f7bba9aa9d0cff326e8d20"
+        },
+        {
+          "path": "run_original_native.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d0700ed1cdc91864b67da6c2d5a62545022debac",
+          "size": 47184,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d0700ed1cdc91864b67da6c2d5a62545022debac"
+        },
+        {
+          "path": "run_original_native_local_gauge.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "acc4a7cc75b64686aeb70e65e0cc44d527cffa14",
+          "size": 37734,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/acc4a7cc75b64686aeb70e65e0cc44d527cffa14"
+        },
+        {
+          "path": "run_presentation_sdk.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "970ffb54ef92cada32ac8350e8e2197ffb0127ff",
+          "size": 3025,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/970ffb54ef92cada32ac8350e8e2197ffb0127ff"
+        },
+        {
+          "path": "run_provider.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e1ae0fa0ea16d2b4ba4e2f601e9634aad799f616",
+          "size": 10655,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e1ae0fa0ea16d2b4ba4e2f601e9634aad799f616"
+        },
+        {
+          "path": "run_stop_continuation_delta.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ada80474cc569b8a89f05782414e42d22fea56c6",
+          "size": 17380,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ada80474cc569b8a89f05782414e42d22fea56c6"
+        },
+        {
+          "path": "swift_ai_sdk_pin.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bccdb24589fd31b807d22092e58cd8fe931fa82a",
+          "size": 1660,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/bccdb24589fd31b807d22092e58cd8fe931fa82a"
+        },
+        {
+          "path": "test_native_metadata_tooling.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cb5044761d5db020a1a64d74b46435635bac9e75",
+          "size": 5793,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/cb5044761d5db020a1a64d74b46435635bac9e75"
+        },
+        {
+          "path": "test_project_graph.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f716930d20117b41f89bc123456e8c7ae24578fa",
+          "size": 14275,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f716930d20117b41f89bc123456e8c7ae24578fa"
+        },
+        {
+          "path": "validate.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "afc0524ab2e74ced50d4bd8bef34f0c14046e887",
+          "size": 4902,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/afc0524ab2e74ced50d4bd8bef34f0c14046e887"
+        },
+        {
+          "path": "verify_agent_sdk.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "427fb6dc11d097b8f0f3feb17b5827447a0faf64",
+          "size": 4289,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/427fb6dc11d097b8f0f3feb17b5827447a0faf64"
+        },
+        {
+          "path": "verify_cache_app_tests.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "121db25293daf9cc17bdedfe51d1b0e82024c8dc",
+          "size": 11790,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/121db25293daf9cc17bdedfe51d1b0e82024c8dc"
+        },
+        {
+          "path": "verify_native_tool_bridge_recheck.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8ea6a4224644e13f9a47b6f8aed9ca5db9cce067",
+          "size": 26868,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/8ea6a4224644e13f9a47b6f8aed9ca5db9cce067"
+        },
+        {
+          "path": "verify_native_tool_cancellation_recheck.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bddee6c1aea0f649452c735b1e580b5d8ffe6157",
+          "size": 26063,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/bddee6c1aea0f649452c735b1e580b5d8ffe6157"
+        },
+        {
+          "path": "verify_native_tool_candidate.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e8041b8b844fbb637e40269c1e6efbfaded79041",
+          "size": 15102,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e8041b8b844fbb637e40269c1e6efbfaded79041"
+        },
+        {
+          "path": "verify_native_tool_header_recheck.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dc835e413fadf99cbd5911034ce24a2270d85320",
+          "size": 12936,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/dc835e413fadf99cbd5911034ce24a2270d85320"
+        },
+        {
+          "path": "verify_native_tool_pin_build.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "585e57f1de392898de6edad70efeea14a8f17038",
+          "size": 23215,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/585e57f1de392898de6edad70efeea14a8f17038"
+        },
+        {
+          "path": "verify_results.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "04f6b1363b1cd6ec890cab3c112482b0500b0f4c",
+          "size": 2258,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/04f6b1363b1cd6ec890cab3c112482b0500b0f4c"
+        },
+        {
+          "path": "verify_stop_continuation_delta.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "70cb3c7910926105e02461f09e69da5b8783166e",
+          "size": 6334,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/70cb3c7910926105e02461f09e69da5b8783166e"
+        },
+        {
+          "path": "xcresult_to_xunit.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4afca76e76f3f02a6144bab0fb204c17a6cca204",
+          "size": 2301,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4afca76e76f3f02a6144bab0fb204c17a6cca204"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    },
+    {
+      "path": "Scripts/SDK/tests",
+      "git": "0b3022cc4eca4be67cebe46fdfabffd8ae2a792b",
+      "entries": [
+        {
+          "path": "rich_document.test.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ed5c578d3e855ad6e70ee170fb3ca243a734ec89",
+          "size": 7095,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ed5c578d3e855ad6e70ee170fb3ca243a734ec89"
+        },
+        {
+          "path": "test_app_intents_install.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+          "size": 7715,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f768d453f4260ea36d813ab8ea3ff425549fc6e0"
+        },
+        {
+          "path": "test_application_external_packages.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9d8d1f125c8a6f203b827ce9fbd56dc4163aaa1a",
+          "size": 1661,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9d8d1f125c8a6f203b827ce9fbd56dc4163aaa1a"
+        },
+        {
+          "path": "test_application_profile.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "44723617722dcc9b1629aa22dda28923cd2daa4e",
+          "size": 25266,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/44723617722dcc9b1629aa22dda28923cd2daa4e"
+        },
+        {
+          "path": "test_bundle_resources.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee40d2ad5d2b3fcc59c416f84757d3819df4ea69",
+          "size": 6591,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ee40d2ad5d2b3fcc59c416f84757d3819df4ea69"
+        },
+        {
+          "path": "test_dynamic_package_boundaries.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1fc1469b9f5ff0670f614e324baa3e2e1e64b497",
+          "size": 18146,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1fc1469b9f5ff0670f614e324baa3e2e1e64b497"
+        },
+        {
+          "path": "test_host_link_ownership.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "65becadf8508e97e5980a09f39b2110bda122613",
+          "size": 23972,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/65becadf8508e97e5980a09f39b2110bda122613"
+        },
+        {
+          "path": "test_install.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+          "size": 22628,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0ed534a534762aa3e216d42d69dd50b3b5f5ada6"
+        },
+        {
+          "path": "test_manifest_receipt.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f4100435c07c2ea78894da111cc252eccebe6936",
+          "size": 3418,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f4100435c07c2ea78894da111cc252eccebe6936"
+        },
+        {
+          "path": "test_miniapps_hosted_link_ownership.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "370b4ebda60d8f9ac2b954139b34edeb73d58445",
+          "size": 6963,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/370b4ebda60d8f9ac2b954139b34edeb73d58445"
+        },
+        {
+          "path": "test_native_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f05753d80e05a4214d0691299018712bd6de7b42",
+          "size": 40173,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f05753d80e05a4214d0691299018712bd6de7b42"
+        },
+        {
+          "path": "test_native_authoring_provenance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b2d1e1e2a1b95c30821a8d7bc6c87d6c00b83797",
+          "size": 19608,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b2d1e1e2a1b95c30821a8d7bc6c87d6c00b83797"
+        },
+        {
+          "path": "test_native_provenance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f795307c354233b4f413ab6c014a1cb1654d01f3",
+          "size": 17336,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f795307c354233b4f413ab6c014a1cb1654d01f3"
+        },
+        {
+          "path": "test_platform_dependencies.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f5d10693d71ddb83ea9f35b234259eec2bfcf5c7",
+          "size": 1259,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f5d10693d71ddb83ea9f35b234259eec2bfcf5c7"
+        },
+        {
+          "path": "test_system_extension_targets.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a1b9359d07bc299bd1100ae6eff1eb7f7aa99bc2",
+          "size": 14930,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a1b9359d07bc299bd1100ae6eff1eb7f7aa99bc2"
+        },
+        {
+          "path": "test_widget_cxx_imports.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "87a0fb491c3063f8a5c37c6399d01a465bf8f2c6",
+          "size": 12213,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/87a0fb491c3063f8a5c37c6399d01a465bf8f2c6"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform",
+      "git": "f5a6007684b9124d1feb44bc7aae26bb8e730276",
+      "entries": [
+        {
+          "path": "HanlinAppleDeviceSnapshotProvider.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3637e84bed65a1c3627571bf4491b6e4cdd88716",
+          "size": 3578,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3637e84bed65a1c3627571bf4491b6e4cdd88716"
+        },
+        {
+          "path": "HanlinInstalledMiniAppEntity.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7dcbaf77d67eb7e1ba0bdd41299a6a3541951b47",
+          "size": 8150,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/7dcbaf77d67eb7e1ba0bdd41299a6a3541951b47"
+        },
+        {
+          "path": "HanlinMiniAppAssistantAIService.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a7a81524a33662d99b62cb78b1a1059932c33dd4",
+          "size": 27214,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a7a81524a33662d99b62cb78b1a1059932c33dd4"
+        },
+        {
+          "path": "HanlinMiniAppAssistantToolRuntime.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d9c960387c361d820d98165dbfba4c2646a7ae5c",
+          "size": 10922,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d9c960387c361d820d98165dbfba4c2646a7ae5c"
+        },
+        {
+          "path": "HanlinMiniAppCaptureCoordinator.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "758aa85e342b65c2d44d81fb79a2fc935e0f6e69",
+          "size": 15879,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/758aa85e342b65c2d44d81fb79a2fc935e0f6e69"
+        },
+        {
+          "path": "HanlinMiniAppCaptureInbox.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e51224ec69c70daef76da20982275d17b0bdd5b8",
+          "size": 8317,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e51224ec69c70daef76da20982275d17b0bdd5b8"
+        },
+        {
+          "path": "HanlinMiniAppSpotlightIndex.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "261f6dcda198282dacc02952277e949c5bf13fbd",
+          "size": 18547,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/261f6dcda198282dacc02952277e949c5bf13fbd"
+        },
+        {
+          "path": "HanlinMiniAppSystemCatalog.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1609716e393108f8eebcac533c29424334745057",
+          "size": 5277,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1609716e393108f8eebcac533c29424334745057"
+        },
+        {
+          "path": "HanlinMiniAppSystemEntrypointsView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a08a9a77c57e9ce36bc8d88c407dc73448ce2d4a",
+          "size": 10883,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a08a9a77c57e9ce36bc8d88c407dc73448ce2d4a"
+        },
+        {
+          "path": "HanlinNodeMobileScriptingCompiler.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0b03e649e9d89df51418484ce1d0c8356e9cae84",
+          "size": 10223,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0b03e649e9d89df51418484ce1d0c8356e9cae84"
+        },
+        {
+          "path": "HanlinNotificationApplicationDelegate.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "64ee71d64b7619a0a2c8919e8672567f297196a6",
+          "size": 8546,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/64ee71d64b7619a0a2c8919e8672567f297196a6"
+        },
+        {
+          "path": "HanlinScriptingApplicationRuntimeBridge.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2d41fe6d790974568e070523a2a62a1793dfee0e",
+          "size": 5164,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/2d41fe6d790974568e070523a2a62a1793dfee0e"
+        },
+        {
+          "path": "HanlinScriptingAssistantProviderAdapter.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f11b17b43dd747f4596dae3922d3d8b71d3fe1b9",
+          "size": 19576,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f11b17b43dd747f4596dae3922d3d8b71d3fe1b9"
+        },
+        {
+          "path": "HanlinScriptingPlatform+PackageBundles.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9f85f922796662f9a306c7bc276c1e32ac576c30",
+          "size": 5685,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9f85f922796662f9a306c7bc276c1e32ac576c30"
+        },
+        {
+          "path": "HanlinScriptingPlatform+SystemOperations.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f157e199cd6f38f7a8495e48c80c8c138107a0f2",
+          "size": 12944,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f157e199cd6f38f7a8495e48c80c8c138107a0f2"
+        },
+        {
+          "path": "HanlinScriptingPlatform.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a461028a26706e67961a235f4c4cc7678762e39",
+          "size": 187516,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/6a461028a26706e67961a235f4c4cc7678762e39"
+        },
+        {
+          "path": "HanlinScriptingPlatformAIIntegration.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "676425d211ef44b56f877390ee03e9c6c282369b",
+          "size": 5000,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/676425d211ef44b56f877390ee03e9c6c282369b"
+        },
+        {
+          "path": "HanlinScriptingSystemUI.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3edcc935c3da61db300db89dd67d1891d8913111",
+          "size": 22919,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3edcc935c3da61db300db89dd67d1891d8913111"
+        },
+        {
+          "path": "MiniAppImportDiagnosticsView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9dab301d33a82d3dba2ea9de3a0eb573d979feb2",
+          "size": 8309,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9dab301d33a82d3dba2ea9de3a0eb573d979feb2"
+        },
+        {
+          "path": "ScriptingPackageCardView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3d5af82776f04377723b8da4a9ca6abd5f8e5009",
+          "size": 1302,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3d5af82776f04377723b8da4a9ca6abd5f8e5009"
+        },
+        {
+          "path": "ScriptingPackageCenterViews.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e4ca3e88a7de86e126f75a7dc43cd2ad91ed5de2",
+          "size": 36357,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e4ca3e88a7de86e126f75a7dc43cd2ad91ed5de2"
+        }
+      ],
+      "complete": true,
+      "gitHashReconstructed": true
+    }
+  ],
+  "paths": [
+    {
+      "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+      "mode": "100644",
+      "git": "a1b9359d07bc299bd1100ae6eff1eb7f7aa99bc2",
+      "bytes": 14930,
+      "proposedGit": "c40ec3862b79c61d215af7c7f2c6a3435febc7f0",
+      "overlay": true
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "mode": "100644",
+      "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+      "bytes": 43612,
+      "proposedGit": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+      "overlay": false
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "mode": "100644",
+      "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "bytes": 4427,
+      "proposedGit": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "overlay": false
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "mode": "100644",
+      "git": "4c9f175b12098eb488ec23968073a28d89072d9c",
+      "bytes": 26577,
+      "proposedGit": "4c9f175b12098eb488ec23968073a28d89072d9c",
+      "overlay": false
+    },
+    {
+      "path": "Scripts/ProductSplit/register_miniapps_bundle.py",
+      "mode": "100644",
+      "git": "09596fadb119ee3374083d22373750d4ff62ed02",
+      "bytes": 11848,
+      "proposedGit": "09596fadb119ee3374083d22373750d4ff62ed02",
+      "overlay": false
+    },
+    {
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "mode": "100644",
+      "git": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26",
+      "bytes": 15726,
+      "proposedGit": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26",
+      "overlay": false
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "mode": "100644",
+      "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+      "bytes": 292726,
+      "proposedGit": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+      "overlay": false
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift",
+      "mode": "100644",
+      "git": "261f6dcda198282dacc02952277e949c5bf13fbd",
+      "bytes": 18547,
+      "proposedGit": "261f6dcda198282dacc02952277e949c5bf13fbd",
+      "overlay": false
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "git": "6a461028a26706e67961a235f4c4cc7678762e39",
+      "bytes": 187516,
+      "proposedGit": "6a461028a26706e67961a235f4c4cc7678762e39",
+      "overlay": false
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+      "mode": "100644",
+      "git": "e4ca3e88a7de86e126f75a7dc43cd2ad91ed5de2",
+      "bytes": 36357,
+      "proposedGit": "e4ca3e88a7de86e126f75a7dc43cd2ad91ed5de2",
+      "overlay": false
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift",
+      "mode": "100644",
+      "git": "a08a9a77c57e9ce36bc8d88c407dc73448ce2d4a",
+      "bytes": 10883,
+      "proposedGit": "a08a9a77c57e9ce36bc8d88c407dc73448ce2d4a",
+      "overlay": false
+    }
+  ],
+  "inputs": {
+    "git": "4527b47002ff11fe080b2e4c148ca8ca8d5f14dd",
+    "bytes": 16043,
+    "sha256": "2cc909790de98a6e788fe53fddcad2ed5d1c8977b7f87c59fa689d07fd3d5c83"
+  },
+  "totals": {
+    "files": 11,
+    "logicalBytes": 664665,
+    "sourceEntries": 21,
+    "retainedCopies": 9,
+    "retainedCopyBytes": 460703,
+    "gitBodies": 2,
+    "gitBytes": 203962
+  },
+  "publisher": {
+    "source": {
+      "git": "5e40f4eb5bc5f2bc606fdb86cb87e427b84e445b",
+      "bytes": 31218,
+      "sha256": "f5febd8461e30e867b6166bccbcfabee90baf0568fd25b7fbb8ac65f053134b1"
+    },
+    "author": {
+      "git": "a270dd3b6b33d22c8b39d1850ce0ed8afb01f5ee",
+      "bytes": 3529,
+      "sha256": "a09b287db4b6a3ec33826a37ec7b37e18ed6175877c7164a079d7e7258dd9a07"
+    },
+    "peer": {
+      "git": "d44e50f215e956e8f5870a1f2811c5e8aa2f72a2",
+      "bytes": 38618,
+      "sha256": "6fe38dce6b1941c5c5cd7274753a528bad7065c77db192f9dd89a2872e3c1549"
+    },
+    "inverse": {
+      "git": "59c2cc1c8a7efcb66437b32552a80e76c5746531",
+      "bytes": 17737,
+      "sha256": "ae9a290d683745b91880c06a83765f007ca3e9ea0df82b11c93e85429c180415"
+    },
+    "forward": true,
+    "reverse": true,
+    "groups": [
+      {
+        "index": 1,
+        "pre": "ef2a06c445ea6c29ff3a0f8e56e1f4bf58b953c4",
+        "post": "1044e3cbc00474fa6f41b36a19f66bc4a4d0562f",
+        "oldBytes": 120,
+        "newBytes": 123,
+        "offset": 113011
+      },
+      {
+        "index": 2,
+        "pre": "1044e3cbc00474fa6f41b36a19f66bc4a4d0562f",
+        "post": "8b0d2647550fea93518161a6a2d12d2a6c36ae03",
+        "oldBytes": 97,
+        "newBytes": 112,
+        "offset": 113253
+      },
+      {
+        "index": 3,
+        "pre": "8b0d2647550fea93518161a6a2d12d2a6c36ae03",
+        "post": "55f7d3d11a464a9211cedfeacda6a4da07547dbe",
+        "oldBytes": 0,
+        "newBytes": 1245,
+        "offset": 114110
+      },
+      {
+        "index": 4,
+        "pre": "55f7d3d11a464a9211cedfeacda6a4da07547dbe",
+        "post": "c6209905f54601165aa8cb99ef5f4e569774b4f8",
+        "oldBytes": 104,
+        "newBytes": 1649,
+        "offset": 126879
+      },
+      {
+        "index": 5,
+        "pre": "c6209905f54601165aa8cb99ef5f4e569774b4f8",
+        "post": "781c61bf5b22e2ae2b59e08f45adcbb3d553d31d",
+        "oldBytes": 117,
+        "newBytes": 323,
+        "offset": 128648
+      },
+      {
+        "index": 6,
+        "pre": "781c61bf5b22e2ae2b59e08f45adcbb3d553d31d",
+        "post": "56785a78d6120b747753f43e7209875b10b8f3ce",
+        "oldBytes": 76,
+        "newBytes": 105,
+        "offset": 130587
+      },
+      {
+        "index": 7,
+        "pre": "56785a78d6120b747753f43e7209875b10b8f3ce",
+        "post": "6a461028a26706e67961a235f4c4cc7678762e39",
+        "oldBytes": 73,
+        "newBytes": 185,
+        "offset": 131950
+      }
+    ],
+    "protections": [
+      {
+        "name": "existingImports",
+        "bytes": 589,
+        "sha256": "4b79574cd06a05cb1c7550675825c44d23a85824335a8bc00ada86caee3235eb",
+        "currentLines": [
+          1,
+          24
+        ],
+        "candidateOffsetUTF8": 0,
+        "exact": true
+      },
+      {
+        "name": "currentSessionOwnerConstruction",
+        "bytes": 6340,
+        "sha256": "400f636398301db97dba25cb9fef53ac72d8c90f3051e502f0a99dca315e18dd",
+        "currentLines": [
+          343,
+          464
+        ],
+        "candidateOffsetUTF8": 16228,
+        "exact": true
+      },
+      {
+        "name": "sessionAndTransferPublicationOwnership",
+        "bytes": 3138,
+        "sha256": "8ec43d297c0360c6c953d1d206f73a088cca6024c8d51582102f4e376f5a55ba",
+        "currentLines": [
+          2207,
+          2260
+        ],
+        "candidateOffsetUTF8": 109873,
+        "exact": true
+      },
+      {
+        "name": "nativeWidgetPayloadValidation",
+        "bytes": 745,
+        "sha256": "b95c84b32700a4fc33ea232bf4137a700fba6b8fa32af8fa39706b8b995b3fd9",
+        "currentLines": [
+          2264,
+          2273
+        ],
+        "candidateOffsetUTF8": 113365,
+        "exact": true
+      },
+      {
+        "name": "keyboardAndNotificationScope",
+        "bytes": 984,
+        "sha256": "4c9121c053d98c6d6030a3343dcf80f2816ec77b93d170ccc19ed7a6012a760c",
+        "currentLines": [
+          2275,
+          2289
+        ],
+        "candidateOffsetUTF8": 115438,
+        "exact": true
+      },
+      {
+        "name": "translationSourceBehavior",
+        "bytes": 3959,
+        "sha256": "653933c14e901b4ad460c029f565fef2c3d05bb005b4fbcccc1f461c108db3f2",
+        "currentLines": [
+          2291,
+          2350
+        ],
+        "candidateOffsetUTF8": 116466,
+        "exact": true
+      },
+      {
+        "name": "entrypointAndWidgetSelection",
+        "bytes": 6345,
+        "sha256": "b8328430950fc44c1fa50384c26776be5726cd5f83819f6c61fcfe35e87d3e0c",
+        "currentLines": [
+          2352,
+          2443
+        ],
+        "candidateOffsetUTF8": 120443,
+        "exact": true
+      },
+      {
+        "name": "actionSelection",
+        "bytes": 1443,
+        "sha256": "9ad24c025382f92a1999d0520a8df4f00355d4ca55133db2ef1b8e483dfa5539",
+        "currentLines": [
+          2452,
+          2470
+        ],
+        "candidateOffsetUTF8": 129144,
+        "exact": true
+      },
+      {
+        "name": "uniqueRealHostHandler",
+        "bytes": 1117,
+        "sha256": "9814a75b24b1f9154757824c3bb6bd24ae27088579932da3eebda93fe64d9bb4",
+        "currentLines": [
+          2474,
+          2487
+        ],
+        "candidateOffsetUTF8": 130833,
+        "exact": true
+      },
+      {
+        "name": "legacyCompiledPublication",
+        "bytes": 4172,
+        "sha256": "af8e54cffb8649e873a3c8a5e6fdbf540e1288d82190df1f42850bfbd6d1e30a",
+        "currentLines": [
+          2493,
+          2558
+        ],
+        "candidateOffsetUTF8": 132217,
+        "exact": true
+      },
+      {
+        "name": "packageFailureAndRetainedWidgetPublication",
+        "bytes": 6737,
+        "sha256": "3cc3ad6f0377564cf332232a6b387d41bcb50028100ff62b98e45d975184ce46",
+        "currentLines": [
+          2559,
+          2704
+        ],
+        "candidateOffsetUTF8": 136389,
+        "exact": true
+      }
+    ],
+    "selectedPublicationSpan": {
+      "beforeOffsetUTF8": 141266,
+      "afterOffsetUTF8": 144421,
+      "bytes": 709,
+      "sha256": "813234480d37ecf5ad4d7cbf1a71898c88725fd1037340bcd8b1c4382dce1e02",
+      "wholeExact": true,
+      "body": "        WidgetCenter.shared.reloadTimelines(ofKind: HanlinWidgetActionExecutor.widgetKind)\n            ControlCenter.shared.reloadControls(ofKind: HanlinScriptWidgetControlCatalog.buttonKind)\n            ControlCenter.shared.reloadControls(ofKind: HanlinScriptWidgetControlCatalog.toggleKind)\n        }\n        if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct {\n            #if DEBUG || HANLIN_TESTING\n            trace(\"system-entrypoints.begin\")\n            #endif\n            await HanlinMiniAppSystemEntrypoints.shared.reconcile(packages: installedPackages, platform: self)\n            #if DEBUG || HANLIN_TESTING\n            trace(\"system-entrypoints.returned\")\n            #endif\n        }"
+    },
+    "oldId": {
+      "git": "ef2a06c445ea6c29ff3a0f8e56e1f4bf58b953c4",
+      "bytes": 184361,
+      "sha256": "4709f2bc5d8f51d054b4feae1b4a7670efd126aaba443ebacf4b37b4ac8168f7"
+    },
+    "newId": {
+      "git": "6a461028a26706e67961a235f4c4cc7678762e39",
+      "bytes": 187516,
+      "sha256": "2cbdec05f34ffe5a9e7926eb5c3f9b7449f4902d720398f68f74bea739bdc942"
+    }
+  },
+  "fixture": {
+    "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+    "current": "a1b9359d07bc299bd1100ae6eff1eb7f7aa99bc2",
+    "proposed": "c40ec3862b79c61d215af7c7f2c6a3435febc7f0",
+    "peer": "1e206727dfbcfa5e2adb7985213fa4a3267bf7b7",
+    "whole55SitesPreserved": true
+  },
+  "deltaFromFrozen5206": {
+    "onlyProductInputChange": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+    "oldGit": "ef2a06c445ea6c29ff3a0f8e56e1f4bf58b953c4",
+    "newGit": "6a461028a26706e67961a235f4c4cc7678762e39",
+    "addedBytes": 3155,
+    "priorTotal": 661510,
+    "currentTotal": 664665,
+    "other10IdentitiesExact": true,
+    "physicalNineCopyTwoGitIsSeparateFromOnlyOneCandidateOverlay": true
+  },
+  "supersededInputDraft": {
+    "git": "c05566e639776a0b1a8b000cfec318ad8ef62898",
+    "bytes": 15731,
+    "sha256": "78d179f53d4ada026a7928d03e493a7385f0de7d3987f2a5ef011ecd8c4393db"
+  },
+  "limits": {
+    "productionFilesChangedByThisPacket": false,
+    "hostCalls": 0,
+    "testsExecuted": 0,
+    "treeRefChanges": 0,
+    "currentSourceOnly": true,
+    "configuredHostAndSQCAdoption": false
+  }
+}

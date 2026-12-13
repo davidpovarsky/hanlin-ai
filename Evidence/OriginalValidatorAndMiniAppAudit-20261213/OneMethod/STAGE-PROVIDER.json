@@ -1,0 +1,44 @@
+{
+  "schema": "root.one-validator-stage-provider-envelope.v1",
+  "invocation": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_d9371d7904a92eba",
+    "interpreter": "python3",
+    "sudo": false,
+    "timeout": 60,
+    "cleanup": true,
+    "filename": "one_validator_materialize_01.py",
+    "background": true,
+    "notify_resend": false,
+    "notify_telegram": false
+  },
+  "submittedSourceGit": "b0830f520bebd58993e73361d16907ad522b9cb5",
+  "provider": {
+    "ok": true,
+    "job": {
+      "id": "job_f0511155a344",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1797165681.7916477,
+      "started_at": "2026-12-13T12:41:21.826378+00:00",
+      "finished_at": "2026-12-13T12:41:25.196261+00:00",
+      "duration_s": 3.37,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 60,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"receiptPath\": \"/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/evidence/materialization.json\", \"receiptIdentity\": {\"bytes\": 65388, \"git\": \"526f0887b8cc04bef11e1328cb46743050fe417c\", \"sha256\": \"97e8398f633c5ee6bc23d9cce8fcb2702f1508301a0e9a47de207d0beacce173\"}, \"status\": \"MATERIALIZED_EXACT11_ORIGINAL_ONE_NOT_RUN\", \"controller\": {\"pid\": 692650, \"state\": \"R\", \"ppid\": 512, \"pgid\": 692650, \"sid\": 692650, \"startTicks\": 5502745, \"rssBytes\": 20688896, \"subreaper\": true, \"pythonOptimize\": 0, \"pythonVersion\": \"3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\"}, \"sourceFiles\": 11, \"sourceBytes\": 664665, \"fetchedUniqueBlobs\": 2, \"elapsedSeconds\": 2.9341677789998357, \"familyAbsent\": true, \"maxSampledControllerAndFamilyRSSBytes\": 39530496, \"maximumObservedAllocatedBytes\": 1089536, \"errors\": []}"
+    }
+  },
+  "sourceAttribution": "Exact API submitted control; no independent physical provider-script hash claimed."
+}
