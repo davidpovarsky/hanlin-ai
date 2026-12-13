@@ -368,7 +368,8 @@ extension ExpoHostServicesAdapter {
             guard !dbl.isNaN, !dbl.isInfinite else {
                 throw HanlinHostServiceError.invalidRequest("NaN and Infinity are not valid Hanlin numeric values")
             }
-            if floor(dbl) == dbl && dbl >= Double(Int64.min) && dbl <= Double(Int64.max) {
+            if floor(dbl) == dbl && dbl >= Double(Int64.min) && dbl <= Double(Int64.max),
+               dbl < Double(Int64.max) || n.uint64Value <= UInt64(Int64.max) {
                 return .integer(n.int64Value)
             }
             return try HanlinValue.finiteNumber(dbl)
