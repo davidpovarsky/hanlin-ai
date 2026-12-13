@@ -564,6 +564,7 @@ struct OpenUILocalPreviewTests {
            let identifier = object.perform(getter)?.takeUnretainedValue() as? String {
             return identifier
         }
+        guard object.responds(to: NSSelectorFromString("accessibilityIdentifierBlock")) else { return nil }
         return object.accessibilityIdentifierBlock?()
     }
 
@@ -582,9 +583,11 @@ struct OpenUILocalPreviewTests {
                 for child in view.subviews { if let found = find(child) { return found } }
             }
             let accessibilityChildren = object.accessibilityElements
-                ?? object.accessibilityElementsBlock?() ?? []
+                ?? (object.responds(to: NSSelectorFromString("accessibilityElementsBlock"))
+                    ? object.accessibilityElementsBlock?() : nil) ?? []
             let automationChildren = object.automationElements
-                ?? object.automationElementsBlock?() ?? []
+                ?? (object.responds(to: NSSelectorFromString("automationElementsBlock"))
+                    ? object.automationElementsBlock?() : nil) ?? []
             for child in accessibilityChildren + automationChildren {
                 if let child = child as? NSObject, let found = find(child) { return found }
             }
@@ -1281,9 +1284,12 @@ struct OpenUILocalPreviewTests {
             node["identifier"] = accessibilityIdentifier(of: object) ?? ""
             node["identifierProtocolConformance"] = object is any UIAccessibilityIdentification
             node["identifierGetterAvailable"] = object.responds(to: identifierGetter)
-            node["identifierBlockAvailable"] = object.accessibilityIdentifierBlock != nil
-            node["accessibilityElementsBlockAvailable"] = object.accessibilityElementsBlock != nil
-            node["automationElementsBlockAvailable"] = object.automationElementsBlock != nil
+            node["identifierBlockAvailable"] = object.responds(to: NSSelectorFromString("accessibilityIdentifierBlock"))
+                && object.accessibilityIdentifierBlock != nil
+            node["accessibilityElementsBlockAvailable"] = object.responds(to: NSSelectorFromString("accessibilityElementsBlock"))
+                && object.accessibilityElementsBlock != nil
+            node["automationElementsBlockAvailable"] = object.responds(to: NSSelectorFromString("automationElementsBlock"))
+                && object.automationElementsBlock != nil
             if let view = object as? UIView {
                 node["frame"] = NSCoder.string(for: view.frame)
                 node["bounds"] = NSCoder.string(for: view.bounds)
@@ -1308,9 +1314,11 @@ struct OpenUILocalPreviewTests {
             let accessibilityGetterChildren = object.accessibilityElements
             let automationGetterChildren = object.automationElements
             let accessibilityElements = accessibilityGetterChildren
-                ?? object.accessibilityElementsBlock?() ?? []
+                ?? (object.responds(to: NSSelectorFromString("accessibilityElementsBlock"))
+                    ? object.accessibilityElementsBlock?() : nil) ?? []
             let automationElements = automationGetterChildren
-                ?? object.automationElementsBlock?() ?? []
+                ?? (object.responds(to: NSSelectorFromString("automationElementsBlock"))
+                    ? object.automationElementsBlock?() : nil) ?? []
             nodes[nodeIndex]["publicAccessibilityGetterReturnedNil"] = accessibilityGetterChildren == nil
             nodes[nodeIndex]["publicAutomationGetterReturnedNil"] = automationGetterChildren == nil
             nodes[nodeIndex]["publicAccessibilityArrayCount"] = accessibilityElements.count
