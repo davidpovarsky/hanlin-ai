@@ -87,6 +87,19 @@ class ProjectGraphTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "SDK image ownership mismatch"):
             validate_agent_sdk_linkage(self.project, ROOT)
 
+    def test_miniapps_requires_exactly_one_host_contract_link(self):
+        phase = next(self.objects[key] for key in self.mini["buildPhases"]
+                     if self.objects[key]["isa"] == "PBXFrameworksBuildPhase")
+        contract = next(key for key in phase["files"]
+                        if self.objects.get(self.objects[key].get("productRef"), {}).get("productName")
+                        == "HanlinHostContracts")
+        phase["files"].remove(contract)
+        with self.assertRaisesRegex(AssertionError, "SDK image ownership mismatch"):
+            validate_agent_sdk_linkage(self.project, ROOT)
+        phase["files"].extend([contract, contract])
+        with self.assertRaisesRegex(AssertionError, "SDK image ownership mismatch"):
+            validate_agent_sdk_linkage(self.project, ROOT)
+
     def test_agent_sdk_does_not_leak_into_miniapps(self):
         core = next(key for key, value in self.objects.items()
                     if value.get("isa") == "XCSwiftPackageProductDependency" and value.get("productName") == "HanlinAgentCore")
