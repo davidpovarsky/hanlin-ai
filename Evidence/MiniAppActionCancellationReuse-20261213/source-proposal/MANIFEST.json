@@ -1,0 +1,154 @@
+{
+  "schema": "PLUGIN07_ORIGINAL_CORRECTION_PR68_ISOLATED_PROPOSAL_INTAKE_MANIFEST_V1",
+  "status": "SOURCE_ONLY_PROPOSED_OVERLAY_MAIN_SQC_ADOPTION_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "proposedBranch": "proposal/miniapp-action-cancellation-reuse-20261213-3be487f3",
+  "base": {
+    "commit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+    "tree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+    "soleParent": "59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd",
+    "pr": 68,
+    "prURL": "https://github.com/davidpovarsky/hanlin-ai/pull/68",
+    "freshPRHeadMatched": true
+  },
+  "absentEvidencePrefix": {
+    "path": "Evidence/MiniAppActionCancellationReuse-20261213",
+    "verifiedInTree": "81626238b37430984fab790b50bbfa2b6c3f17bf",
+    "existingEntries": [
+      {
+        "path": "SharePackageIngressReuse-20261213",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "62d2f8b81e39773f184a15831d17257d05cc674f"
+      }
+    ]
+  },
+  "existingPathPrecondition": {
+    "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "a2aa64e90c91ec70aa16a520f446400c81f56838",
+    "bytes": 5359,
+    "wholeEqualsOriginalParent": true
+  },
+  "nonSelfEntries": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 5566,
+      "gitBlob": "0a6f4e3253de96b8071c73607679edba71d96cd0",
+      "sha256": "5658849da42fe576b8cbd811bbbf51b52f8de5af89940c61c4f713223c894ce7",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 5359,
+        "gitBlob": "a2aa64e90c91ec70aa16a520f446400c81f56838",
+        "sha256": "6b759f6c21148cd3b0678b8f32e4c4e04c913aa0d646f2a2e705eb103f8de98e"
+      }
+    },
+    {
+      "path": "Evidence/MiniAppActionCancellationReuse-20261213/source-proposal/CORE-CAPSULE.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 48653,
+      "gitBlob": "0fc985c783afc3e0e746f18af08df435cef8b5f6",
+      "sha256": "8749a377d16bf16fc19937602ed57c24f4eab346dcd706df19381e8c7e0acb81",
+      "before": null
+    },
+    {
+      "path": "Evidence/MiniAppActionCancellationReuse-20261213/source-proposal/SOURCE-REUSE-HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "5ec27943c59432c9f8b78143b9b49cc459b3c988",
+      "bytes": 16609,
+      "sha256": "1865f8434b06d63f00329f680c5cc5242f09688790ca62837a54eb33cba65006",
+      "before": null
+    },
+    {
+      "path": "Evidence/MiniAppActionCancellationReuse-20261213/source-proposal/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "67e7dec19c8b035ba54f9839a04503641fa60d91",
+      "bytes": 3057,
+      "sha256": "923581b38ec873b6c9afa89d1b67075a7104202a4b043d71b9ca72ecb4890579",
+      "before": null
+    }
+  ],
+  "self": {
+    "path": "Evidence/MiniAppActionCancellationReuse-20261213/source-proposal/MANIFEST.json",
+    "mode": "100644",
+    "type": "blob",
+    "before": null,
+    "identityRule": "Use the complete immutable bytes of this manifest at this exact path; the separate final tree plan binds its Git/SHA256 identity and all five entries. No recursive self-hash or result-tree claim occurs inside this manifest."
+  },
+  "expectedDelta": {
+    "existingPathsModified": 1,
+    "newEvidenceFiles": 4,
+    "deletedPaths": 0,
+    "totalOverlayPaths": 5,
+    "sourceDelta": {
+      "hunks": 3,
+      "additions": 8,
+      "deletions": 4,
+      "netBytes": 207
+    },
+    "unrelatedProductWrites": 0
+  },
+  "inverse": {
+    "replaceExistingPathWith": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "a2aa64e90c91ec70aa16a520f446400c81f56838",
+      "bytes": 5359
+    },
+    "removeOnlyAddedPaths": [
+      "Evidence/MiniAppActionCancellationReuse-20261213/source-proposal/CORE-CAPSULE.json",
+      "Evidence/MiniAppActionCancellationReuse-20261213/source-proposal/SOURCE-REUSE-HANDOFF.json",
+      "Evidence/MiniAppActionCancellationReuse-20261213/source-proposal/README.md",
+      "Evidence/MiniAppActionCancellationReuse-20261213/source-proposal/MANIFEST.json"
+    ],
+    "pruneOnlyNewDirectories": [
+      "Evidence/MiniAppActionCancellationReuse-20261213/source-proposal",
+      "Evidence/MiniAppActionCancellationReuse-20261213"
+    ],
+    "retainExistingEvidenceTree": true
+  },
+  "originalAuthority": {
+    "commit": "d195c3d0f5647fa9a65023060612edc3520caf31",
+    "soleParent": "7c03877bdde8d2f77f9c1a54535579bf3e1b7f4f",
+    "postimage": "0a6f4e3253de96b8071c73607679edba71d96cd0",
+    "task": "1221194198451523",
+    "publicationComment": "1221434525990506",
+    "newImplementation": false,
+    "distinctAgentAuthor": null,
+    "agentAttributionAdded": false,
+    "adoptionOwner": "Main/SQC",
+    "courier": "Core9c19 as attributed by Root",
+    "heldScopes": [
+      "SDK0a",
+      "Main6508"
+    ]
+  },
+  "preservation": {
+    "originalPatchWholeForwardAndReverse": true,
+    "completeIDProtocolChanged": false,
+    "publicIDsAndJSONChanged": false,
+    "sevenOtherActorMethodIntervalsExact": true,
+    "broaderSourceSurvey": false,
+    "completeRecursiveTreeDuplicated": false,
+    "proofMethod": "The separate plan serializes the exact complete immediate entries of each changed tree, preserves every off-frontier entry, and reconstructs the original frontier under the strict inverse."
+  },
+  "execution": {
+    "compiler": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "runtime": "NOT_RUN",
+    "hostOperations": 0,
+    "treeWrites": 0,
+    "commitWrites": 0,
+    "refWrites": 0,
+    "prWrites": 0
+  },
+  "nextOwnerStep": "Root reviews the five-path overlay and changed tree frontier, then may create the isolated proposal. Main/SQC adoption remains separate and pending."
+}
