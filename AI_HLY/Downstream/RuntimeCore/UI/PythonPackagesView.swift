@@ -40,7 +40,17 @@ private final class PythonPackagesModel {
     }
     func update(_ item: PythonPackageRecord) { packageName = item.sourceRequirement ?? item.name; version = ""; install() }
     func uninstall(_ item: PythonPackageRecord) { run { try await AppRuntimeCore.shared.pythonPackages.uninstall(item); await self.reload() } }
-    func probe(_ item: PythonPackageRecord) { run { let result = try await AppRuntimeCore.shared.pythonPackages.probe(item); self.probeOutput = result.stdout + result.stderr } }
+    func probe(_ item: PythonPackageRecord) {
+        run {
+            let result = try await AppRuntimeCore.shared.pythonPackages.probe(item)
+            self.probeOutput = result.stdout + result.stderr
+            if result.wasCancelled { throw CancellationError() }
+            if result.didTimeOut { throw RuntimeCoreError.executionTimedOut }
+            guard result.exitCode == 0 else {
+                throw RuntimeCoreError.runtimeFailure(RuntimeL10n.string("Failed"))
+            }
+        }
+    }
     func cancel() { operation?.cancel(); message = RuntimeL10n.string("Cancellation requested; waiting for the active operation to stop.") }
 
     private func run(_ body: @escaping @MainActor () async throws -> Void) {
