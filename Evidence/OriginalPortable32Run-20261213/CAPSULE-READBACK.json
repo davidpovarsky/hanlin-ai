@@ -1,0 +1,1188 @@
+{
+  "actualPhysicalFilesInCapsule": 94,
+  "archiveExtracted": false,
+  "before": {
+    "atUTC": "2026-12-13T21:36:06.072825+00:00",
+    "availableRAMBytes": 9225056256,
+    "developmentDiskFreeBytes": 8567312384,
+    "transportDiskFreeBytes": 8567312384
+  },
+  "directoryCount": 30,
+  "elapsedReviewSeconds": 0.03405769700475503,
+  "everyMemberCRCAndFullHash": true,
+  "fileCount": 95,
+  "hostSourceReadOrMutation": false,
+  "inputReads": [
+    {
+      "bytes": 571674,
+      "git": "086a976d39659eab3a3dd764204284382f09ce9e",
+      "readExit": 0,
+      "role": "zip",
+      "seconds": 0.6359670840029139,
+      "sha256": "f91b46eddcd05029e609406b1cc2aabf9084c367f20f1e2bdc951ea0a05377e7"
+    },
+    {
+      "bytes": 58540,
+      "git": "067b53c3bbda56268318a782cf090bdbfbe193cf",
+      "readExit": 0,
+      "role": "witness",
+      "seconds": 0.4013134849956259,
+      "sha256": "3c0d2560ce74df99c245e352f00ab1b49b1a3709f0f7ff22566659a1553544df"
+    }
+  ],
+  "members": [
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "controllers/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "delivery-cache/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "delivery-tmp/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "evidence/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "evidence/fetch/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "evidence/paired-command-cases/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2775",
+      "path": "evidence/paired-command-cases/test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2775",
+      "path": "evidence/paired-command-cases/test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2775",
+      "path": "evidence/paired-command-cases/test_failed_minibuild_records_execution_without_starting_ai_or_ui/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2775",
+      "path": "evidence/paired-command-cases/test_failed_minibuild_records_execution_without_starting_ai_or_ui/acceptance/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "evidence/paired-command-cases/test_failed_minibuild_records_execution_without_starting_ai_or_ui/acceptance/swift-module-provenance/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2775",
+      "path": "evidence/paired-command-cases/test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2775",
+      "path": "evidence/paired-command-cases/test_launch_failure_is_not_reported_as_an_executed_build/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2775",
+      "path": "evidence/paired-command-cases/test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2775",
+      "path": "evidence/paired-command-cases/test_success_keeps_streamed_output_environment_and_completed_contract/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2775",
+      "path": "evidence/paired-command-cases/test_timeout_retains_partial_output_kills_child_and_preserves_minus_one/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/AI_HLYTests/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/HanlinMiniAppsTests/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/Packages/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/Packages/HanlinPlatform/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/Packages/HanlinPlatform/Tests/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/Scripts/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/Scripts/ProductSplit/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/Scripts/ProductSplit/Tests/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/docs/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/docs/two-wave-integration/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "source/docs/two-wave-integration/20261127/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o2700",
+      "path": "tmp/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "directory",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 58540,
+      "git": "067b53c3bbda56268318a782cf090bdbfbe193cf",
+      "mode": "0o600",
+      "path": "ROOT-CUSTODY.json",
+      "sha256": "3c0d2560ce74df99c245e352f00ab1b49b1a3709f0f7ff22566659a1553544df",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 32647,
+      "git": "64bf07c3c5084fe0f601c7c0d5a3dc982b4dc7f5",
+      "mode": "0o600",
+      "path": "controllers/run_original_portable32.py",
+      "sha256": "ec6bf1af9fec7aaa0118dc10313eca3f9bffde9a13739ca2b1b8d2c714a8b3f6",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 26752,
+      "git": "2cc937e8c67bcda3f609d8289a6d16d81d125dbc",
+      "mode": "0o600",
+      "path": "evidence/EXECUTION-INPUTS.json",
+      "sha256": "2623e20931903b6ca54b8c28d5ceb16c4862d0daec9423d1f8a73492d74c3b6c",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 2169,
+      "git": "dae98c05652b001746bf56fefedf16bf510592c6",
+      "mode": "0o600",
+      "path": "evidence/PYTHON-OBSERVATION.json",
+      "sha256": "033deb667684ca7b42b3a45c57d2dfd1e17ff0ece6cecbc6802c9b5eeeacdbbc",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 25387,
+      "git": "181d02dad1b2b5171816ddae7209b4e330a7ab99",
+      "mode": "0o600",
+      "path": "evidence/SOURCE-CLOSURE.json",
+      "sha256": "3a41ca5eb76e90285e920c3f59292431ebd8fb6d1be8507024802ee21b17f40d",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 35272,
+      "git": "6daf1aeaf5c9121bed35f7a48a7add0518bd0ce2",
+      "mode": "0o600",
+      "path": "evidence/fetch/181d02dad1b2b5171816ddae7209b4e330a7ab99.json",
+      "sha256": "e70cb827b22d7fcc19b51455bfa9013367609eced9fee1356dda8e6ec3fdb8d9",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/181d02dad1b2b5171816ddae7209b4e330a7ab99.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 5333,
+      "git": "af7ee9d2da5049a9114c9dbab0e47ebffd19b3af",
+      "mode": "0o600",
+      "path": "evidence/fetch/252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0.json",
+      "sha256": "789398caf873f21a89a5922d63e60381399cb3623aadbb2ec8166513e3d8a1a8",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 141347,
+      "git": "d8f978d4c744430150bad82ec38f06027220bd70",
+      "mode": "0o600",
+      "path": "evidence/fetch/2d88d78d6470285f25431ea578ec6de8786a5597.json",
+      "sha256": "435b45f16f5177479793d6017d9aa1a811b810d3aab30651fb1a28e24e99b5c9",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/2d88d78d6470285f25431ea578ec6de8786a5597.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 19622,
+      "git": "2d912a1edd92e85e743080721cd88fcd4adc8a7a",
+      "mode": "0o600",
+      "path": "evidence/fetch/3cead9e6c65edb44ceeb3a574f6fb029aaa85e08.json",
+      "sha256": "93515a42f65e00f93267f6a2484edbc5071e462e7d92bedcabea5364d459ac2e",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/3cead9e6c65edb44ceeb3a574f6fb029aaa85e08.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 39318,
+      "git": "b5a91f04dc29cdebff61b70309862eeb246e01a4",
+      "mode": "0o600",
+      "path": "evidence/fetch/445843f47f26cb5b6fc2b088dbdb75edf3b1e5c7.json",
+      "sha256": "b160fd267482684c7ff7d978624e59d366d584c7ad5559e51ce20a1dd0f14901",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/445843f47f26cb5b6fc2b088dbdb75edf3b1e5c7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 45274,
+      "git": "27144b0c640734a1b72bc894ee12a97fd89e07e3",
+      "mode": "0o600",
+      "path": "evidence/fetch/64bf07c3c5084fe0f601c7c0d5a3dc982b4dc7f5.json",
+      "sha256": "67a50eddacc2bf25c7a5ae5234ed71ad425cc77f766d514c540d1f168a7904be",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/64bf07c3c5084fe0f601c7c0d5a3dc982b4dc7f5.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 18660,
+      "git": "72911c94d2afe4eb5efbf78b5f8d58725a31e1ec",
+      "mode": "0o600",
+      "path": "evidence/fetch/6caba4e4c79d8bf35575d3052e00b0f410f2844a.json",
+      "sha256": "de160de8f05309067b3e744b48b94bf0aaa91cbbb63956e92dc88ac44de3b9d7",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/6caba4e4c79d8bf35575d3052e00b0f410f2844a.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 216539,
+      "git": "b5e3cd70d45ec46a8d63673b4ac01045cb97276d",
+      "mode": "0o600",
+      "path": "evidence/fetch/8df5b7b81a95752ac6b28d074d47e38b508a1461.json",
+      "sha256": "87efb222fc64f82593223b4d270f92a9226fa371dca789dcf39afef0f284c0f5",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/8df5b7b81a95752ac6b28d074d47e38b508a1461.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 29468,
+      "git": "abb29bc280dbc8c69420655a184d9be2f6c92013",
+      "mode": "0o600",
+      "path": "evidence/fetch/be3115876ab2278d7cbeba60b50c4e1a6ae59b12.json",
+      "sha256": "05f67e93843937125ce459edbcdeb2e12912ad058b5777902e1cbac81cae65b7",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/be3115876ab2278d7cbeba60b50c4e1a6ae59b12.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 187395,
+      "git": "4a5cacacfda105587f4199a9ba43f32f7525cbcf",
+      "mode": "0o600",
+      "path": "evidence/fetch/c146fdebe3a372b263ba1a92ee897435769c4f9f.json",
+      "sha256": "045ed1cea9f976752a3d212fbcd6ef37608c26a38d41ea3301aac30eb9aefd97",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/c146fdebe3a372b263ba1a92ee897435769c4f9f.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 86240,
+      "git": "21f19636a513973fe8dbad50aaa1ecf4fa64ffdd",
+      "mode": "0o600",
+      "path": "evidence/fetch/e1df85c55848565d896a3ecb55639cf73a6f172f.json",
+      "sha256": "3048ddd3c4106fb41596cae57197a2cba6bc5e550067a6f30db19d7e697228e8",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/e1df85c55848565d896a3ecb55639cf73a6f172f.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 83734,
+      "git": "18b2b59cc52493cc4dd9ac1b9726aea029809d75",
+      "mode": "0o600",
+      "path": "evidence/fetch/e51005071347c574ecf487d91fac6a479a9eb02e.json",
+      "sha256": "2b29a299e816792de606d9761f9155caee2f5564a1e3f6f541c32963b5fc08b6",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/e51005071347c574ecf487d91fac6a479a9eb02e.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 18944,
+      "git": "b1f593ff2fab5a556f2e8233a49bf50cd1cc610e",
+      "mode": "0o600",
+      "path": "evidence/fetch/fe26d4a5d8f3ff31adacefbaa564d0d055a3aa51.json",
+      "sha256": "3036bb91391d35fb8f45009957c41ce6e61013ed2c4a58226889ac464d4e5f68",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/fe26d4a5d8f3ff31adacefbaa564d0d055a3aa51.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 56182,
+      "git": "19b17d01751bd60dde2689a9d86c46a63e62257c",
+      "mode": "0o600",
+      "path": "evidence/fetch/fe4b69244e7fa39658804d24c358a270c421ecd3.json",
+      "sha256": "a761bc1616e05fb5ad0d9ef3877105cd56ab052b54370b1f931129360ea31d9b",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/fetch/fe4b69244e7fa39658804d24c358a270c421ecd3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 69070,
+      "git": "dadfa8c69965abed5e2e3d28bd36ec3fe201acfc",
+      "mode": "0o600",
+      "path": "evidence/materialization-independent-return-01.json",
+      "sha256": "35e80466e4aee712be47aa9badf0cb9e4ba2fb2e3073054bafd4471edf0aa772",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 78666,
+      "git": "d3f272bbedd4c69835dfe7d402e50459d374fd77",
+      "mode": "0o600",
+      "path": "evidence/materialization.json",
+      "sha256": "84ec6be76ee60d7d544d2c1ddcf205da99ae09b07d0e2360047cefb36f30874d",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/materialization.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 3735,
+      "git": "e62bfef9f9e7cb414b79da067b620b6960033270",
+      "mode": "0o600",
+      "path": "evidence/original-portable32-01-observer-control-tests.log",
+      "sha256": "2eaa551fcd6c265d5899e2e3383398cd51ad5e2709fe85011bf8dd00c9284802",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 6036,
+      "git": "6eea6da3ba0569be93a97e30ef9421f8fb0ebcc6",
+      "mode": "0o600",
+      "path": "evidence/original-portable32-01-paired-command-tests.log",
+      "sha256": "950088bda2509458c20926d7f970eadd869587b085aa9f9ec865fb4941231100",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 146710,
+      "git": "8fcabcc50a9d52af48320382991d232626088bb1",
+      "mode": "0o600",
+      "path": "evidence/original-portable32-01.json",
+      "sha256": "aba8cf1d71bc708835a7fc7a6a7b5dc95f8dff2a9f046ea0622162df036af3ba",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "path": "evidence/original-portable32-01.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 128134,
+      "git": "c7c98ad80c494107fd6554a3be8f656656d7436d",
+      "mode": "0o600",
+      "path": "evidence/original-portable32-independent-return-01.json",
+      "sha256": "996bc7420b92ba96b6bdd64ebe0c9481648ee9d54a96af7078396d4c83a0d479",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 396,
+      "git": "7c8c1bd7b886676892c0104c6632cd22d8d0c56b",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup/active-command.json",
+      "sha256": "d92dfef9b72a5220d248fdf5ebb4a01c9cf191dc7696cabce9a73c5ad0a3bb5d",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 9,
+      "git": "193009c2cbd460a94f060ac8efee826edd3e9b84",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup/ai-build.log",
+      "sha256": "3e24906c02c0ee657370e68b0aa5a7997350f5703546b55eb9069d63b64212ec",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup/cleanup.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 3406,
+      "git": "8c47be011a06e2d8f2eefb3d4891f8a304ff9079",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup/command-events.jsonl",
+      "sha256": "6419a7facf4504ebc1c217d74cf4c8bc16c4b55362369bc10eb4f1a11c02816e",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 617,
+      "git": "01bd34b3b97838e35220b0f1a0ab6815e75900b5",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup/commands.jsonl",
+      "sha256": "6181f55cdffc0a8d8100554fd1d65a5700045d7290271131c630d17a13f83b76",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 11,
+      "git": "5d56bc4bbde03bd65be559bf01d8a0e03d74708f",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup/mini-build.log",
+      "sha256": "37e58049cc8156a68bfb7de8b7a1547e55c38337f921e68680306fa78e9a089c",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 400,
+      "git": "7f9f4e136b18a5217e000650c93792e747cdf828",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup/active-command.json",
+      "sha256": "82da34435b35ed2ebe9d02b98ab373f6664e3302426eeb87435162430c8453bd",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 8,
+      "git": "db1db29158774c3048622ad9042995219534c7b9",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup/cleanup.log",
+      "sha256": "dc3b1813dd4f72a77bda5d401811815b49da242c3fe9a0b72e7f136fbf7b6d7d",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 3709,
+      "git": "be8f31408790452e324032bc9cd2d09b14ba0f70",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup/command-events.jsonl",
+      "sha256": "86af7d5872673c3b725c2cc172d6f4a64e2555596a0064ad6df62f6f9a0f086a",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 212,
+      "git": "5e7c7e42df68024feb05272805cc810aa4b66460",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup/commands.jsonl",
+      "sha256": "29fbae87c16924cbba3e72a4e6fd757dd8b384ea428119ebfe7f3b4255309c42",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 296,
+      "git": "e838e12a6b7b4d43ca2ed0e2da9b4069526b02f1",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup/driver.log",
+      "sha256": "909331260c18fe839ea740956e2cd40925b1c0fcd43e0569bc1f0968cc91da4d",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 261,
+      "git": "669db4bc5854ce1cdb5c1c1338b497a9b2ae4deb",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup/interruption-observation.json",
+      "sha256": "485bc587dd5824263ff82ae72a991164e5efe0a328adc6f1309291fc01b02dc9",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 20,
+      "git": "005b9310a39707ffcc11d47fe2ada8072f97c7a0",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup/unfinished.log",
+      "sha256": "9fb3162f928c271a00273ab0677d65d20529963be1d599792f9a5bd4c9bfd76b",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 2576,
+      "git": "eca6323538d64d177a215a31ac84661bac1bc800",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_failed_minibuild_records_execution_without_starting_ai_or_ui/acceptance/acceptance.json",
+      "sha256": "6d9a79331d45481460b42eeea2594106555ac1c9968c64c43667652ac40726be",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 440,
+      "git": "acc897c6b4b3c5439989f0b491d902784be3f54c",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_failed_minibuild_records_execution_without_starting_ai_or_ui/acceptance/active-command.json",
+      "sha256": "f0403be623016c53992f45d7d2c4007cb0de4bcc369891d7e8f7a723c3dfe10e",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 1264,
+      "git": "4dcd41578bcb565a1ff99733bb957da822c7c652",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_failed_minibuild_records_execution_without_starting_ai_or_ui/acceptance/command-events.jsonl",
+      "sha256": "93ca047ebaa0e95a266435eda5d676a67135e723ea3212bbf5b2f1c0428b51dc",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 247,
+      "git": "83a829a00d1e4fe56c696ec980b9a498c65fb72a",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_failed_minibuild_records_execution_without_starting_ai_or_ui/acceptance/commands.jsonl",
+      "sha256": "c2ee19f4f06b5b62c0b5d6726a62b65cd7db0c6eb89bb7685c3edc1d73954d34",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 13,
+      "git": "2bbb67c963de00f95181440970184f6333fb8e7b",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_failed_minibuild_records_execution_without_starting_ai_or_ui/acceptance/mini-build.log",
+      "sha256": "637578f64218650d2b23b44cddbbfb95420d46a047154def48c17510b1a03353",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 491,
+      "git": "3b4cc25e6d285993574e324d35d4a5c34e555a05",
+      "mode": "0o600",
+      "path": "evidence/paired-command-cases/test_failed_minibuild_records_execution_without_starting_ai_or_ui/acceptance/swift-module-provenance/controller.json",
+      "sha256": "c15f63800256d1efb1fe624455f10326c5bf581f8d5496d255ecb785c3910cd0",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 499,
+      "git": "ae6de2dbcdb6db30a659474ff52fcfc75108b479",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt/active-command.json",
+      "sha256": "7f2675cbff3cd50a51ff70086b4601466d15c1df783f4cb82cf0f9c96c87d4fd",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 21,
+      "git": "574b58bb65c3bfb81f38691bb96fb43689b4e3d1",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt/child-cleanup.json",
+      "sha256": "e465032b6dbae63949e8eda1da7a78a07279bd617d88e853039458de6175c1f1",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 3505,
+      "git": "6a83bfd20418a013cdfd3c356d786d272ebc6752",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt/command-events.jsonl",
+      "sha256": "434d7429f588f4b3ee2c307bd9172a214b0b9b4971fa0686706023b9b8da74b6",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 1647,
+      "git": "f31d56592a228b34ea0694bf0d201ac975fce799",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt/driver.log",
+      "sha256": "f765e1d7649956a3820e1b3ac5ae1370fd1ef486dc2a35da16ed52e00c494618",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 17,
+      "git": "886d557a63b81774f6361648adf5826da9d20ff1",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt/interrupted.log",
+      "sha256": "539d6636eb839f669f5296694db90958df831dbbbf9d3c69da66cd68b0a5f92e",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 803,
+      "git": "2c9be8e1577299a3132b398091cf58bbb75727cc",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_launch_failure_is_not_reported_as_an_executed_build/active-command.json",
+      "sha256": "b4ee1b0b80a31b95818a5d1ccce9e6824399c37a189bba3e5078cd33d7123154",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 1292,
+      "git": "f21cf6141b744b1add4cc23ba01ca326effaffd2",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_launch_failure_is_not_reported_as_an_executed_build/command-events.jsonl",
+      "sha256": "8c15961f6b1e53dbf6d41452fd11ee6c2cbda45e4bd0fdbad3c0c8bda98ad1eb",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_launch_failure_is_not_reported_as_an_executed_build/mini-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 427,
+      "git": "8644351a5abef693862f62df5deae92d9e9fa812",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout/active-command.json",
+      "sha256": "6d23248fcec896e3556327d91ffb3964f65496d24a0eb7d3eeae543e26749942",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 7,
+      "git": "74bb638f337e6a79756595fae31737a8411a494b",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout/allowed.log",
+      "sha256": "6da5b18878e110928643ebcc38dbb7552cf3a296eea56493e23edc2b93eecff8",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 3687,
+      "git": "cdcbe39e374153342bc51c14d077b69b66698577",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout/command-events.jsonl",
+      "sha256": "7268d7c52d6a4a76d4d7c8ed3de451c52e81bd6ed8282a90fef1cd95caea176f",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 709,
+      "git": "ca010768785d94aef238a5c098e88d1e426d97df",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout/commands.jsonl",
+      "sha256": "cd927dcc33c55fc9df24a4ff7511f0ebcd7fe2c8ab1d549b59f28cb0b8ab8783",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 7,
+      "git": "74bb638f337e6a79756595fae31737a8411a494b",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout/failed.log",
+      "sha256": "6da5b18878e110928643ebcc38dbb7552cf3a296eea56493e23edc2b93eecff8",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout/signal.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 532,
+      "git": "4ec58c2047e0855dbcf297ecc0fb5f9bbc29013c",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_success_keeps_streamed_output_environment_and_completed_contract/active-command.json",
+      "sha256": "99c289ecdbd5b9067d0c0c0873502065413c57bd14769cf32a39b5dcc82a690d",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 1545,
+      "git": "76b7816ddd6cf9ca1f237a163878b710533b91a6",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_success_keeps_streamed_output_environment_and_completed_contract/command-events.jsonl",
+      "sha256": "f6f859b4aae75f67fd1b8c1aa6bf4be43fcd0cb10c98bbf5486c60c428f34279",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 341,
+      "git": "c3c75450ec371181a5f0bc4d2f65e49443a1de24",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_success_keeps_streamed_output_environment_and_completed_contract/commands.jsonl",
+      "sha256": "5d65d8294b6e4a5ef7851e2aeb661e7e0151d1cd8d2e37788168e91cf276e4a9",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 102,
+      "git": "851bc3804aa890d209c7d75e6fb8189fae0b5783",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_success_keeps_streamed_output_environment_and_completed_contract/success.log",
+      "sha256": "c30eba266690f438f7a48299d9cc4df00f4bc8142bc35cd2e1990b3afb8165ec",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 446,
+      "git": "49662a06e1be7091e8c8eb8da01f938a3a8ea091",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_timeout_retains_partial_output_kills_child_and_preserves_minus_one/active-command.json",
+      "sha256": "06a34f55ec2d3b34de43a8ea385efca4aab2518477e366814fd581f9d570446d",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 5155,
+      "git": "3742c13fa92dd10518a7b81a5654bda12bc04170",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_timeout_retains_partial_output_kills_child_and_preserves_minus_one/command-events.jsonl",
+      "sha256": "489f5b1cd12b9566feb7c225908a718cf40b9a01474758603ccdb51b1100f303",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 503,
+      "git": "751e8dd6dd20c29de891b39c6fbc4e8193149adb",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_timeout_retains_partial_output_kills_child_and_preserves_minus_one/commands.jsonl",
+      "sha256": "0c385a7363cf37f2098052f4bbd6834a7f6f0bcf0a7a642b7f480fe6fab78499",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 15,
+      "git": "02d435a960fbb48e8dd5fdec5670fb7ea02474a1",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_timeout_retains_partial_output_kills_child_and_preserves_minus_one/timeout-error.log",
+      "sha256": "a1e72e84ed3e2b0b8448096dd075ca1231356866e8f3f0005988c05ac2403394",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 15,
+      "git": "02d435a960fbb48e8dd5fdec5670fb7ea02474a1",
+      "mode": "0o664",
+      "path": "evidence/paired-command-cases/test_timeout_retains_partial_output_kills_child_and_preserves_minus_one/timeout.log",
+      "sha256": "a1e72e84ed3e2b0b8448096dd075ca1231356866e8f3f0005988c05ac2403394",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 156953,
+      "git": "8df5b7b81a95752ac6b28d074d47e38b508a1461",
+      "mode": "0o600",
+      "path": "source/AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "sha256": "24bc101d9591e71e6d4500536f5f7f0a05b63fa031f97580de2a4e134a790fe7",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 62380,
+      "git": "e1df85c55848565d896a3ecb55639cf73a6f172f",
+      "mode": "0o600",
+      "path": "source/AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "sha256": "8423fe28351c2e1f804972646263a9593a74a901280e87443c3d1c9f76e67e36",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 13330,
+      "git": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+      "mode": "0o600",
+      "path": "source/AI_HLYTests/MiniAppAuthoringToolTests.swift",
+      "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 40566,
+      "git": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "mode": "0o600",
+      "path": "source/HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 13538,
+      "git": "fe26d4a5d8f3ff31adacefbaa564d0d055a3aa51",
+      "mode": "0o600",
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinCanonicalEntrypointProjectionTests.swift",
+      "sha256": "5babc16bfe0a33eaa723f8915f4b64eb4292fefd075da0a047201fca09722d70",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 28326,
+      "git": "445843f47f26cb5b6fc2b088dbdb75edf3b1e5c7",
+      "mode": "0o600",
+      "path": "source/Scripts/ProductSplit/Tests/test_shortcut_surface_observer.py",
+      "sha256": "1f815e35156e64bb63ee7a13fc06b1e790ff079f76d7db09607bfd4aed79f2a1",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 14031,
+      "git": "3cead9e6c65edb44ceeb3a574f6fb029aaa85e08",
+      "mode": "0o600",
+      "path": "source/Scripts/ProductSplit/capture_swift_module_provenance.py",
+      "sha256": "dd2c3ba670a5b74f139b4a57e29d9c6dce72ae9ef529d3fbfc68fcbe88ee7b06",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 102376,
+      "git": "2d88d78d6470285f25431ea578ec6de8786a5597",
+      "mode": "0o600",
+      "path": "source/Scripts/ProductSplit/observe_shortcut_surfaces.py",
+      "sha256": "b130a1da8312bb4ed3fa54727a616ea7f175008f3db7b1a6b3ccb11b44e44bee",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 135799,
+      "git": "c146fdebe3a372b263ba1a92ee897435769c4f9f",
+      "mode": "0o600",
+      "path": "source/Scripts/ProductSplit/run_paired_acceptance.py",
+      "sha256": "e4444e542b34c7773148a0072b8bb7fc71e4d07c40eb847f64143e8100253406",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 3658,
+      "git": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+      "mode": "0o600",
+      "path": "source/Scripts/ProductSplit/simulator_entitlements.py",
+      "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 21177,
+      "git": "be3115876ab2278d7cbeba60b50c4e1a6ae59b12",
+      "mode": "0o600",
+      "path": "source/Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "sha256": "2877ef94f31f987d2d9ec4e867bf24571f61fa24e6a07ab3155a4557f6dc3f3f",
+      "type": "file",
+      "wholeCRCRead": true
+    },
+    {
+      "bytes": 60562,
+      "git": "e51005071347c574ecf487d91fac6a479a9eb02e",
+      "mode": "0o600",
+      "path": "source/docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e",
+      "type": "file",
+      "wholeCRCRead": true
+    }
+  ],
+  "nativeAcceptance": false,
+  "optimization": 0,
+  "originalAcquisitionPattern": "3c2f60adaab09bdd1766b2dc61e3409265c19802 fixed two immutable Git reads",
+  "peakSelfKiB": 61304,
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "rootCustodyBytesExact": true,
+  "schema": "ROOT_PORTABLE32_WHOLE_GIT_CAPSULE_READBACK_V1",
+  "source": {
+    "bytes": 5083,
+    "git": "2be7a5357511b2f063ad1efa40e8e390832b61b8",
+    "sha256": "0ad60e0bb7d2c30cf52d4f25528db06dae171878b27e57380ae9383b59f23c51"
+  },
+  "sourceCommit": "940c6d3116b6f6fb1a335d32f705a45976969d8d",
+  "sourceTree": "92e26ea70d5d1b57e19f3b3488314f7cee82d351",
+  "status": "PASS_FULL_BINARY_GET_AND_ALL125_MEMBERS",
+  "testsRerun": false,
+  "uid": 999,
+  "utc": "2026-12-13T21:36:07.287680+00:00",
+  "wholeCustody": {
+    "bytes": 58540,
+    "git": "067b53c3bbda56268318a782cf090bdbfbe193cf",
+    "sha256": "3c0d2560ce74df99c245e352f00ab1b49b1a3709f0f7ff22566659a1553544df"
+  },
+  "wholeZIP": {
+    "bytes": 571674,
+    "git": "086a976d39659eab3a3dd764204284382f09ce9e",
+    "sha256": "f91b46eddcd05029e609406b1cc2aabf9084c367f20f1e2bdc951ea0a05377e7"
+  }
+}
