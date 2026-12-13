@@ -96,3 +96,22 @@ test('original strict JSON/compiler AST preserve declarations and duplicates wit
     assert.ok(result.findings.some(f => f.kind === 'unknown'));
   }
 });
+
+test('type-only import-equals retains syntax without becoming a runtime import', () => {
+  for (const [source, reason] of [
+    ["import type T = require('fixture-module');\n", 'typeOnlyImportNotRuntimeRequirement'],
+    ["import T = require('fixture-module');\n", 'literalImportEqualsNotPackageResolution'],
+  ]) {
+    const file = 'import-equals.ts';
+    const report = scan(file, source);
+    assert.equal(report.completion, 'complete');
+    assert.equal(report.provenance.scanner, 'typescript.CompilerAPI/6.0.3');
+    assert.equal(report.sourceSHA256, createHash('sha256').update(source).digest('hex'));
+    assert.deepEqual(report.findings, [{
+      kind: 'moduleReference', value: 'fixture-module', confidence: 'literalSyntax',
+      source: {file, line: 1, utf8Column: 1, byteOffset: 0,
+        byteLength: Buffer.byteLength(source) - 1},
+      reason,
+    }]);
+  }
+});
