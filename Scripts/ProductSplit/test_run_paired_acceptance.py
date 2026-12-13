@@ -57,7 +57,7 @@ class PairedCommandEvidenceTests(unittest.TestCase):
             "source-sha.txt": "portable-reporting-harness\n",
             "sdk.txt": "27.2\n",
             "runtimes.json": json.dumps({"runtimes": [{"isAvailable": True,
-                "identifier": "iOS-27-2", "supportedDeviceTypes": [{"identifier": "test-iPad"}]}]}),
+                "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-2", "supportedDeviceTypes": [{"identifier": "test-iPad"}]}]}),
             "device-types.json": json.dumps({"devicetypes": [{"productFamily": "iPad",
                 "identifier": "test-iPad", "name": "Portable receipt harness"}]}),
             "created-simulator.txt": "portable-receipt-harness\n",

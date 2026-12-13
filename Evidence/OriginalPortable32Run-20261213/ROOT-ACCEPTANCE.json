@@ -1,0 +1,192 @@
+{
+  "schema": "ROOT_PORTABLE32_FINAL_ACCEPTANCE.v1",
+  "status": "PASS_32_ORIGINAL_PORTABLE_UNITTESTS_WITH_COMPLETE_SOURCE_AND_RETURN_CUSTODY",
+  "source": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "940c6d3116b6f6fb1a335d32f705a45976969d8d",
+    "tree": "92e26ea70d5d1b57e19f3b3488314f7cee82d351",
+    "files": 12,
+    "bytes": 652696,
+    "nonrootEntries": 24,
+    "overlays": [],
+    "sourceClosure": "181d02dad1b2b5171816ddae7209b4e330a7ab99",
+    "rootTreeJoin": {
+      "trees": 13,
+      "selected": 12,
+      "root": "92e26ea70d5d1b57e19f3b3488314f7cee82d351",
+      "canonicalAll": true
+    }
+  },
+  "execution": {
+    "receipt": "8fcabcc50a9d52af48320382991d232626088bb1",
+    "boundController": {
+      "git": "6fcb8a274f2768bf04332d506ecb6b327cccbd0f",
+      "bytes": 34310,
+      "sha256": "25c1272f70ae6e9c0a67089469ecb009f89e3e8caf34e00a23bbdc1c6fea43c0"
+    },
+    "started": "2026-12-13T21:14:33.932326+00:00",
+    "finished": "2026-12-13T21:14:37.459035+00:00",
+    "elapsedSeconds": 3.522920203002286,
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "Scripts/ProductSplit/test_run_paired_acceptance.py",
+          "-v"
+        ],
+        "returncode": 0,
+        "logPath": "/mnt/development/projects/worktrees/hanlin-portable32-uid999-3be487f3-01/evidence/original-portable32-01-paired-command-tests.log",
+        "log": {
+          "allocatedBytes": 8192,
+          "bytes": 6036,
+          "capture": "COMPLETE_STABLE",
+          "ctime_ns": "1797196475744298935",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "6eea6da3ba0569be93a97e30ef9421f8fb0ebcc6",
+          "inode": 1332706,
+          "mode": "0o600",
+          "mtime_ns": "1797196475744298935",
+          "sha256": "950088bda2509458c20926d7f970eadd869587b085aa9f9ec865fb4941231100",
+          "uid": 999
+        },
+        "outerSeconds": 180,
+        "elapsedSeconds": 2.305992426990997
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "Scripts/ProductSplit/Tests/test_shortcut_surface_observer.py",
+          "-v"
+        ],
+        "returncode": 0,
+        "logPath": "/mnt/development/projects/worktrees/hanlin-portable32-uid999-3be487f3-01/evidence/original-portable32-01-observer-control-tests.log",
+        "log": {
+          "allocatedBytes": 4096,
+          "bytes": 3735,
+          "capture": "COMPLETE_STABLE",
+          "ctime_ns": "1797196476506363354",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "e62bfef9f9e7cb414b79da067b620b6960033270",
+          "inode": 1332767,
+          "mode": "0o600",
+          "mtime_ns": "1797196476506363354",
+          "sha256": "2eaa551fcd6c265d5899e2e3383398cd51ad5e2709fe85011bf8dd00c9284802",
+          "uid": 999
+        },
+        "outerSeconds": 180,
+        "elapsedSeconds": 0.6379603160021361
+      }
+    ],
+    "sourceBodyChanges": 0,
+    "assertionsChanged": 0,
+    "automaticRetry": false
+  },
+  "testResults": {
+    "wholeLogReview": "57e725e89db8753a55f5010b685dc74976114801",
+    "exactMethods": 32,
+    "passed": 32,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pairedMethods": 10,
+    "observerMethods": 22,
+    "allNamesAndCompleteSummariesMatched": true
+  },
+  "custody": {
+    "materialization": "d3f272bbedd4c69835dfe7d402e50459d374fd77",
+    "stageReturn": "dadfa8c69965abed5e2e3d28bd36ec3fe201acfc",
+    "executionReturn": {
+      "bytes": 128134,
+      "git": "c7c98ad80c494107fd6554a3be8f656656d7436d",
+      "sha256": "996bc7420b92ba96b6bdd64ebe0c9481648ee9d54a96af7078396d4c83a0d479"
+    },
+    "observerOwnReturnWitness": {
+      "bytes": 58540,
+      "git": "067b53c3bbda56268318a782cf090bdbfbe193cf",
+      "sha256": "3c0d2560ce74df99c245e352f00ab1b49b1a3709f0f7ff22566659a1553544df"
+    },
+    "knownBirths": 27,
+    "knownProcessGroups": 19,
+    "knownSessions": 19,
+    "bothExistingLocksNoncreatingFreeAndReleased": true,
+    "readerOwnReturnObservedTwice": true,
+    "sourceAndAllControlsPreserved": true,
+    "caseFiles": 42,
+    "caseEntries": 52,
+    "caseLogicalBytes": 35651,
+    "temporaryResidue": [],
+    "wholeOwnedFilesRead": 94,
+    "wholeOwnedDirectories": 31,
+    "selectedToolsPreserved": true,
+    "sourceCleanupPerformed": false
+  },
+  "durableEvidence": {
+    "wholeCapsule": {
+      "bytes": 571674,
+      "git": "086a976d39659eab3a3dd764204284382f09ce9e",
+      "sha256": "f91b46eddcd05029e609406b1cc2aabf9084c367f20f1e2bdc951ea0a05377e7"
+    },
+    "archiveMembers": 125,
+    "archiveRegularFiles": 95,
+    "archiveDirectories": 30,
+    "archiveCRCAndEveryBodyVerifiedInActualPublisher": true,
+    "fullGitReadbackOfActualReceipts": true,
+    "wholeCapsuleGetReadback": "PENDING_SEPARATE_BINARY_GET; successful exact Git publication and in-memory every-member verification held",
+    "publisherActualSource": {
+      "bytes": 7213,
+      "git": "b73cc7c8686ea76a20aded99c598761659df5308",
+      "sha256": "85aabf43b9e7806a14aee8a6b176652d68fd40006ba8961ec99f48be3c9b7747"
+    }
+  },
+  "resources": {
+    "descendantRSSObserved": 70676480,
+    "controllerRSSObserved": 21078016,
+    "controllerPeakKiB": 61304,
+    "wholeNamespaceBeforeReceipt": 2236416,
+    "sourceAdmission": {
+      "git": "0b888550cee78fbe3cc3a54f8bd6f83180187e87",
+      "bytes": 2629,
+      "sha256": "be698bd8fbd411e5333452fecc979e851c33fe23b90a363b042a70a5f9cbcbe2"
+    },
+    "exactReviewedForecast": {
+      "controllerAllowanceBytes": 134217728,
+      "descendantRAMBytes": 536870912,
+      "diskMarginBytes": 5502926848,
+      "requiredDiskBytes": 5570035712,
+      "requiredRAMBytes": 6576668672,
+      "totalRAMBytes": 671088640,
+      "wholeNamespaceBytes": 67108864
+    },
+    "scope": "Sampled known-family observations, not continuous kernel quotas or global-idle assurance"
+  },
+  "preservedCorrections": {
+    "rootEntryObserver": {
+      "scope": "Root observation source only; no stage/runner/source changes",
+      "failure": "JS helper extraction interpreted \\Z as literal Z and cut SC_PAGE_SIZE; Python SyntaxError occurred before any statements",
+      "correction": "Use complete original function extent and independently exact Git hash",
+      "originalWholeHelper": "b0d4d0485eeec8af9e74d334c5bf7ed189707631",
+      "priorObserverDidNotExecute": true
+    },
+    "syntaxReceiptScope": "Inert qualifier modules NOT_RUN denotes no test modules run by the qualifier; does not replace the completed original invocation.",
+    "unexecutedAuthorReaderDraft": "Historical59ad source refinement retained by its source packet; not run."
+  },
+  "acceptanceBoundary": {
+    "nativeApple": false,
+    "SwiftBuild": false,
+    "SnippetOrShareSystem": false,
+    "physicalDevice": false,
+    "fullHanlinApplication": false,
+    "otherSDKGates": false,
+    "SDK15": "NOT_RUN due original hosted3GiB refusal",
+    "nativeSDK34_1_2": "NOT_RUN due original4GiB refusal"
+  },
+  "next": [
+    "Anchor actual evidence in owned PR79 branch without product edits.",
+    "Reuse this exact12-file proof only where a later receiving tree preserves every selected input byte/mode; no whole candidate credit inferred.",
+    "Continue original SDK consumer21→27-file materialization/installer/producer/eight tests and original native workflows."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "hanlin-portable32-actual-materialization-return-reader-inputs.v1",
+  "root": "/mnt/development/projects/worktrees/hanlin-portable32-uid999-3be487f3-01",
+  "receipt": "evidence/materialization.json",
+  "output": "evidence/materialization-independent-return-01.json",
+  "wholeSeconds": 45,
+  "providerSeconds": 60,
+  "hardAddressSpaceBytes": 268435456,
+  "receiptCapBytes": 8388608,
+  "expectedReceipt": {
+    "git": "d3f272bbedd4c69835dfe7d402e50459d374fd77",
+    "bytes": 78666,
+    "sha256": "84ec6be76ee60d7d544d2c1ddcf205da99ae09b07d0e2360047cefb36f30874d"
+  },
+  "expectedRoot": {
+    "dev": 2049,
+    "gid": 1003,
+    "inode": 1332391,
+    "mode": "0o2700",
+    "uid": 999
+  },
+  "expectedEvidence": {
+    "dev": 2049,
+    "gid": 1003,
+    "inode": 1332393,
+    "mode": "0o2700",
+    "uid": 999
+  },
+  "input": {
+    "git": "2cc937e8c67bcda3f609d8289a6d16d81d125dbc",
+    "bytes": 26752,
+    "sha256": "2623e20931903b6ca54b8c28d5ceb16c4862d0daec9423d1f8a73492d74c3b6c"
+  },
+  "sourceClosure": {
+    "path": "evidence/SOURCE-CLOSURE.json",
+    "git": "181d02dad1b2b5171816ddae7209b4e330a7ab99",
+    "bytes": 25387,
+    "sha256": "3a41ca5eb76e90285e920c3f59292431ebd8fb6d1be8507024802ee21b17f40d"
+  },
+  "boundMaterializerGit": "33b02490685d54cc1b96a0628a57ef4670a1ca00",
+  "reviewedMaterializerGit": "23f4fd94c81ee4f9a77d8f80ebe81de384e65dcb",
+  "expectedController": {
+    "pid": 1289239,
+    "startTicks": 8505838,
+    "pgid": 1289239,
+    "sid": 1289239
+  },
+  "expectedTrackedChildren": 14,
+  "expectedSourceFiles": 12,
+  "expectedSourceBytes": 652696,
+  "expectedSourceEntries": 24,
+  "expectedFetches": 14,
+  "expectedPhase": "portable32-materialization-01",
+  "expectedStatus": "MATERIALIZED_EXACT12_PORTABLE32_NOT_RUN",
+  "sourceCommit": "940c6d3116b6f6fb1a335d32f705a45976969d8d",
+  "sourceTree": "92e26ea70d5d1b57e19f3b3488314f7cee82d351",
+  "wholeNamespaceBytes": 67108864,
+  "receiptReserveBytes": 8388608,
+  "lockRelativePath": "evidence/materialization.lock",
+  "firstCurrentPhysicalBoundaries": [
+    "actual raw result file",
+    "EXECUTION-INPUTS.json (old result recorded its hash but no complete physical tuple)",
+    "materialization.lock"
+  ],
+  "limits": "Original finite reader, no child/Git/tool invocation. Actual provider/publisher and this reader's own return remain separate Root observations. Only one new exclusive observer receipt may be written."
+}
