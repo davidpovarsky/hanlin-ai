@@ -53,7 +53,7 @@ on:
       archive_profile:
         description: Fixed original archive profile (linux-source-archive only)
         type: choice
-        options: [pax-utils, curl, nghttp2, libunistring]
+        options: [pax-utils, curl, nghttp2, libunistring, git]
         default: pax-utils
       source_profile:
         description: Immutable original SwiptermKit producer and published comparison target (linux-source-poc only)
@@ -1137,7 +1137,39 @@ jobs:
             'packNativeID': '035d07310e4c11913cecc4768f6de2894598cb2c',
             'fixedObjects': 25,
             'fixedReferenceDocuments': 7,
-            'fixedReferenceBytes': 625161}}
+            'fixedReferenceBytes': 625161},
+           'git': {'bindingStatus': 'BOUND',
+                    'bound': '/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-bound-ff770f81-r1',
+                    'files': [['docs/runtime/linux/git-package-source-ci-20261210/dispatch.bound.py',
+                               'dispatch.py',
+                               4448,
+                               '4c96c74f158ac133ed330d42e491aec8d70da7940c367109805e32304c548b04'],
+                              ['docs/runtime/linux/git-package-source-ci-20261210/hosted-source-peer.json',
+                               'hosted-source-peer.json',
+                               9709,
+                               '8c33224bc4acab72b1514327c88b95b806e98faff3f5328d65353a65d99a7162'],
+                              ['docs/runtime/linux/git-package-source-ci-20261210/collector-delta.patch',
+                               'collector-delta.patch',
+                               1500,
+                               'ee9a6f3b69af786a7db5c5b8c953a1e1a5e873bea8baa7374dee2eebd46f9842'],
+                              ['docs/runtime/linux/git-package-source-ci-20261210/git-package-source-objects.pack',
+                               'git-package-source-objects.pack',
+                               100117,
+                               '53aacd5814e3d4e85f79f95eaeef67971bfce9ffa14ec964e8ee96e667e6e9aa']],
+                    'fixedObjects': 25,
+                    'fixedReferenceBytes': 647032,
+                    'fixedReferenceDocuments': 7,
+                    'outer': '/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-dispatch-ff770f81-r1',
+                    'outerSHA256': '4c96c74f158ac133ed330d42e491aec8d70da7940c367109805e32304c548b04',
+                    'output': '/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-execution-ff770f81-r1',
+                    'packBytes': 100117,
+                    'packName': 'git-package-source-objects.pack',
+                    'packNativeID': '5ca75c62da57a3ffa30c7bb9b5236d9d8a0bb82b',
+                    'packSHA256': '53aacd5814e3d4e85f79f95eaeef67971bfce9ffa14ec964e8ee96e667e6e9aa',
+                    'prefix': 'docs/runtime/linux/git-package-source-ci-20261210',
+                    'sourceCommit': '0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8',
+                    'unit': 'UNIT7_GIT_PACKAGE_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1',
+                    'packGitBlobID': '06ab06af994c3ac202e25c5b552f595808051a24'}}
 
           def select_fixed_profile(selected):
               selected = selected or 'pax-utils'
