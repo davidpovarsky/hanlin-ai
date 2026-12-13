@@ -160,6 +160,8 @@ def build() -> dict:
     ref("nativePresentationExecutor", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public enum HanlinNativePresentationExecutor")
     ref("nativePresentationView", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "public struct HanlinNativePresentationContentView")
     ref("nativeSnippet", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "public struct HanlinShowMiniAppSnippetIntent")
+    ref("nativeConfirmedSnippet", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "public struct HanlinRunMiniAppSnippetIntent")
+    ref("nativeSnippetConfirmation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "return try await requestConfirmation(")
     ref("nativeResultConfirm", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public static func confirm(")
     ref("nativeResultCancel", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public static func cancel(")
     ref("nativeSharePrepare", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift", "public struct HanlinPrepareMiniAppShareIntent")
@@ -331,8 +333,8 @@ def build() -> dict:
             "refs": ["widgetBundle", "miniAppsWidgetBundle", "widgetCallback", "originalExpoWidget", "originalExpoModule", "originalExpoRegistry", "expoTimelineByName", "expoTimelineGeneric", "expoGenericConfiguration"],
             "sourceSupport": "Original engine widget rendering and actions exist, including the original Expo Widgets module, registration picker, timeline and configuration integration. This is separate from a canonical Host-runtime bridge."},
         "nativePresentations": {"engines": ["expo-widgets", "scriptwidget"],
-            "refs": ["nativePresentationExecutor", "nativePresentationView", "nativeSnippet",
-                     "nativeResultConfirm", "nativeResultCancel", "nativeSharePrepare",
+            "refs": ["nativePresentationExecutor", "nativePresentationView", "nativeSnippet", "nativeConfirmedSnippet",
+                     "nativeSnippetConfirmation", "nativeResultConfirm", "nativeResultCancel", "nativeSharePrepare",
                      "nativeShareRequest", "nativeShareIdentity", "nativeShareIngress", "nativeShareAdapter",
                      "nativeShareClaim", "nativeShareACK", "nativeShareCancellation", "nativeShareReturnItems",
                      "miniAppsSharePrincipal", "nativeGetResult", "nativeExactReceipt", "nativeResultFile",
@@ -345,6 +347,12 @@ def build() -> dict:
                     "refs": ["nativeSnippet"],
                     "resultBoundary": "Returns the original session UUID immediately. It is neither a completed result nor a Share invocation receipt.",
                     "foregroundPolicy": "Existing background native Snippet declaration; actual OS delivery is a separate gate."},
+                "confirmedSnippet": {
+                    "action": "Run MiniApp Snippet", "intentRef": "nativeConfirmedSnippet",
+                    "refs": ["nativeConfirmedSnippet", "nativeSnippetConfirmation", "nativeResultConfirm",
+                             "nativeResultCancel", "nativeResultFile"],
+                    "resultBoundary": "The system confirmation returns the displayed revision; the original executor seals that exact session and returns its explicit output as IntentFile. String output is UTF-8 text; other supported JSON values use the original codec. No queue receipt is fabricated from a Snippet session UUID.",
+                    "foregroundPolicy": "Declared background App Intent with a native Snippet. Unsupported full-app work requires an explicit foreground action."},
                 "interactiveShare": {
                     "action": "Prepare MiniApp Share", "intentRef": "nativeSharePrepare",
                     "refs": ["nativeSharePrepare", "nativeShareRequest", "nativeShareIdentity", "nativeShareIngress",

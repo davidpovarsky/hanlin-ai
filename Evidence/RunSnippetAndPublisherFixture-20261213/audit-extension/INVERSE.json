@@ -1,0 +1,205 @@
+{
+  "schema": "hanlin.original-run-audit-extension.inverse.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "basis": {
+    "commit": "be0944851401f384e55a40c723e222f8d82dd298",
+    "tree": "8a053bd9007e3c18772fcf39a42633f0e0d8b1e1"
+  },
+  "donorCommit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+  "sourceOnly": true,
+  "changes": [
+    {
+      "role": "producer",
+      "path": "Scripts/Audit/audit_miniapp_reachability.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 76097,
+        "sha256": "a44c48e7cb560640596c75d7e6bafd52ba86591846f3c446ab47836647eb459c",
+        "gitBlob": "6407d5213900117eaefa22a51b2857a13a9e4828"
+      },
+      "after": {
+        "bytes": 77312,
+        "sha256": "aba81151c2d7f5e0d31a7f28b7e6f577a4111a61dcfa37e74c1103229f0537fb",
+        "gitBlob": "6f623932e3bd84ab1aa3ac2155985b4d38fa0aab"
+      },
+      "donor": {
+        "bytes": 78914,
+        "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+        "gitBlob": "75a095b78a420ee64cc1ebb43edc8781e12e0313"
+      },
+      "groups": [
+        {
+          "id": 1,
+          "purpose": "Original two source anchors for Run intent and system confirmation.",
+          "byteOffset": 14293,
+          "preimage": {
+            "bytes": 76097,
+            "sha256": "a44c48e7cb560640596c75d7e6bafd52ba86591846f3c446ab47836647eb459c",
+            "gitBlob": "6407d5213900117eaefa22a51b2857a13a9e4828"
+          },
+          "postimage": {
+            "bytes": 76452,
+            "sha256": "07f0fe328626406ec66b8896f2a386f58323c2a764c872a23646423d24349a42",
+            "gitBlob": "446dfa4af74c935d1f7c2af76066b568e0f972ed"
+          },
+          "before": "",
+          "after": "    ref(\"nativeConfirmedSnippet\", \"Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift\", \"public struct HanlinRunMiniAppSnippetIntent\")\n    ref(\"nativeSnippetConfirmation\", \"Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift\", \"return try await requestConfirmation(\")\n",
+          "beforeBytes": 0,
+          "afterBytes": 355,
+          "donor": {
+            "git": "75a095b78a420ee64cc1ebb43edc8781e12e0313",
+            "startUTF8": 14511,
+            "endUTF8": 14866,
+            "rawSpanIdentity": {
+              "bytes": 355,
+              "sha256": "438b8de0323c18a0a9c8fbfbee5d9f91a30e461bf6ce33f9d059fb0c44f5c8f7",
+              "gitBlob": "8f00a1ed7437ef5cf0cc6a9d94f00b4338894211"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "purpose": "Original native presentation reference-list prefix includes both Run anchors.",
+          "byteOffset": 45402,
+          "preimage": {
+            "bytes": 76452,
+            "sha256": "07f0fe328626406ec66b8896f2a386f58323c2a764c872a23646423d24349a42",
+            "gitBlob": "446dfa4af74c935d1f7c2af76066b568e0f972ed"
+          },
+          "postimage": {
+            "bytes": 76507,
+            "sha256": "37db008d7741acfb1ae8e9d3f39d21bc33d7259af348903ae7de36eead9cd091",
+            "gitBlob": "3f9f4653ee7b1e9bbcf833b496ac243dfcc5b4e3"
+          },
+          "before": "            \"refs\": [\"nativePresentationExecutor\", \"nativePresentationView\", \"nativeSnippet\",\n                     \"nativeResultConfirm\", \"nativeResultCancel\", \"nativeSharePrepare\",\n",
+          "after": "            \"refs\": [\"nativePresentationExecutor\", \"nativePresentationView\", \"nativeSnippet\", \"nativeConfirmedSnippet\",\n                     \"nativeSnippetConfirmation\", \"nativeResultConfirm\", \"nativeResultCancel\", \"nativeSharePrepare\",\n",
+          "beforeBytes": 182,
+          "afterBytes": 237,
+          "donor": {
+            "git": "75a095b78a420ee64cc1ebb43edc8781e12e0313",
+            "startUTF8": 46356,
+            "endUTF8": 46593,
+            "rawSpanIdentity": {
+              "bytes": 237,
+              "sha256": "5dfd6749ca5d61eb43c8131b2aad60ea39fba63a3bd20e7c2df733fd34da49af",
+              "gitBlob": "ed7392df637a98cd251010f69e24ccdc140a1d82"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "purpose": "Original confirmedSnippet route; existing neighboring route bodies unchanged.",
+          "byteOffset": 46928,
+          "preimage": {
+            "bytes": 76507,
+            "sha256": "37db008d7741acfb1ae8e9d3f39d21bc33d7259af348903ae7de36eead9cd091",
+            "gitBlob": "3f9f4653ee7b1e9bbcf833b496ac243dfcc5b4e3"
+          },
+          "postimage": {
+            "bytes": 77312,
+            "sha256": "aba81151c2d7f5e0d31a7f28b7e6f577a4111a61dcfa37e74c1103229f0537fb",
+            "gitBlob": "6f623932e3bd84ab1aa3ac2155985b4d38fa0aab"
+          },
+          "before": "",
+          "after": "                \"confirmedSnippet\": {\n                    \"action\": \"Run MiniApp Snippet\", \"intentRef\": \"nativeConfirmedSnippet\",\n                    \"refs\": [\"nativeConfirmedSnippet\", \"nativeSnippetConfirmation\", \"nativeResultConfirm\",\n                             \"nativeResultCancel\", \"nativeResultFile\"],\n                    \"resultBoundary\": \"The system confirmation returns the displayed revision; the original executor seals that exact session and returns its explicit output as IntentFile. String output is UTF-8 text; other supported JSON values use the original codec. No queue receipt is fabricated from a Snippet session UUID.\",\n                    \"foregroundPolicy\": \"Declared background App Intent with a native Snippet. Unsupported full-app work requires an explicit foreground action.\"},\n",
+          "beforeBytes": 0,
+          "afterBytes": 805,
+          "donor": {
+            "git": "75a095b78a420ee64cc1ebb43edc8781e12e0313",
+            "startUTF8": 48439,
+            "endUTF8": 49244,
+            "rawSpanIdentity": {
+              "bytes": 805,
+              "sha256": "72366603dcbb17e86045f8db95336649d0409746e41d085fa34d5eb021a3dd06",
+              "gitBlob": "109b7ae4109a0031101b4eef280cc8fad4f31cab"
+            }
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "role": "fixture",
+      "path": "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 5735,
+        "sha256": "d630a33bf299a7451e848c0474ab2c12cbfbc95efb8e8f1985463d43c4639c16",
+        "gitBlob": "a9ec089617364746f137eae9092704c239631dd9"
+      },
+      "after": {
+        "bytes": 9389,
+        "sha256": "9800da23dbbe91618f32b132caaf906ea37a02af9f3e48b909e989ac7bf733d7",
+        "gitBlob": "8ed16365ff478d1ce3cf173814c5ac0bcb978605"
+      },
+      "donor": {
+        "bytes": 11201,
+        "sha256": "1f6936668f4ffefa09de3123d3983071b5dbb05d93f6e67484fa229d2cf63e0a",
+        "gitBlob": "17acd4b20e1b17d78f8e6c24f27baa34d7c61dc3"
+      },
+      "groups": [
+        {
+          "id": 1,
+          "purpose": "Original complete four-result-route intent and conversion test.",
+          "byteOffset": 604,
+          "preimage": {
+            "bytes": 5735,
+            "sha256": "d630a33bf299a7451e848c0474ab2c12cbfbc95efb8e8f1985463d43c4639c16",
+            "gitBlob": "a9ec089617364746f137eae9092704c239631dd9"
+          },
+          "postimage": {
+            "bytes": 7565,
+            "sha256": "56895359867f881b2771b3445bf0163ff0c9bfb793c98b9ed1daafcbd9e76705",
+            "gitBlob": "9a91425a73b7d56beb876a2ca47ff47c3516c5a0"
+          },
+          "before": "",
+          "after": "    def test_result_routes_use_actual_intents_and_one_original_result_conversion(self):\n        routes = self.native[\"resultRoutes\"]\n        self.assertEqual(set(routes), {\n            \"legacyShow\", \"confirmedSnippet\", \"interactiveShare\", \"exactResultLookup\"})\n        sources = audit.TrackedSources(ROOT)\n        for name, route in routes.items():\n            with self.subTest(route=name):\n                ref = self.value[\"sourceRefs\"][route[\"intentRef\"]]\n                source = sources.read_text(ref[\"file\"])\n                self.assertEqual(hashlib.sha256(source.encode()).hexdigest(), ref[\"sha256\"])\n                begin = source.index(ref[\"anchor\"])\n                end = source.find(\"\\npublic struct \", begin + len(ref[\"anchor\"]))\n                declaration = source[begin:] if end < 0 else source[begin:end]\n                self.assertIn('\"' + route[\"action\"] + '\"', declaration)\n                if name == \"legacyShow\":\n                    self.assertIn(\"public static let openAppWhenRun = false\", declaration)\n                else:\n                    self.assertRegex(declaration,\n                        r\"public static let supportedModes: IntentModes = (?:\\[)?\\.background(?:\\])?\\s*\\n\")\n        for name in [\"confirmedSnippet\", \"interactiveShare\", \"exactResultLookup\"]:\n            self.assertIn(\"nativeResultFile\", routes[name][\"refs\"])\n        self.assertIn(\"nativeResultConfirm\", routes[\"confirmedSnippet\"][\"refs\"])\n        self.assertIn(\"nativeResultCancel\", routes[\"confirmedSnippet\"][\"refs\"])\n        self.assertIn(\"nativeShareIdentity\", routes[\"interactiveShare\"][\"refs\"])\n        self.assertIn(\"nativeShareACK\", routes[\"interactiveShare\"][\"refs\"])\n        self.assertIn(\"nativeExactReceipt\", routes[\"exactResultLookup\"][\"refs\"])\n        self.assertEqual(routes[\"legacyShow\"][\"refs\"], [\"nativeSnippet\"])\n\n",
+          "beforeBytes": 0,
+          "afterBytes": 1830,
+          "donor": {
+            "git": "17acd4b20e1b17d78f8e6c24f27baa34d7c61dc3",
+            "startUTF8": 604,
+            "endUTF8": 2434,
+            "rawSpanIdentity": {
+              "bytes": 1830,
+              "sha256": "9211a7886f48dcb6a0ea744277f195cfa90ddf2a51f6b4ef6067da496fed7b1e",
+              "gitBlob": "5f72e8d5bbdb1963252b994e7b8a3fe9f35eb3f9"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "purpose": "Original complete four-route Share-only OpenUI variant test.",
+          "byteOffset": 3774,
+          "preimage": {
+            "bytes": 7565,
+            "sha256": "56895359867f881b2771b3445bf0163ff0c9bfb793c98b9ed1daafcbd9e76705",
+            "gitBlob": "9a91425a73b7d56beb876a2ca47ff47c3516c5a0"
+          },
+          "postimage": {
+            "bytes": 9389,
+            "sha256": "9800da23dbbe91618f32b132caaf906ea37a02af9f3e48b909e989ac7bf733d7",
+            "gitBlob": "8ed16365ff478d1ce3cf173814c5ac0bcb978605"
+          },
+          "before": "",
+          "after": "    def test_openui_is_a_share_only_variant_of_the_existing_four_routes(self):\n        routes = self.native[\"resultRoutes\"]\n        variants = routes[\"interactiveShare\"][\"contentVariants\"]\n        self.assertEqual(set(variants), {\"widget\", \"openUI\"})\n        rich = variants[\"openUI\"]\n        self.assertEqual(rich[\"contentType\"], \"openUI\")\n        self.assertEqual(rich[\"allowedKinds\"], [\"share\"])\n        self.assertEqual(rich[\"metadata\"],\n                         [\"contentType\", \"sourcePath\", \"profileID\", \"profileVersion\", \"resultStateKey\"])\n        for name in [\"legacyShow\", \"confirmedSnippet\", \"exactResultLookup\"]:\n            self.assertNotIn(\"contentVariants\", routes[name])\n        self.assertEqual(self.native[\"engines\"], [\"expo-widgets\", \"scriptwidget\"])\n        self.assertIn(\"HanlinRichUI.OpenUIBlock\", rich[\"admission\"])\n        self.assertIn(\"pinned profile\", rich[\"admission\"])\n        self.assertIn(\"Form submission rules\", rich[\"limitations\"])\n        for variant in variants.values():\n            self.assertEqual(variant[\"status\"], \"source-wired\")\n            self.assertFalse(variant[\"canonicalHostRuntimePassthroughEstablished\"])\n            self.assertFalse(variant[\"realSurfaceE2E\"])\n            self.assertIsNone(variant[\"onDeviceProof\"])\n        rendered = audit.markdown(self.value)\n        self.assertIn(\"### Prepare MiniApp Share: openUI\", rendered)\n        self.assertNotIn(\"### Run MiniApp Snippet: openUI\", rendered)\n        self.assertIn(rich[\"limitations\"], rendered)\n        sources = audit.TrackedSources(ROOT)\n        for key in rich[\"refs\"]:\n            ref = self.value[\"sourceRefs\"][key]\n            data = sources.read_bytes(ref[\"file\"])\n            self.assertEqual(hashlib.sha256(data).hexdigest(), ref[\"sha256\"])\n            self.assertIn(ref[\"anchor\"], data.decode(\"utf-8\"))\n\n",
+          "beforeBytes": 0,
+          "afterBytes": 1824,
+          "donor": {
+            "git": "17acd4b20e1b17d78f8e6c24f27baa34d7c61dc3",
+            "startUTF8": 4417,
+            "endUTF8": 6241,
+            "rawSpanIdentity": {
+              "bytes": 1824,
+              "sha256": "29077c4491a912333f6e3c9139cc57175c99d2907edc322d8479a3a320e5b429",
+              "gitBlob": "0828cfe8d62924122d5843ff53da0df9139f873e"
+            }
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ]
+}
