@@ -240,4 +240,80 @@ struct SkillOpenClawPolicyTests {
         session.reset()
         #expect(session.loadedSkillIDs.isEmpty && session.loadedSkillInstructions.isEmpty && session.activeSkillToolHints.isEmpty)
     }
+
+    @Test(arguments: [false, true])
+    func suspendedInstructionLoadRequiresCurrentEnablement(disableBeforeCompletion: Bool) async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "suspended-skill-load-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = SkillStore(rootDirectoryURL: root.appending(path: "store"), onCatalogChange: {})
+        let catalog = HanlinSkillCatalog()
+        let id = try HanlinSkillID(validating: "suspended-" + UUID().uuidString.lowercased())
+        let instructions = "Instructions from the original suspended loader."
+        let alias = "loaded_skill_action"
+        let descriptor = try HanlinSkillDescriptor(id: id, title: "Suspended Skill",
+            summary: "Current enablement after loading", instructions: .inline(instructions),
+            preferredToolIDs: [alias])
+        let entered = AsyncStream<Void>.makeStream()
+        let release = AsyncStream<Void>.makeStream()
+        catalog.register(descriptor: descriptor, instructionLoader: {
+            entered.continuation.yield(())
+            var resume = release.stream.makeAsyncIterator()
+            _ = await resume.next()
+            return instructions
+        })
+        let session = AssistantCapabilitySession(isTemporaryChat: true,
+            resultStore: ToolResultStore(directory: root.appending(path: "results")),
+            initialExposedAliases: ["previously_exposed"])
+        let originalAliases = session.exposedToolAliases
+        let originalDiscoveries = session.discoveredToolAliases
+        let args = #"{"skill_id":""# + id.rawValue + #""}"#
+        let operation = Task { @MainActor in
+            let response = await LoadSkillTool.execute(argumentsJSON: args, session: session,
+                catalog: catalog, availableAliases: [alias], store: store)
+            entered.continuation.finish()
+            return response
+        }
+        defer {
+            operation.cancel()
+            release.continuation.finish()
+            entered.continuation.finish()
+        }
+        var entry = entered.stream.makeAsyncIterator()
+        guard await entry.next() != nil else {
+            operation.cancel()
+            release.continuation.finish()
+            let response = await operation.value
+            Issue.record("The real load did not reach its instruction loader: \(response)")
+            return
+        }
+        do {
+            if disableBeforeCompletion {
+                try store.setSkillEnabledPersisting(id: id, enabled: false)
+            }
+        } catch {
+            operation.cancel()
+            release.continuation.finish()
+            _ = await operation.value
+            throw error
+        }
+        #expect(store.isSkillEnabled(id: id) == !disableBeforeCompletion)
+        #expect(catalog.resolve(id: id) != nil, "This case isolates Store disablement.")
+        release.continuation.yield(())
+        release.continuation.finish()
+        let response = await operation.value
+        if disableBeforeCompletion {
+            #expect(response == "Error: This Skill is disabled for model invocation or its declared requirements are not available. Review it in Skill Center.")
+            #expect(session.loadedSkillIDs.isEmpty && session.loadedSkillInstructions.isEmpty)
+            #expect(session.activeSkillToolHints.isEmpty)
+            #expect(session.exposedToolAliases == originalAliases)
+            #expect(session.discoveredToolAliases == originalDiscoveries)
+        } else {
+            #expect(!response.hasPrefix("Error:") && response.contains(instructions))
+            #expect(session.loadedSkillIDs == [id] && session.loadedSkillInstructions == [instructions])
+            #expect(session.activeSkillToolHints == [alias])
+            #expect(session.exposedToolAliases == originalAliases.union([alias]))
+            #expect(session.discoveredToolAliases == [alias])
+        }
+    }
 }
