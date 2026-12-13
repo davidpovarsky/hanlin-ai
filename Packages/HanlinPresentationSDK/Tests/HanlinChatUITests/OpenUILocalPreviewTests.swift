@@ -253,11 +253,76 @@ struct OpenUILocalPreviewTests {
         }
     }
 
+    @Test func publicMorphingTextRetainsSelectionAcrossWordListShrink() async throws {
+        let firstWords = ["First word", "Second word", "Chosen third word"]
+        let remainingWords = ["Remaining word"]
+        func component(_ words: [String], selectedIndex: Int) -> some View {
+            MorphingText(words, selectedIndex: selectedIndex)
+                .environment(\.accessibilityReduceMotion, true)
+        }
+        try await withHost(component(firstWords, selectedIndex: 2)) { host in
+            // The public component's own label reflects its retained selection.
+            // Wait for the third word before changing the same mounted view.
+            try await eventually {
+                findGalleryElement(label: firstWords[2], in: host.view) != nil
+            }
+
+            host.rootView = component(remainingWords, selectedIndex: 0)
+            host.view.layoutIfNeeded()
+            try await eventually {
+                findGalleryElement(label: remainingWords[0], in: host.view) != nil
+            }
+            #expect(findGalleryElement(label: firstWords[2], in: host.view) == nil)
+        }
+    }
+
     @Test func previewMarkdownRetainsContentFormattingAndWhitespaceWithoutURLAttributes() {
         let text = NativeOpenUINode.previewMarkdown("**Bold**  text\n[Preview source](https://example.invalid)\n![Supplied alt](file:///private/must-not-read.png)")
         #expect(String(text.characters).contains("Bold  text\nPreview source"))
         #expect(text.runs.contains { $0.inlinePresentationIntent != nil })
         #expect(text.runs.allSatisfy { $0.link == nil && $0.imageURL == nil })
+    }
+
+    @Test func publicDownloadButtonOnlyEnablesIdleActions() async throws {
+        let identifier = "original-download-control"
+        var activationCount = 0
+        func content(progress: Double?, parentDisabled: Bool) -> some View {
+            DownloadButton("Start original download", progress: progress) { activationCount += 1 }
+                .environment(\.accessibilityReduceMotion, true)
+                .environment(\.locale, Locale(identifier: "en"))
+                .disabled(parentDisabled)
+                .accessibilityIdentifier(identifier)
+        }
+        let states: [(progress: Double?, parentDisabled: Bool, label: String, enabled: Bool)] = [
+            (nil, false, "Start original download", true),
+            (0.5, false, "Downloading", false),
+            (1, false, "Downloaded", false),
+            (nil, true, "Start original download", false),
+            (nil, false, "Start original download", true)
+        ]
+        var expectedActivationCount = 0
+        try await withHost(content(progress: nil, parentDisabled: false)) { host in
+            for state in states {
+                host.rootView = content(progress: state.progress, parentDisabled: state.parentDisabled)
+                host.view.layoutIfNeeded()
+                try await eventually {
+                    guard let button = findGalleryElement(identifier: identifier, button: true,
+                                                          in: host.view) else { return false }
+                    return button.accessibilityLabel == state.label &&
+                        button.accessibilityTraits.contains(.notEnabled) == !state.enabled
+                }
+                if state.enabled {
+                    let button = try #require(findGalleryElement(identifier: identifier, button: true,
+                                                                 in: host.view))
+                    #expect(button.accessibilityActivate())
+                    expectedActivationCount += 1
+                    try await eventually { activationCount == expectedActivationCount }
+                } else {
+                    #expect(activationCount == expectedActivationCount)
+                }
+            }
+        }
+        #expect(activationCount == 2)
     }
 
     @Test(arguments: ["Image", "ImageBlock", "ImageGallery", "ListBlock"])
@@ -284,6 +349,46 @@ struct OpenUILocalPreviewTests {
         // A real loopback request is mandatory. The shipping AsyncImage uses
         // its original URL-loading pipeline; no URLProtocol interception or
         // alternate loader can turn a missing live request into a passing result.
+    }
+
+    @Test(arguments: ["Image", "ImageBlock"])
+    func nativePhotoPreviewRetiresOnAltChangeAtSameURL(_ type: String) async throws {
+        let url = "bundle://photo-caption"
+        let oldAlt = "Original photo caption", currentAlt = "Updated photo caption"
+        let runtime = OpenUIBridgeModel()
+        let configuration = OpenUIRendererConfiguration(policy: .localPreview,
+            bundledPreviewImage: { source in source == url ? Image(systemName: "photo") : nil })
+        func photo(_ alt: String) -> NativeOpenUINode {
+            NativeOpenUINode(value: .object([
+                "id": .string("photo-caption-probe"), "typeName": .string(type),
+                "props": .object(["src": .string(url), "alt": .string(alt)]),
+                "enabled": .bool(true)
+            ]), runtime: runtime, configuration: configuration)
+        }
+        try await withHost(photo(oldAlt)) { host in
+            let original = try await galleryButton(label: oldAlt, in: host.view)
+            #expect(original.accessibilityActivate())
+            try await eventually {
+                guard let sheet = host.presentedViewController else { return false }
+                return findGalleryElement(label: oldAlt, in: sheet.view) != nil
+            }
+
+            // The URL, node identity, host, runtime and policy remain the same.
+            // Retire the request that captured the previous caption.
+            host.rootView = photo(currentAlt)
+            host.view.layoutIfNeeded()
+            try await eventually { host.presentedViewController == nil }
+
+            let current = try await galleryButton(label: currentAlt, in: host.view)
+            #expect(current.accessibilityActivate())
+            try await eventually {
+                guard let sheet = host.presentedViewController else { return false }
+                return findGalleryElement(label: currentAlt, in: sheet.view) != nil
+            }
+            let sheet = try #require(host.presentedViewController)
+            #expect(findGalleryElement(label: oldAlt, in: sheet.view) == nil)
+            try await closeGalleryPreview(in: host)
+        }
     }
 
     @Test func nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally() async throws {

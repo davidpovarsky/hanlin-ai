@@ -15,6 +15,12 @@ public struct MorphingText: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    private struct SelectionTaskID: Equatable {
+        let words: [String]
+        let selectedIndex: Int?
+        let reduceMotion: Bool
+    }
+
     /// - Parameters:
     ///   - words: The words to cycle through, in order.
     ///   - interval: Seconds each word stays, including the morph.
@@ -40,10 +46,10 @@ public struct MorphingText: View {
                 if let start = manualStart, !reduceMotion {
                     TimelineView(.animation) { timeline in
                         let p = min(1, max(0, timeline.date.timeIntervalSince(start) / max(0.01, morphDuration)))
-                        morphCanvas(current: manualFrom, next: manualCurrent, eased: p*p*(3-2*p))
+                        morphCanvas(current: clampedWordIndex(manualFrom), next: clampedWordIndex(manualCurrent), eased: p*p*(3-2*p))
                     }
                 } else {
-                    Text(words[manualCurrent]).foregroundStyle(color)
+                    Text(words[clampedWordIndex(manualCurrent)]).foregroundStyle(color)
                 }
             } else if reduceMotion {
                 // Reduce Motion: a plain cross-fade.
@@ -61,18 +67,24 @@ public struct MorphingText: View {
                 }
             }
         }
-        .task(id: selectedIndex) {
-            guard let selectedIndex else { return }
-            let target = max(0,min(words.count-1,selectedIndex))
-            guard target != manualCurrent else { manualStart=nil; return }
-            manualFrom=manualCurrent; manualCurrent=target
-            if reduceMotion { manualStart=nil; return }
+        .task(id: SelectionTaskID(words: words, selectedIndex: selectedIndex, reduceMotion: reduceMotion)) {
+            guard !Task.isCancelled else { return }
+            guard let selectedIndex else { manualStart = nil; return }
+            let target = clampedWordIndex(selectedIndex)
+            let from = clampedWordIndex(manualCurrent)
+            manualFrom = from
+            manualCurrent = target
+            guard target != from, !reduceMotion else { manualStart = nil; return }
             manualStart = .now
             do { try await Task.sleep(for:.seconds(max(0.01,morphDuration))) } catch { return }
             if !Task.isCancelled { manualStart=nil }
         }
         .accessibilityElement()
-        .accessibilityLabel(selectedIndex == nil ? words.joined(separator: ", ") : words[manualCurrent])
+        .accessibilityLabel(selectedIndex == nil ? words.joined(separator: ", ") : words[clampedWordIndex(manualCurrent)])
+    }
+
+    private func clampedWordIndex(_ index: Int) -> Int {
+        min(max(0, index), words.count - 1)
     }
 
     private func wordIndex(at date: Date) -> Int {

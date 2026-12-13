@@ -78,6 +78,7 @@ public struct DownloadButton: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+        .disabled(phase != .idle)
         .animation(reduceMotion ? .easeInOut(duration: 0.25) : .spring(duration: 0.5, bounce: 0.35), value: phase)
         .haptic(.success, trigger: phase) { _, new in new == .done }
         .accessibilityLabel(phase == .idle ? title : Text(phase == .done ? "Downloaded" : "Downloading"))

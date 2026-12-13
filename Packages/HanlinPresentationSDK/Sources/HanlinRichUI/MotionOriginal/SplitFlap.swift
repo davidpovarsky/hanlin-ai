@@ -51,6 +51,11 @@ private struct FlapCell: View {
 
     private let flipTime = 0.07
 
+    private struct FlipTaskID: Equatable {
+        let target: Character
+        let reduceMotion: Bool
+    }
+
     var body: some View {
         let width = size * 0.78, height = size * 1.3
         ZStack {
@@ -69,7 +74,9 @@ private struct FlapCell: View {
         .overlay {
             Rectangle().fill(Color.black.opacity(0.5)).frame(height: max(1, size * 0.03))
         }
-        .task(id: target) { await flip(to: target) }
+        .task(id: FlipTaskID(target: target, reduceMotion: reduceMotion)) {
+            await flip(to: target)
+        }
     }
 
     private func half(_ character: Character, top: Bool) -> some View {
@@ -86,17 +93,19 @@ private struct FlapCell: View {
 
     /// Steps through up to six characters of the alphabet on the way to `target`.
     private func flip(to target: Character) async {
+        guard !Task.isCancelled else { return }
+        settle(on: current)
         guard target != current else { return }
         if reduceMotion {
-            current = target
-            next = target
+            settle(on: target)
             return
         }
-        try? await Task.sleep(for: .seconds(delay))
+        do { try await Task.sleep(for: .seconds(delay)) } catch { return }
+        guard !Task.isCancelled else { return }
         var steps: [Character] = []
         if let from = flapAlphabet.firstIndex(of: current), let to = flapAlphabet.firstIndex(of: target) {
             var index = from
-            while index != to && steps.count < 40 {
+            while index != to {
                 index = (index + 1) % flapAlphabet.count
                 steps.append(flapAlphabet[index])
             }
@@ -109,15 +118,23 @@ private struct FlapCell: View {
     }
 
     private func flipOnce(to character: Character) async {
+        guard !Task.isCancelled else { return }
         next = character
         withAnimation(.easeIn(duration: flipTime)) { topAngle = -90 }
-        try? await Task.sleep(for: .seconds(flipTime))
+        do { try await Task.sleep(for: .seconds(flipTime)) } catch { return }
+        guard !Task.isCancelled else { return }
         withAnimation(.easeOut(duration: flipTime)) { bottomAngle = 0 }
-        try? await Task.sleep(for: .seconds(flipTime))
+        do { try await Task.sleep(for: .seconds(flipTime)) } catch { return }
+        guard !Task.isCancelled else { return }
+        settle(on: character)
+    }
+
+    private func settle(on character: Character) {
         var reset = Transaction()
         reset.disablesAnimations = true
         withTransaction(reset) {
             current = character
+            next = character
             topAngle = 0
             bottomAngle = 90
         }
