@@ -102,6 +102,40 @@
           }
         }
       }
+    },
+    "nativeResults.openURLFailureTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to open link"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את הקישור"
+          }
+        }
+      }
+    },
+    "nativeResults.openURLFailureMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The request to open this link was not accepted."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבקשה לפתיחת הקישור לא התקבלה."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

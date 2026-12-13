@@ -661,6 +661,7 @@ struct NativeActionButton: View {
     @State private var sharingFile: NativeFileSharePayload?
     @State private var fileError = ""
     @State private var showsFileError = false
+    @State private var showsURLError = false
 
     var body: some View {
         Button {
@@ -676,10 +677,25 @@ struct NativeActionButton: View {
         .sheet(item: $sharingFile) { payload in
             ActivityViewController(activityItems: [payload.url])
         }
-        .alert(Text(NativeResultText.value("nativeResults.fileUnavailable")), isPresented: $showsFileError) {
+        .alert(Text(NativeResultText.value(showsURLError
+            ? "nativeResults.openURLFailureTitle" : "nativeResults.fileUnavailable")), isPresented: showsActionError) {
             Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) {}
-        } message: { Text(fileError) }
+        } message: {
+            Text(showsURLError ? NativeResultText.value("nativeResults.openURLFailureMessage") : fileError)
+        }
         .onDisappear { fileTask?.cancel() }
+    }
+
+    private var showsActionError: Binding<Bool> {
+        Binding(
+            get: { showsFileError || showsURLError },
+            set: { isPresented in
+                if !isPresented {
+                    showsFileError = false
+                    showsURLError = false
+                }
+            }
+        )
     }
 
     private var defaultSystemImage: String {
@@ -696,7 +712,9 @@ struct NativeActionButton: View {
         switch action.type {
         case .openURL:
             guard let urlString = action.url, let url = URL(string: urlString) else { return }
-            openURL(url)
+            openURL(url) { accepted in
+                if !accepted { showsURLError = true }
+            }
         case .copyText:
             UIPasteboard.general.string = action.text ?? action.url ?? ""
         case .openAppRoute:
