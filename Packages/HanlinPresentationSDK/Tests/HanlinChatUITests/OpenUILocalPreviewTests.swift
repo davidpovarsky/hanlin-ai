@@ -251,6 +251,41 @@ struct OpenUILocalPreviewTests {
         }
     }
 
+    @Test func nativeMorphTextSurvivesValidSameNodeWordListShrink() async throws {
+        let runtime = OpenUIBridgeModel()
+        let firstWords = ["First word", "Second word", "Chosen third word"]
+        let remainingWords = ["Remaining word"]
+        func component(_ words: [String], selectedIndex: Int) -> some View {
+            NativeOpenUINode(value: .object([
+                "id": .string("morph-rehydration-probe"), "typeName": .string("MotionMorphText"),
+                "props": .object(["words": .array(words.map(PresentationValue.string)),
+                                  "selectedIndex": .number(Double(selectedIndex))]),
+                "enabled": .bool(true)
+            ]), runtime: runtime, configuration: .bundled)
+                .environment(\.accessibilityReduceMotion, true)
+                .environment(\.locale, Locale(identifier: "en"))
+        }
+        try await withHost(component(firstWords, selectedIndex: 2)) { host in
+            try await eventually {
+                findGalleryElement(label: firstWords[2], in: host.view) != nil
+            }
+            // Allow the mounted component's original selection task to settle.
+            // Reduce Motion keeps this focused on retained state, not animation.
+            try await Task.sleep(for: .milliseconds(300))
+            host.view.layoutIfNeeded()
+
+            // Both inputs change together, so the original mapping stays valid.
+            // Keep the same component ID, type, runtime and hosting controller.
+            host.rootView = component(remainingWords, selectedIndex: 0)
+            host.view.layoutIfNeeded()
+            try await eventually {
+                findGalleryElement(label: remainingWords[0], in: host.view) != nil
+            }
+            #expect(findGalleryElement(label: firstWords[2], in: host.view) == nil)
+            #expect(findGalleryElement(label: "Preview unavailable", in: host.view) == nil)
+        }
+    }
+
     @Test func previewMarkdownRetainsContentFormattingAndWhitespaceWithoutURLAttributes() {
         let text = NativeOpenUINode.previewMarkdown("**Bold**  text\n[Preview source](https://example.invalid)\n![Supplied alt](file:///private/must-not-read.png)")
         #expect(String(text.characters).contains("Bold  text\nPreview source"))
