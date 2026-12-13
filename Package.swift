@@ -9,7 +9,7 @@ let package = Package(
     products: [
         .library(name: "HanlinHostContracts", targets: ["HanlinHostContracts"]),
         .library(name: "HanlinAgentCore", targets: ["HanlinAgentCore"]),
-        .library(name: "HanlinPersistenceAdapters", type: .static, targets: ["HanlinPersistenceAdapters"]),
+        .library(name: "HanlinPersistenceAdapters", targets: ["HanlinPersistenceAdapters"]),
         .library(name: "HanlinShareExtensionUI", targets: ["HanlinShareExtensionUI"]),
         .library(name: "HanlinNotificationExtension", targets: ["HanlinNotificationExtension"]),
         .library(name: "HanlinTranslationUI", targets: ["HanlinTranslationUI"]),
@@ -116,10 +116,12 @@ let package = Package(
             dependencies: [.target(name: "HanlinHostContracts"), .target(name: "HanlinChatCore"), .product(name: "AISDKProvider", package: "swift-ai-sdk"), .product(name: "SwiftAISDK", package: "swift-ai-sdk"), .target(name: "JSON"), .target(name: "HanlinExactJSONSchema")],
             path: "Packages/HanlinAgentSDK/Sources/HanlinAgentCore"
         ),
-        .systemLibrary(
+        .target(
             name: "CSQLite",
             path: "Packages/HanlinAgentSDK/Sources/CSQLite",
-            pkgConfig: "sqlite3"
+            sources: ["shim.c"],
+            publicHeadersPath: ".",
+            linkerSettings: [.linkedLibrary("sqlite3")]
         ),
         .target(
             name: "HanlinPersistenceAdapters",
