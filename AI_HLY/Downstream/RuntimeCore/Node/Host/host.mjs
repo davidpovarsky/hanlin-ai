@@ -511,6 +511,7 @@ async function startServerImpl(id, configuration, signal) {
     exitPromise: exited.promise,
     resolveExit: exited.resolve,
     stopPromise: null,
+    finalizePromise: null,
     clients: new Set(),
     eventResponses: new Set(),
     stdoutSpool:path.join(npmTemp,`mcp-output-${id}-${randomUUID()}.ndjson`),
@@ -741,37 +742,40 @@ async function handleWorkerExit(state, code) {
   await finalizeServerState(state, { state: resultState, code, reason: 'worker-exit' });
 }
 
-async function finalizeServerState(state, result) {
-  if (state.finalized) return;
-  state.finalized = true;
-  state.state = result.state;
-  state.rejectReady(new Error(result.reason ?? `Server worker finalized as ${result.state}.`));
-  finishEventClients(state, result.state);
-  state.outputAbort.abort();
-  await state.stdoutTail;
-  await fs.rm(state.stdoutSpool,{force:true});
-  state.stderr = [];
-  if (state.handlers.stdout) state.worker.stdout?.off('data', state.handlers.stdout);
-  if (state.handlers.stderr) state.worker.stderr?.off('data', state.handlers.stderr);
-  if (state.handlers.message) state.worker.off('message', state.handlers.message);
-  if (state.handlers.error) state.worker.off('error', state.handlers.error);
-  if (state.handlers.exit) state.worker.off('exit', state.handlers.exit);
-  if (state.countedActive) {
-    state.countedActive = false;
-    lifecycleCounters.activeWorkerCount = Math.max(0, lifecycleCounters.activeWorkerCount - 1);
-    const serverCounters = lifecycleCountersByServer.get(state.id);
-    serverCounters.activeWorkerCount = Math.max(0, serverCounters.activeWorkerCount - 1);
-  }
-  lifecycleCounters.finalizeCount += 1;
-  lifecycleCountersByServer.get(state.id).finalizeCount += 1;
-  if (servers.get(state.id) === state) servers.delete(state.id);
-  diagnostic('server_finalized', {
-    serverID: state.id,
-    generation: state.generation,
-    state: result.state,
-    forcedTermination: state.forcedTermination,
-    code: result.code ?? null,
-  });
+function finalizeServerState(state, result) {
+  if (state.finalizePromise) return state.finalizePromise;
+  state.finalizePromise = (async () => {
+    state.finalized = true;
+    state.state = result.state;
+    state.rejectReady(new Error(result.reason ?? `Server worker finalized as ${result.state}.`));
+    finishEventClients(state, result.state);
+    state.outputAbort.abort();
+    await state.stdoutTail;
+    await fs.rm(state.stdoutSpool,{force:true});
+    state.stderr = [];
+    if (state.handlers.stdout) state.worker.stdout?.off('data', state.handlers.stdout);
+    if (state.handlers.stderr) state.worker.stderr?.off('data', state.handlers.stderr);
+    if (state.handlers.message) state.worker.off('message', state.handlers.message);
+    if (state.handlers.error) state.worker.off('error', state.handlers.error);
+    if (state.handlers.exit) state.worker.off('exit', state.handlers.exit);
+    if (state.countedActive) {
+      state.countedActive = false;
+      lifecycleCounters.activeWorkerCount = Math.max(0, lifecycleCounters.activeWorkerCount - 1);
+      const serverCounters = lifecycleCountersByServer.get(state.id);
+      serverCounters.activeWorkerCount = Math.max(0, serverCounters.activeWorkerCount - 1);
+    }
+    lifecycleCounters.finalizeCount += 1;
+    lifecycleCountersByServer.get(state.id).finalizeCount += 1;
+    if (servers.get(state.id) === state) servers.delete(state.id);
+    diagnostic('server_finalized', {
+      serverID: state.id,
+      generation: state.generation,
+      state: result.state,
+      forcedTermination: state.forcedTermination,
+      code: result.code ?? null,
+    });
+  })();
+  return state.finalizePromise;
 }
 
 function handleStdout(state, chunk) {

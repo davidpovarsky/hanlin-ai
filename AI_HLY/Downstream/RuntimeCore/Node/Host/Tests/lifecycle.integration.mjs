@@ -419,3 +419,123 @@ async function waitForJSON(file, child, stderr) {
   }
   throw new Error(`Host did not become ready: ${stderr()}`);
 }
+
+
+test('HTTP host joins worker finalization before stop and successor start', { timeout: 30_000 }, async t => {
+  for (const successorAction of ['start', 'restart']) {
+    await t.test(successorAction + ' waits for the previous cleanup', async () => {
+      const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-host-finalization-'));
+      const packageRoot = path.join(root, 'packages', 'mcp', serverID);
+      const entryPoint = path.join(packageRoot, 'server.mjs');
+      const readyPath = path.join(root, 'ready.json');
+      const logPath = path.join(root, 'host.log');
+      const enteredPath = path.join(root, 'cleanup-entered.json');
+      const releasePath = path.join(root, 'cleanup-release');
+      const preloadPath = path.join(root, 'hold-cleanup.mjs');
+      const token = 'finalization-test-token';
+      const requests = [];
+      let child;
+      try {
+        await fs.mkdir(packageRoot, { recursive: true });
+        await fs.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({
+          name: 'finalization-fixture', version: '1.0.0', type: 'module', main: 'server.mjs',
+        }));
+        await fs.writeFile(entryPoint, 'process.stdout.write(\'{}\\n\'); process.stdin.resume();\n');
+        // Delay only the first real spool removal, after the real Worker exits.
+        // No Host function, HTTP route, Worker, counter or return value is replaced.
+        await fs.writeFile(preloadPath, [
+          "import { promises as fs } from 'node:fs';",
+          "import path from 'node:path';",
+          "import { isMainThread } from 'node:worker_threads';",
+          'const entered = ' + JSON.stringify(enteredPath) + ';',
+          'const release = ' + JSON.stringify(releasePath) + ';',
+          'const prefix = ' + JSON.stringify('mcp-output-' + serverID + '-') + ';',
+          'if (isMainThread) {',
+          '  const remove = fs.rm;',
+          '  let held = false;',
+          '  fs.rm = async function (file, options) {',
+          "    if (!held && typeof file === 'string' && path.basename(file).startsWith(prefix)) {",
+          '      held = true;',
+          '      await fs.writeFile(entered, JSON.stringify({ file }));',
+          '      const deadline = Date.now() + 5_000;',
+          '      for (;;) {',
+          '        try { await fs.access(release); break; }',
+          "        catch (error) { if (error.code !== 'ENOENT') throw error; }",
+          "        if (Date.now() >= deadline) throw new Error('Test cleanup barrier was not released.');",
+          '        await new Promise(resolve => setTimeout(resolve, 5));',
+          '      }',
+          '    }',
+          '    return remove(file, options);',
+          '  };',
+          '}',
+        ].join('\n'));
+        child = spawn(process.execPath, [
+          '--import', preloadPath, hostEntryPoint, root, readyPath, token, logPath, '0',
+        ], { stdio: ['ignore', 'pipe', 'pipe'] });
+        child.stdout.resume();
+        let stderr = '';
+        child.stderr.on('data', chunk => { stderr += chunk.toString('utf8'); });
+        const ready = await waitForJSON(readyPath, child, () => stderr);
+        const configuration = { serverID, packageRoot, entryPoint, arguments: [], environment: {} };
+        const first = await post(ready.port, token, '/v1/servers/' + serverID + '/start', configuration);
+        let stopFinished = false;
+        const stopping = post(ready.port, token, '/v1/servers/' + serverID + '/stop', {})
+          .finally(() => { stopFinished = true; });
+        stopping.catch(() => {});
+        requests.push(stopping);
+        const entered = await waitForJSON(enteredPath, child, () => stderr);
+        await fs.access(entered.file);
+
+        let repeatedStopFinished = false;
+        const repeatedStop = post(ready.port, token, '/v1/servers/' + serverID + '/stop', {})
+          .finally(() => { repeatedStopFinished = true; });
+        repeatedStop.catch(() => {});
+        requests.push(repeatedStop);
+        let successorFinished = false;
+        const successor = post(
+          ready.port, token, '/v1/servers/' + serverID + '/' + successorAction, configuration,
+        ).finally(() => { successorFinished = true; });
+        successor.catch(() => {});
+        requests.push(successor);
+        await new Promise(resolve => setTimeout(resolve, 250));
+        const during = await get(ready.port, token, '/v1/runtime');
+        t.diagnostic(JSON.stringify({
+          successorAction, stopFinished, repeatedStopFinished, successorFinished,
+          lifecycleDuringCleanup: during.lifecycle,
+        }));
+        assert.equal(stopFinished, false, 'stop must retain its finalization barrier');
+        assert.equal(repeatedStopFinished, false, 'a repeated stop must join cleanup');
+        assert.equal(successorFinished, false, 'the next generation must await cleanup');
+        assert.equal(during.lifecycle.workerCreationCount, 1);
+        assert.equal(during.lifecycle.activeWorkerCount, 1);
+        assert.equal(during.lifecycle.maximumSimultaneousWorkers, 1);
+        assert.equal(during.lifecycle.finalizeCount, 0);
+
+        await fs.writeFile(releasePath, '');
+        const [stopped, stoppedAgain, next] = await Promise.all([stopping, repeatedStop, successor]);
+        assert.equal(stopped.state, 'stopped');
+        assert.equal(stoppedAgain.state, 'stopped');
+        assert.equal(next.state, 'running');
+        assert.equal(next.generation, first.generation + 1);
+        await assert.rejects(fs.access(entered.file), { code: 'ENOENT' });
+        await post(ready.port, token, '/v1/servers/' + serverID + '/stop', {});
+        const after = await get(ready.port, token, '/v1/runtime');
+        assert.equal(after.workers.length, 0);
+        assert.equal(after.lifecycle.activeWorkerCount, 0);
+        assert.equal(after.lifecycle.workerCreationCount, 2);
+        assert.equal(after.lifecycle.finalizeCount, 2);
+        assert.equal(after.lifecycle.maximumSimultaneousWorkers, 1);
+        assert.equal(after.lifecycle.byServer[serverID].maximumSimultaneousWorkers, 1);
+        assert.doesNotMatch(await fs.readFile(logPath, 'utf8'), /unhandled_rejection|double.final/i);
+      } finally {
+        await fs.writeFile(releasePath, '').catch(() => {});
+        if (child && child.exitCode === null) {
+          child.kill();
+          await once(child, 'exit');
+        }
+        await Promise.allSettled(requests);
+        await fs.rm(root, { recursive: true, force: true });
+      }
+    });
+  }
+});
