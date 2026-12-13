@@ -1,0 +1,188 @@
+{
+  "schema": "ROOT_CURRENT_SOURCE_TRANSPORT_MECHANICAL_V1",
+  "scope": "m7",
+  "atUTC": "2026-12-13T16:44:44.240Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_EXACT_OWNERS_PENDING",
+  "input": {
+    "bytes": 3352236,
+    "sha256": "0a0e17a254509991534ab6c715045b9015d9cc0cad4e3bb65f4b5a4c2e1bd036",
+    "gitBlob": "88ee26a579ea6e98021e7a0eb30c5d7edfa57251"
+  },
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "branch": "hanlin/miniapps-repair-footer-54e690-8c41bf36",
+  "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "expectedTree": "8cf7e0c474de8f933dc337ad925430334c68eb6d",
+  "sources": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/MiniAppImportDiagnosticsView.swift",
+      "before": {
+        "bytes": 8309,
+        "sha256": "c2bd26c928be0b7db199c7cc1a7d700479e4ce672ec33500b4295b7648a55744",
+        "gitBlob": "9dab301d33a82d3dba2ea9de3a0eb573d979feb2"
+      },
+      "after": {
+        "bytes": 8244,
+        "sha256": "3fcf84b3c1c6ba460561429b82b05719091a9e10e96111b251f605d58b720f2f",
+        "gitBlob": "74575331da667627bfac1eda53c122d8ee07b0a4"
+      },
+      "patch": {
+        "bytes": 1030,
+        "sha256": "d531b4f8686b17a0ee9b7bc7f5b2cadddc525e32cb15947c35a45b4812d5e11e",
+        "gitBlob": "ce4091eeeb9f9a8f5561963eb2258a39abf8c24f"
+      },
+      "hunks": 1,
+      "additions": 1,
+      "deletions": 1,
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "before": {
+        "bytes": 774032,
+        "sha256": "3af89c97a2858ed6060e55c0db3d460775744a83c07e999e29304c6af1fe0931",
+        "gitBlob": "78a51c5810fa1acb83b89ba27c3f8fbdff9f683c"
+      },
+      "after": {
+        "bytes": 774962,
+        "sha256": "a909538763bbb8bb8625c0767c3e9431d20f095f1d7302b70404e916eba162f1",
+        "gitBlob": "b72a6f8e716318df8794eaf8903a3cba0f34eca6"
+      },
+      "patch": {
+        "bytes": 1606,
+        "sha256": "85001eb2b98df15f0915100ff3fe04ae3fd6f57674d9c2a13340eefc5f03f9ad",
+        "gitBlob": "68b807b66e8010111cb5361d311c1934e4adaeb4"
+      },
+      "hunks": 1,
+      "additions": 23,
+      "deletions": 0,
+      "forward": true,
+      "inverse": true
+    }
+  ],
+  "patch": {
+    "bytes": 2636,
+    "sha256": "b3101680f1a20a130496ef5d1845ad18340a2773ae9777c633f0a7067966cda7",
+    "gitBlob": "ece19c56eee295e3543991dc61d8a275a5c4c49a"
+  },
+  "trees": [
+    {
+      "name": "trees/current/RESOURCES.json",
+      "before": "b0d1e3d3cff7c35a4fa61fc07fbdf87a73d9c09c",
+      "after": "ec4e476ad6fe0cc150b45db98d09d0bcc7142998",
+      "rows": 70,
+      "changedPaths": [
+        "Localizable.xcstrings"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/SCRIPTING-PLATFORM.json",
+      "before": "42b4c2cefec13db4cbde2c0a45ace106f1ea5680",
+      "after": "d48a4e4092e0d4f1435244eee05375d91cfa18ce",
+      "rows": 19,
+      "changedPaths": [
+        "MiniAppImportDiagnosticsView.swift"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/LOCALIZATION.json",
+      "before": "87dcc9f5b12f155ce2b572868ee11c01a180af88",
+      "after": "69cf62c97b426aeda582399197c9e5e6ae4cd760",
+      "rows": 9,
+      "changedPaths": [
+        "Resources"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/DOWNSTREAM.json",
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "a06ccc24a71bdf26331f0146cb9f45078ded4d4c",
+      "rows": 25,
+      "changedPaths": [
+        "ScriptingPlatform"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/SOURCES.json",
+      "before": "c450e11010c00ef5a96d406a7eebbb53e9820b4e",
+      "after": "d2094e4142df15521b3137f22a7509654ff10f90",
+      "rows": 12,
+      "changedPaths": [
+        "HanlinLocalization"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/AI_HLY.json",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "8fd9ddcaffa62725dda17f6dffd2d760098ed868",
+      "rows": 23,
+      "changedPaths": [
+        "Downstream"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/PRESENTATIONSDK.json",
+      "before": "db9b932d7f495756ac62c16c5db2e57bedf613b0",
+      "after": "28147fe638124d2e33ebf3593d81382bd85c8516",
+      "rows": 4,
+      "changedPaths": [
+        "Sources"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/PACKAGES.json",
+      "before": "e4d4649c904f4110e89c565e136144796798c279",
+      "after": "a0b37e0c11e41595680855c72fea31f278bf3a90",
+      "rows": 25,
+      "changedPaths": [
+        "HanlinPresentationSDK"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/ROOT.json",
+      "before": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "after": "8cf7e0c474de8f933dc337ad925430334c68eb6d",
+      "rows": 55,
+      "changedPaths": [
+        "AI_HLY",
+        "Packages"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "preparedW01": {
+    "bytes": 870361,
+    "sha256": "f6acc634c3de163511631e8c8fa08aae0e5996e093e03447992d5104b3b1b911",
+    "gitBlob": "47f18828503ceb06fc09b5903fe0a88455437178"
+  },
+  "originalPeer": {
+    "bytes": 40344,
+    "sha256": "9d4cc392f2a8c09d66d699f82d773b7f2504443c72a4ee5e44bc0cb37543dbf8",
+    "gitBlob": "a64985dbc5ec9532548d4d6002c5b1da9ee106f9"
+  },
+  "counts": {
+    "sourceCalls": 0,
+    "newSemanticReviews": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  },
+  "limits": "Existing original semantic verdicts reused. Exact current byte transport and complete connected trees only. Isolated proposed new ref; no sibling composition, Main/SDK/UI Lab adoption or runtime acceptance. Current actual exact writer dispositions and Root dispatch remain separate; branch absence is unobserved."
+}

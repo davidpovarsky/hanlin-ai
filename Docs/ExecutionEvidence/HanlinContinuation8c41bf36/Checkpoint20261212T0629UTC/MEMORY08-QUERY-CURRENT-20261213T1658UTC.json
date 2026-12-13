@@ -1,0 +1,87 @@
+{
+  "schema": "B_MEMORY08_EXISTING_MCP_SERVER_AUTH_PRODUCER_QUERY_V1",
+  "atUTC": "2026-12-13T16:04:36.078Z",
+  "author": "/root/backlog_product",
+  "taskID": "1221446144927326",
+  "parentTaskID": "1221038457230171",
+  "handoffTaskID": "1221446144953066",
+  "status": "SOURCE_FRONTIER_QUALIFIED_NO_NEW_ADAPTER_HUNK",
+  "base": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "baseLimit": "Pinned public integration target only; not current Main/private16cd or newest workspace.",
+  "paths": [
+    {
+      "path": "AI_HLY/Downstream/MCP/Core/MCPRemoteAuthorizationBinding.swift",
+      "pin": {
+        "bytes": 2731,
+        "sha256": "455d99cc059a172e8f60e3e7501956fcf374669b754cca7d95bd4fba68c9cc9b",
+        "gitBlob": "1186109c3f9142d69e1def5eb7c823188d763567"
+      },
+      "row": {
+        "path": "MCPRemoteAuthorizationBinding.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1186109c3f9142d69e1def5eb7c823188d763567",
+        "size": 2731,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1186109c3f9142d69e1def5eb7c823188d763567"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationMCP.swift",
+      "pin": {
+        "bytes": 11682,
+        "sha256": "25c0ddcb2ab759f2befe9126bd0994a237f5894e313c550e7b0a008b9b0b89d5",
+        "gitBlob": "22107e2523b4460754efb7258a98f3bd4f7e0ca8"
+      },
+      "row": {
+        "path": "HanlinApplicationMCP.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "22107e2523b4460754efb7258a98f3bd4f7e0ca8",
+        "size": 11682,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/22107e2523b4460754efb7258a98f3bd4f7e0ca8"
+      }
+    }
+  ],
+  "supportedObservations": [
+    "HanlinApplicationMCP exposes the original MCPRuntimeProvider client lifecycle and remote-server registration, authorization, revocation, tools/resources/prompts and conversation selection. The original provider remains process-owned; no second registry/runtime is proposed.",
+    "MCPRemoteAuthorizationBinding consumes HanlinBridgeOAuthVerifiedIdentity and an existing credential provider; its documented initializer validates identity shape/HTTPS and resource equality. It explicitly requires the original host's trusted issuer/verifier and does not establish cryptographic authority by construction.",
+    "The exact current-c24 HanlinMemoryStore remains the original string read/replace protocol, joined separately in a50d0eb15dccf989c50eb94cac7eabd43df8e13b."
+  ],
+  "preciseQuestions": [
+    "Which existing current owner/path/commit supplies an inbound MCP memory resource-server adapter, if one already exists? Return the positive original source/acceptance locator instead of creating a duplicate service.",
+    "Which actual original trusted identity verifier and per-request incoming token validation boundary should this server use? Join issuer/audience/scope/expiry/revocation/consent to a verified principal and the canonical memory scope; the existing outbound binding is not assumed to be that verifier.",
+    "Disclose active/pending/unpublished/equivalent server/auth/canonical memory adapter work that overlaps this new08 requirement. The exact current client facade and binding paths are the named integration points, not a whole-file writer grant.",
+    "Identify the existing permitted hosting/service and resource URL owner, if already established. No new paid service, endpoint, client registration or account is inferred by this query.",
+    "Join the same canonical typed conditional commit/deletion/receipt producer requested in MEMORY09 query71b5; do not bypass the original legacy replace refusal."
+  ],
+  "primaryContract": [
+    {
+      "url": "https://developers.openai.com/plugins/build/mcp-server",
+      "ref": "turn979247570view0",
+      "summary": "An MCP server defines tools and controlled actions exposed to clients; supported SDKs provide server and transport building blocks."
+    },
+    {
+      "url": "https://developers.openai.com/plugins/build/auth",
+      "ref": "turn979247570view1",
+      "summary": "The MCP resource server verifies access tokens on each request. Authentication distinguishes the resource server, authorization server and client, with OAuth discovery and a canonical resource identifier."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+      "ref": "turn979247570view2",
+      "summary": "Remote connectors originate from Anthropic's cloud and require a reachable HTTPS endpoint. Organization-level setup and each user's connection are separate; local Desktop MCP is a different route."
+    }
+  ],
+  "inferences": "The two read source files establish existing outbound integration reuse and an external trust producer requirement. They do not prove repository-wide absence or presence of the requested inbound server. That remains a concrete owner/source join before a new adapter proposal.",
+  "noAuthorityInferred": {
+    "sourceWrites": 0,
+    "hostCalls": 0,
+    "credentialReads": 0,
+    "providerDataAccess": 0,
+    "OAuthExecution": 0,
+    "packageInstall": 0,
+    "serverStarted": 0,
+    "tests": 0,
+    "taskCompleted": false
+  },
+  "next": "Once the actual producer/owner is joined, prepare one narrow adapter/contract delta against the canonical store; preserve existing registry, trusted verification and scope/deletion semantics."
+}

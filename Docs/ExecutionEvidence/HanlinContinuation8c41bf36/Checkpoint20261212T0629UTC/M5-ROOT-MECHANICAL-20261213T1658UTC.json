@@ -1,0 +1,120 @@
+{
+  "schema": "ROOT_CURRENT_SOURCE_TRANSPORT_MECHANICAL_V1",
+  "scope": "m5",
+  "atUTC": "2026-12-13T16:44:34.003Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_EXACT_OWNERS_PENDING",
+  "input": {
+    "bytes": 823878,
+    "sha256": "16fcbbdd1fe3e424e9464cc1bc13c5c37278121edd9fc38c5ecf6b10a996d947",
+    "gitBlob": "14ee42080827aa8ed1548d0bb75134db13afc00c"
+  },
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "branch": "hanlin/textstudio-copy-accessibility-54e690-8c41bf36",
+  "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "expectedTree": "7de9b8fe224d45600887b7a075783c71d6bae763",
+  "sources": [
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+      "before": {
+        "bytes": 36963,
+        "sha256": "03c6f8009ef717263b08fa499cc245c6f8aa1bccef21e266e7219620827d3e5f",
+        "gitBlob": "24b87eb9761bd8aed65007d999834c9b79dcc33d"
+      },
+      "after": {
+        "bytes": 37011,
+        "sha256": "3bf47ede628029b22a259ef37f66b1b904b31eee058402b29cadd0fdcdb2c054",
+        "gitBlob": "21b3711dcef563fa124b2e4503399aa7e1d5e04e"
+      },
+      "patch": {
+        "bytes": 767,
+        "sha256": "5a0f9377116bae4f84a32dcf7a91958f8504ab81d3bd818830c7ca4f5eaad818",
+        "gitBlob": "b1030b951f66e9fb7c198beac524c30923d459e9"
+      },
+      "hunks": 1,
+      "additions": 1,
+      "deletions": 0,
+      "forward": true,
+      "inverse": true
+    }
+  ],
+  "patch": {
+    "bytes": 767,
+    "sha256": "5a0f9377116bae4f84a32dcf7a91958f8504ab81d3bd818830c7ca4f5eaad818",
+    "gitBlob": "b1030b951f66e9fb7c198beac524c30923d459e9"
+  },
+  "trees": [
+    {
+      "name": "trees/current/Source.json",
+      "before": "593d828afecc9d48f89605101ea7f91eec0e9bf6",
+      "after": "9be6688cb4105484b32466e80247c69bc02b0510",
+      "rows": 6,
+      "changedPaths": [
+        "NativeAppTextStudioViews.swift"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/Sources.json",
+      "before": "c9623888ad8f2f722214f5e5fd2f6e33c622144a",
+      "after": "cc75d3fad2b2467bca8efd12ccc22bbfc5f99cd0",
+      "rows": 1,
+      "changedPaths": [
+        "HanlinTextStudioMiniApp"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/Package.json",
+      "before": "cf47eca70758d8cca99bddc86fbc7da311df79ae",
+      "after": "5bed212ed54112dba78cb705979bd372c6473708",
+      "rows": 4,
+      "changedPaths": [
+        "Sources"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/Packages.json",
+      "before": "e4d4649c904f4110e89c565e136144796798c279",
+      "after": "cceeb0261a0e2e9877b32938a92b9845df17879f",
+      "rows": 25,
+      "changedPaths": [
+        "HanlinTextStudioMiniApp"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/ROOT.json",
+      "before": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "after": "7de9b8fe224d45600887b7a075783c71d6bae763",
+      "rows": 55,
+      "changedPaths": [
+        "Packages"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "preparedW01": {
+    "bytes": 38532,
+    "sha256": "b3624009e782c3bb48c26f2e07eba40d17ba515715793f523beb995441c60708",
+    "gitBlob": "d192e34a0d3000a8a3eac2ec6808592bf7e98ea4"
+  },
+  "originalPeer": {
+    "bytes": 37616,
+    "sha256": "319374acb64808052fb586bc70a0b1a2394e604be910b7aca29fa8f38a4c4a4c",
+    "gitBlob": "866fc611c4bf3774d0ab629c09d1d02ce1e05675"
+  },
+  "counts": {
+    "sourceCalls": 0,
+    "newSemanticReviews": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  },
+  "limits": "Existing original semantic verdicts reused. Exact current byte transport and complete connected trees only. Isolated proposed new ref; no sibling composition, Main/SDK/UI Lab adoption or runtime acceptance. Current actual exact writer dispositions and Root dispatch remain separate; branch absence is unobserved."
+}

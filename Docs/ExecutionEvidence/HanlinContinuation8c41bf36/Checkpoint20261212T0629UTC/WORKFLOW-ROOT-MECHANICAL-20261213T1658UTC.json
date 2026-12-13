@@ -1,0 +1,105 @@
+{
+  "schema": "ROOT_CURRENT_SOURCE_TRANSPORT_MECHANICAL_V1",
+  "scope": "workflow",
+  "atUTC": "2026-12-13T16:44:34.788Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_EXACT_OWNERS_PENDING",
+  "input": {
+    "bytes": 1156168,
+    "sha256": "8d4ce2071e90119bd1f524e5b4d6dfabbf8dddf3b536ab7555966c0c254eacde",
+    "gitBlob": "2b06d9c97f431df4792c8e6b66cab7d2a443f337"
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "branch": "hanlin/workflow-intervention-admission-c24-8c41bf36",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedTree": "33a8c2260591bcc0e8ad5bef3c68d0c6bf0fa594",
+  "sources": [
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkflowRunsView.swift",
+      "before": {
+        "bytes": 30424,
+        "sha256": "9e23fd9fbd47e0c0100b5aef7f7b5787837e811ca90e36dd92c08a33ed08eb7f",
+        "gitBlob": "bcbe648daf335999c487ac2212f7a822ca604940"
+      },
+      "after": {
+        "bytes": 30478,
+        "sha256": "0ecfd02b9e2e872dcec6607faaa511fba8b08288676db1c8d030b0966eef655e",
+        "gitBlob": "7ca3351ed4e8b0d8295cd5a7042d6fd2e399df38"
+      },
+      "patch": {
+        "bytes": 824,
+        "sha256": "e2b8b58f23b3739bf6d2c36e50c9bab72dbf9d61811e325c050b3fd717b36d1c",
+        "gitBlob": "20c7b5eb4ce3c4b2260e8134965e7b391f54311a"
+      },
+      "hunks": 1,
+      "additions": 1,
+      "deletions": 0,
+      "forward": true,
+      "inverse": true
+    }
+  ],
+  "patch": {
+    "bytes": 824,
+    "sha256": "e2b8b58f23b3739bf6d2c36e50c9bab72dbf9d61811e325c050b3fd717b36d1c",
+    "gitBlob": "20c7b5eb4ce3c4b2260e8134965e7b391f54311a"
+  },
+  "trees": [
+    {
+      "name": "current/TREE-Agents.json",
+      "before": "4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1",
+      "after": "609454f4c5d271ff33e0f41925884cc9d9be34d4",
+      "rows": 61,
+      "changedPaths": [
+        "HanlinAgentWorkflowRunsView.swift"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-Downstream.json",
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "0003e8d670aa94d429b2607ef738e43bbc45a96b",
+      "rows": 25,
+      "changedPaths": [
+        "Agents"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-AI_HLY.json",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "da4537da2eccbbd9dd67726f2b32c2fefeaf0929",
+      "rows": 23,
+      "changedPaths": [
+        "Downstream"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-Root.json",
+      "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "after": "33a8c2260591bcc0e8ad5bef3c68d0c6bf0fa594",
+      "rows": 55,
+      "changedPaths": [
+        "AI_HLY"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "preparedW01": {
+    "bytes": 31650,
+    "sha256": "2cfdecff25fb01d66d38844440b5a3053530549f80a79ae4440db195f059bec5",
+    "gitBlob": "9b7e55b230cc4141b63d4fececfa4a90a6f5dd4b"
+  },
+  "originalPeer": "9333fe5d389e25017f37e2081f2f24222d86d3d0",
+  "counts": {
+    "sourceCalls": 0,
+    "newSemanticReviews": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  },
+  "limits": "Existing original semantic verdicts reused. Exact current byte transport and complete connected trees only. Isolated proposed new ref; no sibling composition, Main/SDK/UI Lab adoption or runtime acceptance. Current actual exact writer dispositions and Root dispatch remain separate; branch absence is unobserved."
+}

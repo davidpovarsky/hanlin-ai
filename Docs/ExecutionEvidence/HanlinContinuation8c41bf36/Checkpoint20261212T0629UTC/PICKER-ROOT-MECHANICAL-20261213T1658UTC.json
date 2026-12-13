@@ -1,0 +1,207 @@
+{
+  "schema": "ROOT_CURRENT54_PICKER_TRANSPORT_MECHANICAL_V1",
+  "atUTC": "2026-12-13T16:55:30.556Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_EXACT_OWNERS_PENDING",
+  "input": {
+    "bytes": 856932,
+    "sha256": "ff5afa4d86ca5d1fde8dc878e3b4568ed4bd03505cd831c489e3cbb32bf59ca8",
+    "gitBlob": "c42b36f27e18e1bdb61f6c3c9e5aad5819614f5b"
+  },
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "branch": "hanlin/miniapp-picker-compatible-content-54e690-8c41bf36",
+  "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "expectedTree": "75c8ed1a55eeaabd46c8959b35a3451f03a7b67a",
+  "sources": [
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "bytes": 18335,
+        "sha256": "b7b54c73a4b08717123f444c73b6be6880e6342641d44ce82940098c7efd6f7b",
+        "gitBlob": "9ac28d94a97c4f460f046d7ce9eae4e755068a34"
+      },
+      "after": {
+        "bytes": 18731,
+        "sha256": "1b405a5d9f94aea04ba7a9f4f06a1f8ed510884c8a7116c4c284ff7fc62dbdc9",
+        "gitBlob": "b440a63800f5ed2255807bf8a84825b6af7be17d"
+      },
+      "patch": {
+        "bytes": 1189,
+        "sha256": "e706ce7e04634bd4a6575f9b8d7c78490106cee7e0dc4a805485c173f20cc24f",
+        "gitBlob": "a81492cd86c00554b2429a70a6a132a84642bc7b"
+      },
+      "hunks": 1,
+      "additions": 5,
+      "deletions": 0,
+      "wholeForwardInverse": true
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/Resources/en.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "bytes": 1848,
+        "sha256": "1e7e5001049acf763bb950d8c6bc7906a82300e25ded7904caaefc37c820534e",
+        "gitBlob": "04a63692ad44042db1e5341af1fc3a6ccbf9d185"
+      },
+      "after": {
+        "bytes": 1998,
+        "sha256": "ed443abd77949d1d8c04c206d6eb76b62e350d86d11dd52ad9437dadf9c0041d",
+        "gitBlob": "347e30bc670a4522987393f75bed7995cf846696"
+      },
+      "patch": {
+        "bytes": 1005,
+        "sha256": "2a29d94dc76902d5c88b37927e27e824e32924f3d5617651db98fbf48a1b36f0",
+        "gitBlob": "28ac3b3169ec937db74115043605ee37ca4d4bc3"
+      },
+      "hunks": 1,
+      "additions": 2,
+      "deletions": 0,
+      "wholeForwardInverse": true
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/Resources/he.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "bytes": 2431,
+        "sha256": "5c12392611d138854e20ca02ac56105501d583378bfad4a3de7d2c3db738d156",
+        "gitBlob": "2dd968c9fc86259f5d0ba0ab12ac5ca50c2662c6"
+      },
+      "after": {
+        "bytes": 2657,
+        "sha256": "ae04fb6b9b3354bfc3848f078fde34985eb68cc91d4f9c97f2019aaba31b67e7",
+        "gitBlob": "07481100d8ccedba4b7ccf479f56f868e1207316"
+      },
+      "patch": {
+        "bytes": 1271,
+        "sha256": "c8c7f5d0f08c3f12e658f8320e73c02f957a332b3aef2254d35b502c91d519e7",
+        "gitBlob": "654edd6f86e8c79a7ce890b58f37cd8f43a9eb25"
+      },
+      "hunks": 1,
+      "additions": 2,
+      "deletions": 0,
+      "wholeForwardInverse": true
+    }
+  ],
+  "patch": {
+    "bytes": 3465,
+    "sha256": "647b2ff5f16fa1dc44b1bc93f5cc410610fd108a611de33965d244117510d9f6",
+    "gitBlob": "f57caf53b348a33ce173489ae52dca1bc6040c31"
+  },
+  "trees": [
+    {
+      "name": "trees/proposed/he.json",
+      "before": "a0beb5da655c74f1b8f6f9ecd81d2caf20a7fc01",
+      "after": "3d4eebaa0c5bc30a85dc0d0eb4a2f7cc8e77b0ae",
+      "rows": 1,
+      "changedPaths": [
+        "Localizable.strings"
+      ],
+      "wholeInverseExact": true,
+      "onlyDeclaredRowsChanged": true
+    },
+    {
+      "name": "trees/proposed/en.json",
+      "before": "cc6d571b689978910745555abb5adee1094974a8",
+      "after": "3ce6bce803ec91e510244672d54a8a39375458a6",
+      "rows": 1,
+      "changedPaths": [
+        "Localizable.strings"
+      ],
+      "wholeInverseExact": true,
+      "onlyDeclaredRowsChanged": true
+    },
+    {
+      "name": "trees/proposed/Resources.json",
+      "before": "2324787712280810c5b2b694b76b852770eecda8",
+      "after": "7329aae2aea57d879760038bfd3753a7c8c49a1a",
+      "rows": 2,
+      "changedPaths": [
+        "en.lproj",
+        "he.lproj"
+      ],
+      "wholeInverseExact": true,
+      "onlyDeclaredRowsChanged": true
+    },
+    {
+      "name": "trees/proposed/Picker.json",
+      "before": "c02335615488bcadb128b2b9881bd4dce3ff02c5",
+      "after": "e6915287bf8b3592df13ab374e3a0f62ecb59a27",
+      "rows": 2,
+      "changedPaths": [
+        "MiniAppPicker.swift",
+        "Resources"
+      ],
+      "wholeInverseExact": true,
+      "onlyDeclaredRowsChanged": true
+    },
+    {
+      "name": "trees/proposed/Sources.json",
+      "before": "d55bcb6f977b3d5b1318688b1a09208c93d6742a",
+      "after": "5082c14f7ca54cfdc99bafdcf9d322e53e497492",
+      "rows": 2,
+      "changedPaths": [
+        "HanlinMiniAppsPicker"
+      ],
+      "wholeInverseExact": true,
+      "onlyDeclaredRowsChanged": true
+    },
+    {
+      "name": "trees/proposed/Bridge.json",
+      "before": "45ebc2b37f6687c4af6c502c9f7394ab1596f11c",
+      "after": "e9aae04bdef2dcd7915575bf3d78d5b57edd4391",
+      "rows": 5,
+      "changedPaths": [
+        "Sources"
+      ],
+      "wholeInverseExact": true,
+      "onlyDeclaredRowsChanged": true
+    },
+    {
+      "name": "trees/proposed/Packages.json",
+      "before": "e4d4649c904f4110e89c565e136144796798c279",
+      "after": "1ed673a062000d34bd47311aec74e1788e1cd418",
+      "rows": 25,
+      "changedPaths": [
+        "HanlinMiniAppsBridge"
+      ],
+      "wholeInverseExact": true,
+      "onlyDeclaredRowsChanged": true
+    },
+    {
+      "name": "trees/proposed/ROOT.json",
+      "before": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "after": "75c8ed1a55eeaabd46c8959b35a3451f03a7b67a",
+      "rows": 55,
+      "changedPaths": [
+        "Packages"
+      ],
+      "wholeInverseExact": true,
+      "onlyDeclaredRowsChanged": true
+    }
+  ],
+  "unchangedCore": {
+    "sha": "99f31a7b5613d3ef5ecdf613cb6ca2f2616f9735",
+    "rows": 3
+  },
+  "preparedW01": {
+    "bytes": 24924,
+    "sha256": "ecc9f520b39bdaecf63d7a5d0a0e33ee2727ea3faf14890392d82908d7aadbac",
+    "gitBlob": "f4e85fa9f3b31a692aab666669af217a3779c69a"
+  },
+  "originalPeer": {
+    "bytes": 76598,
+    "sha256": "b23b7703831c2d16bc6520fdd71700eb43cf58e050bc78fa391efa014842e232",
+    "gitBlob": "6a9cb66daf40c81b10058da014700ef3d290676e"
+  },
+  "counts": {
+    "sourceCalls": 0,
+    "newSemanticReviews": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  },
+  "limits": "Original accepted compatible-content hidden rule and sole peer reused; exact three insertion hunks9+/0 only. Current exact external writer joins and Root dispatch required; branch absence unobserved. No Main/SDK/UI Lab/native adoption."
+}

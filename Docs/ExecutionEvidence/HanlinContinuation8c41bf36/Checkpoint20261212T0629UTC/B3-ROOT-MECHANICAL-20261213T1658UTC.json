@@ -1,0 +1,116 @@
+{
+  "schema": "ROOT_CURRENT_SOURCE_TRANSPORT_MECHANICAL_V1",
+  "scope": "b3",
+  "atUTC": "2026-12-13T16:44:34.409Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_EXACT_OWNERS_PENDING",
+  "input": {
+    "bytes": 834701,
+    "sha256": "693d718c3e9a2e2ec30f9cedb2173b55d14f26c00ac8d455b517a54da543f3b5",
+    "gitBlob": "2cff711db1f6d94e066e99895545aebad4cf06f8"
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "branch": "hanlin/apple-playground-inspection-position-c24-8c41bf36",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedTree": "0d27ac3c5cef9278d18f1ab8a28b071ec1b659a8",
+  "sources": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinApplePlaygroundModel.swift",
+      "before": {
+        "bytes": 25618,
+        "sha256": "df7e8b1ec17a07d1e5fb985424aaec210d7e4679e716292e059bb7e66cd322fe",
+        "gitBlob": "7f60976be4c47548448009db2a3756e6d1730976"
+      },
+      "after": {
+        "bytes": 25927,
+        "sha256": "551400efd10fb143fd177b6bf15c99b02fbc5b7d7d447c5a6fc743eba2ac3727",
+        "gitBlob": "4c428c78fc9a4bab9baaca28821d5ca88f5dc89d"
+      },
+      "patch": {
+        "bytes": 1850,
+        "sha256": "7c5c8efdcfcd00a56ff217dd64927edede35a869872fc35ce4751be52019102e",
+        "gitBlob": "95f4fc47b61dbe0e2b6946d365c6a4b6e41bff98"
+      },
+      "hunks": 2,
+      "additions": 12,
+      "deletions": 3,
+      "forward": true,
+      "inverse": true
+    }
+  ],
+  "patch": {
+    "bytes": 1850,
+    "sha256": "7c5c8efdcfcd00a56ff217dd64927edede35a869872fc35ce4751be52019102e",
+    "gitBlob": "95f4fc47b61dbe0e2b6946d365c6a4b6e41bff98"
+  },
+  "trees": [
+    {
+      "name": "current/TREE-UI.json",
+      "before": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+      "after": "92dbd812e938ce2d11574adfb7d6bade0788a5cb",
+      "rows": 15,
+      "changedPaths": [
+        "HanlinApplePlaygroundModel.swift"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-RuntimeCore.json",
+      "before": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "after": "3c2270437d0e913db34afa411a4d218bea50b20c",
+      "rows": 13,
+      "changedPaths": [
+        "UI"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-Downstream.json",
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "39d971680b7d4de91b9920699c9234eedd7be5d9",
+      "rows": 25,
+      "changedPaths": [
+        "RuntimeCore"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-AI_HLY.json",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "ea539a911aa34588efeb798417370f7ba3672f6f",
+      "rows": 23,
+      "changedPaths": [
+        "Downstream"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-Root.json",
+      "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "after": "0d27ac3c5cef9278d18f1ab8a28b071ec1b659a8",
+      "rows": 55,
+      "changedPaths": [
+        "AI_HLY"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "preparedW01": {
+    "bytes": 26882,
+    "sha256": "11a7a8133c74ad595662c1ca13df2e3900a81d58c042d81280cdc0812a3c6a00",
+    "gitBlob": "94adffb11f508d0dc5fd733ee0565eba6935d1be"
+  },
+  "originalPeer": "46eccb6899712ed39b9ef13ac9d9599f5f133e1a",
+  "counts": {
+    "sourceCalls": 0,
+    "newSemanticReviews": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  },
+  "limits": "Existing original semantic verdicts reused. Exact current byte transport and complete connected trees only. Isolated proposed new ref; no sibling composition, Main/SDK/UI Lab adoption or runtime acceptance. Current actual exact writer dispositions and Root dispatch remain separate; branch absence is unobserved."
+}

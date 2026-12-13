@@ -1,0 +1,108 @@
+{
+  "schema": "ROOT_CURRENT_SOURCE_TRANSPORT_MECHANICAL_V1",
+  "scope": "studio",
+  "atUTC": "2026-12-13T16:48:23.195Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_EXACT_OWNERS_PENDING",
+  "input": {
+    "bytes": 1021745,
+    "sha256": "38437238ac1de7d5d62ea6c1fcfd87f6c67a79cd07da207c6f052826f750c65f",
+    "gitBlob": "8f28132b6e6f81ef9acfb5dfa6c4e6bfdd99ef71"
+  },
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "branch": "hanlin/miniapps-studio-inspection-54e690-8c41bf36",
+  "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "expectedTree": "a0c5f92bd8ef27faf7cbf1d315e435fe8ab0edc4",
+  "sources": [
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "before": {
+        "bytes": 13798,
+        "sha256": "81ead559d4723e3ddd18cac7d7289ee68d4582c35c39c2ebd56d9d8977067f0a",
+        "gitBlob": "e992dcfea7f92221f3faa42141156ded59780935"
+      },
+      "after": {
+        "bytes": 14516,
+        "sha256": "dae2cd2dd6d367dcac82007982612d57b309c8df107fbe8845b56a41c4207a40",
+        "gitBlob": "d50e463363a85e37fb0e14fd8f00aec2196b6921"
+      },
+      "patch": {
+        "bytes": 2693,
+        "sha256": "0aaf5551229e56245cb6f374ebc2940661bb7e157c1ee938eef1c246e392ae17",
+        "gitBlob": "0346e2dd8cf9c4dbb804c74d9fb511fb3bc62328"
+      },
+      "hunks": 2,
+      "additions": 21,
+      "deletions": 4,
+      "wholeForwardInverse": true
+    }
+  ],
+  "patch": {
+    "bytes": 2693,
+    "sha256": "0aaf5551229e56245cb6f374ebc2940661bb7e157c1ee938eef1c246e392ae17",
+    "gitBlob": "0346e2dd8cf9c4dbb804c74d9fb511fb3bc62328"
+  },
+  "trees": [
+    {
+      "name": "trees/current/APP.json",
+      "before": "d68bd5c10645e68445606c1622eddc262bcbd6f2",
+      "after": "7444d68b26b2fc3d3bb5cdb44ec41190bf0857f1",
+      "rows": 22,
+      "changedPaths": [
+        "MiniAppsStudioProject.swift"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "trees/current/ROOT.json",
+      "before": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "after": "a0c5f92bd8ef27faf7cbf1d315e435fe8ab0edc4",
+      "rows": 55,
+      "changedPaths": [
+        "HanlinMiniAppsApp"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "supporting": [
+    {
+      "name": "AI_HLY",
+      "sha": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "rows": 23
+    },
+    {
+      "name": "DOWNSTREAM",
+      "sha": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "rows": 25
+    },
+    {
+      "name": "RUNTIMECORE",
+      "sha": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "rows": 13
+    },
+    {
+      "name": "UI",
+      "sha": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+      "rows": 15
+    }
+  ],
+  "preparedW01": {
+    "bytes": 15175,
+    "sha256": "180cc02f3357cffe55a3777849d8d7e1debcb132751e16836a1ca9b49e9a3784",
+    "gitBlob": "7b74fb96e56b90bf1a1c887e6b0205b872cb89a0"
+  },
+  "originalPeer": {
+    "bytes": 51239,
+    "sha256": "f80fa123e0ed28ee099e1fe8351ec82b2beffae30f2ea919afcbdc45220f6575",
+    "gitBlob": "73ceccc1d5942b0a9f8b1e9bba90b6380903e02a"
+  },
+  "counts": {
+    "sourceCalls": 0,
+    "newSemanticReviews": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  },
+  "limits": "Original semantic review reused, exact current source transport only. Isolated proposed new branch; no composition/Main/SDK/UI Lab adoption. Exact actual external writer joins and Root dispatch remain separate; branch absence unobserved."
+}

@@ -1,0 +1,217 @@
+{
+  "schema": "ROOT_CURRENT_SOURCE_TRANSPORT_MECHANICAL_V1",
+  "scope": "b13",
+  "atUTC": "2026-12-13T16:48:23.649Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_EXACT_OWNERS_PENDING",
+  "input": {
+    "bytes": 1747797,
+    "sha256": "3865fdbf052231c2767c4c4bd6fd9a3eda81e2f1ff3b961c9a968319a0753fe5",
+    "gitBlob": "fcec3e47bc7bfe720cc9ce2a89a8ee8023e0d44b"
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "branch": "hanlin/apple-catalog-implementation-filter-c24-8c41bf36",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedTree": "513c683438813ab30792656d74d88f8791f43bc5",
+  "sources": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift",
+      "before": {
+        "bytes": 13082,
+        "sha256": "a8f5b63ed7b2bd0634a0b50489843d051e907df10f3ab1b0302f92bd504ca387",
+        "gitBlob": "cddfea8a0663c5ac6242f12702461cc3892ff0b4"
+      },
+      "after": {
+        "bytes": 13374,
+        "sha256": "2657a75b7dff8e0e91116979a14312aed13e5f5f62ddb2ecba4b5e9c42466917",
+        "gitBlob": "5e528ff1176c59524d4d981c3c6bb6879e00501a"
+      },
+      "patch": {
+        "bytes": 987,
+        "sha256": "9767c70b5cbcfa2251f266319e36e86c15e7fdb3a0469cc06258d9f50937feb7",
+        "gitBlob": "57c1a4e823b9bc6f7b7c714c2858af5be123472e"
+      },
+      "hunks": 1,
+      "additions": 4,
+      "deletions": 0,
+      "wholeForwardInverse": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinApplePlaygroundModel.swift",
+      "before": {
+        "bytes": 25618,
+        "sha256": "df7e8b1ec17a07d1e5fb985424aaec210d7e4679e716292e059bb7e66cd322fe",
+        "gitBlob": "7f60976be4c47548448009db2a3756e6d1730976"
+      },
+      "after": {
+        "bytes": 25897,
+        "sha256": "1be32c765259693d5ebe429d0d15c444c0b3daa9b1c27e69538956775d5e642d",
+        "gitBlob": "0e1cf8c5660d416cf85eaa4a2f58e429ac1e638e"
+      },
+      "patch": {
+        "bytes": 1586,
+        "sha256": "6fcbfdd5fab3344d1c7b600b8b7872443ec27ef64c56e74947081568296e046a",
+        "gitBlob": "e25b5cc4e3e656b1108b02149c9c4446b41ce218"
+      },
+      "hunks": 2,
+      "additions": 5,
+      "deletions": 0,
+      "wholeForwardInverse": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ApplePlayground.xcstrings",
+      "before": {
+        "bytes": 45322,
+        "sha256": "3acefeb476448163e5fc2f80fcfecdcbe46799d342d6452ee7f2d6dfc19f0b06",
+        "gitBlob": "365dac9bc3299f9ba9e89d9792200388f1ef3928"
+      },
+      "after": {
+        "bytes": 45743,
+        "sha256": "816fc67cad8e2f0e737dbcd231ccffb4a6a658b6bdaba2c9971fba091bf64668",
+        "gitBlob": "ef5f70ee7ac8f297874251e4117d27e8782d04ce"
+      },
+      "patch": {
+        "bytes": 1080,
+        "sha256": "b9f786a4628a4193a8402c5a4ac67b76358037f85ab49ddba267ee11868fa15f",
+        "gitBlob": "279080dad8827af0ce879c2dbfdc1ce60d89f271"
+      },
+      "hunks": 1,
+      "additions": 17,
+      "deletions": 0,
+      "wholeForwardInverse": true
+    }
+  ],
+  "patch": {
+    "bytes": 3653,
+    "sha256": "8c2dac58908b4e1ee61c3c2a966e20dab3fe07602f5dd2966b1f77c7e4bfa152",
+    "gitBlob": "3bb2e3f319c0f95142cd2fb46760cc951cb84b59"
+  },
+  "trees": [
+    {
+      "name": "current/TREE-Resources.json",
+      "before": "b0d1e3d3cff7c35a4fa61fc07fbdf87a73d9c09c",
+      "after": "0f6d4391dcaf1e431d890297427f4dbe0a5b6aef",
+      "rows": 70,
+      "changedPaths": [
+        "ApplePlayground.xcstrings"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-UI.json",
+      "before": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+      "after": "aaa125ec6dc2bbff99b16dc4557707cc6fa53da4",
+      "rows": 15,
+      "changedPaths": [
+        "HanlinAppleDeveloperPlaygroundView.swift",
+        "HanlinApplePlaygroundModel.swift"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-Localization.json",
+      "before": "87dcc9f5b12f155ce2b572868ee11c01a180af88",
+      "after": "1fdcfd139c96c8218dbd50e92757375f2dc19e93",
+      "rows": 9,
+      "changedPaths": [
+        "Resources"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-RuntimeCore.json",
+      "before": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "after": "a1a7c27024b8eb8e668caec6acb7ee1040d6ce24",
+      "rows": 13,
+      "changedPaths": [
+        "UI"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-Sources.json",
+      "before": "c450e11010c00ef5a96d406a7eebbb53e9820b4e",
+      "after": "74d0f8a8d2696dc07bacd4bd80c7fec85f852410",
+      "rows": 12,
+      "changedPaths": [
+        "HanlinLocalization"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-Downstream.json",
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "e79a996e36b839aba2a2c739338603d8265fd776",
+      "rows": 25,
+      "changedPaths": [
+        "RuntimeCore"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-Presentation.json",
+      "before": "db9b932d7f495756ac62c16c5db2e57bedf613b0",
+      "after": "950a740d6cba1302fd34ede57590cf81d84c7ae6",
+      "rows": 4,
+      "changedPaths": [
+        "Sources"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-AI_HLY.json",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "8382d2fa60412e7589aea035f18176060eaf1240",
+      "rows": 23,
+      "changedPaths": [
+        "Downstream"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-Packages.json",
+      "before": "e4d4649c904f4110e89c565e136144796798c279",
+      "after": "ef1ad96bbbdbeaa7cc71cb6e4edbbc46bef2a3f3",
+      "rows": 25,
+      "changedPaths": [
+        "HanlinPresentationSDK"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "current/TREE-Root.json",
+      "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "after": "513c683438813ab30792656d74d88f8791f43bc5",
+      "rows": 55,
+      "changedPaths": [
+        "AI_HLY",
+        "Packages"
+      ],
+      "onlyDeclaredRowsChanged": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "supporting": [],
+  "preparedW01": {
+    "bytes": 92076,
+    "sha256": "7e84919bd3f00ccbad955f8ed1d26217fe4a3ddf78e0a015ce66c3706d442e27",
+    "gitBlob": "4c9f81d6a5be1452a47f4da3329818292b4cfa86"
+  },
+  "originalPeer": "c432badfc94a1bfd0fd221f2a1e99091856e54ff",
+  "counts": {
+    "sourceCalls": 0,
+    "newSemanticReviews": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  },
+  "limits": "Original semantic review reused, exact current source transport only. Isolated proposed new branch; no composition/Main/SDK/UI Lab adoption. Exact actual external writer joins and Root dispatch remain separate; branch absence unobserved."
+}

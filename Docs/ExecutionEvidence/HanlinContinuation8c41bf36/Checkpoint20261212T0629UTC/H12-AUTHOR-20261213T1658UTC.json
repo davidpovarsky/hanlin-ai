@@ -1,0 +1,59 @@
+{
+  "schema": "H_H12_CURRENT_C24_ROOT_MECHANICAL_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_NO_CORRECTION_CURRENT_OWNERS_PENDING_SOURCE_ZERO",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root",
+  "receivedAtUTC": "2026-12-13T16:46:01.140Z",
+  "closedAtUTC": "2026-12-13T16:48:24.975Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "bytes": 476975,
+    "sha256": "b54404cf9ab04a709b5e61bf92711c79a78dd011a6d07e2d2b05c7146657de6c",
+    "gitBlob": "bdac291beba4109fbe34cafdaaac73c400d72770"
+  },
+  "rootMechanical": {
+    "bytes": 6073,
+    "sha256": "485d50e09832a9ddaf7056b053b9ecac242b6a5a3e4d09f480c1d99316639995",
+    "gitBlob": "62e9996b5444f79907b6ddb6d4ba8e718052348b"
+  },
+  "target": {
+    "commit": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "tree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "proposedTree": "55d94ba2cd439339027b7fed6f472738868744ec",
+    "branch": "hanlin/core-gemini-endpoint-port-c24-8c41bf36"
+  },
+  "accepted": {
+    "wholeSourceForwardInverse": true,
+    "currentTreePairs": 7,
+    "onlyTwoSourceLeavesAndAncestors": true,
+    "fullOriginalPatchAndPostimagePins": true,
+    "preparedW01Exact": true,
+    "originalSolePeerReused": true,
+    "sourceCorrection": false
+  },
+  "originalPeer": {
+    "bytes": 84052,
+    "sha256": "104729cb5a7e7b55a3baf47857c338e563b77dfab8cde6ee71b19d88175ae122",
+    "gitBlob": "803693469ef250b7ae0a55e98762de0172ee6edb"
+  },
+  "tests": {
+    "methods": 2,
+    "internalRows": 4,
+    "status": "AUTHORED_NOT_RUN"
+  },
+  "limits": [
+    "This reception joins Root's independent current-parent composition proof to the unchanged frozen candidate; it does not repeat semantic review or product execution.",
+    "Exact current writer dispositions and Root dispatch are still pending. A fresh genuine absent-branch read is required at authorized entry; no branch absence is inferred here.",
+    "Original 0a590/803693 source verdict and all scope limits remain unchanged. No other Builder/fixture sibling is composed.",
+    "No Main/SDK workspace adoption, existing ref mutation, CI, provider, compiler/test or native operation."
+  ],
+  "counts": {
+    "immutableRootProofReads": 1,
+    "repeatedSemanticReviews": 0,
+    "repeatedMechanicalExecution": 0,
+    "newSourceGETs": 0,
+    "sourcePlanCalls": 0,
+    "tests": 0,
+    "native": 0
+  }
+}

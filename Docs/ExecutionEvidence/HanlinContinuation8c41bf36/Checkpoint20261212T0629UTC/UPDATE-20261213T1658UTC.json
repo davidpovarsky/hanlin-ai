@@ -1,0 +1,293 @@
+{
+  "schema": "HANLIN_CONTINUATION_SOURCE_EVIDENCE_APPEND_V1",
+  "asOfUTC": "2026-12-13T16:58:38.907Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "parent": {
+    "head": "a5cb02ebf79b95d23a75ccce31c4b25903cc07e7",
+    "tree": "48e489b062fc92fdc1fb9efb3afc87aa04a193c9",
+    "parent": "839017a37eeb1de6cd75748cb436e2b4b91e5e4c",
+    "rows": 634,
+    "preserved": 585,
+    "newSourceArtifacts": 48,
+    "index": {
+      "bytes": 16401,
+      "sha256": "862bcdbbf25a03d54126e84057bae2ea455dc4cdfbbe7e732961c7d763931fa6",
+      "gitBlob": "b5cf1b67ef8f8e6985fc5f02f1c6070486de1bbf"
+    },
+    "fullReadback": true,
+    "force": false
+  },
+  "preserveAllPrior": true,
+  "artifacts": [
+    {
+      "tag": "h12-current",
+      "pin": {
+        "bytes": 476975,
+        "sha256": "b54404cf9ab04a709b5e61bf92711c79a78dd011a6d07e2d2b05c7146657de6c",
+        "gitBlob": "bdac291beba4109fbe34cafdaaac73c400d72770"
+      },
+      "file": "H12-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "b3-current",
+      "pin": {
+        "bytes": 834701,
+        "sha256": "693d718c3e9a2e2ec30f9cedb2173b55d14f26c00ac8d455b517a54da543f3b5",
+        "gitBlob": "2cff711db1f6d94e066e99895545aebad4cf06f8"
+      },
+      "file": "B3-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "team-current",
+      "pin": {
+        "bytes": 1047643,
+        "sha256": "5b104e838a3e96b787a41c88d480c68e35a7118353afe5151e2913552f7ff110",
+        "gitBlob": "3d59708ae252a8785f2fc19c92a57f19f5808c39"
+      },
+      "file": "TEAM-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "workflow-current",
+      "pin": {
+        "bytes": 1156168,
+        "sha256": "8d4ce2071e90119bd1f524e5b4d6dfabbf8dddf3b536ab7555966c0c254eacde",
+        "gitBlob": "2b06d9c97f431df4792c8e6b66cab7d2a443f337"
+      },
+      "file": "WORKFLOW-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "m6-current",
+      "pin": {
+        "bytes": 827217,
+        "sha256": "cfae10e6652528279ccf86bad0889b179553411a56f9faf95c80562ae0ead528",
+        "gitBlob": "c8e740f86579072ca8641dd19f2d2845814fa0dc"
+      },
+      "file": "M6-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "m7-current",
+      "pin": {
+        "bytes": 3352236,
+        "sha256": "0a0e17a254509991534ab6c715045b9015d9cc0cad4e3bb65f4b5a4c2e1bd036",
+        "gitBlob": "88ee26a579ea6e98021e7a0eb30c5d7edfa57251"
+      },
+      "file": "M7-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "m5-root-mechanical",
+      "pin": {
+        "bytes": 4085,
+        "sha256": "43b6f63e15022e7f5ab41c53e90f62314736bae47e86120344c045f9a06a2072",
+        "gitBlob": "7fdc032a464dcb0d11d558d5b3f9ed3f8e15a4c6"
+      },
+      "file": "M5-ROOT-MECHANICAL-20261213T1658UTC.json"
+    },
+    {
+      "tag": "m6-root-mechanical",
+      "pin": {
+        "bytes": 3712,
+        "sha256": "e519d35f37c1f15af7e6a7f15c383d95db1635e4b831647e7d2ed128d4b1d092",
+        "gitBlob": "320e543748a115ad35b10e56f66041169407d0c9"
+      },
+      "file": "M6-ROOT-MECHANICAL-20261213T1658UTC.json"
+    },
+    {
+      "tag": "b3-root-mechanical",
+      "pin": {
+        "bytes": 3908,
+        "sha256": "fe23a7232c4b8df43ef86a002b623efb6462cec6b416ca1c8b4da2e4f7e848e6",
+        "gitBlob": "a4509fb64a02b16b6795db44ab5a99c53f01b6e9"
+      },
+      "file": "B3-ROOT-MECHANICAL-20261213T1658UTC.json"
+    },
+    {
+      "tag": "team-root-mechanical",
+      "pin": {
+        "bytes": 3575,
+        "sha256": "a712de9ceff08109eb009500062f44d0be76d43c706c2bbaa90456fd9d54a861",
+        "gitBlob": "b989a196693b15ac41989c0a955fe5c8233f99d9"
+      },
+      "file": "TEAM-ROOT-MECHANICAL-20261213T1658UTC.json"
+    },
+    {
+      "tag": "workflow-root-mechanical",
+      "pin": {
+        "bytes": 3586,
+        "sha256": "5830726796ef3306dbb2c54d602d6c20c37f983638ad5932110a5e625a70a322",
+        "gitBlob": "50ee1497b91bfac4cbcc2ca4ebef345fe24bef0e"
+      },
+      "file": "WORKFLOW-ROOT-MECHANICAL-20261213T1658UTC.json"
+    },
+    {
+      "tag": "h12-root-mechanical",
+      "pin": {
+        "bytes": 6073,
+        "sha256": "485d50e09832a9ddaf7056b053b9ecac242b6a5a3e4d09f480c1d99316639995",
+        "gitBlob": "62e9996b5444f79907b6ddb6d4ba8e718052348b"
+      },
+      "file": "H12-ROOT-MECHANICAL-20261213T1658UTC.json"
+    },
+    {
+      "tag": "m7-root-mechanical",
+      "pin": {
+        "bytes": 6217,
+        "sha256": "9e8becfdf475c2b99efc33a2e6b606c609eefe4783b21901cc9f05fb1c592d5a",
+        "gitBlob": "4170300cb1fbd8c209114c321018c8c4c4940979"
+      },
+      "file": "M7-ROOT-MECHANICAL-20261213T1658UTC.json"
+    },
+    {
+      "tag": "studio-current",
+      "pin": {
+        "bytes": 1021745,
+        "sha256": "38437238ac1de7d5d62ea6c1fcfd87f6c67a79cd07da207c6f052826f750c65f",
+        "gitBlob": "8f28132b6e6f81ef9acfb5dfa6c4e6bfdd99ef71"
+      },
+      "file": "STUDIO-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "b13-current",
+      "pin": {
+        "bytes": 1747797,
+        "sha256": "3865fdbf052231c2767c4c4bd6fd9a3eda81e2f1ff3b961c9a968319a0753fe5",
+        "gitBlob": "fcec3e47bc7bfe720cc9ce2a89a8ee8023e0d44b"
+      },
+      "file": "B13-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "memory08-current",
+      "pin": {
+        "bytes": 136338,
+        "sha256": "5da258c5e3ed16f04294261d476e93ddb2ca67ac8fd0e8a7bc308321c3269fc8",
+        "gitBlob": "47be12539f19beff28c3062b1b0ee632f0734178"
+      },
+      "file": "MEMORY08-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "memory08-query-current",
+      "pin": {
+        "bytes": 5439,
+        "sha256": "1d63a0b787065087cecd129da90b459551a9a1e2bc3b4b2c9cf9753ca10159fb",
+        "gitBlob": "4b66b541a3d4a99ef314cbb42a12958561a5935d"
+      },
+      "file": "MEMORY08-QUERY-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "studio-root-mechanical",
+      "pin": {
+        "bytes": 3450,
+        "sha256": "adeaa62e77628484766c94c435f9427a3ea095e14e46fd64d6d966d589011120",
+        "gitBlob": "576aa1051a6ef24dc2580381874ddadec621bb41"
+      },
+      "file": "STUDIO-ROOT-MECHANICAL-20261213T1658UTC.json"
+    },
+    {
+      "tag": "b13-root-mechanical",
+      "pin": {
+        "bytes": 7153,
+        "sha256": "79275eeaf8fafcbed04066e0b7522738728ff83180e80f3d6b0e424a85765586",
+        "gitBlob": "f5ff6a6289b7cad05bafd0fea213d313e9daad6e"
+      },
+      "file": "B13-ROOT-MECHANICAL-20261213T1658UTC.json"
+    },
+    {
+      "tag": "h15",
+      "pin": {
+        "bytes": 389815,
+        "sha256": "97bcd34146a18dbdb4fb38c95409c46eae968de9efc09198a541fddf3ec08c45",
+        "gitBlob": "f06c069025083841ac4d8144f4fe5c64d68cc400"
+      },
+      "file": "H15-20261213T1658UTC.json"
+    },
+    {
+      "tag": "h16",
+      "pin": {
+        "bytes": 328927,
+        "sha256": "6e06836bf2b363c95abd919d8682dfaca6214452e8a33f2d719b24db8e102634",
+        "gitBlob": "87515b4cb00d6e16a820e9923fa6fe42ecef9817"
+      },
+      "file": "H16-20261213T1658UTC.json"
+    },
+    {
+      "tag": "h17",
+      "pin": {
+        "bytes": 355609,
+        "sha256": "bc3e631538c8cbcb539660e8f5f8eb3a8d33dc633840ee774f78697ef0ef00d8",
+        "gitBlob": "3b149a2bede0cf855723353161979ac5e01ae733"
+      },
+      "file": "H17-20261213T1658UTC.json"
+    },
+    {
+      "tag": "h18",
+      "pin": {
+        "bytes": 361547,
+        "sha256": "53583021f93474fbbefe4b5ca960b16e23a84e3be153048118e077c0e634cf6a",
+        "gitBlob": "4914397fafa1e29b857ffe8c1faf40bdd1391a67"
+      },
+      "file": "H18-20261213T1658UTC.json"
+    },
+    {
+      "tag": "h16h17-queries",
+      "pin": {
+        "bytes": 22379,
+        "sha256": "c7f865a228ddd962b6a89ce18d043933cd7adcf28fbc0d68acf657c13b4f1ace",
+        "gitBlob": "f1a62af9a4b81bd339fdcd8dbd93b3baa67eca8a"
+      },
+      "file": "H16H17-QUERIES-20261213T1658UTC.json"
+    },
+    {
+      "tag": "h15h18-queries",
+      "pin": {
+        "bytes": 28069,
+        "sha256": "2a8eb4ffae212a8e89a1eacbf9d3c4ee06b6002690160427ca380c7e4780a5da",
+        "gitBlob": "ca72c1bed14e0f04d01943a246066b55f780e37e"
+      },
+      "file": "H15H18-QUERIES-20261213T1658UTC.json"
+    },
+    {
+      "tag": "b3-team-workflow-author",
+      "pin": {
+        "bytes": 20898,
+        "sha256": "33fc53e600ccc3b5f728fcfef73e8be6cd665a5abe445af5e89b1f8ac2f728bc",
+        "gitBlob": "d6e653d0998254470320c3ab5619506cdc3f46e5"
+      },
+      "file": "B3-TEAM-WORKFLOW-AUTHOR-20261213T1658UTC.json"
+    },
+    {
+      "tag": "h12-author",
+      "pin": {
+        "bytes": 2336,
+        "sha256": "cf44bd7f5334cd9185aef1cb550dbee545274d7cc7d42575c5e6fa208b24506a",
+        "gitBlob": "04e7ba609fe52d5686378bde89ec7d032c096457"
+      },
+      "file": "H12-AUTHOR-20261213T1658UTC.json"
+    },
+    {
+      "tag": "picker-current",
+      "pin": {
+        "bytes": 856932,
+        "sha256": "ff5afa4d86ca5d1fde8dc878e3b4568ed4bd03505cd831c489e3cbb32bf59ca8",
+        "gitBlob": "c42b36f27e18e1bdb61f6c3c9e5aad5819614f5b"
+      },
+      "file": "PICKER-CURRENT-20261213T1658UTC.json"
+    },
+    {
+      "tag": "picker-root-mechanical",
+      "pin": {
+        "bytes": 6829,
+        "sha256": "0bbbb8567a0434b16a3dc6821cb0da0cfbce0d101535a1e1692e0e85c8c7d3c8",
+        "gitBlob": "13a0fffde8f8f6e2c9dbc80562ad0cc80fff4cfd"
+      },
+      "file": "PICKER-ROOT-MECHANICAL-20261213T1658UTC.json"
+    }
+  ],
+  "expectedRows": 664,
+  "meaning": "Complete current source transports, independently closed mechanical readbacks and original author receipts. Prepared isolated product plans remain unentered pending exact current owners. No source body from Main/SDK/UI Lab is replaced by this evidence append. H15–18 are mapping-only; no assigned publication plans. No test/native/release claim.",
+  "privateExcluded": [
+    "Native Source03/A05/private profile/task/email providers",
+    "new Asana notes/comments",
+    "credential material"
+  ],
+  "sourceCalls": 0
+}
