@@ -1,0 +1,512 @@
+{
+  "schema": 1,
+  "status": "NOT_ADMITTED_FUTURE_PREPARATION_ONLY",
+  "executable": false,
+  "recordedAtUTC": "2026-12-13T13:33:38.238061+00:00",
+  "operation": "ISH8_ORIGINAL_AFFECTED_NATIVE_CLI_CHECKS",
+  "requestingOperator": {
+    "name": "Matan / מתן",
+    "agent_id": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "conversation_id": "conv-8ea7ce8560ae4d4da947192494a98a8a",
+    "run_id": "chat-7276a4df1f864d8fa8907f317b221922"
+  },
+  "scope": "Current reporting-identity recovery only. One PARENT literal successor and precise original source binding; no current native window request or runtime authorization.",
+  "currentRootSchedulingScope": "Root requests only the distinct Darwin20 window. iSH remains future prepared.",
+  "baseCommit": "086614d4f9872b2bf072db88a623531a2010bc53",
+  "immutableOriginalArchive": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "086614d4f9872b2bf072db88a623531a2010bc53",
+    "repositoryPath": "docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+    "bytes": 451579,
+    "sha256": "9e6d545a49ce6f330e6a3f47b8e056fbfafa305bf96e500e11eeb03bbd85045c",
+    "gitBlobSHA1": "f02c5ce6fa36b183afa21d7377c34397f272106b",
+    "entries": 66
+  },
+  "outer": {
+    "candidatePath": "supervisor.py",
+    "bytes": 49017,
+    "sha256": "1c53f86dcbd7abb656a84b5e5cd35e1aedbdcbd2453c6df03c823ee1185b2e1b",
+    "gitBlobSHA1": "c0ebed3e9c5a97bf3c9176129f2b1e344b92b5ab",
+    "originalArchiveEntry": "guy_ish_native_supervisor/supervisor.py",
+    "originalIdentity": {
+      "bytes": 49017,
+      "sha256": "c0d26e021b74c7a7be95c76fe76e78cebd6f41551dde64bc92a149e44e9c2686",
+      "gitBlobSHA1": "f725f0d66eff319110e1f865240dc4f936a5d9c4"
+    },
+    "onlyChange": {
+      "assignment": "PARENT",
+      "from": "agent-3aae29ac29ab446899788596fb4a0629",
+      "to": "agent-f4bcc40c29a04d2999c95cd08307291b",
+      "occurrences": 1
+    },
+    "inverseEqualsOriginalBytes": true
+  },
+  "originalPayload": {
+    "archiveEntry": "guy_ish_native_supervisor/payload.json",
+    "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/payload.json",
+    "bytes": 266533,
+    "sha256": "2cfc9a91e6cf0c2677556531866ade194b1a8ff197392bcbfc9fb9f5599bad1b",
+    "gitBlobSHA1": "e84ce205238b2c65f3833b89ad8fa9b21ca9143f",
+    "canonicalBytes": 266532,
+    "canonicalSHA256": "13727308dd910b237dbdda6749f697804a79521188e870268c71756a9c08fb30",
+    "files": 8,
+    "bodyBytes": 255749
+  },
+  "originalNativeRequest": {
+    "archiveEntry": "guy_ish_native_supervisor/frozen/native-request.json",
+    "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/frozen/native-request.json",
+    "bytes": 13818,
+    "sha256": "8a6aa7318d163a4e5ebd3a10ef3569211740575002de8b4583a1e75191556f56",
+    "gitBlobSHA1": "327f8ac84a8b1a16edc9510025d1cbdfd50fdb05",
+    "historicalConversationPreserved": "conv-37f1ec2403794b598be924905c5d7982",
+    "historicalStatusPreserved": "PREPARED_NOT_ADMITTED",
+    "historicalReviewStatusPreserved": "NATIVE_BINDER_REVIEW_PENDING"
+  },
+  "payloadBodies": [
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/native-entry.bound.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/frozen/native-entry.bound.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/native-entry.bound.py",
+      "bytes": 40443,
+      "sha256": "bff7b11b0b9599497f1885e93fb75f6386989beee32da3b9f4abb744a60661d7",
+      "gitBlobSHA1": "cd50563b48e060097891a2bfa715cdde1ff10b5b"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/native-request.json",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/frozen/native-request.json",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/native-request.json",
+      "bytes": 13818,
+      "sha256": "8a6aa7318d163a4e5ebd3a10ef3569211740575002de8b4583a1e75191556f56",
+      "gitBlobSHA1": "327f8ac84a8b1a16edc9510025d1cbdfd50fdb05"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/candidate_identity.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/candidate_identity.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/source/Scripts/Runtime/linux-poc/candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "gitBlobSHA1": "9370601ea228d348f9747b0885f2dacf42c81753"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "gitBlobSHA1": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/run_poc.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/run_poc.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/source/Scripts/Runtime/linux-poc/run_poc.py",
+      "bytes": 25117,
+      "sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935",
+      "gitBlobSHA1": "f23af03f01a0923557ecae23f211121e4fdf6804"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "bytes": 48873,
+      "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f",
+      "gitBlobSHA1": "1f698fbe906624995629ddf6b627e0e37f34cbfd"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/test_vmm.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/test_vmm.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/source/Scripts/Runtime/linux-poc/test_vmm.py",
+      "bytes": 48846,
+      "sha256": "2c9564cc4179c5f9c25859b69c58db5d463bf898b1f61eacb8b9b04367fd6e66",
+      "gitBlobSHA1": "919343ec03a39bae4e8044c251b75962b4521983"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/source/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "bytes": 48665,
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03",
+      "gitBlobSHA1": "7ac2e3d7c7d63e0b11e1bdd33c1539428c628a4e"
+    }
+  ],
+  "originalMetadata": [
+    {
+      "archiveEntry": "guy_ish_native_supervisor/ENTRY_INTERFACE.md",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/ENTRY_INTERFACE.md",
+      "bytes": 7210,
+      "sha256": "ddae77e66b0911e92d73bbe62ea6e40a641190a58905218fd097ee4cf2c55e55",
+      "gitBlobSHA1": "21cc6f2a04098e1395d1f16753e7bfb2ee0ebc3d"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/source-manifest.json",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/source-manifest.json",
+      "bytes": 6037,
+      "sha256": "8cc7bc5050d58641304348ce8ff6a0577cc07cfafbd4be3a632f47aa4838e589",
+      "gitBlobSHA1": "6c4f3dbade6ea06c9fb331e24adc57a1d1322d93"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/handoff.json",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/handoff.json",
+      "bytes": 4996,
+      "sha256": "9b1bfabd6e33c8307962bd642d7cabc88122a9ed91c2956154e226c37f3b46fe",
+      "gitBlobSHA1": "0d1f311c41223a4371c3e8cb2a8c3197ddcdb5ec"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/admission-template-NOT-EXECUTABLE.json",
+      "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/admission-template-NOT-EXECUTABLE.json",
+      "bytes": 1963,
+      "sha256": "ff53afbd2b5a658ab8864a985e0876dd4484311cc3c0af292b00f6d8d296313a",
+      "gitBlobSHA1": "361cb312c9218ff73440ab72e8f1909ef232e415"
+    }
+  ],
+  "existingOriginalPeers": [
+    {
+      "archiveEntry": "avner_reviews/ish-native-outer-peer-review-20261213.json",
+      "bytes": 12658,
+      "sha256": "907b3c84e8e269871226e89dcee45e63bf088e3a9bb48c50f35d82f57d195cdf",
+      "gitBlobSHA1": "1b0a800eca71e207fece1b8ab813e294c9769f37",
+      "historicalStatus": "SOURCE_CLEAR_NATIVE_OUTER_ONLY",
+      "historicalDecision": null,
+      "scope": "Existing accepted original source only; preserved unchanged, not a grant or successor review"
+    },
+    {
+      "archiveEntry": "avner_reviews/ish-native-continuation-peer-review-20261213.json",
+      "bytes": 13273,
+      "sha256": "6136c31b39540e84fe93e752283b12b30adfdcab59fbfe939b54940b8311d385",
+      "gitBlobSHA1": "4c8e58a34cdf2150b7163725a071927e1f49d0db",
+      "historicalStatus": null,
+      "historicalDecision": "SOURCE_CLEAR_NATIVE_BINDER_ONLY",
+      "scope": "Existing accepted original source only; preserved unchanged, not a grant or successor review"
+    }
+  ],
+  "freshAdmissionTemplate": {
+    "path": "admission-template-NOT-EXECUTABLE.json",
+    "bytes": 2254,
+    "sha256": "0f7ac32f8d4f1b5213d82fbeffcd7a4927507bdd78af6853be88e52dd91b6347",
+    "gitBlobSHA1": "cd3755c9861e86bbbab6118dcb003e26bfa0590e",
+    "canonicalSHA256": "605e8b06376a4445f1851a26f2591655c2673475090656aa4d006085fab0c22b",
+    "unknownTopLevelFields": [
+      "interpreter",
+      "external_upload_root",
+      "external_upload_exclusively_owned",
+      "external_upload_ownership_reference",
+      "unaccounted_external_paths",
+      "issued_at",
+      "valid_until",
+      "ownership_no_overlap",
+      "all_positive_peers_joined",
+      "unaccounted_positive_scopes",
+      "current_owner_snapshots",
+      "positive_peers"
+    ],
+    "originalCapacityContractAllValuesNull": true,
+    "successorOuterPeerSHA256": null
+  },
+  "requiredHost": {
+    "alias": "Mac2",
+    "host_id": "host_a7a5c99a2800101b",
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "filesystem": "APFS",
+    "normalUser": "m1",
+    "sudo": false,
+    "soleOperator": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "actualHostOrUserObservedByThisTask": false
+  },
+  "fixedPaths": {
+    "controlRoot": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1",
+    "nativeRoot": "/Users/m1/builds/hanlin-linux-ish-cli-exit-37f1ec24-r1",
+    "baselineRoot": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+    "privateTMPDIR": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/tmp",
+    "sourceDirectory": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/source/Scripts/Runtime/linux-poc",
+    "nativeBinder": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/native-entry.bound.py",
+    "nativeRequest": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/native-request.json",
+    "preEntryEvidence": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/evidence/admission.json",
+    "retainedComposedScript": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1/supervisor.executed.py",
+    "externalUploadRoot": null,
+    "externalComposedScriptPath": null,
+    "externalComposedScriptSHA256": null,
+    "actualRootAbsenceObservedByThisTask": false
+  },
+  "fixedBounds": {
+    "wholeSeconds": 600.0,
+    "workSeconds": 540.0,
+    "closureReserveSeconds": 60.0,
+    "maximumAggregateSampledRSSBytes": 536870912,
+    "maximumAllNewOwnedAllocatedDiskBytes": 1073741824,
+    "accountedRoots": [
+      "controlRoot",
+      "nativeRoot",
+      "exclusiveExternalUploadRoot"
+    ],
+    "originalCleanupPrimarySeconds": 8,
+    "originalCleanupFrozenIdentitySeconds": 4,
+    "laterClosureObservationReserveSeconds": 25,
+    "originalCapacityContract": {
+      "source_reference": null,
+      "base_ram_reserve_bytes": null,
+      "base_disk_reserve_bytes": null,
+      "minimum_available_ram_bytes": null,
+      "minimum_free_disk_bytes": null
+    },
+    "requiredRAMFormula": "max(original minimum_available_ram_bytes, original base_ram_reserve_bytes + 536870912 + sum(all retained positive peer RAM))",
+    "requiredDiskFormula": "max(original minimum_free_disk_bytes, original base_disk_reserve_bytes + 1073741824 + sum(all retained positive peer NEW))",
+    "noDarwinReservesOrNewGeneralDiskFloorIntroduced": true,
+    "pressureRequired": 1
+  },
+  "originalResourceRequestUnchanged": {
+    "forecastRAMBytes": 536870912,
+    "maximumNewFootprintBytes": 1073741824,
+    "requestedOuterSeconds": 600,
+    "workDeadlineSeconds": 540,
+    "outerClosureReserveSeconds": 60,
+    "concurrency": "One owner; Ninja original -j2; one guest process at a time",
+    "forecastIsMeasuredAggregate": false,
+    "outerDiskFloorAndMargin": "Root must retain the existing fleet/original floor, margin, and all positive NEW commitments; no new general numeric disk floor is established by this proposal."
+  },
+  "originalAcceptanceCasesUnchanged": {
+    "rootfs-import": 0,
+    "guest-identity": 0,
+    "guest-exit-error": 7,
+    "ish-direct-exit-1": 1,
+    "ish-direct-exit-7": 7,
+    "ish-direct-exit-42": 42,
+    "ish-direct-bin-false": 1,
+    "ish-guest-child-status": 0
+  },
+  "originalSource": {
+    "repository": "OpenMinis/ish-arm64",
+    "commit": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+    "patchSHA256": "92b83289d8aa07cf7208e550ef647633a6224bb8a872df27b4f4708fbe4254c0",
+    "sourceClosureCommit": "d17de02eb04eca31a0170629ddc1d964f1317d31"
+  },
+  "preservedOriginalHelpers": [
+    {
+      "name": "build-comparator.py",
+      "bytes": 6070,
+      "sha256": "1dcc2cae3ceed9c2a002d4aaa22719a261828cf75d8da8d05b6cde46e0985950"
+    },
+    {
+      "name": "run-functional-checks-r2.py",
+      "bytes": 8168,
+      "sha256": "6b632b9cb95b3aec5e2344a4c78dca390e1fbf1319589700509df1bd5918a3f9"
+    },
+    {
+      "name": "exit-propagation-isolation.json",
+      "bytes": 3229,
+      "sha256": "fc07028614b27b07a7dff29e0a792923b490dd03f903c1a2ac79e3f2b20d6358"
+    },
+    {
+      "name": "ish-cli-exit-status.patch",
+      "bytes": 1998,
+      "sha256": "92b83289d8aa07cf7208e550ef647633a6224bb8a872df27b4f4708fbe4254c0"
+    }
+  ],
+  "historicalCachedInputsCount": 17,
+  "historicalCachedInputObservationUTC": "2026-12-13T04:31:09.989366+00:00",
+  "historicalCachedInputIdentities": [
+    {
+      "path": "source/kernel/exit.c",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/kernel/exit.c",
+      "bytes": 32376,
+      "sha256": "a87357de094a48c1fe224636af171323f34dfa9c1e6b839510aa2722f2c1f0af",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "source/main.c",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/main.c",
+      "bytes": 20639,
+      "sha256": "36ab63d2c5df304a5b6844190efae90c0af5513177195f460d21866a7abc1bc9",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/ish",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "bytes": 786816,
+      "sha256": "da53beee44c9aee9d7de8ff7ccb7caa2da4d05f1644bef30bfbd7b16c3822fa0",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/tools/fakefsify",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/tools/fakefsify",
+      "bytes": 56696,
+      "sha256": "c3b10bd4e3943d0ab4a2e7f7256e6b74b6792aed5ca6dd07e3361aa54cd22eb9",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/vdso/arm64/libvdso.so.elf",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/vdso/arm64/libvdso.so.elf",
+      "bytes": 3056,
+      "sha256": "d13f98fd1f7c143b6f26c04cd205103b4fe7f4e7356b610c795d04985974613c",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/libish.a",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish.a",
+      "bytes": 598944,
+      "sha256": "9065ae04409532b02eceef63d7ab9dd0c0839844675fde9b2f36489a5d59de07",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/libish_emu.a",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish_emu.a",
+      "bytes": 477304,
+      "sha256": "effe4eb5fa9898ed957adb6823e37a69838b66af3562f43b20ddcb47123ee428",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/libfakefs.a",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libfakefs.a",
+      "bytes": 23912,
+      "sha256": "13f0ca4666b69e37b0155a937223895e2acc6d05e09879dd3bc232aa4cdfd72c",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/ish.p/main.c.o",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish.p/main.c.o",
+      "bytes": 16056,
+      "sha256": "47fdcb919988b7e5f55bb007b76a802c438b26b45ed496dc1bb45c8fbcd3c3db",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/libish.a.p/kernel_exit.c.o",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish.a.p/kernel_exit.c.o",
+      "bytes": 12600,
+      "sha256": "6f25e2b4aacf49a8df94a61f128fd7d17a5cef63c151e4c0652c95231f9f63da",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/compile_commands.json",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/compile_commands.json",
+      "bytes": 55946,
+      "sha256": "3d9af42fe76b450f1ddc254dc2f626330414fd25019f92777e661e56bf090e36",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/build.ninja",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/build.ninja",
+      "bytes": 52955,
+      "sha256": "ddf5211eb8721edd4cc33b4a791800398a51ec659d39df27d1e7757e5f3d3917",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/meson-info/intro-buildoptions.json",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/meson-info/intro-buildoptions.json",
+      "bytes": 17073,
+      "sha256": "a9d0263a1a0745c3be32c7d735bdfa4b468afccb83f309bfb2361a4316073663",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/meson-info/intro-compilers.json",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/meson-info/intro-compilers.json",
+      "bytes": 691,
+      "sha256": "0b26c28b9c71378879188ab3fce9855ca3bbb042f9c36c73dd1fa60389d3c6e2",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "bytes": 4043683,
+      "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "tools/bin/ninja",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/python/ninja-1.11.1.4.data/scripts/ninja",
+      "bytes": 613352,
+      "sha256": "3cb5650ea4621c9420a411ce812c58f39010c119fb25df6f0a168bbffb08be72",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "tools/lib/libarchive.13.dylib",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/libarchive.13.dylib",
+      "bytes": 854608,
+      "sha256": "a6b16f7d0ce223b267fb97f288425dacdd8ef67ee73fd47e3fb55f1e7f424d1e",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    }
+  ],
+  "historicalInputQualification": "Historical original identities only. No current existence, source cleanliness, SDK, compiler, Meson, Zig, rootfs, symlink or binary identity is newly asserted.",
+  "additionalProtectedBaselineHashBindingsUnchanged": {
+    "source/kernel/exit.c": "a87357de094a48c1fe224636af171323f34dfa9c1e6b839510aa2722f2c1f0af",
+    "source/main.c": "36ab63d2c5df304a5b6844190efae90c0af5513177195f460d21866a7abc1bc9",
+    "build/ish": "da53beee44c9aee9d7de8ff7ccb7caa2da4d05f1644bef30bfbd7b16c3822fa0",
+    "build/tools/fakefsify": "c3b10bd4e3943d0ab4a2e7f7256e6b74b6792aed5ca6dd07e3361aa54cd22eb9",
+    "build/vdso/arm64/libvdso.so.elf": "d13f98fd1f7c143b6f26c04cd205103b4fe7f4e7356b610c795d04985974613c",
+    "downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "tools/bin/ninja": "3cb5650ea4621c9420a411ce812c58f39010c119fb25df6f0a168bbffb08be72",
+    "tools/lib/libarchive.13.dylib": "a6b16f7d0ce223b267fb97f288425dacdd8ef67ee73fd47e3fb55f1e7f424d1e",
+    "tools/lib/pkgconfig/sqlite3.pc": "0566c3775783c30f534d4284776e664934d7b47b75bcb3c22342ec99fa17a4a7",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sqlite3.h": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa"
+  },
+  "expectedPatchedSourceHashBindingsUnchanged": {
+    "kernel/exit.c": "9d612b1984c24df0e997b996a6b00a167858dd0ad067a305cc21b62676702f86",
+    "main.c": "e146df32b53208a2fd8ce6fc311de1e09ba8ea9d9bf2d13bde7cca47a58f72d9"
+  },
+  "sourceHistoryPolicy": "All historical marker metadata in original binder, inner request, payload, source files, manifests and original peers remains byte-identical. Only the outer PARENT assignment changes execution ownership.",
+  "entryComposition": {
+    "status": "NOT_COMPOSED",
+    "interpreter": null,
+    "requiredOptimization": 0,
+    "invocationShape": "<verified Mac Python> -I -S -B <composed.py> <executed-script SHA256> <component SHA256> <canonical-payload SHA256> <canonical-admission SHA256>",
+    "fourExternalBindingsRequired": true,
+    "canonicalization": "UTF-8 json.dumps(ensure_ascii=False,sort_keys=True,separators=(',',':')) without trailing newline",
+    "exactPayloadCanonicalSHA256": "13727308dd910b237dbdda6749f697804a79521188e870268c71756a9c08fb30"
+  },
+  "admissionState": {
+    "nativeWindowRequestedByThisTask": false,
+    "nativeGrantIssued": false,
+    "reservationCreated": false,
+    "actualAdmissionExists": false,
+    "priorAdmissionReused": false,
+    "DarwinAdmissionReused": false,
+    "joinedCurrentPositivePeers": null,
+    "knownUnresolvedPeerForecast": {
+      "scope": "Otzaria Run44",
+      "futureRAMBytes": null,
+      "futureNEWBytes": null,
+      "state": "UNKNOWN; no zero or release inferred"
+    },
+    "originalCapacityAuthority": null,
+    "successorIndependentPeer": null
+  },
+  "freshAdmissionBindings": {
+    "owner_agent": "Current sole executor agent-f4bcc40c29a04d2999c95cd08307291b must equal the successor PARENT constant.",
+    "conversation_id_and_run_id": "Current reporting metadata bound by canonical admission hash; not individual original guard checks.",
+    "outer_source_review": "New component_sha256 is known; peer_sha256 remains null until a distinct exact successor review. Historical outer peer is not substituted.",
+    "binder_source_review": "Original exact binder bff7b11b and original accepted peer6136c31b remain unchanged.",
+    "current_identity_and_capacity": "Issue/expiry, no-overlap, complete current owners and positive peer list, original capacity policy, exact non-optimized interpreter and exclusive external upload must be obtained later. No missing values default to zero.",
+    "timestamps": "Actual fresh timezone-qualified issued_at/valid_until, issued<=now<=expires and issue age<=3600 seconds.",
+    "external_paths": "Both fixed new roots absent; exclusive external upload path must equal executed file parent, have current UID ownership, and all transfer allocations must be accounted."
+  },
+  "notPerformed": {
+    "originalTests": 0,
+    "controls": 0,
+    "sourceImports": 0,
+    "MacActions": 0,
+    "uploads": 0,
+    "compositions": 0,
+    "nativeRuns": 0,
+    "newNativeGrantRequests": 0,
+    "publication": false
+  },
+  "acceptance": {
+    "SOURCE": "IDENTITY_SUCCESSOR_AUTHOR_CHECKS_ONLY; independent successor review pending",
+    "BUILD": "NOT_RUN",
+    "NATIVE": "NOT_RUN",
+    "PHYSICAL": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "HanlinIntegration": "NOT_RUN",
+    "newCustodyRows": 0,
+    "G0_G1_G6": "OPEN"
+  },
+  "publicationOwner": "Matan/root; new isolated branch from exact base only; original PR48, Expat and Darwin branches unchanged"
+}

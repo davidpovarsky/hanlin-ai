@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "NOT_ADMITTED_NOT_EXECUTABLE_FUTURE_PREPARATION_ONLY",
+  "owner_agent": "agent-f4bcc40c29a04d2999c95cd08307291b",
+  "host_id": "host_a7a5c99a2800101b",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "control_root": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1",
+  "native_root": "/Users/m1/builds/hanlin-linux-ish-cli-exit-37f1ec24-r1",
+  "interpreter": null,
+  "external_upload_root": null,
+  "external_upload_exclusively_owned": null,
+  "external_upload_ownership_reference": null,
+  "unaccounted_external_paths": null,
+  "issued_at": null,
+  "valid_until": null,
+  "ownership_no_overlap": null,
+  "all_positive_peers_joined": null,
+  "unaccounted_positive_scopes": null,
+  "current_owner_snapshots": null,
+  "positive_peers": null,
+  "original_capacity_contract": {
+    "source_reference": null,
+    "base_ram_reserve_bytes": null,
+    "base_disk_reserve_bytes": null,
+    "minimum_available_ram_bytes": null,
+    "minimum_free_disk_bytes": null
+  },
+  "binder_source_review": {
+    "binder_sha256": "bff7b11b0b9599497f1885e93fb75f6386989beee32da3b9f4abb744a60661d7",
+    "peer_sha256": "6136c31b39540e84fe93e752283b12b30adfdcab59fbfe939b54940b8311d385"
+  },
+  "outer_source_review": {
+    "component_sha256": "1c53f86dcbd7abb656a84b5e5cd35e1aedbdcbd2453c6df03c823ee1185b2e1b",
+    "peer_sha256": null
+  },
+  "non_executable_notes": [
+    "Future preparation only. Root currently requests the separate Darwin20 window; no iSH native window or grant is requested by this packet.",
+    "Current original capacity authority, reserves, floors, owner join, peer forecasts, interpreter and exclusive external-upload ownership remain unknown and null.",
+    "Original inner native-request conversation, PREPARED and review-pending annotations and all source marker metadata remain byte-identical historical provenance.",
+    "The original binder peer remains bound. The historical outer peer does not approve this new PARENT literal; distinct successor peer remains null.",
+    "No previous actual admission or Darwin admission may be reused; this template cannot authorize entry."
+  ],
+  "conversation_id": "conv-8ea7ce8560ae4d4da947192494a98a8a",
+  "run_id": "chat-7276a4df1f864d8fa8907f317b221922"
+}

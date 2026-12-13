@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "status": "PREPARED_NOT_ADMITTED_FUTURE_IDENTITY_PEER_PENDING",
+  "recordedAtUTC": "2026-12-13T13:33:38.238061+00:00",
+  "author": {
+    "name": "Elad / אלעד",
+    "agent_id": "agent-d153cba4a6894405b78f8c54bb6efa36",
+    "run_id": "chat-709f473b76634dd59392b20cc50921a6",
+    "parent_conversation_id": "conv-8ea7ce8560ae4d4da947192494a98a8a"
+  },
+  "baseCommit": "086614d4f9872b2bf072db88a623531a2010bc53",
+  "immutableOriginalArchive": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "086614d4f9872b2bf072db88a623531a2010bc53",
+    "repositoryPath": "docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+    "bytes": 451579,
+    "sha256": "9e6d545a49ce6f330e6a3f47b8e056fbfafa305bf96e500e11eeb03bbd85045c",
+    "gitBlobSHA1": "f02c5ce6fa36b183afa21d7377c34397f272106b",
+    "entries": 66
+  },
+  "originalOuter": {
+    "bytes": 49017,
+    "sha256": "c0d26e021b74c7a7be95c76fe76e78cebd6f41551dde64bc92a149e44e9c2686",
+    "gitBlobSHA1": "f725f0d66eff319110e1f865240dc4f936a5d9c4"
+  },
+  "newOuter": {
+    "bytes": 49017,
+    "sha256": "1c53f86dcbd7abb656a84b5e5cd35e1aedbdcbd2453c6df03c823ee1185b2e1b",
+    "gitBlobSHA1": "c0ebed3e9c5a97bf3c9176129f2b1e344b92b5ab"
+  },
+  "exactChange": {
+    "assignment": "PARENT",
+    "from": "agent-3aae29ac29ab446899788596fb4a0629",
+    "to": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "occurrences": 1
+  },
+  "inverseEquality": true,
+  "sameByteLength": true,
+  "payload": {
+    "archiveEntry": "guy_ish_native_supervisor/payload.json",
+    "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/payload.json",
+    "bytes": 266533,
+    "sha256": "2cfc9a91e6cf0c2677556531866ade194b1a8ff197392bcbfc9fb9f5599bad1b",
+    "gitBlobSHA1": "e84ce205238b2c65f3833b89ad8fa9b21ca9143f",
+    "canonicalBytes": 266532,
+    "canonicalSHA256": "13727308dd910b237dbdda6749f697804a79521188e870268c71756a9c08fb30",
+    "files": 8,
+    "bodyBytes": 255749
+  },
+  "originalRequest": {
+    "archiveEntry": "guy_ish_native_supervisor/frozen/native-request.json",
+    "localExactDependency": "/workspace/scratch/36d88897241b/ish8-v3-identity/dependencies/guy_ish_native_supervisor/frozen/native-request.json",
+    "bytes": 13818,
+    "sha256": "8a6aa7318d163a4e5ebd3a10ef3569211740575002de8b4583a1e75191556f56",
+    "gitBlobSHA1": "327f8ac84a8b1a16edc9510025d1cbdfd50fdb05",
+    "historicalConversationPreserved": "conv-37f1ec2403794b598be924905c5d7982",
+    "historicalStatusPreserved": "PREPARED_NOT_ADMITTED",
+    "historicalReviewStatusPreserved": "NATIVE_BINDER_REVIEW_PENDING"
+  },
+  "freshTemplate": {
+    "bytes": 2254,
+    "sha256": "0f7ac32f8d4f1b5213d82fbeffcd7a4927507bdd78af6853be88e52dd91b6347",
+    "gitBlobSHA1": "cd3755c9861e86bbbab6118dcb003e26bfa0590e"
+  },
+  "operatorRequest": {
+    "bytes": 29337,
+    "sha256": "4c4dc3c7364d897245604c98054110efdb0a8a63770dd5ab008fd1cf2e9b3fc8",
+    "gitBlobSHA1": "1d0d1f62e051ab123b586f3d7a99dcb0578805c1"
+  },
+  "existingOriginalPeers": [
+    {
+      "archiveEntry": "avner_reviews/ish-native-outer-peer-review-20261213.json",
+      "bytes": 12658,
+      "sha256": "907b3c84e8e269871226e89dcee45e63bf088e3a9bb48c50f35d82f57d195cdf",
+      "gitBlobSHA1": "1b0a800eca71e207fece1b8ab813e294c9769f37",
+      "historicalStatus": "SOURCE_CLEAR_NATIVE_OUTER_ONLY",
+      "historicalDecision": null,
+      "scope": "Existing accepted original source only; preserved unchanged, not a grant or successor review"
+    },
+    {
+      "archiveEntry": "avner_reviews/ish-native-continuation-peer-review-20261213.json",
+      "bytes": 13273,
+      "sha256": "6136c31b39540e84fe93e752283b12b30adfdcab59fbfe939b54940b8311d385",
+      "gitBlobSHA1": "4c8e58a34cdf2150b7163725a071927e1f49d0db",
+      "historicalStatus": null,
+      "historicalDecision": "SOURCE_CLEAR_NATIVE_BINDER_ONLY",
+      "scope": "Existing accepted original source only; preserved unchanged, not a grant or successor review"
+    }
+  ],
+  "dependencyEntries": [
+    {
+      "archiveEntry": "avner_reviews/ish-native-continuation-peer-review-20261213.json",
+      "bytes": 13273,
+      "sha256": "6136c31b39540e84fe93e752283b12b30adfdcab59fbfe939b54940b8311d385",
+      "gitBlobSHA1": "4c8e58a34cdf2150b7163725a071927e1f49d0db"
+    },
+    {
+      "archiveEntry": "avner_reviews/ish-native-outer-peer-review-20261213.json",
+      "bytes": 12658,
+      "sha256": "907b3c84e8e269871226e89dcee45e63bf088e3a9bb48c50f35d82f57d195cdf",
+      "gitBlobSHA1": "1b0a800eca71e207fece1b8ab813e294c9769f37"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/ENTRY_INTERFACE.md",
+      "bytes": 7210,
+      "sha256": "ddae77e66b0911e92d73bbe62ea6e40a641190a58905218fd097ee4cf2c55e55",
+      "gitBlobSHA1": "21cc6f2a04098e1395d1f16753e7bfb2ee0ebc3d"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/admission-template-NOT-EXECUTABLE.json",
+      "bytes": 1963,
+      "sha256": "ff53afbd2b5a658ab8864a985e0876dd4484311cc3c0af292b00f6d8d296313a",
+      "gitBlobSHA1": "361cb312c9218ff73440ab72e8f1909ef232e415"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/native-entry.bound.py",
+      "bytes": 40443,
+      "sha256": "bff7b11b0b9599497f1885e93fb75f6386989beee32da3b9f4abb744a60661d7",
+      "gitBlobSHA1": "cd50563b48e060097891a2bfa715cdde1ff10b5b"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/native-request.json",
+      "bytes": 13818,
+      "sha256": "8a6aa7318d163a4e5ebd3a10ef3569211740575002de8b4583a1e75191556f56",
+      "gitBlobSHA1": "327f8ac84a8b1a16edc9510025d1cbdfd50fdb05"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "gitBlobSHA1": "9370601ea228d348f9747b0885f2dacf42c81753"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "gitBlobSHA1": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/run_poc.py",
+      "bytes": 25117,
+      "sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935",
+      "gitBlobSHA1": "f23af03f01a0923557ecae23f211121e4fdf6804"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "bytes": 48873,
+      "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f",
+      "gitBlobSHA1": "1f698fbe906624995629ddf6b627e0e37f34cbfd"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/test_vmm.py",
+      "bytes": 48846,
+      "sha256": "2c9564cc4179c5f9c25859b69c58db5d463bf898b1f61eacb8b9b04367fd6e66",
+      "gitBlobSHA1": "919343ec03a39bae4e8044c251b75962b4521983"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "bytes": 48665,
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03",
+      "gitBlobSHA1": "7ac2e3d7c7d63e0b11e1bdd33c1539428c628a4e"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/handoff.json",
+      "bytes": 4996,
+      "sha256": "9b1bfabd6e33c8307962bd642d7cabc88122a9ed91c2956154e226c37f3b46fe",
+      "gitBlobSHA1": "0d1f311c41223a4371c3e8cb2a8c3197ddcdb5ec"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/payload.json",
+      "bytes": 266533,
+      "sha256": "2cfc9a91e6cf0c2677556531866ade194b1a8ff197392bcbfc9fb9f5599bad1b",
+      "gitBlobSHA1": "e84ce205238b2c65f3833b89ad8fa9b21ca9143f"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/source-manifest.json",
+      "bytes": 6037,
+      "sha256": "8cc7bc5050d58641304348ce8ff6a0577cc07cfafbd4be3a632f47aa4838e589",
+      "gitBlobSHA1": "6c4f3dbade6ea06c9fb331e24adc57a1d1322d93"
+    },
+    {
+      "archiveEntry": "guy_ish_native_supervisor/supervisor.py",
+      "bytes": 49017,
+      "sha256": "c0d26e021b74c7a7be95c76fe76e78cebd6f41551dde64bc92a149e44e9c2686",
+      "gitBlobSHA1": "f725f0d66eff319110e1f865240dc4f936a5d9c4"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/binding-review.json",
+      "bytes": 303,
+      "sha256": "e1fe6dd8a2aaafeb55a44ff0c1417ced0ff847f166857bb070dfc00460243bbc",
+      "gitBlobSHA1": "5a72a76c243317957da847cb247004d653a396b6"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/ish-cli-exit-status.patch",
+      "bytes": 1998,
+      "sha256": "92b83289d8aa07cf7208e550ef647633a6224bb8a872df27b4f4708fbe4254c0",
+      "gitBlobSHA1": "95b76a8ce7bfcb0d88b0a0326871534511f585ea"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/native-entry.bound.py",
+      "bytes": 40443,
+      "sha256": "bff7b11b0b9599497f1885e93fb75f6386989beee32da3b9f4abb744a60661d7",
+      "gitBlobSHA1": "cd50563b48e060097891a2bfa715cdde1ff10b5b"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/native-entry.template.py",
+      "bytes": 14073,
+      "sha256": "14d5a3749ae94f0b17f8988e8d3d84839a1a410b811b3bc6afba60a1acf0cd3e",
+      "gitBlobSHA1": "231066e2750325c7de7d77318164ee2c8d465696"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/native-manifest.json",
+      "bytes": 1832,
+      "sha256": "15e52f40c52faa8fa64e6f912560ea105fc3fbb59d13395d773ed7d445a0fa46",
+      "gitBlobSHA1": "6068d6134077b1817dc2fb8c3d14699587b27f85"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/native-request.json",
+      "bytes": 13818,
+      "sha256": "8a6aa7318d163a4e5ebd3a10ef3569211740575002de8b4583a1e75191556f56",
+      "gitBlobSHA1": "327f8ac84a8b1a16edc9510025d1cbdfd50fdb05"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/origin.json",
+      "bytes": 1455,
+      "sha256": "318af180a8cc2ea8abae108a1e46d7573aacf7cd4f520ad1b717d6841758c7a7",
+      "gitBlobSHA1": "1c4d5156dda1311dde2bafff198267ebea5eb64f"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/original-native-inputs.json",
+      "bytes": 16561,
+      "sha256": "511a7cc7cd4c083669ed61e821b786f796aefb283e57e84f422116802e7e4438",
+      "gitBlobSHA1": "20da4b71d9bf21687cafe778bf66e9254777c908"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/original-native-inputs.provider.json",
+      "bytes": 32873,
+      "sha256": "818020ac03d090562bb015987be88ed86bf52584cd356bf930ddb1bbf2dc034a",
+      "gitBlobSHA1": "2ac10f1f3d0d0706c981ea5371faf80cf5a618ae"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/original/build-comparator.py",
+      "bytes": 6070,
+      "sha256": "1dcc2cae3ceed9c2a002d4aaa22719a261828cf75d8da8d05b6cde46e0985950",
+      "gitBlobSHA1": "dceae3d5f0cae7ecc6a2214814c1e435c0e226fb"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/original/exit-propagation-isolation.json",
+      "bytes": 3229,
+      "sha256": "fc07028614b27b07a7dff29e0a792923b490dd03f903c1a2ac79e3f2b20d6358",
+      "gitBlobSHA1": "c1bd0623a4a6e1def550179f97e00e21015a953f"
+    },
+    {
+      "archiveEntry": "nevo_ish_cli_exit_fix/native-continuation/original/run-functional-checks-r2.py",
+      "bytes": 8168,
+      "sha256": "6b632b9cb95b3aec5e2344a4c78dca390e1fbf1319589700509df1bd5918a3f9",
+      "gitBlobSHA1": "3336979346c6a8c853e3688a6ab3dc9d3d4b656f"
+    }
+  ],
+  "historicalPrerequisiteIdentityCount": 17,
+  "historicalMetadataPreservedWithoutNormalization": true,
+  "actualAdmissionExists": false,
+  "compositionExists": false,
+  "nativeWindowRequested": false,
+  "runtimeExecuted": false,
+  "independentReview": "PENDING for successor owner literal and new metadata; historical source peers remain valid only for their original scope",
+  "guardBudgetsPathsCasesLifecycleOrPayloadChanged": false
+}
