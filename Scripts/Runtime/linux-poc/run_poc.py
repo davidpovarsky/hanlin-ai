@@ -55,7 +55,10 @@ def invoke(command, workspace, environment, timeout, stem, *, on_start=None):
             process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             timed_out = True
-            os.killpg(process.pid, signal.SIGKILL)
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
             process.wait(timeout=5)
         except BaseException:
             if process.poll() is None:
@@ -79,7 +82,7 @@ def invoke(command, workspace, environment, timeout, stem, *, on_start=None):
         "stderr_sha256": digest(receipts / (stem + ".stderr.log")),
     }
     write_json(receipts / (stem + ".json"), result)
-    if process.returncode != 0:
+    if timed_out or process.returncode != 0:
         raise RuntimeError("{} failed: exit={}, timed_out={}; see {}".format(stem, process.returncode, timed_out, receipts))
     return result
 

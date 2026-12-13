@@ -295,6 +295,58 @@ class OwnershipControls(unittest.TestCase):
             )
 
 
+    def test_expired_deadline_rejects_zero_exit_and_reaps_on_signal_race(self):
+        self.maxDiff = None
+        command = ["NOT_EXECUTED_UNIT_FIXTURE"]
+        timeout = 1.125
+        observed = []
+        expected = []
+        for expired, vanished in ((False, False), (True, False), (True, True)):
+            child = mock.Mock(pid=123456, returncode=None)
+            waits = []
+            def wait(*, timeout):
+                waits.append(timeout)
+                if expired and len(waits) == 1:
+                    raise run_poc.subprocess.TimeoutExpired(command, timeout)
+                child.returncode = 0
+                return 0
+            child.wait.side_effect = wait
+            missing = ProcessLookupError("controlled exit after deadline") if vanished else None
+            with tempfile.TemporaryDirectory() as directory:
+                work = Path(directory)
+                (work / "receipts").mkdir()
+                raised = None
+                returned = None
+                with mock.patch.object(run_poc.subprocess, "Popen", return_value=child), \
+                     mock.patch.object(run_poc.os, "killpg", side_effect=missing) as killed:
+                    try:
+                        returned = run_poc.invoke(command, work, {}, timeout, "fixture")
+                    except Exception as error:
+                        raised = error
+                receipt_path = work / "receipts/fixture.json"
+                receipt = json.loads(receipt_path.read_text()) if receipt_path.exists() else None
+                observed.append({
+                    "expired": expired, "group_vanished": vanished,
+                    "error_type": type(raised).__name__ if raised is not None else None,
+                    "deadline_error": raised is not None and "timed_out=True" in str(raised),
+                    "returned_success": returned is not None,
+                    "wait_timeouts": waits, "owned_signal_calls": killed.call_args_list,
+                    "durable_receipt": None if receipt is None else {
+                        key: receipt[key] for key in ("exit", "timed_out", "timeout_seconds", "owned_pid", "owned_process_group")
+                    },
+                })
+            expected.append({
+                "expired": expired, "group_vanished": vanished,
+                "error_type": "RuntimeError" if expired else None,
+                "deadline_error": expired, "returned_success": not expired,
+                "wait_timeouts": [timeout, 5] if expired else [timeout],
+                "owned_signal_calls": [mock.call(child.pid, signal.SIGKILL)] if expired else [],
+                "durable_receipt": {"exit": 0, "timed_out": expired, "timeout_seconds": timeout,
+                                    "owned_pid": child.pid, "owned_process_group": child.pid},
+            })
+        self.assertEqual(observed, expected)
+
+
 
 class CleanupControls(unittest.TestCase):
     def test_disappearing_leader_does_not_skip_cross_session_child(self):
