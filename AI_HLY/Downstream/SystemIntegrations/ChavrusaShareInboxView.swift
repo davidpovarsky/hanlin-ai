@@ -15,6 +15,10 @@ struct ChavrusaShareInboxView: View {
     @State private var loadFailed = false
     @State private var hasLoaded = false
     @State private var previewFile: URL?
+    @State private var packageImport: HanlinOwnedPackageImport?
+    @State private var ownedPackageImport: HanlinOwnedPackageImport?
+    @State private var packageIngress = HanlinPackageIngressCoordinator.shared
+    @State private var preparingPackage = false
     @State private var receipts: [UUID: HanlinInvocationReceipt] = [:]
     @State private var commands: [UUID: HanlinScriptResumeCommand] = [:]
     @State private var submitting: Set<UUID> = []
@@ -180,6 +184,18 @@ struct ChavrusaShareInboxView: View {
         }
         .refreshable { await reload() }
         .quickLookPreview($previewFile)
+        .sheet(item: $packageImport, onDismiss: {
+            if let selection = ownedPackageImport {
+                ownedPackageImport = nil
+                packageIngress.finish(selection)
+            }
+            Task { await reload() }
+        }) { selection in
+            NavigationStack {
+                ScriptingPackageImportView(platform: platform, initialImportURL: selection.archive,
+                    onInstalled: { packageImport = nil })
+            }
+        }
         .alert(Text("The action could not be submitted", bundle: HanlinLocalization.bundle), isPresented: $actionFailed) {
             Button(hanlin: "OK", role: .cancel) {}
         } message: {
@@ -204,6 +220,17 @@ struct ChavrusaShareInboxView: View {
             Button {
                 Task {
                     do {
+                        if HanlinSharedPackageAdmission.isCandidate(item) {
+                            guard !preparingPackage else { return }
+                            preparingPackage = true
+                            defer { preparingPackage = false }
+                            if let selection = try await packageIngress.claim(batchID: batch.id, itemID: item.id, platform: platform) {
+                                ownedPackageImport = selection
+                                packageImport = selection
+                                unavailableFiles.remove(item.id)
+                                return
+                            }
+                        }
                         previewFile = try await ChavrusaShareInbox.shared.ownedFile(batchID: batch.id, itemID: item.id)
                         unavailableFiles.remove(item.id)
                     } catch { unavailableFiles.insert(item.id) }
@@ -220,8 +247,11 @@ struct ChavrusaShareInboxView: View {
                                 .font(HanlinTypography.caption).foregroundStyle(.secondary)
                         }
                     }
-                } icon: { Image(systemName: "doc") }
+                } icon: {
+                    Image(systemName: HanlinSharedPackageAdmission.isCandidate(item) ? "shippingbox" : "doc")
+                }
             }
+            .disabled(preparingPackage)
             .accessibilityIdentifier("hanlin-share-file-\(item.id.uuidString.lowercased())")
         case .rejected:
             Label(hanlin: "Item unavailable", systemImage: "exclamationmark.triangle")

@@ -1,0 +1,1120 @@
+{
+  "schema": "HANLIN_CURRENT59F_ORIGINAL_SHARE_PACKAGE_REUSE_INDEPENDENT_SOURCE_PEER_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root/miniapps_share",
+  "disposition": "CLEAR_SOURCE_ONLY_MAIN_SQC_ADOPTION_COMPILATION_GENERATION_EIGHT_TESTS_AND_NATIVE_NOT_RUN",
+  "correctionRequired": false,
+  "authority": {
+    "task": "Root's sole independent review of the frozen seven-path reuse proposal",
+    "sourceAuthoring": false,
+    "hostExecution": false,
+    "treeCommitRefOrPRMutation": false,
+    "sourceEvidenceBlobPublicationOnly": true
+  },
+  "reviewedPacket": {
+    "sourceReceipt": "37ef678a156eb24514f772a69a1ee140427550c0",
+    "authorReadback": "045a7f225e7e16d274dbf51187d3ae6cad1b5738",
+    "pathMap": "5eba63991064a80bd8c1ea70e77767a145cca949",
+    "inverse": "6bfdd71631aa78c603096becefc822ce0aedf38b",
+    "patch": "515485d03cf7b3f224b69dacc0bfdd0dc902f1aa",
+    "readme": "5f1f1e7bce912a992588f21351bba1588a2bb5fe",
+    "memberCount": 13,
+    "memberBytes": 1072547,
+    "members": [
+      {
+        "role": "source",
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+        "git": "8ed6824fd5dcd12fc76b8c1897fbd12da55045f3",
+        "bytes": 7611,
+        "sha256": "b057378079ab02e52a408f3e69f2dec5b8dbf578c5a90c2efdff20c036aa0503",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "source",
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+        "git": "b74584bd964cf76e0267c0a6b7641206c0cf9a29",
+        "bytes": 24677,
+        "sha256": "5d19f5ade6947811127b6e9b91bae2af62743ab5b9f2ff0f1d180dae7ba6570d",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "source",
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+        "git": "8e732c33fda61e7714a554e506450281acdc72f1",
+        "bytes": 21625,
+        "sha256": "de2ec54c55bad2233cf5e43150069f962641fe979e67545b14440f42c79148b2",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "source",
+        "path": "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+        "git": "9405e29a420653b029ce40578a79d4254d919e82",
+        "bytes": 11911,
+        "sha256": "3c1e4401cac14481d48aac021f25114cff9d8eb46ba1aec4496d1c1d30c62f08",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "source",
+        "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+        "git": "dbcd35c23828bb9bb752438334221963e0577489",
+        "bytes": 16151,
+        "sha256": "da9524a724fb04a9a547e21820aff630010b978f9c7563eba16725b08b9343ce",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "source",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+        "git": "ed9cf879dbd2cbf89eeaf8f48fa55fd35655880a",
+        "bytes": 10625,
+        "sha256": "29c065341b1063c17b24904c08423dc63eef6847e2967616c7546b5075e10e4d",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "source",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "git": "a52f7987f39fb43c47378d1ec7d20c00a71179ce",
+        "bytes": 776870,
+        "sha256": "0f9301988cf56ee905c7cbe26829dcaf0f396b9cc69241b067ed4c65cd8aa271",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "inverse",
+        "path": null,
+        "git": "6bfdd71631aa78c603096becefc822ce0aedf38b",
+        "bytes": 94587,
+        "sha256": "9394132ac40d406473b99dd37d7e0ce693535c6b192e62faef071f82037b1373",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "patch",
+        "path": null,
+        "git": "515485d03cf7b3f224b69dacc0bfdd0dc902f1aa",
+        "bytes": 44681,
+        "sha256": "a4c0a0b5fa6816debcb04adbede106d098f349e21a04d7cf92863c76abc83c64",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "pathMap",
+        "path": null,
+        "git": "5eba63991064a80bd8c1ea70e77767a145cca949",
+        "bytes": 13416,
+        "sha256": "0b11269e9bada9ce6d4f099cee27db1d97f02c5159975f1606ae176ac042bf02",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "readme",
+        "path": null,
+        "git": "5f1f1e7bce912a992588f21351bba1588a2bb5fe",
+        "bytes": 6486,
+        "sha256": "c76c96726e6ec8dfd20e985bf82111b9e88c33cd60b02a8f43191364d7b2e400",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "SOURCE-RECEIPT",
+        "path": null,
+        "git": "37ef678a156eb24514f772a69a1ee140427550c0",
+        "bytes": 37634,
+        "sha256": "05eaaacde043aad31c89b2371c73bd44db33832fdf7c93196183feb83ce30ab0",
+        "independentlyFullyReadAndHashed": true
+      },
+      {
+        "role": "AUTHOR-READBACK",
+        "path": null,
+        "git": "045a7f225e7e16d274dbf51187d3ae6cad1b5738",
+        "bytes": 6273,
+        "sha256": "f5f5a91b664e6ca3a95c78b5ad35ad4a577e040c186df964d6fee8e52ae3e3dd",
+        "independentlyFullyReadAndHashed": true
+      }
+    ]
+  },
+  "receivingSource": {
+    "commit": "59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd",
+    "tree": "4275d9dc33c372693269ecbb74f7175bfa02411d",
+    "parents": [
+      "6508b71024ec6db4f9b5e82af1b710072a33135d",
+      "b949c216d7462f5109a1d088f828e5f96a1a4a3c"
+    ],
+    "ref": "refs/heads/fix/hanlin-main-sdk-inventory-20261212-f0c3921f",
+    "freshRefObject": {
+      "sha": "59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd"
+    },
+    "freshRefExactlyBase": true,
+    "all22ScopedCurrentLeafModesAndIdentitiesVerified": true,
+    "mode": "100644",
+    "defaultBranchNotSubstituted": true
+  },
+  "mechanical": {
+    "files": 7,
+    "groups": 41,
+    "hunks": 26,
+    "additions": 646,
+    "deletions": 23,
+    "allFullForwardAndReverse": true,
+    "noFuzz": true,
+    "paths": [
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+        "modeBefore": "100644",
+        "modeAfter": "100644",
+        "current": "174b1d76a2ea9df24cf5ae1b55607534bd21be0f",
+        "proposed": "8ed6824fd5dcd12fc76b8c1897fbd12da55045f3",
+        "ancestor": "cfcc0691078edec6965e0050b16612f0275de9d1",
+        "originalPublished": "afc18224beaf96d0888c60a6872544997b01f95c",
+        "groups": 4,
+        "hunks": 4,
+        "addedLines": 20,
+        "removedLines": 1,
+        "wholeByteForward": true,
+        "wholeByteReverse": true,
+        "strictHunkForward": true,
+        "strictHunkReverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+        "modeBefore": "100644",
+        "modeAfter": "100644",
+        "current": "00341597ea77fb9ad2e5ef203e32fdc202e7857c",
+        "proposed": "b74584bd964cf76e0267c0a6b7641206c0cf9a29",
+        "ancestor": "00341597ea77fb9ad2e5ef203e32fdc202e7857c",
+        "originalPublished": "b74584bd964cf76e0267c0a6b7641206c0cf9a29",
+        "groups": 3,
+        "hunks": 2,
+        "addedLines": 256,
+        "removedLines": 0,
+        "wholeByteForward": true,
+        "wholeByteReverse": true,
+        "strictHunkForward": true,
+        "strictHunkReverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+        "modeBefore": "100644",
+        "modeAfter": "100644",
+        "current": "6f57c21488337bea06c88e74fe64e2bb46e014c7",
+        "proposed": "8e732c33fda61e7714a554e506450281acdc72f1",
+        "ancestor": "6f57c21488337bea06c88e74fe64e2bb46e014c7",
+        "originalPublished": "8e732c33fda61e7714a554e506450281acdc72f1",
+        "groups": 5,
+        "hunks": 4,
+        "addedLines": 31,
+        "removedLines": 1,
+        "wholeByteForward": true,
+        "wholeByteReverse": true,
+        "strictHunkForward": true,
+        "strictHunkReverse": true
+      },
+      {
+        "path": "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+        "modeBefore": "100644",
+        "modeAfter": "100644",
+        "current": "4b6dc97ff586628c9a1c86b5d49878f98d597cac",
+        "proposed": "9405e29a420653b029ce40578a79d4254d919e82",
+        "ancestor": "4b6dc97ff586628c9a1c86b5d49878f98d597cac",
+        "originalPublished": "9405e29a420653b029ce40578a79d4254d919e82",
+        "groups": 3,
+        "hunks": 2,
+        "addedLines": 71,
+        "removedLines": 0,
+        "wholeByteForward": true,
+        "wholeByteReverse": true,
+        "strictHunkForward": true,
+        "strictHunkReverse": true
+      },
+      {
+        "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+        "modeBefore": "100644",
+        "modeAfter": "100644",
+        "current": "0a5b235d999189a78b1fcb1a2c8643fac23f482e",
+        "proposed": "dbcd35c23828bb9bb752438334221963e0577489",
+        "ancestor": "55c40d3342d2422e6887eb8331c24fd561be88c8",
+        "originalPublished": "737f6b0050e24a87e35c104d39a314d722c57fc4",
+        "groups": 9,
+        "hunks": 6,
+        "addedLines": 58,
+        "removedLines": 8,
+        "wholeByteForward": true,
+        "wholeByteReverse": true,
+        "strictHunkForward": true,
+        "strictHunkReverse": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+        "modeBefore": "100644",
+        "modeAfter": "100644",
+        "current": "7d907c908dd359c9ba0314bcd7e4379b4fcefa4c",
+        "proposed": "ed9cf879dbd2cbf89eeaf8f48fa55fd35655880a",
+        "ancestor": "10a5e9556ec0fb34fc33ed25967c855dbcf67f56",
+        "originalPublished": "ed9cf879dbd2cbf89eeaf8f48fa55fd35655880a",
+        "groups": 16,
+        "hunks": 7,
+        "addedLines": 119,
+        "removedLines": 13,
+        "wholeByteForward": true,
+        "wholeByteReverse": true,
+        "strictHunkForward": true,
+        "strictHunkReverse": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "modeBefore": "100644",
+        "modeAfter": "100644",
+        "current": "78a51c5810fa1acb83b89ba27c3f8fbdff9f683c",
+        "proposed": "a52f7987f39fb43c47378d1ec7d20c00a71179ce",
+        "ancestor": "9eabc9697ce390b6f0199dd87aed4aa614b21a2a",
+        "originalPublished": "533ba89dc1a2f547d33f2c8a587684b831bbea88",
+        "groups": 1,
+        "hunks": 1,
+        "addedLines": 91,
+        "removedLines": 0,
+        "wholeByteForward": true,
+        "wholeByteReverse": true,
+        "strictHunkForward": true,
+        "strictHunkReverse": true
+      }
+    ],
+    "method": "Independently re-hashed every complete fetched UTF-8 body; applied exact original-coordinate byte replacements forward and inverse-coordinate replacements backward; independently parsed every unified hunk and applied exact line contexts without fuzz; all complete resulting bodies equal the independently fetched identities.",
+    "controllerStages": [
+      {
+        "name": "original039c-committed-handler-prerequisite",
+        "from": "7d907c908dd359c9ba0314bcd7e4379b4fcefa4c",
+        "to": "10a5e9556ec0fb34fc33ed25967c855dbcf67f56",
+        "groups": 16,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "original3a-post-commit-wake",
+        "from": "10a5e9556ec0fb34fc33ed25967c855dbcf67f56",
+        "to": "ed9cf879dbd2cbf89eeaf8f48fa55fd35655880a",
+        "groups": 2,
+        "forward": true,
+        "reverse": true
+      }
+    ],
+    "catalogStages": [
+      {
+        "name": "original039c-handler-error-key",
+        "from": "78a51c5810fa1acb83b89ba27c3f8fbdff9f683c",
+        "to": "2f6ab605d7f7d66688bc545f14c9ad914b6a7473",
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "original3a-package-ingress-keys",
+        "from": "2f6ab605d7f7d66688bc545f14c9ad914b6a7473",
+        "to": "a52f7987f39fb43c47378d1ec7d20c00a71179ce",
+        "forward": true,
+        "reverse": true
+      }
+    ],
+    "currentDeltaPreservation": [
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+        "groups": 7,
+        "allOldAndNewSpanBytesEqualAcrossBothAncestorAndPublishedComparisons": true,
+        "exactGroupBytes": [
+          {
+            "oldBytes": 0,
+            "newBytes": 77,
+            "oldSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "newSHA256": "84811ca15a662e8425a1e64b3eeb7ed5b718849018fe0c9e32e158af5abd090b"
+          },
+          {
+            "oldBytes": 0,
+            "newBytes": 40,
+            "oldSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "newSHA256": "f20e62f11b393882a51ab878357e532f27304e536765ffba981a634e9d17dd2d"
+          },
+          {
+            "oldBytes": 0,
+            "newBytes": 40,
+            "oldSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "newSHA256": "f20e62f11b393882a51ab878357e532f27304e536765ffba981a634e9d17dd2d"
+          },
+          {
+            "oldBytes": 0,
+            "newBytes": 40,
+            "oldSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "newSHA256": "f20e62f11b393882a51ab878357e532f27304e536765ffba981a634e9d17dd2d"
+          },
+          {
+            "oldBytes": 0,
+            "newBytes": 40,
+            "oldSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "newSHA256": "f20e62f11b393882a51ab878357e532f27304e536765ffba981a634e9d17dd2d"
+          },
+          {
+            "oldBytes": 0,
+            "newBytes": 568,
+            "oldSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "newSHA256": "e063b11494e0f0ae54ffefc064714eb0d9b3f9df07b47924701df79795267954"
+          },
+          {
+            "oldBytes": 0,
+            "newBytes": 92,
+            "oldSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "newSHA256": "7a4fb0b269489b535bc7cf07838312a82dc4f299065b5d7555f19e9d495e627f"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+        "groups": 1,
+        "allOldAndNewSpanBytesEqualAcrossBothAncestorAndPublishedComparisons": true,
+        "exactGroupBytes": [
+          {
+            "oldBytes": 120,
+            "newBytes": 111,
+            "oldSHA256": "dbfadeb6f2b2fff97d08f078de040239e83fd814ac3f2466b2f749d97d236981",
+            "newSHA256": "d11c325ba8959dfb6755576e5412371667b6cbdb9712acffcda44b4db6e7d0be"
+          }
+        ]
+      }
+    ],
+    "catalog": {
+      "beforeKeys": 1498,
+      "afterKeys": 1502,
+      "currentRawBytes": 774032,
+      "allCurrentRawBytesRecoveredByExactSingleRemoval": true,
+      "currentKeyOrderAndAllValuesExact": true,
+      "addedKeys": [
+        {
+          "key": "The shared action could not finish. Cancel and try again.",
+          "locales": [
+            "en",
+            "he",
+            "zh-Hans"
+          ],
+          "source": "9eabc9697ce390b6f0199dd87aed4aa614b21a2a"
+        },
+        {
+          "key": "Package import unavailable",
+          "locales": [
+            "en",
+            "he",
+            "zh-Hans"
+          ],
+          "source": "533ba89dc1a2f547d33f2c8a587684b831bbea88"
+        },
+        {
+          "key": "The package is saved. Open Hanlin MiniApps to review it.",
+          "locales": [
+            "en",
+            "he",
+            "zh-Hans"
+          ],
+          "source": "533ba89dc1a2f547d33f2c8a587684b831bbea88"
+        },
+        {
+          "key": "Some shared packages could not be read. Their files were kept in Shared Items for retry.",
+          "locales": [
+            "en",
+            "he",
+            "zh-Hans"
+          ],
+          "source": "533ba89dc1a2f547d33f2c8a587684b831bbea88"
+        }
+      ],
+      "computedIntermediateSeparatelyPublished": false
+    },
+    "currentTrees": [
+      {
+        "path": "",
+        "git": "4275d9dc33c372693269ecbb74f7175bfa02411d",
+        "entries": 52
+      },
+      {
+        "path": "AI_HLY",
+        "git": "8c769cc724d4f1f4d05c9f6b0d7eb89be03844fb",
+        "entries": 23
+      },
+      {
+        "path": "AI_HLY/Downstream",
+        "git": "ccba502c327c786a94f5d74bd9d6f3c335966cb0",
+        "entries": 25
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK",
+        "git": "230eec7725abb9b872398825f5e0cb679060e11d",
+        "entries": 31
+      },
+      {
+        "path": "AI_HLY/Downstream/SystemIntegrations",
+        "git": "12fd9fa9909016f292a7b21ba0b23d3da48f45f0",
+        "entries": 7
+      },
+      {
+        "path": "AI_HLYTests",
+        "git": "5e1286300b116c1f08b570e6dad6627825a8c3ce",
+        "entries": 301
+      },
+      {
+        "path": "HanlinMiniAppsApp",
+        "git": "d68bd5c10645e68445606c1622eddc262bcbd6f2",
+        "entries": 22
+      },
+      {
+        "path": "Packages",
+        "git": "640ca6733fa2a37b6536425f547da882268147b9",
+        "entries": 25
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK",
+        "git": "deb802818961970dc8cd72afadc0c0e163d6a58a",
+        "entries": 3
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources",
+        "git": "6d6bf4e6fa6c50efd248dbd36c0d460abaf4f3fb",
+        "entries": 6
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI",
+        "git": "e1825e2f2b3d72fe871bc75d1a795d2cd55503b7",
+        "entries": 1
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK",
+        "git": "9b935e425ef283aaf4ce90c785d335a0c34397e0",
+        "entries": 4
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources",
+        "git": "dd1cca8fea53c6dca0bb792f259bf11f5ef930e0",
+        "entries": 12
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+        "git": "87dcc9f5b12f155ce2b572868ee11c01a180af88",
+        "entries": 9
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources",
+        "git": "b0d1e3d3cff7c35a4fa61fc07fbdf87a73d9c09c",
+        "entries": 70
+      },
+      {
+        "path": "AI_HLY.xcodeproj",
+        "git": "76d4c046f9a4b9d338f28f71bc8a530768671162",
+        "entries": 3
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.xcworkspace",
+        "git": "1df2b15b53512c20b9821d5ab6bf83cf84284b43",
+        "entries": 2
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata",
+        "git": "c24112f4826b177780fb792da0daed56a21b8a35",
+        "entries": 2
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm",
+        "git": "529ec8b570e3db40ec7b13c0fb1ea5f5aa721213",
+        "entries": 1
+      },
+      {
+        "path": "ChavrusaChatShare",
+        "git": "faa84354b6b56c36c324e67369e8b1067a2244f3",
+        "entries": 3
+      },
+      {
+        "path": "HanlinMiniAppsExtensions",
+        "git": "d3488afc17545f03adce94e4425fea3c5d4155eb",
+        "entries": 7
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Share",
+        "git": "4994b01e1f5f7c327f6bc7b2119c8969d3d07586",
+        "entries": 3
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform",
+        "git": "9bb547b8a9ad769619eb0e81877ff91767d4afc4",
+        "entries": 21
+      },
+      {
+        "path": "Packages/HanlinProductSplit",
+        "git": "721cada7ec3a4203943284f92c0b75af353592b6",
+        "entries": 3
+      },
+      {
+        "path": "Packages/HanlinProductSplit/Sources",
+        "git": "017f7ed3e78b0ad0b21711c2436a7d6efd3a7b1f",
+        "entries": 1
+      },
+      {
+        "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit",
+        "git": "57d568871839d07a388c7d42258be8c6072d40a4",
+        "entries": 12
+      },
+      {
+        "path": "Packages/HanlinPlatform",
+        "git": "969851a6a3147649ae553c0cd78bfc5569b24639",
+        "entries": 7
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources",
+        "git": "cad193e2822cbb92b29592f074129b29ee2a1bf7",
+        "entries": 17
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts",
+        "git": "c4b3e0287b418559ffebd6ae0fef6987e0a8e87d",
+        "entries": 1
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore",
+        "git": "db69199c445b91ac3addc4f0ae5cd15a57e9c851",
+        "entries": 6
+      }
+    ],
+    "all30CurrentDirectoryHashesReconstructed": true,
+    "historicalMembership": [
+      {
+        "role": "ancestor",
+        "commit": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+        "tree": "ece1fa40ba92f12bccad8c03dc41427bb0b204d2",
+        "allSevenPathModesAndIdentitiesMatch": true,
+        "all15ScopedDirectoryHashesReconstructed": true,
+        "orderedScopedDirectoryVector": {
+          "bytes": 1862,
+          "sha256": "4fb6840766f7f25b09d4d2e58faac3907bd3db397ba4603ff1a4d7d61af7575d",
+          "gitBlob": "578a670defb0133a7a617288acfc713f0e27c273"
+        },
+        "scopePaths": [
+          "",
+          "AI_HLY",
+          "AI_HLY/Downstream",
+          "AI_HLY/Downstream/SDK",
+          "AI_HLY/Downstream/SystemIntegrations",
+          "AI_HLYTests",
+          "HanlinMiniAppsApp",
+          "Packages",
+          "Packages/HanlinAppExtensionsSDK",
+          "Packages/HanlinAppExtensionsSDK/Sources",
+          "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI",
+          "Packages/HanlinPresentationSDK",
+          "Packages/HanlinPresentationSDK/Sources",
+          "Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+          "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources"
+        ]
+      },
+      {
+        "role": "published",
+        "commit": "3a57178d0739a852b12180ebcb6bd41bfa653d6b",
+        "tree": "f66a6de55cebb045b8f0d8b7729ab2677ddef1f6",
+        "allSevenPathModesAndIdentitiesMatch": true,
+        "all15ScopedDirectoryHashesReconstructed": true,
+        "orderedScopedDirectoryVector": {
+          "bytes": 1862,
+          "sha256": "e47a43ce9887daa2aedae38c127598f02d1a504271a5a1fdd84e043455491a96",
+          "gitBlob": "73408795c42299d534ada5a29f67fa693c890a42"
+        },
+        "scopePaths": [
+          "",
+          "AI_HLY",
+          "AI_HLY/Downstream",
+          "AI_HLY/Downstream/SDK",
+          "AI_HLY/Downstream/SystemIntegrations",
+          "AI_HLYTests",
+          "HanlinMiniAppsApp",
+          "Packages",
+          "Packages/HanlinAppExtensionsSDK",
+          "Packages/HanlinAppExtensionsSDK/Sources",
+          "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI",
+          "Packages/HanlinPresentationSDK",
+          "Packages/HanlinPresentationSDK/Sources",
+          "Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+          "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources"
+        ]
+      }
+    ],
+    "originalPublishedBodyReuse": [
+      "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift"
+    ],
+    "modeAndUntouchedByteLimits": "Seven existing files only. All text outside declared spans remains exact; whole-repository integration preservation remains Root's separate gate."
+  },
+  "substantiveReview": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "after": "8ed6824fd5dcd12fc76b8c1897fbd12da55045f3",
+      "conclusion": "The four original package-ingress edits are disjoint from all seven current thinking-control insertion groups. All existing initializers, receiving-window bridge/revocation setup, model container, study and split routes remain exact. Only the original Hanlin bundle's admitted file suffixes enter the existing coordinator with explicit MiniApps policy. The companion URL is a payload-free catalog wake; open success is not identity or authorization."
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "after": "b74584bd964cf76e0267c0a6b7641206c0cf9a29",
+      "conclusion": "Original draft/store behavior is unchanged apart from additive imports and the exact published package-ingress definitions. Suffix/type discovery distinguishes ordinary ZIP from a declared package; script.json discovery is not installation validation. Open In keeps provider scope through the existing actor/file coordinator and owned store copy/commit. Import preparation reuses the original verified copy, checks cancellation, and discards only its named copy on incomplete preparation. The coordinator reserves across windows and checks the current platform's import, installation and transfer state before and after the actor hop. Completion marks the original item reviewed and disposes only that operation's import copy; source batches remain available for explicit retry."
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "after": "8e732c33fda61e7714a554e506450281acdc72f1",
+      "conclusion": "The exact original package-aware Inbox View sends selected package copies to the existing ScriptingPackageImportView, keeps ordinary-file preview fallback and existing draft/invocation/result/removal behavior, and releases the selected import through the original coordinator on dismissal. This peer does not adopt or validate Core's separate M8 successor; the exact View/Coordinator pair must be handed to that owner after the accepted parent is known."
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "after": "dbcd35c23828bb9bb752438334221963e0577489",
+      "conclusion": "The current HanlinNotificationApplicationDelegate is byte-exact. Existing storage bootstrap, scene/window request identity, transfer and foreground invocation paths remain intact. The original added import trigger admits work only when the existing bootstrap is ready, scene active, no external request or competing presentation/transfer/import is active. File-provider scope is captured through the original coordinator before asynchronous work; the installed callback and importer dismissal use the original current APIs."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "after": "ed9cf879dbd2cbf89eeaf8f48fa55fd35655880a",
+      "conclusion": "The controller restoration is reviewed as two explicit stages: the original 16-group committed-handler/interactive cancellation prerequisite, then two original wake groups. Store commit precedes the payload-free Darwin notification and committed-handler call. Default handling preserves ordinary sharing; interactive consumers retain the documented requirement to reach a durable terminal result before completing. The existing final completion guard and handler-drain cancellation/error boundary are retained. No extension-private app opening API, new runtime, wrapper or substitute controller is introduced."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "after": "a52f7987f39fb43c47378d1ec7d20c00a71179ce",
+      "conclusion": "All 774032 current raw bytes, 1498 keys, their order and parsed values are preserved. Four exact original en/he/zh-Hans entries are added: the prerequisite handler-error entry and three package-ingress messages. Both catalog stages reverse exactly; the sole new separator belongs to the copied formerly-final donor entry. The 2f6ab intermediate is computed only, not separately published custody."
+    }
+  ],
+  "originalDependencies": {
+    "moduleProof": {
+      "git": "a3eca129d40acececb5bb959073abf9b71c3822d",
+      "bytes": 43761,
+      "sha256": "05f2faeaa3a5740a53bbbb19b2e66784fe4c46deedb2ae6a18141618bc66e3dd"
+    },
+    "currentGraphReadset": [
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "git": "72382449951b894235b33df3b2c301bdce6b76ee"
+      },
+      {
+        "path": "Package.swift",
+        "git": "d1ef4fa493225e50202b9cc230ecda236214d6c8"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "git": "f21ec18f4d995dff7320395fadc3fa619d71c765"
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "git": "469feea120e1311eb05d50adc6102ad9dc915089"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+        "git": "7d907c908dd359c9ba0314bcd7e4379b4fcefa4c"
+      },
+      {
+        "path": "ChavrusaChatShare/ShareViewController.swift",
+        "git": "e1df5957b5c07f3bef2cfd4fd728014c8bfe951f"
+      },
+      {
+        "path": "ChavrusaChatShare/Info.plist",
+        "git": "98ccc60754c9c00131577c20af8fe9ab3fb130af"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Share/ShareViewController.swift",
+        "git": "cb96ee06eee7dbb97ab3b65c371358e7cc29f34f"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Share/Info.plist",
+        "git": "9f8f219d6fc37e3d1ba90643d7944ad9e5a96b2d"
+      }
+    ],
+    "currentAPIReadset": [
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "git": "ef2a06c445ea6c29ff3a0f8e56e1f4bf58b953c4"
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+        "git": "e4ca3e88a7de86e126f75a7dc43cd2ad91ed5de2"
+      },
+      {
+        "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/SplitForegroundRoute.swift",
+        "git": "fbed65829543f9398595743eee1823352c7eee35"
+      }
+    ],
+    "originalPolicyReadset": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+        "git": "efe85c9129b9cefbe08879334b2250426746cb29"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+        "git": "6184da7eeae9ca69d35f5d54aa8edf4fae8ca579"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+        "git": "12d96b13e0be2876e8175c588eb6523ac070df51"
+      }
+    ],
+    "allCurrentPathsAnd100644ModesIndependentlyJoined": true,
+    "exactProjectObjectIDs": [
+      "AC1900000000000000000016",
+      "AC1A2FD9C72C61B8DF6EAB53",
+      "E40000000000000000000031",
+      "AC1A0045A8A564CE7C1E3CB5",
+      "E40000000000000000000030",
+      "AC1AEC849494086A29AC7660",
+      "E40000000000000000000040",
+      "AC1AFBECDAA5DDD290C91415",
+      "E40000000000000000000050",
+      "AC1AF61019ACF70564084A0F",
+      "AC1900000000000000000001",
+      "AC1900000000000000000041"
+    ],
+    "all12ProjectObjectsWholeByteExact": true,
+    "sourceGraph": {
+      "projectLocalPackageID": "AC1900000000000000000001",
+      "relativePath": ".",
+      "rootPackageName": "HanlinSDK",
+      "productDependencyID": "AC1900000000000000000041",
+      "product": "HanlinShareExtensionUI",
+      "targetPath": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI",
+      "targetDependencies": [
+        "HanlinExtensionContracts",
+        "HanlinScriptStore",
+        "HanlinLocalization"
+      ],
+      "soleCurrentSource": "7d907c908dd359c9ba0314bcd7e4379b4fcefa4c",
+      "extensionTargets": [
+        "ChavrusaChatShare",
+        "HanlinMiniAppsShare"
+      ],
+      "wrappers": [
+        {
+          "path": "ChavrusaChatShare/ShareViewController.swift",
+          "git": "e1df5957b5c07f3bef2cfd4fd728014c8bfe951f",
+          "configuration": ".hanlin"
+        },
+        {
+          "path": "HanlinMiniAppsExtensions/Share/ShareViewController.swift",
+          "git": "cb96ee06eee7dbb97ab3b65c371358e7cc29f34f",
+          "configuration": ".miniapps"
+        }
+      ],
+      "principalClass": "$(PRODUCT_MODULE_NAME).ShareViewController",
+      "rootAIHanlinSourceEntries": [
+        "Downstream/SDK/HanlinApplicationScene.swift",
+        "Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+        "Downstream/SystemIntegrations/ChavrusaShareInboxView.swift"
+      ],
+      "externalLockPinCount": 44,
+      "alternativeMissingAPIImplementationFound": false,
+      "additionalWrapperOrPlistChangeRequiredByReviewedCommittedGraph": false,
+      "compiledModuleParity": "NOT_RUN"
+    },
+    "policyConclusions": [
+      "The original immutable host configuration separates .hanlin storage from .miniapps HanlinMiniApps/v1 under the declared App Group; the proposal supplies .miniapps explicitly for cross-product package staging and does not reconfigure another active host.",
+      "The current store still owns staging, verification, atomic metadata publication and same-volume batch rename. The new controller wake follows that existing commit call; this review does not strengthen its power-loss/durability guarantees.",
+      "Current ScriptingPackageImportView accepts platform, initialImportURL, existingImportAttemptID and onInstalled; its callback follows the .installed result and current attempt check.",
+      "Current platform activity/import-presentation/product-transfer guards exist with the exact referenced spellings and access levels.",
+      "SplitCompanionCatalogRoute is the original fixed hanlinminiapps://catalog hint with no invocation, result or authorization payload."
+    ]
+  },
+  "tests": {
+    "oldNames": [
+      "mixedBatchBecomesNamedVerifiedChatAttachmentsWithoutConsumingTheInbox",
+      "invalidCapacityRejectedItemsAndTamperedBytesCannotChangeTheSourceBatch",
+      "cancelledDraftPreparationKeepsTheOriginalFile",
+      "providerBatchSurvivesSourceDeletionAndIsReadByTheRealHostInbox"
+    ],
+    "allNames": [
+      "mixedBatchBecomesNamedVerifiedChatAttachmentsWithoutConsumingTheInbox",
+      "invalidCapacityRejectedItemsAndTamperedBytesCannotChangeTheSourceBatch",
+      "cancelledDraftPreparationKeepsTheOriginalFile",
+      "providerBatchSurvivesSourceDeletionAndIsReadByTheRealHostInbox",
+      "packageFilenameAndProviderTypeKeepCanonicalSuffix",
+      "openInPreservesTheProviderFormatInsteadOfClaimingEveryZipIsAMiniApp",
+      "genericZipDiscoveryRequiresManifestAtSupportedRoot",
+      "ownedPackageKeepsManifestAndBytesAfterOriginalProviderDisappears"
+    ],
+    "groups": [
+      {
+        "id": "final-01",
+        "oldText": "",
+        "newBytes": 28
+      },
+      {
+        "id": "final-02",
+        "oldText": "",
+        "newBytes": 21
+      },
+      {
+        "id": "final-03",
+        "oldText": "",
+        "newBytes": 4899
+      }
+    ],
+    "originalMethodAndHelperBytesPreserved": true,
+    "newMethodBodiesEqualPublishedOriginal": true,
+    "addedScope": [
+      "Canonical suffix/provider-type classification including ordinary non-package controls.",
+      "File Open In type preservation: ZIP remains ZIP; unsupported extensions and remote URLs refuse package classification.",
+      "Real tiny ZIP discovery with a non-package control and supported-root script.json candidate.",
+      "Original store copy/commit, provider deletion, preserved owned bytes and original HanlinPackageCenter stage/inspection."
+    ],
+    "acceptanceLimits": [
+      "Eight methods are source-only NOT_RUN. Existing four actual App Group tests need the genuine already-configured host and owner-admitted fresh fixture namespace; a temp store does not authorize their public App Group calls.",
+      "The four original additive package tests use temporary owned fixture directories, but this review neither compiles nor executes them.",
+      "These tests do not establish mounted multi-window, dismissal/cancellation, Share-sheet/Open In delivery, Core M8, locale/RTL or physical-device acceptance."
+    ],
+    "compile": "NOT_RUN",
+    "testCount": 8,
+    "actualExecuted": 0,
+    "actualPassed": 0,
+    "native": "NOT_RUN"
+  },
+  "boundaries": {
+    "MainSQCAdoption": "PENDING; Root's isolated source-publication authority is not a live-workspace or native adoption grant.",
+    "M8": {
+      "applied": false,
+      "view": "8e732c33fda61e7714a554e506450281acdc72f1",
+      "coordinator": "b74584bd964cf76e0267c0a6b7641206c0cf9a29",
+      "ownerJoinRequired": true
+    },
+    "reachability": {
+      "rows": [
+        "shareWrite",
+        "shareRead",
+        "shareReview",
+        "miniAppsBootstrap"
+      ],
+      "changed": false,
+      "producer": "Scripts/Audit/audit_miniapp_reachability.py",
+      "producerRun": "NOT_RUN",
+      "originalCheckPendingAfterAcceptedIntegration": true
+    },
+    "directShareDonation": "Separate original explicit-user-send/committed-row/Compact owner scope; this packet is not donation acceptance.",
+    "manifestsProjectLocksAndWrappers": "Unchanged.",
+    "wholeCandidateTree": "Root's later integration gate; not created or claimed by this source peer.",
+    "historicalExecution": "No historical proof is promoted to current compilation, configured-host or native acceptance.",
+    "actions": {
+      "hostCalls": 0,
+      "SwiftSyntaxRuns": 0,
+      "compilerRuns": 0,
+      "testRuns": 0,
+      "nativeRuns": 0,
+      "AppGroupReadsOrWrites": 0,
+      "treeCreations": 0,
+      "commitCreations": 0,
+      "refWrites": 0,
+      "PRMutations": 0
+    }
+  },
+  "completeRawReadset": {
+    "uniqueBodies": 42,
+    "bytes": 4196814,
+    "rows": [
+      {
+        "git": "8ed6824fd5dcd12fc76b8c1897fbd12da55045f3",
+        "bytes": 7611,
+        "sha256": "b057378079ab02e52a408f3e69f2dec5b8dbf578c5a90c2efdff20c036aa0503"
+      },
+      {
+        "git": "b74584bd964cf76e0267c0a6b7641206c0cf9a29",
+        "bytes": 24677,
+        "sha256": "5d19f5ade6947811127b6e9b91bae2af62743ab5b9f2ff0f1d180dae7ba6570d"
+      },
+      {
+        "git": "8e732c33fda61e7714a554e506450281acdc72f1",
+        "bytes": 21625,
+        "sha256": "de2ec54c55bad2233cf5e43150069f962641fe979e67545b14440f42c79148b2"
+      },
+      {
+        "git": "9405e29a420653b029ce40578a79d4254d919e82",
+        "bytes": 11911,
+        "sha256": "3c1e4401cac14481d48aac021f25114cff9d8eb46ba1aec4496d1c1d30c62f08"
+      },
+      {
+        "git": "dbcd35c23828bb9bb752438334221963e0577489",
+        "bytes": 16151,
+        "sha256": "da9524a724fb04a9a547e21820aff630010b978f9c7563eba16725b08b9343ce"
+      },
+      {
+        "git": "ed9cf879dbd2cbf89eeaf8f48fa55fd35655880a",
+        "bytes": 10625,
+        "sha256": "29c065341b1063c17b24904c08423dc63eef6847e2967616c7546b5075e10e4d"
+      },
+      {
+        "git": "a52f7987f39fb43c47378d1ec7d20c00a71179ce",
+        "bytes": 776870,
+        "sha256": "0f9301988cf56ee905c7cbe26829dcaf0f396b9cc69241b067ed4c65cd8aa271"
+      },
+      {
+        "git": "6bfdd71631aa78c603096becefc822ce0aedf38b",
+        "bytes": 94587,
+        "sha256": "9394132ac40d406473b99dd37d7e0ce693535c6b192e62faef071f82037b1373"
+      },
+      {
+        "git": "515485d03cf7b3f224b69dacc0bfdd0dc902f1aa",
+        "bytes": 44681,
+        "sha256": "a4c0a0b5fa6816debcb04adbede106d098f349e21a04d7cf92863c76abc83c64"
+      },
+      {
+        "git": "5eba63991064a80bd8c1ea70e77767a145cca949",
+        "bytes": 13416,
+        "sha256": "0b11269e9bada9ce6d4f099cee27db1d97f02c5159975f1606ae176ac042bf02"
+      },
+      {
+        "git": "5f1f1e7bce912a992588f21351bba1588a2bb5fe",
+        "bytes": 6486,
+        "sha256": "c76c96726e6ec8dfd20e985bf82111b9e88c33cd60b02a8f43191364d7b2e400"
+      },
+      {
+        "git": "37ef678a156eb24514f772a69a1ee140427550c0",
+        "bytes": 37634,
+        "sha256": "05eaaacde043aad31c89b2371c73bd44db33832fdf7c93196183feb83ce30ab0"
+      },
+      {
+        "git": "045a7f225e7e16d274dbf51187d3ae6cad1b5738",
+        "bytes": 6273,
+        "sha256": "f5f5a91b664e6ca3a95c78b5ad35ad4a577e040c186df964d6fee8e52ae3e3dd"
+      },
+      {
+        "git": "174b1d76a2ea9df24cf5ae1b55607534bd21be0f",
+        "bytes": 6284,
+        "sha256": "8cf0d206f581ff55452763e96709fc821a54966f6085381bdb0b006eea6f64eb"
+      },
+      {
+        "git": "cfcc0691078edec6965e0050b16612f0275de9d1",
+        "bytes": 5387,
+        "sha256": "488ad44bb93bab8b817e5becc4d9d3a0c4e02083ab621ec0811dadb837986445"
+      },
+      {
+        "git": "afc18224beaf96d0888c60a6872544997b01f95c",
+        "bytes": 6714,
+        "sha256": "1177ced9d64163ba85bfcdc679f9f6904b9e516bb929452cc4d85d4a22be7a69"
+      },
+      {
+        "git": "00341597ea77fb9ad2e5ef203e32fdc202e7857c",
+        "bytes": 12375,
+        "sha256": "d860b5c0cdbca3dee7b841a8d3b4cc75090bf26dcc5b1c29ec2f7cbdbf3e0db7"
+      },
+      {
+        "git": "6f57c21488337bea06c88e74fe64e2bb46e014c7",
+        "bytes": 20068,
+        "sha256": "ce4058f1a6fcf36b70997fbe1534d64ffea96b1f2c76e844af228d0facf7fd49"
+      },
+      {
+        "git": "4b6dc97ff586628c9a1c86b5d49878f98d597cac",
+        "bytes": 6963,
+        "sha256": "c6ba09129bdab7fadcae8ac02468081332a8f7296a656a84df650b78e8db0195"
+      },
+      {
+        "git": "0a5b235d999189a78b1fcb1a2c8643fac23f482e",
+        "bytes": 13491,
+        "sha256": "47b1fbf72f15adc749110f86fc227cda6b6bdcba7912e5c0cf002d8b08b4ce8d"
+      },
+      {
+        "git": "55c40d3342d2422e6887eb8331c24fd561be88c8",
+        "bytes": 13500,
+        "sha256": "0c111114d4648528f315783a24df48c2752dc67f17947695379af3c50a6a597a"
+      },
+      {
+        "git": "737f6b0050e24a87e35c104d39a314d722c57fc4",
+        "bytes": 16160,
+        "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57"
+      },
+      {
+        "git": "7d907c908dd359c9ba0314bcd7e4379b4fcefa4c",
+        "bytes": 5631,
+        "sha256": "961d4d4f58e2acdc15bacf6e4464226483e7d7cdcc075f6008ca74a3d18835ae"
+      },
+      {
+        "git": "10a5e9556ec0fb34fc33ed25967c855dbcf67f56",
+        "bytes": 10153,
+        "sha256": "8e1ddb0708df0205d3748f28f1dc2fdba69499739e7f5ac81ffdf6fdfcf13c56"
+      },
+      {
+        "git": "78a51c5810fa1acb83b89ba27c3f8fbdff9f683c",
+        "bytes": 774032,
+        "sha256": "3af89c97a2858ed6060e55c0db3d460775744a83c07e999e29304c6af1fe0931"
+      },
+      {
+        "git": "9eabc9697ce390b6f0199dd87aed4aa614b21a2a",
+        "bytes": 756714,
+        "sha256": "9acf72e2de8764fe1214c4b36a0fdc450e81dc914072becd896339cf3a2e3a65"
+      },
+      {
+        "git": "533ba89dc1a2f547d33f2c8a587684b831bbea88",
+        "bytes": 758886,
+        "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04"
+      },
+      {
+        "git": "72382449951b894235b33df3b2c301bdce6b76ee",
+        "bytes": 292514,
+        "sha256": "e22e20829ef59cadba47422906ea1ae23cda2e08a44f859d9cee5caca6c2c83b"
+      },
+      {
+        "git": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+        "bytes": 103904,
+        "sha256": "6c19a4216e9dc38fe3aa6038dc4d29b88b84f9e2938daa1f0aec2788350e69b1"
+      },
+      {
+        "git": "f21ec18f4d995dff7320395fadc3fa619d71c765",
+        "bytes": 3395,
+        "sha256": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9"
+      },
+      {
+        "git": "469feea120e1311eb05d50adc6102ad9dc915089",
+        "bytes": 11530,
+        "sha256": "f1acadd0a380a09a02a37397e03778d0008a17ce256621e81fdc8b229d7f07dd"
+      },
+      {
+        "git": "e1df5957b5c07f3bef2cfd4fd728014c8bfe951f",
+        "bytes": 275,
+        "sha256": "9956f62bf9dec5a1627766c196dfd878121339e211527519ec060a528b741a69"
+      },
+      {
+        "git": "98ccc60754c9c00131577c20af8fe9ab3fb130af",
+        "bytes": 1786,
+        "sha256": "e090a93332408cf1aa4306f1a65097942d6228ebff250c36b020d21a3fe5747f"
+      },
+      {
+        "git": "cb96ee06eee7dbb97ab3b65c371358e7cc29f34f",
+        "bytes": 209,
+        "sha256": "d8b36b6f18a3a886fa256fad18bc9c66afa1ab4310d0354f408798e77122a651"
+      },
+      {
+        "git": "9f8f219d6fc37e3d1ba90643d7944ad9e5a96b2d",
+        "bytes": 1859,
+        "sha256": "bcea278049fc7f38563831d9cb402001149003d3a345a472bc4288c47f4e8e19"
+      },
+      {
+        "git": "ef2a06c445ea6c29ff3a0f8e56e1f4bf58b953c4",
+        "bytes": 184361,
+        "sha256": "4709f2bc5d8f51d054b4feae1b4a7670efd126aaba443ebacf4b37b4ac8168f7"
+      },
+      {
+        "git": "e4ca3e88a7de86e126f75a7dc43cd2ad91ed5de2",
+        "bytes": 36357,
+        "sha256": "7a1871d65cfd56da3a3dee56bdb620cb5ba0b77b4b613c5216b12e10e666dcff"
+      },
+      {
+        "git": "fbed65829543f9398595743eee1823352c7eee35",
+        "bytes": 1769,
+        "sha256": "1472de50b21de243f8b9089d6ef79ca2dd39511724633acbd4aa3b092f59cff5"
+      },
+      {
+        "git": "efe85c9129b9cefbe08879334b2250426746cb29",
+        "bytes": 6237,
+        "sha256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5"
+      },
+      {
+        "git": "6184da7eeae9ca69d35f5d54aa8edf4fae8ca579",
+        "bytes": 19904,
+        "sha256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d"
+      },
+      {
+        "git": "12d96b13e0be2876e8175c588eb6523ac070df51",
+        "bytes": 10048,
+        "sha256": "00dceecd78d23cdbecc25a0d7e5076811aa9c8bf46734eaebb561535a1ba1592"
+      },
+      {
+        "git": "a3eca129d40acececb5bb959073abf9b71c3822d",
+        "bytes": 43761,
+        "sha256": "05f2faeaa3a5740a53bbbb19b2e66784fe4c46deedb2ae6a18141618bc66e3dd"
+      }
+    ],
+    "distinction": "Complete retrieval and independent hashing are recorded for every row. Human semantic review covers all six non-catalog operative Swift bodies, the four added localization entries, exact changed/prerequisite spans and the relevant existing API/policy/project paths; unrelated code in large dependency bodies is not represented as a repository-wide audit."
+  },
+  "actionableDisposition": "The frozen seven-path source proposal is mechanically and substantively clear within this review. Root may compose its isolated evidence/source candidate and perform the whole-tree gate. Preserve Main/SQC and Core M8 handoffs and run only the original qualified build/test/reachability routes when separately authorized; no further source correction is requested here."
+}
