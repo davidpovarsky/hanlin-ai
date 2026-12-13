@@ -224,6 +224,7 @@ public struct NativeAppTextStudioEditorView: View {
                     } label: {
                         Image(systemName: "doc.on.doc")
                     }
+                    .accessibilityLabel("Copy")
                     .disabled(store.draft.isEmpty)
                 }
             }
@@ -414,7 +415,7 @@ public struct NativeAppTextStudioTransformView: View {
 
     private let inputEpoch: UUID?
     @State private var transform: NativeAppTextStudioTransform
-    @State private var output = ""
+    @State private var output: String?
 
     public init(
         service: NativeAppTextStudioService,
@@ -454,11 +455,11 @@ public struct NativeAppTextStudioTransformView: View {
             }
 
             Section("After") {
-                Text(output.isEmpty ? "Run a transformation to see the result." : output)
-                    .foregroundStyle(output.isEmpty ? .secondary : .primary)
+                Text(output ?? "Run a transformation to see the result.")
+                    .foregroundStyle(output == nil ? .secondary : .primary)
                     .modifier(NativeAppTextStudioSelection(allowed: !store.isInstanceOwned))
 
-                if !output.isEmpty {
+                if let output {
                     Button("Replace Draft with Result") {
                         store.performInputAction(expected: inputEpoch) {
                             store.draft = output
@@ -474,7 +475,7 @@ public struct NativeAppTextStudioTransformView: View {
         }
         .navigationTitle("Transform")
         .task {
-            if initialTransform != nil && !store.draft.isEmpty && output.isEmpty {
+            if initialTransform != nil && !store.draft.isEmpty && output == nil {
                 runTransform()
             }
         }
