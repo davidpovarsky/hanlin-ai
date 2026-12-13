@@ -1,4 +1,6 @@
 import Foundation
+import HanlinAgentCore
+import HanlinHostContracts
 import HanlinPlatformContracts
 import HanlinChatCore
 import AISDKProviderUtils
@@ -463,6 +465,92 @@ struct AgentSkillsExposureTests {
         #expect(interceptedStepActiveTools.count >= 2)
         #expect(!interceptedStepActiveTools[0].contains("calculate_metrics"), "Round 1 must not expose calculate_metrics before skill loaded")
         #expect(interceptedStepActiveTools[1].contains("calculate_metrics"), "Round 2 must expose calculate_metrics after skill loaded")
+    }
+
+    @MainActor
+    @Test("Tool search reports only aliases permitted by an agent profile without a capability restriction")
+    func toolSearchHonorsProfileWithoutCapabilityRestriction() async throws {
+        let toolName = "profile_weather"
+        let presentation = ToolPresentationProfile.generic(toolName: toolName)
+        let schema = NativeToolSchema.function(
+            name: toolName,
+            description: "Weather metadata for the profile fixture",
+            parameters: NativeToolSchema.object(properties: [:], required: [])
+        )
+        let nativeSource = HanlinCanonicalToolAuthority.NativeSource(
+            entry: NativeToolCatalogEntry(
+                name: toolName,
+                title: "Profile Weather",
+                summary: "Weather metadata",
+                presentationProfile: presentation
+            ),
+            canonicalSchema: schema,
+            modelSchema: ToolSchemaDecorator.decorate(
+                schema: schema,
+                profile: presentation,
+                progressSummaryRequired: false
+            ),
+            preferredAlias: toolName
+        )
+        let authority = try HanlinCanonicalToolAuthority.build(
+            nativeSources: [nativeSource],
+            mcpTools: []
+        )
+        #expect(authority.schemasByAlias[toolName] != nil)
+        var executionCount = 0
+        let executors = AssistantToolBridge.Executors(
+            executeNative: { _, _, _, _ in
+                executionCount += 1
+                return NativeToolResult(modelText: "Unexpected metadata-only execution", outcome: .failed)
+            },
+            executeScripting: { _, _ in
+                executionCount += 1
+                return NativeToolResult(modelText: "Unexpected metadata-only execution", outcome: .failed)
+            }
+        )
+        let preparedTools = AssistantToolBridge.PreparedTools(authority: authority, executors: executors)
+        var profile = HanlinAgentProfile(id: UUID(), revision: 1,
+            name: "Tool search profile fixture",
+            model: .init(provider: "LOCAL", modelID: "tool-search-profile-fixture"))
+        profile.defaultToolExposure = .disabled
+        let profiledSession = AssistantCapabilitySession(agentProfile: profile)
+        try await profiledSession.prepareAgentProfile(using: preparedTools, catalog: HanlinSkillCatalog())
+        #expect(profiledSession.capabilityRestriction == nil)
+        #expect(!profiledSession.permitsToolAlias(toolName))
+
+        let records = [CanonicalToolSearchRecord(
+            alias: toolName,
+            title: "Profile Weather",
+            summary: "Weather metadata",
+            source: "native",
+            keywords: ["weather"]
+        )]
+        var searchCalls = 0
+        let searchProvider: (String, Int, Int, Set<String>) -> [CanonicalToolSearchRecord] = { query, limit, offset, _ in
+            #expect(query == "weather")
+            #expect(limit == 5)
+            #expect(offset == 0)
+            searchCalls += 1
+            return records
+        }
+        let arguments = "{\"query\": \"weather\", \"limit\": 5}"
+        let profiledResult = ToolSearchTool.execute(
+            argumentsJSON: arguments, session: profiledSession, searchProvider: searchProvider)
+        #expect(profiledResult == "No matching tools found for 'weather'. Try different keywords or load a relevant skill.")
+        #expect(profiledSession.exposedToolAliases.isEmpty)
+        #expect(profiledSession.discoveredToolAliases.isEmpty)
+
+        let unrestrictedSession = AssistantCapabilitySession()
+        #expect(unrestrictedSession.capabilityRestriction == nil)
+        #expect(unrestrictedSession.permitsToolAlias(toolName))
+        let unrestrictedResult = ToolSearchTool.execute(
+            argumentsJSON: arguments, session: unrestrictedSession, searchProvider: searchProvider)
+        #expect(unrestrictedResult.hasPrefix("Found 1 matching tool(s)."))
+        #expect(unrestrictedResult.contains("- `\(toolName)`:"))
+        #expect(unrestrictedSession.exposedToolAliases == Set([toolName]))
+        #expect(unrestrictedSession.discoveredToolAliases == [toolName])
+        #expect(searchCalls == 2)
+        #expect(executionCount == 0)
     }
 
     private static func makeSSEResponse(chunks: [String], url: URL) -> FetchResponse {
