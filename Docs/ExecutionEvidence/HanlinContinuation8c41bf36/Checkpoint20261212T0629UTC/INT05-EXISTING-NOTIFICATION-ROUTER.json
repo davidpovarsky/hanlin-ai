@@ -1,0 +1,38 @@
+{
+  "schema": "M_INT05_NOTIFICATION_EXISTING_WORK_CAPSULE_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "entries": [
+    {
+      "name": "intake/HANDOFF.json",
+      "provenance": "Authored bounded history and custody attribution only.",
+      "pin": {
+        "bytes": 912,
+        "sha256": "7b20d2942ec9249553d5352e5f5480e1e4e9b5eef9bb9ee0b76dabe75db89870",
+        "gitBlob": "8bb9865372450b9365826e471acf72ab9f9608a9"
+      },
+      "text": "{\n  \"schema\": \"M_INT05_NOTIFICATION_NO_EDIT_HANDOFF_V1\",\n  \"status\": \"NO_EDIT_ORIGINAL_DELIVERY_AND_RESPONSE_CORRECTIONS_ALREADY_PUBLISHED\",\n  \"taskID\": \"1220374216588741\",\n  \"originalSourceCommits\": [\n    \"1747dee85fa171d197ead11639d8f5c0466b7da4\",\n    \"4b348abd3e0eeca9f0c4999b06cdf3fa7ff9c023\"\n  ],\n  \"findings\": {\n    \"bytes\": 3533,\n    \"sha256\": \"3fc425008ef6997b9c619e859ce1b3a782a1a466e4672b5513a85ea61986a971\",\n    \"gitBlob\": \"5036f552bf5fe2f130dcac0f4fcff59bd2e24476\"\n  },\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"sourceReads\": 0,\n    \"gitMetadataReads\": 0,\n    \"productWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"verdict\": \"No new source gap is established by this requirements-only pass. Reuse the existing original corrections and their integration owner; do not author another delivery owner, router, schema or public completion API.\",\n  \"rawPrivateExcluded\": true\n}\n"
+    },
+    {
+      "name": "intake/FINDINGS.json",
+      "provenance": "Authored bounded history and custody attribution only.",
+      "pin": {
+        "bytes": 3533,
+        "sha256": "3fc425008ef6997b9c619e859ce1b3a782a1a466e4672b5513a85ea61986a971",
+        "gitBlob": "5036f552bf5fe2f130dcac0f4fcff59bd2e24476"
+      },
+      "text": "{\n  \"schema\": \"M_INT05_NOTIFICATION_EXISTING_WORK_INTAKE_V1\",\n  \"status\": \"NO_EDIT_ORIGINAL_DELIVERY_AND_RESPONSE_CORRECTIONS_ALREADY_PUBLISHED\",\n  \"taskID\": \"1220374216588741\",\n  \"parentTaskID\": \"1220374212463856\",\n  \"basis\": \"One current private task read with five complete comments. Authored bounded attribution only; no raw task provider, notes, comments or private execution paths are included.\",\n  \"requirement\": \"Original notification extension publication and deferred action routing must preserve ordinary notification/media delivery, accepted ingress policy and host activation limits.\",\n  \"history\": [\n    {\n      \"commentIDs\": [\n        \"1221153581163528\",\n        \"1221153820741149\"\n      ],\n      \"ownerAttribution\": \"Original HANLIN-FINAL-05 / bridge lane, as stated in the task history.\",\n      \"sourceCommit\": \"1747dee85fa171d197ead11639d8f5c0466b7da4\",\n      \"branch\": \"hanlin/final05-bridge-20261204\",\n      \"meaning\": \"Original correction assigns content, callback and task ownership per notification delivery; expiry cancels its owned media work and completion cannot mutate another delivery.\",\n      \"reportedAcceptance\": \"Five original UserNotifications component tests passed once, including reverse completion, expiry, late task attachment, repeated finish and delivery isolation.\",\n      \"limit\": \"Attributed historical component result; no M execution or OS/appex/device acceptance.\"\n    },\n    {\n      \"commentID\": \"1221154189307308\",\n      \"sourceCommit\": \"1747dee85fa171d197ead11639d8f5c0466b7da4\",\n      \"evidenceCommits\": [\n        \"5ae2fccd9a977c6c7bb4c267db70e70d48fb904b\",\n        \"cec36778950c8d55852bd3b687ef84be87d4609b\"\n      ],\n      \"meaning\": \"Later original history reports full HanlinNotificationService compilation with its original contracts and script-extension dependencies, plus one incremental original share-store input update.\",\n      \"limit\": \"Original target compilation receipt, not iOS signed appex, notification delivery, runtime/headless guarantee or a reason to rerun the five component cases.\"\n    },\n    {\n      \"commentIDs\": [\n        \"1221154939871062\",\n        \"1221155238500421\"\n      ],\n      \"sourceCommit\": \"4b348abd3e0eeca9f0c4999b06cdf3fa7ff9c023\",\n      \"meaning\": \"Original content-controller response correction always validates the actual response.notification before enqueue/forward, including replacements retaining the same identifier. It reuses the original descriptor and durable ingress queue.\",\n      \"reportedAcceptance\": \"Original bounded response fixture reported baseline three failures/one pass and candidate four passes, with explicit OS notification/UI fixtures and whole-controller syntax parse.\",\n      \"limit\": \"Neither current Main integration nor UIKit/OS delivery is established by that historical component receipt.\"\n    }\n  ],\n  \"decision\": \"No new source gap is established by this requirements-only pass. Reuse the existing original corrections and their integration owner; do not author another delivery owner, router, schema or public completion API.\",\n  \"remaining\": \"Current canonical integration of those exact original leaves and physical notification/device acceptance require their original source/release owners. The old task's initial unimplemented wording is not treated as proof of current code absence.\",\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"sourceReads\": 0,\n    \"gitMetadataReads\": 0,\n    \"productWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"closedAtUTC\": \"2026-12-13T04:06:01.417Z\"\n}\n"
+    },
+    {
+      "name": "intake/PRIVATE-CUSTODY-ATTRIBUTION.json",
+      "provenance": "Authored bounded history and custody attribution only.",
+      "pin": {
+        "bytes": 516,
+        "sha256": "580d85b32379f97bb8eb5792c3f4fb6176b2898002d29dd6c4d831399413b346",
+        "gitBlob": "eed096564370fffca9205d4a614f0ec0c3f060be"
+      },
+      "text": "{\n  \"schema\": \"M_PRIVATE_TASK_CUSTODY_ATTRIBUTION_ONLY_V1\",\n  \"taskID\": \"1220374216588741\",\n  \"actualProviderPin\": {\n    \"bytes\": 24989,\n    \"sha256\": \"8c34f481251badeed58cd02fce3b4ac7c95a88a0fa3acfeb8e5ee72425395b7d\",\n    \"gitBlob\": \"f5c41bb5600728a349fc5d7538dfbff78cfc8241\"\n  },\n  \"returnedAt\": \"2026-12-13T04:05:12.882Z\",\n  \"rawProviderIncluded\": false,\n  \"rawTaskTextIncluded\": false,\n  \"sourceRuntimeClaims\": \"Explicitly attributed historical facts only; not independently fetched or executed in this pass.\"\n}\n"
+    }
+  ],
+  "entryCount": 3,
+  "aggregateBytes": 4961
+}

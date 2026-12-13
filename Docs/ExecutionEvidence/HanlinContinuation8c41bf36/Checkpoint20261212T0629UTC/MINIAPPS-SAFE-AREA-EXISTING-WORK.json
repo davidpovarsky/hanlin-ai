@@ -1,0 +1,38 @@
+{
+  "schema": "M_SAFE_AREA_EXISTING_SOURCE_NO_EDIT_CAPSULE_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "entries": [
+    {
+      "name": "intake/HANDOFF.json",
+      "provenance": "Authored bounded current-task/history attribution only; no raw private task material.",
+      "pin": {
+        "bytes": 854,
+        "sha256": "a7c06ec6ca62212cb5bed7c07bf6482f1ff90adb551c6310593364794947c2ea",
+        "gitBlob": "e2a3333c4dadc46baeb32e33829231ff880a80b9"
+      },
+      "text": "{\n  \"schema\": \"M_SAFE_AREA_NO_EDIT_HANDOFF_V1\",\n  \"status\": \"NO_EDIT_EXISTING_SOURCE_HISTORY_NATIVE_ACCEPTANCE_SEPARATE\",\n  \"taskID\": \"1221235573934455\",\n  \"existingOriginal\": \"70162aef9234dbb4f8816dc4fcbf8bcc0bc0d9bc\",\n  \"reportedIntegratedCommit\": \"34ba9cf3bd9ceb0bdfea76a73f898805c0374a55\",\n  \"finding\": {\n    \"bytes\": 3143,\n    \"sha256\": \"d624bdc94cfb8fe77a49cbc6d7708d118a5e04d4eaa012f5dd2ea7e9a781de44\",\n    \"gitBlob\": \"b1ea6b462a9b55b129cf5e0d15cf09789178d148\"\n  },\n  \"verdict\": \"Existing source is positively reported integrated in current task history. No new correction established; keep original current-source/native acceptance boundaries.\",\n  \"counts\": {\n    \"taskReads\": 1,\n    \"sourceReads\": 0,\n    \"GitMetadataReads\": 0,\n    \"productSourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"privateRawExcluded\": true\n}\n"
+    },
+    {
+      "name": "intake/FINDINGS.json",
+      "provenance": "Authored bounded current-task/history attribution only; no raw private task material.",
+      "pin": {
+        "bytes": 3143,
+        "sha256": "d624bdc94cfb8fe77a49cbc6d7708d118a5e04d4eaa012f5dd2ea7e9a781de44",
+        "gitBlob": "b1ea6b462a9b55b129cf5e0d15cf09789178d148"
+      },
+      "text": "{\n  \"schema\": \"M_MINIAPPS_SAFE_AREA_EXISTING_WORK_INTAKE_V1\",\n  \"status\": \"NO_EDIT_EXISTING_SOURCE_HISTORY_NATIVE_ACCEPTANCE_SEPARATE\",\n  \"taskID\": \"1221235573934455\",\n  \"parentTaskID\": \"1220916800603484\",\n  \"scope\": \"Original Expo/NativeScript container safe-area and single navigation/close ownership requirement.\",\n  \"evidenceBasis\": \"One current private task read with three complete comments. This record is authored attribution only; no raw private task notes, comments or provider are embedded.\",\n  \"history\": [\n    {\n      \"commentID\": \"1221247184454491\",\n      \"reportedCommit\": \"70162aef9234dbb4f8816dc4fcbf8bcc0bc0d9bc\",\n      \"meaning\": \"Original native-container correction already authored/published: avoid a second navigation owner, preserve keyboard/container safe-area behavior, retain JSC navigation and once-only runtime closure.\",\n      \"limit\": \"Historical limited typecheck is distinct from visual/device acceptance.\"\n    },\n    {\n      \"commentID\": \"1221378857690611\",\n      \"snapshot\": \"d0054042e3dd063f619fc0c261db4f7991eea1fe\",\n      \"path\": \"AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift\",\n      \"reportedSource\": {\n        \"bytes\": 34543,\n        \"sha256\": \"8adb42c0f8b480dc38f454f637abcd698e8e673eb328d162413ae7ffb25d9896\",\n        \"gitBlob\": \"9019a9654217f5dd3f5670d7a95a8d561fa47510\"\n      },\n      \"meaning\": \"An earlier original source handoff identified the already-existing three production hunks for integration. It did not author a competing correction.\",\n      \"limit\": \"This is reported prior custody, not a new M source read or current59f comparison.\"\n    },\n    {\n      \"commentID\": \"1221379595843310\",\n      \"reportedIntegrationCommit\": \"34ba9cf3bd9ceb0bdfea76a73f898805c0374a55\",\n      \"reportedFinalHead\": \"fdd1a384b575f601bcb60a2a5a6898d5fd4b7d96\",\n      \"reportedTree\": \"3f1fe68fccc482cd7b9ad5faaed45ae100d6772c\",\n      \"reportedBranch\": \"integration/hanlin-ui-sdk-handoffs-20261210-f0c3921f\",\n      \"meaning\": \"Later task history reports exact integration of the original three UI hunks and original seven UI-test lines, followed by the separate original Unicode source intake. Recreating the container correction would duplicate accepted source work.\",\n      \"limit\": \"No independently new commit/branch read, current Main equivalence or native/test execution is claimed.\"\n    }\n  ],\n  \"decision\": \"Do not author another safe-area/navigation wrapper or reopen the closed ApplicationContainer pass. Preserve the original integration history and hand remaining acceptance to its original release/native owner.\",\n  \"remaining\": \"Actual iPad/iPhone/RTL/keyboard/dark visual acceptance and release qualification remain separate. This source intake provides no simulator, device, screenshot, TestFlight or runtime result.\",\n  \"currentTask\": {\n    \"completed\": false,\n    \"assignee\": null,\n    \"modifiedAt\": \"2026-12-10T15:07:25.373Z\",\n    \"commentCount\": 3\n  },\n  \"counts\": {\n    \"taskReads\": 1,\n    \"sourceReads\": 0,\n    \"GitMetadataReads\": 0,\n    \"productSourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"closedAtUTC\": \"2026-12-13T03:58:53.784Z\"\n}\n"
+    },
+    {
+      "name": "intake/PRIVATE-CUSTODY-ATTRIBUTION.json",
+      "provenance": "Authored bounded current-task/history attribution only; no raw private task material.",
+      "pin": {
+        "bytes": 611,
+        "sha256": "f7075a362a764fb0d16589b2fd04bbce64f7428b1bfe153e96fd547834b226ff",
+        "gitBlob": "cc65773ba3edd107cfc676c6eedf838432ed5f61"
+      },
+      "text": "{\n  \"schema\": \"M_SAFE_AREA_PRIVATE_TASK_CUSTODY_ATTRIBUTION_V1\",\n  \"privateProviderPin\": {\n    \"bytes\": 15926,\n    \"sha256\": \"919347715568a5ad9d240195a89b8a08a04b183c89e12c8cb920274db06f8684\",\n    \"gitBlob\": \"7e0ef740998c51fc05f18608212de007deefa1b3\"\n  },\n  \"request\": {\n    \"task_id\": \"1221235573934455\",\n    \"include_comments\": true,\n    \"include_subtasks\": false,\n    \"comment_limit\": 50\n  },\n  \"readReturnedAtUTC\": \"2026-12-13T03:57:52.393Z\",\n  \"actualProviderStoredPrivately\": true,\n  \"rawProviderIncluded\": false,\n  \"rawNotesOrCommentsIncluded\": false,\n  \"sourceHistoricalAssertionsAreAttributed\": true\n}\n"
+    }
+  ],
+  "entryCount": 3,
+  "aggregateBytes": 4608
+}

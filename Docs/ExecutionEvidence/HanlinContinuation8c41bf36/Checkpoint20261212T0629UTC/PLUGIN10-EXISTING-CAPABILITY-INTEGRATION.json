@@ -1,0 +1,38 @@
+{
+  "schema": "M_PLUGIN10_EXISTING_SOURCE_NO_EDIT_CAPSULE_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "entries": [
+    {
+      "name": "intake/HANDOFF.json",
+      "provenance": "Authored bounded attribution; private task records excluded.",
+      "pin": {
+        "bytes": 859,
+        "sha256": "33fe57a3d3b256a1f203761a13ba1777b3b31388f12974b52d705b0a042b2c3a",
+        "gitBlob": "c20cca4c3c1d9c7b7923503142a572e9db949bb0"
+      },
+      "text": "{\n  \"schema\": \"M_PLUGIN10_NO_EDIT_HANDOFF_V1\",\n  \"status\": \"NO_EDIT_ORIGINAL_CAPABILITY_SOURCE_AND_ACCEPTANCE_ALREADY_OWNED\",\n  \"taskID\": \"1221194275620875\",\n  \"originalCommit\": \"68929dfb44b2b3a6d786bd8db8bb9da169a2f4a5\",\n  \"reportedIntegratedCommit\": \"9f15033310f8f0828d95ce6bf8afe4afa303cfb8\",\n  \"findings\": {\n    \"bytes\": 2976,\n    \"sha256\": \"f3ce98e4bfe19d8ce153d744043db5aefda89d269267358bfad8b6fe0f181e6d\",\n    \"gitBlob\": \"58b35d4e3f0e0f67aaf88c6b3ef44826a220420d\"\n  },\n  \"verdict\": \"Preserve the accepted original capability-set and current integration history. No distinct unowned source correction is established by this private requirements pass.\",\n  \"counts\": {\n    \"taskReads\": 1,\n    \"sourceReads\": 0,\n    \"gitMetadataReads\": 0,\n    \"productSourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"privateRawExcluded\": true\n}\n"
+    },
+    {
+      "name": "intake/FINDINGS.json",
+      "provenance": "Authored bounded attribution; private task records excluded.",
+      "pin": {
+        "bytes": 2976,
+        "sha256": "f3ce98e4bfe19d8ce153d744043db5aefda89d269267358bfad8b6fe0f181e6d",
+        "gitBlob": "58b35d4e3f0e0f67aaf88c6b3ef44826a220420d"
+      },
+      "text": "{\n  \"schema\": \"M_PLUGIN10_EXISTING_SOURCE_HISTORY_INTAKE_V1\",\n  \"status\": \"NO_EDIT_ORIGINAL_CAPABILITY_SOURCE_AND_ACCEPTANCE_ALREADY_OWNED\",\n  \"taskID\": \"1221194275620875\",\n  \"parentTaskID\": \"1221194198355812\",\n  \"basis\": \"One current private task read with three complete comments; this is authored bounded attribution only. Raw task notes/comments/provider stay private.\",\n  \"scope\": \"Shared Plugin SDK and cross-app consumer integration. No duplicate broker, schema, runtime or acceptance suite.\",\n  \"history\": [\n    {\n      \"commentID\": \"1221436458421021\",\n      \"originalCommit\": \"68929dfb44b2b3a6d786bd8db8bb9da169a2f4a5\",\n      \"soleParent\": \"7c03877bdde8d2f77f9c1a54535579bf3e1b7f4f\",\n      \"terminal\": \"8bd68060e975701517a190a63c00376621ec0e30\",\n      \"meaning\": \"Original registerCapabilities correction and Host action/app capability intersection already published with independent peer. Legacy single-capability replacement behavior and actual request.capability preserved.\",\n      \"limit\": \"Original added fixture was authored, not run at this first publication.\"\n    },\n    {\n      \"commentID\": \"1221436999706092\",\n      \"qaCommit\": \"154cecc8d5dfde79f8f9972e39a7f104576fa889\",\n      \"qaTree\": \"0ef15b269d07abb797080407f531e75ae72fbee5\",\n      \"sourceReceipt\": \"b18d5f2294cec22afda578a5483c95dfef44f11d\",\n      \"peer\": \"d989ac3730a8690c5cac2e503532dedc61a62813\",\n      \"workflowRun\": \"48931640615\",\n      \"meaning\": \"Later original Core consumer merged the change with its current response-validation/permission/cancellation behavior and reports one selected package run: eleven methods/twenty-two cases plus nine Node cases.\",\n      \"limit\": \"Attributed historical acceptance only, not M execution or app-host/native acceptance.\"\n    },\n    {\n      \"commentID\": \"1221437116959386\",\n      \"integrationCommit\": \"9f15033310f8f0828d95ce6bf8afe4afa303cfb8\",\n      \"reportedParentPrefix\": \"63951e51\",\n      \"platformTree\": \"2bb177799107e615677e22f62e139b2a528174c0\",\n      \"integrationPR\": 60,\n      \"meaning\": \"Original integration owner reports exact adoption of the four reviewed source files and accepted evidence, with matching tested package tree.\",\n      \"limit\": \"Reported original integration; no fresh commit/ref/source read, current59f equivalence, Main merge or device result.\"\n    }\n  ],\n  \"remaining\": \"Original task explicitly separates Host app acceptance and plural capability parsing/audit/installed-Expo fixtures from the accepted reusable package. Their original Core/Main ownership must be reused; this intake opens no writer or execution scope.\",\n  \"decision\": \"Preserve the accepted original capability-set and current integration history. No distinct unowned source correction is established by this private requirements pass.\",\n  \"counts\": {\n    \"taskReads\": 1,\n    \"sourceReads\": 0,\n    \"gitMetadataReads\": 0,\n    \"productSourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"closedAtUTC\": \"2026-12-13T04:03:55.430Z\"\n}\n"
+    },
+    {
+      "name": "intake/PRIVATE-CUSTODY-ATTRIBUTION.json",
+      "provenance": "Authored bounded attribution; private task records excluded.",
+      "pin": {
+        "bytes": 570,
+        "sha256": "28c5c40a13f65ffd350e397489587646e0da7bcb9491e073e1e607186529afbf",
+        "gitBlob": "66b7fcdb6ee6164a7984c9c28d4d55e8387c0287"
+      },
+      "text": "{\n  \"schema\": \"M_PRIVATE_TASK_CUSTODY_ATTRIBUTION_ONLY_V1\",\n  \"taskID\": \"1221194275620875\",\n  \"actualProviderPin\": {\n    \"bytes\": 23796,\n    \"sha256\": \"35d34603d3cd891d39edf98148a11b98e2a48048c02213ad4dae4f509c19936e\",\n    \"gitBlob\": \"2cb2e33489d2f1a87b772b66cbee383aa331fd2b\"\n  },\n  \"actualReturnedAt\": \"2026-12-13T04:03:10.212Z\",\n  \"rawProviderIncluded\": false,\n  \"rawTaskNotesOrCommentsIncluded\": false,\n  \"qualification\": \"All historical source and runtime statements are explicitly attributed to current task history; no source or runtime endpoint was accessed.\"\n}\n"
+    }
+  ],
+  "entryCount": 3,
+  "aggregateBytes": 4405
+}

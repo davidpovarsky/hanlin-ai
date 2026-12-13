@@ -1,0 +1,206 @@
+{
+  "schema": "ROOT_MEMORY_CONDITIONAL_ADR_ASSESSMENT_V1",
+  "reviewer": "Core Root / agent-9c19f2bbacf14d8287c58455fe2947e9",
+  "status": "CONDITIONAL_ADR_ACCEPTED_FOR_BOUNDED_ORIGINAL_PACKAGE_PROOF",
+  "createdAtUTC": "2026-12-13T04:04:00Z",
+  "timeQualification": "Author annotation; actual Git provider creation time is recorded separately.",
+  "taskAttribution": {
+    "parent": "1221038457230171",
+    "audit": "1221442861455235",
+    "meaning": "Authored engineering assessment of the existing memory upgrade; no raw task notes/provider are included."
+  },
+  "input": {
+    "report": {
+      "bytes": 68305,
+      "sha256": "84479d359c3090e34f7c843efa8ccdf58bd99d139cad610417d9f6f3e0be7fa7",
+      "gitBlob": "f6744c0ee05e79208b0358f336efe158e16b7dbe"
+    },
+    "sources": {
+      "bytes": 2053688,
+      "sha256": "5dd355f1fcdaebda60b05a1b7a7db4a77a5c77336b14cc4fa5b37ce11b44d30e",
+      "gitBlob": "6aaca090497cce590ad3e94ed9f5e42202e970b6"
+    },
+    "fullEntryPinsQualified": true,
+    "reportEntries": 11,
+    "sourceEntries": 44
+  },
+  "decision": "The actual conditional Mastra OM ADR accurately separates original upstream algorithms from the missing Hanlin model/storage/runtime adapters. Proceed with the exact original dependency/public-package closure and a bounded synthetic API proof proposal. This does not approve production adoption, a different provider, schema migration, or a native/release claim.",
+  "reviewBasis": {
+    "fullADRRead": true,
+    "ownershipAndFinitePlanRead": true,
+    "originalSourceFindingsChecked": [
+      {
+        "key": "MASTRA_LICENSE",
+        "pin": {
+          "bytes": 1258,
+          "sha256": "f0351b469d1548e547882f01d2486a90f6bd0ff3c89defec841bbf5641265776",
+          "gitBlob": "e1b6e4b6455a882dbbf66ee0b13101ec584d5e63"
+        }
+      },
+      {
+        "key": "MASTRA_MEMORY_PACKAGE",
+        "pin": {
+          "bytes": 3157,
+          "sha256": "7f2ac1422c00bb5d4fea02b5f1d5fdf7ba076163ecfe247dbb9721d233abca17",
+          "gitBlob": "529243bbbe7087932657e5796f15fc221de47aa5"
+        }
+      },
+      {
+        "key": "MASTRA_CORE_PACKAGE",
+        "pin": {
+          "bytes": 32005,
+          "sha256": "cb1febcb37a2efeee568eeabf74de2c984c3394b1819b8d2f78de449e5de207e",
+          "gitBlob": "91173d686b5e3131308ae681be2eaf8f460f4903"
+        }
+      },
+      {
+        "key": "MASTRA_OM_EXPORTS",
+        "pin": {
+          "bytes": 3592,
+          "sha256": "16f58e666c0c58e06d64be8d8daba9922f039314a2a73f5c333867c0a5d3fa62",
+          "gitBlob": "5651f5223e03e6659c78d8eaaba1c814a261d617"
+        }
+      },
+      {
+        "key": "MASTRA_MODEL_TYPES",
+        "pin": {
+          "bytes": 7939,
+          "sha256": "48df9d007b14dacc628277e73bc4806f9703a9ab00079ee3dcb8076ec2e04e8f",
+          "gitBlob": "6e2db0d84f5940609714155744745eb0cc9e47ed"
+        }
+      },
+      {
+        "key": "MASTRA_MEMORY_STORAGE",
+        "pin": {
+          "bytes": 47651,
+          "sha256": "c617aada8e0690c555a583d39141bdec81e162df2e6fb4f8bc82ea342799346b",
+          "gitBlob": "3fbf130815c484f6e034aba2c510570819442c9a"
+        }
+      },
+      {
+        "key": "HANLIN_MEMORY_MODEL",
+        "pin": {
+          "bytes": 2380,
+          "sha256": "de55adbb09b93f8694d6bdf26c43459c8893cfe40e6ab6c97fba85076a1aa9a7",
+          "gitBlob": "b824d45d49f6b8c0355442d673671891396f856d"
+        }
+      },
+      {
+        "key": "HANLIN_HOST_INTEGRATION",
+        "pin": {
+          "bytes": 9826,
+          "sha256": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124",
+          "gitBlob": "a43fab2862f70897a69372cd6a1eb103dd70723d"
+        }
+      },
+      {
+        "key": "HANLIN_API_MANAGER",
+        "pin": {
+          "bytes": 327501,
+          "sha256": "6a691016977b984013e3f132f8b4b7be077515f5f73655452ad64dabd9417c76",
+          "gitBlob": "4345086a6bc992ef059a5b2e30f556fefbcf3e8c"
+        }
+      },
+      {
+        "key": "HANLIN_NODE_SERVICE",
+        "pin": {
+          "bytes": 55988,
+          "sha256": "3be27153e2eaf1d8463c31a1aad8d758fab146822c7c0e97987bc845aaf40df7",
+          "gitBlob": "bd60d06ca3068760fe94dc5d5f78b89d99ae339e"
+        }
+      },
+      {
+        "key": "HANLIN_RUNTIME_DISPATCHER",
+        "pin": {
+          "bytes": 10393,
+          "sha256": "46461d9e92da674804e35e0ccce89cc49aa2f0fcc7e6c35803e0eb256e84ced9",
+          "gitBlob": "d741be0e3d1493925b799b7fcfcfe64684df29f3"
+        }
+      },
+      {
+        "key": "HANLIN_HOST_BROKER",
+        "pin": {
+          "bytes": 9648,
+          "sha256": "df63b2ff8da8816ac525ce062bd99ad7f3bed214ec134f00a19b645ddfa08638",
+          "gitBlob": "3a30448660c0bf8a888a6b8e5aa954ee8403d979"
+        }
+      }
+    ],
+    "scope": "A substantive architecture/source-boundary assessment, not a second execution of any accepted test or a claim to independently rerun the author's entire upstream audit."
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "status": "CONDITIONAL_CLEAR",
+      "subject": "Original upstream selection and license boundary",
+      "finding": "The pinned public processor exports ObservationalMemory; supported model configuration accepts a concrete LanguageModel. Non-ee Mastra code uses Apache-2.0, with separate ee and third-party exceptions. The dependency closure, published tarball integrity, license/NOTICE inventory, public import graph and telemetry behavior remain qualification work. The absence of those receipts is not represented as an installation success."
+    },
+    {
+      "id": "R2",
+      "status": "PRESERVE",
+      "subject": "Canonical Hanlin data and existing lexical recall",
+      "finding": "Original MemoryArchive retains namespace/conversation/profile visibility. APIManager read applies visibility and retrieveMemory uses the actual lexical/synonym/edit-distance path with access recheck after await. Namespace replace deliberately refuses legacy replacement. Preserve this baseline and original incumbent UI save/delete/retry fixes; no-vector upstream browsing is not accepted as semantic Hebrew/English retrieval."
+    },
+    {
+      "id": "R3",
+      "status": "IMPLEMENTATION_REQUIRED",
+      "subject": "Durable writes and stale work",
+      "finding": "The existing Bool save result is not a versioned durable receipt; update mutates visible matching rows but its inspected body relies on autosave. The public MemoryStorage default commitActiveObservations delegates then reports applied=true. An actual canonical adapter must implement conditional revisions, tombstones, retirement and uncertain outcomes before any success/atomicity claim. Do not roll back unrelated pending ModelContext changes."
+    },
+    {
+      "id": "R4",
+      "status": "IMPLEMENTATION_REQUIRED",
+      "subject": "Captured provider and confidential transport",
+      "finding": "Use an opaque native handle for the already selected Hanlin candidate, not a router string or JavaScript credential. The original host dispatcher/broker lacks this memory-model callback, and generic response receipts persist payloads. A narrow original transport change must control confidential payload lifetime; it cannot be described as an existing working bridge."
+    },
+    {
+      "id": "R5",
+      "status": "PRESERVE_LIMIT",
+      "subject": "Cancellation and learning trigger",
+      "finding": "A stream finish or drained result is not a durable committed-turn receipt. Background work needs the original committed turn plus fresh authority after restart. Manual reflection lacks the inspected abortSignal parameter and may report errors while returning false; the original adapter must keep failure/cancel/no-op/commit outcomes distinct before enabling that path."
+    },
+    {
+      "id": "R6",
+      "status": "NEXT_SOURCE_PROOF",
+      "subject": "Runtime versus repository build",
+      "finding": "The audited core/memory package runtime requires Node>=22.13. Original Hanlin24.5 is a source-level runtime possibility only. The original monorepo build range ^22.19 or>=24.11 and pnpm11.21 is a separate requirement from the published package runtime. Do not claim that Hanlin24.5 builds that repository. B has read the exact original pnpm lock, but published package integrity and runnable imports remain unqualified."
+    }
+  ],
+  "next": [
+    {
+      "owner": "Original B memory incumbent",
+      "work": "Authenticate full original lock and exact published package metadata/tarball integrity; reconcile workspace build exports with public distribution; inventory non-ee dependencies/licenses and explicit telemetry controls."
+    },
+    {
+      "owner": "Original B plus original Runtime/SDK owners",
+      "work": "Freeze a finite synthetic-only package import and model/storage protocol proof against public APIs, with exact dependency closure and recorded resource/ownership scope. A mock model proves protocol only, not provider quality or real memory acceptance."
+    },
+    {
+      "owner": "Main and Core/SDK current source owners",
+      "work": "Return already-held current receiving-parent, 16cd3ab48 source/adoption locator if authoritative, active equivalent writers and exact model/store/committed-turn/runtime ownership. Preserve frozen release work."
+    },
+    {
+      "owner": "Original memory integration lane after proof",
+      "work": "Define measurable Hebrew/English retrieval and isolation thresholds before the at-least100-case benchmark; keep quality, source, unit, native and release evidence separate."
+    }
+  ],
+  "ownerRequests": {
+    "main": "msg-918bb23051ed44a2b12fb467bd88f68a",
+    "sdk": "msg-f7042ce08c3f4b538f006703e734a595",
+    "scope": "Existing-owner and retained-evidence joins only; no new broad scans or duplicate implementation."
+  },
+  "counts": {
+    "productSourceWrites": 0,
+    "dependencyInstall": 0,
+    "modelCalls": 0,
+    "userDataOperations": 0,
+    "migrations": 0,
+    "tests": 0,
+    "native": 0
+  },
+  "limits": [
+    "Conditional source assessment is not an execution receipt.",
+    "No original accepted tests were rerun.",
+    "No private task content or user memory payload is included."
+  ]
+}

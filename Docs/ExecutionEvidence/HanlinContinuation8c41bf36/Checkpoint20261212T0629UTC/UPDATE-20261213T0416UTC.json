@@ -1,0 +1,162 @@
+{
+  "schema": "ROOT_HANLIN_EVIDENCE_INDEX_UPDATE_V1",
+  "status": "SOURCE_AND_EXISTING_WORK_EVIDENCE_ONLY",
+  "recordedAtUTC": "2026-12-13 04:16:58 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "expectedOldHead": "28c79a7b6501b1e96612ac91d454e7e5eb8f6d79",
+  "baseTree": "4f0e2cb236c4d4e40251ed620b0d533c37e62846",
+  "existingRows": 359,
+  "expectedRows": 372,
+  "priorEvidencePreserved": "All359 records, including the forward-corrected sanitized dynamic catalog capsule, remain byte-identical.",
+  "objects": [
+    {
+      "name": "GENERATED-FILE-CONTENT-PROPOSAL.json",
+      "pin": {
+        "bytes": 1324711,
+        "sha256": "bee4baed64a11cbf42ab6e8906f38b5d2517f48db4442f033d8969f823a35d5e",
+        "gitBlob": "cb6db64f4f8fd68629dad0b4f5f03b76602b089b"
+      },
+      "entries": 68,
+      "aggregateBytes": 1238719,
+      "meaning": "H13 reusable Engine proposal; sanitized source evidence, six authored invocations NOT_RUN."
+    },
+    {
+      "name": "GENERATED-FILE-CONTENT-M-SOLE-PEER.json",
+      "pin": {
+        "bytes": 115762,
+        "sha256": "f6be032dfe1ed99d1816271df95e0d2de3951f4c80958f98827cf4f6faa1542a",
+        "gitBlob": "7733e6b22f4645c2b9b4d262eb71e5c00f96796e"
+      },
+      "entries": 18,
+      "aggregateBytes": 100345,
+      "meaning": "M sole source peer CLEAR; original application finished-content boundary remains Main-owned."
+    },
+    {
+      "name": "MINIAPP-PICKER-INCOMPATIBLE-CONTENT-PROPOSAL.json",
+      "pin": {
+        "bytes": 388273,
+        "sha256": "a9aef52302109fdd114e3bd23ee6e9a82ea2336ced96e92205dc0cdb9af4d572",
+        "gitBlob": "ae4f86bac242af47a1c0484b68d584b6e482cca2"
+      },
+      "entries": 51,
+      "aggregateBytes": 336110,
+      "meaning": "Three insertions in original picker and EN/HE resources; no source branch or native entry."
+    },
+    {
+      "name": "MINIAPP-PICKER-B-SOLE-PEER.json",
+      "pin": {
+        "bytes": 76598,
+        "sha256": "b23b7703831c2d16bc6520fdd71700eb43cf58e050bc78fa391efa014842e232",
+        "gitBlob": "6a9cb66daf40c81b10058da014700ef3d290676e"
+      },
+      "entries": 13,
+      "aggregateBytes": 66911,
+      "meaning": "B sole source peer CLEAR; author consumed complete report."
+    },
+    {
+      "name": "MEMORY-UPSTREAM-PINNED-SOURCE-CUSTODY.json",
+      "pin": {
+        "bytes": 2053688,
+        "sha256": "5dd355f1fcdaebda60b05a1b7a7db4a77a5c77336b14cc4fa5b37ce11b44d30e",
+        "gitBlob": "6aaca090497cce590ad3e94ed9f5e42202e970b6"
+      },
+      "entries": 44,
+      "aggregateBytes": 1928573,
+      "meaning": "Forty-four complete pinned original product/upstream sources and licenses; no package execution."
+    },
+    {
+      "name": "MEMORY-UPSTREAM-CONDITIONAL-ADR.json",
+      "pin": {
+        "bytes": 68305,
+        "sha256": "84479d359c3090e34f7c843efa8ccdf58bd99d139cad610417d9f6f3e0be7fa7",
+        "gitBlob": "f6744c0ee05e79208b0358f336efe158e16b7dbe"
+      },
+      "entries": 11,
+      "aggregateBytes": 61645,
+      "meaning": "Original incumbent conditional Mastra ADR and finite implementation proof; no production adoption."
+    },
+    {
+      "name": "MEMORY-UPSTREAM-ROOT-ADR-ASSESSMENT.json",
+      "pin": {
+        "bytes": 10060,
+        "sha256": "3d8a90825b6cf40d82cd02c298fa410e85f4035671e0bb76cee8c7635d202ea2",
+        "gitBlob": "f9bf1ef02e7e3f4485a346d8d03d442d44302477"
+      },
+      "entries": 0,
+      "aggregateBytes": 0,
+      "meaning": "Root conditional acceptance for bounded original package/API proof; current model/store/runtime joins outstanding."
+    },
+    {
+      "name": "MINIAPPS-SAFE-AREA-EXISTING-WORK.json",
+      "pin": {
+        "bytes": 6245,
+        "sha256": "39d30a4936a944eebe636d97fe0134d4b57b422d46ad3cda707f4294749ce0a0",
+        "gitBlob": "aae4cd39944aa01911791a8a874032218745e5e3"
+      },
+      "entries": 3,
+      "aggregateBytes": 4608,
+      "meaning": "Authored original integration history; current-source and device acceptance remain unqualified."
+    },
+    {
+      "name": "PLUGIN10-EXISTING-CAPABILITY-INTEGRATION.json",
+      "pin": {
+        "bytes": 5940,
+        "sha256": "2d2f5940b38060133f11fbde98735d156a835adfb633e9410c40bf4660a251f8",
+        "gitBlob": "370c6d418abb4a2cbd6eb7d5a83b7584d14ae05c"
+      },
+      "entries": 3,
+      "aggregateBytes": 4405,
+      "meaning": "Authored existing original SDK capability-set history; separate Host/plural parser acceptance remains original-owner work."
+    },
+    {
+      "name": "INT05-EXISTING-NOTIFICATION-ROUTER.json",
+      "pin": {
+        "bytes": 6475,
+        "sha256": "476997ec2af177795121d98bf0949ab510eb41c4cd5e6140fe361f63063dbf18",
+        "gitBlob": "3cc5e4ad6f785b528a466b8327c466602ba907ae"
+      },
+      "entries": 3,
+      "aggregateBytes": 4961,
+      "meaning": "Authored existing original notification/cancellation/source history; OS and device acceptance remain separate."
+    },
+    {
+      "name": "EXPLICIT-ZERO-TOP-P-PROPOSAL.json",
+      "pin": {
+        "bytes": 568135,
+        "sha256": "c4b88218292b69257a3b7d8e8307b9f83860c2aefc92b1ddc3312331b1c4b9f6",
+        "gitBlob": "404f8b51df0dae941db7d2fd449bd5bda64c9fea"
+      },
+      "entries": 47,
+      "aggregateBytes": 517687,
+      "meaning": "H14 OpenAI/Gemini two-gate correction; two invocations/six rows AUTHORED_NOT_RUN."
+    },
+    {
+      "name": "EXPLICIT-ZERO-TOP-P-M-SOLE-PEER.json",
+      "pin": {
+        "bytes": 86753,
+        "sha256": "65f297cb99ef67e7fef223628ab97daa2f5de92f6318edca56441231a7025ecc",
+        "gitBlob": "e392b0d883c02897278cc8d31a6f9e909ef47c64"
+      },
+      "entries": 15,
+      "aggregateBytes": 74396,
+      "meaning": "M sole source peer CLEAR; original nine fixture methods and model-policy limits preserved."
+    }
+  ],
+  "counts": {
+    "newObjects": 12,
+    "sourceCapsuleMembers": 276,
+    "newObjectBytes": 4710945,
+    "productSourceWrites": 0,
+    "testsRun": 0,
+    "nativeEntries": 0,
+    "TestFlightReleases": 0
+  },
+  "privacy": "Only original source/code, authored task attribution and engineering reports. Private task notes, operational grants, signing/ASC details and raw user data are excluded.",
+  "executionLimits": [
+    "Source-clear is not compiler, runtime, device or native acceptance.",
+    "H13 application-level file-only completion remains separately owned.",
+    "Memory selection is conditional; original package runtime and canonical/model adapters remain unqualified.",
+    "Existing source-history reports do not prove current Main parity or repeat previously accepted tests."
+  ]
+}
