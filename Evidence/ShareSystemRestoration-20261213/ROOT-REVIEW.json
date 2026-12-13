@@ -1,0 +1,85 @@
+{
+  "schema": "ROOT_ORIGINAL_SHARE_SYSTEM_RESTORATION_SOURCE_REVIEW_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "818c4ed62740e68416e4a992baab4ba08c984cdc",
+  "baseTree": "16ffce28504e68a379a802774fcda41e042150a6",
+  "source": "d3a0206a619182bfc2e8f6718829d3fc5cbee732",
+  "author": "0631a8d25fd0993c07a8ade65cee25d6887c3706",
+  "solePeer": "692f03c3069ba007493d5323fc6498edc2174793",
+  "mechanics": {
+    "sourceGroups": 5,
+    "strictFiles": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "groups": 3,
+        "hunks": 3,
+        "adds": 10,
+        "dels": 3
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "groups": 2,
+        "hunks": 2,
+        "adds": 190,
+        "dels": 0
+      }
+    ],
+    "treePairs": 11,
+    "wholeReceivingInverse": true,
+    "restoredRoot": "16ffce28504e68a379a802774fcda41e042150a6",
+    "codeAdditions": 7,
+    "existingCodeChanges": 0
+  },
+  "scope": {
+    "restoredPaths": 7,
+    "donorExactBodies": 5,
+    "adaptedBodies": 2,
+    "adapterGroups": 3,
+    "testInsertions": 2,
+    "existingFilesChanged": 0,
+    "packagePBXShippingRuntimeChanges": 0
+  },
+  "sourceReview": {
+    "wholeSDK4cfPreparationCohort": true,
+    "allFourLegacyProfilesPreserved": true,
+    "mixedMissingDirtyProfilesStillReject": true,
+    "existingSDK16PrivateQATransformReused": true,
+    "allOriginal15MethodsAnd143AssertionsPreserved": true,
+    "newMethods": 2,
+    "newAssertionSites": 28,
+    "original11UIBodiesUnchanged": true,
+    "originalFourComponentTestsUnchanged": true,
+    "originalProducerCommandsRemainDataUnlessExplicitGeneration": true
+  },
+  "additiveOwnership": {
+    "CoreAllFourNoOverlap": "msg-873b3c9f94a84b71860cead751647014",
+    "MainAllFourNoOverlap": "msg-fca687adb8e64c28ae9373e0bf5445a6",
+    "scopeOnly": true,
+    "frozenAuthorPendingMainFieldHistorical": true,
+    "noMainAdoptionOrNativeGrantInferred": true
+  },
+  "acceptance": {
+    "pythonSyntax": "NOT_RUN",
+    "full17PythonMethods": "NOT_RUN",
+    "preparation": "NOT_RUN",
+    "producers": "NOT_RUN",
+    "nativeBuild": "NOT_RUN",
+    "systemUI": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "actualBundleEntitlementsContainerAX": "UNQUALIFIED",
+    "AppleShortcutsDirectReturn": "NOT_PROVEN"
+  },
+  "currentNext": {
+    "originalPortableIntake": "f2cf844674a98385b237869873f4b54a34e7e07d",
+    "input": "a52ca1cb094d7182bad7fea63cbd1bc62ea5dc96",
+    "author": "d46e0facf332429e8dff3d41ea34b8b1d0cf0032",
+    "exactCommand": [
+      "/usr/bin/python3",
+      "-B",
+      "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "-v"
+    ],
+    "actualExecution": false
+  },
+  "decision": "CLEAR_SOURCE_ONLY_FOR_ISOLATED_DRAFT_PUBLICATION"
+}

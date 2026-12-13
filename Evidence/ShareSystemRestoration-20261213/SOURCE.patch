@@ -1,0 +1,246 @@
+diff --git a/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py
+index 88b0af44114601c62ac2aec5dad2a3f11ca79df1..16589f24b93299aef29c693d0ccc1cbe65d60118 100644
+--- a/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py
++++ b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py
+@@ -47,6 +47,11 @@
+     **SDK12_INPUTS,
+     "Examples/ActionsLab/Sources/ActionsLabApp.swift": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
+ }
++# Exact product4cf preparation profile; its app and QA binding remain SDK16.
++SDK4CF_INPUTS = {
++    **SDK16_INPUTS,
++    "HostIntegration/install.py": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d",
++}
+ SDK12_QA_BINDING = {
+     "appBundleIdentifier": "il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+     "appGroupIdentifier": "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+@@ -62,6 +67,7 @@
+     },
+     SDK12_INPUTS,
+     SDK16_INPUTS,
++    SDK4CF_INPUTS,
+ )
+ FIXTURE_INPUTS = {
+     "HanlinSystemShareLab.swift": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+@@ -170,9 +176,10 @@
+             raise ValueError("Unsupported or missing canonical fixture: " + relative)
+ 
+     fixture = hanlin_root / FIXTURE
+-    sdk16 = all(
+-        sdk_inputs.get(relative, {}).get("sha256") == expected
+-        for relative, expected in SDK16_INPUTS.items()
++    sdk16 = any(
++        all(sdk_inputs.get(relative, {}).get("sha256") == expected
++            for relative, expected in profile.items())
++        for profile in (SDK16_INPUTS, SDK4CF_INPUTS)
+     )
+     app = (lab / "Sources/ActionsLabApp.swift").read_bytes()
+     for offset, insertion in reversed(SDK16_APP_INSERTIONS if sdk16 else APP_INSERTIONS):
+diff --git a/Scripts/SDK/tests/test_miniapp_share_adapter.py b/Scripts/SDK/tests/test_miniapp_share_adapter.py
+index 8f01057f215581345df792e5f2ca1ae2bfe56e16..49154d2caeb9a4288d3cdfbb6f860deb6ab45320 100644
+--- a/Scripts/SDK/tests/test_miniapp_share_adapter.py
++++ b/Scripts/SDK/tests/test_miniapp_share_adapter.py
+@@ -771,6 +771,100 @@
+ }
+ 
+ 
++# Exact SDK4cf input bodies. Five are unchanged SDK12 fixtures; the original
++# installer and app below are copied complete from product4cf, never executed here.
++SDK4CF_PREPARATION_FIXTURE = {
++    **SDK12_PREPARATION_FIXTURE,
++    "HostIntegration/install.py": r'''#!/usr/bin/env python3
++"""Install host-local App Intents metadata; original Bridge-only behavior is the default."""
++import argparse
++from pathlib import Path
++ROOT=Path(__file__).resolve().parent
++MODULES={"bridge":"HostBindings.swift","pickers":"Pickers.swift","data":"NativeData.swift",
++         "devices":"Devices.swift","snippets":"Snippets.swift","compose":"Compose.swift",
++         "spotlight":"Spotlight.swift","diagnostics":"Diagnostics.swift"}
++def refuse_symlinks(path):
++    # Inspect the path as supplied, before mkdir or any binding write. Resolving
++    # it first would conceal an alias, including one followed by "..".
++    absolute = path.absolute()
++    for component in reversed((absolute, *absolute.parents)):
++        if component.is_symlink():
++            raise SystemExit("Refusing a symlink in the host destination: "
++                             + str(component) + ". Use the real directory path.")
++
++p=argparse.ArgumentParser()
++p.add_argument("destination",type=Path)
++p.add_argument("--modules",nargs="+",choices=[*MODULES,"all"],default=["bridge"])
++a=p.parse_args()
++selected=list(MODULES) if "all" in a.modules else list(dict.fromkeys(a.modules))
++refuse_symlinks(a.destination)
++# Preflight all paths before writing anything. No silent overwrites of host code.
++pairs=[]
++for module in selected:
++    filename=MODULES[module]
++    source=ROOT/(filename+".template")
++    out=a.destination/filename
++    refuse_symlinks(out)
++    if out.exists() and not out.is_file():
++        raise SystemExit("Refusing a non-regular host binding: "+str(out))
++    if out.exists() and not out.read_text().startswith("// GENERATED from iTorahShortcutsKit/"):
++        raise SystemExit("Refusing to overwrite a non-generated host binding: "+str(out))
++    if not source.is_file():
++        raise SystemExit("Missing source template: "+str(source))
++    pairs.append((source,out))
++# Read all selected template bytes before creating or changing host output.
++pairs=[(source.read_bytes(),out) for source,out in pairs]
++a.destination.mkdir(parents=True,exist_ok=True)
++for contents,out in pairs:
++    out.write_bytes(contents)
++    print(out)
++''',
++    "Examples/ActionsLab/Sources/ActionsLabApp.swift": r'''import SwiftUI
++import iTorahShortcutsActions
++
++@main struct ActionsLabApp:App {
++    @State private var status="Ready"
++    @State private var started=false
++    var body:some Scene {
++        WindowGroup {
++            NavigationStack {
++                List {
++                    Section("Shared native actions"){
++                        ForEach(["Mixed Menu","Unified native items","Searchable catalog","Native data and rich links","Interactive snippets","Share / Compose","Spotlight / Quick Look","Device snapshots","Diagnostics"],id:\.self){Text($0)}
++                    }
++                    Section("Verification"){
++                        Text(status)
++                        Button("Seed sample searchable catalog"){
++                            do{try NativePickerCatalog.replace(json:ActionsChecks.catalogJSON);status="Catalog ready"}
++                            catch{status=error.localizedDescription}
++                        }
++                        Button("Run SDK checks"){
++                            Task{@MainActor in status="Running";await ActionsChecks.run();status="Report saved"}
++                        }
++                    }
++                }.navigationTitle("iTorah Actions Lab")
++                .task {
++                    guard !started else{return}
++                    started=true
++                    let args=ProcessInfo.processInfo.arguments
++                    if args.contains("--actions-spotlight-pre-cancel"){
++                        await ActionsChecks.run(includeSpotlightPreCancellation:true);status="Report saved"
++                    }else if let i=args.firstIndex(of:"--actions-isolation"),args.indices.contains(i+1){
++                        await ActionsChecks.isolation(foreign:args[i+1]);status="Isolation report saved"
++                    }else if args.contains("--actions-checks"){
++                        await ActionsChecks.run();status="Report saved"
++                    }else if ProcessInfo.processInfo.arguments.contains("--seed-catalog"){
++                        do{try NativePickerCatalog.replace(json:ActionsChecks.catalogJSON);status="Catalog ready"}
++                        catch{status=error.localizedDescription}
++                    }
++                }
++            }
++        }
++    }
++}
++''',
++}
++
+ class OptionalSystemSharePreparationTests(unittest.TestCase):
+     @classmethod
+     def setUpClass(cls):
+@@ -1346,6 +1440,102 @@
+                 self.assertFalse(arguments["output"].exists())
+                 self.assertFalse((arguments["sdk_root"] / "Examples/ActionsLab/Generated").exists())
+ 
++    def test_optional_preparation_binds_complete_sdk4cf_profile(self):
++        expected = {
++            "Package.swift": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
++            "HostIntegration/install.py": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d",
++            "Examples/ActionsLab/generate.py": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
++            "Examples/ActionsLab/project.yml": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
++            "Examples/ActionsLab/Sources/ActionsLabApp.swift": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
++            "Examples/ActionsLab/Info.plist": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
++            "Examples/ActionsLab/Group.entitlements": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad"
++        }
++        self.assertEqual(
++            {name: hashlib.sha256(text.encode()).hexdigest()
++             for name, text in SDK4CF_PREPARATION_FIXTURE.items()}, expected)
++        arguments = self.make_fixture()
++        self.commit_sdk_inputs(arguments, SDK4CF_PREPARATION_FIXTURE)
++        sdk, hanlin, output = (arguments[name] for name in ("sdk_root", "hanlin_root", "output"))
++        before = (self.tracked_bytes(sdk), self.tracked_bytes(hanlin))
++        receipt = self.adapter.prepare_actions_lab(**arguments)
++        self.assertEqual({name: row["sha256"] for name, row in receipt["sdkInputs"].items()}, expected)
++        self.assertEqual((self.tracked_bytes(sdk), self.tracked_bytes(hanlin)), before)
++        self.assertEqual(receipt, json.loads((output / "PREPARATION.json").read_text()))
++        self.assertFalse(receipt["producerExecuted"])
++        self.assertFalse(receipt["buildExecuted"])
++        self.assertFalse(receipt["systemTestsExecuted"])
++        self.assertEqual({path.name for path in output.iterdir()}, {
++            "ActionsLabApp.swift", "Info.plist", "project.json", "HanlinSDK.lock.json",
++            "HanlinMiniAppsQA-Info.plist", "HanlinShareSystemTests.swift", "PREPARATION.json",
++        })
++        app = (output / "ActionsLabApp.swift").read_bytes()
++        self.assertEqual(hashlib.sha256(app).hexdigest(),
++                         "8d9f79f083f6c6cb1242e2b15221cd7564ef2addd746575274c01d1cec5db011")
++        restored = app
++        for start, end in ((2546, 2560), (376, 518), (158, 335)):
++            restored = restored[:start] + restored[end:]
++        self.assertEqual(restored, before[0]["Examples/ActionsLab/Sources/ActionsLabApp.swift"])
++        bundle = "il.itorah.shortcuts.qa.sdkpr5.s3be487f3"
++        group = "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3"
++        configuration = {"AppGroupIdentifier": group, "StorageNamespace": "SystemShareQA/3be487f3"}
++        for name in ("Info.plist", "HanlinMiniAppsQA-Info.plist"):
++            self.assertEqual(plistlib.loads((output / name).read_bytes())["HanlinExtensionHost"], configuration)
++        overlay = json.loads((output / "project.json").read_text())
++        self.assertEqual(set(overlay["targets"]), {"ActionsLab", "HanlinMiniAppsQA", "HanlinShareSystemTests"})
++        self.assertEqual(overlay["targets"]["HanlinMiniAppsQA"]["settings"]["base"]["PRODUCT_BUNDLE_IDENTIFIER"],
++                         bundle + ".hanlinshare")
++        self.assertEqual(overlay["targets"]["HanlinMiniAppsQA"]["settings"]["base"]["ITORAH_APP_GROUP"], group)
++        ui = overlay["targets"]["HanlinShareSystemTests"]
++        self.assertEqual(ui["sources"], [str(output / "HanlinShareSystemTests.swift")])
++        self.assertEqual(ui["settings"]["base"]["PRODUCT_BUNDLE_IDENTIFIER"], bundle + ".shareuitests")
++        original_ui = (hanlin / self.adapter.FIXTURE / "HanlinShareSystemTests/HanlinShareSystemTests.swift").read_bytes()
++        bound_ui = (output / "HanlinShareSystemTests.swift").read_bytes()
++        old_literal, new_literal = b'"com.itorah.shortcuts.kit.actionslab"', ('"' + bundle + '"').encode()
++        self.assertEqual(original_ui.count(old_literal), 3)
++        self.assertEqual(bound_ui.count(new_literal), 3)
++        self.assertNotIn(old_literal, bound_ui)
++        self.assertEqual(bound_ui.replace(new_literal, old_literal), original_ui)
++        installer = str(hanlin / "Scripts/SDK/install.py")
++        common = [sys.executable, installer, "--host-root", str(output),
++                  "--lock", str(output / "HanlinSDK.lock.json"), "--destination", "Vendor/HanlinSDK"]
++        self.assertEqual(receipt["commands"], [
++            {"argv": [*common, "--cache", str(arguments["native_cache"]),
++                      "--source-cache", str(hanlin)], "cwd": str(hanlin)},
++            {"argv": [*common, "--check"], "cwd": str(hanlin)},
++            {"argv": [sys.executable, str(sdk / "Examples/ActionsLab/generate.py")],
++             "cwd": str(sdk / "Examples/ActionsLab")},
++            {"argv": ["xcodegen", "generate", "--spec", str(output / "project.json"),
++                      "--project", str(sdk / "Examples/ActionsLab")], "cwd": str(sdk / "Examples/ActionsLab")},
++        ])
++        self.assertFalse((output / "Vendor").exists())
++        self.assertFalse(arguments["native_cache"].exists())
++        self.assertFalse((sdk / "Examples/ActionsLab/Generated/Host").exists())
++
++    def test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile(self):
++        variants = [
++            ("mixed:" + changed, {**SDK4CF_PREPARATION_FIXTURE, changed: SDK580_PREPARATION_FIXTURE[changed]}, None)
++            for changed in ("Examples/ActionsLab/generate.py", "Examples/ActionsLab/project.yml")
++        ]
++        variants += [("missing:" + missing, {**SDK4CF_PREPARATION_FIXTURE, missing: None}, None)
++                     for missing in SDK4CF_PREPARATION_FIXTURE]
++        variants += [("dirty:installer", SDK4CF_PREPARATION_FIXTURE, "HostIntegration/install.py")]
++        for name, profile, dirty in variants:
++            with self.subTest(variant=name):
++                arguments = self.make_fixture()
++                self.commit_sdk_inputs(arguments, profile)
++                if dirty:
++                    path = arguments["sdk_root"] / dirty
++                    path.write_bytes(path.read_bytes() + b"\n# uncommitted SDK4cf input\n")
++                before = (self.tracked_bytes(arguments["sdk_root"]),
++                          self.tracked_bytes(arguments["hanlin_root"]))
++                with self.assertRaises(ValueError):
++                    self.adapter.prepare_actions_lab(**arguments)
++                self.assertEqual((self.tracked_bytes(arguments["sdk_root"]),
++                                  self.tracked_bytes(arguments["hanlin_root"])), before)
++                self.assertFalse(arguments["output"].exists())
++                self.assertFalse((arguments["sdk_root"] / "Examples/ActionsLab/Generated").exists())
++
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
