@@ -662,6 +662,7 @@ struct NativeActionButton: View {
     @State private var fileError = ""
     @State private var showsFileError = false
     @State private var showsURLError = false
+    @State private var nativeActionError: String?
 
     var body: some View {
         Button {
@@ -678,21 +679,23 @@ struct NativeActionButton: View {
             ActivityViewController(activityItems: [payload.url])
         }
         .alert(Text(NativeResultText.value(showsURLError
-            ? "nativeResults.openURLFailureTitle" : "nativeResults.fileUnavailable")), isPresented: showsActionError) {
+            ? "nativeResults.openURLFailureTitle"
+            : nativeActionError != nil ? "nativeResults.nativeActionFailureTitle" : "nativeResults.fileUnavailable")), isPresented: showsActionError) {
             Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) {}
         } message: {
-            Text(showsURLError ? NativeResultText.value("nativeResults.openURLFailureMessage") : fileError)
+            Text(showsURLError ? NativeResultText.value("nativeResults.openURLFailureMessage") : nativeActionError ?? fileError)
         }
         .onDisappear { fileTask?.cancel() }
     }
 
     private var showsActionError: Binding<Bool> {
         Binding(
-            get: { showsFileError || showsURLError },
+            get: { showsFileError || showsURLError || nativeActionError != nil },
             set: { isPresented in
                 if !isPresented {
                     showsFileError = false
                     showsURLError = false
+                    nativeActionError = nil
                 }
             }
         )
@@ -734,8 +737,13 @@ struct NativeActionButton: View {
                     openURL: { url in openURL(url) },
                     capabilityRegistry: .shared
                 )
-                if case .launchRequested(let request) = await platform.actionBus.perform(nativeAction) {
+                switch await platform.actionBus.perform(nativeAction) {
+                case .completed:
+                    break
+                case .launchRequested(let request):
                     onLaunchRequest?(request)
+                case .denied(let reason), .unsupported(let reason), .failed(let reason):
+                    nativeActionError = reason
                 }
             }
         case .previewFile, .shareFile:
