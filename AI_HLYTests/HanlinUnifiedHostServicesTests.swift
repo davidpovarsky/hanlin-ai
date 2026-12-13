@@ -670,4 +670,59 @@ struct HanlinUnifiedHostServicesTests {
             }
         }
     }
+
+    // The real legacy provider must preserve ordinary numeric results without
+    // narrowing an out-of-range Double, and stdout must still take precedence.
+    @MainActor
+    @Test(.timeLimit(.minutes(1)), arguments: [
+        ("1e20", "1e+20", 1.0e20),
+        ("-1e20", "-1e+20", -1.0e20),
+        ("9223372036854774784", "9223372036854774784", 9_223_372_036_854_774_784.0),
+        ("-9223372036854775808", "-9223372036854775808", -9_223_372_036_854_775_808.0),
+        ("0.5", "0.5", 0.5),
+        ("-0", "0", -0.0),
+        ("console.log('  numeric stdout wins  '); 1e20", "numeric stdout wins", 1.0e20)
+    ])
+    func legacyExpoNumericResultsPreserveRenderingAndStdout(
+        source: String, expectedOutput: String, expectedValue: Double
+    ) async throws {
+        let appID = try HanlinAppID(validating: "expo-number-\(UUID().uuidString.lowercased())")
+        let adapter = ExpoHostServicesAdapter(appID: appID, grantedCapabilities: [], canPresentUI: false)
+        let layout = RuntimeFileLayout.default
+        let clientRoot = layout.clients.appending(path: RuntimeFileLayout.Client.executions.rawValue)
+        let expectedWorkspace = clientRoot.appending(path: adapter.context.runtimeWorkspaceIdentifier)
+        try #require(!FileManager.default.fileExists(atPath: expectedWorkspace.path))
+        let workspace = try layout.workspace(client: .executions, identifier: adapter.context.runtimeWorkspaceIdentifier)
+        let observation = LegacyExpoNumericObservation()
+        var reachedTerminal = false
+        defer {
+            // Preserve the original durable job as evidence; remove only this
+            // nonce workspace after the real invocation has returned terminal.
+            if reachedTerminal { try? FileManager.default.removeItem(at: workspace) }
+        }
+        let output = try await RuntimeJobProgress.$reporter.withValue({ snapshot in
+            observation.latest = snapshot
+        }) {
+            try await adapter.executeRuntime(kind: "javaScriptCore", source: source)
+        }
+        let reported = try #require(observation.latest)
+        let saved = try await AppRuntimeCore.shared.jobs.snapshot(id: reported.executionID, kind: .javaScriptCore)
+        let persisted = try #require(saved)
+        try #require(persisted.state == .completed)
+        reachedTerminal = true
+        #expect(output == expectedOutput)
+        #expect(persisted.result?.exitCode == 0)
+        #expect(persisted.result?.wasCancelled == false)
+        #expect(persisted.result?.didTimeOut == false)
+        guard case let .number(value)? = persisted.result?.value else {
+            Issue.record("The original JavaScriptCore job did not retain its numeric result.")
+            return
+        }
+        #expect(value.isFinite && value == expectedValue)
+    }
+
+    @MainActor
+    private final class LegacyExpoNumericObservation {
+        var latest: RuntimeJobSnapshot?
+    }
 }
