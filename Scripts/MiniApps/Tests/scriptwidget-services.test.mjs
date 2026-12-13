@@ -31,10 +31,11 @@ async function diagnostics(source, declarationsRoot = sdk) {
 
 test('generated API inventory agrees with actual installed native exports and original catalog provenance', async () => {
   const result = await generateScriptWidgetServiceTypes({root, check: true});
-  assert.equal(result.nativeObjects, 24);
-  assert.equal(result.nativeMethods, 118);
+  assert.equal(result.nativeObjects, 25);
+  assert.equal(result.nativeMethods, 125);
   const manifest = JSON.parse(await readFile(path.join(sdk, 'native-api.json'), 'utf8'));
   const methods = manifest.bindings.flatMap(binding => binding.methods.map(method => binding.global + '.' + method.name));
+  for (const api of ["$bluetooth.devices", "$system.audioOutput", "$system.cpuUsage", "$system.networkThroughput"]) assert.ok(methods.includes(api), api);
   const errors = await diagnostics(methods.map(method => 'void ' + method + ';').join('\n'));
   assert.deepEqual(errors, []);
   assert.ok(manifest.sources.every(file => /^[a-f0-9]{64}$/.test(file.sha256)));
