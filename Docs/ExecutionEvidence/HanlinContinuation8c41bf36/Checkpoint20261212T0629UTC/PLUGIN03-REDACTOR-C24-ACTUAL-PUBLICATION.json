@@ -1,0 +1,236 @@
+{
+  "schema": "B_C24_ACTUAL_ISOLATED_PUBLICATION_FULL_CAPSULE_V1",
+  "entries": [
+    {
+      "name": "terminal/HANDOFF.json",
+      "bytes": 790,
+      "sha256": "45bf88592197b42cef01f0aab474810bdb787223664824dbd0674272fc9d4730",
+      "gitBlob": "a64bc3a641e1bc30fca4c394e48699d96d1bc78d",
+      "text": "{\n  \"schema\": \"B_C24_ISOLATED_SOURCE_PUBLICATION_TERMINAL_V1\",\n  \"status\": \"SOURCE_PUBLICATION_CLOSED\",\n  \"closedAt\": \"2026-12-13T13:17:00.355Z\",\n  \"branch\": \"hanlin/plugin03-redactor-ordering-c24-8c41bf36\",\n  \"commit\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n  \"tree\": \"86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\",\n  \"parent\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\",\n  \"calls\": 9,\n  \"sourceFiles\": 2,\n  \"tests\": 0,\n  \"native\": 0,\n  \"noMainAdoption\": true,\n  \"sourceCandidate\": {\n    \"gitBlob\": \"d7c246336195a87e7666deef0a36bcb03700da0c\",\n    \"bytes\": 880611\n  },\n  \"existingProofs\": [\n    {\n      \"gitBlob\": \"a5864c8bdc68074c29e057a2cc20031bc08f058b\"\n    }\n  ],\n  \"limits\": [\n    \"Exact reviewed scope only; no semantic review replay, compiler, test, native or Main adoption.\"\n  ]\n}\n"
+    },
+    {
+      "name": "terminal/AUTHORIZATION.json",
+      "bytes": 672,
+      "sha256": "b374f49b3091ccbb7cbb5c2e49ab2d60d3255176a4aec348dd27c31f9682ae10",
+      "gitBlob": "9bd84ad3530fe1ce6a8019f1ce6bd8802ec86a7d",
+      "text": "{\n  \"receivedAt\": \"2026-12-13T13:10:15.114Z\",\n  \"courier\": \"/root\",\n  \"sourceMessage\": \"msg-706d56ad75f544c0a0c3d81b2d7de220\",\n  \"rootReceipt\": \"2026-12-13T13:05:27.625Z\",\n  \"MainLanes\": \"MainRoot,A,B,C each independently NO_OVERLAP exact five-map24b6c064/18529 and six SkillDetailView preview hunks a4716fd/12844\",\n  \"SDK\": \"All four lanes NONE for five prior maps; preview msg-ba597dfd55b6460d88f6b82e5c4da310\",\n  \"scope\": \"Execute all six unchanged frozen finite isolated proposal-branch plans serially with complete readbacks. Existing peer/mechanical proofs reused; no Main adoption, live workspace, test/native or imported badge scope.\",\n  \"sourceCallsEntered\": 0\n}\n"
+    },
+    {
+      "name": "original/PLAN.json",
+      "bytes": 9688,
+      "sha256": "80f632a73cf37cc57eb5eafe5a6235fb34e952cc8f49252e8a0a2ceed350771f",
+      "gitBlob": "1bec1a61d69f42487e380cf031f6822676bf2e20",
+      "text": "{\n  \"schema\": \"B_C24_ORIGINAL_REDACTOR_TWO_PATH_CREATE_ONLY_PLAN_V1\",\n  \"status\": \"PREPARED_UNENTERED_CURRENT_MECHANICAL_AND_WRITERS_PENDING\",\n  \"author\": \"/root/backlog_product\",\n  \"createdAtUTC\": \"2026-12-13T11:33:15.542Z\",\n  \"repository\": \"davidpovarsky/hanlin-ai\",\n  \"taskID\": \"1221194469175870\",\n  \"umbrellaTaskID\": \"1221194198355812\",\n  \"parent\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\",\n  \"baseTree\": \"16a6add472d3a2ab022cfb9112d41adad2ffb51a\",\n  \"branch\": \"hanlin/plugin03-redactor-ordering-c24-8c41bf36\",\n  \"files\": [\n    {\n      \"path\": \"AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\",\n      \"mode\": \"100644\",\n      \"before\": {\n        \"bytes\": 801,\n        \"sha256\": \"bad8c8fd328c6d4789acaa21f9793784856306ea0c3a67267c43bacbd140cba0\",\n        \"gitBlob\": \"6d8947865f802648e81d1256d4590b9d67a0ae7b\"\n      },\n      \"after\": {\n        \"bytes\": 801,\n        \"sha256\": \"52bd89bebb047891f2b74519beb8962b7b83b34696f5469c75c315cb46cc445f\",\n        \"gitBlob\": \"c558b1ccc947f8ddcd6501adb0049fbe8583cc58\"\n      },\n      \"additions\": 5,\n      \"deletions\": 5\n    },\n    {\n      \"path\": \"AI_HLYTests/MCPLogRedactorOrderingTests.swift\",\n      \"mode\": \"100644\",\n      \"before\": null,\n      \"after\": {\n        \"bytes\": 832,\n        \"sha256\": \"91dcf997fc2a090458320ff1fdde5b2ea169da1264a32f847eed3a82034072f4\",\n        \"gitBlob\": \"edbf722017c6c7a8f2de2ded7d56d747e9b93a26\"\n      },\n      \"additions\": 25,\n      \"deletions\": 0\n    }\n  ],\n  \"originalPatch\": {\n    \"bytes\": 2309,\n    \"sha256\": \"4eb04aaa0b57c937bb10e2cf548e087b196e64d70ed37ca4b62160a2013f2ba0\",\n    \"gitBlob\": \"1422c23acce17bc70a1dc886cba7f918d242fcc0\"\n  },\n  \"changes\": {\n    \"files\": 2,\n    \"hunks\": 3,\n    \"additions\": 30,\n    \"deletions\": 5\n  },\n  \"expectedRoot\": \"86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\",\n  \"reusedSource\": {\n    \"originalCommit\": \"d72ab931eb233fc0cc9f676180769a5be0b36eaa\",\n    \"originalTree\": \"a1ddc9a6ea276df1a3e19de5bfcb7305e0e844ad\",\n    \"soleOriginalParent\": \"8dd46753eeaa1917313135181dfbf0d131abc0cd\",\n    \"originalTerminal\": {\n      \"bytes\": 116570,\n      \"sha256\": \"0073ae6a3ba5c1c273c5824a54e627e643b29dfe9a6b28fa029ea8e1d502fc49\",\n      \"gitBlob\": \"45d27cf799d68165cf1527c64ea4bad3461a6db9\"\n    },\n    \"originalProposalCapsule\": {\n      \"gitBlob\": \"b535a9e8884aba42fc36ea6f43295958677bfddc\",\n      \"bytes\": 1030376,\n      \"sha256\": \"cfcab365ce746907071152942d216729385323759018ae860d56e5d01936d0a4\"\n    },\n    \"originalPeers\": [\n      {\n        \"key\": \"b_plugin03_log_redaction_candidate02:H-PRODUCTION-PEER.txt\",\n        \"bytes\": 1006,\n        \"sha256\": \"f735652eb5a07bd8d9e91d20a3e239428783d9536319180f41dd3cdd98484382\",\n        \"gitBlob\": \"5527e05face2a50cd5658f0135998b60e8813a71\"\n      },\n      {\n        \"key\": \"b_plugin03_log_redaction_candidate02:M-HANDOFF.json\",\n        \"bytes\": 1149,\n        \"sha256\": \"b753a702cf9df68b157a1608809f53ffd5ab3e0ced148c542658d62c1bb71cd9\",\n        \"gitBlob\": \"97c8973a15381d22e03954724de8e2194a75ec07\"\n      },\n      {\n        \"key\": \"b_plugin03_log_redaction_candidate02:M-FINDINGS.json\",\n        \"bytes\": 5244,\n        \"sha256\": \"8e24d7a17a468d4a68a4db35aec7e29961e9bbc0f571d9853332308480bae84e\",\n        \"gitBlob\": \"3aeb8c53f0243309003854de506a5f527d5daccc\"\n      },\n      {\n        \"key\": \"b_plugin03_log_redaction_candidate02:ROOT-FIXTURE-CLEAR-AND-CONDITIONAL-GRANT.txt\",\n        \"bytes\": 784,\n        \"sha256\": \"50c4baf968a6ac47c04ec53417bd04a502832abecf6c7738b48377773e43fae9\",\n        \"gitBlob\": \"b01c38faab1b74f9ef0bde2eb8c2db2b8a0f435e\"\n      }\n    ],\n    \"sourceReuseProof\": {\n      \"bytes\": 12375,\n      \"sha256\": \"1bde6762a09cf92977ede4b78b7a3a7d50433ffb72aead87acae22b14ce452dd\",\n      \"gitBlob\": \"27e736e7e15002c3d6a08fe224af8427644e6f72\"\n    }\n  },\n  \"preconditions\": [\n    \"One independent current-base mechanical qualification, reusing original H/M/Root source reviews unchanged without semantic replay.\",\n    \"Root joins actual current exact active/pending/unpublished/equivalent writer dispositions before source entry. Historical owner joins are provenance only.\",\n    \"Actual current c24 original801-byte production preimage and complete301-row Tests fixture absence are qualified. Preserve all other current source/tests.\",\n    \"A genuine finite original release window immediately interrupts source work at a safe boundary.\"\n  ],\n  \"steps\": [\n    {\n      \"id\": \"R01-BRANCH-ABSENCE\",\n      \"kind\": \"read\",\n      \"tool\": \"github_fetch\",\n      \"request\": {\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\"\n      },\n      \"requirement\": \"Only explicit404 for this exact NEW branch establishes absence. Existing branch or other/uncertain error stops before any source create.\"\n    },\n    {\n      \"id\": \"W01-TREE\",\n      \"kind\": \"create\",\n      \"tool\": \"github_create_tree\",\n      \"request\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"base_tree_sha\": \"16a6add472d3a2ab022cfb9112d41adad2ffb51a\",\n        \"tree_elements\": [\n          {\n            \"path\": \"AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\",\n            \"mode\": \"100644\",\n            \"type\": \"blob\",\n            \"sha\": \"c558b1ccc947f8ddcd6501adb0049fbe8583cc58\"\n          },\n          {\n            \"path\": \"AI_HLYTests/MCPLogRedactorOrderingTests.swift\",\n            \"mode\": \"100644\",\n            \"type\": \"blob\",\n            \"sha\": \"edbf722017c6c7a8f2de2ded7d56d747e9b93a26\"\n          }\n        ]\n      },\n      \"expectedTree\": \"86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\",\n      \"requirement\": \"Only two existing publishedd72 blobs, exact modes and actual c24 root. Require exact computed returned root.\"\n    },\n    {\n      \"id\": \"W02-COMMIT\",\n      \"kind\": \"create\",\n      \"tool\": \"github_create_commit\",\n      \"request\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"parent_sha\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\",\n        \"tree_sha\": \"ACTUAL_W01_RETURNED_SHA\",\n        \"message\": \"Restore the accepted MCP redactor ordering on c24\\n\\nReuse the exact original d72ab931 production correction and focused fixture with their original H/M/Root source acceptance. Preserve all other current-c24 source and tests.\\n\\nThe existing one-method/four-input regression remains AUTHORED_NOT_RUN; no compiler/native or broad credential-format claim.\"\n      },\n      \"requirement\": \"Exact actual qualified W01 tree and sole immutable c24 parent.\"\n    },\n    {\n      \"id\": \"R02-COMMIT\",\n      \"kind\": \"read\",\n      \"tool\": \"github_fetch\",\n      \"request\": {\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/ACTUAL_W02_RETURNED_SHA\"\n      },\n      \"requirement\": \"Full exact commit, expected tree, sole c24 parent and unchanged message.\"\n    },\n    {\n      \"id\": \"R03-PRODUCTION\",\n      \"kind\": \"read\",\n      \"tool\": \"github_fetch_file\",\n      \"request\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"path\": \"AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\",\n        \"ref\": \"ACTUAL_W02_RETURNED_SHA\",\n        \"encoding\": \"utf-8\"\n      },\n      \"requirement\": \"Whole801-byte c558 postimage and serverSHA match original published source.\"\n    },\n    {\n      \"id\": \"R04-FIXTURE\",\n      \"kind\": \"read\",\n      \"tool\": \"github_fetch_file\",\n      \"request\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"path\": \"AI_HLYTests/MCPLogRedactorOrderingTests.swift\",\n        \"ref\": \"ACTUAL_W02_RETURNED_SHA\",\n        \"encoding\": \"utf-8\"\n      },\n      \"requirement\": \"Whole832-byte edbf fixture and serverSHA match original published source; no test execution.\"\n    },\n    {\n      \"id\": \"R05-COMPARE\",\n      \"kind\": \"read\",\n      \"tool\": \"github_compare_commits\",\n      \"request\": {\n        \"repo_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"base\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\",\n        \"head\": \"ACTUAL_W02_RETURNED_SHA\"\n      },\n      \"requirement\": \"One commit, exactly production modified5+/5 and fixture added25+/0 with exact two blobs. Full production forward/inverse and strict entire added-file body; no unrelated path.\"\n    },\n    {\n      \"id\": \"W03-NEW-BRANCH\",\n      \"kind\": \"create\",\n      \"tool\": \"github_create_branch\",\n      \"request\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"branch_name\": \"hanlin/plugin03-redactor-ordering-c24-8c41bf36\",\n        \"sha\": \"ACTUAL_W02_RETURNED_SHA\"\n      },\n      \"requirement\": \"Create-only new branch. No update_ref, force, merge, existing-branch overwrite or Main/live-workspace mutation.\"\n    },\n    {\n      \"id\": \"R06-FINAL-REF\",\n      \"kind\": \"read\",\n      \"tool\": \"github_fetch\",\n      \"request\": {\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\"\n      },\n      \"requirement\": \"Exact new ref/object.type commit and actual created commit; full terminal/release/laterACK.\"\n    }\n  ],\n  \"counts\": {\n    \"sourceCalls\": 9,\n    \"creates\": 3,\n    \"reads\": 6,\n    \"entered\": 0,\n    \"semanticReviewReplay\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"stopRules\": [\n    \"Stop on existing branch/non404/error, any mismatched complete readback/tree/commit/diff/ref or uncertain mutation. Preserve exact once/provider; no replay.\",\n    \"Never change Main/live checkout/old branches or compose Global/Preload/Tools/Logs/Save sibling proposals.\"\n  ],\n  \"limits\": [\n    \"Exact existing production ordering and existing synthetic fixture only; no new regex, keys, replacement strings, source behavior or new tests.\",\n    \"Original one-method/four-input AUTHORED_NOT_RUN and NOT_COMPILED_NOT_RUN remain unchanged; no real credential occurrence or broad log-format coverage is claimed.\"\n  ]\n}\n"
+    },
+    {
+      "name": "terminal/SUPPLEMENTAL-REUSE.json",
+      "bytes": 332,
+      "sha256": "484c3f5450b000dbc200292e44b5bcf892148967d13a8629a5ee5f08c0d67761",
+      "gitBlob": "74643bcd00b1c90f54e46d03885c9b158d4e94ca",
+      "text": "{\n  \"mechanical\": \"a5864c8bdc68074c29e057a2cc20031bc08f058b\",\n  \"productionForwardInverseExact\": true,\n  \"existingFixtureExact\": {\n    \"bytes\": 832,\n    \"sha256\": \"91dcf997fc2a090458320ff1fdde5b2ea169da1264a32f847eed3a82034072f4\",\n    \"gitBlob\": \"edbf722017c6c7a8f2de2ded7d56d747e9b93a26\"\n  },\n  \"originalSemanticReviewReplay\": 0\n}\n"
+    },
+    {
+      "name": "candidate/FULL.patch",
+      "bytes": 2309,
+      "sha256": "4eb04aaa0b57c937bb10e2cf548e087b196e64d70ed37ca4b62160a2013f2ba0",
+      "gitBlob": "1422c23acce17bc70a1dc886cba7f918d242fcc0",
+      "text": "diff --git a/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift b/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\nindex 6d8947865f802648e81d1256d4590b9d67a0ae7b..c558b1ccc947f8ddcd6501adb0049fbe8583cc58\n--- a/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\n+++ b/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\n@@ -7,6 +7,11 @@\n \n     static func redact(_ value: String) -> String {\n         var redacted = value\n+        redacted = redacted.replacingOccurrences(\n+            of: \"(?i)Bearer\\\\s+[A-Za-z0-9._~+/=-]+\",\n+            with: \"Bearer <redacted>\",\n+            options: .regularExpression\n+        )\n         for key in keys {\n             let pattern = \"(?i)(\\(NSRegularExpression.escapedPattern(for: key))\\\\s*[:=]\\\\s*)([^\\\\s,;]+)\"\n             redacted = redacted.replacingOccurrences(\n@@ -15,11 +20,6 @@\n                 options: .regularExpression\n             )\n         }\n-        redacted = redacted.replacingOccurrences(\n-            of: \"(?i)Bearer\\\\s+[A-Za-z0-9._~+/=-]+\",\n-            with: \"Bearer <redacted>\",\n-            options: .regularExpression\n-        )\n         return redacted\n     }\n }\ndiff --git a/AI_HLYTests/MCPLogRedactorOrderingTests.swift b/AI_HLYTests/MCPLogRedactorOrderingTests.swift\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..edbf722017c6c7a8f2de2ded7d56d747e9b93a26 100644\n--- /dev/null\n+++ b/AI_HLYTests/MCPLogRedactorOrderingTests.swift\n@@ -0,0 +1,25 @@\n+import Testing\n+@testable import AI_Hanlin\n+\n+@MainActor\n+@Suite(\"MCP log redaction ordering\")\n+struct MCPLogRedactorOrderingTests {\n+    @Test func masksBearerCredentialsBeforeGenericHeaderKeys() {\n+        let credential = \"MCP_ORDERING_FIXTURE_VALUE_123\"\n+        let messages = [\n+            \"before Authorization: Bearer \\(credential); after\",\n+            \"before authorization=bEaReR \\(credential); after\",\n+            \"before Bearer \\(credential); after\",\n+            \"before token=\\(credential); after\"\n+        ]\n+\n+        for message in messages {\n+            let redacted = MCPLogRedactor.redact(message)\n+\n+            #expect(!redacted.contains(credential))\n+            #expect(redacted.contains(\"<redacted>\"))\n+            #expect(redacted.hasPrefix(\"before \"))\n+            #expect(redacted.hasSuffix(\"; after\"))\n+        }\n+    }\n+}\n"
+    },
+    {
+      "name": "actual/R01-BRANCH-ABSENCE/REQUEST.json",
+      "bytes": 129,
+      "sha256": "8e032a827938709523510697e43f21eeb25319b3171bc57ab07bbfbbcfb7e9c3",
+      "gitBlob": "07004670e15769885123e4937e698d2ce5bc38fe",
+      "text": "{\n  \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\"\n}\n"
+    },
+    {
+      "name": "actual/R01-BRANCH-ABSENCE/PROVIDER.json",
+      "bytes": 629,
+      "sha256": "929fdc37b1bd92a54d1a68b22cde5c9ceb70e2eab86f02af7b921970af5aac8b",
+      "gitBlob": "47cd51d22561d8222ca1cb3f9fe45fd9c8877060",
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"GitHub API error 404: {\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/git/refs#get-a-reference\\\",\\\"status\\\":\\\"404\\\"}\"\n    }\n  ],\n  \"structuredContent\": {\n    \"error\": \"GitHub API error 404: {\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/git/refs#get-a-reference\\\",\\\"status\\\":\\\"404\\\"}\",\n    \"error_code\": \"NOT_FOUND\",\n    \"error_data\": {\n      \"message\": \"Not Found\",\n      \"documentation_url\": \"https://docs.github.com/rest/git/refs#get-a-reference\",\n      \"status\": \"404\"\n    }\n  },\n  \"isError\": true\n}\n"
+    },
+    {
+      "name": "actual/R01-BRANCH-ABSENCE/BOUNDARY.json",
+      "bytes": 211,
+      "sha256": "b9e0ac0ca38dd3eef1ad768189221c36716f2aa35df5b11b96ba7108ac8a5e21",
+      "gitBlob": "5e65b30a9100c7f2911afea49494e6d53e4aff4d",
+      "text": "{\n  \"once\": {\n    \"at\": \"2026-12-13T13:16:55.540Z\",\n    \"tool\": \"github_fetch\"\n  },\n  \"returned\": \"2026-12-13T13:16:55.943Z\",\n  \"qualified\": {\n    \"at\": \"2026-12-13T13:16:55.943Z\",\n    \"explicit404\": true\n  }\n}\n"
+    },
+    {
+      "name": "actual/W01-TREE/REQUEST.json",
+      "bytes": 509,
+      "sha256": "08edcf32332e228102252c4bfbccf2dc5279cc93d6c39d7937db33e54607c146",
+      "gitBlob": "8a0e678491ab2e99262fb20709deab3f114022a7",
+      "text": "{\n  \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n  \"base_tree_sha\": \"16a6add472d3a2ab022cfb9112d41adad2ffb51a\",\n  \"tree_elements\": [\n    {\n      \"path\": \"AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"sha\": \"c558b1ccc947f8ddcd6501adb0049fbe8583cc58\"\n    },\n    {\n      \"path\": \"AI_HLYTests/MCPLogRedactorOrderingTests.swift\",\n      \"mode\": \"100644\",\n      \"type\": \"blob\",\n      \"sha\": \"edbf722017c6c7a8f2de2ded7d56d747e9b93a26\"\n    }\n  ]\n}\n"
+    },
+    {
+      "name": "actual/W01-TREE/PROVIDER.json",
+      "bytes": 195,
+      "sha256": "046176cfd6e2e1b2e2a63b62fdcc47784c427b4ccae6f99df72a53d030ca87ef",
+      "gitBlob": "4d43801ecfbcdc580811a8cdff6834b10d537161",
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Action completed.\"\n    }\n  ],\n  \"structuredContent\": {\n    \"sha\": \"86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\"\n  },\n  \"isError\": false\n}\n"
+    },
+    {
+      "name": "actual/W01-TREE/BOUNDARY.json",
+      "bytes": 248,
+      "sha256": "69c2ec0b2bbbc5fc35d8e08b4713f1da48acedd968ca5ff8dc1c53a3964c92d1",
+      "gitBlob": "7c9a93c13159f09e90e9a1c18eada53854a11eca",
+      "text": "{\n  \"once\": {\n    \"at\": \"2026-12-13T13:16:55.943Z\",\n    \"tool\": \"github_create_tree\"\n  },\n  \"returned\": \"2026-12-13T13:16:56.528Z\",\n  \"qualified\": {\n    \"at\": \"2026-12-13T13:16:56.528Z\",\n    \"tree\": \"86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\"\n  }\n}\n"
+    },
+    {
+      "name": "actual/W02-COMMIT/REQUEST.json",
+      "bytes": 544,
+      "sha256": "4920cb3eefa1d77c608f8965e48c82cf52c20426e2629854cbe6ec69db700d3b",
+      "gitBlob": "3f642960bff16ffb68bbd8ebc73929594598bf4b",
+      "text": "{\n  \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n  \"parent_sha\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\",\n  \"tree_sha\": \"86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\",\n  \"message\": \"Restore the accepted MCP redactor ordering on c24\\n\\nReuse the exact original d72ab931 production correction and focused fixture with their original H/M/Root source acceptance. Preserve all other current-c24 source and tests.\\n\\nThe existing one-method/four-input regression remains AUTHORED_NOT_RUN; no compiler/native or broad credential-format claim.\"\n}\n"
+    },
+    {
+      "name": "actual/W02-COMMIT/PROVIDER.json",
+      "bytes": 195,
+      "sha256": "e9a76f5ba8327a033bf10bcd4d636a60ecf85cc55aabc936014f193d62ea6c49",
+      "gitBlob": "b474bd8cc397a3455c66fe38803c62484872ec5b",
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Action completed.\"\n    }\n  ],\n  \"structuredContent\": {\n    \"sha\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\"\n  },\n  \"isError\": false\n}\n"
+    },
+    {
+      "name": "actual/W02-COMMIT/BOUNDARY.json",
+      "bytes": 252,
+      "sha256": "e707cff6ac45853e73795d965ba43210a1fdd466c2b9ef4a9b0a21036b6fa4aa",
+      "gitBlob": "c7369c637b8766037a507b1d1e4f8fa9eb108b70",
+      "text": "{\n  \"once\": {\n    \"at\": \"2026-12-13T13:16:56.528Z\",\n    \"tool\": \"github_create_commit\"\n  },\n  \"returned\": \"2026-12-13T13:16:57.130Z\",\n  \"qualified\": {\n    \"at\": \"2026-12-13T13:16:57.130Z\",\n    \"commit\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\"\n  }\n}\n"
+    },
+    {
+      "name": "actual/R02-COMMIT/REQUEST.json",
+      "bytes": 121,
+      "sha256": "3499a519cf580f93135bb6df47d77e3e239b689b1f4ed13748c036456509a258",
+      "gitBlob": "c72b1819152336f05ec5086be8c64f1c7f8dcdb2",
+      "text": "{\n  \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/eb308367556eb8f68bfe2d9a94da0f8ce77554d0\"\n}\n"
+    },
+    {
+      "name": "actual/R02-COMMIT/PROVIDER.json",
+      "bytes": 3925,
+      "sha256": "6ee7473a82548c381b64e21fd530c4fbf693270504ba514f300c1826660b4ea2",
+      "gitBlob": "61b2a3f8c54abecb041b18b47a58b6b56834fb3f",
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Action completed.\"\n    }\n  ],\n  \"structuredContent\": {\n    \"content\": \"{\\\"sha\\\":\\\"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\\\",\\\"node_id\\\":\\\"C_kwDOTTRem9oAKGViMzA4MzY3NTU2ZWI4ZjY4YmZlMmQ5YTk0ZGEwZjhjZTc3NTU0ZDA\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/eb308367556eb8f68bfe2d9a94da0f8ce77554d0\\\",\\\"html_url\\\":\\\"https://github.com/davidpovarsky/hanlin-ai/commit/eb308367556eb8f68bfe2d9a94da0f8ce77554d0\\\",\\\"author\\\":{\\\"name\\\":\\\"davidpovarsky\\\",\\\"email\\\":\\\"davidpovarski1@gmail.com\\\",\\\"date\\\":\\\"2026-12-13T13:16:56Z\\\"},\\\"committer\\\":{\\\"name\\\":\\\"davidpovarsky\\\",\\\"email\\\":\\\"davidpovarski1@gmail.com\\\",\\\"date\\\":\\\"2026-12-13T13:16:56Z\\\"},\\\"tree\\\":{\\\"sha\\\":\\\"86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\\\"},\\\"message\\\":\\\"Restore the accepted MCP redactor ordering on c24\\\\n\\\\nReuse the exact original d72ab931 production correction and focused fixture with their original H/M/Root source acceptance. Preserve all other current-c24 source and tests.\\\\n\\\\nThe existing one-method/four-input regression remains AUTHORED_NOT_RUN; no compiler/native or broad credential-format claim.\\\",\\\"parents\\\":[{\\\"sha\\\":\\\"c24df5c267ed3a6df66066dea500d53fd86b029f\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/c24df5c267ed3a6df66066dea500d53fd86b029f\\\",\\\"html_url\\\":\\\"https://github.com/davidpovarsky/hanlin-ai/commit/c24df5c267ed3a6df66066dea500d53fd86b029f\\\"}],\\\"verification\\\":{\\\"verified\\\":false,\\\"reason\\\":\\\"unsigned\\\",\\\"signature\\\":null,\\\"payload\\\":null,\\\"verified_at\\\":null}}\",\n    \"title\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n    \"modified_date\": null,\n    \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n    \"display_url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n    \"display_title\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n    \"structuredContent\": {\n      \"title\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n      \"content\": \"{\\\"sha\\\":\\\"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\\\",\\\"node_id\\\":\\\"C_kwDOTTRem9oAKGViMzA4MzY3NTU2ZWI4ZjY4YmZlMmQ5YTk0ZGEwZjhjZTc3NTU0ZDA\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/eb308367556eb8f68bfe2d9a94da0f8ce77554d0\\\",\\\"html_url\\\":\\\"https://github.com/davidpovarsky/hanlin-ai/commit/eb308367556eb8f68bfe2d9a94da0f8ce77554d0\\\",\\\"author\\\":{\\\"name\\\":\\\"davidpovarsky\\\",\\\"email\\\":\\\"davidpovarski1@gmail.com\\\",\\\"date\\\":\\\"2026-12-13T13:16:56Z\\\"},\\\"committer\\\":{\\\"name\\\":\\\"davidpovarsky\\\",\\\"email\\\":\\\"davidpovarski1@gmail.com\\\",\\\"date\\\":\\\"2026-12-13T13:16:56Z\\\"},\\\"tree\\\":{\\\"sha\\\":\\\"86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\\\"},\\\"message\\\":\\\"Restore the accepted MCP redactor ordering on c24\\\\n\\\\nReuse the exact original d72ab931 production correction and focused fixture with their original H/M/Root source acceptance. Preserve all other current-c24 source and tests.\\\\n\\\\nThe existing one-method/four-input regression remains AUTHORED_NOT_RUN; no compiler/native or broad credential-format claim.\\\",\\\"parents\\\":[{\\\"sha\\\":\\\"c24df5c267ed3a6df66066dea500d53fd86b029f\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/c24df5c267ed3a6df66066dea500d53fd86b029f\\\",\\\"html_url\\\":\\\"https://github.com/davidpovarsky/hanlin-ai/commit/c24df5c267ed3a6df66066dea500d53fd86b029f\\\"}],\\\"verification\\\":{\\\"verified\\\":false,\\\"reason\\\":\\\"unsigned\\\",\\\"signature\\\":null,\\\"payload\\\":null,\\\"verified_at\\\":null}}\",\n      \"display_url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/eb308367556eb8f68bfe2d9a94da0f8ce77554d0\"\n    }\n  },\n  \"isError\": false\n}\n"
+    },
+    {
+      "name": "actual/R02-COMMIT/BOUNDARY.json",
+      "bytes": 273,
+      "sha256": "ffc19ae6eeb7860d732e1d82153d18ede17fe6781cb8f2fbb3f1151e0a4f2bbb",
+      "gitBlob": "d096125046a594fd77e6ffb8c84fd98e4c6dd008",
+      "text": "{\n  \"once\": {\n    \"at\": \"2026-12-13T13:16:57.130Z\",\n    \"tool\": \"github_fetch\"\n  },\n  \"returned\": \"2026-12-13T13:16:57.527Z\",\n  \"qualified\": {\n    \"at\": \"2026-12-13T13:16:57.527Z\",\n    \"exactCommit\": true,\n    \"soleParent\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\"\n  }\n}\n"
+    },
+    {
+      "name": "actual/R03-PRODUCTION/REQUEST.json",
+      "bytes": 200,
+      "sha256": "032bd7b522c1726738a6c3c636cd8c63fe33e1520d85a340b38f41f2be5bbb98",
+      "gitBlob": "05e1a291420a4d1799d6654f36702f4ae613b464",
+      "text": "{\n  \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n  \"path\": \"AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\",\n  \"ref\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n  \"encoding\": \"utf-8\"\n}\n"
+    },
+    {
+      "name": "actual/R03-PRODUCTION/PROVIDER.json",
+      "bytes": 1309,
+      "sha256": "701a4f30874621edfefa7c1d672e14869c3a29f39f799e09d221af51f7652bc9",
+      "gitBlob": "421e8ff40b03f8fbd119d1b090a3c22217620e29",
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Action completed.\"\n    }\n  ],\n  \"structuredContent\": {\n    \"content\": \"import Foundation\\n\\nenum MCPLogRedactor {\\n    private static let keys = [\\n        \\\"authorization\\\", \\\"bearer\\\", \\\"token\\\", \\\"api_key\\\", \\\"apikey\\\", \\\"secret\\\", \\\"password\\\", \\\"cookie\\\"\\n    ]\\n\\n    static func redact(_ value: String) -> String {\\n        var redacted = value\\n        redacted = redacted.replacingOccurrences(\\n            of: \\\"(?i)Bearer\\\\\\\\s+[A-Za-z0-9._~+/=-]+\\\",\\n            with: \\\"Bearer <redacted>\\\",\\n            options: .regularExpression\\n        )\\n        for key in keys {\\n            let pattern = \\\"(?i)(\\\\(NSRegularExpression.escapedPattern(for: key))\\\\\\\\s*[:=]\\\\\\\\s*)([^\\\\\\\\s,;]+)\\\"\\n            redacted = redacted.replacingOccurrences(\\n                of: pattern,\\n                with: \\\"$1<redacted>\\\",\\n                options: .regularExpression\\n            )\\n        }\\n        return redacted\\n    }\\n}\\n\",\n    \"encoding\": \"utf-8\",\n    \"sha\": \"c558b1ccc947f8ddcd6501adb0049fbe8583cc58\",\n    \"display_url\": \"https://github.com/davidpovarsky/hanlin-ai/blob/eb308367556eb8f68bfe2d9a94da0f8ce77554d0/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\",\n    \"display_title\": \"MCPLogRedactor.swift\"\n  },\n  \"isError\": false\n}\n"
+    },
+    {
+      "name": "actual/R03-PRODUCTION/BOUNDARY.json",
+      "bytes": 485,
+      "sha256": "472f998bb576db690152eda6093f9ed802af198cad12e44f4ceb18d611dbb77e",
+      "gitBlob": "872f94cabcf2b6ad3467372aab22cc0f3ae8a84f",
+      "text": "{\n  \"once\": {\n    \"at\": \"2026-12-13T13:16:57.527Z\",\n    \"tool\": \"github_fetch_file\"\n  },\n  \"returned\": \"2026-12-13T13:16:57.870Z\",\n  \"qualified\": {\n    \"at\": \"2026-12-13T13:16:57.870Z\",\n    \"wholePostimage\": {\n      \"bytes\": 801,\n      \"sha256\": \"52bd89bebb047891f2b74519beb8962b7b83b34696f5469c75c315cb46cc445f\",\n      \"gitBlob\": \"c558b1ccc947f8ddcd6501adb0049fbe8583cc58\"\n    },\n    \"serverSHA\": \"c558b1ccc947f8ddcd6501adb0049fbe8583cc58\",\n    \"originalFullInverseExact\": true\n  }\n}\n"
+    },
+    {
+      "name": "actual/R04-FIXTURE/REQUEST.json",
+      "bytes": 191,
+      "sha256": "a6857b1a73615b5a63d5911afe9cc60d99704242706feafd763b479ff41a1792",
+      "gitBlob": "19e03760ed121776a700dfa7341696f9a12b3f60",
+      "text": "{\n  \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n  \"path\": \"AI_HLYTests/MCPLogRedactorOrderingTests.swift\",\n  \"ref\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n  \"encoding\": \"utf-8\"\n}\n"
+    },
+    {
+      "name": "actual/R04-FIXTURE/PROVIDER.json",
+      "bytes": 1333,
+      "sha256": "2849e12d36d905d8f9492c0c46ef74c608a501a55d475abfd52ed91ea2b36aa9",
+      "gitBlob": "0d80ee05b8e4e69c9f20d47de66d2e1e29002c03",
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Action completed.\"\n    }\n  ],\n  \"structuredContent\": {\n    \"content\": \"import Testing\\n@testable import AI_Hanlin\\n\\n@MainActor\\n@Suite(\\\"MCP log redaction ordering\\\")\\nstruct MCPLogRedactorOrderingTests {\\n    @Test func masksBearerCredentialsBeforeGenericHeaderKeys() {\\n        let credential = \\\"MCP_ORDERING_FIXTURE_VALUE_123\\\"\\n        let messages = [\\n            \\\"before Authorization: Bearer \\\\(credential); after\\\",\\n            \\\"before authorization=bEaReR \\\\(credential); after\\\",\\n            \\\"before Bearer \\\\(credential); after\\\",\\n            \\\"before token=\\\\(credential); after\\\"\\n        ]\\n\\n        for message in messages {\\n            let redacted = MCPLogRedactor.redact(message)\\n\\n            #expect(!redacted.contains(credential))\\n            #expect(redacted.contains(\\\"<redacted>\\\"))\\n            #expect(redacted.hasPrefix(\\\"before \\\"))\\n            #expect(redacted.hasSuffix(\\\"; after\\\"))\\n        }\\n    }\\n}\\n\",\n    \"encoding\": \"utf-8\",\n    \"sha\": \"edbf722017c6c7a8f2de2ded7d56d747e9b93a26\",\n    \"display_url\": \"https://github.com/davidpovarsky/hanlin-ai/blob/eb308367556eb8f68bfe2d9a94da0f8ce77554d0/AI_HLYTests/MCPLogRedactorOrderingTests.swift\",\n    \"display_title\": \"MCPLogRedactorOrderingTests.swift\"\n  },\n  \"isError\": false\n}\n"
+    },
+    {
+      "name": "actual/R04-FIXTURE/BOUNDARY.json",
+      "bytes": 447,
+      "sha256": "bca1a7fe48cc45c8ad209db017d9e82ef75a61667dc045276f913adb7b51eea6",
+      "gitBlob": "12e1088b73b22eed26a8f0e0578b89eaca5cb00f",
+      "text": "{\n  \"once\": {\n    \"at\": \"2026-12-13T13:16:57.873Z\",\n    \"tool\": \"github_fetch_file\"\n  },\n  \"returned\": \"2026-12-13T13:16:58.269Z\",\n  \"qualified\": {\n    \"at\": \"2026-12-13T13:16:58.269Z\",\n    \"wholePostimage\": {\n      \"bytes\": 832,\n      \"sha256\": \"91dcf997fc2a090458320ff1fdde5b2ea169da1264a32f847eed3a82034072f4\",\n      \"gitBlob\": \"edbf722017c6c7a8f2de2ded7d56d747e9b93a26\"\n    },\n    \"serverSHA\": \"edbf722017c6c7a8f2de2ded7d56d747e9b93a26\"\n  }\n}\n"
+    },
+    {
+      "name": "actual/R05-COMPARE/REQUEST.json",
+      "bytes": 158,
+      "sha256": "b14d484540196857bc6ff46df5b1412056b49920b0639da6b8ce579da3dbd694",
+      "gitBlob": "9e66ed838ab8263257e25e93a37365ca5096af5f",
+      "text": "{\n  \"repo_full_name\": \"davidpovarsky/hanlin-ai\",\n  \"base\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\",\n  \"head\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\"\n}\n"
+    },
+    {
+      "name": "actual/R05-COMPARE/PROVIDER.json",
+      "bytes": 1520,
+      "sha256": "225fe014abffb75f3752c631589f68d433311ee04f32ddac102a11f9758d66ae",
+      "gitBlob": "274f58c1fc6c2f10f941479188b60e1df685da8b",
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Action completed.\"\n    }\n  ],\n  \"structuredContent\": {\n    \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n    \"base\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\",\n    \"head\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n    \"status\": \"ahead\",\n    \"ahead_by\": 1,\n    \"behind_by\": 0,\n    \"total_commits\": 1,\n    \"too_large\": null,\n    \"base_commit\": {\n      \"sha\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\",\n      \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/c24df5c267ed3a6df66066dea500d53fd86b029f\",\n      \"html_url\": \"https://github.com/davidpovarsky/hanlin-ai/commit/c24df5c267ed3a6df66066dea500d53fd86b029f\"\n    },\n    \"merge_base_commit\": {\n      \"sha\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\",\n      \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/c24df5c267ed3a6df66066dea500d53fd86b029f\",\n      \"html_url\": \"https://github.com/davidpovarsky/hanlin-ai/commit/c24df5c267ed3a6df66066dea500d53fd86b029f\"\n    },\n    \"files\": [\n      {\n        \"filename\": \"AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\",\n        \"status\": \"modified\",\n        \"additions\": 5,\n        \"deletions\": 5,\n        \"changes\": 10,\n        \"previous_filename\": null\n      },\n      {\n        \"filename\": \"AI_HLYTests/MCPLogRedactorOrderingTests.swift\",\n        \"status\": \"added\",\n        \"additions\": 25,\n        \"deletions\": 0,\n        \"changes\": 25,\n        \"previous_filename\": null\n      }\n    ]\n  },\n  \"isError\": false\n}\n"
+    },
+    {
+      "name": "actual/R05-COMPARE/BOUNDARY.json",
+      "bytes": 778,
+      "sha256": "29992bba6a06e5529af7d6c3c4976508c8d7fcee1f1d871083232e6024455d63",
+      "gitBlob": "2739738541391df26a2631b2c1cd2532697ee9e1",
+      "text": "{\n  \"once\": {\n    \"at\": \"2026-12-13T13:16:58.273Z\",\n    \"tool\": \"github_compare_commits\"\n  },\n  \"returned\": \"2026-12-13T13:16:58.870Z\",\n  \"qualified\": {\n    \"at\": \"2026-12-13T13:16:58.870Z\",\n    \"exactStatistics\": true,\n    \"files\": [\n      {\n        \"filename\": \"AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\",\n        \"status\": \"modified\",\n        \"additions\": 5,\n        \"deletions\": 5,\n        \"changes\": 10,\n        \"previous_filename\": null\n      },\n      {\n        \"filename\": \"AI_HLYTests/MCPLogRedactorOrderingTests.swift\",\n        \"status\": \"added\",\n        \"additions\": 25,\n        \"deletions\": 0,\n        \"changes\": 25,\n        \"previous_filename\": null\n      }\n    ],\n    \"productionWholeForwardInverse\": true,\n    \"strictWholeFixtureReadback\": true\n  }\n}\n"
+    },
+    {
+      "name": "actual/W03-NEW-BRANCH/REQUEST.json",
+      "bytes": 176,
+      "sha256": "ad91a46f964494b24052e4da7b9d17e678a00e762b3502c7473670f4e1a037f2",
+      "gitBlob": "c65b1010f4ffd399c44ec92d6fb62610f23f639f",
+      "text": "{\n  \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n  \"branch_name\": \"hanlin/plugin03-redactor-ordering-c24-8c41bf36\",\n  \"sha\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\"\n}\n"
+    },
+    {
+      "name": "actual/W03-NEW-BRANCH/PROVIDER.json",
+      "bytes": 204,
+      "sha256": "b944bb645ae739bf731ec3738f18071ab0953b20461beba04d70aea779f06f47",
+      "gitBlob": "b5f902f8f444fb59ed56b6162ae9c60390fee1d9",
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Action completed.\"\n    }\n  ],\n  \"structuredContent\": {\n    \"branch\": \"hanlin/plugin03-redactor-ordering-c24-8c41bf36\"\n  },\n  \"isError\": false\n}\n"
+    },
+    {
+      "name": "actual/W03-NEW-BRANCH/BOUNDARY.json",
+      "bytes": 258,
+      "sha256": "0cc0c217eca9948caf2419cb938b434730dd6d183e8bca7d9a0168999f09f80f",
+      "gitBlob": "3035e3ea24c2596ecab1a55ff9ccab3238c82268",
+      "text": "{\n  \"once\": {\n    \"at\": \"2026-12-13T13:16:58.870Z\",\n    \"tool\": \"github_create_branch\"\n  },\n  \"returned\": \"2026-12-13T13:16:59.896Z\",\n  \"qualified\": {\n    \"at\": \"2026-12-13T13:16:59.896Z\",\n    \"branch\": \"hanlin/plugin03-redactor-ordering-c24-8c41bf36\"\n  }\n}\n"
+    },
+    {
+      "name": "actual/R06-FINAL-REF/REQUEST.json",
+      "bytes": 129,
+      "sha256": "8e032a827938709523510697e43f21eeb25319b3171bc57ab07bbfbbcfb7e9c3",
+      "gitBlob": "07004670e15769885123e4937e698d2ce5bc38fe",
+      "text": "{\n  \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\"\n}\n"
+    },
+    {
+      "name": "actual/R06-FINAL-REF/PROVIDER.json",
+      "bytes": 1846,
+      "sha256": "57960a85615c6b06baafdf4acf7b07f3d6685a9860aca8f1478869e4a5b05b39",
+      "gitBlob": "55b2de502c743e8844e50bc3513294302a09f487",
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Action completed.\"\n    }\n  ],\n  \"structuredContent\": {\n    \"content\": \"{\\\"ref\\\":\\\"refs/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\\\",\\\"node_id\\\":\\\"REF_kwDOTTRem9oAOXJlZnMvaGVhZHMvaGFubGluL3BsdWdpbjAzLXJlZGFjdG9yLW9yZGVyaW5nLWMyNC04YzQxYmYzNg\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\\\",\\\"object\\\":{\\\"sha\\\":\\\"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\\\",\\\"type\\\":\\\"commit\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/eb308367556eb8f68bfe2d9a94da0f8ce77554d0\\\"}}\",\n    \"title\": \"plugin03-redactor-ordering-c24-8c41bf36\",\n    \"modified_date\": null,\n    \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\",\n    \"display_url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\",\n    \"display_title\": \"plugin03-redactor-ordering-c24-8c41bf36\",\n    \"structuredContent\": {\n      \"title\": \"plugin03-redactor-ordering-c24-8c41bf36\",\n      \"content\": \"{\\\"ref\\\":\\\"refs/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\\\",\\\"node_id\\\":\\\"REF_kwDOTTRem9oAOXJlZnMvaGVhZHMvaGFubGluL3BsdWdpbjAzLXJlZGFjdG9yLW9yZGVyaW5nLWMyNC04YzQxYmYzNg\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\\\",\\\"object\\\":{\\\"sha\\\":\\\"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\\\",\\\"type\\\":\\\"commit\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/eb308367556eb8f68bfe2d9a94da0f8ce77554d0\\\"}}\",\n      \"display_url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\"\n    }\n  },\n  \"isError\": false\n}\n"
+    },
+    {
+      "name": "actual/R06-FINAL-REF/BOUNDARY.json",
+      "bytes": 316,
+      "sha256": "0e8292a92adbfe7590812387526aa08cd520d39f33ff79a69de44e17b4908fbf",
+      "gitBlob": "e89f581c6c514e173fa3a66bc3dcd1558bae2107",
+      "text": "{\n  \"once\": {\n    \"at\": \"2026-12-13T13:16:59.896Z\",\n    \"tool\": \"github_fetch\"\n  },\n  \"returned\": \"2026-12-13T13:17:00.355Z\",\n  \"qualified\": {\n    \"at\": \"2026-12-13T13:17:00.355Z\",\n    \"ref\": \"refs/heads/hanlin/plugin03-redactor-ordering-c24-8c41bf36\",\n    \"commit\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\"\n  }\n}\n"
+    },
+    {
+      "name": "terminal/RELEASE-AND-LATER-ACK.json",
+      "bytes": 637,
+      "sha256": "898927662ddb0deca6b3a9b05ef160a1c381874ae44ec70d6b32297a37688c8a",
+      "gitBlob": "84a74dcaa1520902c5ccb84b3dcc0b852bbac499",
+      "text": "{\n  \"release\": {\n    \"status\": \"SOURCE_PUBLICATION_CLOSED\",\n    \"closedAt\": \"2026-12-13T13:17:00.355Z\",\n    \"branch\": \"hanlin/plugin03-redactor-ordering-c24-8c41bf36\",\n    \"commit\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n    \"tree\": \"86e8c3a65ef6a03cbba4b07322f8e071a2549c4e\",\n    \"parent\": \"c24df5c267ed3a6df66066dea500d53fd86b029f\",\n    \"calls\": 9,\n    \"sourceFiles\": 2,\n    \"tests\": 0,\n    \"native\": 0,\n    \"noMainAdoption\": true\n  },\n  \"laterACK\": {\n    \"at\": \"2026-12-13T13:17:21.969Z\",\n    \"commit\": \"eb308367556eb8f68bfe2d9a94da0f8ce77554d0\",\n    \"release\": \"2026-12-13T13:17:00.355Z\",\n    \"allNineCallsReturned\": true\n  }\n}\n"
+    }
+  ]
+}

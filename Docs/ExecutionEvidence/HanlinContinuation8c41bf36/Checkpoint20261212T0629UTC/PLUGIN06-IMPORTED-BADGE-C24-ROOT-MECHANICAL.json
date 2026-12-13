@@ -1,0 +1,143 @@
+{
+  "schema": "ROOT_BADGE_C24_TRANSPORT_QUALIFICATION_V1",
+  "atUTC": "2026-12-13T13:42:10.484Z",
+  "status": "MECHANICAL_CLEAR_REUSING_ORIGINAL_ROOT_SOURCE_CLEAR",
+  "candidate": {
+    "bytes": 939459,
+    "sha256": "d3a52c5ad2888ba6710b63a21135406fa6b769f6704b39ff0274c1ce8abe7544",
+    "gitBlob": "af946aad79f9b11b67dce5b4ce2def5a9a89aad1"
+  },
+  "originalPeer": {
+    "bytes": 4613,
+    "sha256": "a795d709fda67594278a1bb2653748c63c150e3a0331b0635c27ba10567a4a19",
+    "gitBlob": "f43cd22f73104dbe0db9ead77815520bdca815f8"
+  },
+  "sourceExact": true,
+  "wholeViewForwardInverse": true,
+  "newFileReconstructed": true,
+  "treeProof": [
+    {
+      "label": "UI",
+      "before": "188fe390b790e02cfe7a1bee49fa0d2fdb50a54a",
+      "after": "4722ded3047743872166882a9220b94023bac2ab",
+      "rows": [
+        17,
+        17
+      ],
+      "onlyAllowedChanges": true
+    },
+    {
+      "label": "AgentSkills",
+      "before": "90dd4786cc535061c1ad2f547fdcd5169617097b",
+      "after": "42b37d8a081261f05c826d17fe89dcd0df386983",
+      "rows": [
+        23,
+        23
+      ],
+      "onlyAllowedChanges": true
+    },
+    {
+      "label": "Downstream",
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "76fee8569e65e37e1c516eb30aa21379f3f7a009",
+      "rows": [
+        25,
+        25
+      ],
+      "onlyAllowedChanges": true
+    },
+    {
+      "label": "AI_HLY",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "c296748ee7bd6388e0dd8a8702e72f2bdc40c7cd",
+      "rows": [
+        23,
+        23
+      ],
+      "onlyAllowedChanges": true
+    },
+    {
+      "label": "Root",
+      "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "after": "13986042066c987eafe435cd6f243732b275a0fc",
+      "rows": [
+        55,
+        55
+      ],
+      "onlyAllowedChanges": true
+    },
+    {
+      "label": "Packages",
+      "before": "e4d4649c904f4110e89c565e136144796798c279",
+      "after": "50057b462fd9f9020c0f74c8d85e1eb42377fc6a",
+      "rows": [
+        25,
+        25
+      ],
+      "onlyAllowedChanges": true
+    },
+    {
+      "label": "Presentation",
+      "before": "db9b932d7f495756ac62c16c5db2e57bedf613b0",
+      "after": "a37942220ee95265cb1de77e818c99dea5759c65",
+      "rows": [
+        4,
+        4
+      ],
+      "onlyAllowedChanges": true
+    },
+    {
+      "label": "Sources",
+      "before": "c450e11010c00ef5a96d406a7eebbb53e9820b4e",
+      "after": "4c6004231b4ed2b545ae43d930a3ca1127e968fa",
+      "rows": [
+        12,
+        12
+      ],
+      "onlyAllowedChanges": true
+    },
+    {
+      "label": "Localization",
+      "before": "87dcc9f5b12f155ce2b572868ee11c01a180af88",
+      "after": "d86f0c7702db087153acc672c2e90cbd4f708fea",
+      "rows": [
+        9,
+        9
+      ],
+      "onlyAllowedChanges": true
+    },
+    {
+      "label": "Resources",
+      "before": "b0d1e3d3cff7c35a4fa61fc07fbdf87a73d9c09c",
+      "after": "439916d2651099b9108bb60f4192f204d98a3111",
+      "rows": [
+        70,
+        71
+      ],
+      "onlyAllowedChanges": true
+    }
+  ],
+  "all70ExistingResourcesPreserved": true,
+  "currentResourceDeclarationsExact": true,
+  "plan": {
+    "bytes": 45317,
+    "sha256": "e4e67e87141c38143643e5d9f3187d7bcd3e040ac8194264de1bb42d41017d44",
+    "gitBlob": "4ce2b293e4af30a8dbe7f7544851e1348d72c758"
+  },
+  "W01": {
+    "bytes": 34412,
+    "sha256": "ef8da4be40bb1f7cc7e017aa20dbe23e2e747959d3d961f049c6735c56f9bf0f",
+    "gitBlob": "6c6259984314284e3e841bc459fdb33a1e4d6c20"
+  },
+  "planCounts": {
+    "totalCalls": 9,
+    "readOnlyCalls": 6,
+    "sourceObjectOrBranchCreates": 3,
+    "entered": 0
+  },
+  "sourceSemanticReviewReplayed": false,
+  "ownerJoins": "PENDING Main/SDK actual current exact query",
+  "sourceCalls": 0,
+  "native": 0,
+  "tests": 0
+}

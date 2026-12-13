@@ -1,0 +1,81 @@
+{
+  "schema": "B_IMPORTED_BADGE_C24_EXACT_WRITER_DISPOSITION_REQUEST_V1",
+  "status": "PREPARED_SOURCE_CALLS_ZERO_CURRENT_WRITERS_NOT_ASSUMED",
+  "author": "/root/backlog_product",
+  "taskID": "1221194203688852",
+  "base": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "newBranch": "hanlin/skill-imported-badge-c24-8c41bf36",
+  "expectedRoot": "13986042066c987eafe435cd6f243732b275a0fc",
+  "originalCandidate": {
+    "bytes": 1388588,
+    "sha256": "24ce6202cd249ee24564fd54737e452563651dea46a075ced1834e9d8d51ae7d",
+    "gitBlob": "78f77d8a8ce950492bad6d74dd022ab7ed9923cd"
+  },
+  "originalSourcePeer": {
+    "bytes": 4613,
+    "sha256": "a795d709fda67594278a1bb2653748c63c150e3a0331b0635c27ba10567a4a19",
+    "gitBlob": "f43cd22f73104dbe0db9ead77815520bdca815f8",
+    "reviewer": "/root",
+    "verdict": "SOURCE_CLEAR",
+    "repeatReview": false
+  },
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 32181,
+        "sha256": "7e181465ecf18bb7dc6e18b4cd389cb72d420950c36245620b518d4557057a3a",
+        "gitBlob": "d3bede45743b10f3cef89de57a0edf9023fcafc7"
+      },
+      "after": {
+        "bytes": 32263,
+        "sha256": "aafdd79c39bbb6ed0c75a94563b047ab810c9cd2ae261dc831d1b1047e55d57d",
+        "gitBlob": "b55b071d1c4479ba5d28eaeeb5dd98dd4faf7d1b"
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillSourceLabels.xcstrings",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 632,
+        "sha256": "7b2ecefccb28646ecf9077bc9edfeb1f382233b0f6769dae99319b5cf33afa7b",
+        "gitBlob": "5e2163fab5d845ffef3080d6b4b5a0d9462f5159"
+      }
+    }
+  ],
+  "patchPin": {
+    "bytes": 1843,
+    "sha256": "6a4998f8a51fb10f9c7097fd5db028f913f2ad4cc0dbe81e1dd818d77be7148e",
+    "gitBlob": "f76223c346e057e7853d44288a15b39c127d65c5",
+    "files": 2,
+    "hunks": 2,
+    "additions": 31,
+    "deletions": 1
+  },
+  "fullPatch": "diff --git a/AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift b/AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift\nindex d3bede45743b10f3cef89de57a0edf9023fcafc7..b55b071d1c4479ba5d28eaeeb5dd98dd4faf7d1b\n--- a/AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift\n+++ b/AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift\n@@ -441,7 +441,7 @@\n                 text = SkillL10n.string(\"Custom\")\n                 color = .purple\n             case .imported:\n-                text = \"Imported\"\n+                text = String(localized: \"Imported\", table: \"SkillSourceLabels\", bundle: HanlinLocalization.bundle)\n                 color = .blue\n             case .builtin:\n                 text = SkillL10n.string(\"System\")\ndiff --git a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillSourceLabels.xcstrings b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillSourceLabels.xcstrings\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..5e2163fab5d845ffef3080d6b4b5a0d9462f5159\n--- /dev/null\n+++ b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillSourceLabels.xcstrings\n@@ -0,0 +1,30 @@\n+{\n+  \"sourceLanguage\": \"en\",\n+  \"strings\": {\n+    \"Imported\": {\n+      \"comment\": \"Source badge for an installed imported Skill.\",\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"Imported\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"מיובאת\"\n+          }\n+        },\n+        \"zh-Hans\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"已导入\"\n+          }\n+        }\n+      }\n+    }\n+  },\n+  \"version\": \"1.0\"\n+}\n",
+  "currentMapping": {
+    "viewWholePreimage": "Current c24 complete UI row17 matches original32181/d3bede, so the complete original before/after and all outside bytes carry exactly.",
+    "newTableAbsence": "Actual complete current Resources b0d1e3d3 has70 rows and no SkillSourceLabels.xcstrings. All70 are preserved; new table is632 bytes.",
+    "currentPackageRegistration": "Both actual current root5862804e/103503 and nestedc0e7dd3c/6639 retain original target Resources processing. Helper42cd9a75/829 and SkillL10n8cc7f1e4/11195 are unchanged.",
+    "separatePreview": "Actual dc83e288 preview is a separate c24 sibling, untouched by this proposal; no composed parent is asserted."
+  },
+  "publicationStatus": {
+    "originalLastPositive": "Original ledger9959 says source0/current two-path join pending; original Root peer gives source CLEAR.",
+    "boundedLaterLookup": "Root's held547-row evidence directory names only original proposal and peer; no later badge terminal. M retains no later publication/equivalent writer. This does not prove repository-wide absence.",
+    "newGuard": "Actual explicit404 of the exact NEW c24 proposal branch is required before any publication write."
+  },
+  "question": "For exactly these two paths/hunks at this stated source: does each actual current lane hold any active, pending, unpublished, or equivalent writer? Please reply explicit NONE or name the exact overlapping actor/branch/commit/hunk. No full-file approval, Main adoption, native grant, source-semantic review or tests are requested.",
+  "counts": {
+    "files": 2,
+    "hunks": 2,
+    "additions": 31,
+    "deletions": 1,
+    "sourcePublication": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0
+  }
+}

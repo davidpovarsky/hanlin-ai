@@ -1,0 +1,196 @@
+{
+  "schema": "HANLIN_CONTINUATION_APPEND_ONLY_UPDATE_V1",
+  "atUTC": "2026-12-13T13:43:23.351Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "parent": "51163767b3b56be5cc144787818609b7cb9bc010",
+  "baseTree": "e8b6e1c178fb2460fc958fa942da8504b9c334dc",
+  "priorDirectoryRows": 547,
+  "priorRowsPreserved": true,
+  "newFiles": [
+    {
+      "file": "PLUGIN03-GLOBAL-C24-ACTUAL-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-GLOBAL-C24-ACTUAL-PUBLICATION.json",
+      "pin": {
+        "bytes": 57819,
+        "sha256": "4664934b330efc4fbc2a9d47726c1fecca827b56528d94b2979a174ead84110f",
+        "gitBlob": "c8446c6a681d6c00e51b8df2572ee43aefdc33bb"
+      }
+    },
+    {
+      "file": "PLUGIN03-PRELOAD-C24-ACTUAL-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-PRELOAD-C24-ACTUAL-PUBLICATION.json",
+      "pin": {
+        "bytes": 65094,
+        "sha256": "82082364fdd80d926356cede57aeb39671ab7143d9de1ba2fcfb579c37d69fd7",
+        "gitBlob": "0979df8324993a05fd9ad34bf55aef6a11b12039"
+      }
+    },
+    {
+      "file": "PLUGIN03-TOOLS-C24-ACTUAL-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-TOOLS-C24-ACTUAL-PUBLICATION.json",
+      "pin": {
+        "bytes": 61558,
+        "sha256": "1fc7066fc84bf7e228a10952f283e82966cfb9bc5242b0f84b8e26d7601c9ed9",
+        "gitBlob": "a5912d8b9a65a0c63155dae18c1ddc8d3417c072"
+      }
+    },
+    {
+      "file": "PLUGIN03-LOGS-C24-ACTUAL-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-LOGS-C24-ACTUAL-PUBLICATION.json",
+      "pin": {
+        "bytes": 62385,
+        "sha256": "ac1a131fc007e97325bd890abb85efaedd6dad830edb54b7734ef227bd7220d7",
+        "gitBlob": "72779c5eaacd9f930e1492f8caef5f9b84fd8bac"
+      }
+    },
+    {
+      "file": "PLUGIN03-REDACTOR-C24-ACTUAL-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN03-REDACTOR-C24-ACTUAL-PUBLICATION.json",
+      "pin": {
+        "bytes": 42112,
+        "sha256": "ae21f427d2386ffc680eb24ab8f93d8cd59edd3e764606cde874038538f4cff3",
+        "gitBlob": "f4d3affe29f749b7e0cfb682f416ca60f000e844"
+      }
+    },
+    {
+      "file": "PLUGIN06-PREVIEW-C24-ACTUAL-PUBLICATION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN06-PREVIEW-C24-ACTUAL-PUBLICATION.json",
+      "pin": {
+        "bytes": 191481,
+        "sha256": "cd597f485f19d7774a566f1acb909ea1478764b1acdc56f5f128324d58cfbf12",
+        "gitBlob": "d392539fb8e6ecb724d154cb5f7af3a2181643de"
+      }
+    },
+    {
+      "file": "A2UI-TWELVE-TARGET-0CA-SOURCE-CONTROL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/A2UI-TWELVE-TARGET-0CA-SOURCE-CONTROL.json",
+      "pin": {
+        "bytes": 2454089,
+        "sha256": "689e200f44a215b18ac0e515134d4344c53ba391b911bfbb291f939a1c932797",
+        "gitBlob": "0ca6622ab3c8712541294467e9153786830027bf"
+      }
+    },
+    {
+      "file": "A2UI-TWELVE-TARGET-0CA-COMPACT-COURIER.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/A2UI-TWELVE-TARGET-0CA-COMPACT-COURIER.json",
+      "pin": {
+        "bytes": 167955,
+        "sha256": "1ab3ff1340326a4e7a5f64f4d5a0d2edcb3bb8470db40ef94008221363fdf446",
+        "gitBlob": "8ef63a02b4d1ece45897611a1c4e5b6a13fe5662"
+      }
+    },
+    {
+      "file": "A2UI-TWELVE-TARGET-0CA-SOLE-PEER.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/A2UI-TWELVE-TARGET-0CA-SOLE-PEER.json",
+      "pin": {
+        "bytes": 249648,
+        "sha256": "159ff74eaf411ba62a1be01b3188c686b47028728af0e2d44a480e6d95160329",
+        "gitBlob": "abbef51fd6dedd859426328453da627470f9347d"
+      }
+    },
+    {
+      "file": "A2UI-TWELVE-TARGET-0CA-AUTHOR-RECEPTION.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/A2UI-TWELVE-TARGET-0CA-AUTHOR-RECEPTION.json",
+      "pin": {
+        "bytes": 5565,
+        "sha256": "47fb3e6ecf8e6e7cb4b590ccba27896785f4d60dff88803c02ef17930e925c6c",
+        "gitBlob": "5f18a1591cf690a7fb5d214e9d0a03b7fcb230e5"
+      }
+    },
+    {
+      "file": "MINI-SOURCE03-ORIGINAL-CAPTURE-HELPERS.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINI-SOURCE03-ORIGINAL-CAPTURE-HELPERS.json",
+      "pin": {
+        "bytes": 156766,
+        "sha256": "4f1907f9ea3975d545b94de2e9f937bf9926ec0b28249738e5de537ecde7bd76",
+        "gitBlob": "474c067c80380e13369700f78ecc773b8b8ae27e"
+      }
+    },
+    {
+      "file": "MINI-SOURCE03-ORIGINAL-IMPORT-DEPENDENCIES.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/MINI-SOURCE03-ORIGINAL-IMPORT-DEPENDENCIES.json",
+      "pin": {
+        "bytes": 104145,
+        "sha256": "b6cb4dfe3eb3d8864f2b36a3c92c8d49dc6041122a2a0b9b5767b491b5d2f91b",
+        "gitBlob": "d9891a6ba4a75dd961eb930f58e9a1b9fa65a8a0"
+      }
+    },
+    {
+      "file": "LOCAL-H1-CHATML-ORIGINAL-PUBLICATION-READY.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/LOCAL-H1-CHATML-ORIGINAL-PUBLICATION-READY.json",
+      "pin": {
+        "bytes": 104486,
+        "sha256": "55b7257e31b6933d8109734232ffa9974eef899f427a3454b6364217d03ea348",
+        "gitBlob": "ae5c24aa732899a73cc3ad19195a3689577ebea5"
+      }
+    },
+    {
+      "file": "LOCAL-H2-DOGENERATE-ORIGINAL-PUBLICATION-READY.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/LOCAL-H2-DOGENERATE-ORIGINAL-PUBLICATION-READY.json",
+      "pin": {
+        "bytes": 144110,
+        "sha256": "24287883548347bf31b2d14edd54cb8bded92797e720c348786413916a754466",
+        "gitBlob": "522e5d11d5d45d2f5efa4461ccfdb59a3cf15981"
+      }
+    },
+    {
+      "file": "ENGINE-H3-FINALWAIT-ORIGINAL-PUBLICATION-READY.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/ENGINE-H3-FINALWAIT-ORIGINAL-PUBLICATION-READY.json",
+      "pin": {
+        "bytes": 299148,
+        "sha256": "3628f775e3bb0d340f48695b363788865a00ee90873c3368705efa742e707ff4",
+        "gitBlob": "0519e72e9fc9c8b694400b7c2aab4beda0e91874"
+      }
+    },
+    {
+      "file": "PLUGIN06-IMPORTED-BADGE-C24-CANDIDATE.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN06-IMPORTED-BADGE-C24-CANDIDATE.json",
+      "pin": {
+        "bytes": 939459,
+        "sha256": "d3a52c5ad2888ba6710b63a21135406fa6b769f6704b39ff0274c1ce8abe7544",
+        "gitBlob": "af946aad79f9b11b67dce5b4ce2def5a9a89aad1"
+      }
+    },
+    {
+      "file": "PLUGIN06-IMPORTED-BADGE-C24-OWNER-QUERY.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN06-IMPORTED-BADGE-C24-OWNER-QUERY.json",
+      "pin": {
+        "bytes": 5751,
+        "sha256": "6f32915e0606980433c02ca020d8c452e715ad793c4408618b41fb1963b0e368",
+        "gitBlob": "20dbd5406a7acf1bc37a8b025e58a4942a5ed3d3"
+      }
+    },
+    {
+      "file": "PLUGIN06-IMPORTED-BADGE-C24-ROOT-MECHANICAL.json",
+      "path": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC/PLUGIN06-IMPORTED-BADGE-C24-ROOT-MECHANICAL.json",
+      "pin": {
+        "bytes": 3757,
+        "sha256": "0a299a918732078bfef15f7da7158eb9af6a1e83279827d82bdb5b1d6a4d47bd",
+        "gitBlob": "4d31e32f093aae66e1bb531d8f70aa11e85bd102"
+      }
+    }
+  ],
+  "outcomes": {
+    "pluginPublication": "Six isolated c24 commits actually created and qualified; complete full request/provider/patch records retained.",
+    "pluginCommits": [
+      "e5aaee6a34385088d89918579b8c17f8b1003cb0",
+      "ffaaeaf210901de84731ca22770537be532d830e",
+      "85d03754faa515aba9fea55e3dd38cb1c1a11119",
+      "54156d3db38820ec7b92136b4ae385d5b080efd1",
+      "eb308367556eb8f68bfe2d9a94da0f8ce77554d0",
+      "dc83e2888b52d3dad37b9e3ba44d96033d8c82b4"
+    ],
+    "A2UI": "Exact0ca82 records/2186790 aggregate reconstructed from held95ad and one compact courier. Sole source/control peer and author reception complete; all6native phases NOT_RUN.",
+    "nativeImports": "Exact original22e capture/termination plus four immediate import dependencies recovered; no host import or native invocation.",
+    "H1H2H3": "Original source and sole peers reused, original new-branch publication plans prepared; current owner joins pending.",
+    "ImportedBadge": "Only current-base transport mechanically qualified with all10trees and70existing resources. Original Root source semantic peer reused; publication not entered."
+  },
+  "limits": [
+    "No Main or UI Lab adoption.",
+    "No compiler/test/native result is created by this evidence append.",
+    "Source03 installation and native archive remain independently unentered pending actual current windows and bindings.",
+    "No TestFlight upload or acceptance claimed.",
+    "Private operational contexts, credentials, account data and raw mailbox/Asana/Gmail providers are excluded."
+  ]
+}
