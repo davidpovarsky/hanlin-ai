@@ -107,6 +107,9 @@ public enum HanlinWidgetActionExecutor {
             environment["settings"] = try HanlinWidgetJSON.value((instance?.settings ?? [:]).mapValues { $0.toAny() })
             environment["family"] = .string(widget.family)
             environment["widgetFamily"] = .string(widget.family)
+            if let placementParameter = context.placementParameter {
+                environment["widget-param"] = .string(placementParameter)
+            }
             if context.environment["liveActivity"] == .bool(true) {
                 environment["presentation"] = nil
                 environment["liveActivity"] = .bool(true)
