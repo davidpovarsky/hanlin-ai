@@ -1,0 +1,184 @@
+{
+  "schema": "ROOT_TEXTSTUDIO_TWO_ORIGINAL_FILES_INTEGRATION_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receiver": "cddb8859a161d82a9d0cc261fe8377c1229b055f",
+  "receiverTree": "afe9177d40c71e42b879ed59e5c2cf2cd50cdbbc",
+  "authorities": {
+    "originalFixture": "438a4038f70993229e7e1653cb9b63413dd4f090",
+    "originalFixtureTerminal": "74ef695d2a1c6bf7979e4f13d1d3ff2e91b29574",
+    "viewSource": "ca9879049b4980302ea0c13fefe46ba4584d7ffe",
+    "independentCurrentComposition": "33f8739a93434a4e210ad56c59162a27fa1caf27"
+  },
+  "mechanics": {
+    "terminalEntries": 27,
+    "totalBytes": 313891,
+    "fixture": {
+      "newFile": true,
+      "hunks": 1,
+      "adds": 176,
+      "dels": 0,
+      "bytes": 6970,
+      "git": "7657eb3b96a567ce1381f0665ab9165f823d0133",
+      "wholeCreation": true,
+      "inverse": "Verify all176 postimage lines and remove only formerly absentpath",
+      "checkerNote": "Existing modified-file strict parser rejects zero-start creation; no source mutation. Complete original creation metadata and all176 addedlines independently replayed exactly."
+    },
+    "view": {
+      "hunks": 4,
+      "adds": 6,
+      "dels": 5,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    "trees": [
+      {
+        "path": "AI_HLYUITests",
+        "before": "bb251a2033b0988497fc2b0a5fc42388a8ddc09b",
+        "after": "e476ea02c8939092fba92f02df9bbced4e2511bb"
+      },
+      {
+        "path": "Packages",
+        "before": "873fe2edfa2eeba2f1cb6377ce1c5e81f54165a5",
+        "after": "5e5e8574133846b9d56a2f47991dd46d9cec37cf"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp",
+        "before": "cf47eca70758d8cca99bddc86fbc7da311df79ae",
+        "after": "2cad215a9077ab3f89f5b2ecc9a445897290a7ad"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources",
+        "before": "c9623888ad8f2f722214f5e5fd2f6e33c622144a",
+        "after": "716e8b1bfc1abea481a72489bacb98efe3c4fab7"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp",
+        "before": "593d828afecc9d48f89605101ea7f91eec0e9bf6",
+        "after": "880f72bdbab196d226376d5d960cec33ac72698c"
+      }
+    ],
+    "computedProductOnlyRoot": "8b4042fba2aec6f53850dc432925a2d3b9bda96d",
+    "preserveAI_HLY": "5695376af6eb7714e6fcfe64af7e32a51ed97b90",
+    "preserveEvidenceBase": "2604dd9b243c8cbcba6a1ab585773c256e382125"
+  },
+  "sourceBehavior": {
+    "viewReuse": {
+      "M5": "The original48-byte Copy accessibilityLabel insertion retains its Button action, performInputAction/inputEpoch and original disabled(draft.isEmpty) predicate.",
+      "M2": "The original three TransformView hunks distinguish nil pending output from completed empty String, retain the original result actions/service/default trimWhitespace and use nil in the original initialTransform trigger.",
+      "preserved": "Only the original four hunks are applied. All original remaining production bytes, manifests, lock, tests, model defaults, instance/editor and input epoch mechanisms remain exact.",
+      "nativeStatus": "Compiler/UI/accessibility/native NOT_RUN; existing component peer source claims only, no new result inherited."
+    },
+    "fixtureMethods": [
+      "testStandaloneCopyLabelAndClipboardRoundTrip",
+      "testCompletedEmptyTransformExposesResultActions"
+    ],
+    "route": "Original shipping com.itorah.hanlinminiapps app, real Apps catalog search/card, ordinary registered standalone TextStudio editor. English app launch arguments and HANLIN_UNIT_TEST_HOST=0 are authored source, not observed launch results.",
+    "firstCase": "The original case checks unique Copy label and empty disabled state, enters a fresh UUID-bearing value, then performs actual Copy/Clear/Paste and requires the exact editor string.",
+    "secondCase": "The original case enters exact whitespace-only text, observes pending transform with no result actions, invokes original default trim-whitespace, requires both completed-empty actions enabled and pending placeholder absent, then replaces the draft and requires actual empty editor text.",
+    "preserved": "All original fixture6970 bytes remain exact. The View changes only its original Copy label and nil-versus-completed-empty output representation; actions, service/default model, inputEpoch and instance editor mechanisms remain exact.",
+    "requiredCaptures": [
+      {
+        "selector": "AI_HLYUITests/HanlinTextStudioUITests/testStandaloneCopyLabelAndClipboardRoundTrip",
+        "name": "Text Studio Copy available",
+        "constructor": "XCTAttachment(screenshot: mini.screenshot())",
+        "lifetime": "keepAlways"
+      },
+      {
+        "selector": "AI_HLYUITests/HanlinTextStudioUITests/testStandaloneCopyLabelAndClipboardRoundTrip",
+        "name": "Text Studio Copy available accessibility",
+        "constructor": "XCTAttachment(string: mini.debugDescription)",
+        "lifetime": "keepAlways"
+      },
+      {
+        "selector": "AI_HLYUITests/HanlinTextStudioUITests/testStandaloneCopyLabelAndClipboardRoundTrip",
+        "name": "Text Studio same-app clipboard round trip",
+        "constructor": "XCTAttachment(screenshot: mini.screenshot())",
+        "lifetime": "keepAlways"
+      },
+      {
+        "selector": "AI_HLYUITests/HanlinTextStudioUITests/testStandaloneCopyLabelAndClipboardRoundTrip",
+        "name": "Text Studio same-app clipboard round trip accessibility",
+        "constructor": "XCTAttachment(string: mini.debugDescription)",
+        "lifetime": "keepAlways"
+      },
+      {
+        "selector": "AI_HLYUITests/HanlinTextStudioUITests/testCompletedEmptyTransformExposesResultActions",
+        "name": "Text Studio completed empty result actions",
+        "constructor": "XCTAttachment(screenshot: mini.screenshot())",
+        "lifetime": "keepAlways"
+      },
+      {
+        "selector": "AI_HLYUITests/HanlinTextStudioUITests/testCompletedEmptyTransformExposesResultActions",
+        "name": "Text Studio completed empty result actions accessibility",
+        "constructor": "XCTAttachment(string: mini.debugDescription)",
+        "lifetime": "keepAlways"
+      }
+    ],
+    "conditionalTearDown": "The original final-state screenshot and failure AX are conditional and cannot replace any of the six mandatory per-case captures.",
+    "captureImplementation": "Original captureState creates a screenshot attachment and a debugDescription attachment with keepAlways. It does not export a Snippet-style same-byte case sidecar or a case-to-export manifest.",
+    "outOfScope": [
+      "initialTransform-specific scenarios",
+      "synthetic throwing-service/error state",
+      "document-instance behavior",
+      "VoiceOver speech or visual judgement",
+      "new capture/export schema",
+      "new runtime or simulator route"
+    ]
+  },
+  "acceptance": {
+    "syntax": "NOT_RUN",
+    "compiler": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "native": "NOT_RUN",
+    "actualCasePassedRecords": null,
+    "actualExportAssociation": null,
+    "exactSelectors": [
+      "AI_HLYUITests/HanlinTextStudioUITests/testStandaloneCopyLabelAndClipboardRoundTrip",
+      "AI_HLYUITests/HanlinTextStudioUITests/testCompletedEmptyTransformExposesResultActions"
+    ],
+    "expectedCount": 2,
+    "runnerPlan": {
+      "name": "miniapp_textstudio_copy_empty_os",
+      "frozenPlan": "0e02ac9f0c3dc2aefbf03b9e521db894a0b31d56",
+      "receivingRunner": "c146fdebe3a372b263ba1a92ee897435769c4f9f",
+      "status": "Separate held source plan; not an operative acceptance route created by this intake."
+    },
+    "required": [
+      "Root adopts the exact original View and fixture into one source cohort.",
+      "Original paired product build/install and appropriate native owner/resource admission.",
+      "Exactly the two requested case records with Passed; no extras, skips, failures or count-only substitution.",
+      "A qualified original result/attachment contract must associate all six names with their owning case and actual retained exported bytes. Main currently holds no exact-case witness; generic parser qualification can be separate later work."
+    ],
+    "noBorrowedCredit": [
+      "No prior native paired cases or portable32 results count as these two cases.",
+      "No earlier presence-only verifier success supplies per-case Passed or attachment association.",
+      "No retained SDK ActionsLab products belong to this Hanlin companion source cohort."
+    ],
+    "producerNote": "No generated output is authored or claimed current here. Source-only fixture membership does not imply generated-source or native-product acceptance."
+  },
+  "limits": "Source integration only. No Swift compilation, UI/native execution, simulator, attachment export or Main/release adoption occurred.",
+  "sourcePaths": [
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+      "before": {
+        "git": "24b87eb9761bd8aed65007d999834c9b79dcc33d",
+        "bytes": 36963,
+        "sha256": "03c6f8009ef717263b08fa499cc245c6f8aa1bccef21e266e7219620827d3e5f"
+      },
+      "after": {
+        "git": "f4ae022cc4e571e8fc1fa8c7cbdd2cc08e038944",
+        "bytes": 36992,
+        "sha256": "8f19a7b3ccbb620162c1ca95ef8bde72b479ecc3757a57c04147404f1cd7e01f"
+      }
+    },
+    {
+      "path": "AI_HLYUITests/HanlinTextStudioUITests.swift",
+      "before": null,
+      "after": {
+        "git": "7657eb3b96a567ce1381f0665ab9165f823d0133",
+        "bytes": 6970,
+        "sha256": "14da145e8f9c60d8296d76a07e1dce919f91e2a1c8059dcba0da42d02614d061"
+      }
+    }
+  ]
+}
