@@ -1,0 +1,26 @@
+{
+  "schema": "ROOT_A2UI_FIXTURE_AUTHOR_PEER_CONSUMPTION_V1",
+  "atUTC": "2026-12-13T01:13:12Z",
+  "candidate": {
+    "bytes": 195376,
+    "sha256": "40de670315f681608895d683426569ee8b811403bbae84e1af87e2c2ed10f4bb",
+    "gitBlob": "eeef5b51f74f3bbdde349af4b3d4d4b419712f53"
+  },
+  "peer": {
+    "bytes": 124929,
+    "sha256": "0d5155c8170fb56bedc1d814cbc42adf3101a044f9baf46428ee43cf0df3157c",
+    "gitBlob": "89f37c2dfe99c1ff755ade85a7869ee62f11acd2"
+  },
+  "records": 13,
+  "aggregate": 111240,
+  "allPinsExact": true,
+  "fullHandoffFindingsMechanicalParentAPIRead": true,
+  "sourceVerdict": "SOURCE_CLEAR_NO_CORRECTION",
+  "appLines": 296,
+  "appTerminalLF": true,
+  "appBlob": "f49b92b05db7da8050fd1b0a6a549a1ec12fcf93",
+  "limits": "Compiler/native/manual12 NOT_RUN. Original27 not replayed. Graph/runner/owner joins remain separate; after-tree input was summary and peer independently reconstructed full tables.",
+  "sourceCallsEntered": 0,
+  "clockGranularity": "Original clock observation, seconds",
+  "history": "The earlier local preparation used a minute label; this actual consumption timestamp supersedes that unexported label."
+}
