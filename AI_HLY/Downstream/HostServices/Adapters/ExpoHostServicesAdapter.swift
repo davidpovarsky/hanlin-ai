@@ -218,7 +218,7 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
         if output.isEmpty, let val = result.value {
             switch val {
             case let .string(s): return s
-            case let .number(n): return n.truncatingRemainder(dividingBy: 1) == 0 ? String(Int64(n)) : String(n)
+            case let .number(n): return Int64(exactly: n).map { String($0) } ?? String(n)
             case let .boolean(b): return String(b)
             case .null: return "null"
             default: break

@@ -281,6 +281,7 @@ final class MiniAppsStudioProject {
     func validate() async {
         guard !isBusy else { return }
         isBusy = true
+        report = nil
         defer { isBusy = false }
         do {
             try save()
@@ -297,6 +298,7 @@ final class MiniAppsStudioProject {
     func build() async -> URL? {
         guard !isBusy else { return nil }
         isBusy = true
+        report = nil
         defer { isBusy = false }
         do {
             try save()

@@ -443,6 +443,7 @@ private struct HanlinTriggerPreviewView: View {
                     value: $event) { key, valid in
                         if valid { invalidFields.remove(key) } else { invalidFields.insert(key) }
                         result = nil
+                        error = nil
                     }
                 Button(text("trigger.evaluate")) {
                     do { result = try HanlinTriggerEditing.preview(definition, event: event); error = nil }
