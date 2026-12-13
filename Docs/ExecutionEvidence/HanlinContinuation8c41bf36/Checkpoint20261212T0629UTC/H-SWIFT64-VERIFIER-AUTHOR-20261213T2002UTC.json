@@ -1,0 +1,82 @@
+{
+  "schema": "H_SWIFT_TESTING64_FULL_SOLE_PEER_AND_ACTUAL_OFFLINE_RUN_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_NO_CORRECTION_EIGHT_NEW_SYNTHETIC_METHODS_PASS_NO_PRODUCT_ACCEPTANCE",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root",
+  "receivedAtUTC": "2026-12-13T19:52:35.427Z",
+  "candidate": {
+    "bytes": 1004103,
+    "sha256": "1d4f1c6b65f0758b947e5071c4a5497b391aada2e66af6d17591f8c0383891f5",
+    "gitBlob": "f8e353ec037e298f7d3db0e5f9c1f42591f30677"
+  },
+  "producerSupplement": {
+    "bytes": 130596,
+    "sha256": "bd2431e140dacc25a23183fa89e5f299b3cda56a93e6cb95e34ef0bd221be449",
+    "gitBlob": "ddd1de39a6157ec0d95d31beae54fe33619c2550"
+  },
+  "peer": {
+    "bytes": 13413,
+    "sha256": "42591f21c5b221d7d769fabe685f860fe1eefcb305f7ebaee8da55120f6e2f44",
+    "gitBlob": "be21413a0f170c67dc9cda54dd75e3459c660003"
+  },
+  "completePeerConsumed": true,
+  "outerPinExact": true,
+  "fullSourceFindingsAndOriginalProducerScopeConsumed": true,
+  "sourceCorrectionRequested": false,
+  "actualRun": {
+    "operator": "/root",
+    "startedAtUTC": "2026-12-13T19:44:43.596779+00:00",
+    "finishedAtUTC": "2026-12-13T19:44:43.632693+00:00",
+    "elapsedSeconds": 0.035916740001994185,
+    "returnCode": 0,
+    "testMethodsRun": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "provenance": "SYNTHETIC_VERIFIER_ONLY",
+    "runs": 1,
+    "sourcePins": {
+      "test_swift_testing64_events.py": {
+        "bytes": 14620,
+        "sha256": "4d739e23e030a704a874c71013feac5a6d23c8206cb4e904414425701c7b9aa4"
+      },
+      "verify_swift_testing64_events.py": {
+        "bytes": 20719,
+        "sha256": "f83976c22bb257d8ecc3efc1e84c1a8b821b648a76a678022329fff2daf9db6b"
+      }
+    },
+    "declaredVerifierCalls": 37,
+    "declaredExplicitDiscoveryBinds": 4,
+    "invocationCountsInstrumented": false
+  },
+  "chronology": "Original f8 source/fixture authored NOT_RUN remains immutable. Root's one later selected offline execution is accepted as its own actual event. H's c50 packet records verifier review pending as known at authoring; this reception supplies the later-received actual qualification without rewriting its source or granting host entry.",
+  "acceptedLimits": [
+    "Stable producer identifies aggregate per-method counts, not independent argument tuples.",
+    "Filtered functions have no execution Step. Synthetic-suite descendant locations can vary; selected cohort suites are explicit @Suite and actual metadata must still bind.",
+    "No Swift product, compiler/native, source-ref or host admission is supplied by these eight offline tests.",
+    "The unchanged202166 caller remains test-blocked; separatec50 integration is under Root's sole review and all live bindings remain unissued.",
+    "Do not rerun the eight accepted synthetic methods absent a concrete subsequent source change."
+  ],
+  "knownDependencyForFutureBinding": {
+    "verifierSourcePeer": "be21413a0f170c67dc9cda54dd75e3459c660003",
+    "verifierSyntheticReceipt": "be21413a0f170c67dc9cda54dd75e3459c660003",
+    "verifierPin": {
+      "bytes": 20719,
+      "sha256": "f83976c22bb257d8ecc3efc1e84c1a8b821b648a76a678022329fff2daf9db6b",
+      "gitBlob": "004422b7961025209b6a8cd141a958efcee09cdd"
+    },
+    "captureIntegrationPeer": null,
+    "installedProducer": null,
+    "product": null,
+    "discovery": null,
+    "runtimeOwnerResourceWindow": null
+  },
+  "counts": {
+    "immutablePeerReads": 1,
+    "repeatedSourceReview": 0,
+    "HsyntheticTests": 0,
+    "HproductTests": 0,
+    "Hhost": 0,
+    "Hcompiler": 0
+  }
+}

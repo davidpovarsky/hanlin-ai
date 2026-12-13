@@ -1,0 +1,196 @@
+{
+  "schema": "HANLIN_CONTINUATION_SOURCE_EVIDENCE_INDEX_V1",
+  "createdAtUTC": "2026-12-13 20:03:11 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "previous": {
+    "head": "70e53ea24857f9198c5b4287a908d6e8a8927f9e",
+    "tree": "e0c4043970e4ae4672186a7dd64cde189a6a2e90",
+    "rows": 734,
+    "index": {
+      "bytes": 6142,
+      "sha256": "b8830fa8e5b158f391922751f140296dd4f792ad2a3287a5f18db9eaea90d800",
+      "gitBlob": "b343e930360e7fc6e63cee2f933d7406506408ec"
+    }
+  },
+  "directory": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "preservedAllPreviousEntries": true,
+  "newSourcePublications": {
+    "Studio": {
+      "terminal": {
+        "bytes": 189449,
+        "sha256": "3a8ab98ecbd3e211ef3d87789959fb1f1cc71d2f217c6ba0cb3edcd8bcef72a2",
+        "gitBlob": "414b51a9b43d2e80df924f728d0a0a096453b0c9"
+      },
+      "commit": "2bad1d32f39111cb12d3cda61611d5a91efcd5f1",
+      "tree": "4dc4afe79c21cd8f09b4b2220e59f11df07b251b",
+      "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+      "branch": "hanlin/studio-report-admission-54-8c41bf36",
+      "calls": 8,
+      "actualAbsence": true,
+      "actualCommitWholeFilePatchFinalRef": true,
+      "sourceReplayed": false,
+      "tests": 0,
+      "closedAt": "2026-12-13T19:57:46.614Z"
+    },
+    "TextStudio": {
+      "terminal": {
+        "bytes": 359328,
+        "sha256": "33745fe4c6f17e2309041b10d750473af4164011a38d0e49a5647218ce814836",
+        "gitBlob": "74ef695d2a1c6bf7979e4f13d1d3ff2e91b29574"
+      },
+      "commit": "438a4038f70993229e7e1653cb9b63413dd4f090",
+      "tree": "65c9803c05b3616a158f9500e010daa8ab451022",
+      "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+      "branch": "hanlin/textstudio-copy-empty-ui-54e690-8c41bf36",
+      "calls": 9,
+      "actualAbsence": true,
+      "allRequestsExact": true,
+      "actualCommitTreeWholeFilePatchFinalRef": true,
+      "sourceReplayed": false,
+      "tests": 0,
+      "closedAt": "2026-12-13T19:54:54.142Z"
+    },
+    "Agent10": {
+      "terminal": {
+        "bytes": 297582,
+        "sha256": "b353ee9dcc40a9648ac2c272dbbd74505ba64b9e0a7f986d93bc9c682db8e0d8",
+        "gitBlob": "e19aaacfeb555045c8b4a176ae4a072353bed290"
+      },
+      "commit": "2301207f9cfa62e06930dee7990ea7ad81f03def",
+      "tree": "d2c6706d68391dd6651fa2935391c694954f1337",
+      "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+      "branch": "hanlin/agent10-child-revision-pin-feedback-54-8c41bf36",
+      "calls": 9,
+      "actualAbsenceChecks": 2,
+      "actualCommitWholeFilePatchFinalRef": true,
+      "sourceReplayed": false,
+      "tests": 0,
+      "closedAt": "2026-12-13T19:59:47.968Z"
+    }
+  },
+  "sourceOnlyScope": "Three isolated source branches. No Main or UI Lab integration, product/native test, signing or upload. H verifier has exactly8 NEW offline synthetic methods PASS; separate capture caller has one AST-only grammar check. Native/physical acceptance remains independent.",
+  "artifacts": [
+    {
+      "filename": "H-SWIFT64-VERIFIER-20261213T2002UTC.json",
+      "bytes": 1004103,
+      "sha256": "1d4f1c6b65f0758b947e5071c4a5497b391aada2e66af6d17591f8c0383891f5",
+      "gitBlob": "f8e353ec037e298f7d3db0e5f9c1f42591f30677"
+    },
+    {
+      "filename": "H-SWIFT64-PRODUCER-SUPPLEMENT-20261213T2002UTC.json",
+      "bytes": 130596,
+      "sha256": "bd2431e140dacc25a23183fa89e5f299b3cda56a93e6cb95e34ef0bd221be449",
+      "gitBlob": "ddd1de39a6157ec0d95d31beae54fe33619c2550"
+    },
+    {
+      "filename": "H-SWIFT64-VERIFIER-ROOT-PEER-20261213T2002UTC.json",
+      "bytes": 13413,
+      "sha256": "42591f21c5b221d7d769fabe685f860fe1eefcb305f7ebaee8da55120f6e2f44",
+      "gitBlob": "be21413a0f170c67dc9cda54dd75e3459c660003"
+    },
+    {
+      "filename": "H-SWIFT64-VERIFIER-AUTHOR-20261213T2002UTC.json",
+      "bytes": 3550,
+      "sha256": "fa0773ee251f40abb9a849bbe711c5c1be09dbc8dbe862600f8ad972e0a1bdfb",
+      "gitBlob": "07e6cb3201f8a25ee8b16f36d3318bf2e90ae8b2"
+    },
+    {
+      "filename": "H-CAPTURE-INTEGRATION-20261213T2002UTC.json",
+      "bytes": 537480,
+      "sha256": "0b45b48d3561c5b7aee30f1c45402aa3a10c5b21ba473a3225a822cf57f4a75d",
+      "gitBlob": "c50fe730694107b4a10a25e293945b5434c215aa"
+    },
+    {
+      "filename": "H-CAPTURE-ROOT-PEER-20261213T2002UTC.json",
+      "bytes": 9048,
+      "sha256": "ada75af83434f6e920d0dc2be0d0472bc78490f18660ac166510723f3eb6a52a",
+      "gitBlob": "81697a96f86086abc3cbc9b4f9b2b3852c89f433"
+    },
+    {
+      "filename": "H-CAPTURE-AUTHOR-20261213T2002UTC.json",
+      "bytes": 4450,
+      "sha256": "1c5f11399626c5d1e65f549543d10b3ee32a0f64391934bdcaf387ea8031527d",
+      "gitBlob": "6d32a94a3e16d0c2b9b10b6807c2db5070c791d5"
+    },
+    {
+      "filename": "AGENT10-CURRENT-QUERY-20261213T2002UTC.json",
+      "bytes": 6188,
+      "sha256": "248908c5cf0b0991024af6f3749f973c3f3fee740c17678e1ed833f1f6081360",
+      "gitBlob": "937348a484c8e01172439e020a13f42987cd8c4b"
+    },
+    {
+      "filename": "AGENT10-CURRENT-PROPOSAL-20261213T2002UTC.json",
+      "bytes": 1463378,
+      "sha256": "ec409cb012512ad90eb32c5f4fb0309a00149bc2fba674875e6d8cd7ce8883fb",
+      "gitBlob": "f4c4d4d14def9e50582376611b703271b38a1bf1"
+    },
+    {
+      "filename": "AGENT10-CURRENT-ROOT-MECHANICAL-20261213T2002UTC.json",
+      "bytes": 10038,
+      "sha256": "b715357a867fa443d1553ae3aa90074bc50e1a0d757de51343ece9df9262051e",
+      "gitBlob": "9c9faa50ec7821a9fe7a4bdf937286bba48c5e23"
+    },
+    {
+      "filename": "TEXTSTUDIO-UI-SOURCE-PLAN-20261213T2002UTC.json",
+      "bytes": 617229,
+      "sha256": "20775b48c12b46e14f4cf2071bfe99a55224c76090848a3900c910f61f72ae66",
+      "gitBlob": "a00aab1bdeab2549db8bd25477d5311f470fa3ad"
+    },
+    {
+      "filename": "TEXTSTUDIO-UI-SOLE-PEER-20261213T2002UTC.json",
+      "bytes": 114066,
+      "sha256": "0f2ce90d9c655676517d0b2ef2ca6be2380ad1bafa7b2915561b99ffbe067858",
+      "gitBlob": "a829e52e0c8763241fb3b617f9bd43fc47cf34f0"
+    },
+    {
+      "filename": "TEXTSTUDIO-UI-ROOT-PLAN-PEER-20261213T2002UTC.json",
+      "bytes": 7860,
+      "sha256": "5ab4d354ae517b1c613d7ce1678452d929ec046c6ab7b14c484b4b76f5f07a3a",
+      "gitBlob": "e41ac84bd7091f0350ff7ef2135fe650ec07c9a1"
+    },
+    {
+      "filename": "TEXTSTUDIO-UI-ACTUAL-PUBLICATION-20261213T2002UTC.json",
+      "bytes": 359328,
+      "sha256": "33745fe4c6f17e2309041b10d750473af4164011a38d0e49a5647218ce814836",
+      "gitBlob": "74ef695d2a1c6bf7979e4f13d1d3ff2e91b29574"
+    },
+    {
+      "filename": "STUDIO-REPORT-ACTUAL-PUBLICATION-20261213T2002UTC.json",
+      "bytes": 189449,
+      "sha256": "3a8ab98ecbd3e211ef3d87789959fb1f1cc71d2f217c6ba0cb3edcd8bcef72a2",
+      "gitBlob": "414b51a9b43d2e80df924f728d0a0a096453b0c9"
+    },
+    {
+      "filename": "NS-RESUME-IDENTITY-PROPOSAL-20261213T2002UTC.json",
+      "bytes": 707168,
+      "sha256": "d1a46000f5478a20a54b3cb752c9f3d868f234f2ef023b9c18a9e9da9f91938d",
+      "gitBlob": "c9bc6c076c70ec7b12bbe7e4fc7ace23113e6a70"
+    },
+    {
+      "filename": "NS-RESUME-IDENTITY-SOLE-PEER-20261213T2002UTC.json",
+      "bytes": 159068,
+      "sha256": "8b07ee0e79739eb0d0644a5d0b058bcb4b48d7168c29aa81aadd8f59f13e4fd2",
+      "gitBlob": "3d35004100e1209e87377a6d09061ff1ef7ddf42"
+    },
+    {
+      "filename": "NS-RESUME-IDENTITY-AUTHOR-20261213T2002UTC.json",
+      "bytes": 6184,
+      "sha256": "dd534b54e11f25bd1fbee4e3cf0d1b40b2675a1978354ca850a679bf0e4e8489",
+      "gitBlob": "f42d2cb8f6cd1148eab9420a24321e1d11caf3c0"
+    },
+    {
+      "filename": "INT05-EXISTING-SOURCE-INTAKE-20261213T2002UTC.json",
+      "bytes": 21797,
+      "sha256": "e160b4357adb88c219898f99a887d51fd0841f4324e2e6e68dd88dabc71f7657",
+      "gitBlob": "89e89c7f6ec522eb95d881010bcf379be327817c"
+    },
+    {
+      "filename": "AGENT10-CURRENT-ACTUAL-PUBLICATION-20261213T2002UTC.json",
+      "bytes": 297582,
+      "sha256": "b353ee9dcc40a9648ac2c272dbbd74505ba64b9e0a7f986d93bc9c682db8e0d8",
+      "gitBlob": "e19aaacfeb555045c8b4a176ae4a072353bed290"
+    }
+  ],
+  "expectedRows": 755,
+  "privacy": "Only public-source code/evidence. Private Asana/mail/inbox/runtime-context providers are excluded."
+}

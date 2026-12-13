@@ -1,0 +1,219 @@
+{
+  "schema": "ROOT_TEXTSTUDIO_TWO_CASE_SOURCE_PUBLICATION_MECHANICAL_DISPOSITION_V1",
+  "reviewer": "/root",
+  "author": "/root/miniapps_release",
+  "atUTC": "2026-12-13 19:52:27 UTC",
+  "verdict": "MECHANICAL_CLEAR_AUTHOR_MAY_ENTER_EXACT_CREATE_ONLY_NINE_CALL_PLAN",
+  "candidate": {
+    "bytes": 617229,
+    "sha256": "20775b48c12b46e14f4cf2071bfe99a55224c76090848a3900c910f61f72ae66",
+    "gitBlob": "a00aab1bdeab2549db8bd25477d5311f470fa3ad"
+  },
+  "soleSourcePeer": {
+    "bytes": 114066,
+    "sha256": "0f2ce90d9c655676517d0b2ef2ca6be2380ad1bafa7b2915561b99ffbe067858",
+    "gitBlob": "a829e52e0c8763241fb3b617f9bd43fc47cf34f0"
+  },
+  "authorReception": {
+    "bytes": 4186,
+    "sha256": "a1bb763e73404c77c17cea53aa60bbbbfe222a20e6f0207bdd8e91ad819465f4",
+    "gitBlob": "927cace6e96c3968a71145b27e7e3b55c9d46a6c"
+  },
+  "checks": {
+    "newFile": {
+      "forwardWholeExact": true,
+      "inverseValidatesAll176LinesThenRemovesEntry": true,
+      "bytes": 6970,
+      "preimage": "absent"
+    },
+    "ROOT": {
+      "currentRows": 55,
+      "proposedRows": 55,
+      "changedOrAdded": [
+        {
+          "path": "AI_HLYUITests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8486b4fec6780003be15b7529dcc7f1d5ef7cd43"
+        }
+      ],
+      "removed": [
+        {
+          "path": "AI_HLYUITests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b6a7c183320c9c2e5ad233b1352d59aaf747394f"
+        }
+      ],
+      "inverseExact": true
+    },
+    "AI_HLYUITests": {
+      "currentRows": 39,
+      "proposedRows": 40,
+      "changedOrAdded": [
+        {
+          "path": "HanlinTextStudioUITests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7657eb3b96a567ce1381f0665ab9165f823d0133"
+        }
+      ],
+      "removed": [],
+      "inverseExact": true
+    },
+    "requests": {
+      "count": 9,
+      "writes": 3,
+      "exactPinned": true,
+      "soleAllowedBinding": "{actualChildCommit}",
+      "currentMainImmutableParent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+      "noExistingRefMutation": true
+    }
+  },
+  "trees": [
+    {
+      "path": "publication/trees/current/ROOT.json",
+      "keys": [
+        "sha",
+        "rows"
+      ],
+      "expected": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "actual": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "rows": 55
+    },
+    {
+      "path": "publication/trees/current/AI_HLYUITests.json",
+      "keys": [
+        "sha",
+        "rows"
+      ],
+      "expected": "b6a7c183320c9c2e5ad233b1352d59aaf747394f",
+      "actual": "b6a7c183320c9c2e5ad233b1352d59aaf747394f",
+      "rows": 39
+    },
+    {
+      "path": "publication/trees/proposed/ROOT.json",
+      "keys": [
+        "sha",
+        "rows"
+      ],
+      "expected": "65c9803c05b3616a158f9500e010daa8ab451022",
+      "actual": "65c9803c05b3616a158f9500e010daa8ab451022",
+      "rows": 55
+    },
+    {
+      "path": "publication/trees/proposed/AI_HLYUITests.json",
+      "keys": [
+        "sha",
+        "rows"
+      ],
+      "expected": "8486b4fec6780003be15b7529dcc7f1d5ef7cd43",
+      "actual": "8486b4fec6780003be15b7529dcc7f1d5ef7cd43",
+      "rows": 40
+    },
+    {
+      "path": "publication/trees/inverse/ROOT.json",
+      "keys": [
+        "sha",
+        "rows"
+      ],
+      "expected": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "actual": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "rows": 55
+    },
+    {
+      "path": "publication/trees/inverse/AI_HLYUITests.json",
+      "keys": [
+        "sha",
+        "rows"
+      ],
+      "expected": "b6a7c183320c9c2e5ad233b1352d59aaf747394f",
+      "actual": "b6a7c183320c9c2e5ad233b1352d59aaf747394f",
+      "rows": 39
+    }
+  ],
+  "ownership": "Root holds actual MainRoot/A/B/C, SDKRoot/A/B/C, PRORoot/A/B/C exact fixture NONE/NO_OVERLAP; localH NONE; B only sole peer.",
+  "executionLimits": {
+    "schema": "TEXTSTUDIO_FIXTURE_PUBLICATION_AND_EXECUTION_BOUNDARY_V1",
+    "sourcePublication": "A create-only proposal containing the exact new two-method file on current54. It does not change the existing owner refs or supply companion adoption.",
+    "fixture": {
+      "path": "AI_HLYUITests/HanlinTextStudioUITests.swift",
+      "before": null,
+      "after": {
+        "bytes": 6970,
+        "sha256": "14da145e8f9c60d8296d76a07e1dce919f91e2a1c8059dcba0da42d02614d061",
+        "gitBlob": "7657eb3b96a567ce1381f0665ab9165f823d0133"
+      },
+      "patch": {
+        "bytes": 7352,
+        "sha256": "a55e953e535170dd649d5e415d9cabaa218897c1483fe25ebaea2f92a379fc68",
+        "gitBlob": "d1bb0b79305896a097a98acaca1d597a41714b2d"
+      }
+    },
+    "selectors": [
+      "AI_HLYUITests/HanlinTextStudioUITests/testStandaloneCopyLabelAndClipboardRoundTrip",
+      "AI_HLYUITests/HanlinTextStudioUITests/testCompletedEmptyTransformExposesResultActions"
+    ],
+    "actualHarness": {
+      "capsule": {
+        "bytes": 455885,
+        "sha256": "2425487681f0b84ab4f853081c60409af2e353e1499ba3726f6da4c20b64424b",
+        "gitBlob": "35e1e1a01d8504335c39021fff4fead045ea8a16"
+      },
+      "target": "AI_HLYUITests",
+      "targetID": "E30000000000000000000003",
+      "synchronizedRoot": "E30000000000000000000002",
+      "rootExceptions": [],
+      "sourceTree": "b6a7c183320c9c2e5ad233b1352d59aaf747394f",
+      "schemePin": {
+        "bytes": 5513,
+        "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+        "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89"
+      },
+      "projectPin": {
+        "bytes": 291103,
+        "sha256": "ecb745110aa0995508ebfa2191357ccb8764bd834b452e42ce2984164b7bc027",
+        "gitBlob": "464968aef76b4b550b7e1b97445aca08757d43b6"
+      }
+    },
+    "requiredCompanion": {
+      "bundleID": "com.itorah.hanlinminiapps",
+      "productionPath": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+      "requiredPin": {
+        "bytes": 36992,
+        "sha256": "8f19a7b3ccbb620162c1ca95ef8bde72b479ecc3757a57c04147404f1cd7e01f",
+        "gitBlob": "f4ae022cc4e571e8fc1fa8c7cbdd2cc08e038944"
+      },
+      "alreadyInThisParent": false,
+      "originalSourceAuthorityCourier": "e95194831d40d62d50e1abec583aaa73f7e3848a",
+      "noWholeFileOverwriteRecommendation": true
+    },
+    "SDKOwnedRunner": {
+      "originalBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "proposedNamedPlan": "miniapp_textstudio_copy_empty_os",
+      "count": 2,
+      "status": "Original SDK owner work remains separate; this packet makes no runner edit."
+    },
+    "resultAdmission": {
+      "requiredCaptures": 6,
+      "caseCounts": [
+        4,
+        2
+      ],
+      "semanticContractMember": "contract/PAIRED-CASE-AND-CAPTURE.json",
+      "actualPerCasePassed": false,
+      "actualAttachmentManifest": false,
+      "actualSourceProductAssociation": false,
+      "presenceOnlyVerifierInsufficient": true
+    },
+    "limits": [
+      "Current54 production remains the original24b87, not requiredf4ae.",
+      "Publishing this isolated fixture is not a test-only Main integration or a native run authorization.",
+      "The original accepted native3 and paired-product cases are not selected.",
+      "No fresh Simulator, installed app, build product, signing/profile or release8402 source association is inferred."
+    ]
+  },
+  "localMechanicalNote": "The first request-pin check used compact JSON and stopped before any mutation. Held requests were checked against their actual pretty JSON plus LF serialization; no source or request changed.",
+  "disposition": "Author M is sole source writer. Enter this unchanged exact nine-call plan once after actual R01 branch404, stop on mismatch/conflict/uncertain write. No Main/project/production/runner/native action; actual terminal required."
+}

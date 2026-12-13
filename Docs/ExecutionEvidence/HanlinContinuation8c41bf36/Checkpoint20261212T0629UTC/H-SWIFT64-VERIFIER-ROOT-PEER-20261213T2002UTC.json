@@ -1,0 +1,202 @@
+{
+  "schema": "ROOT_SWIFT_TESTING64_VERIFIER_SOLE_SOURCE_PEER_V1",
+  "reviewer": "/root",
+  "author": "/root/hanlin_release",
+  "verdict": "SOURCE_CLEAR_NO_CORRECTION_AND_EIGHT_NEW_OFFLINE_FIXTURE_METHODS_PASSED",
+  "candidate": {
+    "bytes": 1004103,
+    "sha256": "1d4f1c6b65f0758b947e5071c4a5497b391aada2e66af6d17591f8c0383891f5",
+    "gitBlob": "f8e353ec037e298f7d3db0e5f9c1f42591f30677"
+  },
+  "producerSupplement": {
+    "bytes": 130596,
+    "sha256": "bd2431e140dacc25a23183fa89e5f299b3cda56a93e6cb95e34ef0bd221be449",
+    "gitBlob": "ddd1de39a6157ec0d95d31beae54fe33619c2550"
+  },
+  "sourceReview": {
+    "status": "SOURCE_CLEAR_FOR_ONE_NEW_OFFLINE_SYNTHETIC_RUN",
+    "reviewer": "/root",
+    "candidate": {
+      "bytes": 1004103,
+      "sha256": "1d4f1c6b65f0758b947e5071c4a5497b391aada2e66af6d17591f8c0383891f5",
+      "gitBlob": "f8e353ec037e298f7d3db0e5f9c1f42591f30677"
+    },
+    "supplement": {
+      "bytes": 130596,
+      "sha256": "bd2431e140dacc25a23183fa89e5f299b3cda56a93e6cb95e34ef0bd221be449",
+      "gitBlob": "ddd1de39a6157ec0d95d31beae54fe33619c2550"
+    },
+    "checked": [
+      "Whole pure verifier and fixture read; no filesystem/process/network dispatch in verifier.",
+      "Exact producer encoded lifecycle and schema/source mapping checked.",
+      "Original filtered plan emits only retained tests before runStarted; excluded functions are nil and have no Step.",
+      "Synthetic suite locations inherit real source; selected suites are explicit @Suite and caller must bind actual metadata before dispatch.",
+      "Complete stream framing, duplicate IDs/keys, unsupported kinds/versions, exact counts, skip/cancel/issues, terminal boundaries and aggregate-only limits reviewed.",
+      "Four fixture source blobs and declared method/count constants joined exactly."
+    ],
+    "correctionsRequested": [],
+    "scope": "No Swift product/native acceptance; frozen202166 remains test-blocked. One new meaningful offline fixture suite only; stop after sufficient verification.",
+    "countsBefore": {
+      "syntheticRuns": 0,
+      "productTests": 0,
+      "native": 0
+    }
+  },
+  "cohortSourceJoins": [
+    {
+      "cohort": "H2",
+      "path": "original/H2/ACTUAL-FIXTURE.swift",
+      "pin": {
+        "bytes": 24814,
+        "sha256": "f310f3cca2359911ecc3159f5f234c84e25567aebce743018509f7790376976b",
+        "gitBlob": "fbe5a84ea55655330a2b0194970a9af3279f85bd"
+      },
+      "suiteDeclaration": [
+        "@Suite(\"Original local text host adapter\")",
+        "struct HanlinLocalTextProviderTests {"
+      ],
+      "methods": [
+        {
+          "name": "nonStreamingGenerationPreservesOrderedReasoningAndEmptyFallback",
+          "isParameterized": false,
+          "invocations": 1
+        },
+        {
+          "name": "nonStreamingGenerationStillThrowsAfterPartialContentAndDrains",
+          "isParameterized": false,
+          "invocations": 1
+        }
+      ]
+    },
+    {
+      "cohort": "H3",
+      "path": "original/H3/ACTUAL-FIXTURE.swift",
+      "pin": {
+        "bytes": 13713,
+        "sha256": "ae3ab7a439d220d7bad4f8a46f05ff7e07683389db45e384b735a213caa035bf",
+        "gitBlob": "9a32419cab930e09841a1d4cbbdf4d00e3ad5660"
+      },
+      "suiteDeclaration": [
+        "@Suite(\"Original typed terminal-error boundaries\", .serialized, .timeLimit(.minutes(1)))",
+        "struct HanlinNonEmptyTerminalErrorTests {"
+      ],
+      "methods": [
+        {
+          "name": "engineFinalValidationDoesNotDependOnAcquisitionObservation",
+          "isParameterized": true,
+          "invocations": 6
+        }
+      ]
+    },
+    {
+      "cohort": "H4",
+      "path": "original/H4/ACTUAL-FIXTURE.swift",
+      "pin": {
+        "bytes": 12485,
+        "sha256": "46358c908dddba96bda989788ba486e3d2dcd08fa9d3cfee26ea3b334471393a",
+        "gitBlob": "7805ac1126f950856f8262e18bf4f823964935e8"
+      },
+      "suiteDeclaration": [
+        "@Suite struct HanlinInjectedProviderTests {"
+      ],
+      "methods": [
+        {
+          "name": "declaredToolSchemaPrecedesExecutionAndApproval",
+          "isParameterized": true,
+          "invocations": 8
+        }
+      ]
+    },
+    {
+      "cohort": "H5",
+      "path": "original/H5/ACTUAL-FIXTURE.swift",
+      "pin": {
+        "bytes": 12669,
+        "sha256": "affb78a82fa022634ed1822d89d67c380123b08fbf4493af925a162d3a87999a",
+        "gitBlob": "3f3ab68f16c638546d07f78d406f3f2c10be1249"
+      },
+      "suiteDeclaration": [
+        "@Suite struct HanlinInjectedProviderTests {"
+      ],
+      "methods": [
+        {
+          "name": "nonTextSystemAndAssistantMessagesFailBeforeProvider",
+          "isParameterized": true,
+          "invocations": 8
+        },
+        {
+          "name": "validUserImageAndSystemExclusionPreserveOriginalPrompt",
+          "isParameterized": true,
+          "invocations": 2
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "The pure verifier and authored tests are consistent with the pinned stable6.4 encoder and source contract. Opaque IDs are bound through actual metadata, never treated as SwiftPM list specifiers.",
+    "Execution metadata is emitted from the retained plan before runStarted. Root checked the exact entrypoint, runner, filter and plan: excluded functions become nil and have no Step. Invalid filter fallback to all tests would yield extra metadata/IDs and refuse qualification.",
+    "Synthesized suites inherit a descendant source location, which can vary by subset; the selected suites are explicit @Suite declarations. Actual metadata/source association remains a separate pre-dispatch requirement. No universal synthetic-suite identity promise is made.",
+    "Nonparameterized method events represent their single case; parameterized methods retain one envelope plus exact aggregate case counts. The stable producer supplies no independent tuple IDs, so equal-count tuple substitutions cannot be detected here.",
+    "Strict JSONL framing, duplicate keys/metadata/IDs, unknown versions/kinds, experimental payloads, unbalanced/repeated/extra/missing cases, skips/cancellation, failing issues and incomplete terminal records refuse content qualification.",
+    "Nonfailing known issues and warnings are returned explicitly. Human-readable messages do not determine PASS. A successful result says EVENT_CONTENT_QUALIFIED_NOT_NATIVE_ACCEPTANCE.",
+    "The source-size bounds are offline admission bounds; they are not a live file-growth/RAM quota. Actual process natural zero, no timeout/interruption, source/binary stability and owned closure remain mandatory outside this pure verifier.",
+    "One actual new local Python run executed all eight authored synthetic test methods successfully, with no failures/errors/skips. Declared37 verifier calls and4 direct discovery binds are source counts, not separately instrumented runtime totals.",
+    "No additional cases or repeated run are required absent a concrete future change. Frozen caller202166 remains unchanged and test-blocked; separate capture integration and real installed product/CLI/resource bindings are still required."
+  ],
+  "actualOfflineRun": {
+    "request": {
+      "cmd": "python3 -I -B - <<'PY'\nimport datetime\nimport hashlib\nimport json\nimport pathlib\nimport sys\nimport time\nimport unittest\n\nroot = pathlib.Path('/workspace/scratch/41b2ab139131/h_swift_testing64_verifier_f8e353')\nexpected = {\n    'verify_swift_testing64_events.py': (20719, 'f83976c22bb257d8ecc3efc1e84c1a8b821b648a76a678022329fff2daf9db6b'),\n    'test_swift_testing64_events.py': (14620, '4d739e23e030a704a874c71013feac5a6d23c8206cb4e904414425701c7b9aa4'),\n}\npins = {}\nfor name, (size, digest) in expected.items():\n    data = (root / name).read_bytes()\n    actual = (len(data), hashlib.sha256(data).hexdigest())\n    if actual != (size, digest):\n        raise SystemExit('SOURCE_PIN_MISMATCH: ' + name)\n    pins[name] = {'bytes': actual[0], 'sha256': actual[1]}\nsys.path.insert(0, str(root))\nsuite = unittest.defaultTestLoader.loadTestsFromName('test_swift_testing64_events')\nif suite.countTestCases() != 8:\n    raise SystemExit('EXPECTED_EXACTLY_EIGHT_NEW_SYNTHETIC_TEST_METHODS')\nstarted = datetime.datetime.now(datetime.timezone.utc).isoformat()\nclock = time.monotonic()\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nreceipt = {\n    'schema': 'ROOT_SWIFT_TESTING64_NEW_OFFLINE_FIXTURE_RUN_V1',\n    'startedAtUTC': started,\n    'finishedAtUTC': datetime.datetime.now(datetime.timezone.utc).isoformat(),\n    'elapsedSeconds': time.monotonic() - clock,\n    'python': sys.version,\n    'sourcePins': pins,\n    'testMethodsRun': result.testsRun,\n    'failures': len(result.failures),\n    'errors': len(result.errors),\n    'skipped': len(result.skipped),\n    'successful': result.wasSuccessful(),\n    'provenance': 'SYNTHETIC_VERIFIER_ONLY',\n    'declaredVerifierCalls': 37,\n    'declaredExplicitDiscoveryCalls': 4,\n    'invocationCountsInstrumented': False,\n    'swiftProductTests': 0,\n    'macHostCalls': 0,\n    'nativeAcceptance': None,\n}\nprint(json.dumps(receipt, sort_keys=True))\nraise SystemExit(0 if result.wasSuccessful() else 1)\nPY",
+      "workdir": "/workspace/scratch/41b2ab139131/h_swift_testing64_verifier_f8e353",
+      "max_output_tokens": 2500,
+      "yield_time_ms": 1000
+    },
+    "provider": {
+      "chunk_id": "057cd3",
+      "wall_time_seconds": 0.07816057,
+      "exit_code": 0,
+      "original_token_count": 627,
+      "output": "test_exact_ids_and_complete_metadata_are_required (test_swift_testing64_events.SwiftTesting64ContentVerifierTests.test_exact_ids_and_complete_metadata_are_required) ... ok\ntest_four_separate_cohorts_keep_method_and_invocation_denominators (test_swift_testing64_events.SwiftTesting64ContentVerifierTests.test_four_separate_cohorts_keep_method_and_invocation_denominators) ... ok\ntest_framing_schema_and_experimental_records_are_not_qualified (test_swift_testing64_events.SwiftTesting64ContentVerifierTests.test_framing_schema_and_experimental_records_are_not_qualified) ... ok\ntest_missing_extra_and_repeated_case_events_cannot_meet_denominator (test_swift_testing64_events.SwiftTesting64ContentVerifierTests.test_missing_extra_and_repeated_case_events_cannot_meet_denominator) ... ok\ntest_nonfailing_issues_are_explicit_and_messages_are_not_a_verdict (test_swift_testing64_events.SwiftTesting64ContentVerifierTests.test_nonfailing_issues_are_explicit_and_messages_are_not_a_verdict) ... ok\ntest_skip_cancellation_and_failing_issue_never_qualify (test_swift_testing64_events.SwiftTesting64ContentVerifierTests.test_skip_cancellation_and_failing_issue_never_qualify) ... ok\ntest_terminal_completeness_and_one_process_boundary_are_required (test_swift_testing64_events.SwiftTesting64ContentVerifierTests.test_terminal_completeness_and_one_process_boundary_are_required) ... ok\ntest_unbound_or_cross_cohort_capture_mapping_is_refused (test_swift_testing64_events.SwiftTesting64ContentVerifierTests.test_unbound_or_cross_cohort_capture_mapping_is_refused) ... ok\n{\"declaredExplicitDiscoveryCalls\": 4, \"declaredVerifierCalls\": 37, \"elapsedSeconds\": 0.035916740001994185, \"errors\": 0, \"failures\": 0, \"finishedAtUTC\": \"2026-12-13T19:44:43.632693+00:00\", \"invocationCountsInstrumented\": false, \"macHostCalls\": 0, \"nativeAcceptance\": null, \"provenance\": \"SYNTHETIC_VERIFIER_ONLY\", \"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"schema\": \"ROOT_SWIFT_TESTING64_NEW_OFFLINE_FIXTURE_RUN_V1\", \"skipped\": 0, \"sourcePins\": {\"test_swift_testing64_events.py\": {\"bytes\": 14620, \"sha256\": \"4d739e23e030a704a874c71013feac5a6d23c8206cb4e904414425701c7b9aa4\"}, \"verify_swift_testing64_events.py\": {\"bytes\": 20719, \"sha256\": \"f83976c22bb257d8ecc3efc1e84c1a8b821b648a76a678022329fff2daf9db6b\"}}, \"startedAtUTC\": \"2026-12-13T19:44:43.596779+00:00\", \"successful\": true, \"swiftProductTests\": 0, \"testMethodsRun\": 8}\n\n----------------------------------------------------------------------\nRan 8 tests in 0.036s\n\nOK\n"
+    },
+    "result": {
+      "declaredExplicitDiscoveryCalls": 4,
+      "declaredVerifierCalls": 37,
+      "elapsedSeconds": 0.035916740001994185,
+      "errors": 0,
+      "failures": 0,
+      "finishedAtUTC": "2026-12-13T19:44:43.632693+00:00",
+      "invocationCountsInstrumented": false,
+      "macHostCalls": 0,
+      "nativeAcceptance": null,
+      "provenance": "SYNTHETIC_VERIFIER_ONLY",
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "schema": "ROOT_SWIFT_TESTING64_NEW_OFFLINE_FIXTURE_RUN_V1",
+      "skipped": 0,
+      "sourcePins": {
+        "test_swift_testing64_events.py": {
+          "bytes": 14620,
+          "sha256": "4d739e23e030a704a874c71013feac5a6d23c8206cb4e904414425701c7b9aa4"
+        },
+        "verify_swift_testing64_events.py": {
+          "bytes": 20719,
+          "sha256": "f83976c22bb257d8ecc3efc1e84c1a8b821b648a76a678022329fff2daf9db6b"
+        }
+      },
+      "startedAtUTC": "2026-12-13T19:44:43.596779+00:00",
+      "successful": true,
+      "swiftProductTests": 0,
+      "testMethodsRun": 8
+    }
+  },
+  "acceptance": {
+    "syntheticFixtureMethods": 8,
+    "syntheticRuns": 1,
+    "swiftProductTests": 0,
+    "macHostCalls": 0,
+    "compiler": 0,
+    "nativeAcceptance": null,
+    "callerIntegration": false,
+    "sourceRefMutation": 0
+  },
+  "inputsUnchanged": true,
+  "reviewClosedAtUTC": "2026-12-13T19:44:43.632693+00:00"
+}

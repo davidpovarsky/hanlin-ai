@@ -1,0 +1,104 @@
+{
+  "schema": "B_AGENT10_CURRENT_CHILD_PIN_EXACT_WRITER_QUERY_V1",
+  "taskID": "1221038457230235",
+  "author": "/root/backlog_product",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "baseRoot": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "scope": "Only transport of the already-published original child revision Pin toggle setter; not a new semantic correction.",
+  "path": "AI_HLY/Downstream/Agents/HanlinAgentConfigurationView.swift",
+  "before": {
+    "bytes": 36299,
+    "sha256": "0c300e88f1c1a3ac138ce02001256c046f87c2d3714f6d5ca732d050a5510fd2",
+    "gitBlob": "627f4b51ddd62004a9869c5c8d3f91766b3b026c"
+  },
+  "after": {
+    "bytes": 37165,
+    "sha256": "b1833e05edbcff40810e26bda59b5bdabc0b8b38e2be0dba78d0a6b31911f4ca",
+    "gitBlob": "a9603d76f47eddcf84a586a5451ff1c535eec6ff"
+  },
+  "patch": {
+    "bytes": 2025,
+    "sha256": "a9a55d4c63ac57d8022c19503f8975542224783d34063f45ae2a36638b5fb03e",
+    "gitBlob": "bf162deabf6f783079d15624bc7149178242ea82"
+  },
+  "change": {
+    "files": 1,
+    "hunks": 1,
+    "additions": 17,
+    "deletions": 1
+  },
+  "fullPatch": "diff --git a/AI_HLY/Downstream/Agents/HanlinAgentConfigurationView.swift b/AI_HLY/Downstream/Agents/HanlinAgentConfigurationView.swift\nindex 627f4b51ddd62004a9869c5c8d3f91766b3b026c..a9603d76f47eddcf84a586a5451ff1c535eec6ff\n--- a/AI_HLY/Downstream/Agents/HanlinAgentConfigurationView.swift\n+++ b/AI_HLY/Downstream/Agents/HanlinAgentConfigurationView.swift\n@@ -475,7 +475,23 @@\n                     TextField(text(\"Child instructions\"), text: $child.instructions, axis: .vertical)\n                     Toggle(text(\"Pin current revision\"), isOn: Binding(\n                         get: { child.revision != nil },\n-                        set: { pin in child.revision = pin ? models.first { $0.id == child.agentID }?.agentProfile?.revision : nil }))\n+                        set: { pin in\n+                            guard pin else {\n+                                child.revision = nil\n+                                return\n+                            }\n+                            do {\n+                                let rows = try modelContext.fetch(FetchDescriptor<AllModels>()).filter {\n+                                    !$0.isDeleted && $0.modelContext === modelContext\n+                                        && $0.identity == \"agent\" && $0.id == child.agentID\n+                                }\n+                                guard rows.count == 1, let row = rows.first,\n+                                      let current = try row.agentProfileSnapshot() else {\n+                                    throw HanlinHostError.staleContext\n+                                }\n+                                child.revision = current.revision\n+                            } catch { self.error = error.localizedDescription }\n+                        }))\n                     if let revision = child.revision { LabeledContent(text(\"Revision\"), value: revision.formatted()) }\n                 } label: {\n                     Text(models.first { $0.id == child.agentID }?.presentationName ?? child.agentID.uuidString)\n",
+  "original": {
+    "commit": "27d381dbd6f4031f69cf14e10e0eec7277fa89e3",
+    "branch": "hanlin/agent10-child-revision-pin-feedback-8c41bf36",
+    "peerCapsule": {
+      "bytes": 524682,
+      "sha256": "32a20b073468eb15729156690bf7d4c05fe1d4fe2f83d15f92dea837969231e0",
+      "gitBlob": "16c20fe028541cc235a24a3f9c014512d60fbe56"
+    },
+    "terminal": {
+      "bytes": 182266,
+      "sha256": "089ba4ed5b4c46da5e5b54dfb3b8f2d0a4b5c5a801e9709cacc99c943be82a98",
+      "gitBlob": "9cf42dcdc197a5f48fb1c11374c122d1d53e0bf6"
+    },
+    "verdict": "M CLEAR_SCOPED_ORIGINAL_CHILD_REVISION_PIN; original semantics reused without a second review."
+  },
+  "currentMapping": {
+    "wholeInverse": true,
+    "onlyOutsideDifference": {
+      "literal": ", motion: true, motionV2: true",
+      "pin": {
+        "bytes": 30,
+        "sha256": "d72935ebecc3fa9caaf23c197e41b47f24e4d787f9bbe6b4b9a02a6bca918523",
+        "gitBlob": "2ab712fc6130ad9418d2f525466b5fed768ec435"
+      },
+      "beforeIndex": 9029,
+      "afterIndex": 9029,
+      "originalPrefix": {
+        "bytes": 9029,
+        "sha256": "3ff391f9aaab2797f5c70f1fff25504ba31d2cbd78b8366ad05bf188ecfde715",
+        "gitBlob": "5b011c56e7fdc3d169e63557a684057d27925a42"
+      },
+      "originalSuffix": {
+        "bytes": 27240,
+        "sha256": "3ee252c339838e80f7799af18bf20ef8c2d07f40a0bb1be123e5b7530a7df0e1",
+        "gitBlob": "198781efa7173412d1c2046385c2bcf76a3812af"
+      },
+      "currentMatchesInsertedOriginal": true,
+      "proposedMatchesInsertedOriginalAfter": true
+    },
+    "originalAllModelsRow": {
+      "path": "AllModels.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "039c23cd67aaa60e12dacfd3aba98e38b980a218",
+      "size": 22565,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/039c23cd67aaa60e12dacfd3aba98e38b980a218"
+    },
+    "originalEditorSupportRow": {
+      "path": "HanlinAgentEditorSupport.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e3459dcf803b69e66b266348a9a8773b41596d5",
+      "size": 25924,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5e3459dcf803b69e66b266348a9a8773b41596d5"
+    },
+    "expectedRoot": "d2c6706d68391dd6651fa2935391c694954f1337"
+  },
+  "request": "Each actual current root/child lane: disclose active, pending, unpublished or equivalent writer, an existing current adoption, or exact conflict in this setter only. Missing response is not NONE.",
+  "exclusions": [
+    "Existing current motion and motionV2 flags remain byte-identical.",
+    "HistoryView, save/persistence, model/runtime policy, other Agent editor settings and all tests are outside scope.",
+    "No Main/workspace/source entry or native grant; create-only isolated proposal would need exact current dispositions."
+  ],
+  "counts": {
+    "newSourceBodyGETs": 0,
+    "newTreeMetadataReads": 1,
+    "newSemanticReviews": 0,
+    "tests": 0,
+    "compiler": 0,
+    "native": 0,
+    "sourcePlanCalls": 0
+  }
+}

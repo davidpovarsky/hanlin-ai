@@ -1,0 +1,242 @@
+{
+  "schema": "ROOT_H_H2_H5_CAPTURE_INTEGRATION_SOLE_SOURCE_PEER_V1",
+  "reviewer": "/root",
+  "author": "/root/hanlin_release",
+  "reviewClosedAtUTC": "2026-12-13 19:56:55 UTC",
+  "verdict": "SOURCE_CLEAR_NO_CORRECTION_GRAMMAR_ONLY_NO_LIVE_DISPATCH",
+  "candidate": {
+    "bytes": 537480,
+    "sha256": "0b45b48d3561c5b7aee30f1c45402aa3a10c5b21ba473a3225a822cf57f4a75d",
+    "gitBlob": "c50fe730694107b4a10a25e293945b5434c215aa"
+  },
+  "inputCustody": {
+    "entries": 85,
+    "aggregateBytes": 478182,
+    "fullPinsAuthenticated": true
+  },
+  "mechanical": {
+    "wholeForward": true,
+    "wholeInverse": true,
+    "before": {
+      "bytes": 40399,
+      "sha256": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae",
+      "gitBlob": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    "after": {
+      "bytes": 52038,
+      "sha256": "1a21e56192747ac07521c9a90e3a707a1dceaf8bfc6f21a032135ad950a66660",
+      "gitBlob": "32cc1563305710f9bb19d99e17968a65fb8b8b16"
+    },
+    "patch": {
+      "bytes": 28247,
+      "sha256": "701adf3136be3d8b8d236221a77a223858e99cc73cf8f88f80ae5fda64b32445",
+      "gitBlob": "7f4ff6502d081a4ce45c3ed175c7e07e894d07d2"
+    },
+    "hunks": 7,
+    "additions": 208,
+    "deletions": 39,
+    "exactFunctions": [
+      "require",
+      "utc",
+      "parse_utc",
+      "positive",
+      "text",
+      "pairs_no_duplicates",
+      "decode_json",
+      "physical",
+      "check_physical",
+      "absolute",
+      "checked_directory",
+      "checked_file",
+      "receipt",
+      "write_once",
+      "relative_file",
+      "check_vector",
+      "check_runtime",
+      "qualified_admission",
+      "checked_environment",
+      "load_original",
+      "import_original",
+      "owned_workspace",
+      "bounded_output",
+      "original_call",
+      "source_git",
+      "selected_identifiers",
+      "relay_interruption",
+      "read_binding",
+      "main"
+    ],
+    "changedFunctions": [
+      "check_toolchain",
+      "run"
+    ],
+    "addedFunctions": [
+      "qualified_capture",
+      "captured_events",
+      "selected_capture"
+    ],
+    "verifierMatchesRootReviewed": true,
+    "unchangedOutsideSpans": 11,
+    "allWholePreservedSpansExact": true,
+    "completeOriginalTemplates": 28,
+    "actualPrimaryProducerExcerpts": 6
+  },
+  "grammar": {
+    "afterBytes": 52038,
+    "afterSHA256": "1a21e56192747ac07521c9a90e3a707a1dceaf8bfc6f21a032135ad950a66660",
+    "astParsed": true,
+    "changedFunctions": [
+      "check_toolchain",
+      "run"
+    ],
+    "compiledToInMemoryCodeOnly": true,
+    "exactOriginalFunctions": [
+      "require",
+      "utc",
+      "parse_utc",
+      "positive",
+      "text",
+      "pairs_no_duplicates",
+      "decode_json",
+      "physical",
+      "check_physical",
+      "absolute",
+      "checked_directory",
+      "checked_file",
+      "receipt",
+      "write_once",
+      "relative_file",
+      "check_vector",
+      "check_runtime",
+      "qualified_admission",
+      "checked_environment",
+      "load_original",
+      "import_original",
+      "owned_workspace",
+      "bounded_output",
+      "original_call",
+      "source_git",
+      "selected_identifiers",
+      "relay_interruption",
+      "read_binding",
+      "main"
+    ],
+    "moduleExecuted": false,
+    "moduleImported": false,
+    "native": 0,
+    "newFunctions": [
+      "qualified_capture",
+      "captured_events",
+      "selected_capture"
+    ],
+    "productTests": 0,
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "schema": "ROOT_CAPTURE_NEW_CALLER_GRAMMAR_AND_EXACT_BODY_V1",
+    "providerRuntimeSeconds": 0.152319265,
+    "runCount": 1
+  },
+  "reviewFindings": [
+    {
+      "id": "C01",
+      "finding": "The actual entry gate reads a pinned capture qualification before check_runtime, current admission, source, helpers, workspace, Git or Swift. All8 invocation and binding templates plus4 capture qualifications retain null live fields and cannot dispatch."
+    },
+    {
+      "id": "C02",
+      "finding": "The unchanged SwiftPM source distinguishes direct individual product from umbrella selection and may merge/truncate multi-product output. The new exact argv uses separately qualified one-product selection and version6.4.0 event output, with actual installed equivalence deliberately unbound. No product name or selected filter is inferred."
+    },
+    {
+      "id": "C03",
+      "finding": "Before creating the test phase, selected_capture checks the owned discovery root, exact old listing/filter/build qualification, pinned metadata and source map, opaque-ID-to-SwiftPM mapping, one product and empty XCTest match set. It requires independently reviewed discovery closure. Frozen original selected_identifiers and its source-selection contract are unchanged."
+    },
+    {
+      "id": "C04",
+      "finding": "The new event path is deterministic under the original newly created private phase directory and must be absent. Capture requires a regular singly linked owner0600 file, no-follow bounded full bytes and stable identity. Event bytes are collected in finally even if the original child call raises; ordinary collection errors are diagnostic and cannot convert failure into success. KeyboardInterrupt/SystemExit are not swallowed by the new collector."
+    },
+    {
+      "id": "C05",
+      "finding": "All original child creation/wait/signaling remain in the unchanged original_call/loaders/helpers. Exact AST bodies confirm29 original functions unchanged; only check_toolchain/run change, with3 new capture functions. No new subprocess or supervisor is introduced."
+    },
+    {
+      "id": "C06",
+      "finding": "Success requires the original natural-zero/group outcome, exact postchecks for source/helpers/verifier/product and the unchanged pure content verifier. Content result states EVENT_CONTENT_QUALIFIED_NOT_NATIVE_ACCEPTANCE. Outer exception handling preserves failure. Final physicalClosure remains pending, resourceReturn false and testAcceptance NOT_ESTABLISHED."
+    },
+    {
+      "id": "C07",
+      "finding": "8MiB event and256KiB report/receipt limits are capture/accounting limits, not live RAM/disk quotas. Current finite per-phase forecast must include them. Exclusively owned cohort checkouts are required; no protected shared donor/source_git control change is inferred."
+    }
+  ],
+  "separatePriorVerifierAcceptance": {
+    "peer": {
+      "bytes": 13413,
+      "sha256": "42591f21c5b221d7d769fabe685f860fe1eefcb305f7ebaee8da55120f6e2f44",
+      "gitBlob": "be21413a0f170c67dc9cda54dd75e3459c660003",
+      "fullReadback": true
+    },
+    "author": {
+      "bytes": 3550,
+      "sha256": "fa0773ee251f40abb9a849bbe711c5c1be09dbc8dbe862600f8ad972e0a1bdfb",
+      "gitBlob": "07e6cb3201f8a25ee8b16f36d3318bf2e90ae8b2"
+    },
+    "actualNewSyntheticMethodsPassed": 8,
+    "observedRun": "2026-12-13T19:44:43.596779Z..2026-12-13T19:44:43.632693Z",
+    "runtimeSeconds": 0.0359,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "newIntegrationTestExecution": 0,
+    "declaredVerifierCalls": 37,
+    "declaredDirectBinds": 4,
+    "sourceCountsNotRuntimeInstrumentation": true,
+    "chronology": "f8 verifier acceptance is a later held fact; candidatec50's earlier pending-at-authoring records remain unchanged."
+  },
+  "templates": [
+    {
+      "cohort": "H2",
+      "phase": "discover",
+      "currentlyDispatchable": false
+    },
+    {
+      "cohort": "H2",
+      "phase": "test",
+      "currentlyDispatchable": false
+    },
+    {
+      "cohort": "H3",
+      "phase": "discover",
+      "currentlyDispatchable": false
+    },
+    {
+      "cohort": "H3",
+      "phase": "test",
+      "currentlyDispatchable": false
+    },
+    {
+      "cohort": "H4",
+      "phase": "discover",
+      "currentlyDispatchable": false
+    },
+    {
+      "cohort": "H4",
+      "phase": "test",
+      "currentlyDispatchable": false
+    },
+    {
+      "cohort": "H5",
+      "phase": "discover",
+      "currentlyDispatchable": false
+    },
+    {
+      "cohort": "H5",
+      "phase": "test",
+      "currentlyDispatchable": false
+    }
+  ],
+  "limits": [
+    "No import or execution of the new caller; AST parse and in-memory compile once only.",
+    "No Swift compiler, discovery, product/native test, source ref or host execution. Six selected source methods/26 declared invocations remain NOT_RUN.",
+    "Installed CLI/producer equivalence, actual individual product/source graph and binary, source/helper/cache/interpreter/toolchain physical bindings and current finite owner/resource window remain unbound.",
+    "The frozen202166 caller remains unchanged and unconditionally testblocked. This separate source verdict is not an instruction to replace it.",
+    "No further verifier fixture rerun without a concrete changed source/risk. Actual capture integration runtime validation remains future."
+  ],
+  "localReviewNote": "A textual function slicer initially included newly inserted top-level constants in selected_identifiers. One AST-only source grammar comparison confirms its exact original body unchanged; code was never changed."
+}

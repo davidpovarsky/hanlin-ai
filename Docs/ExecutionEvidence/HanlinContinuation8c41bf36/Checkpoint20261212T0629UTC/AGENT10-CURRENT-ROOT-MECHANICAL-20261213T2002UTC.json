@@ -1,0 +1,274 @@
+{
+  "schema": "ROOT_AGENT10_CURRENT_MECHANICAL_TRANSPORT_ACCEPTANCE_V1",
+  "author": "/root/backlog_product",
+  "reviewer": "/root",
+  "candidate": {
+    "bytes": 1463378,
+    "sha256": "ec409cb012512ad90eb32c5f4fb0309a00149bc2fba674875e6d8cd7ce8883fb",
+    "gitBlob": "f4c4d4d14def9e50582376611b703271b38a1bf1"
+  },
+  "verdict": "CURRENT_BASE_TRANSPORT_MECHANICALLY_ACCEPTED_ORIGINAL_M_SEMANTICS_REUSED",
+  "originalPeer": {
+    "schema": "M_AGENT10_CHILD_REVISION_PIN_PEER_HANDOFF_V1",
+    "status": "CLEAR_SCOPED_ORIGINAL_CHILD_REVISION_PIN",
+    "reviewer": "/root/miniapps_release",
+    "author": "/root/backlog_product",
+    "taskID": "1221038457230235",
+    "candidate": {
+      "bytes": 465462,
+      "sha256": "d7e36263cc2a7674ea700b89516808112a1360dbea8de174b336d19b002ee7c1",
+      "gitBlob": "071eb827148ffca8690cdd509b7383381e036d3c"
+    },
+    "base": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+    "path": "AI_HLY/Downstream/Agents/HanlinAgentConfigurationView.swift",
+    "before": {
+      "bytes": 36269,
+      "sha256": "e89af80f6fadcbc4e33635bafff723d6872e77daf4ce310525433e7de0dc4b41",
+      "gitBlob": "c92da0d2ee62cf192e082196f14401d35216e7a4"
+    },
+    "after": {
+      "bytes": 37135,
+      "sha256": "2d6334c4f66cf7fb5051b2dcbfd2d27ad31ec6d196310f4bd63914c6dc1f1160",
+      "gitBlob": "04df3dd998469df127aa5a35ae7534bb83c82e49"
+    },
+    "patch": {
+      "bytes": 2025,
+      "sha256": "abb36884d443af5e855fb797ce160edb1392dc0cf6745cbf7afb727f51e74455",
+      "gitBlob": "71c5accb2a59f05db5cfe9d169751d0d9d6c9653"
+    },
+    "findings": {
+      "bytes": 6956,
+      "sha256": "05c84b14ffadda64b37c19b2b465ccb2372ffc5db44afd305c65ae0ed125a848",
+      "gitBlob": "84787bf68b7cb1dbb3bfceac21276fb087313b35"
+    },
+    "mechanical": {
+      "bytes": 2663,
+      "sha256": "f179d41b4f8b63d3547cc5458094abfc6754ed50d2f149e9920466570908301d",
+      "gitBlob": "98bbf112297de8aa58c6fe8fdf71ca391a3f6a50"
+    },
+    "verdict": "No source correction requested for the exact one-setter candidate.",
+    "meaning": "Explicit unpin clears; requested pin changes the bound revision only after one original live same-context child and its throwing snapshot succeed. Failure preserves the prior revision and uses the existing alert.",
+    "wholeForwardInverse": true,
+    "oneLiteralSetterReplacement": true,
+    "sourceCorrectionRequested": false,
+    "limits": "Source-only peer. No compilation/test/native or publication/current-parent authority; original persistence and HistoryView remain separate.",
+    "counts": {
+      "immutableEvidenceReads": 1,
+      "directSourceGETs": 0,
+      "sourceWrites": 0,
+      "GitWrites": 0,
+      "compiler": 0,
+      "tests": 0,
+      "native": 0
+    }
+  },
+  "mechanical": {
+    "schema": "ROOT_AGENT10_CURRENT_TRANSPORT_MECHANICAL_V1",
+    "candidate": {
+      "bytes": 1463378,
+      "sha256": "ec409cb012512ad90eb32c5f4fb0309a00149bc2fba674875e6d8cd7ce8883fb",
+      "gitBlob": "f4c4d4d14def9e50582376611b703271b38a1bf1"
+    },
+    "before": {
+      "bytes": 36299,
+      "sha256": "0c300e88f1c1a3ac138ce02001256c046f87c2d3714f6d5ca732d050a5510fd2",
+      "gitBlob": "627f4b51ddd62004a9869c5c8d3f91766b3b026c"
+    },
+    "after": {
+      "bytes": 37165,
+      "sha256": "b1833e05edbcff40810e26bda59b5bdabc0b8b38e2be0dba78d0a6b31911f4ca",
+      "gitBlob": "a9603d76f47eddcf84a586a5451ff1c535eec6ff"
+    },
+    "patch": {
+      "bytes": 2025,
+      "sha256": "a9a55d4c63ac57d8022c19503f8975542224783d34063f45ae2a36638b5fb03e",
+      "gitBlob": "bf162deabf6f783079d15624bc7149178242ea82"
+    },
+    "forward": {
+      "hunks": 1,
+      "additions": 17,
+      "deletions": 1,
+      "exact": true
+    },
+    "inverseExact": true,
+    "originalForwardInverseExact": true,
+    "hunkBodyUnchanged": true,
+    "onlyCurrentOutsideDifference": {
+      "literal": ", motion: true, motionV2: true",
+      "pin": {
+        "bytes": 30,
+        "sha256": "d72935ebecc3fa9caaf23c197e41b47f24e4d787f9bbe6b4b9a02a6bca918523",
+        "gitBlob": "2ab712fc6130ad9418d2f525466b5fed768ec435"
+      },
+      "beforeIndex": 9029,
+      "afterIndex": 9029,
+      "originalPrefix": {
+        "bytes": 9029,
+        "sha256": "3ff391f9aaab2797f5c70f1fff25504ba31d2cbd78b8366ad05bf188ecfde715",
+        "gitBlob": "5b011c56e7fdc3d169e63557a684057d27925a42"
+      },
+      "originalSuffix": {
+        "bytes": 27240,
+        "sha256": "3ee252c339838e80f7799af18bf20ef8c2d07f40a0bb1be123e5b7530a7df0e1",
+        "gitBlob": "198781efa7173412d1c2046385c2bcf76a3812af"
+      },
+      "currentMatchesInsertedOriginal": true,
+      "proposedMatchesInsertedOriginalAfter": true
+    },
+    "treeChecks": [
+      {
+        "path": "current/TREE-Agents.json",
+        "sha": "4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1",
+        "rows": 61
+      },
+      {
+        "path": "proposed/TREE-Agents.json",
+        "sha": "7cb9274b7b4e488b1fd44ded48074dc2f87f914c",
+        "rows": 61
+      },
+      {
+        "path": "inverse/TREE-Agents.json",
+        "sha": "4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1",
+        "rows": 61
+      },
+      {
+        "path": "current/TREE-Downstream.json",
+        "sha": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "rows": 25
+      },
+      {
+        "path": "proposed/TREE-Downstream.json",
+        "sha": "8b1caeab38a9e6176425e73a368b6a48accce1c6",
+        "rows": 25
+      },
+      {
+        "path": "inverse/TREE-Downstream.json",
+        "sha": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "rows": 25
+      },
+      {
+        "path": "current/TREE-AI_HLY.json",
+        "sha": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "rows": 23
+      },
+      {
+        "path": "proposed/TREE-AI_HLY.json",
+        "sha": "e83d1ce78ab2ccf101e2820f972c4393e697a5cf",
+        "rows": 23
+      },
+      {
+        "path": "inverse/TREE-AI_HLY.json",
+        "sha": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "rows": 23
+      },
+      {
+        "path": "current/TREE-Root.json",
+        "sha": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+        "rows": 55
+      },
+      {
+        "path": "proposed/TREE-Root.json",
+        "sha": "d2c6706d68391dd6651fa2935391c694954f1337",
+        "rows": 55
+      },
+      {
+        "path": "inverse/TREE-Root.json",
+        "sha": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+        "rows": 55
+      },
+      {
+        "path": "current/TREE-Model.json",
+        "sha": "e9e56518eb145fee2d0e74c1f48ca359e9ccd821",
+        "rows": 14
+      }
+    ],
+    "currentProducerRows": [
+      {
+        "path": "AllModels.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "039c23cd67aaa60e12dacfd3aba98e38b980a218",
+        "size": 22565,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/039c23cd67aaa60e12dacfd3aba98e38b980a218"
+      },
+      {
+        "path": "HanlinAgentEditorSupport.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e3459dcf803b69e66b266348a9a8773b41596d5",
+        "size": 25924,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5e3459dcf803b69e66b266348a9a8773b41596d5"
+      }
+    ],
+    "newSemanticReview": false,
+    "tests": 0,
+    "host": 0,
+    "sourceCalls": 0
+  },
+  "ancestorJoins": [
+    {
+      "name": "Agents",
+      "changedChild": "HanlinAgentConfigurationView.swift",
+      "preserved": 60,
+      "before": "4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1",
+      "after": "7cb9274b7b4e488b1fd44ded48074dc2f87f914c",
+      "inverse": "4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1"
+    },
+    {
+      "name": "Downstream",
+      "changedChild": "Agents",
+      "preserved": 24,
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "8b1caeab38a9e6176425e73a368b6a48accce1c6",
+      "inverse": "3707623f8360d68146b6e6466f174f688cc3ab26"
+    },
+    {
+      "name": "AI_HLY",
+      "changedChild": "Downstream",
+      "preserved": 22,
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "e83d1ce78ab2ccf101e2820f972c4393e697a5cf",
+      "inverse": "8bf2380abf621b7ea43703bea245f58376a80065"
+    },
+    {
+      "name": "Root",
+      "changedChild": "AI_HLY",
+      "preserved": 54,
+      "before": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "after": "d2c6706d68391dd6651fa2935391c694954f1337",
+      "inverse": "6823ff42cc457cc5ea54ddc09f534205d84530e6"
+    }
+  ],
+  "plan": {
+    "bytes": 6960,
+    "sha256": "642fc6f7871254b2e6dd75f8baa99a90e9298df4a8bd61b9f3bf7ac6fd05402c",
+    "gitBlob": "fb3a96c7cfb48f37930601188c999dd0ef83ffcd",
+    "sourceCalls": 0,
+    "branch": "hanlin/agent10-child-revision-pin-feedback-54-8c41bf36",
+    "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "expectedTree": "d2c6706d68391dd6651fa2935391c694954f1337"
+  },
+  "conclusions": [
+    "Exact original accepted setter hunk is unchanged; only diff index object names are updated for the current base.",
+    "The current unrelated thirty-byte motion/motionV2 literal is retained in both before and after whole files; all remaining bytes match the original reviewed source.",
+    "Root independently applied and inverted both whole original/current patches, rehashed all thirteen supplied trees and verified exactly one changed child at each of the four ancestor levels.",
+    "Current AllModels and EditorSupport producer leaves retain their original reviewed identities. No second semantic review or historical acceptance replay is performed.",
+    "After exact current Main/SDK/PRO writer dispositions, enter only the already-frozen nine-call create-only isolated source plan with its actual immutable readbacks. No Main/current workspace/native adoption is implied."
+  ],
+  "remaining": {
+    "Main": "PENDING_EXACT_SETTER_DISPOSITION",
+    "SDK": "PENDING_EXACT_SETTER_DISPOSITION",
+    "PRO": "PENDING_EXACT_SETTER_DISPOSITION",
+    "localH": "NONE",
+    "localM": "NONE"
+  },
+  "counts": {
+    "newSemanticReviews": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "host": 0,
+    "sourcePlanCalls": 0
+  },
+  "reviewedAtUTC": "2026-12-13 19:42:05 UTC"
+}
