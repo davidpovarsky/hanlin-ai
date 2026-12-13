@@ -53,7 +53,7 @@ on:
       archive_profile:
         description: Fixed original archive profile (linux-source-archive only)
         type: choice
-        options: [pax-utils, curl, nghttp2, libunistring, git]
+        options: [pax-utils, curl, nghttp2, libunistring, git, pcre2, ca-certificates]
         default: pax-utils
       source_profile:
         description: Immutable original SwiptermKit producer and published comparison target (linux-source-poc only)
@@ -1169,7 +1169,71 @@ jobs:
                     'prefix': 'docs/runtime/linux/git-package-source-ci-20261210',
                     'sourceCommit': '0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8',
                     'unit': 'UNIT7_GIT_PACKAGE_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1',
-                    'packGitBlobID': '06ab06af994c3ac202e25c5b552f595808051a24'}}
+                    'packGitBlobID': '06ab06af994c3ac202e25c5b552f595808051a24'},
+           'pcre2': {'bindingStatus': 'BOUND',
+                      'prefix': 'docs/runtime/linux/pcre2-source-ci-20261211',
+                      'sourceCommit': '1d33cf93dfb052d1ee6e1fbcb155275a6d5805b5',
+                      'bound': '/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-bound-ff770f81-r1',
+                      'outer': '/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-dispatch-ff770f81-r1',
+                      'output': '/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-execution-ff770f81-r1',
+                      'unit': 'UNIT7_PCRE2_ORIGINAL_BZIP2_SOURCE_ARCHIVE_HOSTED_R1',
+                      'files': [['docs/runtime/linux/pcre2-source-ci-20261211/dispatch.bound.py',
+                                 'dispatch.py',
+                                 4412,
+                                 '9eca0f875c761ba8bd90a9c568feb5e832560dc2fe59eb69d161168c7ad398b9'],
+                                ['docs/runtime/linux/pcre2-source-ci-20261211/hosted-source-peer.json',
+                                 'hosted-source-peer.json',
+                                 8387,
+                                 '0c4bea6af5dd866c500d09f8f4341828a6839766fa803310b1405498c1fefa05'],
+                                ['docs/runtime/linux/pcre2-source-ci-20261211/collector-delta.patch',
+                                 'collector-delta.patch',
+                                 1395,
+                                 '13439ccebb8692b008624634f02f1fadd841850bd770fc29aea765ff8fc0388e'],
+                                ['docs/runtime/linux/pcre2-source-ci-20261211/pcre2-source-objects.pack',
+                                 'pcre2-source-objects.pack',
+                                 93692,
+                                 'ff4f989b0ffba385fa944a7a4088b7dcbdf9a5da40e7c1c2d0c02c1ea5406703']],
+                      'outerSHA256': '9eca0f875c761ba8bd90a9c568feb5e832560dc2fe59eb69d161168c7ad398b9',
+                      'packName': 'pcre2-source-objects.pack',
+                      'packBytes': 93692,
+                      'packSHA256': 'ff4f989b0ffba385fa944a7a4088b7dcbdf9a5da40e7c1c2d0c02c1ea5406703',
+                      'packNativeID': '6916f3bbbfb463c27013a5d39a608182dc94ad76',
+                      'fixedObjects': 25,
+                      'fixedReferenceDocuments': 7,
+                      'fixedReferenceBytes': 627243,
+                      'packGitBlobID': '3ee0d71778833554fd818450af5571d81b584bc7'},
+            'ca-certificates': {'bindingStatus': 'BOUND',
+                                'prefix': 'docs/runtime/linux/ca-certificates-source-ci-20261211',
+                                'sourceCommit': '33098916f9950d27d4c47991b91074d57b3c166e',
+                                'bound': '/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-bound-ff770f81-r1',
+                                'outer': '/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-dispatch-ff770f81-r1',
+                                'output': '/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-execution-ff770f81-r1',
+                                'unit': 'UNIT7_CA_CERTIFICATES_ORIGINAL_BZIP2_SOURCE_ARCHIVE_HOSTED_R1',
+                                'files': [['docs/runtime/linux/ca-certificates-source-ci-20261211/dispatch.bound.py',
+                                           'dispatch.py',
+                                           4482,
+                                           'c811f40f8180520570bb927120dd724c3bdd3ce71f335adee5cd646277ad14d1'],
+                                          ['docs/runtime/linux/ca-certificates-source-ci-20261211/hosted-source-peer.json',
+                                           'hosted-source-peer.json',
+                                           9190,
+                                           '7020e0be6947ac0a666195efdd67d3806ddbd45e88f3e64c8a80207ecb4f9d97'],
+                                          ['docs/runtime/linux/ca-certificates-source-ci-20261211/collector-delta.patch',
+                                           'collector-delta.patch',
+                                           1515,
+                                           '2e24f56de553db26b440eb4faf37824b23a438953c494b970189851128071d4c'],
+                                          ['docs/runtime/linux/ca-certificates-source-ci-20261211/ca-certificates-source-objects.pack',
+                                           'ca-certificates-source-objects.pack',
+                                           94342,
+                                           'c76c4b85a00c60f1fb8934e8d152a4b74061c58bb3cda6131a18c93f5aded8f6']],
+                                'outerSHA256': 'c811f40f8180520570bb927120dd724c3bdd3ce71f335adee5cd646277ad14d1',
+                                'packName': 'ca-certificates-source-objects.pack',
+                                'packBytes': 94342,
+                                'packSHA256': 'c76c4b85a00c60f1fb8934e8d152a4b74061c58bb3cda6131a18c93f5aded8f6',
+                                'packNativeID': 'b63adf570a921609b9af54435d21b28687c4a90c',
+                                'fixedObjects': 25,
+                                'fixedReferenceDocuments': 7,
+                                'fixedReferenceBytes': 630378,
+                                'packGitBlobID': '4c63f19442bf44e456e19a943f2072191a0849e9'}}
 
           def select_fixed_profile(selected):
               selected = selected or 'pax-utils'
@@ -1343,6 +1407,11 @@ jobs:
                                'CRC64': lzma.is_check_supported(lzma.CHECK_CRC64),
                                'SHA256': lzma.is_check_supported(lzma.CHECK_SHA256)}
               assert callable(lzma.LZMADecompressor)
+              if CFG['prefix'] in ('docs/runtime/linux/pcre2-source-ci-20261211',
+                                   'docs/runtime/linux/ca-certificates-source-ci-20261211'):
+                  import bz2
+                  report['bz2'] = {'module': bz2.__file__, 'BZ2Decompressor': callable(bz2.BZ2Decompressor)}
+                  assert report['bz2']['BZ2Decompressor']
               version = subprocess.run(['/usr/bin/timeout', '--version'], stdout=subprocess.PIPE,
                                        stderr=subprocess.PIPE, timeout=10, check=False,
                                        env={'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'C', 'LC_ALL': 'C'})
