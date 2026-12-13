@@ -1,0 +1,9 @@
+{
+  "command": "/usr/bin/env GIT_ALLOW_PROTOCOL= GIT_TERMINAL_PROMPT=0 GIT_OPTIONAL_LOCKS=0 GIT_ATTR_NOSYSTEM=1 /usr/bin/python3 -B /mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py",
+  "provider": {
+    "duration": 0.33,
+    "ok": true,
+    "output": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py\", line 464, in <module>\n    main()\n  File \"/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py\", line 442, in main\n    value = build()\n            ^^^^^^^\n  File \"/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py\", line 79, in build\n    raise ValueError(f\"SDK authority is stale: {entry['path']}; run its source audit first.\")\nValueError: SDK authority is stale: AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift; run its source audit first.",
+    "returncode": 1
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "diskAvailable": 42616643584,
+  "existingAllocatedBytes": 72536064,
+  "incrementalForecast": {
+    "NEW": 134217728,
+    "RAM": 536870912,
+    "continuousQuota": false
+  },
+  "installer": "original /usr/local/bin/npm ci; no lifecycle scripts; isolated cache; exact original lock records",
+  "installerRun": false,
+  "manifestFiles": [
+    {
+      "bytes": 223,
+      "git": "f85262330b7e8c428f7699112c9f139f25e8192f",
+      "path": "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01/package.json",
+      "sha256": "019f995fcd40a5204188cded362813fc9219d683272858bd48e27586244bcb0a"
+    },
+    {
+      "bytes": 1387,
+      "git": "34a47059db79e11d003098d1a06faa7e7c51485f",
+      "path": "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01/package-lock.json",
+      "sha256": "b91c1e90285f4919fff5e15079f4c191d4a71f11046bcabca79dc50fd55fa737"
+    }
+  ],
+  "memoryAvailable": 13074296832,
+  "namedPeers": {
+    "GSD": "owner returned a4335",
+    "Matan": "owner no GCP allocation da306",
+    "NadavConditionalGoFutureNEW": 3791650816,
+    "NadavConditionalGoFutureRAM": 7012876288,
+    "noGlobalIdle": true
+  },
+  "originalAuditRun": false,
+  "root": "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01",
+  "schema": "ORIGINAL_LOCKED_TYPESCRIPT_TOOLCHAIN_ADMISSION_V1",
+  "sourceIndex": {
+    "bytes": 3616307,
+    "git": "367da6ce44171ec02601c08b52cbbecb6fc753b3",
+    "sha256": "81da11fc9ff775e110a154e905d164e07004bfd391f74f934bd48b84246066f5"
+  },
+  "sourceLock": {
+    "bytes": 364787,
+    "git": "69eb38807bf64de8541ef15db9fea8a275922ec4",
+    "sha256": "cc91f00b50138a262618dc8d2db39321f5ec34e3ff51146197d8a19aafcb802d"
+  },
+  "toolchain": "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01",
+  "uid": 999,
+  "utc": "2026-12-13T05:21:13.307466+00:00"
+}
