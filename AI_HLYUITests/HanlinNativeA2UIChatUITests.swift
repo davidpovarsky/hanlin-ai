@@ -269,6 +269,85 @@ final class HanlinNativeA2UIChatUITests: XCTestCase {
         record("new-chat-without-optimizer-reopens-original-history")
     }
 
+    /// Diagnostic only: system AX and genuine taps on the shipping image controls.
+    /// This does not replace the package's TLS, acquisition or policy obligations.
+    func testOriginalOpenUIGalleryAndDepthPhotosOpenThroughSystemAccessibility() throws {
+        // Reuse the real HTTPS image already named by A2UIGalleryLinkReplay.
+        let imageURL = "https://developer.apple.com/assets/elements/icons/swiftui/swiftui-96x96_2x.png"
+        let secondURL = "https://developer.apple.com/assets/elements/icons/swift/swift-96x96_2x.png"
+        let output = """
+        OPENUI_SYSTEM_AX_START
+        ```openui-lang renderTarget=swiftui
+        witness = Image("System AX loaded image witness", "\(imageURL)")
+        gallery = ImageGallery([{src: "\(imageURL)", alt: "System AX gallery image"}, {src: "\(secondURL)", alt: "System AX second gallery image"}])
+        parallax = MotionParallaxPhotos([{id: "system-ax-parallax", src: "\(imageURL)", alt: "System AX parallax image"}], 180, "parallax")
+        layered = MotionParallaxPhotos([{id: "system-ax-layered", src: "\(imageURL)", alt: "System AX layered image"}], 180, "layered")
+        root = Stack([witness, gallery, parallax, layered])
+        ```
+        OPENUI_SYSTEM_AX_END
+        """
+        try launch(continuation: false, openUI: output, fixtureName: "A2UIGalleryLinkReplay")
+        input().tap(); input().typeText(prompt)
+        sendReadyPrompt()
+        assertTransport(count: 1)
+
+        let gallery = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label == %@",
+            "openui-native-gallery-image-", "System AX gallery image")).firstMatch
+        let cases: [(name: String, button: XCUIElement, alt: String)] = [
+            ("loaded-image-witness", app.buttons["hanlin-editorial-photo"].firstMatch,
+             "System AX loaded image witness"),
+            ("gallery", gallery, "System AX gallery image"),
+            ("parallax", app.buttons["hanlin-depth-photo-system-ax-parallax"].firstMatch,
+             "System AX parallax image"),
+            ("layered", app.buttons["hanlin-depth-photo-system-ax-layered"].firstMatch,
+             "System AX layered image")
+        ]
+        var missingScrollControls: [String] = []
+        for item in cases {
+            // Use the original app's real scroll gestures; never activate a
+            // local UIKit object or invoke the image action from the fixture.
+            for scrollUp in [false, true] {
+                for _ in 0..<6 {
+                    if item.button.exists && item.button.isHittable { break }
+                    if scrollUp { app.swipeUp() } else { app.swipeDown() }
+                }
+            }
+            let reachable = wait(NSPredicate(
+                format: "exists == true AND enabled == true AND hittable == true"), on: item.button)
+            record("original-openui-system-ax-\(item.name)-before")
+            XCTAssertFalse(element("hanlin-openui-unsupported-component").exists)
+            guard reachable else {
+                if item.name == "loaded-image-witness" {
+                    XCTFail("The original non-scroll HTTPS image must load before scroll AX is diagnosed.")
+                    return
+                }
+                missingScrollControls.append(item.name)
+                continue
+            }
+            XCTAssertEqual(item.button.label, item.alt)
+            item.button.tap()
+
+            let inspected = element("openui-native-gallery-preview-image")
+            let presented = wait(NSPredicate(
+                format: "exists == true AND label == %@", item.alt), on: inspected)
+            record("original-openui-system-ax-\(item.name)-inspection")
+            XCTAssertTrue(presented, "A genuine image tap must open the original inspection sheet.")
+            guard presented else { return }
+            let close = app.buttons["openui-native-gallery-preview-close"].firstMatch
+            let closable = wait(NSPredicate(
+                format: "exists == true AND enabled == true AND hittable == true"), on: close)
+            XCTAssertTrue(closable)
+            guard closable else { return }
+            close.tap()
+            XCTAssertTrue(inspected.waitForNonExistence(timeout: 10))
+            assertTransport(count: 1)
+            record("original-openui-system-ax-\(item.name)-closed")
+        }
+        XCTAssertTrue(missingScrollControls.isEmpty,
+                      "Original scroll image controls absent or unreachable through system AX: \(missingScrollControls)")
+    }
+
     private func launch(continuation: Bool, surfaceOnly: Bool = false, openUI: String? = nil,
                         fixtureName: String = "A2UIReplayMedia", noOptimizer: Bool = false,
                         persistentStore: Bool = false) throws {
