@@ -1,0 +1,28 @@
+{
+  "bz2": {
+    "BZ2Decompressor": true,
+    "module": "/usr/lib/python3.12/bz2.py"
+  },
+  "diskFreeBytes": 90993389568,
+  "hardQuota": false,
+  "lzma": {
+    "CRC32": true,
+    "CRC64": true,
+    "FORMAT_XZ": 1,
+    "SHA256": true,
+    "module": "/usr/lib/python3.12/lzma.py"
+  },
+  "memAvailableBytes": 15736254464,
+  "pythonExecutable": "/usr/bin/python3",
+  "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "recordedAtUTC": "2026-12-13T05:32:01.227056+00:00",
+  "requiredDiskFreeBytes": 167772160,
+  "requiredMemAvailableBytes": 1073741824,
+  "runtimeSourceCommitS": "1d33cf93dfb052d1ee6e1fbcb155275a6d5805b5",
+  "schema": 1,
+  "scope": "Point-in-time hosted prerequisite and original forecast observation",
+  "sharedHostAdmissionInferred": false,
+  "status": "PASS",
+  "timeoutVersionFirstLine": "timeout (GNU coreutils) 9.4",
+  "workflowCommitW": "8433f1b055cbd29bc059db518d6a0635e82e89b3"
+}
