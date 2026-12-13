@@ -572,16 +572,16 @@ struct OpenUILocalPreviewTests {
     /// This activates the shipping SwiftUI control rather than a test callback.
     private func findGalleryElement(identifier: String? = nil, label: String? = nil,
                                     button: Bool = false, in view: UIView) -> NSObject? {
-        var visited: Set<ObjectIdentifier> = []
+        // Retain each AX object while its ObjectIdentifier remains in the visited map.
+        var visited: [ObjectIdentifier: NSObject] = [:]
         func find(_ object: NSObject) -> NSObject? {
-            guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
+            let identity = ObjectIdentifier(object)
+            guard visited[identity] == nil else { return nil }
+            visited[identity] = object
             let matchesID = identifier != nil &&
                 accessibilityIdentifier(of: object) == identifier
             let matchesLabel = label != nil && object.accessibilityLabel == label
             if (matchesID || matchesLabel), !button || object.accessibilityTraits.contains(.button) { return object }
-            if let view = object as? UIView {
-                for child in view.subviews { if let found = find(child) { return found } }
-            }
             let accessibilityChildren = object.accessibilityElements
                 ?? (object.responds(to: NSSelectorFromString("accessibilityElementsBlock"))
                     ? object.accessibilityElementsBlock?() : nil) ?? []
@@ -597,6 +597,9 @@ struct OpenUILocalPreviewTests {
                     if let child = object.accessibilityElement(at: index) as? NSObject,
                        let found = find(child) { return found }
                 }
+            }
+            if let view = object as? UIView {
+                for child in view.subviews { if let found = find(child) { return found } }
             }
             return nil
         }
@@ -1267,11 +1270,14 @@ struct OpenUILocalPreviewTests {
     private func recordOriginalFailure<Content: View>(in window: UIWindow,
         host: UIHostingController<Content>, error: any Error) {
         var nodes: [[String: Any]] = []
-        var visited: Set<ObjectIdentifier> = []
+        // Retain each AX object while its ObjectIdentifier remains in the visited map.
+        var visited: [ObjectIdentifier: NSObject] = [:]
         var limited = false
         func visit(_ object: NSObject, depth: Int, relation: String) {
             guard depth <= 16, nodes.count < 512 else { limited = true; return }
-            guard visited.insert(ObjectIdentifier(object)).inserted else { return }
+            let identity = ObjectIdentifier(object)
+            guard visited[identity] == nil else { return }
+            visited[identity] = object
             var node: [String: Any] = [
                 "class": String(reflecting: type(of: object)),
                 "depth": depth, "relation": relation,
@@ -1304,13 +1310,6 @@ struct OpenUILocalPreviewTests {
             }
             let nodeIndex = nodes.count
             nodes.append(node)
-            if let view = object as? UIView {
-                let children = view.subviews
-                if children.count > 256 { limited = true }
-                for child in children.prefix(256) {
-                    visit(child, depth: depth + 1, relation: "subview")
-                }
-            }
             let accessibilityGetterChildren = object.accessibilityElements
             let automationGetterChildren = object.automationElements
             let accessibilityElements = accessibilityGetterChildren
@@ -1338,6 +1337,13 @@ struct OpenUILocalPreviewTests {
                     if let child = object.accessibilityElement(at: index) as? NSObject {
                         visit(child, depth: depth + 1, relation: "public-accessibility-container")
                     }
+                }
+            }
+            if let view = object as? UIView {
+                let children = view.subviews
+                if children.count > 256 { limited = true }
+                for child in children.prefix(256) {
+                    visit(child, depth: depth + 1, relation: "subview")
                 }
             }
         }
