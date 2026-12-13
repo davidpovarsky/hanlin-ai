@@ -284,6 +284,46 @@ struct OpenUILocalPreviewTests {
         // alternate loader can turn a missing live request into a passing result.
     }
 
+    @Test(arguments: ["Image", "ImageBlock"])
+    func nativePhotoPreviewRetiresOnAltChangeAtSameURL(_ type: String) async throws {
+        let url = "bundle://photo-caption"
+        let oldAlt = "Original photo caption", currentAlt = "Updated photo caption"
+        let runtime = OpenUIBridgeModel()
+        let configuration = OpenUIRendererConfiguration(policy: .localPreview,
+            bundledPreviewImage: { source in source == url ? Image(systemName: "photo") : nil })
+        func photo(_ alt: String) -> NativeOpenUINode {
+            NativeOpenUINode(value: .object([
+                "id": .string("photo-caption-probe"), "typeName": .string(type),
+                "props": .object(["src": .string(url), "alt": .string(alt)]),
+                "enabled": .bool(true)
+            ]), runtime: runtime, configuration: configuration)
+        }
+        try await withHost(photo(oldAlt)) { host in
+            let original = try await galleryButton(label: oldAlt, in: host.view)
+            #expect(original.accessibilityActivate())
+            try await eventually {
+                guard let sheet = host.presentedViewController else { return false }
+                return findGalleryElement(label: oldAlt, in: sheet.view) != nil
+            }
+
+            // The URL, node identity, host, runtime and policy remain the same.
+            // Retire the request that captured the previous caption.
+            host.rootView = photo(currentAlt)
+            host.view.layoutIfNeeded()
+            try await eventually { host.presentedViewController == nil }
+
+            let current = try await galleryButton(label: currentAlt, in: host.view)
+            #expect(current.accessibilityActivate())
+            try await eventually {
+                guard let sheet = host.presentedViewController else { return false }
+                return findGalleryElement(label: currentAlt, in: sheet.view) != nil
+            }
+            let sheet = try #require(host.presentedViewController)
+            #expect(findGalleryElement(label: oldAlt, in: sheet.view) == nil)
+            try await closeGalleryPreview(in: host)
+        }
+    }
+
     @Test func nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally() async throws {
         let images = try OpenUIPreviewImageServer()
         defer {

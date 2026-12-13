@@ -1066,6 +1066,7 @@ struct NativeOpenUINode: View {
             HanlinPhotoInspection(request: request, configuration: configuration) { photoInspection = nil }
         }
         .onChange(of: url) { _, _ in photoInspection = nil }
+        .onChange(of: alt) { _, _ in photoInspection = nil }
         .onChange(of: configuration.policy) { _, _ in photoInspection = nil }
     }
 
