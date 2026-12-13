@@ -20,6 +20,9 @@ struct MemoryArchiveView: View {
     @State private var showMemorySheet = false
     @State private var memoryContent = ""
     @State private var memoryToEdit: MemoryArchive? = nil
+    @State private var saveError: String? = nil
+    @State private var deletionError: String? = nil
+    @State private var preferenceError: String? = nil
 
     // 获取用户的 useMemory 状态（默认 true）
     private var memoryEnabledBinding: Binding<Bool> {
@@ -27,8 +30,13 @@ struct MemoryArchiveView: View {
             get: { userInfos.first?.useMemory ?? true },
             set: { newValue in
                 if let userInfo = userInfos.first {
+                    preferenceError = nil
                     userInfo.useMemory = newValue
-                    try? modelContext.save()
+                    do {
+                        try modelContext.save()
+                    } catch {
+                        preferenceError = error.localizedDescription
+                    }
                 }
             }
         )
@@ -84,6 +92,12 @@ struct MemoryArchiveView: View {
                             .scrollContentBackground(.hidden)    // 隐藏默认滚动视图背景
                             .background(Color.clear)             // 背景设为透明
                             .foregroundColor(.hanlinHLBluefont)        // 文本颜色
+                        if let saveError {
+                            Text(saveError)
+                                .foregroundColor(.red)
+                                .textSelection(.enabled)
+                                .accessibilityIdentifier("hanlin-memory-save-error")
+                        }
                     }
                     .padding(.horizontal, 12)
                     .visualEffect { content, proxy in
@@ -97,6 +111,7 @@ struct MemoryArchiveView: View {
                         Button {
                             isFeedBack.toggle()
                             showMemorySheet = false
+                            saveError = nil
                             memoryToEdit = nil
                             memoryContent = ""
                         } label: {
@@ -116,16 +131,22 @@ struct MemoryArchiveView: View {
                     ToolbarItemGroup(placement: .navigationBarTrailing) {
                         Button {
                             isFeedBack.toggle()
+                            saveError = nil
                             if let mem = memoryToEdit {
                                 mem.content = memoryContent
                             } else {
                                 let newMem = MemoryArchive(content: memoryContent, timestamp: Date())
                                 modelContext.insert(newMem)
+                                memoryToEdit = newMem
                             }
-                            try? modelContext.save()
-                            showMemorySheet = false
-                            memoryToEdit = nil
-                            memoryContent = ""
+                            do {
+                                try modelContext.save()
+                                showMemorySheet = false
+                                memoryToEdit = nil
+                                memoryContent = ""
+                            } catch {
+                                saveError = error.localizedDescription
+                            }
                         } label: {
                             HStack {
                                 Image(systemName: "checkmark")
@@ -169,6 +190,22 @@ struct MemoryArchiveView: View {
 
     private var memoryListView: some View {
         List {
+            if let preferenceError {
+                Text(preferenceError)
+                    .foregroundColor(.red)
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("hanlin-memory-preference-error")
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+            }
+            if let deletionError {
+                Text(deletionError)
+                    .foregroundColor(.red)
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("hanlin-memory-deletion-error")
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+            }
             if searchText.isEmpty {
                 // MARK: 信息提示区
                 VStack(alignment: .center) {
@@ -208,7 +245,23 @@ struct MemoryArchiveView: View {
             }
             
             if memoryEnabledBinding.wrappedValue {
-                ForEach(filteredMemories, id: \.id) { memory in
+                let visibleMemories = filteredMemories
+                if visibleMemories.isEmpty {
+                    Text(
+                        searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                            ? String(localized: "No memories to display", table: "MemoryArchiveStates", bundle: HanlinLocalization.bundle)
+                            : String(localized: "No matching memories", table: "MemoryArchiveStates", bundle: HanlinLocalization.bundle)
+                    )
+                    .font(HanlinTypography.footnote)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                    .accessibilityIdentifier("hanlin-memory-empty-state")
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+                }
+                ForEach(visibleMemories, id: \.id) { memory in
                     memoryCard(for: memory)
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
@@ -222,6 +275,7 @@ struct MemoryArchiveView: View {
                         }
                         .swipeActions(edge: .leading, allowsFullSwipe: true) {
                             Button {
+                                saveError = nil
                                 memoryToEdit = memory
                                 memoryContent = memory.content ?? ""
                                 showMemorySheet = true
@@ -233,6 +287,7 @@ struct MemoryArchiveView: View {
                 }
                 
                 Button(action: {
+                    saveError = nil
                     memoryToEdit = nil
                     memoryContent = ""
                     showMemorySheet = true
@@ -352,14 +407,24 @@ struct MemoryArchiveView: View {
     }
 
     private func deleteMemory(_ memory: MemoryArchive) {
+        deletionError = nil
         modelContext.delete(memory)
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            deletionError = error.localizedDescription
+        }
     }
 
     private func clearAllMemories() {
+        deletionError = nil
         for memory in memories {
             modelContext.delete(memory)
         }
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            deletionError = error.localizedDescription
+        }
     }
 }
