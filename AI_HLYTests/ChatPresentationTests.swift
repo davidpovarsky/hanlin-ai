@@ -738,7 +738,8 @@ struct ChatPresentationTests {
                     callbacks.values.append((record.id, destination.messageID))
                 })
             try await withSavedDetailHost(view) { host, window in
-                try await openOriginalSavedDetail(quote: quote, in: host.view, window: window)
+                try await openOriginalSavedDetail(quote: quote, in: host.view, window: window,
+                    deleteConversation: deleteConversation, phase: "initial")
                 try await waitForSavedView {
                     savedDetailShows(quote: quote, in: host.view, window: window)
                         && savedSourceButtons(in: host.view).count == 1
@@ -782,7 +783,8 @@ struct ChatPresentationTests {
                     callbacks.values.append((record.id, destination.messageID))
                 })
             try await withSavedDetailHost(view) { host, window in
-                try await openOriginalSavedDetail(quote: quote, in: host.view, window: window)
+                try await openOriginalSavedDetail(quote: quote, in: host.view, window: window,
+                    deleteConversation: deleteConversation, phase: "reopened")
                 try await waitForSavedView {
                     savedDetailShows(quote: quote, in: host.view, window: window)
                         && savedVisibleLabel(missingSource, in: host.view, window: window)
@@ -798,7 +800,8 @@ struct ChatPresentationTests {
         var values: [(UUID?, UUID)] = []
     }
 
-    private func openOriginalSavedDetail(quote: String, in root: UIView, window: UIWindow) async throws {
+    private func openOriginalSavedDetail(quote: String, in root: UIView, window: UIWindow,
+        deleteConversation: Bool, phase: String) async throws {
         func currentLinks() -> [NSObject] {
             savedAXObjects(in: root).filter {
                 ($0.accessibilityTraits.contains(.button) || $0.accessibilityTraits.contains(.link))
@@ -807,11 +810,238 @@ struct ChatPresentationTests {
                     && savedAXVisible($0, in: window)
             }
         }
-        try await waitForSavedView { currentLinks().count == 1 }
+        let beforeWait = savedMountedScalarObservation(in: root, window: window, mayRead: { true })
+        do {
+            try await waitForSavedView { currentLinks().count == 1 }
+        } catch {
+            recordSavedMountedRowFailure(quote: quote, in: root, window: window,
+                deleteConversation: deleteConversation, phase: phase, beforeWait: beforeWait, error: error)
+            throw error
+        }
         let link = try #require(currentLinks().first)
         try #require(link.accessibilityActivate(),
             "Open the original Saved NavigationLink through its public native action")
         try await waitForSavedView { savedDetailShows(quote: quote, in: root, window: window) }
+    }
+
+
+    // This is a later, bounded observation, never a replacement for the original wait predicate.
+    private func savedMountedScalarObservation(in root: UIView, window: UIWindow,
+        mayRead: () -> Bool) -> [String: Any] {
+        func rect(_ value: CGRect) -> [String] {
+            [value.minX, value.minY, value.width, value.height].map { String(describing: $0) }
+        }
+        var result: [String: Any] = [
+            "systemUptime": String(describing: ProcessInfo.processInfo.systemUptime),
+            "rootIdentity": String(describing: ObjectIdentifier(root)),
+            "rootType": String(describing: type(of: root)),
+            "windowIdentity": String(describing: ObjectIdentifier(window)),
+            "windowType": String(describing: type(of: window))
+        ]
+        if mayRead() { result["rootHasOriginalWindow"] = root.window === window }
+        if mayRead() { result["isKeyWindow"] = window.isKeyWindow }
+        if mayRead() { result["isHidden"] = window.isHidden }
+        if mayRead() { result["alpha"] = String(describing: window.alpha) }
+        if mayRead() { result["windowLevel"] = String(describing: window.windowLevel.rawValue) }
+        if mayRead() { result["frame"] = rect(window.frame) }
+        if mayRead() { result["bounds"] = rect(window.bounds) }
+        if mayRead(), let scene = window.windowScene {
+            result["sceneIdentity"] = String(describing: ObjectIdentifier(scene))
+            if mayRead() { result["sceneActivationState"] = scene.activationState.rawValue }
+            if mayRead() {
+                let session = scene.session
+                if mayRead() {
+                    let identifier = session.persistentIdentifier.utf8
+                    result["sceneSessionIdentifierPrefixBase64"] = Data(identifier.prefix(512)).base64EncodedString()
+                    result["sceneSessionIdentifierUTF8Bytes"] = identifier.count
+                    result["sceneSessionIdentifierTruncated"] = identifier.count > 512
+                }
+            }
+            if mayRead() { result["sceneCoordinateBounds"] = rect(scene.coordinateSpace.bounds) }
+            if mayRead() { result["screenBounds"] = rect(scene.screen.bounds) }
+        }
+        return result
+    }
+
+    private func recordSavedMountedRowFailure(quote: String, in root: UIView, window: UIWindow,
+        deleteConversation: Bool, phase: String, beforeWait: [String: Any], error: any Error) {
+        let started = ContinuousClock.now
+        let deadline = started.advanced(by: .milliseconds(250))
+        let maximumObjects = 96, maximumDepth = 12, maximumChildren = 64
+        let maximumTextBytes = 512, maximumReportBytes = 65_536
+        var limits = Set<String>()
+        func mayRead() -> Bool {
+            guard ContinuousClock.now < deadline else { limits.insert("time"); return false }
+            return true
+        }
+        func text(_ value: String) -> [String: Any] {
+            let bytes = value.utf8, prefix = Data(bytes.prefix(maximumTextBytes))
+            var result: [String: Any] = ["utf8Bytes": bytes.count,
+                "prefixBase64": prefix.base64EncodedString(), "truncated": bytes.count > prefix.count]
+            if let literalPrefix = String(data: prefix, encoding: .utf8) {
+                result["literalPrefix"] = literalPrefix
+            } else {
+                result["literalPrefixUnavailable"] = "The exact byte prefix ends inside a UTF-8 scalar."
+            }
+            return result
+        }
+        func rect(_ value: CGRect) -> [String] {
+            [value.minX, value.minY, value.width, value.height].map { String(describing: $0) }
+        }
+        var report: [String: Any] = [
+            "schema": 1,
+            "method": "mountedSavedDetailKeepsItsSnapshotAfterActualSourceDeletion(deleteConversation:)",
+            "deleteConversation": deleteConversation,
+            "phase": phase,
+            "originalFailedPredicate": "currentLinks().count == 1",
+            "observationTiming": "after the original failed wait; before host cleanup",
+            "originalFailureValue": "unknown; this observation does not repeat the predicate",
+            "initialSourceDeletionHasStarted": phase != "initial",
+            "accessibilityActivationAttemptedInThisOpen": false,
+            "beforeWait": beforeWait,
+            "originalCommittedSnapshotPrerequisitePassed": true,
+            "errorType": String(reflecting: type(of: error)),
+            "error": text(String(reflecting: error)),
+            "quote": text(quote),
+            "limits": ["objects": maximumObjects, "depth": maximumDepth,
+                "childrenPerObject": maximumChildren, "textUTF8Bytes": maximumTextBytes,
+                "reportBytes": maximumReportBytes, "betweenGetterBudgetMilliseconds": 250],
+            "limitations": [
+                "Window and object properties are later sequential observations, not an atomic snapshot.",
+                "A synchronous public getter cannot be preempted by this between-getter budget.",
+                "Omitted properties, children, or objects remain unknown; no missing value proves absence."
+            ]
+        ]
+        report["windowObservedLater"] = savedMountedScalarObservation(in: root, window: window,
+            mayRead: mayRead)
+        var observedScene: UIWindowScene?
+        if mayRead() { observedScene = window.windowScene }
+        if mayRead(), let scene = observedScene {
+            let windows = scene.windows
+            var siblings: [[String: Any]] = []
+            if windows.count > 8 { limits.insert("siblingWindows") }
+            for sibling in windows.prefix(8) {
+                guard mayRead() else { break }
+                var row: [String: Any] = ["identity": String(describing: ObjectIdentifier(sibling)),
+                    "isOriginalWindow": sibling === window]
+                if mayRead() { row["isKeyWindow"] = sibling.isKeyWindow }
+                if mayRead() { row["isHidden"] = sibling.isHidden }
+                if mayRead() { row["alpha"] = String(describing: sibling.alpha) }
+                if mayRead() { row["frame"] = rect(sibling.frame) }
+                if mayRead() { row["windowLevel"] = String(describing: sibling.windowLevel.rawValue) }
+                siblings.append(row)
+            }
+            report["sceneWindowsObservedLater"] = siblings
+        }
+
+        var queue: [(NSObject, Int)] = [(root, 0)]
+        var seen: Set<ObjectIdentifier> = [ObjectIdentifier(root)]
+        var rows: [[String: Any]] = []
+        var cursor = 0, rowBytes = 0
+        while cursor < queue.count, mayRead() {
+            let (object, depth) = queue[cursor]
+            cursor += 1
+            var row: [String: Any] = ["identity": String(describing: ObjectIdentifier(object)),
+                "type": String(describing: type(of: object)), "depth": depth]
+            if mayRead() { row["isAccessibilityElement"] = object.isAccessibilityElement }
+            if mayRead() {
+                if let label = object.accessibilityLabel {
+                    row["label"] = text(label)
+                    row["labelContainsOriginalQuote"] = label.contains(quote)
+                } else { row["label"] = NSNull(); row["labelContainsOriginalQuote"] = false }
+            }
+            if mayRead() {
+                let traits = object.accessibilityTraits
+                row["traitsRaw"] = String(traits.rawValue)
+                row["button"] = traits.contains(.button)
+                row["link"] = traits.contains(.link)
+                row["notEnabled"] = traits.contains(.notEnabled)
+            }
+            if mayRead() {
+                let identifier = (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+                row["identifier"] = identifier.map(text) ?? ["isNil": true]
+            }
+            var frame: CGRect?
+            if mayRead() {
+                let observedFrame = object.accessibilityFrame
+                frame = observedFrame
+                row["accessibilityFrame"] = rect(observedFrame)
+            }
+            if mayRead(), let frame, let scene = observedScene {
+                let converted = window.convert(frame, from: scene.screen.coordinateSpace)
+                row["frameInOriginalWindow"] = rect(converted)
+                row["frameFinite"] = [converted.minX, converted.minY, converted.width,
+                    converted.height].allSatisfy { $0.isFinite }
+                row["framePositive"] = converted.width > 0 && converted.height > 0
+                if mayRead() { row["windowBoundsContainsFrame"] = window.bounds.contains(converted) }
+            }
+            if let view = object as? UIView {
+                if mayRead() { row["viewHasOriginalWindow"] = view.window === window }
+                if mayRead() { row["viewHidden"] = view.isHidden }
+                if mayRead() { row["viewAlpha"] = String(describing: view.alpha) }
+            }
+            // Leave room for window state, limits and the wrapper; never emit truncated JSON.
+            guard let encoded = try? JSONSerialization.data(withJSONObject: row, options: [.sortedKeys]),
+                  rowBytes + encoded.count <= maximumReportBytes - 16_384 else {
+                limits.insert("reportBytes"); break
+            }
+            rows.append(row); rowBytes += encoded.count
+            guard depth < maximumDepth else { limits.insert("depth"); continue }
+            var childReads = 0
+            func enqueue(_ value: Any) {
+                guard let child = value as? NSObject else { return }
+                let identity = ObjectIdentifier(child)
+                guard !seen.contains(identity) else { return }
+                guard queue.count < maximumObjects else { limits.insert("objects"); return }
+                seen.insert(identity); queue.append((child, depth + 1))
+            }
+            func appendChildren(_ children: [Any]) {
+                let allowed = max(0, maximumChildren - childReads)
+                if children.count > allowed { limits.insert("children") }
+                for child in children.prefix(allowed) {
+                    guard mayRead() else { return }
+                    childReads += 1; enqueue(child)
+                }
+            }
+            if let view = object as? UIView, mayRead() { appendChildren(view.subviews) }
+            if childReads < maximumChildren, mayRead() {
+                appendChildren(object.accessibilityElements ?? [])
+            } else { limits.insert("children") }
+            if childReads < maximumChildren, mayRead() {
+                appendChildren(object.automationElements ?? [])
+            } else { limits.insert("children") }
+            if childReads < maximumChildren, mayRead() {
+                let count = object.accessibilityElementCount()
+                rows[rows.count - 1]["indexedAccessibilityElementCount"] = count
+                if count > 0 && count < 10_000 {
+                    let allowed = min(count, maximumChildren - childReads)
+                    if count > allowed { limits.insert("children") }
+                    for index in 0..<allowed {
+                        guard mayRead() else { break }
+                        childReads += 1
+                        if let child = object.accessibilityElement(at: index) { enqueue(child) }
+                    }
+                } else if count != 0 {
+                    rows[rows.count - 1]["indexedChildrenObservation"] = "unknown; original traversal skips this count"
+                }
+            } else { limits.insert("children") }
+        }
+        report["objectsObservedLater"] = rows
+        report["discoveredObjects"] = queue.count
+        report["observedObjects"] = rows.count
+        report["unobservedDiscoveredObjects"] = queue.count - rows.count
+        report["truncated"] = !limits.isEmpty || rows.count < queue.count
+        report["limitsReached"] = limits.sorted()
+        report["elapsed"] = String(describing: started.duration(to: .now))
+        report["nativeAcceptanceCredit"] = false
+        if let data = try? JSONSerialization.data(withJSONObject: report, options: [.sortedKeys]),
+           data.count <= maximumReportBytes {
+            Attachment.record(data, named: "saved-mounted-row-failure-\(phase)-\(deleteConversation).json")
+        } else {
+            // Observation failure must never replace or suppress the original thrown failure.
+            let fallback = Data("{\"observation\":\"unavailable\",\"truncated\":true,\"originalFailure\":\"preserved\"}".utf8)
+            Attachment.record(fallback, named: "saved-mounted-row-failure-unavailable.json")
+        }
     }
 
     private func savedDetailShows(quote: String, in root: UIView, window: UIWindow) -> Bool {
