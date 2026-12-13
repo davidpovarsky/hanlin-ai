@@ -582,35 +582,38 @@ struct NativeOpenUINode: View {
         let mount = galleryMount
         let currentMount = $galleryMount
         let selection = $selectedGalleryImage
-        return ScrollView(.horizontal) { HStack(alignment: .top) {
-            ForEach(Array(array("images").enumerated()), id: \.offset) { index, item in
-                let alt = item.object?["alt"]?.string ?? ""
-                image(url: item.object?["src"]?.string ?? "", alt: alt,
-                      previewIdentifier: "openui-native-gallery-image-\(id)-\(index)") { [weak runtime] loadedImage in
-                    // Retained native controls must belong to this source and
-                    // this actual appearance, including an equal-source remount.
-                    guard let mount, mount.source == source,
-                          currentMount.wrappedValue == mount, let runtime else { return }
-                    if source.policy == .live {
-                        guard source.isReady, let renderer = source.renderer, runtime.isReady,
-                              runtime.rendererGeneration == renderer else { return }
-                    } else if source.mediaPolicy == .inherited {
-                        guard configuration.bundledPreviewImage?(item.object?["src"]?.string ?? "") != nil else { return }
-                    } else {
-                        guard configuration.bundledImages[item.object?["src"]?.string ?? ""] != nil else { return }
+        return ScrollView(.horizontal) {
+            HStack(alignment: .top) {
+                ForEach(Array(array("images").enumerated()), id: \.offset) { index, item in
+                    let alt = item.object?["alt"]?.string ?? ""
+                    image(url: item.object?["src"]?.string ?? "", alt: alt,
+                          previewIdentifier: "openui-native-gallery-image-\(id)-\(index)") { [weak runtime] loadedImage in
+                        // Retained native controls must belong to this source and
+                        // this actual appearance, including an equal-source remount.
+                        guard let mount, mount.source == source,
+                              currentMount.wrappedValue == mount, let runtime else { return }
+                        if source.policy == .live {
+                            guard source.isReady, let renderer = source.renderer, runtime.isReady,
+                                  runtime.rendererGeneration == renderer else { return }
+                        } else if source.mediaPolicy == .inherited {
+                            guard configuration.bundledPreviewImage?(item.object?["src"]?.string ?? "") != nil else { return }
+                        } else {
+                            guard configuration.bundledImages[item.object?["src"]?.string ?? ""] != nil else { return }
+                        }
+                        let entries = array("images").enumerated().map { offset, row in
+                            HanlinPhotoInspectionEntry(id: String(offset),
+                                url: row.object?["src"]?.string ?? "", alt: row.object?["alt"]?.string ?? "",
+                                loaded: offset == index ? loadedImage : nil)
+                        }
+                        photoInspection = .init(entries: entries, initialID: String(index))
                     }
-                    let entries = array("images").enumerated().map { offset, row in
-                        HanlinPhotoInspectionEntry(id: String(offset),
-                            url: row.object?["src"]?.string ?? "", alt: row.object?["alt"]?.string ?? "",
-                            loaded: offset == index ? loadedImage : nil)
-                    }
-                    photoInspection = .init(entries: entries, initialID: String(index))
+                    .frame(width: 220)
+                    .disabled(mount?.source != source ||
+                        (source.policy == .live && (!source.isReady || source.renderer == nil)))
                 }
-                .frame(width: 220)
-                .disabled(mount?.source != source ||
-                    (source.policy == .live && (!source.isReady || source.renderer == nil)))
             }
-        } }
+            .accessibilityElement(children: .contain)
+        }
         .onAppear {
             selection.wrappedValue = nil
             photoInspection = nil

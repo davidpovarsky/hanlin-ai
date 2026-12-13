@@ -165,7 +165,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 13
+          fetch-depth: 14
           persist-credentials: false
 
       - name: Authenticate original package-native source, lock and actual runner resources
@@ -190,26 +190,27 @@ jobs:
                and os.environ.get("GITHUB_REF")=="refs/heads/qualification/hanlin-original-media-native-20261212-f0c3921f",
                "This optional job belongs only to the reviewed isolated qualification branch")
           source=git("rev-parse","HEAD")
-          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="ad1d434fd07793a18177b038b9449ab2a6bd4e59"
-               and git("rev-parse","HEAD^^")=="b77025b6460b3206db9cfe796174f873d115c82d"
-               and git("rev-parse","HEAD^^^")=="83f0c8cf821f5fafab0e0f5741dab53692b4e2ef"
-               and git("rev-parse","HEAD^^^^")=="5a95849504d30c265ed8c5a60ceef22638f65e87"
-               and git("rev-parse","HEAD^^^^^")=="0a47de2f37be59a1a48930415cc71e52663e837f"
-               and git("rev-parse","HEAD^^^^^^")=="c5d97c0d844df46f67d0a4ef480acc0095d6c81b"
-               and git("rev-parse","HEAD^^^^^^^")=="29d6b9f79d3943855f7e6de27692c6e8454b30c9"
-               and git("rev-parse","HEAD^^^^^^^^")=="af228e9744c195ff9f6178d63494396c84ef97d8"
-               and git("rev-parse","HEAD^^^^^^^^^")=="d46320c816684a488af3c2cce17964e6dbeb19d8"
-               and git("rev-parse","HEAD^^^^^^^^^^")=="e7da8707f39d252c7912f087cba93c6c65a2da96"
-               and git("rev-parse","HEAD^^^^^^^^^^^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
-               and git("rev-parse","HEAD^^^^^^^^^^^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
-               "Actual accessibility-container and retained AX traversal child, retained public-getter/media parents and original SDK ancestry differ")
-          expected_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinPhotoInspection.swift","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift"]
+          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="d76b616b931c5686d89271a70a8632a068384e7e"
+               and git("rev-parse","HEAD^^")=="ad1d434fd07793a18177b038b9449ab2a6bd4e59"
+               and git("rev-parse","HEAD^^^")=="b77025b6460b3206db9cfe796174f873d115c82d"
+               and git("rev-parse","HEAD^^^^")=="83f0c8cf821f5fafab0e0f5741dab53692b4e2ef"
+               and git("rev-parse","HEAD^^^^^")=="5a95849504d30c265ed8c5a60ceef22638f65e87"
+               and git("rev-parse","HEAD^^^^^^")=="0a47de2f37be59a1a48930415cc71e52663e837f"
+               and git("rev-parse","HEAD^^^^^^^")=="c5d97c0d844df46f67d0a4ef480acc0095d6c81b"
+               and git("rev-parse","HEAD^^^^^^^^")=="29d6b9f79d3943855f7e6de27692c6e8454b30c9"
+               and git("rev-parse","HEAD^^^^^^^^^")=="af228e9744c195ff9f6178d63494396c84ef97d8"
+               and git("rev-parse","HEAD^^^^^^^^^^")=="d46320c816684a488af3c2cce17964e6dbeb19d8"
+               and git("rev-parse","HEAD^^^^^^^^^^^")=="e7da8707f39d252c7912f087cba93c6c65a2da96"
+               and git("rev-parse","HEAD^^^^^^^^^^^^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
+               and git("rev-parse","HEAD^^^^^^^^^^^^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
+               "Actual scroll-content accessibility child, retained inspector/AX and public-getter/media parents and original SDK ancestry differ")
+          expected_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinDepthPhotoCarousel.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/ParallaxCarousel.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift"]
           changed=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^","HEAD"],text=True,timeout=20).split("\0")))
-          expected_original_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinPhotoInspection.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift","Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
-          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^^^^^^^^^^^","HEAD"],text=True,timeout=20).split("\0")))
+          expected_original_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinDepthPhotoCarousel.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinPhotoInspection.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/ParallaxCarousel.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift","Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift","Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
+          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^^^^^^^^^^^^","HEAD"],text=True,timeout=20).split("\0")))
           need(changed==expected_changes and original_changes==expected_original_changes
                and not git("status","--porcelain","--untracked-files=no"),
-               "Only the reviewed original inspector accessibility container, retained AX traversal fixture and workflow binding may differ from the actual ad1d parent; prior bounded-media changes remain exact")
+               "Only the three reviewed original scroll-content accessibility containers and workflow binding may differ from the actual d76 parent; prior inspector, fixture and bounded-media changes remain exact")
           pins={
               "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "2bf70fdfba935ceb1acc6cd362728662abaf421699ff627cae2b4f925cc23cf1",
               "Scripts/CI/SimulatorAcceptance/execution.py": "ad83da07639d77cf67f1669d43a05fa6f38c86ce04093481d1b42b415d551bdf",
@@ -217,6 +218,9 @@ jobs:
               "Scripts/CI/SimulatorAcceptance/gate.py": "e26c78c8def3fc27ccf256e8e3f8413649391c89677c3f8703804293f313ae7c",
               "Scripts/CI/select_stable_xcode.py": "cd75030ec922df607480cc3490e41b2630df683adf4032cff2e93046a97e5258",
               "Packages/HanlinPresentationSDK/Package.swift": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
+              "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift": "d7bba2df492a0d013926295262fb963e77c83ed2a3b24d9f8837423d39d409b6",
+              "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinDepthPhotoCarousel.swift": "77ef62df8d2a8142667f698a132dba018ab9d1e0a258923494934feae480cbc3",
+              "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/MotionOriginal/ParallaxCarousel.swift": "cd7e2e4e1c6a91aa324af5628c453c40f8345c24cb1613235939897d70249862",
               "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinPhotoInspection.swift": "f3a2ab47b07d09d432d035c1b53b84348d77b8db58bb74bea4cd9c4d2d1a78d2",
               "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift": "1b4b207293e0d24365207042a779ade42c11b904553f4f6ffc11b09da7673429",
               "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html": "514db0cafa80fee375a91e4005b9e9f06fc3484180792d5ede991f0e268e6275",
@@ -277,7 +281,7 @@ jobs:
                "The bounded original attempt requires a standard hosted VM with at least 7GiB RAM at normal memory pressure")
           record={"status":"SOURCE_AUTHENTICATED_DIRECT_ORIGINAL_XCODE27_BUILD_JOB",
               "sourceSHA":source,"treeSHA":git("rev-parse","HEAD^{tree}"),
-              "parentSHA":"ad1d434fd07793a18177b038b9449ab2a6bd4e59",
+              "parentSHA":"d76b616b931c5686d89271a70a8632a068384e7e",
               "originalSDKBaseSHA":"d048acdf816adc716eae1604cd382518b80c5f81",
               "changedPaths":changed,"originalBaseChangedPaths":original_changes,
               "retainedPriorArm64PackageBFTTimeout":{"run":48987191091,"job":150673291852,
