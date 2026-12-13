@@ -179,6 +179,7 @@ KEYS += (
     "The native presentation returned invalid state.",
     "Try again",
     "Value",
+    "Widget parameter",
 )
 
 def render():

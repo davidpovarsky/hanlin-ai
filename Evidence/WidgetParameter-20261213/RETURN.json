@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-13T08:52:43.956397+00:00",
+  "controller": {
+    "pgid": 602295,
+    "pid": 602295,
+    "ppid": 512,
+    "rssBytes": 29696000,
+    "sid": 602295,
+    "startTicks": 4099113,
+    "state": "R",
+    "subreaper": true
+  },
+  "execution": {
+    "bytes": 165661,
+    "git": "3fada4637c63dc53343478828d5be9f154264a11",
+    "sha256": "39f6d9ab5d3cbe6971ad8a5e3e085fc37683678a1b4243721e3fa9606218aa53"
+  },
+  "futureAllocation": {
+    "NEWBytes": 0,
+    "RAMBytes": 0
+  },
+  "knownGroupCount": 3,
+  "knownIdentityCount": 3,
+  "lockIdentity": {
+    "allocatedBytes": 0,
+    "bytes": 0,
+    "ctime_ns": "1797151646207180795",
+    "dev": 2049,
+    "gid": 1003,
+    "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "inode": 5244573,
+    "mode": "0o600",
+    "mtime_ns": "1797151646207180795",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uid": 999
+  },
+  "originalJob": "job_063d7787ffc6",
+  "retainedAllocatedBytesBeforeReturnFile": 1163264,
+  "root": "/mnt/development/projects/worktrees/hanlin-appintents-widget-parameter-uid999-3be487f3-01",
+  "rootIdentity": {
+    "dev": 2049,
+    "gid": 1003,
+    "inode": 5244568,
+    "mode": "0o2700",
+    "uid": 999
+  },
+  "samples": [
+    {
+      "at": "2026-12-13T08:52:43.696574+00:00",
+      "errors": [],
+      "knownGroupHits": [],
+      "knownIdentityHits": [],
+      "lockFree": true,
+      "namespaceOrControllerMatches": [],
+      "uid999ProcessesObserved": 4
+    },
+    {
+      "at": "2026-12-13T08:52:43.951361+00:00",
+      "errors": [],
+      "knownGroupHits": [],
+      "knownIdentityHits": [],
+      "lockFree": true,
+      "namespaceOrControllerMatches": [],
+      "uid999ProcessesObserved": 4
+    }
+  ],
+  "schema": "widget-original-generation-independent-return.v1",
+  "scope": "Own exact controller, two original producer children, process groups, namespace and lock only. No global-idle or native acceptance. Retained files not deleted.",
+  "sourceResult": "ORIGINAL_GENERATION_CHECK_PASS_SOURCE_PROJECTION_ONLY"
+}

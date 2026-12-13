@@ -1,0 +1,46 @@
+{
+  "schema": "widget-parameter-actual-generated-table-preservation-inverse.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "actualGeneratedTable": {
+    "bytes": 94805,
+    "sha256": "6a48af27b557f435f97f2fae36f2b31580ec6c06c6d854e31f2c195227e23bb0",
+    "gitBlob": "c71c6ff9b5fc1bd3af383b53cc251b986758d022"
+  },
+  "priorActual159Table": {
+    "bytes": 94270,
+    "sha256": "b06d87aa6ac2791e5d1ae6281c47a4a73f80b03156aca96cff4a352c54b2fa36",
+    "gitBlob": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6"
+  },
+  "sourceCanonical": {
+    "bytes": 799860,
+    "sha256": "ce5abfd38742fe72609b961f5a190b4908ad2080b20cd836992627d2644faf27",
+    "gitBlob": "3358af4d0ff2b46539110482bceed05d3869a7e1"
+  },
+  "actualExecutionReceipt": {
+    "bytes": 165661,
+    "sha256": "39f6d9ab5d3cbe6971ad8a5e3e085fc37683678a1b4243721e3fa9606218aa53",
+    "gitBlob": "3fada4637c63dc53343478828d5be9f154264a11"
+  },
+  "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+  "group": {
+    "utf8Offset": 94243,
+    "before": "",
+    "after": ",\n    \"Widget parameter\": {\n      \"extractionState\": \"manual\",\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Widget parameter\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"פרמטר לווידג׳ט\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"小组件参数\"\n          }\n        }\n      }\n    }",
+    "beforeBytes": 0,
+    "afterBytes": 535
+  },
+  "wholeForwardExact": true,
+  "wholeReverseExact": true,
+  "derivedOnlyAfterActualOutputWasPublished": true,
+  "retained": {
+    "oldKeyCount": 159,
+    "actualKeyCount": 160,
+    "all159RawEntryBodiesAndOrderExact": true,
+    "all159WholeValuesExact": true,
+    "all160WholeCanonicalValuesExact": true,
+    "all480RequiredLocaleUnitsCanonical": true,
+    "topMetadataRawExact": true,
+    "newEntryCoreSpecExact": true
+  },
+  "noGeneratedOutputAuthoredByReviewer": true
+}

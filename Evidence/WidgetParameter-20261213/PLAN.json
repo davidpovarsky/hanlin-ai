@@ -1,0 +1,546 @@
+{
+  "schema": "widget-parameter-current-canonical-projector-composition-plan.v1",
+  "status": "PLAN_FOR_ROOT_REVIEW_NO_POSTIMAGES_OR_GENERATED_OUTPUT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "authority": {
+    "rootTask": "One reviewed Widget parameter key only; original canonical/projector owner Root. Plan first, no host or source/ref changes.",
+    "coreOwnerMessage": "62cfa6ed (Root-authenticated message identifier as provided; not expanded)",
+    "prerequisiteCapsule": {
+      "bytes": 120872,
+      "sha256": "c1d4e03661fd76fbc89d46c45ff90a024eda2fd96949493d2e5bd556c8a8da41",
+      "gitBlob": "9d55c0fbc3fffd1e6ee03e4fa046f4f25c744375"
+    },
+    "originalCoreCandidate": {
+      "bytes": 1188990,
+      "sha256": "bf5206375e8aac65a9c168e852f1acc06248abaa57ab8cc6b4d420636d927b47",
+      "gitBlob": "e9aa7b993cdd5d0a343dd08b7aa7e1893c21f279"
+    },
+    "originalCoreSolePeer": {
+      "bytes": 240509,
+      "sha256": "79ed10afed4cecf93aea0c01cb3c779c51d597617a6247bf80d3797accd34c6f",
+      "gitBlob": "e4abe99eaeb83ad4b315f14becf7bc8287299ff1"
+    },
+    "MainWidgetSourceJoin": "PENDING; no Main/native adoption inferred",
+    "SourceLane": "Explicitly handed off this plan with no postimage and moved to separate TypeScript authoring."
+  },
+  "currentSource": {
+    "ownerQualifiedCommit": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+    "ownerQualifiedTree": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+    "refBoundary": "These are authenticated fixed current bodies and the prior adopted source lineage. Root must freshly verify branch/head and exact preimages before any later composition; this plan does not claim a fresh branch read.",
+    "canonical": {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "identity": {
+        "bytes": 799325,
+        "sha256": "dbdf09e8596891e9a0c23ca92eb4505bad186c1e4ff21f3d365e0a672df83709",
+        "gitBlob": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597"
+      },
+      "entryCount": 1535
+    },
+    "projector": {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "identity": {
+        "bytes": 10535,
+        "sha256": "17cf42a29e46d506e9f40ddbf9ec33eb8ebd1681f6810fd9b623f750989fef7b",
+        "gitBlob": "1782c5ab16191537e5692bf27b64ffcffee1a6a8"
+      },
+      "selectedLiteralCount": 159,
+      "selectedUniqueCount": 159,
+      "assignmentCounts": [
+        61,
+        42,
+        4,
+        5,
+        5,
+        4,
+        4,
+        34
+      ]
+    },
+    "currentActualGeneratedTable": {
+      "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "identity": {
+        "bytes": 94270,
+        "sha256": "b06d87aa6ac2791e5d1ae6281c47a4a73f80b03156aca96cff4a352c54b2fa36",
+        "gitBlob": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6"
+      },
+      "entryCount": 159
+    },
+    "unchangedInputs": [
+      {
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+        "identity": {
+          "bytes": 5565,
+          "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+          "gitBlob": "65456fe83ed004674507fda5387635e9cdd264d9"
+        },
+        "change": "none"
+      },
+      {
+        "path": "AI_HLY/AI_HLY.swift",
+        "identity": {
+          "bytes": 2548,
+          "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+          "gitBlob": "60534af2366820d04daed2da519f5817274a570d"
+        },
+        "change": "none"
+      }
+    ],
+    "totalExistingFiveFileLogicalBytes": 912243
+  },
+  "exactReviewedKey": {
+    "specIdentity": {
+      "bytes": 510,
+      "sha256": "4b481b1d7cad8a66b4362ec9c2f2071475411091aa22808bd85da4bba61fc5f5",
+      "gitBlob": "c4579d17094a929265662581a234584d5ddcf7e8"
+    },
+    "completeSpecification": {
+      "key": "Widget parameter",
+      "value": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Widget parameter"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "פרמטר לווידג׳ט"
+            }
+          },
+          "zh-Hans": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "小组件参数"
+            }
+          }
+        }
+      }
+    },
+    "custody": "Complete exact510 UTF-8 bytes were retrieved inside immutable capsule9d55 and independently hashed to c457. Standalone c457 GET was unavailable and not repeated. The capsule is its available raw-body locator.",
+    "newTranslationsAuthored": false
+  },
+  "existingDataQualification": {
+    "noKeyCollisionInCanonicalProjectorOrOutput": true,
+    "all159CurrentOutputKeysEqualOriginalProjectorOrder": true,
+    "all159CurrentWholeOutputValuesEqualCanonical": true,
+    "all159HaveTranslatedNonemptyEnglishHebrewSimplifiedChinese": true,
+    "canonicalAll1535EntriesRetainedRequirement": true,
+    "metadata": {
+      "canonical": {
+        "sourceLanguage": "zh-Hans",
+        "version": "1.0"
+      },
+      "table": {
+        "sourceLanguage": "zh-Hans",
+        "version": "1.0"
+      }
+    },
+    "rawSequenceDigestSerialization": "UTF-8 JSON.stringify(rows.map(({key,raw})=>({key,raw}))) plus final LF; rows follow the raw JSON strings-object member order and raw spans include key through complete value.",
+    "canonicalOrderedRaw1535SHA256": "d16bd41e2e297b05fb6a91b917d3b846483c2ef54dbb0be2167b89c420540595",
+    "currentTableOrderedRaw159SHA256": "bdc9ac470b713461c86d59be459543cdcddd79080ac49f6cbb68ac22053476e3",
+    "sequenceDigestPublicationBoundary": "These are computed ordered-sequence digests, not separately published Git source bodies.",
+    "sourceSelected159": [
+      "Script Action",
+      "Run Script Action",
+      "Runs an action from an installed Hanlin Script package.",
+      "Action",
+      "Input",
+      "Widget instance",
+      "Choose an installed instance. Placements using the same instance share state.",
+      "Open Hanlin Camera",
+      "Opens Hanlin’s camera and visual analysis.",
+      "Enable Hanlin Notifications",
+      "Enables notifications for Hanlin after you grant system permission.",
+      "Schedule an Alarm with Hanlin",
+      "Schedules a system alarm at the time you choose.",
+      "Hour",
+      "Minute",
+      "Title",
+      "Schedule Alarm",
+      "Enable Notifications",
+      "Ask Hanlin",
+      "Send a question and attachments through your Hanlin model or agent and return its response.",
+      "Question",
+      "Files",
+      "URLs",
+      "Model or Agent",
+      "Conversation ID",
+      "Leave empty to start a new conversation. Use a previous response's Conversation ID to continue.",
+      "Response Mode",
+      "Use Tools",
+      "Attached Capabilities",
+      "Attach available tools, skills, MiniApps, or MCP servers using the same selection as chat.",
+      "Use Search",
+      "Use Reasoning",
+      "Thinking Length",
+      "System Message",
+      "Allow",
+      "Decline",
+      "Ask More",
+      "Finish",
+      "Hanlin Model or Agent",
+      "Hanlin Capability",
+      "Hanlin Response Mode",
+      "Return Only",
+      "Show Response",
+      "Hanlin Response",
+      "Response",
+      "Status",
+      "Model ID",
+      "Model Record ID",
+      "Schema Version",
+      "Response JSON",
+      "Open Hanlin to finish configuring your models, then run this shortcut again.",
+      "Add a question, file, or URL.",
+      "Choose an existing conversation ID or start a new conversation.",
+      "The selected model is no longer available. Choose a model in Hanlin.",
+      "The selected model does not accept images.",
+      "The selected model does not support search.",
+      "The selected model does not support reasoning.",
+      "Enable tools to attach capabilities.",
+      "This tool needs your existing approval. Run Ask Hanlin with Show Response to review it.",
+      "The selected attachment is not a readable file.",
+      "Hanlin did not complete this response.",
+      "Run MiniApp Action",
+      "Runs a saved MiniApp action and returns its actual text, JSON or file result.",
+      "Input Type",
+      "JSON File",
+      "Allow Long Running",
+      "MiniApp Input",
+      "Text",
+      "Dictionary or List (JSON)",
+      "MiniApp Action Result",
+      "Invocation",
+      "Refresh MiniApp Result",
+      "Wait for MiniApp Result",
+      "Waits for an existing MiniApp action and returns its text or JSON result without running it again.",
+      "Running MiniApp action",
+      "Preparing app storage",
+      "Running saved action",
+      "Action completed",
+      "Choose a JSON file as input.",
+      "The JSON file must contain UTF-8 text.",
+      "This MiniApp action is no longer available. Select it again.",
+      "This operation requires an interactive MiniApp window.",
+      "This action receipt is no longer available in this app.",
+      "Refresh result",
+      "Action unavailable",
+      "Waiting to run",
+      "Running in MiniApps",
+      "Action failed",
+      "Action cancelled",
+      "Package changed",
+      "Action expired",
+      "Continue in the app",
+      "Action acknowledged",
+      "The action returned a result that is available in the app.",
+      "The installed package changed. Select its current action again.",
+      "The package does not declare this action or input.",
+      "Open the app to continue this action.",
+      "The package reported an error. Open the app for details.",
+      "The app was interrupted before a result was recorded.",
+      "This action could not be completed.",
+      "This action expired before it completed.",
+      "This MiniApp invocation could not be found in this app.",
+      "The MiniApp action did not complete successfully (%@).",
+      "Text List",
+      "Integer List",
+      "Number List",
+      "Boolean List",
+      "Pause alarm countdown",
+      "Resume alarm countdown",
+      "Stop alarm",
+      "Snooze alarm",
+      "Alarm ID",
+      "Use Knowledge",
+      "Temperature",
+      "Top P",
+      "Maximum Output Tokens",
+      "The selected model does not support knowledge retrieval.",
+      "Tool Mode",
+      "Off",
+      "App Defaults",
+      "Selected Only",
+      "Conversation Storage",
+      "Saved Conversation",
+      "Temporary Conversation",
+      "Temporary conversations stay in memory while Hanlin is running. Reuse their ID with Temporary Conversation. Finish closes them.",
+      "Get MiniApp Result",
+      "Gets the recorded text, JSON or file result for an exact MiniApp invocation without opening the app or running the action again.",
+      "Enter the invocation identifier returned by the MiniApp action.",
+      "This MiniApp action has not finished yet. Get its result after it finishes.",
+      "Request MiniApp Cancellation",
+      "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.",
+      "Run MiniApp Snippet",
+      "Runs an interactive MiniApp snippet and returns its result after you confirm.",
+      "The MiniApp changed after this control was displayed. Try the current control again.",
+      "This MiniApp has not supplied a result to confirm.",
+      "This MiniApp presentation has already ended.",
+      "Prepare MiniApp Share",
+      "Prepares an installed MiniApp request for the Share action. Share the file with MiniApps, then use its command.id with Get MiniApp Result.",
+      "This MiniApp's result requirements could not be checked.",
+      "Some values do not meet this MiniApp's requirements. Update them and try again.",
+      "Show MiniApp Snippet",
+      "Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.",
+      "MiniApp snippet",
+      "MiniApp Native Result",
+      "Update MiniApp Snippet",
+      "Set MiniApp Snippet Value",
+      "Native presentation",
+      "Native action",
+      "The native presentation returned an invalid view.",
+      "This presentation requires an active native renderer.",
+      "Parameters JSON",
+      "MiniApp",
+      "The native presentation input could not be read.",
+      "This native presentation is unavailable in the current installed package.",
+      "The native presentation does not declare this action.",
+      "The native presentation changed. Open it again to use the current version.",
+      "The native presentation returned invalid state.",
+      "Try again",
+      "Value"
+    ]
+  },
+  "minimumProposedSourceDelta": {
+    "operativePaths": 2,
+    "canonical": {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "preimage": {
+        "bytes": 799325,
+        "sha256": "dbdf09e8596891e9a0c23ca92eb4505bad186c1e4ff21f3d365e0a672df83709",
+        "gitBlob": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597"
+      },
+      "insertAtUTF8": 799298,
+      "insertText": ",\n    \"Widget parameter\": {\n      \"extractionState\": \"manual\",\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Widget parameter\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"פרמטר לווידג׳ט\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"小组件参数\"\n          }\n        }\n      }\n    }",
+      "insertion": {
+        "bytes": 535,
+        "sha256": "aa3eb36bedd31d587808f9c47ba081e293cfc9d7e22d27e2e3c5929893d1be9d",
+        "gitBlob": "254e80bc355d2b2e7fbe7091204ae576e9e61aae"
+      },
+      "contextBefore": "           \"value\": \"原生展示返回了无效状态。\"\n          }\n        }\n      }\n    }",
+      "contextAfter": "\n  },\n  \"version\": \"1.0\"\n}\n",
+      "prospectiveBytes": 799860,
+      "insertionRole": "Append Core's exact complete value as one new raw member after the current final entry, retaining all existing key/value raw spans/order/top metadata. Only necessary comma/newline and535-byte reviewed entry insertion.",
+      "futureCount": 1536,
+      "postimage": null
+    },
+    "projector": {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "preimage": {
+        "bytes": 10535,
+        "sha256": "17cf42a29e46d506e9f40ddbf9ec33eb8ebd1681f6810fd9b623f750989fef7b",
+        "gitBlob": "1782c5ab16191537e5692bf27b64ffcffee1a6a8"
+      },
+      "insertAtUTF8": 7358,
+      "insertText": "    \"Widget parameter\",\n",
+      "insertion": {
+        "bytes": 24,
+        "sha256": "c39ab484b4d133737ee64f130f732652058f456c44e27d02dcce1b6c2f64964c",
+        "gitBlob": "2621f31332d5d9b0f80954e3cefbe04ecd3a8049"
+      },
+      "contextBefore": " presentation returned invalid state.\",\n    \"Try again\",\n    \"Value\",\n",
+      "contextAfter": ")\n\ndef render():\n    catalog = json.loads(SOURCE.read_t",
+      "prospectiveBytes": 10559,
+      "insertionRole": "One24-byte literal line at the end of the existing final KEYS tuple, immediately after Value. All159 existing selections remain an unchanged prefix, including all current Share/Snippet selections.",
+      "futureCount": 160,
+      "postimage": null
+    },
+    "existingProducerTail": {
+      "bytes": 3175,
+      "sha256": "8a3c88a8169d21dd7655f25e2334f65446a61c6afb859654ea23aa9ebede1670",
+      "gitBlob": "41451ff5911f9075794acbcf06acf1ae0ac5b2f4",
+      "functions": [
+        "render",
+        "render_shortcuts_host",
+        "main"
+      ],
+      "requiredWholeBytesExact": true
+    },
+    "inverseRequirement": "After Root authorizes candidate construction, remove each exact insertion at its recorded UTF-8 position and require complete preimage identity. No reformatting/reordering/older-catalog replacement.",
+    "fullPostimagesAssembled": false,
+    "fullPostimagesPublished": false
+  },
+  "prospectiveOriginalGeneration": {
+    "reuseReadiness": {
+      "bytes": 23875,
+      "sha256": "0ff13a73df5c83fdb2e77398a58192fea33c1d372329002ca91eebaa9132c00a",
+      "gitBlob": "d7d32415a013cd950eee009cd2c0cbea097e4734"
+    },
+    "fiveFiles": [
+      "Scripts/SDK/generate_app_intents_resources.py",
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "AI_HLY/AI_HLY.swift",
+      "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings"
+    ],
+    "prospectiveSourceLogicalBytes": 912802,
+    "pathSemantics": "Original ROOT remains Path(__file__).resolve().parents[2]. Materialize the five exact current/candidate files at their original relative paths in Root's admitted exclusive source namespace; no Git checkout/index, npm, package access, project generation or substitute source is needed for these two original commands.",
+    "commands": [
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "Scripts/SDK/generate_app_intents_resources.py"
+        ],
+        "cwd": "original five-file source root",
+        "role": "Original generation only"
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "Scripts/SDK/generate_app_intents_resources.py",
+          "--check"
+        ],
+        "cwd": "same actual source root and source identities",
+        "role": "Original exact recomputation/read comparison after actual generation"
+      }
+    ],
+    "environment": {
+      "PYTHONUTF8": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "originalDataContract": "render() looks up every literal key in canonical strings, requires translated nonempty en/he/zh-Hans values, copies the whole selected entry, and writes sourceLanguage/strings/version with original ensure_ascii=False/indent2/finalLF.",
+    "expectedCurrentProjection": {
+      "keys": 160,
+      "retainedPrefixKeys": 159,
+      "retainedWholeValues": 159,
+      "addedKeys": [
+        "Widget parameter"
+      ],
+      "allRetainedOrderAndEntryMetadataExact": true,
+      "wholeSourceLanguageAndVersionExact": true,
+      "newEntryEqualsCoreSpecification": true,
+      "actualGeneratedTable": null,
+      "prospectiveTableBytes": 94805,
+      "bytePredictionOnly": true
+    },
+    "hostWriteContract": "The original producer always writes AI_HLY/AI_HLY.swift in normal generation. Both its provider input65456 and current host60534 remain exact; host bytes and its complete prefix/suffix/declaration must remain unchanged. Normal file mtime/ctime may change from this original byte-identical write and must be honestly recorded; --check must leave all five physical/content identities unchanged.",
+    "historicalStdout": "The original print contains '(18 original retained)' unchanged historical wording; future len(KEYS) would be160. That printed18 is not the current retained count or a test count.",
+    "prospectiveBudget": {
+      "perCommandWallSeconds": 30,
+      "processRAMBytes": 134217728,
+      "namespaceAndEvidenceNEWBytes": 16777216,
+      "basis": "Existing independently qualified d7d324 five-file stdlib route, now912802 source/preimage bytes. Budget is prospective and requires Root fresh authority/capacity; no earlier grant is inherited."
+    },
+    "actualReceiptRequired": "Fresh argv/tool/root/owner/before identities, source pins, start/end/rc/stdout/stderr, complete real projected table/host outputs, nonoutput preservation, host byte preservation with honest physical write effects, then genuine original --check rc0 and all-five preservation.",
+    "noNewGeneratorOrWrapper": true,
+    "noPreGenerationCheckClaim": "Current159 table is a valid old projection and would be stale after the proposed160 selector. Do not claim it already passes the prospective new producer.",
+    "generatedOutputHandAuthored": false
+  },
+  "CoreFrozenSwiftBoundary": {
+    "metadataMap": {
+      "bytes": 2847,
+      "sha256": "d4c12724600d219fc43ab9c1b39e295fb1016db25020b50eee330a531a12050c",
+      "gitBlob": "803a51fb0327635d0389f228fb197b3a9940de36"
+    },
+    "paths": [
+      {
+        "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+        "mode": "100644",
+        "before": {
+          "bytes": 22742,
+          "sha256": "8473cbefd386ff4c1eb719256bd12656174269c643a622f25aa8be3c19dd0e71",
+          "gitBlob": "fa3ea3903c1650dbef0ea278bf9bbea4c2b5dfa4"
+        },
+        "after": {
+          "bytes": 23049,
+          "sha256": "66d945f181c9ea8b4f26a2f1d91f14e27ad128b9207ab6873b94f83b91fc540a",
+          "gitBlob": "56e3cca87c5cd78ecf8c154ef1073a05bb680fb3"
+        },
+        "hunks": 2,
+        "additions": 8,
+        "deletions": 2
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+        "mode": "100644",
+        "before": {
+          "bytes": 22385,
+          "sha256": "2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777",
+          "gitBlob": "1f425879b377f498d87b0a003beb76a20df2176c"
+        },
+        "after": {
+          "bytes": 23590,
+          "sha256": "e8abeeab7ca6dc08b2106be67901ed53796850ce565541f3a6a57b0b7d81ffad",
+          "gitBlob": "b6b29d6b061ab44797dcdece3f0298a0ec5f3d2b"
+        },
+        "hunks": 8,
+        "additions": 29,
+        "deletions": 10
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
+        "mode": "100644",
+        "before": {
+          "bytes": 11028,
+          "sha256": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+          "gitBlob": "2f989f292b90affeb6b84462e6ef53bcc13afb6d"
+        },
+        "after": {
+          "bytes": 11185,
+          "sha256": "59da60a8a5c7166abc27b232fdce26ce1095297e79f34cf2252e2d78b743324b",
+          "gitBlob": "64c79378b0553c6a8246125b8fb159fb4f652283"
+        },
+        "hunks": 1,
+        "additions": 3,
+        "deletions": 0
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetLastSuccessfulRender.swift",
+        "mode": "100644",
+        "before": {
+          "bytes": 4838,
+          "sha256": "60f21b8917461d7b1b4db94034644d08f11c433bb1b4c1f774388adc0b267787",
+          "gitBlob": "e23de4909d0b48589f4f806fa17cd0740dc58c3f"
+        },
+        "after": {
+          "bytes": 5529,
+          "sha256": "601d7a635ec3c88125a600bae0ccd1271425591bebe3833d87481efea4b4678a",
+          "gitBlob": "b0d3f93d5543d550ca5d2e2a37c31220458ccf3a"
+        },
+        "hunks": 6,
+        "additions": 15,
+        "deletions": 6
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetLastSuccessfulRenderTests.swift",
+        "mode": "100644",
+        "before": {
+          "bytes": 10198,
+          "sha256": "258a9c3d7a27b5795f4f84bb4109863613faf49bc41ddc072e13d2f94b83c50b",
+          "gitBlob": "680dc34151599ab61946a97926a46104dd2ed0c7"
+        },
+        "after": {
+          "bytes": 21947,
+          "sha256": "7fc4e48cdd620d45060074e1f9c04779b574d36aec10cb549b54ed5a18232f45",
+          "gitBlob": "e3dba308a110c4ba479502d00fc428566fb36ebf"
+        },
+        "hunks": 1,
+        "additions": 197,
+        "deletions": 0
+      }
+    ],
+    "state": "Core's five source/test postimages remain frozen, outside this two-path source plan. The package/table binding is supplied by Core's reviewed handoff; this plan does not repeat their semantic review or grant Main/native adoption.",
+    "oldGeneratedPostimageWithdrawn": "Do not adopt historical0dc274→a00d139; generated work must start from actual currentfd818 and preserve all159 entries.",
+    "callerStandaloneBoundary": "The optional direct candidate56e3 body fetch was unavailable; no source claim here relies on a synthesized caller or a repeated fetch."
+  },
+  "acceptanceBoundaries": {
+    "generator": "NOT_RUN",
+    "check": "NOT_RUN",
+    "compiler": "NOT_RUN",
+    "nativeWidgets": "NOT_RUN",
+    "simultaneousPlacement": "NOT_RUN",
+    "metadataExtraction": "NOT_RUN",
+    "newPostimages": 0,
+    "sourceWrites": 0,
+    "treeOrRefChanges": 0,
+    "hostCalls": 0,
+    "ownershipGrantForFiveSwift": "PENDING_MAIN_JOIN"
+  },
+  "nextAction": "Root review this exact two-insertion plan. Only after authorization construct the two canonical/projector source candidates with complete inverses; then Root can run the genuine original five-file generation and --check under fresh admission and capture the real160-key output."
+}

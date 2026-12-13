@@ -1,0 +1,633 @@
+{
+  "schema": "widget-parameter-actual-output-and-custody-independent-review.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "executorAndIndependentPhysicalReturnOwner": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "status": "CLEAR_ACTUAL_ORIGINAL_160_KEY_PROJECTION_AND_CHECK_OWN_SCOPE_RETURN_VERIFIED",
+  "correctionRequired": false,
+  "reviewScope": "Independent reading and source/output/physical-record joins of Root's actual original generation and --check. No repeated host operation, producer execution, generated-file authoring or source-controller self-peer.",
+  "authorshipDisclosure": "This reviewer authored the two candidate source insertions and outer controller. Independent source review is separately attributed to Root025d; this receipt evaluates Root's actual external execution/output records, the exact original donor/source bodies and the independent later return record.",
+  "existingSourceReview": {
+    "rootControllerPeer": "025d48204c36e09dce03bfaab7b553ee20a24ea6",
+    "sourceQualification": "fee0b6036de776f66aed9b8e20d83dd887074cba",
+    "sourceCandidateReceipt": "325a1439b81328f72135209593528a16e86a734f",
+    "rootASTOnly": "7446cf5a224c386eaef4caf70c745d621be4d6df",
+    "ASTScope": "Actual08:43:53 parse only; no source-body execution, build, test or native acceptance at that earlier phase.",
+    "supersededController9e03": "UNEXECUTED; exact observer correction already peer-cleared"
+  },
+  "evidence": [
+    {
+      "role": "execution",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 165661,
+      "sha256": "39f6d9ab5d3cbe6971ad8a5e3e085fc37683678a1b4243721e3fa9606218aa53",
+      "gitBlob": "3fada4637c63dc53343478828d5be9f154264a11",
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "role": "table",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 94805,
+      "sha256": "6a48af27b557f435f97f2fae36f2b31580ec6c06c6d854e31f2c195227e23bb0",
+      "gitBlob": "c71c6ff9b5fc1bd3af383b53cc251b986758d022",
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "role": "provider",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 2821,
+      "sha256": "d541da27f6bbf66e34a873dd51acd66c26dea5f0c9b19d0692b536081a704a79",
+      "gitBlob": "d7b0c1423266b6f442b234999f2d9309568021e5",
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "role": "stdout",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 138,
+      "sha256": "3d2c9ef8178bf2ad6048589685ad507c4abf6596f577044e7362483716a335f5",
+      "gitBlob": "4d586ef219371a7a2af56da07af36a32bdc1843d",
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "role": "stderr",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "role": "return",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 2032,
+      "sha256": "5aa926e0b1db7c0668bfbcf10336bbe5fdedbb70808daf50b434e233ed82e7a6",
+      "gitBlob": "090180bec668ceed1c47c37caa76be0329463316",
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "role": "rootSourcePeer",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 7773,
+      "sha256": "c832b4b690bcc567a263befbdc4adf1b76320f387bd68db5dc53360d54f5a2ee",
+      "gitBlob": "025d48204c36e09dce03bfaab7b553ee20a24ea6",
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "role": "rootAST",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 1763,
+      "sha256": "2121ec09936535bb97eb98be916eaaec05977119c40476dbe9a29d6ef8758825",
+      "gitBlob": "7446cf5a224c386eaef4caf70c745d621be4d6df",
+      "fullBodyReadAndHashVerified": true
+    },
+    {
+      "role": "invocationBinding",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 2100,
+      "sha256": "b9fa8a11bdec58c5371a510ec46f00660dce771ffd6b25042bce0e0f2d1c19a3",
+      "gitBlob": "41da661f3671711846d4b1cc49c2352315e3a112",
+      "fullBodyReadAndHashVerified": true
+    }
+  ],
+  "evidenceBytes": 277093,
+  "sourceInputs": [
+    {
+      "role": "priorActual159Table",
+      "bytes": 94270,
+      "sha256": "b06d87aa6ac2791e5d1ae6281c47a4a73f80b03156aca96cff4a352c54b2fa36",
+      "gitBlob": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6",
+      "wholeHeldBodyHashReverified": true
+    },
+    {
+      "role": "reviewedCanonical1536",
+      "bytes": 799860,
+      "sha256": "ce5abfd38742fe72609b961f5a190b4908ad2080b20cd836992627d2644faf27",
+      "gitBlob": "3358af4d0ff2b46539110482bceed05d3869a7e1",
+      "wholeHeldBodyHashReverified": true
+    },
+    {
+      "role": "unchangedOriginalHost",
+      "bytes": 2548,
+      "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+      "gitBlob": "60534af2366820d04daed2da519f5817274a570d",
+      "wholeHeldBodyHashReverified": true
+    },
+    {
+      "role": "unchangedOriginalProvider",
+      "bytes": 5565,
+      "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+      "gitBlob": "65456fe83ed004674507fda5387635e9cdd264d9",
+      "wholeHeldBodyHashReverified": true
+    },
+    {
+      "role": "originalProducerWithOneKeyAddition",
+      "bytes": 10559,
+      "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+      "gitBlob": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+      "wholeHeldBodyHashReverified": true
+    }
+  ],
+  "actualInvocation": {
+    "job": "job_063d7787ffc6",
+    "host": "host_d9371d7904a92eba",
+    "source": "script_run@host_d9371d7904a92eba",
+    "providerStarted": "2026-12-13T08:47:25.450166+00:00",
+    "providerFinished": "2026-12-13T08:47:29.071820+00:00",
+    "providerDurationSecondsReported": 3.62,
+    "providerExit": 0,
+    "providerOutputTruncated": false,
+    "providerTimeoutSeconds": 150,
+    "selectedController": {
+      "git": "93ca8ac0bf643cae0e54676bafc9f348a39f6189",
+      "bytes": 1253805,
+      "sha256": "8c8e95f435203c6b98e7abf7537e79bf69e17757fcc95421f41ba09d9f62525e",
+      "argumentBeforeDispatchHashCheckPassed": true
+    },
+    "bindingRecord": "41da661f3671711846d4b1cc49c2352315e3a112",
+    "sourceArgumentAttribution": "ROOT_ATTRIBUTED actual selected content argument and returned job, as disclosed in41da. This is not an independently measured server-side script-file hash; the summarized provider does not expose one.",
+    "sourceArgumentHashMatchesReviewedController": true,
+    "rawProviderSummaryToFullReceiptDigestExact": true,
+    "fullReceiptInputManifest": {
+      "bytes": 1220736,
+      "git": "210e3c10d04a4b54baaa689772ba2aba5d5c3fe5",
+      "sha256": "b5d983354c51b623ff2b9e51f6ac5af3fc8910fbd247b16714b257e66985cffa",
+      "independentlyEqualsExactEmbeddedInputLiteral": true
+    },
+    "receiptSourceParent": {
+      "commit": "d78f6b9e4036246d8172d0d67f856f1cea530802",
+      "tree": "438e2a4961efccbeabed07d4ae5c79c30aace526",
+      "candidateCommit": null
+    },
+    "originalCwd": "/mnt/development/projects/worktrees/hanlin-appintents-widget-parameter-uid999-3be487f3-01/source",
+    "originalEnvironment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUTF8": "1"
+    },
+    "HOMEReassigned": false,
+    "originalCommandRows": [
+      {
+        "name": "generation",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "Scripts/SDK/generate_app_intents_resources.py"
+        ],
+        "started": "2026-12-13T08:47:26.517588+00:00",
+        "returnObserved": "2026-12-13T08:47:27.029329+00:00",
+        "observedElapsedSeconds": 0.5110692409944022,
+        "returncode": 0,
+        "timedOut": false,
+        "directPID": 602301,
+        "directBirth": 4099214,
+        "stdoutGit": "4d586ef219371a7a2af56da07af36a32bdc1843d",
+        "stderrGit": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "completeStableLogCaptures": true,
+        "twoEmptyDescendantSamples": [
+          {
+            "at": "2026-12-13T08:47:27.064792+00:00",
+            "members": []
+          },
+          {
+            "at": "2026-12-13T08:47:27.148199+00:00",
+            "members": []
+          }
+        ]
+      },
+      {
+        "name": "check",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "Scripts/SDK/generate_app_intents_resources.py",
+          "--check"
+        ],
+        "started": "2026-12-13T08:47:27.718711+00:00",
+        "returnObserved": "2026-12-13T08:47:28.194342+00:00",
+        "observedElapsedSeconds": 0.4755181549990084,
+        "returncode": 0,
+        "timedOut": false,
+        "directPID": 602337,
+        "directBirth": 4099334,
+        "stdoutGit": "4d586ef219371a7a2af56da07af36a32bdc1843d",
+        "stderrGit": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "completeStableLogCaptures": true,
+        "twoEmptyDescendantSamples": [
+          {
+            "at": "2026-12-13T08:47:28.257136+00:00",
+            "members": []
+          },
+          {
+            "at": "2026-12-13T08:47:28.328297+00:00",
+            "members": []
+          }
+        ]
+      }
+    ],
+    "entireFinalFourLogRowsJoinPerCommandRows": true,
+    "stdoutInterpretation": "The real original138B line reports160 keys. Its retained phrase '18 original retained' is unchanged producer text and is not the159-retained count, a test count, or native evidence.",
+    "errors": [],
+    "aborted": false,
+    "timedOut": false,
+    "phaseMeasuredSeconds": 2.8901934390014503,
+    "noAlternateRunnerOrSubstituteProducer": true
+  },
+  "generatedTable": {
+    "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+    "identity": {
+      "bytes": 94805,
+      "sha256": "6a48af27b557f435f97f2fae36f2b31580ec6c06c6d854e31f2c195227e23bb0",
+      "gitBlob": "c71c6ff9b5fc1bd3af383b53cc251b986758d022"
+    },
+    "fullStandaloneGitBodyEqualsFullReceiptEmbeddedOutput": true,
+    "providerOutputIdentityEqualsReceiptAndStandalone": true,
+    "actualSelectedKeyCount": 160,
+    "uniqueKeys": 160,
+    "canonicalKeyCount": 1536,
+    "prior159KeyPrefixAndOrderExact": true,
+    "all159WholeOldValuesExact": true,
+    "all159RawEntryBodiesExact": true,
+    "all160RawEntryBodiesEqualCanonical": true,
+    "all160WholeCanonicalValuesExact": true,
+    "all480RequiredLocaleUnitsEqualCanonical": true,
+    "originalSourceLanguageAndVersionRawExact": true,
+    "duplicateKeysRejectedByIndependentRawReader": true,
+    "newKey": "Widget parameter",
+    "newWholeEntry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget parameter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרמטר לווידג׳ט"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小组件参数"
+          }
+        }
+      }
+    },
+    "newWholeEntryMatchesPreviouslyQualifiedCoreSpec": true,
+    "originalSpecCustody": {
+      "standaloneGit": "c4579d17094a929265662581a234584d5ddcf7e8",
+      "standaloneRetrieval": "UNAVAILABLE_NOT_RETRIED",
+      "qualifiedCapsule": "9d55c0fbc3fffd1e6ee03e4fa046f4f25c744375",
+      "sourcePacket": "325a1439b81328f72135209593528a16e86a734f",
+      "translationAuthorship": "Original reviewed Core values; no reviewer translation"
+    },
+    "rawSequenceProof": {
+      "serialization": "UTF-8 JSON.stringify(rows.map(row => ({key:row.key, raw:row.raw}))); raw spans include key literal, colon/whitespace and entire entry value, without separator commas.",
+      "old159": {
+        "bytes": 111705,
+        "sha256": "e261af1601f46cd7c82d9384dd9ce49d117cd29c961432e17bb46639b06518d4",
+        "gitBlob": "28aacb9b5f3f385157b3cf7f96bb7fe8ab53db74"
+      },
+      "actualFirst159": {
+        "bytes": 111705,
+        "sha256": "e261af1601f46cd7c82d9384dd9ce49d117cd29c961432e17bb46639b06518d4",
+        "gitBlob": "28aacb9b5f3f385157b3cf7f96bb7fe8ab53db74"
+      },
+      "actual160": {
+        "bytes": 112336,
+        "sha256": "7d559a585e330325412cc8ccb0a8c7d0da059a829eac1523ae709faf1ff19226",
+        "gitBlob": "c3800d8f5aa2db1b7e2fd187bd3245a022a543af"
+      },
+      "canonicalSame160InSelectionOrder": {
+        "bytes": 112336,
+        "sha256": "7d559a585e330325412cc8ccb0a8c7d0da059a829eac1523ae709faf1ff19226",
+        "gitBlob": "c3800d8f5aa2db1b7e2fd187bd3245a022a543af"
+      },
+      "bothWholeSequenceComparisonsExact": true
+    },
+    "preservationInverse": {
+      "bytes": 2170,
+      "sha256": "0d726f2fde45553a1c3a41fdb3ef7f0a9f2f12effad53e358f8bd5be75598fd4",
+      "gitBlob": "c69b410667bfc88aa1ecdb67282d207ef86956dd"
+    },
+    "inverseScope": "One actual535-byte insertion at UTF-8 offset94243; zero old bytes removed. Whole reverse restores exact94270-byte fd818. Derived only after actual c71c was received.",
+    "noAfterimageWasAuthoredByReviewer": true
+  },
+  "materializationAndFiles": {
+    "root": "/mnt/development/projects/worktrees/hanlin-appintents-widget-parameter-uid999-3be487f3-01",
+    "sourceRoot": "/mnt/development/projects/worktrees/hanlin-appintents-widget-parameter-uid999-3be487f3-01/source",
+    "rootIdentity": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5244568,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "lockIdentity": {
+      "allocatedBytes": 0,
+      "bytes": 0,
+      "ctime_ns": "1797151646207180795",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "inode": 5244573,
+      "mode": "0o600",
+      "mtime_ns": "1797151646207180795",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 999
+    },
+    "sourceFileCount": 5,
+    "logicalInputBytes": 912802,
+    "fullMaterializationHashTriplesMatchFiveSuppliedOriginalBodies": true,
+    "sourceOwnership": "All five UID999/GID1003;0600 regular files with nlink1 in private inherited-setgid2700 directories; Git mode100644 is a separate source-repository property.",
+    "sourceMembershipExactBeforeAfter": true,
+    "fullMaterializationBeforeEqualsGenerationBefore": true,
+    "generationAfterEqualsCheckBefore": true,
+    "checkBeforeEqualsCheckAfter": true,
+    "finalAfterEqualsPostGenerationFive": true,
+    "threeNonoutputsPhysicalAndContentExact": true,
+    "host": {
+      "path": "AI_HLY/AI_HLY.swift",
+      "identity": {
+        "bytes": 2548,
+        "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+        "gitBlob": "60534af2366820d04daed2da519f5817274a570d"
+      },
+      "fullEmbeddedOutputEqualsOriginal60534": true,
+      "changedPhysicalFieldsOnly": [
+        "ctime_ns",
+        "mtime_ns"
+      ],
+      "before": {
+        "allocatedBytes": 4096,
+        "bytes": 2548,
+        "ctime_ns": "1797151646260231964",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "60534af2366820d04daed2da519f5817274a570d",
+        "inode": 5245881,
+        "mode": "0o600",
+        "mtime_ns": "1797151646260231964",
+        "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+        "uid": 999
+      },
+      "after": {
+        "allocatedBytes": 4096,
+        "bytes": 2548,
+        "ctime_ns": "1797151646920241083",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "60534af2366820d04daed2da519f5817274a570d",
+        "inode": 5245881,
+        "mode": "0o600",
+        "mtime_ns": "1797151646920241083",
+        "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+        "uid": 999
+      },
+      "sameDeviceInodeOwnerGroupModeSizeAllocationAndHashes": true,
+      "normalOriginalWriteOccurredWithoutHostContentDelta": true
+    },
+    "tableChangedFieldsOnly": [
+      "bytes",
+      "ctime_ns",
+      "git",
+      "mtime_ns",
+      "sha256"
+    ],
+    "tableDeviceInodeOwnerGroupModeAndAllocatedBytesPreserved": true,
+    "postGenerationCheckChangesToFiveFiles": 0,
+    "noOld159NamespaceAccessOrMutationByThisController": true,
+    "checkoutIndexFullSourceAuditOrNativeClaim": false
+  },
+  "resources": {
+    "rootAggregateAdmission": {
+      "UTC": "2026-12-13T08:47:22.747531+00:00",
+      "rootAbsent": true,
+      "memoryAvailableBytes": 11016269824,
+      "diskFreeBytes": 39608975360,
+      "requiredRAMBytes": 9932111872,
+      "requiredDiskBytes": 7912554496,
+      "ownRAMBytes": 134217728,
+      "ownTotalNEWBytes": 33554432,
+      "notice": {
+        "ok": true,
+        "id": "msg-86b496659a9d4def860c576764300cd6",
+        "created_at": 1797151642,
+        "target": "all"
+      }
+    },
+    "controllerEntry": {
+      "at": "2026-12-13T08:47:26.187390+00:00",
+      "freeBytes": 39603965952,
+      "gid": 991,
+      "groups": [
+        991,
+        1003
+      ],
+      "memoryAvailableBytes": 9737854976,
+      "parent": {
+        "dev": 2049,
+        "gid": 1003,
+        "inode": 1312303,
+        "mode": "0o2775",
+        "uid": 1000
+      },
+      "pythonOptimize": 0,
+      "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "uid": 999
+    },
+    "interpretation": "The separate fresh Root aggregate guard and later controller entry sample are distinct observations. They do not create a continuing reservation or prove other-owner/global resource state.",
+    "controllerForecast": {
+      "NEWBytes": 16777216,
+      "RAMBytes": 134217728,
+      "entryAvailableFloorBytes": 1073741824,
+      "receiptReserveBytes": 2097152,
+      "residualDiskBytes": 67108864,
+      "separateRootOwnerAdmissionRequired": true
+    },
+    "limits": {
+      "hardWholeDeadline": false,
+      "kernelHardQuota": false,
+      "logCaptureLimitPerStreamBytes": 262144,
+      "namespaceEntryCap": 64,
+      "originalPerCommandSeconds": 30,
+      "prospectiveWholeSeconds": 120,
+      "providerSeconds": 150,
+      "sampledNotContinuous": true,
+      "sourceReadLimitBytes": 1048576,
+      "toolBinaryReadCapBytes": 33554432
+    },
+    "resourceCheckpoints": [
+      {
+        "at": "2026-12-13T08:47:26.341971+00:00",
+        "freeBytes": 39602888704,
+        "ownedAllocatedBytes": 987136,
+        "receiptReserveBytes": 2097152,
+        "sampledControllerPlusFamilyRSSBytes": 29696000,
+        "stage": "after-materialization"
+      },
+      {
+        "at": "2026-12-13T08:47:26.517483+00:00",
+        "freeBytes": 39602806784,
+        "ownedAllocatedBytes": 987136,
+        "receiptReserveBytes": 2097152,
+        "sampledControllerPlusFamilyRSSBytes": 29696000,
+        "stage": "before-generation"
+      },
+      {
+        "at": "2026-12-13T08:47:26.621286+00:00",
+        "freeBytes": 39602798592,
+        "ownedAllocatedBytes": 987136,
+        "receiptReserveBytes": 2097152,
+        "sampledControllerPlusFamilyRSSBytes": 38969344,
+        "stage": "running-generation"
+      },
+      {
+        "at": "2026-12-13T08:47:27.530663+00:00",
+        "freeBytes": 39602507776,
+        "ownedAllocatedBytes": 991232,
+        "receiptReserveBytes": 2097152,
+        "sampledControllerPlusFamilyRSSBytes": 33591296,
+        "stage": "after-generation"
+      },
+      {
+        "at": "2026-12-13T08:47:27.718665+00:00",
+        "freeBytes": 39602446336,
+        "ownedAllocatedBytes": 991232,
+        "receiptReserveBytes": 2097152,
+        "sampledControllerPlusFamilyRSSBytes": 33722368,
+        "stage": "before-check"
+      },
+      {
+        "at": "2026-12-13T08:47:27.799291+00:00",
+        "freeBytes": 39602393088,
+        "ownedAllocatedBytes": 991232,
+        "receiptReserveBytes": 2097152,
+        "sampledControllerPlusFamilyRSSBytes": 42639360,
+        "stage": "running-check"
+      },
+      {
+        "at": "2026-12-13T08:47:28.582172+00:00",
+        "freeBytes": 39602098176,
+        "ownedAllocatedBytes": 995328,
+        "receiptReserveBytes": 2097152,
+        "sampledControllerPlusFamilyRSSBytes": 33722368,
+        "stage": "after-check"
+      },
+      {
+        "at": "2026-12-13T08:47:28.856107+00:00",
+        "freeBytes": 39601995776,
+        "ownedAllocatedBytes": 995328,
+        "receiptReserveBytes": 2097152,
+        "sampledControllerPlusFamilyRSSBytes": 33722368,
+        "stage": "terminal-before-receipt"
+      }
+    ],
+    "maxSampledControllerPlusFamilyRSSBytes": 52031488,
+    "controllerKernelMaximumRSSKiB": 68380,
+    "childrenKernelMaximumRSSKiB": 34888,
+    "RSSInterpretation": "Sampled simultaneous controller/family observation is distinct from the kernel lifetime maximum fields; no instantaneous hard ceiling or equality of these metrics is claimed.",
+    "sampledAndTerminalChecksPassed": true,
+    "ownedAllocatedBytesBeforeReceipt": 995328,
+    "actualReceiptBytes": 165661,
+    "providerPostReceiptOwnedAllocatedBytes": 1163264,
+    "actualReceiptAllocatedIncrement": 167936,
+    "allWithinOwned16MiBBudgetIncludingObservedReceipt": true,
+    "rootTotalNEWForecastIncludingProviderTransport": 33554432,
+    "actualProviderTransportAllocation": "NOT_MEASURED_BY_OWN_NAMESPACE_COUNTER",
+    "independentReturnRetainedAllocatedBeforeReturnFile": 1163264,
+    "independentReturnFileBytes": 2032,
+    "ownedAllocationAfterReturnFile": "NOT_OBSERVED_IN_RETURN_RECEIPT; do not relabel1163264 as the later total",
+    "noKernelQuotaOrHardWholeDeadlineClaim": true
+  },
+  "physicalReturn": {
+    "record": {
+      "bytes": 2032,
+      "sha256": "5aa926e0b1db7c0668bfbcf10336bbe5fdedbb70808daf50b434e233ed82e7a6",
+      "gitBlob": "090180bec668ceed1c47c37caa76be0329463316"
+    },
+    "fullExecutionDigestAndRootLockAnchorsExact": true,
+    "actualKnownPIDBirths": [
+      {
+        "pid": 602295,
+        "startTicks": 4099113
+      },
+      {
+        "pid": 602301,
+        "startTicks": 4099214
+      },
+      {
+        "pid": 602337,
+        "startTicks": 4099334
+      }
+    ],
+    "actualKnownGroups": [
+      602295,
+      602301,
+      602337
+    ],
+    "identityCount": 3,
+    "groupCount": 3,
+    "samples": [
+      {
+        "at": "2026-12-13T08:52:43.696574+00:00",
+        "errors": [],
+        "knownGroupHits": [],
+        "knownIdentityHits": [],
+        "lockFree": true,
+        "namespaceOrControllerMatches": [],
+        "uid999ProcessesObserved": 4
+      },
+      {
+        "at": "2026-12-13T08:52:43.951361+00:00",
+        "errors": [],
+        "knownGroupHits": [],
+        "knownIdentityHits": [],
+        "lockFree": true,
+        "namespaceOrControllerMatches": [],
+        "uid999ProcessesObserved": 4
+      }
+    ],
+    "observationsAfterActualProviderTerminal": true,
+    "exactOwnedIdentitiesAndGroupsAbsentTwice": true,
+    "exactNamespaceOrControllerMatchesNone": true,
+    "ownLockFreeTwice": true,
+    "errors": [],
+    "earlierControllerOwnLockReleasedAndDescriptorClosed": true,
+    "sourceResult": "ORIGINAL_GENERATION_CHECK_PASS_SOURCE_PROJECTION_ONLY",
+    "scope": "Own exact controller, two original producer children, process groups, namespace and lock only. No global-idle or native acceptance. Retained files not deleted.",
+    "futureAllocationReported": {
+      "NEWBytes": 0,
+      "RAMBytes": 0
+    },
+    "retainedFilesNotDeleted": true,
+    "globalIdleRAMReleaseOrNativeAcceptance": false
+  },
+  "acceptanceBoundary": {
+    "accepted": "Actual original Python160-key resource projection, real --check, five-file/output/log custody, and later own-scope physical return.",
+    "notAccepted": [
+      "Swift compilation",
+      "Apple AppIntents extraction or metadata",
+      "Widget per-placement runtime",
+      "native UI interaction",
+      "the five Core-owned Widget Swift/test changes",
+      "Main adoption",
+      "full repository checkout/index or broader source audit",
+      "global host idle or disk reclamation"
+    ],
+    "historical159EvidencePreserved": true,
+    "currentGeneratedOutputIntegration": "Root owns expected-head integration of the actual c71c table with the separately reviewed canonical/projector changes and additive evidence."
+  },
+  "reviewerActions": {
+    "immutableGitReadsAndDataAnalysisOnly": true,
+    "hostCalls": 0,
+    "generatorRuns": 0,
+    "checkRuns": 0,
+    "newPhysicalObserverRuns": 0,
+    "sourceEdits": 0,
+    "generatedOutputAuthored": false,
+    "gitTreeCommitRefChanges": 0
+  }
+}

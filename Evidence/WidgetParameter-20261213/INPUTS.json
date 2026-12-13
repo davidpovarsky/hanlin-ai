@@ -1,0 +1,105 @@
+{
+  "schema": "widget-parameter-original-five-file-input.v1",
+  "sourceRepository": "davidpovarsky/hanlin-ai",
+  "parentCommit": "d78f6b9e4036246d8172d0d67f856f1cea530802",
+  "parentTree": "438e2a4961efccbeabed07d4ae5c79c30aace526",
+  "sourceCandidateReceipt": "325a1439b81328f72135209593528a16e86a734f",
+  "originalReadiness": "d7d32415a013cd950eee009cd2c0cbea097e4734",
+  "priorActual159": {
+    "materialization": "4c561f0fc42b47915ab604b715f63ecf247e0a3a",
+    "generation": "66bd863c306b54e308fe45dfedbf6cc3e1ecc1b8",
+    "check": "13e0ae69246748c3b5e37554169b00a34e17fc01",
+    "generatedTable": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6"
+  },
+  "root": "/mnt/development/projects/worktrees/hanlin-appintents-widget-parameter-uid999-3be487f3-01",
+  "inputFileCount": 5,
+  "inputLogicalBytes": 912802,
+  "generatedTableBeforeKeyCount": 159,
+  "canonicalKeyCount": 1536,
+  "selectedKeyCount": 160,
+  "newKey": "Widget parameter",
+  "exactNewEntry": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Widget parameter"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "פרמטר לווידג׳ט"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "小组件参数"
+        }
+      }
+    }
+  },
+  "commands": [
+    [
+      "/usr/bin/python3",
+      "-B",
+      "Scripts/SDK/generate_app_intents_resources.py"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "Scripts/SDK/generate_app_intents_resources.py",
+      "--check"
+    ]
+  ],
+  "files": [
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "bytes": 10559,
+      "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+      "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+      "unixMode": "0600",
+      "trackedGitMode": "100644",
+      "role": "original-producer-candidate"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 799860,
+      "git": "3358af4d0ff2b46539110482bceed05d3869a7e1",
+      "sha256": "ce5abfd38742fe72609b961f5a190b4908ad2080b20cd836992627d2644faf27",
+      "unixMode": "0600",
+      "trackedGitMode": "100644",
+      "role": "canonical-candidate"
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "bytes": 5565,
+      "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+      "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+      "unixMode": "0600",
+      "trackedGitMode": "100644",
+      "role": "provider-nonoutput"
+    },
+    {
+      "path": "AI_HLY/AI_HLY.swift",
+      "bytes": 2548,
+      "git": "60534af2366820d04daed2da519f5817274a570d",
+      "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+      "unixMode": "0600",
+      "trackedGitMode": "100644",
+      "role": "host-rewritten-identical-output"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "bytes": 94270,
+      "git": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6",
+      "sha256": "b06d87aa6ac2791e5d1ae6281c47a4a73f80b03156aca96cff4a352c54b2fa36",
+      "unixMode": "0600",
+      "trackedGitMode": "100644",
+      "role": "prior159-output-preimage"
+    }
+  ],
+  "sourceCandidatePreparedAgainst": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885"
+}
