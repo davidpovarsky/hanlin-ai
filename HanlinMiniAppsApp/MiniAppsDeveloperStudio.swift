@@ -780,6 +780,7 @@ private struct MiniAppsStudioBrowser: View {
     @State private var moving: MiniAppsDeveloperWorkspace.Entry?
     @State private var styling: MiniAppsDeveloperWorkspace.Entry?
     @State private var error: String?
+    @State private var copyTask: Task<Void, Never>?
 
     var body: some View {
         List {
@@ -824,8 +825,10 @@ private struct MiniAppsStudioBrowser: View {
                 Menu {
                     Button(studioText("Gallery"), systemImage: "square.grid.2x2") { showsGallery = true }
                         .accessibilityIdentifier("miniapps-studio-open-gallery")
+                        .disabled(copyTask != nil)
                     Button(studioText("Import source folder"), systemImage: "square.and.arrow.down") { showsImport = true }
                         .accessibilityIdentifier("miniapps-studio-import-source-folder")
+                        .disabled(copyTask != nil)
                     Button(studioText("New folder"), systemImage: "folder.badge.plus") {
                         moving = nil
                         let folderName = studioText("Default folder name")
@@ -841,6 +844,7 @@ private struct MiniAppsStudioBrowser: View {
         .task { refresh() }
         .onChange(of: scenePhase) { _, value in if value == .active { refresh() } }
         .refreshable { refresh() }
+        .onDisappear { copyTask?.cancel() }
         .sheet(isPresented: $showsGallery, onDismiss: refresh) {
             NavigationStack { MiniAppsStudioGallery(workspace: workspace, directory: directory) }
         }
@@ -850,12 +854,7 @@ private struct MiniAppsStudioBrowser: View {
         }
         .fileImporter(isPresented: $showsImport, allowedContentTypes: [.folder]) { result in
             do {
-                let source = try result.get()
-                let accessed = source.startAccessingSecurityScopedResource()
-                defer { if accessed { source.stopAccessingSecurityScopedResource() } }
-                _ = try workspace.copyProject(from: source,
-                    named: source.lastPathComponent + "-" + UUID().uuidString.prefix(8), into: directory)
-                refresh()
+                importSource(try result.get())
             } catch {
                 let failure = error as NSError
                 guard failure.domain != NSCocoaErrorDomain
@@ -880,6 +879,30 @@ private struct MiniAppsStudioBrowser: View {
         } message: { Text(error ?? "") }
     }
 
+    @MainActor
+    private func importSource(_ source: URL) {
+        guard copyTask == nil else { return }
+        copyTask = Task { @MainActor in
+            defer { copyTask = nil }
+            do {
+                try Task.checkCancellation()
+                let accessed = source.startAccessingSecurityScopedResource()
+                defer { if accessed { source.stopAccessingSecurityScopedResource() } }
+                _ = try await workspace.copyProjectInBackground(from: { source },
+                    named: source.lastPathComponent + "-" + UUID().uuidString.prefix(8), into: directory)
+                guard !Task.isCancelled else { return }
+                refresh()
+            } catch is CancellationError {
+            } catch {
+                guard !Task.isCancelled else { return }
+                let failure = error as NSError
+                guard failure.domain != NSCocoaErrorDomain
+                    || failure.code != CocoaError.userCancelled.rawValue else { return }
+                self.error = error.localizedDescription
+            }
+        }
+    }
+
     private var errorBinding: Binding<Bool> {
         Binding(get: { error != nil }, set: { if !$0 { error = nil } })
     }
@@ -900,6 +923,7 @@ private struct MiniAppsStudioGallery: View {
     @State private var sdk: MiniAppsStudioSDK?
     @State private var error: String?
     @State private var imported: String?
+    @State private var copyTask: Task<Void, Never>?
     @State private var query = ""
     @State private var selectedEngine = ""
     @State private var isLoading = true
@@ -922,12 +946,8 @@ private struct MiniAppsStudioGallery: View {
             if let sdk {
                 ForEach(examples) { example in
                     Button {
-                        do {
-                            let source = try MiniAppsDeveloperWorkspace(root: URL(fileURLWithPath: sdk.sdkRoot))
-                                .url(for: example.path)
-                            imported = try workspace.copyProject(from: source,
-                                named: example.id + "-" + UUID().uuidString.prefix(8), into: directory)
-                        } catch { self.error = error.localizedDescription }
+                        copyExample(sdkRoot: sdk.sdkRoot, path: example.path,
+                            name: example.id + "-" + UUID().uuidString.prefix(8))
                     } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(example.title).font(.headline)
@@ -935,6 +955,7 @@ private struct MiniAppsStudioGallery: View {
                         }
                     }
                     .accessibilityIdentifier("miniapps-gallery-" + example.id)
+                    .disabled(copyTask != nil)
                 }
             } else if isLoading {
                 ProgressView(studioText("Loading examples…"))
@@ -974,6 +995,7 @@ private struct MiniAppsStudioGallery: View {
             }
         }
         .task { await loadSDK() }
+        .onDisappear { copyTask?.cancel() }
         .alert(studioText("Project copied"),
                isPresented: Binding(get: { imported != nil }, set: { if !$0 { imported = nil } })) {
             Button(studioText("Open library")) { dismiss() }
@@ -985,6 +1007,26 @@ private struct MiniAppsStudioGallery: View {
             Button(studioText("OK")) { error = nil }
         } message: {
             Text(error ?? "")
+        }
+    }
+
+    @MainActor
+    private func copyExample(sdkRoot: String, path: String, name: String) {
+        guard copyTask == nil else { return }
+        copyTask = Task { @MainActor in
+            defer { copyTask = nil }
+            do {
+                let copied = try await workspace.copyProjectInBackground(from: {
+                    try MiniAppsDeveloperWorkspace(root: URL(fileURLWithPath: sdkRoot))
+                        .url(for: path)
+                }, named: name, into: directory)
+                guard !Task.isCancelled else { return }
+                imported = copied
+            } catch is CancellationError {
+            } catch {
+                guard !Task.isCancelled else { return }
+                self.error = error.localizedDescription
+            }
         }
     }
 

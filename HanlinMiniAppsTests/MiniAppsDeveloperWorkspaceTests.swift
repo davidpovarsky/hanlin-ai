@@ -190,3 +190,81 @@ struct MiniAppsStudioLibraryResolutionTests {
         #expect(reopenedRequest == nil)
     }
 }
+
+@Suite("MiniApps coordinated copy lifecycle")
+@MainActor
+struct MiniAppsStudioCopyLifecycleTests {
+    private enum ProbeFailure: Error {
+        case mainActorBlocked
+        case releaseTimedOut
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func projectCopyLeavesMainActorAvailableAndPreservesSource() async throws {
+        let original = try temporary()
+        let library = try temporary()
+        defer {
+            try? FileManager.default.removeItem(at: original.root)
+            try? FileManager.default.removeItem(at: library.root)
+        }
+        try original.createFile("index.ts", text: "original source")
+        let copied = try await library.copyProjectInBackground(from: {
+            let progress = DispatchSemaphore(value: 0)
+            Task { @MainActor in progress.signal() }
+            guard progress.wait(timeout: .now() + 2) == .success else {
+                throw ProbeFailure.mainActorBlocked
+            }
+            return original.root
+        }, named: "independent-copy")
+        #expect(copied == "independent-copy")
+        let document = try library.read(copied + "/index.ts")
+        #expect(document.text == "original source")
+        _ = try library.save("independent revision", document: document)
+        #expect(try original.read("index.ts").text == "original source")
+        #expect(try library.read(copied + "/index.ts").text == "independent revision")
+        do {
+            _ = try await library.copyProjectInBackground(from: { original.root }, named: copied)
+            Issue.record("The asynchronous copy replaced an existing independent project.")
+        } catch let failure as MiniAppsDeveloperWorkspace.Failure {
+            #expect(failure == .alreadyExists)
+        }
+        #expect(try library.read(copied + "/index.ts").text == "independent revision")
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func cancellingSourceResolutionPreventsLateProjectCopy() async throws {
+        let original = try temporary()
+        let library = try temporary()
+        defer {
+            try? FileManager.default.removeItem(at: original.root)
+            try? FileManager.default.removeItem(at: library.root)
+        }
+        try original.createFile("index.ts", text: "retained source")
+        let started = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingNewest(1))
+        let release = DispatchSemaphore(value: 0)
+        let copy = Task {
+            defer { started.continuation.finish() }
+            return try await library.copyProjectInBackground(from: {
+                started.continuation.yield(())
+                guard release.wait(timeout: .now() + 5) == .success else {
+                    throw ProbeFailure.releaseTimedOut
+                }
+                return original.root
+            }, named: "late-copy")
+        }
+        for await _ in started.stream { break }
+        copy.cancel()
+        release.signal()
+        do {
+            _ = try await copy.value
+            Issue.record("A cancelled source resolution must not deliver a copied project.")
+        } catch is CancellationError {}
+        #expect(!FileManager.default.fileExists(atPath: library.root.appending(path: "late-copy").path))
+        #expect(try original.read("index.ts").text == "retained source")
+    }
+
+    private func temporary() throws -> MiniAppsDeveloperWorkspace {
+        try .init(root: FileManager.default.temporaryDirectory
+            .appending(path: "MiniAppsCopyLifecycle-" + UUID().uuidString, directoryHint: .isDirectory))
+    }
+}

@@ -174,6 +174,30 @@ struct MiniAppsDeveloperWorkspace: Sendable {
         }
     }
 
+    /// Keep coordinated source resolution and copying off the UI actor.
+    /// Cancellation rejects late delivery; it cannot interrupt Foundation or
+    /// roll back a copy that has already completed.
+    nonisolated func copyProjectInBackground(
+        from source: @escaping @Sendable () throws -> URL,
+        named name: String,
+        into directory: String = ""
+    ) async throws -> String {
+        try Task.checkCancellation()
+        let worker = Task.detached(priority: .userInitiated) {
+            try Task.checkCancellation()
+            let resolved = try source()
+            try Task.checkCancellation()
+            return try self.copyProject(from: resolved, named: name, into: directory)
+        }
+        return try await withTaskCancellationHandler {
+            let copied = try await worker.value
+            try Task.checkCancellation()
+            return copied
+        } onCancel: {
+            worker.cancel()
+        }
+    }
+
     /// Copy, then build, an SDK example. Its original SDK location is never edited.
     func copyProject(from source: URL, named name: String, into directory: String = "") throws -> String {
         let relative = directory.isEmpty ? name : directory + "/" + name
