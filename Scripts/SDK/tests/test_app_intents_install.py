@@ -58,6 +58,14 @@ class AppIntentsHostResourceInstallTests(unittest.TestCase):
         widget_source.parent.mkdir(parents=True)
         widget_source.write_text("public struct WidgetMarker {}\n")
         (catalog_file.parent.parent / "Value.swift").write_text("public struct LocalizationMarker {}\n")
+        self.projection_inputs = (
+            generator.SHORTCUT_SOURCE.relative_to(generator.ROOT),
+            generator.HOST_SOURCE.relative_to(generator.ROOT),
+        )
+        for relative in self.projection_inputs:
+            destination = self.repository / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes((generator.ROOT / relative).read_bytes())
         self.render_table()
         self.commit_fixture("Canonical host AppIntents table fixture")
 
@@ -81,6 +89,10 @@ class AppIntentsHostResourceInstallTests(unittest.TestCase):
                 self.assertIn(self.table_path.parent.as_posix(), receipt["sourcePaths"])
                 self.assertEqual((self.sdk / self.table_path).read_bytes(),
                                  (self.repository / self.table_path).read_bytes())
+                for relative in self.projection_inputs:
+                    self.assertIn(relative.as_posix(), receipt["sourcePaths"])
+                    self.assertEqual((self.sdk / relative).read_bytes(),
+                                     (self.repository / relative).read_bytes())
                 self.assertEqual(self.check()["state"], "installed")
         catalog_file = self.repository / self.catalog_path
         catalog = json.loads(catalog_file.read_text())
@@ -111,6 +123,9 @@ class AppIntentsHostResourceInstallTests(unittest.TestCase):
         self.assertNotIn(self.table_path.parent.as_posix(), receipt["sourcePaths"])
         self.assertFalse((self.sdk / self.table_path).exists())
         self.assertFalse((self.sdk / self.catalog_path).exists())
+        for relative in self.projection_inputs:
+            self.assertNotIn(relative.as_posix(), receipt["sourcePaths"])
+            self.assertFalse((self.sdk / relative).exists())
         self.assertEqual(self.check()["state"], "installed")
         self.fixture.lock_products(["HanlinWidgetUI"])
         with self.assertRaisesRegex(RuntimeError, "projection is stale"):
