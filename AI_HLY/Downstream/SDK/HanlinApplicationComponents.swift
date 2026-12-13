@@ -129,10 +129,16 @@ public enum HanlinApplicationPanel: String, CaseIterable, Sendable {
 public struct HanlinApplicationPanelView: View {
     private let context: HanlinApplicationContext
     private let panel: HanlinApplicationPanel
+    private let isPresentedInSheet: Bool
 
-    public init(context: HanlinApplicationContext, panel: HanlinApplicationPanel) {
+    /// Panels that already own navigation retain it. The models panel uses its
+    /// original Done toolbar when the host presents this component in a sheet;
+    /// other panels still use the navigation supplied by their embedding host.
+    public init(context: HanlinApplicationContext, panel: HanlinApplicationPanel,
+                isPresentedInSheet: Bool = false) {
         self.context = context
         self.panel = panel
+        self.isPresentedInSheet = isPresentedInSheet
     }
 
     public var body: some View {
@@ -141,7 +147,7 @@ public struct HanlinApplicationPanelView: View {
 
     @ViewBuilder private var panelContent: some View {
         switch panel {
-        case .models: ModelsView()
+        case .models: ModelsView(isPresentedInSheet: isPresentedInSheet)
         case .providers: APIKeysView()
         case .skills: SkillCenterView()
         case .mcp: MCPServersSettingsView()

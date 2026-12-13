@@ -25,3 +25,12 @@ Run the unchanged original generator and --check on an isolated complete Apple-h
 - Keep full App, provider credentials and release acceptance distinct from source conservation.
 
 Owner coordination: Hanlin Shared1220548022593831/story1221446719766928. The existing owner can adopt this canonical additive seam; no source ownership transfer is assumed.
+
+
+## Successor: use the original models sheet toolbar
+
+The first source checkpoint58ba6f01f6ae147bd879b833285d8160119a163b remains preserved with its two-file strip scope. Shira's review identified that the Pinkha catalog wrapper's separate Close header duplicated the models navigation row. The original AI_HLY/ModelsView.swift already has isPresentedInSheet=false and its own localized Done toolbar calling the sheet environment dismiss, with identifier hanlin-models-done. That complete original file is untouched (blob56c2ff6576e6dcaa8c7e3dc65a91275993e7437d).
+
+The existing public HanlinApplicationPanelView now forwards an optional isPresentedInSheet argument, default false, only to the original models panel which owns that navigation. Other panels still use host navigation as before. This one original application facade changes; the earlier source checkpoint's app-subtree conservation claim applies to58ba only. No new models screen, toolbar, header, Settings hub or credential component is created. The Pinkha successor passes true inside its real sheet and removes the extra host header/callback.
+
+SOURCE_CHECKS_SHEET_DISMISSAL.json pins this separate delta. All target/product/dependency manifests, generated root manifest/graph, original ModelsView, provider UI, Keychain implementation, tests, bootstrap/native artifacts and original generator remain unchanged. Original generator/check and native UI acceptance remain required. Expected consumer contract change remains revision only.
